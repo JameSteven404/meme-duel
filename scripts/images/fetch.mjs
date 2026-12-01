@@ -1,6 +1,6 @@
 // Tải ảnh ứng viên cho lá bài, kiểm tra là ảnh thật, chuẩn hoá về webp rộng tối đa 840px (giữ tỉ lệ, không crop,
 // không phóng to) ≤ ~250KB, ghi manifest. Crop vuông do người duyệt chọn trên trang duyệt, áp khi gắn ảnh chính thức.
-// Dùng: node scripts/images/fetch.mjs <cards.json> <research-dir> <raw-dir> [manifest-name]
+// Dùng: node scripts/images/fetch.mjs <cards.json> <research-dir> <raw-dir> [manifest-name] [tag]
 //   manifest-name mặc định manifest.json; phiên mở rộng dùng manifest-expansion-XX.json (trang duyệt gộp mọi manifest*.json).
 //   cards.json: [{ code, meme, system, file, view: CardView }]
 //   research-dir: các file out-*.json [{ id, code, candidates: [{url,page,license,note}], skip }]
@@ -11,7 +11,9 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
-const [cardsPath, researchDir, rawDir, manName = 'manifest.json'] = process.argv.slice(2);
+// tag: chèn vào tên file ứng viên (<id>-<tag><n>.webp) để không đè ảnh của manifest khác cùng id.
+const [cardsPath, researchDir, rawDir, manName = 'manifest.json', tag = ''] = process.argv.slice(2);
+if (!/^[a-z0-9]*$/.test(tag)) throw new Error('tag chỉ gồm a-z0-9');
 if (!/^manifest[\w.-]*\.json$/.test(manName)) throw new Error('Tên manifest phải dạng manifest*.json');
 if (!rawDir) throw new Error('Thiếu tham số: <cards.json> <research-dir> <raw-dir>');
 const OUT = resolve(import.meta.dirname, '../../public/cards/_candidates');
@@ -112,9 +114,9 @@ for (const c of cards) {
       cand.hash = hash;
       const dupOf = seen.get(hash) ?? null;
       if (!dupOf) seen.set(hash, id);
-      const raw = join(rawDir, `${id}-${n + 1}.${ext}`);
+      const raw = join(rawDir, `${id}-${tag}${n + 1}.${ext}`);
       writeFileSync(raw, b);
-      const file = `${id}-${n + 1}.webp`;
+      const file = `${id}-${tag}${n + 1}.webp`;
       const { w, h } = dims(raw);
       const quality = toWebp(raw, join(OUT, file));
       n++;

@@ -1,0 +1,1627 @@
+{
+ "cards": [
+  {
+   "id": "anh-cong-nhan",
+   "code": "ACN1",
+   "name": "Anh Công Nhân",
+   "meme": "Biệt danh fan gọi ACN (A-C-N, Alex Cường Nguyễn), tự giới thiệu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "anh-cong-nhan",
+    "name": "Anh Công Nhân",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "anh-cong-nhan-p1.webp",
+     "url": "https://i.pinimg.com/originals/4b/99/68/4b99680b490597e06a0b7a6532de9785.jpg",
+     "page": "https://www.pinterest.com/pin/997265911249786042/",
+     "license": null,
+     "note": "ACN (chủ kênh) đeo tai nghe, há miệng lè lưỡi trước webcam; khung hình stream quen thuộc của kênh, hợp lá giới thiệu \"Anh Công Nhân\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/997265911249786042/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15460,
+     "dupOf": null
+    },
+    {
+     "file": "anh-cong-nhan-p2.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: ACN đội tóc giả, chữ \"W ACN\" (thumbnail ACMeme #1)",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23938,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "99-anh-em-xem-video-nay-deu",
+   "code": "ACN2",
+   "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+   "meme": "Câu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "99-anh-em-xem-video-nay-deu",
+    "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "99-anh-em-xem-video-nay-deu-p1.webp",
+     "url": "https://i.pinimg.com/originals/12/77/e6/1277e6d97869f120d36c12f5a7ac0cb4.jpg",
+     "page": "https://www.pinterest.com/pin/919719555144675212/",
+     "license": null,
+     "note": "Gấu Pooh mặc tuxedo vẻ sành điệu (meme \"Tuxedo Winnie the Pooh\"); hợp ý \"fan cứng\" tự hào, sang chảnh.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/919719555144675212/",
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36424,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "khong-lien-quan-toi-acn-la-bo",
+   "code": "ACN3",
+   "name": "Không Liên Quan Tới ACN Là Bỏ Qua",
+   "meme": "Luật nộp ACMeme: meme phải có chữ ACN mới được check [V-AC1] 0:00: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "khong-lien-quan-toi-acn-la-bo",
+    "name": "Không Liên Quan Tới ACN Là Bỏ Qua",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "khong-lien-quan-toi-acn-la-bo-p1.webp",
+     "url": "https://i.pinimg.com/originals/f2/6f/00/f26f00e7ae5302bd2aadf1b45882a74b.jpg",
+     "page": "https://www.pinterest.com/pin/855261785499217597/",
+     "license": null,
+     "note": "ACN đeo tai nghe, phụ đề \"vớ va vớ vẩn....\"; đúng tinh thần gạt bỏ meme không liên quan tới ACN.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/855261785499217597/",
+     "width": 653,
+     "height": 475,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17994,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dang-art-len-kenh-cua-tao-xong",
+   "code": "ACN4",
+   "name": "Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao",
+   "meme": "Câu bình luận một fan art trong [V-ART39] 0:15: https://www.youtube.com/watch?v=lW5AApTWC1U",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dang-art-len-kenh-cua-tao-xong",
+    "name": "Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dang-art-len-kenh-cua-tao-xong-p1.webp",
+     "url": "https://i.pinimg.com/736x/fa/43/2e/fa432e333b8f46a3dba3f28a017f9ea0.jpg",
+     "page": "https://www.pinterest.com/pin/1055109018958301042/",
+     "license": null,
+     "note": "Tranh vẽ tên trộm đội mũ trùm vác túi chữ \"MEMES\", tiêu đề \"Meme stolen\"; đúng ý lấy art/meme của người khác rồi tự nhận.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1055109018958301042/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20316,
+     "dupOf": null
+    },
+    {
+     "file": "dang-art-len-kenh-cua-tao-xong-p2.webp",
+     "url": "https://i.ytimg.com/vi/lW5AApTWC1U/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lW5AApTWC1U",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: fan art chibi (Art bcxyz #39). Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58698,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+   "code": "ACN5",
+   "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+   "meme": "Series kể chuyện, #2 hơn 1 triệu lượt xem: https://www.youtube.com/watch?v=iDqrWpX7STg · \"Đừng nghe con chuột này kể chuyện\": https://www.youtube.com/watch?v=DGeEQcburw4",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+    "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-p1.webp",
+     "url": "https://i.pinimg.com/originals/53/80/f9/5380f9d8c671c1b3fe76009903845f2e.jpg",
+     "page": "https://www.pinterest.com/pin/1024357877726779810/",
+     "license": null,
+     "note": "Cảnh hoạt hình đàn chuột ngồi chật kín như khán phòng, có phụ đề tiếng Việt; hợp ý \"câu chuyện kể bởi chuột\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1024357877726779810/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 112650,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-p2.webp",
+     "url": "https://i.pinimg.com/originals/26/56/11/265611fc286979db076a66c312d4972d.jpg",
+     "page": "https://www.pinterest.com/pin/1089167491153407292/",
+     "license": null,
+     "note": "Chuột hoạt hình cầm biển \"Khu Ổ Chuột\"; chơi chữ vui về chuột, không có mặt người.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1089167491153407292/",
+     "width": 312,
+     "height": 276,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24082,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "he-thong-phong-khong-cua-kenh",
+   "code": "ACN6",
+   "name": "Hệ Thống Phòng Không Của Kênh",
+   "meme": "Bài đăng cộng đồng về \"chỉ số phòng thủ\" và \"hệ thống phòng không của kênh\": https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "he-thong-phong-khong-cua-kenh",
+    "name": "Hệ Thống Phòng Không Của Kênh",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "he-thong-phong-khong-cua-kenh-p1.webp",
+     "url": "https://i.pinimg.com/originals/f3/02/58/f30258b2138472d0b8ee221ee3ffeb96.jpg",
+     "page": "https://www.pinterest.com/pin/813040538982509342/",
+     "license": null,
+     "note": "Con mèo ngồi trên tên lửa gắn dưới cánh máy bay chiến đấu; \"hệ thống phòng không\" do mèo canh giữ, không có mặt người.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/813040538982509342/",
+     "width": 720,
+     "height": 704,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 102320,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-choi-minecraft-trong-elden-ring",
+   "code": "ACN7",
+   "name": "Tôi Chơi Minecraft Trong Elden Ring",
+   "meme": "Video \"Tôi chơi Minecraft trong Elden Ring...\": https://www.youtube.com/watch?v=BSSGhDaBGak",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-choi-minecraft-trong-elden-ring",
+    "name": "Tôi Chơi Minecraft Trong Elden Ring",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-choi-minecraft-trong-elden-ring-p1.webp",
+     "url": "https://i.pinimg.com/736x/3d/96/94/3d9694701d420e1419b3773fb395c3f6.jpg",
+     "page": "https://www.pinterest.com/pin/809803576784296559/",
+     "license": null,
+     "note": "Nhân vật Elden Ring dựng bằng khối voxel kiểu Minecraft (hiệp sĩ ôm kiếm lớn cạnh phù thuỷ); đúng ý Minecraft gặp Elden Ring.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/809803576784296559/",
+     "width": 735,
+     "height": 738,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57344,
+     "dupOf": null
+    },
+    {
+     "file": "toi-choi-minecraft-trong-elden-ring-p2.webp",
+     "url": "https://i.ytimg.com/vi/BSSGhDaBGak/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=BSSGhDaBGak",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: Minecraft trong Elden Ring",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62104,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hay-lam-nguoi-that-tot",
+   "code": "ACN8",
+   "name": "Hãy Làm Người Thật Tốt",
+   "meme": "Câu mô tả kênh ACN: https://www.youtube.com/@ACN2511",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "hay-lam-nguoi-that-tot",
+    "name": "Hãy Làm Người Thật Tốt",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hay-lam-nguoi-that-tot-p1.webp",
+     "url": "https://i.pinimg.com/originals/60/16/75/6016755c477423f90c88a47fd0934491.jpg",
+     "page": "https://www.pinterest.com/pin/824721750559987355/",
+     "license": null,
+     "note": "Snoopy cầm bóng bay đỏ, chữ viết tay \"Never stop being a good person\"; đúng câu \"Hãy làm người thật tốt\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/824721750559987355/",
+     "width": 517,
+     "height": 620,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20270,
+     "dupOf": null
+    },
+    {
+     "file": "hay-lam-nguoi-that-tot-p2.webp",
+     "url": "https://yt3.googleusercontent.com/rUz2fQcoh2YNblSYYZkUmCWinUPxnzz1MZj6Zjo6Y9LH0oH4UVlEMgLZZVRVVb13ctMNqmQBhOs=s900-c-k-c0x00ffffff-no-rj",
+     "page": "https://www.youtube.com/@ACN2511",
+     "license": "ảnh đại diện kênh ACN",
+     "note": "Đã xem: ảnh đại diện kênh, chibi tóc đỏ",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 900,
+     "height": 900,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 58324,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-kieu-luong-tam-cua",
+   "code": "ACN9",
+   "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+   "meme": "Series chơi chữ \"lương tâm\", tập #32: https://www.youtube.com/watch?v=zZgV52ydq3I · tên gốc [W1]",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-kieu-luong-tam-cua",
+    "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-p1.webp",
+     "url": "https://i.pinimg.com/originals/99/d0/f8/99d0f8aab9020ee91d996a3c6dfe2dc3.jpg",
+     "page": "https://www.pinterest.com/pin/963911126467201431/",
+     "license": null,
+     "note": "Ảnh chế anime nền hồng, chữ \"...còn miếng lương tâm nào không?\"; chơi chữ \"lương tâm\" đúng lá.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/963911126467201431/",
+     "width": 564,
+     "height": 564,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49736,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban",
+   "code": "ACN10",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+   "meme": "Series chủ lực của kênh, playlist \"Tôi đánh giá abcxyz của bạn\": https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_ · #39: https://www.youtube.com/watch?v=lW5AApTWC1U",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-p1.webp",
+     "url": "https://i.pinimg.com/originals/9a/40/f4/9a40f465eeb28f22c64def06b210069f.jpg",
+     "page": "https://www.pinterest.com/pin/673640056752347079/",
+     "license": null,
+     "note": "Cô gái anime đeo kính giơ tấm bảng \"10/10\"; hợp series chấm điểm \"Tôi đánh giá abcxyz\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/673640056752347079/",
+     "width": 457,
+     "height": 512,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31542,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lam-on-acn-toi-can-no-hay",
+   "code": "ACN11",
+   "name": "Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz",
+   "meme": "Một ACMeme fan chế đọc trong [V-AC1] 1:47: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "lam-on-acn-toi-can-no-hay",
+    "name": "Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "lam-on-acn-toi-can-no-hay-p1.webp",
+     "url": "https://i.pinimg.com/originals/e4/20/3d/e4203d714e59f382ab51e909077cf753.jpg",
+     "page": "https://www.pinterest.com/pin/430867889345565636/",
+     "license": null,
+     "note": "SpongeBob gào \"I NEEEEED IT!!!\"; đúng câu năn nỉ \"Làm ơn ACN, tôi cần nó\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/430867889345565636/",
+     "width": 500,
+     "height": 374,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31722,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "video-ma-se-lang-phi-thoi-gian",
+   "code": "ACN12",
+   "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+   "meme": "Playlist cùng tên của kênh: https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "video-ma-se-lang-phi-thoi-gian",
+    "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-p1.webp",
+     "url": "https://i.pinimg.com/originals/90/09/0d/90090d2f8dcde0ce5224d33dc8dd95e6.jpg",
+     "page": "https://www.pinterest.com/pin/1088182328733679037/",
+     "license": null,
+     "note": "Mèo vàng mặc vest chỉ vào đồng hồ quả quýt; meme \"lãng phí thời gian\", không có mặt người.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1088182328733679037/",
+     "width": 349,
+     "height": 316,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8212,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hong-drama-4",
+   "code": "ACN13",
+   "name": "Hóng Drama #4",
+   "meme": "Series \"Hóng Drama\" của kênh, tập #4: https://www.youtube.com/watch?v=WHL5ukPJD5k. Cụm \"Hóng drama\" đã khoá cho CK-08; lá này là lá liên kết, không phải lá trùng.",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "hong-drama-4",
+    "name": "Hóng Drama #4",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "ca-khia"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hong-drama-4-p1.webp",
+     "url": "https://i.pinimg.com/originals/37/b0/0e/37b00ee87b3ccc518f8015252f62df95.jpg",
+     "page": "https://www.pinterest.com/pin/853995148114591305/",
+     "license": null,
+     "note": "SpongeBob ngồi rạp ôm xô bỏng ngô hóng chuyện; hình ảnh \"hóng drama\" không nhắm người thật.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/853995148114591305/",
+     "width": 605,
+     "height": 452,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33928,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dinh-luat-bao-toan-tui-tien",
+   "code": "ACN14",
+   "name": "Định Luật Bảo Toàn Túi Tiền",
+   "meme": "Video \"Định luật bảo toàn túi tiền...\": https://www.youtube.com/watch?v=gAV-gqv6l3o",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-bao-toan-tui-tien",
+    "name": "Định Luật Bảo Toàn Túi Tiền",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-bao-toan-tui-tien-p1.webp",
+     "url": "https://i.pinimg.com/originals/de/cf/d6/decfd613f4aacd5f41f1f210bc073b4b.jpg",
+     "page": "https://www.pinterest.com/pin/924012048595833222/",
+     "license": null,
+     "note": "Mèo trắng cầm ví rỗng, tay hoạt hình xoè ra; ví trống trơn đúng ý \"bảo toàn túi tiền\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/924012048595833222/",
+     "width": 1179,
+     "height": 981,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 23574,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-da-xem-phim-nay-de-ban",
+   "code": "ACN15",
+   "name": "Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem",
+   "meme": "Video review một phim làm bằng AI: https://www.youtube.com/watch?v=k98eMimaSgs · \"Phim AI chiếu rạp của Việt Nam là một sai lầm\": https://www.youtube.com/watch?v=vdnt1ZT9i_o. *Lá chỉ dùng câu tiêu đề, không nêu tên người làm phim.*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-da-xem-phim-nay-de-ban",
+    "name": "Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-da-xem-phim-nay-de-ban-p1.webp",
+     "url": "https://i.pinimg.com/originals/ea/bc/6d/eabc6d86c585c86a6f5075a9fbba43b9.jpg",
+     "page": "https://www.pinterest.com/pin/1012465559982376794/",
+     "license": null,
+     "note": "Meme \"ABSOLUTE CINEMA\" (đạo diễn Martin Scorsese giơ hai tay); mỉa mai phim AI chiếu rạp.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1012465559982376794/",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28958,
+     "dupOf": null
+    },
+    {
+     "file": "toi-da-xem-phim-nay-de-ban-p2.webp",
+     "url": "https://i.ytimg.com/vi/k98eMimaSgs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=k98eMimaSgs",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: người cơ bắp do AI vẽ (phim AI)",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36284,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-khoanh-khac-cat-hoan-hao",
+   "code": "ACN16",
+   "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+   "meme": "Series cùng tên, tập #19: https://www.youtube.com/watch?v=u4SqHp-IdGo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-khoanh-khac-cat-hoan-hao",
+    "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-p1.webp",
+     "url": "https://i.pinimg.com/originals/d3/2e/b0/d32eb0a8e65f9d9cf148099a809fb8ee.jpg",
+     "page": "https://www.pinterest.com/pin/804525920937147877/",
+     "license": null,
+     "note": "Hai nhân vật chuột kiểu Mickey hoạt hình há miệng hét lớn; hợp kiểu \"perfectly cut scream\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/804525920937147877/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26612,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "the-la-qua-du-kieu-luong-tam",
+   "code": "ACN17",
+   "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+   "meme": "Video cùng tên: https://www.youtube.com/watch?v=Yqo8IwCYK8M. *Chỉ dùng câu chơi chữ \"lương tâm\".*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "the-la-qua-du-kieu-luong-tam",
+    "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-p1.webp",
+     "url": "https://i.pinimg.com/originals/ac/f6/77/acf6776ed262095d05cf9b9549dd8b80.jpg",
+     "page": "https://www.pinterest.com/pin/702420873121434757/",
+     "license": null,
+     "note": "South Park: \"Well, I guess that's enough internet for today...\"; hợp câu \"thế là quá đủ ... cho ngày hôm nay\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/702420873121434757/",
+     "width": 492,
+     "height": 299,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23016,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-lai-sai-roi",
+   "code": "ACN18",
+   "name": "Tôi Lại Sai Rồi",
+   "meme": "Video \"I was wrong again\": https://www.youtube.com/watch?v=k1QD8JTAjXw · tinh thần đính chính công khai: https://www.youtube.com/post/UgkxiGGvREOUHGMDzBTnTqYdkLFXfyXbLvqK (lá không nhắc vụ việc)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-lai-sai-roi",
+    "name": "Tôi Lại Sai Rồi",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-lai-sai-roi-p1.webp",
+     "url": "https://i.pinimg.com/originals/37/1a/19/371a19b86907290d0070f10cc9cd3150.jpg",
+     "page": "https://www.pinterest.com/pin/983825481312955048/",
+     "license": null,
+     "note": "Rabbid mắt tròn ngơ ngác, chữ \"How I look when I realize what I said was wrong\"; đúng ý \"Tôi lại sai rồi\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/983825481312955048/",
+     "width": 1200,
+     "height": 1215,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47638,
+     "dupOf": null
+    },
+    {
+     "file": "toi-lai-sai-roi-p2.webp",
+     "url": "https://i.ytimg.com/vi/k1QD8JTAjXw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=k1QD8JTAjXw",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: ACN ôm mặt (\"I was wrong again\")",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25270,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-khong-muon-danh-gia-acn-meme",
+   "code": "ACN19",
+   "name": "Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa",
+   "meme": "Tập \"TÔI KHÔNG MUỐN ĐÁNH GIÁ ACN MEME CỦA BẠN #3 NỮA\": https://www.youtube.com/watch?v=4hq6JWoidQI",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-khong-muon-danh-gia-acn-meme",
+    "name": "Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-khong-muon-danh-gia-acn-meme-p1.webp",
+     "url": "https://i.pinimg.com/originals/b4/5f/55/b45f556628572708d58ef2ad99f2f57f.jpg",
+     "page": "https://www.pinterest.com/pin/775252523367454956/",
+     "license": null,
+     "note": "ACN ôm đầu gào lên, phụ đề \"không\"; đúng ý \"không muốn đánh giá ACN meme nữa\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/775252523367454956/",
+     "width": 720,
+     "height": 363,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25080,
+     "dupOf": null
+    },
+    {
+     "file": "toi-khong-muon-danh-gia-acn-meme-p2.webp",
+     "url": "https://i.ytimg.com/vi/4hq6JWoidQI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4hq6JWoidQI",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: ACN mắt phát sáng. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16380,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hay-dung-nhung-cai-meme-xe-tesla",
+   "code": "ACN20",
+   "name": "Hãy Dừng Những Cái Meme Xe Tesla Này Lại!",
+   "meme": "Video \"Hãy dừng những cái meme xe Tesla này lại!\": https://www.youtube.com/watch?v=p8K6ws6Ivlo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "hay-dung-nhung-cai-meme-xe-tesla",
+    "name": "Hãy Dừng Những Cái Meme Xe Tesla Này Lại!",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hay-dung-nhung-cai-meme-xe-tesla-p1.webp",
+     "url": "https://i.pinimg.com/originals/9e/13/f2/9e13f2c217ac6ab3268d3966d4e72a9f.jpg",
+     "page": "https://www.pinterest.com/pin/1126322188137693339/",
+     "license": null,
+     "note": "Chú mèo meme thò đầu ra khỏi chiếc Tesla màu hồng; \"meme xe Tesla\" không có mặt người.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1126322188137693339/",
+     "width": 594,
+     "height": 343,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16332,
+     "dupOf": null
+    },
+    {
+     "file": "hay-dung-nhung-cai-meme-xe-tesla-p2.webp",
+     "url": "https://i.pinimg.com/736x/15/8d/25/158d256b408ea1ada9c13f10c6323e0a.jpg",
+     "page": "https://www.pinterest.com/pin/1105493039805099832/",
+     "license": null,
+     "note": "Poster chế \"How to train your Tesla\": xe Tesla mọc cánh rồng bay giữa mây.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1105493039805099832/",
+     "width": 736,
+     "height": 1041,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 94936,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cau-ay-se-vuot-qua-do-mixi",
+   "code": "ACN21",
+   "name": "Cậu Ấy Sẽ Vượt Qua Độ Mixi",
+   "meme": "Video \"Cậu ấy sẽ vượt qua Độ Mixi....\": https://www.youtube.com/watch?v=UOUuYQYoyp4",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "cau-ay-se-vuot-qua-do-mixi",
+    "name": "Cậu Ấy Sẽ Vượt Qua Độ Mixi",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "mixi"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cau-ay-se-vuot-qua-do-mixi-p1.webp",
+     "url": "https://i.pinimg.com/originals/71/a5/f2/71a5f2ab9a80d926f0b28ee561dd642f.jpg",
+     "page": "https://www.pinterest.com/pin/898960775640579694/",
+     "license": null,
+     "note": "Độ Mixi (streamer nổi tiếng) áp điện thoại, chữ \"Alo Vũ hả Vũ\", meme kinh điển của Độ Mixi.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/898960775640579694/",
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51742,
+     "dupOf": null
+    },
+    {
+     "file": "cau-ay-se-vuot-qua-do-mixi-p2.webp",
+     "url": "https://i.ytimg.com/vi/UOUuYQYoyp4/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UOUuYQYoyp4",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: thumbnail live \"Tôi sẽ vượt qua anh Độ Mixi\" của một streamer; cần xác nhận người trong ảnh. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55962,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "jensen-huang-thuc-su-co-con-card",
+   "code": "ACN22",
+   "name": "Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh",
+   "meme": "Video \"Jensen Huang thực sự có con Card khỏe nhất hành tinh...\": https://www.youtube.com/watch?v=4vVsaGWzAVk · \"RAM prices have skyrocketed because of these reels\": https://www.youtube.com/watch?v=WeXooNW7hCs. *Chỉ đùa vào chữ \"card\" (card đồ hoạ / lá bài).*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "jensen-huang-thuc-su-co-con-card",
+    "name": "Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "jensen-huang-thuc-su-co-con-card-p1.webp",
+     "url": "https://i.pinimg.com/originals/66/50/25/665025a54211a5d68e1d283d8415a757.jpg",
+     "page": "https://www.pinterest.com/pin/908249449880879783/",
+     "license": null,
+     "note": "Báo tuyết đeo kính, mặc áo da kiểu Jensen Huang, cầm card đồ hoạ; chế \"con card khoẻ nhất\" không dùng mặt người.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/908249449880879783/",
+     "width": 1080,
+     "height": 1541,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 111900,
+     "dupOf": null
+    },
+    {
+     "file": "jensen-huang-thuc-su-co-con-card-p2.webp",
+     "url": "https://i.pinimg.com/originals/46/73/1c/46731c1c13402ef12ea484a4c62140f3.jpg",
+     "page": "https://www.pinterest.com/pin/220043131791498439/",
+     "license": null,
+     "note": "Tranh biếm hoạ Jensen Huang áo da cười tươi; nhân vật nổi tiếng, dạng hoạt hình.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/220043131791498439/",
+     "width": 1024,
+     "height": 1536,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 117628,
+     "dupOf": null
+    },
+    {
+     "file": "jensen-huang-thuc-su-co-con-card-p3.webp",
+     "url": "https://i.ytimg.com/vi/4vVsaGWzAVk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4vVsaGWzAVk",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: Jensen Huang, áo da",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31112,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-acmeme-cua-ban-1",
+   "code": "ACN-E1",
+   "name": "Tôi Đánh Giá ACMeme Của Bạn #1",
+   "meme": "Tập #1 series ACMeme: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-acmeme-cua-ban-1",
+    "name": "Tôi Đánh Giá ACMeme Của Bạn #1",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-acmeme-cua-ban-1-p1.webp",
+     "url": "https://i.pinimg.com/originals/bf/49/02/bf4902f955884b130be415a094dc05f1.jpg",
+     "page": "https://www.pinterest.com/pin/779122804318411627/",
+     "license": null,
+     "note": "ACN đeo tai nghe nhăn mặt trước webcam (pin \"acn meme\"); khung hình gốc mà fan hay chế ACMeme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/779122804318411627/",
+     "width": 737,
+     "height": 688,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20300,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "khoanh-khac-cat-toc-hoan-hao-15",
+   "code": "ACN-E2",
+   "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+   "meme": "Tập #15 của \"Những khoảnh khắc cắt hoàn hảo\" bị YouTube tự dịch thành \"Perfect **haircut** moments #15\": https://www.youtube.com/watch?v=ghpTZm64-mQ",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "khoanh-khac-cat-toc-hoan-hao-15",
+    "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-p1.webp",
+     "url": "https://i.pinimg.com/originals/c1/ab/60/c1ab609aa9a1d088748dfc4a8bab475f.jpg",
+     "page": "https://www.pinterest.com/pin/767511961511179072/",
+     "license": null,
+     "note": "SpongeBob với kiểu tóc bát úp; đúng trò chơi chữ \"cắt tóc hoàn hảo\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/767511961511179072/",
+     "width": 389,
+     "height": 455,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20896,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xep-hang-tat-ca-drama-nam-2025",
+   "code": "ACN-E3",
+   "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+   "meme": "Video \"Ranking ALL Dramas of 2025\": https://www.youtube.com/watch?v=0EPdalI5MEM",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "xep-hang-tat-ca-drama-nam-2025",
+    "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "xep-hang-tat-ca-drama-nam-2025-p1.webp",
+     "url": "https://i.pinimg.com/originals/77/1c/e1/771ce1443d317843439ca3ce5b19d7a2.jpg",
+     "page": "https://www.pinterest.com/pin/257408934943497179/",
+     "license": null,
+     "note": "Bảng tier list trống nhiều màu; hợp \"xếp hạng\" mà không có mặt người thật.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/257408934943497179/",
+     "width": 975,
+     "height": 1420,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 11258,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dinh-luat-thu-tu-cua-newton-ma",
+   "code": "ACN-E4",
+   "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+   "meme": "Video \"Newton's fourth law, which I cannot explain:\": https://www.youtube.com/watch?v=vMy7yhfu2oI",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-thu-tu-cua-newton-ma",
+    "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-p1.webp",
+     "url": "https://i.pinimg.com/originals/2a/b0/3c/2ab03cea171bb82780503f1b5f133988.jpg",
+     "page": "https://www.pinterest.com/pin/1120200107339961241/",
+     "license": null,
+     "note": "Chân dung Newton đeo kính \"deal with it\", quả táo trên đầu; chế định luật Newton.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1120200107339961241/",
+     "width": 675,
+     "height": 1200,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 145232,
+     "dupOf": null
+    },
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-p2.webp",
+     "url": "https://i.pinimg.com/originals/0e/d1/11/0ed11175119480b4d2cd6f7d66b1a593.jpg",
+     "page": "https://www.pinterest.com/pin/305470787199514839/",
+     "license": null,
+     "note": "Tranh vẽ Newton, chữ \"Physics would have been much easier if the tree had fallen on Newton's head\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/305470787199514839/",
+     "width": 683,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69474,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "megalive",
+   "code": "ACN-E5",
+   "name": "MEGALIVE",
+   "meme": "Bài đăng cộng đồng về MEGALIVE: https://www.youtube.com/post/UgkxTLr1eBpRL5aA6FICCpK28I2m9eWlPLtF",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "megalive",
+    "name": "MEGALIVE",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "megalive-p1.webp",
+     "url": "https://i.pinimg.com/originals/19/39/27/1939275e4c95bfad4cf1903fbcb2ad5e.jpg",
+     "page": "https://www.pinterest.com/pin/833306737305056351/",
+     "license": null,
+     "note": "Chuột hamster hoạt hình đứng trên sân khấu dưới đèn rọi, có micro; hợp buổi live lớn \"MEGALIVE\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/833306737305056351/",
+     "width": 847,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19204,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-do-ngu-ngoc-cua",
+   "code": "ACN23",
+   "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+   "meme": "https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-do-ngu-ngoc-cua",
+    "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-do-ngu-ngoc-cua-p1.webp",
+     "url": "https://i.pinimg.com/originals/c1/eb/42/c1eb4290de7293841ecd4ce8c8dbf2a8.jpg",
+     "page": "https://www.pinterest.com/pin/219550550577699075/",
+     "license": null,
+     "note": "Patrick đội bình nước lên đầu, mặt ngây ngô; đúng chủ đề \"độ ngu ngốc\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/219550550577699075/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66472,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-su-diem-tinh-cua",
+   "code": "ACN24",
+   "name": "Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12",
+   "meme": "https://www.youtube.com/watch?v=N6gZWu9uIvU (585 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-su-diem-tinh-cua",
+    "name": "Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-su-diem-tinh-cua-p1.webp",
+     "url": "https://i.pinimg.com/originals/64/0d/0b/640d0b81087134b7724c252b9fd5e2e0.jpg",
+     "page": "https://www.pinterest.com/pin/880594533384098044/",
+     "license": null,
+     "note": "Chó đội mũ ngồi uống cà phê giữa nhà cháy, \"THIS IS FINE\"; biểu tượng sự điềm tĩnh.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/880594533384098044/",
+     "width": 960,
+     "height": 978,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 100836,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-su-diem-tinh-cua-p2.webp",
+     "url": "https://i.ytimg.com/vi/N6gZWu9uIvU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=N6gZWu9uIvU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: chó hoạt hình mặc áo len",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28610,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+   "code": "ACN25",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+   "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-p1.webp",
+     "url": "https://i.pinimg.com/originals/64/a7/76/64a776d2c73cf56dd47b940c425b2a5f.jpg",
+     "page": "https://www.pinterest.com/pin/682154674785278356/",
+     "license": null,
+     "note": "Bát sữa đầy phím bàn phím như ngũ cốc; chế bàn phím hỏng, hợp \"phím số bị liệt\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/682154674785278356/",
+     "width": 750,
+     "height": 708,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77304,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-p2.webp",
+     "url": "https://i.pinimg.com/originals/5c/c1/80/5cc180a561a6e47af4140961a6efcc62.jpg",
+     "page": "https://www.pinterest.com/pin/340866265526538112/",
+     "license": null,
+     "note": "Rage comic đập vỡ bàn phím tung toé; bàn phím hỏng.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/340866265526538112/",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36780,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-se-bi-tra-tan-boi-dong",
+   "code": "ACN26",
+   "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+   "meme": "Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "ban-se-bi-tra-tan-boi-dong",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-p1.webp",
+     "url": "https://i.pinimg.com/originals/ba/0f/ea/ba0fea0a97f96f4795666aca82ab5545.jpg",
+     "page": "https://www.pinterest.com/pin/646407352784327867/",
+     "license": null,
+     "note": "Peter Griffin mặc áo trói, ngồi hét; đúng \"bị tra tấn bởi đống meme\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/646407352784327867/",
+     "width": 568,
+     "height": 557,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18932,
+     "dupOf": null
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-p2.webp",
+     "url": "https://i.pinimg.com/originals/2c/eb/89/2ceb898658568f7cf3deb0d8c17383fc.jpg",
+     "page": "https://www.pinterest.com/pin/905223593874064186/",
+     "license": null,
+     "note": "SpongeBob ôm gối khóc trên giường; khổ sở vì meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/905223593874064186/",
+     "width": 616,
+     "height": 616,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43800,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "anti-fan-nay-mat-3-nam-de",
+   "code": "ACN27",
+   "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+   "meme": "https://www.youtube.com/watch?v=06wVnpK24UQ (1,05 triệu). *Không nêu tên người hack.*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "anti-fan-nay-mat-3-nam-de",
+    "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-p1.webp",
+     "url": "https://i.pinimg.com/originals/53/a9/3b/53a93b94b88bb7052ae90ea5691f9192.jpg",
+     "page": "https://www.pinterest.com/pin/1124562969460575201/",
+     "license": null,
+     "note": "Mèo đội mũ trùm \"hacker\" trước màn hình mã nhị phân; chủ đề bị hack, không nêu ai.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1124562969460575201/",
+     "width": 491,
+     "height": 491,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45956,
+     "dupOf": null
+    },
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-p2.webp",
+     "url": "https://i.pinimg.com/originals/2b/25/cf/2b25cf654c5f63755acb66c41a33bbd6.jpg",
+     "page": "https://www.pinterest.com/pin/271341946296634259/",
+     "license": null,
+     "note": "Mèo đội mũ trùm đầu, chữ \"Me when I'm guessing my own password\"; hack mật khẩu.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/271341946296634259/",
+     "width": 1080,
+     "height": 1350,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47830,
+     "dupOf": null
+    },
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-p3.webp",
+     "url": "https://i.ytimg.com/vi/06wVnpK24UQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=06wVnpK24UQ",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ảnh chụp màn hình ACN ĐÃ BỊ HACK",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19400,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-choi-tron-tim-bang-tranh-ve",
+   "code": "ACN28",
+   "name": "Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ",
+   "meme": "Video collab vẽ trốn tìm với các hoạ sĩ: https://www.youtube.com/watch?v=oOcPsIcF8q4",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-choi-tron-tim-bang-tranh-ve",
+    "name": "Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-choi-tron-tim-bang-tranh-ve-p1.webp",
+     "url": "https://i.pinimg.com/originals/09/42/9d/09429d3c6c87f0834590308472a21803.jpg",
+     "page": "https://www.pinterest.com/pin/174233079328323272/",
+     "license": null,
+     "note": "Tranh vẽ người que núp sau thân cây mảnh; trốn tìm bằng tranh vẽ.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/174233079328323272/",
+     "width": 1000,
+     "height": 885,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 29876,
+     "dupOf": null
+    },
+    {
+     "file": "toi-choi-tron-tim-bang-tranh-ve-p2.webp",
+     "url": "https://i.pinimg.com/736x/4e/82/62/4e82623de4d3cea4a9125bf269786d8e.jpg",
+     "page": "https://www.pinterest.com/pin/874050240188897426/",
+     "license": null,
+     "note": "Tranh vẽ mèo nấp sau cửa và gấu trắng bịt mắt; trò trốn tìm dễ thương.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/874050240188897426/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65018,
+     "dupOf": null
+    },
+    {
+     "file": "toi-choi-tron-tim-bang-tranh-ve-p3.webp",
+     "url": "https://i.ytimg.com/vi/oOcPsIcF8q4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=oOcPsIcF8q4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: tranh ghép các hoạ sĩ collab và chibi ACN",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 80336,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-chua-de-thi-toan-thpt-2026",
+   "code": "ACN29",
+   "name": "Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã",
+   "meme": "https://www.youtube.com/watch?v=5J28yQ99Qns",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-chua-de-thi-toan-thpt-2026",
+    "name": "Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-chua-de-thi-toan-thpt-2026-p1.webp",
+     "url": "https://i.pinimg.com/originals/d4/56/c5/d456c5ffb7ef9277a66f94936577c77d.jpg",
+     "page": "https://www.pinterest.com/pin/62557882319279291/",
+     "license": null,
+     "note": "Patrick giơ ngón tay trước bảng đầy công thức toán; chữa đề toán \"hoang dã\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/62557882319279291/",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89326,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chua-de-thi-toan-thpt-2026-p2.webp",
+     "url": "https://i.pinimg.com/originals/44/7c/c6/447cc6be1a901da5df4d54d3d9b4521d.jpg",
+     "page": "https://www.pinterest.com/pin/1133288693747242417/",
+     "license": null,
+     "note": "Mèo khóc bên máy tính bỏ túi và sách; nỗi khổ thi toán.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1133288693747242417/",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23980,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chua-de-thi-toan-thpt-2026-p3.webp",
+     "url": "https://i.ytimg.com/vi/5J28yQ99Qns/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5J28yQ99Qns",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ACN ôm mặt cạnh đề hình học",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34114,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tai-sao-toi-ban-kenh-acn",
+   "code": "ACN30",
+   "name": "Tại Sao Tôi Bán Kênh ACN?",
+   "meme": "https://www.youtube.com/watch?v=S5P9wUQaWzI (895 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "tai-sao-toi-ban-kenh-acn",
+    "name": "Tại Sao Tôi Bán Kênh ACN?",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-p1.webp",
+     "url": "https://i.pinimg.com/originals/c1/5d/a1/c15da160794cc6f4339ea57c682bc80c.jpg",
+     "page": "https://www.pinterest.com/pin/764697211720459462/",
+     "license": null,
+     "note": "Meme Man \"Stonks\" trước bảng chứng khoán; bán kênh kiếm lời.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/764697211720459462/",
+     "width": 480,
+     "height": 325,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28772,
+     "dupOf": null
+    },
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-p2.webp",
+     "url": "https://i.pinimg.com/originals/d5/e3/62/d5e362dc2328b82d1d58d66dd01b47a0.jpg",
+     "page": "https://www.pinterest.com/pin/465207836481966008/",
+     "license": null,
+     "note": "Mặt cười vàng cầm biển \"FOR SALE!\"; hợp câu hỏi \"tại sao tôi bán kênh\".",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/465207836481966008/",
+     "width": 296,
+     "height": 307,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18468,
+     "dupOf": null
+    },
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-p3.webp",
+     "url": "https://i.ytimg.com/vi/S5P9wUQaWzI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=S5P9wUQaWzI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: mặt ACN cận. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12494,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
