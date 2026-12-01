@@ -126,7 +126,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "1 lần/lượt: trả 1000 LP. Tới hết lượt, lá này +1500 ATK và được tấn công quái 2 lần. Ở End Phase lượt đó: đổi lá này sang thế thủ, và lượt kế tiếp nó không thể đổi thế.",
+    "text": "1 lần/lượt: trả 1500 LP. Tới hết lượt, lá này +1500 ATK và được tấn công quái 2 lần. Ở End Phase lượt đó: đổi lá này sang thế thủ, và lượt kế tiếp nó không thể đổi thế.",
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
@@ -269,7 +269,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công đó. Ở Standby Phase kế tiếp của bạn: bốc 1 lá (\"để lần sau nhé\").",
+    "text": "Khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công đó. Ở Standby Phase kế tiếp của bạn, nếu bạn điều khiển quái `naruto`: bốc 1 lá (\"để lần sau nhé\").",
     "kind": "trap",
     "subtype": "normal"
    },
@@ -378,7 +378,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Bỏ 4 Ấn: trả mọi Phép/Bẫy đối thủ điều khiển về tay.",
+    "text": "Chỉ kích hoạt trong lượt của bạn. Bỏ 4 Ấn: trả mọi Phép/Bẫy đối thủ điều khiển về tay.",
     "kind": "spell",
     "subtype": "quickplay"
    },
@@ -472,11 +472,11 @@
     "tags": [
      "naruto"
     ],
-    "text": "Khi được triệu hồi: thêm 1 NR10 \"NARUTOOO!\" từ bộ lên tay. Nếu bạn điều khiển \"NARUTOOO!\": lá này +800 ATK.",
+    "text": "1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR10 \"NARUTOOO!\" từ bộ lên tay. Nếu bạn điều khiển \"NARUTOOO!\": lá này +800 ATK.",
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1700,
+    "atk": 1500,
     "def": 900
    },
    "origin": "Naruto gào \"SASUKEEE!\" mỗi lần Sasuke bỏ đi hay đối đầu, thành meme gào tên nhau suốt series.",
@@ -529,11 +529,11 @@
      "naruto",
      "jinchuriki"
     ],
-    "text": "Khi được triệu hồi: thêm 1 NR9 \"SASUKEEE!\" từ bộ lên tay. Nếu bạn điều khiển \"SASUKEEE!\": lá này +800 ATK.",
+    "text": "1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR9 \"SASUKEEE!\" từ bộ lên tay. Nếu bạn điều khiển \"SASUKEEE!\": lá này +800 ATK.",
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1700,
+    "atk": 1500,
     "def": 900
    },
    "origin": "Sasuke gào \"NARUTOOO!\" đáp lại, cặp đôi gào tên nhau thành meme.",
@@ -691,7 +691,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Bỏ 2 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
+    "text": "Bỏ 1 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
     "kind": "spell",
     "subtype": "quickplay"
    },
@@ -759,7 +759,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Bỏ 1 Ấn: khi một quái `naruto` của bạn sắp bị phá, phá thay 1 Token \"Khúc Gỗ\" (L1 0/0) được triệu hồi đặc biệt ngay lúc đó.",
+    "text": "Khi một quái `naruto` của bạn sắp bị phá: phá thay 1 Token \"Khúc Gỗ\" (L1 0/0) được triệu hồi đặc biệt ngay lúc đó.",
     "kind": "spell",
     "subtype": "quickplay"
    },
@@ -1046,7 +1046,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "1 lần/lượt, khi quái `naruto` của bạn bị phá: đặt 1 Ấn và bốc 1 lá.",
+    "text": "1 lần/lượt, khi quái `naruto` của bạn bị phá: bốc 1 lá.",
     "kind": "spell",
     "subtype": "continuous"
    },
@@ -1099,7 +1099,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Khi trên sân bạn có từ 5 Ấn trở lên: quái đối thủ không thể tấn công. Ở mỗi End Phase của bạn: bỏ 1 Ấn, hoặc phá lá này.",
+    "text": "Khi trên sân bạn có từ 5 Ấn trở lên: quái đối thủ không thể tấn công. Ở mỗi End Phase của bạn: bỏ 2 Ấn, hoặc phá lá này.",
     "kind": "trap",
     "subtype": "continuous"
    },
@@ -1206,7 +1206,7 @@
      "naruto",
      "ca-khia"
     ],
-    "text": "Bỏ 3 Ấn, chọn 1 quái thế thủ của đối thủ: chiếm quyền điều khiển nó tới End Phase lượt kế tiếp của bạn (\"nói một hồi, địch thành bạn\"). Nếu CP26 \"Thuật Thuyết Giáo\" đang ở mộ của bạn: chiếm hẳn. **Liên kết Naruto × Cà Khịa (CP26).**",
+    "text": "Bỏ 2 Ấn, chọn 1 quái thế thủ của đối thủ: chiếm quyền điều khiển nó tới End Phase lượt kế tiếp của bạn (\"nói một hồi, địch thành bạn\"). Quái đó không thể bị hiến tế, và không thể làm nguyên liệu. **Liên kết Naruto × Cà Khịa (CP26).**",
     "kind": "spell",
     "subtype": "normal"
    },
@@ -1319,7 +1319,7 @@
     "kind": "monster",
     "monsterType": "fusion",
     "level": 7,
-    "atk": 2200,
+    "atk": 2500,
     "def": 3000
    },
    "origin": "Nhất Vĩ Shukaku, quái thú cát bị phong ấn trong Gaara.",
@@ -1483,7 +1483,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "3 quái Vĩ Thú. Chỉ Dung hợp được bằng NR17 \"Giải Phóng Vĩ Thú\". Khi được Dung hợp: phá mọi lá khác trên sân. Lá này không thể tấn công ở lượt nó được triệu hồi.",
+    "text": "3 quái Vĩ Thú. Chỉ Dung hợp được bằng NR17 \"Giải Phóng Vĩ Thú\". Khi được Dung hợp: phá mọi lá khác trên sân (**mỗi trận 1 lần**). Lá này không thể tấn công ở lượt nó được triệu hồi.",
     "kind": "monster",
     "monsterType": "fusion",
     "level": 12,
