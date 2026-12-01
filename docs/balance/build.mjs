@@ -730,6 +730,40 @@ for (const d of defs) {
   for (const e of d.effects) chkEffect(e, d.name);
   for (const e of d.pendulumEffects ?? []) chkEffect(e, d.name, 'pendulumEffects');
 }
+// Đổi `materials` (dạng spec mục 7) sang trường engine (src/cards/schema.ts) để validateCard nạp được quái Extra Deck.
+const monF = (f = {}) => ({ kind: 'monster', ...f });
+for (const d of defs) {
+  const m = d.materials;
+  if (m?.fusion && !m.contact) d.fusionMaterials = m.fusion.map((x) => (x.id ? { id: x.id } : { filter: monF(x) }));
+  if (d.monsterType === 'synchro' && m?.tuner) {
+    d.synchroMaterials = {
+      ...(m.tuner.filter ? { tuner: m.tuner.filter } : {}),
+      ...(m.nonTuner.filter ? { nonTuner: m.nonTuner.filter } : {}),
+      nonTunerMin: m.nonTuner.min ?? m.nonTuner.count ?? 1,
+      ...(m.nonTuner.count ? { nonTunerMax: m.nonTuner.count } : {}),
+    };
+  }
+  if (m?.xyz) d.xyzMaterials = { count: m.xyz.count, ...(m.xyz.filter ? { filter: m.xyz.filter } : {}) };
+  for (const e of d.effects) for (const a of e.actions ?? []) {
+    if (a.type === 'fusionSummon' && !a.fusion) {
+      const per = e.actions.find((b) => b.amount?.per === 'materialsUsed');
+      a.fusion = { filter: a.filter, materialZones: a.materialsFrom, ...(per ? { afterDamagePerMaterial: per.amount.value } : {}) };
+      delete a.filter; delete a.materialsFrom;
+      if (per) e.actions.splice(e.actions.indexOf(per), 1); // shortcut: bỏ trần 600 — quái Fusion Cà Khịa tối đa 3 nguyên liệu nên trần không đổi kết quả
+    }
+    if (a.type === 'ritualSummon' && !a.ritual) {
+      a.ritual = { filter: a.filter, levelMode: 'atLeast', tributeZones: (a.tributesFrom ?? []).filter((z) => typeof z === 'string'), banishFromGy: (a.tributesFrom ?? []).some((z) => z.banish) };
+      delete a.filter; delete a.tributesFrom;
+    }
+  }
+  if (d.kind === 'spell' && d.subtype === 'fusion') d.subtype = 'normal';
+  // Đổi tên trường cho khớp engine, không đổi nghĩa. Lá cần thứ engine chưa có (sát thương chiến đấu của chính lá,
+  // đếm quái trong mộ có trần, úp quái, miễn phá 1 lần/lượt) giữ nguyên và chưa qua validate — xem engine-gaps.md.
+  for (const e of d.effects) {
+    for (const mo of e.modifiers ?? []) if (mo.amount?.per === 'materialsAttached') mo.amount = { per: 'overlayCount', value: mo.amount.value };
+    if (e.actions) e.actions = e.actions.flatMap((a) => (a.type === 'grantStatic' && Array.isArray(a.static) ? a.static.map((s) => ({ ...a, static: s })) : [a]));
+  }
+}
 writeFileSync(here('effects-v1.json'), JSON.stringify(defs, null, 2) + '\n');
 
 // điểm

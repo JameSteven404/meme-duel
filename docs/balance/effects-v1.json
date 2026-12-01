@@ -269,9 +269,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "cannotBeDestroyedByBattle"
-            ],
+            "static": "cannotBeDestroyedByBattle",
             "target": {
               "select": "summonedWithMaterial"
             },
@@ -680,9 +678,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "cannotActivateTraps"
-            ],
+            "static": "cannotActivateTraps",
             "side": "both",
             "duration": "turn"
           },
@@ -1392,9 +1388,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "noEffectDamage"
-            ],
+            "static": "noEffectDamage",
             "side": "opponent",
             "duration": "untilNextTurnEnd"
           }
@@ -1543,9 +1537,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "cannotBeDestroyed"
-            ],
+            "static": "cannotBeDestroyed",
             "duration": "turn"
           },
           {
@@ -1847,7 +1839,13 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "pendulum": true
+      },
+      "nonTunerMin": 1
+    }
   },
   {
     "id": "bi-lua-roi",
@@ -1894,7 +1892,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   },
   {
     "id": "lat-keo-vuong",
@@ -2300,7 +2301,7 @@
     "id": "ca-khia",
     "name": "Cà khịa",
     "kind": "spell",
-    "subtype": "fusion",
+    "subtype": "normal",
     "tags": [
       "ca-khia"
     ],
@@ -2311,20 +2312,15 @@
         "actions": [
           {
             "type": "fusionSummon",
-            "filter": {
-              "tag": "ca-khia"
-            },
-            "materialsFrom": [
-              "hand",
-              "mmz"
-            ]
-          },
-          {
-            "type": "damage",
-            "amount": {
-              "per": "materialsUsed",
-              "value": 200,
-              "max": 600
+            "fusion": {
+              "filter": {
+                "tag": "ca-khia"
+              },
+              "materialZones": [
+                "hand",
+                "mmz"
+              ],
+              "afterDamagePerMaterial": 200
             }
           }
         ]
@@ -2452,9 +2448,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "piercing"
-            ],
+            "static": "piercing",
             "duration": "turn",
             "condition": {
               "targetTag": "ca-khia"
@@ -2585,9 +2579,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "cannotAttack"
-            ],
+            "static": "cannotAttack",
             "side": "self",
             "duration": "turn"
           }
@@ -2637,9 +2629,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "effectDamageBonus"
-            ],
+            "static": "effectDamageBonus",
             "value": 200,
             "uses": 3,
             "side": "self",
@@ -2691,6 +2681,17 @@
             "amount": 1000
           }
         ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "thi"
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
       }
     ]
   },
@@ -2761,6 +2762,26 @@
           }
         ]
       }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      }
     ]
   },
   {
@@ -2799,6 +2820,17 @@
             "amount": 1500
           }
         ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "bao-thu"
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "attribute": "lua"
+        }
       }
     ]
   },
@@ -2842,6 +2874,23 @@
           }
         ]
       }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "hong-drama"
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      }
     ]
   },
   {
@@ -2878,6 +2927,19 @@
             "amount": 800
           }
         ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster"
+        }
       }
     ]
   },
@@ -3182,9 +3244,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "cannotBeDestroyed"
-            ],
+            "static": "cannotBeDestroyed",
             "duration": "turn"
           }
         ]
@@ -3335,19 +3395,18 @@
         "actions": [
           {
             "type": "ritualSummon",
-            "filter": {
-              "tag": "toang",
-              "monsterType": "ritual"
-            },
-            "tributesFrom": [
-              "hand",
-              "mmz",
-              {
-                "zone": "gy",
+            "ritual": {
+              "filter": {
                 "tag": "toang",
-                "banish": true
-              }
-            ]
+                "monsterType": "ritual"
+              },
+              "levelMode": "atLeast",
+              "tributeZones": [
+                "hand",
+                "mmz"
+              ],
+              "banishFromGy": true
+            }
           }
         ]
       }
@@ -3610,7 +3669,10 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    }
   },
   {
     "id": "cham-zn-cuoi-tuan",
@@ -3669,7 +3731,13 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "tag": "toang"
+      },
+      "nonTunerMin": 1
+    }
   },
   {
     "id": "on-ma",
@@ -3707,7 +3775,11 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1,
+      "nonTunerMax": 1
+    }
   },
   {
     "id": "di-lam-nhu-di-day",
@@ -3753,7 +3825,10 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    }
   },
   {
     "id": "deadline-vo-tan",
@@ -3796,7 +3871,13 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "toang"
+      },
+      "nonTunerMin": 2
+    }
   },
   {
     "id": "anh-em-oi",
@@ -4195,9 +4276,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "extraDeckOnlyXyz"
-            ],
+            "static": "extraDeckOnlyXyz",
             "side": "self",
             "duration": "turn"
           }
@@ -4437,9 +4516,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "cannotAttack"
-            ],
+            "static": "cannotAttack",
             "target": {
               "select": "summonedByThis"
             },
@@ -4526,7 +4603,7 @@
           {
             "stat": "atk",
             "amount": {
-              "per": "materialsAttached",
+              "per": "overlayCount",
               "value": 300
             },
             "filter": {
@@ -4562,7 +4639,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   },
   {
     "id": "hoi-anh-em-cot-cheo",
@@ -4609,7 +4689,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   },
   {
     "id": "dai-ca-khu-pho",
@@ -4642,10 +4725,21 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "cannotBeTargetedByOpponent",
-              "cannotBeDestroyedByEffect"
-            ],
+            "static": "cannotBeTargetedByOpponent",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "hoi-ae"
+              }
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
             "target": {
               "select": "all",
               "filter": {
@@ -4659,7 +4753,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 3
+    }
   },
   {
     "id": "ae-minh-cu-the-thoi",
@@ -4697,9 +4794,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "destroyTokenInstead"
-            ],
+            "static": "destroyTokenInstead",
             "filter": {
               "zone": "mmz",
               "kind": "monster",
@@ -4711,7 +4806,13 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "hoi-ae"
+      }
+    }
   },
   {
     "id": "tiec-tat-nien",
@@ -4760,7 +4861,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 3
+    }
   },
   {
     "id": "toi-hoi",
@@ -5167,10 +5271,12 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "cannotAttack",
-              "cannotBeMaterial"
-            ],
+            "static": "cannotAttack",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeMaterial",
             "duration": "turn"
           }
         ]
@@ -5213,6 +5319,14 @@
         "static": [
           "cannotBeDestroyedByEffectOncePerTurn"
         ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "thi"
+      },
+      {
+        "id": "mat-cuoi"
       }
     ]
   },
@@ -5314,14 +5428,15 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "cannotAttack"
-            ],
+            "static": "cannotAttack",
             "duration": "turn"
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   },
   {
     "id": "hoi-nguoi-on",
@@ -5363,7 +5478,10 @@
           }
         ]
       }
-    ]
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    }
   },
   {
     "id": "skill-issue",
@@ -5488,9 +5606,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "myMonstersCannotBeTargetedByOpponent"
-            ],
+            "static": "myMonstersCannotBeTargetedByOpponent",
             "side": "self",
             "duration": "turn"
           }
@@ -5733,9 +5849,7 @@
           },
           {
             "type": "grantStatic",
-            "static": [
-              "noBattleDamageToOpponent"
-            ],
+            "static": "noBattleDamageToOpponent",
             "duration": "turn"
           }
         ]
@@ -6107,9 +6221,7 @@
         "actions": [
           {
             "type": "grantStatic",
-            "static": [
-              "unaffectedByOpponent"
-            ],
+            "static": "unaffectedByOpponent",
             "target": {
               "select": "self"
             },
@@ -6117,7 +6229,10 @@
           }
         ]
       }
-    ]
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   },
   {
     "id": "ke-nhay-mua-bi-phong-an",
