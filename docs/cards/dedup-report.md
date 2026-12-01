@@ -379,6 +379,8 @@ Registry đủ 771 lá. Script: không tên mới nào trùng y hệt tên cũ. 
 
 **Mức thấp (VTuber):** VT5 với DD12 (dùng Phép trong mộ đối thủ); VT14 với LK-18 (thêm lượt Pendulum Summon); VT18 với MX13 (xử lý sát thương hiệu ứng lần đầu mỗi lượt). VT2 tên chỉ có một chữ "A": engine phải so cả tên, không so chuỗi con.
 
+**Bổ sung (fd648a1):** 9 lá F1-22…F1-30 (kho 780 lá): không trùng meme hay tên, không có cặp cần sửa. Mức thấp: F1-22 với PT19 (đổi tay khi đang thua); F1-30 với RP7 (quái ATK thấp không đánh được); F1-26 với DO5 (khoá đổi thế).
+
 **Còn mở 1 cặp: 75.**
 
 ## Đã gửi đề xuất

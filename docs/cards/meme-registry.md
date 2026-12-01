@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…) và `expansion-17.md` (27 lá: VT…), tổng 771 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…) và `expansion-17.md` (27 lá: VT…), tổng 780 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -810,3 +810,12 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Concert 3D [KĐ] | VT-E3 | Đội 3D Live | VTuber | expansion-17.md |
 | Các thành viên cùng "gen" ra mắt [V1] | VT-E4 | Gen Cùng Debut | VTuber | expansion-17.md |
 | Clip dịch lan khắp mạng [V1] | VT-E5 | Clip Viral 1 Triệu View | VTuber | expansion-17.md |
+| Câu nổi giận của Guenther Steiner trong *Drive to Survive* (tên lá che một chữ) [F3][KĐ] | F1-22 | We Look Like A Bunch Of W*nkers | F1 | expansion-08.md |
+| Câu radio của Toto Wolff ở Abu Dhabi 2021 [F3]. *Lá chỉ dùng câu nói, không nhắm vào quan chức nào.* | F1-23 | No Michael, No! That Was So Not Right! | F1 | expansion-08.md |
+| Biệt danh "Mazespin" (xe liên tục xoay vòng), mùa 2021 [F5]. *Chỉ đùa chuyện xoay xe, không đụng gia đình hay chính trị.* | F1-24 | Mazespin | F1 | expansion-08.md |
+| Lệnh đội "Multi 21" ở Malaysia 2013 [F3][KĐ] | F1-25 | Multi 21 | F1 | expansion-08.md |
+| Guenther Steiner trượt băng ở GP Canada [F2] | F1-26 | Steiner Trượt Băng | F1 | expansion-08.md |
+| Màn ăn mừng "shoey" của Daniel Ricciardo trên bục [KĐ] | F1-27 | Shoey | F1 | expansion-08.md |
+| Meme "El Plan" của Fernando Alonso (2023) [KĐ] | F1-28 | El Plan | F1 | expansion-08.md |
+| Câu radio của Lewis Hamilton với kỹ sư Bono [KĐ] | F1-29 | Bono, My Tyres Are Gone | F1 | expansion-08.md |
+| Tiếng than "Blue flags!" khi xe chậm không nhường đường [KĐ] | F1-30 | Blue Flags! | F1 | expansion-08.md |
