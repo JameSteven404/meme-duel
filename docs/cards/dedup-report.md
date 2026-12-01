@@ -533,6 +533,14 @@ Registry đủ 1076 lá, 1076 id khác nhau. Script: không tên mới nào trù
 
 **Còn mở 4 cặp: 100–103 (Truyện Tranh).**
 
+## SỰ CỐ: expansion-22.md bị ghi đè
+
+Commit f1da230 (thêm 54 lá `X22-…` cho 9 hệ) ghi đè `expansion-22.md`, vốn là hệ Pokémon: 26 lá PK không còn trên HEAD. Bản đầy đủ ở **b82594e**. Dedup không sửa file của phiên khác; đã nhắn hai phiên viết bài và phiên điều phối. Registry vẫn giữ các lá PK.
+
+**Lượt quét b82594e:** PK22 "Eevee" không trùng tên hay meme, không có cặp cần sửa (gọi "Tiến Hoá" nên phải so đúng tên). Chỉnh số liệu và hiệu ứng ở VC25, VC29, VC31, VC32, CW21, CW22, CW25, HY23: không tạo cặp mới.
+
+**Chưa quét:** 54 lá X22 (f1da230), 500BRO mở rộng (e31b5d6), 8 lá ACN và 8 lá Lướt Reels (45a45f9), expansion-27.
+
 5dfcf58: TN7 "O Algo Keys" đã bị gỡ khỏi expansion-05 (biếm hoạ sắc tộc); registry đã xoá lá này và khoá cụm "O Algo". Kho đã quét còn 1075 lá.
 
 **Chưa quét:** `expansion-27.md` Minecraft & Roblox (f3d4b52, commit vào trong lúc quét lượt này).
