@@ -6,10 +6,10 @@ import type { CardView } from '../src/ui/card';
 interface Candidate { file: string; url: string; page: string | null; license: string | null; note: string; width?: number; height?: number; lowRes?: boolean; seen?: boolean; dupOf?: string | null; context?: string | null }
 interface Entry { origin?: string | null; id: string; code: string; name: string; meme: string | null; system: string; file: string; view: CardView; candidates: Candidate[]; skip: string | null }
 type Status = 'pending' | 'approved' | 'rejected';
-type Crop = 'center' | 'top' | 'bottom' | 'contain';
+type Crop = 'center' | 'top' | 'bottom' | 'left' | 'right' | 'contain';
 interface Choice { status: Status; pick: number; crop?: Crop }
 /** Kiểu cắt ảnh vào ô vuông. Áp bằng object-fit/position khi xem; khi gắn chính thức thì ffmpeg cắt theo đúng kiểu này. */
-const CROPS: [Crop, string][] = [['center', 'Cắt giữa'], ['top', 'Giữ phần trên'], ['bottom', 'Giữ phần dưới'], ['contain', 'Vừa khung (không cắt)']];
+const CROPS: [Crop, string][] = [['center', 'Cắt giữa'], ['top', 'Giữ phần trên'], ['bottom', 'Giữ phần dưới'], ['left', 'Giữ bên trái'], ['right', 'Giữ bên phải'], ['contain', 'Vừa khung (không cắt)']];
 
 const BASE = import.meta.env.BASE_URL;
 const KEY = 'meme-duel.images-review.v2';
@@ -61,7 +61,7 @@ function card(e: Entry): HTMLElement {
   const crop = c.crop ?? 'center';
   if (img) {
     img.style.objectFit = crop === 'contain' ? 'contain' : 'cover';
-    img.style.objectPosition = crop === 'top' ? 'center top' : crop === 'bottom' ? 'center bottom' : 'center';
+    img.style.objectPosition = { top: 'center top', bottom: 'center bottom', left: 'left center', right: 'right center' }[crop as string] ?? 'center';
     if (crop === 'contain') img.style.background = '#000';
   }
   el.append(cardEl);
