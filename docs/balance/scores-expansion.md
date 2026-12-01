@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1515,6 +1515,70 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 16 — Hệ ACN
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| ACN1 | Anh Công Nhân | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
+| ACN2 | 99% Anh Em Xem Video Này Đều Là Fan Cứng | Q L3 | 1900 | 2140 | +13% | — | 2140 | +13% | ổn |
+| ACN3 | Không Liên Quan Tới ACN Là Bỏ Qua | Q L2 | 1300 | 1750 | +35% | Lá 2 sao vô hiệu Nhanh mỗi lượt (+35%; cùng khuôn "Seen không rep", "Gọi Mãi Không Thèm Quay Lại" đã hạ chỉ số). 800/700 → 600/500. | 1450 | +12% | ổn |
+| ACN4 | Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao | Q L4 | 2500 | 3010 | +20% | Cùng ACN10 (chấm X = 10) là mỗi lượt cướp 1 quái rồi tế luôn cho Nghi lễ ACN = xoá vĩnh viễn (+20%; lỗi như "Trà xanh" v1). Quái bị cướp không thể bị tế và không thể làm nguyên liệu. | 2650 | +6% | ổn |
+| ACN5 | Những Câu Chuyện Được Kể Bởi Chuột | Q L1 | 700 | 575 | -18% | Hơi yếu (−18%); Tuner 1 sao duy nhất của hệ, giữ. | 575 | -18% | yếu |
+| ACN6 | Hệ Thống Phòng Không Của Kênh | Q L4 | 2500 | 1472 | -41% | Rất yếu (−41%): quái vừa triệu hồi gần như không bao giờ có sẵn Điểm, nên vế phá hầu như không chạy. Phá nếu quái đó có **từ 4 Điểm** sau khi đặt; chỉ số 0/2000 → 1000/2000. | 2638 | +6% | ổn |
+| ACN7 | Tôi Chơi Minecraft Trong Elden Ring | Q L7 | 3800 | 4080 | +7% | +7%, giữ. "Không cần hiến tế" có giá thật: bỏ 6 Điểm là xoá hết nhiên liệu Nghi lễ và các điều kiện Điểm cao/thấp trên sân đối thủ. | 4080 | +7% | ổn |
+| ACN8 | Hãy Làm Người Thật Tốt | Nghi lễ L8 | 4505 | 5250 | +17% | Thân 2500/2800 + vô hiệu mọi hiệu ứng nhắm mục tiêu mỗi lượt (+17%). DEF 2800 → 2200 (gợi ý của phiên ACN). | 4950 | +10% | ổn |
+| ACN9 | Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32 | Nghi lễ L6 | 3825 | 3820 | 0% | — | 3820 | 0% | ổn |
+| ACN10 | Tôi Đánh Giá Abcxyz Của Bạn | Phép continuous | 650 | 1725 | +165% | Lá trung tâm của mọi combo (+165%): chọn X tự do là đủ 5 sao vật tế từ 1 hành động, và bật ACN4 (chấm 10 → cướp), ACN19/ACN9 (chấm 1 → phá) ngay trong lượt. X chỉ từ **1 đến 7**; lá được chấm ở lượt này không thể bị ACN4 cướp trong cùng lượt; bỏ vế bốc bài. | 675 | +4% | ổn |
+| ACN11 | Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz | Phép ritual | 700 | 800 | +14% | Tỉ lệ 2 Điểm = 1 sao **giữ được** (Tín chỉ là 1 = 1 sao nhưng sinh chậm, 1–2 mỗi lượt). Vấn đề là ACN10 sinh 10 Điểm một lần (đã sửa ở ACN10). Thêm theo gợi ý phiên ACN: Điểm chỉ thay được **tối đa một nửa** số sao cần tế. | 650 | -7% | ổn |
+| ACN12 | Video Mà Sẽ Lãng Phí Thời Gian Của Bạn | Phép ritual | 700 | 800 | +14% | +14%; cùng sửa "tối đa nửa số sao bằng Điểm" như ACN11. | 800 | +14% | ổn |
+| ACN13 | Hóng Drama #4 | Phép field | 650 | 954 | +47% | Đối thủ chơi bài nào cũng nạp Drama (+47%); gặp hệ combo là 3 Điểm + tìm bài mỗi lượt. Tối đa **2** Drama mỗi lượt. | 711 | +9% | ổn |
+| ACN14 | Định Luật Bảo Toàn Túi Tiền | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%) khắc Mixi, CKG, Toang; giữ. | 300 | -33% | RẤT YẾU |
+| ACN15 | Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| ACN16 | Những Khoảnh Khắc Cắt Hoàn Hảo | Bẫy counter | 500 | 640 | +28% | Bẫy Phản vô hiệu + phá gần như mọi phản hồi, không chi phí (+28%; "Skill issue" cùng vai đã phải trả 1000 LP). Thêm chi phí: bỏ 2 Điểm trên sân đối thủ. | 490 | -2% | ổn |
+| ACN17 | Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay | Bẫy normal | 550 | 480 | -13% | Không quá mạnh (−13%): bẫy thường dùng 1 lần, khoá 1 lượt. Khác "Tắt Bình Luận" (N3, Duy trì, giới hạn 2 hiệu ứng quái mỗi lượt). Gặp Đấu Đồ/JoJo thì ngột ngạt đúng 1 lượt — giữ; không cần đổi thành "chỉ hiệu ứng quái". | 480 | -13% | ổn |
+| ACN18 | Tôi Lại Sai Rồi | Bẫy normal | 550 | 455 | -17% | Hơi yếu (−17%); giữ. | 455 | -17% | yếu |
+| ACN19 | Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa | Bẫy normal | 550 | 1150 | +109% | Phá hàng loạt (+109%) với điều kiện tự dựng được. Phá **tối đa 2** lá; bỏ hết Điểm còn lại **không hồi LP**; 1 bản/bộ. Vẫn +33% khi áp: chấp nhận vì 1 bản và tự xoá hết Điểm của hệ. | 730 | +33% | RẤT MẠNH |
+| ACN20 | Hãy Dừng Những Cái Meme Xe Tesla Này Lại! | Bẫy counter | 500 | 350 | -30% | Lá tech (−30%). Gần trùng hiệu ứng với JJ22 "Is This a JoJo Reference?" (trùng tên lá trong mộ); để phiên dedup xét. | 350 | -30% | yếu |
+| ACN21 | Cậu Ấy Sẽ Vượt Qua Độ Mixi | Phép normal | 500 | 545 | +9% | — | 545 | +9% | ổn |
+| ACN22 | Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh | Phép equip | 500 | 850 | +70% | Lá trung lập, mọi bộ dùng được: +1000 ATK và bất tử trong chiến đấu (+70%). Bỏ vế "không bị phá bởi chiến đấu". | 450 | -10% | ổn |
+| ACN-E1 | Tôi Đánh Giá ACMeme Của Bạn #1 | Link-2 | 2200 | 1975 | -10% | — | 1975 | -10% | ổn |
+| ACN-E2 | Khoảnh Khắc Cắt Tóc Hoàn Hảo #15 | Xyz R4 | 4250 | 4325 | +2% | — | 4325 | +2% | ổn |
+| ACN-E3 | Xếp Hạng Tất Cả Drama Năm 2025 | Link-3 | 3300 | 3525 | +7% | — | 3525 | +7% | ổn |
+| ACN-E4 | Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được | Synchro L6 | 3230 | 3490 | +8% | — | 3490 | +8% | ổn |
+| ACN-E5 | MEGALIVE | Link-4 | 4400 | 4370 | -1% | −1%: ổn sau khi ACN10 giới hạn X ≤7 (trước đó chấm 10 là quái ACN +1000 ATK mỗi lượt). | 4370 | -1% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 16 — Hệ ACN</summary>
+
+- **ACN1** 1600/1200 · tìm 1 lá từ bộ +450
+- **ACN2** 1300/900 · 2 Điểm +150; bốc 1 ×0.6 (khi bị tế cho Nghi lễ ACN) +240
+- **ACN3** 800/700 · vô hiệu hiệu ứng 1 quái tới hết lượt ×1.5 (Nhanh, 1 lần/lượt) +525; 1 Điểm +75
+- **ACN4** 1400/1300 · cướp quái có Điểm cao tới End Phase (tế/làm nguyên liệu được = xoá vĩnh viễn) ×1.2000000000000002 ("Abcxyz" chấm 10 là có mục tiêu mỗi lượt) +960
+- **ACN5** 200/200 · xếp 3 lá trên cùng bộ đối thủ +200; 1 Điểm +75
+- **ACN6** 2 Điểm ×1.5 +225; phá 1 lá ×0.44999999999999996 (chỉ khi quái đó vốn đã có ≥5 Điểm) +247
+- **ACN7** 2400/1800 · triệu hồi thường không tế (bỏ 6 Điểm trên sân đối thủ) ×0.6 +330; 1 lần/trận tự hồi sinh +450
+- **ACN8** 2500/2800 · hồi 1000 LP +250; không chết do chiến đấu khi LP cao hơn ×0.5 +200; Nhanh: vô hiệu hiệu ứng nhắm lá của bạn ×1.5 +900
+- **ACN9** 2300/1600 · 3 Điểm +225; phá 1 lá Điểm thấp (hoặc đối thủ hồi 500, bạn bốc 1) ×0.8999999999999999 +495
+- **ACN10** tự chọn X Điểm (tới 10 = 5 sao vật tế, bật mọi điều kiện Điểm cao/thấp) ×1.5 +1125; bốc 1 ×1.5 (lá Điểm cao rời sân) +600; ±500 ATK quái đối thủ theo Điểm +0
+- **ACN11** Nghi lễ +400; tế bằng Điểm trên sân đối thủ (2 Điểm = 1 sao) +400
+- **ACN12** Nghi lễ từ tay hoặc mộ +750; tế bằng Điểm +200; không vào Battle Phase -150
+- **ACN13** ~9 Drama/3 lượt: 3 Điểm + tìm 1 lá +900; đốt 100 ×0.8999999999999999 (có "Hóng drama" CK-08) +54
+- **ACN14** đảo hồi máu ↔ mất máu 1 lượt ×0.5 (chỉ khi đối thủ hồi/trả LP) +300
+- **ACN15** xem 1 lá úp +150; khoá Phép/Bẫy đó 2 lượt / lật quái + 2 Điểm ×1 +250
+- **ACN16** vô hiệu + phá mắt xích ≥2 ×0.7 +560; bốc 1 ×0.2 (chuỗi ≥4) +80
+- **ACN17** khoá mọi kích hoạt còn lại của lượt ×0.6 (từ lần kích hoạt thứ 3) +480
+- **ACN18** hồi 1000 + bốc 1 ×0.7 +455
+- **ACN19** phá mọi lá Điểm thấp (~2, dễ dựng bằng ACN10 chấm 1 / ACN9) +1100; bỏ hết Điểm, hồi 300/3 Điểm +50
+- **ACN20** vô hiệu 1 hiệu ứng bất kỳ ×0.4 (lá trùng tên lá vừa dùng lượt này) +300; loại bỏ +50
+- **ACN21** tìm 1 lá từ bộ +450; 1 Donate ×0.3 +45; tag chéo +50
+- **ACN22** +1000 ATK lâu dài +700; không chết do chiến đấu +400; trả 500 LP ×2 (phí duy trì) -250
+- **ACN-E1** 1600/LINK · 2 Điểm ×1.5 +225; quái Nghi lễ được chỉ tới miễn mục tiêu ×0.5 +150
+- **ACN-E2** 2200/2000 · Nhanh: vô hiệu mắt xích ≥2 ×1.4 +1050; 1 Điểm +75
+- **ACN-E3** 2400/LINK · Điểm lên lá đối thủ mỗi lần họ kích hoạt (~4) +300; phá 1 lá ×1.5 +825
+- **ACN-E4** 2300/1900 · đốt 1000 ×0.4 (quái có Điểm đánh vào bạn) +240
+- **ACN-E5** 2800/LINK · 6 Điểm +450; quái ACN +100/Điểm trên sân đối thủ (~8 × 2 quái) +1120
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1547,5 +1611,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 13 → 5 | 12 |
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 6 → 5 | 3 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 17 → 13 | 7 |
+| Mở rộng 16 — Hệ ACN | 27 | 0% | 13 → 5 | 10 |
 
-Tổng: 615 lá.
+Tổng: 642 lá.
