@@ -92,6 +92,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const from = c.zone;
   s.prompt = null;
   s.priority = null;
+  s.passes = 0; // kích hoạt mới thì đếm pass liên tiếp lại từ đầu
 
   const events: GameEvent[] = [];
   if (from === 'hand') events.push(...moveCard(s, uid, def.subtype === 'field' ? 'field' : 'stz', { faceUp: true }));

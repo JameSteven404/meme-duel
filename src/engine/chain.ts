@@ -32,22 +32,35 @@ export function requestNextPhase(s: GameState): GameEvent[] {
 }
 
 /**
- * Người giữ priority bỏ qua. Người vừa kích hoạt coi như đã pass, nên pass này là pass liên tiếp thứ hai: chain resolve.
- * Chain trống (cửa sổ trước khi đổi pha): đổi pha.
+ * Người giữ priority bỏ qua. Chain trống (cửa sổ trước khi đổi pha): đổi pha.
+ * Chain có link: cần hai lần pass liên tiếp mới resolve. Người còn lại không có gì dùng được thì coi như pass luôn.
  */
 export function pass(s: GameState, p: PlayerId): GameEvent[] {
   if (s.prompt?.kind !== 'priority' || s.prompt.player !== p) throw new IllegalActionError('Người chơi này không giữ quyền ưu tiên.');
   s.prompt = null;
   s.priority = null;
   s.log.push(`Người chơi ${p + 1} bỏ qua.`);
-  return s.chain.length ? resolveChain(s) : advancePhase(s);
+  if (!s.chain.length) return advancePhase(s);
+  s.passes++;
+  const other = (1 - p) as PlayerId;
+  s.priority = other; // canActivate chỉ cho người giữ priority
+  if (s.passes < 2 && hasResponse(s, other)) {
+    givePriority(s, other);
+    return [];
+  }
+  return resolveChain(s);
 }
 
-/** Resolve chain từ link trên cùng xuống. Link bị vô hiệu thì bỏ qua và lá Phép/Bẫy của nó vào mộ. */
+/**
+ * Resolve chain từ link trên cùng xuống. Link bị vô hiệu thì bỏ qua.
+ * Lá Phép/Bẫy cần vào mộ chỉ vào mộ sau khi cả chain resolve xong (lá đã rời chỗ trong lúc đó thì bỏ qua).
+ */
 export function resolveChain(s: GameState): GameEvent[] {
   const events: GameEvent[] = [];
+  const cleanup: { uid: number; seq: number }[] = [];
   s.prompt = null;
   s.priority = null;
+  s.passes = 0;
   while (s.chain.length) {
     const i = s.chain.length - 1;
     const link = s.chain[i];
@@ -63,7 +76,8 @@ export function resolveChain(s: GameState): GameEvent[] {
     s.chain.pop();
     const c = s.cards[link.uid];
     if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
-      events.push(...moveCard(s, link.uid, 'gy'));
+      cleanup.push({ uid: link.uid, seq: c.moveSeq });
   }
+  for (const { uid, seq } of cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy'));
   return events;
 }

@@ -45,7 +45,8 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       throw new IllegalActionError(`Hành động "${a.type}" chưa được hỗ trợ.`);
   }
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
-  if (a.type !== 'respond') s.eventsThisStep = events;
+  // Pass chỉ trả priority (chain chưa resolve) thì cửa sổ phản hồi link trên cùng vẫn mở.
+  if (a.type !== 'respond' && !(a.type === 'pass' && s.chain.length)) s.eventsThisStep = events;
   // Trigger xử lý ở Task 8.
   checkWin(s);
   return { state: s, events };

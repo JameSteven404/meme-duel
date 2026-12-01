@@ -151,3 +151,33 @@ test('nextPhase: đối thủ không có gì dùng được → đổi pha ngay'
   expect(s.phase).toBe('battle');
   expect(s.prompt).toBeNull();
 });
+
+test('hai lần pass liên tiếp mới resolve: P1 pass thì P0 còn được chain block làm link 2', () => {
+  let s = scenario({ turn: 3, p0: { hand: ['khau-nghiep', 'block'] }, p1: { mmz: [{ id: 'vo-tri' }] } });
+  const [k, b, v] = [uid(s, 0, 'hand', 0), uid(s, 0, 'hand', 1), uid(s, 1, 'mmz')];
+  s = activate(s, 0, k);
+  s = act(s, 1, { type: 'pass' });
+  expect(s.chain).toHaveLength(1);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 0 });
+  s = activate(s, 0, b);
+  s = pick(s, 0, v);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
+  s = act(s, 1, { type: 'pass' }); // P0 hết lá dùng được → tự pass, chain resolve
+  expect(s.chain).toEqual([]);
+  expect(s.players[1].lp).toBe(7200);
+  expect(s.players[0].gy).toEqual(expect.arrayContaining([k, b]));
+});
+
+test('Phép đã resolve chỉ vào mộ sau khi cả chain resolve xong', () => {
+  let s = scenario({ turn: 3, p0: { hand: ['khau-nghiep'], mmz: [{ id: 'vo-tri' }] },
+    p1: { stz: [{ id: 'block', set: true, setTurn: 2 }] } });
+  const [k, v, b] = [uid(s, 0, 'hand'), uid(s, 0, 'mmz'), uid(s, 1, 'stz')];
+  s = activate(s, 0, k);
+  s = activate(s, 1, b);
+  s = pick(s, 1, v);
+  const r = applyAction(s, 0, { type: 'pass' });
+  const ev = r.events.map(e => e.type);
+  expect(ev.indexOf('effectDamage')).toBeLessThan(ev.indexOf('sentToGrave'));
+  expect(r.state.players[1].gy).toContain(b);
+  expect(r.state.players[0].gy).toContain(k);
+});
