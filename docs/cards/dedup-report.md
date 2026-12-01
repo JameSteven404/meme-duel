@@ -359,6 +359,13 @@ Registry đủ 717 lá. Script: không tên mới nào trùng y hệt. Đọc ta
 **Mức thấp khác (Sekai):** PJ14 với CKG13 (gọi từ tay rồi chuyển đòn đánh); PJ7 với CK-01 (ép đối thủ tấn công); PJ5 với CKG11; PJ12 với TG-02 (liên kết có ghi rõ, không dùng câu "I'm fine": đồng ý); PJ11 tránh chữ "mì gói": đồng ý.
 **expansion-12, hai chỗ phiên viết hỏi:** DD12 với LK-01 chấp nhận (đã ghi ở lượt 15); CN4 đi cặp với PT5 và PT28 là liên kết có chủ đích.
 
+## Quét lại expansion-09 (da831b5) và các chỉnh sửa đi kèm
+
+**Đã đóng cặp 63, 64, 65, 67.** VC6 thành "Xe Lu Song Sinh", ghi liên kết JJ16; VC20 và VC15 đổi đúng đề xuất. Cặp 65: VC-E5 đổi tên thành "Ngàn Cánh Hoa Miku" nên hết lỗi tên chứa nhau; **hiệu ứng giữ nguyên** (khác đề xuất). VC-E5 là dạng Extra đi cùng VC17 nên phần hiệu ứng giống nhau chấp nhận được.
+Script trên 717 lá: tên trùng y hệt chỉ còn CK-01 / TL-E1 (tiến hoá có chủ đích). Chỉnh cân bằng expansion-09 và expansion-13 (7ce7237) không tạo cặp mới; JJ13 thêm +300 ATK nên gần MX5 hơn một chút, vẫn mức thấp. Ghi chú expansion-10 (CW-E3, CW-E5, câu "chưa hệ nào có") đã sửa. 50b2d0d chỉ đổi tiêu đề.
+
+**Còn mở 2 cặp: 73, 74** (expansion-11 chưa đổi). `expansion-14.md` chưa commit nên chưa quét.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

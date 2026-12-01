@@ -565,7 +565,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu hô "1 2 3 Miku Miku Beam!!!" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/ | VC3 | 1, 2, 3, Miku Miku Beam!!! | Vocaloid | expansion-09.md |
 | Rin cùng chiếc xe lu "Road roller": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/ | VC4 | Kagamine Rin | Vocaloid | expansion-09.md |
 | Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/ | VC5 | Kagamine Len | Vocaloid | expansion-09.md |
-| Meme "Rodarora da!" (xe lu): https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/ | VC6 | Road Roller Da! | Vocaloid | expansion-09.md |
+| Rin và Len lái xe lu ("Rodarora"): https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/ | VC6 | Xe Lu Song Sinh | Vocaloid | expansion-09.md |
 | Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/ | VC7 | Luka Vác Cá Ngừ | Vocaloid | expansion-09.md |
 | KAITO mê kem: https://in.pinterest.com/pin/875668721296410169/ | VC8 | KAITO Và Que Kem | Vocaloid | expansion-09.md |
 | MEIKO, "đàn chị" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/ | VC9 | MEIKO Chị Cả | Vocaloid | expansion-09.md |
@@ -587,7 +587,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/ | VC-E2 | Song Ca Kagamine | Vocaloid | expansion-09.md |
 | "Triple Baka Trio — Neru, Miku, and Teto": https://www.pinterest.com/pin/333125703658613136/ | VC-E3 | Bộ Ba Ngốc Nghếch | Vocaloid | expansion-09.md |
 | Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ *(ideas)* | VC-E4 | Magical Mirai: Cả Nhà Lên Sân Khấu | Vocaloid | expansion-09.md |
-| Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/ | VC-E5 | Senbonzakura Miku | Vocaloid | expansion-09.md |
+| Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/ | VC-E5 | Ngàn Cánh Hoa Miku | Vocaloid | expansion-09.md |
 | Kỹ sư radio đội đua [KĐ] | F1-1 | Kỹ Sư Đường Đua | F1 | expansion-08.md |
 | Câu radio "box, box" gọi vào pit [KĐ][F3] | F1-2 | Box, Box | F1 | expansion-08.md |
 | Chiến thuật lốp mềm [KĐ] | F1-3 | Lốp Mềm | F1 | expansion-08.md |
