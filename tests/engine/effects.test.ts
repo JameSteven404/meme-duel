@@ -3,7 +3,7 @@ import { evalAmount } from '../../src/engine/effects/amount';
 import { evalCondition } from '../../src/engine/effects/condition';
 import { candidates, matches } from '../../src/engine/effects/filter';
 import { advancePhase } from '../../src/engine/phases';
-import type { GameState } from '../../src/engine/types';
+import type { ChainLink, GameState } from '../../src/engine/types';
 import { moveCard } from '../../src/engine/zones';
 import { scenario, uid } from '../helpers/scenario';
 
@@ -152,4 +152,27 @@ test('damage/heal 0 không phát event, không đổi LP', () => {
   expect(runAction(s, ctx(), { type: 'damage', amount: { per: 'cardsInHand', side: 'opponent', value: 300 } })).toEqual([]);
   expect(runAction(s, ctx(), { type: 'heal', amount: 0 })).toEqual([]);
   expect([s.players[0].lp, s.players[1].lp, s.log]).toEqual([8000, 8000, []]);
+});
+
+test('EffectCtx/ChainLink theo đúng hình dạng brief Task 7 (không targetSeqs) vẫn compile', () => {
+  const link: ChainLink = { uid: 0, effectIndex: 0, controller: 0, speed: 1, targets: [], negated: false };
+  const cost: EffectCtx = { source: 0, controller: 0, targets: [], isCost: true };
+  expect(link.targetSeqs).toBeUndefined();
+  expect(cost.targetSeqs).toBeUndefined();
+});
+
+test('thiếu targetSeqs: mục tiêu đã bị bounce về tay bị bỏ qua (Review Focus 1)', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 1, 'mmz');
+  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+  moveCard(s, t, 'hand');
+  expect(runAction(s, c, { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
+  expect(s.cards[t].zone).toBe('hand');
+});
+
+test('thiếu targetSeqs: mục tiêu còn trên sân vẫn bị tác động', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 1, 'mmz');
+  runAction(s, { source: 0, controller: 0, targets: [t] }, { type: 'destroy', target: { select: 'chosen' } });
+  expect(s.cards[t].zone).toBe('gy');
 });

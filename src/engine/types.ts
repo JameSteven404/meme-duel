@@ -30,8 +30,8 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
 
 // Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
 export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
-  /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. */
-  targetSeqs: number[]; negated: boolean; eventCard?: number; mode?: number }
+  /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. Tuỳ chọn để khớp brief Task 7. */
+  targetSeqs?: number[]; negated: boolean; eventCard?: number; mode?: number }
 export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
