@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất đã áp ở 95a8bf8). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm `docs/cards/expansion-24.md` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-30.md` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất đã áp ở 95a8bf8). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm `docs/cards/expansion-24.md` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-30.md` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Thêm `docs/cards/expansion-29.md` (27 lá Murica; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -2771,7 +2771,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | LL4 | What Was That?! | Q L4 | 2500 | 2994 | +20% | Thân 4 sao 1800/1200 kèm né + đốt mỗi lượt (+20%). 1800/1200 → 1600/1000. | 2694 | +8% | ổn |
 | LL5 | ff 15 | Phép quickplay | 450 | 360 | -20% | Hơi yếu (−20%), lá lật kèo; giữ. Gần khuôn "Nói Thế Thì Chịu" (PT19, bỏ tay bốc 3 khi LP thấp) → để phiên dedup xét. Lưu ý: nạp mộ cho Yasuo (xem LL3). | 360 | -20% | yếu |
 | LL6 | Report Jungle | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
-| LL7 | All Chat Toxic | Phép continuous | 650 | 590 | -9% | −9% trung bình, nhưng không trần: gặp bộ combo dài (8+ kích hoạt/lượt) là 800+/lượt, cùng khuôn "Trùm khẩu nghiệp" (CK-E4, đã hạ còn 300/lần trên quái 9 sao). Nếu mô phỏng thấy đốt quá nhanh: tối đa 500 sát thương mỗi lượt từ lá này. | 590 | -9% | ổn |
+| LL7 | All Chat Toxic | Phép continuous | 650 | 590 | -9% | Dedup giữ cặp LL7/CK-E4 (bb1a670) nhưng chỉ ra cộng dồn: LL7 (100) + "Trùm khẩu nghiệp" CK-E4 (300) = 400 sát thương mỗi lần đối thủ kích hoạt lá; gặp bộ combo 6–8 kích hoạt là 2400–3200/lượt. LL7 mang tag `ca-khia` nên vào thẳng bộ Cà Khịa. Đặt trần: **tối đa 500 sát thương mỗi lượt** từ lá này. Điểm trung bình gần như không đổi; trần chỉ chặn trường hợp xấu. | 530 | -18% | yếu |
 | LL8 | Kéo Trượt Rồi | Q L4 | 2500 | 2775 | +11% | — | 2775 | +11% | ổn |
 | LL9 | Demacia! | Q L5 | 3000 | 3210 | +7% | — | 3210 | +7% | ổn |
 | LL10 | Ezreal Mains | Q L4 | 2500 | 2670 | +7% | — | 2670 | +7% | ổn |
@@ -2822,6 +2822,70 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **LL-E3** 2000/LINK · 2 Vàng +300; đốt 300 ×1.5 (quái LoL gây sát thương chiến đấu) +270
 - **LL-E4** 3000/LINK · 2 Token Lính +500; 3 Token 1300 ATK đánh thẳng (~3900) ×0.7 +1638
 - **LL-E5** 3000/LINK · bốc 1/vai khác nhau trong mộ, tối đa 3 (~2) +800; không bị chọn làm mục tiêu ×0.3 +90
+
+</details>
+
+## Mở rộng 29 — Hệ Murica
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| US1 | 'MURICA | Q L4 | 2500 | 2750 | +10% | — | 2750 | +10% | ổn |
+| US2 | Tiếng Thét Đại Bàng Hói | Q L3 | 1900 | 1900 | 0% | — | 1900 | 0% | ổn |
+| US3 | Đại Bàng Hói Kêu Thật (Chíp Chíp) | Q L4 | 2500 | 2300 | -8% | — | 2300 | -8% | ổn |
+| US4 | What The Hell Is A Kilometer | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
+| US5 | Dùng Chuối Để So Sánh | Q L1 | 700 | 1050 | +50% | Tuner 1 sao tính là 1–4 sao cho **mọi** Synchro: hệ nào cũng ghép vào được (Toang, Mèo, F1, HoYoverse…) (+50%). Chỉ đổi Level khi làm nguyên liệu cho Synchro `murica`. Vẫn +29% vì ngân sách 1 sao nhỏ; chấp nhận khi đã khoá vào hệ. | 900 | +29% | mạnh |
+| US6 | Florida Man | Q L4 | 2500 | 2606 | +4% | +4%: ổn trung bình. Nhưng mặt 3 cướp quái tới End Phase lặp lỗi "Trà xanh": thêm "quái cướp được không bị tế, không làm nguyên liệu". | 2606 | +4% | ổn |
+| US7 | Yeehaw! 🤠 | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
+| US8 | Uncle Sam: I WANT YOU | Q L4 | 2500 | 2370 | -5% | — | 2370 | -5% | ổn |
+| US9 | FREEDOM! | Phép quickplay | 450 | 533 | +18% | +18%: chấp nhận. Mạnh hơn "Giải Trừ Cấm Bài" (PN24, phá 1 Duy trì, ~−2%) nhờ vế Sân + bốc, nhưng chỉ đánh Duy trì/Sân. | 533 | +18% | mạnh |
+| US10 | Đơn Vị Tự Do | Phép quickplay | 450 | 600 | +33% | Đổi Đơn Vị 2 quái (của mình ×1,6, của đối thủ ÷1,6) lật mọi trận chiến (+33%). Thêm: nhận 1 Hoá Đơn. | 420 | -7% | ổn |
+| US11 | Ngày 4 Tháng 7 | Phép field | 650 | 870 | +34% | Phép Sân ba vế (+34%). Bỏ vế +300 ATK. | 630 | -3% | ổn |
+| US12 | Mọi Thứ Đều To Hơn Ở Texas | Phép continuous | 650 | 410 | -37% | Yếu (−37%). +300/+300 → +500/+500. | 650 | 0% | ổn |
+| US13 | Hoá Đơn Viện Phí | Phép normal | 500 | 30 | -94% | Trên giấy hoà vốn (−94%): hồi 3000 rồi trả lại ~2900 qua Hoá Đơn. Thành hồi máu miễn phí khi có US19 hoặc US-E5; chỉ là hồi máu nên chấp nhận. | 30 | -94% | RẤT YẾU |
+| US14 | Bữa Sáng Kiểu Mỹ | Phép normal | 500 | 440 | -12% | Một mình ổn (−12%), nhưng khi "Đồng Hồ Nợ Quốc Gia" (US-E5) đang ở sân thì Hoá Đơn không mất LP → bốc 2 miễn phí, đào bài cho bộ Phong Ấn. Mỗi lượt 1 lá có tên này. | 440 | -12% | ổn |
+| US15 | Quẹt Thẻ Ở Walmart | Phép normal | 500 | 270 | -46% | Yếu (−46%): tìm 1 lá đã có "1 lá/lượt" mà còn thêm nợ. Bỏ vế nhận Hoá Đơn. | 450 | -10% | ổn |
+| US16 | Burger King Foot Lettuce | Phép quickplay | 450 | 540 | +20% | +20%: lá tech chống Extra Deck; chấp nhận. | 540 | +20% | mạnh |
+| US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Phép normal | 500 | 835 | +67% | +2 thân quái từ 1 lá (+67%), cùng khuôn "Tập hợp anh em". Thêm: lượt này Extra Deck chỉ ra Synchro `murica`, và nhận 1 Hoá Đơn. | 555 | +11% | ổn |
+| US18 | Quần Đùi Cờ Mỹ | Phép equip | 500 | 165 | -67% | Yếu (−67%) với hệ thường. Với bộ Phong Ấn: lấy lại mảnh đối thủ đã ép bỏ (Còn cái nịt…) — giảm cách khắc chế. Chấp nhận vì tốn 2 Hoá Đơn và lá phải vào mộ; theo dõi. | 165 | -67% | RẤT YẾU |
+| US19 | Đảo Nợ Là Stonks | Phép normal | 500 | 690 | +38% | Xoá sạch nợ biến US13/US14/US21 thành miễn phí (+38%). 1 bản/bộ. Giữ hiệu ứng; +38% chấp nhận khi chỉ 1 bản. | 690 | +38% | RẤT MẠNH |
+| US20 | Cho Tôi Gặp Quản Lý! | Bẫy counter | 500 | 1150 | +130% | Bẫy Phản vô hiệu mọi hiệu ứng, không chi phí, còn thêm +1 lá (+130%). Chi phí: nhận 1 Hoá Đơn; bỏ vế "gọi quản lý". | 570 | +14% | ổn |
+| US21 | Đừng Gọi Xe Cứu Thương! | Bẫy normal | 550 | -90 | -116% | Âm giá trị (−116%): 3 Hoá Đơn đắt hơn cả việc hồi sinh. 3 → 1 Hoá Đơn. Vẫn −51%; lá hồi sinh có chi phí, giữ. | 270 | -51% | RẤT YẾU |
+| US22 | Bạn Muốn Tip Bao Nhiêu? | Bẫy continuous | 650 | 750 | +15% | — | 750 | +15% | ổn |
+| US-E1 | Đại Bàng Tự Do | Synchro L8 | 4250 | 5705 | +34% | Synchro chung (1 Tuner + 1 quái) mà dọn sạch Duy trì/Sân + miễn khoá + vô hiệu Bẫy (+34%); là lá khắc Ai Hỏi quá mạnh. FREEDOM! tối đa 2 lá; bỏ vế miễn khoá; 3000/2500 → 2700/2200. Vẫn +17%: boss của hệ. | 4955 | +17% | mạnh |
+| US-E2 | Touchdown! Super Bowl | Synchro L7 | 3740 | 4905 | +31% | Xuyên giáp + đốt 600 mỗi đòn + chặn Battle Phase đối thủ (+31%). ATK 2400; +600 → +300; vế kết thúc Battle Phase nhận **2** Hoá Đơn. | 4255 | +14% | ổn |
+| US-E3 | Grimace Shake | Synchro L4 | 2210 | 2950 | +33% | Synchro 4 sao hai hiệu ứng (+33%). 1800/1000 → 1400/800. | 2450 | +11% | ổn |
+| US-E4 | Họ Không Thể Cản Tất Cả Chúng Ta | Link-3 | 3300 | 3080 | -7% | — | 3080 | -7% | ổn |
+| US-E5 | Đồng Hồ Nợ Quốc Gia | Synchro L10 (3 ng.liệu) | 5355 | 4875 | -9% | ATK = 2000 + 300 × Hoá Đơn, không trần (tính TB 3500 với ~5 HĐ; US13 + US14 là 6 HĐ → 3800, dễ lên 5000+). Trần: tối đa +3000 (10 Hoá Đơn); vế rời sân mất tối đa 3000 LP. −9% trên giấy; trần để chặn ATK vô hạn và cú tự sát LP khi bị gỡ. | 4875 | -9% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 29 — Hệ Murica</summary>
+
+- **US1** 1700/1000 · tìm 1 lá từ bộ +450; miễn bị chọn bởi Phép/Bẫy Duy trì +100
+- **US2** 1200/600 · gọi thêm 1 quái từ tay +350; tên tính là "Diều Hâu Đuôi Đỏ" +50
+- **US3** 800/1600 · +1600 ATK lâu dài ×0.5 (ATK gốc 2400 khi có US2) +560; +500 ATK lâu dài ×0.4 (Synchro Gió dùng lá này) +140
+- **US4** 1600/1200 · Đổi Đơn Vị 1 quái (×1,6 hoặc ÷1,6 tới hết lượt) ×1.5 +450
+- **US5** 300/300 · Tuner tính là 1–4 sao cho mọi Synchro +300; Đổi Đơn Vị 1 quái (×1,6 hoặc ÷1,6 tới hết lượt) +300
+- **US6** 1500/1500 · xúc xắc mỗi Standby (trung bình 6 mặt) ×1.5 +356
+- **US7** 1600/1300 · khoá 1 quái đối thủ ở thế thủ 2 lượt ×1.5 +450
+- **US8** 1400/1400 · gọi 1 quái ≤4 sao từ mộ bất kỳ (vô hiệu, thế thủ) +450; 1 Hoá Đơn -180
+- **US9** FREEDOM! (phá 1 Phép/Bẫy Duy trì hoặc Sân; đang khoá bạn thì bốc 1) +410; FREEDOM! (phá 1 Phép/Bẫy Duy trì hoặc Sân; đang khoá bạn thì bốc 1) ×0.3 (thêm 1 lần nếu có quái murica Gió) +123
+- **US10** Đổi Đơn Vị 1 quái (×1,6 hoặc ÷1,6 tới hết lượt) +300; Đổi Đơn Vị 1 quái (×1,6 hoặc ÷1,6 tới hết lượt) +300
+- **US11** +300 ATK cho cả hệ +240; đốt 300 ×1.5 +270; bốc 1 ×0.8999999999999999 (khi lá murica phá Phép/Bẫy đối thủ) +360
+- **US12** +1 Level (đổi phép tính Synchro) +50; +450 ATK cho cả hệ +360
+- **US13** hồi 3000 LP +750; 4 Hoá Đơn -720
+- **US14** bốc 2 +800; 2 Hoá Đơn -360
+- **US15** tìm 1 lá từ bộ +450; 1 Hoá Đơn -180
+- **US16** +800 ATK tới hết lượt +240; cấm làm nguyên liệu / vật tế 2 lượt +300
+- **US17** gọi 2 quái murica từ tay +700; hồi sinh 1 ×0.3 (có Naruto run) +135
+- **US18** +500 ATK lâu dài +350; lấy 1 lá từ mộ/Extra ×0.5 (lấy lại lá "Kẻ Nhảy Múa") +175; 2 Hoá Đơn -360
+- **US19** xoá mọi Hoá Đơn (~3) +540; Stonks +counter / hồi 200 mỗi Hoá Đơn +150
+- **US20** vô hiệu 1 hiệu ứng bất kỳ +750; đối thủ bỏ 1 lá hoặc bạn bốc 1 +400
+- **US21** hồi sinh 1 +450; 3 Hoá Đơn -540
+- **US22** đối thủ trả 500 LP mỗi Phép (hoặc bị vô hiệu) ×6 (~2 Phép/lượt × 3 lượt) +750
+- **US-E1** 3000/2500 · FREEDOM! mọi Duy trì/Sân đối thủ (~1.5) +825; miễn hiệu ứng "không thể tấn công/kích hoạt/triệu hồi" +300; 1 Hoá Đơn: vô hiệu 1 Bẫy ×1.5 +330
+- **US-E2** 2600/2000 · xuyên thủ +200; đánh trúng: +600 (+xu 100) ×1.5 +585; Nhanh lượt đối thủ: kết thúc Battle Phase, hai bên bốc 1, 1 Hoá Đơn +520
+- **US-E3** 1800/1000 · lấy 1 lá từ mộ/Extra +350; bị phá: úp 1 quái đối thủ +300
+- **US-E4** 2300/LINK · quái được chỉ tới miễn mục tiêu đối thủ ×1.5 +450; +1000 và miễn phá bởi hiệu ứng (có Naruto run) ×0.3 +330
+- **US-E5** 3500/2500 · Hoá Đơn không mất LP khi lá này ở sân (~5 HĐ × 2 lượt) +500; rời sân: mất 500/Hoá Đơn ×0.6 -375
 
 </details>
 
@@ -2881,6 +2945,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 2 |
 | Mở rộng 24 — Hệ Naruto | 27 | -10% | 13 → 6 | 11 |
 | Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |
-| Mở rộng 30 — Hệ League of Legends | 27 | -9% | 14 → 10 | 6 |
+| Mở rộng 30 — Hệ League of Legends | 27 | -10% | 14 → 11 | 7 |
+| Mở rộng 29 — Hệ Murica | 27 | -2% | 16 → 8 | 14 |
 
-Tổng: 1145 lá.
+Tổng: 1172 lá.
