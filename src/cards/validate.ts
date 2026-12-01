@@ -136,6 +136,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
+    if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.token !== undefined) {
       const t = x.token;
       if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))
@@ -176,4 +177,5 @@ function checkCondition(c: unknown, p: string, err: Err) {
   }
   if (c.handHasAll !== undefined && !(Array.isArray(c.handHasAll) && c.handHasAll.every((s) => typeof s === 'string')))
     err(`${p}.handHasAll`, 'phải là mảng id');
+  if (c.roll !== undefined && !(Array.isArray(c.roll) && c.roll.every(isStat))) err(`${p}.roll`, 'phải là mảng số');
 }

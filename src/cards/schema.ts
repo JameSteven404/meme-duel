@@ -114,6 +114,8 @@ export type ActionDef = {
   token?: { name: string; level: number; atk: number; def: number };
   position?: 'atk' | 'def';
   count?: number;
+  /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
+  condition?: Condition;
 };
 
 export interface Condition {
@@ -125,6 +127,8 @@ export interface Condition {
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
+  /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
+  roll?: number[];
 }
 
 export type StaticDef =

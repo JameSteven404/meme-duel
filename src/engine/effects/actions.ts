@@ -1,0 +1,262 @@
+import type { ActionDef, CardDef } from '../../cards/schema';
+import { nextRandom, shuffle } from '../rng';
+import { newCard } from '../setup';
+import type { GameEvent, GameState, PlayerId, Zone } from '../types';
+import { drawCards, moveCard } from '../zones';
+import { evalAmount } from './amount';
+import { evalCondition } from './condition';
+import { defOf, matches } from './filter';
+
+/**
+ * Ngữ cảnh khi chạy một hiệu ứng.
+ * - targets: mục tiêu chọn lúc kích hoạt; targetZones[i] là vùng của targets[i] lúc chọn (nếu có, lá đã rời vùng đó bị bỏ qua).
+ * - chainIndex: vị trí (từ 0) của link đang resolve; `chainLink` trỏ tới link ngay dưới nó (chainIndex - 1).
+ * - roll: kết quả coinFlip/dieRoll gần nhất, các action sau đọc qua condition.roll.
+ */
+export interface EffectCtx {
+  source: number; controller: PlayerId; targets: number[]; eventCard?: number; chainIndex?: number; isCost?: boolean;
+  targetZones?: Zone[]; roll?: number;
+}
+
+const who = (p: PlayerId) => `Người chơi ${p + 1}`;
+const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
+const FIELD: Zone[] = ['mmz', 'stz', 'field', 'emz'];
+
+function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent'): PlayerId[] {
+  const sd = side ?? dflt;
+  const opp = (1 - ctx.controller) as PlayerId;
+  return sd === 'both' ? [0, 1] : sd === 'self' ? [ctx.controller] : [opp];
+}
+
+function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
+  const spec = a.target;
+  const chosen = () => ctx.targets.filter((u, i) =>
+    s.cards[u] && (ctx.targetZones?.[i] === undefined || s.cards[u].zone === ctx.targetZones[i]));
+  if (!spec || spec.select === 'chosen') return chosen();
+  switch (spec.select) {
+    case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
+    case 'eventCard': return ctx.eventCard !== undefined && s.cards[ctx.eventCard] ? [ctx.eventCard] : [];
+    case 'chainLink': {
+      const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
+      return link && s.cards[link.uid] ? [link.uid] : [];
+    }
+    case 'all':
+    case 'random': {
+      const pool = Object.values(s.cards).filter(c => matches(s, ctx.controller, c.uid, spec.filter ?? {}, ctx.source)).map(c => c.uid);
+      if (spec.select === 'all') return pool;
+      const out: number[] = [];
+      for (let k = 0; k < (spec.count ?? 1) && pool.length; k++) {
+        const [r, n] = nextRandom(s.rng);
+        s.rng = n;
+        out.push(...pool.splice(Math.floor(r * pool.length), 1));
+      }
+      return out;
+    }
+  }
+}
+
+function shuffleDeck(s: GameState, p: PlayerId): void {
+  const [d, rng] = shuffle(s.players[p].deck, s.rng);
+  s.players[p].deck = d;
+  s.rng = rng;
+}
+
+/** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
+export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
+  if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll)) return [];
+  const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
+  const targets = resolveTargets(s, ctx, a);
+  const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
+  const events: GameEvent[] = [];
+
+  switch (a.type) {
+    case 'damage':
+    case 'payLP': {
+      const n = amount();
+      for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
+        s.players[p].lp = Math.max(0, s.players[p].lp - n);
+        if (a.type === 'damage') events.push({ type: 'effectDamage', player: p, amount: n });
+        s.log.push(a.type === 'damage' ? `${who(p)} nhận ${n} sát thương.` : `${who(p)} trả ${n} LP.`);
+      }
+      break;
+    }
+    case 'heal': {
+      const n = amount();
+      for (const p of sides(ctx, a.side, 'self')) {
+        s.players[p].lp += n;
+        events.push({ type: 'lpGained', player: p, amount: n });
+        s.log.push(`${who(p)} hồi ${n} LP.`);
+      }
+      break;
+    }
+    case 'swapLP': {
+      const [x, y] = s.players;
+      [x.lp, y.lp] = [y.lp, x.lp];
+      s.log.push('Hai bên đổi LP cho nhau.');
+      break;
+    }
+    case 'draw':
+      for (const p of sides(ctx, a.side, 'self')) {
+        const drew = drawCards(s, p, amount());
+        events.push(...drew);
+        s.log.push(`${who(p)} bốc ${drew.length} lá.`);
+      }
+      break;
+    case 'mill':
+      for (const p of sides(ctx, a.side, 'self'))
+        for (const u of s.players[p].deck.slice(0, amount())) events.push(...moveCard(s, u, 'gy'));
+      break;
+    case 'discard': {
+      for (const p of sides(ctx, a.side, 'self')) {
+        // shortcut: không có target thì bỏ các lá cuối tay; Task 7 thay bằng prompt 'discard' cho người chơi chọn.
+        const list = a.target ? targets.filter(u => s.cards[u].zone === 'hand') : s.players[p].hand.slice(-amount());
+        for (const u of list) events.push(...moveCard(s, u, 'gy'));
+        if (list.length) s.log.push(`${who(p)} bỏ ${list.length} lá.`);
+      }
+      break;
+    }
+    case 'destroy':
+      for (const u of onField) {
+        const c = s.cards[u];
+        events.push({ type: 'destroyed', player: c.controller, card: u, from: c.zone });
+        s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
+        events.push(...moveCard(s, u, 'gy'));
+      }
+      break;
+    case 'sendToGrave':
+      for (const u of targets) if (s.cards[u].zone !== 'gy') events.push(...moveCard(s, u, 'gy'));
+      break;
+    case 'banish':
+      for (const u of targets) if (s.cards[u].zone !== 'banished') events.push(...moveCard(s, u, 'banished', { faceUp: true }));
+      break;
+    case 'bounce':
+    case 'returnToDeck': {
+      const shuffled = new Set<PlayerId>();
+      for (const u of targets) {
+        const d = defOf(s, u);
+        const to: Zone = EXTRA_TYPES.includes(d.monsterType ?? '') ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
+        if (to === 'deck') shuffled.add(s.cards[u].owner);
+        events.push(...moveCard(s, u, to));
+      }
+      shuffled.forEach(p => shuffleDeck(s, p));
+      break;
+    }
+    case 'search': {
+      for (const u of targets) {
+        const from = s.cards[u].zone;
+        events.push(...moveCard(s, u, a.to ?? 'hand'));
+        if (from === 'deck') shuffleDeck(s, s.cards[u].owner);
+        s.log.push(`${who(s.cards[u].owner)} thêm ${defOf(s, u).name} lên tay.`);
+      }
+      break;
+    }
+    case 'specialSummon':
+      for (const u of targets) {
+        const pl = s.players[ctx.controller];
+        if (FIELD.includes(s.cards[u].zone) || !pl.mmz.includes(null)) continue;
+        const from = s.cards[u].zone;
+        events.push(...moveCard(s, u, 'mmz', { faceUp: true, position: a.position ?? 'atk', controller: ctx.controller }));
+        s.cards[u].summonedTurn = s.turn;
+        pl.specialSummonsThisTurn++;
+        s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
+        events.push({ type: 'summoned', player: ctx.controller, card: u, from }, { type: 'specialSummoned', player: ctx.controller, card: u, from });
+      }
+      break;
+    case 'summonToken': {
+      if (!a.token) break;
+      const t = a.token;
+      const def: CardDef = { id: 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def, tags: [], effects: [] };
+      for (const p of sides(ctx, a.side, 'self')) {
+        const pl = s.players[p];
+        for (let k = 0; k < (a.count ?? 1) && pl.mmz.includes(null); k++) {
+          const u = newCard(s, 'token', p, 'mmz', true);
+          Object.assign(s.cards[u], { token: true, tokenDef: def, position: a.position ?? 'atk', summonedTurn: s.turn });
+          pl.mmz[pl.mmz.indexOf(null)] = u;
+          pl.specialSummonsThisTurn++;
+          events.push({ type: 'summoned', player: p, card: u }, { type: 'specialSummoned', player: p, card: u });
+        }
+        s.log.push(`${who(p)} gọi token ${t.name}.`);
+      }
+      break;
+    }
+    case 'takeControl':
+      // shortcut: đổi quyền điều khiển vĩnh viễn; duration 'turn' cần trả lại ở End Phase (chưa có).
+      for (const u of onField) {
+        const c = s.cards[u];
+        if (c.zone !== 'mmz' || c.controller === ctx.controller || !s.players[ctx.controller].mmz.includes(null)) continue;
+        events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
+        s.log.push(`${who(ctx.controller)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
+      }
+      break;
+    case 'changeStat':
+    case 'setStat': {
+      const v = amount();
+      for (const u of onField)
+        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode: a.type === 'setStat' ? 'set' : 'add',
+          untilTurn: a.duration === 'turn' ? s.turn : null, source: ctx.source });
+      break;
+    }
+    case 'swapStats':
+      // shortcut: đổi theo chỉ số gốc; đổi sang currentAtk/currentDef khi có Task 9.
+      for (const u of onField) {
+        const d = defOf(s, u);
+        const untilTurn = a.duration === 'turn' ? s.turn : null;
+        s.cards[u].mods.push({ stat: 'atk', value: d.def ?? 0, mode: 'set', untilTurn, source: ctx.source },
+          { stat: 'def', value: d.atk ?? 0, mode: 'set', untilTurn, source: ctx.source });
+      }
+      break;
+    case 'changePosition':
+      for (const u of onField) {
+        const c = s.cards[u];
+        if (c.zone !== 'mmz') continue;
+        c.position = a.position ?? (c.position === 'atk' ? 'def' : 'atk');
+        if (!c.faceUp && c.position === 'atk') {
+          c.faceUp = true;
+          events.push({ type: 'flipped', player: c.controller, card: u, from: 'mmz' });
+        }
+      }
+      break;
+    case 'addCounter':
+      for (const u of a.target ? onField : [ctx.source]) if (s.cards[u]) s.cards[u].counters += amount();
+      break;
+    case 'negate': {
+      // Chỉ đánh dấu; chain (Task 7) bỏ qua link bị vô hiệu. Vô hiệu triệu hồi (eventCard ngoài chain) xử lý ở Task 10.
+      const links = !a.target || a.target.select === 'chainLink'
+        ? [s.chain[(ctx.chainIndex ?? s.chain.length) - 1]]
+        : s.chain.filter(l => targets.includes(l.uid));
+      for (const l of links) if (l) l.negated = true;
+      break;
+    }
+    case 'negateEffect':
+      for (const u of onField) s.cards[u].negatedUntilTurn = a.duration === 'turn' ? s.turn : Number.MAX_SAFE_INTEGER;
+      break;
+    case 'negateAttack':
+      if (s.attack) s.log.push('Đòn tấn công bị vô hiệu.');
+      s.attack = null;
+      break;
+    case 'endBattlePhase':
+      if (s.phase === 'battle') Object.assign(s, { battleStep: 'end', damageStep: null, attack: null });
+      s.log.push('Kết thúc Pha Chiến đấu.');
+      break;
+    case 'reflectDamage':
+      // shortcut: cần đường tính sát thương chiến đấu (task Battle) để phản lại; hiện chưa làm gì.
+      break;
+    case 'revealHand':
+      for (const p of sides(ctx, a.side, 'opponent'))
+        s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);
+      break;
+    case 'coinFlip':
+    case 'dieRoll': {
+      const [r, n] = nextRandom(s.rng);
+      s.rng = n;
+      ctx.roll = a.type === 'coinFlip' ? (r < 0.5 ? 1 : 0) : Math.floor(r * 6) + 1;
+      s.log.push(a.type === 'coinFlip' ? `Tung đồng xu: ${ctx.roll ? 'ngửa' : 'sấp'}.` : `Gieo xúc xắc: ${ctx.roll}.`);
+      break;
+    }
+    case 'winGame':
+      s.winner = ctx.controller;
+      s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);
+      break;
+  }
+  return events;
+}
