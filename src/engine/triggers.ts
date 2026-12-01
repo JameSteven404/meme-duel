@@ -10,7 +10,8 @@ export type { PendingTrigger };
 const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
 
 /**
- * Đưa trigger khớp các event vào s.pendingTriggers. Lá phải ngửa trên sân và không bị vô hiệu, trừ khi chính nó là lá của event.
+ * Đưa trigger khớp các event vào s.pendingTriggers. Lá trên sân bị vô hiệu thì không kích hoạt.
+ * Lá phải ngửa trên sân, trừ khi chính nó là lá của event (vd. đã vào mộ).
  * Trigger tuỳ chọn timing 'when' chỉ xếp khi event nằm ở bước cuối (index ≥ lastEventIndex); không thì lỡ thời điểm.
  * flip: trigger bắt buộc khi chính lá được lật.
  */
@@ -23,7 +24,8 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
         if (!hit) return;
-        if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp && !isNegated(s, c.uid))) return;
+        if (ON_FIELD.includes(c.zone) && isNegated(s, c.uid)) return; // lá trên sân bị vô hiệu thì không kích hoạt, kể cả event của chính nó
+        if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         if (s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return; // một lần cho mỗi bước
         const optional = eff.type === 'trigger' && !!eff.optional;
         if (optional && eff.timing !== 'if' && i < lastEventIndex) {
@@ -124,10 +126,18 @@ export function checkSpecialWin(s: GameState): void {
     }
 }
 
-/** Đầu bước cuối trong danh sách event: bỏ event dọn chain ở cuối, rồi lùi qua các event cùng lá với event cuối. */
+/**
+ * Đầu bước cuối trong danh sách event: bỏ event dọn chain ở cuối, rồi lùi về mốc stepStart gần nhất
+ * (mọi event của một action là cùng một bước, dù chạm nhiều lá). Không có mốc nào (triệu hồi, bốc ở Draw Phase...)
+ * thì lùi qua các event cùng lá với event cuối.
+ */
 export function lastStepStart(events: GameEvent[]): number {
   let i = events.length - 1;
   while (i >= 0 && events[i].cleanup) i--;
+  if (events.some((e, j) => j <= i && e.stepStart)) {
+    while (i > 0 && !events[i].stepStart) i--;
+    return i;
+  }
   while (i > 0 && !events[i - 1].cleanup && events[i - 1].card === events[i].card) i--;
   return i;
 }

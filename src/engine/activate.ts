@@ -103,7 +103,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
   for (const a of eff.cost ?? []) events.push(...runAction(s, { source: uid, controller: p, targets: [], isCost: true }, a));
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
-  events.push({ type: 'activated', player: p, card: uid, from }, { type: kind, player: p, card: uid, from });
+  events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: kind, player: p, card: uid, from });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false, eventCard });
   continueActivation(s);
   return events;

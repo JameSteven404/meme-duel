@@ -271,5 +271,6 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);
       break;
   }
+  if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ một action làm là cùng một bước
   return events;
 }

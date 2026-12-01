@@ -20,6 +20,8 @@ const EXTRA: CardDef[] = [
   { id: 'test-destroy-then-burn', name: 'Phá rồi đốt', kind: 'spell', subtype: 'normal', tags: [],
     effects: [{ type: 'activate', target: { select: 'chosen', count: 1, filter: { side: 'any', zone: 'mmz', kind: 'monster' } },
       actions: [{ type: 'destroy', target: { select: 'chosen' } }, { type: 'damage', amount: 100, side: 'opponent' }] }] },
+  { id: 'test-destroy-all', name: 'Phá hết', kind: 'spell', subtype: 'normal', tags: [],
+    effects: [{ type: 'activate', actions: [{ type: 'destroy', target: { select: 'all', filter: { side: 'opponent', zone: 'mmz', kind: 'monster' } } }] }] },
 ];
 
 test('oi-doi-oi được Normal Summon → trigger bắt buộc → LP đối thủ 7500', () => {
@@ -123,4 +125,26 @@ test('P0 bốc lá thứ 5 của bộ phong ấn → winner 0 ngay sau action', 
   s = act(s, 1, { type: 'nextPhase' });
   expect(s.turn).toBe(3);
   expect(s.winner).toBe(0);
+});
+
+test('một phép phá 2 quái cùng lúc → cả 2 test-opt-when đều được hỏi (cùng là bước cuối)', () => {
+  let s = scenario({ db: [...CARDS, ...EXTRA], p0: { hand: ['test-destroy-all'] }, p1: { mmz: [{ id: 'test-opt-when' }, { id: 'test-opt-when' }] } });
+  const [a, b] = [uid(s, 1, 'mmz', 0), uid(s, 1, 'mmz', 1)];
+  s = act(s, 0, { type: 'activate', uid: uid(s, 0, 'hand'), effectIndex: 0 });
+  s = act(s, 1, { type: 'pass' });
+  expect([s.cards[a].zone, s.cards[b].zone]).toEqual(['gy', 'gy']);
+  expect(s.log.some(l => l.includes('lỡ thời điểm'))).toBe(false);
+  expect(s.pendingTriggers.map(t => t.uid).sort()).toEqual([a, b].sort());
+  expect(s.prompt).toMatchObject({ kind: 'optionalTrigger', player: 1 });
+  s = pick(s, 1, ...s.prompt!.options);
+  expect(s.prompt).toMatchObject({ kind: 'optionalTrigger', player: 1 });
+});
+
+test('quái trên sân bị vô hiệu hiệu ứng → trigger "khi được triệu hồi" của chính nó không kích hoạt', () => {
+  const s = scenario({ p0: { mmz: [{ id: 'oi-doi-oi' }] } });
+  const u = uid(s, 0, 'mmz');
+  s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
+  const ev: GameEvent[] = [{ type: 'summoned', player: 0, card: u }, { type: 'specialSummoned', player: 0, card: u }];
+  collectTriggers(s, ev, 0);
+  expect(s.pendingTriggers).toEqual([]);
 });

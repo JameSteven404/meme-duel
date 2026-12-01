@@ -16,7 +16,7 @@ test('damage 800 → LP đối thủ còn 7200', () => {
   const s = scenario({});
   const ev = runAction(s, ctx(), { type: 'damage', amount: 800 });
   expect([s.players[0].lp, s.players[1].lp]).toEqual([8000, 7200]);
-  expect(ev).toEqual([{ type: 'effectDamage', player: 1, amount: 800 }]);
+  expect(ev).toEqual([{ type: 'effectDamage', player: 1, amount: 800, stepStart: true }]);
 });
 
 test('draw 2 → tay +2', () => {

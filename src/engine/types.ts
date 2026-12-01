@@ -28,7 +28,9 @@ export interface PlayerState {
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   /** Phép/Bẫy vào mộ sau khi cả chain resolve: không tính là event cuối nên không làm trigger "khi" lỡ thời điểm. */
-  cleanup?: true }
+  cleanup?: true;
+  /** Event đầu của một bước (một lần runAction, hoặc việc kích hoạt): các event tới mốc kế tiếp xảy ra cùng lúc. */
+  stepStart?: true }
 
 // Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
 export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
