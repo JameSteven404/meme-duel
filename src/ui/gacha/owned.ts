@@ -3,6 +3,7 @@
 
 export const SAVE_KEY = 'meme-duel:gacha:v1';
 export const MAX_COPIES = 3;
+const RENAMED: Record<string, string> = { '': 'gogogogo', 'thi-2': 'thi-mat-cuoi' };
 
 /** Đọc số bản đang có theo id (cộng mọi finish). Không có save / localStorage bị chặn → mọi lá 0 bản. */
 export function ownedCopies(store: Pick<Storage, 'getItem'> | null = safeStorage()): (id: string) => number {
@@ -11,7 +12,10 @@ export function ownedCopies(store: Pick<Storage, 'getItem'> | null = safeStorage
     const s = JSON.parse(store?.getItem(SAVE_KEY) ?? 'null');
     if (s && typeof s.cards === 'object' && s.cards) cards = s.cards;
   } catch { /* save hỏng: coi như chưa có lá nào */ }
-  return (id) => Object.values(cards[id] ?? {}).reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+  const sum = (x?: Record<string, number>) => Object.values(x ?? {}).reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0);
+  // bản lưu cũ chưa mở lại gacha vẫn giữ id cũ: cộng vào id mới (giống RENAMED_IDS trong gacha.ts)
+  const old = new Map(Object.entries(RENAMED).map(([from, to]) => [to, from]));
+  return (id) => sum(cards[id]) + (old.has(id) ? sum(cards[old.get(id)!]) : 0);
 }
 
 /** Số bản tối đa được bỏ vào bộ: min(3, số bản đang có). */

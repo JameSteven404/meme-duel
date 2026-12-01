@@ -96,6 +96,13 @@ assert.ok(!G.claimStarter(st, cat, 'ai-hoi'), 'chỉ nhận 1 lần');
   assert.equal(wrong.length, 0, 'ảnh gắn nhầm: ' + wrong.map((c) => c.code + ' ' + c.name).join(', '));
 }
 
+// bản lưu cũ: id "" (ゴゴゴゴ) và "thi-2" chuyển sang id mới, cộng dồn nếu đã có
+{
+  const old = { ...G.fresh(), cards: { '': { base: 1 }, 'thi-2': { glossy: 1 }, 'thi-mat-cuoi': { glossy: 1 } } };
+  const m = G.parseSave(JSON.stringify(old));
+  assert.deepEqual(m.cards, { gogogogo: { base: 1 }, 'thi-mat-cuoi': { glossy: 2 } });
+}
+
 // xuất / nhập
 assert.deepEqual(G.parseSave(JSON.stringify(t)).cards, t.cards);
 assert.throws(() => G.parseSave('{"v":1,"likes":-5,"dust":0,"cards":{}}'));

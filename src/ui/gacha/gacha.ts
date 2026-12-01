@@ -260,5 +260,15 @@ export function parseSave(text: string): SaveData {
     if (typeof id !== 'string' || typeof e !== 'object' || e === null) throw new Error('Bản lưu hỏng ở lá ' + id);
     for (const [f, n] of Object.entries(e)) if (!FINISHES.includes(f as Finish) || !num(n)) throw new Error('Bản lưu hỏng ở lá ' + id);
   }
+  for (const [from, to] of Object.entries(RENAMED_IDS)) {
+    const old = d.cards[from];
+    if (!old) continue;
+    const cur = (d.cards[to] ??= {});
+    for (const [f, n] of Object.entries(old)) cur[f as Finish] = (cur[f as Finish] ?? 0) + (n ?? 0);
+    delete d.cards[from];
+  }
   return { ...fresh(), ...d, pity: { ...fresh().pity, ...d.pity }, day: { ...fresh().day, ...d.day } };
 }
+
+/** Id lá đã đổi (2026-12-01, khớp ID_ALIAS của catalog): bản lưu cũ được chuyển khi đọc. Giữ đồng bộ với owned.ts. */
+export const RENAMED_IDS: Record<string, string> = { '': 'gogogogo', 'thi-2': 'thi-mat-cuoi' };
