@@ -150,6 +150,8 @@ Tóm tắt mức thưởng Like hiện tại (số chính xác xem file economy)
 
 Theo mô phỏng của phiên economy (`tests/economy/balance.test.ts`, chạy trên commit 2133a1d sau khi cân lại Mèo Meme / Tổng Tài ở mục 2), số ngày để đủ SR/UR cho bộ một hệ: Ai Hỏi 9, Sinh Viên 7, Lật Kèo 6, Cà Khịa 5, Tổng Tài 5, Mèo Meme 4, Brainrot 4, Toang 3, Hội Anh Em 3. Trung vị 5 ngày, đúng mức "~1 tuần" người dùng chọn. UR đầu tiên thường ra ngay ngày 0. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
+**Toàn kho (mô phỏng economy sau commit d6e895c):** hệ lớn (≥40 lá) đủ SR/UR ở trung vị ngày 6 (3–12); hệ nhỏ (23–39 lá) trung vị ngày 0, vì ngày đầu mở ~16 pack vào pool ~25 lá, lá trùng phá ra đủ Bụi chế nốt. Chấp nhận: hệ nhỏ không đủ 40 lá Main, vẫn phải ghép lá ngoài hệ. Nếu muốn chậm lại: chỉ mở pack hệ cho hệ ≥40 lá, hệ nhỏ chỉ có trong Gói Tổng Hợp hoặc pack ghép 2 hệ (chưa làm, chờ người dùng quyết).
+
 Hằng số `EARN` trong `src/ui/gacha/gacha.ts` chỉ dùng cho các nút "giả lập" trong trang demo gacha; khi nối ví thì thưởng đi qua `src/economy/`.
 
 ### 4a. Bộ khởi đầu (người dùng duyệt 2026-12-01)
