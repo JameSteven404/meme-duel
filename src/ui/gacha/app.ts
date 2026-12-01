@@ -1,6 +1,6 @@
 // Ứng dụng gacha (prototype): cửa hàng pack, bộ sưu tập, chế tạo, xem finish. Gắn vào 1 phần tử gốc.
 import './gacha.css';
-import { TAGS } from '../card';
+import { TAGS, fitCards } from '../card';
 import type { GachaCard, Rarity } from './catalog';
 import { RARITIES } from './catalog';
 import * as G from './gacha';
@@ -158,6 +158,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     enableTilt(ov);
     ov.querySelector('button')!.addEventListener('click', () => { ov.remove(); render(); });
     document.body.append(ov);
+    fitCards(ov);
   }
 
   function showRates() {
@@ -337,6 +338,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     d.addEventListener('close', () => { d.remove(); if (!document.querySelector('.ga-detail')) render(); });
     document.body.append(d);
     d.showModal();
+    fitCards(d); // lá trong dialog chỉ đo được kích thước sau khi hiện
   }
 
   // ───────── Chế tạo ─────────

@@ -14,7 +14,8 @@ export function renderFinishCard(card: GachaCard, finish: Finish, size: CardSize
   el.title = `${card.name} · ${card.rarity}${finish !== 'base' ? ' · ' + FINISH_LABEL[finish] : ''}`;
   const inner = document.createElement('div');
   inner.className = 'gc-in';
-  inner.append(renderCard(card, { size }));
+  // field/hand/detail của khung lá mới; size cũ: sm ↔ field, md ↔ hand, lg ↔ detail
+  inner.append(renderCard(card, { mode: size === 'sm' ? 'field' : size === 'lg' ? 'detail' : 'hand' }));
   inner.insertAdjacentHTML('beforeend', '<i class="gc-fx"></i><i class="gc-glare"></i>');
   el.append(inner);
   if (badge) el.insertAdjacentHTML('beforeend', `<b class="gc-badge gc-badge--${card.rarity}">${card.rarity}</b>`);

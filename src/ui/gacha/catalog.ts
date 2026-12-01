@@ -278,12 +278,15 @@ const OLD_NAMES: Record<string, string> = {
 };
 
 /** Gộp mọi file: trùng id thì giữ bản sau (expansion sửa tên đè lên). */
+/** Tên lá trùng slug với lá khác: id cố định, khớp kho ảnh và ID_ALIAS của design/data/catalog-md.ts (màn Xây bộ). */
+const ID_ALIAS: Record<string, string> = { 'thì? :)': 'thi-mat-cuoi' };
+
 export function buildCatalog(files: { set: string; md: string }[], scoresMd: string[] = []): GachaCard[] {
   const scores = new Map<string, ScoreInfo>();
   for (const md of scoresMd) for (const [k, v] of parseScores(md)) scores.set(k, v);
   const byId = new Map<string, GachaCard>();
   for (const f of files) for (const raw of parseCardMarkdown(f.md, f.set)) {
-    let id = raw.id;
+    let id = ID_ALIAS[raw.name.trim().toLowerCase()] ?? raw.id;
     for (let n = 2; byId.has(id) && byId.get(id)!.code !== raw.code; n++) id = `${raw.id}-${n}`;
     byId.set(id, rate({ ...raw, id }, scores));
   }

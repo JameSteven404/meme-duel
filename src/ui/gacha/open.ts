@@ -1,5 +1,5 @@
 import './open.css';
-import { renderCard } from '../card';
+import { renderCard, fitCards } from '../card';
 import type { GachaCard, Rarity } from './catalog';
 import type { PackDef, Pull } from './gacha';
 import { enableTilt, renderFinishCard } from './finish';
@@ -179,6 +179,7 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
           { duration: 1300, easing: 'ease-out' });
       }
       c.classList.add('is-flipped');
+      fitCards(c);
       c.setAttribute('aria-label', `${p.card.name}, ${p.card.rarity}`);
       if (p.finish !== 'base' && !fast && !reduce()) setTimeout(() => c.classList.add('is-spin'), p.card.rarity === 'UR' ? 1100 : 550);
       if (!fast && RANK[p.card.rarity] >= 2) setTimeout(() => sparks(root, c, p.card.rarity === 'UR' ? RAINBOW : GOLD, p.card.rarity === 'UR' ? 36 : 20), p.card.rarity === 'UR' ? 500 : 250);
@@ -196,6 +197,7 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
           <p class="go-hint">Chạm để tiếp tục</p>`;
         ov.querySelector('.go-spot-card')!.append(renderFinishCard(p.card, p.finish, 'lg', false));
         root.append(ov);
+        fitCards(ov);
         enableTilt(ov);
         sparks(ov, ov.querySelector('.go-spot-card')!, RAINBOW, 50, 320);
         const close = () => {
