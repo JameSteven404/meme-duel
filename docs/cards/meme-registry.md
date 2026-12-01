@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…) và `expansion-17.md` (27 lá: VT…), tổng 780 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…) và `expansion-17.md` (27 lá: VT…), tổng 807 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -819,3 +819,30 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Meme "El Plan" của Fernando Alonso (2023) [KĐ] | F1-28 | El Plan | F1 | expansion-08.md |
 | Câu radio của Lewis Hamilton với kỹ sư Bono [KĐ] | F1-29 | Bono, My Tyres Are Gone | F1 | expansion-08.md |
 | Tiếng than "Blue flags!" khi xe chậm không nhường đường [KĐ] | F1-30 | Blue Flags! | F1 | expansion-08.md |
+| Biệt danh fan gọi ACN (A-C-N, Alex Cường Nguyễn), tự giới thiệu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0 | ACN1 | Anh Công Nhân | ACN | expansion-16.md |
+| Câu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0 | ACN2 | 99% Anh Em Xem Video Này Đều Là Fan Cứng | ACN | expansion-16.md |
+| Luật nộp ACMeme: meme phải có chữ ACN mới được check [V-AC1] 0:00: https://www.youtube.com/watch?v=XelHlPJAY_0 | ACN3 | Không Liên Quan Tới ACN Là Bỏ Qua | ACN | expansion-16.md |
+| Câu bình luận một fan art trong [V-ART39] 0:15: https://www.youtube.com/watch?v=lW5AApTWC1U | ACN4 | Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao | ACN | expansion-16.md |
+| Series kể chuyện, #2 hơn 1 triệu lượt xem: https://www.youtube.com/watch?v=iDqrWpX7STg · "Đừng nghe con chuột này kể chuyện": https://www.youtube.com/watch?v=DGeEQcburw4 | ACN5 | Những Câu Chuyện Được Kể Bởi Chuột | ACN | expansion-16.md |
+| Bài đăng cộng đồng về "chỉ số phòng thủ" và "hệ thống phòng không của kênh": https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr | ACN6 | Hệ Thống Phòng Không Của Kênh | ACN | expansion-16.md |
+| Video "Tôi chơi Minecraft trong Elden Ring...": https://www.youtube.com/watch?v=BSSGhDaBGak | ACN7 | Tôi Chơi Minecraft Trong Elden Ring | ACN | expansion-16.md |
+| Câu mô tả kênh ACN: https://www.youtube.com/@ACN2511 | ACN8 | Hãy Làm Người Thật Tốt | ACN | expansion-16.md |
+| Series chơi chữ "lương tâm", tập #32: https://www.youtube.com/watch?v=zZgV52ydq3I · tên gốc [W1] | ACN9 | Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32 | ACN | expansion-16.md |
+| Series chủ lực của kênh, playlist "Tôi đánh giá abcxyz của bạn": https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_ · #39: https://www.youtube.com/watch?v=lW5AApTWC1U | ACN10 | Tôi Đánh Giá Abcxyz Của Bạn | ACN | expansion-16.md |
+| Một ACMeme fan chế đọc trong [V-AC1] 1:47: https://www.youtube.com/watch?v=XelHlPJAY_0 | ACN11 | Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz | ACN | expansion-16.md |
+| Playlist cùng tên của kênh: https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky | ACN12 | Video Mà Sẽ Lãng Phí Thời Gian Của Bạn | ACN | expansion-16.md |
+| Series "Hóng Drama" của kênh, tập #4: https://www.youtube.com/watch?v=WHL5ukPJD5k. Cụm "Hóng drama" đã khoá cho CK-08; lá này là lá liên kết, không phải lá trùng. | ACN13 | Hóng Drama #4 | ACN | expansion-16.md |
+| Video "Định luật bảo toàn túi tiền...": https://www.youtube.com/watch?v=gAV-gqv6l3o | ACN14 | Định Luật Bảo Toàn Túi Tiền | ACN | expansion-16.md |
+| Video review một phim làm bằng AI: https://www.youtube.com/watch?v=k98eMimaSgs · "Phim AI chiếu rạp của Việt Nam là một sai lầm": https://www.youtube.com/watch?v=vdnt1ZT9i_o. *Lá chỉ dùng câu tiêu đề, không nêu tên người làm phim.* | ACN15 | Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | ACN | expansion-16.md |
+| Series cùng tên, tập #19: https://www.youtube.com/watch?v=u4SqHp-IdGo | ACN16 | Những Khoảnh Khắc Cắt Hoàn Hảo | ACN | expansion-16.md |
+| Video cùng tên: https://www.youtube.com/watch?v=Yqo8IwCYK8M. *Chỉ dùng câu chơi chữ "lương tâm".* | ACN17 | Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay | ACN | expansion-16.md |
+| Video "I was wrong again": https://www.youtube.com/watch?v=k1QD8JTAjXw · tinh thần đính chính công khai: https://www.youtube.com/post/UgkxiGGvREOUHGMDzBTnTqYdkLFXfyXbLvqK (lá không nhắc vụ việc) | ACN18 | Tôi Lại Sai Rồi | ACN | expansion-16.md |
+| Tập "TÔI KHÔNG MUỐN ĐÁNH GIÁ ACN MEME CỦA BẠN #3 NỮA": https://www.youtube.com/watch?v=4hq6JWoidQI | ACN19 | Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa | ACN | expansion-16.md |
+| Video "Hãy dừng những cái meme xe Tesla này lại!": https://www.youtube.com/watch?v=p8K6ws6Ivlo | ACN20 | Hãy Dừng Những Cái Meme Xe Tesla Này Lại! | ACN | expansion-16.md |
+| Video "Cậu ấy sẽ vượt qua Độ Mixi....": https://www.youtube.com/watch?v=UOUuYQYoyp4 | ACN21 | Cậu Ấy Sẽ Vượt Qua Độ Mixi | ACN | expansion-16.md |
+| Video "Jensen Huang thực sự có con Card khỏe nhất hành tinh...": https://www.youtube.com/watch?v=4vVsaGWzAVk · "RAM prices have skyrocketed because of these reels": https://www.youtube.com/watch?v=WeXooNW7hCs. *Chỉ đùa vào chữ "card" (card đồ hoạ / lá bài).* | ACN22 | Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh | ACN | expansion-16.md |
+| Tập #1 series ACMeme: https://www.youtube.com/watch?v=XelHlPJAY_0 | ACN-E1 | Tôi Đánh Giá ACMeme Của Bạn #1 | ACN | expansion-16.md |
+| Tập #15 của "Những khoảnh khắc cắt hoàn hảo" bị YouTube tự dịch thành "Perfect **haircut** moments #15": https://www.youtube.com/watch?v=ghpTZm64-mQ | ACN-E2 | Khoảnh Khắc Cắt Tóc Hoàn Hảo #15 | ACN | expansion-16.md |
+| Video "Ranking ALL Dramas of 2025": https://www.youtube.com/watch?v=0EPdalI5MEM | ACN-E3 | Xếp Hạng Tất Cả Drama Năm 2025 | ACN | expansion-16.md |
+| Video "Newton's fourth law, which I cannot explain:": https://www.youtube.com/watch?v=vMy7yhfu2oI | ACN-E4 | Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được | ACN | expansion-16.md |
+| Bài đăng cộng đồng về MEGALIVE: https://www.youtube.com/post/UgkxTLr1eBpRL5aA6FICCpK28I2m9eWlPLtF | ACN-E5 | MEGALIVE | ACN | expansion-16.md |

@@ -399,6 +399,21 @@ So từng dòng bằng script: không lá nào đổi tên hay meme gốc, regis
 
 **Không còn cặp nào mở trong kho 780 lá.**
 
+## Lượt 19 — expansion-16.md Hệ ACN (27 lá, d06a99e); chỉnh cân bằng 803c091, b730359
+
+Registry đủ 807 lá. Script: không tên mới nào trùng y hệt; "Hóng drama" (CK-08) nằm trong "Hóng Drama #4" (ACN13). Đọc tay: không dùng lại meme đã khoá ngoài liên kết có ghi rõ. 803c091 (expansion-10, 11) và b730359 (expansion-08, 17): so từng dòng bằng script, không đổi tên, không tạo cặp mới; VT22 vẫn có chi phí nên cặp 75 vẫn đóng. `expansion-14.md` đang có sửa chưa commit nên chưa quét lại.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 77 | AH-01 Ai hỏi? | ACN15 Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | c (chọn lá úp của đối thủ, khoá không cho kích hoạt tới hết lượt kế tiếp; ACN15 là Phép Nhanh và còn xử lý được quái. Cùng lỗi với cặp 32) | Xem 1 lá úp. Nếu là quái: lật ngửa, đặt 2 Điểm. Nếu là Phép/Bẫy: đặt 2 Điểm lên 1 lá ngửa của đối thủ và bạn bốc 1 lá; không khoá | vừa | acn |
+| 78 | CP20 Phản Đối! | ACN16 Những Khoảnh Khắc Cắt Hoàn Hảo | c (Bẫy Phản, chuỗi từ mắt xích 2 thì vô hiệu; ACN16 thêm phá lá và có thể bốc bài nên hơn hẳn) | Không vô hiệu: đặt 3 Điểm lên lá đó nếu nó đang ngửa trên sân, và bạn bốc 1 lá; chuỗi từ 4 mắt xích thì bốc thêm 1 | cao | acn |
+| 79 | JJ22 Is This a JoJo Reference? | ACN20 Hãy Dừng Những Cái Meme Xe Tesla Này Lại! | c (Bẫy Phản: đối thủ kích hoạt lá trùng tên với lá đã dùng thì vô hiệu rồi loại bỏ) | Không vô hiệu: khi đối thủ kích hoạt lá trùng tên với lá họ đã kích hoạt trong lượt này, họ mất 1000 LP và bạn đặt 2 Điểm lên 1 lá ngửa của họ | vừa | acn |
+
+**Hai chỗ phiên viết nhờ xem:** ACN13 với CK-08 là liên kết có ghi rõ, hiệu ứng khác: chấp nhận; effect của ACN13 gọi "Hóng drama" (CK-08) nên engine phải so cả tên. ACN21 liên kết Mixi: chấp nhận.
+**Mức thấp:** ACN14 với CK-19 (phạt khi đối thủ hồi LP); ACN17 với N3 và F1-9 (giới hạn số lần kích hoạt: balance nên xem); ACN8 thêm một lá chống hiệu ứng chọn mục tiêu; ACN-E2 với CP20 (dạng Extra có chi phí tháo nguyên liệu).
+
+**Còn mở 3 cặp: 77, 78, 79.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
