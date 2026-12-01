@@ -45,7 +45,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 13 | Cá Rô Cầm Dép Lào | Q `vat` | L1 300/200 | Loại bỏ lá này khỏi mộ (chi phí): lượt này, Dung hợp tiếp xúc được dùng thêm nguyên liệu từ tay. | Brainrot Việt tự chế *(lá sáng tác)* |
 | 14 | Lò Đúc Brainrot AI | Phép Sân | — | 1 lần/lượt: tung 1 đồng xu. **Ngửa:** thêm 1 quái Brainrot từ bộ lên tay. **Sấp:** gửi 1 quái Brainrot từ bộ xuống mộ (vẫn có ích cho Dung hợp tiếp xúc). | Nhân vật Brainrot được tạo bằng AI [S1][S3] |
 | 15 | Bảy Câu Prompt | Phép Thường | — | Dung hợp tiếp xúc 1 quái Fusion Brainrot, được dùng nguyên liệu từ tay, sân và mộ. Không tính vào lượt Dung hợp tiếp xúc 1 lần/lượt. | Tác giả Tung Tung Sahur làm nhân vật bằng 7 câu prompt trong 15 phút [S3] |
-| 16 | Đọc Tên Ba Lần | Phép Thường | — | Chỉ dùng khi bạn điều khiển quái Brainrot. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 3 đồng xu. Mỗi mặt ngửa phá 1 lá đối thủ điều khiển, tối đa 2 lá. Nếu cả 3 đều sấp, phá mọi quái Brainrot của bạn. | Trend gọi tên nhân vật lặp đi lặp lại [S1] |
+| 16 | Đọc Tên Ba Lần | Phép Thường | — | Chỉ dùng khi bạn điều khiển quái Brainrot. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 3 đồng xu. Mỗi mặt ngửa phá 1 lá đối thủ điều khiển, tối đa 2 lá. Mỗi mặt sấp: bạn mất 200 LP. Nếu cả 3 đều sấp, phá mọi quái Brainrot của bạn. | Trend gọi tên nhân vật lặp đi lặp lại [S1] |
 | 17 | Tay Chụm Kiểu Ý | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tung 1 đồng xu. **Ngửa:** vô hiệu đòn tấn công và kết thúc Battle Phase. **Sấp:** triệu hồi đặc biệt 1 quái Brainrot từ mộ. | Cử chỉ chụm tay "ma che vuoi?" gắn với meme Ý [KĐ] |
 | 18 | Thuật Toán Đề Xuất | Phép Duy trì | — | 1 lần/lượt: khi bạn tung **đúng 1** đồng xu, bạn được chọn kết quả thay vì tung. Không áp dụng cho hiệu ứng tung nhiều đồng xu. | Video Brainrot lan nhờ thuật toán TikTok [S1] |
 | 19 | Brainrot Lây Lan | Bẫy Duy trì | — | Chọn 1 quái mặt ngửa của đối thủ. Khi lá này còn trên sân, quái đó được coi là quái Brainrot `vat`, và bạn được dùng nó làm nguyên liệu Dung hợp tiếp xúc. Nguyên liệu này bị xáo vào bộ của chủ lá. | Gen Alpha "nhiễm" brainrot [S5][S6] |
@@ -76,7 +76,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 7 | Mèo Trọc Bingus | Q | L4 1400/1400 | Nếu lá này được dùng làm nguyên liệu Synchro: loại bỏ tạm lá này thay vì gửi xuống mộ. | Bingus [S13] |
 | 8 | Mèo Đẩy Ly Khỏi Bàn | Q | L4 1500/1000 | 1 lần/lượt, loại bỏ tạm lá này (chi phí): gửi 1 lá Phép/Bẫy ngửa trên sân xuống mộ. | Mèo gạt đồ khỏi bàn [KĐ] |
 | 9 | Mèo Chất Lỏng | Q | L3 900/1600 | Nếu bạn không có lá nào trong vùng Phép/Bẫy: triệu hồi đặc biệt lá này từ tay. | "Mèo là chất lỏng" (mèo nhét vừa mọi vật chứa) [KĐ] |
-| 10 | Mèo Ngồi Lên Laptop | Q | L2 700/700 | Nhanh: khi đối thủ kích hoạt lá hoặc hiệu ứng bốc bài, gửi lá này từ tay hoặc sân xuống mộ; vô hiệu việc bốc đó. | Mèo nằm lên bàn phím khi chủ làm việc [KĐ] |
+| 10 | Mèo Ngồi Lên Laptop | Q | L2 700/700 | Nhanh: khi đối thủ kích hoạt lá hoặc hiệu ứng bốc bài, gửi lá này từ tay hoặc sân xuống mộ; vô hiệu việc bốc đó. Bộ bài chỉ được có tối đa 2 bản lá này. | Mèo nằm lên bàn phím khi chủ làm việc [KĐ] |
 | 11 | Mèo Lắc Đầu Theo Nhạc | Q | L4 1500/1500 | Quái Mèo bạn điều khiển được +200 ATK cho mỗi quái Mèo khác tên trên sân của bạn. | Vibing Cat [S11] |
 | 12 | Hoàng Thượng Ngủ Trưa | Q | L5 1600/1800 | Khi lá này ở thế thủ, đối thủ không thể chọn nó làm mục tiêu tấn công. 1 lần/lượt, bỏ 1 counter Mạng trên sân của bạn (chi phí): thêm 1 quái Mèo từ mộ lên tay. | Mèo ngủ 16 tiếng/ngày [KĐ] |
 | 13 | Gọi Mãi Không Thèm Quay Lại | Q · **Tag:** `ai-hoi` | L3 1000/1000 | Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển, vô hiệu hiệu ứng đó, rồi loại bỏ tạm lá này. **Liên kết Mèo × Ai Hỏi.** | Mèo không thèm đáp khi bị gọi tên [KĐ] |
@@ -114,14 +114,14 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 9 | Thi Online Treo Thời Khoá Biểu | Q | L2 500/1500 | Khi lá này bị tấn công lúc đang úp: lật lá này lên và đặt 1 Tín chỉ. Lá này không bị phá bởi lần chiến đấu đó. | Nam sinh treo thời khoá biểu trước nhà khi thi online [S16] |
 | 10 | Giảng Đường | Phép Sân | — | 1 lần/lượt: khi bạn triệu hồi quái Sinh Viên, đặt 1 Tín chỉ lên lá này. Khi gọi quái Nghi lễ Sinh Viên, bạn có thể bỏ Tín chỉ trên sân thay vật tế: mỗi Tín chỉ tính là 1 sao. | — |
 | 11 | Bảo Vệ Đồ Án | Phép Nghi lễ | — | Gọi 1 quái Nghi lễ Sinh Viên bằng cách tế quái từ tay hoặc sân, hoặc bỏ Tín chỉ, sao cho tổng sao bằng hoặc lớn hơn sao của quái đó. | Bảo vệ đồ án tốt nghiệp [KĐ] |
-| 12 | Nộp Bài Lúc 23:59 | Phép Nhanh | — | Chỉ dùng ở End Phase của đối thủ: gọi 1 quái Nghi lễ Sinh Viên từ 6 sao trở xuống. Chỉ được bỏ Tín chỉ, không được tế quái. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | Nộp bài sát giờ hạn [KĐ] *(tránh chữ "deadline" vì đã khoá)* |
+| 12 | Nộp Bài Lúc 23:59 | Phép Nhanh | — | Chỉ dùng ở End Phase của đối thủ: gọi 1 quái Nghi lễ Sinh Viên từ 6 sao trở xuống. Chỉ được bỏ Tín chỉ, không được tế quái. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Bộ bài chỉ được có tối đa 2 bản lá này. | Nộp bài sát giờ hạn [KĐ] *(tránh chữ "deadline" vì đã khoá)* |
 | 13 | Học Lại | Phép Thường | — | Bỏ 2 Tín chỉ (chi phí): thêm 1 quái Sinh Viên từ mộ lên tay, rồi bốc 1 lá. | "Học lại", "trả nợ môn" [KĐ] |
 | 14 | 24 Giờ Trước Khi Thi | Phép Thường | — | Chỉ dùng khi tay bạn có từ 2 lá trở xuống: bốc cho tới khi có 4 lá. Bỏ qua Battle Phase của lượt này, và lượt này bạn không thể triệu hồi đặc biệt. Bộ bài chỉ được có 1 bản lá này. | "Me 24 hours before the exam" [S17] |
 | 15 | Phao Thi | Phép Trang bị | — | Quái được trang bị +800 ATK. Khi đối thủ kích hoạt Bẫy: phá lá này ("bị bắt"). | Phao thi [KĐ] |
 | 16 | Cô Ơi Em Ốm | Bẫy Thường | — | Khi quái Sinh Viên bị chọn làm mục tiêu tấn công: vô hiệu đòn tấn công, rồi đặt 1 Tín chỉ. | Xin nghỉ học [KĐ] |
 | 17 | Qua Môn | Bẫy Thường | — | Khi quái Nghi lễ Sinh Viên bị chọn làm mục tiêu bởi hiệu ứng: vô hiệu hiệu ứng đó, rồi đặt 2 Tín chỉ. | "Qua môn" [KĐ] |
 | 18 | Tạch Môn | Bẫy Thường | — | Khi quái Sinh Viên của bạn bị phá: triệu hồi đặc biệt 1 quái Sinh Viên từ 4 sao trở xuống từ bộ. | "Tạch môn" [KĐ] |
-| 19 | Mã Đề Thách Đố | Bẫy Duy trì | — | Mỗi lượt, đối thủ chỉ được thêm lá từ bộ lên tay 1 lần, không tính lần bốc ở Draw Phase. | Mã đề "thách đố" học sinh quay cóp [S18] |
+| 19 | Mã Đề Thách Đố | Bẫy Duy trì | — | Mỗi lượt, đối thủ chỉ được thêm lá từ bộ lên tay 1 lần, không tính lần bốc ở Draw Phase. Bộ bài chỉ được có 1 bản lá này. | Mã đề "thách đố" học sinh quay cóp [S18] |
 | 20 | Kiểm Tra 15 Phút Đột Xuất | Bẫy Thường | — | Đối thủ chọn 1 trong 2: bỏ 1 lá trên tay, hoặc mất 1000 LP. Bạn đặt 1 Tín chỉ. | Kiểm tra 15 phút không báo trước [KĐ] |
 | **R1** | Thủ Khoa | Nghi lễ L8 | 3000/2500 | Gọi bằng một Phép Nghi lễ Sinh Viên. Ở lượt lá này được gọi bằng Nghi lễ, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ. 1 lần/lượt, bỏ 3 Tín chỉ (chi phí): phá 1 lá. | Thủ khoa đầu ra [KĐ] |
 | **R2** | Đồ Án 10 Điểm | Nghi lễ L6 | 2400/2000 | Khi được gọi bằng Nghi lễ: đặt Tín chỉ bằng số quái đã tế. Đối thủ không thể chọn quái Sinh Viên khác làm mục tiêu tấn công. | — |
@@ -155,15 +155,15 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 12 | Hợp Đồng Hôn Nhân Một Năm | Phép Trang bị | — | Trang bị cho 1 quái của đối thủ có sao không vượt quá sao của quái Tổng Tài cao nhất bạn đang điều khiển, rồi chiếm quyền điều khiển quái đó. Nếu quái được mượn bị tế hoặc dùng làm nguyên liệu: bạn mất 1000 LP ("bồi thường hợp đồng"). Ở Standby Phase thứ 2 của bạn kể từ khi kích hoạt: phá lá này ("hết hạn hợp đồng"). Bộ bài chỉ được có 1 bản lá này. | Trope "cưới hợp đồng" [S19] |
 | 13 | Thẻ Đen Không Hạn Mức | Phép Duy trì | — | 1 lần/lượt, trả 1000 LP: triệu hồi hiến tế 1 quái Tổng Tài mà không cần tế. Quái gọi bằng cách này không thể tấn công trực tiếp lượt đó. | Thẻ đen của tổng tài [KĐ] |
 | 14 | Tập Đoàn Đa Quốc Gia | Phép Sân | — | Quái Tổng Tài +300 ATK. 1 lần/lượt, khi bạn triệu hồi hiến tế bằng 2 vật tế: thêm 1 quái Tổng Tài từ 5 sao trở lên từ bộ lên tay. | — |
-| 15 | Ký Séc | Phép Nhanh | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Trả 500 LP: phá 1 lá trên sân. | "Muốn bao nhiêu, cứ điền vào" [KĐ] |
-| 16 | Thu Mua Công Ty | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Trả LP bằng toàn bộ ATK của 1 quái đối thủ: tế ngay quái đó (không chuyển quyền điều khiển trước) để triệu hồi hiến tế 1 quái Tổng Tài từ tay. | Tổng tài thu mua công ty đối thủ [S19] |
+| 15 | Ký Séc | Phép Nhanh | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Trả 500 LP: phá 1 lá trên sân. Bộ bài chỉ được có 1 bản lá này. | "Muốn bao nhiêu, cứ điền vào" [KĐ] |
+| 16 | Thu Mua Công Ty | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Trả LP bằng toàn bộ ATK của 1 quái đối thủ: tế ngay quái đó (không chuyển quyền điều khiển trước) để triệu hồi hiến tế 1 quái Tổng Tài từ tay. Quái được triệu hồi bằng cách này không thể tấn công trong lượt đó. | Tổng tài thu mua công ty đối thủ [S19] |
 | 17 | Đừng Khinh Thiếu Niên Nghèo | Bẫy Thường | — | Chỉ dùng khi LP bạn thấp hơn đối thủ: ngay lập tức triệu hồi hiến tế 1 quái Tổng Tài từ tay, dù đang là lượt đối thủ. | Câu 莫欺少年穷 trong truyện "nghèo lật kèo" [KĐ] |
 | 18 | Cái Tát Giữa Tiệc Đính Hôn | Bẫy Thường | — | Chỉ dùng khi bạn điều khiển quái Tổng Tài. Khi quái đối thủ tuyên bố tấn công: phá quái đó. | Cảnh tát giữa tiệc trong phim ngắn [S19] |
 | 19 | Phong Sát | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt quái từ Extra Deck, nếu bạn điều khiển quái Tổng Tài: phá quái đó. | Trope "phong sát" (tổng tài cấm cửa đối thủ khỏi ngành) [KĐ] |
 | 20 | Hôn Ước Từ Nhỏ | Phép Thường | — | Bỏ 1 lá (chi phí): thêm 1 quái Tổng Tài và 1 quái không phải Tổng Tài có ATK từ 1600 trở xuống từ bộ lên tay. Lượt này bạn không thể triệu hồi đặc biệt. | Trope "hôn ước từ nhỏ" [KĐ] |
 | **E1** | Hội Đồng Quản Trị | Link-3 | 2400 ↙↓↘ | 2+ quái, có ít nhất 1 quái Tổng Tài. Khi lá này còn trên sân, mỗi lượt bạn được triệu hồi thường thêm 1 lần (chỉ quái Tổng Tài). | — |
 | **E2** | Bá Đạo Tổng Tài | Xyz R6 | 2800/2200 | 2 quái 6 sao. Tháo 1 nguyên liệu: lượt này đối thủ không thể kích hoạt hiệu ứng của quái có ATK thấp hơn lá này. | "Bá đạo tổng tài" [S19] |
-| **E3** | Cặp Đôi Ngôn Tình | Fusion L8 | 3000/2500 | 1 quái Tổng Tài + 1 quái "Nữ Chính Trùng Sinh", "Cô Dâu Thế Thân" hoặc "Bạch Nguyệt Quang". Gọi bằng Dung hợp tiếp xúc: tế 2 nguyên liệu trên sân của bạn (không cần phép). Không bị phá bởi hiệu ứng khi bạn có ít nhất 2 lá trên tay. | Kết phim ngôn tình [KĐ] |
+| **E3** | Cặp Đôi Ngôn Tình | Fusion L8 | 3000/2500 | 1 quái Tổng Tài + 1 quái "Nữ Chính Trùng Sinh", "Cô Dâu Thế Thân" hoặc "Bạch Nguyệt Quang". Gọi bằng Dung hợp tiếp xúc: tế 2 nguyên liệu trên sân của bạn (không cần phép). Khi được triệu hồi: thêm 1 quái Tổng Tài từ bộ lên tay ("về chung một nhà"). Không bị phá bởi hiệu ứng khi bạn có ít nhất 2 lá trên tay. | Kết phim ngôn tình [KĐ] |
 | **E4** | Trợ Lý Đặc Biệt | Link-2 | 1500 ←→ | 2 quái có Tộc khác nhau. Khi được triệu hồi Link: thêm 1 quái Tổng Tài từ 4 sao trở xuống từ bộ lên tay. | — |
 | **E5** | Truy Thê Hoả Táng Tràng | Synchro L9 | 3200/2400 | 1 Tuner (hệ Tổng Tài không có Tuner; dùng Con Sen, Tuner Toang…) + 1+ quái Tổng Tài. Khi được triệu hồi Synchro: trả quyền điều khiển của mọi quái bạn đang mượn cho đối thủ, rồi phá chúng; gây 500 sát thương cho đối thủ cho mỗi quái bị phá. | Trope "truy thê hoả táng tràng" (theo đuổi lại vợ cũ sau khi hối hận) [KĐ] |
 
@@ -177,13 +177,13 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 |---|---|---|---|---|---|---|
 | N1 | Thả Haha | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt Bẫy: vô hiệu và phá lá đó. | Nút "Haha" trên Facebook dùng để mỉa mai [S21] |
 | N2 | Tin Nhắn Đã Thu Hồi | Ai Hỏi | Phép Nhanh | — | Chọn 1 lá Phép/Bẫy của bạn trên sân, trả nó về tay ("thu hồi tin nhắn"), rồi bạn có thể úp nó ngay. | "Tin nhắn đã được thu hồi" [KĐ] |
-| N3 | Tắt Bình Luận | Ai Hỏi | Phép Duy trì | — | Mỗi lượt, đối thủ không thể kích hoạt hiệu ứng quái quá 2 lần. | Chủ bài đăng tắt bình luận [KĐ] |
+| N3 | Tắt Bình Luận | Ai Hỏi | Phép Duy trì | — | Mỗi lượt, đối thủ không thể kích hoạt hiệu ứng quái quá 2 lần. Bộ bài chỉ được có 1 bản lá này. | Chủ bài đăng tắt bình luận [KĐ] |
 | N4 | Hỏi Câu Nào Khó Câu Đó | Ai Hỏi | Q | L4 1500/1300 | Khi được triệu hồi: chọn 1 quái của đối thủ; vô hiệu hiệu ứng của quái đó khi lá này còn ngửa trên sân. | — *(lá sáng tác)* |
 | N5 | Thắng Đời | Lật Kèo | P[S2] | L4 1500/1200 | **Pendulum:** nếu LP bạn thấp hơn đối thủ, quái Lật Kèo +300 ATK. **Quái:** nếu bạn điều khiển "Thua Đời", lá này có thể tấn công 2 lần. | Trend "Thắng đời / Thua đời" [S22] |
 | N6 | Thua Đời | Lật Kèo | P[S7] | L3 800/1200 | **Quái:** khi bị phá bởi chiến đấu, gây sát thương cho đối thủ bằng một nửa ATK của quái đã phá lá này. | Trend "Thắng đời / Thua đời" [S22] |
 | N7 | Aura Farming | Lật Kèo | P[S4] | L4 1400/1400 | **Quái:** ở End Phase, nếu lá này không tấn công ở lượt đó, đặt 1 counter Aura lên lá này. Lá này +500 ATK cho mỗi counter Aura. | "Aura farming" (meme 2025; chỉ dùng cụm từ, không vẽ người thật) [S23] |
 | N8 | Bốc Trúng Sít Rịt | Lật Kèo | Phép Thường | — | Chỉ dùng khi LP bạn thấp hơn đối thủ. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 1 đồng xu. **Ngửa:** bốc 3 lá. **Sấp:** bốc 1 lá. | Từ lóng Gen Z 2025 [S24] |
-| N9 | Plus Ultra | Lật Kèo | Phép Nhanh | — | Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +2000 ATK tới hết lượt. | Câu khẩu hiệu "Plus Ultra" (chỉ lấy câu nói) [S25] |
+| N9 | Plus Ultra | Lật Kèo | Phép Nhanh | — | Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +2500 ATK tới hết lượt. | Câu khẩu hiệu "Plus Ultra" (chỉ lấy câu nói) [S25] |
 | N10 | Cơm Nước Gì Chưa Người Đẹp? | Cà Khịa | Q | L3 1200/800 | Khi được triệu hồi: đối thủ chọn 1 trong 2: mất 500 LP, hoặc đổi 1 quái của họ sang thế thủ. | Trend có hơn 116 thương hiệu tham gia [S26] |
 | N11 | Fen Ơi | Cà Khịa | Q | L2 700/500 | Khi được triệu hồi: thêm 1 Phép Dung hợp Cà Khịa từ bộ lên tay. | "Fen ơi" (fen = friend) [S27] |
 | N12 | Clanker | Cà Khịa | Bẫy Thường | — | Khi đối thủ triệu hồi Token hoặc quái Brainrot: phá quái đó và gây 500 sát thương cho đối thủ. **Lá khắc chế Brainrot.** | Từ lóng "clanker" chê robot/AI, năm 2025 [S28] |
@@ -195,7 +195,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | N18 | Bay Màu | Toang | Phép Thường | — | Gửi 2 quái Toang khác tên từ bộ xuống mộ. Lượt này bạn không thể tấn công. | "Bay màu" [KĐ] |
 | N19 | 100 Người Đấu 1 Khỉ Đột | Hội AE | Phép Thường | — | Chỉ dùng khi đối thủ điều khiển đúng 1 quái: triệu hồi tối đa 5 Token "Người" (L1 100/100, Đất). Lượt này các Token không thể tấn công trực tiếp. Token "Người" không thể dùng làm nguyên liệu triệu hồi từ Extra Deck ("đông mà yếu"). | Tranh luận "100 men vs 1 gorilla", được coi là meme lớn nhất 2025 [S30] |
 | N20 | Một Con Khỉ Đột | Hội AE (lá đối) | Q | L8 3000/2500 | Nếu đối thủ điều khiển từ 5 quái trở lên: triệu hồi đặc biệt lá này từ tay. Lá này được tấn công mọi quái của đối thủ, mỗi quái 1 lần. | Cùng meme với N19 [S30] |
-| N21 | Đi Bão | Hội AE | Phép Thường | — | Lượt này, mọi quái Hội AE +300 ATK. Nếu bạn điều khiển từ 4 quái trở lên, 1 quái Hội AE được tấn công trực tiếp. | Đi bão mừng chiến thắng bóng đá [KĐ] |
+| N21 | Đi Bão | Hội AE | Phép Thường | — | Lượt này, mọi quái Hội AE +200 ATK. Nếu bạn điều khiển từ 4 quái trở lên, 1 quái Hội AE được tấn công trực tiếp. | Đi bão mừng chiến thắng bóng đá [KĐ] |
 | N22 | Bàn Nhậu Thiếu Một Người | Hội AE | Q | L3 1000/1000 | Nếu bạn điều khiển đúng 2 quái Hội AE: triệu hồi đặc biệt lá này từ tay. | — *(lá sáng tác, không dùng lại "Kèo nhậu")* |
 
 ### 10b. Lá liên kết chéo mới (5 lá)

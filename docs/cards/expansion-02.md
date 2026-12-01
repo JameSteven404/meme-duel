@@ -18,13 +18,13 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| PN1 | OK. | Ai Hỏi | Phép Nhanh | — | Chỉ dùng khi tay bạn có tối đa 1 lá khác: vô hiệu 1 hiệu ứng đối thủ vừa kích hoạt. | Lá chế "OK. — kích hoạt khi bạn không còn gì để nói" [P1]. *Chỉ lấy chữ "OK", không vẽ nhân vật anime.* |
+| PN1 | OK. | Ai Hỏi | Phép Nhanh | — | Chỉ dùng khi tay bạn có tối đa 2 lá khác: vô hiệu 1 hiệu ứng đối thủ vừa kích hoạt. | Lá chế "OK. — kích hoạt khi bạn không còn gì để nói" [P1]. *Chỉ lấy chữ "OK", không vẽ nhân vật anime.* |
 | PN2 | Đỡ Đòn Đẩy Hướng | Lật Kèo | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng chọn đúng 1 lá bạn điều khiển làm mục tiêu: đổi mục tiêu sang 1 lá khác phù hợp mà đối thủ điều khiển. | Lá chế "Deflect", hình mũi tên bật lại qua gương [P1] |
 | PN3 | Tam Giác Biết Tuốt | Trung lập | Phép Thường | — | Xem tay đối thủ, rồi gửi 1 Phép trong đó xuống mộ. | Lá chế "Card Killer", hình con mắt trên kim tự tháp [P1] |
 | PN4 | Keo Dán Mắt | Trung lập | Phép Nhanh | — | Chọn 1 quái mặt ngửa: quái đó không thể tấn công tới hết lượt kế tiếp. | Lá chế "Keo 502 — làm sạch mắt" [P1] *(không dùng tên thương hiệu)* |
 | PN5 | Điện Thoại Cục Gạch Bất Tử | Hội AE | Q | L2 500/500 | Không bị phá bởi chiến đấu. | Lá chế "Indestructible Nokia" [P1]. Vẽ máy cục gạch chung chung, không logo. |
-| PN6 | Cấm Sủa Bậy | Ai Hỏi | Bẫy Duy trì | — | Đối thủ không thể kích hoạt hiệu ứng của quái trên tay. | Lá chế "Cấm sủa bậy — khu vực không dành cho chó" [P1] |
-| PN7 | Rơi Não | Toang | Phép Thường | — | Thêm 1 Phép từ mộ của bạn lên tay, trừ "Rơi Não" và lá có giới hạn 1 bản/bộ. Lượt này bạn không thể kích hoạt lá cùng tên với lá vừa thêm. | Lá chế "Rơi não — bạn làm rớt não nè" [P1] |
+| PN6 | Cấm Sủa Bậy | Ai Hỏi | Bẫy Duy trì | — | Đối thủ không thể kích hoạt hiệu ứng của quái trên tay. Bộ bài chỉ được có 1 bản lá này. | Lá chế "Cấm sủa bậy — khu vực không dành cho chó" [P1] |
+| PN7 | Rơi Não | Toang | Phép Thường | — | Thêm 1 Phép từ mộ của bạn lên tay, trừ "Rơi Não" và lá có giới hạn 1 bản/bộ. Nếu bạn điều khiển quái Toang: thay vào đó, thêm tối đa 2 Phép khác tên. Lượt này bạn không thể kích hoạt lá cùng tên với lá vừa thêm. | Lá chế "Rơi não — bạn làm rớt não nè" [P1] |
 | PN8 | Né Cực Mạnh | Lật Kèo | Phép Nhanh | — | Khi quái của bạn bị chọn làm mục tiêu tấn công: vô hiệu đòn tấn công. Nếu LP bạn thấp hơn đối thủ, bốc 1 lá. | Lá chế "Né cực mạnh" [P1] |
 | PN9 | Xoá Ký Ức | Trung lập | Phép Nhanh | — | Đối thủ xáo 1 lá ngẫu nhiên trên tay vào bộ, rồi bốc 1 lá. | Lá chế "Forget", hình chiếc bút xoá trí nhớ trong phim [P1] *(chỉ lấy ý "xoá ký ức", không dùng hình phim)* |
 | PN10 | Cầm Chữ L Về | Cà Khịa | Phép Thường | — | Chỉ dùng nếu đối thủ đã nhận từ 2000 sát thương chiến đấu trở lên ở lượt này: gây 1000 sát thương cho đối thủ. Sau đó triệu hồi 1 token "Chữ L" (L1 0/0, Đất) **sang sân đối thủ** ở thế thủ; token này chiếm 1 ô quái của họ. | "Take this L" [P1] |
@@ -45,7 +45,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 | PN25 | Chống Rickroll | Trung lập | Phép Duy trì | — | Hiệu ứng của "Rickroll" (Q6) không áp dụng lên bạn. Khi đối thủ kích hoạt Bẫy Thường: gửi lá này xuống mộ để vô hiệu Bẫy đó. | Lá chế "Rick Roll Protection", "Un-Rick Roll" [P1] |
 | PN26 | Ngươi Không Được Qua! | Trung lập | Bẫy Duy trì | — | Mỗi lượt, đòn tấn công đầu tiên của đối thủ bị vô hiệu. Ở End Phase thứ 2 của đối thủ kể từ khi kích hoạt: phá lá này. | Câu "You shall not pass!" [P1] *(chỉ dùng câu nói, không vẽ nhân vật)* |
 | PN27 | Lợi Thế Địa Hình | Trung lập | Phép Duy trì | — | Mỗi lượt, lần đầu quái của bạn bị tấn công: quái tấn công -700 ATK tới hết Damage Step. | Câu "I have the high ground" [P1] *(chỉ dùng câu nói)* |
-| PN28 | Lâu Đài Tình Ái | Tổng Tài | Phép Duy trì | — | Mỗi lần bạn triệu hồi hiến tế quái Tổng Tài: đặt 1 counter Gạch lên lá này. Khi lá này có 2 counter Gạch: gửi lá này xuống mộ, rồi triệu hồi đặc biệt 1 quái Tổng Tài từ bộ. | Lá chế "Im mồm đi, tao đang xây lâu đài tình ái" [P1] |
+| PN28 | Lâu Đài Tình Ái | Tổng Tài | Phép Duy trì | — | Khi kích hoạt: đặt 1 counter Gạch lên lá này. Mỗi lần bạn triệu hồi hiến tế quái Tổng Tài: đặt 1 counter Gạch lên lá này. Khi lá này có 2 counter Gạch: gửi lá này xuống mộ, rồi triệu hồi đặc biệt 1 quái Tổng Tài từ bộ. | Lá chế "Im mồm đi, tao đang xây lâu đài tình ái" [P1] |
 | PN29 | Bạt Tai Thập Bát Chưởng | Cà Khịa | Phép Thường | — | Trả 1 quái của đối thủ về tay (quái Extra Deck thì về Extra Deck). | Lá chế "Bạt tai thập bát chưởng" [P1] *(không dùng ảnh người thật trên lá gốc)* |
 | PN30 | IQ Căng Cực | Sinh Viên | Q | L4 1600/1000 | Khi được triệu hồi: nếu bạn có từ 3 Tín chỉ trở lên, bốc 1 lá. | Lá chế "IQ căng cực" [P1] *(không dùng ảnh người thật)* |
 | PN31 | Lưu Về Máy | Sinh Viên | Phép Duy trì | — | Khi kích hoạt: đặt 2 Tín chỉ lên lá này. 1 lần/lượt: khi đối thủ kích hoạt Phép, đặt 1 Tín chỉ lên lá này. | Lá chế "Save về điện thoại" (thấy ảnh hay là lưu lại) [P1] |

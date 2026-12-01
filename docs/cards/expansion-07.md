@@ -142,15 +142,15 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 | NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Gửi 1 Token Kẹo Con của bạn xuống mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó ("im đi"), rồi bạn bốc 1 lá. | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
 | NG9 | Full HD Không Che | Phép Thường | — | Đối thủ lật cho bạn xem bài trên tay họ. Nếu trong đó có Bẫy: bạn bốc 1 lá. | Pin "full hd k che" [N5] |
 | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép Nhanh | — | Chọn 1 quái mặt ngửa: đổi ATK và DEF gốc của nó với nhau tới hết lượt. | Pin Thắng Ngọt "'Cuộc sống' is not 'cuộc đời' anymore" [N5] |
-| NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +300 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
-| NG12 | Album "Ng'bthg" (2017) | Phép Duy trì `album` | — | 1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP. | Album *Ng'bthg* (09/09/2017) [N1] |
-| NG13 | Album "3" (2019) | Phép Duy trì `album` | — | Nếu bạn điều khiển từ 3 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con. | Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] |
+| NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +500 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
+| NG12 | Album "Ng'bthg" (2017) | Phép Duy trì `album` | — | 1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP; nếu bạn điều khiển từ 3 Album khác tên trở lên, bạn còn bốc 1 lá. | Album *Ng'bthg* (09/09/2017) [N1] |
+| NG13 | Album "3" (2019) | Phép Duy trì `album` | — | Nếu bạn điều khiển từ 2 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con. | Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] |
 | NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Lần đầu mỗi lượt mỗi Token Kẹo Con của bạn lẽ ra bị phá bởi chiến đấu: nó không bị phá. | Album *Gieo* (2022) [N1][N2] |
 | NG15 | Em Dạo Này | Phép Thường | — | Thêm 1 quái Ngọt từ mộ lên tay ("dạo này ra sao rồi"). | "Em dạo này", Bài hát của năm, Giải Cống hiến 2018 [N1][N2] |
-| NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +500 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
+| NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +500 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). Nếu bạn điều khiển 3 Token Kẹo Con: bốc 1 lá. | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
 | NG17 | Lần Cuối | Bẫy Thường | — | Khi một quái Ngọt của bạn bị phá: triệu hồi đặc biệt nó lại từ mộ. Ở End Phase, loại bỏ nó ("lần cuối"). | "Lần cuối", album *3* [N1] |
 | NG18 | Thấy Chưa | Bẫy Thường | — | Khi đối thủ tuyên bố tấn công: nếu bạn điều khiển 3 Token Kẹo Con, vô hiệu đòn tấn công và kết thúc Battle Phase. | Single "Thấy chưa" (2022) [N1] |
-| NG19 | Không Làm Gì | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chỉ dùng ở Main Phase 1. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
+| NG19 | Không Làm Gì | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chỉ dùng ở Main Phase 1, khi bạn điều khiển quái Ngọt. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
 | NG20 | Concert Ngọt | Phép Thường | — | Triệu hồi đặc biệt quái Ngọt từ 4 sao trở xuống từ tay ở thế thủ. Số quái tối đa bằng số Token Kẹo Con bạn điều khiển (tối đa 3). | Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2] |
 | NG21 | Feat. | Phép Dung hợp | — | Dung hợp 1 quái Dung hợp Ngọt, nguyên liệu lấy từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu. | Kiểu ghi "feat." trên bài hợp tác [KĐ] |
 | **NG-E1** | Ban Nhạc Ngọt | Fusion L8 | 2800/2400 | "Thắng Ngọt" + 2 quái Ngọt. Lá này +300 ATK cho mỗi Album khác tên bạn điều khiển. | Ban nhạc Ngọt (2013–2024) [N1] |
