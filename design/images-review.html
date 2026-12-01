@@ -12,7 +12,7 @@
     .bar select, .item select { font: inherit; padding: 5px 8px; border-radius: 8px; background: var(--bg-2, #1a1a22); color: var(--text); border: 1px solid var(--line); }
     .bar .stats { color: var(--muted); font-size: 13px; margin-right: auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-    .item { display: grid; gap: 8px; padding: 12px; justify-items: center; border: 2px solid transparent; }
+    .item { content-visibility: auto; contain-intrinsic-size: auto 640px; display: grid; gap: 8px; padding: 12px; justify-items: center; border: 2px solid transparent; }
     .item[data-status="approved"] { border-color: #2fa36b; }
     .item[data-status="rejected"] { border-color: #d9472c; opacity: .6; }
     .item .meta { font-size: 12px; color: var(--muted); width: 100%; overflow-wrap: anywhere; }
@@ -26,7 +26,7 @@
 <body>
   <main>
     <h1 class="meme-title" style="font-size:40px">Duyệt ảnh lá bài</h1>
-    <p class="help">Mỗi lá hiện bằng khung lá thật với ảnh ứng viên đang chọn. <b>Đổi ứng viên</b> để xem ảnh khác, <b>Duyệt</b> để chọn ảnh đó, <b>Loại</b> nếu không ảnh nào hợp. Ô chọn bên dưới mỗi lá đổi kiểu cắt ảnh vào ô vuông (giữ chữ, giữ mặt nhân vật). Nhãn <b>low-res</b> là ảnh gốc có cạnh ngắn dưới 840px. Lựa chọn được lưu tạm trong trình duyệt này. Xong thì bấm <b>Xuất kết quả</b> và gửi lại file <code>approved.json</code>.</p>
+    <p class="help">Mỗi lá hiện bằng khung lá thật với ảnh ứng viên đang chọn. <b>Đổi ứng viên</b> để xem ảnh khác, <b>Duyệt</b> để chọn ảnh đó, <b>Loại</b> nếu không ảnh nào hợp. Ô chọn bên dưới mỗi lá đổi kiểu cắt ảnh vào ô vuông (giữ chữ, giữ mặt nhân vật). Nhãn <b>low-res</b> là ảnh gốc có cạnh ngắn dưới 840px. Lựa chọn được lưu tạm trong trình duyệt này. Muốn duyệt nhanh: lọc theo một hệ, xem lướt, loại hoặc đổi những lá không ổn, rồi bấm <b>Duyệt hết lá đang hiện</b> (bỏ qua ảnh trùng hoặc chưa ai xem). Xong thì bấm <b>Xuất kết quả</b> và gửi lại file <code>approved.json</code>.</p>
     <div class="bar panel">
       <select id="f-group" aria-label="Lọc theo hệ hoặc file"></select>
       <select id="f-status" aria-label="Lọc theo trạng thái">
@@ -37,6 +37,7 @@
         <option value="noimg">Không có ảnh</option>
       </select>
       <span class="stats" id="stats"></span>
+      <button class="btn" id="bulk" title="Duyệt ảnh đang chọn cho mọi lá chưa duyệt đang hiện theo bộ lọc">Duyệt hết lá đang hiện</button>
       <button class="btn btn--primary" id="export">Xuất kết quả</button>
     </div>
     <div class="grid" id="grid"></div>

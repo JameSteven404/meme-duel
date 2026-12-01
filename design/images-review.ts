@@ -32,9 +32,15 @@ const stats = document.getElementById('stats')!;
 
 // Gộp mọi manifest*.json: manifest.json (đợt 1) + manifest-expansion-XX.json do các phiên mở rộng tự ghi.
 // Danh sách file chốt lúc build; ảnh vẫn nạp từ public lúc chạy. Lá trùng id: manifest sau ghi đè.
-const manifests = import.meta.glob<{ cards: Entry[] }>('../public/cards/_candidates/manifest*.json', { eager: true, import: 'default' });
+// Không nhúng (eager): một manifest hỏng sẽ làm hỏng cả build Pages. Lúc build chỉ lấy tên file, lúc chạy mới tải;
+// file hỏng/thiếu thì bỏ qua và báo trong console.
+const MANIFESTS = Object.keys(import.meta.glob('../public/cards/_candidates/manifest*.json')).sort();
+const lists = await Promise.all(MANIFESTS.map((p) =>
+  fetch(BASE + p.replace(/^(\.\.\/)+public\//, ''))
+    .then((r) => (r.ok ? (r.json() as Promise<{ cards?: Entry[] }>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+    .catch((err) => { console.warn(`Bỏ qua ${p}:`, err); return { cards: [] as Entry[] }; })));
 const byId = new Map<string, Entry>();
-for (const path of Object.keys(manifests).sort()) for (const e of manifests[path].cards ?? []) byId.set(e.id, { ...e, candidates: e.candidates ?? [], view: e.view ?? { id: e.id, name: e.name, kind: 'monster', tags: [] } });
+for (const m of lists) for (const e of m.cards ?? []) byId.set(e.id, { ...e, candidates: e.candidates ?? [], view: e.view ?? { id: e.id, name: e.name, kind: 'monster', tags: [] } });
 const entries: Entry[] = [...byId.values()];
 // Ảnh trùng giữa các manifest khác nhau: script chỉ bắt được trùng trong một lần chạy, nên so URL gốc ở đây.
 const firstByUrl = new Map<string, string>();
@@ -83,7 +89,7 @@ function card(e: Entry): HTMLElement {
   const acts = h('<div class="acts"></div>');
   const btn = (label: string, cls: string, fn: () => void) => {
     const b = h<HTMLButtonElement>(`<button class="btn btn--sm ${cls}">${label}</button>`);
-    b.onclick = () => { fn(); save(); render(); };
+    b.onclick = () => { fn(); save(); el.replaceWith(card(e)); updateStats(); };
     acts.append(b);
   };
   btn(c.status === 'approved' ? 'Đã duyệt ✓' : 'Duyệt', 'btn--primary', () => { state[e.id] = { ...c, status: 'approved' }; });
@@ -91,21 +97,39 @@ function card(e: Entry): HTMLElement {
   btn(c.status === 'rejected' ? 'Đã loại' : 'Loại', 'btn--danger', () => { state[e.id] = { ...c, status: 'rejected' }; });
   el.append(acts);
   const sel = h<HTMLSelectElement>(`<select aria-label="Kiểu cắt ảnh">${CROPS.map(([v, l]) => `<option value="${v}"${v === crop ? ' selected' : ''}>${l}</option>`).join('')}</select>`);
-  sel.onchange = () => { state[e.id] = { ...c, crop: sel.value as Crop }; save(); render(); };
+  sel.onchange = () => { state[e.id] = { ...c, crop: sel.value as Crop }; save(); el.replaceWith(card(e)); updateStats(); };
   el.append(sel);
   return el;
 }
 
-function render(): void {
-  const g = fGroup.value, s = fStatus.value;
-  const shown = entries.filter((e) =>
-    (!g || (g.startsWith('sys:') ? `sys:${e.system}` === g : `file:${e.file}` === g)) && (!s || statusOf(e) === s));
-  grid.replaceChildren(...shown.map(card));
+let shown: Entry[] = [];
+function updateStats(): void {
   const n = (st: string) => entries.filter((e) => statusOf(e) === st).length;
   stats.textContent = `${entries.length} lá · ${n('approved')} duyệt · ${n('rejected')} loại · ${n('pending')} chưa duyệt · ${n('noimg')} không có ảnh · đang hiện ${shown.length}`;
 }
+function render(): void {
+  const g = fGroup.value, s = fStatus.value;
+  shown = entries.filter((e) =>
+    (!g || (g.startsWith('sys:') ? `sys:${e.system}` === g : `file:${e.file}` === g)) && (!s || statusOf(e) === s));
+  grid.replaceChildren(...shown.map(card));
+  updateStats();
+}
 fGroup.onchange = fStatus.onchange = render;
 render();
+
+// Duyệt nhanh: duyệt ảnh đang chọn của mọi lá CHƯA DUYỆT đang hiện (theo bộ lọc). Lá đã loại / đã duyệt giữ nguyên.
+// Ảnh nghi vấn (trùng, chưa ai xem) bị bỏ qua để người duyệt xem riêng.
+document.getElementById('bulk')!.onclick = () => {
+  const risky = (e: Entry) => { const c = e.candidates[choice(e).pick]; return !c || !!c.dupOf || c.seen === false || (c.note ?? '').startsWith('audit-reject'); };
+  const todo = shown.filter((e) => statusOf(e) === 'pending' && !risky(e));
+  const skipped = shown.filter((e) => statusOf(e) === 'pending' && risky(e)).length;
+  if (!todo.length) { alert('Không còn lá chưa duyệt (an toàn) trong danh sách đang hiện.'); return; }
+  if (!confirm(`Duyệt ảnh đang chọn cho ${todo.length} lá chưa duyệt đang hiện?` + (skipped ? `
+(${skipped} lá có ảnh trùng hoặc chưa ai xem sẽ được bỏ qua để bạn xem riêng.)` : ''))) return;
+  for (const e of todo) state[e.id] = { ...choice(e), status: 'approved' };
+  save();
+  render();
+};
 
 document.getElementById('export')!.onclick = () => {
   const approved = entries.filter((e) => statusOf(e) === 'approved').map((e) => {
