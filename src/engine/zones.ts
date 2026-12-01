@@ -50,7 +50,11 @@ export function moveCard(
   const c = s.cards[uid];
   const events: GameEvent[] = [];
   const from = c.zone;
-  if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(c.tokenDef ?? s.db[c.defId])) to = 'extra';
+  const def = c.tokenDef ?? s.db[c.defId];
+  if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(def)) to = 'extra';
+  // Pendulum ngửa trên sân sắp vào mộ thì vào Extra Deck ngửa, không phát sentToGrave.
+  const pendulumUp = to === 'gy' && isField(from) && c.faceUp && !!def.pendulum && !c.token;
+  if (pendulumUp) to = 'extra';
   if (isField(to)) {
     // Kiểm tra ô đích trước khi gỡ lá, để lỗi không làm mất lá.
     const p = opts.controller ?? c.controller;
@@ -90,7 +94,7 @@ export function moveCard(
     const arr = s.players[c.owner][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
     else arr.push(uid);
-    c.faceUp = to === 'extra' ? false : opts.faceUp ?? to !== 'deck'; // shortcut: Pendulum ngửa trong Extra (kế hoạch 4) cần bỏ ép úp
+    c.faceUp = to === 'extra' ? pendulumUp : opts.faceUp ?? to !== 'deck';
     if (to !== 'gy' && to !== 'banished') c.properlySummoned = false; // về Extra Deck, tay hoặc bộ bài
   }
   if (from !== to) c.moveSeq++;

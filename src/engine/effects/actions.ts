@@ -5,6 +5,7 @@ import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
 import { attach, detach, hostOf } from '../overlay';
+import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
@@ -303,6 +304,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       events.push(...detach(s, ctx.source, list));
       break;
     }
+    case 'placeInPendulumZone':
+      for (const u of targets) {
+        // shortcut: luôn chọn ô trái trước, nâng thành prompt khi lá nào cần chọn bên
+        const index = PENDULUM_ZONES.find(i => s.players[ctx.controller].stz[i] === null);
+        if (index === undefined || !defOf(s, u).pendulum) continue;
+        events.push(...moveCard(s, u, 'stz', { index, faceUp: true, controller: ctx.controller }));
+        s.log.push(`${who(ctx.controller)} đặt ${defOf(s, u).name} vào Vùng Pendulum.`);
+      }
+      break;
     case 'winGame':
       s.winner = ctx.controller;
       s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);

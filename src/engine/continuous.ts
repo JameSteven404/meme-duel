@@ -1,7 +1,8 @@
 import type { EffectDef, StaticDef } from '../cards/schema';
 import { evalAmount } from './effects/amount';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, matches } from './effects/filter';
+import { defOf, isNegated, kindOf, matches } from './effects/filter';
+import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameState } from './types';
 
 const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
@@ -14,8 +15,10 @@ function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
   const out: { src: number; eff: EffectDef }[] = [];
   for (const c of Object.values(s.cards)) {
     if (!c.faceUp || !ON_FIELD.includes(c.zone) || isNegated(s, c.uid)) continue;
-    for (const eff of defOf(s, c.uid).effects)
+    for (const i of liveEffectIndices(s, c.uid)) {
+      const eff = effectAt(defOf(s, c.uid), i)!;
       if (eff.type === 'continuous' && evalCondition(s, c.controller, eff.condition, c.uid)) out.push({ src: c.uid, eff });
+    }
   }
   return out;
 }
@@ -75,7 +78,7 @@ export function hasStatic(s: GameState, uid: number, k: StaticDef): boolean {
 export function isUnaffected(s: GameState, uid: number, byUid: number): boolean {
   const by = s.cards[byUid];
   if (!by || !s.cards[uid] || uid === byUid) return false;
-  const kind = defOf(s, byUid).kind;
+  const kind = kindOf(s, byUid);
   return (kind === 'trap' && hasStatic(s, uid, 'unaffectedByTraps'))
     || (kind === 'monster' && hasStatic(s, uid, 'unaffectedByOtherMonsters'))
     || (by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponent'));

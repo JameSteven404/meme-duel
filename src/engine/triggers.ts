@@ -1,8 +1,9 @@
-import { continueActivation, costNeedsPrompt, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
+import { activationEvent, continueActivation, costNeedsPrompt, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated } from './effects/filter';
+import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 
 export type { PendingTrigger };
@@ -19,7 +20,9 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
   if (s.winner !== null) return;
   events.forEach((e, i) => {
     for (const c of Object.values(s.cards)) {
-      defOf(s, c.uid).effects.forEach((eff, k) => {
+      const d = defOf(s, c.uid);
+      liveEffectIndices(s, c.uid).forEach(k => {
+        const eff = effectAt(d, k)!;
         const self = e.card === c.uid;
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
@@ -42,7 +45,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
   if (!s.cards[t.uid]) return false;
   const def = defOf(s, t.uid);
-  const eff = def.effects[t.effectIndex];
+  const eff = effectAt(def, t.effectIndex)!;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(`${def.id}:${t.effectIndex}`))
     && evalCondition(s, t.controller, eff.condition, t.uid) && modeOptions(s, t.controller, t.uid, eff).length > 0;
 }
@@ -51,7 +54,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
 function pushTrigger(s: GameState, t: PendingTrigger): void {
   const c = s.cards[t.uid];
   const def = defOf(s, t.uid);
-  const eff = def.effects[t.effectIndex];
+  const eff = effectAt(def, t.effectIndex)!;
   const p = t.controller;
   const pl = s.players[p];
   const key = `${def.id}:${t.effectIndex}`;
@@ -60,8 +63,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
   const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
   const events: GameEvent[] = costPending ? [] : payCost(s, t.uid, p, eff, []);
-  const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
-  events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: kind, player: p, card: t.uid, from: c.zone });
+  events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
     eventCard: t.eventCard, trigger: true, costPending });

@@ -9,7 +9,7 @@ export function viewFor(s: GameState, p: PlayerId): PlayerView {
   const { db: _db, rng: _rng, seed: _seed, cards, ...rest } = structuredClone(s);
   const out: PlayerView = { ...rest, cards: {} };
   for (const c of Object.values(cards)) {
-    // Extra Deck đối thủ (úp mặt) chỉ lộ số lá. Kế hoạch 4: quái Pendulum ngửa trong Extra lộ qua chính nhánh !c.faceUp này.
+    // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.
     const host = c.zone === 'overlay' ? cards[hostOf(s, c.uid) ?? -1] : undefined;
     const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || !c.faceUp))

@@ -4,6 +4,7 @@ import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from '
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
+import { effectAt, placePendulum } from './pendulum';
 import { isLegal } from './legal';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
 import { startSynchro, synchroStep } from './synchro';
@@ -31,6 +32,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       break;
     case 'activate':
       events = activate(s, p, a.uid, a.effectIndex);
+      break;
+    case 'placePendulum':
+      events = placePendulum(s, p, a.uid, a.index);
       break;
     case 'pass':
       events = pass(s, p);
@@ -64,7 +68,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
-  if (a.type === 'activate') pushLinkEvents(s, events);
+  if (a.type === 'activate' || a.type === 'placePendulum') pushLinkEvents(s, events);
   // nextPhase mà đối thủ được hỏi trước (chưa đổi pha): giữ event để đối thủ còn phản hồi được.
   else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
     s.eventsThisStep = events;
@@ -131,7 +135,7 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'cost': {
       const link = s.chain[s.chain.length - 1];
       link.costPending = false;
-      const events = payCost(s, link.uid, p, defOf(s, link.uid).effects[link.effectIndex], choice);
+      const events = payCost(s, link.uid, p, effectAt(defOf(s, link.uid), link.effectIndex)!, choice);
       continueActivation(s);
       return events;
     }

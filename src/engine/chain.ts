@@ -2,6 +2,7 @@ import { canActivate } from './activate';
 import { IllegalActionError } from './apply';
 import { runAction, type EffectCtx } from './effects/actions';
 import { defOf } from './effects/filter';
+import { effectAt, liveEffectIndices } from './pendulum';
 import { passBattleWindow } from './battle';
 import { advancePhase } from './phases';
 import { finishSummon } from './summon';
@@ -18,7 +19,7 @@ export function givePriority(s: GameState, p: PlayerId): void {
 }
 
 export const hasResponse = (s: GameState, p: PlayerId): boolean =>
-  Object.values(s.cards).some(c => c.controller === p && defOf(s, c.uid).effects.some((_, i) => canActivate(s, p, c.uid, i)));
+  Object.values(s.cards).some(c => c.controller === p && liveEffectIndices(s, c.uid).some(i => canActivate(s, p, c.uid, i)));
 
 /** Người có lượt muốn đổi pha: đối thủ có hiệu ứng Speed ≥ 2 dùng được thì hỏi priority trước, không thì đổi pha ngay. */
 export function requestNextPhase(s: GameState): GameEvent[] {
@@ -82,12 +83,12 @@ export function resolveChain(s: GameState): GameEvent[] {
     const i = s.chain.length - 1;
     const link = s.chain[i];
     const def = defOf(s, link.uid);
-    const eff = def.effects[link.effectIndex];
+    const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
     else {
       const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
         eventCard: link.eventCard, chainIndex: i, roll: r.roll };
-      const actions = eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
+      const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
       for (; r.action < actions.length; r.action++) {
         events.push(...runAction(s, ctx, actions[r.action]));
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
@@ -99,10 +100,18 @@ export function resolveChain(s: GameState): GameEvent[] {
     checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve
     if (s.winner !== null) { delete s.resolving; return events; }
     const c = s.cards[link.uid];
+    // Lá Pendulum (kind monster) ở lại ô; việc đặt nó bị vô hiệu thì nó bị phá (về Extra Deck ngửa, zones.ts).
     if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
       r.cleanup.push({ uid: link.uid, seq: c.moveSeq });
+    else if (link.effectIndex === -1 && link.negated && c.zone === 'stz') r.cleanup.push({ uid: link.uid, seq: c.moveSeq, destroy: true });
   }
-  for (const { uid, seq } of r.cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy').map(e => ({ ...e, cleanup: true as const })));
+  for (const { uid, seq, destroy } of r.cleanup) {
+    const c = s.cards[uid];
+    if (c.moveSeq !== seq) continue;
+    const ev: GameEvent[] = destroy ? [{ type: 'destroyed', player: c.controller, card: uid, from: c.zone }] : [];
+    if (destroy) s.log.push(`${defOf(s, uid).name} bị phá huỷ.`);
+    events.push(...[...ev, ...moveCard(s, uid, 'gy')].map(e => ({ ...e, cleanup: true as const })));
+  }
   // Tiếp tục sau prompt: applyAction không ghi event của respond, nên ghi ở đây cả phần đã phát trước khi dừng.
   if (resumed) s.eventsThisStep = [...r.events, ...events];
   delete s.resolving;

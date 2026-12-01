@@ -3,6 +3,7 @@ import { attackTargets } from './battle';
 import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import { combos } from './fusion';
+import { liveEffectIndices, PENDULUM_ZONES } from './pendulum';
 import { tributesNeeded } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
@@ -18,7 +19,7 @@ const own = monstersOf;
 
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
-    defOf(s, c.uid).effects.flatMap((_, i) => (canActivate(s, p, c.uid, i) ? [{ type: 'activate' as const, uid: c.uid, effectIndex: i }] : [])));
+    liveEffectIndices(s, c.uid).flatMap(i => (canActivate(s, p, c.uid, i) ? [{ type: 'activate' as const, uid: c.uid, effectIndex: i }] : [])));
 }
 
 /**
@@ -48,6 +49,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     const free = pl.mmz.filter(x => x === null).length;
     for (const u of pl.hand) {
       const def = defOf(s, u);
+      // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
+      if (def.pendulum) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
       if (def.kind !== 'monster') {
         if (def.subtype === 'field' || pl.stz.includes(null)) out.push({ type: 'setSpellTrap', uid: u });
         continue;

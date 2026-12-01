@@ -3,8 +3,9 @@ import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { candidates, defOf, isNegated, matches } from './effects/filter';
+import { candidates, defOf, isNegated, kindOf, matches } from './effects/filter';
 import { fusionOptions } from './fusion';
+import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
 import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
 import { moveCard } from './zones';
@@ -93,7 +94,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   const c = s.cards[uid];
   if (!c || s.winner !== null || c.controller !== p) return false;
   const def = defOf(s, uid);
-  const eff = def.effects[effectIndex];
+  const eff = effectAt(def, effectIndex);
   if (!eff) return false;
   const speed = speedOf(def, eff);
 
@@ -108,7 +109,11 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (!acts.length || !acts.every(a => DAMAGE_STEP_OK.includes(a.type))) return false;
   }
 
-  if (def.kind === 'monster') {
+  if (effectIndex >= PENDULUM_BASE) {
+    // Hiệu ứng Pendulum: chỉ ở ô Pendulum; ignition Tốc độ 1, quick Tốc độ 2 (speedOf).
+    if (!inPendulumZone(s, uid) || isNegated(s, uid) || (eff.type !== 'ignition' && eff.type !== 'quick')) return false;
+  } else if (inPendulumZone(s, uid)) return false; // ở ô Pendulum thì hiệu ứng quái không có hiệu lực
+  else if (def.kind === 'monster') {
     if (eff.type !== 'ignition' && eff.type !== 'quick') return false;
     // from: vùng lá phải đang ở (vd hand trap); không khai báo thì chỉ dùng trên sân.
     const from: Zone[] = eff.from === undefined ? ['mmz', 'emz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
@@ -141,7 +146,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   if (!canActivate(s, p, uid, effectIndex)) throw new IllegalActionError('Không thể kích hoạt hiệu ứng này lúc này.');
   const c = s.cards[uid];
   const def = defOf(s, uid);
-  const eff = def.effects[effectIndex];
+  const eff = effectAt(def, effectIndex)!;
   const eventCard = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e))?.card : undefined;
   const from = c.zone;
   s.prompt = null;
@@ -157,11 +162,16 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
-  const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
-  events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: kind, player: p, card: uid, from });
+  events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: activationEvent(s, uid), player: p, card: uid, from });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
   continueActivation(s);
   return events;
+}
+
+/** Event kích hoạt theo loại lá lúc này (hiệu ứng Pendulum trong ô Pendulum là kích hoạt Phép). */
+export function activationEvent(s: GameState, uid: number): 'activateSpell' | 'activateTrap' | 'activateMonsterEffect' {
+  const k = kindOf(s, uid);
+  return k === 'spell' ? 'activateSpell' : k === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
 }
 
 export function payCost(s: GameState, uid: number, p: PlayerId, eff: EffectDef, targets: number[]): GameEvent[] {
@@ -182,7 +192,7 @@ function fizzle(s: GameState, link: ChainLink): void {
 export function continueActivation(s: GameState): void {
   const link = s.chain[s.chain.length - 1];
   const p = link.controller;
-  const eff = defOf(s, link.uid).effects[link.effectIndex];
+  const eff = effectAt(defOf(s, link.uid), link.effectIndex)!;
   const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number) => {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };

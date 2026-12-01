@@ -1,9 +1,13 @@
-import type { CardDef, Filter } from '../../cards/schema';
+import type { CardDef, CardKind, Filter } from '../../cards/schema';
 import { currentAtk, hasStatic } from '../continuous';
 import { levelOf } from '../overlay';
+import { inPendulumZone } from '../pendulum';
 import type { GameState, PlayerId } from '../types';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
+
+/** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
+export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
 
 /** Lá có khớp filter không, nhìn từ phía viewer ("self" = viewer). Không xét luật chọn mục tiêu. */
 export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, sourceUid?: number): boolean {
@@ -18,7 +22,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     // Dữ liệu lá dùng zone 'mmz' cho "quái trên sân"; quái trong EMZ cũng đang trên sân (Master Rule 2020).
     if (!zs.includes(c.zone) && !(c.zone === 'emz' && zs.includes('mmz'))) return false;
   }
-  if (f.kind !== undefined && d.kind !== f.kind) return false;
+  if (f.kind !== undefined && kindOf(s, uid) !== f.kind) return false;
+  if (f.pendulum !== undefined && !!d.pendulum !== f.pendulum) return false;
   if (f.tag !== undefined && !d.tags.includes(f.tag)) return false;
   if (f.id !== undefined && d.id !== f.id) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
