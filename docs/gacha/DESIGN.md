@@ -8,7 +8,7 @@ Ngày: 2026-12-01 · Phiên: gacha · Nghiên cứu: `RESEARCH.md` · Prototype:
 
 Mọi chế độ chỉ dùng lá đã mở hoặc đã tạo. Hệ quả cần làm khi nối vào trò chơi:
 - Spec mục 10 (xây bộ tự do) phải sửa theo quyết định này. Phiên gacha không sửa spec; việc này để phiên sở hữu spec làm.
-- Màn Xây bộ (`design/deck.html`) cần lọc theo bộ sưu tập và giới hạn số bản theo số đã có. Gacha có sẵn `src/ui/gacha/owned.ts` (`ownedCopies()`, `deckLimit()`) để màn đó đọc bộ sưu tập.
+- Màn Xây bộ (`design/deck.html`) cần lọc theo bộ sưu tập và giới hạn số bản theo số đã có. **Đã nối** (commit 21bcbc9): `design/deck.ts` đọc kho thật bằng `parseCatalog` và bộ sưu tập qua `src/ui/gacha/owned.ts` (`ownedCopies()`, `deckLimit()`); mỗi lá tối đa min(3, số bản đang có), lá chưa có xám kèm 🔒, lọc "Chỉ lá đã có" bật sẵn. Trận đấu (engine) chưa kiểm bộ theo bộ sưu tập; việc đó cần làm khi nối bộ đã lưu vào trận.
 - Người mới cần đủ lá để ghép một bộ 40 lá ngay, nên có **bộ khởi đầu** (mục 4a, đã chốt).
 - Vì bộ sưu tập nằm ở localStorage nên đây là luật danh dự giữa bạn bè, không chống gian lận được.
 
