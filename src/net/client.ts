@@ -17,7 +17,7 @@ export async function joinGame(o: { conn: Conn; me: Hello; confirm: ConfirmCusto
   const rejects = new Set<(r: string) => void>();
   conn.onMessage((m: Msg) => {
     if (m.t === 'view') {
-      current = { view: m.view, actions: m.legal };
+      current = { view: m.view, actions: m.legal, stats: m.stats };
       matchId = m.matchId;
       first?.(current);
       first = null;

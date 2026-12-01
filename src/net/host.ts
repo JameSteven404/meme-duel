@@ -82,7 +82,7 @@ export async function startHost(o: { conn: Conn; me: Hello; confirm: ConfirmCust
   const hub = statusHub(conn);
   const matchId = `net-${[...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('')}`;
   match.subscribe(1, (mv, events) => {
-    if (hub.status().phase === 'playing') conn.send({ v: 1, t: 'view', matchId, view: mv.view, legal: mv.actions, events });
+    if (hub.status().phase === 'playing') conn.send({ v: 1, t: 'view', matchId, view: mv.view, legal: mv.actions, events, stats: mv.stats ?? {} });
   });
   conn.onMessage(m => {
     if (hub.status().phase !== 'playing') return;
