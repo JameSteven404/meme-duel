@@ -330,46 +330,6 @@
    "failed": []
   },
   {
-   "id": "ghibli-hoa-moi-thu",
-   "code": "AT11",
-   "name": "Ghibli Hoá Mọi Thứ",
-   "meme": "Trend ảnh kiểu Ghibli bằng ChatGPT (3/2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=fmmrmIzIZaw. *Chỉ dùng tên trend.*",
-   "system": "AI & Công Nghệ",
-   "file": "expansion-28.md",
-   "view": {
-    "id": "ghibli-hoa-moi-thu",
-    "name": "Ghibli Hoá Mọi Thứ",
-    "kind": "spell",
-    "tags": [
-     "ai-tech"
-    ]
-   },
-   "origin": null,
-   "candidates": [],
-   "skip": "thumbnail có ảnh Ghibli hoá một lãnh đạo chính trị thật; cần tìm ảnh khác",
-   "failed": []
-  },
-  {
-   "id": "vibe-coding",
-   "code": "AT12",
-   "name": "Vibe Coding",
-   "meme": "Trào lưu \"vibe coding\" (2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=hZxU4A3F9T4",
-   "system": "AI & Công Nghệ",
-   "file": "expansion-28.md",
-   "view": {
-    "id": "vibe-coding",
-    "name": "Vibe Coding",
-    "kind": "spell",
-    "tags": [
-     "ai-tech"
-    ]
-   },
-   "origin": null,
-   "candidates": [],
-   "skip": "mặt người bình thường; cần tìm ảnh khác",
-   "failed": []
-  },
-  {
    "id": "da-thu-tat-di-bat-lai-chua",
    "code": "AT13",
    "name": "Đã Thử Tắt Đi Bật Lại Chưa?",
@@ -439,26 +399,6 @@
     }
    ],
    "skip": null,
-   "failed": []
-  },
-  {
-   "id": "404-not-found",
-   "code": "AT15",
-   "name": "404 Not Found",
-   "meme": "Lỗi 404 [KĐ] · ảnh: https://www.youtube.com/watch?v=gM4tSbc9hc8",
-   "system": "AI & Công Nghệ",
-   "file": "expansion-28.md",
-   "view": {
-    "id": "404-not-found",
-    "name": "404 Not Found",
-    "kind": "trap",
-    "tags": [
-     "ai-tech"
-    ]
-   },
-   "origin": null,
-   "candidates": [],
-   "skip": "thumbnail sai chủ đề (chữ Sweatshirt); cần tìm ảnh khác",
    "failed": []
   },
   {
@@ -665,6 +605,114 @@
    "failed": []
   },
   {
+   "id": "ghibli-hoa-moi-thu",
+   "code": "AT11",
+   "name": "Ghibli Hoá Mọi Thứ",
+   "meme": "Trend ảnh kiểu Ghibli bằng ChatGPT (3/2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=fmmrmIzIZaw. *Chỉ dùng tên trend.*",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ghibli-hoa-moi-thu",
+    "name": "Ghibli Hoá Mọi Thứ",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ghibli-hoa-moi-thu-1.webp",
+     "url": "https://i.ytimg.com/vi/Jkei1sr2oC4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Jkei1sr2oC4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: tranh hoạt hình kiểu Ghibli (WorkspaceAI), không có người thật. Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87062,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vibe-coding",
+   "code": "AT12",
+   "name": "Vibe Coding",
+   "meme": "Trào lưu \"vibe coding\" (2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=hZxU4A3F9T4",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "vibe-coding",
+    "name": "Vibe Coding",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "vibe-coding-1.webp",
+     "url": "https://i.ytimg.com/vi/Tw18-4U7mts/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Tw18-4U7mts",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: thumbnail VIBE coder (Fireship), có diễn viên hoá trang. Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "404-not-found",
+   "code": "AT15",
+   "name": "404 Not Found",
+   "meme": "Lỗi 404 [KĐ] · ảnh: https://www.youtube.com/watch?v=gM4tSbc9hc8",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "404-not-found",
+    "name": "404 Not Found",
+    "kind": "trap",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "404-not-found-1.webp",
+     "url": "https://i.ytimg.com/vi/ehtp3IKkppk/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ehtp3IKkppk",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: trang lỗi 404 hài. Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22112,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
    "id": "biet-tuot",
    "code": "AT-E1",
    "name": "Biết Tuốt",
@@ -680,8 +728,24 @@
     ]
    },
    "origin": null,
-   "candidates": [],
-   "skip": "chưa có ảnh",
+   "candidates": [
+    {
+     "file": "biet-tuot-1.webp",
+     "url": "https://i.ytimg.com/vi/ZZoT005p8ko/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZZoT005p8ko",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: thumbnail When ChatGPT is confidently wrong (Pluralsight). Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64394,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -700,8 +764,24 @@
     ]
    },
    "origin": null,
-   "candidates": [],
-   "skip": "chưa có ảnh",
+   "candidates": [
+    {
+     "file": "may-ve-sau-ngon-1.webp",
+     "url": "https://i.ytimg.com/vi/9CwuHLngh2k/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9CwuHLngh2k",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: AI vẽ hot dog thành chó đỏ. Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59630,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -720,8 +800,24 @@
     ]
    },
    "origin": null,
-   "candidates": [],
-   "skip": "chưa có ảnh",
+   "candidates": [
+    {
+     "file": "ao-giac-tu-tin-1.webp",
+     "url": "https://i.ytimg.com/vi/nLbaUhEAx5c/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=nLbaUhEAx5c",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: HALLUCINATION it s a feature (Moveworks). Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71786,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -740,8 +836,24 @@
     ]
    },
    "origin": null,
-   "candidates": [],
-   "skip": "ảnh AI Người Nhện, không khớp chủ đề card đồ hoạ; cần tìm ảnh khác",
+   "candidates": [
+    {
+     "file": "sieu-may-tinh-card-do-hoa-1.webp",
+     "url": "https://i.ytimg.com/vi/DFKdU6AIseI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DFKdU6AIseI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: trung tâm dữ liệu GPU (NVIDIA). Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 74230,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -760,8 +872,24 @@
     ]
    },
    "origin": null,
-   "candidates": [],
-   "skip": "chưa có ảnh",
+   "candidates": [
+    {
+     "file": "tro-ly-ao-1.webp",
+     "url": "https://i.ytimg.com/vi/HBRzMe1xz20/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HBRzMe1xz20",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: AI Assistants Gone Wild, minh hoạ loa thông minh. Ảnh thay thế (không phải meme gốc đúng nghĩa).",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 60680,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   }
  ]
