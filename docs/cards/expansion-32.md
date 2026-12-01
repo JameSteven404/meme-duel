@@ -48,7 +48,7 @@ Khác expansion-27 (Dung hợp "chế tạo" + counter Khoáng): 32 dùng Nghi l
 | MN18 | Alex | Q | L4 1600/1000 | Khi được triệu hồi: thêm 1 "Ban Ngày" hoặc "Ban Đêm" từ bộ lên tay. | Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] |
 | MN19 | Sniffer Đánh Hơi | Q | L2 600/900 | Khi được triệu hồi: thêm 1 lá Minecraft từ 4 sao trở xuống, hoặc 1 Phép Nghi lễ Minecraft, từ bộ lên tay. | Mob Sniffer đánh hơi hạt giống cổ [KĐ] |
 | MN20 | Lò Nung | Phép Duy trì | — | Ở End Phase của bạn: bỏ 1 counter Khoáng trên "Bàn Chế Tạo" (expansion-27) để triệu hồi 1 Token Khối. **Liên kết Minecraft × Khối (expansion-27).** | Lò nung quặng [KĐ] |
-| MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Phép Nhanh · **Tag:** `toang` | — | Khi một quái Minecraft của bạn bị phá: thêm 1 Phép Minecraft từ mộ của bạn lên tay ("nhặt lại đồ trước khi biến mất"). **Liên kết Minecraft × Toang.** | Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] |
+| MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Phép Nhanh · **Tag:** `toang` | — | Khi một quái Minecraft của bạn bị phá: thêm 1 Phép Minecraft từ mộ của bạn lên tay, trừ lá có giới hạn 1 bản/bộ ("nhặt lại đồ trước khi biến mất"). **Liên kết Minecraft × Toang.** | Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] |
 | **MN-E1** | Ngôi Làng | Link-2 | 1400 ↙↘ | 2 quái, có ít nhất 1 quái Minecraft. Khi được Link Summon: triệu hồi 2 Token Khối. | Làng dân trong Minecraft [KĐ] |
 | **MN-E2** | Raid Cướp Làng | Xyz R4 | 2400/1800 | 2+ quái `undead` 4 sao. Tháo 1 nguyên liệu: phá 1 Token trên sân (bất kỳ bên nào), và đối thủ mất 500 LP. | Sự kiện Raid cướp làng [KĐ] |
 | **MN-E3** | Pháo Đài Nether | Link-3 | 2600 ←↓→ | 2+ quái Minecraft. Quái Nghi lễ Minecraft ở ô mũi tên chỉ tới +500 ATK và không bị phá bởi hiệu ứng. | Nether Fortress [KĐ] |
