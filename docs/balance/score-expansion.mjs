@@ -483,7 +483,7 @@ m('VC5', 'Kagamine Len', 3, 1000, 1200, [P.pend(), rep(NH(1), 1.5), rep(P.x('Rin
 s('VC6', 'Road Roller Da!', 'spell', 'normal', [rep(P.x('phá mọi quái thế thủ đối thủ (~1.5)', 825), 0.5, 'cần cả Rin lẫn Len')]);
 m('VC7', 'Luka Vác Cá Ngừ', 5, 2000, 1500, [P.pend(), rep(P.ssGY(1), 1.5, 'Pendulum Summon thêm 1 quái từ mộ'), P.pierce()],
   { text: 'Pendulum Summon kèm 1 quái từ mộ mỗi lượt (+28%). Chỉ quái từ mộ **từ 4 sao trở xuống**; ATK 2000 → 1800.', atk: 1800, p: [P.pend(), rep(P.x('Pendulum Summon thêm 1 quái ≤4 sao từ mộ', 300), 1.5), P.pierce()] });
-m('VC8', 'KAITO Và Que Kem', 4, 1500, 1500, [P.pend(), P.x('hồi 300 khi dùng lá ngot', 25), P.search(1), P.x('tag chéo', 100)],
+m('VC8', 'KAITO Và Que Kem', 4, 1500, 1500, [P.pend(), P.x('hồi 300 khi dùng lá do-ngot (tag đổi ở fe20d57)', 25), P.search(1), P.x('tag chéo', 100)],
   { text: 'Thân 4 sao tìm bài khi được **mọi** kiểu triệu hồi (+21%). 1500/1500 → 1400/1200. Tag `ngot` đã có (Hệ Ngọt).', atk: 1400, def: 1200 });
 m('VC9', 'MEIKO Chị Cả', 6, 2200, 1800, [P.pend(), rep(P.atkTeam(300), 0.5), rep(P.x('triệu hồi thường không cần tế', 500), 0.6)]);
 m('VC10', 'GUMI Cưỡi Cà Rốt', 4, 1400, 1600, [P.pend(), rep(P.x('bỏ 2 Nhịp: bốc 1', 100), 1.5), rep(P.draw(1), 0.6)]);
@@ -630,7 +630,7 @@ sec('Mở rộng 10 — Hệ Chiikawa');
 m('CW1', 'Chiikawa Khóc', 2, 500, 800, [KHOC, rep(P.draw(1), 0.6, 'làm nguyên liệu Link khi có Dũng Cảm')],
   { text: '**Luật Khóc (áp cho cả hệ):** chặn cả hiệu ứng phá thì mỗi quái 2 sao có 1 lần miễn phá mỗi lượt, kể cả trước "Chiến Tranh Meme" hay Raigeki-loại. Chỉ chặn **đòn tấn công** (hiệu ứng phá dành cho "Mắt Rưng Rưng"). Với luật đó lá này +11%.', p: [KHOC_ATK, rep(P.draw(1), 0.6)] });
 m('CW2', 'Nantoka Nare! (Rồi Sẽ Ổn Thôi!)', 3, 1200, 1000, [rep(P.ssDeck(), 0.6, 'cần "Chiikawa Khóc"')]);
-m('CW3', 'Hachiware Ôm Đàn Hát', 3, 1000, 1200, [rep(P.x('hồi 500 + 1 Dũng Cảm khi bạn Khóc', 225), 0.9)]);
+m('CW3', 'Hachiware Ôm Đàn Hát', 3, 1000, 1200, [rep(P.x('hồi 500 + 1 Dũng Cảm khi bạn Khóc', 225), 0.9), P.x('tag chéo meo (fe20d57): nhận hỗ trợ hệ Mèo', 100)], { note: 'Thêm tag `meo` (fe20d57): +5%, ổn; Mèo Lắc Đầu, Pate Thưởng và Synchro Mèo dùng được lá này.' });
 m('CW4', 'Ura! Yaha!', 3, 1400, 600, [P.x('xúc xắc: 1/3 phá 1 quái, 1/3 bốc 1, 1/6 phá Phép/Bẫy, 1/6 tự phá', 330)],
   { note: '+7%: không quá mạnh — kỳ vọng chỉ ~0.33 quái bị phá, và 1/6 tự mất lá. Giữ.' });
 m('CW5', 'Usagi Cướp Đồ Ăn', 2, 1000, 300, [rep(P.x('xúc xắc: lẻ đối thủ bỏ 1 / chẵn bạn bỏ 1', 75), 0.75)]);

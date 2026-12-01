@@ -867,7 +867,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **VC5** 1000/1200 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; Rin + Len không chết do chiến đấu ×0.7 +280
 - **VC6** phá mọi quái thế thủ đối thủ (~1.5) ×0.5 (cần cả Rin lẫn Len) +413
 - **VC7** 2000/1500 · Pendulum: bị phá thì về Extra Deck +200; hồi sinh 1 ×1.5 (Pendulum Summon thêm 1 quái từ mộ) +675; xuyên thủ +200
-- **VC8** 1500/1500 · Pendulum: bị phá thì về Extra Deck +200; hồi 300 khi dùng lá ngot +25; tìm 1 lá từ bộ +450; tag chéo +100
+- **VC8** 1500/1500 · Pendulum: bị phá thì về Extra Deck +200; hồi 300 khi dùng lá do-ngot (tag đổi ở fe20d57) +25; tìm 1 lá từ bộ +450; tag chéo +100
 - **VC9** 2200/1800 · Pendulum: bị phá thì về Extra Deck +200; +300 ATK cho cả hệ ×0.5 +120; triệu hồi thường không cần tế ×0.6 +300
 - **VC10** 1400/1600 · Pendulum: bị phá thì về Extra Deck +200; bỏ 2 Nhịp: bốc 1 ×1.5 +150; bốc 1 ×0.6 +240
 - **VC11** 1700/1100 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; tìm 1 lá từ bộ ×0.8 +360
@@ -1085,7 +1085,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 |---|---|---|---|---|---|---|---|---|---|
 | CW1 | Chiikawa Khóc | Q L2 | 1300 | 1590 | +22% | **Luật Khóc (áp cho cả hệ):** chặn cả hiệu ứng phá thì mỗi quái 2 sao có 1 lần miễn phá mỗi lượt, kể cả trước "Chiến Tranh Meme" hay Raigeki-loại. Chỉ chặn **đòn tấn công** (hiệu ứng phá dành cho "Mắt Rưng Rưng"). Với luật đó lá này +11%. | 1440 | +11% | ổn |
 | CW2 | Nantoka Nare! (Rồi Sẽ Ổn Thôi!) | Q L3 | 1900 | 2060 | +8% | — | 2060 | +8% | ổn |
-| CW3 | Hachiware Ôm Đàn Hát | Q L3 | 1900 | 1803 | -5% | — | 1803 | -5% | ổn |
+| CW3 | Hachiware Ôm Đàn Hát | Q L3 | 1900 | 1903 | 0% | Thêm tag `meo` (fe20d57): +5%, ổn; Mèo Lắc Đầu, Pate Thưởng và Synchro Mèo dùng được lá này. | 1903 | 0% | ổn |
 | CW4 | Ura! Yaha! | Q L3 | 1900 | 2030 | +7% | +7%: không quá mạnh — kỳ vọng chỉ ~0.33 quái bị phá, và 1/6 tự mất lá. Giữ. | 2030 | +7% | ổn |
 | CW5 | Usagi Cướp Đồ Ăn | Q L2 | 1300 | 1206 | -7% | — | 1206 | -7% | ổn |
 | CW6 | Momonga Đòi Được Khen | Q L2 | 1300 | 1912 | +47% | Thân 2 sao 900 ATK + Khóc + đốt (+47%). 900/700 → 600/500; Khóc theo luật mới (chỉ chặn đòn tấn công). | 1362 | +5% | ổn |
@@ -1113,7 +1113,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 - **CW1** 500/800 · Có thể Khóc (chặn đòn tấn công HOẶC hiệu ứng phá, 1 lần/lượt) +450; bốc 1 ×0.6 (làm nguyên liệu Link khi có Dũng Cảm) +240
 - **CW2** 1200/1000 · gọi 1 quái từ bộ ×0.6 (cần "Chiikawa Khóc") +360
-- **CW3** 1000/1200 · hồi 500 + 1 Dũng Cảm khi bạn Khóc ×0.9 +203
+- **CW3** 1000/1200 · hồi 500 + 1 Dũng Cảm khi bạn Khóc ×0.9 +203; tag chéo meo (fe20d57): nhận hỗ trợ hệ Mèo +100
 - **CW4** 1400/600 · xúc xắc: 1/3 phá 1 quái, 1/3 bốc 1, 1/6 phá Phép/Bẫy, 1/6 tự phá +330
 - **CW5** 1000/300 · xúc xắc: lẻ đối thủ bỏ 1 / chẵn bạn bỏ 1 ×0.75 +56
 - **CW6** 900/700 · Có thể Khóc (chặn đòn tấn công HOẶC hiệu ứng phá, 1 lần/lượt) +450; đốt 300 ×0.9 (mỗi lần Khóc) +162; tag chéo +100; khó làm nguyên liệu Link -50
