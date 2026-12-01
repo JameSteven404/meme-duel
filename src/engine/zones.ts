@@ -5,11 +5,11 @@ import type { GameEvent, GameState, PlayerId, Zone } from './types';
 export const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
 export const isExtraDeckMonster = (def: CardDef): boolean => EXTRA_TYPES.includes(def.monsterType ?? '');
 
-/** Ô hợp lệ cho quái từ Extra Deck và quái Ritual (Master Rule 2020): MMZ trống, cộng EMZ trống nếu p chưa giữ EMZ nào. */
-export function freeSummonZones(s: GameState, p: PlayerId): { zone: 'mmz' | 'emz'; index: number }[] {
+/** Ô hợp lệ khi triệu hồi (Master Rule 2020): MMZ trống; EMZ trống chỉ khi quái đến từ Extra Deck và p chưa giữ EMZ nào. Ritual (từ tay) truyền fromExtra = false. */
+export function freeSummonZones(s: GameState, p: PlayerId, fromExtra: boolean): { zone: 'mmz' | 'emz'; index: number }[] {
   const out: { zone: 'mmz' | 'emz'; index: number }[] = [];
   s.players[p].mmz.forEach((u, index) => { if (u === null) out.push({ zone: 'mmz', index }); });
-  if (!s.emz.some(u => u !== null && s.cards[u].controller === p))
+  if (fromExtra && !s.emz.some(u => u !== null && s.cards[u].controller === p))
     s.emz.forEach((u, index) => { if (u === null) out.push({ zone: 'emz', index }); });
   return out;
 }

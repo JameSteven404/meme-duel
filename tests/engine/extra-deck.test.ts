@@ -65,12 +65,17 @@ test('Fusion đã triệu hồi đúng cách rồi bị phá: Hồi sinh hồi s
 test('freeSummonZones: mỗi người chỉ giữ tối đa 1 EMZ', () => {
   const s = scenario({ p0: { mmz: [{ id: 'vo-tri' }] } });
   const empty = [1, 2, 3, 4].map(index => ({ zone: 'mmz', index }));
-  expect(freeSummonZones(s, 0)).toEqual([...empty, { zone: 'emz', index: 0 }, { zone: 'emz', index: 1 }]);
+  expect(freeSummonZones(s, 0, true)).toEqual([...empty, { zone: 'emz', index: 0 }, { zone: 'emz', index: 1 }]);
   const f = newCard(s, 'thi-max', 0, 'emz', true);
   s.emz[0] = f;
-  expect(freeSummonZones(s, 0)).toEqual(empty);
-  expect(freeSummonZones(s, 1)).toContainEqual({ zone: 'emz', index: 1 });
-  expect(freeSummonZones(s, 1)).not.toContainEqual({ zone: 'emz', index: 0 });
+  expect(freeSummonZones(s, 0, true)).toEqual(empty);
+  expect(freeSummonZones(s, 1, true)).toContainEqual({ zone: 'emz', index: 1 });
+  expect(freeSummonZones(s, 1, true)).not.toContainEqual({ zone: 'emz', index: 0 });
+});
+
+test('freeSummonZones: quái không từ Extra Deck (Ritual) chỉ vào MMZ', () => {
+  const s = scenario({ p0: { mmz: [{ id: 'vo-tri' }] } });
+  expect(freeSummonZones(s, 0, false)).toEqual([1, 2, 3, 4].map(index => ({ zone: 'mmz', index })));
 });
 
 test('viewFor: Extra Deck của đối thủ chỉ lộ số lá', () => {
