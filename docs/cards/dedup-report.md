@@ -323,6 +323,26 @@ Registry đủ 603 lá. Script: có 1 tên trùng y hệt (cặp 67). Đọc tay
 
 **Đã đóng cặp 66** (commit f9ee371, khớp đề xuất, không tạo trùng mới). **Cặp 63–65 và 67 vẫn mở** (expansion-09 chưa đổi). Hiện mở tổng cộng 5 cặp: 59, 63, 64, 65, 67.
 
+## Lượt 15 — expansion-12.md, Đấu Đồ và 8 lá lẻ (33 lá, 3f9822c); bản sửa 5bb7503, aca7cf7
+
+**Đã đóng cặp 59:** MX3 chỉ còn chi phí 3 Donate (5bb7503). aca7cf7: JJ16 giờ đòi quái người dùng đang mang Stand; ghi chú cân bằng ở lượt 13 đã được xử lý. Cặp 67 vẫn mở vì VC6 chưa đổi tên.
+
+**expansion-12:** registry đủ 661 lá. Script: không tên mới nào trùng hoặc chứa tên cũ. Đọc tay: không dùng lại meme đã có lá. Có 5 cặp hiệu ứng (3 cao, 2 vừa). Đề xuất chưa được chấm sức mạnh.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 68 | PN29 Bạt Tai Thập Bát Chưởng | DD14 Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm | c (Phép Thường trả 1 quái đối thủ về tay; DD14 chỉ hẹp hơn: quái ngửa tới 6 sao) | Mỗi người chơi tự chọn 1 quái ngửa từ 6 sao trở xuống của mình và trả về tay; rồi bạn bốc 1 lá | vừa | card-expansion-cn |
+| 69 | Q4 To be continued | DD15 Tỏi Chim, Tỏi Chim | c (vô hiệu đòn tấn công và kết thúc Battle Phase; DD15 không đòi đòn kết liễu, không giới hạn 1 lần/trận nên hơn hẳn) | Vô hiệu đòn tấn công, rồi trả cả quái tấn công và quái bị tấn công về tay chủ ("thôi bỏ đi, ai về nhà nấy"); không kết thúc Battle Phase | cao | card-expansion-cn |
+| 70 | PT12 Ghi Âm Thử Giọng Hát… | DD19 Đặt Mục Tiêu Nhỏ Trước Đã… | c (mất 1000 LP, bốc 2; DD19 không giới hạn 1 lần/lượt và có thể miễn phí nên hơn hẳn) | Ở End Phase lượt này, nếu đối thủ đã mất từ 1000 LP trở lên trong lượt ("đạt mục tiêu nhỏ"): bốc 2 lá. 1 lần/lượt | cao | card-expansion-cn |
+| 71 | JJ23 Daga Kotowaru | CN5 Thần Thiếp Làm Không Được A! | c (Bẫy Phản vô hiệu hiệu ứng bắt bạn bỏ bài hoặc gửi bài xuống mộ; CN5 trung lập, chặn thêm mất LP) | Khi đối thủ kích hoạt hiệu ứng bắt bạn bỏ bài, gửi bài từ bộ xuống mộ hoặc mất LP: không vô hiệu; hiệu ứng đó áp dụng cho cả hai người chơi ("cùng làm không được") | vừa | card-expansion-cn |
+| 72 | PN4 Keo Dán Mắt | CN8 Bing Chilling | c (Phép Nhanh trung lập: 1 quái ngửa không tấn công được tới hết lượt kế tiếp; CN8 thêm khoá đổi thế nên hơn hẳn; BR-10 cũng cùng ý "đông đá") | Tới hết lượt kế tiếp, LP của hai bên không tăng cũng không giảm bởi hiệu ứng ("đóng băng") | cao | card-expansion-cn |
+
+**DD12 "Thơm Thật!" và LK-01 "Quay xe" (phiên viết nhờ xem):** khác meme, khác hiệu ứng: chấp nhận.
+**Mức thấp:** DD5 với PN5 và DO3; DD9 với VC19 (bị phá thì vào Vùng Pendulum); DD16 thêm một lá chống hiệu ứng chọn mục tiêu; DD20 thêm một lá phạt đối thủ tìm bài (không nên thêm nữa); DD-E5 "Nhìn Gì? Nhìn Mày Thì Sao?" chứa chữ "thì sao" thuộc cụm khoá "Thì?", nhưng là câu khác.
+**Lưu ý cho mục "meme đã cân nhắc" của expansion-12:** "Emotional Damage" **đã có lá** (Q7, card-list-v1). Đừng làm thêm.
+
+Hiện mở tổng cộng 9 cặp: 63, 64, 65, 67 (Vocaloid) và 68–72 (Đấu Đồ). expansion-11 chưa có file.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

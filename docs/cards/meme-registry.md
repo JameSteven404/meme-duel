@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…) và `expansion-13.md` (28 lá: JJ…), tổng 628 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-12.md` (33 lá: DD…, CN…) và `expansion-13.md` (28 lá: JJ…), tổng 661 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -667,3 +667,36 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/ | CW-E3 | Chiikawa Và Hachiware | Chiikawa | expansion-10.md |
 | Rakko: https://www.pinterest.com/pin/969329519825553762/ | CW-E4 | Rakko Hạng Nhất Bảng Thảo Phạt | Chiikawa | expansion-10.md |
 | Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/ | CW-E5 | Hachiware Hóa Kimera | Chiikawa | expansion-10.md |
+| Biểu cảm gấu trúc mặt người (熊猫头表情包), sticker phổ biến nhất trên WeChat/Douyin, cũng rất quen ở Việt Nam [S1][S2] · cần pin | DD1 | Gấu Trúc Mặt Người 熊猫头 | Đấu Đồ | expansion-12.md |
+| Khuôn mặt cười "Kim Quán Trường" hay được ghép vào sticker gấu trúc [KĐ]. *Cần xác minh: nguồn gốc là một diễn viên trong phim; lá chỉ dùng biểu cảm cười.* · cần pin | DD2 | Kim Quán Trường Cười Ha Hả 金馆长 | Đấu Đồ | expansion-12.md |
+| Câu "triết học ba câu hỏi" dùng khi ngơ ngác [S3][KĐ] · cần pin | DD3 | Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì? 我是谁我在哪我要干什么 | Đấu Đồ | expansion-12.md |
+| Người qua đường trả lời phóng viên "tôi chỉ ra ngoài mua xì dầu" (2008) [S4] | DD4 | Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油 | Đấu Đồ | expansion-12.md |
+| "Nằm thẳng" (tǎng píng), từ khoá hot nhất năm 2021 trên mạng Trung [S5][S6] · ảnh mèo nằm ngửa đi kèm meme [S6] | DD5 | Nằm Thẳng 躺平 | Đấu Đồ | expansion-12.md |
+| Câu "City不City" của blogger Mỹ ở Thượng Hải (6/2024), thành trend lớn [S7] | DD6 | City Không City? City不City | Đấu Đồ | expansion-12.md |
+| Câu trong bài văn của học sinh tiểu học (2013), dùng khi bất ngờ [S4] | DD7 | Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc 我和我的小伙伴都惊呆了 | Đấu Đồ | expansion-12.md |
+| Câu nói và biểu cảm của một vận động viên bơi khi biết mình lập kỷ lục, Olympic 2016 [S4]. *Chỉ dùng câu nói vui vẻ; meme mang nghĩa tích cực.* | DD8 | Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力 | Đấu Đồ | expansion-12.md |
+| Câu than "我太难了" kèm tay ôm trán, một trong các câu hot năm 2019 [KĐ] · cần pin | DD9 | Tôi Khó Quá Rồi 我太难了 | Đấu Đồ | expansion-12.md |
+| Đoạn clip "Bus Uncle" trên xe buýt Hong Kong (2006) [S4]. *Chỉ dùng câu nói, không dùng mặt người thật.* | DD10 | Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力 | Đấu Đồ | expansion-12.md |
+| Văn hoá đấu ảnh chế trong nhóm chat (斗图) [S1] | DD11 | Nhóm Chat Đấu Đồ 斗图群 | Đấu Đồ | expansion-12.md |
+| Cậu thiếu niên trong show thực tế thề chết cũng không ăn, rồi ăn và khen "thơm thật" [S4]. *Gần nghĩa "Quay xe" (LK-01) nhưng là meme khác; dedup xem giúp.* | DD12 | Thơm Thật! 真香 | Đấu Đồ | expansion-12.md |
+| Tiếng "duang" trong một quảng cáo dầu gội, được dân mạng Bilibili remix (2015) [S4] | DD13 | Duang~ | Đấu Đồ | expansion-12.md |
+| Bài đăng chỉ có một câu trên diễn đàn Baidu Tieba, hơn 400.000 lượt xem (2009) [S4] | DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm 贾君鹏，你妈妈喊你回家吃饭 | Đấu Đồ | expansion-12.md |
+| "蒜鸟" đọc gần "算了" (thôi bỏ đi) theo giọng Vũ Hán; hashtag trên Douyin hơn 780 triệu lượt xem (2024) [S8] | DD15 | Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟 | Đấu Đồ | expansion-12.md |
+| Câu trả lời dưới một link bán váy (4/2025), thành câu đáp cho mọi câu hỏi khó [S8] | DD16 | Rất Mạn Diệu 很曼妙 | Đấu Đồ | expansion-12.md |
+| Câu tiếng Anh kiểu bồi do chính dân mạng Trung tạo ra [S4] | DD17 | No Zuo No Die 不作死就不会死 | Đấu Đồ | expansion-12.md |
+| Trend "xx基础，xx就不基础" (2025), từ video phối đồ rồi lan sang chuyện đi làm [S8] | DD18 | Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản | Đấu Đồ | expansion-12.md |
+| Lời khuyên "mục tiêu nhỏ: kiếm trước 100 triệu tệ" của một tỷ phú trong buổi phỏng vấn (2016) [S4] | DD19 | Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu 先定一个小目标，比如先挣它一个亿 | Đấu Đồ | expansion-12.md |
+| "Nội quyển" (nèijuǎn): bị cuốn vào cuộc cạnh tranh vô nghĩa, đi cặp với "nằm thẳng" [S5][S6] | DD20 | Nội Quyển 内卷 | Đấu Đồ | expansion-12.md |
+| Cách nói "đại chiến ba trăm hiệp" khi đấu ảnh kéo dài [KĐ] | DD-E1 | Đấu Đồ Ba Trăm Hiệp | Đấu Đồ | expansion-12.md |
+| Danh xưng "斗图王" cho người có kho ảnh chế nhiều nhất nhóm [KĐ] | DD-E2 | Vua Đấu Đồ 斗图王 | Đấu Đồ | expansion-12.md |
+| "Biểu tình bao" (表情包), từ chỉ chung các bộ sticker [S1] | DD-E3 | Kho Biểu Cảm 表情包 | Đấu Đồ | expansion-12.md |
+| Sticker gấu trúc ghép đúng khuôn mặt cười này, bản kinh điển nhất [KĐ] · cần pin | DD-E4 | Gấu Trúc Kim Quán Trường | Đấu Đồ | expansion-12.md |
+| Câu khiêu khích nổi tiếng kiểu "nhìn cái gì", hay đi kèm sticker [KĐ] · cần pin | DD-E5 | Nhìn Gì? Nhìn Mày Thì Sao? 你瞅啥？瞅你咋地 | Đấu Đồ | expansion-12.md |
+| Câu thoại lặp lại qua nhiều tập *Tây Du Ký* (1986), thành meme ở cả Trung và Việt Nam [KĐ] · cần pin | CN1 | Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi! 大师兄，师父被妖怪抓走了 | Hội AE · **Tag:** `hoi-ae` | expansion-12.md |
+| Ngộ Không biến hoá, kèm loạt ảnh chế Ngộ Không do AI vẽ [S9][KĐ] · cần pin | CN2 | Bảy Mươi Hai Phép Biến Hoá | Brainrot · **Tag:** `brainrot` | expansion-12.md |
+| Câu thoại của Tôn Ngộ Không trong *Tây Du Ký* (1986) [KĐ] · cần pin | CN3 | Yêu Quái, Ăn Một Gậy Của Lão Tôn! 妖怪，吃俺老孙一棒 | Trung lập | expansion-12.md |
+| Câu yêu quái nào cũng nói trong *Tây Du Ký* [KĐ]. Đi cặp với PT5, PT28 | CN4 | Ăn Thịt Đường Tăng Trường Sinh Bất Lão | Trung lập | expansion-12.md |
+| Câu thoại kinh điển của *Chân Hoàn Truyện* (2011) [S10] · cần pin | CN5 | Thần Thiếp Làm Không Được A! 臣妾做不到啊 | Trung lập | expansion-12.md |
+| Cảnh Dung ma ma lấy kim châm trong *Hoàn Châu Cách Cách* (1998), quen thuộc với khán giả Việt [KĐ] · cần pin | CN6 | Dung Ma Ma Châm Kim | Trung lập | expansion-12.md |
+| Câu trả lời của một thí sinh show hẹn hò *If You Are the One* (2010) [S4]. *Bản gốc nói tên một hãng xe; lá đổi thành "xe sang" theo lệ không dùng tên thương hiệu.* | CN7 | Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp 宁愿坐在宝马车里哭 | Tổng Tài | expansion-12.md |
+| Clip một diễn viên Mỹ ăn kem và nói "冰淇淋" trên Weibo (5/2021); người nói tiếng Anh nghe thành "Bing Chilling" [S11] · cần pin | CN8 | Bing Chilling 冰淇淋 | Trung lập | expansion-12.md |
