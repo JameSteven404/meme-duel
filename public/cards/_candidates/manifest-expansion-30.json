@@ -1,0 +1,1099 @@
+{
+ "cards": [
+  {
+   "id": "khe-nut-trieu-hoi",
+   "code": "LL1",
+   "name": "Khe Nứt Triệu Hồi",
+   "meme": "\"The clutch minion\" (khớp lỏng): https://www.pinterest.com/pin/1096767315503659405/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "khe-nut-trieu-hoi",
+    "name": "Khe Nứt Triệu Hồi",
+    "tags": [
+     "lol"
+    ],
+    "text": "Ở Standby Phase của bạn: triệu hồi 1 Token Lính lên sân của bạn. 1 lần/lượt: tế 1 Token Lính của bạn để đặt 1 Vàng lên lá này (\"tự farm\").",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "\"The clutch minion\" (khớp lỏng): https://www.pinterest.com/pin/1096767315503659405/",
+   "candidates": [
+    {
+     "file": "khe-nut-trieu-hoi-1.webp",
+     "url": "https://i.pinimg.com/originals/68/d7/e6/68d7e64245a193d0cd2cd06e843108a6.jpg",
+     "page": "https://www.pinterest.com/pin/1096767315503659405/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1096767315503659405/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14240,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "captain-teemo-reporting-for-duty",
+   "code": "LL2",
+   "name": "Captain Teemo Reporting For Duty!",
+   "meme": "\"LoL - Captain teemo reporting for duty!\": https://www.pinterest.com/pin/297026537905558983/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "captain-teemo-reporting-for-duty",
+    "name": "Captain Teemo Reporting For Duty!",
+    "tags": [
+     "lol",
+     "top"
+    ],
+    "text": "Lần đầu mỗi lượt một quái của đối thủ tuyên bố tấn công: gây 300 sát thương cho đối thủ (\"dẫm nấm\"). Nếu bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công (\"tàng hình trong bụi\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "origin": "\"LoL - Captain teemo reporting for duty!\": https://www.pinterest.com/pin/297026537905558983/",
+   "candidates": [
+    {
+     "file": "captain-teemo-reporting-for-duty-1.webp",
+     "url": "https://i.pinimg.com/originals/95/47/9a/95479ac95faf19965136b8ceb576d8b6.jpg",
+     "page": "https://www.pinterest.com/pin/297026537905558983/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/297026537905558983/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17370,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yasuo-0-10-power-spike",
+   "code": "LL3",
+   "name": "Yasuo 0/10 Power Spike",
+   "meme": "\"Yasuo 0/10 powerspike be like\": https://www.pinterest.com/pin/832532681096526196/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "yasuo-0-10-power-spike",
+    "name": "Yasuo 0/10 Power Spike",
+    "tags": [
+     "lol",
+     "mid"
+    ],
+    "text": "Lá này +200 ATK cho mỗi quái trong mộ của bạn, tối đa +2000 (\"0/10 vẫn là power spike\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1900,
+    "def": 1000
+   },
+   "origin": "\"Yasuo 0/10 powerspike be like\": https://www.pinterest.com/pin/832532681096526196/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "what-was-that",
+   "code": "LL4",
+   "name": "What Was That?!",
+   "meme": "Meme Faker (khớp lỏng): https://www.pinterest.com/pin/143904150570951028/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "what-was-that",
+    "name": "What Was That?!",
+    "tags": [
+     "lol",
+     "mid"
+    ],
+    "text": "Faker. Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, vô hiệu hiệu ứng đó, rồi gây 500 sát thương cho đối thủ (\"pha né không tưởng\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 1200
+   },
+   "origin": "Meme Faker (khớp lỏng): https://www.pinterest.com/pin/143904150570951028/",
+   "candidates": [
+    {
+     "file": "what-was-that-1.webp",
+     "url": "https://i.pinimg.com/originals/9f/59/48/9f59489787abe4dd02b93d7ba6225971.jpg",
+     "page": "https://www.pinterest.com/pin/143904150570951028/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/143904150570951028/",
+     "width": 460,
+     "height": 543,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59356,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ff-15",
+   "code": "LL5",
+   "name": "ff 15",
+   "meme": "\"When you are trying to surrender\" (khớp lỏng): https://www.pinterest.com/pin/659988520378020217/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "ff-15",
+    "name": "ff 15",
+    "tags": [
+     "lol"
+    ],
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ. Gửi mọi quái của bạn xuống mộ; bốc 1 lá cho mỗi quái đã gửi, tối đa 3. Tới hết lượt, đối thủ không thể gây sát thương cho bạn (\"đầu hàng chiến thuật\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"When you are trying to surrender\" (khớp lỏng): https://www.pinterest.com/pin/659988520378020217/",
+   "candidates": [
+    {
+     "file": "ff-15-1.webp",
+     "url": "https://i.pinimg.com/originals/0f/71/05/0f7105c84eba7fbf05d98bc3ce29017d.jpg",
+     "page": "https://www.pinterest.com/pin/659988520378020217/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/659988520378020217/",
+     "width": 1080,
+     "height": 469,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39696,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "report-jungle",
+   "code": "LL6",
+   "name": "Report Jungle",
+   "meme": "\"Report jungle??\": https://www.pinterest.com/pin/675047431633285650/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "report-jungle",
+    "name": "Report Jungle",
+    "tags": [
+     "lol"
+    ],
+    "text": "Khi bạn nhận sát thương chiến đấu: nếu bạn không điều khiển quái jungle, triệu hồi đặc biệt 1 quái jungle từ bộ ở thế úp (\"jungle đâu rồi?\"). Nếu bạn có quái jungle: hồi LP bằng sát thương vừa nhận (\"jungle diff\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"Report jungle??\": https://www.pinterest.com/pin/675047431633285650/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "all-chat-toxic",
+   "code": "LL7",
+   "name": "All Chat Toxic",
+   "meme": "\"All flamers should use this lol\": https://www.pinterest.com/pin/810085051693802678/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "all-chat-toxic",
+    "name": "All Chat Toxic",
+    "tags": [
+     "lol",
+     "ca-khia"
+    ],
+    "text": "Mỗi khi đối thủ kích hoạt một lá: gây 100 sát thương cho đối thủ (\"flame trong all chat\"). Lá này cũng là lá Cà Khịa. Liên kết LoL × Cà Khịa.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"All flamers should use this lol\": https://www.pinterest.com/pin/810085051693802678/",
+   "candidates": [
+    {
+     "file": "all-chat-toxic-1.webp",
+     "url": "https://i.pinimg.com/originals/c7/51/12/c75112fdaa6f0d5d77fb2f19e0917c3a.jpg",
+     "page": "https://www.pinterest.com/pin/810085051693802678/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/810085051693802678/",
+     "width": 530,
+     "height": 696,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71070,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "keo-truot-roi",
+   "code": "LL8",
+   "name": "Kéo Trượt Rồi",
+   "meme": "\"If I, Miss a hook\": https://www.pinterest.com/pin/726275877394313422/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "keo-truot-roi",
+    "name": "Kéo Trượt Rồi",
+    "tags": [
+     "lol",
+     "support"
+    ],
+    "text": "Blitzcrank. 1 lần/lượt: chọn 1 quái của đối thủ. Tới hết lượt, quái của bạn chỉ được tấn công quái đó, và nó không thể kích hoạt hiệu ứng (\"kéo trúng\"). Nếu lượt đó bạn không phá được quái đó: lá này đổi sang thế thủ (\"kéo trượt\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "\"If I, Miss a hook\": https://www.pinterest.com/pin/726275877394313422/",
+   "candidates": [
+    {
+     "file": "keo-truot-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/a0/fa/c5/a0fac58a418c71cd463ad84cb1443f69.jpg",
+     "page": "https://www.pinterest.com/pin/726275877394313422/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/726275877394313422/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 95990,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "demacia",
+   "code": "LL9",
+   "name": "Demacia!",
+   "meme": "\"Garen Ultimate Demacia - Funny Memes\": https://www.pinterest.com/pin/546131892311950356/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "demacia",
+    "name": "Demacia!",
+    "tags": [
+     "lol",
+     "top"
+    ],
+    "text": "Garen. Khi lá này tấn công: gây 200 sát thương cho đối thủ cho mỗi quái khác của họ (\"xoay trúng cả đám\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500
+   },
+   "origin": "\"Garen Ultimate Demacia - Funny Memes\": https://www.pinterest.com/pin/546131892311950356/",
+   "candidates": [
+    {
+     "file": "demacia-1.webp",
+     "url": "https://i.pinimg.com/originals/b7/90/db/b790db4e6db77771a1badd738548237c.jpg",
+     "page": "https://www.pinterest.com/pin/546131892311950356/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/546131892311950356/",
+     "width": 460,
+     "height": 575,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23474,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ezreal-mains",
+   "code": "LL10",
+   "name": "Ezreal Mains",
+   "meme": "\"ezreal memes\": https://www.pinterest.com/pin/655273814523994941/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "ezreal-mains",
+    "name": "Ezreal Mains",
+    "tags": [
+     "lol",
+     "adc"
+    ],
+    "text": "Khi lá này tuyên bố tấn công: gây 300 sát thương cho đối thủ (\"Q ra chiêu\"). Nhanh (1 lần/lượt): khi lá này bị chọn làm mục tiêu tấn công, trả lá này về tay (\"E né\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "\"ezreal memes\": https://www.pinterest.com/pin/655273814523994941/",
+   "candidates": [
+    {
+     "file": "ezreal-mains-1.webp",
+     "url": "https://i.pinimg.com/originals/c7/18/01/c71801dfc48be1980cc75011ce986324.jpg",
+     "page": "https://www.pinterest.com/pin/655273814523994941/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/655273814523994941/",
+     "width": 577,
+     "height": 672,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58062,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "do-doran",
+   "code": "LL11",
+   "name": "Đồ Doran",
+   "meme": "\"Bye dorans ring\" (khớp lỏng): https://www.pinterest.com/pin/461056080584362421/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "do-doran",
+    "name": "Đồ Doran",
+    "tags": [
+     "lol"
+    ],
+    "text": "Bỏ 1 Vàng (chi phí). Trang bị cho 1 quái LoL: +300 ATK. Khi quái đó gây sát thương chiến đấu: hồi 300 LP (\"đồ khởi đầu\").",
+    "kind": "spell",
+    "subtype": "equip"
+   },
+   "origin": "\"Bye dorans ring\" (khớp lỏng): https://www.pinterest.com/pin/461056080584362421/",
+   "candidates": [
+    {
+     "file": "do-doran-1.webp",
+     "url": "https://i.pinimg.com/originals/b1/d0/b5/b1d0b50ac0da94a8b5157458ca8baeb8.jpg",
+     "page": "https://www.pinterest.com/pin/461056080584362421/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/461056080584362421/",
+     "width": 427,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57422,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "code-mi-ong-cua-riot",
+   "code": "LL12",
+   "name": "Code Mì Ống Của Riot",
+   "meme": "Meme \"sửa bug trên code mì ống\" (chung, không riêng LoL): https://www.pinterest.com/pin/311100286734206427/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "code-mi-ong-cua-riot",
+    "name": "Code Mì Ống Của Riot",
+    "tags": [
+     "lol"
+    ],
+    "text": "Khi lá này trên sân: lần đầu mỗi lượt một người chơi kích hoạt hiệu ứng quái, người đó tung 1 đồng xu. Sấp: hiệu ứng đó bị vô hiệu (\"bug\"). Ở Standby Phase thứ 3 kể từ khi kích hoạt: phá lá này (\"đã vá\").",
+    "kind": "trap",
+    "subtype": "continuous"
+   },
+   "origin": "Meme \"sửa bug trên code mì ống\" (chung, không riêng LoL): https://www.pinterest.com/pin/311100286734206427/",
+   "candidates": [
+    {
+     "file": "code-mi-ong-cua-riot-1.webp",
+     "url": "https://i.pinimg.com/originals/cc/5a/89/cc5a89e20505cf70b9b7466a6f029fd4.jpg",
+     "page": "https://www.pinterest.com/pin/311100286734206427/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/311100286734206427/",
+     "width": 384,
+     "height": 288,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51206,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rengar-nhay-tu-bui",
+   "code": "LL13",
+   "name": "Rengar Nhảy Từ Bụi",
+   "meme": "\"Rengar - League of Legends Memes\": https://www.pinterest.com/pin/296885800420786935/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "rengar-nhay-tu-bui",
+    "name": "Rengar Nhảy Từ Bụi",
+    "tags": [
+     "lol",
+     "jungle"
+    ],
+    "text": "Khi lá này tấn công nhờ Gank: +800 ATK thay vì +500. Khi lá này phá quái bằng chiến đấu: đổi lá này về thế úp (\"lặn lại vào bụi\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 800
+   },
+   "origin": "\"Rengar - League of Legends Memes\": https://www.pinterest.com/pin/296885800420786935/",
+   "candidates": [
+    {
+     "file": "rengar-nhay-tu-bui-1.webp",
+     "url": "https://i.pinimg.com/736x/fd/75/be/fd75be028a92eef5a69241347051b105.jpg",
+     "page": "https://www.pinterest.com/pin/296885800420786935/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/296885800420786935/",
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 3446,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "server-viet-nam",
+   "code": "LL14",
+   "name": "Server Việt Nam",
+   "meme": "\"Pin on LIEN MINH HUYEN THOAI\" (khớp lỏng): https://www.pinterest.com/pin/864409722202996863/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "server-viet-nam",
+    "name": "Server Việt Nam",
+    "tags": [
+     "lol",
+     "streamer"
+    ],
+    "text": "Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng chọn mục tiêu: tung 1 đồng xu. Sấp: hiệu ứng đó không làm gì (\"lag 999ms\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"Pin on LIEN MINH HUYEN THOAI\" (khớp lỏng): https://www.pinterest.com/pin/864409722202996863/",
+   "candidates": [
+    {
+     "file": "server-viet-nam-1.webp",
+     "url": "https://i.pinimg.com/originals/23/0b/74/230b74d05d30249e68a6844b360c4f9c.jpg",
+     "page": "https://www.pinterest.com/pin/864409722202996863/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/864409722202996863/",
+     "width": 1279,
+     "height": 719,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 67964,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gg-ez",
+   "code": "LL15",
+   "name": "gg ez",
+   "meme": "\"GG EZ : LeagueOfMemes\": https://www.pinterest.com/pin/575827502359888163/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "gg-ez",
+    "name": "gg ez",
+    "tags": [
+     "lol"
+    ],
+    "text": "Khi một quái LoL của bạn phá quái đối thủ bằng chiến đấu: gây 500 sát thương cho đối thủ. Nếu đó là lần phá thứ 2 trở lên trong lượt: gây 1000 thay.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"GG EZ : LeagueOfMemes\": https://www.pinterest.com/pin/575827502359888163/",
+   "candidates": [
+    {
+     "file": "gg-ez-1.webp",
+     "url": "https://i.pinimg.com/736x/43/02/e0/4302e07bdcb32283bd07c2e6eb848442.jpg",
+     "page": "https://www.pinterest.com/pin/575827502359888163/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/575827502359888163/",
+     "width": 454,
+     "height": 766,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39294,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cuop-baron-bang-q",
+   "code": "LL16",
+   "name": "Cướp Baron Bằng Q",
+   "meme": "Garen cướp Baron bằng Q: https://www.pinterest.com/pin/853995148082998159/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "cuop-baron-bang-q",
+    "name": "Cướp Baron Bằng Q",
+    "tags": [
+     "lol"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái LoL. Phá 1 quái của đối thủ có từ 2500 ATK trở lên. Tới hết lượt kế tiếp của bạn, quái LoL của bạn +500 ATK (\"bùa Baron\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Garen cướp Baron bằng Q: https://www.pinterest.com/pin/853995148082998159/",
+   "candidates": [
+    {
+     "file": "cuop-baron-bang-q-1.webp",
+     "url": "https://i.pinimg.com/originals/f6/76/59/f67659803137ec3c37a8c30930e70ac5.jpg",
+     "page": "https://www.pinterest.com/pin/853995148082998159/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/853995148082998159/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49518,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mua-mat-di",
+   "code": "LL17",
+   "name": "Mua Mắt Đi!",
+   "meme": "\"He said, 'Buy ward.' LOL!\": https://www.pinterest.com/pin/354588170634282662/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "mua-mat-di",
+    "name": "Mua Mắt Đi!",
+    "tags": [
+     "lol"
+    ],
+    "text": "Khi lá này trên sân: quái úp của đối thủ phải cho bạn xem mặt (\"cắm mắt\"). Quái của đối thủ được lật ngửa trong Battle Phase không nhận ATK cộng thêm.",
+    "kind": "trap",
+    "subtype": "continuous"
+   },
+   "origin": "\"He said, 'Buy ward.' LOL!\": https://www.pinterest.com/pin/354588170634282662/",
+   "candidates": [
+    {
+     "file": "mua-mat-di-1.webp",
+     "url": "https://i.pinimg.com/originals/ad/e1/14/ade11408d97b3dea1db27f362e31277f.jpg",
+     "page": "https://www.pinterest.com/pin/354588170634282662/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/354588170634282662/",
+     "width": 700,
+     "height": 782,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71122,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lee-sin-da-nguoc",
+   "code": "LL18",
+   "name": "Lee Sin Đá Ngược",
+   "meme": "Lee Sin insec kick (khớp lỏng): https://www.pinterest.com/pin/724868502520104087/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "lee-sin-da-nguoc",
+    "name": "Lee Sin Đá Ngược",
+    "tags": [
+     "lol",
+     "jungle"
+    ],
+    "text": "Nếu lượt này lá này đã tấn công nhờ Gank: 1 lần/lượt, trả 1 quái của đối thủ về tay chủ của nó (\"insec\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "origin": "Lee Sin insec kick (khớp lỏng): https://www.pinterest.com/pin/724868502520104087/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "penta-kill",
+   "code": "LL19",
+   "name": "PENTA KILL",
+   "meme": "\"PENTA KILL - DRAAAAAAVEN\": https://www.pinterest.com/pin/110478997081567727/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "penta-kill",
+    "name": "PENTA KILL",
+    "tags": [
+     "lol"
+    ],
+    "text": "Chỉ dùng nếu lượt này quái LoL của bạn đã phá từ 3 quái của đối thủ bằng chiến đấu. Phá mọi quái của đối thủ.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"PENTA KILL - DRAAAAAAVEN\": https://www.pinterest.com/pin/110478997081567727/",
+   "candidates": [
+    {
+     "file": "penta-kill-1.webp",
+     "url": "https://i.pinimg.com/originals/78/d3/ad/78d3addcdf9a50cc38676acfd6e84ff9.jpg",
+     "page": "https://www.pinterest.com/pin/110478997081567727/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/110478997081567727/",
+     "width": 699,
+     "height": 872,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76912,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "darius-up-ro",
+   "code": "LL20",
+   "name": "Darius Úp Rổ",
+   "meme": "\"Darius le roi du dunk\": https://www.pinterest.com/pin/748019819328568243/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "darius-up-ro",
+    "name": "Darius Úp Rổ",
+    "tags": [
+     "lol",
+     "top"
+    ],
+    "text": "Khi lá này phá quái bằng chiến đấu: được tấn công thêm 1 lần lượt này, tối đa 2 lần thêm (\"dunk reset\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2400,
+    "def": 1600
+   },
+   "origin": "\"Darius le roi du dunk\": https://www.pinterest.com/pin/748019819328568243/",
+   "candidates": [
+    {
+     "file": "darius-up-ro-1.webp",
+     "url": "https://i.pinimg.com/originals/4c/7c/4d/4c7c4d50376e7c999514b7c8c017fc23.jpg",
+     "page": "https://www.pinterest.com/pin/748019819328568243/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/748019819328568243/",
+     "width": 480,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51930,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "katarina-mains",
+   "code": "LL21",
+   "name": "Katarina Mains",
+   "meme": "\"Top 26 memes de katarina\": https://www.pinterest.com/pin/965318501365316453/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "katarina-mains",
+    "name": "Katarina Mains",
+    "tags": [
+     "lol",
+     "mid"
+    ],
+    "text": "Khi một quái của đối thủ bị phá: có thể trả lá này về tay, rồi triệu hồi đặc biệt nó lại ngay (\"reset dao\"). Lá được gọi lại không thể tấn công lượt đó.",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "\"Top 26 memes de katarina\": https://www.pinterest.com/pin/965318501365316453/",
+   "candidates": [
+    {
+     "file": "katarina-mains-1.webp",
+     "url": "https://i.pinimg.com/originals/5e/ae/46/5eae46c19b078878f13cb2445587718d.jpg",
+     "page": "https://www.pinterest.com/pin/965318501365316453/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/965318501365316453/",
+     "width": 500,
+     "height": 520,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 74158,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yuumi-bam-dong-doi",
+   "code": "LL22",
+   "name": "Yuumi Bám Đồng Đội",
+   "meme": "\"yuumi meme\": https://www.pinterest.com/pin/691161874085651482/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "yuumi-bam-dong-doi",
+    "name": "Yuumi Bám Đồng Đội",
+    "tags": [
+     "lol",
+     "support",
+     "meo"
+    ],
+    "text": "Lá này cũng là quái Mèo. Có thể trang bị lá này từ tay hoặc sân cho 1 quái LoL như một Phép Trang bị: quái đó +500 ATK. Khi quái đó rời sân: trả lá này về tay (\"nhảy khỏi đồng đội\"). Liên kết LoL × Mèo.",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "\"yuumi meme\": https://www.pinterest.com/pin/691161874085651482/",
+   "candidates": [
+    {
+     "file": "yuumi-bam-dong-doi-1.webp",
+     "url": "https://i.pinimg.com/originals/fd/d3/0d/fdd30d641d0de3c2067b432a5549db2f.jpg",
+     "page": "https://www.pinterest.com/pin/691161874085651482/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/691161874085651482/",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 41338,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "faker-quy-vuong-bat-tu",
+   "code": "LL-E1",
+   "name": "Faker, Quỷ Vương Bất Tử",
+   "meme": "\"T1 Faker - Unkillable Demon King\": https://www.pinterest.com/pin/915075218031751381/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "faker-quy-vuong-bat-tu",
+    "name": "Faker, Quỷ Vương Bất Tử",
+    "tags": [
+     "lol"
+    ],
+    "text": "3 quái LoL, trong đó có 1 quái mid. Lá này không bị phá bởi hiệu ứng. Lần đầu mỗi lượt lẽ ra bị phá bởi chiến đấu thì không bị phá.",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2600,
+    "linkArrows": [
+     "bl",
+     "t",
+     "br"
+    ]
+   },
+   "origin": "\"T1 Faker - Unkillable Demon King\": https://www.pinterest.com/pin/915075218031751381/",
+   "candidates": [
+    {
+     "file": "faker-quy-vuong-bat-tu-1.webp",
+     "url": "https://i.pinimg.com/originals/82/ea/8b/82ea8bfc98ed42f62eb1ad3b5a88cc8c.jpg",
+     "page": "https://www.pinterest.com/pin/915075218031751381/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/915075218031751381/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 210234,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doi-hinh-nam-vai",
+   "code": "LL-E2",
+   "name": "Đội Hình Năm Vai",
+   "meme": "Cúp Summoner (Worlds): https://www.pinterest.com/pin/456130268524496073/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "doi-hinh-nam-vai",
+    "name": "Đội Hình Năm Vai",
+    "tags": [
+     "lol"
+    ],
+    "text": "5 quái LoL có đủ cả 5 vai. Quái LoL lá này trỏ tới +500 ATK. 1 lần/lượt: bỏ 3 Vàng; phá 1 lá đối thủ điều khiển.",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "link",
+    "linkRating": 5,
+    "atk": 3500,
+    "linkArrows": [
+     "l",
+     "bl",
+     "b",
+     "br",
+     "r"
+    ]
+   },
+   "origin": "Cúp Summoner (Worlds): https://www.pinterest.com/pin/456130268524496073/",
+   "candidates": [
+    {
+     "file": "doi-hinh-nam-vai-1.webp",
+     "url": "https://i.pinimg.com/736x/29/6b/c0/296bc0e293f61bc1d2228070d7d44e3f.jpg",
+     "page": "https://www.pinterest.com/pin/456130268524496073/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/456130268524496073/",
+     "width": 734,
+     "height": 413,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61946,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rong-ngan-tuoi",
+   "code": "LL-E3",
+   "name": "Rồng Ngàn Tuổi",
+   "meme": "\"I Stole The Elder Drake!\" (khớp lỏng): https://www.pinterest.com/pin/1009650810183081274/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "rong-ngan-tuoi",
+    "name": "Rồng Ngàn Tuổi",
+    "tags": [
+     "lol"
+    ],
+    "text": "2 quái LoL, trong đó có 1 quái jungle. Khi được triệu hồi: đặt 2 Vàng. Quái LoL của bạn gây sát thương chiến đấu: gây thêm 300 sát thương (\"bùa Rồng\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 2000,
+    "linkArrows": [
+     "b",
+     "tr"
+    ]
+   },
+   "origin": "\"I Stole The Elder Drake!\" (khớp lỏng): https://www.pinterest.com/pin/1009650810183081274/",
+   "candidates": [
+    {
+     "file": "rong-ngan-tuoi-1.webp",
+     "url": "https://i.pinimg.com/originals/5a/4a/7e/5a4a7ecd0238e83ed96d4ea9b9487ec0.jpg",
+     "page": "https://www.pinterest.com/pin/1009650810183081274/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1009650810183081274/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59416,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "baron-nashor",
+   "code": "LL-E4",
+   "name": "Baron Nashor",
+   "meme": "Cướp Baron Nashor: https://www.pinterest.com/pin/853995148083151067/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "baron-nashor",
+    "name": "Baron Nashor",
+    "tags": [
+     "lol"
+    ],
+    "text": "3+ quái LoL. Khi được triệu hồi: triệu hồi Token Lính lên sân bạn tới khi đủ 3; Token Lính của bạn +1000 ATK và được tấn công trực tiếp (\"lính Baron đẩy trụ\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "bl",
+     "b",
+     "br",
+     "t"
+    ]
+   },
+   "origin": "Cướp Baron Nashor: https://www.pinterest.com/pin/853995148083151067/",
+   "candidates": [
+    {
+     "file": "baron-nashor-1.webp",
+     "url": "https://i.pinimg.com/originals/3f/80/3d/3f803d3257343e1403ebc96af0636643.jpg",
+     "page": "https://www.pinterest.com/pin/853995148083151067/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/853995148083151067/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 67268,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cup-summoner",
+   "code": "LL-E5",
+   "name": "Cúp Summoner",
+   "meme": "\"The Summoners' Cup - LoL World Championship\": https://www.pinterest.com/pin/22377329372193528/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "cup-summoner",
+    "name": "Cúp Summoner",
+    "tags": [
+     "lol"
+    ],
+    "text": "4 quái LoL khác vai. Khi được triệu hồi: bốc 1 lá cho mỗi vai khác nhau trong mộ của bạn, tối đa 3. Nếu bạn điều khiển \"Faker, Quỷ Vương Bất Tử\": lá này không thể bị chọn làm mục tiêu.",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "l",
+     "t",
+     "r",
+     "b"
+    ]
+   },
+   "origin": "\"The Summoners' Cup - LoL World Championship\": https://www.pinterest.com/pin/22377329372193528/",
+   "candidates": [
+    {
+     "file": "cup-summoner-1.webp",
+     "url": "https://i.pinimg.com/originals/49/27/53/4927530c3da46ae0a9e8e36e2cffa0c8.jpg",
+     "page": "https://www.pinterest.com/pin/22377329372193528/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/22377329372193528/",
+     "width": 1366,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16480,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
