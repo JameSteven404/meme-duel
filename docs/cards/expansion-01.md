@@ -23,21 +23,21 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 **Thuộc tính:** Gió · **Tộc:** Sinh Vật AI
 **Tag con:** `vat` (con vật), `do` (đồ vật). Lá có cả hai tag thay được cho nguyên liệu nào cũng được.
 **Luật Dung hợp tiếp xúc (static của quái Fusion Brainrot):** 1 lần/lượt, có thể triệu hồi đặc biệt lá này từ Extra Deck bằng cách xáo các nguyên liệu ghi trên lá, lấy từ sân và/hoặc mộ của bạn, vào bộ bài. Cách này không dùng phép.
-**Về tên lá:** tên gốc của các nhân vật Brainrot đang có tranh chấp nhãn hiệu và quyền tác giả (xem [S3], [S4]). Vì vậy mọi lá đều dùng **tên Việt hoá mô tả hình**, và ảnh được vẽ lại theo kiểu riêng. Tên gốc chỉ ghi ở cột "Meme gốc".
+**Về tên lá:** tên gốc của các nhân vật Brainrot đang có tranh chấp nhãn hiệu và quyền tác giả (xem [S3], [S4]). Bản đầu dùng tên Việt hoá. Ngày 2026-12-01 người dùng mở lại: dự án phi lợi nhuận nên **dùng tên gốc**; ảnh do người dùng tự gắn. Tên Việt hoá cũ vẫn ghi trong `expansion-03.md` (mục "Bảng đổi tên").
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 1 | Cá Mập Ba Chân Đi Giày | Q `vat` | L4 1600/1000 | Khi được triệu hồi thường: tung 1 đồng xu. **Ngửa:** triệu hồi đặc biệt 1 quái Brainrot `do` từ 4 sao trở xuống từ bộ. **Sấp:** thêm 1 quái Brainrot từ bộ lên tay. | Tralalero Tralala [S1][S2] |
-| 2 | Cá Sấu Máy Bay Ném Bom | Q `vat` `do` | L7 2600/1800 | Khi được triệu hồi: tung 1 đồng xu. **Ngửa:** phá 2 lá đối thủ điều khiển. **Sấp:** phá 1 lá. | Bombardiro Crocodilo [S1][S2] |
-| 3 | Khúc Gỗ Gõ Mõ Lúc Sahur | Q `do` | L4 1700/900 | Khi lá này tuyên bố tấn công: tung 3 đồng xu. Mỗi mặt ngửa cho lá này +400 ATK tới hết Battle Phase. | Tung Tung Tung Sahur [S1][S3] |
-| 4 | Vũ Công Đầu Tách Cà Phê | Q `do` | L3 1200/1400 | Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu quái Brainrot, tung 1 đồng xu. **Ngửa:** vô hiệu hiệu ứng đó. | Ballerina Cappuccina [S1] |
-| 5 | Sát Thủ Ly Cà Phê | Q `do` | L4 1700/800 | Khi lá này gây sát thương chiến đấu: đối thủ bỏ 1 lá ngẫu nhiên trên tay. | Cappuccino Assassino [S1] |
-| 6 | Khỉ Đột Bọc Vỏ Chuối | Q `vat` `do` | L4 1400/1400 | Lá này mang cả tag `vat` lẫn `do`. Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: bốc 1 lá. | Chimpanzini Bananini [S1] |
-| 7 | Voi Xương Rồng Đi Dép | Q `vat` `do` | L5 1900/1600 | Nhanh (1 lần/lượt): chọn 1 quái trên sân; lượt này nó không thể tấn công ("dừng đồng hồ"). | Lirilì Larilà [S2] |
-| 8 | Cây Mũi To Brr Brr | Q `vat` | L3 1000/1700 | Lần đầu mỗi lượt lá này bị phá: xáo lá này vào bộ thay vì gửi xuống mộ, rồi bốc 1 lá. | Brr Brr Patapim [S1] |
-| 9 | Ếch Lốp Xe | Q `vat` `do` | L2 800/500 | Khi được gửi xuống mộ: đặt 1 Phép Duy trì Brainrot từ bộ lên sân của bạn. | Boneca Ambalabu [S1] |
-| 10 | Lạc Đà Tủ Lạnh | Q `do` | L4 1300/1900 | Khi được triệu hồi: chọn 1 quái của đối thủ. Tới hết lượt kế tiếp của đối thủ, nó không thể tấn công hay đổi thế ("đông đá"). | Frigo Camelo [S2] |
-| 11 | Tôm Đầu Mèo | Q `vat` · **Tag:** `meo` | L3 1100/1100 | Lá này cũng là quái Mèo. Khi được triệu hồi: thêm 1 quái Mèo Tuner hoặc 1 quái Brainrot `do` từ bộ lên tay. **Liên kết Brainrot × Mèo.** | Trippi Troppi (tôm đầu mèo) [S2] |
+| 1 | Tralalero Tralala | Q `vat` | L4 1600/1000 | Khi được triệu hồi thường: tung 1 đồng xu. **Ngửa:** triệu hồi đặc biệt 1 quái Brainrot `do` từ 4 sao trở xuống từ bộ. **Sấp:** thêm 1 quái Brainrot từ bộ lên tay. | Tralalero Tralala [S1][S2] |
+| 2 | Bombardiro Crocodilo | Q `vat` `do` | L7 2600/1800 | Khi được triệu hồi: tung 1 đồng xu. **Ngửa:** phá 2 lá đối thủ điều khiển. **Sấp:** phá 1 lá. | Bombardiro Crocodilo [S1][S2] |
+| 3 | Tung Tung Tung Sahur | Q `do` | L4 1700/900 | Khi lá này tuyên bố tấn công: tung 3 đồng xu. Mỗi mặt ngửa cho lá này +400 ATK tới hết Battle Phase. | Tung Tung Tung Sahur [S1][S3] |
+| 4 | Ballerina Cappuccina | Q `do` | L3 1200/1400 | Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu quái Brainrot, tung 1 đồng xu. **Ngửa:** vô hiệu hiệu ứng đó. | Ballerina Cappuccina [S1] |
+| 5 | Cappuccino Assassino | Q `do` | L4 1700/800 | Khi lá này gây sát thương chiến đấu: đối thủ bỏ 1 lá ngẫu nhiên trên tay. | Cappuccino Assassino [S1] |
+| 6 | Chimpanzini Bananini | Q `vat` `do` | L4 1400/1400 | Lá này mang cả tag `vat` lẫn `do`. Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: bốc 1 lá. | Chimpanzini Bananini [S1] |
+| 7 | Lirilì Larilà | Q `vat` `do` | L5 1900/1600 | Nhanh (1 lần/lượt): chọn 1 quái trên sân; lượt này nó không thể tấn công ("dừng đồng hồ"). | Lirilì Larilà [S2] |
+| 8 | Brr Brr Patapim | Q `vat` | L3 1000/1700 | Lần đầu mỗi lượt lá này bị phá: xáo lá này vào bộ thay vì gửi xuống mộ, rồi bốc 1 lá. | Brr Brr Patapim [S1] |
+| 9 | Boneca Ambalabu | Q `vat` `do` | L2 800/500 | Khi được gửi xuống mộ: đặt 1 Phép Duy trì Brainrot từ bộ lên sân của bạn. | Boneca Ambalabu [S1] |
+| 10 | Frigo Camelo | Q `do` | L4 1300/1900 | Khi được triệu hồi: chọn 1 quái của đối thủ. Tới hết lượt kế tiếp của đối thủ, nó không thể tấn công hay đổi thế ("đông đá"). | Frigo Camelo [S2] |
+| 11 | Trippi Troppi | Q `vat` · **Tag:** `meo` | L3 1100/1100 | Lá này cũng là quái Mèo. Khi được triệu hồi: thêm 1 quái Mèo Tuner hoặc 1 quái Brainrot `do` từ bộ lên tay. **Liên kết Brainrot × Mèo.** | Trippi Troppi (tôm đầu mèo) [S2] |
 | 12 | Bánh Mì Tên Lửa | Q `do` | L4 1600/1200 | Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: gây 500 sát thương cho đối thủ. | Kiểu "brainrot Việt" do người dùng tự chế: đồ ăn Việt lai vũ khí *(lá sáng tác, không có meme gốc cụ thể)* |
 | 13 | Cá Rô Cầm Dép Lào | Q `vat` | L1 300/200 | Loại bỏ lá này khỏi mộ: lượt này, Dung hợp tiếp xúc được dùng thêm nguyên liệu từ tay. | Brainrot Việt tự chế *(lá sáng tác)* |
 | 14 | Lò Đúc Brainrot AI | Phép Sân | — | Quái Fusion Brainrot +300 ATK. 1 lần/lượt: tung 1 đồng xu. **Ngửa:** thêm 1 quái Brainrot từ bộ lên tay. **Sấp:** gửi 1 quái Brainrot từ bộ xuống mộ (vẫn có ích cho Dung hợp tiếp xúc). | Nhân vật Brainrot được tạo bằng AI [S1][S3] |
@@ -48,7 +48,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 19 | Brainrot Lây Lan | Bẫy Duy trì | — | Chọn 1 quái mặt ngửa của đối thủ. Khi lá này còn trên sân, quái đó được coi là quái Brainrot `vat`, và bạn được dùng nó làm nguyên liệu Dung hợp tiếp xúc. Nguyên liệu này bị xáo vào bộ của chủ lá. | Gen Alpha "nhiễm" brainrot [S5][S6] |
 | 20 | Gen Alpha Gào Thét | Bẫy Phản | — | Xáo 1 quái Brainrot từ mộ của bạn vào bộ (chi phí). Khi đối thủ kích hoạt hiệu ứng quái: vô hiệu nó. | Nỗi lo của phụ huynh về trend [S5][S6] |
 | **E1** | Cá Mập Sấu Bom Giày | Fusion L6 | 2500/1800 | 1 `vat` + 1 `do`. Khi được triệu hồi: tung 2 đồng xu; mỗi mặt ngửa phá 1 quái đối thủ. | Ghép Tralalero và Bombardiro |
-| **E2** | Khúc Gỗ Múa Ba Lê | Fusion L5 | 2200/1500 | "Khúc Gỗ Gõ Mõ Lúc Sahur" + 1 quái Brainrot. Không bị phá bởi chiến đấu. Sau khi tính sát thương, nếu lá này đã tấn công: tung 1 đồng xu; **Ngửa:** được tấn công thêm 1 lần. | Ghép Tung Tung và Ballerina |
+| **E2** | Khúc Gỗ Múa Ba Lê | Fusion L5 | 2200/1500 | "Tung Tung Tung Sahur" + 1 quái Brainrot. Không bị phá bởi chiến đấu. Sau khi tính sát thương, nếu lá này đã tấn công: tung 1 đồng xu; **Ngửa:** được tấn công thêm 1 lần. | Ghép Tung Tung và Ballerina |
 | **E3** | Brainrot Hợp Thể | Fusion L8 | ?/2400 | 3 quái Brainrot khác tên. ATK bằng 700 × số tên Brainrot khác nhau đang nằm trong bộ bài của bạn, tối đa 4200. Ở đây "trong bộ bài" vì nguyên liệu đã bị xáo vào. | Video "Brainrot tổng hợp" [S2] |
 | **E4** | Hội Đồng Brainrot | Fusion L10 | 3500/3000 | 5 quái Brainrot. Mỗi Standby Phase của bạn: tung 1 đồng xu. **Ngửa:** lượt này đối thủ không thể kích hoạt lá hay hiệu ứng. **Sấp:** trả 1 nguyên liệu bất kỳ từ bộ về tay bạn. | Danh sách 39 nhân vật [S2] |
 | **E5** | Khỉ Chuối Siêu Cấp | Fusion L7 | 2700/2000 | 1 quái vừa `vat` vừa `do` + 1 quái Brainrot. Khi được Dung hợp tiếp xúc: bốc 2 lá. | Chimpanzini Bananini [S1] |
@@ -197,7 +197,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 
 ### 10b. Lá liên kết chéo mới (5 lá)
 
-Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × Mèo), Mèo Bị Quát (Mèo × Cà Khịa), Gọi Mãi Không Thèm Quay Lại (Mèo × Ai Hỏi), Bạn Cùng Phòng Cũng Chín Rồi (Sinh Viên × Toang), Học Nhóm Toàn Buôn Chuyện (Sinh Viên × Hội AE), Nữ Chính Trùng Sinh (Tổng Tài × Lật Kèo), Cảnh Báo Học Vụ (Toang × Sinh Viên).
+Các lá chéo đã có trong bảng của hệ: Trippi Troppi (Brainrot × Mèo), Mèo Bị Quát (Mèo × Cà Khịa), Gọi Mãi Không Thèm Quay Lại (Mèo × Ai Hỏi), Bạn Cùng Phòng Cũng Chín Rồi (Sinh Viên × Toang), Học Nhóm Toàn Buôn Chuyện (Sinh Viên × Hội AE), Nữ Chính Trùng Sinh (Tổng Tài × Lật Kèo), Cảnh Báo Học Vụ (Toang × Sinh Viên).
 
 | # | Tên | Nối | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
@@ -213,7 +213,7 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 
 | Hai hệ | Lá nối | Combo |
 |---|---|---|
-| Brainrot × Mèo | Tôm Đầu Mèo, Mèo Brainrot Lai | Tôm Đầu Mèo tìm Tuner Mèo, gọi Synchro, sau đó xáo nguyên liệu vào bộ để gọi "Mèo Brainrot Lai". |
+| Brainrot × Mèo | Trippi Troppi, Mèo Brainrot Lai | Trippi Troppi tìm Tuner Mèo, gọi Synchro, sau đó xáo nguyên liệu vào bộ để gọi "Mèo Brainrot Lai". |
 | Mèo × Ai Hỏi | Gọi Mãi Không Thèm Quay Lại | Vô hiệu hiệu ứng rồi tự loại bỏ tạm, nên quái Link Ai Hỏi không mất nguyên liệu. |
 | Sinh Viên × Toang | Bạn Cùng Phòng Cũng Chín Rồi, Cảnh Báo Học Vụ | Phép Nghi lễ của hai hệ tìm chéo cho nhau. Quái Toang trong mộ vẫn tiếp tục có ích. |
 | Sinh Viên × Hội AE | Học Nhóm Toàn Buôn Chuyện | Gọi đông quái 3 sao để chồng Xyz hạng 3 của Hội AE. |
@@ -259,7 +259,7 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 | `drawUntil` | action | 24 Giờ Trước Khi Thi | Bốc cho tới khi tay có n lá. |
 | `attackAll` / `extraAttack` | static | Một Con Khỉ Đột, E2 Brainrot, Thắng Đời | Tấn công mọi quái, hoặc tấn công thêm lần. |
 | `usableAsMyMaterial` | static | Brainrot Lây Lan | Quái của đối thủ được dùng làm nguyên liệu cho mình. |
-| `addTag` | static | Brainrot Lây Lan, Tôm Đầu Mèo | Coi lá như mang thêm tag hoặc tag con (`vat`/`do`). |
+| `addTag` | static | Brainrot Lây Lan, Trippi Troppi | Coi lá như mang thêm tag hoặc tag con (`vat`/`do`). |
 | `limitAddToHand` | static | Mã Đề Thách Đố | Giới hạn số lần thêm lá từ bộ lên tay mỗi lượt. |
 | `limitEffectActivations` | static | Tắt Bình Luận | Giới hạn số lần kích hoạt hiệu ứng quái mỗi lượt. |
 | `delayed` | effect wrapper | Ngươi Đã Chết Rồi, Hợp Đồng Hôn Nhân | Hiệu ứng trì hoãn tới End Phase hoặc tới Standby thứ n. |
@@ -271,10 +271,10 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 
 | Meme | Lý do loại |
 |---|---|
-| Tên gốc các nhân vật Italian Brainrot (Tralalero Tralala, Tung Tung Tung Sahur…) **làm tên lá** | Đang có đơn đăng ký nhãn hiệu và kiện tụng quyền tác giả [S3][S4]. Chỉ giữ cơ chế và hình mô tả, đổi tên Việt hoá. |
+| ~~Tên gốc các nhân vật Italian Brainrot làm tên lá~~ | **Đã mở lại 2026-12-01** theo yêu cầu người dùng (dự án phi lợi nhuận). Các lá Brainrot giờ dùng tên gốc. |
 | "Steal a Brainrot" | Tên một game Roblox đang dính vụ kiện [S3]. |
-| Grumpy Cat | Chủ con mèo có công ty giữ quyền hình ảnh và từng thắng kiện vi phạm (2018) [KĐ]. Thay bằng các mèo khác. |
-| Nyan Cat, Keyboard Cat | Nhân vật hoặc video có chủ sở hữu rõ ràng, từng bán hoặc cấp phép thương mại [KĐ]. |
+| Grumpy Cat | Chủ con mèo có công ty giữ quyền hình ảnh và từng thắng kiện vi phạm (2018) [KĐ]. Thay bằng các mèo khác. *(Grumpy Cat và Nyan Cat đã mở lại ở `expansion-03.md`.)* |
+| Nyan Cat, Keyboard Cat | Nhân vật hoặc video có chủ sở hữu rõ ràng, từng bán hoặc cấp phép thương mại [KĐ]. *(Grumpy Cat và Nyan Cat đã mở lại ở `expansion-03.md`.)* |
 | Skibidi Toilet | Nhân vật có bản quyền của kênh tạo ra nó. |
 | Jet2 holiday | Gắn với thương hiệu hãng du lịch thật [S31]. |
 | Cặp đôi Coldplay (kiss cam) | Bêu riếu người thường bị quay lén, không phải người của công chúng [S31]. |
