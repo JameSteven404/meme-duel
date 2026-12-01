@@ -456,7 +456,21 @@ Registry đủ 887 lá. Script: không tên mới nào trùng y hệt; "Rickroll
 
 **Đã đóng cặp 86–89** (commit 7cbae41): đã so bằng script, cả 4 khớp đề xuất, RL22 đã thêm chi phí; không đổi tên hay meme gốc, không tạo trùng mới.
 
-**Còn mở 1 cặp: 90 (Genshin).**
+**Đã đóng cặp 90** (commit 5ea4f9f): GI6 khớp đề xuất, không tạo trùng mới.
+
+## Lượt 22 — cân bằng 575c4fd (expansion-18, 19) và 40ed11c (expansion-20)
+
+So từng dòng bằng script: không lá nào đổi tên hay meme gốc, registry giữ nguyên.
+
+**HY21 với PT20 (balance nhờ xét): chấp nhận.** Cùng meme "weird knowledge added", đã ghi là lá liên kết; hai lá khác loại (Phép Nhanh và quái), khác số lá loại bỏ (tối đa 2 lá bất kỳ so với 1 Phép) và khác phần thưởng (1 Tín chỉ hoặc 1 Sức Bền, chỉ khi có Phép, so với 2 Tín chỉ).
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 91 | Q6 Rickroll | HY12 Thua 50/50 Cho Bailu Rồi | c (sau khi bỏ tung đồng xu: đối thủ tìm bài thì mất lá vừa tìm và nhận lá trên cùng bộ thay vào; Q6 loại bỏ lá, HY12 gửi xuống mộ và cho bốc 1) | Khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng: họ giữ lá đó; bạn bốc 1 lá, và nếu có "Cầu Nguyện" thì đặt 3 Pity lên đó ("họ trúng, mình tích bảo hiểm") | cao | vocaloid-chiikawa-sekai |
+
+**Mức thấp:** GI7 giờ chỉ còn "có quái `geo`: phá 1 quái đối thủ", cùng khuôn với JJ16 (mỗi lá bị khoá vào hệ riêng, JJ16 có thêm vế không bị vô hiệu); HY9 mặt ngửa cho kết quả giống TL-04 nhưng phụ thuộc đồng xu.
+
+**Còn mở 1 cặp: 91.**
 
 ## Đã gửi đề xuất
 
