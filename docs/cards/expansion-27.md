@@ -2,6 +2,8 @@
 
 Ngày: 2026-12-01 · Phiên: acn · Tổng: **27 lá** (22 Main + 5 Extra) · Kèm ảnh ứng viên: `public/cards/_candidates/manifest-expansion-27.json`
 
+**Phần 2 của hệ:** `expansion-32.md` (Ngày & Đêm, mob `undead`, Extra Link/Xyz). Phần đó dùng chung tag `khoi`, Token "Khối Đất", counter Khoáng và "Bàn Chế Tạo" của file này.
+
 **Cách đọc:** giống các file trước.
 - Mã id: `MC1…`, Extra là `MC-E1…`. Tiền tố `MC` chưa được dùng.
 - Chỉ số chỉ là ước lượng; phiên balance sẽ chỉnh.
