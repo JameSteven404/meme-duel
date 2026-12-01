@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất **chưa áp**). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất **chưa áp**). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm `docs/cards/expansion-24.md` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1032,7 +1032,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | JJ13 | Arrivederci | Q L4 | 2500 | 2100 | -16% | Yếu (−16%). Thêm: khi trang bị, người dùng +300 ATK. | 2310 | -8% | ổn |
 | JJ14 | ゴゴゴゴ | Phép field | 650 | 480 | -26% | Hơi yếu (−26%) riêng lẻ; ゴ còn trả cho Pillar Men và Roundabout. Giữ. | 480 | -26% | yếu |
 | JJ15 | Toki wo Tomare | Phép normal | 500 | 240 | -52% | Điểm thấp nhưng là đường **thắng trong 1 lượt**: khoá phản ứng + Star Platinum đánh 3 lần + "ROAD ROLLER DA!". Theo gợi ý của phiên JoJo: lượt đó tổng sát thương chiến đấu bạn gây ra tối đa 4000. Giữ "1 lần/trận" và hình phạt mất Battle Phase. | 240 | -52% | RẤT YẾU |
-| JJ16 | ROAD ROLLER DA! | Phép normal | 500 | 850 | +70% | Phá 1 quái không điều kiện + đốt 500 (+70%; cùng khuôn "Ngươi Đã Chết Rồi" đã bị bỏ vế đốt). Chỉ dùng khi bạn điều khiển quái `jojo`; bỏ vế 500 sát thương. | 495 | -1% | ổn |
+| JJ16 | ROAD ROLLER DA! | Phép normal | 500 | 385 | -23% | Đã áp: phiên JoJo giữ điều kiện "người dùng mang Stand" (chặt hơn đề xuất "có quái jojo") và bỏ vế 500 sát thương. Hơi yếu (−23%), chấp nhận vì không thể bị vô hiệu sau Toki wo Tomare. | 385 | -23% | yếu |
 | JJ17 | JoJo Pose | Phép quickplay | 450 | 650 | +44% | Phép Nhanh bảo vệ 2 lớp + thêm ゴ (+44%). Bỏ vế "không bị phá bởi hiệu ứng", giữ không bị chọn làm mục tiêu. | 450 | 0% | ổn |
 | JJ18 | Giorno's Theme | Phép continuous | 650 | 990 | +52% | Mỗi trận chiến với người dùng mang Stand là xoá quái đó, không giới hạn (+54%). **1 lần/lượt**. | 770 | +18% | mạnh |
 | JJ19 | Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không? | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
@@ -1063,7 +1063,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **JJ13** 1400/1200 · quái bị phá trong chiến đấu bị loại bỏ +100
 - **JJ14** quái đối thủ −100/ゴ (~3 ゴ × 2 quái) +480
 - **JJ15** đối thủ không phản ứng suốt Battle Phase ×0.6 (cần ZA WARUDO) +540; mất Battle Phase lượt sau -300
-- **JJ16** phá 1 lá +550; đốt 500 +300
+- **JJ16** phá 1 lá ×0.7 (cần người dùng đang mang Stand) +385
 - **JJ17** 1 quái miễn mục tiêu + miễn phá 1 lượt +500; 1 ゴ +150
 - **JJ18** phá 1 lá ×1.8 (mọi quái chiến đấu với người dùng mang Stand) +990
 - **JJ19** quái tấn công −100/lá mộ đối thủ (tối đa −1500) +450
@@ -2669,6 +2669,98 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 24 — Hệ Naruto
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| NR1 | Dattebayo! | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| NR2 | Kakashi Đọc Sách | Q L4 | 2500 | 2575 | +3% | — | 2575 | +3% | ổn |
+| NR3 | Rock Lee Tháo Tạ | Q L4 | 2500 | 2900 | +16% | Quái 4 sao mỗi lượt lên 2800 và đánh 2 quái (+16%). Theo gợi ý của phiên: chi phí 1000 → 1500 LP. | 2563 | +3% | ổn |
+| NR4 | Gaara Của Làng Cát | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| NR5 | Forgive Me Sasuke, Maybe Some Other Time | Bẫy normal | 550 | 700 | +27% | Chặn đòn + bốc 1 vô điều kiện (+27%). Chỉ bốc nếu bạn điều khiển quái `naruto`. | 580 | +5% | ổn |
+| NR6 | Wake Up To Reality | Q L8 | 4200 | 4200 | 0% | — | 4200 | 0% | ổn |
+| NR7 | Shinra Tensei | Phép quickplay | 450 | 525 | +17% | Quét sạch Phép/Bẫy ở tốc độ Quick, dùng được giữa chuỗi trong lượt đối thủ (+17%). Chỉ dùng trong lượt của bạn (giữ "trả mọi Phép/Bẫy"; bỏ đường né bẫy giữa chuỗi). | 400 | -11% | ổn |
+| NR8 | SHANNARO! | Q L4 | 2500 | 2395 | -4% | — | 2395 | -4% | ổn |
+| NR9 | SASUKEEE! | Q L4 | 2500 | 2936 | +17% | Cặp tìm nhau + +800 khi đủ cặp (+17%). ATK 1700 → 1500; vế tìm 1 lần/lượt theo tên. | 2736 | +9% | ổn |
+| NR10 | NARUTOOO! | Q L4 | 2500 | 2986 | +19% | Như SASUKEEE! (+19%). ATK 1700 → 1500; vế tìm 1 lần/lượt theo tên. | 2786 | +11% | ổn |
+| NR11 | Kết Ấn | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| NR12 | Rasengan | Phép quickplay | 450 | 440 | -2% | — | 440 | -2% | ổn |
+| NR13 | Chidori | Phép quickplay | 450 | 200 | -56% | Rất yếu (−56%): 2 Ấn cho xuyên giáp + khoá Bẫy 1 lượt. Chi phí 2 → 1 Ấn. | 350 | -22% | yếu |
+| NR14 | Thuật Thế Thân (Khúc Gỗ) | Phép quickplay | 450 | 250 | -44% | Rất yếu (−44%). Bỏ chi phí Ấn. | 400 | -11% | ổn |
+| NR15 | Ta Sẽ Trở Thành Hokage! | Phép continuous | 650 | 570 | -12% | — | 570 | -12% | ổn |
+| NR16 | Killer B: Ya Fool! | Q L4 | 2500 | 2470 | -1% | — | 2470 | -1% | ổn |
+| NR17 | Giải Phóng Vĩ Thú | Phép quickplay | 450 | 150 | -67% | Thấp trên giấy (−67%): giá trị chính nằm ở ngân sách quái Vĩ Thú. Lá trụ; giữ. | 150 | -67% | RẤT YẾU |
+| NR18 | Tiên Nhân Cóc Jiraiya Giá Lâm! | Q L4 | 2500 | 2600 | +4% | — | 2600 | +4% | ổn |
+| NR19 | Sadness and Sorrow | Phép continuous | 650 | 990 | +52% | Mỗi lần quái naruto bị phá là bốc 1 + 1 Ấn (+52%). Bỏ vế đặt Ấn, chỉ bốc 1. | 720 | +11% | ổn |
+| NR20 | Tsukuyomi Vô Hạn | Bẫy continuous | 650 | 525 | -19% | Trên giấy −19%, nhưng NR15 sinh 1 Ấn mỗi End Phase bù đúng phí duy trì → khoá tấn công vĩnh viễn. Theo gợi ý của phiên: duy trì bỏ **2** Ấn mỗi End Phase. Điểm thấp có chủ đích: lá khoá phải tự hết hạn. | 240 | -63% | RẤT YẾU |
+| NR21 | Naruto Run Đúng Chuẩn | Phép quickplay | 450 | 330 | -27% | Lá nối (−27%); giữ. | 330 | -27% | yếu |
+| NR22 | Talk no Jutsu: Địch Thành Bạn | Phép normal | 500 | 530 | +6% | Quái chiếm được tế hoặc làm nguyên liệu được = xoá vĩnh viễn (lỗi "Trà xanh" v1, đã sửa ở Hợp Đồng Hôn Nhân, ACN4). Quái bị chiếm không bị tế, không làm nguyên liệu; bỏ vế chiếm hẳn (theo gợi ý phiên); bù lại chi phí 3 → 2 Ấn. | 500 | 0% | ổn |
+| NR-E1 | Cửu Vĩ Kurama | Fusion L8 | 5572 | 5075 | -9% | −9%: phá 1 lá mỗi lượt nhưng mỗi lần tốn 2 Ấn, nên tự giới hạn. Giữ; không cần "chỉ phá quái". | 5075 | -9% | ổn |
+| NR-E2 | Nhất Vĩ Shukaku | Fusion L7 | 5572 | 4300 | -23% | Yếu (−23%). ATK 2200 → 2500. | 4600 | -17% | yếu |
+| NR-E3 | Bát Vĩ Gyūki | Fusion L8 | 5572 | 5225 | -6% | — | 5225 | -6% | ổn |
+| NR-E4 | Susanoo | Fusion L8 | 5572 | 4825 | -13% | — | 4825 | -13% | ổn |
+| NR-E5 | Thập Vĩ | Fusion L12 (3 ng.liệu) | 12610 | 9000 | -29% | Thấp trên giấy (−29%) vì ngân sách 3 Vĩ Thú bị thổi lên; gần như không gọi nổi (cần 3 quái Vĩ Thú trên sân + 3 Ấn). Đồng ý gợi ý của phiên "mỗi trận 1 lần" cho vế quét sân (không đổi điểm), vì quét sạch cả hai bên là kết trận. | 9000 | -29% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 24 — Hệ Naruto</summary>
+
+- **NR1** 1600/1200 · 2 Ấn +300; tag jinchuriki +50
+- **NR2** 1400/1600 · không bị chọn làm mục tiêu ×0.5 (chỉ khi thế thủ) +150; 1 Ấn ×1.5 +225
+- **NR3** 1300/1000 · trả 1000: +1500 ATK + đánh quái 2 lần ×1.5 +1200; khoá thế thủ lượt sau -100
+- **NR4** 1000/2000 · không bị phá do chiến đấu 1 lần/lượt +250; +300 DEF khi trả Ấn +100; tag jinchuriki +50
+- **NR5** vô hiệu đòn tấn công +300; bốc 1 +400
+- **NR6** 2600/2200 · quái đối thủ mất hiệu ứng 1 lượt +500
+- **NR7** -4 Ấn -600; trả mọi Phép/Bẫy đối thủ về tay (~2.5), cả trong lượt đối thủ +1125
+- **NR8** 1500/1100 · bỏ 1 Ấn: phá 1 quái thế thủ ×1.5 +270; hồi 500 LP ×0.6 +75
+- **NR9** 1700/900 · tìm 1 lá từ bộ +450; +800 ATK lâu dài ×0.6 +336
+- **NR10** 1700/900 · tìm 1 lá từ bộ +450; +800 ATK lâu dài ×0.6 +336; tag jinchuriki +50
+- **NR11** 3 Ấn +450
+- **NR12** -2 Ấn -300; +1000 ATK tới hết lượt +300; phá 1 lá ×0.8 (quái chiến đấu cùng nó) +440
+- **NR13** -2 Ấn -300; xuyên thủ +200; khoá Bẫy khi nó tấn công +300
+- **NR14** -1 Ấn -150; thay việc bị phá bằng Token Khúc Gỗ +400
+- **NR15** 1 Ấn ×3 +450; +500 ATK cho cả hệ ×0.3 (khi ≥7 Ấn) +120
+- **NR16** 1500/1300 · 2 Ấn ×0.9 +270; tag jinchuriki +50
+- **NR17** -3 Ấn -450; Dung hợp ở tốc độ Quick +600
+- **NR18** 1500/1300 · tìm 1 lá từ bộ +450
+- **NR19** quái naruto bị phá: +1 Ấn và bốc 1 ×1.8 (1 lần/lượt) +990
+- **NR20** khoá tấn công của đối thủ khi ≥5 Ấn ×1.5 +750; -1 Ấn ×1.5 (duy trì mỗi End Phase) -225
+- **NR21** tìm 1 lá từ bộ ×0.5 (chỉ lấy CP25, lá yếu) +225; 1 Ấn ×0.7 +105
+- **NR22** -3 Ấn -450; chiếm quái thế thủ ~2 lượt +800; chiếm hẳn nếu CP26 ở mộ ×0.3 +180
+- **NR-E1** 3000/2500 · 3 Ấn +450; bỏ 2 Ấn: phá 1 lá ×1.5 +375
+- **NR-E2** 2200/3000 · quái naruto khác không chết do chiến đấu +600
+- **NR-E3** 2800/2400 · đánh 2 lần +1000; 1 Ấn ×1.5 +225
+- **NR-E4** 2900/2600 · miễn phá bởi hiệu ứng đối thủ +400; bỏ 2 Ấn: 1 quái −1500 ATK ×1.5 +225
+- **NR-E5** 4000/4000 · phá mọi lá khác trên sân +3000
+
+</details>
+
+## Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| JJ24 | My Name Is Yoshikage Kira | Q L4 | 2500 | 2600 | +4% | — | 2600 | +4% | ổn |
+| JJ25 | Kars Đã Ngừng Suy Nghĩ | Bẫy normal | 550 | 390 | -29% | Hơi yếu (−29%), chấp nhận: loại bỏ úp quái mạnh nhất là hiệu ứng nặng, điều kiện thua LP giữ nó khỏi thành lá phá bài thường. | 390 | -29% | yếu |
+| JJ26 | Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi | Bẫy counter | 500 | 320 | -36% | Lá tech (−36%) chống khoá (ZA WARUDO, Tsukuyomi, Ferrari Clown Pitwall, Hợp Đồng Của Morax…); giữ. | 320 | -36% | RẤT YẾU |
+| JJ27 | Dojyaaa~n | Q L5 | 3000 | 3420 | +14% | — | 3420 | +14% | ổn |
+| JJ28 | Đếm Số Nguyên Tố Để Bình Tĩnh | Phép quickplay | 450 | 540 | +20% | +20%; chấp nhận vì ゴ tối đa 5 nên điều kiện dễ trượt khi đã có 4 ゴ. Theo dõi. | 540 | +20% | mạnh |
+| JJ29 | Ichiban Yori No.2 | Q L4 | 2500 | 2574 | +3% | — | 2574 | +3% | ổn |
+| JJ30 | Đây Là Mùi Vị Của Kẻ Nói Dối | Bẫy normal | 550 | 360 | -35% | Hơi yếu (−35%); giữ. | 360 | -35% | RẤT YẾU |
+| JJ31 | Mày Vừa Nói Gì Về Tóc Tao? | Q L4 | 2500 | 2345 | -6% | — | 2345 | -6% | ổn |
+| JJ-E6 | Made in Heaven | Link-4 | 4400 | 3800 | -14% | −14%: bốc 2 + 2 ゴ chỉ 1 lần/trận, không cần hạ còn bốc 1. Đẩy nhanh JJ20 Pillar Men/JJ14 ở mức chấp nhận được. | 3800 | -14% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6)</summary>
+
+- **JJ24** 1400/1400 · bốc 1 ×1 (lượt trước không tấn công) +400; Killer Queen đặt Bom lên 2 lá +100
+- **JJ25** loại bỏ úp quái mạnh nhất đối thủ ×0.6 (chỉ khi đang thua LP) +390
+- **JJ26** vô hiệu + phá lá khoá phase/khoá kích hoạt ×0.4 +320
+- **JJ27** 1800/1600 · +400 ATK lâu dài +280; thay việc bị phá: gọi người dùng cùng tên từ bộ ×0.9 +540
+- **JJ28** 2 ゴ +300; bốc 1 ×0.6 (nếu đúng 2, 3 hoặc 5 ゴ) +240
+- **JJ29** 1600/1000 · +700 ATK + né mục tiêu ×0.6 +474
+- **JJ30** xem mọi lá úp +150; phá 1 lá ×0.6 (nếu có Bẫy) +330; đối thủ bốc 1 ×0.3 -120
+- **JJ31** 1500/1300 · +1000 ATK lâu dài ×0.35 (bị nhắm: +1000 hai lượt) +245; buộc tấn công -50
+- **JJ-E6** 2800/LINK · 1 lần/trận: bốc 2 + 2 ゴ +1100; chỉ đánh khi có người dùng được chỉ tới -100
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -2692,7 +2784,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 09 — Vocaloid | 28 | +2% | 18 → 6 | 14 |
 | Mở rộng 07 — Hệ Ngọt (NG) | 25 | -12% | 12 → 11 | 5 |
 | Mở rộng 08 — Hệ F1 | 26 | -3% | 15 → 11 | 6 |
-| Mở rộng 13 — Hệ JoJo | 28 | -4% | 10 → 6 | 7 |
+| Mở rộng 13 — Hệ JoJo | 28 | -5% | 10 → 7 | 6 |
 | Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 13 → 4 | 10 |
 | Mở rộng 11 — Hệ Project Sekai | 36 | +1% | 11 → 2 | 12 |
 | Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 12 → 7 | 8 |
@@ -2723,5 +2815,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 31 — Hệ CS | 25 | -9% | 12 → 7 | 8 |
 | Mở rộng 23 — Hệ Hallyu | 25 | -3% | 12 → 9 | 6 |
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 2 |
+| Mở rộng 24 — Hệ Naruto | 27 | -10% | 13 → 6 | 11 |
+| Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |
 
-Tổng: 1082 lá.
+Tổng: 1118 lá.
