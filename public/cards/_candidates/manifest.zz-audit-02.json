@@ -1,0 +1,822 @@
+{
+ "cards": [
+  {
+   "id": "rolling-girl",
+   "code": "VC19",
+   "name": "Rolling Girl",
+   "meme": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "origin": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "rolling-girl",
+    "name": "Rolling Girl",
+    "tags": [
+     "vocaloid",
+     "toang"
+    ],
+    "text": "Quái: khi bị phá: đặt lá này vào Vùng Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ Vùng Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 4,
+    "atk": 1400,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rolling-girl-1.webp",
+     "url": "https://i.pinimg.com/736x/42/4d/4f/424d4f3dc593ba25483c34c5217ec073.jpg",
+     "page": "https://www.pinterest.com/pin/472596554667377024/",
+     "context": "https://www.pinterest.com/pin/472596554667377024/",
+     "note": "audit-reject: blurry: Right meme but only 400x225 and smeared. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 225
+    },
+    {
+     "file": "rolling-girl-a1.webp",
+     "url": "https://i.ytimg.com/vi/vPlFkyXY6L0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vPlFkyXY6L0",
+     "context": "https://www.youtube.com/watch?v=vPlFkyXY6L0",
+     "note": "audit-reject: verify failed: Correct meme (Project DIVA Rolling Girl PV, wowaka title), sharp, 840x472. But Miku's face sits at the far left (x~130-290), so a centered 472px square (x184-656) cuts her face in half and also drops the title text. Fails the crop rule. | audit: Project DIVA Future Tone PV thumbnail for Rolling Girl (Miku in the Rolling Girl module, ローリンガール title by wowaka). Not the original monochrome PV, which only exists at 480x360 or smaller.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tetoris",
+   "code": "VC21",
+   "name": "Tetoris",
+   "meme": "Bài \"Tetoris\" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ (bảng ghim)",
+   "origin": "Bài \"Tetoris\" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ (bảng ghim)",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "tetoris",
+    "name": "Tetoris",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "1 lần/lượt: khi bạn Pendulum Summon từ 3 quái trở lên cùng lúc, phá 1 lá đối thủ điều khiển (\"xóa một hàng\"). Nếu đúng 4 quái: bốc thêm 1 lá (\"Tetris!\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tetoris-a1.webp",
+     "url": "https://i.ytimg.com/vi/Soy4jGPHr3g/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Soy4jGPHr3g",
+     "context": "https://www.youtube.com/watch?v=Soy4jGPHr3g",
+     "note": "audit: TETORIS key visual from the YouTube upload (chibi Kasane Teto singing under the TETORIS pixel logo). Subject centered.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "miku-expo-bien-que-phat-sang",
+   "code": "VC23",
+   "name": "Miku Expo: Biển Que Phát Sáng",
+   "meme": "Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+   "origin": "Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-expo-bien-que-phat-sang",
+    "name": "Miku Expo: Biển Que Phát Sáng",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Quái Vocaloid được Pendulum Summon +300 ATK (\"khán giả giơ que cổ vũ\"). 1 lần/lượt: bỏ 1 Nhịp; thêm 1 quái Pendulum Vocaloid ngửa từ Extra Deck lên tay.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-expo-bien-que-phat-sang-a1.webp",
+     "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
+     "page": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "context": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "note": "audit: copy of miku-39-cam-on-moi-nguoi-1.webp (Miku hologram over a sea of glow sticks), moved here per audit. Has a DengekiOnline watermark strip at the bottom.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480,
+     "seen": true
+    },
+    {
+     "file": "miku-expo-bien-que-phat-sang-1.webp",
+     "url": "https://i.pinimg.com/originals/a2/c9/09/a2c909dbc01d6c41f616f4d26e5d0e9e.jpg",
+     "page": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+     "context": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+     "note": "audit-reject: blurry: Product photo of glow sticks only, no crowd/stage; 274x320. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 274,
+     "height": 320
+    }
+   ]
+  },
+  {
+   "id": "miku-39-cam-on-moi-nguoi",
+   "code": "VC-E1",
+   "name": "Miku 39 — Cảm Ơn Mọi Người",
+   "meme": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "origin": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-39-cam-on-moi-nguoi",
+    "name": "Miku 39 — Cảm Ơn Mọi Người",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "2 quái Vocaloid 4 sao. ATK bằng 400 × số lá Vocaloid trên sân và trong mộ của bạn, tối đa 4000 (\"diva mạnh dần theo khán giả\"). 1 lần/lượt: tách 1 nguyên liệu; đặt 2 Nhịp lên một lá của bạn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 0,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-39-cam-on-moi-nguoi-1.webp",
+     "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
+     "page": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "context": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "note": "audit-reject: wrong: Generic Miku hologram concert photo, no 39/thank-you element; DengekiOnline watermark. Copied to VC23 as miku-expo-bien-que-phat-sang-a1. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    },
+    {
+     "file": "miku-39-cam-on-moi-nguoi-a1.webp",
+     "url": "https://i.ytimg.com/vi/1lFtpMGL87s/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1lFtpMGL87s",
+     "context": "https://www.youtube.com/watch?v=1lFtpMGL87s",
+     "note": "audit-reject: verify failed: Relevant (Miku no Hi Kanshasai, the '39 thank-you' concert title card). But the subject is a wide text logo spanning ~x110-730, and Miku is tiny and dim. A centered square cuts the title on both sides. | audit: Final 39's Giving Day (ミクの日感謝祭) concert title card over Miku on stage and a glow-stick crowd. Title text centered.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "song-ca-kagamine",
+   "code": "VC-E2",
+   "name": "Song Ca Kagamine",
+   "meme": "Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/",
+   "origin": "Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "song-ca-kagamine",
+    "name": "Song Ca Kagamine",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "\"Kagamine Rin\" + \"Kagamine Len\". Lá này được tấn công 2 lần mỗi Battle Phase. Khi bị phá: triệu hồi đặc biệt 1 trong 2 nguyên liệu từ mộ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "song-ca-kagamine-a1.webp",
+     "url": "https://i.ytimg.com/vi/oEkGC2HV7rc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=oEkGC2HV7rc",
+     "context": "https://www.youtube.com/watch?v=oEkGC2HV7rc",
+     "note": "audit: Rin and Len side by side in the official MV art for Giga 劣等上等 (BRING IT ON) ft. Kagamine Rin/Len, a real duet song.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "song-ca-kagamine-a2.webp",
+     "url": "https://i.ytimg.com/vi/po1lejGbtyE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=po1lejGbtyE",
+     "context": "https://www.youtube.com/watch?v=po1lejGbtyE",
+     "note": "audit: Rin and Len performing together as holograms at Magical Mirai 2018 (trailer thumbnail). Crypton/SEGA credit text bottom right.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "song-ca-kagamine-1.webp",
+     "url": "https://i.pinimg.com/originals/f5/cb/9e/f5cb9ecaf6e0bc7676c92f51f0803b01.jpg",
+     "page": "https://fr.pinterest.com/pin/286893438742365936/",
+     "context": "https://fr.pinterest.com/pin/286893438742365936/",
+     "note": "audit-ok: road-roller WRYYY fanart of Rin/Len; small 400x300, joke not a duet. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 300
+    }
+   ]
+  },
+  {
+   "id": "bo-ba-ngoc-nghech",
+   "code": "VC-E3",
+   "name": "Bộ Ba Ngốc Nghếch",
+   "meme": "\"Triple Baka Trio — Neru, Miku, and Teto\": https://www.pinterest.com/pin/333125703658613136/",
+   "origin": "\"Triple Baka Trio — Neru, Miku, and Teto\": https://www.pinterest.com/pin/333125703658613136/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "bo-ba-ngoc-nghech",
+    "name": "Bộ Ba Ngốc Nghếch",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Một lá Miku + một lá Teto + \"Akita Neru Bấm Điện Thoại\". Dung hợp tiếp xúc (không cần phép): 1 lần/lượt, đưa các nguyên liệu trên từ sân hoặc Vùng Pendulum của bạn về Extra Deck ngửa (quái Pendulum) hoặc xuống mộ (quái khác) để triệu hồi đặc biệt lá này. Khi được triệu hồi: bốc 1 lá cho mỗi tên Vocaloid khác nhau trong mộ của bạn, tối đa 3. Không bị phá bởi hiệu ứng của Bẫy.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2600,
+    "def": 2200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bo-ba-ngoc-nghech-1.webp",
+     "url": "https://i.pinimg.com/originals/f3/02/60/f30260888996f4462e7642e5c049627c.jpg",
+     "page": "https://www.pinterest.com/pin/333125703658613136/",
+     "context": "https://www.pinterest.com/pin/333125703658613136/",
+     "note": "audit-ok: exact chibi Neru/Miku/Teto trio; small 410x307, square crop clips Neru/Teto. No larger copy found. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 410,
+     "height": 307
+    }
+   ]
+  },
+  {
+   "id": "magical-mirai-ca-nha-len-san-khau",
+   "code": "VC-E4",
+   "name": "Magical Mirai: Cả Nhà Lên Sân Khấu",
+   "meme": "Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ (ideas)",
+   "origin": "Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ (ideas)",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "magical-mirai-ca-nha-len-san-khau",
+    "name": "Magical Mirai: Cả Nhà Lên Sân Khấu",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "4 quái Vocaloid khác tên. 1 lần/lượt: bạn được Pendulum Summon thêm 1 lần vào các ô lá này trỏ tới. Liên khúc: quái Vocaloid lá này trỏ tới không bị phá bởi hiệu ứng của đối thủ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "bl",
+     "b",
+     "br",
+     "t"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "magical-mirai-ca-nha-len-san-khau-a1.webp",
+     "url": "https://i.ytimg.com/vi/jfUDikxQh48/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jfUDikxQh48",
+     "context": "https://www.youtube.com/watch?v=jfUDikxQh48",
+     "note": "audit: official Magical Mirai 2026 promo thumbnail (Miku hologram on stage with the マジカルミライ logo). Only Miku on stage.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "magical-mirai-ca-nha-len-san-khau-a2.webp",
+     "url": "https://i.ytimg.com/vi/HQ9WxzZNxdA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HQ9WxzZNxdA",
+     "context": "https://www.youtube.com/watch?v=HQ9WxzZNxdA",
+     "note": "audit-reject: verify failed: Nice art of all six Crypton Vocaloids, but nothing shows it is Magical Mirai or a hologram stage (unclear context). Also, the center crop cuts off Luka and Rin at the edges. | audit: all six Crypton Vocaloids (Luka, KAITO, MEIKO, Miku, Len, Rin) together in the ノンセクション・ミライズ art. Illustration, not a stage photo; edge characters clip in a centered square crop.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "melt",
+   "code": "VC24",
+   "name": "Melt",
+   "meme": "\"Hatsune miku - Melt [AMV]\": https://www.pinterest.com/pin/588704982514968528/",
+   "origin": "\"Hatsune miku - Melt [AMV]\": https://www.pinterest.com/pin/588704982514968528/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "melt",
+    "name": "Melt",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. Khi quái của đối thủ tấn công một lá Miku: quái tấn công -500 ATK tới hết lượt (\"tan chảy\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "melt-a2.webp",
+     "url": "https://i.ytimg.com/vi/5rFBkHb8CL8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5rFBkHb8CL8",
+     "context": "https://www.youtube.com/watch?v=5rFBkHb8CL8",
+     "note": "audit: chibi Miku and the boy sharing an umbrella from a Melt PV upload. Only 480x360.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "melt-1.webp",
+     "url": "https://i.pinimg.com/originals/9f/a5/83/9fa583f8672b17754b64a4136f6848fe.jpg",
+     "page": "https://www.pinterest.com/pin/588704982514968528/",
+     "context": "https://www.pinterest.com/pin/588704982514968528/",
+     "note": "audit-reject: wrong: Chuunibyou anime AMV frame, no Miku. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    },
+    {
+     "file": "melt-a1.webp",
+     "url": "https://i.ytimg.com/vi/1XA80XdgPn4/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1XA80XdgPn4",
+     "context": "https://www.youtube.com/watch?v=1XA80XdgPn4",
+     "note": "audit-reject: verify failed: Melt umbrella scene, but it is a crossfade frame: a second image is ghosted over the first, so it looks smeared. Also low-res, 480x360. | audit: Melt PV frame, Miku blushing under an umbrella beside the boy. Only 480x360.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "love-is-war",
+   "code": "VC25",
+   "name": "Love is War",
+   "meme": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "origin": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "love-is-war",
+    "name": "Love is War",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +300 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "love-is-war-a1.webp",
+     "url": "https://i.ytimg.com/vi/jDop41Bxq2A/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jDop41Bxq2A",
+     "context": "https://www.youtube.com/watch?v=jDop41Bxq2A",
+     "note": "audit-reject: verify failed: Correct iconic Love is War PV art (Miku on the megaphone tower), but it is a 480x360 video thumbnail with visible blur and compression blocks. A cleaner source very likely exists. | audit: Love is War PV frame, Miku with megaphones in the dark grey/teal art. Only 480x360, lyric text bottom left.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ghost-rule",
+   "code": "VC28",
+   "name": "Ghost Rule",
+   "meme": "\"Ghost Rule - Miku\": https://www.pinterest.com/pin/41376890325633346/",
+   "origin": "\"Ghost Rule - Miku\": https://www.pinterest.com/pin/41376890325633346/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "ghost-rule",
+    "name": "Ghost Rule",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn quái Vocaloid của bạn làm mục tiêu: vô hiệu hiệu ứng đó. Nếu quái đó là lá Miku: đặt 2 Nhịp.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ghost-rule-a1.webp",
+     "url": "https://i.ytimg.com/vi/KushW6zvazM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KushW6zvazM",
+     "context": "https://www.youtube.com/watch?v=KushW6zvazM",
+     "note": "audit: official DECO*27 Ghost Rule MV thumbnail (Miku face, blue hair, pink/black splatter). Face centered.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "popipo",
+   "code": "VC29",
+   "name": "PoPiPo",
+   "meme": "\"Po pi po Miku Hatsune\": https://www.pinterest.com/pin/12525705188397905/",
+   "origin": "\"Po pi po Miku Hatsune\": https://www.pinterest.com/pin/12525705188397905/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "popipo",
+    "name": "PoPiPo",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Hồi 300 LP cho mỗi Phép bai-hat trên sân của bạn (\"nước ép rau\"). Nếu có từ 3 lá như vậy: bốc thêm 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "popipo-a1.webp",
+     "url": "https://i.ytimg.com/vi/TNf3GPizM58/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TNf3GPizM58",
+     "context": "https://www.youtube.com/watch?v=TNf3GPizM58",
+     "note": "audit: PoPiPo Project DIVA PV frame (Miku in the vegetable world with a giant tomato). Larger than the original PV frame.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "popipo-1.webp",
+     "url": "https://i.pinimg.com/originals/12/e8/f3/12e8f3a05cca986e46593082bbe12a7e.jpg",
+     "page": "https://www.pinterest.com/pin/12525705188397905/",
+     "context": "https://www.pinterest.com/pin/12525705188397905/",
+     "note": "audit-ok: original PoPiPo PV frame; 480x360, side dancers clip. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    }
+   ]
+  },
+  {
+   "id": "just-be-friends",
+   "code": "VC31",
+   "name": "Just Be Friends",
+   "meme": "\"Just be friends luka megurine\": https://www.pinterest.com/pin/484840716119280283/",
+   "origin": "\"Just be friends luka megurine\": https://www.pinterest.com/pin/484840716119280283/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "just-be-friends",
+    "name": "Just Be Friends",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chọn 1 quái của bạn và 1 quái của đối thủ: tới hết lượt kế tiếp của đối thủ, hai quái đó không thể tấn công nhau. Bạn bốc 1 lá (\"chỉ làm bạn thôi\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "just-be-friends-a2.webp",
+     "url": "https://i.ytimg.com/vi/li1WjKl2boY/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=li1WjKl2boY",
+     "context": "https://www.youtube.com/watch?v=li1WjKl2boY",
+     "note": "audit: Luka holding a red rose, frame from the original Just Be Friends PV, square crop. Only 310x310.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 310,
+     "height": 310,
+     "seen": true
+    },
+    {
+     "file": "just-be-friends-1.webp",
+     "url": "https://i.pinimg.com/originals/c9/34/9f/c9349fc5c75f10ccf91cc51bbad853d1.jpg",
+     "page": "https://www.pinterest.com/pin/484840716119280283/",
+     "context": "https://www.pinterest.com/pin/484840716119280283/",
+     "note": "audit-ok: Just Be Friends PV art; centered square crop loses Luka (see a1 right crop). | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 600,
+     "height": 480
+    },
+    {
+     "file": "just-be-friends-a1.webp",
+     "url": "https://i.pinimg.com/originals/c9/34/9f/c9349fc5c75f10ccf91cc51bbad853d1.jpg",
+     "page": "https://www.pinterest.com/pin/484840716119280283/",
+     "context": "https://www.pinterest.com/pin/484840716119280283/",
+     "note": "audit-reject: verify failed: Generic fan illustration (boy, short-haired girl, crying long-haired pink girl). Not clearly the Just Be Friends PV or Luka, so the context is uncertain. Low-res, 480x480. | audit: right-side square crop of just-be-friends-1 so Luka (white dress) stays in frame. 480x480.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 480,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "servant-of-evil",
+   "code": "VC32",
+   "name": "Servant of Evil",
+   "meme": "Len trong \"Servant of Evil\" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/",
+   "origin": "Len trong \"Servant of Evil\" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "servant-of-evil",
+    "name": "Servant of Evil",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Khi \"Kagamine Rin\" của bạn sắp bị phá: gửi \"Kagamine Len\" từ tay hoặc sân xuống mộ thay cho Rin (\"thế thân cho chị\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "servant-of-evil-a1.webp",
+     "url": "https://i.ytimg.com/vi/RnO96AyugVs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=RnO96AyugVs",
+     "context": "https://www.youtube.com/watch?v=RnO96AyugVs",
+     "note": "audit: illustrated Len (servant coat) with Rin behind him, from a fanmade Servant of Evil PV thumbnail. Square crop on the twins; edge of the 悪 title text shows.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 720,
+     "height": 720,
+     "seen": true
+    },
+    {
+     "file": "servant-of-evil-a2.webp",
+     "url": "https://i.ytimg.com/vi/yzpNpaS0uLc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=yzpNpaS0uLc",
+     "context": "https://www.youtube.com/watch?v=yzpNpaS0uLc",
+     "note": "audit: official mothy 悪ノ召使 artwork (the twins in a dark circular frame) cropped from the official upload thumbnail. Small figures.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 666,
+     "height": 614,
+     "seen": true
+    },
+    {
+     "file": "servant-of-evil-1.webp",
+     "url": "https://i.pinimg.com/originals/20/89/08/208908a471db6d6225248afdc4d3ffb9.jpg",
+     "page": "https://www.pinterest.com/pin/375065475194070843/",
+     "context": "https://www.pinterest.com/pin/375065475194070843/",
+     "note": "audit-reject: unsafe: Photo of a private non-famous cosplayer. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 600
+    }
+   ]
+  },
+  {
+   "id": "hachiware-om-dan-hat",
+   "code": "CW3",
+   "name": "Hachiware Ôm Đàn Hát",
+   "meme": "Hachiware chơi guitar: https://www.pinterest.com/pin/833799318560195496/",
+   "origin": "Hachiware chơi guitar: https://www.pinterest.com/pin/833799318560195496/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "hachiware-om-dan-hat",
+    "name": "Hachiware Ôm Đàn Hát",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hachiware-om-dan-hat-a1.webp",
+     "url": "https://i.ytimg.com/vi/mnO0uTHjQCQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mnO0uTHjQCQ",
+     "context": "https://www.youtube.com/watch?v=mnO0uTHjQCQ",
+     "note": "audit: Hachiware singing with a guitar in front of bushes (ちいかわ ひとりごつ). Not on a stump, but the right character and action.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "hachiware-om-dan-hat-1.webp",
+     "url": "https://i.pinimg.com/originals/ef/19/69/ef1969b77b0ada51e36ead74e2c99424.jpg",
+     "page": "https://www.pinterest.com/pin/833799318560195496/",
+     "context": "https://www.pinterest.com/pin/833799318560195496/",
+     "note": "audit-reject: blurry: Right scene but 498x281, soft frame. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 498,
+     "height": 281
+    }
+   ]
+  },
+  {
+   "id": "usagi-cuop-do-an",
+   "code": "CW5",
+   "name": "Usagi Cướp Đồ Ăn",
+   "meme": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "origin": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "usagi-cuop-do-an",
+    "name": "Usagi Cướp Đồ Ăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, tung 1 xúc xắc. Lẻ: đối thủ bỏ 1 lá ngẫu nhiên trên tay. Chẵn: bạn bỏ 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 1000,
+    "def": 300
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "usagi-cuop-do-an-a1.webp",
+     "url": "https://i.ytimg.com/vi/gZTYpf1UhnI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "context": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "note": "audit-reject: verify failed: YouTube compilation thumbnail ('Usagi meal scenes') split into two panels with large title text. It does not clearly show Usagi snatching food, and a centered square cuts both panels' Usagi. | audit: Usagi eating-scene compilation thumbnail (Usagi wolfing down food next to Chiikawa). Shows Usagi eating greedily, not clearly snatching; heavy caption text.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "momonga-doi-duoc-khen",
+   "code": "CW6",
+   "name": "Momonga Đòi Được Khen",
+   "meme": "Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/",
+   "origin": "Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "momonga-doi-duoc-khen",
+    "name": "Momonga Đòi Được Khen",
+    "tags": [
+     "chiikawa",
+     "ca-khia"
+    ],
+    "text": "Có thể Khóc (\"khóc giả\"). Mỗi lần lá này Khóc: gây 300 sát thương cho đối thủ. Lá này không thể làm nguyên liệu Link nếu bạn không điều khiển quái Chiikawa khác (\"không chịu làm việc nhóm\"). Liên kết Chiikawa × Cà Khịa.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "momonga-doi-duoc-khen-a1.webp",
+     "url": "https://i.ytimg.com/vi/xEyY-64DuZI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xEyY-64DuZI",
+     "context": "https://www.youtube.com/watch?v=xEyY-64DuZI",
+     "note": "audit: Momonga demanding attention (み〜て〜, look at me) from とにかく褒めてほしいモモンガ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "momonga-doi-duoc-khen-a2.webp",
+     "url": "https://i.ytimg.com/vi/DxdbjRMNQx8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DxdbjRMNQx8",
+     "context": "https://www.youtube.com/watch?v=DxdbjRMNQx8",
+     "note": "audit-reject: verify failed: Momonga sparkling next to an armored character. Less clearly the 'demanding praise' gag. Momonga sits off-center (x~340-690), so the center crop clips its right side, and the left third is a big gray head. | audit: Momonga sparkling and acting cute (かまってほしいモモンガ). Armor knight partly at left.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "kurimanju-puhaa",
+   "code": "CW8",
+   "name": "Kurimanju \"Puhaa!\"",
+   "meme": "Kurimanju (bánh hạt dẻ), uống xong thở \"puhaa\": https://www.pinterest.com/pin/1133147956251635070/",
+   "origin": "Kurimanju (bánh hạt dẻ), uống xong thở \"puhaa\": https://www.pinterest.com/pin/1133147956251635070/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kurimanju-puhaa",
+    "name": "Kurimanju \"Puhaa!\"",
+    "tags": [
+     "chiikawa",
+     "ngot",
+     "banh-keo"
+    ],
+    "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá ngot, hồi 1000 thay. Liên kết Chiikawa × Hệ Ngọt.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kurimanju-puhaa-a1.webp",
+     "url": "https://i.ytimg.com/vi/xMmivZxVM30/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xMmivZxVM30",
+     "context": "https://www.youtube.com/watch?v=xMmivZxVM30",
+     "note": "audit: Kurimanju holding a cup and exhaling ハアーーーッ!! (the puhaa sigh). 全まとめ caption bottom left.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "kurimanju-puhaa-1.webp",
+     "url": "https://i.pinimg.com/originals/07/6b/3d/076b3d68dd690f424a2ae09504b56416.jpg",
+     "page": "https://www.pinterest.com/pin/1133147956251635070/",
+     "context": "https://www.pinterest.com/pin/1133147956251635070/",
+     "note": "audit-reject: wrong: Shows Usagi crying with a bottle, not Kurimanju. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 736,
+     "height": 974
+    }
+   ]
+  }
+ ]
+}

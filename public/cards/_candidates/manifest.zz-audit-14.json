@@ -1,0 +1,351 @@
+{
+ "cards": [
+  {
+   "id": "oof",
+   "code": "MC16",
+   "name": "Oof",
+   "meme": "Tiếng chết \"oof\" của Roblox, bị gỡ 26/7/2022 vì bản quyền rồi quay lại [K4] · ảnh: https://www.youtube.com/watch?v=3w-2gUSus34",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "oof",
+    "name": "Oof",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "oof-a1.webp",
+     "url": "https://i.ytimg.com/vi/-4F0bTjpIqo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-4F0bTjpIqo",
+     "context": "https://www.youtube.com/watch?v=-4F0bTjpIqo",
+     "note": "audit: Roblox avatar falling over with X eyes and a big 'OOF' burst (thumbnail of a Short about the oof sound coming back). Cropped from the Short's portrait strip.",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "oof-a2.webp",
+     "url": "https://i.ytimg.com/vi/i8-CjrzK4Ws/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=i8-CjrzK4Ws",
+     "context": "https://www.youtube.com/watch?v=i8-CjrzK4Ws",
+     "note": "audit: Classic Roblox noob with 'OOF' text above the head. Cropped from a Short thumbnail.",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "oof-1.webp",
+     "url": "https://i.ytimg.com/vi/3w-2gUSus34/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=3w-2gUSus34",
+     "context": null,
+     "note": "audit-reject: wrong: Generic speaker icon, nothing Roblox. | Đã xem: chỉ là biểu tượng loa, ảnh yếu",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "noob-vang",
+   "code": "MC17",
+   "name": "Noob Vàng",
+   "meme": "Avatar mặc định đầu vàng áo xanh của Roblox, biểu tượng \"noob\" [KĐ] · ảnh: https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "noob-vang",
+    "name": "Noob Vàng",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "noob-vang-a1.webp",
+     "url": "https://i.ytimg.com/vi/8K2XQ-iwsF0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+     "context": "https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+     "note": "audit: Re-crop of the same thumbnail on the classic noob (yellow head, blue torso, green legs), with no title text.",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "noob-vang-1.webp",
+     "url": "https://i.ytimg.com/vi/8K2XQ-iwsF0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+     "context": null,
+     "note": "audit-reject: badcrop: The noob sits in the bottom-right corner, so the square crop shows mostly orange background and title. | Đã xem: noob vàng Roblox",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "wither",
+   "code": "MC-E2",
+   "name": "Wither",
+   "meme": "Công thức Wither: 3 đầu lâu + 4 cát linh hồn; boss nổ lớn khi vừa sinh ra [KĐ] · ảnh: https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "wither",
+    "name": "Wither",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "wither-1.webp",
+     "url": "https://i.ytimg.com/vi/lIKtP3Ux2M0/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+     "context": null,
+     "note": "audit-reject: blurry: 480x360, HUD clutter, soft. | Đã xem: Wither trong game. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    },
+    {
+     "file": "wither-a1.webp",
+     "url": "https://i.ytimg.com/vi/tACEQzDXVn0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tACEQzDXVn0",
+     "context": "https://www.youtube.com/watch?v=tACEQzDXVn0",
+     "note": "audit-reject: verify failed: Three-headed Wither shape is recognizable, but this is a cluttered YouTube thumbnail: a non-vanilla glowing cyan body, a big red arrow over the lower left, and a cut-off second panel strip on the left edge. Does not cleanly show the vanilla Wither or its soul-sand/skull summon from the card. | audit: Clean render of the three-headed Wither (right half of a 'soul sand T to Wither' thumbnail), with no HUD.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hoi-cham",
+   "code": "AH-04",
+   "name": "Hỏi chấm",
+   "meme": "Dấu \"?\" / \"hỏi chấm\"",
+   "origin": "\"Hỏi chấm\" là cách đọc dấu \"?\" ý ngơ ngác; ảnh hay dùng nhất là Nick Young (cầu thủ NBA) với các dấu \"???\" (2014).",
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "hoi-cham",
+    "name": "Hỏi chấm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Người Hóng",
+    "level": 2,
+    "atk": 600,
+    "def": 600,
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hoi-cham-a1.webp",
+     "url": "https://i.ytimg.com/vi/_CuC0Z-N5Fw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=_CuC0Z-N5Fw",
+     "context": "https://www.youtube.com/watch?v=_CuC0Z-N5Fw",
+     "note": "audit: Confused Nick Young with '???' on both sides and no Thru Lens logo. Cropped from a Short thumbnail above its title text.",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "hoi-cham-2.webp",
+     "url": "https://vanvn.net/wp-content/uploads/2026/10/meme-20.jpg.webp",
+     "page": "https://vanvn.net/meme-hoi-cham/",
+     "context": "https://vanvn.net/meme-hoi-cham/",
+     "note": "Đã xem: mèo vàng đội khăn hồng có dấu \"?\" trắng, mặt nghi ngờ. Ảnh hỏi chấm phổ biến trong bộ meme Việt. File WEBP.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 600,
+     "height": 532
+    },
+    {
+     "file": "hoi-cham-1.webp",
+     "url": "https://i.imgflip.com/o63vh.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://vanvn.net/meme-hoi-cham/",
+     "note": "Đã xem: Nick Young cười nhăn mặt, hai cụm \"???\" hai bên, logo \"Thru Lens\" góc phải. Đúng meme hỏi chấm kinh điển; ảnh khá nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 575,
+     "height": 323
+    },
+    {
+     "file": "hoi-cham-3.webp",
+     "url": "https://i.imgflip.com/1c81c1.jpg",
+     "page": "https://imgflip.com/meme/Math-Lady-Confused-Lady",
+     "context": "https://imgflip.com/meme/Math-Lady-Confused-Lady",
+     "note": "Đã xem: Math Lady bối rối, chồng công thức toán. Thay thế quốc tế.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 681,
+     "height": 445
+    }
+   ]
+  },
+  {
+   "id": "bo-dep",
+   "code": "AH-11",
+   "name": "Bơ đẹp",
+   "meme": "\"Cho ăn bơ\"",
+   "origin": null,
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "bo-dep",
+    "name": "Bơ đẹp",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bo-dep-a1.webp",
+     "url": "https://i.ytimg.com/vi/3Yz9klbcXdk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=3Yz9klbcXdk",
+     "context": "https://www.youtube.com/watch?v=3Yz9klbcXdk",
+     "note": "audit: Gina Linetti dancing in headphones while the precinct brawl happens behind her (Brooklyn 99), 720px square crop that keeps the fight.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "bo-dep-3.webp",
+     "url": "https://i.imgflip.com/3busex.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://imgflip.com/memetemplates",
+     "note": "audit-reject: blurry: 540x270, so the square crop loses the fight. | Đã xem: Gina Linetti đeo tai nghe nhảy, mặc kệ cảnh đánh nhau phía sau. Hợp bơ đẹp; ảnh nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 540,
+     "height": 270
+    }
+   ]
+  },
+  {
+   "id": "tat-thong-bao",
+   "code": "AH-14",
+   "name": "Tắt thông báo",
+   "meme": "\"Tắt thông báo nhóm\"",
+   "origin": null,
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tat-thong-bao",
+    "name": "Tắt thông báo",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tat-thong-bao-1.webp",
+     "url": "https://i.imgflip.com/1nck6k.jpg",
+     "page": "https://imgflip.com/meme/Sleeping-Shaq",
+     "context": "https://imgflip.com/meme/Sleeping-Shaq",
+     "note": "audit-reject: badcrop: Half blank, with profanity and an X UI artifact. | Đã xem: Shaquille O'Neal ngủ \"i sleep\", khung dưới mắt phát sáng \"real shit?\" (chữ tục nhẹ), nửa trái trắng để điền. Thay thế: kệ thông báo, ngủ yên.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 631
+    },
+    {
+     "file": "tat-thong-bao-a1.webp",
+     "url": "https://i.ytimg.com/vi/Nea2AIbg9S8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "context": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "note": "audit-reject: verify failed: Grainy, smeared extreme close-up of a sleeping man's face. Not a recognizable meme, links only weakly to 'muting group notifications', and may be a private non-famous person. | audit: Clean Sleeping Shaq frame ('i sleep'), with no profanity panel or UI artifact.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "code": "AH-15",
+   "name": "Block",
+   "meme": "\"Block\"",
+   "origin": null,
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "block",
+    "name": "Block",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "block-1.webp",
+     "url": "https://i.imgflip.com/34eewo.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://imgflip.com/memetemplates",
+     "note": "audit-reject: badcrop: The tall 3-panel strip center-crops to the middle panel, where Moe is alone. | Đã xem: 3 khung Moe tống Barney ra khỏi quán, Barney lại xuất hiện. Thay thế hợp \"block\" (tống cổ). Bỏ \"Bro, Not Cool\" vì không hợp.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 1091
+    },
+    {
+     "file": "block-a1.webp",
+     "url": "https://i.imgflip.com/34eewo.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://imgflip.com/memetemplates",
+     "note": "audit-reject: verify failed: Simpsons Moe throwing Barney out is loosely about kicking someone out, not the 'Block' meme. Image is 580x360 landscape: a centered square crop (x 110-470) cuts off part of Moe's face and part of Barney's head. | audit: Top panel only of the same template, showing Moe throwing Barney out.",
+     "width": 580,
+     "height": 360,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

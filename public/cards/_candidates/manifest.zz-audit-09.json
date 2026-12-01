@@ -1,0 +1,873 @@
+{
+ "cards": [
+  {
+   "id": "dinh-luat-thu-tu-cua-newton-ma",
+   "code": "ACN-E4",
+   "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+   "meme": "Video \"Newton's fourth law, which I cannot explain:\": https://www.youtube.com/watch?v=vMy7yhfu2oI",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-thu-tu-cua-newton-ma",
+    "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-a1.webp",
+     "url": "https://i.ytimg.com/vi/vMy7yhfu2oI/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+     "context": "Frame from the ACN video itself",
+     "note": "audit-reject: verify failed: Just a frame of ACN laughing on webcam. Nothing in it points to the 'Newton's fourth law' meme, and the frame is soft. | audit: crop to ACN's webcam laughing; the student is out of frame",
+     "width": 686,
+     "height": 686,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "megalive",
+   "code": "ACN-E5",
+   "name": "MEGALIVE",
+   "meme": "Bài đăng cộng đồng về MEGALIVE: https://www.youtube.com/post/UgkxTLr1eBpRL5aA6FICCpK28I2m9eWlPLtF",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "megalive",
+    "name": "MEGALIVE",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "megalive-a1.webp",
+     "url": "https://yt3.ggpht.com/3g7riDRlu2qTDeHWQ4VADVr83IaSXoseA7tbrD139PdE0Czi3j3X-0SCgUK9XuEFgU1o83A942KCfw=s1536-nd-v1",
+     "page": "https://www.youtube.com/post/UgkxTLr1eBpRL5aA6FICCpK28I2m9eWlPLtF",
+     "context": "Image attached to the ACN MEGALIVE community post",
+     "note": "audit: official MEGALIVE poster (MEGA LIVE text + mascot), padded with white to a square so all text survives",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-do-ngu-ngoc-cua",
+   "code": "ACN23",
+   "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+   "meme": "https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn)",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-do-ngu-ngoc-cua",
+    "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-do-ngu-ngoc-cua-a1.webp",
+     "url": "https://i.ytimg.com/vi/V_JpGdpZlEY/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=V_JpGdpZlEY",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: A generic close-up of ACN reacting. It does not show this episode or its meme and could belong to any video. | audit: ACN reaction close-up; no TikTok person",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+   "code": "ACN25",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+   "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-a1.webp",
+     "url": "https://i.ytimg.com/vi/qRgkYXpw1Zw/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Messy layout with a small webcam box, empty dark panels and a cut-off Family Guy frame. It does not show the 'broken number key' joke from the title. | audit: ACN webcam + the Family Guy 'My English' meme he reacts to; no unidentified people",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ban-se-bi-tra-tan-boi-dong",
+   "code": "ACN26",
+   "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+   "meme": "Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "ban-se-bi-tra-tan-boi-dong",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a1.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Blurry, smeared webcam frame of ACN laughing. It is generic and does not show the meme-torture episode. | audit: ACN laughing (webcam), ordinary person out of frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a2.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Same soft, low-detail webcam reaction as a1. Generic, with no meme content. | audit: ACN reacting, alternative frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "anti-fan-nay-mat-3-nam-de",
+   "code": "ACN27",
+   "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+   "meme": "https://www.youtube.com/watch?v=06wVnpK24UQ (1,05 triệu). *Không nêu tên người hack.*",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "anti-fan-nay-mat-3-nam-de",
+    "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-a1.webp",
+     "url": "https://i.ytimg.com/vi/06wVnpK24UQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=06wVnpK24UQ",
+     "context": "Official thumbnail",
+     "note": "audit: rearranged to a square: 'ACN DA BI HACK' headline above the blank avatar; profile name line removed",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-1.webp",
+     "url": "https://i.ytimg.com/vi/06wVnpK24UQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=06wVnpK24UQ",
+     "context": null,
+     "note": "Đã xem: ảnh chụp màn hình ACN ĐÃ BỊ HACK",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "tai-sao-toi-ban-kenh-acn",
+   "code": "ACN30",
+   "name": "Tại Sao Tôi Bán Kênh ACN?",
+   "meme": "https://www.youtube.com/watch?v=S5P9wUQaWzI (895 nghìn)",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "tai-sao-toi-ban-kenh-acn",
+    "name": "Tại Sao Tôi Bán Kênh ACN?",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-a1.webp",
+     "url": "https://i.ytimg.com/vi/S5P9wUQaWzI/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=S5P9wUQaWzI",
+     "context": "Frame from the ACN video (clean 720p, no letterbox)",
+     "note": "audit: sharp ACN talking frame, replaces the blurry sddefault",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-a2.webp",
+     "url": "https://i.ytimg.com/vi/S5P9wUQaWzI/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=S5P9wUQaWzI",
+     "context": "Frame from the ACN video",
+     "note": "audit: alternative sharp frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-1.webp",
+     "url": "https://i.ytimg.com/vi/S5P9wUQaWzI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=S5P9wUQaWzI",
+     "context": null,
+     "note": "audit-reject: blurry sddefault with letterbox. Đã xem: mặt ACN cận. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  {
+   "id": "ehe-te-nandayo",
+   "code": "GI1",
+   "name": "Ehe Te Nandayo?!",
+   "meme": "Câu cửa miệng \"Ehe te nandayo?\" của Paimon: https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+   "origin": "Câu cửa miệng \"Ehe te nandayo?\" của Paimon: https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "ehe-te-nandayo",
+    "name": "Ehe Te Nandayo?!",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "Paimon. Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được triệu hồi, thêm 1 quái Genshin 4 sao từ bộ lên tay. Khi bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ehe-te-nandayo-a1.webp",
+     "url": "https://i.ytimg.com/vi/1exK34r_BaU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1exK34r_BaU",
+     "context": "Prologue tavern scene (after Venti's 'ehe')",
+     "note": "audit: Paimon with the in-game line 'What do you mean \"hehe\"!?' (EN of Ehe te nandayo)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ehe-te-nandayo-1.webp",
+     "url": "https://i.pinimg.com/originals/d2/95/a2/d295a2ed1c85c469a13aa333141b52b0.jpg",
+     "page": "https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+     "context": "https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+     "note": "audit-reject: caption is a different meme. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 977,
+     "height": 1006
+    }
+   ]
+  },
+  {
+   "id": "paimon-khong-phai-luong-thuc-khan-cap",
+   "code": "GI2",
+   "name": "Paimon Không Phải Lương Thực Khẩn Cấp!",
+   "meme": "\"Paimon is NOT emergency food\": https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+   "origin": "\"Paimon is NOT emergency food\": https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "paimon-khong-phai-luong-thuc-khan-cap",
+    "name": "Paimon Không Phải Lương Thực Khẩn Cấp!",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Gửi \"Ehe Te Nandayo?!\" từ tay hoặc sân của bạn xuống mộ: hồi 2000 LP (\"ăn khẩn cấp\"). Khi lá này ở mộ: có thể loại bỏ nó để trả \"Ehe Te Nandayo?!\" từ mộ về tay (\"Paimon không phải đồ ăn!\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "paimon-khong-phai-luong-thuc-khan-cap-a1.webp",
+     "url": "https://i.ytimg.com/vi/5id7K0Le1Qg/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=5id7K0Le1Qg",
+     "context": "In-game Xiangling scene",
+     "note": "audit: Paimon in frame, subtitle 'Paimon is NOT EMERGENCY FOOD!'",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "paimon-khong-phai-luong-thuc-khan-cap-1.webp",
+     "url": "https://i.pinimg.com/originals/f5/de/cd/f5decda514aa084e1e8c689268bd865f.jpg",
+     "page": "https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+     "context": "https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+     "note": "audit-reject: Shorts strip, Paimon not in frame. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "paimon-khong-phai-luong-thuc-khan-cap-a2.webp",
+     "url": "https://i.ytimg.com/vi/5id7K0Le1Qg/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=5id7K0Le1Qg",
+     "context": "In-game Xiangling scene",
+     "note": "audit-reject: verify failed: Paimon is cut off at the right edge and the frame is mostly the back of Xiangling's head. The line shown ('Why are you looking at me like that?') is not the meme. | audit: Xiangling eyeing Paimon, 'Why are you looking at me like that?'",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "zhongli-quen-mang-mora",
+   "code": "GI4",
+   "name": "Zhongli Quên Mang Mora",
+   "meme": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "origin": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "zhongli-quen-mang-mora",
+    "name": "Zhongli Quên Mang Mora",
+    "tags": [
+     "genshin",
+     "geo"
+    ],
+    "text": "Khi ở thế thủ, lá này không bị phá bởi chiến đấu (\"khiên ngọc\"). 1 lần/lượt: nếu bạn điều khiển \"Childe Bao Hết\", bốc 1 lá (\"ghi nợ cho Childe\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "zhongli-quen-mang-mora-a1.webp",
+     "url": "https://i.ytimg.com/vi/m_qmEEmL4FI/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=m_qmEEmL4FI",
+     "context": "Fan animation 'Whenever Zhong Li has to pay'",
+     "note": "audit-reject: verify failed: A fan edit of Zhongli in sunglasses holding a Mora coin, with a noticeable NoEngrish watermark. It does not show the 'broke Zhongli' joke. | audit: Zhongli with a Mora coin; small NoEngrish watermark bottom-right",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "zhongli-quen-mang-mora-a2.webp",
+     "url": "https://i.ytimg.com/vi/MwZ_5pDG2LM/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=MwZ_5pDG2LM",
+     "context": "In-game dialogue",
+     "note": "audit-reject: verify failed: The right meme: Childe's line about Zhongli never looking at his wallet. But the image is 800x720 and the subtitle runs edge to edge, so a centered square crop cuts 'I see' and 'for'. Pad it to a square (letterbox) to pass. | audit: Childe: 'Mr. Zhongli ... neither looks at the price tag nor his wallet'; 800x720, a centered square trims subtitle edges",
+     "width": 800,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hop-dong-cua-morax",
+   "code": "GI6",
+   "name": "Hợp Đồng Của Morax",
+   "meme": "Meme \"việc làm thật\" của Zhongli (khớp lỏng): https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+   "origin": "Meme \"việc làm thật\" của Zhongli (khớp lỏng): https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "hop-dong-cua-morax",
+    "name": "Hợp Đồng Của Morax",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Từ lần thứ 2 trong mỗi lượt đối thủ kích hoạt lá thuộc loại đó, mỗi lần họ mất 1000 LP (\"phá khế ước thì chịu phạt\").",
+    "kind": "trap",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hop-dong-cua-morax-a1.webp",
+     "url": "https://i.ytimg.com/vi/LpIv4B5oSlc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LpIv4B5oSlc",
+     "context": "Official cutscene 'Stone and Contracts'",
+     "note": "audit: Zhongli with the gold Mora/contract seal, official",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "hop-dong-cua-morax-1.webp",
+     "url": "https://i.pinimg.com/originals/79/19/85/7919851e623268a64cc29a9ae5992d7d.jpg",
+     "page": "https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+     "context": "https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+     "note": "audit-reject: gliding clip, not contracts; watermark. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 986,
+     "height": 1753
+    }
+   ]
+  },
+  {
+   "id": "thien-tinh",
+   "code": "GI7",
+   "name": "Thiên Tinh!",
+   "meme": "Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+   "origin": "Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "thien-tinh",
+    "name": "Thiên Tinh!",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái geo. Phá 1 quái của đối thủ (\"thiên thạch rơi\").",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thien-tinh-a1.webp",
+     "url": "https://i.ytimg.com/vi/4oBpaBEMBIM/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=4oBpaBEMBIM",
+     "context": "Official character demo 'Zhongli: The Listener'",
+     "note": "audit: Zhongli with the Planet Befall meteor falling",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "thien-tinh-1.webp",
+     "url": "https://i.pinimg.com/originals/06/91/c2/0691c2d7e8e25a336829b49329f22489.jpg",
+     "page": "https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+     "context": "https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+     "note": "audit-reject: generic Geo banner, no Zhongli/meteor. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 735,
+     "height": 258
+    }
+   ]
+  },
+  {
+   "id": "musou-no-hitotachi",
+   "code": "GI9",
+   "name": "Musou No Hitotachi",
+   "meme": "\"Venti trộm chiêu Musou no Hitotachi của Raiden\": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+   "origin": "\"Venti trộm chiêu Musou no Hitotachi của Raiden\": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "musou-no-hitotachi",
+    "name": "Musou No Hitotachi",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái electro. Phá 1 quái của đối thủ đang có Dấu nguyên tố. Nếu bạn điều khiển \"Raiden Shogun, Lôi Thần\": phá 1 lá bất kỳ thay vì quái có Dấu.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "musou-no-hitotachi-a2.webp",
+     "url": "https://i.ytimg.com/vi/mvrW4aKwAXw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mvrW4aKwAXw",
+     "context": "Official demo thumbnail 'Raiden Shogun: Judgment of Euthymia'",
+     "note": "audit: Raiden drawing her Electro sword (not the burst slash itself)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "musou-no-hitotachi-1.webp",
+     "url": "https://i.pinimg.com/originals/e6/c7/a8/e6c7a8ed3de917dae8dcfed299d6398c.jpg",
+     "page": "https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+     "context": "https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+     "note": "audit-reject: tiny blurry Shorts thumbnail. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    },
+    {
+     "file": "musou-no-hitotachi-a1.webp",
+     "url": "https://i.ytimg.com/vi/Q37L7qpNZ4E/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Q37L7qpNZ4E",
+     "context": "In-game Inazuma dialogue",
+     "note": "audit-reject: verify failed: The dialogue names Musou no Hitotachi, but the main subject is the back of Paimon and the dialogue options are cut off at the right edge. Weak and cluttered. | audit: famous line 'None can contend with ... the Musou no Hitotachi!'",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nahida-biet-het-lore",
+   "code": "GI10",
+   "name": "Nahida Biết Hết Lore",
+   "meme": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "origin": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-biet-het-lore",
+    "name": "Nahida Biết Hết Lore",
+    "tags": [
+     "genshin",
+     "dendro"
+    ],
+    "text": "Khi được triệu hồi: xem tay đối thủ (\"đọc suy nghĩ\"), rồi đặt Dấu Thảo lên 1 quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nahida-biet-het-lore-1.webp",
+     "url": "https://i.pinimg.com/originals/57/62/6a/57626a02b1b9a31e3e2363cbfce6e9a2.jpg",
+     "page": "https://www.pinterest.com/pin/681239881168609462/",
+     "context": "https://www.pinterest.com/pin/681239881168609462/",
+     "note": "audit-reject: shows Venti, not Nahida; tiny. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 288,
+     "height": 512
+    },
+    {
+     "file": "nahida-biet-het-lore-a1.webp",
+     "url": "https://i.ytimg.com/vi/dpZhGzZ3hNc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dpZhGzZ3hNc",
+     "context": "Official demo 'Nahida: Boundless Bliss' thumbnail",
+     "note": "audit-reject: verify failed: Nice, sharp Nahida wink, but it is generic character art. It does not show the 'knows all the lore' meme, as the audit note itself admits. | audit: Nahida winking (smug know-it-all); not the specific lore meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "diluc-chu-tuu-trang",
+   "code": "GI14",
+   "name": "Diluc Chủ Tửu Trang",
+   "meme": "Diluc, chủ tửu trang Dawn Winery: https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+   "origin": "Diluc, chủ tửu trang Dawn Winery: https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "diluc-chu-tuu-trang",
+    "name": "Diluc Chủ Tửu Trang",
+    "tags": [
+     "genshin",
+     "pyro"
+    ],
+    "text": "Có thể Triệu hồi Thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "diluc-chu-tuu-trang-a1.webp",
+     "url": "https://i.ytimg.com/vi/BXeQMK7XecU/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=BXeQMK7XecU",
+     "context": "Official 'At the Light of Dawn' EP video",
+     "note": "audit: Diluc seated inside Dawn Winery",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "diluc-chu-tuu-trang-1.webp",
+     "url": "https://i.pinimg.com/736x/9c/9c/c0/9c9cc05bfb181565677e502a3b2da37b.jpg",
+     "page": "https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+     "context": "https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 736,
+     "height": 368
+    }
+   ]
+  },
+  {
+   "id": "klee-nem-bom-nay-nay",
+   "code": "GI15",
+   "name": "Klee Ném Bom Nảy Nảy",
+   "meme": "\"Klee Bomb (Jumpy Dumpty)\": https://www.pinterest.com/pin/1098596902821735325/",
+   "origin": "\"Klee Bomb (Jumpy Dumpty)\": https://www.pinterest.com/pin/1098596902821735325/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "klee-nem-bom-nay-nay",
+    "name": "Klee Ném Bom Nảy Nảy",
+    "tags": [
+     "genshin",
+     "pyro"
+    ],
+    "text": "Khi được triệu hồi: gây 300 sát thương cho đối thủ, rồi đặt Dấu Hỏa lên 1 quái của đối thủ. (Không dùng counter Bom.)",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "klee-nem-bom-nay-nay-a1.webp",
+     "url": "https://i.ytimg.com/vi/C_duDk5e8yU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=C_duDk5e8yU",
+     "context": "Official demo 'Klee: Da-Da Da!' thumbnail",
+     "note": "audit: Klee with Jumpy Dumpty bombs (Dodoco faces)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "klee-nem-bom-nay-nay-a2.webp",
+     "url": "https://i.ytimg.com/vi/C_duDk5e8yU/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=C_duDk5e8yU",
+     "context": "Official Klee demo",
+     "note": "audit: Klee in combat with a bomb streak",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "klee-nem-bom-nay-nay-1.webp",
+     "url": "https://i.pinimg.com/originals/1c/ea/83/1cea83b27c3b3ca52d71e3965b8b03d8.jpg",
+     "page": "https://www.pinterest.com/pin/1098596902821735325/",
+     "context": "https://www.pinterest.com/pin/1098596902821735325/",
+     "note": "audit-reject: crochet craft photo, no Klee. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 2457,
+     "height": 2456
+    }
+   ]
+  },
+  {
+   "id": "long-qiqi-den-pha-50-50-cua-ban",
+   "code": "GI16",
+   "name": "Long Qiqi Đến Phá 50/50 Của Bạn",
+   "meme": "\"long qiqi is here to ruin your 50/50\": https://www.pinterest.com/pin/long-qiqi-is-here-to-ruin-your-5050-in-2024--437834395042133322/",
+   "origin": "\"long qiqi is here to ruin your 50/50\": https://www.pinterest.com/pin/long-qiqi-is-here-to-ruin-your-5050-in-2024--437834395042133322/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "long-qiqi-den-pha-50-50-cua-ban",
+    "name": "Long Qiqi Đến Phá 50/50 Của Bạn",
+    "tags": [
+     "genshin",
+     "cryo"
+    ],
+    "text": "Khi \"Cầu Nguyện\" của bạn lật ra một lá không phải lá Genshin: triệu hồi đặc biệt lá này từ bộ (\"lệch 50/50\"). Khi lá này rời sân: đối thủ chọn 1 lá ngẫu nhiên trên tay bạn, bạn gửi lá đó xuống mộ (\"Qiqi… quên rồi\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "long-qiqi-den-pha-50-50-cua-ban-a1.webp",
+     "url": "https://i.ytimg.com/vi/HwTR4gTEwzw/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=HwTR4gTEwzw",
+     "context": "Animatic 'I Pulled A QIQI' (Takux3)",
+     "note": "audit: lost-50/50-to-Qiqi meme (crying Lumine + Qiqis), padded white to square; not the stretched 'long' Qiqi edit; small TAKUX3 credit",
+     "width": 840,
+     "height": 840,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "cau-nguyen",
+   "code": "GI18",
+   "name": "Cầu Nguyện",
+   "meme": "\"primogem supremacy\": https://www.pinterest.com/pin/primogem-supremacy--579275570849567386/",
+   "origin": "\"primogem supremacy\": https://www.pinterest.com/pin/primogem-supremacy--579275570849567386/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "cau-nguyen",
+    "name": "Cầu Nguyện",
+    "tags": [
+     "genshin"
+    ],
+    "text": "1 lần/lượt: trả 500 LP (\"tiêu Nguyên Thạch\"), rồi lật lá trên cùng bộ. Quái Genshin: thêm lên tay; nếu bạn có quái Xyz Genshin đang chứa lá cùng tên, gắn lá vừa lật vào quái đó làm nguyên liệu thay vì thêm lên tay (\"ra bản trùng → lên cung mệnh\"). Lá khác: gửi xuống mộ, đặt 1 Pity lên lá này. Đủ 9 Pity: bỏ hết Pity; thêm 1 quái Genshin bất kỳ từ bộ lên tay (\"bảo hiểm\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "cau-nguyen-a1.webp",
+     "url": "https://i.ytimg.com/vi/a3Dew9RoNYU/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=a3Dew9RoNYU",
+     "context": "In-game wish animation",
+     "note": "audit: golden 5-star wish shooting star",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep",
+   "code": "GI19",
+   "name": "Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp",
+   "meme": "\"i lost the 50/50 to diluc (my archnemesis)…\": https://uk.pinterest.com/pin/i-lost-the-5050-to-diluc-my-archnemisis-and-then-did-a-single-pull-and-neuvi-came-home-in-2024--580823683225222980/",
+   "origin": "\"i lost the 50/50 to diluc (my archnemesis)…\": https://uk.pinterest.com/pin/i-lost-the-5050-to-diluc-my-archnemisis-and-then-did-a-single-pull-and-neuvi-came-home-in-2024--580823683225222980/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep",
+    "name": "Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Tung 1 đồng xu. Ngửa: thêm 1 quái Genshin bất kỳ từ bộ lên tay. Sấp: thêm \"Diluc Chủ Tửu Trang\" hoặc \"Long Qiqi Đến Phá 50/50 Của Bạn\" từ bộ lên tay, rồi đặt 2 Pity lên \"Cầu Nguyện\".",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep-a1.webp",
+     "url": "https://i.ytimg.com/vi/VJkjzj-2orI/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=VJkjzj-2orI",
+     "context": "Video '50/50 Lost Series: DPS Diluc'",
+     "note": "audit: Diluc 5-star wish result splash",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "genshin-khong-phai-ban-sao-zelda",
+   "code": "GI20",
+   "name": "Genshin Không Phải Bản Sao Zelda",
+   "meme": "\"Man breaks PS4 to protest Genshin Impact for copying Breath of the Wild\": https://www.pinterest.com/pin/837247386960569357/",
+   "origin": "\"Man breaks PS4 to protest Genshin Impact for copying Breath of the Wild\": https://www.pinterest.com/pin/837247386960569357/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "genshin-khong-phai-ban-sao-zelda",
+    "name": "Genshin Không Phải Bản Sao Zelda",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi đối thủ triệu hồi một quái có cùng số sao với một quái Genshin của bạn (\"bản sao\"): quái Genshin đó +ATK bằng ATK của quái kia, tới hết lượt (\"bản gốc vẫn hơn\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "genshin-khong-phai-ban-sao-zelda-a1.webp",
+     "url": "https://i.ytimg.com/vi/AmgGfI_ucIk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AmgGfI_ucIk",
+     "context": "YouTube news thumbnail of the ChinaJoy PS4 smash",
+     "note": "audit: square on the full headline 'MAN BREAKS PS4 TO PROTEST GENSHIN IMPACT FOR COPYING BREATH OF THE WILD'; man (face blurred) mostly out of frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "genshin-khong-phai-ban-sao-zelda-1.webp",
+     "url": "https://i.pinimg.com/originals/04/fb/87/04fb872fabfc38d74e7d48fc4ef442c0.jpg",
+     "page": "https://www.pinterest.com/pin/837247386960569357/",
+     "context": "https://www.pinterest.com/pin/837247386960569357/",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  }
+ ]
+}

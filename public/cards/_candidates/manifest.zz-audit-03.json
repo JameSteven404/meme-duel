@@ -1,0 +1,923 @@
+{
+ "cards": [
+  {
+   "id": "kani",
+   "code": "CW10",
+   "name": "Kani",
+   "meme": "Kani (cua): https://www.pinterest.com/pin/962363014152484397/",
+   "origin": "Kani (cua): https://www.pinterest.com/pin/962363014152484397/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kani",
+    "name": "Kani",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Lá này tính là 2 nguyên liệu khi làm nguyên liệu Link cho quái Link Chiikawa.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 300
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kani-a1.webp",
+     "url": "https://cimg.kgl-systems.io/camion/files/dengeki/73747/a2de40e0d504f583cda7465979f958a98.jpg?x=1280",
+     "page": "https://dengekionline.com/article/202605/73747",
+     "context": "Dengeki Online article on Furuhonya (Kani) anime debut; official character art",
+     "note": "audit: official Kani (Furuhonya) full-body art, 1280px; cropped to top square, Dengeki logo cut.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kani-a2.webp",
+     "url": "https://images.ciatr.jp/2026/06/w_828/iw9O87UngCDmV72GZQeCHDM2IkI23LiVTddFlF5r.jpg",
+     "page": "https://ciatr.jp/topics/338940",
+     "context": "ciatr article on Furuhonya (Kani)",
+     "note": "audit: Kani with crab headband on pink, determined face; 582px source.",
+     "width": 582,
+     "height": 582,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "nho-co",
+   "code": "CW13",
+   "name": "Nhổ Cỏ",
+   "meme": "Thẻ chứng chỉ nhổ cỏ (merch): https://www.pinterest.com/pin/1091419290943729329/",
+   "origin": "Thẻ chứng chỉ nhổ cỏ (merch): https://www.pinterest.com/pin/1091419290943729329/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "nho-co",
+    "name": "Nhổ Cỏ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "1 lần/lượt (Main Phase): gửi lá trên cùng bộ xuống mộ, rồi đặt 1 Cỏ lên lá này; đặt 2 nếu lá vừa gửi là lá Chiikawa. Bỏ 3 Cỏ: thêm 1 quái Chiikawa từ bộ lên tay.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nho-co-a1.webp",
+     "url": "https://chiikawapark.com/wp-content/uploads/2025/07/2025-07-01T001933.994_R.jpg",
+     "page": "https://chiikawapark.com/comics/8048/",
+     "context": "Manga panel: Hachiware nervously sitting before the weeding exam (草むしり検定) results",
+     "note": "audit: official manga panel with 草むしりの合格発表 text; weeding-exam theme, but Hachiware not Chiikawa and no actual weeding.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "nho-co-1.webp",
+     "url": "https://i.pinimg.com/originals/69/0d/07/690d0757d3c85c103c24b7c6a79cbdc3.jpg",
+     "page": "https://www.pinterest.com/pin/1091419290943729329/",
+     "context": "https://www.pinterest.com/pin/1091419290943729329/",
+     "note": "audit: kept as fallback, marginal (store promo with shop logo, URL and big caption). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1200,
+     "height": 1200
+    }
+   ]
+  },
+  {
+   "id": "cay-chia-sasumata",
+   "code": "CW15",
+   "name": "Cây Chĩa Sasumata",
+   "meme": "Chiikawa cầm sasumata (mẫu móc len): https://jp.pinterest.com/pin/49469295902268264/",
+   "origin": "Chiikawa cầm sasumata (mẫu móc len): https://jp.pinterest.com/pin/49469295902268264/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "cay-chia-sasumata",
+    "name": "Cây Chĩa Sasumata",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chỉ trang bị cho quái Chiikawa: +500 ATK. Nếu quái đó từ 2 sao trở xuống: +900 thay.",
+    "kind": "spell",
+    "subtype": "equip"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "cay-chia-sasumata-a1.webp",
+     "url": "https://pbs.twimg.com/media/GtecJ1taYAAhckD.jpg",
+     "page": "https://x.com/keipyonchiikawa/status/1934186264997274042",
+     "context": "Anime still: Chiikawa (crying) holding pink sasumata next to Hachiware with blue sasumata",
+     "note": "audit: anime still, Chiikawa holding sasumata; square crop centered on Chiikawa.",
+     "width": 674,
+     "height": 674,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "cay-chia-sasumata-a2.webp",
+     "url": "https://anigala-rew.jp/wp-content/uploads/Frp5YzNaMAMP_x5.jpeg",
+     "page": "https://anigala-rew.jp/chiikawa-review20230325/",
+     "context": "Anime ep. 51 still: Chiikawa holding sasumata in the forest during a subjugation",
+     "note": "audit: anime still, Chiikawa with sasumata; figure small in frame.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "cay-chia-sasumata-1.webp",
+     "url": "https://i.pinimg.com/originals/67/05/ee/6705eec76846842c18fbd36eb0e98024.jpg",
+     "page": "https://jp.pinterest.com/pin/49469295902268264/",
+     "context": "https://jp.pinterest.com/pin/49469295902268264/",
+     "note": "audit-reject: centered square crop shows only the yarn sasumata, Chiikawa cut off. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "om-nhau-dong-du",
+   "code": "CW17",
+   "name": "Ôm Nhau Đông Đủ",
+   "meme": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "origin": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "om-nhau-dong-du",
+    "name": "Ôm Nhau Đông Đủ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi một quái Chiikawa của bạn bị phá: triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 3 sao trở xuống, từ mộ ở thế thủ.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "om-nhau-dong-du-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/1118089045000086661/",
+     "context": "https://www.pinterest.com/pin/1118089045000086661/",
+     "note": "audit-reject: duplicate of doi-thao-phat-ba-nguoi; trio walking hand in hand, not hugging. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1434,
+     "height": 1165
+    },
+    {
+     "file": "om-nhau-dong-du-a1.webp",
+     "url": "https://i.pinimg.com/originals/7a/02/ab/7a02ab5f3da9d13b5e43f3fcd4eb6760.jpg",
+     "page": "https://id.pinterest.com/pin/33003009764951438/",
+     "context": "Pinterest pin 'Usagi, Chiikawa and Hachiware'",
+     "note": "audit-reject: verify failed: Usagi, Chiikawa and Hachiware are close together but not hugging. It is letterboxed with large cream bars, so it wastes the square slot. Not clearly the group-hug meme. | audit: trio squeezed cheek to cheek in a framed panel (close to a group hug, not a full hug); letterboxed to square with matching cream.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "mat-rung-rung",
+   "code": "CW18",
+   "name": "Mắt Rưng Rưng",
+   "meme": "Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/",
+   "origin": "Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "mat-rung-rung",
+    "name": "Mắt Rưng Rưng",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá quái Chiikawa: vô hiệu nó. Mỗi quái Chiikawa của bạn được đặt 1 Dũng Cảm.",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mat-rung-rung-a1.webp",
+     "url": "https://i.pinimg.com/originals/bb/23/9e/bb239ed4cb4a7759f840ece4c42bb88d.jpg",
+     "page": "https://www.pinterest.com/pin/600738037816607815/",
+     "context": "Pin of official anime X post: Chiikawa trembling with teary eyes",
+     "note": "audit: anime still, Chiikawa with welling tears and wobbly brows; exact teary-eyes face.",
+     "width": 674,
+     "height": 674,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "mat-rung-rung-a2.webp",
+     "url": "https://anigala-rew.jp/wp-content/uploads/c36882e36c9b13ed284c691dc2b0f657.jpg",
+     "page": "https://anigala-rew.jp/chiikawa-review20230615/",
+     "context": "Anime ep. 73: Chiikawa crying but bravely holding on",
+     "note": "audit: anime still, teary Chiikawa gathering courage.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "mat-rung-rung-1.webp",
+     "url": "https://i.pinimg.com/originals/6b/a6/74/6ba674fab3b86907d173fe286b43b42e.jpg",
+     "page": "https://es.pinterest.com/pin/746612444521775235/",
+     "context": "https://es.pinterest.com/pin/746612444521775235/",
+     "note": "audit-reject: angry Chiikawa, not teary; 380px. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 380,
+     "height": 452
+    }
+   ]
+  },
+  {
+   "id": "ramen-rou-lay-roi",
+   "code": "CW19",
+   "name": "Ramen Rou Lấy Rồi!!",
+   "meme": "\"Ramen acquired!!\": https://in.pinterest.com/pin/588423507612281837/",
+   "origin": "\"Ramen acquired!!\": https://in.pinterest.com/pin/588423507612281837/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "ramen-rou-lay-roi",
+    "name": "Ramen Rou Lấy Rồi!!",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Hồi 1000 LP. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": bốc thêm 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ramen-rou-lay-roi-a1.webp",
+     "url": "https://sf.1kuji.com/page/chiikawa/chiikawa3/0415/20240415KV_1.png",
+     "page": "https://1kuji.com/products/chiikawa3",
+     "context": "Official Ichiban Kuji 'みんなでラーメン' key visual: the gang eating Rou ramen",
+     "note": "audit: official art, the gang slurping 郎 ramen with the shopkeeper; title text mostly cropped.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "ramen-rou-lay-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/d2/5d/1e/d25d1eb0dc74a245203a91512f8c21d5.jpg",
+     "page": "https://in.pinterest.com/pin/588423507612281837/",
+     "context": "https://in.pinterest.com/pin/588423507612281837/",
+     "note": "audit-reject: real ramen photo with a generic bunny plush, not Chiikawa. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1620,
+     "height": 2160
+    },
+    {
+     "file": "ramen-rou-lay-roi-a2.webp",
+     "url": "https://www.pashplus.jp/wp-content/uploads/29eff2cf477e735f00fca485aa165b18.jpg",
+     "page": "https://www.pashplus.jp/anime/268234/",
+     "context": "Anime ep. 42 'ニンニクカラメ！': Chiikawa and Hachiware eating at Rou",
+     "note": "audit-reject: verify failed: Only 383px, a bit soft, and Chiikawa's and Hachiware's faces are cut off at the edges. a1 is clearly better. | audit: anime still at Rou; low-res 383px.",
+     "width": 383,
+     "height": 384,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "chui-vao-chan",
+   "code": "CW20",
+   "name": "Chui Vào Chăn",
+   "meme": "Bộ chăn ga Chiikawa ngủ (merch): https://www.pinterest.com/pin/915497430507706588/",
+   "origin": "Bộ chăn ga Chiikawa ngủ (merch): https://www.pinterest.com/pin/915497430507706588/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chui-vao-chan",
+    "name": "Chui Vào Chăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chọn tối đa 2 quái Chiikawa của bạn: đổi chúng sang thế thủ; tới hết lượt, chúng không bị phá bởi chiến đấu.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chui-vao-chan-a1.webp",
+     "url": "https://www.appbank.net/wp-content/uploads/2023/09/image-312-1.png",
+     "page": "https://www.appbank.net/2023/10/01/chiikawa/2577910.php",
+     "context": "Anime still (pajama party article): Chiikawa snuggled in a fluffy futon",
+     "note": "audit: anime still, Chiikawa tucked into a fluffy blanket.",
+     "width": 675,
+     "height": 676,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chui-vao-chan-a2.webp",
+     "url": "https://anigala-rew.jp/wp-content/uploads/fd3053c59f5e68b0e7cb6c84c193d89c-scaled.jpg",
+     "page": "https://anigala-rew.jp/chiikawa-info20230107/2/",
+     "context": "Anime ep. 40 review: Chiikawa sleeping in a fluffy futon",
+     "note": "audit: anime still, Chiikawa sleeping under the blanket; slightly cut at edges.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chui-vao-chan-1.webp",
+     "url": "https://i.pinimg.com/originals/bf/42/ff/bf42ff6acb143fd650555661cd9509b5.jpg",
+     "page": "https://www.pinterest.com/pin/915497430507706588/",
+     "context": "https://www.pinterest.com/pin/915497430507706588/",
+     "note": "audit: kept as fallback, marginal (unofficial bedding product photo, 450px). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 450,
+     "height": 450
+    }
+   ]
+  },
+  {
+   "id": "chiikawa-noi-gian",
+   "code": "CW-E2",
+   "name": "Chiikawa Nổi Giận",
+   "meme": "\"Angry chiikawa\": https://www.pinterest.com/pin/897201557048698881/",
+   "origin": "\"Angry chiikawa\": https://www.pinterest.com/pin/897201557048698881/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chiikawa-noi-gian",
+    "name": "Chiikawa Nổi Giận",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "2 quái Chiikawa, trong đó có \"Chiikawa Khóc\". Lá này +400 ATK cho mỗi Dũng Cảm từng nằm trên các nguyên liệu (ghi lại khi triệu hồi).",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1400,
+    "linkArrows": [
+     "b",
+     "br"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chiikawa-noi-gian-a1.webp",
+     "url": "https://anigala-rew.jp/wp-content/uploads/FgcauTTacAEk9ty.jpeg",
+     "page": "https://anigala-rew.jp/chiikawa-review20221105/2/",
+     "context": "Anime ep. 32 still: Chiikawa frowning in the rain",
+     "note": "audit: anime still, Chiikawa with furrowed angry brows (pouty-angry).",
+     "width": 674,
+     "height": 674,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chiikawa-noi-gian-a2.webp",
+     "url": "https://i.ytimg.com/vi/-BeRGNtVSy8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-BeRGNtVSy8",
+     "context": "YouTube thumbnail 'ちいかわのブチギレシーンまとめ'",
+     "note": "audit: angry Chiikawa with anger mark; thumbnail text partly visible at left.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chiikawa-noi-gian-1.webp",
+     "url": "https://i.pinimg.com/originals/79/0a/5c/790a5c78c7a27d91b9ff6d9122e24e53.jpg",
+     "page": "https://www.pinterest.com/pin/897201557048698881/",
+     "context": "https://www.pinterest.com/pin/897201557048698881/",
+     "note": "audit-reject: sobbing Chiikawa, not angry; 308px. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 308,
+     "height": 382
+    }
+   ]
+  },
+  {
+   "id": "chiikawa-va-hachiware",
+   "code": "CW-E3",
+   "name": "Chiikawa Và Hachiware",
+   "meme": "Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/",
+   "origin": "Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chiikawa-va-hachiware",
+    "name": "Chiikawa Và Hachiware",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "\"Chiikawa Khóc\" + \"Nantoka Nare! (Rồi Sẽ Ổn Thôi!)\" hoặc \"Hachiware Ôm Đàn Hát\". Quái Chiikawa lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: đặt 1 Cỏ lên lá này.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1600,
+    "linkArrows": [
+     "bl",
+     "br"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chiikawa-va-hachiware-a2.webp",
+     "url": "https://i.pinimg.com/originals/0a/2a/22/0a2a2201aced2f729689a97d104fe694.jpg",
+     "page": "https://www.pinterest.com/pin/72902087714009420/",
+     "context": "Pinterest pin 'Chiikawa + hachiware'",
+     "note": "audit: Hachiware with arm around Chiikawa, sticker-style art; padded white to square.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chiikawa-va-hachiware-1.webp",
+     "url": "https://i.pinimg.com/736x/74/e6/3b/74e63bc1be7af3f45996afa32a10b32f.jpg",
+     "page": "https://www.pinterest.com/pin/1033998395696372429/",
+     "context": "https://www.pinterest.com/pin/1033998395696372429/",
+     "note": "audit-reject: two Hachiware sticker poses, no Chiikawa. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 651,
+     "height": 326
+    },
+    {
+     "file": "chiikawa-va-hachiware-a1.webp",
+     "url": "https://www.crank-in.net/img/db/246041059199331_1200.jpg",
+     "page": "https://www.crank-in.net/trend/gallery/item/144271/2",
+     "context": "Official Hachiware & Chiikawa birthday goods art",
+     "note": "audit-reject: verify failed: A third-party birthday promo with a 'Talking Heads ODM' brand header, an ad date banner and heavy text. A clean version (a2) exists. | audit: official art of Chiikawa and Hachiware side by side with crowns; 'HAPPY BIRTHDAY' text.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "rakko-hang-nhat-bang-thao-phat",
+   "code": "CW-E4",
+   "name": "Rakko Hạng Nhất Bảng Thảo Phạt",
+   "meme": "Rakko: https://www.pinterest.com/pin/969329519825553762/",
+   "origin": "Rakko: https://www.pinterest.com/pin/969329519825553762/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "rakko-hang-nhat-bang-thao-phat",
+    "name": "Rakko Hạng Nhất Bảng Thảo Phạt",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "3+ quái Chiikawa, gồm ít nhất 1 quái Link. Lá này được tấn công mọi quái mà đối thủ điều khiển, mỗi quái 1 lần. Khi lá này phá Kimera (CW12) hoặc quái trên 2000 ATK: đặt 2 Cỏ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "l",
+     "bl",
+     "br",
+     "r"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rakko-hang-nhat-bang-thao-phat-a1.webp",
+     "url": "https://pbs.twimg.com/media/Fsx27DuaQAAJfdF.jpg",
+     "page": "https://5480yen.com/tvアニメちいかわ-第53話『討伐ランキング／上位ラ/",
+     "context": "Anime ep. 53 '討伐ランキング': ranking board with Rakko at #1",
+     "note": "audit: anime still, 討伐成績ランキング board with Rakko in 1st place; exact card concept.",
+     "width": 674,
+     "height": 674,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rakko-hang-nhat-bang-thao-phat-a2.webp",
+     "url": "http://www.cinema-life.net/wp-content/uploads/10c4ec46534c6fa8d4550a42025fce04.jpg",
+     "page": "http://www.cinema-life.net/p230323_ckpr/",
+     "context": "Anime: Rakko's first appearance, close-up with the scar",
+     "note": "audit: clean anime close-up of Rakko with scar, no caption.",
+     "width": 675,
+     "height": 676,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rakko-hang-nhat-bang-thao-phat-1.webp",
+     "url": "https://i.pinimg.com/736x/c3/cc/8c/c3cc8c37b45edbd4dddc52ea1fefbca6.jpg",
+     "page": "https://www.pinterest.com/pin/969329519825553762/",
+     "context": "https://www.pinterest.com/pin/969329519825553762/",
+     "note": "audit: kept as fallback, marginal (right character but fan caption burned over bottom third). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 736,
+     "height": 713
+    }
+   ]
+  },
+  {
+   "id": "hachiware-hoa-kimera",
+   "code": "CW-E5",
+   "name": "Hachiware Hóa Kimera",
+   "meme": "Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/",
+   "origin": "Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "hachiware-hoa-kimera",
+    "name": "Hachiware Hóa Kimera",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "2 quái, trong đó có ít nhất 1 lá tên đúng là \"Kimera\" (CW12; so cả tên, nên lá này không tính). Được dùng \"Kimera\" trên sân đối thủ làm nguyên liệu. Khi được triệu hồi: đối thủ bốc 1 lá, bạn bốc 2 lá (\"vẫn là bạn bè\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1800,
+    "linkArrows": [
+     "b",
+     "t"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hachiware-hoa-kimera-a2.webp",
+     "url": "https://prizenavi.com/wp-content/uploads/2025/07/image-12-12-1024x1024.jpg",
+     "page": "https://prizenavi.com/30521/",
+     "context": "Official 'Parallel World' prize plush of chimera Hachiware",
+     "note": "audit: official merch photo of chimera Hachiware plush; merch shot but correct form.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "hachiware-hoa-kimera-1.webp",
+     "url": "https://i.pinimg.com/originals/ca/0d/9c/ca0d9c5c701c847dceee3ae5b2bcbf5d.jpg",
+     "page": "https://kr.pinterest.com/pin/330381322688769147/",
+     "context": "https://kr.pinterest.com/pin/330381322688769147/",
+     "note": "audit-reject: fan art of Chiikawa as jiangshi, not chimera Hachiware. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1080,
+     "height": 1080
+    },
+    {
+     "file": "hachiware-hoa-kimera-a1.webp",
+     "url": "https://media.gamepedia.jp/wp-content/uploads/sites/67/2025/02/22142038/121fb206fb091f9e90aa24e3553b29e1-e1740201672369.jpg",
+     "page": "https://gamepedia.jp/story/archives/7939",
+     "context": "gamepedia article on Hachiware's chimera transformation; manga panels",
+     "note": "audit-reject: verify failed: A two-panel manga crop of Hachiware with wings and a tail chasing a bee. Unclear that this is the chimera-transformation scene, and the panels are cut mid-page. | audit: manga panels of Hachiware with chimera wings and tail ('この世界に馴染みはじめとるッ'); cropped to left panels.",
+     "width": 726,
+     "height": 726,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "pyaa",
+   "code": "CW22",
+   "name": "Pyaa!",
+   "meme": "Meme Usagi (khớp lỏng): https://www.pinterest.com/pin/977633031633835467/",
+   "origin": "Meme Usagi (khớp lỏng): https://www.pinterest.com/pin/977633031633835467/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "pyaa",
+    "name": "Pyaa!",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển một Usagi (\"Ura! Yaha!\" hoặc \"Usagi Cướp Đồ Ăn\"). Tung 1 xúc xắc. Chẵn: phá 1 Phép/Bẫy. Lẻ: đổi thế 1 quái trên sân.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "pyaa-a1.webp",
+     "url": "https://www.pashplus.jp/wp-content/uploads/d697157612675b08cb896784b791cb47.jpg",
+     "page": "https://www.pashplus.jp/anime/289886/",
+     "context": "Anime ep. 80 'どんどん撮ろう': Usagi's 'ヤハーーーッッ!!!'",
+     "note": "audit: anime still of Usagi bent back mid 'Yaha!' scream; low-res 450px.",
+     "width": 450,
+     "height": 450,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "pyaa-1.webp",
+     "url": "https://i.pinimg.com/originals/e3/f1/39/e3f1394563ea83cd18ecc94a8eb585f3.jpg",
+     "page": "https://www.pinterest.com/pin/977633031633835467/",
+     "context": "https://www.pinterest.com/pin/977633031633835467/",
+     "note": "audit-reject: TikTok frame, tiny Usagi, mostly blank, watermark. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 706,
+     "height": 576
+    }
+   ]
+  },
+  {
+   "id": "tiem-banh-chiikawa",
+   "code": "CW24",
+   "name": "Tiệm Bánh Chiikawa",
+   "meme": "\"Adorable Chiikawa bakery in Tokyo\": https://www.pinterest.com/pin/859976491382258272/",
+   "origin": "\"Adorable Chiikawa bakery in Tokyo\": https://www.pinterest.com/pin/859976491382258272/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "tiem-banh-chiikawa",
+    "name": "Tiệm Bánh Chiikawa",
+    "tags": [
+     "chiikawa",
+     "ngot",
+     "banh-keo"
+    ],
+    "text": "Thêm 1 lá banh-keo hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Hệ Ngọt.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tiem-banh-chiikawa-a1.webp",
+     "url": "https://media.eiga.com/images/buzz/113480/4e0a291b86228732.jpg",
+     "page": "https://eiga.com/news/20241029/21/",
+     "context": "eiga.com report on Chiikawa Bakery Harajuku interior",
+     "note": "audit: Chiikawa Bakery interior, brick oven with character breads and baker Chiikawa/Hachiware figures.",
+     "width": 587,
+     "height": 588,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "hoshino-ichika",
+   "code": "PJ1",
+   "name": "Hoshino Ichika",
+   "meme": "Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/",
+   "origin": "Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "hoshino-ichika",
+    "name": "Hoshino Ichika",
+    "tags": [
+     "sekai",
+     "leoneed"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Virtual Singer leoneed từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hoshino-ichika-a1.webp",
+     "url": "https://static.zerochan.net/Hoshino.Ichika.(Project.Sekai).full.4233621.png",
+     "page": "https://www.zerochan.net/4233621",
+     "context": "Zerochan: Hoshino Ichika Project Sekai card art",
+     "note": "audit: official card art, Ichika with her guitar on the desk; square crop on her.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "hoshino-ichika-a2.webp",
+     "url": "https://static.zerochan.net/Hoshino.Ichika.(Project.Sekai).full.3379559.jpg",
+     "page": "https://www.zerochan.net/3379559",
+     "context": "Zerochan: Hoshino Ichika Project Sekai card art",
+     "note": "audit: official card art, Ichika with umbrella; full figure.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "shizuku-lac-duong",
+   "code": "PJ3",
+   "name": "Shizuku Lạc Đường",
+   "meme": "Meme Shizuku (chưa tìm được pin đúng cảnh lạc đường): https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+   "origin": "Meme Shizuku (chưa tìm được pin đúng cảnh lạc đường): https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "shizuku-lac-duong",
+    "name": "Shizuku Lạc Đường",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Ở End Phase, nếu lượt này lá này không tấn công: loại bỏ lá này (\"đi lạc mất\") tới Standby Phase kế tiếp của bạn thì trả về sân, rồi bốc 1 lá. Liên kết với CP29 \"Kiếm Sĩ Lạc Đường\" (cùng ý lạc đường, khác hiệu ứng).",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "shizuku-lac-duong-a1.webp",
+     "url": "https://i.pinimg.com/originals/77/fc/e3/77fce33a0f242437b7a5bc351ced8305.jpg",
+     "page": "https://www.pinterest.com/pin/shizuku-is-lost--55661745387328910/",
+     "context": "Pinterest pin 'Shizuku is lost'",
+     "note": "audit: 'I think my Uber driver is in trouble' meme, Shizuku lost on the map; exact getting-lost gag. Small text, 840x700 (not square).",
+     "width": 840,
+     "height": 700,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "shizuku-lac-duong-1.webp",
+     "url": "https://i.pinimg.com/originals/df/dd/af/dfddaffeb453690d796f9ed5d2c3845e.jpg",
+     "page": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+     "context": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+     "note": "audit: kept as fallback, marginal (right character, 'smells like ocean' meme rather than the getting-lost gag). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1432,
+     "height": 1448
+    }
+   ]
+  },
+  {
+   "id": "airi-khong-bo-cuoc",
+   "code": "PJ4",
+   "name": "Airi Không Bỏ Cuộc",
+   "meme": "Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/",
+   "origin": "Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "airi-khong-bo-cuoc",
+    "name": "Airi Không Bỏ Cuộc",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Khi bị phá: triệu hồi đặc biệt 1 quái mmj từ 4 sao trở xuống từ bộ, trừ \"Airi Không Bỏ Cuộc\".",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 900
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "airi-khong-bo-cuoc-a1.webp",
+     "url": "https://i.pinimg.com/736x/a3/e3/d9/a3e3d92dc6c5c7e10a7d3698c21a3856.jpg",
+     "page": "https://www.pinterest.com/pin/1123929650749035143/",
+     "context": "Pinterest pin 'Project Sekai Meme (Airi Momoi)'",
+     "note": "audit: Airi meme 'My life is only held together with leopard print duct tape' (keeps going); 736px.",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "airi-khong-bo-cuoc-a2.webp",
+     "url": "https://i.pinimg.com/originals/9b/38/ea/9b38ead086c4042858049fb601721e33.jpg",
+     "page": "https://id.pinterest.com/pin/project-sekai-meme-airi-momoi--34340015904893257/",
+     "context": "Pinterest pin 'Project Sekai Meme (Airi Momoi)'",
+     "note": "audit: Airi 'Diddly Darn! Looks like you are... INCORRECT!' meme; confident idol pose.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
+   "code": "PJ7",
+   "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+   "meme": "Meme Tsukasa (chưa chắc đúng tư thế ngôi sao): https://www.pinterest.com/pin/903956956453310914/",
+   "origin": "Meme Tsukasa (chưa chắc đúng tư thế ngôi sao): https://www.pinterest.com/pin/903956956453310914/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
+    "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Quái của đối thủ phải tấn công lá này nếu có thể (\"ồn đến mức ai cũng nhìn\"). 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công, đặt 1 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tenma-tsukasa-ngoi-sao-tuong-lai-a1.webp",
+     "url": "https://i.pinimg.com/736x/0e/3a/78/0e3a788af5098bf741f74494d7935037.jpg",
+     "page": "https://uk.pinterest.com/pin/820147782178149859/",
+     "context": "Pinterest pin 'He star jumped so high he became a star'",
+     "note": "audit: 'BRO THINK HE A STAR' meme, Tsukasa star-jump pose; exact star gag. 736px.",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "tenma-tsukasa-ngoi-sao-tuong-lai-a2.webp",
+     "url": "https://i.pinimg.com/originals/74/0e/53/740e537b5d40cce77dac4d865c5e13c0.jpg",
+     "page": "https://www.pinterest.com/pin/tsukasa-tenma-4-leaks--225883737555435297/",
+     "context": "Pinterest pin 'Tsukasa Tenma 4* leaks' (card art)",
+     "note": "audit: card art, Tsukasa grinning among stars; crop keeps face, peace-sign hand cut.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

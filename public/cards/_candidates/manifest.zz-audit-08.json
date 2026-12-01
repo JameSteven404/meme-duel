@@ -1,0 +1,736 @@
+{
+ "cards": [
+  {
+   "id": "anh-cong-nhan",
+   "code": "ACN1",
+   "name": "Anh Công Nhân",
+   "meme": "Biệt danh fan gọi ACN (A-C-N, Alex Cường Nguyễn), tự giới thiệu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "anh-cong-nhan",
+    "name": "Anh Công Nhân",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "anh-cong-nhan-a1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=278s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 4:37, ACN tự giới thiệu là A-C-N",
+     "note": "audit: frame 1080p tại 4:38 [V-AC1]: ACN (tóc giả, tai nghe) nói trước camera, nhãn \"ACN ĐẠI CHIẾN KHÔNG GIAN MẠNG\"; crop bỏ facecam góc trái và thanh tiêu đề.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "anh-cong-nhan-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: blurry: fan meme re-encode, mềm, còn logo Viggle; là thumbnail của ACN-E1. Đã xem: ACN đội tóc giả, chữ W ACN (thumbnail ACMeme #1)",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "99-anh-em-xem-video-nay-deu",
+   "code": "ACN2",
+   "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+   "meme": "Câu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "99-anh-em-xem-video-nay-deu",
+    "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "99-anh-em-xem-video-nay-deu-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: cùng thumbnail W ACN với ACN1/ACN-E1, không phải khoảnh khắc 99% fan cứng. Đã xem: như ACN1",
+     "lowRes": true,
+     "dupOf": "anh-cong-nhan",
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "99-anh-em-xem-video-nay-deu-a1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=283s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 4:37",
+     "note": "audit-reject: verify failed: The right line of text ('99% anh em... fan cứng'), but the image is 840x758 and the text runs to both edges. A centered square crop cuts about 41px per side and clips 'Khéo' and 'chứ'. The glow text is also soft. Needs a wider crop or padding. | audit: frame 1080p tại 4:43 [V-AC1]: chữ \"99% anh em đã biết rồi !! Khéo toàn fan cứng ý chứ\" trên nền video (mặt đã bị làm mờ sẵn trong video). Ảnh 840x758, hai đầu dòng chữ hơi sát mép.",
+     "width": 840,
+     "height": 758,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "khong-lien-quan-toi-acn-la-bo",
+   "code": "ACN3",
+   "name": "Không Liên Quan Tới ACN Là Bỏ Qua",
+   "meme": "Luật nộp ACMeme: meme phải có chữ ACN mới được check [V-AC1] 0:00: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "khong-lien-quan-toi-acn-la-bo",
+    "name": "Không Liên Quan Tới ACN Là Bỏ Qua",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "khong-lien-quan-toi-acn-la-bo-a1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=15s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 0:00, luật nộp ACMeme",
+     "note": "audit: frame 1080p tại 0:15 [V-AC1]: thông báo Discord phóng to \"@everyone từ bây giờ mọi người có meme chế liên quan tới tôi... chỉ cần đăng bài và có #ACN hoặc ACN\" (luật meme phải có ACN). Dòng chữ bị cắt ở mép phải nhưng giữ được cụm #ACN.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "khong-lien-quan-toi-acn-la-bo-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: cùng thumbnail W ACN, không thể hiện luật meme phải có ACN. Đã xem: như ACN1",
+     "lowRes": true,
+     "dupOf": "anh-cong-nhan",
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "dang-art-len-kenh-cua-tao-xong",
+   "code": "ACN4",
+   "name": "Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao",
+   "meme": "Câu bình luận một fan art trong [V-ART39] 0:15: https://www.youtube.com/watch?v=lW5AApTWC1U",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dang-art-len-kenh-cua-tao-xong",
+    "name": "Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dang-art-len-kenh-cua-tao-xong-a1.webp",
+     "url": "https://www.youtube.com/watch?v=lW5AApTWC1U&t=21s",
+     "page": "https://www.youtube.com/watch?v=lW5AApTWC1U",
+     "context": "[V-ART39] khoảng 0:15-0:22",
+     "note": "audit: frame 1080p tại 0:21 [V-ART39]: fan art \"Collaboration ART by ACN 6.29.2026\" (nhân vật tóc đỏ chào tay) được đăng lại trong kênh, khớp ý \"đăng art lên kênh rồi ghi là tao\". Sắc nét, không letterbox.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "dang-art-len-kenh-cua-tao-xong-1.webp",
+     "url": "https://i.ytimg.com/vi/lW5AApTWC1U/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lW5AApTWC1U",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit: ok nhưng sddefault letterbox, phần dùng được chỉ ~360px. Đã xem: fan art chibi (Art bcxyz #39). Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  {
+   "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+   "code": "ACN5",
+   "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+   "meme": "Series kể chuyện, #2 hơn 1 triệu lượt xem: https://www.youtube.com/watch?v=iDqrWpX7STg · \"Đừng nghe con chuột này kể chuyện\": https://www.youtube.com/watch?v=DGeEQcburw4",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+    "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-a1.webp",
+     "url": "https://www.youtube.com/watch?v=iDqrWpX7STg&t=260s",
+     "page": "https://www.youtube.com/watch?v=iDqrWpX7STg",
+     "context": "Những câu chuyện được kể bởi chuột #2",
+     "note": "audit-reject: verify failed: Shows a Knuckles (Sonic) plush holding a paper. There is no mouse and no series title or badge, because the 'Chuột kể chuyện' badge was cropped out. A viewer would not recognise the 'stories told by a mouse' meme. Wrong subject for the card. | audit: frame 1080p tại 4:20 của tập #2 (clip có huy hiệu \"Chuột kể chuyện\"): Knuckles nhồi bông cầm tờ giấy, không có mặt người thật.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "he-thong-phong-khong-cua-kenh",
+   "code": "ACN6",
+   "name": "Hệ Thống Phòng Không Của Kênh",
+   "meme": "Bài đăng cộng đồng về \"chỉ số phòng thủ\" và \"hệ thống phòng không của kênh\": https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "he-thong-phong-khong-cua-kenh",
+    "name": "Hệ Thống Phòng Không Của Kênh",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "he-thong-phong-khong-cua-kenh-a1.webp",
+     "url": "https://yt3.ggpht.com/ZASYlYu60WV_TygG_aoGQlpuPeXEFSlWJYRyi2r8h0yyiWddsfBQxeSL1FHvspMpW7-Y6ELuVYs4pQ=s0",
+     "page": "https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+     "context": "Bài đăng cộng đồng về \"hệ thống phòng không của kênh\"",
+     "note": "audit-reject: verify failed: Correct source (the post's attached copyright-strike screenshot), but it is a text-heavy landscape image (840x586, lowRes). A centered square crop cuts about 127px per side and the small UI text is unreadable at card size. | audit: ảnh đính kèm gốc (995x694) của chính bài đăng: tin nhắn xin gỡ gậy và màn hình \"Cảnh cáo vi phạm bản quyền\", đúng chuyện kênh bị \"phòng không\" đánh gậy. Không có mặt người; ảnh ngang nên crop vuông giữa mất hai mép.",
+     "width": 840,
+     "height": 586,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-kieu-luong-tam-cua",
+   "code": "ACN9",
+   "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+   "meme": "Series chơi chữ \"lương tâm\", tập #32: https://www.youtube.com/watch?v=zZgV52ydq3I · tên gốc [W1]",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-kieu-luong-tam-cua",
+    "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-a1.webp",
+     "url": "https://www.youtube.com/watch?v=zZgV52ydq3I&t=172s",
+     "page": "https://www.youtube.com/watch?v=zZgV52ydq3I",
+     "context": "Tôi đánh giá Kiều Lương Tâm của bạn #32",
+     "note": "audit-reject: verify failed: A generic ACN facecam (smiling, headset). Nothing ties it to the 'Kiều Lương Tâm' wordplay or episode #32. The same kind of facecam is reused for many cards. Does not clearly show the meme. | audit: frame 1080p tại 2:52 của tập #32: facecam ACN phóng to (cười, tai nghe, cầu thang phía sau), thay cho mặt người lạ ở thumbnail.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban",
+   "code": "ACN10",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+   "meme": "Series chủ lực của kênh, playlist \"Tôi đánh giá abcxyz của bạn\": https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_ · #39: https://www.youtube.com/watch?v=lW5AApTWC1U",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-1.webp",
+     "url": "https://i.ytimg.com/vi/lW5AApTWC1U/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lW5AApTWC1U",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: giống hệt ảnh của ACN4, độ phân giải thấp, letterbox. Đã xem: fan art chibi (Art bcxyz #39). Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": "dang-art-len-kenh-cua-tao-xong",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-a1.webp",
+     "url": "https://www.youtube.com/watch?v=lW5AApTWC1U&t=40s",
+     "page": "https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_",
+     "context": "Series \"Tôi đánh giá abcxyz của bạn\" (#39)",
+     "note": "audit-reject: verify failed: A sharp chibi fan art from #39, but there is no title or rating context, so it does not read as the 'Tôi đánh giá abcxyz' series. It is also the same red-haired character from the same video as ACN4's art, and there is a black/white letterbox strip at the bottom. Link to the meme is unclear. | audit: frame 1080p tại 0:40 của #39: fan art chibi tóc đỏ chắp tay (nhân vật trong series đánh giá), khác ảnh của ACN4. Thumbnail các tập nhiều view nhất (#4, #10...) đều là mặt người thật nên không dùng.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "lam-on-acn-toi-can-no-hay",
+   "code": "ACN11",
+   "name": "Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz",
+   "meme": "Một ACMeme fan chế đọc trong [V-AC1] 1:47: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "lam-on-acn-toi-can-no-hay",
+    "name": "Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "lam-on-acn-toi-can-no-hay-a1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=110s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 1:47",
+     "note": "audit: frame 1080p tại 1:50 [V-AC1]: đúng ACMeme fan chế \"LÀM ƠN ACN\" / \"*fan than thở*\" được đọc trên stream (còn logo Viggle nhỏ góc trái, là một phần của meme gốc). Crop vuông 740px quanh khung meme.",
+     "width": 740,
+     "height": 740,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "lam-on-acn-toi-can-no-hay-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: cùng thumbnail W ACN, không phải meme Làm ơn ACN. Đã xem: như ACN1",
+     "lowRes": true,
+     "dupOf": "anh-cong-nhan",
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "video-ma-se-lang-phi-thoi-gian",
+   "code": "ACN12",
+   "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+   "meme": "Playlist cùng tên của kênh: https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "video-ma-se-lang-phi-thoi-gian",
+    "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-a1.webp",
+     "url": "https://www.youtube.com/watch?v=rwwgJyBLXRU&t=500s",
+     "page": "https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky",
+     "context": "Playlist \"Video mà sẽ lãng phí thời gian của bạn\" (video \"I ranked my own cursed photos...\")",
+     "note": "audit-reject: verify failed: A random 'cursed photo' of a frying pan on a gas stove, from one video in the playlist. Only loosely tied to 'a video that wastes your time'. Not recognisable as the meme. | audit: frame 1080p tại 8:20 của một video trong playlist: \"ảnh cursed\" chảo rán mấy viên hồng trên bếp ga, không có mặt người. Ảnh bìa playlist là tier list mặt người nên không dùng; chỉ liên hệ với tên lá ở mức \"video vô bổ\".",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hong-drama-4",
+   "code": "ACN13",
+   "name": "Hóng Drama #4",
+   "meme": "Series \"Hóng Drama\" của kênh, tập #4: https://www.youtube.com/watch?v=WHL5ukPJD5k. Cụm \"Hóng drama\" đã khoá cho CK-08; lá này là lá liên kết, không phải lá trùng.",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "hong-drama-4",
+    "name": "Hóng Drama #4",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hong-drama-4-a1.webp",
+     "url": "https://www.youtube.com/watch?v=WHL5ukPJD5k&t=229s",
+     "page": "https://www.youtube.com/watch?v=WHL5ukPJD5k",
+     "context": "Hóng Drama #4: Tuấn Tự Do và Cosplay Việt Phục",
+     "note": "audit-reject: verify failed: A 'Ngày Văn Hóa Việt Nam 2026 - Diễu Hành Cosplay' event poster, padded with black bars. It reads as an event ad, not the 'Hóng Drama #4' series. Weak link to the meme. | audit: frame 1080p tại 3:49: poster \"NGÀY VĂN HÓA VIỆT NAM 2026 - DIỄU HÀNH COSPLAY\" (chủ đề drama), không có mặt người; crop ngang rồi pad đen thành hình vuông để giữ trọn chữ.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "hong-drama-4-a2.webp",
+     "url": "https://www.youtube.com/watch?v=WHL5ukPJD5k&t=436s",
+     "page": "https://www.youtube.com/watch?v=WHL5ukPJD5k",
+     "context": "Hóng Drama #4",
+     "note": "audit-reject: verify failed: A generic ACN facecam, eyes closed mid-word, soft from upscaling. Nothing shows the 'Hóng Drama' series. | audit: frame 1080p tại 7:16: facecam ACN phóng to đang nói, phương án dự phòng không dính mặt người trong drama.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "dinh-luat-bao-toan-tui-tien",
+   "code": "ACN14",
+   "name": "Định Luật Bảo Toàn Túi Tiền",
+   "meme": "Video \"Định luật bảo toàn túi tiền...\": https://www.youtube.com/watch?v=gAV-gqv6l3o",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-bao-toan-tui-tien",
+    "name": "Định Luật Bảo Toàn Túi Tiền",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-bao-toan-tui-tien-a1.webp",
+     "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=256s",
+     "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+     "context": "Định luật bảo toàn túi tiền...",
+     "note": "audit-reject: verify failed: A generic ACN facecam laughing. Nothing about money, wallets or the 'conservation of wallet' video title. Does not show the meme. | audit: frame 1080p tại 4:16: facecam ACN phóng to cười lớn, thay cho mặt người lạ ở thumbnail (video không có đồ hoạ ví/tiền).",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-khoanh-khac-cat-hoan-hao",
+   "code": "ACN16",
+   "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+   "meme": "Series cùng tên, tập #19: https://www.youtube.com/watch?v=u4SqHp-IdGo",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-khoanh-khac-cat-hoan-hao",
+    "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-a1.webp",
+     "url": "https://www.youtube.com/watch?v=u4SqHp-IdGo&t=484s",
+     "page": "https://www.youtube.com/watch?v=u4SqHp-IdGo",
+     "context": "Những khoảnh khắc cắt hoàn hảo #19",
+     "note": "audit-reject: verify failed: A generic close-up ACN facecam laughing, visibly soft from upscaling. Nothing shows the 'perfectly cut moments' series. | audit: frame 1080p tại 8:04 (cuối tập #19): facecam ACN phóng to cười, không dùng ảnh AI ghép người thật. Tập không có title card hay hình kéo.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "the-la-qua-du-kieu-luong-tam",
+   "code": "ACN17",
+   "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+   "meme": "Video cùng tên: https://www.youtube.com/watch?v=Yqo8IwCYK8M. *Chỉ dùng câu chơi chữ \"lương tâm\".*",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "the-la-qua-du-kieu-luong-tam",
+    "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-a1.webp",
+     "url": "https://www.youtube.com/watch?v=Yqo8IwCYK8M&t=260s",
+     "page": "https://www.youtube.com/watch?v=Yqo8IwCYK8M",
+     "context": "Thế là quá đủ Kiều Lương Tâm cho ngày hôm nay..",
+     "note": "audit-reject: verify failed: A generic ACN facecam holding back a laugh. Nothing shows the 'Kiều Lương Tâm' wordplay or the video title. | audit: frame 1080p tại 4:20: facecam ACN phóng to, che miệng nhịn cười, thay cho mặt người lạ ở thumbnail.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-khong-muon-danh-gia-acn-meme",
+   "code": "ACN19",
+   "name": "Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa",
+   "meme": "Tập \"TÔI KHÔNG MUỐN ĐÁNH GIÁ ACN MEME CỦA BẠN #3 NỮA\": https://www.youtube.com/watch?v=4hq6JWoidQI",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-khong-muon-danh-gia-acn-meme",
+    "name": "Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-khong-muon-danh-gia-acn-meme-a1.webp",
+     "url": "https://www.youtube.com/watch?v=4hq6JWoidQI&t=112s",
+     "page": "https://www.youtube.com/watch?v=4hq6JWoidQI",
+     "context": "TÔI KHÔNG MUỐN ĐÁNH GIÁ ACN MEME CỦA BẠN #3 NỮA",
+     "note": "audit: frame 1080p tại 1:52: đúng khoảnh khắc ACN mắt phát sáng đỏ gào lên (meme fan edit, phụ đề \"WAS SLOWLY KILLING ME. EVERY\"), sắc nét, crop 870px bỏ facecam và letterbox.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "toi-khong-muon-danh-gia-acn-meme-1.webp",
+     "url": "https://i.ytimg.com/vi/4hq6JWoidQI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4hq6JWoidQI",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: blurry: sddefault 640x480 letterbox, mờ nhoè, có phụ đề bị cắt. Đã xem: ACN mắt phát sáng. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  {
+   "id": "hay-dung-nhung-cai-meme-xe-tesla",
+   "code": "ACN20",
+   "name": "Hãy Dừng Những Cái Meme Xe Tesla Này Lại!",
+   "meme": "Video \"Hãy dừng những cái meme xe Tesla này lại!\": https://www.youtube.com/watch?v=p8K6ws6Ivlo",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "hay-dung-nhung-cai-meme-xe-tesla",
+    "name": "Hãy Dừng Những Cái Meme Xe Tesla Này Lại!",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hay-dung-nhung-cai-meme-xe-tesla-a1.webp",
+     "url": "https://www.youtube.com/watch?v=p8K6ws6Ivlo&t=364s",
+     "page": "https://www.youtube.com/watch?v=p8K6ws6Ivlo",
+     "context": "Hãy dừng những cái meme xe Tesla này lại!",
+     "note": "audit-reject: verify failed: A generic ACN facecam talking, soft. No Tesla or meme content. Does not show the meme. | audit: frame 1080p tại 6:04: facecam ACN phóng to đang nói. Các meme Tesla trong video (xe bay 2080, subscription kính chắn gió) đều có mặt TikToker thường nên không dùng.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "cau-ay-se-vuot-qua-do-mixi",
+   "code": "ACN21",
+   "name": "Cậu Ấy Sẽ Vượt Qua Độ Mixi",
+   "meme": "Video \"Cậu ấy sẽ vượt qua Độ Mixi....\": https://www.youtube.com/watch?v=UOUuYQYoyp4",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "cau-ay-se-vuot-qua-do-mixi",
+    "name": "Cậu Ấy Sẽ Vượt Qua Độ Mixi",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "mixi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "cau-ay-se-vuot-qua-do-mixi-1.webp",
+     "url": "https://i.ytimg.com/vi/UOUuYQYoyp4/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UOUuYQYoyp4",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: unsafe: ảnh chụp thumbnail live của một streamer nhỏ chưa rõ danh tính, độ phân giải thấp. Đã xem: thumbnail live Tôi sẽ vượt qua anh Độ Mixi của một streamer; cần xác nhận người trong ảnh. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    },
+    {
+     "file": "cau-ay-se-vuot-qua-do-mixi-a1.webp",
+     "url": "https://www.youtube.com/watch?v=UOUuYQYoyp4&t=292s",
+     "page": "https://www.youtube.com/watch?v=UOUuYQYoyp4",
+     "context": "Cậu ấy sẽ vượt qua Độ Mixi....",
+     "note": "audit-reject: verify failed: A generic ACN facecam smiling. Nothing about Độ Mixi or 'surpassing' him. Does not show the meme. | audit: frame 1080p tại 4:52: chính ACN phóng to cười tươi trước cầu thang, thay cho ảnh chụp màn hình stream của streamer nhỏ.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-acmeme-cua-ban-1",
+   "code": "ACN-E1",
+   "name": "Tôi Đánh Giá ACMeme Của Bạn #1",
+   "meme": "Tập #1 series ACMeme: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-acmeme-cua-ban-1",
+    "name": "Tôi Đánh Giá ACMeme Của Bạn #1",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-acmeme-cua-ban-1-a1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "Thumbnail ACMeme #1",
+     "note": "audit: thumbnail đúng của tập #1 (ACN tóc giả, \"*W ACN\"), crop vuông 720px lệch trái để bỏ logo Viggle. Ảnh vẫn mềm vì là meme fan re-encode; frame trong video còn logo Viggle to hơn nên giữ bản này. Đã gỡ ảnh trùng khỏi ACN1/2/3/11.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "toi-danh-gia-acmeme-cua-ban-1-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: blurry: bản đầy đủ còn logo Viggle ở mép phải; dùng bản crop a1. Đã xem: như ACN1",
+     "lowRes": true,
+     "dupOf": "anh-cong-nhan",
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "khoanh-khac-cat-toc-hoan-hao-15",
+   "code": "ACN-E2",
+   "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+   "meme": "Tập #15 của \"Những khoảnh khắc cắt hoàn hảo\" bị YouTube tự dịch thành \"Perfect **haircut** moments #15\": https://www.youtube.com/watch?v=ghpTZm64-mQ",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "khoanh-khac-cat-toc-hoan-hao-15",
+    "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-a1.webp",
+     "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=44s",
+     "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+     "context": "Những khoảnh khắc cắt hoàn hảo #15 (\"Perfect haircut moments #15\")",
+     "note": "audit-reject: verify failed: A generic ACN facecam covering his eyes and laughing. Nothing about haircuts or the auto-translated 'Perfect haircut moments' title. | audit: frame 1080p tại 0:44: facecam ACN phóng to, tay che mắt cười, không có người qua đường. Video không có title card hay hình kéo/cắt tóc.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "xep-hang-tat-ca-drama-nam-2025",
+   "code": "ACN-E3",
+   "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+   "meme": "Video \"Ranking ALL Dramas of 2025\": https://www.youtube.com/watch?v=0EPdalI5MEM",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "xep-hang-tat-ca-drama-nam-2025",
+    "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "xep-hang-tat-ca-drama-nam-2025-a1.webp",
+     "url": "https://www.youtube.com/watch?v=0EPdalI5MEM&t=60s",
+     "page": "https://www.youtube.com/watch?v=0EPdalI5MEM",
+     "context": "Ranking ALL Dramas of 2025",
+     "note": "audit-reject: verify failed: An almost empty TierMaker S-D board with two blurred tiles. Only 485px, with stray UI text at the top. Low resolution and too generic to read as 'Ranking all dramas of 2025'. | audit: frame tại 1:00 (video chỉ có 720p): bảng tier list TierMaker S/A/B/C/D gần trống, đã làm mờ hai ô mặt người; chỉ 485px nên lowRes.",
+     "width": 485,
+     "height": 486,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

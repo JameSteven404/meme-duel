@@ -1,0 +1,460 @@
+{
+ "cards": [
+  {
+   "id": "lat-keo-vuong",
+   "code": "LK-E4",
+   "name": "Lật Kèo Vương",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "lat-keo-vuong",
+    "name": "Lật Kèo Vương",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 8,
+    "atk": 2800,
+    "def": 2500,
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "lat-keo-vuong-a1.webp",
+     "url": "https://i.imgflip.com/30s0ep.png",
+     "page": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "context": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "note": "audit: real photo of a fan of UNO Reverse cards in all four colours (2444x1466), centered square shows several reverse cards",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "lat-keo-vuong-a2.webp",
+     "url": "https://i.imgflip.com/3wnvfz.jpg",
+     "page": "https://imgflip.com/meme/236260079/Uno-Reverse-Card",
+     "context": "https://imgflip.com/meme/236260079/Uno-Reverse-Card",
+     "note": "audit: clean flat green UNO Reverse card (750x1000 source), pre-cropped to a 680px square around the card",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 680,
+     "height": 680,
+     "seen": true
+    },
+    {
+     "file": "lat-keo-vuong-1.webp",
+     "url": "https://i.imgflip.com/2fye4e.jpg",
+     "page": "https://imgflip.com/meme/147731198/uno-reverse-card",
+     "context": "https://imgflip.com/meme/147731198/uno-reverse-card",
+     "note": "audit-reject: 248px wide, under the 300px minimum. Thay thế. Đã xem: lá UNO Reverse màu xanh dương, meme quốc tế đúng nghĩa 'lật kèo'. Ảnh nhỏ. Bỏ Gus Fring của vòng trước: đã xem, đó chỉ là ảnh chân dung, không ra ý lật kèo.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 248,
+     "height": 380
+    }
+   ]
+  },
+  {
+   "id": "thanh-lat-keo",
+   "code": "LK-E5",
+   "name": "Thánh lật kèo",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thanh-lat-keo",
+    "name": "Thánh lật kèo",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "atk": 2600,
+    "tags": [
+     "lat-keo"
+    ],
+    "linkRating": 3,
+    "linkArrows": [
+     "left",
+     "top",
+     "right"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thanh-lat-keo-a1.webp",
+     "url": "https://i.imgflip.com/3ri025.png",
+     "page": "https://imgflip.com/meme/227588045/Uno-infinity-gauntlet",
+     "context": "https://imgflip.com/meme/227588045/Uno-infinity-gauntlet",
+     "note": "audit: Uno Infinity Gauntlet: a glove covered in UNO cards with reverse cards as the stones, god-tier reversal; transparent PNG flattened on white, different from the plain card on LK-E4",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "thanh-lat-keo-1.webp",
+     "url": "https://i.imgflip.com/1jwhww.jpg",
+     "page": "https://imgflip.com/meme/Expanding-Brain",
+     "context": "https://imgflip.com/meme/Expanding-Brain",
+     "note": "audit-reject: Expanding Brain, blank left panels and wrong meaning (escalating intellect, not reversal). Thay thế. Đã xem: Expanding Brain 4 nấc, não sáng dần, ý lật kèo cấp thánh.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 857,
+     "height": 1202
+    }
+   ]
+  },
+  {
+   "id": "thi",
+   "code": "CK-01",
+   "name": "Thì?",
+   "meme": "Lá gốc \"Thì?\" (combo mặt cười)",
+   "origin": "Câu đáp cụt lủn 'Thì?' kiểu cà khịa trên mạng Việt. Không tìm được ảnh gốc riêng.",
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thi",
+    "name": "Thì?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "fire",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000,
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thi-a1.webp",
+     "url": null,
+     "page": "https://www.pinterest.com/pin/759841768384154891/",
+     "context": "https://www.pinterest.com/pin/759841768384154891/",
+     "note": "audit: re-rendered art box of the original 'Thì?' card: the word 'THÌ?' in bold serif (Times New Roman Bold) on white, 840x840, recreated from thi-1",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "thi-1.webp",
+     "url": "https://i.pinimg.com/originals/99/05/4e/99054e1a5281e5626778552a5412211b.jpg",
+     "page": "https://www.pinterest.com/pin/759841768384154891/",
+     "context": "https://www.pinterest.com/pin/759841768384154891/",
+     "note": "audit: ok but low-res, card frame inside our card; only inner box usable. Pinterest, đã xem: lá bài kiểu Yu-Gi-Oh tên 'Thì?', ô hình ghi chữ 'THÌ?', hiệu ứng 'khiêu khích, khiến đối phương ức chế, kết hợp với lá bài mặt cười +10000 điểm tấn công'. Đúng lá gốc 'Thì?' combo mặt cười. Ảnh 419x610.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 419,
+     "height": 610
+    },
+    {
+     "file": "thi-2.webp",
+     "url": "https://i.imgflip.com/3umnr3.jpg",
+     "page": "https://imgflip.com/meme/232844223/Soyboy-Vs-Yes-Chad",
+     "context": "https://imgflip.com/meme/232844223/Soyboy-Vs-Yes-Chad",
+     "note": "audit-reject: Soyjak vs Chad at far edges, centered square cuts both faces; loose fit. Thay thế. Đã xem: Soyjak khóc gào bên trái, Yes Chad bình thản bên phải, đúng tinh thần đáp tỉnh bơ 'Thì?'.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1435,
+     "height": 978
+    },
+    {
+     "file": "thi-3.webp",
+     "url": "https://i.imgflip.com/35bdwf.jpg",
+     "page": "https://imgflip.com/meme/190327839/Giga-Chad",
+     "context": "https://imgflip.com/meme/190327839/Giga-Chad",
+     "note": "audit-reject: Giga Chad photo unrelated to the Thì? meme, photographer watermark. Thay thế. Đã xem: ảnh Giga Chad đen trắng, cởi trần (không khiêu dâm), vẻ dửng dưng.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1673,
+     "height": 2160
+    }
+   ]
+  },
+  {
+   "id": "ua-em",
+   "code": "CK-06",
+   "name": "Ủa em?",
+   "meme": "\"Ủa em?\"",
+   "origin": "\"Ủa em\" bắt nguồn từ câu mở đầu tin nhắn công việc của sếp/khách hàng gửi nhân viên, Gen Z biến thành meme nỗi sợ công sở; cùng họ với \"Ủa gì dợ\".",
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ua-em",
+    "name": "Ủa em?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "fire",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ua-em-a1.webp",
+     "url": "https://photo.znews.vn/Uploaded/ayhunkt/2021_05_10/Vi_C_sao_gio_ui_tre_e_so_u_U_ea_em.png",
+     "page": "https://znews.vn/vi-sao-ua-em-tro-thanh-noi-so-cua-gen-z-post1213740.html",
+     "context": "https://znews.vn/vi-sao-ua-em-tro-thanh-noi-so-cua-gen-z-post1213740.html",
+     "note": "audit: znews illustration for the 'Ủa em' Gen Z office-fear article: eyes peeking through blinds with the green 'Ủa em' dictionary label; square crop keeps eyes and label",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 820,
+     "height": 820,
+     "seen": true
+    },
+    {
+     "file": "ua-em-1.webp",
+     "url": "https://image.voh.com.vn/voh/Image/2022/08/24/ua-gi-do-1.jpg",
+     "page": "https://voh.com.vn/song-dep/ua-gi-do-445959.html",
+     "context": "https://znews.vn/vi-sao-ua-em-tro-thanh-noi-so-cua-gen-z-post1213740.html",
+     "note": "audit: ok fallback, 'Ủa gì dợ' rather than exact 'Ủa em'. Gần đúng (giữ từ vòng trước): khung clip TikToker Trần My mặc váy vàng, mặt ngạc nhiên, chữ 'ỦA! ỦA GÌ DỢ' bên trái. Cùng họ 'Ủa...' chứ không phải đúng 'Ủa em'. File WEBP. (Bỏ ảnh 'Is this a pigeon' vòng trước.)",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 675,
+     "height": 506
+    }
+   ]
+  },
+  {
+   "id": "ga",
+   "code": "CK-07",
+   "name": "Gà",
+   "meme": "\"Gà\"",
+   "origin": "\"Gà\" là lóng game thủ chỉ người chơi kém, được cho là từ cấp 'chick' (biểu tượng gà con) của game Gunbound (về VN năm 2003).",
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ga",
+    "name": "Gà",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "fire",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ga-a2.webp",
+     "url": "https://hoanghamobile.com/tin-tuc/wp-content/uploads/2025/10/Untitled-1-03-16.jpg",
+     "page": "https://hoanghamobile.com/tin-tuc/goi-y-meme-ga-ri-dung-de-rep-tin-nhan-cong-ty-sieu-hai/",
+     "context": "https://hoanghamobile.com/tin-tuc/goi-y-meme-ga-ri-dung-de-rep-tin-nhan-cong-ty-sieu-hai/",
+     "note": "audit: single Gà Ri panel cropped out of a two-panel image: crying chick with phone, caption 'Đừng @ tui nữa tui không biết đọc'; small (400px)",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 400,
+     "seen": true
+    },
+    {
+     "file": "ga-1.webp",
+     "url": "https://hoanghamobile.com/tin-tuc/wp-content/uploads/2025/10/Untitled-1-01-19.jpg",
+     "page": "https://hoanghamobile.com/tin-tuc/goi-y-meme-ga-ri-dung-de-rep-tin-nhan-cong-ty-sieu-hai/",
+     "context": "https://gearvn.com/blogs/tin-game/su-tich-cua-tu-ga-de-chi-nguoi-choi-game-do-that-ra-no-ky-dieu-hon-ban-nghi-day-1",
+     "note": "audit-reject: two-panel image, centered square splits both chickens. Thay thế Việt: 2 khung meme 'Gà Ri' (gà vàng hoạt hình), chữ 'Ôi thôi chếttt' và 'Từ từ sếp, em bị khờ', hợp nghĩa 'gà' (ngơ, kém). Không phải ảnh gốc của chữ 'gà' trong game.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 800,
+     "height": 450
+    },
+    {
+     "file": "ga-a1.webp",
+     "url": "https://file.hstatic.net/200000722513/article/uxwmvsow-maxresdefault-1-1_d1d280ef3c63488283a53749457d7174.jpg",
+     "page": "https://gearvn.com/blogs/tin-game/su-tich-cua-tu-ga-de-chi-nguoi-choi-game-do-that-ra-no-ky-dieu-hon-ban-nghi-day-1",
+     "context": "https://gearvn.com/blogs/tin-game/su-tich-cua-tu-ga-de-chi-nguoi-choi-game-do-that-ra-no-ky-dieu-hon-ban-nghi-day-1",
+     "note": "audit-reject: verify failed: CS:GO-style chicken holding a pistol. It is a chicken in a game, but it is not the 'gà' meaning noob or bad player, and a chicken with a gun suggests threat, not weakness. The context is wrong or unclear. | audit: header image of the GearVN article on the gamer slang 'gà': CS:GO chicken holding a pistol; single subject, centered square crop",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 720,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "lam-gi-kho-coi-vay-troi",
+   "code": "CK-16",
+   "name": "Làm gì khó coi vậy trời",
+   "meme": "\"Làm cái gì khó coi vậy trời\"",
+   "origin": "Câu bình luận/reaction phổ biến trên TikTok để trêu ai đó làm trò ngố, 'vô tri'; không tìm được clip khởi phát rõ ràng.",
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "lam-gi-kho-coi-vay-troi",
+    "name": "Làm gì khó coi vậy trời",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "lam-gi-kho-coi-vay-troi-a1.webp",
+     "url": "https://i.imgflip.com/275vvv.jpg",
+     "page": "https://imgflip.com/meme/132964267/Side-eye-Chloe",
+     "context": "https://imgflip.com/meme/132964267/Side-eye-Chloe",
+     "note": "audit: Side-eyeing Chloe, the classic 'that's awkward to watch' cringe reaction; face is centered",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 823,
+     "height": 823,
+     "seen": true
+    },
+    {
+     "file": "lam-gi-kho-coi-vay-troi-1.webp",
+     "url": "https://i.imgflip.com/2wifvo.jpg",
+     "page": "https://imgflip.com/meme/Unsettled-Tom",
+     "context": "https://www.brandsvietnam.com/congdong/topic/cuoi-va-ngam-tuyen-tap-social-slang-dang-hot-tren-mang-xa-hoi",
+     "note": "audit-reject: Unsettled Tom duplicates card ua-alo. Thay thế: Unsettled Tom, mèo Tom mặt nhăn khó chịu liếc sang bên, đúng phản ứng 'làm gì khó coi vậy trời'. (Bỏ Distracted Boyfriend vòng trước vì lệch ý.)",
+     "lowRes": true,
+     "dupOf": "ua-alo",
+     "width": 680,
+     "height": 550
+    },
+    {
+     "file": "lam-gi-kho-coi-vay-troi-a2.webp",
+     "url": "https://i.imgflip.com/2bp4z7.jpg",
+     "page": "https://imgflip.com/meme/140580979/Jordan-Peele-Sweating",
+     "context": "https://imgflip.com/meme/140580979/Jordan-Peele-Sweating",
+     "note": "audit-reject: verify failed: Key & Peele 'sweating nervously' meme. It shows anxiety or pressure, not the cringe or disapproval of 'khó coi', so the emotion does not match the card. | audit: Jordan Peele sweating; blank white caption strip cropped off, face kept",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 577,
+     "height": 577,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ca-khia-den-cung",
+   "code": "CK-19",
+   "name": "Cà khịa đến cùng",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ca-khia-den-cung",
+    "name": "Cà khịa đến cùng",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ca-khia-den-cung-a1.webp",
+     "url": "https://i.imgflip.com/1pvn3q.jpg",
+     "page": "https://imgflip.com/meme/103932854/Troll-Face",
+     "context": "https://imgflip.com/meme/103932854/Troll-Face",
+     "note": "audit: Trollface, the canonical relentless-trolling face, clean high-res line art",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "ca-khia-den-cung-a2.webp",
+     "url": "https://i.imgflip.com/1ub1v9.jpg",
+     "page": "https://imgflip.com/meme/111370293/Nelson-Ha-Ha-clean",
+     "context": "https://imgflip.com/meme/111370293/Nelson-Ha-Ha-clean",
+     "note": "audit: Nelson Muntz pointing and laughing HA-HA, clean 1000px render",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "ca-khia-den-cung-1.webp",
+     "url": "https://i.imgflip.com/5o32tt.png",
+     "page": "https://imgflip.com/meme/We-are-not-the-same",
+     "context": "https://imgflip.com/meme/We-are-not-the-same",
+     "note": "audit-reject: plain Giancarlo Esposito portrait without meme text, does not read as trolling. Thay thế (giữ vòng trước): Gus Fring (Giancarlo Esposito) chỉnh cà vạt, nền xanh tối; template 'We are not the same', câu cà khịa chốt hạ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 700,
+     "height": 1000
+    }
+   ]
+  },
+  {
+   "id": "anti-fan-cung",
+   "code": "CK-E5",
+   "name": "Anti-fan cứng",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Cà Khịa",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "anti-fan-cung",
+    "name": "Anti-fan cứng",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "fire",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 5,
+    "atk": 2400,
+    "def": 1600,
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "anti-fan-cung-2.webp",
+     "url": "https://i.imgflip.com/24y43o.jpg",
+     "page": "https://imgflip.com/meme/Change-My-Mind",
+     "context": "https://imgflip.com/meme/Change-My-Mind",
+     "note": "audit: ok fallback, weak anti-fan fit. Thay thế, ảnh vòng trước (đã xem): Change My Mind, người ngồi bàn ngoài trời với biển 'CHANGE MY MIND'. Hợp chữ 'cứng' (không đổi ý), nhưng thiếu chất 'anti'.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 482,
+     "height": 361
+    },
+    {
+     "file": "anti-fan-cung-a1.webp",
+     "url": "https://i.imgflip.com/1l6o5r.jpg",
+     "page": "https://imgflip.com/meme/96049359/Angry-Video-Game-Nerd",
+     "context": "https://imgflip.com/meme/96049359/Angry-Video-Game-Nerd",
+     "note": "audit-reject: verify failed: Angry Video Game Nerd scowling with a controller. Sharp and square, but the link to 'anti-fan cứng' (a hardcore hater fan) is loose. It reads as a gamer raging rather than a recognisable anti-fan meme, so it fails under the 'unsure means fail' rule. | audit: Angry Video Game Nerd scowling with a controller: furious hater energy",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 536,
+     "height": 536,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

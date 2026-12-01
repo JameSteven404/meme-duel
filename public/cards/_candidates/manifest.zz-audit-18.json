@@ -1,0 +1,564 @@
+{
+ "cards": [
+  {
+   "id": "quay-len",
+   "code": "AE-09",
+   "name": "Quẩy lên",
+   "meme": "\"Quẩy lên anh em\"",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "quay-len",
+    "name": "Quẩy lên",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1800,
+    "def": 600,
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "quay-len-a1.webp",
+     "url": "https://i.imgflip.com/9pduxe.jpg",
+     "page": "https://imgflip.com/meme/586832594/Party-SpongeBob",
+     "context": "https://imgflip.com/meme/586832594/Party-SpongeBob",
+     "note": "audit: Party SpongeBob: SpongeBob in party hat dancing wildly with Patrick/Sandy, 'quay len' party energy; square crop keeps SpongeBob's face",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1783,
+     "height": 2067,
+     "seen": true
+    },
+    {
+     "file": "quay-len-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Hands_up_for_the_band.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hands_up_for_the_band.jpg",
+     "context": "https://commons.wikimedia.org/wiki/File:Hands_up_for_the_band.jpg",
+     "note": "Thay thế (vòng trước, giữ): đám đông giơ tay quẩy trước sân khấu ngược sáng, đen trắng. Đã xem. Không tìm được clip gốc 'quẩy lên anh em' (YouTube chỉ ra nhạc remix).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 5143,
+     "height": 3137
+    },
+    {
+     "file": "quay-len-a2.webp",
+     "url": "https://i.imgflip.com/2mglc3.jpg",
+     "page": "https://imgflip.com/meme/158658051/Crab-Rave",
+     "context": "https://imgflip.com/meme/158658051/Crab-Rave",
+     "note": "audit-reject: verify failed: Crab Rave frame fits the rave/party idea, but the crab is heavily motion-smeared and the file is only 546px. It is visibly blurry, and a1 is much stronger for this card. | audit: Crab Rave dancing crab (famous rave/party meme), pre-cropped square around the crab",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 550,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thang-ban-than",
+   "code": "AE-10",
+   "name": "Thằng bạn thân",
+   "meme": "\"Thằng bạn thân\"",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thang-ban-than",
+    "name": "Thằng bạn thân",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200,
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thang-ban-than-a1.webp",
+     "url": "https://i.imgflip.com/2793iv.jpg",
+     "page": "https://imgflip.com/meme/133114135/spongebob-and-patrick-humor",
+     "context": "https://imgflip.com/meme/133114135/spongebob-and-patrick-humor",
+     "note": "audit: Patrick and SpongeBob side by side grinning at their school desks (best-friend duo); pre-cropped square keeps both faces",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1920,
+     "height": 1080,
+     "seen": true
+    },
+    {
+     "file": "thang-ban-than-1.webp",
+     "url": "https://i.imgflip.com/7wc2qx.png",
+     "page": "https://imgflip.com/meme/477574377/Me-and-my-friend-drunk",
+     "context": "https://imgflip.com/meme/477574377/Me-and-my-friend-drunk",
+     "note": "audit-reject: badcrop: Right concept (iconic best-friend duo, sharp), but wide frame with faces at edges; centered square crop loses both faces. | Thay thế: SpongeBob và Patrick mặt điên dại sát cạnh nhau ('me and my friend'), cặp bạn thân kinh điển. Đã xem.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1266,
+     "height": 653
+    },
+    {
+     "file": "thang-ban-than-2.webp",
+     "url": "https://i.imgflip.com/3kwur5.jpg",
+     "page": "https://imgflip.com/meme/All-My-Homies-Hate",
+     "context": "https://imgflip.com/meme/All-My-Homies-Hate",
+     "note": "audit-reject: wrong: 'All my homies' photo of real non-famous young men posing with hand signs; weak fit and private individuals. | Thay thế (vòng trước): nhóm 'homies' đứng trước cửa hàng, ảnh sepia. Đã xem; hợp ý phe bạn bè nhưng kém hơn.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 680,
+     "height": 615
+    },
+    {
+     "file": "thang-ban-than-a2.webp",
+     "url": "https://i.imgflip.com/32oadv.png",
+     "page": "https://imgflip.com/meme/185890963/surprised-SpongeBob-and-Patrick",
+     "context": "https://imgflip.com/meme/185890963/surprised-SpongeBob-and-Patrick",
+     "note": "audit-reject: verify failed: This is the 'Surprised Patrick' shock reaction (both screaming on a cliff edge). It reads as shock, not best friend, so it is the wrong meme for this card. | audit: Surprised Patrick and SpongeBob sitting together; near-square frame, both faces in the centre",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 815,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "keo-nhau",
+   "code": "AE-12",
+   "name": "Kèo nhậu",
+   "meme": "\"Kèo nhậu tối nay\"",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "keo-nhau",
+    "name": "Kèo nhậu",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "keo-nhau-a1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Bia_Hoi_%28fresh_beer%29_in_Hanoi_%281345342880%29.jpg/1280px-Bia_Hoi_%28fresh_beer%29_in_Hanoi_%281345342880%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bia_Hoi_(fresh_beer)_in_Hanoi_(1345342880).jpg",
+     "context": "https://commons.wikimedia.org/wiki/File:Bia_Hoi_(fresh_beer)_in_Hanoi_(1345342880).jpg",
+     "note": "audit: three sharp glasses of bia hoi on a red plastic stool, classic Vietnamese nhau scene; no faces",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1280,
+     "height": 960,
+     "seen": true
+    },
+    {
+     "file": "keo-nhau-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Bia_hoi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bia_hoi.jpg",
+     "context": "https://commons.wikimedia.org/wiki/File:Bia_hoi.jpg",
+     "note": "audit-reject: blurry: Bia hơi glasses on table fits concept but the focus is soft and the shot is plain. | Ảnh thật: mấy cốc bia hơi Việt Nam trên bàn nhậu. Đã xem qua bản thumb 960px (bản gốc bị Wikimedia trả 429 lúc kiểm tra, cần tải lại).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1024,
+     "height": 681
+    },
+    {
+     "file": "keo-nhau-a2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/3_beer_glasses_toast.jpg/1280px-3_beer_glasses_toast.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:3_beer_glasses_toast.jpg",
+     "context": "https://commons.wikimedia.org/wiki/File:3_beer_glasses_toast.jpg",
+     "note": "audit-reject: verify failed: Generic European beer-clinking stock-style photo with no Vietnamese drinking context. It is weaker than a1 and close to the 'unrelated stock photo' reject rule. A partial bystander shows in the background. | audit: sharp close-up of three beer mugs clinking ('dzo!'); faces out of frame",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1280,
+     "height": 960,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "danh-hoi-dong",
+   "code": "AE-15",
+   "name": "Đánh hội đồng",
+   "meme": "\"Đánh hội đồng\"",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "danh-hoi-dong",
+    "name": "Đánh hội đồng",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "danh-hoi-dong-a1.webp",
+     "url": "https://i.imgflip.com/1ux3z9.jpg",
+     "page": "https://imgflip.com/meme/112399461/Simpson-Mob",
+     "context": "https://imgflip.com/meme/112399461/Simpson-Mob",
+     "note": "audit: Simpsons Movie torch mob, larger copy (1224x648) than the old 620x259; crowd fills a centred square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1224,
+     "height": 648,
+     "seen": true
+    },
+    {
+     "file": "danh-hoi-dong-2.webp",
+     "url": "https://i.imgflip.com/jv4ya.jpg",
+     "page": "https://imgflip.com/i/jv4ya",
+     "context": "https://imgflip.com/i/jv4ya",
+     "note": "audit-reject: blurry: Correct mob concept, but tiny 259px height; square crop will be upscaled and soft. | Cùng cảnh, khung rộng. Đã xem.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 620,
+     "height": 259
+    }
+   ]
+  },
+  {
+   "id": "group-zalo-100-nguoi",
+   "code": "AE-17",
+   "name": "Group Zalo 100 người",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "group-zalo-100-nguoi",
+    "name": "Group Zalo 100 người",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "group-zalo-100-nguoi-a1.webp",
+     "url": "https://i.imgflip.com/2e5taf.jpg",
+     "page": "https://imgflip.com/meme/144718215/Michael-Jackson-popcorn",
+     "context": "https://imgflip.com/meme/144718215/Michael-Jackson-popcorn",
+     "note": "audit: Michael Jackson eating popcorn (Thriller) = lurking and watching group-chat drama; square; GIF-frame source so slightly soft",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1400,
+     "height": 1400,
+     "seen": true
+    },
+    {
+     "file": "group-zalo-100-nguoi-2.webp",
+     "url": "https://i.imgflip.com/1tkjq9.jpg",
+     "page": "https://imgflip.com/meme/spiderman-pointing-at-spiderman",
+     "context": "https://imgflip.com/meme/spiderman-pointing-at-spiderman",
+     "note": "Thay thế (vòng trước): hai Spider-Man chỉ nhau, đổ lỗi trong group. Đã xem; hợp vừa phải.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 800,
+     "height": 450
+    },
+    {
+     "file": "group-zalo-100-nguoi-a2.webp",
+     "url": "https://i.imgflip.com/ut9dy.jpg",
+     "page": "https://imgflip.com/meme/51753670/Furiously-Typing-Cat",
+     "context": "https://imgflip.com/meme/51753670/Furiously-Typing-Cat",
+     "note": "audit-reject: verify failed: Cat-typing-on-laptop meme only loosely suggests group chat and nothing ties it to a big group. The frame is somewhat soft. Unsure on fit, so default fail, and a1 is the better pick. | audit: Furiously typing cat (spamming the group chat); pre-cropped square on the cat and keyboard",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "di-dau-cung-co-nhau",
+   "code": "AE-18",
+   "name": "Đi đâu cũng có nhau",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "di-dau-cung-co-nhau",
+    "name": "Đi đâu cũng có nhau",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "di-dau-cung-co-nhau-a1.webp",
+     "url": "https://i.ytimg.com/vi/8CXA8PyNkmc/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=8CXA8PyNkmc",
+     "context": "https://www.youtube.com/watch?v=8CXA8PyNkmc",
+     "note": "audit: Lion King Hakuna Matata: Simba, Pumbaa and Timon walking the log in front of the full moon; trio centred in a square crop",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720,
+     "seen": true
+    },
+    {
+     "file": "di-dau-cung-co-nhau-a2.webp",
+     "url": "https://i.ytimg.com/vi/mzABW42AIhM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mzABW42AIhM",
+     "context": "https://www.youtube.com/watch?v=mzABW42AIhM",
+     "note": "audit: Simba, Pumbaa and Timon walking the log by the waterfall (Hakuna Matata); trio centred in a square crop",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720,
+     "seen": true
+    },
+    {
+     "file": "di-dau-cung-co-nhau-1.webp",
+     "url": "https://i.imgflip.com/d4j06.jpg",
+     "page": "https://imgflip.com/meme/22046262/Timon-and-Pumbaa",
+     "context": "https://imgflip.com/meme/22046262/Timon-and-Pumbaa",
+     "note": "audit-reject: badcrop: Right duo but low-res wide frame; centered square crop loses Timon's face. | Thay thế: Timon và Pumbaa (Lion King) cười bên nhau, cặp bạn 'Hakuna Matata' đi đâu cũng có nhau. Đã xem. Bỏ 'Two guys on a bus' vòng trước (nghĩa đối lập, sai ngữ cảnh).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 620,
+     "height": 310
+    }
+   ]
+  },
+  {
+   "id": "toi-luon-bac-tai",
+   "code": "AE-19",
+   "name": "Tới luôn bác tài",
+   "meme": "\"Tới luôn bác tài\"",
+   "origin": "Câu cửa miệng 'cứ chạy tiếp, chơi tới bến'; cũng là tên web-series 'Tới Luôn, Bác Tài!' (Grab VN, dẫn chuyện Khoai Lang Thang, khoảng 2021). Không thấy bài báo xác nhận đây là gốc meme.",
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "toi-luon-bac-tai",
+    "name": "Tới luôn bác tài",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-luon-bac-tai-a1.webp",
+     "url": "https://i.imgflip.com/1uf7oe.jpg",
+     "page": "https://imgflip.com/meme/111564446/initial-d",
+     "context": "https://imgflip.com/meme/111564446/initial-d",
+     "note": "audit: Initial D AE86 drifting at night with its headlights on (flooring-it driver meme); square crop on the car, Animax corner logo cropped out",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720,
+     "seen": true
+    },
+    {
+     "file": "toi-luon-bac-tai-2.webp",
+     "url": "https://i.ytimg.com/vi/mcBPSoF-BtE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mcBPSoF-BtE",
+     "context": "https://www.youtube.com/watch?v=mcBPSoF-BtE",
+     "note": "Thumbnail series 'Tới Luôn, Bác Tài!' tập 1: chữ 'Tới luôn Bác Tài!' trên cảnh đường phố Sài Gòn đầy xe máy, dòng 'chuyện kể từ Grab'. Đã xem. Có thương hiệu Grab, cân nhắc.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "toi-luon-bac-tai-1.webp",
+     "url": "https://i.imgflip.com/grr.jpg",
+     "page": "https://imgflip.com/meme/The-Rock-Driving",
+     "context": "https://imgflip.com/meme/The-Rock-Driving",
+     "note": "audit-reject: badcrop: The Rock Driving 3-panel with empty speech bubbles; square crop shows the middle panel (the girl) and empty bubbles. | Thay thế: The Rock đang lái xe quay sang (3 khung, có bóng thoại trống), đúng 'bác tài'. Đã xem.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 568,
+     "height": 700
+    }
+   ]
+  },
+  {
+   "id": "ae-minh-cu-the-thoi",
+   "code": "AE-E4",
+   "name": "Ae mình cứ thế thôi",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": "Trend 'Anh em mình cứ thế thôi, hẹ hẹ hẹ' (TikTok/Facebook, 5–6/2025): vế đầu từ bình luận của một fan Real Madrid kể các lần vô địch C1, vế 'hẹ hẹ hẹ' từ tiếng cười của streamer Tú Sena.",
+   "system": "Hội Anh Em",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ae-minh-cu-the-thoi",
+    "name": "Ae mình cứ thế thôi",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "earth",
+    "race": "Anh Em Xã Hội",
+    "rank": 4,
+    "atk": 2000,
+    "def": 2000,
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ae-minh-cu-the-thoi-a1.webp",
+     "url": "https://vietbao.vn/uploads/vietbao/2025/06/10/anh-em-minh-cu-the-thoi.webp",
+     "page": "https://vietbao.vn/trend-anh-em-minh-cu-the-thoi-he-he-he-bat-nguon-tu-dau-ma-viral-tren-mxh-546562.html",
+     "context": "https://vietbao.vn/trend-anh-em-minh-cu-the-thoi-he-he-he-bat-nguon-tu-dau-ma-viral-tren-mxh-546562.html",
+     "note": "audit: composed square: full trend image (headline and all 4 'He' bunches) centred over a blurred copy of itself, so the square art slot keeps all the text",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 645,
+     "height": 387,
+     "seen": true
+    },
+    {
+     "file": "ae-minh-cu-the-thoi-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Real_Madrid_celebration_after_winning_the_2018_UEFA_Champions_League_Final_DSC_0261_%2841501702825%29.jpg/1920px-Real_Madrid_celebration_after_winning_the_2018_UEFA_Champions_League_Final_DSC_0261_%2841501702825%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Real_Madrid_celebration_after_winning_the_2018_UEFA_Champions_League_Final_DSC_0261_(41501702825).jpg",
+     "context": "https://vietbao.vn/trend-anh-em-minh-cu-the-thoi-he-he-he-bat-nguon-tu-dau-ma-viral-tren-mxh-546562.html",
+     "note": "Bối cảnh vế đầu (fan Real, C1), giữ từ vòng trước: đã xem, Sergio Ramos buộc ruy băng lên cúp C1 trong nhà thờ chính tòa Madrid. Ảnh thật, không phải khung meme. Bỏ ảnh chụp bình luận gốc vì lộ tên thật người thường.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1920,
+     "height": 1275
+    },
+    {
+     "file": "ae-minh-cu-the-thoi-1.webp",
+     "url": "https://vietbao.vn/uploads/vietbao/2025/06/10/anh-em-minh-cu-the-thoi.webp",
+     "page": "https://vietbao.vn/trend-anh-em-minh-cu-the-thoi-he-he-he-bat-nguon-tu-dau-ma-viral-tren-mxh-546562.html",
+     "context": "https://vietbao.vn/trend-anh-em-minh-cu-the-thoi-he-he-he-bat-nguon-tu-dau-ma-viral-tren-mxh-546562.html (không tìm thấy pin Pinterest)",
+     "note": "audit-reject: badcrop: Exact trend pun image (text + hẹ bunches), but small and wide; headline lost in square crop. | Ảnh chế đúng trend: đã xem, chữ 'Anh em mình cứ thế thôi' trên nền hoàng hôn, bốn bó cây hẹ với chữ 'Hẹ Hẹ Hẹ Hẹ' (chơi chữ). WEBP 645px, nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 645,
+     "height": 387
+    }
+   ]
+  },
+  {
+   "id": "tuyet-doi-dien-anh",
+   "code": "TL-04",
+   "name": "Tuyệt đối điện ảnh",
+   "meme": "\"Tuyệt đối điện ảnh\"",
+   "origin": "'Absolute Cinema': ảnh chân dung Martin Scorsese giơ hai tay, thành meme khen cảnh đỉnh; bản Việt hoá 'Tuyệt đối điện ảnh'.",
+   "system": "Trung lập",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tuyet-doi-dien-anh",
+    "name": "Tuyệt đối điện ảnh",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "trung-lap"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tuyet-doi-dien-anh-a1.webp",
+     "url": "https://i.imgflip.com/8shyez.jpg",
+     "page": "https://imgflip.com/meme/531596411/Martin-Scorsese-Absolute-Cinema",
+     "context": "https://imgflip.com/meme/531596411/Martin-Scorsese-Absolute-Cinema",
+     "note": "audit: clean Absolute Cinema (Scorsese, hands up, caption) with no ifunny watermark; square crop keeps the face and the full caption",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 828,
+     "height": 679,
+     "seen": true
+    },
+    {
+     "file": "tuyet-doi-dien-anh-a2.webp",
+     "url": "https://i.imgflip.com/8m7ub8.png",
+     "page": "https://imgflip.com/meme/521046836/Absolute-Cinema",
+     "context": "https://imgflip.com/meme/521046836/Absolute-Cinema",
+     "note": "audit: clean Absolute Cinema copy with no watermark, smaller",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 612,
+     "height": 501,
+     "seen": true
+    },
+    {
+     "file": "tuyet-doi-dien-anh-2.webp",
+     "url": "https://i.imgflip.com/8d30zh.jpg",
+     "page": "https://imgflip.com/meme/Absolute-Cinema",
+     "context": "https://imgflip.com/memesearch?q=absolute+cinema",
+     "note": "audit-reject: watermark: Right meme with text, good res, but ifunny watermark in corner; clean versions exist. | Đúng meme, có chữ 'ABSOLUTE CINEMA' và watermark ifunny góc dưới.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1025,
+     "height": 915
+    }
+   ]
+  },
+  {
+   "id": "phien-cho-dong",
+   "code": "TL-10",
+   "name": "Phiên chợ đông",
+   "meme": "Trend thơ \"Phiên chợ đông\"",
+   "origin": "Trend thơ lục bát 'Phiên chợ đông con cá hồng anh chê nhạt / Phiên chợ tàn con cá bạc anh lại khen ngon', được người nổi tiếng tham gia nhái theo.",
+   "system": "Trung lập",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "phien-cho-dong",
+    "name": "Phiên chợ đông",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+     "trung-lap"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "phien-cho-dong-a1.webp",
+     "url": "https://cdn11.dienmaycholon.vn/filewebdmclnew/DMCL21/Picture/News/News_expe_22865/22865.png",
+     "page": "https://dienmaycholon.com/kinh-nghiem-mua-sam",
+     "context": "https://dienmaycholon.com/kinh-nghiem-mua-sam",
+     "note": "audit: composed square: crop of the mountain plus both poem lines (market-goer close-ups at the bottom dropped), centred over a blurred backdrop so the full text survives",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 800,
+     "height": 418,
+     "seen": true
+    },
+    {
+     "file": "phien-cho-dong-1.webp",
+     "url": "https://cdn11.dienmaycholon.vn/filewebdmclnew/DMCL21/Picture/News/News_expe_22865/22865.png",
+     "page": "https://dienmaycholon.com/kinh-nghiem-mua-sam",
+     "context": "https://chus.vn/phien-cho-dong-trend-vietnamese-folk-poems-become-social-hit (403, dựa trên kết quả tìm kiếm)",
+     "note": "audit-reject: badcrop: Exact poem over a highland market photo, but wide; text lost in square crop. | Giữ từ vòng trước: đã xem, đúng hai câu thơ gốc in chữ đen trên nền ảnh phiên chợ vùng cao đông người. Thực ra là JPEG dù đuôi .png.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 800,
+     "height": 418
+    }
+   ]
+  }
+ ]
+}

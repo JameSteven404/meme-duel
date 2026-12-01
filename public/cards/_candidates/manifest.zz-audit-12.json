@@ -1,0 +1,622 @@
+{
+ "cards": [
+  {
+   "id": "reels-facebook-da-khien-toi-so-hai",
+   "code": "RL15",
+   "name": "Reels Facebook Đã Khiến Tôi Sợ Hãi",
+   "meme": "https://www.youtube.com/watch?v=ouQ-iT7C-Zg (1,05 triệu)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "reels-facebook-da-khien-toi-so-hai",
+    "name": "Reels Facebook Đã Khiến Tôi Sợ Hãi",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "reels-facebook-da-khien-toi-so-hai-a1.webp",
+     "url": "https://i.imgflip.com/2ghpdg.jpg",
+     "page": "https://imgflip.com/meme/148632244/Surprised-Cat--Startled-Cat--Scared-Cat--Spooked-Cat",
+     "context": "https://imgflip.com/meme/148632244/Surprised-Cat--Startled-Cat--Scared-Cat--Spooked-Cat",
+     "note": "audit: startled cat reaction (faceless, no private person) for being scared by Reels",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 728,
+     "height": 546,
+     "seen": true
+    },
+    {
+     "file": "reels-facebook-da-khien-toi-so-hai-a2.webp",
+     "url": "https://i.imgflip.com/1opzcr.jpg",
+     "page": "https://imgflip.com/meme/101989179/Scared-Cat",
+     "context": "https://imgflip.com/meme/101989179/Scared-Cat",
+     "note": "audit: wet wide-eyed scared cat; tall image, face sits upper-center",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 625,
+     "height": 834,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "qua-du-reels-cho-ngay-hom-nay",
+   "code": "RL16",
+   "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+   "meme": "https://www.youtube.com/watch?v=A6ovB2ICw4Y",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "qua-du-reels-cho-ngay-hom-nay",
+    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "qua-du-reels-cho-ngay-hom-nay-a1.webp",
+     "url": "https://i.imgflip.com/b2b2as.png",
+     "page": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "context": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "note": "audit-reject: verify failed: The 60s Spider-Man 'That's enough internet for today' meme fits, but the source is soft and full of JPEG artifacts. A centered square crop (x122-548) cuts the top caption to 'TS ENOUGH INTERN', so the meme text is lost. | audit: 60s Spider-Man \"Thats enough internet for today\"; square crop trims text edges, Spider-Man kept",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 671,
+     "height": 426,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-video-tu-temu",
+   "code": "RL17",
+   "name": "Những Video Từ Temu",
+   "meme": "https://www.youtube.com/watch?v=ZJcLmpFLoTk",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-video-tu-temu",
+    "name": "Những Video Từ Temu",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-video-tu-temu-a2.webp",
+     "url": "https://i.imgflip.com/89occo.png",
+     "page": "https://imgflip.com/meme/499981704/Temu",
+     "context": "https://imgflip.com/meme/499981704/Temu",
+     "note": "audit: Temu app logo; fallback",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 436,
+     "height": 496,
+     "seen": true
+    },
+    {
+     "file": "nhung-video-tu-temu-a1.webp",
+     "url": "https://i.imgflip.com/91nggg.png",
+     "page": "https://imgflip.com/meme/546969616/When-you-order-from-Temu",
+     "context": "https://imgflip.com/meme/546969616/When-you-order-from-Temu",
+     "note": "audit-reject: verify failed: The joke is a side-by-side comparison (real gauntlet vs rubber glove). A centered square crop of the 782x458 image keeps only half of each, which breaks it. | audit: Infinity Gauntlet vs rubber-glove knockoff (\"ordered on Temu\"), objects only",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 782,
+     "height": 458,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "dung-dung-instagram-viet-nam",
+   "code": "RL22",
+   "name": "Đừng Dùng Instagram Việt Nam…",
+   "meme": "https://www.youtube.com/watch?v=jky_qrpHaoY (672 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "dung-dung-instagram-viet-nam",
+    "name": "Đừng Dùng Instagram Việt Nam…",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dung-dung-instagram-viet-nam-a1.webp",
+     "url": "https://i.imgflip.com/5zg3xb.png",
+     "page": "https://imgflip.com/meme/361869023/Instagram-logo",
+     "context": "https://imgflip.com/meme/361869023/Instagram-logo",
+     "note": "audit: Instagram logo, faceless, survives square crop",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-meme-den-tu-nam-2030",
+   "code": "RL-E1",
+   "name": "Những Meme Đến Từ Năm 2030",
+   "meme": "https://www.youtube.com/watch?v=3GBF3nPPY2Q (991 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-meme-den-tu-nam-2030",
+    "name": "Những Meme Đến Từ Năm 2030",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-meme-den-tu-nam-2030-a1.webp",
+     "url": "https://i.imgflip.com/218sbp.jpg",
+     "page": "https://imgflip.com/meme/123021925/The-future-is-now-old-man",
+     "context": "https://imgflip.com/meme/123021925/The-future-is-now-old-man",
+     "note": "audit-reject: verify failed: 'The future is now, old man' fits the theme, but the image is only 480x360. A blank white bar fills the top ~25%, which would stay in the square art, and there is an imgflip watermark. Quality too poor. | audit: \"The future is now, old man\" (Malcolm in the Middle, famous actor); small imgflip watermark, white bar on top",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "nhung-meme-den-tu-nam-2030-a2.webp",
+     "url": "https://i.imgflip.com/3ojvs4.png",
+     "page": "https://imgflip.com/meme/222636964/Garfields-AI-Generated-comic-Book",
+     "context": "https://imgflip.com/meme/222636964/Garfields-AI-Generated-comic-Book",
+     "note": "audit-reject: verify failed: The AI-mangled Garfield cover is only loosely tied to '2030 memes', and it is smeared on purpose. A square crop of the 526x708 image cuts off the 'Garfield' title. | audit: surreal AI-generated Garfield comic cover as an absurd future meme",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 526,
+     "height": 708,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-meme-nang-nhat-internet",
+   "code": "RL-E3",
+   "name": "Những Meme NẶNG Nhất Internet",
+   "meme": "https://www.youtube.com/watch?v=rp7Bx54s-BM (1,1 triệu)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-meme-nang-nhat-internet",
+    "name": "Những Meme NẶNG Nhất Internet",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-meme-nang-nhat-internet-a1.webp",
+     "url": "https://i.imgflip.com/7g1jw.jpg",
+     "page": "https://imgflip.com/meme/12505820/fat-cat",
+     "context": "https://imgflip.com/meme/12505820/fat-cat",
+     "note": "audit: literal heavy gag: very fat cat standing upright",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 600,
+     "height": 724,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-thu-ma-den-ai-cung-khong",
+   "code": "RL-E4",
+   "name": "Những Thứ Mà Đến AI Cũng Không Thể Tạo",
+   "meme": "https://www.youtube.com/watch?v=gTyuj2LbtPs · \"Những reels mà AI không thể tạo\": https://www.youtube.com/watch?v=Er0iTS0899U",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-thu-ma-den-ai-cung-khong",
+    "name": "Những Thứ Mà Đến AI Cũng Không Thể Tạo",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-thu-ma-den-ai-cung-khong-a1.webp",
+     "url": "https://i.imgflip.com/2wkxyf.png",
+     "page": "https://imgflip.com/meme/175657191/Cursed-Cat",
+     "context": "https://imgflip.com/meme/175657191/Cursed-Cat",
+     "note": "audit: cursed black cat pose: absurd real image, faceless",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 649,
+     "height": 626,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tiktok-da-bi-fan-mu-xam-chiem",
+   "code": "RL-E5",
+   "name": "Tiktok Đã Bị Fan MU Xâm Chiếm",
+   "meme": "https://www.youtube.com/watch?v=cF0L-tbGDog (1,2 triệu). *Chỉ đùa về cộng đồng fan, không nhắm cầu thủ.*",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-da-bi-fan-mu-xam-chiem",
+    "name": "Tiktok Đã Bị Fan MU Xâm Chiếm",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tiktok-da-bi-fan-mu-xam-chiem-a1.webp",
+     "url": "https://i.imgflip.com/6pyvfn.jpg",
+     "page": "https://imgflip.com/meme/406414499/Man-United",
+     "context": "https://imgflip.com/meme/406414499/Man-United",
+     "note": "audit: Manchester United crest on red wallpaper, no faces; small site watermark bottom-right is cropped out by square crop",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 526,
+     "seen": true
+    },
+    {
+     "file": "tiktok-da-bi-fan-mu-xam-chiem-1.webp",
+     "url": "https://i.ytimg.com/vi/cF0L-tbGDog/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=cF0L-tbGDog",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: identifiable private person (TikToker in wig), not clearly MU-fan theme. Đã xem: người đội tóc giả cạnh Bocchi, có thể là ACN; cần xác nhận. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  {
+   "id": "tiktok-lai-chung-nao-tat-nay",
+   "code": "RL23",
+   "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+   "meme": "https://www.youtube.com/watch?v=iI36wE6tBcQ (533 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-lai-chung-nao-tat-nay",
+    "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tiktok-lai-chung-nao-tat-nay-a1.webp",
+     "url": "https://i.imgflip.com/2yyj50.jpg",
+     "page": "https://imgflip.com/meme/179650404/CJ-here-we-go-again",
+     "context": "https://imgflip.com/meme/179650404/CJ-here-we-go-again",
+     "note": "audit: GTA SA CJ \"Ah shit, here we go again\" (game character), near-square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 614,
+     "seen": true
+    },
+    {
+     "file": "tiktok-lai-chung-nao-tat-nay-a2.webp",
+     "url": "https://i.imgflip.com/2ypkik.png",
+     "page": "https://imgflip.com/meme/179232284/Here-we-go-again-GTA-San-Andreas",
+     "context": "https://imgflip.com/meme/179232284/Here-we-go-again-GTA-San-Andreas",
+     "note": "audit-reject: verify failed: Same meme in a wide frame. CJ sits right of center (x~430-700) and gets partly cut by the square crop (x202-638). a1 is the better crop. | audit: same scene wide; CJ right of center, may be cut by square crop",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 436,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "meme-ma-se-khien-ban-tro-thanh",
+   "code": "RL24",
+   "name": "Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố",
+   "meme": "https://www.youtube.com/watch?v=c1SkFu5cgKE (798 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-ma-se-khien-ban-tro-thanh",
+    "name": "Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "meme-ma-se-khien-ban-tro-thanh-a1.webp",
+     "url": "https://i.imgflip.com/5imrkq.jpg",
+     "page": "https://imgflip.com/meme/333626138/Sigma-Male",
+     "context": "https://imgflip.com/meme/333626138/Sigma-Male",
+     "note": "audit: Gigachad sigma image (famous meme figure) for \"boi pho\" vibe",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 680,
+     "height": 764,
+     "seen": true
+    },
+    {
+     "file": "meme-ma-se-khien-ban-tro-thanh-a2.webp",
+     "url": "https://i.imgflip.com/5oahek.jpg",
+     "page": "https://imgflip.com/meme/343130780/Sigma-Gustavo",
+     "context": "https://imgflip.com/meme/343130780/Sigma-Gustavo",
+     "note": "audit-reject: verify failed: A plain Gus Fring promo portrait with no meme marker. Weak link to 'boi pho', and low-res (360x450). | audit: Gus Fring sigma (famous actor); low-res",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 360,
+     "height": 450,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "meme-ma-se-khien-cho-kenh-ban",
+   "code": "RL25",
+   "name": "Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen)",
+   "meme": "https://www.youtube.com/watch?v=gERhffKusEY (725 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-ma-se-khien-cho-kenh-ban",
+    "name": "Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen)",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "meme-ma-se-khien-cho-kenh-ban-a2.webp",
+     "url": "https://i.imgflip.com/2agyqz.jpg",
+     "page": "https://imgflip.com/meme/138520043/Thanos-snap",
+     "context": "https://imgflip.com/meme/138520043/Thanos-snap",
+     "note": "audit: Thanos snap alternate frame",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 458,
+     "seen": true
+    },
+    {
+     "file": "meme-ma-se-khien-cho-kenh-ban-a1.webp",
+     "url": "https://i.imgflip.com/29zyl6.jpg",
+     "page": "https://imgflip.com/meme/137726682/thanos-snap",
+     "context": "https://imgflip.com/meme/137726682/thanos-snap",
+     "note": "audit-reject: verify failed: Thanos snap fits 'bay mau', but the snapping hand is at the far left (x0-190). A centered square crop (x173-667) removes it, losing the key gesture. | audit: Thanos snap (CGI character) = channel vaporized",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 494,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "video-nay-rat-meme-chi-la-toi",
+   "code": "RL26",
+   "name": "Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó",
+   "meme": "https://www.youtube.com/watch?v=dwB72ctyCCw (553 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "video-nay-rat-meme-chi-la-toi",
+    "name": "Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "video-nay-rat-meme-chi-la-toi-a1.webp",
+     "url": "https://i.imgflip.com/1itoun.jpg",
+     "page": "https://imgflip.com/meme/92084495/Charlie-Conspiracy-Always-Sunny-in-Philidelphia",
+     "context": "https://imgflip.com/meme/92084495/Charlie-Conspiracy-Always-Sunny-in-Philidelphia",
+     "note": "audit: Pepe Silvia conspiracy board (Charlie Day, famous actor): \"cant prove it\"",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 630,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+   "code": "RL29",
+   "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+   "meme": "https://www.youtube.com/watch?v=dvseILDiayw · \"Đồ Án Thất Nghiệp\": https://www.youtube.com/watch?v=F2vAO-xdYSU",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+    "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "meme-that-nghiep-danh-cho-nhung-nguoi-a1.webp",
+     "url": "https://i.imgflip.com/2tbdqj.jpg",
+     "page": "https://imgflip.com/meme/170172235/UNEMPLOYED",
+     "context": "https://imgflip.com/meme/170172235/UNEMPLOYED",
+     "note": "audit-reject: verify failed: Tiny 420x258 image (short side under 300). It is also a generic illustration of an unemployment queue, not a meme. | audit: cartoon queue at Employment Office, faceless; small",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 420,
+     "height": 258,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "magikarp-dung-splash",
+   "code": "PK4",
+   "name": "Magikarp Dùng Splash!",
+   "meme": "\"Look! Magikarp used Splash!!\": https://www.pinterest.com/pin/358176976591973872/",
+   "origin": "\"Look! Magikarp used Splash!!\": https://www.pinterest.com/pin/358176976591973872/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "magikarp-dung-splash",
+    "name": "Magikarp Dùng Splash!",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Lá này không thể tấn công. Không có gì xảy ra (\"But nothing happened!\"). Khi làm vật tế cho \"Gyarados Nổi Giận\": tính đủ sao.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "magikarp-dung-splash-a2.webp",
+     "url": "https://i.imgflip.com/gect1.jpg",
+     "page": "https://imgflip.com/meme/27543637/Magikarp",
+     "context": "https://imgflip.com/meme/27543637/Magikarp",
+     "note": "audit: Magikarp flopping on sunburst background",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 620,
+     "height": 464,
+     "seen": true
+    },
+    {
+     "file": "magikarp-dung-splash-1.webp",
+     "url": "https://i.pinimg.com/736x/e3/fd/bc/e3fdbc8982c771d2cb5f8689da0db93e.jpg",
+     "page": "https://www.pinterest.com/pin/358176976591973872/",
+     "context": "https://www.pinterest.com/pin/358176976591973872/",
+     "note": "audit: kept ok (marginal, no Magikarp, low-res). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 455,
+     "height": 491
+    },
+    {
+     "file": "magikarp-dung-splash-a1.webp",
+     "url": "https://i.imgflip.com/24cypg.jpg",
+     "page": "https://imgflip.com/meme/128255668/Magikarp",
+     "context": "https://imgflip.com/meme/128255668/Magikarp",
+     "note": "audit-reject: verify failed: The screaming Magikarp manga panel is visibly upscaled from a small source: blocky and smeared despite 840px width, which breaks the never-upscale rule. | audit: screaming Magikarp manga panel, high-res; no Splash text box",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 864,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "it-s-super-effective",
+   "code": "PK6",
+   "name": "It's Super Effective!",
+   "meme": "\"It's super effective\": https://www.pinterest.com/pin/767863805188514302/",
+   "origin": "\"It's super effective\": https://www.pinterest.com/pin/767863805188514302/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "it-s-super-effective",
+    "name": "It's Super Effective!",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Chọn 1 quái Pokémon của bạn đang chiến đấu với quái mà nó khắc: ATK của nó nhân đôi trong lần tính sát thương này.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "it-s-super-effective-a1.webp",
+     "url": "https://i.imgflip.com/26oakf.jpg",
+     "page": "https://imgflip.com/meme/132143487/Its-super-effective",
+     "context": "https://imgflip.com/meme/132143487/Its-super-effective",
+     "note": "audit: Pokemon Red battle screen with \"Its super effective!\" text box; low-res",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "it-s-super-effective-1.webp",
+     "url": "https://i.pinimg.com/originals/c4/88/a7/c488a773c5db48dfb93a471cdc30b445.jpg",
+     "page": "https://www.pinterest.com/pin/767863805188514302/",
+     "context": "https://www.pinterest.com/pin/767863805188514302/",
+     "note": "audit-reject: tiny 236x330 and soft; tall comic fails square crop. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 236,
+     "height": 330
+    },
+    {
+     "file": "it-s-super-effective-a2.webp",
+     "url": "https://i.imgflip.com/4ownbg.jpg",
+     "page": "https://imgflip.com/meme/283698700/Pokemon---its-super-effective",
+     "context": "https://imgflip.com/meme/283698700/Pokemon---its-super-effective",
+     "note": "audit-reject: verify failed: Text starts at the far left (x~20), so the square crop (x60-420) cuts 'It's' off the caption and crops Pidgeot. Low-res and blurry. a1 is better. | audit: Pokemon Ruby/Sapphire battle screen \"Its super effective!\"; low-res",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

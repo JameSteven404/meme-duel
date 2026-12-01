@@ -1,0 +1,275 @@
+{
+  "cards": [
+    {
+      "id": "hoi-nguoi-on",
+      "code": "TL-E4",
+      "name": "Hội người ổn",
+      "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+      "origin": null,
+      "system": "Trung lập",
+      "file": "card-list-v1.md",
+      "view": {
+        "id": "hoi-nguoi-on",
+        "name": "Hội người ổn",
+        "kind": "monster",
+        "monsterType": "synchro",
+        "attribute": "wind",
+        "race": "Cư Dân Mạng",
+        "level": 6,
+        "atk": 2200,
+        "def": 1800,
+        "tags": [
+          "trung-lap"
+        ]
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "hoi-nguoi-on-a1.webp",
+          "url": "https://media.npr.org/assets/img/2023/01/14/this-is-fine_custom-b7c50c845a78f5d7716475a92016d52655ba3115.jpg?s=2600&c=100&f=jpeg",
+          "page": "https://npr.org/2023/01/16/1149232763/this-is-fine-meme-anniversary-gunshow-web-comic",
+          "context": "https://npr.org/2023/01/16/1149232763/this-is-fine-meme-anniversary-gunshow-web-comic",
+          "note": "audit: KC Green 'This is fine' panel 1 (clean, no watermark), square crop on dog in chair with mug and fire.",
+          "width": 566,
+          "height": 566,
+          "lowRes": true,
+          "dupOf": null,
+          "seen": true
+        },
+        {
+          "file": "hoi-nguoi-on-a2.webp",
+          "url": "https://media.npr.org/assets/img/2023/01/14/this-is-fine_custom-b7c50c845a78f5d7716475a92016d52655ba3115.jpg?s=2600&c=100&f=jpeg",
+          "page": "https://npr.org/2023/01/16/1149232763/this-is-fine-meme-anniversary-gunshow-web-comic",
+          "context": "https://npr.org/2023/01/16/1149232763/this-is-fine-meme-anniversary-gunshow-web-comic",
+          "note": "audit: KC Green 'This is fine' panel 2, square crop with the 'THIS IS FINE.' bubble, dog face and mug.",
+          "width": 566,
+          "height": 566,
+          "lowRes": true,
+          "dupOf": null,
+          "seen": true
+        },
+        {
+          "file": "hoi-nguoi-on-2.webp",
+          "url": "https://img.vietcetera.com/uploads/images/25-may-2021/finememefeature.jpg",
+          "page": "https://vietcetera.com/vn/meme-hoc-this-is-fine-tam-bat-bien-giua-dong-doi-van-bien",
+          "context": "https://vietcetera.com/vn/meme-hoc-this-is-fine-tam-bat-bien-giua-dong-doi-van-bien",
+          "note": "audit-reject: watermark: Vietcetera /meem/ logo inside the square crop | Thay thế, độ phân giải cao. Đã xem: khung chó ngồi giữa lửa, bản lớn. Góc dưới phải có logo '/meem/ meme học' của Vietcetera, cần cắt bỏ.",
+          "lowRes": false,
+          "dupOf": null,
+          "width": 2001,
+          "height": 1124
+        },
+        {
+          "file": "hoi-nguoi-on-3.webp",
+          "url": "https://i.imgflip.com/2ybua0.png",
+          "page": "https://imgflip.com/meme/Tuxedo-Winnie-The-Pooh",
+          "context": "https://imgflip.com/meme/Tuxedo-Winnie-The-Pooh",
+          "note": "audit-reject: wrong meme: Tuxedo Pooh, not This is fine | Thay thế (vòng trước). Đã xem: Pooh áo đỏ ở khung trên, Pooh mặc tuxedo ở khung dưới. Kém hợp hơn This is Fine.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 800,
+          "height": 582
+        }
+      ]
+    },
+    {
+      "id": "rickroll",
+      "code": "Q6",
+      "name": "Rickroll",
+      "meme": "Rickroll (chỉ lấy tên trò đùa, không dùng lời bài hát)",
+      "origin": "Trò lừa gửi link dẫn tới MV 'Never Gonna Give You Up' của Rick Astley (1987), phổ biến từ năm 2007.",
+      "system": "Lật Kèo",
+      "file": "card-list-v1.md",
+      "view": {
+        "id": "rickroll",
+        "name": "Rickroll",
+        "kind": "trap",
+        "subtype": "normal",
+        "tags": [
+          "lat-keo"
+        ]
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "rickroll-a1.webp",
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "context": "https://en.wikipedia.org/wiki/Rickrolling",
+          "note": "audit: official Never Gonna Give You Up 4K remaster thumbnail, cropped square on Rick Astley at the mic (title panel cut off, no lyrics).",
+          "width": 674,
+          "height": 674,
+          "lowRes": true,
+          "dupOf": null,
+          "seen": true
+        },
+        {
+          "file": "rickroll-2.webp",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Rick_Astley_impersonator_rickrolling_a_basketball_game.png",
+          "page": "https://commons.wikimedia.org/wiki/File:Rick_Astley_impersonator_rickrolling_a_basketball_game.png",
+          "context": "https://commons.wikimedia.org/wiki/File:Rick_Astley_impersonator_rickrolling_a_basketball_game.png",
+          "note": "audit-reject: wrong: non-famous impersonator at a basketball game (private person) | Vòng trước, giữ làm dự phòng. Đã xem: người mặc trench coat be nhảy rickroll trong nhà thi đấu. Người hóa trang không nổi tiếng nên xếp sau.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 655,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "id": "chan-phai-cua-ke-nhay-mua",
+      "code": "X4",
+      "name": "Chân Phải của Kẻ Nhảy Múa",
+      "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+      "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+      "system": "Phong Ấn",
+      "file": "card-list-v1.md",
+      "view": {
+        "id": "chan-phai-cua-ke-nhay-mua",
+        "name": "Chân Phải của Kẻ Nhảy Múa",
+        "kind": "monster",
+        "monsterType": "normal",
+        "attribute": "dark",
+        "race": "Cư Dân Mạng",
+        "level": 1,
+        "atk": 200,
+        "def": 300,
+        "tags": [
+          "phong-an"
+        ]
+      },
+      "skip": "audit: no acceptable image; source video 74jIDw5aL5g is age-restricted (no frame grab without login), thumbnails/GIFs only show head and torso; needs a stylized redraw of the leg",
+      "candidates": [
+        {
+          "file": "chan-phai-cua-ke-nhay-mua-0.webp",
+          "url": null,
+          "page": null,
+          "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+          "note": "audit-reject: blurry: 2x upscale of tiny crop, unreadable skin blob | Cắt từ chính ảnh người dùng gửi: chân phải. Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "file": "chan-phai-cua-ke-nhay-mua-1.webp",
+          "url": "https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+          "context": "https://en.wikipedia.org/wiki/Gangnam_Style",
+          "note": "audit-reject: wrong meme: Gangnam Style thumbnail with title overlay | Đã xem: thay thế. Thumbnail MV chính thức, PSY hoạt hình đứng dạng chân tư thế cưỡi ngựa trong chuồng ngựa, chữ GANGNAM STYLE.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "chan-phai-cua-ke-nhay-mua-2.webp",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gangnam_Style_South_Korea.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+          "context": "https://en.wikipedia.org/wiki/Gangnam_Style",
+          "note": "audit-reject: wrong meme: Gangnam dance festival performers, private people | Đã xem: thay thế. Hai người mặc hanbok nhảy điệu ngựa ở lễ hội, chân dạng bước, tay giơ cao. Ảnh thật, độ phân giải cao.",
+          "lowRes": false,
+          "dupOf": null,
+          "width": 2487,
+          "height": 1831
+        }
+      ]
+    },
+    {
+      "id": "chan-trai-cua-ke-nhay-mua",
+      "code": "X5",
+      "name": "Chân Trái của Kẻ Nhảy Múa",
+      "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+      "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+      "system": "Phong Ấn",
+      "file": "card-list-v1.md",
+      "view": {
+        "id": "chan-trai-cua-ke-nhay-mua",
+        "name": "Chân Trái của Kẻ Nhảy Múa",
+        "kind": "monster",
+        "monsterType": "normal",
+        "attribute": "dark",
+        "race": "Cư Dân Mạng",
+        "level": 1,
+        "atk": 200,
+        "def": 300,
+        "tags": [
+          "phong-an"
+        ]
+      },
+      "skip": "audit: no acceptable image; source video 74jIDw5aL5g is age-restricted (no frame grab without login), thumbnails/GIFs only show head and torso; needs a stylized redraw of the leg",
+      "candidates": [
+        {
+          "file": "chan-trai-cua-ke-nhay-mua-0.webp",
+          "url": null,
+          "page": null,
+          "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+          "note": "audit-reject: blurry: 2x upscale of tiny crop, unreadable skin blob | Cắt từ chính ảnh người dùng gửi: chân trái. Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "file": "chan-trai-cua-ke-nhay-mua-1.webp",
+          "url": "https://i.ytimg.com/vi/QDCPKBF7a1Q/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=QDCPKBF7a1Q",
+          "context": "https://wiki.teamfortress.com/wiki/Kazotsky_Kick",
+          "note": "audit-reject: wrong meme: TF2 Spy Kazotsky Kick | Đã xem: thay thế. Spy (TF2) ngồi xổm khoanh tay, hai chân dang ra đá, trên bục Capture Zone. Nhấn rõ vào chân.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "file": "chan-trai-cua-ke-nhay-mua-2.webp",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Harlem_Shake_meme_B-Town_ASU.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Harlem_Shake_meme_B-Town_ASU.jpg",
+          "context": "https://en.wikipedia.org/wiki/Harlem_Shake_(meme)",
+          "note": "audit-reject: wrong meme: Harlem Shake, private people, two-panel layout | Đã xem: thay thế. Harlem Shake đúng format hai khung: trên một người đội đầu chim nhảy một mình, dưới cả phòng hoá trang nhảy loạn. Không nhấn riêng vào chân.",
+          "lowRes": false,
+          "dupOf": null,
+          "width": 1276,
+          "height": 1434
+        }
+      ]
+    },
+    {
+      "id": "phan-giua-cua-ke-nhay-mua",
+      "code": "X6",
+      "name": "Phần Giữa của Kẻ Nhảy Múa",
+      "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+      "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+      "system": "Phong Ấn",
+      "file": "card-list-v1.md",
+      "view": {
+        "id": "phan-giua-cua-ke-nhay-mua",
+        "name": "Phần Giữa của Kẻ Nhảy Múa",
+        "kind": "monster",
+        "monsterType": "normal",
+        "attribute": "dark",
+        "race": "Cư Dân Mạng",
+        "level": 1,
+        "atk": 200,
+        "def": 300,
+        "tags": [
+          "phong-an"
+        ]
+      },
+      "skip": "audit: no acceptable image; source video age-restricted, only full-body frames are the flag thong (borderline); needs a stylized redraw of the waist piece",
+      "candidates": [
+        {
+          "file": "phan-giua-cua-ke-nhay-mua-0.webp",
+          "url": null,
+          "page": null,
+          "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+          "note": "audit-reject: blurry: 2x upscale of tiny crop, borderline suggestive crotch close-up | Cắt từ chính ảnh người dùng gửi: phần giữa (quần cờ Mỹ). Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+          "lowRes": true,
+          "dupOf": null,
+          "width": 512,
+          "height": 512
+        }
+      ]
+    }
+  ]
+}

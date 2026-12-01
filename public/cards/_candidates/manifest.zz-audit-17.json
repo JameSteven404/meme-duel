@@ -1,0 +1,474 @@
+{
+ "cards": [
+  {
+   "id": "thu-hai",
+   "code": "TG-05",
+   "name": "Thứ Hai",
+   "meme": "\"Ghét thứ Hai\"",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thu-hai",
+    "name": "Thứ Hai",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thu-hai-a1.webp",
+     "url": "https://i.imgflip.com/ntrhn.jpg",
+     "page": "https://imgflip.com/meme/40019819/Grumpy-Garfield",
+     "context": "https://imgflip.com/meme/40019819/Grumpy-Garfield",
+     "note": "audit: Grumpy Garfield (official Paws art, Garfield standing, half-lidded glare), the 'I hate Mondays' cat. No Monday text in the image. Square crop of the 620x430 template.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 430,
+     "height": 430,
+     "seen": true
+    },
+    {
+     "file": "thu-hai-1.webp",
+     "url": "https://i.imgflip.com/145qvv.jpg",
+     "page": "https://imgflip.com/meme/Squidward-Window",
+     "context": "https://imgflip.com/meme/Squidward-Window",
+     "note": "audit-reject: wrong: Squidward window = FOMO, not Monday; small 598x420. | Thay thế yếu (đã xem): Squidward đứng sau rèm nhìn ra cửa sổ tròn, thấy SpongeBob và Patrick nhảy chơi bên ngoài. Không gắn riêng với thứ Hai, chỉ gợi cảm giác phải ở trong khi người khác đi chơi. Meme đúng là Garfield 'I hate Mondays' nhưng không tìm được file ảnh gốc tải được.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 598,
+     "height": 420
+    }
+   ]
+  },
+  {
+   "id": "cuu",
+   "code": "TG-08",
+   "name": "Cứu",
+   "meme": "\"Cứu tui\"",
+   "origin": "Kênh TikTok 'Bà Toạn Vlogs' (khoảng 2/2022): bình luận hỏi 'Cô bị ép đúng không, hãy ra kí hiệu đi', bà nhìn camera, mặt đơ, nói 'ét o ét' (SOS). TikToker Triển Chill làm lan rộng; từ đó 'ét o ét' thành câu kêu cứu.",
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "cuu",
+    "name": "Cứu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 600,
+    "def": 1000,
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "cuu-a1.webp",
+     "url": "https://gcs.tripi.vn/public-tripi/tripi-feed/img/474292jfP/photo-1-16463864764261086794131.png",
+     "page": "https://mytour.vn/en/blog/bai-viet/what-is-the-buzz-about-et-o-et-that-has-been-constantly-mentioned-by-netizens-in-recent-days.html",
+     "context": "https://mytour.vn/en/blog/bai-viet/what-is-the-buzz-about-et-o-et-that-has-been-constantly-mentioned-by-netizens-in-recent-days.html",
+     "note": "audit: Bà Toạn Vlogs frame (woman in pink hood and scarf staring at the camera, 'SOS' caption), the source of 'ét o ét'. Square crop from the left of a 640x427 image; a strip of the red 'ét ô ét' tile shows on the right. No logo.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 427,
+     "height": 428,
+     "seen": true
+    },
+    {
+     "file": "cuu-2.webp",
+     "url": "https://img.vietcetera.com/uploads/images/10-mar-2022/220310-chuvoinghia-1646909921066.jpg",
+     "page": "https://vietcetera.com/vn/et-o-et-la-gi-ma-ai-cung-ra-hieu",
+     "context": "https://vietcetera.com/vn/et-o-et-la-gi-ma-ai-cung-ra-hieu",
+     "note": "audit-reject: watermark: All of Us Are Dead SOS still with Vietcetera logo and caption in the middle; not the Bà Toạn source; 768x432. | Đã xem: cảnh trong phim All of Us Are Dead, ván gỗ xếp chữ SOS trên sân, có chữ 'Ét o ét / Cách phát âm Việt hóa của SOS' đè lên. Chỉ là phương án dự phòng.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 768,
+     "height": 432
+    }
+   ]
+  },
+  {
+   "id": "ra-de-ma-o",
+   "code": "TG-10",
+   "name": "Ra đê mà ở",
+   "meme": "\"Ra đê mà ở\"",
+   "origin": "Không tìm được nguồn gốc riêng (2 lượt tìm); là câu dọa quen thuộc kiểu 'bán nhà ra đê mà ở' = mất trắng nhà cửa.",
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ra-de-ma-o",
+    "name": "Ra đê mà ở",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 3,
+    "atk": 1300,
+    "def": 800,
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ra-de-ma-o-a1.webp",
+     "url": "https://i.imgflip.com/3njvtz.jpg",
+     "page": "https://imgflip.com/meme/220957415/Spare-Change",
+     "context": "https://imgflip.com/meme/220957415/Spare-Change",
+     "note": "audit: Single clean frame of homeless Squidward in a cardboard box holding out a cup (template 'Spare Change'). Square crop of the 595x451 frame keeping the cup.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 450,
+     "height": 450,
+     "seen": true
+    },
+    {
+     "file": "ra-de-ma-o-1.webp",
+     "url": "https://i.imgflip.com/32fw25.jpg",
+     "page": "https://imgflip.com/meme/185499149/Poor-Squidward-vs-Rich-Spongebob",
+     "context": "https://imgflip.com/meme/185499149/Poor-Squidward-vs-Rich-Spongebob",
+     "note": "audit-reject: blurry: usable top-left panel only ~320x260, rest blank template. | Thay thế (đã xem): Squidward vô gia cư ngồi trong thùng các-tông chìa cốc xin tiền (khung trên), Spongebob giàu sang khung dưới. Nên cắt lấy khung trên: đúng cảnh 'ra đê mà ở'.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 554
+    }
+   ]
+  },
+  {
+   "id": "le-cung-deadline",
+   "code": "TG-13",
+   "name": "Lễ cúng deadline",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "le-cung-deadline",
+    "name": "Lễ cúng deadline",
+    "kind": "spell",
+    "subtype": "ritual",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "le-cung-deadline-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ph%C3%B2ng_th%E1%BB%9D_c%C3%BAng.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ph%C3%B2ng_th%E1%BB%9D_c%C3%BAng.jpg",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: Commons",
+     "note": "Thay thế (đã nhìn bản thumb 960px): bàn thờ ngày Tết trong nhà Việt, hoa đào, mâm quả; ảnh thật, hơi mờ, không phải meme.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 2048,
+     "height": 1536
+    },
+    {
+     "file": "le-cung-deadline-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/26-nov-2025/1-copy-1--1764137787340.jpg",
+     "page": "https://vietcetera.com/vn/van-hoa-cung-trong-doanh-nghiep-khi-kinh-doanh-cung-can-co-ong-ba-do",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: bài Vietcetera về văn hóa cúng trong doanh nghiệp",
+     "note": "audit-reject: watermark: 4-photo collage with a large Vietcetera logo in the centre; 768x432. | Thay thế Việt (đã nhìn): ghép 4 ảnh cúng ở công ty/doanh nghiệp - lễ đài đỏ, mâm ngũ quả, người cầm nhang, mâm cúng dài ở khu công nghiệp; hợp ý 'cúng' nơi công sở cho qua deadline. Có logo Vietcetera giữa ảnh, 768x432 thấp. Bỏ 'Trade offer' vòng trước (không liên quan cúng).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 768,
+     "height": 432
+    }
+   ]
+  },
+  {
+   "id": "thoi-xong",
+   "code": "TG-14",
+   "name": "Thôi xong",
+   "meme": "\"Thôi xong\"",
+   "origin": "Không tìm được nguồn gốc riêng; 'thôi xong' là câu cảm thán phổ biến, không gắn clip/người nào (đã tìm 4 lượt).",
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thoi-xong",
+    "name": "Thôi xong",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": "audit: no image >=300px clean enough; only candidate is the correct Hà Đức Chinh 'Thôi xong' meme at 315x315. Needs a larger copy (Facebook meme pages).",
+   "candidates": [
+    {
+     "file": "thoi-xong-1.webp",
+     "url": "https://i.pinimg.com/originals/a9/f4/19/a9f419d299e0bc09d097e0e1407df740.jpg",
+     "page": "https://www.pinterest.com/pin/841821355356386596/",
+     "context": "https://www.pinterest.com/pin/841821355356386596/",
+     "note": "audit-reject: blurry: right meme (Hà Đức Chinh with phone, 'THÔI XONG') but only 315x315. | Pinterest, đã xem: cầu thủ Hà Đức Chinh áo đỏ sao vàng, cầm điện thoại, mặt hốt hoảng, chữ 'THÔI XONG'. Ảnh chế Việt đúng câu. Ảnh nhỏ 315x315.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 315,
+     "height": 315
+    }
+   ]
+  },
+  {
+   "id": "hoi-sinh",
+   "code": "TG-18",
+   "name": "Hồi sinh",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "hoi-sinh",
+    "name": "Hồi sinh",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hoi-sinh-a1.webp",
+     "url": "https://i.ytimg.com/vi/XwtYt8z2L1s/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XwtYt8z2L1s",
+     "context": "https://www.youtube.com/watch?v=XwtYt8z2L1s",
+     "note": "audit: The Undertaker sitting up in an open casket at ringside (WWE Raw, 24 Mar 2014, rises to attack Brock Lesnar). Square crop of the 1280x720 thumbnail, RAW logo cropped out.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 620,
+     "height": 620,
+     "seen": true
+    },
+    {
+     "file": "hoi-sinh-1.webp",
+     "url": "https://i.ytimg.com/vi/LkUSxPwdt8w/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LkUSxPwdt8w",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: YouTube 'Undertaker sitting up out of casket'",
+     "note": "audit-reject: blurry: 480x360 VHS frame with WWE logo, face only, not the sit-up. | Thay thế (đã nhìn): The Undertaker ngồi bật dậy khỏi quan tài, trợn trắng mắt (2005); meme 'Undertaker sit-up' về sống lại. Thấp 480x360 (không có maxres). Bỏ ảnh vòng trước: Grant Gustin bên mộ (ý hả hê bên mộ kẻ thù) và tượng phượng hoàng gốm Minh (nhìn như con gà).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    }
+   ]
+  },
+  {
+   "id": "mat-ngu",
+   "code": "TG-19",
+   "name": "Mất ngủ",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "mat-ngu",
+    "name": "Mất ngủ",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mat-ngu-a1.webp",
+     "url": "https://i.imgflip.com/5c4e1i.png",
+     "page": "https://imgflip.com/meme/322691094/Brain-Before-Sleep---Extended-Cut",
+     "context": "https://imgflip.com/meme/322691094/Brain-Before-Sleep---Extended-Cut",
+     "note": "audit: Last panel of Brain Before Sleep (girl wide awake in a dark bed, staring eyes), cropped from the 1082x1592 'Extended Cut' template. No speech bubbles in this panel.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 497,
+     "height": 498,
+     "seen": true
+    },
+    {
+     "file": "mat-ngu-1.webp",
+     "url": "https://i.imgflip.com/34vt4i.jpg",
+     "page": "https://imgflip.com/memegenerator/189601074",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: imgflip Brain Before Sleep (id 189601074)",
+     "note": "audit-reject: blurry: right concept but 318x320 with empty speech bubbles. | Thay thế (đã nhìn): Brain Before Sleep - bộ não mở to mắt nói với cô gái đang cố ngủ, khung cuối cô trừng mắt trong bóng tối; đúng mất ngủ. Thấp 318x320. Bỏ Futurama Fry vòng trước (ý nghi ngờ).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 318,
+     "height": 320
+    }
+   ]
+  },
+  {
+   "id": "on-ma",
+   "code": "TG-E3",
+   "name": "Ổn mà :)",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "on-ma",
+    "name": "Ổn mà :)",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+     "toang",
+     "mat-cuoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "on-ma-a1.webp",
+     "url": "https://i.imgflip.com/54o27s.png",
+     "page": "https://imgflip.com/meme/310171960/Thumbs-up-crying-cat",
+     "context": "https://imgflip.com/meme/310171960/Thumbs-up-crying-cat",
+     "note": "audit: Crying cat giving a thumbs up = 'Ổn mà :)'. Square crop of the 1050x591 template keeping the cat face and the thumb.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 591,
+     "height": 592,
+     "seen": true
+    },
+    {
+     "file": "on-ma-1.webp",
+     "url": "https://i.imgflip.com/4a84il.png",
+     "page": "https://imgflip.com/meme/259039965/Sad-cat-thumbs-up",
+     "context": "https://imgflip.com/meme/259039965/Sad-cat-thumbs-up",
+     "note": "audit-reject: blurry: right meme but 416x283, soft and compressed. | Thay thế (đã xem): mèo mắt rưng rưng nước mắt nhưng vẫn giơ ngón cái. Đúng 'Ổn mà :)' (khóc mà vẫn bảo ổn). Ảnh nhỏ, hơi mờ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 416,
+     "height": 283
+    }
+   ]
+  },
+  {
+   "id": "di-lam-nhu-di-day",
+   "code": "TG-E4",
+   "name": "Đi làm như đi đày",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "di-lam-nhu-di-day",
+    "name": "Đi làm như đi đày",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 5,
+    "atk": 1900,
+    "def": 1400,
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "di-lam-nhu-di-day-a1.webp",
+     "url": "https://i.imgflip.com/aezy2d.jpg",
+     "page": "https://imgflip.com/meme/629853493/Squidwards-going-to-work",
+     "context": "https://imgflip.com/meme/629853493/Squidwards-going-to-work",
+     "note": "audit: Squidward driving his boat to work, slumped with dead eyes ('Squidward's going to work'): dreading the commute. Square crop of the 1060x828 frame.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 828,
+     "height": 828,
+     "seen": true
+    },
+    {
+     "file": "di-lam-nhu-di-day-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Hanoi_Traffic_%28174818911%29.jpeg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hanoi_Traffic_(174818911).jpeg",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: Commons",
+     "note": "Thay thế Việt (đã nhìn bản thumb 960px): dòng xe máy đông nghịt trên phố Hà Nội nhìn từ sau, khói bụi; cảnh đi làm giờ cao điểm. Ảnh thật, không phải meme.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 2048,
+     "height": 1366
+    }
+   ]
+  },
+  {
+   "id": "deadline-vo-tan",
+   "code": "TG-E5",
+   "name": "Deadline Vô Tận",
+   "meme": "— (không ghi meme gốc; khái niệm theo tên lá)",
+   "origin": null,
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "deadline-vo-tan",
+    "name": "Deadline Vô Tận",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "level": 10,
+    "atk": 3300,
+    "def": 3000,
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "deadline-vo-tan-a1.webp",
+     "url": "https://i.imgflip.com/82e88j.jpg",
+     "page": "https://imgflip.com/meme/487752499/Spongebob-And-Squidward-Working-At-The-Krusty-Krab-FOREVER",
+     "context": "https://imgflip.com/meme/487752499/Spongebob-And-Squidward-Working-At-The-Krusty-Krab-FOREVER",
+     "note": "audit: Skeleton Squidward with a broom and skeleton SpongeBob still at the Krusty Krab ('working at the Krusty Krab FOREVER'): work that never ends. Square crop of the 837x612 frame, both skeletons kept.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 612,
+     "height": 612,
+     "seen": true
+    },
+    {
+     "file": "deadline-vo-tan-1.webp",
+     "url": "https://i.imgflip.com/46hhvr.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "Pinterest bị chặn (đòi đăng nhập, tìm không ra pin); ngữ cảnh lấy từ: imgflip",
+     "note": "Thay thế (đã nhìn): mẹ chơi với bé gái trong hồ bơi, bé trai sắp chìm; khung dưới bộ xương ngồi ghế dưới đáy nước; hợp deadline ngập đầu kéo dài vô tận. Giữ từ vòng trước.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 782,
+     "height": 1032
+    },
+    {
+     "file": "deadline-vo-tan-a2.webp",
+     "url": "https://i.imgflip.com/xpwxd.jpg",
+     "page": "https://imgflip.com/meme/56636401/Monday-Deadline",
+     "context": "https://imgflip.com/meme/56636401/Monday-Deadline",
+     "note": "audit-reject: verify failed: A real photo of an unknown woman, seen from behind, facing a huge wave on a beach. It loosely suggests being overwhelmed, but it is a stock-style photo of a private person rather than a clear meme for 'Deadline Vô Tận', and a1 fits much better. Unsure, so failed by default. | audit: 'Monday Deadline' template: a tiny person on the beach facing a giant wave. Bottom square crop of the 625x938 template (person and wave).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 624,
+     "height": 624,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "cards": [
+  {
+   "id": "uno-reverse",
+   "code": "LK-02",
+   "name": "Uno Reverse",
+   "meme": "Lá Uno Reverse",
+   "origin": "Lá Reverse của trò UNO, thành meme 'No u' khoảng 2018.",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "uno-reverse",
+    "name": "Uno Reverse",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 5,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+     "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 8
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "uno-reverse-a1.webp",
+     "url": "https://i.imgflip.com/30s0ep.png",
+     "page": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "context": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "note": "audit: real photo of a spread of UNO Reverse cards (Imgflip template \"Uno Reverse Cards\", 2444x1466); square crop on the large blue Reverse card in front.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "uno-reverse-a2.webp",
+     "url": "https://i.imgflip.com/30s0ep.png",
+     "page": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "context": "https://imgflip.com/meme/182705425/Uno-Reverse-Cards",
+     "note": "audit: same photo, centered square showing the fan of red/yellow/green/blue Reverse cards.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "uno-reverse-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/UNO%21_Reverse.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:UNO!_Reverse.jpg",
+     "context": "https://imgflip.com/meme/147731198/uno-reverse-card",
+     "note": "audit-reject: badcrop: Four flat reverse cards in a 992x380 strip; a centered square cuts two cards and one card is only ~250px wide. | Ứng viên vòng trước. Đã xem: 4 lá UNO Reverse đỏ, vàng, xanh dương, xanh lá xếp cạnh nhau (vẽ phẳng).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 992,
+     "height": 380
+    },
+    {
+     "file": "uno-reverse-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/UNO_reverse_card.png",
+     "page": "https://commons.wikimedia.org/wiki/File:UNO_reverse_card.png",
+     "context": "https://imgflip.com/meme/147731198/uno-reverse-card",
+     "note": "audit-reject: blurry: Single yellow card, only 241x361. | Đã xem: một lá Reverse màu vàng, ảnh nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 241,
+     "height": 361
+    }
+   ]
+  },
+  {
+   "id": "plot-twist",
+   "code": "LK-03",
+   "name": "Plot twist",
+   "meme": "\"Plot twist\"",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "plot-twist",
+    "name": "Plot twist",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 7,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+     "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 1
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "plot-twist-1.webp",
+     "url": "https://i.imgflip.com/28s2gu.jpg",
+     "page": "https://imgflip.com/meme/Who-Killed-Hannibal",
+     "context": "https://imgflip.com/meme/Who-Killed-Hannibal",
+     "note": "audit-reject: wrong: 'Who killed Hannibal' means feigning innocence, not a plot twist; also gun, staged gunshot wounds and adultswim watermark. | Thay thế, ứng viên vòng trước. Đã xem: Eric Andre bắn Hannibal rồi quay ra ngơ ngác như không phải mình (meme 'Who killed Hannibal'). Là tiểu phẩm hài dàn dựng, không phải bạo lực thật, nhưng có súng và vết bắn giả.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1280,
+     "height": 1440
+    },
+    {
+     "file": "plot-twist-a1.webp",
+     "url": "https://i.imgflip.com/3tyay8.png",
+     "page": "https://imgflip.com/meme/231707888/What-A-Twist",
+     "context": "https://imgflip.com/meme/231707888/What-A-Twist",
+     "note": "audit-reject: verify failed: Blurry, smeared close-up of a puppet or doll head. It is not a recognizable 'plot twist' meme (not the Who Killed Hannibal frame the batch notes describe) and it is visibly low quality. | audit: Robot Chicken clay M. Night Shyamalan puppet grinning, the \"What a twist!\" meme (Imgflip template, 1280x720 frame, square crop on the face). Slightly soft video frame.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 720,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tuong-the-nao",
+   "code": "LK-09",
+   "name": "Tưởng thế nào",
+   "meme": "\"Tưởng thế nào, hoá ra…\"",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tuong-the-nao",
+    "name": "Tưởng thế nào",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tuong-the-nao-a1.webp",
+     "url": "https://i.ytimg.com/vi/RqQZmfedInY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=RqQZmfedInY",
+     "context": "https://www.youtube.com/watch?v=RqQZmfedInY",
+     "note": "audit: Disappointed Black Guy (Oh yeah / Oh no) two face frames from the \"I Accidentally Became a Meme\" thumbnail, cropped and stacked into a square (smile on top, letdown below); no blank text column. Small red graphic line from the thumbnail at the edges.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 596,
+     "height": 596,
+     "seen": true
+    },
+    {
+     "file": "tuong-the-nao-1.webp",
+     "url": "https://i.imgflip.com/31n0zu.png",
+     "page": "https://imgflip.com/meme/Disappointed-Black-Guy",
+     "context": "https://imgflip.com/meme/Disappointed-Black-Guy",
+     "note": "audit-reject: badcrop: Right meme but left half blank; at 503x384 a centered square cuts the faces. | Thay thế, ứng viên vòng trước. Đã xem: 2 ô, cùng một người cười tươi rồi mặt hụt hẫng (meme 'Oh yeah / Oh no'), đúng ý 'tưởng thế nào, hoá ra...'.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 503,
+     "height": 384
+    }
+   ]
+  },
+  {
+   "id": "an-hanh",
+   "code": "LK-10",
+   "name": "Ăn hành",
+   "meme": "\"Ăn hành ngập mặt\"",
+   "origin": "Tiếng lóng game thủ Việt (LMHT/Dota): 'ăn hành' nghĩa là bị đánh cho tơi tả. Không tìm được clip gốc cụ thể.",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "an-hanh",
+    "name": "Ăn hành",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 2,
+    "atk": 800,
+    "def": 800,
+    "tags": [
+     "lat-keo"
+    ],
+    "tuner": true
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "an-hanh-a1.webp",
+     "url": "https://cdn-useast1.kapwing.com/static/templates/batman-slapping-robin-meme-template-full-235a9b65.webp",
+     "page": "https://www.kapwing.com/explore/batman-slapping-robin-meme-template",
+     "context": "https://www.kapwing.com/explore/batman-slapping-robin-meme-template",
+     "note": "audit: Batman slapping Robin, 800x774 template (twice the old imgflip size), empty bubbles kept; fits \"getting beaten up\".",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 774,
+     "height": 774,
+     "seen": true
+    },
+    {
+     "file": "an-hanh-2.webp",
+     "url": "https://i.imgflip.com/9ehk.jpg",
+     "page": "https://imgflip.com/meme/Batman-Slapping-Robin",
+     "context": "https://imgflip.com/meme/Batman-Slapping-Robin",
+     "note": "audit: ok but small (400x387), empty bubbles; kept as fallback. | Thay thế. Đã xem: Batman tát Robin, hai bóng thoại để trống. Đúng ý 'bị hành'. Ảnh nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 387
+    },
+    {
+     "file": "an-hanh-1.webp",
+     "url": "https://i.pinimg.com/originals/2f/4a/f4/2f4af42ac8d4bfe9321c18dc0990aa5c.jpg",
+     "page": "https://www.pinterest.com/pin/930345235494182981/",
+     "context": "https://www.pinterest.com/pin/930345235494182981/",
+     "note": "audit-reject: blurry: Smiling onion pun, 274x284, smeared, stray 'Lost' text. | Pinterest, đã xem: củ hành trắng có mặt cười, tóc rễ dựng ngược (sticker 'củ hành cười' quen thuộc trên mạng Việt). Chơi chữ 'hành', không phải ảnh gốc của câu 'ăn hành'. Ảnh nhỏ 274x284.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 274,
+     "height": 284
+    },
+    {
+     "file": "an-hanh-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/en/9/9d/Loituma.gif",
+     "page": "https://en.wikipedia.org/wiki/Loituma_Girl",
+     "context": "https://en.wikipedia.org/wiki/Loituma_Girl",
+     "note": "audit-reject: blurry: Leekspin pun GIF frame, 352x240. | Thay thế, chơi chữ 'hành'. Đã xem frame đầu: Orihime (Leekspin/Loituma Girl) cầm cây hành boa-rô, meme quốc tế nổi tiếng. GIF động, ảnh nhỏ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 352,
+     "height": 240
+    }
+   ]
+  },
+  {
+   "id": "tuong-ngon",
+   "code": "LK-14",
+   "name": "Tưởng ngon",
+   "meme": "\"Tưởng ngon ăn\"",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tuong-ngon",
+    "name": "Tưởng ngon",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tuong-ngon-a1.webp",
+     "url": "https://i.imgflip.com/2l2ri4.jpg",
+     "page": "https://imgflip.com/meme/156333244/Surprised-Pikachu",
+     "context": "https://imgflip.com/meme/156333244/Surprised-Pikachu",
+     "note": "audit: clean Surprised Pikachu frame with no caption band (Imgflip template 945x819), square crop.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 818,
+     "height": 818,
+     "seen": true
+    },
+    {
+     "file": "tuong-ngon-1.webp",
+     "url": "https://i.imgflip.com/2kbn1e.jpg",
+     "page": "https://imgflip.com/meme/Surprised-Pikachu",
+     "context": "https://imgflip.com/meme/Surprised-Pikachu",
+     "note": "audit-reject: badcrop: Top ~40% is a blank caption band; centered square is half blank. | Thay thế. Đã xem: Surprised Pikachu, nửa trên để trắng. Đúng ý tưởng ngon ăn hóa ra không.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1893,
+     "height": 1892
+    }
+   ]
+  },
+  {
+   "id": "plot-armor",
+   "code": "LK-15",
+   "name": "Plot armor",
+   "meme": "\"Hào quang nhân vật chính\"",
+   "origin": "Khái niệm 'plot armor' (hào quang nhân vật chính): nhân vật chính không chết vì kịch bản. Không có meme Việt riêng.",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "plot-armor",
+    "name": "Plot armor",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "plot-armor-1.webp",
+     "url": "https://i.imgflip.com/z8qna.jpg",
+     "page": "https://imgflip.com/meme/59194342/neo-dodging-a-bullet-matrix",
+     "context": "https://imgflip.com/meme/59194342/neo-dodging-a-bullet-matrix",
+     "note": "audit-reject: blurry: Neo dodging bullets but only 355x228. | Thay thế. Đã xem: Neo ngả lưng né đạn trong The Matrix, minh họa kinh điển cho cảnh đạn né nhân vật chính. Ảnh nhỏ. Bỏ Roll Safe của vòng trước vì không hợp ý.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 355,
+     "height": 228
+    },
+    {
+     "file": "plot-armor-a1.webp",
+     "url": "https://i.imgflip.com/2s5isv.jpg",
+     "page": "https://imgflip.com/meme/168219247/Neo-Matrix-Dodging-Bullets",
+     "context": "https://imgflip.com/meme/168219247/Neo-Matrix-Dodging-Bullets",
+     "note": "audit-reject: verify failed: Staged cosplay or stock-style photo of an unknown man imitating Neo's bullet dodge, not a still from The Matrix. This falls under the 'unrelated stock photo / private non-famous person' rejection. | audit: Neo leaning back as bullets streak past (The Matrix), 1900x1268 Imgflip template, square crop keeping Neo.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "con-tho-la-con-go",
+   "code": "LK-19",
+   "name": "Còn thở là còn gỡ",
+   "meme": "\"Còn thở là còn gỡ\"",
+   "origin": "Câu cửa miệng của dân cờ bạc và game thủ: còn sống là còn gỡ lại được. Không có clip gốc.",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "con-tho-la-con-go",
+    "name": "Còn thở là còn gỡ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "con-tho-la-con-go-a1.webp",
+     "url": "https://i.imgflip.com/2oveql.jpg",
+     "page": "https://imgflip.com/meme/162708573/This-is-Fine-Single-No-Border",
+     "context": "https://imgflip.com/meme/162708573/This-is-Fine-Single-No-Border",
+     "note": "audit: single-panel This Is Fine (KC Green), dog smiling calmly in the burning room, 756x766, no border; reads as \"still sitting, still fine\".",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 756,
+     "height": 756,
+     "seen": true
+    },
+    {
+     "file": "con-tho-la-con-go-1.webp",
+     "url": "https://i.imgflip.com/wxica.jpg",
+     "page": "https://imgflip.com/meme/This-Is-Fine",
+     "context": "https://imgflip.com/meme/This-Is-Fine",
+     "note": "audit-reject: badcrop: 2-panel This Is Fine at 580x282; centered square cuts both panels. | Thay thế. Đã xem: This Is Fine bản gốc của KC Green, 2 khung (chó đội mũ ngồi trong phòng cháy). Ảnh nhỏ. Bỏ bản Commons của vòng trước vì đã xem: đó là ảnh chó thật kiểu AI, KHÔNG phải meme gốc.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 580,
+     "height": 282
+    }
+   ]
+  },
+  {
+   "id": "dung-tuong-bo",
+   "code": "LK-20",
+   "name": "Đừng tưởng bở",
+   "meme": "\"Đừng tưởng bở\"",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "dung-tuong-bo",
+    "name": "Đừng tưởng bở",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dung-tuong-bo-a1.webp",
+     "url": "https://i.imgflip.com/3pv3wk.png",
+     "page": "https://imgflip.com/meme/224840324/panik-calm-panik",
+     "context": "https://imgflip.com/meme/224840324/panik-calm-panik",
+     "note": "audit: Meme Man Kalm then Panik (bottom two rows of a 1437x1978 Panik/Kalm/Panik template), blank left column removed, padded to square with the light background.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "dung-tuong-bo-a2.webp",
+     "url": "https://i.imgflip.com/3pv3wk.png",
+     "page": "https://imgflip.com/meme/224840324/panik-calm-panik",
+     "context": "https://imgflip.com/meme/224840324/panik-calm-panik",
+     "note": "audit: full Panik / Kalm / Panik column, blank left column removed, padded to square (heads smaller).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "dung-tuong-bo-1.webp",
+     "url": "https://i.imgflip.com/3qqcim.png",
+     "page": "https://imgflip.com/meme/Panik-Kalm-Panik",
+     "context": "https://imgflip.com/meme/Panik-Kalm-Panik",
+     "note": "audit-reject: badcrop: Blank left column; 640x881 centered square cuts the Panik labels and is half blank. | Thay thế. Đã xem: Meme Man 3 hàng Panik / Kalm / Panik, đúng ý vừa yên tâm lại hoảng.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 881
+    }
+   ]
+  }
+ ]
+}

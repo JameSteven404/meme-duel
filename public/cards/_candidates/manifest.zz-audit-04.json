@@ -1,0 +1,882 @@
+{
+ "cards": [
+  {
+   "id": "wonderhoy",
+   "code": "PJ8",
+   "name": "Wonderhoy!",
+   "meme": "Emu \"Wonderhoy!\": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/",
+   "origin": "Emu \"Wonderhoy!\": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "wonderhoy",
+    "name": "Wonderhoy!",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Emu. Khi được triệu hồi: đặt 2 Combo. Nếu bạn điều khiển \"Tenma Tsukasa, Ngôi Sao Tương Lai!\": thêm 1 lá wxs từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "wonderhoy-a1.webp",
+     "url": "https://safebooru.org/images/1324/161f7f83667b96d83fd04ef25ec27a2a10db6127.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6467044",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6467044",
+     "note": "audit: fan chibi Emu, arm raised, big smile, \"Wonderhoy!!\" lettering with sparkles; square",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "wonderhoy-a2.webp",
+     "url": "https://safebooru.org/images/830/bc0db0aa662fdea516d599527bccc92126f2449a.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6800865",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6800865",
+     "note": "audit: fan sketch of Emu jumping with arms out, \"wandahoi\" kana text (tagged wonderhoy); tall, face in upper half",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 829,
+     "height": 1212,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "rui-va-phat-minh-no-tung",
+   "code": "PJ9",
+   "name": "Rui Và Phát Minh Nổ Tung",
+   "meme": "\"rui explode\": https://www.pinterest.com/pin/rui-explode--603060206384612487/",
+   "origin": "\"rui explode\": https://www.pinterest.com/pin/rui-explode--603060206384612487/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "rui-va-phat-minh-no-tung",
+    "name": "Rui Và Phát Minh Nổ Tung",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "1 lần/lượt: gửi 1 lá từ tay hoặc sân của bạn xuống mộ (chi phí, không tính là bị phá); phá 1 lá đối thủ điều khiển (\"thử phát minh mới\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rui-va-phat-minh-no-tung-a1.webp",
+     "url": "https://safebooru.org/images/4516/9ca724cdfd111c054a372574277d9a579c48bf69.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4709233",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4709233",
+     "note": "audit: marginal - fan art of Rui (smiling) and Tsukasa with an explosion behind them; pre-cropped to top square to keep both faces; no soot/invention visible",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nene-robo",
+   "code": "PJ10",
+   "name": "Nene-Robo",
+   "meme": "Robo-Nene: https://se.pinterest.com/pin/412642384626078492/",
+   "origin": "Robo-Nene: https://se.pinterest.com/pin/412642384626078492/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "nene-robo",
+    "name": "Nene-Robo",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Khi lá này ngửa trên sân: lần đầu mỗi lượt một quái wxs sắp bị phá bởi chiến đấu, nó không bị phá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 1800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nene-robo-a1.webp",
+     "url": "https://safebooru.org/images/4539/a92cb6fabac39d4491ea8e5277c83ee15d643629.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4733302",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4733302",
+     "note": "audit: official Nene-Robo art (Anime Expo, artist hanagata), arms up, centered; small copyright line at bottom and logo top-right fall mostly outside center square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "kanade-khong-ngu",
+   "code": "PJ11",
+   "name": "Kanade Không Ngủ",
+   "meme": "\"Kanade is such a cup noodle eater\": https://www.pinterest.com/pin/884887026786199996/",
+   "origin": "\"Kanade is such a cup noodle eater\": https://www.pinterest.com/pin/884887026786199996/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "kanade-khong-ngu",
+    "name": "Kanade Không Ngủ",
+    "tags": [
+     "sekai",
+     "niigo",
+     "sinh-vien"
+    ],
+    "text": "Ở End Phase của bạn: đặt 1 Combo (\"thức trắng viết nhạc\"), và lá này -300 DEF. Nếu bạn điều khiển quái Sinh Viên: còn đặt 1 Tín chỉ lên một lá có thể nhận Tín chỉ. Liên kết Sekai × Sinh Viên.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1700
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kanade-khong-ngu-a1.webp",
+     "url": "https://safebooru.org/images/3801/6a1a0b25f1002298f656f08a005bb3431813b6a8.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=3972081",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=3972081",
+     "note": "audit: Kanade slumped on desk, tired half-closed eyes, Cup Noodle in front; exact sleepless/cup-noodle theme",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 672,
+     "seen": true
+    },
+    {
+     "file": "kanade-khong-ngu-a2.webp",
+     "url": "https://safebooru.org/images/798/279d11a13001e83541c3032e5d014ca2965b1fe9.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6145273",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6145273",
+     "note": "audit: Kanade eating cup noodles, deadpan face, clean white bg",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 912,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "mafuyu-mat-vo-hon",
+   "code": "PJ12",
+   "name": "Mafuyu Mắt Vô Hồn",
+   "meme": "Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/",
+   "origin": "Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "mafuyu-mat-vo-hon",
+    "name": "Mafuyu Mắt Vô Hồn",
+    "tags": [
+     "sekai",
+     "niigo",
+     "toang"
+    ],
+    "text": "Lá này không bị phá bởi chiến đấu. Mỗi lần lẽ ra bị phá, đặt 1 counter Gánh Nặng lên lá này. Khi có 3 counter: phá lá này, rồi triệu hồi đặc biệt 1 quái Synchro niigo từ Extra Deck, bỏ qua điều kiện triệu hồi (quái này không tính là được triệu hồi đúng cách, nên không thể hồi sinh từ mộ). Lá này cũng là quái Toang. Liên kết Sekai × Toang: cùng ý \"Tôi ổn :)\" (TG-02) nhưng không dùng câu đó.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mafuyu-mat-vo-hon-a1.webp",
+     "url": "https://safebooru.org/images/4615/a84da2debbae506251146f55328f53447c4f0139.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4810347",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4810347",
+     "note": "audit: close-up Mafuyu, expressionless with empty highlight-less eyes (tag empty_eyes); face survives center crop",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 1120,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "miku-sekai-san-khau",
+   "code": "PJ14",
+   "name": "Miku Sekai Sân Khấu",
+   "meme": "Mô hình Miku \"Stage no Sekai\" (khớp lỏng): https://www.pinterest.com/pin/627267054355852942/",
+   "origin": "Mô hình Miku \"Stage no Sekai\" (khớp lỏng): https://www.pinterest.com/pin/627267054355852942/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-san-khau",
+    "name": "Miku Sekai Sân Khấu",
+    "tags": [
+     "sekai",
+     "mmj",
+     "vocaloid"
+    ],
+    "text": "Nhanh: khi một quái mmj của bạn bị chọn làm mục tiêu tấn công, triệu hồi đặc biệt lá này từ tay ở thế thủ, rồi chuyển đòn tấn công sang lá này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 3,
+    "atk": 1000,
+    "def": 600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-sekai-san-khau-a1.webp",
+     "url": "https://safebooru.org/images/3864/5ce9b6144048293ffaebfb709a9f499f2822e0da.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4038894",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4038894",
+     "note": "audit: MORE MORE JUMP! (Stage SEKAI) Miku in idol outfit on stage with light sticks, fan art",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 1188,
+     "seen": true
+    },
+    {
+     "file": "miku-sekai-san-khau-a2.webp",
+     "url": "https://safebooru.org/images/4254/d2ba462d8315036e653441cf8b26709a940606b8.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4442715",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4442715",
+     "note": "audit: MMJ Miku idol outfit, hands on hips, clean bg; pre-cropped to upper square",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "miku-sekai-san-khau-1.webp",
+     "url": "https://i.pinimg.com/originals/88/0e/ec/880eec377e3491c477add28d9af7238f.jpg",
+     "page": "https://www.pinterest.com/pin/627267054355852942/",
+     "context": "https://www.pinterest.com/pin/627267054355852942/",
+     "note": "audit-reject: SegaPrize figure product photo with logo and copyright line, not character art | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 600,
+     "height": 600
+    }
+   ]
+  },
+  {
+   "id": "miku-sekai-trong-rong",
+   "code": "PJ17",
+   "name": "Miku Sekai Trống Rỗng",
+   "meme": "Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/",
+   "origin": "Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-trong-rong",
+    "name": "Miku Sekai Trống Rỗng",
+    "tags": [
+     "sekai",
+     "niigo",
+     "vocaloid"
+    ],
+    "text": "Khi ở mộ: có thể loại bỏ lá này cùng 1 quái niigo trong mộ để thêm 1 Phép Sekai từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 1,
+    "atk": 200,
+    "def": 200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-sekai-trong-rong-a1.webp",
+     "url": "https://safebooru.org/images/4513/2bf734394b384617ea8137958642b75fbf3fb745.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4706562",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4706562",
+     "note": "audit: Empty SEKAI (25-ji) Miku, white/grey outfit, expressionless; pre-cropped to upper square",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "miku-sekai-trong-rong-1.webp",
+     "url": "https://i.pinimg.com/originals/09/6b/47/096b47f0263062a53547444405e0d68f.jpg",
+     "page": "https://es.pinterest.com/pin/1063694005740852321/",
+     "context": "https://es.pinterest.com/pin/1063694005740852321/",
+     "note": "audit-ok (kept as fallback): Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1152,
+     "height": 2048
+    }
+   ]
+  },
+  {
+   "id": "gacha-lech",
+   "code": "PJ20",
+   "name": "Gacha Lệch",
+   "meme": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "origin": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "gacha-lech",
+    "name": "Gacha Lệch",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Trả 1000 LP (\"đổ hết đá\"). Lật 3 lá trên cùng bộ: thêm mọi quái Sekai trong số đó lên tay, gửi phần còn lại xuống mộ. Nếu không có quái Sekai nào (\"lệch rate\"): bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "gacha-lech-a1.webp",
+     "url": "https://i.ytimg.com/vi/hEnHLoYycvA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "context": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "note": "audit-reject: verify failed: YouTube Shorts thumbnail with blurred side bars, so the real content is a strip only about 265px wide. It shows a Miku animation captioned 落ちた, which does not clearly show a gacha going badly. Low-res and ambiguous. | audit: marginal - PJSK gacha summon screen (Miku holding the crystal) from a short titled \"saddest moment in the world\" #bakushi; vertical clip with blurred side bars, center square holds it",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "gacha-lech-a2.webp",
+     "url": "https://i.ytimg.com/vi/8_GGR67B4MU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "context": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "note": "audit-reject: verify failed: Shorts letterbox of three tiny stacked gacha result screens. Unreadable when shrunk, and too small and smeared. | audit: marginal - three PJSK 10-pull result screens from a \"400 pulls bakushi\" (salty gacha) short; small UI",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "all-perfect",
+   "code": "PJ22",
+   "name": "All Perfect!",
+   "meme": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "origin": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "all-perfect",
+    "name": "All Perfect!",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chỉ dùng khi đang Full Combo và lượt này chưa rớt combo. Bỏ hết Combo; cứ 3 Combo bỏ ra thì phá 1 lá đối thủ điều khiển, tối đa 2 lá.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "all-perfect-a1.webp",
+     "url": "https://i.ytimg.com/vi/UN1gcMW-FJ0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UN1gcMW-FJ0",
+     "context": "https://www.youtube.com/watch?v=UN1gcMW-FJ0",
+     "note": "audit-reject: verify failed: Right meme (a Project Sekai ALL PERFECT video thumbnail), but it is 16:9 with wide text. A centered square crop cuts 'ALL PERFECT' and the ヤミナベ title, and drops the Miku face on the left. | audit: PJSK player video thumbnail with big \"ALL PERFECT\" text, MASTER 37 badge, fingers on tablet; center crop trims text edges",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "choi-ngon-cai-hay-ngon-tro",
+   "code": "PJ23",
+   "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+   "meme": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "origin": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "choi-ngon-cai-hay-ngon-tro",
+    "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chọn 1. Ngón cái: đặt 1 Combo, 1 quái Sekai +300 ATK tới hết lượt. Ngón trỏ (cần từ 3 Combo): 1 quái Sekai được tấn công thêm 1 lần lượt này.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-a1.webp",
+     "url": "https://i.ytimg.com/vi/4_S9gN7W07I/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4_S9gN7W07I",
+     "context": "https://www.youtube.com/watch?v=4_S9gN7W07I",
+     "note": "audit-reject: verify failed: Right topic (finger player vs thumb player), but it is a Shorts frame with blurred side bars. The real content is only about 265px wide and low-res. | audit: \"Finger Player\" vs \"Thumb Player\" PJSK short thumbnail, hands only (no faces); center square keeps both panels",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-a2.webp",
+     "url": "https://i.ytimg.com/vi/HEJhf_ndToQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HEJhf_ndToQ",
+     "context": "https://www.youtube.com/watch?v=HEJhf_ndToQ",
+     "note": "audit-reject: verify failed: Right topic, but it is a two-panel YouTube thumbnail. A centered square crop splits both panels down the divider and cuts the 'FEWCHER' and 'BEST EN THUMB PLAYER' text. | audit: \"Index player vs EN thumb player\" YouTuber thumbnail (Fewcher), hands only; channel name text at top",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "leo-need-ready-steady",
+   "code": "PJ-E1",
+   "name": "Leo/need: Ready Steady",
+   "meme": "\"Ready Steady\" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/",
+   "origin": "\"Ready Steady\" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "leo-need-ready-steady",
+    "name": "Leo/need: Ready Steady",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Lớp Học\" + 1+ quái leoneed không phải Tuner. Khi được Synchro Summon: thêm 1 lá leoneed hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái leoneed khác không bị phá bởi hiệu ứng.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "leo-need-ready-steady-a1.webp",
+     "url": "https://safebooru.org/images/768/7634bd63e26ae3d522ca6d2471e422e91170f24a.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=5176834",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=5176834",
+     "note": "audit: Leo/need group fan art, all four with instruments, square. Note: the official \"Ready Steady\" 3DMV (youtube cj3y6DBjyvs) is Vivid BAD SQUAD x Miku, not Leo/need, so the card name may need a design check",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "leo-need-ready-steady-a2.webp",
+     "url": "https://safebooru.org/images/284/584edb9584af7e606e0b92f4f52b4172ebd7910a.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6100689",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6100689",
+     "note": "audit: official Leo/need live-performance CG (Ichika on guitar, band behind), 2048x1261",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 518,
+     "seen": true
+    },
+    {
+     "file": "leo-need-ready-steady-1.webp",
+     "url": "https://i.pinimg.com/originals/77/d2/46/77d2468727e54ac37a60e0858b1f0349.jpg",
+     "page": "https://www.pinterest.com/pin/583145851745584234/",
+     "context": "https://www.pinterest.com/pin/583145851745584234/",
+     "note": "audit-reject: 480x360 thumbnail with logo/title overlay; also shows Vivid BAD SQUAD, not Leo/need | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    }
+   ]
+  },
+  {
+   "id": "vivid-bad-squad-vuot-qua-rad-weekend",
+   "code": "PJ-E3",
+   "name": "Vivid BAD SQUAD: Vượt Qua RAD WEEKEND",
+   "meme": "Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/",
+   "origin": "Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "vivid-bad-squad-vuot-qua-rad-weekend",
+    "name": "Vivid BAD SQUAD: Vượt Qua RAD WEEKEND",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Đường Phố\" + 1+ quái vbs không phải Tuner. Lá này +200 ATK cho mỗi Combo. Khi đang Full Combo: được tấn công 2 lần mỗi Battle Phase.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2600,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "vivid-bad-squad-vuot-qua-rad-weekend-a1.webp",
+     "url": "https://safebooru.org/images/4184/239a94a44dcb457b4887884bff72df571da8cbb8.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4369957",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4369957",
+     "note": "audit: clean VBS group art (Kohane, An, Akito, Toya) sitting together, white bg",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 714,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "wonderlands-showtime-show-phai-tiep-tuc",
+   "code": "PJ-E4",
+   "name": "Wonderlands×Showtime: Show Phải Tiếp Tục",
+   "meme": "Wonderlands×Showtime: https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+   "origin": "Wonderlands×Showtime: https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "wonderlands-showtime-show-phai-tiep-tuc",
+    "name": "Wonderlands×Showtime: Show Phải Tiếp Tục",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"KAITO Sekai Xứ Sở Diệu Kỳ\" + 1+ quái wxs không phải Tuner. 1 lần/lượt: chọn 1 quái của đối thủ; tới hết lượt kế tiếp của đối thủ, nó không thể tấn công (\"ngồi xem show\"), rồi đặt 1 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "wonderlands-showtime-show-phai-tiep-tuc-a1.webp",
+     "url": "https://safebooru.org/images/4188/77efff7c33245086d5ddf86e5e7347bf4a5a5df3.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4373933",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4373933",
+     "note": "audit: WxS group fan art (Tsukasa, Rui with cat ears, chibi Emu and Nene), near-square, members close together",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 800,
+     "seen": true
+    },
+    {
+     "file": "wonderlands-showtime-show-phai-tiep-tuc-1.webp",
+     "url": "https://i.pinimg.com/originals/c6/74/d7/c674d7c721c2873b83b52eeec98d3bf2.jpg",
+     "page": "https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+     "context": "https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+     "note": "audit-ok (kept as fallback): Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1102,
+     "height": 565
+    }
+   ]
+  },
+  {
+   "id": "25-ji-nightcord-de-bai-hat-cuu-roi",
+   "code": "PJ-E5",
+   "name": "25-ji, Nightcord de.: Bài Hát Cứu Rỗi",
+   "meme": "25-ji, Nightcord de. (phát hành nhạc lúc \"25 giờ\"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+   "origin": "25-ji, Nightcord de. (phát hành nhạc lúc \"25 giờ\"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "25-ji-nightcord-de-bai-hat-cuu-roi",
+    "name": "25-ji, Nightcord de.: Bài Hát Cứu Rỗi",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Trống Rỗng\" + 1+ quái niigo không phải Tuner. Nhanh (1 lần/lượt): vô hiệu hiệu ứng của 1 quái đối thủ. Nếu đang Full Combo: phá quái đó luôn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2400,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "25-ji-nightcord-de-bai-hat-cuu-roi-a2.webp",
+     "url": "https://safebooru.org/images/3579/794029aa15fc3c8e8758c34f3e4f182cbef60730.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=3727542",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=3727542",
+     "note": "audit: niigo group in school uniforms, all four side by side",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 704,
+     "seen": true
+    },
+    {
+     "file": "25-ji-nightcord-de-bai-hat-cuu-roi-1.webp",
+     "url": "https://i.pinimg.com/736x/47/ac/77/47ac77f4ca8059302b0d02280d32ca76.jpg",
+     "page": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+     "context": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+     "note": "audit-reject: only Ena in a circular icon crop, not the niigo unit | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 736,
+     "height": 736
+    },
+    {
+     "file": "25-ji-nightcord-de-bai-hat-cuu-roi-a1.webp",
+     "url": "https://safebooru.org/images/4180/4a63a7dbdd5f3a088389e7e995c7551399df08bf.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4366003",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4366003",
+     "note": "audit-reject: verify failed: Looks AI-generated: garbled 'NIGHTCORD AT 25:00' heading, misspelled name tags ('Enanan', 'Ania'), and off character designs (Kanade has short hair). Low-quality and inaccurate. | audit: niigo group (Mizuki, Ena, Kanade, Mafuyu) in black with \"NIGHTCORD AT 25:00\" title and handles; edges trimmed slightly by square crop",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 756,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "minori-khong-bao-gio-bo-cuoc",
+   "code": "PJ26",
+   "name": "Minori Không Bao Giờ Bỏ Cuộc",
+   "meme": "\"shizuku & minori project sekai meme\": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/",
+   "origin": "\"shizuku & minori project sekai meme\": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "minori-khong-bao-gio-bo-cuoc",
+    "name": "Minori Không Bao Giờ Bỏ Cuộc",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Khi lá này sắp bị phá: có thể bỏ 3 Combo thay thế (\"chưa bỏ cuộc đâu\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "minori-khong-bao-gio-bo-cuoc-a1.webp",
+     "url": "https://safebooru.org/images/845/68173c0e63cc328492ea0da20edd7e7869385449.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7096960",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7096960",
+     "note": "audit: Minori with both fists up, eager determined smile; near-square",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 888,
+     "seen": true
+    },
+    {
+     "file": "minori-khong-bao-gio-bo-cuoc-a2.webp",
+     "url": "https://safebooru.org/images/3787/1503e0b6207f76d823cf54ae46511a76b175f6a2.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=3956346",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=3956346",
+     "note": "audit: cheerful Minori, clenched hand, clover; square, lowRes",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 768,
+     "height": 768,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "kohane-buon-ngu",
+   "code": "PJ28",
+   "name": "Kohane Buồn Ngủ",
+   "meme": "\"kohane pjsk sleepy meme\": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/",
+   "origin": "\"kohane pjsk sleepy meme\": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "kohane-buon-ngu",
+    "name": "Kohane Buồn Ngủ",
+    "tags": [
+     "sekai",
+     "vbs"
+    ],
+    "text": "Ở End Phase: nếu lượt này lá này không tấn công, đặt 1 Combo (\"ngủ gật mà vẫn tập\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 800,
+    "def": 1400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kohane-buon-ngu-a1.webp",
+     "url": "https://safebooru.org/images/4107/2849d7a83cde122bd87a9621554fbf185e2f46a4.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4292733",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4292733",
+     "note": "audit: Kohane dozing on An shoulder on a bench, eyes closed",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 754,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ena-chup-selfie",
+   "code": "PJ30",
+   "name": "Ena Chụp Selfie",
+   "meme": "Shinonome Ena (chưa chắc đúng cảnh selfie): https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+   "origin": "Shinonome Ena (chưa chắc đúng cảnh selfie): https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "ena-chup-selfie",
+    "name": "Ena Chụp Selfie",
+    "tags": [
+     "sekai",
+     "niigo"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Phép Sekai từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ena-chup-selfie-a1.webp",
+     "url": "https://safebooru.org/images/4012/e9abaf5f467252a41ca081dbebeef4ad254403db.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4192122",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4192122",
+     "note": "audit: Ena taking a selfie (seen through phone screen), peace sign, tongue out; pre-cropped to square around face",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "ena-chup-selfie-a2.webp",
+     "url": "https://safebooru.org/images/822/16687310ed726a3013575871b10713cfaab50fbe.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6636775",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6636775",
+     "note": "audit: Ena and Mizuki selfie, peace sign",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 626,
+     "seen": true
+    },
+    {
+     "file": "ena-chup-selfie-1.webp",
+     "url": "https://i.pinimg.com/originals/84/e3/dc/84e3dce1311172a3746984c59c646f1a.jpg",
+     "page": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+     "context": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+     "note": "audit-ok (kept as fallback): Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 960,
+     "height": 960
+    }
+   ]
+  },
+  {
+   "id": "mizuki-giu-bi-mat",
+   "code": "PJ31",
+   "name": "Mizuki Giữ Bí Mật",
+   "meme": "\"mizuki akiyama meme pjsk\": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/",
+   "origin": "\"mizuki akiyama meme pjsk\": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "mizuki-giu-bi-mat",
+    "name": "Mizuki Giữ Bí Mật",
+    "tags": [
+     "sekai",
+     "niigo"
+    ],
+    "text": "Lá này có thể được Triệu hồi Thường ở thế úp. Khi được lật ngửa: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mizuki-giu-bi-mat-a1.webp",
+     "url": "https://safebooru.org/images/4185/be67e7a3f54ca56fae5ed80715f444922338513e.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4371182",
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4371182",
+     "note": "audit: Mizuki winking with finger to lips (secret pose); small \"commission\" text bottom-left",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 813,
+     "height": 1028,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

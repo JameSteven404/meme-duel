@@ -1,0 +1,1004 @@
+{
+ "cards": [
+  {
+   "id": "rex-lapis-nham-than",
+   "code": "GI-E1",
+   "name": "Rex Lapis, Nham Thần",
+   "meme": "\"Zhongli is Rex Lapis\": https://www.pinterest.com/pin/123637952260294452/",
+   "origin": "\"Zhongli is Rex Lapis\": https://www.pinterest.com/pin/123637952260294452/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "rex-lapis-nham-than",
+    "name": "Rex Lapis, Nham Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] Quái Genshin khác của bạn không bị phá lần đầu mỗi lượt. [C4] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ, các quái còn lại của họ không thể tấn công tới hết lượt kế tiếp. [C6] Mỗi phản ứng của bạn cũng gây Kết Tinh.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2400,
+    "def": 3000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rex-lapis-nham-than-a2.webp",
+     "url": "https://i.ytimg.com/vi/4oBpaBEMBIM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4oBpaBEMBIM",
+     "context": "Character Demo - \"Zhongli: The Listener\" (Genshin Impact, official)",
+     "note": "audit: Zhongli official splash (demo title card), clean, face centered; logo cropped out",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rex-lapis-nham-than-a1.webp",
+     "url": "https://i.ytimg.com/vi/4oBpaBEMBIM/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=4oBpaBEMBIM",
+     "context": "Character Demo - \"Zhongli: The Listener\" (Genshin Impact, official)",
+     "note": "audit: Zhongli standing before the golden Rex Lapis dragon motif; darker, face smaller",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rex-lapis-nham-than-1.webp",
+     "url": "https://i.pinimg.com/originals/5c/d7/fe/5cd7fe5e9d24246a4d711f4a9941a4fc.jpg",
+     "page": "https://www.pinterest.com/pin/123637952260294452/",
+     "context": "https://www.pinterest.com/pin/123637952260294452/",
+     "note": "audit-reject: badcrop - 1000x3734 multi-panel fan comic strip with small text; square crop shows a random slice",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1000,
+     "height": 3734,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "raiden-shogun-loi-than",
+   "code": "GI-E2",
+   "name": "Raiden Shogun, Lôi Thần",
+   "meme": "\"Raiden Shogun Musou no Hitotachi\": https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+   "origin": "\"Raiden Shogun Musou no Hitotachi\": https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "raiden-shogun-loi-than",
+    "name": "Raiden Shogun, Lôi Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ đang có Dấu. [C4] Lá này được tấn công 2 lần mỗi Battle Phase. [C6] Hiệu ứng của đối thủ không thể chọn lá này làm mục tiêu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2600,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "raiden-shogun-loi-than-a1.webp",
+     "url": "https://i.ytimg.com/vi/mvrW4aKwAXw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mvrW4aKwAXw",
+     "context": "Character Demo - \"Raiden Shogun: Judgment of Euthymia\" (official)",
+     "note": "audit: Raiden drawing the Musou sword from her chest with purple lightning (official splash)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "raiden-shogun-loi-than-a2.webp",
+     "url": "https://i.ytimg.com/vi/_LryRd87a8k/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=_LryRd87a8k",
+     "context": "Raiden Shogun Musou no Hitotachi cutscene (Trial of Usurpation)",
+     "note": "audit: Raiden raising Musou no Hitotachi blade, cutscene frame; logo cropped out",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "raiden-shogun-loi-than-1.webp",
+     "url": "https://i.pinimg.com/originals/b0/56/93/b05693651b86d7627a2bbfa6fb5e6527.jpg",
+     "page": "https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+     "context": "https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+     "note": "audit-reject: wrong - dark fanart, Raiden tiny and seen from behind, not the Musou slash; 736x460",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 736,
+     "height": 460,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "barbatos-phong-than",
+   "code": "GI-E3",
+   "name": "Barbatos, Phong Thần",
+   "meme": "Bộ Bảy Archon: https://www.pinterest.com/pin/768637861452346550/",
+   "origin": "Bộ Bảy Archon: https://www.pinterest.com/pin/768637861452346550/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "barbatos-phong-than",
+    "name": "Barbatos, Phong Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: gây Khuếch Tán lên 1 quái đối thủ đang có Dấu, không cần tấn công. [C4] 1 lần/lượt: tách 1 nguyên liệu; trả 1 quái của đối thủ về tay. [C6] Quái anemo của bạn không bị phá bởi chiến đấu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2300,
+    "def": 2100
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "barbatos-phong-than-a1.webp",
+     "url": "https://i.ytimg.com/vi/TSsWsCdiiPI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TSsWsCdiiPI",
+     "context": "Character Demo - \"Venti: A Bard's Business\" (official)",
+     "note": "audit: official Venti splash with lyre, single subject",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "barbatos-phong-than-a2.webp",
+     "url": "https://i.ytimg.com/vi/TSsWsCdiiPI/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=TSsWsCdiiPI",
+     "context": "Character Demo - \"Venti: A Bard's Business\" (official)",
+     "note": "audit: Venti close-up with lyre (demo frame)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "barbatos-phong-than-1.webp",
+     "url": "https://i.pinimg.com/originals/2f/ce/8a/2fce8a82408cfd82ccbd32d5d3fef851.jpg",
+     "page": "https://www.pinterest.com/pin/768637861452346550/",
+     "context": "https://www.pinterest.com/pin/768637861452346550/",
+     "note": "audit-reject: badcrop - archon lineup fanart, centered square lands on Mavuika group, not Barbatos",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1800,
+     "height": 2070,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nahida-thao-than",
+   "code": "GI-E4",
+   "name": "Nahida, Thảo Thần",
+   "meme": "\"Nahida Memes\": https://mx.pinterest.com/pin/645703665345555087/",
+   "origin": "\"Nahida Memes\": https://mx.pinterest.com/pin/645703665345555087/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-thao-than",
+    "name": "Nahida, Thảo Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] Quái của đối thủ đang có Dấu Thảo không thể kích hoạt hiệu ứng. [C4] Mỗi khi bạn gây phản ứng Thảo (Thiêu Đốt, Nở Rộ, Sinh Trưởng): bốc 1 lá, 1 lần/lượt. [C6] 1 lần/lượt: đặt Dấu Thảo lên mọi quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2100,
+    "def": 2600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nahida-thao-than-a1.webp",
+     "url": "https://i.ytimg.com/vi/dpZhGzZ3hNc/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=dpZhGzZ3hNc",
+     "context": "Character Demo - \"Nahida: Boundless Bliss\" (official)",
+     "note": "audit: Nahida making the camera-frame E gesture (demo frame) - matches 'Nahida memes'",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "nahida-thao-than-a2.webp",
+     "url": "https://i.ytimg.com/vi/dpZhGzZ3hNc/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=dpZhGzZ3hNc",
+     "context": "Character Demo - \"Nahida: Boundless Bliss\" (official)",
+     "note": "audit: Nahida close-up on swing, clean",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "nahida-thao-than-1.webp",
+     "url": "https://i.pinimg.com/originals/f0/8b/63/f08b638a913a2210ed0eb6f7dcb1e08e.jpg",
+     "page": "https://mx.pinterest.com/pin/645703665345555087/",
+     "context": "https://mx.pinterest.com/pin/645703665345555087/",
+     "note": "audit-reject: badcrop - two stacked meme panels 724x1024; centered square cuts both panels and captions",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 724,
+     "height": 1024,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "furina-thuy-than",
+   "code": "GI-E5",
+   "name": "Furina, Thủy Thần",
+   "meme": "Bộ Bảy Archon (edit): https://www.pinterest.com/pin/615726580333766441/",
+   "origin": "Bộ Bảy Archon (edit): https://www.pinterest.com/pin/615726580333766441/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "furina-thuy-than",
+    "name": "Furina, Thủy Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: khi bạn nhận sát thương, hồi lại một nửa số đó. [C4] Quái hydro của bạn +500 ATK. [C6] 1 lần/lượt: tách 1 nguyên liệu; gây Bốc Hơi lên đòn tấn công kế tiếp của bạn trong lượt này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "furina-thuy-than-a1.webp",
+     "url": "https://i.ytimg.com/vi/EN79SfbcvIE/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=EN79SfbcvIE",
+     "context": "Character Demo - \"Furina: All the World's a Stage\" (official)",
+     "note": "audit: Furina close-up on stage (official demo), clean",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "furina-thuy-than-a2.webp",
+     "url": "https://i.ytimg.com/vi/EN79SfbcvIE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=EN79SfbcvIE",
+     "context": "Character Demo - \"Furina: All the World's a Stage\" (official)",
+     "note": "audit: Furina with bubbles and top hat (demo title frame), logo cropped out",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "furina-thuy-than-1.webp",
+     "url": "https://i.pinimg.com/originals/41/bf/d1/41bfd1ecbed9f2061c5433ca5dd92996.jpg",
+     "page": "https://www.pinterest.com/pin/615726580333766441/",
+     "context": "https://www.pinterest.com/pin/615726580333766441/",
+     "note": "audit-reject: broken - almost all-black TikTok frame with only a watermark, 256x512",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 256,
+     "height": 512,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "qiqi-quen-mat-roi",
+   "code": "GI23",
+   "name": "Qiqi Quên Mất Rồi",
+   "meme": "Đoạn giới thiệu Qiqi \"Icy Resurrection\": https://www.pinterest.com/pin/582371795561956648/",
+   "origin": "Đoạn giới thiệu Qiqi \"Icy Resurrection\": https://www.pinterest.com/pin/582371795561956648/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "qiqi-quen-mat-roi",
+    "name": "Qiqi Quên Mất Rồi",
+    "tags": [
+     "genshin",
+     "cryo"
+    ],
+    "text": "Mỗi ván 1 lần: khi lá này bị phá, triệu hồi đặc biệt nó lại ở thế thủ (\"quên là mình đã chết\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "qiqi-quen-mat-roi-a1.webp",
+     "url": "https://i.ytimg.com/vi/_ndVJlqBYLY/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=_ndVJlqBYLY",
+     "context": "New Character Demo - \"Qiqi: Icy Resurrection\" (official)",
+     "note": "audit: Qiqi from 'Icy Resurrection' teaser, centered, Genshin logo panel removed",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "qiqi-quen-mat-roi-a2.webp",
+     "url": "https://i.ytimg.com/vi/_ndVJlqBYLY/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=_ndVJlqBYLY",
+     "context": "New Character Demo - \"Qiqi: Icy Resurrection\" (official)",
+     "note": "audit: Qiqi in-game holding her talisman (same teaser)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "qiqi-quen-mat-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/18/dc/ef/18dcef9d053dd7dd4eebc36c80348fee.jpg",
+     "page": "https://www.pinterest.com/pin/582371795561956648/",
+     "context": "https://www.pinterest.com/pin/582371795561956648/",
+     "note": "audit-reject: badcrop - Qiqi at left third with big Genshin logo; centered square cuts Qiqi, keeps half the logo",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "wanderer-va-cai-mu-to",
+   "code": "GI24",
+   "name": "Wanderer Và Cái Mũ To",
+   "meme": "\"I would like his hat\": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+   "origin": "\"I would like his hat\": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "wanderer-va-cai-mu-to",
+    "name": "Wanderer Và Cái Mũ To",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "Lá này không bị ảnh hưởng bởi Phép Trang bị của đối thủ. Nếu mọi quái của đối thủ đều đang có Dấu nguyên tố, lá này được tấn công trực tiếp (\"bay qua đầu\").",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "wanderer-va-cai-mu-to-a1.webp",
+     "url": "https://i.ytimg.com/vi/NHEE_-87mNE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NHEE_-87mNE",
+     "context": "Character Demo - \"Wanderer: Of Solitude Past and Present\" (official)",
+     "note": "audit: Wanderer under his huge hat (official demo title frame), logo cropped out; hat brim slightly cut at edges",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "wanderer-va-cai-mu-to-1.webp",
+     "url": "https://i.pinimg.com/originals/96/82/75/968275e1ec2ca58e1647bbb4562b761b.jpg",
+     "page": "https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+     "context": "https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+     "note": "audit-reject: watermark - tiny chibi heads in mostly black TikTok frame with watermark, 576x576",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 576,
+     "height": 576,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "uoc-gi-minh-la-slime",
+   "code": "GI25",
+   "name": "Ước Gì Mình Là Slime",
+   "meme": "\"I wish I was that slime\": https://www.pinterest.com/pin/655836764483604180/",
+   "origin": "\"I wish I was that slime\": https://www.pinterest.com/pin/655836764483604180/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "uoc-gi-minh-la-slime",
+    "name": "Ước Gì Mình Là Slime",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi được triệu hồi: chọn 1 nguyên tố; lá này mang tag nguyên tố đó. Khi làm nguyên liệu Xyz cho quái Genshin, lá này được tính là 4 sao.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "uoc-gi-minh-la-slime-a1.webp",
+     "url": "https://i.ytimg.com/vi/kcQ_sfsAXYI/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=kcQ_sfsAXYI",
+     "context": "Genshin Impact | Slime Attacks and Animations",
+     "note": "audit: neutral Anemo Slime in-game, no Klee; small UID text bottom-right edge",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "uoc-gi-minh-la-slime-1.webp",
+     "url": "https://i.pinimg.com/736x/c6/2b/41/c62b4198a4f17255838653a8420f3bab.jpg",
+     "page": "https://www.pinterest.com/pin/655836764483604180/",
+     "context": "https://www.pinterest.com/pin/655836764483604180/",
+     "note": "audit-reject: unsafe - Klee (child character) on slime with creepy 'I wish I was that slime' caption; also watermark, 700x437",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 700,
+     "height": 437,
+     "seen": true
+    },
+    {
+     "file": "uoc-gi-minh-la-slime-a2.webp",
+     "url": "https://i.ytimg.com/vi/kcQ_sfsAXYI/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kcQ_sfsAXYI",
+     "context": "Genshin Impact | Slime Attacks and Animations",
+     "note": "audit-reject: verify failed: Only 480px, with blurred letterbox bars. The slime icon grid is a thin strip in the middle and is too small at card size. | audit: lineup of all 8 elemental slime icons on blurred background; source only 480x360 (hqdefault)",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "khai-pha-gia-luc-thung-rac",
+   "code": "HY1",
+   "name": "Khai Phá Giả Lục Thùng Rác",
+   "meme": "Thùng rác Belobog mà Khai Phá Giả hay lục (merch): https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/",
+   "origin": "Thùng rác Belobog mà Khai Phá Giả hay lục (merch): https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "khai-pha-gia-luc-thung-rac",
+    "name": "Khai Phá Giả Lục Thùng Rác",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "1 lần/lượt: thêm 1 Phép từ mộ của bạn lên tay, trừ lá có giới hạn 1 bản/bộ (\"lục thùng rác ở Belobog\"). Lượt đó bạn không thể kích hoạt Phép cùng tên.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "khai-pha-gia-luc-thung-rac-a1.webp",
+     "url": "https://i.ytimg.com/vi/M02WlP-ZwD4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=M02WlP-ZwD4",
+     "context": "Honkai Star Rail Animation: TRASH CAN SONG (fan animation)",
+     "note": "audit: chibi Trailblazer (Stelle) sitting in a Belobog trash can with ukulele (fan animation thumbnail)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "khai-pha-gia-luc-thung-rac-a2.webp",
+     "url": "https://i.ytimg.com/vi/ziAkEMEJ8_Y/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=ziAkEMEJ8_Y",
+     "context": "stelle's first trash can (in-game Belobog trash can)",
+     "note": "audit: in-game Stelle opening the Belobog trash can (with game subtitle)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "kuru-kuru-kururin",
+   "code": "HY2",
+   "name": "Kuru Kuru Kururin!",
+   "meme": "Herta \"kuru kuru kururin\": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+   "origin": "Herta \"kuru kuru kururin\": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "kuru-kuru-kururin",
+    "name": "Kuru Kuru Kururin!",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Herta. Nhanh (1 lần/lượt): chọn 1 quái mặt ngửa trên sân, đổi thế của nó (\"xoay vòng vòng\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kuru-kuru-kururin-a1.webp",
+     "url": "https://i.ytimg.com/vi/NY0ffyEu6uo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NY0ffyEu6uo",
+     "context": "Kuru Kuru Kururin - Raphiiel (spinning chibi Herta)",
+     "note": "audit: the actual kuru kuru spinning chibi Herta puppet frame, clean white bg",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kuru-kuru-kururin-a2.webp",
+     "url": "https://i.ytimg.com/vi/NY0ffyEu6uo/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=NY0ffyEu6uo",
+     "context": "Kuru Kuru Kururin - Raphiiel (spinning chibi Herta)",
+     "note": "audit: another spin frame of the same kuru kuru animation",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kuru-kuru-kururin-1.webp",
+     "url": "https://i.pinimg.com/originals/58/9f/3d/589f3db6306a0e2cbd30a3a1df9101d8.jpg",
+     "page": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+     "context": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+     "note": "audit-reject: watermark - busy edit collage with several @herbheaven watermarks; not the kuru kuru spin",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1200,
+     "height": 1200,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "mommy-kafka",
+   "code": "HY3",
+   "name": "Mommy Kafka",
+   "meme": "\"Mommy Kafka\": https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+   "origin": "\"Mommy Kafka\": https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "mommy-kafka",
+    "name": "Mommy Kafka",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: đổi 1 quái của đối thủ từ 4 sao trở xuống sang thế thủ (\"ngoan, nghe lời\"); lượt này bạn được dùng nó làm nguyên liệu Synchro cho quái HoYo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mommy-kafka-a1.webp",
+     "url": "https://i.ytimg.com/vi/AEUffI4nAIM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AEUffI4nAIM",
+     "context": "Kafka Trailer - \"A Dramatic Irony\" (Honkai: Star Rail, official)",
+     "note": "audit: Kafka smiling official trailer key art; faint logo tip at left edge",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "mommy-kafka-a2.webp",
+     "url": "https://i.ytimg.com/vi/AEUffI4nAIM/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=AEUffI4nAIM",
+     "context": "Kafka Trailer - \"A Dramatic Irony\" (Honkai: Star Rail, official)",
+     "note": "audit: Kafka adjusting her sunglasses (trailer frame), darker",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "mommy-kafka-1.webp",
+     "url": "https://i.pinimg.com/originals/73/c7/13/73c713874a559f59c3ca118ef2b829b3.jpg",
+     "page": "https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+     "context": "https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+     "note": "audit-reject: watermark - TikTok frame with caption and watermark, letterboxed, 576x1024",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 576,
+     "height": 1024,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "sparkle-la-goat",
+   "code": "HY8",
+   "name": "Sparkle Là Goat",
+   "meme": "\"Sparkle is the goat\": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+   "origin": "\"Sparkle is the goat\": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "sparkle-la-goat",
+    "name": "Sparkle Là Goat",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi làm nguyên liệu Synchro cho quái HoYo, lá này được coi là Tuner (\"diễn viên đóng thế\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "sparkle-la-goat-a1.webp",
+     "url": "https://i.ytimg.com/vi/RC6wQ-75uQU/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=RC6wQ-75uQU",
+     "context": "Sparkle Trailer - \"Monodrama\" (Honkai: Star Rail, official)",
+     "note": "audit: Sparkle with her fox mask (official trailer frame)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "sparkle-la-goat-a2.webp",
+     "url": "https://i.ytimg.com/vi/RC6wQ-75uQU/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=RC6wQ-75uQU",
+     "context": "Sparkle Trailer - \"Monodrama\" (Honkai: Star Rail, official)",
+     "note": "audit: Sparkle smiling close-up with mask (trailer frame)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "sparkle-la-goat-1.webp",
+     "url": "https://i.pinimg.com/originals/56/8c/14/568c149bb7abd7400bfd018d05d93f96.jpg",
+     "page": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+     "context": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+     "note": "audit-reject: wrong - 'Aeons in Penacony' fanart; Sparkle is not in it",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 865,
+     "height": 640,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "di-danh-bac-thoi",
+   "code": "HY9",
+   "name": "Đi Đánh Bạc Thôi",
+   "meme": "\"love is in the air? wrong, let's go gambling\" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ (ideas)",
+   "origin": "\"love is in the air? wrong, let's go gambling\" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ (ideas)",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "di-danh-bac-thoi",
+    "name": "Đi Đánh Bạc Thôi",
+    "tags": [
+     "hoyo",
+     "hsr",
+     "brainrot"
+    ],
+    "text": "Aventurine. 1 lần/lượt: tung 1 đồng xu. Ngửa: bốc 2 lá, rồi gửi 1 lá trên tay xuống mộ. Sấp: gửi 1 lá trên tay xuống mộ. Lá này cũng tính là lá Brainrot cho các hiệu ứng liên quan đến tung đồng xu (ví dụ \"Thuật Toán Đề Xuất\"). Liên kết HoYoverse × Brainrot.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "di-danh-bac-thoi-a1.webp",
+     "url": "https://i.ytimg.com/vi/kKj16KPl0jg/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=kKj16KPl0jg",
+     "context": "Aventurine Trailer - \"The Golden Touch\" (Honkai: Star Rail, official)",
+     "note": "audit: Aventurine grinning in casino with slot machines (official trailer) - gambling vibe",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "di-danh-bac-thoi-a2.webp",
+     "url": "https://i.ytimg.com/vi/kKj16KPl0jg/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=kKj16KPl0jg",
+     "context": "Aventurine Trailer - \"The Golden Touch\" (Honkai: Star Rail, official)",
+     "note": "audit: Aventurine with chip halo (official trailer)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "doan-tau-astral-express",
+   "code": "HY10",
+   "name": "Đoàn Tàu Astral Express",
+   "meme": "Meme mèo Himeko trên tàu Astral Express: https://www.pinterest.com/pin/himeko4--634937247490420314/",
+   "origin": "Meme mèo Himeko trên tàu Astral Express: https://www.pinterest.com/pin/himeko4--634937247490420314/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "doan-tau-astral-express",
+    "name": "Đoàn Tàu Astral Express",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Sức Bền lên lá này, tối đa 6; có thêm thì mất (\"tràn nhựa\"). Quái HoYo +200 ATK.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "doan-tau-astral-express-a1.webp",
+     "url": "https://i.ytimg.com/vi/Ye4qk1SW9TE/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=Ye4qk1SW9TE",
+     "context": "Himeko Trailer - \"Star Chaser\" (Himeko on the Astral Express locomotive)",
+     "note": "audit: Himeko on the Astral Express locomotive in space (official trailer), letterbox removed",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "doan-tau-astral-express-1.webp",
+     "url": "https://i.pinimg.com/736x/13/fb/d7/13fbd7bfbfbfa4e41ae8cf04fa9f382b.jpg",
+     "page": "https://www.pinterest.com/pin/himeko4--634937247490420314/",
+     "context": "https://www.pinterest.com/pin/himeko4--634937247490420314/",
+     "note": "audit-reject: blurry - correct Himeko cat meme but 402x542 low-res; kept as fallback",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 402,
+     "height": 542,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "di-quay-ngoc-sao",
+   "code": "HY11",
+   "name": "Đi Quay Ngọc Sao",
+   "meme": "\"Pulling for Jade\" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+   "origin": "\"Pulling for Jade\" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "di-quay-ngoc-sao",
+    "name": "Đi Quay Ngọc Sao",
+    "tags": [
+     "hoyo",
+     "genshin"
+    ],
+    "text": "Thêm 1 quái HoYo hoặc Genshin từ bộ lên tay. Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 2 Pity lên lá đó. Liên kết HoYoverse × Genshin.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "di-quay-ngoc-sao-a2.webp",
+     "url": "https://i.ytimg.com/vi/Ch_y9LXSRWU/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=Ch_y9LXSRWU",
+     "context": "5 star warp special music | Honkai: Star Rail (Pom-Pom warp intro / Seele 5-star result)",
+     "note": "audit: 5-star warp result screen (Seele), gacha context; small name tag at left",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "di-quay-ngoc-sao-1.webp",
+     "url": "https://i.pinimg.com/originals/1b/e7/5c/1be75cb5007a162253f7fe1daeef2b9f.jpg",
+     "page": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+     "context": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+     "note": "audit-reject: unsafe - top half is a webcam of a non-famous private streamer, would land in the square crop",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 920,
+     "height": 1632,
+     "seen": true
+    },
+    {
+     "file": "di-quay-ngoc-sao-a1.webp",
+     "url": "https://i.ytimg.com/vi/Ch_y9LXSRWU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ch_y9LXSRWU",
+     "context": "5 star warp special music | Honkai: Star Rail (Pom-Pom warp intro / Seele 5-star result)",
+     "note": "audit-reject: verify failed: Pom-Pom close-up does not clearly read as pulling for Stellar Jade; wrong focus for the card. | audit: Pom-Pom warp intro frame, no real people",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "thua-50-50-cho-bailu-roi",
+   "code": "HY12",
+   "name": "Thua 50/50 Cho Bailu Rồi",
+   "meme": "\"i lost my 50/50 to bailu bro\": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+   "origin": "\"i lost my 50/50 to bailu bro\": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "thua-50-50-cho-bailu-roi",
+    "name": "Thua 50/50 Cho Bailu Rồi",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "Khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng: bạn bốc 1 lá (\"thấy người ta trúng nên quay theo\"). Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 3 Pity lên lá đó.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thua-50-50-cho-bailu-roi-a1.webp",
+     "url": "https://i.ytimg.com/vi/g2ciwy6nxTY/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=g2ciwy6nxTY",
+     "context": "Bailu Trailer - \"In Torrid Heat\" (Honkai: Star Rail, official)",
+     "note": "audit: smug Bailu (official trailer); not the warp-result screen itself",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "thua-50-50-cho-bailu-roi-a2.webp",
+     "url": "https://i.ytimg.com/vi/g2ciwy6nxTY/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=g2ciwy6nxTY",
+     "context": "Bailu Trailer - \"In Torrid Heat\" (Honkai: Star Rail, official)",
+     "note": "audit: Bailu playful mid-air (official trailer)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "thua-50-50-cho-bailu-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/7f/a2/ea/7fa2eaa8c5ee239690972d7ec3ae08f9.jpg",
+     "page": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+     "context": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+     "note": "audit-reject: wrong - text-wall TikTok frame, Bailu does not appear",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1080,
+     "height": 1920,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tiem-bang-dia-random-play",
+   "code": "HY16",
+   "name": "Tiệm Băng Đĩa Random Play",
+   "meme": "\"Just Another Day At The Video Store\": https://www.pinterest.com/pin/4602045590254615040/",
+   "origin": "\"Just Another Day At The Video Store\": https://www.pinterest.com/pin/4602045590254615040/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "tiem-bang-dia-random-play",
+    "name": "Tiệm Băng Đĩa Random Play",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 lần/lượt: bỏ 1 Sức Bền; cho xem 1 quái HoYo trên tay; thêm 1 quái HoYo khác tên, cùng số sao, từ bộ lên tay, rồi xáo lá vừa cho xem vào bộ (\"cho thuê băng\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tiem-bang-dia-random-play-a1.webp",
+     "url": "https://i.ytimg.com/vi/spZpw5SJqM4/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=spZpw5SJqM4",
+     "context": "Random Play Video Store free roam (Zenless Zone Zero in-game)",
+     "note": "audit: Belle inside Random Play in front of tape shelves (in-game, HUD mostly cropped)",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "tiem-bang-dia-random-play-a2.webp",
+     "url": "https://i.ytimg.com/vi/F8LFbkYkbIw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=F8LFbkYkbIw",
+     "context": "Random Play Anniversary Sale | ZZZ HoYoFair recap (key art)",
+     "note": "audit-reject: verify failed: Cropped 1st-anniversary promo with the title text cut off ('dom...y 1st Anniversary'). It shows a cinema, not the video store. | audit: Random Play anniversary key art (agents in cinema seats); logo partly at bottom-left",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "cards": [
+  {
+   "id": "elysia-tieu-tien-hong",
+   "code": "HY20",
+   "name": "Elysia, Tiểu Tiên Hồng",
+   "meme": "\"Elysia meme\": https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+   "origin": "\"Elysia meme\": https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "elysia-tieu-tien-hong",
+    "name": "Elysia, Tiểu Tiên Hồng",
+    "tags": [
+     "hoyo",
+     "hi3"
+    ],
+    "text": "Khi lá này bị chọn làm mục tiêu tấn công: hồi LP bằng một nửa ATK của quái tấn công (\"ai mà nỡ đánh\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "elysia-tieu-tien-hong-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=9yOBQFs9HZY",
+     "context": "Frame 0:06 trailer chính thức HI3 \"New S-rank Battlesuit [Miss Pink Elf]\" (kênh Honkai Impact 3rd): splash Elysia Miss Pink Elf",
+     "note": "audit: official Elysia Miss Pink Elf splash frame, 1080p, letterbox trimmed, square crop on Elysia; meme collage had no clean single panel",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "elysia-tieu-tien-hong-a2.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=9yOBQFs9HZY",
+     "context": "Frame 1:02 cùng trailer: concept art Elysia mỉm cười",
+     "note": "audit: official concept portrait of smiling Elysia, square crop centered on face",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "elysia-tieu-tien-hong-1.webp",
+     "url": "https://i.pinimg.com/originals/0a/73/4d/0a734d40b3499c8171b27e27ff541692.jpg",
+     "page": "https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+     "context": "https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+     "note": "audit-reject: badcrop: 540x960 4-panel collage, square crop splits panels | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 540,
+     "height": 960
+    }
+   ]
+  },
+  {
+   "id": "herta-that-khong-phai-con-roi",
+   "code": "HY-E2",
+   "name": "Herta Thật, Không Phải Con Rối",
+   "meme": "\"Kuru kuru\": https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+   "origin": "\"Kuru kuru\": https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "herta-that-khong-phai-con-roi",
+    "name": "Herta Thật, Không Phải Con Rối",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. 1 lần/lượt: bỏ 1 Sức Bền; đổi thế mọi quái của đối thủ (\"kuru kuru cả sân\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "herta-that-khong-phai-con-roi-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=DDegYwntt8w",
+     "context": "Frame 0:01.8 \"Honkai: Star Rail Official - Herta Kuru Kuru Kururin [Ad Version]\": Herta + chữ \"kuru kuru\" + sticker chibi",
+     "note": "audit: official HSR Kuru Kuru ad frame, 1080p source; square crop keeps Herta face and \"Kur(u)\" caption",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "herta-that-khong-phai-con-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/5c/3f/17/5c3f1766ddabb9ed50e0a7a5655c061c.jpg",
+     "page": "https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+     "context": "https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+     "note": "audit-reject: blurry: upscaled TikTok frame with blurred letterbox | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1080,
+     "height": 1920
+    }
+   ]
+  },
+  {
+   "id": "am-nguyet",
+   "code": "HY-E4",
+   "name": "Ẩm Nguyệt",
+   "meme": "Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/",
+   "origin": "Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "am-nguyet",
+    "name": "Ẩm Nguyệt",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 2+ quái HoYo không phải Tuner. Bỏ 4 Sức Bền: lá này được tấn công mọi quái của đối thủ, mỗi quái 1 lần, trong lượt này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 9,
+    "atk": 3000,
+    "def": 2400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "am-nguyet-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=Dbc6E41mHdo",
+     "context": "Frame 0:41 trailer chính thức \"Dan Heng • Imbibitor Lunae Trailer - The Prodigal's Return\" (kênh Honkai: Star Rail): title card có rồng",
+     "note": "audit: official 1080p trailer title card, square crop keeps Imbibitor Lunae + dragon",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "am-nguyet-1.webp",
+     "url": "https://i.pinimg.com/736x/14/b7/72/14b772daed546fabb36ddb960e1a68de.jpg",
+     "page": "https://www.pinterest.com/pin/670473463300358367/",
+     "context": "https://www.pinterest.com/pin/670473463300358367/",
+     "note": "audit-reject: blurry: 498x281 GIF frame | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 498,
+     "height": 281
+    }
+   ]
+  },
+  {
+   "id": "topaz-va-numby",
+   "code": "HY25",
+   "name": "Topaz Và Numby",
+   "meme": "\"Topaz and Numby Art\": https://www.pinterest.com/pin/683421312231536802/",
+   "origin": "\"Topaz and Numby Art\": https://www.pinterest.com/pin/683421312231536802/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "topaz-va-numby",
+    "name": "Topaz Và Numby",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi 1 \"Token Numby\" (Tuner, L1 500/500, heo vàng) lên sân của bạn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "topaz-va-numby-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=Vf8xtB9k9Ws",
+     "context": "Frame 0:30 trailer chính thức \"Topaz & Numby Trailer — Expert Tutorial\" (kênh Honkai: Star Rail): title card Topaz + Numby",
+     "note": "audit: official 1080p frame with Topaz and Numby name cards, Numby in foreground",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "topaz-va-numby-a2.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=Vf8xtB9k9Ws",
+     "context": "Frame 1:11 cùng trailer: Topaz cười, tai vàng của Numby ở dưới",
+     "note": "audit: official 1080p frame; Topaz face, Numby partly visible",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "roi-den-roi-den-roi-den-roi",
+   "code": "RL1",
+   "name": "Rồi Đến Rồi Đến Rồi Đến Rồi Đến…",
+   "meme": "Video có tiêu đề lặp \"Rồi đến\" 12 lần: https://www.youtube.com/watch?v=nfjrUTTchfw",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "roi-den-roi-den-roi-den-roi",
+    "name": "Rồi Đến Rồi Đến Rồi Đến Rồi Đến…",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "roi-den-roi-den-roi-den-roi-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=nfjrUTTchfw",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): 🔁📱🔁 + \"RỒI ĐẾN… RỒI ĐẾN…\" lặp 7 dòng",
+     "note": "audit: generated text-sticker; source video is a reaction compilation full of private faces, no usable frame",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "toi-ghet-loai-rickroll-moi-nay-tren",
+   "code": "RL4",
+   "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+   "meme": "https://www.youtube.com/watch?v=5EqKGBuRIhc (983 nghìn). Cụm \"Rickroll\" đã khoá cho Q6; lá này là lá liên kết.",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "toi-ghet-loai-rickroll-moi-nay-tren",
+    "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+    "kind": "monster",
+    "tags": [
+     "reels",
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-ghet-loai-rickroll-moi-nay-tren-a1.webp",
+     "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+     "context": "Rick Astley - Never Gonna Give You Up (official MV) frame: Rick cười trước tường gạch xanh",
+     "note": "audit: famous Rick Astley MV still (different frame from rickroll-2), pillarbox cropped to 720 square",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-ghet-loai-rickroll-moi-nay-tren-a2.webp",
+     "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+     "context": "Rick Astley - Never Gonna Give You Up (official MV) frame: Rick hát bên micro",
+     "note": "audit: famous Rick Astley MV still, 720 square",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "xem-tiktok-viet-nam-vi-toi-la",
+   "code": "RL5",
+   "name": "Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn",
+   "meme": "https://www.youtube.com/watch?v=z7bXL1emQz8",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "xem-tiktok-viet-nam-vi-toi-la",
+    "name": "Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "xem-tiktok-viet-nam-vi-toi-la-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=z7bXL1emQz8",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): 🌙📱👆🌀 \"3:47 SÁNG / vẫn lướt TikTok Việt Nam / DOOMSCROLLER NỔI LOẠN\"",
+     "note": "audit: generated doomscrolling text-sticker; source video only has private faces",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "nha-rang-tao-noi-dung",
+   "code": "RL6",
+   "name": "Nhà Ráng Tạo Nội Dung",
+   "meme": "Chơi chữ \"nhà sáng tạo nội dung\": https://www.youtube.com/watch?v=IR9qGlzXtMk (2,6 triệu, video Reels nhiều view nhất kênh)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nha-rang-tao-noi-dung",
+    "name": "Nhà Ráng Tạo Nội Dung",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nha-rang-tao-noi-dung-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=IR9qGlzXtMk",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): 💡🤳🎬😓 \"NHÀ ~~SÁNG~~ RÁNG TẠO NỘI DUNG\"",
+     "note": "audit: generated pun text-sticker; source video only has private faces",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "nhung-reels-nay-khong-he-real",
+   "code": "RL7",
+   "name": "Những Reels Này Không Hề Real",
+   "meme": "https://www.youtube.com/watch?v=BEIZRKajQls",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-reels-nay-khong-he-real",
+    "name": "Những Reels Này Không Hề Real",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-reels-nay-khong-he-real-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=BEIZRKajQls",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): 🤖🎞🤥 \"REELS ≠ REAL\"",
+     "note": "audit: generated text-sticker; source video only has private faces",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "nhung-reels-bi-toi-lang-quen-tu",
+   "code": "RL9",
+   "name": "Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước",
+   "meme": "https://www.youtube.com/watch?v=DpM78bbthTQ",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-reels-bi-toi-lang-quen-tu",
+    "name": "Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-reels-bi-toi-lang-quen-tu-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=DpM78bbthTQ",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): 🕸📁🕸 \"ĐÃ LƯU / 247 reels · chưa xem lại / 2 tháng trước\"",
+     "note": "audit: generated dusty-saved-folder sticker; avoids real deadly-explosion news footage",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-reels-bi-toi-lang-quen-tu-1.webp",
+     "url": "https://i.ytimg.com/vi/DpM78bbthTQ/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DpM78bbthTQ",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit: ok per verdict but blurry 4:3 and looks like real deadly house-explosion news footage (sensitive); prefer a1 | Đã xem: nhà nổ tung. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  {
+   "id": "lop-hoc-tren-tiktok-la-mot-thu",
+   "code": "RL10",
+   "name": "Lớp Học Trên TikTok Là Một Thứ Gì Đó",
+   "meme": "https://www.youtube.com/watch?v=geRD5RZeMAQ (1,1 triệu)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "lop-hoc-tren-tiktok-la-mot-thu",
+    "name": "Lớp Học Trên TikTok Là Một Thứ Gì Đó",
+    "kind": "monster",
+    "tags": [
+     "reels",
+     "sinh-vien"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "lop-hoc-tren-tiktok-la-mot-thu-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=geRD5RZeMAQ",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): khung bảng đen 🏫📱🤡 \"LỚP HỌC TRÊN TIKTOK là một thứ gì đó…\"",
+     "note": "audit: generated chalkboard sticker; classroom frames show private minors",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "nhung-ngon-ngu-instagram-de-hieu-ma",
+   "code": "RL13",
+   "name": "Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra",
+   "meme": "https://www.youtube.com/watch?v=GguC6lfAcqE",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-ngon-ngu-instagram-de-hieu-ma",
+    "name": "Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-ngon-ngu-instagram-de-hieu-ma-a1.webp",
+     "url": null,
+     "page": "https://www.youtube.com/watch?v=GguC6lfAcqE",
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Black + Segoe UI Emoji): nền gradient Instagram 👀❤💬🙈🔥😏 \"NGÔN NGỮ INSTAGRAM / hiểu mà không cần nói ra\"",
+     "note": "audit: generated emoji body-language sticker, no real people",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "xem-tiktok-da-giup-toi-co-iphone",
+   "code": "RL14",
+   "name": "Xem Tiktok Đã Giúp Tôi Có iPhone 16",
+   "meme": "https://www.youtube.com/watch?v=eto8p5R-_hk (1,5 triệu)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "xem-tiktok-da-giup-toi-co-iphone",
+    "name": "Xem Tiktok Đã Giúp Tôi Có iPhone 16",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "xem-tiktok-da-giup-toi-co-iphone-a1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/IPhone_16_packaging_%282025-12-01%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:IPhone_16_packaging_(2025-12-01).jpg",
+     "context": "Wikimedia Commons (CC0): hộp iPhone 16 trên bàn gỗ",
+     "note": "audit: iPhone 16 box product photo, CC0, 1280px thumb cropped square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "xem-tiktok-da-giup-toi-co-iphone-a2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Back_view_of_iPhone_16_Ultramarine.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Back_view_of_iPhone_16_Ultramarine.jpg",
+     "context": "Wikimedia Commons (CC BY-SA 4.0): mặt lưng iPhone 16 Ultramarine cầm trên tay",
+     "note": "audit: iPhone 16 back photo, CC BY-SA 4.0 (attribution needed), square crop",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

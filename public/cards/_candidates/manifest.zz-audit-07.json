@@ -1,0 +1,405 @@
+{
+ "cards": [
+  {
+   "id": "rush-b-khong-dung",
+   "code": "5B5",
+   "name": "Rush B Không Dừng",
+   "meme": "Meme \"Rush B\" của cộng đồng CS (chỉ lấy hai chữ \"Rush B\", bỏ phần chửi tục đi kèm)",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "rush-b-khong-dung",
+    "name": "Rush B Không Dừng",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rush-b-khong-dung-a1.webp",
+     "url": "https://primagames.com/wp-content/uploads/2022/07/CSGO-Terrorist-Feature.jpg",
+     "page": "https://primagames.com/tips/all-dust-2-callouts-in-csgo-map-guide",
+     "context": "Ảnh key art CS:GO chính thức (Valve): hai Terrorist cầm AK lao qua hành lang/đường hầm kiểu Dust. Không có chữ tục.",
+     "note": "audit: Đã xem: phe T cầm AK đẩy qua hành lang đá, gần giống cảnh rush qua hầm B. Không có chữ. Cắt vuông ở giữa vẫn giữ được người T phía trước.",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "clutch-1-danh-5",
+   "code": "5B7",
+   "name": "Clutch 1 Đánh 5",
+   "meme": "Khoảnh khắc \"clutch 1v5\" mà caster gào trên sóng",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "clutch-1-danh-5",
+    "name": "Clutch 1 Đánh 5",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "clutch-1-danh-5-a1.webp",
+     "url": "https://i.ytimg.com/vi/bjWoZdtufFc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bjWoZdtufFc",
+     "context": "Thumbnail clip donk 1v5 (Spirit vs Vitality, BLAST Hong Kong 2025), donk là tuyển thủ CS nổi tiếng.",
+     "note": "audit: Đã xem: donk gào và giơ nắm đấm, có chữ '1V5'. Đã cắt sẵn hình vuông 720px theo khuôn mặt (chữ chỉ còn một phần).",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "clutch-1-danh-5-a2.webp",
+     "url": "https://hawk.live/storage/images/posts/zywoo-pulled-off-an-insane-1v5-ace-only-the-fourth-time-in-his-career-24363.jpg",
+     "page": "https://hawk.live/posts/zywoo-pulled-off-an-insane-1v5-ace-only-the-fourth-time-in-his-career",
+     "context": "Bài Hawk Live: ZywOo clutch 1v5 (ace) trên sân khấu.",
+     "note": "audit-reject: verify failed: Soft broadcast frame of a Vitality player doing a fist pump behind a monitor. Nothing in the image says 1v5 or clutch, and it is hard to confirm the player is ZywOo as the source claims. It is weaker and less clear than a1, so fail when unsure. | audit: Đã xem: ZywOo (Vitality) giơ nắm đấm sau pha 1v5. Người nằm ở giữa nên cắt vuông ở giữa vẫn ổn.",
+     "width": 840,
+     "height": 440,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+   "code": "5B9",
+   "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+   "meme": "Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi",
+   "origin": "Clip kèo nhậu Độ Mixi thắng Bomman 1-0 (2019).",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+    "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "skip": "Chưa có ảnh: cần một khung hình khác của clip kèo nhậu 2019 (Độ Mixi vs Bomman). Ảnh GameHub có watermark và trùng với 5B22; ảnh thứ hai của bài GameHub cũng là cùng khung hình đó.",
+   "candidates": [
+    {
+     "file": "ky-nang-1-tam-su-ky-nang-2-bia-ruou-1.webp",
+     "url": "http://static.gamehub.vn/img/files/2019/10/08/GameHubVN-Ch%E1%BA%BFt_c%C6%B0%E1%BB%9Di_khi_%C4%90%E1%BB%99_Mixi_h%E1%BA%A1_g%E1%BB%A5c_thanh_t%E1%BB%ADu_Bomman_ngay_tren_ban_nh%E1%BA%ADu-1.jpg",
+     "page": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "context": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "note": "audit-reject: có watermark GameHub; cùng khung hình với tang-2-de-hom-sau-1.webp (bản sạch của 5B22) nên bị trùng ảnh | Đã xem: khung hình clip kèo nhậu, Bomman nói vào camera, Độ Mixi phía sau (logo GameHub ở góc). Cùng clip với ảnh của 5B22.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 700,
+     "height": 425
+    }
+   ]
+  },
+  {
+   "id": "bom-da-duoc-cai-dat",
+   "code": "5B11",
+   "name": "Bom Đã Được Cài Đặt",
+   "meme": "Câu thông báo \"The bomb has been planted\" trong CS",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "bom-da-duoc-cai-dat",
+    "name": "Bom Đã Được Cài Đặt",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bom-da-duoc-cai-dat-a1.webp",
+     "url": "https://i.ytimg.com/vi/OYrTQsi1NtE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=OYrTQsi1NtE",
+     "context": "Thumbnail 'CS: Global Offensive bomb C4 animation': mô hình C4 của CS:GO với đồng hồ đếm giờ.",
+     "note": "audit: Đã xem: quả C4 của CS có màn LCD đếm giờ và bàn phím, nền đen, nằm giữa ảnh. Không có dòng HUD 'bomb has been planted'.",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "studio-500bros",
+   "code": "5B15",
+   "name": "Studio 500Bros",
+   "meme": "500Bros Studio do Bomman lập",
+   "origin": "500Bros Studio do Bomman lập.",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "studio-500bros",
+    "name": "Studio 500Bros",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "studio-500bros-a1.webp",
+     "url": "https://i.ytimg.com/vi/RXX4xS6oVhM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=RXX4xS6oVhM",
+     "context": "[Bomman Vlog 32] Giới thiệu văn phòng 500BROS Hà Nội.",
+     "note": "audit: Đã xem: logo 500Bros màu đỏ trên tường studio, chữ 'WE'RE BROS', tiêu đề '500BROS STUDIO', Bomman và các thành viên. Đã cắt sẵn hình vuông 720px quanh logo.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "studio-500bros-1.webp",
+     "url": "https://i.ytimg.com/vi/tbOevrE69OQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tbOevrE69OQ",
+     "context": "https://www.youtube.com/watch?v=tbOevrE69OQ",
+     "note": "audit-reject: layout stream rối, logo lệch tâm nên mất khi cắt vuông 1:1, lộ tên người xem trong chat | Đã xem: thumbnail showmatch CS:GO của 500Bros (Team Già vs Team Trẻ), logo 500 BROS lớn ở giữa, hai streamer ở khung cam.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "vao-doi-hinh",
+   "code": "5B16",
+   "name": "Vào Đội Hình!",
+   "meme": "Đội hình 5 người của một đội CS",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "vao-doi-hinh",
+    "name": "Vào Đội Hình!",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "vao-doi-hinh-a1.webp",
+     "url": "https://i.ytimg.com/vi/KIUPBHz_RD0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KIUPBHz_RD0",
+     "context": "Poster showmatch 500Bros vs Chicken Gang (map 2). Đội 500Bros gồm đúng 5 người.",
+     "note": "audit: Đã xem: đội hình 5 người của 500Bros kèm nhãn 500BROS. Đã cắt sẵn hình vuông 540px. Lưu ý: showmatch này là Valorant, không phải CS.",
+     "width": 540,
+     "height": 540,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "phan-tich-sau-tran",
+   "code": "5B19",
+   "name": "Phân Tích Sau Trận",
+   "meme": "Màn phân tích sau trận của nhà đài · reaction showmatch 500Bros vs CKG",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "phan-tich-sau-tran",
+    "name": "Phân Tích Sau Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "skip": "Chưa có ảnh: thumbnail reaction AYkixNlq7Lg đã dùng cho thẻ showmatch, còn các khung maxres1-3 chỉ là cảnh chơi Valorant. Chưa tìm được ảnh bàn phân tích của 500Bros.",
+   "candidates": []
+  },
+  {
+   "id": "giu-site",
+   "code": "5B20",
+   "name": "Giữ Site",
+   "meme": "Phe thủ CS \"giữ site\" không cho đặt bom",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "giu-site",
+    "name": "Giữ Site",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "giu-site-a1.webp",
+     "url": "https://www.esports.net/wp-content/uploads/2025/08/Dust2ASite.jpg",
+     "page": "https://www.esports.net/news/counter-strike/new-cs2-dust2-bomb-explosion-radius-and-damage-from-popular-spots/",
+     "context": "Bài esports.net về bomb site trên Dust2 (CS2).",
+     "note": "audit: Đã xem: site A của Dust2 có biển chữ 'A', không có người. Không có CT đứng giữ site. Cắt vuông ở giữa vẫn giữ được biển A.",
+     "width": 840,
+     "height": 526,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "500-anh-em",
+   "code": "5B-E1",
+   "name": "500 Anh Em",
+   "meme": "Tên 500Bros (\"500 Brothers\"), đội 5 người",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "500-anh-em",
+    "name": "500 Anh Em",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 10,
+    "atk": 3000,
+    "def": 2500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "500-anh-em-a1.webp",
+     "url": "https://www.500bros.com/fav/ms-icon-310x310.png",
+     "page": "https://www.500bros.com/en",
+     "context": "Logo chính thức của 500Bros (icon trang 500bros.com).",
+     "note": "audit: Đã xem: logo khiên chữ S của 500Bros, màu cam, sạch. Chỉ 310px (lowRes) nhưng là hình phẳng nên vẫn rõ nét.",
+     "width": 310,
+     "height": 310,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "hai-caster-mot-tran",
+   "code": "5B-E3",
+   "name": "Hai Caster Một Trận",
+   "meme": "Cặp caster bình luận song song",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "hai-caster-mot-tran",
+    "name": "Hai Caster Một Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 5,
+    "atk": 2000,
+    "def": 2000
+   },
+   "skip": "Chưa có ảnh: chưa tìm được khung hình hai caster ngồi cạnh nhau (các thumbnail caster của 500Bros chỉ có một người hoặc là cảnh trong game).",
+   "candidates": []
+  },
+  {
+   "id": "ace-nam-mang",
+   "code": "5B-E4",
+   "name": "Ace Năm Mạng",
+   "meme": "\"Ace\": một người hạ cả 5 đối thủ trong CS",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "ace-nam-mang",
+    "name": "Ace Năm Mạng",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 7,
+    "atk": 2600,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ace-nam-mang-a1.webp",
+     "url": "https://i.ytimg.com/vi/BSR8u8Fqjp8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=BSR8u8Fqjp8",
+     "context": "Thumbnail 'Every S1MPLE Ace At CS Majors': kill feed 5 dòng s1mple, tức là ace.",
+     "note": "audit: Đã xem: kill feed có 5 mạng của s1mple cạnh ảnh s1mple. Đã cắt sẵn hình vuông 720px bên trái, giữ cả kill feed và s1mple.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "ace-nam-mang-a2.webp",
+     "url": "https://i.ytimg.com/vi/mv0iM3pIgL4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mv0iM3pIgL4",
+     "context": "Thumbnail 'Top 20 CS2 Pro Aces in 2025'.",
+     "note": "audit: Đã xem: tuyển thủ Vitality trên sân khấu, có chữ 'ACES' lớn. Đã cắt sẵn hình vuông 720px.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

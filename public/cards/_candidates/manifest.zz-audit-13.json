@@ -1,0 +1,768 @@
+{
+ "cards": [
+  {
+   "id": "bong-rung-ba-lan-roi-vo",
+   "code": "PK12",
+   "name": "Bóng Rung Ba Lần Rồi Vỡ",
+   "meme": "\"No pokemon outside of pokeballs\" (khớp lỏng): https://www.pinterest.com/pin/45739752439985616/",
+   "origin": "\"No pokemon outside of pokeballs\" (khớp lỏng): https://www.pinterest.com/pin/45739752439985616/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "bong-rung-ba-lan-roi-vo",
+    "name": "Bóng Rung Ba Lần Rồi Vỡ",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Khi đối thủ chiếm quyền điều khiển quái của bạn: ở End Phase lượt đó, quái đó trở về sân của bạn (\"bóng vỡ, Pokémon chạy về\"), rồi đối thủ mất LP bằng một nửa ATK của nó.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bong-rung-ba-lan-roi-vo-1.webp",
+     "url": "https://i.pinimg.com/originals/ed/37/a4/ed37a4f0fc5ae5e0607c7b3e8f5d530f.jpg",
+     "page": "https://www.pinterest.com/pin/45739752439985616/",
+     "context": "https://www.pinterest.com/pin/45739752439985616/",
+     "note": "audit: kept ok (loose fit: Pokeball sign, 368px phone photo). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 368,
+     "height": 653
+    }
+   ]
+  },
+  {
+   "id": "tien-hoa",
+   "code": "PK13",
+   "name": "Tiến Hoá",
+   "meme": "Màn hình tiến hoá: https://www.pinterest.com/pin/782781978969165751/",
+   "origin": "Màn hình tiến hoá: https://www.pinterest.com/pin/782781978969165751/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "tien-hoa",
+    "name": "Tiến Hoá",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Nghi lễ triệu hồi 1 quái Nghi lễ Pokémon từ tay hoặc bộ (lấy từ bộ thì chỉ 1 lần/lượt), bằng cách tế từ tay hoặc sân quái có tên ghi trong dòng \"Tiến hoá từ\" của nó, bất kể số sao (\"What? … is evolving!\").",
+    "kind": "spell",
+    "subtype": "ritual"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tien-hoa-a1.webp",
+     "url": "https://www.youtube.com/watch?v=c-OggAeiFNE&t=16s",
+     "page": "https://www.youtube.com/watch?v=c-OggAeiFNE&t=16s",
+     "context": "https://www.youtube.com/watch?v=c-OggAeiFNE&t=16s",
+     "note": "audit: FireRed evolution screen: glowing PIKACHU silhouette + \"What? PIKACHU is evolving!\" box; pre-cropped square keeps text and sprite",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 360,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "tien-hoa-1.webp",
+     "url": "https://i.pinimg.com/originals/ea/5a/57/ea5a57ae6b3726639b607508d202743a.jpg",
+     "page": "https://www.pinterest.com/pin/782781978969165751/",
+     "context": "https://www.pinterest.com/pin/782781978969165751/",
+     "note": "audit-reject: wrong meme (Winnie the Pooh flat-earth/JoJo), not Pokemon evolution. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 466,
+     "height": 744
+    }
+   ]
+  },
+  {
+   "id": "keo-hiem",
+   "code": "PK15",
+   "name": "Kẹo Hiếm",
+   "meme": "\"Dope = rare candies?\": https://www.pinterest.com/pin/386183736770199683/",
+   "origin": "\"Dope = rare candies?\": https://www.pinterest.com/pin/386183736770199683/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "keo-hiem",
+    "name": "Kẹo Hiếm",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Chọn 1: (a) 1 quái Pokémon của bạn +1 sao và +500 ATK; (b) thêm 1 lá có tên đúng là \"Tiến Hoá\" từ bộ lên tay.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "keo-hiem-a1.webp",
+     "url": "https://i.pinimg.com/originals/9d/ab/67/9dab6747bf1032b05f3bcb384e0b2cb3.jpg",
+     "page": "https://www.pinterest.com/pin/386183736770199683/",
+     "context": "https://www.pinterest.com/pin/386183736770199683/",
+     "note": "audit: manual crop of the on-meme Nerd Rage comic: Lance \"it is a type of candy\" bubble + buff Rare-Candy Dragonite lineup",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 412,
+     "height": 412,
+     "seen": true
+    },
+    {
+     "file": "keo-hiem-1.webp",
+     "url": "https://i.pinimg.com/originals/9d/ab/67/9dab6747bf1032b05f3bcb384e0b2cb3.jpg",
+     "page": "https://www.pinterest.com/pin/386183736770199683/",
+     "context": "https://www.pinterest.com/pin/386183736770199683/",
+     "note": "audit-reject: 4-panel comic, centered square cuts across panels; replaced by manual crop a1. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 720,
+     "height": 524
+    }
+   ]
+  },
+  {
+   "id": "charizard-khong-them-nghe-loi",
+   "code": "PK16",
+   "name": "Charizard Không Thèm Nghe Lời",
+   "meme": "Charizard phớt lờ Ash: https://www.pinterest.com/pin/203225001930792646/",
+   "origin": "Charizard phớt lờ Ash: https://www.pinterest.com/pin/203225001930792646/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "charizard-khong-them-nghe-loi",
+    "name": "Charizard Không Thèm Nghe Lời",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Tiến hoá từ: một quái Pokémon Lửa. Khi lá này tuyên bố tấn công: tung 1 đồng xu. Sấp: vô hiệu đòn tấn công và đổi lá này sang thế thủ (\"lăn ra ngủ\"). Trong Battle Phase, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ.",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Pokémon",
+    "monsterType": "ritual",
+    "level": 8,
+    "atk": 2900,
+    "def": 2300
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "charizard-khong-them-nghe-loi-a1.webp",
+     "url": "https://i.pinimg.com/originals/14/14/f8/1414f863de21d22c7b0268f226fa629d.jpg",
+     "page": "https://www.pinterest.com/pin/203225001930792646/",
+     "context": "https://www.pinterest.com/pin/203225001930792646/",
+     "note": "audit: manual crop of the bottom panel of the on-meme comic: Charizard turning away \"Who's Ash?\"; small artist mark kept at bottom",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 320,
+     "height": 320,
+     "seen": true
+    },
+    {
+     "file": "charizard-khong-them-nghe-loi-1.webp",
+     "url": "https://i.pinimg.com/originals/14/14/f8/1414f863de21d22c7b0268f226fa629d.jpg",
+     "page": "https://www.pinterest.com/pin/203225001930792646/",
+     "context": "https://www.pinterest.com/pin/203225001930792646/",
+     "note": "audit: kept ok (on-meme comic, but tall strip; centered square lands on profanity panel). Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 396,
+     "height": 960
+    }
+   ]
+  },
+  {
+   "id": "biet-doi-rua-kinh-ram",
+   "code": "PK17",
+   "name": "Biệt Đội Rùa Kính Râm",
+   "meme": "Squirtle Squad đeo kính râm: https://www.pinterest.com/pin/811422057868441098/",
+   "origin": "Squirtle Squad đeo kính râm: https://www.pinterest.com/pin/811422057868441098/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "biet-doi-rua-kinh-ram",
+    "name": "Biệt Đội Rùa Kính Râm",
+    "tags": [
+     "pokemon",
+     "hoi-ae"
+    ],
+    "text": "Lá này cũng là quái Hội Anh Em. Lá này +300 ATK cho mỗi quái Pokémon Nước hoặc quái Hội Anh Em khác bạn điều khiển. Liên kết Pokémon × Hội Anh Em.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 1100
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "biet-doi-rua-kinh-ram-a1.webp",
+     "url": "https://i.imgflip.com/36mxvf.png",
+     "page": "https://imgflip.com/meme/192546555/squirtle-squad",
+     "context": "https://imgflip.com/meme/192546555/squirtle-squad",
+     "note": "audit: anime still of Squirtle Squad in sunglasses, near-square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 374,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "biet-doi-rua-kinh-ram-1.webp",
+     "url": "https://i.pinimg.com/originals/90/02/e0/9002e0df4421ab713a1eaeaa005303bb.jpg",
+     "page": "https://www.pinterest.com/pin/811422057868441098/",
+     "context": "https://www.pinterest.com/pin/811422057868441098/",
+     "note": "audit-reject: Instructables sunglasses product photo, no Squirtle. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1000,
+     "height": 1500
+    }
+   ]
+  },
+  {
+   "id": "ditto-bien-hinh",
+   "code": "PK18",
+   "name": "Ditto Biến Hình",
+   "meme": "\"Ditto. Transform into this. Points to A+ Test\": https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+   "origin": "\"Ditto. Transform into this. Points to A+ Test\": https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "ditto-bien-hinh",
+    "name": "Ditto Biến Hình",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "1 lần/lượt: chọn 1 quái mặt ngửa trên sân. Tới End Phase, lá này có tên, ATK/DEF và hiệu ứng của quái đó.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 0
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ditto-bien-hinh-a1.webp",
+     "url": "https://i.imgflip.com/93l9dc.png",
+     "page": "https://imgflip.com/meme/550226352/Ditto",
+     "context": "https://imgflip.com/meme/550226352/Ditto",
+     "note": "audit: clean Ditto official-style art (no transform scene found; anime clips region-blocked), near-square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 502,
+     "height": 430,
+     "seen": true
+    },
+    {
+     "file": "ditto-bien-hinh-1.webp",
+     "url": "https://i.pinimg.com/originals/4f/cc/13/4fcc133e00b34477f31b790e1ecb80bd.jpg",
+     "page": "https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+     "context": "https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+     "note": "audit-reject: 245px rage comic with memebase watermark, too small for square. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 245,
+     "height": 700
+    }
+   ]
+  },
+  {
+   "id": "slowpoke-phan-ung-cham",
+   "code": "PK19",
+   "name": "Slowpoke Phản Ứng Chậm",
+   "meme": "\"Slowpoke meme\": https://www.pinterest.com/pin/510384570255245900/",
+   "origin": "\"Slowpoke meme\": https://www.pinterest.com/pin/510384570255245900/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "slowpoke-phan-ung-cham",
+    "name": "Slowpoke Phản Ứng Chậm",
+    "tags": [
+     "pokemon",
+     "toang"
+    ],
+    "text": "Khi lá này bị tấn công: ở Standby Phase kế tiếp của bạn, gây sát thương cho đối thủ bằng một nửa ATK của quái đã tấn công (\"giờ mới thấy đau\"). Lá này cũng là quái Toang. Liên kết Pokémon × Toang.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "slowpoke-phan-ung-cham-a1.webp",
+     "url": "https://i.imgflip.com/1oyvdb.jpg",
+     "page": "https://imgflip.com/meme/102403919/slowpoke",
+     "context": "https://imgflip.com/meme/102403919/slowpoke",
+     "note": "audit: classic Slowpoke advice-animal template (blank delayed-reaction face), square",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 405,
+     "height": 406,
+     "seen": true
+    },
+    {
+     "file": "slowpoke-phan-ung-cham-1.webp",
+     "url": "https://i.pinimg.com/736x/82/37/9d/82379d19309f19d3edacef6890d4e438.jpg",
+     "page": "https://www.pinterest.com/pin/510384570255245900/",
+     "context": "https://www.pinterest.com/pin/510384570255245900/",
+     "note": "audit-reject: 222px Pokemon fusions advice meme, not Slowpoke reaction. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 222,
+     "height": 227
+    }
+   ]
+  },
+  {
+   "id": "giao-su-oak-chau-la-trai-hay-gai",
+   "code": "PK21",
+   "name": "Giáo Sư Oak: Cháu Là Trai Hay Gái?",
+   "meme": "\"So are you a Boy or Girl?\": https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+   "origin": "\"So are you a Boy or Girl?\": https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "giao-su-oak-chau-la-trai-hay-gai",
+    "name": "Giáo Sư Oak: Cháu Là Trai Hay Gái?",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Mỗi ván chỉ kích hoạt được 1 lá có tên này. Thêm 1 quái Pokémon 3 sao thuộc tính Lửa, Nước hoặc Đất từ bộ lên tay (\"chọn Pokémon khởi đầu\").",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "giao-su-oak-chau-la-trai-hay-gai-a1.webp",
+     "url": "https://www.youtube.com/watch?v=-luglU5yItc&t=100s",
+     "page": "https://www.youtube.com/watch?v=-luglU5yItc&t=100s",
+     "context": "https://www.youtube.com/watch?v=-luglU5yItc&t=100s",
+     "note": "audit: FireRed intro \"Now tell me. Are you a boy? Or are you a girl?\" with BOY/GIRL menu; padded top to square so the full line survives",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    },
+    {
+     "file": "giao-su-oak-chau-la-trai-hay-gai-1.webp",
+     "url": "https://i.pinimg.com/originals/6e/04/5a/6e045a2b5d5dc2e70d3715b7682b9fae.jpg",
+     "page": "https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+     "context": "https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+     "note": "audit-reject: female trainer sprite lineup, no Oak or boy/girl prompt, tiny. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 460,
+     "height": 251
+    },
+    {
+     "file": "giao-su-oak-chau-la-trai-hay-gai-a2.webp",
+     "url": "https://www.youtube.com/watch?v=-luglU5yItc&t=90s",
+     "page": "https://www.youtube.com/watch?v=-luglU5yItc&t=90s",
+     "context": "https://www.youtube.com/watch?v=-luglU5yItc&t=90s",
+     "note": "audit-reject: verify failed: Shows Oak, but the line is 'tell me a little about yourself', not the boy/girl question, and a square crop cuts the dialogue box. | audit: FireRed intro Professor Oak sprite \"But first, tell me a little about yourself.\" (the line just before boy/girl); Oak sits center-left",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 474,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "he-eevee",
+   "code": "PK-E2",
+   "name": "Hệ Eevee",
+   "meme": "\"Eevee memes\": https://www.pinterest.com/pin/215117319686927222/",
+   "origin": "\"Eevee memes\": https://www.pinterest.com/pin/215117319686927222/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "he-eevee",
+    "name": "Hệ Eevee",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "\"Eevee\" + 1 quái bất kỳ. Khi được triệu hồi: lá này mang thuộc tính của nguyên liệu thứ hai, và nhận hiệu ứng: Lửa: +500 ATK. Nước: hồi 1000 LP. Đất: không bị phá bởi chiến đấu. Ánh sáng: tấn công 2 lần.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "he-eevee-a1.webp",
+     "url": "https://i.imgflip.com/1b558p.jpg",
+     "page": "https://imgflip.com/meme/79182025/Pokemon-sun-moon-eevee-squad",
+     "context": "https://imgflip.com/meme/79182025/Pokemon-sun-moon-eevee-squad",
+     "note": "audit: anime still of all eight Eeveelutions together (Sun & Moon); square crop trims Flareon/Leafeon edges",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 670,
+     "height": 400,
+     "seen": true
+    },
+    {
+     "file": "he-eevee-1.webp",
+     "url": "https://i.pinimg.com/736x/b0/d4/df/b0d4df3e57547251b2fbdb5cc491263c.jpg",
+     "page": "https://www.pinterest.com/pin/215117319686927222/",
+     "context": "https://www.pinterest.com/pin/215117319686927222/",
+     "note": "audit-reject: 734x235 strip, centered square is a sliver. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 734,
+     "height": 235
+    }
+   ]
+  },
+  {
+   "id": "toi-la-steve",
+   "code": "MC1",
+   "name": "Tôi… Là Steve",
+   "meme": "Câu \"I… am Steve\" của Jack Black trong teaser *A Minecraft Movie* (9/2024) [K1] · ảnh: teaser chính thức https://www.youtube.com/watch?v=PE2YZhcC4NY",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "toi-la-steve",
+    "name": "Tôi… Là Steve",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-la-steve-a1.webp",
+     "url": "https://i.imgflip.com/92dzps.jpg",
+     "page": "https://imgflip.com/meme/548207632/I-am-Steve",
+     "context": "https://imgflip.com/meme/548207632/I-am-Steve",
+     "note": "audit: teaser frame: Jack Black as Steve in teal shirt in front of the Overworld (\"I... am Steve\")",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 718,
+     "seen": true
+    },
+    {
+     "file": "toi-la-steve-1.webp",
+     "url": "https://i.ytimg.com/vi/PE2YZhcC4NY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=PE2YZhcC4NY",
+     "context": null,
+     "note": "audit-reject: teaser title card with wolf, no Jack Black / I am Steve. Đã xem: teaser chính thức, chữ A MINECRAFT MOVIE (không có Steve; có thể tìm cảnh I am Steve)",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "chicken-jockey",
+   "code": "MC2",
+   "name": "Chicken Jockey!",
+   "meme": "Câu \"Chicken jockey!\" trong *A Minecraft Movie* (2025), khán giả hò hét trong rạp [K2] · ảnh: clip chính thức Warner Bros. https://www.youtube.com/watch?v=EY4h38NaXwU",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "chicken-jockey",
+    "name": "Chicken Jockey!",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chicken-jockey-a1.webp",
+     "url": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=39s",
+     "page": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=39s",
+     "context": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=39s",
+     "note": "audit: official WB clip: baby zombie riding the chicken into the ring, no overlay text",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "chicken-jockey-1.webp",
+     "url": "https://i.ytimg.com/vi/EY4h38NaXwU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=EY4h38NaXwU",
+     "context": null,
+     "note": "audit-reject: MOVIE CLIP overlay + WB logo, square drops the chicken, no jockey. Đã xem: clip Warner Bros. có gà và Jack Black",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "chicken-jockey-a2.webp",
+     "url": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=43s",
+     "page": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=43s",
+     "context": "https://www.youtube.com/watch?v=EY4h38NaXwU&t=43s",
+     "note": "audit-reject: verify failed: Only Jack Black reacting; no chicken jockey visible, so it does not show the meme. | audit: official WB clip: Jack Black yelling \"Chicken jockey!\" ringside, no overlay",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "da-lua-va-thep",
+   "code": "MC3",
+   "name": "Đá Lửa Và Thép!",
+   "meme": "Câu \"Flint and steel!\" trong *A Minecraft Movie* [K3] · ảnh: https://www.youtube.com/watch?v=lVFPxFvg2x4",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "da-lua-va-thep",
+    "name": "Đá Lửa Và Thép!",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "da-lua-va-thep-a1.webp",
+     "url": "https://i.imgflip.com/9qbeg6.jpg",
+     "page": "https://imgflip.com/meme/588397542/FLINT-AND-STEEL",
+     "context": "https://imgflip.com/meme/588397542/FLINT-AND-STEEL",
+     "note": "audit: clean 1080p frame of Jack Black holding up flint and steel, no watermark",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "da-lua-va-thep-1.webp",
+     "url": "https://i.ytimg.com/vi/lVFPxFvg2x4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lVFPxFvg2x4",
+     "context": null,
+     "note": "audit-reject: KineMaster watermark and soft; clean 1080p version a1 exists. Đã xem: Jack Black cầm đá lửa",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "dung-nhin-vao-mat-enderman",
+   "code": "MC8",
+   "name": "Đừng Nhìn Vào Mắt Enderman",
+   "meme": "Luật ngầm \"đừng nhìn vào mắt Enderman\" [KĐ] · ảnh: https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "dung-nhin-vao-mat-enderman",
+    "name": "Đừng Nhìn Vào Mắt Enderman",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dung-nhin-vao-mat-enderman-1.webp",
+     "url": "https://i.ytimg.com/vi/ZTNxGYSc_H4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+     "context": null,
+     "note": "audit-reject: far in-game shot, square cuts Enderman, no eye contact. Đã xem: Enderman trong game",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-a1.webp",
+     "url": "https://i.imgflip.com/7533qf.jpg",
+     "page": "https://imgflip.com/meme/431806119/Enderman-stare",
+     "context": "https://imgflip.com/meme/431806119/Enderman-stare",
+     "note": "audit-reject: verify failed: Visibly blurry amateur photo of an Enderman toy head; smeared and not a meme image. | audit: Enderman head close-up staring into camera with purple eyes",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 814,
+     "seen": true
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-a2.webp",
+     "url": "https://i.imgflip.com/74qg2b.jpg",
+     "page": "https://imgflip.com/meme/431215571/Enderman-stare",
+     "context": "https://imgflip.com/meme/431215571/Enderman-stare",
+     "note": "audit-reject: verify failed: Amateur photo of an Enderman toy, soft focus; the eyes sit low and are not facing the viewer. Weak fit, low quality. | audit: Enderman head close-up, eyes at camera, slight angle",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 798,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "dung-bao-gio-dao-thang-xuong",
+   "code": "MC10",
+   "name": "Đừng Bao Giờ Đào Thẳng Xuống",
+   "meme": "Luật vàng \"never dig straight down\" của người chơi Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=t7k_5oQvfdQ",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "dung-bao-gio-dao-thang-xuong",
+    "name": "Đừng Bao Giờ Đào Thẳng Xuống",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dung-bao-gio-dao-thang-xuong-a1.webp",
+     "url": "https://www.youtube.com/watch?v=62Lv34nRvPA&t=114s",
+     "page": "https://www.youtube.com/watch?v=62Lv34nRvPA&t=114s",
+     "context": "https://www.youtube.com/watch?v=62Lv34nRvPA&t=114s",
+     "note": "audit: gameplay \"NEVER DIG STRAIGHT DOWN\": shaft opens straight onto a lava lake below, pickaxe in hand",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480,
+     "seen": true
+    },
+    {
+     "file": "dung-bao-gio-dao-thang-xuong-1.webp",
+     "url": "https://i.ytimg.com/vi/t7k_5oQvfdQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=t7k_5oQvfdQ",
+     "context": null,
+     "note": "audit-reject: generic grey cave, no digging down / lava. Đã xem: hang đá trong game",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "ban-che-tao",
+   "code": "MC12",
+   "name": "Bàn Chế Tạo",
+   "meme": "Bàn chế tạo 3×3 của Minecraft, có cảnh riêng trong phim [KĐ] · ảnh: https://www.youtube.com/watch?v=9gjKiQUaeFs",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "ban-che-tao",
+    "name": "Bàn Chế Tạo",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ban-che-tao-a1.webp",
+     "url": "https://www.youtube.com/watch?v=9gjKiQUaeFs&t=5s",
+     "page": "https://www.youtube.com/watch?v=9gjKiQUaeFs&t=5s",
+     "context": "https://www.youtube.com/watch?v=9gjKiQUaeFs&t=5s",
+     "note": "audit: official movie clip: top-down view of the crafting table 3x3 grid with items being placed",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "ban-che-tao-1.webp",
+     "url": "https://i.ytimg.com/vi/9gjKiQUaeFs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9gjKiQUaeFs",
+     "context": null,
+     "note": "audit-reject: Jack Black in forge room with RT CLIP logo, no crafting table. Đã xem: Jack Black trong cảnh bàn chế tạo (clip RT), bàn không rõ",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "nha-dat-cua-noob",
+   "code": "MC14",
+   "name": "Nhà Đất Của Noob",
+   "meme": "Trope \"nhà đất của noob\" (noob vs pro) [KĐ] · ảnh: https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "nha-dat-cua-noob",
+    "name": "Nhà Đất Của Noob",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nha-dat-cua-noob-a1.webp",
+     "url": "https://i.ytimg.com/vi/GhZn5-eJp0Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+     "context": "https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+     "note": "audit: manual crop of the left third of the thumbnail: panicking noob beside his dirt hut (channel name excluded)",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 440,
+     "height": 440,
+     "seen": true
+    },
+    {
+     "file": "nha-dat-cua-noob-1.webp",
+     "url": "https://i.ytimg.com/vi/GhZn5-eJp0Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+     "context": null,
+     "note": "audit-reject: busy AI thumbnail, centered square shows PRO mansion; replaced by manual crop a1. Đã xem: noob vs pro vs hacker nhà khối",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  }
+ ]
+}

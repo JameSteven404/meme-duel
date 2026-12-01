@@ -1,0 +1,263 @@
+{
+ "cards": [
+  {
+   "id": "tha-ngoi-khoc-trong-xe-sang",
+   "code": "CN7",
+   "name": "Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp",
+   "meme": "宁愿坐在宝马车里哭 (2010)",
+   "origin": "Câu trả lời \"宁愿坐在宝马车里哭\" của một nữ khách mời show hẹn hò Phi Thành Vật Nhiễu (2010).",
+   "system": "Tổng Tài",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "tha-ngoi-khoc-trong-xe-sang",
+    "name": "Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ],
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tha-ngoi-khoc-trong-xe-sang-a1.webp",
+     "url": null,
+     "page": null,
+     "context": "Tranh chữ tự dựng (Pillow + Segoe UI Emoji + Microsoft YaHei): 😭🚗 宝马车里哭 vs 😄🚲 自行车上笑, caption 宁愿坐在宝马车里哭 / 也不坐在自行车后笑",
+     "note": "audit: generated text-sticker; no photo of the private contestant; no usable sticker found on fabiaoqing/Baidu",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "gogogogo",
+   "code": "JJ14",
+   "name": "ゴゴゴゴ",
+   "meme": "Chữ hiệu ứng \"ゴゴゴゴ\" (menacing) quanh nhân vật [S2]",
+   "origin": "Chữ hiệu ứng ゴゴゴゴ (menacing) màu tím bao quanh nhân vật, đặc trưng manga/anime JoJo.",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "gogogogo",
+    "name": "ゴゴゴゴ",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Ở mỗi Standby Phase của bạn: đặt 1 ゴ lên lá này (tối đa 5). Quái đối thủ -100 ATK cho mỗi ゴ trên sân của bạn. Mỗi lần bạn Link Summon một Link `jojo`: có thể bỏ 3 ゴ để bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "gogogogo-a1.webp",
+     "url": "https://i.ytimg.com/vi/eGQLZbEStsk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=eGQLZbEStsk",
+     "context": "Right-aligned 720x720 crop (x=560..1280) of the 1280x720 'menacing spoon' frame",
+     "note": "audit: Enyaba + spoon + purple ゴゴゴ all inside the square",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "gogogogo-2.webp",
+     "url": "https://i.ytimg.com/vi/Zgl4F9ThaNs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Zgl4F9ThaNs",
+     "context": null,
+     "note": "audit-ok: busy 4-panel collage, readable | Ghép 4 khung Stardust Crusaders đầy chữ ゴゴゴ tím (Dio, Hol Horse...); 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "gogogogo-1.webp",
+     "url": "https://i.ytimg.com/vi/eGQLZbEStsk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=eGQLZbEStsk",
+     "context": null,
+     "note": "audit-reject: ゴゴゴ at right edge, lost in centered crop (use gogogogo-a1) | Enyaba đứng cuối hành lang, cái thìa trên sàn, chữ ゴゴゴ tím bên phải — 'menacing spoon' nổi tiếng; 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "gogogogo-3.webp",
+     "url": "https://i.ytimg.com/vi/KCErqUOK4FU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KCErqUOK4FU",
+     "context": null,
+     "note": "audit-reject: bare ゴゴ glyphs on green screen, soft | Chữ ゴゴゴ tím trên nền green screen — tiện tách lớp phủ; 1280x720, hơi mờ.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    }
+   ]
+  },
+  {
+   "id": "toki-wo-tomare",
+   "code": "JJ15",
+   "name": "Toki wo Tomare",
+   "meme": "Câu \"Toki wo tomare\" (時よ止まれ) của Dio [S2]",
+   "origin": "Câu Dio hô khi kích hoạt The World dừng thời gian trong trận cuối Stardust Crusaders (Part 3).",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "toki-wo-tomare",
+    "name": "Toki wo Tomare",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Chỉ kích hoạt được trong Main Phase 1, khi bạn điều khiển JJ-E3 \"ZA WARUDO\". Tới hết Battle Phase lượt này, đối thủ không thể kích hoạt lá hay hiệu ứng (\"thời gian, hãy dừng lại\"). Lượt này đối thủ nhận tối đa 4000 sát thương chiến đấu. Bạn bỏ qua Battle Phase của lượt kế tiếp. **Mỗi trận 1 lần.**",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toki-wo-tomare-a1.webp",
+     "url": "https://i.ytimg.com/vi/Tv5mXlnI1yY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Tv5mXlnI1yY",
+     "context": "Color-inverted time-stop frame of The World with subtitle 'The World! Stop time!'; 720x720 crop x=320",
+     "note": "audit: the time-stop moment itself (inverted palette), subtitle kept in square",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "toki-wo-tomare-3.webp",
+     "url": "https://i.ytimg.com/vi/I2zBeVtDCPU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=I2zBeVtDCPU",
+     "context": null,
+     "note": "audit-ok: same fight but not the time-stop moment | The World đấm, nửa phải là Jotaro chảy máu miệng (nhẹ); cảnh cùng trận dừng thời gian, chỉ dự phòng.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "toki-wo-tomare-1.webp",
+     "url": "https://i.ytimg.com/vi/QPXeXCgVshU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QPXeXCgVshU",
+     "context": null,
+     "note": "audit-reject: soft/overexposed, French subtitle | Dio dang tay giữa luồng sáng đỏ đúng lúc hô dừng thời gian (phụ đề Pháp 'arrête le temps !' ở đáy); khoảnh khắc 'Toki wo tomare' chuẩn, 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "toki-wo-tomare-2.webp",
+     "url": "https://i.ytimg.com/vi/n3ErAyy3pRc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=n3ErAyy3pRc",
+     "context": null,
+     "note": "audit-reject: heavy motion blur | The World lao tới Jotaro, phụ đề 'The World! Stop time!'; hơi nhoè chuyển động, 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "toki-wo-tomare-a2.webp",
+     "url": "https://i.ytimg.com/vi/5TosZr3dck0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5TosZr3dck0",
+     "context": "Sharp Dio close-up (SC final fight), 720x720 crop x=60 excluding the '4K 60FPS' badge",
+     "note": "audit-reject: verify failed: Sharp close-up of Dio grinning, but it is a generic Dio face. Nothing in it marks the time-stop or the 'Toki wo tomare' line: no The World, no text, no frozen-time effect. Too unclear to be this card's meme; a1 shows it better. | audit: backup: sharp Dio face, not the exact shout frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "roundabout",
+   "code": "JJ21",
+   "name": "Roundabout",
+   "meme": "Bài \"Roundabout\" (Yes) phát ở outro, kèm mũi tên \"To be continued\" (đã có Q4) [S6]",
+   "origin": "Bài 'Roundabout' (Yes) là nhạc ending Part 1-2; meme ghép đoạn intro guitar với mũi tên 'To Be Continued' khi clip dừng hình.",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "roundabout",
+    "name": "Roundabout",
+    "tags": [
+     "jojo",
+     "lat-keo"
+    ],
+    "text": "Chỉ kích hoạt khi LP bạn thấp hơn đối thủ: thêm 1 Q4 \"To be continued\" từ bộ hoặc mộ lên tay. Nếu trận này bạn đã kích hoạt Q4, thay vào đó đặt 2 ゴ và bốc 1 lá. **Liên kết JoJo × Lật Kèo.**",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "roundabout-a1.webp",
+     "url": "https://static.jojowiki.com/images/e/e9/latest/20220614115334/E1-TBC.png",
+     "page": "https://jojowiki.com/PB_Episode_1",
+     "context": "Phantom Blood ep.1 'To Be Continued' freeze-frame (Stone Mask) — the ending where Roundabout plays; 1080 square crop x=132, scaled to 840",
+     "note": "audit: Part 1 TBC frame with full arrow; differs from Q4 art (Dio-from-behind)",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "roundabout-a2.webp",
+     "url": "https://static.jojowiki.com/images/9/96/latest/20230324225826/SC-E47-TBC.png",
+     "page": "https://jojowiki.com/SC_Episode_47",
+     "context": "SC ep.47 'To Be Continued' freeze-frame (Jotaro), 1080 square crop x=90, scaled to 840",
+     "note": "audit: backup: sharp TBC frame but Part 3 (ending is not Roundabout)",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "roundabout-1.webp",
+     "url": "https://i.ytimg.com/vi/bLGHyr4U11c/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bLGHyr4U11c",
+     "context": null,
+     "note": "audit-reject: bare arrow on green screen, lost in center crop | Mũi tên 'To Be Continued' đen trên nền green screen; KHÔNG phải ảnh anime, chỉ là mũi tên meme (dùng được theo yêu cầu), 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "roundabout-2.webp",
+     "url": "https://i.ytimg.com/vi/lPFzBjJp40A/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lPFzBjJp40A",
+     "context": null,
+     "note": "audit-reject: covered by staff-credit text | Ảnh ending Roundabout có credit: Stroheim cười với hai ống kính phát sáng; đúng đoạn outro phát Roundabout, 1280x720.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "roundabout-3.webp",
+     "url": "https://i.ytimg.com/vi/8oC5KUPTOw8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8oC5KUPTOw8",
+     "context": null,
+     "note": "audit-reject: 480x360 soft, center crop clips arrow | Dio cận mặt tông sepia kèm mũi tên 'To Be Continued' góc dưới; đúng meme nhưng nhỏ 480x360.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    }
+   ]
+  }
+ ]
+}

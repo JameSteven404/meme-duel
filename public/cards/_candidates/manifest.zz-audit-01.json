@@ -1,0 +1,926 @@
+{
+ "cards": [
+  {
+   "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi",
+   "code": "TN1",
+   "name": "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi",
+   "meme": "Clip Roblox nhân vật dắt bóng than \"in this town everybody goes out partying except me\", đăng TikTok 13/11/2026, khoảng 36 triệu view sau 6 ngày [S1]",
+   "origin": "Clip Roblox của TikToker @larpniverse (giữa tháng 11/2026): nhân vật dắt bóng rổ, than cả thị trấn đi quẩy trừ mình (KYM: Huss Huss Huss / In This Town Everybody Goes Out Partying Except Me).",
+   "system": "Ai Hỏi · Tag: `hoi-ae`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi",
+    "name": "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi",
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "o-thi-tran-nay-ai-cung-di-quay-tru-toi-a1.webp",
+     "url": "https://cdn-v2.meme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me-huss-huss-roblox-cover.webp",
+     "page": "https://meme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
+     "context": "meme.com 'Huss Huss Huss: The Roblox Basketball Partying Meme': khung hình clip gốc, avatar Roblox áo xanh in chữ 'in this town!' dắt bóng rổ trên phố đêm.",
+     "note": "audit: đúng nhân vật và cảnh trong clip của @larpniverse (áo 'in this town!', bóng rổ, phố đêm); 1280x720 hơi mềm nhưng đọc rõ, nhân vật ở giữa nên cắt vuông giữ mặt và chữ trên áo; bóng rổ nằm sát mép trái có thể bị xén một phần.",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "huss-huss-huss",
+   "code": "TN2",
+   "name": "Huss Huss Huss",
+   "meme": "Tiếng thở \"huss, huss, huss\" trong cùng clip, cùng bản remix funk/Jersey club ngày 15/11/2026 [S1]",
+   "origin": "Tiếng thở 'huss, huss, huss' trong cùng clip Roblox của @larpniverse; 'huss' là từ lóng tượng thanh lan từ meme 'Huss Valley' năm 2026.",
+   "system": "Hội Anh Em",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "huss-huss-huss",
+    "name": "Huss Huss Huss",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "huss-huss-huss-a1.webp",
+     "url": "https://www.shanethegamer.com/wp-content/uploads/2026/11/cover-10-1200x675.webp",
+     "page": "https://www.shanethegamer.com/news/huss-huss-huss-meme-meaning-origin/",
+     "context": "shanethegamer.com 'Huss Huss Huss Meme Explained': ảnh bìa ghép 2 khung, nửa trái là avatar gốc dắt bóng với phụ đề 'HUSS!'.",
+     "note": "audit: đã cắt lấy nửa trái (596x674): khung khác với TN1, nhân vật đang dắt bóng kèm chữ 'HUSS!'; gần vuông nên cắt vuông giữ mặt, bóng và chữ.",
+     "width": 596,
+     "height": 674,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "huss-huss-huss-a2.webp",
+     "url": "https://alphabetaminds.com/assets/uploads/2026/11/huss-huss-huss-the-roblox-meme-taking-over-tiktok-b8ca2e9f.webp",
+     "page": "https://alphabetaminds.com/articles/huss-huss-huss-roblox-meme-taking-over-tiktok",
+     "context": "alphabetaminds.com 'Huss Huss Huss: The Roblox Meme Taking Over TikTok': ảnh minh hoạ nhân vật kiểu Roblox dắt bóng rổ, thở phì (hơi thở 'huss').",
+     "note": "audit-reject: verify failed: AI-generated generic illustration of a blocky player dribbling. Not the meme frame, and it lacks the 'in this town' avatar. | audit: ảnh khái niệm minh hoạ (không phải khung clip gốc, có thể do AI vẽ); dự phòng nếu muốn tránh ảnh chụp game. Nhân vật ở giữa, cắt vuông ổn.",
+     "width": 840,
+     "height": 526,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "dam-tang-gia-de-nghi-lam-choi-gta-6",
+   "code": "TN4",
+   "name": "Đám Tang Giả Để Nghỉ Làm Chơi GTA 6",
+   "meme": "Một chuỗi gà rán ở Úc lên kế hoạch \"đám tang giả\" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng 17/11/2026 [S3] (không ghi tên thương hiệu)",
+   "origin": "Chiêu marketing ở Úc: một chuỗi gà rán tổ chức 'đám tang giả' cho nhân vật bịa 'Ann Alibi' ngày 19/11/2026 để game thủ có cớ nghỉ làm chơi GTA 6.",
+   "system": "Toang · Tag: `lat-keo`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "dam-tang-gia-de-nghi-lam-choi-gta-6",
+    "name": "Đám Tang Giả Để Nghỉ Làm Chơi GTA 6",
+    "kind": "spell",
+    "tags": [
+     "toang",
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dam-tang-gia-de-nghi-lam-choi-gta-6-a1.webp",
+     "url": "https://campaignbrief.com/wp-content/uploads/2026/11/KFC-High-Res-29.jpg",
+     "page": "https://campaignbrief.com/kfc-australia-holds-a-fake-funeral-for-ann-alibi-so-gamers-can-skip-work-for-gta-vi/",
+     "context": "Campaign Brief: ảnh báo chí lễ tang giả 'Ann Alibi' (Úc, 11/2026) để game thủ xin nghỉ chơi GTA VI; vòng hoa hình đùi gà rán với ruy băng 'REST IN PIECES'.",
+     "note": "audit: đã cắt riêng vòng hoa hình đùi gà (440x600, lowRes), bỏ biển 'Ann Alibi' có logo chuỗi gà và người phát biểu; không còn logo hay mặt người. Đúng sự kiện và đúng giọng đùa, nhưng không có chi tiết GTA.",
+     "width": 440,
+     "height": 600,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "dam-tang-gia-de-nghi-lam-choi-gta-6-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Four_Chinese_Flower_Coffins_from_Local_Funeral_Shop_in_Yau_Ma_Tei.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Four_Chinese_Flower_Coffins_from_Local_Funeral_Shop_in_Yau_Ma_Tei.jpg",
+     "context": null,
+     "note": "audit-reject: ảnh stock quan tài đỏ ở tiệm tang lễ Hồng Kông, không liên quan GTA 6 hay vụ Ann Alibi, giọng tang thật chứ không đùa. Ảnh minh hoạ khái niệm: 4 cỗ quan tài sơn đỏ trong tiệm đồ tang, không có người và không có thương hiệu. Ảnh trong bài báo chỉ là screenshot GTA 6, không có cảnh đám tang.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 5184,
+     "height": 2920
+    }
+   ]
+  },
+  {
+   "id": "what-was-general-grant-doing-on-the-thermostat",
+   "code": "TN5",
+   "name": "What Was General Grant Doing On The Thermostat?",
+   "meme": "Cảnh phim Diary of a Wimpy Kid: Rodrick Rules (2011): người bố tra hỏi ai đặt tượng tướng Grant lên máy điều nhiệt. Thành trend đặt đồ chơi lên máy điều nhiệt rồi khoanh đỏ, giữa tháng 11/2026 [S4]",
+   "origin": "Cảnh phim Diary of a Wimpy Kid: Rodrick Rules (2011), người bố hỏi ai đặt tượng tướng Grant lên máy điều nhiệt; thành trend giữa tháng 11/2026.",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "what-was-general-grant-doing-on-the-thermostat",
+    "name": "What Was General Grant Doing On The Thermostat?",
+    "kind": "trap",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-a1.webp",
+     "url": "https://preview.redd.it/what-was-general-grant-doing-on-the-thermostat-v0-qgwah1acjtyb1.jpg?auto=webp&s=fa178da7662dc9be6be7be4bfae60727d0c7e371",
+     "page": "https://www.reddit.com/r/WrongAnswersOnly/comments/17phfyc/what_was_general_grant_doing_on_the_thermostat/",
+     "context": "Reddit r/WrongAnswersOnly: khung hình Diary of a Wimpy Kid: Rodrick Rules (2011), ông bố Frank (Steve Zahn) cầm tượng General Grant hỏi câu thoại.",
+     "note": "audit: đúng cảnh phim gốc của câu thoại, bố cầm tượng General Grant nhỏ; không letterbox, 757x555 (lowRes), mặt và tay cầm tượng ở giữa khung.",
+     "width": 757,
+     "height": 556,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-a2.webp",
+     "url": "https://i.redd.it/ry9rovkkama81.jpg",
+     "page": "https://thermostatneed.com/what-was-general-grant-doing-on-the-thermostat/",
+     "context": "Ảnh trend (Reddit, dùng lại trên thermostatneed.com): tượng General Grant đặt trên máy điều nhiệt Honeywell.",
+     "note": "audit: ảnh trend tái hiện meme, không có người; đã cắt vuông 3024x3024 (bỏ bớt phần dưới) giữ trọn tượng và máy điều nhiệt.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Honeywell_round_thermostat.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Honeywell_round_thermostat.jpg",
+     "context": null,
+     "note": "audit-reject: ảnh stock máy điều nhiệt Honeywell, không có tượng General Grant. Ảnh minh hoạ khái niệm: máy điều nhiệt tròn Honeywell trên tường gỗ. Không tìm được ảnh/khung phim gốc của meme vì KYM bị 403.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 3888,
+     "height": 2592
+    },
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-2.webp",
+     "url": "https://i.imgflip.com/6zmtud.png",
+     "page": "https://imgflip.com/meme/422648725/General-Grant",
+     "context": null,
+     "note": "audit-reject: chân dung lịch sử Ulysses S. Grant 290x450 (dưới 300px), không phải cảnh phim hay ảnh trend. Chân dung Grant đang cười, đen trắng. Ảnh nhỏ, có thể ghép lên máy điều nhiệt.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 290,
+     "height": 450
+    }
+   ]
+  },
+  {
+   "id": "i-got-so-mad",
+   "code": "TN6",
+   "name": "I Got So Mad",
+   "meme": "Trend kể những việc \"tức quá nên đã…\" phi lý. Bắt đầu 31/10, đỉnh điểm đầu–giữa tháng 11/2026, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5]",
+   "origin": "Trend TikTok kể những việc phi lý mình làm khi 'tức quá', bắt đầu 31/10/2026 (@elisha67865), nổ to tháng 11/2026.",
+   "system": "Cà Khịa",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "i-got-so-mad",
+    "name": "I Got So Mad",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "i-got-so-mad-a1.webp",
+     "url": "https://i.kym-cdn.com/entries/icons/original/000/057/764/I_Got_So_Mad_meme_and_trend_entry_banner_image.jpg",
+     "page": "https://knowyourmeme.com/memes/i-got-so-mad-trend-meme",
+     "context": "Ảnh banner mục KYM 'I Got So Mad Trend / Meme': ghép 3 khung TikTok ('I got so mad I ripped this thing', 'Give me your craziest \"I got so mad\" quotes', 'I got so mad I broke this random piece of glass I found').",
+     "note": "audit: đúng trend, chỉ có chữ và đồ vật, không có mặt người thường; cắt vuông giữa lấy khung giữa (chữ 'I got so mad' + hình đầu lâu kiểu meme).",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "i-got-so-mad-a2.webp",
+     "url": "https://i.etsystatic.com/64677515/r/il/e754b9/7835795659/il_1080xN.7835795659_dv1c.jpg",
+     "page": "https://www.etsy.com/listing/4469309021/i-got-so-mad-i-put-some-pants-on-t-shirt",
+     "context": "Etsy: áo thun in câu 'I GOT SO MAD I PUT SOME PANTS ON' (ăn theo trend).",
+     "note": "audit: ảnh chữ thuần, đúng cấu trúc câu đùa 'tức quá nên đã…' phi lý; vuông 1080, chữ ở giữa. Là ảnh sản phẩm nên xếp sau.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "o-algo-keys",
+   "code": "TN7",
+   "name": "O Algo Keys",
+   "meme": "Video AI \"O Algo\" nói \"keys\" rồi bị chìa khoá rơi trúng, trend tháng 11/2026, sau đó nhập với \"Jupiter Incident 2011\" [S6]",
+   "origin": "Video AI nhân vật 'O Algo' (Meximutt, họ Soyjak) nói 'keys' rồi bị chìa khoá rơi trúng, tháng 11/2026.",
+   "system": "Brainrot `do` · Tag: `ai-hoi`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "o-algo-keys",
+    "name": "O Algo Keys",
+    "kind": "trap",
+    "tags": [
+     "brainrot",
+     "do",
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "o-algo-keys-a1.webp",
+     "url": "https://static.vecteezy.com/system/resources/previews/067/735/669/non_2x/keys-dropping-on-the-floor-making-a-noise-key-ring-falling-down-vector.jpg",
+     "page": "https://www.vecteezy.com/vector-art/67735669-keys-dropping-on-the-floor-making-a-noise-key-ring-falling-down",
+     "context": "Vecteezy: icon nét chùm chìa khoá rơi xuống sàn kèm vạch tiếng động.",
+     "note": "audit-reject: verify failed: Generic line-art keys icon. It does not show the O Algo meme video. | audit: ảnh khái niệm trung tính 'keys' rơi theo gợi ý (không dùng mặt O Algo/Meximutt vì là biếm hoạ sắc tộc); vuông 980px, sạch, không watermark. Đơn giản, chỉ gợi ý chứ không phải ảnh meme gốc.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "hon-me-sau-bua-toi-le-ta-on",
+   "code": "TN9",
+   "name": "Hôn Mê Sau Bữa Tối Lễ Tạ Ơn",
+   "meme": "Meme \"food coma\" sau Lễ Tạ Ơn 26/11/2026, tổng hợp ngày 25–30/11 [S8]",
+   "origin": "Meme 'food coma' sau bữa tối Lễ Tạ Ơn 26/11/2026.",
+   "system": "Toang",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "hon-me-sau-bua-toi-le-ta-on",
+    "name": "Hôn Mê Sau Bữa Tối Lễ Tạ Ơn",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hon-me-sau-bua-toi-le-ta-on-a1.webp",
+     "url": "https://i.pinimg.com/736x/47/b8/d1/47b8d1bd3f0b305d99d20c6df05c61c7--garfield-comics-fat-cats.jpg",
+     "page": "https://www.pinterest.com/pin/262827328229787606/",
+     "context": "Pinterest 'Practicing for Thanksgiving': Garfield bụng phình giữa đống khay bánh pie rỗng (© Paws, Inc.).",
+     "note": "audit: đúng ý 'food coma' Lễ Tạ Ơn bằng nhân vật hoạt hình nổi tiếng, không có người thật; 709x480 (lowRes), Garfield ở giữa nên cắt vuông giữ trọn.",
+     "width": 709,
+     "height": 480,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "hon-me-sau-bua-toi-le-ta-on-a2.webp",
+     "url": "https://i.pinimg.com/originals/16/08/f7/1608f7c1d19d161e56512fa8ccd82d87.jpg",
+     "page": "https://www.pinterest.com/pin/hope-you-get-your-belly-full-of-weekend--313774299023874377/",
+     "context": "Pinterest 'Hope you get your belly full of weekend!': Garfield nằm ngửa bất động cạnh bát ăn sau khi ăn no (© Paws).",
+     "note": "audit: Garfield gục sau khi ăn no, đúng tinh thần hôn mê vì no; vuông 760x760, khung tranh có viền xanh.",
+     "width": 760,
+     "height": 760,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "hon-me-sau-bua-toi-le-ta-on-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Our_%28Almost_Traditional%29_Thanksgiving_Dinner.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Our_(Almost_Traditional)_Thanksgiving_Dinner.jpg",
+     "context": null,
+     "note": "audit: giữ làm dự phòng; bàn tiệc Lễ Tạ Ơn sạch nhưng là bữa tiệc chứ không phải cảnh hôn mê vì no. Ảnh minh hoạ khái niệm: bàn tiệc Tạ Ơn đầy món, gà tây quay, khoai nghiền, nến, không có người. Template imgflip 'Food Coma' (người thường gục trên bàn) bị bỏ qua theo quy định.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 2256,
+     "height": 1496
+    }
+   ]
+  },
+  {
+   "id": "tha-tim-bang-co-bap",
+   "code": "TN13",
+   "name": "Thả Tim Bằng Cơ Bắp",
+   "meme": "Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận 13/11/2026 [S12]",
+   "origin": "Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận 13/11/2026.",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "tha-tim-bang-co-bap",
+    "name": "Thả Tim Bằng Cơ Bắp",
+    "kind": "monster",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tha-tim-bang-co-bap-a1.webp",
+     "url": "https://static.vecteezy.com/system/resources/previews/090/156/237/non_2x/strong-healthy-heart-cartoon-showing-muscle-biceps-vector.jpg",
+     "page": "https://www.vecteezy.com/vector-art/90156237-strong-healthy-heart-cartoon-showing-muscle-biceps",
+     "context": "Vecteezy: hình vẽ trái tim cười gồng hai bắp tay.",
+     "note": "audit: ảnh khái niệm 'thả tim bằng cơ bắp' (trái tim + bắp tay), không có người thật, không watermark; ảnh gốc ngang 1686x980 đã đệm trắng thành vuông để cắt vuông không mất hai cánh tay.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "tha-tim-bang-co-bap-a2.webp",
+     "url": "https://static.vecteezy.com/system/resources/previews/054/410/410/non_2x/a-cartoon-heart-with-huge-muscle-bicep-vector.jpg",
+     "page": "https://www.vecteezy.com/vector-art/54410410-a-cartoon-heart-with-huge-muscle-bicep",
+     "context": "Vecteezy: trái tim hoạt hình với hai bắp tay lớn vẽ nét.",
+     "note": "audit: ảnh khái niệm vuông 980px, sạch; nét vẽ mảnh hơn nên xếp sau.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "khoe-profile-trong-mot-buc-anh",
+   "code": "TN14",
+   "name": "Khoe Profile Trong Một Bức Ảnh",
+   "meme": "Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha 25/11/2026 [S13]",
+   "origin": "Trend giới trẻ khoe thông số trong một bức ảnh để tìm người yêu trước Tết (Soha, 25/11/2026).",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "khoe-profile-trong-mot-buc-anh",
+    "name": "Khoe Profile Trong Một Bức Ảnh",
+    "kind": "spell",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "khoe-profile-trong-mot-buc-anh-a1.webp",
+     "url": "https://img.freepik.com/free-vector/dating-app-interface-concept_23-2148517462.jpg",
+     "page": "https://www.freepik.com/free-photos-vectors/tinder-profile-template",
+     "context": "Freepik (vector miễn phí): mẫu giao diện app hẹn hò 3 màn hình, màn giữa 'Dating profile' với ô ảnh trống và 'Name, Age'.",
+     "note": "audit-reject: verify failed: Generic stock dating-app UI mockup with placeholder text, only 626x418. Text is tiny, the centered crop cuts the side panels, and it does not show the trend's actual format. | audit: ảnh khái niệm không có người thật, bản 626px không watermark (bản 1380px có watermark mờ nên không dùng); cắt vuông giữa lấy trọn màn 'Dating profile'. Chỉ gần ý 'khoe profile', 626x417 (lowRes).",
+     "width": 626,
+     "height": 418,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "ievan-polkka",
+   "code": "VC2",
+   "name": "Ievan Polkka",
+   "meme": "Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/",
+   "origin": "Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "ievan-polkka",
+    "name": "Ievan Polkka",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp lên lá này. 1 lần/lượt, khi bạn hết một ô nhịp (bỏ 4 Nhịp): triệu hồi đặc biệt 1 quái Vocaloid từ tay hoặc từ Extra Deck ngửa.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ievan-polkka-a1.webp",
+     "url": "https://i.pinimg.com/originals/ee/c8/f7/eec8f75287ee36899bc4ca9903b9d9f2.jpg",
+     "page": "https://co.pinterest.com/pin/ievan-polkka-hatsune-miku--471822498478945568/",
+     "context": "Pinterest 'Ievan Polkka Hatsune Miku': khung hình PV Ievan Polkka (Project DIVA) có chữ 'Ievan Polkka - Arrangement by Otomania'.",
+     "note": "audit: đúng bài Ievan Polkka (có tiêu đề và tên Otomania), Miku vẫy tay ở giữa; 1632x1224, cắt vuông giữ Miku, chữ tiêu đề bên trái bị xén một phần. Khác ảnh chibi của VC1 và VC13.",
+     "width": 840,
+     "height": 630,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "ievan-polkka-a2.webp",
+     "url": "https://m.media-amazon.com/images/M/MV5BOWI4ZmY4NDEtN2I4My00YWZiLTllNDMtYTc3ZTU1YWE1Mjg4XkEyXkFqcGc@._V1_.jpg",
+     "page": "https://www.imdb.com/title/tt35209393/mediaviewer/rm1499433218/",
+     "context": "IMDb 'Hatsune Miku: Ievan Polkka (2007)': ảnh chính của mục video, Miku 3D nhảy trên đồng cỏ.",
+     "note": "audit: khung hình PV Ievan Polkka, vuông 736x736, Miku ở giữa; không có hành lá nên xếp sau.",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "1-2-3-miku-miku-beam",
+   "code": "VC3",
+   "name": "1, 2, 3, Miku Miku Beam!!!",
+   "meme": "Câu hô \"1 2 3 Miku Miku Beam!!!\" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/",
+   "origin": "Câu hô \"1 2 3 Miku Miku Beam!!!\" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "1-2-3-miku-miku-beam",
+    "name": "1, 2, 3, Miku Miku Beam!!!",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển một lá Miku. Phá 1 quái của đối thủ có ATK không cao hơn quái Vocaloid mạnh nhất của bạn. Nếu bỏ thêm 3 Nhịp: phá tối đa 2 quái như vậy.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "1-2-3-miku-miku-beam-a1.webp",
+     "url": "https://wallpapercave.com/wp/wp14055253.jpg",
+     "page": "https://wallpapercave.com/miku-miku-beam-wallpapers",
+     "context": "Wallpaper Cave 'Miku Miku Beam Wallpapers': fan art Miku làm tư thế 'Miku Miku Beam' (hai tay chữ V bên mắt, mắt phát sáng).",
+     "note": "audit: đúng tư thế Miku Miku Beam, mắt và tay phát sáng; vuông 1080 (thu về 840), mặt ở giữa. Chữ ký nhỏ của tác giả ở cổ áo.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "1-2-3-miku-miku-beam-a2.webp",
+     "url": "https://i.kym-cdn.com/entries/icons/facebook/000/050/008/maxresdefault_(1).jpg",
+     "page": "https://knowyourmeme.com/memes/miku-miku-beam",
+     "context": "Ảnh đại diện mục KYM 'Miku Miku Beam': Miku cười, hai tay chữ V cạnh mắt sao.",
+     "note": "audit: ảnh biểu tượng của mục meme, Miku làm tư thế beam ở chính giữa; 1280x720, cắt vuông giữ mặt và hai tay.",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "1-2-3-miku-miku-beam-1.webp",
+     "url": "https://i.pinimg.com/originals/86/33/15/8633150b9a249d1a1783ff9d6ecb6da1.jpg",
+     "page": "https://www.pinterest.com/pin/960463058042172756/",
+     "context": "https://www.pinterest.com/pin/960463058042172756/",
+     "note": "audit-reject: khung hoạt hình letterbox, Miku bị cắt ở mép phải, không có tư thế beam hay chữ; cắt vuông mất Miku. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 599,
+     "height": 1064
+    }
+   ]
+  },
+  {
+   "id": "kagamine-rin",
+   "code": "VC4",
+   "name": "Kagamine Rin",
+   "meme": "Rin cùng chiếc xe lu \"Road roller\": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+   "origin": "Rin cùng chiếc xe lu \"Road roller\": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "kagamine-rin",
+    "name": "Kagamine Rin",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: quái Vocaloid từ 4 sao trở xuống của bạn +200 ATK. Quái: khi được triệu hồi thường hoặc Pendulum Summon: thêm \"Kagamine Len\" từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 8,
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kagamine-rin-a1.webp",
+     "url": "https://safebooru.org/images/1972/661c2916a96d08c22d82a8fc2b0fcc1988289584.jpg?2057839",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=2057839",
+     "context": "Safebooru (rating safe): fan art Rin lái xe lu lao tới, Len ngồi cạnh.",
+     "note": "audit: Rin là tâm điểm, đang lái xe lu (meme 'Road Roller'); 850x700, cắt vuông giữa giữ Rin và trục lu. Không có chữ watermark.",
+     "width": 840,
+     "height": 692,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kagamine-rin-a2.webp",
+     "url": "https://static.zerochan.net/Kagamine.Mirrors.full.1446114.jpg",
+     "page": "https://www.zerochan.net/1446114",
+     "context": "Zerochan (nazyorin): Rin và Len trên xe lu, chữ 'Wryyyy!!' (meme Road Roller da).",
+     "note": "audit: gần vuông 1106x1027, Rin giơ tay ở trên xe lu, có câu 'Wryyyy' của meme; Len ở cạnh.",
+     "width": 840,
+     "height": 780,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kagamine-rin-1.webp",
+     "url": "https://i.pinimg.com/originals/b1/6b/58/b16b58caecafac1eaf828e8c995ef1f8.jpg",
+     "page": "https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+     "context": "https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+     "note": "audit: giữ làm dự phòng; nếu dùng thì cắt neo trên (y 0-535) để Rin là tâm điểm và bỏ dòng URL DeviantArt. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 535,
+     "height": 960
+    }
+   ]
+  },
+  {
+   "id": "kagamine-len",
+   "code": "VC5",
+   "name": "Kagamine Len",
+   "meme": "Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+   "origin": "Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "kagamine-len",
+    "name": "Kagamine Len",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt, khi bạn Pendulum Summon: đặt 1 Nhịp lên lá này. Quái: khi bạn điều khiển \"Kagamine Rin\", cả hai lá không bị phá bởi chiến đấu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 8,
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kagamine-len-a1.webp",
+     "url": "https://i.pinimg.com/736x/f1/ea/77/f1ea77bf6a1e8fde765a0437418d9c2e.jpg",
+     "page": "https://www.pinterest.com/pin/pin-su-kagimine-len-nel-2024--904027325189178505/",
+     "context": "Pinterest 'Len vocaloid pfp': art minh hoạ Kagamine Len trang phục thuỷ thủ chuẩn, tai nghe micro.",
+     "note": "audit: Len minh hoạ (không phải ảnh cosplay người thật), trang phục chuẩn; vuông 736x736, mặt ở giữa.",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kagamine-len-a2.webp",
+     "url": "https://i.pinimg.com/originals/93/11/b0/9311b007edc5a91cbda7ce68ea7b9d64.png",
+     "page": "https://www.pinterest.com/pin/612208143127764491/",
+     "context": "Pinterest 'Kagamine - Vocaloid Character / Len icons': art thẻ Project Sekai (SEGA) của Len, cận mặt.",
+     "note": "audit: art chính thức Project Sekai, vuông 1280px, cận mặt Len; trang phục áo hoodie (không phải đồ chuẩn) nên xếp sau.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "kagamine-len-1.webp",
+     "url": "https://i.pinimg.com/originals/8b/1c/fd/8b1cfd1297dd1cc20c3d6b1fabc0ed3e.jpg",
+     "page": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+     "context": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+     "note": "audit-reject: ảnh cosplay người thật không nổi tiếng (một người hở eo) trên xe lu. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 900,
+     "height": 675
+    }
+   ]
+  },
+  {
+   "id": "luka-vac-ca-ngu",
+   "code": "VC7",
+   "name": "Luka Vác Cá Ngừ",
+   "meme": "Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/",
+   "origin": "Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "luka-vac-ca-ngu",
+    "name": "Luka Vác Cá Ngừ",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt: bạn có thể Pendulum Summon thêm 1 quái Vocaloid từ 4 sao trở xuống từ mộ trong lần Pendulum Summon này. Quái: khi lá này tấn công quái thế thủ, gây sát thương xuyên giáp (\"quật cá ngừ\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 2,
+    "level": 5,
+    "atk": 1800,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "luka-vac-ca-ngu-a1.webp",
+     "url": "https://static.zerochan.net/Megurine.Luka.full.1089568.jpg",
+     "page": "https://www.zerochan.net/1089568",
+     "context": "Zerochan: fan art Megurine Luka ôm con cá ngừ (đạo cụ đặc trưng).",
+     "note": "audit: một khung duy nhất, Luka ôm cá ngừ, vuông 600x600, mặt và con cá đều nằm trong khung.",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "luka-vac-ca-ngu-a2.webp",
+     "url": "https://safebooru.org/images/205/9e152a46a34e77a68c58def9948cbbf060eff589.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=204669",
+     "context": "Safebooru (rating safe): fan art Luka cưỡi con cá ngừ khổng lồ, chữ 'megurine Luka 2009.01.30 debut!'.",
+     "note": "audit: Luka trên lưng cá ngừ, ảnh ngang 923x650; cắt vuông giữa giữ Luka và thân cá, mất phần chữ ở góc phải dưới.",
+     "width": 840,
+     "height": 592,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "luka-vac-ca-ngu-1.webp",
+     "url": "https://i.pinimg.com/originals/7e/84/85/7e8485010a39fcd66fd8791cde5ac957.jpg",
+     "page": "https://www.pinterest.com/pin/469500329922078627/",
+     "context": "https://www.pinterest.com/pin/469500329922078627/",
+     "note": "audit-reject: ảnh ghép 2x4 khung PV, cắt vuông giữa thành mảng chắp vá 4 khung. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1024,
+     "height": 1536
+    }
+   ]
+  },
+  {
+   "id": "meiko-chi-ca",
+   "code": "VC9",
+   "name": "MEIKO Chị Cả",
+   "meme": "MEIKO, \"đàn chị\" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/",
+   "origin": "MEIKO, \"đàn chị\" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "meiko-chi-ca",
+    "name": "MEIKO Chị Cả",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: nếu bạn điều khiển từ 3 quái Vocaloid, chúng +300 ATK. Quái: nếu bạn điều khiển từ 2 quái Vocaloid, có thể triệu hồi thường lá này mà không cần tế.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 1,
+    "level": 6,
+    "atk": 2200,
+    "def": 1800
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "meiko-chi-ca-a1.webp",
+     "url": "https://rsc-net.vocaloid.com/assets/image_files/cdcb879b83f48d1e6085bbecf237b506/dl_meiko-v3.jpg",
+     "page": "https://www.vocaloid.com/lp-04/",
+     "context": "Trang chính thức vocaloid.com (Yamaha): ảnh bìa MEIKO V3, MEIKO cầm micro.",
+     "note": "audit: art chính thức sạch, không watermark, vuông 600x600; logo MEIKO V3 ở dưới, mặt ở giữa trên nên cắt vuông giữ nguyên.",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "meiko-chi-ca-1.webp",
+     "url": "https://i.pinimg.com/originals/c7/a9/96/c7a9969333b8e2970ad0f0a6796300d8.jpg",
+     "page": "https://www.pinterest.com/pin/724024077585273865/",
+     "context": "https://www.pinterest.com/pin/724024077585273865/",
+     "note": "audit-reject: bản chỉnh Blingee 400x400 có watermark Blingee lớn và chữ nguệch ngoạc, chất lượng thấp. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 400
+    }
+   ]
+  },
+  {
+   "id": "akita-neru-bam-dien-thoai",
+   "code": "VC12",
+   "name": "Akita Neru Bấm Điện Thoại",
+   "meme": "Neru luôn cầm điện thoại nắp gập: https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+   "origin": "Neru luôn cầm điện thoại nắp gập: https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "akita-neru-bam-dien-thoai",
+    "name": "Akita Neru Bấm Điện Thoại",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Nhanh (1 lần/lượt): nhìn 1 lá ngẫu nhiên trên tay đối thủ (\"lướt điện thoại hóng chuyện\"). Nếu đó là Bẫy: lượt này đối thủ không thể Úp lá đó.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "akita-neru-bam-dien-thoai-a1.webp",
+     "url": "https://static.zerochan.net/Akita.Neru.full.1026509.jpg",
+     "page": "https://www.zerochan.net/1026509",
+     "context": "Zerochan: fan art chibi Akita Neru (Akage-no-hime) cầm điện thoại nắp gập, nháy mắt.",
+     "note": "audit: đúng Neru với đạo cụ đặc trưng là điện thoại nắp gập; ảnh vuông 1650px, nét. Có chữ 'AKITA NERU' và chữ ký nhỏ của tác giả.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "akita-neru-bam-dien-thoai-1.webp",
+     "url": "https://i.pinimg.com/originals/ba/8a/7e/ba8a7eb70dd1703581565b919815b66f.jpg",
+     "page": "https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+     "context": "https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+     "note": "audit: giữ làm dự phòng; mô hình MMD tạm nhận ra Neru nhưng không có điện thoại nắp gập. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 723,
+     "height": 1080
+    },
+    {
+     "file": "akita-neru-bam-dien-thoai-a2.webp",
+     "url": "https://static.wikia.nocookie.net/vocaloid/images/5/50/Akita_Neru_bySmithHioka.png/revision/latest?cb=20241123042109",
+     "page": "https://vocaloid.fandom.com/wiki/Category:Vocaloid_Derivatives",
+     "context": "Vocaloid Wiki: art thiết kế của Smith Hioka (người tạo Neru), Neru cầm điện thoại nắp gập.",
+     "note": "audit-reject: verify failed: Correct subject (Neru with flip phone), but a tall full-body image (800x1126). A centered square crop runs roughly y=163-963 and cuts off her head and face. | audit: art gốc của tác giả nhân vật, đang cầm điện thoại; dọc 800x1135, cắt vuông giữa giữ mặt và tay cầm máy.",
+     "width": 800,
+     "height": 1136,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "mikudayo",
+   "code": "VC14",
+   "name": "Mikudayo",
+   "meme": "Linh vật Mikudayo \"đáng sợ\": https://www.pinterest.com/pin/720646377915446100/",
+   "origin": "Linh vật Mikudayo \"đáng sợ\": https://www.pinterest.com/pin/720646377915446100/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "mikudayo",
+    "name": "Mikudayo",
+    "tags": [
+     "vocaloid",
+     "brainrot",
+     "do"
+    ],
+    "text": "Lật (Flip): đổi mọi quái của đối thủ sang thế thủ úp (\"nhìn thấy linh vật đáng sợ\"). Lá này cũng là quái Brainrot do: dùng được làm nguyên liệu Dung hợp tiếp xúc. Liên kết Vocaloid × Brainrot.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 0,
+    "def": 2500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mikudayo-a2.webp",
+     "url": "https://www.goodsmile.com/gsc-webrevo-sdk-storage-prd/product/image/product/20121130/3770/21720/large/3d1abac2394f53b6f2cdee2e527c5c5b.jpg",
+     "page": "https://www.goodsmile.com/en/product/1599/Mikudayo-",
+     "context": "Ảnh sản phẩm chính thức Good Smile Company: figure 1/8 Mikudayo (bản sao của bộ đồ linh vật).",
+     "note": "audit: ảnh chính thức của chính linh vật Mikudayo, cận mặt; dọc 600x850, cắt vuông giữa vẫn giữ mặt.",
+     "width": 600,
+     "height": 850,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "mikudayo-1.webp",
+     "url": "https://i.pinimg.com/originals/0d/da/82/0dda82eb3d4cea9202ee4cf6473a5ebd.jpg",
+     "page": "https://www.pinterest.com/pin/720646377915446100/",
+     "context": "https://www.pinterest.com/pin/720646377915446100/",
+     "note": "audit-reject: fan art Miku nhét hành vào miệng, không phải linh vật Mikudayo. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 2480,
+     "height": 3508
+    },
+    {
+     "file": "mikudayo-a1.webp",
+     "url": "https://i.pinimg.com/originals/f9/0e/07/f90e07690f154538438fe098249b7753.jpg",
+     "page": "https://www.pinterest.com/pin/mikudayo-haunts-your-dreams--228628118577259617/",
+     "context": "Pinterest 'Mikudayo haunts your dreams': khung hình Project Sekai, Mikudayo chibi với phụ đề \"It's Mikudayo~.\"",
+     "note": "audit-reject: verify failed: Cute chibi Miku with an 'It's Mikudayo~' subtitle. Not the creepy big-headed Mikudayo mascot the card describes. | audit: đúng Mikudayo (đầu to, cười đơ) kèm câu thoại meme; chủ thể ở giữa, cắt vuông giữa giữ được mặt và phụ đề.",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "miku-cam-binh-xit-muoi",
+   "code": "VC15",
+   "name": "Miku Cầm Bình Xịt Muỗi",
+   "meme": "Miku giơ bình xịt côn trùng hét vào camera: https://www.pinterest.com/pin/70509550408983666/",
+   "origin": "Miku giơ bình xịt côn trùng hét vào camera: https://www.pinterest.com/pin/70509550408983666/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-cam-binh-xit-muoi",
+    "name": "Miku Cầm Bình Xịt Muỗi",
+    "tags": [
+     "vocaloid",
+     "ca-khia"
+    ],
+    "text": "Khi đối thủ triệu hồi từ 2 quái trở lên cùng lúc (\"cả bầy muỗi\"): mỗi quái đó -800 ATK tới hết lượt, rồi gây 500 sát thương cho đối thủ. Liên kết Vocaloid × Cà Khịa.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-cam-binh-xit-muoi-a1.webp",
+     "url": "https://media1.tenor.com/m/FmUy3eLbc2cAAAAd/miku-raid-bug-spray.gif",
+     "page": "https://tenor.com/view/miku-raid-bug-spray-gif-1613751970057384807",
+     "context": "Tenor 'Miku Raid Bug Spray': đúng ảnh meme gốc (Miku hét, cầm bình Raid, nền phố tối).",
+     "note": "audit: cùng ảnh với ứng viên cũ nhưng bản lớn hơn (498x422 so với 246x205), khung đầu của GIF; Miku và bình Raid nằm trong khung vuông giữa.",
+     "width": 498,
+     "height": 422,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "miku-cam-binh-xit-muoi-a2.webp",
+     "url": "https://i.pinimg.com/originals/86/d1/6d/86d16d7cf33a7ec9b290e253c1862856.jpg",
+     "page": "https://uk.pinterest.com/pin/23503229299576373/",
+     "context": "Pinterest: bản vẽ lại nét (1750x1400) của cùng meme Miku hét cầm bình Raid.",
+     "note": "audit: bản vẽ lại sắc nét của meme, đủ độ phân giải; chữ ký nhỏ @paranoid_ghosts góc trên trái (không đáng kể).",
+     "width": 840,
+     "height": 672,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "miku-cam-binh-xit-muoi-1.webp",
+     "url": "https://i.pinimg.com/originals/b3/13/ff/b313ff8a2ace90041d7c88f4019d7dc2.jpg",
+     "page": "https://www.pinterest.com/pin/70509550408983666/",
+     "context": "https://www.pinterest.com/pin/70509550408983666/",
+     "note": "audit-reject: đúng meme nhưng chỉ 246x205 (dưới 300px), sẽ nhoè trên thẻ. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 246,
+     "height": 205
+    }
+   ]
+  }
+ ]
+}
