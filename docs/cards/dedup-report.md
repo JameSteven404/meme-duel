@@ -748,6 +748,24 @@ Lúc quét lần đầu, 12 file (01–08, 17, 21, 32, ce1) còn đang sửa d�
 
 **Còn mở: lỗi A (game đọc ra 1340/1341 lá) và dòng số 25 trong `NUMBERS.md`.**
 
+### Đính chính lỗi A (đã tái hiện trên d5d4c2b)
+
+Câu "game làm mất lá" ghi trước đây **là sai ở phạm vi**. Chạy thử từng đoạn code trên `docs/card-list-v1.md`:
+
+| Đoạn code | Kết quả |
+|---|---|
+| `design/data/catalog-md.ts`, `parseCatalog` (dùng bởi `design/catalog.ts`, `frames.ts`, `card-qa.ts`) | **Mất CK-01 "Thì?"**: còn 165/166 lá, id `thi` thuộc "Thì? :)". Do `byName.set(slug(name))` coi lá sau là bản sửa |
+| `design/data/card-images.ts` (`withImage`) | Lá còn lại "Thì? :)" mang id `thi` nên nhận **ảnh của "Thì?"** (thi-a1.webp) |
+| `src/ui/gacha/catalog.ts`, `buildCatalog` | Không mất lá: `thi` và `thi-2` |
+| `src/ui/gacha/images.ts` (`attachCardImages`) | "Thì? :)" mang id `thi-2`, không có trong chỉ mục nên rơi về tên rút gọn `thi` và nhận **ảnh của "Thì?"** |
+| `index.json` của ảnh | Không lỗi: có đủ `thi` và `thi-mat-cuoi` |
+| Dữ liệu demo `src/game/` (`docs/balance/effects-v1.json`) | Id riêng `thi`, `thi-mat-cuoi`: theo đọc code và dữ liệu thì không bị (chưa chạy trận) |
+| `src/cards/describe.ts` | Không đọc markdown và không rút gọn tên: không liên quan |
+
+Đọc code, chưa chạy: `design/catalog.ts` còn ghép độ hiếm theo `slug(tên)`, nên hai lá này ghi đè độ hiếm của nhau.
+
+**Cách sửa đã chạy thử trong bộ nhớ:** đổi tên "Thì? :)" thành **"Thì? Mặt Cười"** (rút gọn đúng bằng id sẵn có `thi-mat-cuoi`). Kết quả: `parseCatalog` đủ 166 lá, hai bộ gắn ảnh đều đúng ảnh, không cần sửa code. Khi đổi cần sửa cả nơi ghi tên cũ (`card-list-v1`, `sample-cards.ts`, `effects-v1.json`, `build.mjs`, `tests/fixtures/cards.ts`, `index.json` và `manifest.json` của ảnh) rồi cập nhật registry.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
