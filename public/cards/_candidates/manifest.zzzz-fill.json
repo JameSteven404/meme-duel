@@ -1,0 +1,4418 @@
+{
+ "cards": [
+  {
+   "id": "thuat-toan-de-xuat",
+   "code": "18",
+   "name": "Thuật Toán Đề Xuất",
+   "meme": "Video Brainrot lan nhờ thuật toán TikTok [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thuat-toan-de-xuat",
+    "name": "Thuật Toán Đề Xuất",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Video brainrot lan nhờ thuật toán TikTok.",
+   "candidates": [
+    {
+     "file": "thuat-toan-de-xuat-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Scrolling_on_phone.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Scrolling_on_phone.jpg",
+     "license": null,
+     "note": "fill-concept: ngón tay lướt feed tin trên điện thoại trong bóng tối, đúng cảm giác cuộn vô tận theo thuật toán đề xuất; không lộ mặt, không logo.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 576,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thuat-toan-de-xuat-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Italian_brainrot_characters.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Italian_brainrot_characters.png",
+     "license": null,
+     "note": "fill-concept: ảnh ghép 4 nhân vật brainrot (Tralalero, Tung Tung Sahur, Brr Brr Patapim, Bombardiro), chính là thứ thuật toán TikTok đẩy lên feed.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Italian_brainrot",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "gen-alpha-gao-thet",
+   "code": "20",
+   "name": "Gen Alpha Gào Thét",
+   "meme": "Nỗi lo của phụ huynh về trend [S5][S6]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "gen-alpha-gao-thet",
+    "name": "Gen Alpha Gào Thét",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Nỗi lo của phụ huynh về trẻ hét tên nhân vật brainrot.",
+   "candidates": [
+    {
+     "file": "gen-alpha-gao-thet-f1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/1280px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+     "license": null,
+     "note": "fill-concept: tranh \"Tiếng thét\" của Munch, nhân vật ôm đầu gào; hợp cả chuyện gào thét lẫn nỗi hoảng của phụ huynh. Nhân vật ở giữa, cắt vuông vẫn còn.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1589,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "gen-alpha-gao-thet-f2.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Image_of_tralalero_tralala_at_Claremont_Fan_Court_School.jpg/1280px-Image_of_tralalero_tralala_at_Claremont_Fan_Court_School.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Image_of_tralalero_tralala_at_Claremont_Fan_Court_School.jpg",
+     "license": null,
+     "note": "fill-related: tranh Tralalero Tralala vẽ ở một trường học, cho thấy brainrot đã vào tới trường của trẻ Gen Alpha.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1025,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "gen-alpha-gao-thet-f3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Italian_brainrot_characters.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Italian_brainrot_characters.png",
+     "license": null,
+     "note": "fill-related: 4 nhân vật brainrot mà trẻ hay hét tên (Tralalero, Tung Tung Sahur, Patapim, Bombardiro).",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Italian_brainrot",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "dupOf": "thuat-toan-de-xuat"
+    },
+    {
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Brain_rot_words_banned_by_school_in_Australia.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Brain_rot_words_banned_by_school_in_Australia.jpg",
+     "context": "Wikimedia Commons, Australian school notice",
+     "note": "audit-reject: verify2 failed: text-only school poster, centered square crop cuts the BANNED WORDS title and Talk Properly line, word list unreadable at card size, not a screaming kid moment, list includes crude terms (Chode, CP) | audit2: school 'BANNED WORDS' poster listing Skibidi/Sigma/Rizz/Ohio etc. - concept image for adults' worry about brainrot slang; text-heavy, square crop keeps the word list; tiny vintage photo of a boy in dunce hat at corner",
+     "width": 840,
+     "height": 1114,
+     "lowRes": false,
+     "seen": true,
+     "file": "gen-alpha-gao-thet-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 129470,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "ca-map-sau-bom-giay",
+   "code": "E1",
+   "name": "Cá Mập Sấu Bom Giày",
+   "meme": "Ghép Tralalero và Bombardiro",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ca-map-sau-bom-giay",
+    "name": "Cá Mập Sấu Bom Giày",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Lá ghép Tralalero Tralala + Bombardiro Crocodilo.",
+   "candidates": [
+    {
+     "file": "ca-map-sau-bom-giay-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Italian_brainrot_characters.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Italian_brainrot_characters.png",
+     "license": null,
+     "note": "fill-related: ảnh ghép 4 ô có cả Tralalero Tralala (cá mập đi giày, trên trái) và Bombardiro Crocodilo (cá sấu máy bay ném bom, dưới phải); dùng làm nguồn ghép. Chưa có fan art hợp thể.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Italian_brainrot",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "dupOf": "thuat-toan-de-xuat"
+    },
+    {
+     "file": "ca-map-sau-bom-giay-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Tralalero_Tralala.webp",
+     "page": "https://commons.wikimedia.org/wiki/File:Tralalero_Tralala.webp",
+     "license": null,
+     "note": "fill-related: ảnh gốc Tralalero Tralala, cá mập đi giày xanh trên bãi biển; một nửa của lá ghép.",
+     "seen": true,
+     "context": null,
+     "width": 576,
+     "height": 576,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "ca-map-sau-bom-giay-f3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Bombardiro_Crocodillo.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bombardiro_Crocodillo.jpg",
+     "license": null,
+     "note": "fill-related: ảnh gốc Bombardiro Crocodilo, cá sấu thân máy bay ném bom; nửa còn lại của lá ghép.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khuc-go-mua-ba-le",
+   "code": "E2",
+   "name": "Khúc Gỗ Múa Ba Lê",
+   "meme": "Ghép Tung Tung và Ballerina",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "khuc-go-mua-ba-le",
+    "name": "Khúc Gỗ Múa Ba Lê",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Lá ghép Tung Tung Tung Sahur + Ballerina Cappuccina.",
+   "candidates": [
+    {
+     "file": "khuc-go-mua-ba-le-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Full_image_of_Tung_Tung_Tung_Sahur.png",
+     "license": null,
+     "note": "fill-related: ảnh gốc Tung Tung Tung Sahur (khúc gỗ cầm gậy), nửa khúc gỗ của lá ghép; nhân vật ở giữa. Chưa có fan art hợp thể.",
+     "seen": true,
+     "context": null,
+     "width": 1170,
+     "height": 1180,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "khuc-go-mua-ba-le-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Ballerina_Cappuccina.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Ballerina_Cappuccina.png",
+     "license": null,
+     "note": "fill-related: ảnh gốc Ballerina Cappuccina (đầu tách cà phê, váy ba lê), nửa múa ba lê của lá ghép.",
+     "seen": true,
+     "context": null,
+     "width": 553,
+     "height": 553,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tan-sinh-vien",
+   "code": "1",
+   "name": "Tân Sinh Viên",
+   "meme": "Năm nhất ngơ ngác [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tan-sinh-vien",
+    "name": "Tân Sinh Viên",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Sinh viên năm nhất ngơ ngác (khái niệm).",
+   "candidates": [
+    {
+     "file": "tan-sinh-vien-f1.webp",
+     "url": "https://images.unsplash.com/photo-1623631484725-fef26b75b402?w=1200",
+     "page": "https://unsplash.com/photos/person-walking-on-pathway-in-front-of-brown-concrete-building-during-daytime-JYqLCa-rv7o",
+     "license": null,
+     "note": "fill-concept: một bóng người nhỏ xíu đi trên lối vào toà giảng đường cổ to lớn giữa hàng cây thu, đúng cảm giác năm nhất lạc lõng ngơ ngác; người ở xa, không lộ mặt.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 869,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "tan-sinh-vien-f2.webp",
+     "url": "https://images.unsplash.com/photo-1622604647545-0cada2f34470?w=1200",
+     "page": "https://unsplash.com/photos/people-in-front-of-brown-building-during-daytime-Dv2PNbMWtsE",
+     "license": null,
+     "note": "fill-concept: sân trường đại học đông sinh viên ngồi trên cỏ trước toà nhà chính, không khí nhập học; người rất nhỏ, không nhận mặt được.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 796,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "di-hoc-ho",
+   "code": "4",
+   "name": "Đi Học Hộ",
+   "meme": "Nhờ bạn đi học hộ [KĐ] (tránh \"Điểm danh\", đang giữ chỗ)",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "di-hoc-ho",
+    "name": "Đi Học Hộ",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhờ bạn đi học hộ/điểm danh hộ (khái niệm).",
+   "candidates": [
+    {
+     "file": "di-hoc-ho-f1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Curtis_Lecture_Halls_interior_view1_empty_class.jpg/1280px-Curtis_Lecture_Halls_interior_view1_empty_class.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Curtis_Lecture_Halls_interior_view1_empty_class.jpg",
+     "license": null,
+     "note": "fill-concept: giảng đường lớn ghế xanh trống trơn; cả lớp vắng, chỉ còn đứa đi học hộ điểm danh. Không có người.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "di-hoc-ho-f2.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Empty_Lecture_Room_Interior.jpg/1280px-Empty_Lecture_Room_Interior.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Empty_Lecture_Room_Interior.jpg",
+     "license": null,
+     "note": "fill-concept: phòng học bàn gỗ dài trống, không người; minh hoạ buổi học vắng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 964,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "trung-tu",
+   "code": "5",
+   "name": "Trúng Tủ",
+   "meme": "\"Ôn tủ, trúng tủ\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "trung-tu",
+    "name": "Trúng Tủ",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "'Ôn tủ, trúng tủ' (khái niệm thi cử).",
+   "candidates": [
+    {
+     "file": "trung-tu-f1.webp",
+     "url": "https://i.imgflip.com/1bhk.jpg",
+     "page": "https://imgflip.com/memetemplate/Success-Kid",
+     "license": null,
+     "note": "fill-related: meme Success Kid nắm tay ăn mừng, meme quốc tế cho khoảnh khắc trúng tủ. Ảnh 500px, chủ thể ở giữa.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "trung-tu-f2.webp",
+     "url": "https://images.unsplash.com/photo-1503266980949-bd30d04d0b7a?w=1200",
+     "page": "https://unsplash.com/photos/person-throwing-confetti-E9ANYNkN4Sc",
+     "license": null,
+     "note": "fill-concept: người mẫu stock giơ hai tay reo giữa mưa giấy màu, cảm giác vỡ oà khi đề ra đúng phần đã ôn.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "hoc-nhom-toan-buon-chuyen",
+   "code": "8",
+   "name": "Học Nhóm Toàn Buôn Chuyện",
+   "meme": "Học nhóm thành tụ tập [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoc-nhom-toan-buon-chuyen",
+    "name": "Học Nhóm Toàn Buôn Chuyện",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Học nhóm thành tụ tập buôn chuyện (khái niệm).",
+   "candidates": [
+    {
+     "file": "hoc-nhom-toan-buon-chuyen-f1.webp",
+     "url": "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?w=1200",
+     "page": "https://unsplash.com/photos/students-talking-and-laughing-in-a-lecture-hall-TB5HpfJf7mA",
+     "license": null,
+     "note": "fill-concept: nhóm sinh viên (người mẫu stock) ngồi quanh bàn có sách vở nhưng đang cười nói rôm rả, đúng cảnh học nhóm thành buôn chuyện.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 675,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "hoc-nhom-toan-buon-chuyen-b1.webp",
+     "url": "https://i.ytimg.com/vi/sDMq_JE-_DU/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=sDMq_JE-_DU",
+     "context": "YouTube 'Jeff Arrives Late for Group Study' (Community S1, Scene City), crop bỏ logo",
+     "note": "audit-reject: verify2 failed: motion blur, blurred foreground heads (Pierce, person at left) clutter the frame; meme fit is only generic study-group goofing; audit2: nhóm học Community ở phòng học nhóm cười đùa thay vì học (Shirley cười, Jeff, Pierce); hơi nhoè chuyển động",
+     "width": 840,
+     "height": 672,
+     "lowRes": true,
+     "seen": true,
+     "license": null,
+     "quality": 88,
+     "bytes": 37432,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "bao-ve-do-an",
+   "code": "11",
+   "name": "Bảo Vệ Đồ Án",
+   "meme": "Bảo vệ đồ án tốt nghiệp [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bao-ve-do-an",
+    "name": "Bảo Vệ Đồ Án",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Bảo vệ đồ án tốt nghiệp (khái niệm).",
+   "candidates": [
+    {
+     "file": "bao-ve-do-an-f1.webp",
+     "url": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200",
+     "page": "https://unsplash.com/photos/person-discussing-while-standing-in-front-of-a-large-screen-in-front-of-people-inside-dim-lighted-room-bzdhc5b3Bxs",
+     "license": null,
+     "note": "fill-concept: một người đứng thuyết trình trước màn chiếu lớn, khán phòng tối nhìn từ phía sau; không thấy rõ mặt ai, gợi buổi bảo vệ trước hội đồng.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 857,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "bao-ve-do-an-f2.webp",
+     "url": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200",
+     "page": "https://unsplash.com/photos/a-group-of-people-in-a-room-with-a-projector-screen-1-aA2Fadydc",
+     "license": null,
+     "note": "fill-concept: phòng hội thảo nhỏ, người trình bày đứng bục cạnh màn chiếu slide, người nghe ngồi; mặt nhỏ, gần giống phòng bảo vệ đồ án.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "24-gio-truoc-khi-thi",
+   "code": "14",
+   "name": "24 Giờ Trước Khi Thi",
+   "meme": "\"Me 24 hours before the exam\" [S17]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "24-gio-truoc-khi-thi",
+    "name": "24 Giờ Trước Khi Thi",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "'Me 24 hours before the exam': meme GIF đếm ngược, nhân vật vui chơi tới giây cuối rồi hoảng (Reddit 11/2020).",
+   "candidates": [
+    {
+     "file": "24-gio-truoc-khi-thi-f1.webp",
+     "url": "https://images.unsplash.com/photo-1758874572670-63042c5448c6?w=1200",
+     "page": "https://unsplash.com/photos/man-holding-head-in-frustration-at-desk-with-laptop-bu5LEzvtAKY",
+     "license": null,
+     "note": "fill-concept: người mẫu stock ôm đầu trước laptop, đúng khung cuối của meme khi còn 1 giây mới hoảng. Chủ thể ở giữa.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/me-24-hours-before-the-exam",
+     "width": 1200,
+     "height": 675,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "24-gio-truoc-khi-thi-f2.webp",
+     "url": "https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?w=1200",
+     "page": "https://unsplash.com/photos/mlVbMbxfWI4",
+     "license": null,
+     "note": "fill-concept: người bị dán kín giấy nhớ việc cần làm, mặt bị che; minh hoạ dồn hết bài vở vào phút chót.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1500,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "hoi-dong-cham-thi",
+   "code": "E1",
+   "name": "Hội Đồng Chấm Thi",
+   "meme": "—",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoi-dong-cham-thi",
+    "name": "Hội Đồng Chấm Thi",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hoi-dong-cham-thi-f1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/MasterChef_Judges_at_the_Fort_Irwin.jpg/1280px-MasterChef_Judges_at_the_Fort_Irwin.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:MasterChef_Judges_at_the_Fort_Irwin.jpg",
+     "license": null,
+     "note": "fill-related: ba giám khảo MasterChef Mỹ (Graham Elliot, Gordon Ramsay, Joe Bastianich, người nổi tiếng) cùng soi một đĩa món ăn, đúng hình ảnh hội đồng chấm điểm. Ba người ở giữa khung.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "hoi-dong-cham-thi-f2.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/American_Idol_Original_Table_for_3_Judges_%2810437446896%29.jpg/1280px-American_Idol_Original_Table_for_3_Judges_%2810437446896%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:American_Idol_Original_Table_for_3_Judges_(10437446896).jpg",
+     "license": null,
+     "note": "fill-concept: bàn giám khảo gốc của American Idol với 3 ghế trống (trưng bày), không người; biểu tượng hội đồng chấm.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "hoi-dong-cham-thi-f3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/The_Voice_Judges_%287364058652%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Voice_Judges_(7364058652).jpg",
+     "license": null,
+     "note": "fill-related: 4 giám khảo The Voice Australia (Seal, Delta Goodrem, Keith Urban, Joel Madden) đứng sau micro; hội đồng người nổi tiếng.",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 667,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "keo-dan-mat",
+   "code": "PN4",
+   "name": "Keo Dán Mắt",
+   "meme": "Lá chế \"Keo 502 — làm sạch mắt\" [P1] (không dùng tên thương hiệu)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "keo-dan-mat",
+    "name": "Keo Dán Mắt",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "keo-dan-mat-f1.webp",
+     "url": "https://images.unsplash.com/photo-1614162063681-1adc832305b1?w=1200",
+     "page": "https://unsplash.com/photos/white-tube-bottle-on-white-table-q5EjOjgxP7c",
+     "license": null,
+     "note": "fill-concept: tuýp keo kim loại trơn mở nắp nằm trên bàn, không thấy tên thương hiệu; đúng tuýp keo 502 của lá.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "keo-dan-mat-f2.webp",
+     "url": "https://images.unsplash.com/photo-1536786724684-63545518d243?w=1200",
+     "page": "https://unsplash.com/photos/spilled-glue-on-bottle-IDaeLeKiie0",
+     "license": null,
+     "note": "fill-concept: đầu chai keo trắng nắp cam, không nhãn hiệu, nền tím trơn.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 801,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "phan-dame",
+   "code": "PN19",
+   "name": "Phản Dame",
+   "meme": "Lá chế \"Phản Dame\" [P1] (khác Uno Reverse: chia đôi, không trả hết)",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "phan-dame",
+    "name": "Phản Dame",
+    "kind": "trap",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "phan-dame-f1.webp",
+     "url": "https://images.unsplash.com/photo-1541543975512-86aad5d2cf93?w=1200",
+     "page": "https://unsplash.com/photos/two-silver-swords-on-shield-6CfpUEmNWAU",
+     "license": null,
+     "note": "fill-concept: khiên tròn bằng đồng với hai thanh kiếm chéo; vừa đỡ vừa đánh trả, gợi phản dame. Không watermark.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "phan-dame-f2.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Mirror%2C_Mirror_-_Flickr_-_Lisa_Zins.jpg/1280px-Mirror%2C_Mirror_-_Flickr_-_Lisa_Zins.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mirror,_Mirror_-_Flickr_-_Lisa_Zins.jpg",
+     "license": null,
+     "note": "fill-concept: mèo giơ chân chạm vào gương, con mèo trong gương như đánh lại; minh hoạ vui cho phản đòn. Có chữ ký nhỏ góc dưới trái.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "phan-dame-f3.webp",
+     "url": "https://images.unsplash.com/photo-1561156772-a44477f220a5?w=1200",
+     "page": "https://unsplash.com/photos/captain-america-shield-9HnSQn4TVEg",
+     "license": null,
+     "note": "fill-concept: khiên Captain America, vũ khí nổi tiếng vì đỡ rồi dội đòn ngược lại; ánh sáng tối.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 900,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "can-cu-thi-bu-sieng-nang",
+   "code": "RP1",
+   "name": "Cần Cù Thì Bù Siêng Năng",
+   "meme": "Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án.",
+   "system": "Sinh Viên",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "can-cu-thi-bu-sieng-nang",
+    "name": "Cần Cù Thì Bù Siêng Năng",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Câu 'Có làm thì mới có ăn... cần cù thì bù siêng năng' của Huấn Hoa Hồng, viral từ livestream ~2018.",
+   "candidates": [
+    {
+     "file": "can-cu-thi-bu-sieng-nang-f1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Worker_ant_carrying_leaf.jpg/1280px-Worker_ant_carrying_leaf.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Worker_ant_carrying_leaf.jpg",
+     "license": null,
+     "note": "fill-concept: kiến thợ vác chiếc lá to gấp mấy lần người, hình ảnh kinh điển của sự chăm chỉ cần cù; không liên quan người thật hay vụ án.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 937,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "can-cu-thi-bu-sieng-nang-f2.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Leaf-cutter_ant_%28Atta_cephalotes%29_Belize.jpg/1280px-Leaf-cutter_ant_%28Atta_cephalotes%29_Belize.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Leaf-cutter_ant_(Atta_cephalotes)_Belize.jpg",
+     "license": null,
+     "note": "fill-concept: kiến cắt lá đang tha mảnh lá xanh, nền trơn; minh hoạ câu có làm thì mới có ăn.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "banh-oi",
+   "code": "RP4",
+   "name": "Bảnh Ơi",
+   "meme": "Trend gọi nhau là \"bảnh\" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. Ảnh: ảnh đời thường đeo kính đen, cười tươi. Không dùng clip \"múa quạt\".",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "banh-oi",
+    "name": "Bảnh Ơi",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Ngô Bá Khá (Khá Bảnh) tự xưng 'Bảnh' trên livestream 2018, giới trẻ gọi nhau 'bảnh'.",
+   "candidates": [
+    {
+     "file": "banh-oi-f1.webp",
+     "url": "https://images.unsplash.com/photo-1590368294028-638eff648ffa?w=1200",
+     "page": "https://unsplash.com/photos/man-in-blue-and-white-plaid-button-up-shirt-wearing-brown-sunglasses-Q59tH9hOkDo",
+     "license": null,
+     "note": "fill-concept: người mẫu stock đeo kính râm cười tươi giữa đồng cỏ lau, đúng vibe bảnh (kính đen, cười tươi) mà không dùng ảnh người thật của lá.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "banh-oi-f2.webp",
+     "url": "https://images.unsplash.com/photo-1542596594-649edbc13630?w=1200",
+     "page": "https://unsplash.com/photos/selective-focus-photography-of-jolly-woman-using-peace-hand-gesture-oTweoxMKdkA",
+     "license": null,
+     "note": "fill-concept: người mẫu stock đeo kính đen, cười lớn, giơ tay chữ V, tinh thần tự tin bảnh. Ảnh dọc, mặt ở phần trên giữa.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1800,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "bugatti-mau-gi",
+   "code": "RP6",
+   "name": "Bugatti Màu Gì?",
+   "meme": "Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. Ảnh: ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này.",
+   "system": "Tổng Tài",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bugatti-mau-gi",
+    "name": "Bugatti Màu Gì?",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Tweet của Andrew Tate (27/12/2022) khoe 33 xe kèm ảnh đổ xăng Bugatti, Greta Thunberg đáp trả viral.",
+   "candidates": [
+    {
+     "file": "bugatti-mau-gi-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Bugatti_Chiron_Royal_Blue.jpg/1280px-Bugatti_Chiron_Royal_Blue.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_Royal_Blue.jpg",
+     "license": null,
+     "note": "fill-concept: chiếc Bugatti Chiron xanh dương nhìn chính diện, không có người; minh hoạ câu hỏi 'Bugatti màu gì', không dính tới người thật hay vụ án. Xe nằm giữa khung, cắt vuông vẫn giữ đầu xe.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 855,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "bugatti-mau-gi-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Bugatti_Chiron%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1765%29.jpg/1280px-Bugatti_Chiron%2C_GIMS_2018%2C_Le_Grand-Saconnex_%281X7A1765%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron,_GIMS_2018,_Le_Grand-Saconnex_(1X7A1765).jpg",
+     "license": null,
+     "note": "fill-concept: Bugatti Chiron Sport đỏ-đen ở triển lãm Geneva, góc sau; khách tham quan ở nền xa, nhỏ và không rõ mặt.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khoe-profile-trong-mot-buc-anh",
+   "code": "TN14",
+   "name": "Khoe Profile Trong Một Bức Ảnh",
+   "meme": "Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha 25/11/2026 [S13]",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "khoe-profile-trong-mot-buc-anh",
+    "name": "Khoe Profile Trong Một Bức Ảnh",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Trend giới trẻ khoe thông số trong một bức ảnh để tìm người yêu trước Tết (Soha, 25/11/2026).",
+   "candidates": [
+    {
+     "file": "khoe-profile-trong-mot-buc-anh-f1.webp",
+     "url": "https://media.giphy.com/media/W3TkkmFC1pPK2CgqrE/giphy.gif",
+     "page": "https://giphy.com/gifs/W3TkkmFC1pPK2CgqrE",
+     "license": null,
+     "note": "fill-concept: hình vẽ điện thoại hiện một tấm ảnh hồ sơ hẹn hò kèm nút X và trái tim; đúng ý 'cả profile gói trong một bức ảnh'. Không có người thật, ảnh vuông.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "khoe-profile-trong-mot-buc-anh-f2.webp",
+     "url": "https://media.giphy.com/media/t1Zddd9UHWRBwPjbN2/giphy.gif",
+     "page": "https://giphy.com/gifs/t1Zddd9UHWRBwPjbN2",
+     "license": null,
+     "note": "fill-related: người dẫn chương trình truyền hình (người của công chúng) hỏi 'Is all this on your dating profile?'; đúng ý khoe thông số để tìm người yêu. Chủ thể ở giữa, ảnh vuông.",
+     "seen": true,
+     "context": null,
+     "width": 540,
+     "height": 540,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "khoe-profile-trong-mot-buc-anh-a1.webp",
+     "url": "https://img.freepik.com/free-vector/dating-app-interface-concept_23-2148517462.jpg",
+     "page": "https://www.freepik.com/free-photos-vectors/tinder-profile-template",
+     "context": "Freepik (vector miễn phí): mẫu giao diện app hẹn hò 3 màn hình, màn giữa 'Dating profile' với ô ảnh trống và 'Name, Age'.",
+     "note": "audit-reject: verify failed: Generic stock dating-app UI mockup with placeholder text, only 626x418. Text is tiny, the centered crop cuts the side panels, and it does not show the trend's actual format. | audit: ảnh khái niệm không có người thật, bản 626px không watermark (bản 1380px có watermark mờ nên không dùng); cắt vuông giữa lấy trọn màn 'Dating profile'. Chỉ gần ý 'khoe profile', 626x417 (lowRes).",
+     "width": 626,
+     "height": 418,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "usagi-cuop-do-an",
+   "code": "CW5",
+   "name": "Usagi Cướp Đồ Ăn",
+   "meme": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "usagi-cuop-do-an",
+    "name": "Usagi Cướp Đồ Ăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, tung 1 xúc xắc. Lẻ: đối thủ bỏ 1 lá ngẫu nhiên trên tay. Chẵn: bạn bỏ 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 1000,
+    "def": 300
+   },
+   "origin": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "candidates": [
+    {
+     "file": "usagi-cuop-do-an-f1.webp",
+     "url": "https://media.giphy.com/media/NT9Op8uApVrjevJ0K5/giphy.gif",
+     "page": "https://giphy.com/gifs/NT9Op8uApVrjevJ0K5",
+     "license": null,
+     "note": "fill-related: Usagi liếm thìa/dao ăn, vẻ mặt thèm ăn trên nền tối (khung anime Chiikawa). Không phải cảnh giật đồ đúng nghĩa nhưng đúng nhân vật và chuyện ăn. Cạnh ngắn 270px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "usagi-cuop-do-an-f2.webp",
+     "url": "https://media.giphy.com/media/nM9Fzo0gFnCyQKv28u/giphy.gif",
+     "page": "https://giphy.com/gifs/nM9Fzo0gFnCyQKv28u",
+     "license": null,
+     "note": "fill-related: Usagi nhíu mày, mặt gian xảo kiểu sắp 'ra tay' (khung anime Chiikawa); hợp chất cướp đồ ăn. Nhân vật chiếm giữa khung.",
+     "seen": true,
+     "context": null,
+     "width": 354,
+     "height": 388,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "usagi-cuop-do-an-a1.webp",
+     "url": "https://i.ytimg.com/vi/gZTYpf1UhnI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "context": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "note": "audit-reject: verify failed: YouTube compilation thumbnail ('Usagi meal scenes') split into two panels with large title text. It does not clearly show Usagi snatching food, and a centered square cuts both panels' Usagi. | audit: Usagi eating-scene compilation thumbnail (Usagi wolfing down food next to Chiikawa). Shows Usagi eating greedily, not clearly snatching; heavy caption text.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "om-nhau-dong-du",
+   "code": "CW17",
+   "name": "Ôm Nhau Đông Đủ",
+   "meme": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "om-nhau-dong-du",
+    "name": "Ôm Nhau Đông Đủ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi một quái Chiikawa của bạn bị phá: triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 3 sao trở xuống, từ mộ ở thế thủ.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "candidates": [
+    {
+     "file": "om-nhau-dong-du-f1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/1118089045000086661/",
+     "license": null,
+     "note": "fill-related: đúng ảnh trong pin gốc: Hachiware, Chiikawa, Usagi nắm tay nhau đi trên con dốc (ghép vào ảnh phong cảnh). Là nắm tay, không phải ôm. Bộ ba ở nửa dưới, giữa khung, cắt vuông vẫn còn.",
+     "seen": true,
+     "context": null,
+     "width": 1434,
+     "height": 1165,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "om-nhau-dong-du-f2.webp",
+     "url": "https://media.giphy.com/media/WfaHuht7D5SSNfetTf/giphy.gif",
+     "page": "https://giphy.com/gifs/WfaHuht7D5SSNfetTf",
+     "license": null,
+     "note": "fill-related: Chiikawa, Hachiware, Usagi chen sát vào nhau đi cùng (khung anime), trông như đang ôm nhau đông đủ. Cạnh ngắn 270px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "om-nhau-dong-du-f3.webp",
+     "url": "https://media.giphy.com/media/ifieSF6PhFeubD3rSD/giphy.gif",
+     "page": "https://giphy.com/gifs/ifieSF6PhFeubD3rSD",
+     "license": null,
+     "note": "fill-related: Hachiware và Chiikawa ôm chặt nhau (khung anime). Chỉ có 2 nhân vật nên để dự phòng.",
+     "seen": true,
+     "context": null,
+     "width": 426,
+     "height": 319,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "om-nhau-dong-du-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/1118089045000086661/",
+     "context": "https://www.pinterest.com/pin/1118089045000086661/",
+     "note": "audit-reject: duplicate of doi-thao-phat-ba-nguoi; trio walking hand in hand, not hugging. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1434,
+     "height": 1165
+    },
+    {
+     "file": "om-nhau-dong-du-a1.webp",
+     "url": "https://i.pinimg.com/originals/7a/02/ab/7a02ab5f3da9d13b5e43f3fcd4eb6760.jpg",
+     "page": "https://id.pinterest.com/pin/33003009764951438/",
+     "context": "Pinterest pin 'Usagi, Chiikawa and Hachiware'",
+     "note": "audit-reject: verify failed: Usagi, Chiikawa and Hachiware are close together but not hugging. It is letterboxed with large cream bars, so it wastes the square slot. Not clearly the group-hug meme. | audit: trio squeezed cheek to cheek in a framed panel (close to a group hug, not a full hug); letterboxed to square with matching cream.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "gacha-lech",
+   "code": "PJ20",
+   "name": "Gacha Lệch",
+   "meme": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "gacha-lech",
+    "name": "Gacha Lệch",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Trả 1000 LP (\"đổ hết đá\"). Lật 3 lá trên cùng bộ: thêm mọi quái Sekai trong số đó lên tay, gửi phần còn lại xuống mộ. Nếu không có quái Sekai nào (\"lệch rate\"): bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "candidates": [
+    {
+     "file": "gacha-lech-f1.webp",
+     "url": "https://media.giphy.com/media/2zZFuhoV1eOgEDDK6z/giphy.gif",
+     "page": "https://giphy.com/gifs/2zZFuhoV1eOgEDDK6z",
+     "license": null,
+     "note": "fill-related: Tsukasa (Project Sekai) mặt méo, sắp khóc; hợp cảm xúc khi quay gacha ra lệch. Có chữ 'Peak' nhỏ ở dưới, không che mặt.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 426,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "gacha-lech-f2.webp",
+     "url": "https://media.giphy.com/media/hBy3zNOoiyGeGdiBBq/480w_s.jpg",
+     "page": "https://giphy.com/gifs/hBy3zNOoiyGeGdiBBq",
+     "license": null,
+     "note": "fill-concept: cô gái anime cúi vào máy gắp/máy quay thưởng trong khu trò chơi; minh hoạ chuyện quay may rủi. Khung đầu, cạnh ngắn 270px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "gacha-lech-f3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Gashapon_Machines.jpg/960px-Gashapon_Machines.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Gashapon_Machines.jpg",
+     "license": null,
+     "note": "fill-concept: dãy máy gashapon (gacha đời thực) ở Nhật; có vài người đứng xem, nhỏ và quay lưng hoặc nghiêng.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "gacha-lech-a1.webp",
+     "url": "https://i.ytimg.com/vi/hEnHLoYycvA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "context": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "note": "audit-reject: verify failed: YouTube Shorts thumbnail with blurred side bars, so the real content is a strip only about 265px wide. It shows a Miku animation captioned 落ちた, which does not clearly show a gacha going badly. Low-res and ambiguous. | audit: marginal - PJSK gacha summon screen (Miku holding the crystal) from a short titled \"saddest moment in the world\" #bakushi; vertical clip with blurred side bars, center square holds it",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "gacha-lech-a2.webp",
+     "url": "https://i.ytimg.com/vi/8_GGR67B4MU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "context": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "note": "audit-reject: verify failed: Shorts letterbox of three tiny stacked gacha result screens. Unreadable when shrunk, and too small and smeared. | audit: marginal - three PJSK 10-pull result screens from a \"400 pulls bakushi\" (salty gacha) short; small UI",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "phan-tich-sau-tran",
+   "code": "5B19",
+   "name": "Phân Tích Sau Trận",
+   "meme": "Màn phân tích sau trận của nhà đài · reaction showmatch 500Bros vs CKG",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "phan-tich-sau-tran",
+    "name": "Phân Tích Sau Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "phan-tich-sau-tran-f1.webp",
+     "url": "https://i.ytimg.com/vi/AYkixNlq7Lg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AYkixNlq7Lg",
+     "license": null,
+     "note": "fill-exact: thumbnail '(Reaction) ShowMatch 500Bros vs CKG': các streamer của 500Bros và CKG ngồi xem lại, phản ứng sau trận. Đúng nguồn ghi trong lá. Bố cục nhiều ô, cắt vuông ở giữa sẽ mất một phần.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "phan-tich-sau-tran-f2.webp",
+     "url": "https://i.ytimg.com/vi/qOWp_5HQiJc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qOWp_5HQiJc",
+     "license": null,
+     "note": "fill-related: thumbnail series 'PHÂN TÍCH DEMO' của Bomman: Bomman mổ xẻ trận Spirit thua 0-13, có bảng tỉ số ở giữa. Đúng chất 'nhà đài phân tích sau trận'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "phan-tich-sau-tran-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Casters_Desk_%40_ESL_One_Frankfurt_2014.jpg/1920px-Casters_Desk_%40_ESL_One_Frankfurt_2014.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Casters_Desk_@_ESL_One_Frankfurt_2014.jpg",
+     "context": "Wikimedia Commons, CC BY 2.0: Dota 2 analyst desk at ESL One Frankfurt 2014",
+     "note": "audit-reject: verify2 failed: unrelated real people (ESL One 2014 analysts), not 500Bros; docs (expansion-14 Pinterest note) allow generic caster-desk art only without real-person photos, so this reads as a stock photo | audit2: generic esports post-match analysis desk (headsets, papers, studio desk) with professional commentators at a public event. It is not 500Bros: the docs allow a generic caster-desk illustration for these cards (expansion-14 line 40).",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "hai-caster-mot-tran",
+   "code": "5B-E3",
+   "name": "Hai Caster Một Trận",
+   "meme": "Cặp caster bình luận song song",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "hai-caster-mot-tran",
+    "name": "Hai Caster Một Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 5,
+    "atk": 2000,
+    "def": 2000
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hai-caster-mot-tran-f1.webp",
+     "url": "https://i.ytimg.com/vi/Bv8JI8yRnNk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Bv8JI8yRnNk",
+     "license": null,
+     "note": "fill-exact: thumbnail 'CASTER BOMMAN VS HUY LOVA' (IEM Cologne Major 2026): hai BLV Bomman và Huy Lova đeo tai nghe hai bên, cùng bình luận một trận. Lưu ý: hai caster nằm ở hai mép, cắt vuông ở giữa sẽ mất họ, cần cắt lệch hoặc thu nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "hai-caster-mot-tran-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/League_of_Legends_Casters.jpg/960px-League_of_Legends_Casters.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:League_of_Legends_Casters.jpg",
+     "license": null,
+     "note": "fill-concept: hai caster eSports ngồi cạnh nhau sau bàn bình luận DreamHack TV, mỗi người một màn hình; đúng hình 'cặp caster song song'. Cả hai ở gần giữa khung.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 640,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "hai-caster-mot-tran-b2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg/1920px-Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "context": "Wikimedia Commons, CC BY 2.0: two casters at QuakeCon 2015",
+     "note": "audit-reject: verify2 failed: unrelated real people (QuakeCon 2015 casters), not 500Bros; docs allow generic caster-desk art only without real-person photos, so this reads as a stock photo | audit2: two casters side by side at one desk, with headsets and monitors and the QuakeCon 2015 trophy in front. Tight 980px square crop with both faces in frame. A generic caster pair (not 500Bros), which the docs allow.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "hai-caster-mot-tran-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg/1920px-Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "context": "same photo, full-height square",
+     "note": "audit-reject: verify2 failed: same unrelated QuakeCon 2015 casters as b2, looser crop; docs allow generic caster-desk art only without real-person photos | audit2: the same two casters in a looser crop: they fill the top half and the lower half is the black desk and trophy. Prefer b2.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+   "code": "ACN5",
+   "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+   "meme": "Series kể chuyện, #2 hơn 1 triệu lượt xem: https://www.youtube.com/watch?v=iDqrWpX7STg · \"Đừng nghe con chuột này kể chuyện\": https://www.youtube.com/watch?v=DGeEQcburw4",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+    "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-f1.webp",
+     "url": "https://media.giphy.com/media/Mn3d0jVq8E0q961YJz/480w_s.jpg",
+     "page": "https://giphy.com/gifs/Mn3d0jVq8E0q961YJz",
+     "license": null,
+     "note": "fill-concept: chú chuột (rối/mô hình) ngồi đọc một cuốn sách to, như đang kể chuyện; meme quốc tế cùng ý 'chuyện được kể bởi chuột'. Bản still 480px (GIF gốc chỉ 245px).",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 264,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-f2.webp",
+     "url": "https://media.giphy.com/media/GTFgRHuwWKtssv7DhB/giphy.gif",
+     "page": "https://giphy.com/gifs/GTFgRHuwWKtssv7DhB",
+     "license": null,
+     "note": "fill-concept: chuột hoạt hình Winston quàng khăn đỏ trong khung tròn kiểu sách truyện; hợp ý chuột kể chuyện. Nhân vật ở giữa.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 339,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-a1.webp",
+     "url": "https://www.youtube.com/watch?v=iDqrWpX7STg&t=260s",
+     "page": "https://www.youtube.com/watch?v=iDqrWpX7STg",
+     "context": "Những câu chuyện được kể bởi chuột #2",
+     "note": "audit-reject: verify failed: Shows a Knuckles (Sonic) plush holding a paper. There is no mouse and no series title or badge, because the 'Chuột kể chuyện' badge was cropped out. A viewer would not recognise the 'stories told by a mouse' meme. Wrong subject for the card. | audit: frame 1080p tại 4:20 của tập #2 (clip có huy hiệu \"Chuột kể chuyện\"): Knuckles nhồi bông cầm tờ giấy, không có mặt người thật.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-b1.webp",
+     "url": "https://www.youtube.com/watch?v=iDqrWpX7STg&t=255s",
+     "page": "https://www.youtube.com/watch?v=iDqrWpX7STg",
+     "context": "Những câu chuyện được kể bởi chuột #2, 4:15",
+     "note": "audit-reject: verify2 failed: only 460px; the Chuot ke chuyen badge is a tiny unreadable strip and no mouse is visible, so the image reads as a generic facepalm next to an unrelated movie clip | audit2: ACN's facecam, facepalming, next to the 'Chuột kể chuyện' clip (the badge with the mouse avatar is at the top, caption 'khi nhận được'), padded to a square on black. Only 360p was available because YouTube blocked HD, so the image is 460px and the badge is tiny.",
+     "width": 460,
+     "height": 460,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "he-thong-phong-khong-cua-kenh",
+   "code": "ACN6",
+   "name": "Hệ Thống Phòng Không Của Kênh",
+   "meme": "Bài đăng cộng đồng về \"chỉ số phòng thủ\" và \"hệ thống phòng không của kênh\": https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "he-thong-phong-khong-cua-kenh",
+    "name": "Hệ Thống Phòng Không Của Kênh",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "he-thong-phong-khong-cua-kenh-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/IDF_Iron_Dome_2021.jpg/960px-IDF_Iron_Dome_2021.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:IDF_Iron_Dome_2021.jpg",
+     "license": null,
+     "note": "fill-concept: bệ phóng hệ thống phòng không Iron Dome bắn tên lửa đánh chặn, ảnh vuông, không có người hay thương vong; minh hoạ ý 'hệ thống phòng không của kênh' chặn gậy bản quyền.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 960,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "he-thong-phong-khong-cua-kenh-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Iron_Dome_in_Operation_Protective_Edge.jpg/960px-Iron_Dome_in_Operation_Protective_Edge.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Iron_Dome_in_Operation_Protective_Edge.jpg",
+     "license": null,
+     "note": "fill-concept: Iron Dome phóng tên lửa đánh chặn ban đêm, khói trắng trên nền thành phố. Không có người. Điểm phóng hơi lệch phải.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 641,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "he-thong-phong-khong-cua-kenh-a1.webp",
+     "url": "https://yt3.ggpht.com/ZASYlYu60WV_TygG_aoGQlpuPeXEFSlWJYRyi2r8h0yyiWddsfBQxeSL1FHvspMpW7-Y6ELuVYs4pQ=s0",
+     "page": "https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+     "context": "Bài đăng cộng đồng về \"hệ thống phòng không của kênh\"",
+     "note": "audit-reject: verify failed: Correct source (the post's attached copyright-strike screenshot), but it is a text-heavy landscape image (840x586, lowRes). A centered square crop cuts about 127px per side and the small UI text is unreadable at card size. | audit: ảnh đính kèm gốc (995x694) của chính bài đăng: tin nhắn xin gỡ gậy và màn hình \"Cảnh cáo vi phạm bản quyền\", đúng chuyện kênh bị \"phòng không\" đánh gậy. Không có mặt người; ảnh ngang nên crop vuông giữa mất hai mép.",
+     "width": 840,
+     "height": 586,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "toi-danh-gia-kieu-luong-tam-cua",
+   "code": "ACN9",
+   "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+   "meme": "Series chơi chữ \"lương tâm\", tập #32: https://www.youtube.com/watch?v=zZgV52ydq3I · tên gốc [W1]",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-kieu-luong-tam-cua",
+    "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-f1.webp",
+     "url": "https://media.giphy.com/media/DbyGL4qbhe8JW/giphy.gif",
+     "page": "https://giphy.com/gifs/DbyGL4qbhe8JW",
+     "license": null,
+     "note": "fill-related: Kuzco với thiên thần \"lương tâm\" trên vai, chơi chữ Kiều Lương Tâm",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 240,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-f2.webp",
+     "url": "https://media.giphy.com/media/mQH8WvPCjQT1Lnpq7o/giphy.gif",
+     "page": "https://giphy.com/gifs/mQH8WvPCjQT1Lnpq7o",
+     "license": null,
+     "note": "fill-concept: giám khảo trong show truyền hình giơ bảng chấm điểm '4'; minh hoạ 'tôi đánh giá ... của bạn'.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-f3.webp",
+     "url": "https://i.imgflip.com/19vcz0.jpg",
+     "page": "https://imgflip.com/meme/Pawn-Stars-Best-I-Can-Do",
+     "license": null,
+     "note": "fill-related: meme Pawn Stars 'Best I Can Do': Rick Harrison đang định giá món đồ (người của công chúng); đúng ý 'đánh giá'.",
+     "seen": true,
+     "context": null,
+     "width": 624,
+     "height": 352,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-a1.webp",
+     "url": "https://www.youtube.com/watch?v=zZgV52ydq3I&t=172s",
+     "page": "https://www.youtube.com/watch?v=zZgV52ydq3I",
+     "context": "Tôi đánh giá Kiều Lương Tâm của bạn #32",
+     "note": "audit-reject: verify failed: A generic ACN facecam (smiling, headset). Nothing ties it to the 'Kiều Lương Tâm' wordplay or episode #32. The same kind of facecam is reused for many cards. Does not clearly show the meme. | audit: frame 1080p tại 2:52 của tập #32: facecam ACN phóng to (cười, tai nghe, cầu thang phía sau), thay cho mặt người lạ ở thumbnail.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-b1.webp",
+     "url": "https://i.ytimg.com/vi/x5cUpj7pjUw/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=x5cUpj7pjUw",
+     "context": "'Kiều lương tâm bị truy nã' clip from Vanh Leg's parody 'Tết Nhà Bà Hoan', where the name comes from",
+     "note": "audit-reject: verify2 failed: caption shows the escaped-convict plot (da Vuot Nguc tron thoat), which expansion-16 says not to reference; also ties to the Vanh Leg skit, not the ACN lương tâm wordplay or episode #32 | audit2: frame from Vanh Leg's 'Tết Nhà Bà Hoan' at the mock news line 'đã Vượt Ngục trốn thoát' (the escaped 'Kiều Lương Tâm'): Vanh Leg as the grandmother and two cast members staring at the TV. Vanh Leg is a well-known YouTuber and these are his cast. Centre 720px square, no watermark inside the crop.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-b2.webp",
+     "url": "https://i.ytimg.com/vi/nP61RZbIrtk/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=nP61RZbIrtk",
+     "context": "[YTP] Doraemon - Kiều Lương Tâm bị truy nã",
+     "note": "audit-reject: verify2 failed: WANTED poster leans on the crime plot expansion-16 excludes; face is likely a non-famous private person; translucent fan watermark across the face | audit2: Doraemon YTP 'WANTED' poster with the photo that became the 'Kiều Lương Tâm' meme face (a young man in glasses and a floral shirt). A faint translucent fan watermark crosses the photo. He seems to be a cast member from the parody and may not be a public figure, so check before using.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban",
+   "code": "ACN10",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+   "meme": "Series chủ lực của kênh, playlist \"Tôi đánh giá abcxyz của bạn\": https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_ · #39: https://www.youtube.com/watch?v=lW5AApTWC1U",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-f1.webp",
+     "url": "https://i.imgflip.com/8d317n.png",
+     "page": "https://imgflip.com/meme/505705955/Absolute-Cinema",
+     "license": null,
+     "note": "fill-related: meme 'Absolute Cinema' (Martin Scorsese giơ hai tay): phản ứng đánh giá kinh điển của mạng quốc tế, hợp series 'tôi đánh giá abcxyz của bạn'. Mặt ở giữa, cắt vuông vẫn ổn.",
+     "seen": true,
+     "context": null,
+     "width": 936,
+     "height": 725,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-f2.webp",
+     "url": "https://media.giphy.com/media/KX7tK7zNcXtEPxOrff/giphy.gif",
+     "page": "https://giphy.com/gifs/KX7tK7zNcXtEPxOrff",
+     "license": null,
+     "note": "fill-concept: dàn giám khảo (diễn viên quảng cáo) giơ bảng điểm 10; minh hoạ chấm điểm, đánh giá. Ảnh vuông. (người trong ảnh là IShowSpeed)",
+     "seen": true,
+     "context": null,
+     "width": 450,
+     "height": 450,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-f3.webp",
+     "url": "https://media.giphy.com/media/UyG9ggCTCdTafZYWX7/giphy.gif",
+     "page": "https://giphy.com/gifs/UyG9ggCTCdTafZYWX7",
+     "license": null,
+     "note": "fill-concept: bàn giám khảo show BBC Three giơ bảng '10 10'. Cạnh ngắn 270px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-1.webp",
+     "url": "https://i.ytimg.com/vi/lW5AApTWC1U/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lW5AApTWC1U",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: giống hệt ảnh của ACN4, độ phân giải thấp, letterbox. Đã xem: fan art chibi (Art bcxyz #39). Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": "dang-art-len-kenh-cua-tao-xong",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-a1.webp",
+     "url": "https://www.youtube.com/watch?v=lW5AApTWC1U&t=40s",
+     "page": "https://www.youtube.com/playlist?list=PLVcUZHAr2nrfVc_jAopye-45R1uY3dR3_",
+     "context": "Series \"Tôi đánh giá abcxyz của bạn\" (#39)",
+     "note": "audit-reject: verify failed: A sharp chibi fan art from #39, but there is no title or rating context, so it does not read as the 'Tôi đánh giá abcxyz' series. It is also the same red-haired character from the same video as ACN4's art, and there is a black/white letterbox strip at the bottom. Link to the meme is unclear. | audit: frame 1080p tại 0:40 của #39: fan art chibi tóc đỏ chắp tay (nhân vật trong series đánh giá), khác ảnh của ACN4. Thumbnail các tập nhiều view nhất (#4, #10...) đều là mặt người thật nên không dùng.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "video-ma-se-lang-phi-thoi-gian",
+   "code": "ACN12",
+   "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+   "meme": "Playlist cùng tên của kênh: https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "video-ma-se-lang-phi-thoi-gian",
+    "name": "Video Mà Sẽ Lãng Phí Thời Gian Của Bạn",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-f1.webp",
+     "url": "https://media.giphy.com/media/3o6nUXeSdgQOACLhZe/giphy.gif",
+     "page": "https://giphy.com/gifs/3o6nUXeSdgQOACLhZe",
+     "license": null,
+     "note": "fill-related: Arnold (Hey Arnold!) đứng ở cửa với câu 'I'm wasting my time, that's what'; đúng ý lãng phí thời gian. Nhân vật ở giữa.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-f2.webp",
+     "url": "https://i.imgflip.com/2fm6x.jpg",
+     "page": "https://imgflip.com/meme/Waiting-Skeleton",
+     "license": null,
+     "note": "fill-related: meme Waiting Skeleton (bộ xương ngồi chờ trên ghế): chờ đến hoá xương, đúng ý video phí thời gian. Ảnh nhỏ (298px).",
+     "seen": true,
+     "context": null,
+     "width": 298,
+     "height": 403,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-f3.webp",
+     "url": "https://media.giphy.com/media/hbry8RKvWqw90ugD9z/giphy.gif",
+     "page": "https://giphy.com/gifs/hbry8RKvWqw90ugD9z",
+     "license": null,
+     "note": "fill-related: nhóm hài Foil Arms and Hog với chữ 'This has been a complete waste of my time!'. Cạnh ngắn 270px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 270,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-a1.webp",
+     "url": "https://www.youtube.com/watch?v=rwwgJyBLXRU&t=500s",
+     "page": "https://www.youtube.com/playlist?list=PLVcUZHAr2nrcpIOjSDLtzkhPkYyH_dQky",
+     "context": "Playlist \"Video mà sẽ lãng phí thời gian của bạn\" (video \"I ranked my own cursed photos...\")",
+     "note": "audit-reject: verify failed: A random 'cursed photo' of a frying pan on a gas stove, from one video in the playlist. Only loosely tied to 'a video that wastes your time'. Not recognisable as the meme. | audit: frame 1080p tại 8:20 của một video trong playlist: \"ảnh cursed\" chảo rán mấy viên hồng trên bếp ga, không có mặt người. Ảnh bìa playlist là tier list mặt người nên không dùng; chỉ liên hệ với tên lá ở mức \"video vô bổ\".",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "video-ma-se-lang-phi-thoi-gian-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Hourglass_with_sand.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hourglass_with_sand.jpg",
+     "context": "Đồng hồ cát – 'lãng phí thời gian'",
+     "note": "audit-reject: verify2 failed: generic stock hourglass photo with a thin frame border; a symbolic illustration, not the playlist or a recognisable reaction image | audit2: ảnh minh hoạ theo nghĩa (tên playlist, không có ảnh meme riêng): đồng hồ cát đang chảy trên nền tối, biểu tượng thời gian trôi/lãng phí; mép ảnh có viền mảnh.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "dinh-luat-bao-toan-tui-tien",
+   "code": "ACN14",
+   "name": "Định Luật Bảo Toàn Túi Tiền",
+   "meme": "Video \"Định luật bảo toàn túi tiền...\": https://www.youtube.com/watch?v=gAV-gqv6l3o",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-bao-toan-tui-tien",
+    "name": "Định Luật Bảo Toàn Túi Tiền",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-bao-toan-tui-tien-f1.webp",
+     "url": "https://live.staticflickr.com/7034/6722565619_3f9e094265_b.jpg",
+     "page": "https://www.flickr.com/photos/68751915@N05/6722565619",
+     "license": null,
+     "note": "fill-concept: chiếc ví da đen mở ra trống rỗng trên nền trắng; minh hoạ 'bảo toàn túi tiền' theo kiểu tiền chẳng còn để mà mất. Không có người.",
+     "seen": true,
+     "context": "https://api.openverse.org/v1/images/?q=empty%20wallet",
+     "width": 1024,
+     "height": 768,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "dinh-luat-bao-toan-tui-tien-a1.webp",
+     "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=256s",
+     "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+     "context": "Định luật bảo toàn túi tiền...",
+     "note": "audit-reject: verify failed: A generic ACN facecam laughing. Nothing about money, wallets or the 'conservation of wallet' video title. Does not show the meme. | audit: frame 1080p tại 4:16: facecam ACN phóng to cười lớn, thay cho mặt người lạ ở thumbnail (video không có đồ hoạ ví/tiền).",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "dinh-luat-bao-toan-tui-tien-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Cartoon_Guy_Looking_For_Money_In_His_Empty_Wallet.svg/960px-Cartoon_Guy_Looking_For_Money_In_His_Empty_Wallet.svg.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Cartoon_Guy_Looking_For_Money_In_His_Empty_Wallet.svg",
+     "context": "Ví rỗng – 'định luật bảo toàn túi tiền'",
+     "note": "audit-reject: verify2 failed: generic clipart of a man with an empty wallet; illustrates the meaning but is not the video or a widely shared reaction image | audit2: ảnh minh hoạ theo nghĩa (video không có đồ hoạ ví/tiền): hoạt hình anh chàng buồn bã nhìn vào ví rỗng; PNG trong suốt đặt lên nền trắng, pad vuông.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "nhung-khoanh-khac-cat-hoan-hao",
+   "code": "ACN16",
+   "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+   "meme": "Series cùng tên, tập #19: https://www.youtube.com/watch?v=u4SqHp-IdGo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-khoanh-khac-cat-hoan-hao",
+    "name": "Những Khoảnh Khắc Cắt Hoàn Hảo",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-f1.webp",
+     "url": "https://media.giphy.com/media/0gYYzmVZoAbqRRIUiF/giphy.gif",
+     "page": "https://giphy.com/gifs/0gYYzmVZoAbqRRIUiF",
+     "license": null,
+     "note": "fill-related: Prue Leith (giám khảo The Great British Baking Show, người của công chúng) nói 'Cut it perfectly'; chơi chữ 'cắt hoàn hảo'. Ảnh vuông, mặt ở giữa.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-f2.webp",
+     "url": "https://media.giphy.com/media/XxRfTUFDfNlN6/giphy.gif",
+     "page": "https://giphy.com/gifs/XxRfTUFDfNlN6",
+     "license": null,
+     "note": "fill-concept: dao cắt quả cà chua một nhát gọn trên thớt xanh; minh hoạ 'cắt hoàn hảo'. Không có mặt người.",
+     "seen": true,
+     "context": null,
+     "width": 636,
+     "height": 358,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-a1.webp",
+     "url": "https://www.youtube.com/watch?v=u4SqHp-IdGo&t=484s",
+     "page": "https://www.youtube.com/watch?v=u4SqHp-IdGo",
+     "context": "Những khoảnh khắc cắt hoàn hảo #19",
+     "note": "audit-reject: verify failed: A generic close-up ACN facecam laughing, visibly soft from upscaling. Nothing shows the 'perfectly cut moments' series. | audit: frame 1080p tại 8:04 (cuối tập #19): facecam ACN phóng to cười, không dùng ảnh AI ghép người thật. Tập không có title card hay hình kéo.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "nhung-khoanh-khac-cat-hoan-hao-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Clapperboard%2C_O2_film%2C_September_2008.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Clapperboard,_O2_film,_September_2008.jpg",
+     "context": "Bảng clapper 'cắt' cảnh – ẩn dụ cho 'khoảnh khắc cắt hoàn hảo'",
+     "note": "audit-reject: verify2 failed: generic stock photo of a film clapperboard (with crew names written on it); only a loose metaphor for the series, not the meme or a known reaction | audit2: ảnh minh hoạ theo nghĩa (tên lá là tên series, không có ảnh meme riêng): bàn tay cầm bảng clapper phim, gợi 'cắt' đúng khoảnh khắc; không có mặt người.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-la-qua-du-kieu-luong-tam",
+   "code": "ACN17",
+   "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+   "meme": "Video cùng tên: https://www.youtube.com/watch?v=Yqo8IwCYK8M. *Chỉ dùng câu chơi chữ \"lương tâm\".*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "the-la-qua-du-kieu-luong-tam",
+    "name": "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-f1.webp",
+     "url": "https://media.giphy.com/media/BriX6AvuHRWtSGopcP/giphy.gif",
+     "page": "https://giphy.com/gifs/BriX6AvuHRWtSGopcP",
+     "license": null,
+     "note": "fill-related: sticker VeeFriends chú thú ôm mặt kèm chữ 'That's enough internet for today.'; đúng câu gốc mà tên lá nhại lại, sạch (không NSFW hay tự hại). Ảnh vuông.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-f2.webp",
+     "url": "https://media.giphy.com/media/uiCZzfK47KuDAxV8zo/giphy.gif",
+     "page": "https://giphy.com/gifs/uiCZzfK47KuDAxV8zo",
+     "license": null,
+     "note": "fill-related: sticker VeeFriends chuột hamster ôm mặt, cùng câu 'That's enough internet for today.'. Ảnh vuông.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-f3.webp",
+     "url": "https://media.giphy.com/media/wXIsh96ZZC3PaEI7PY/giphy.gif",
+     "page": "https://giphy.com/gifs/wXIsh96ZZC3PaEI7PY",
+     "license": null,
+     "note": "fill-concept: tay đóng sập laptop, chữ 'SLAMS LAPTOP UNTIL MONDAY'; ý 'thế là đủ cho hôm nay'. Ảnh vuông.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "the-la-qua-du-kieu-luong-tam-a1.webp",
+     "url": "https://www.youtube.com/watch?v=Yqo8IwCYK8M&t=260s",
+     "page": "https://www.youtube.com/watch?v=Yqo8IwCYK8M",
+     "context": "Thế là quá đủ Kiều Lương Tâm cho ngày hôm nay..",
+     "note": "audit-reject: verify failed: A generic ACN facecam holding back a laugh. Nothing shows the 'Kiều Lương Tâm' wordplay or the video title. | audit: frame 1080p tại 4:20: facecam ACN phóng to, che miệng nhịn cười, thay cho mặt người lạ ở thumbnail.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khoanh-khac-cat-toc-hoan-hao-15",
+   "code": "ACN-E2",
+   "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+   "meme": "Tập #15 của \"Những khoảnh khắc cắt hoàn hảo\" bị YouTube tự dịch thành \"Perfect **haircut** moments #15\": https://www.youtube.com/watch?v=ghpTZm64-mQ",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "khoanh-khac-cat-toc-hoan-hao-15",
+    "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": "Video ACN 'Những khoảnh khắc cắt hoàn hảo #15' bị YouTube dịch tiêu đề thành 'Perfect haircut moments'",
+   "candidates": [
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-f2.webp",
+     "url": "https://images.pexels.com/photos/2076930/pexels-photo-2076930.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/2076930/",
+     "license": null,
+     "note": "fill-concept: thợ cắt tóc đang tỉa tóc cho khách bằng kéo, chủ thể ở giữa khung dọc; minh hoạ chữ 'haircut' do YouTube dịch nhầm",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1800,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-f1.webp",
+     "url": "https://i.imgflip.com/2rylyp.jpg",
+     "page": "https://imgflip.com/meme/167896753/Hairdresser",
+     "license": null,
+     "note": "fill-concept: ảnh stock thợ làm tóc sấy tóc cho khách trong salon (template Hairdresser trên imgflip)",
+     "seen": true,
+     "context": null,
+     "width": 569,
+     "height": 398,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-a1.webp",
+     "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=44s",
+     "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+     "context": "Những khoảnh khắc cắt hoàn hảo #15 (\"Perfect haircut moments #15\")",
+     "note": "audit-reject: verify failed: A generic ACN facecam covering his eyes and laughing. Nothing about haircuts or the auto-translated 'Perfect haircut moments' title. | audit: frame 1080p tại 0:44: facecam ACN phóng to, tay che mắt cười, không có người qua đường. Video không có title card hay hình kéo/cắt tóc.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "khoanh-khac-cat-toc-hoan-hao-15-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Hair_Cutting_Scissors.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hair_Cutting_Scissors.jpg",
+     "context": "Kéo cắt tóc – trò dịch nhầm 'Perfect haircut moments'",
+     "note": "audit-reject: verify2 failed: plain product photo of Conair-branded scissors on white; literal stock illustration of the haircut joke, not the episode or a known reaction | audit2: ảnh minh hoạ theo nghĩa: kéo cắt tóc cán xanh trên nền trắng, đúng cái joke YouTube dịch 'cắt' thành 'haircut'; ảnh ngang được pad trắng thành vuông.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "xep-hang-tat-ca-drama-nam-2025",
+   "code": "ACN-E3",
+   "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+   "meme": "Video \"Ranking ALL Dramas of 2025\": https://www.youtube.com/watch?v=0EPdalI5MEM",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "xep-hang-tat-ca-drama-nam-2025",
+    "name": "Xếp Hạng Tất Cả Drama Năm 2025",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "xep-hang-tat-ca-drama-nam-2025-f1.webp",
+     "url": "https://i.imgflip.com/lqoxw.jpg",
+     "page": "https://imgflip.com/meme/36517316/michael-jackson-pop-corn",
+     "license": null,
+     "note": "fill-related: Michael Jackson ăn bỏng ngô xem phim (Thriller), meme quốc tế 'ngồi hóng drama', không chữ",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 449,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "xep-hang-tat-ca-drama-nam-2025-a1.webp",
+     "url": "https://www.youtube.com/watch?v=0EPdalI5MEM&t=60s",
+     "page": "https://www.youtube.com/watch?v=0EPdalI5MEM",
+     "context": "Ranking ALL Dramas of 2025",
+     "note": "audit-reject: verify failed: An almost empty TierMaker S-D board with two blurred tiles. Only 485px, with stray UI text at the top. Low resolution and too generic to read as 'Ranking all dramas of 2025'. | audit: frame tại 1:00 (video chỉ có 720p): bảng tier list TierMaker S/A/B/C/D gần trống, đã làm mờ hai ô mặt người; chỉ 485px nên lowRes.",
+     "width": 485,
+     "height": 486,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "dinh-luat-thu-tu-cua-newton-ma",
+   "code": "ACN-E4",
+   "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+   "meme": "Video \"Newton's fourth law, which I cannot explain:\": https://www.youtube.com/watch?v=vMy7yhfu2oI",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-thu-tu-cua-newton-ma",
+    "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-f1.webp",
+     "url": "https://i.imgflip.com/1c81c1.jpg",
+     "page": "https://imgflip.com/meme/80996545/Math-ladyConfused-lady",
+     "license": null,
+     "note": "fill-related: meme Math Lady bối rối giữa công thức toán, đúng ý 'định luật không giải thích được'",
+     "seen": true,
+     "context": null,
+     "width": 681,
+     "height": 445,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-f2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg",
+     "license": null,
+     "note": "fill-concept: chân dung Isaac Newton của Godfrey Kneller (1689), khung dọc, mặt ở phần trên giữa",
+     "seen": true,
+     "context": null,
+     "width": 2218,
+     "height": 2671,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-a1.webp",
+     "url": "https://i.ytimg.com/vi/vMy7yhfu2oI/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+     "context": "Frame from the ACN video itself",
+     "note": "audit-reject: verify failed: Just a frame of ACN laughing on webcam. Nothing in it points to the 'Newton's fourth law' meme, and the frame is soft. | audit: crop to ACN's webcam laughing; the student is out of frame",
+     "width": 686,
+     "height": 686,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-b1.webp",
+     "url": "https://i.ytimg.com/vi/vMy7yhfu2oI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+     "context": "Video thumbnail (letterbox removed) of the Newton fourth law clip",
+     "note": "audit-reject: verify2 failed: features a private, non-famous schoolgirl (likely a minor); the 640x360 source is soft, and a centered square crop cuts off her face and some of the pens | audit2: the viral clip itself - schoolgirl with pens and coins stuck to the wall, the thing the meme cannot explain; soft source, 360px tall",
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "toi-danh-gia-do-ngu-ngoc-cua",
+   "code": "ACN23",
+   "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+   "meme": "https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-do-ngu-ngoc-cua",
+    "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-do-ngu-ngoc-cua-f1.webp",
+     "url": "https://i.imgflip.com/8tw3vb.png",
+     "page": "https://imgflip.com/meme/533936279/Bell-Curve",
+     "license": null,
+     "note": "fill-related: meme bell curve IQ (midwit) - thang đo độ thông minh/ngu ngốc, hợp ý 'chấm điểm độ ngu'",
+     "seen": true,
+     "context": null,
+     "width": 675,
+     "height": 499,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-do-ngu-ngoc-cua-a1.webp",
+     "url": "https://i.ytimg.com/vi/V_JpGdpZlEY/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=V_JpGdpZlEY",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: A generic close-up of ACN reacting. It does not show this episode or its meme and could belong to any video. | audit: ACN reaction close-up; no TikTok person",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+   "code": "ACN25",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+   "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-f1.webp",
+     "url": "https://i.imgflip.com/de1t4.jpg",
+     "page": "https://imgflip.com/meme/22490536/Keyboard-Through-COmputer",
+     "license": null,
+     "note": "fill-concept: bàn phím cắm xuyên màn hình CRT vỡ, minh hoạ 'phím số bị liệt/bàn phím hỏng'",
+     "seen": true,
+     "context": null,
+     "width": 534,
+     "height": 463,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-a1.webp",
+     "url": "https://i.ytimg.com/vi/qRgkYXpw1Zw/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Messy layout with a small webcam box, empty dark panels and a cut-off Family Guy frame. It does not show the 'broken number key' joke from the title. | audit: ACN webcam + the Family Guy 'My English' meme he reacts to; no unidentified people",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "ban-se-bi-tra-tan-boi-dong",
+   "code": "ACN26",
+   "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+   "meme": "Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "ban-se-bi-tra-tan-boi-dong",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-f1.webp",
+     "url": "https://i.imgflip.com/1hztyw.jpg",
+     "page": "https://imgflip.com/meme/90691448/Clockwork-Orange",
+     "license": null,
+     "note": "fill-related: cảnh A Clockwork Orange bị kẹp mắt bắt xem màn hình, meme 'bị tra tấn bằng nội dung'; mặt ở giữa",
+     "seen": true,
+     "context": null,
+     "width": 1788,
+     "height": 1080,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-f2.webp",
+     "url": "https://i.imgflip.com/dfjy6.jpg",
+     "page": "https://imgflip.com/meme/22560702/Clockwork-Orange",
+     "license": null,
+     "note": "fill-related: khung khác của cảnh kẹp mắt A Clockwork Orange, mặt hoảng sợ",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 352,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a1.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Blurry, smeared webcam frame of ACN laughing. It is generic and does not show the meme-torture episode. | audit: ACN laughing (webcam), ordinary person out of frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a2.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Same soft, low-detail webcam reaction as a1. Generic, with no meme content. | audit: ACN reacting, alternative frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "nahida-biet-het-lore",
+   "code": "GI10",
+   "name": "Nahida Biết Hết Lore",
+   "meme": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-biet-het-lore",
+    "name": "Nahida Biết Hết Lore",
+    "tags": [
+     "genshin",
+     "dendro"
+    ],
+    "text": "Khi được triệu hồi: xem tay đối thủ (\"đọc suy nghĩ\"), rồi đặt Dấu Thảo lên 1 quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "candidates": [
+    {
+     "file": "nahida-biet-het-lore-f1.webp",
+     "url": "https://i.imgflip.com/6yog52.png",
+     "page": "https://imgflip.com/meme/421044662/Nahida-pointing-you",
+     "license": null,
+     "note": "fill-related: Nahida chỉ tay vào người xem (cảnh trong game, có Lữ Khách và Paimon phía sau), mặt Nahida ở giữa",
+     "seen": true,
+     "context": null,
+     "width": 906,
+     "height": 647,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nahida-biet-het-lore-f2.webp",
+     "url": "https://cdn.myanimelist.net/images/characters/11/547776.jpg",
+     "page": "https://myanimelist.net/character/224274",
+     "license": null,
+     "note": "fill-related: ảnh nhân vật Nahida trên MyAnimeList (nhỏ, 225x350)",
+     "seen": true,
+     "context": null,
+     "width": 225,
+     "height": 350,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nahida-biet-het-lore-1.webp",
+     "url": "https://i.pinimg.com/originals/57/62/6a/57626a02b1b9a31e3e2363cbfce6e9a2.jpg",
+     "page": "https://www.pinterest.com/pin/681239881168609462/",
+     "context": "https://www.pinterest.com/pin/681239881168609462/",
+     "note": "audit-reject: shows Venti, not Nahida; tiny. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 288,
+     "height": 512
+    },
+    {
+     "file": "nahida-biet-het-lore-a1.webp",
+     "url": "https://i.ytimg.com/vi/dpZhGzZ3hNc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dpZhGzZ3hNc",
+     "context": "Official demo 'Nahida: Boundless Bliss' thumbnail",
+     "note": "audit-reject: verify failed: Nice, sharp Nahida wink, but it is generic character art. It does not show the 'knows all the lore' meme, as the audit note itself admits. | audit: Nahida winking (smug know-it-all); not the specific lore meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "nahida-biet-het-lore-b1.webp",
+     "url": "https://i.ytimg.com/vi/i__buMdtQrA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=i__buMdtQrA",
+     "context": "Gameplay 'Reading Kirara's mind with Nahida'",
+     "note": "audit-reject: verify2 failed: Nahida seen from behind and tiny after letterboxing; generic gameplay, not the knows-all-the-lore meme | audit2: Nahida using her mind-reading skill All Schemes to Know on Kirara (matches the card's 'read thoughts' effect); not the exact 'knows all the lore' meme image; letterboxed, so the characters are small",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "qua-du-reels-cho-ngay-hom-nay",
+   "code": "RL16",
+   "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+   "meme": "https://www.youtube.com/watch?v=A6ovB2ICw4Y",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "qua-du-reels-cho-ngay-hom-nay",
+    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": "Câu meme quốc tế 'That's enough internet for today' khi gặp nội dung quá sức chịu đựng",
+   "candidates": [
+    {
+     "file": "qua-du-reels-cho-ngay-hom-nay-f1.webp",
+     "url": "https://i.imgflip.com/51eojk.png",
+     "page": "https://imgflip.com/meme/304695488/Thats-enough-internet-for-today",
+     "license": null,
+     "note": "fill-exact: template 'That's enough internet for today' - người mẫu stock gập laptop lại; chủ thể hơi lệch phải",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "qua-du-reels-cho-ngay-hom-nay-f2.webp",
+     "url": "https://i.imgflip.com/7qey48.png",
+     "page": "https://imgflip.com/meme/467630648/Thats-enough-Internet",
+     "license": null,
+     "note": "fill-exact: bản Spider-Man 60s ngồi bàn với chữ 'THATS ENOUGH INTERNET FOR TODAY' (chữ trên/dưới, cắt vuông vẫn thấy Spider-Man)",
+     "seen": true,
+     "context": null,
+     "width": 671,
+     "height": 426,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "qua-du-reels-cho-ngay-hom-nay-a1.webp",
+     "url": "https://i.imgflip.com/b2b2as.png",
+     "page": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "context": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "note": "audit-reject: verify failed: The 60s Spider-Man 'That's enough internet for today' meme fits, but the source is soft and full of JPEG artifacts. A centered square crop (x122-548) cuts the top caption to 'TS ENOUGH INTERN', so the meme text is lost. | audit: 60s Spider-Man \"Thats enough internet for today\"; square crop trims text edges, Spider-Man kept",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 671,
+     "height": 426,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+   "code": "BD12",
+   "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+   "meme": "Trào lưu \"tấm ảnh may mắn\" của cổ động viên [B9]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+    "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tam-anh-may-man-cua-nguoi-ham-mo-f1.webp",
+     "url": "https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/1884574/",
+     "license": null,
+     "note": "fill-concept: CĐV quàng khăn đứng trên khán đài nhìn xuống sân bóng, chụp từ sau lưng (không lộ mặt)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tam-anh-may-man-cua-nguoi-ham-mo-f2.webp",
+     "url": "https://images.pexels.com/photos/14460275/pexels-photo-14460275.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/14460275/",
+     "license": null,
+     "note": "fill-concept: khán đài sân vận động chật kín cổ động viên dưới đèn đêm",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 900,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thu-tuong-thach-trai-cay",
+   "code": "GS11",
+   "name": "Thú Tượng Thạch Trái Cây",
+   "meme": "Punchline của Hữu Trung",
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "thu-tuong-thach-trai-cay",
+    "name": "Thú Tượng Thạch Trái Cây",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thu-tuong-thach-trai-cay-f1.webp",
+     "url": "https://images.pexels.com/photos/965242/pexels-photo-965242.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/965242/",
+     "license": null,
+     "note": "fill-concept: ba viên thạch hồng hình bàn chân mèo trên khay, minh hoạ 'thú tượng thạch trái cây' (thạch hình con vật)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 587,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thu-tuong-thach-trai-cay-b1.webp",
+     "url": "https://i.ytimg.com/vi/N0YhE9avtxE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=N0YhE9avtxE",
+     "context": "YouTube \"BLV HỮU TRUNG - Bắn rap thần sầu khi đang bình luận\"",
+     "note": "audit-reject: verify2 failed: generic Hữu Trung portrait cluttered with cropped title text, video player UI and TTT ESPORT logo; nothing ties it to the punchline. audit2: Ảnh chân dung Hữu Trung (vest, sơ mi họa tiết) bên trái thumbnail, chữ \"BLV HỮU TRUNG...\" bị cắt một phần. Không phải cảnh riêng của punchline, chỉ là ảnh người nói câu đó. Cắt vuông lệch trái để giữ người.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tat-stream-di-ngu",
+   "code": "GS17",
+   "name": "Tắt Stream Đi Ngủ",
+   "meme": "\"Off stream\", hẹn mai live",
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "tat-stream-di-ngu",
+    "name": "Tắt Stream Đi Ngủ",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tat-stream-di-ngu-f2.webp",
+     "url": "https://images.pexels.com/photos/7720712/pexels-photo-7720712.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/7720712/",
+     "license": null,
+     "note": "fill-concept: góc stream/PC trong phòng tối, ghế trống, không người - 'tắt stream đi ngủ'",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tat-stream-di-ngu-f3.webp",
+     "url": "https://images.pexels.com/photos/6489045/pexels-photo-6489045.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/6489045/",
+     "license": null,
+     "note": "fill-concept: phòng gaming đèn LED xanh, ghế gaming trống trước màn hình",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tat-stream-di-ngu-f1.webp",
+     "url": "https://i.imgflip.com/27ehkw.jpg",
+     "page": "https://imgflip.com/meme/133365632/Hey-you-going-to-sleep",
+     "license": null,
+     "note": "fill-related: comic meme 'Hey you goin' to sleep?' - bộ não hỏi người đang nằm ngủ (có bong bóng chữ)",
+     "seen": true,
+     "context": null,
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thay-ba-xin-pelu-dung-phan-nua",
+   "code": "GS-E2",
+   "name": "Thầy Ba Xin Pelu Đừng Phán Nữa",
+   "meme": "Thầy Ba vào bình luận xin Hoàng Luân đừng dự đoán nữa",
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "thay-ba-xin-pelu-dung-phan-nua",
+    "name": "Thầy Ba Xin Pelu Đừng Phán Nữa",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thay-ba-xin-pelu-dung-phan-nua-f1.webp",
+     "url": "https://kenh14cdn.com/2020/7/5/photo-6-1593916771378601488783.jpg",
+     "page": "https://kenh14.vn/anh-che-vcs-dang-bi-the-luc-tam-linh-chi-phoi-khong-ai-khac-ngoai-nha-tien-tri-vu-tru-pelu-20200705094841334.chn",
+     "license": null,
+     "note": "fill-related: ảnh chế Pelu (BLV Hoàng Luân) thành lá bài Yu-Gi-Oh 'PELU' hệ Spellcaster - nhà tiên tri, hợp game bài",
+     "seen": true,
+     "context": null,
+     "width": 420,
+     "height": 610,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thay-ba-xin-pelu-dung-phan-nua-f2.webp",
+     "url": "https://kenh14cdn.com/2020/7/5/photo-5-1593916771378752527745.jpg",
+     "page": "https://kenh14.vn/anh-che-vcs-dang-bi-the-luc-tam-linh-chi-phoi-khong-ai-khac-ngoai-nha-tien-tri-vu-tru-pelu-20200705094841334.chn",
+     "license": null,
+     "note": "fill-related: ảnh chế Pelu mặc áo thầy pháp làm phép, nhạo danh hiệu 'nhà tiên tri vũ trụ'",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 426,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thay-ba-xin-pelu-dung-phan-nua-f3.webp",
+     "url": "https://i.imgflip.com/19nchq.jpg",
+     "page": "https://imgflip.com/meme/76671998/Stop-it-get-some-help",
+     "license": null,
+     "note": "fill-concept: Michael Jordan 'Stop it. Get some help.' - ý xin đừng phán nữa",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thay-ba-xin-pelu-dung-phan-nua-b1.webp",
+     "url": "https://img-cdn.xemgame.com/2020/03/BLV-Hoang-Luan-4.png",
+     "page": "https://www.xemgame.com/blv-hoang-luan-pelu-post329152.html",
+     "context": "Xemgame [X1], ảnh chụp bình luận Facebook sau vụ \"chỉ cần không bốc vào Damwon\"",
+     "note": "audit-reject: verify2 failed: text-only comment screenshot unreadable at card size, large XEMGAME.COM watermark in the middle. audit2: Ảnh chụp bình luận của Phan Tấn Trung (Thầy Giáo Ba, tick xanh): \"anh chuyển page anh sang bóng đá đi !! đừng lol esport nữa … e mệt thật sự\"; tên người trả lời đã bị làm mờ. Đúng khoảnh khắc của lá. Ảnh chữ, có logo XEMGAME.COM nhỏ ở giữa; đệm trắng trên/dưới cho vuông. Ảnh nhỏ (660). Bài báo chú thích nhầm là \"Abe\" nhưng tên trên ảnh là Phan Tấn Trung.",
+     "width": 660,
+     "height": 660,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "muon-bung-chay",
+   "code": "TB6",
+   "name": "Muốn Bùng Cháy",
+   "meme": "Dòng chữ \"Muốn bùng cháy\" bên bức vẽ thỏ trắng (caiwin)",
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "muon-bung-chay",
+    "name": "Muốn Bùng Cháy",
+    "kind": "spell",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "muon-bung-chay-f1.webp",
+     "url": "https://i.pinimg.com/736x/9c/d5/d5/9cd5d587b165852d36b1525e8816b87a.jpg",
+     "page": "https://www.pinterest.com/plinngoc/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/",
+     "license": null,
+     "note": "fill-related: Thỏ Bảy Màu đeo hai chuỗi pháo đang nổ, cầm tiền lì xì - tinh thần 'bùng cháy'; không phải bức có chữ gốc",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "muon-bung-chay-f2.webp",
+     "url": "https://i.pinimg.com/736x/ba/a7/b8/baa7b8352186164b338836876ce62cce.jpg",
+     "page": "https://www.pinterest.com/plinngoc/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/",
+     "license": null,
+     "note": "fill-related: Thỏ Bảy Màu đeo kính pixel 'deal with it', khí thế ngầu",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tho-bay-mau-va-en-xanh",
+   "code": "TB-E1",
+   "name": "Thỏ Bảy Màu Và Én Xanh",
+   "meme": "Bộ sticker Thỏ Bảy Màu & Én xanh ra mắt trên Facebook (Tuổi Trẻ 15/03/2025)",
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "tho-bay-mau-va-en-xanh",
+    "name": "Thỏ Bảy Màu Và Én Xanh",
+    "kind": "monster",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tho-bay-mau-va-en-xanh-f1.webp",
+     "url": "https://i.pinimg.com/originals/28/f7/2f/28f72fbce66ad670bf30a6780015595f.jpg",
+     "page": "https://www.pinterest.com/dinhthuthuy91929/%C3%A9n-xanh-comic/",
+     "license": null,
+     "note": "fill-related: Én xanh (ÉnComics) ngồi chỉ tay cười, đúng nhân vật Én trong bộ sticker",
+     "seen": true,
+     "context": "https://viettelstore.vn/tin-tuc/tai-sticker-tho-bay-mau-tren-facebook",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "tho-bay-mau-va-en-xanh-f2.webp",
+     "url": "https://i.pinimg.com/originals/a9/64/4c/a9644cb678be431e84c27659aafb9cc9.jpg",
+     "page": "https://www.pinterest.com/plinngoc/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/",
+     "license": null,
+     "note": "fill-related: Thỏ Bảy Màu nhắm mắt chắp tay, nét vẽ sticker; ghép đôi với ảnh Én",
+     "seen": true,
+     "context": "https://viettelstore.vn/tin-tuc/tai-sticker-tho-bay-mau-tren-facebook",
+     "width": 724,
+     "height": 725,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tho-bay-mau-va-en-xanh-b1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/11-sep-2020/feature-opt.jpg",
+     "page": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "context": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "note": "audit-reject: verify2 failed: generic multi-fanpage Vietcetera group art, not the Thỏ Bảy Màu & Én sticker set; the blue bird cannot be confirmed as Én, the rabbit is only seen from behind, and the dog and a stray hand are cut off at the edges. | audit2: Vietcetera feature art crop: Thỏ Bảy Màu (bare-butt rabbit, back view) next to Én (blue bird with bowler hat); yellow dog partly behind Én, padded white to square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "ai-khong-the-thay-the-nhung-meme",
+   "code": "AT5",
+   "name": "AI Không Thể Thay Thế Những Meme Này",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ai-khong-the-thay-the-nhung-meme",
+    "name": "AI Không Thể Thay Thế Những Meme Này",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ai-khong-the-thay-the-nhung-meme-f1.webp",
+     "url": "https://i.imgflip.com/97ccx0.jpg",
+     "page": "https://imgflip.com/meme/556529508/I-robot",
+     "license": null,
+     "note": "fill-related: robot NS-5 (phim I, Robot) nhìn thẳng, mặt ở giữa - 'AI' đứng nhìn meme",
+     "seen": true,
+     "context": null,
+     "width": 1157,
+     "height": 1080,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "ai-khong-the-thay-the-nhung-meme-f2.webp",
+     "url": "https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?w=1200",
+     "page": "https://www.pexels.com/photo/2599244/",
+     "license": null,
+     "note": "fill-concept: robot Pepper cầm máy tính bảng, minh hoạ AI",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "server-viet-nam",
+   "code": "LL14",
+   "name": "Server Việt Nam",
+   "meme": "\"Pin on LIEN MINH HUYEN THOAI\" (khớp lỏng): https://www.pinterest.com/pin/864409722202996863/",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "server-viet-nam",
+    "name": "Server Việt Nam",
+    "tags": [
+     "lol",
+     "streamer"
+    ],
+    "text": "Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng chọn mục tiêu: tung 1 đồng xu. Sấp: hiệu ứng đó không làm gì (\"lag 999ms\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Server Việt Nam trong Liên Minh Huyền Thoại (nổi tiếng lag, ping cao).",
+   "candidates": [
+    {
+     "file": "server-viet-nam-f1.webp",
+     "url": "https://i.ytimg.com/vi/98M670toRvY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=98M670toRvY",
+     "license": null,
+     "note": "fill-concept: màn hình 'TRYING TO RECONNECT' của LMHT với logo game, minh hoạ server lag/rớt mạng; khung nằm giữa ảnh.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=league+of+legends+attempting+to+reconnect",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "server-viet-nam-f2.webp",
+     "url": "https://i.ytimg.com/vi/F975csU6RwM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=F975csU6RwM",
+     "license": null,
+     "note": "fill-concept: nhiều thanh 'Attempting to Reconnect' trên nền tướng LMHT, cùng ý lag server; có dòng chữ đỏ ở đáy, cắt vuông vẫn thấy các thanh reconnect.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=league+of+legends+attempting+to+reconnect",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khoa-can-cu",
+   "code": "CE1-BR5",
+   "name": "Khoá Căn Cứ",
+   "meme": "Nút \"khoá căn cứ\" trong game Brainrot trên Roblox [KĐ] (MC20 \"Trộm Brainrot Về Căn Cứ\" ở expansion-27 đã lấy cảnh trộm)",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "khoa-can-cu",
+    "name": "Khoá Căn Cứ",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "origin": "Game Roblox 'Steal a Brainrot' (2025): trộm nhân vật Brainrot từ căn cứ người khác.",
+   "candidates": [
+    {
+     "file": "khoa-can-cu-f1.webp",
+     "url": "https://i.ytimg.com/vi/J0oC7DhkfWE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=J0oC7DhkfWE",
+     "license": null,
+     "note": "fill-related: căn cứ Steal a Brainrot với hàng tia laser đỏ chắn cửa (trạng thái khoá căn cứ); chữ tutorial bên trái, cắt vuông giữa thấy cổng laser.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=steal+a+brainrot+how+to+lock+your+base",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "khoa-can-cu-f2.webp",
+     "url": "https://i.ytimg.com/vi/biIfhzGlgJ0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=biIfhzGlgJ0",
+     "license": null,
+     "note": "fill-related: thumbnail 'đi xuyên căn cứ đã khoá', thấy rào laser đỏ của căn cứ khoá và người chơi ôm Brainrot.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=steal+a+brainrot+how+to+lock+your+base",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "khoa-can-cu-f3.webp",
+     "url": "https://i.ytimg.com/vi/si1MqEf0_EQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=si1MqEf0_EQ",
+     "license": null,
+     "note": "fill-related: 'BASE DEFEND GUIDE': kẻ trộm vác Brainrot, chủ căn cứ đuổi theo; cùng chủ đề giữ căn cứ.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=steal+a+brainrot+how+to+lock+your+base",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "lop-truong",
+   "code": "CE1-SV-E2",
+   "name": "Lớp Trưởng",
+   "meme": "Vai trò lớp trưởng [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "lop-truong",
+    "name": "Lớp Trưởng",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "lop-truong-f1.webp",
+     "url": "https://i.ytimg.com/vi/VGwD5w9JaCw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=VGwD5w9JaCw",
+     "license": null,
+     "note": "fill-related: poster web drama học đường 'Lớp Trưởng Bất Ổn' (Vê Vê Channel), nữ lớp trưởng đứng giữa ra hiệu im lặng, cả lớp phía sau.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=lớp+trưởng",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "lop-truong-f2.webp",
+     "url": "https://i.ytimg.com/vi/KRmCAEuCuow/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KRmCAEuCuow",
+     "license": null,
+     "note": "fill-related: meme 'Nhắc cả lớp trật tự rồi quay ra nói chuyện' với hai Woody méo mặt, đúng kiểu lớp trưởng; chữ ở trên sẽ bị cắt hai bên khi cắt vuông.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=lớp+trưởng+meme",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "lop-truong-b1.webp",
+     "url": "https://i.ytimg.com/vi/KRmCAEuCuow/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KRmCAEuCuow",
+     "context": "YouTube thumbnail: Lớp trưởng kiểu",
+     "note": "audit-reject: verify2 failed: meaning depends on the caption, which is cut to fragments in the centered square crop; two-Woody image alone does not convey lop truong, and image is soft | audit2: Vietnamese lớp trưởng meme: \"Nhắc cả lớp trật tự rồi quay ra nói chuyện\" over two-Woody chatting image; caption edges clipped in square crop",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thu-ky-moi-vao-lam",
+   "code": "CE1-TT1",
+   "name": "Thư Ký Mới Vào Làm",
+   "meme": "Trope nữ chính mới vào làm thư ký [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thu-ky-moi-vao-lam",
+    "name": "Thư Ký Mới Vào Làm",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thu-ky-moi-vao-lam-f1.webp",
+     "url": "https://i.ytimg.com/vi/ZjR-V5HitWA/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=ZjR-V5HitWA",
+     "license": null,
+     "note": "fill-related: khung phim ngắn (cảnh thật, không phải thumbnail) cô nhân viên mới cười cầm thẻ ra vào tạm, phụ đề 'you still have your temporary pass', sếp đứng sau; phim 'poor secretary first day...'.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=CEO+new+secretary+first+day+short+drama",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thu-ky-moi-vao-lam-f2.webp",
+     "url": "https://i.ytimg.com/vi/czprnbHst_Q/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=czprnbHst_Q",
+     "license": null,
+     "note": "fill-related: khung phim dọc (viền mờ hai bên) cô thư ký áo sơ mi sọc ở văn phòng, phụ đề 'I'm working overtime'; phim 'On Day 1, the CEO Summoned Her'.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=CEO+new+secretary+first+day+short+drama",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+   "code": "CE1-TT2",
+   "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+   "meme": "Câu thoại tổng tài kinh điển [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+    "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Câu thoại kinh điển của tổng tài: 我的女人谁敢动 / 我的人谁敢动.",
+   "candidates": [
+    {
+     "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-f1.webp",
+     "url": "https://i.ytimg.com/vi/Ds15AyA9PLA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ds15AyA9PLA",
+     "license": null,
+     "note": "fill-exact: thumbnail phim ngắn 《陆太太的限时婚约》 có dòng chữ '我陆霆骁的人,谁敢動?' (người của tôi, ai dám động); tổng tài bế nữ chính ngất ở giữa ảnh.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=我的女人你也敢动",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-f2.webp",
+     "url": "https://i.ytimg.com/vi/P8oLp4QgTZE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=P8oLp4QgTZE",
+     "license": null,
+     "note": "fill-related: poster phim ngắn 《下山归来，谁敢动我的女人》 (ai dám động người phụ nữ của tôi), nam chính ngồi giữa vây quanh là các cô gái; chữ tiêu đề lớn bên trái.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=我的女人你也敢动",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "co-da-thanh-cong-choc-gian-toi",
+   "code": "CE1-TT3",
+   "name": "Cô Đã Thành Công Chọc Giận Tôi",
+   "meme": "Biến thể câu \"Nữ nhân, cô đã thành công…\" [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "co-da-thanh-cong-choc-gian-toi",
+    "name": "Cô Đã Thành Công Chọc Giận Tôi",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Biến thể câu tổng tài 女人，你成功引起了我的注意 (Nữ nhân, cô đã thành công thu hút sự chú ý của tôi).",
+   "candidates": [
+    {
+     "file": "co-da-thanh-cong-choc-gian-toi-f1.webp",
+     "url": "https://i.ytimg.com/vi/zifTwN9Gk5U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=zifTwN9Gk5U",
+     "license": null,
+     "note": "fill-related: poster phim truyền hình 《你成功引起我的注意了》 (My Dear Lady) có chữ tiêu đề chính là câu thoại, hai diễn viên chính đứng bên phải; bản sub Việt 'Chị Đã Thành Công Thu Hút Sự Chú Ý Của Tôi'.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=女人你成功引起了我的注意",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "co-da-thanh-cong-choc-gian-toi-f2.webp",
+     "url": "https://i.ytimg.com/vi/IJqb0k4Sjfg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=IJqb0k4Sjfg",
+     "license": null,
+     "note": "fill-related: poster khác của cùng phim 《你成功引起我的注意了》, hai diễn viên chính hai bên, chữ tiêu đề ở giữa.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=女人你成功引起了我的注意",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "mang-thai-bo-tron",
+   "code": "CE1-TT4",
+   "name": "Mang Thai Bỏ Trốn",
+   "meme": "Trope phim ngắn \"mang thai bỏ trốn\" [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "mang-thai-bo-tron",
+    "name": "Mang Thai Bỏ Trốn",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Trope 带球跑 (mang thai bỏ trốn) của phim ngắn tổng tài.",
+   "candidates": [
+    {
+     "file": "mang-thai-bo-tron-f1.webp",
+     "url": "https://i.ytimg.com/vi/UIeI3wB0vhA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UIeI3wB0vhA",
+     "license": null,
+     "note": "fill-related: thumbnail 'I ran away with the baby in my belly, but my CEO husband caught me at the airport': nữ chính đeo khẩu trang bỏ chạy ở sân bay, tổng tài nắm tay giữ lại. Lưu ý: ảnh có vẻ dựng bằng AI (chữ biển báo méo) nhưng sạch, đúng trope.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=pregnant+and+ran+away+from+CEO+short+drama",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "mang-thai-bo-tron-f2.webp",
+     "url": "https://i.ytimg.com/vi/hokjww9jxy8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hokjww9jxy8",
+     "license": null,
+     "note": "fill-related: thumbnail phim ngắn 《怀孕后他慌了》, nữ chính cầm que thử thai, tổng tài ôm sau; chỉ 480x360 (viền đen trên dưới), có thể dựng AI.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=总裁+怀孕",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "hon-tran",
+   "code": "CE1-TT5",
+   "name": "Hôn Trán",
+   "meme": "Cảnh tổng tài hôn trán nữ chính [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "hon-tran",
+    "name": "Hôn Trán",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hon-tran-f1.webp",
+     "url": "https://i.ytimg.com/vi/_z95Sd70DyE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=_z95Sd70DyE",
+     "license": null,
+     "note": "fill-related: cảnh phim Triệu Lộ Tư (Zhao Lusi) được nam chính hôn trán, hai gương mặt nằm giữa-trái ảnh, sạch chữ (logo nhỏ ở góc).",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=霸道总裁+额头吻",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "hon-tran-f2.webp",
+     "url": "https://i.ytimg.com/vi/ecZNCYXxLJ0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ecZNCYXxLJ0",
+     "license": null,
+     "note": "fill-related: tổng tài vest xanh hôn trán nữ chính tóc ngắn; chủ thể lệch phải, cắt vuông giữa có thể mất một phần.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=霸道总裁+额头吻",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "boi-thuong-gap-muoi",
+   "code": "CE1-TT6",
+   "name": "Bồi Thường Gấp Mười",
+   "meme": "Trope tổng tài đòi bồi thường gấp mười lần [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "boi-thuong-gap-muoi",
+    "name": "Bồi Thường Gấp Mười",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Tổng tài đưa séc khống (blank cheque) để ra giá.",
+   "candidates": [
+    {
+     "file": "boi-thuong-gap-muoi-f1.webp",
+     "url": "https://i.ytimg.com/vi/XtGqHf6xfrU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XtGqHf6xfrU",
+     "license": null,
+     "note": "fill-related: khung phim 'Blank Check' (1994), cảnh 'I assume you know what to do with this': ông trùm áo vest dang tay sau khi đưa séc khống; nhân vật ở giữa.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=blank+cheque+scene+movie",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "boi-thuong-gap-muoi-f2.webp",
+     "url": "https://i.ytimg.com/vi/KfsaIk2ZEL4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KfsaIk2ZEL4",
+     "license": null,
+     "note": "fill-related: thumbnail phim ngắn 'Everyone Thought She'd Cry After His Check': nam chính giơ tấm thẻ/séc, nữ chính dang tay chạy tới; có thể dựng AI.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=霸总+甩支票+随便填",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tat-thong-bao",
+   "code": "AH-14",
+   "name": "Tắt thông báo",
+   "meme": "\"Tắt thông báo nhóm\"",
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tat-thong-bao",
+    "name": "Tắt thông báo",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tat-thong-bao-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Font_Awesome_5_solid_bell-slash.svg/960px-Font_Awesome_5_solid_bell-slash.svg.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Font_Awesome_5_solid_bell-slash.svg",
+     "license": null,
+     "note": "fill-concept: biểu tượng chuông gạch chéo (tắt thông báo) của Font Awesome, PNG nền trong suốt, nét đen; cần nền sáng khi gắn lên lá. (PNG nền trong suốt, cần nền sáng)",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 768,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tat-thong-bao-f2.webp",
+     "url": "https://i.ytimg.com/vi/zuJZSKgzsPc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=zuJZSKgzsPc",
+     "license": null,
+     "note": "fill-concept: tay bấm điện thoại có app tin nhắn đầy thông báo, tiêu đề 'Mute Group Chat Text Message Notifications'; không lộ mặt người, chữ ở trên bị cắt khi cắt vuông.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=how+to+mute+group+chat+notifications",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "tat-thong-bao-1.webp",
+     "url": "https://i.imgflip.com/1nck6k.jpg",
+     "page": "https://imgflip.com/meme/Sleeping-Shaq",
+     "context": "https://imgflip.com/meme/Sleeping-Shaq",
+     "note": "audit-reject: badcrop: Half blank, with profanity and an X UI artifact. | Đã xem: Shaquille O'Neal ngủ \"i sleep\", khung dưới mắt phát sáng \"real shit?\" (chữ tục nhẹ), nửa trái trắng để điền. Thay thế: kệ thông báo, ngủ yên.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 631
+    },
+    {
+     "file": "tat-thong-bao-a1.webp",
+     "url": "https://i.ytimg.com/vi/Nea2AIbg9S8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "context": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "note": "audit-reject: verify failed: Grainy, smeared extreme close-up of a sleeping man's face. Not a recognizable meme, links only weakly to 'muting group notifications', and may be a private non-famous person. | audit: Clean Sleeping Shaq frame ('i sleep'), with no profanity panel or UI artifact.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "tat-thong-bao-b1.webp",
+     "url": "https://i.ytimg.com/vi/skAzp1TGENE/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=skAzp1TGENE",
+     "context": "https://www.youtube.com/watch?v=skAzp1TGENE",
+     "note": "audit-reject: verify2 failed: tiny 356px, smeared/blurry low-quality face with green-screen fringe | audit2: Sleeping Shaq ('i sleep') - Shaquille O'Neal's sleeping face from the meme's green-screen version, no text, no UI artifacts. Fits 'mute the group and sleep'. Small source (640x480 letterboxed), 356px square, soft.",
+     "width": 356,
+     "height": 356,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "doi-trang-thay-den",
+   "code": "LK-11",
+   "name": "Đổi trắng thay đen",
+   "meme": "Lá \"Đổi Trắng Thay Đen\" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)*",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "doi-trang-thay-den",
+    "name": "Đổi trắng thay đen",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "doi-trang-thay-den-f1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Staunton_chess_set_in_black_and_white.jpg/1280px-Staunton_chess_set_in_black_and_white.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Staunton_chess_set_in_black_and_white.jpg",
+     "license": null,
+     "note": "fill-concept: bàn cờ vua Staunton, quân trắng đối quân đen trên nền trắng, minh hoạ trắng và đen đối đầu/đảo phe; bàn cờ nằm giữa ảnh.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thoi-xong",
+   "code": "TG-14",
+   "name": "Thôi xong",
+   "meme": "\"Thôi xong\"",
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thoi-xong",
+    "name": "Thôi xong",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Không tìm được nguồn gốc riêng; 'thôi xong' là câu cảm thán phổ biến.",
+   "candidates": [
+    {
+     "file": "thoi-xong-f1.webp",
+     "url": "https://i.ytimg.com/vi/Ih-y_ikCvHw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ih-y_ikCvHw",
+     "license": null,
+     "note": "fill-related: Michael Scott (The Office) mặt thất thần, video 'It's Over, we are screwed': reaction 'thôi xong' bản quốc tế; nhân vật ở giữa-phải.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=it's+so+over+meme",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thoi-xong-f2.webp",
+     "url": "https://i.ytimg.com/vi/hgtemz63V2o/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hgtemz63V2o",
+     "license": null,
+     "note": "fill-related: Hà Đức Chinh cúi đầu thất thần (chữ 'MẤT HÚT'), gần với ảnh 315x315 cũ; thumbnail ghép đôi, anh nằm ở 1/4 trái nên cắt vuông giữa sẽ sát mép.",
+     "seen": true,
+     "context": "https://www.youtube.com/results?search_query=thôi+xong+hà+đức+chinh",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thoi-xong-1.webp",
+     "url": "https://i.pinimg.com/originals/a9/f4/19/a9f419d299e0bc09d097e0e1407df740.jpg",
+     "page": "https://www.pinterest.com/pin/841821355356386596/",
+     "context": "https://www.pinterest.com/pin/841821355356386596/",
+     "note": "audit-reject: blurry: right meme (Hà Đức Chinh with phone, 'THÔI XONG') but only 315x315. | Pinterest, đã xem: cầu thủ Hà Đức Chinh áo đỏ sao vàng, cầm điện thoại, mặt hốt hoảng, chữ 'THÔI XONG'. Ảnh chế Việt đúng câu. Ảnh nhỏ 315x315.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 315,
+     "height": 315
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thang-ngot",
+   "code": "NG1",
+   "name": "Thắng Ngọt",
+   "meme": "Ảnh chế Thắng Ngọt đeo kính tròn [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thang-ngot",
+    "name": "Thắng Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Loạt ảnh chế Thắng Ngọt (frontman ban Ngọt) trên Pinterest",
+   "candidates": [
+    {
+     "file": "thang-ngot-f1.webp",
+     "url": "https://i.pinimg.com/originals/c4/7a/5b/c47a5b80ec5cb233daf31c35120c021f.jpg",
+     "page": "https://www.pinterest.com/pin/39547302962432014/",
+     "license": null,
+     "note": "fill-exact: Chân dung đen trắng Thắng Ngọt đeo kính tròn, ảnh gốc của loạt ảnh chế",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 700,
+     "height": 700,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ngot-f2.webp",
+     "url": "https://i.pinimg.com/originals/b8/1f/5a/b81f5affceec4f2962726dddc0c7bdc4.jpg",
+     "page": "https://www.pinterest.com/pin/605734218647769830/",
+     "license": null,
+     "note": "fill-exact: Cùng bộ ảnh chân dung đen trắng Thắng Ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 750,
+     "height": 816,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "keo-con",
+   "code": "NG2",
+   "name": "Kẹo Con",
+   "meme": "Tên gọi fan Ngọt \"Kẹo\" [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "keo-con",
+    "name": "Kẹo Con",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "fan"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "keo-con-f1.webp",
+     "url": "https://i.pinimg.com/originals/46/bc/e4/46bce46e04115218da81d6b409bbbdc9.jpg",
+     "page": "https://www.pinterest.com/pin/968062882388196103/",
+     "license": null,
+     "note": "fill-related: Ảnh chế Thắng Ngọt \"Nhất tử simp Thắng bản tử kẹo con\", nói về fan Kẹo",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 736,
+     "height": 1110,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "keo-con-f2.webp",
+     "url": "https://i.pinimg.com/originals/31/d4/c3/31d4c3354677c723812003693ab44494.jpg",
+     "page": "https://www.pinterest.com/pin/968062882388883587/",
+     "license": null,
+     "note": "fill-related: Ảnh \"kẹo con starter pack\" liệt kê đồ của fan Ngọt; nhiều chữ, cắt vuông khó đọc",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "dung-la-con-nho-keo-con",
+   "code": "NG3",
+   "name": "Đúng Là Con Nhỏ Kẹo Con",
+   "meme": "Meme manga \"Đúng là con nhỏ kẹo con\", cô gái khóc giữa các bìa album Ngọt [N6]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "dung-la-con-nho-keo-con",
+    "name": "Đúng Là Con Nhỏ Kẹo Con",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "fan"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-la-con-nho-keo-con-f1.webp",
+     "url": "https://i.pinimg.com/originals/3c/51/bc/3c51bcada8b8f59c8da811d36106659d.jpg",
+     "page": "https://www.pinterest.com/pin/906349493759015860/",
+     "license": null,
+     "note": "fill-exact: Đúng meme manga \"Đúng là con nhỏ kẹo con\", cô gái khóc cạnh các bìa album Ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 736,
+     "height": 767,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "kha-khen-ong-troi",
+   "code": "NG4",
+   "name": "Kha Khen Ông Trời",
+   "meme": "Pin \"kha khen ong troi\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "kha-khen-ong-troi",
+    "name": "Kha Khen Ông Trời",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "kha-khen-ong-troi-f1.webp",
+     "url": "https://i.pinimg.com/originals/fd/10/32/fd10324ce3cb119d8c98d2f488380e5b.jpg",
+     "page": "https://www.pinterest.com/pin/965318501375439236/",
+     "license": null,
+     "note": "fill-concept: Tấm \"Bằng khen\" chế, hợp ý \"khá khen\"; chưa tìm thấy pin gốc \"kha khen ông trời\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 462,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khum-bit-noi-j",
+   "code": "NG5",
+   "name": "Khum Bít Nói J",
+   "meme": "Pin \"khum bit noi j\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "khum-bit-noi-j",
+    "name": "Khum Bít Nói J",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "khum-bit-noi-j-f1.webp",
+     "url": "https://i.pinimg.com/originals/24/f0/a2/24f0a2ec8567b1f1a47f315631528e50.jpg",
+     "page": "https://www.pinterest.com/pin/846817536208234811/",
+     "license": null,
+     "note": "fill-exact: Pin \"khum bit noi j\", Thắng cầm cúp trên sân khấu; dưới có dòng chữ \"cac Keo xam loz qua\" (hơi tục, cắt vuông có thể còn)",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 960,
+     "height": 960,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "muon-diem-cao-thi",
+   "code": "NG6",
+   "name": "Muốn Điểm Cao Thì…",
+   "meme": "Pin Thắng Ngọt đặt ngón tay lên môi, caption \"Muốn điểm cao thì…\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "muon-diem-cao-thi",
+    "name": "Muốn Điểm Cao Thì…",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "muon-diem-cao-thi-f1.webp",
+     "url": "https://i.pinimg.com/originals/69/ee/3a/69ee3a11f35b3916e0a2c8ae92dbef2b.jpg",
+     "page": "https://www.pinterest.com/pin/916552961646919720/",
+     "license": null,
+     "note": "fill-exact: Thắng đặt ngón tay lên môi, caption \"Muốn điểm cao thì đi học đi\" (cùng ảnh với NG7)",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 562,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "con-lang-nghe-toi-lam-gi",
+   "code": "NG7",
+   "name": "Còn Lặng Nghe Tôi Làm Gì",
+   "meme": "Pin Thắng Ngọt suỵt, caption \"Còn lặng nghe tôi làm gì\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "con-lang-nghe-toi-lam-gi",
+    "name": "Còn Lặng Nghe Tôi Làm Gì",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "con-lang-nghe-toi-lam-gi-f1.webp",
+     "url": "https://i.pinimg.com/originals/69/ee/3a/69ee3a11f35b3916e0a2c8ae92dbef2b.jpg",
+     "page": "https://www.pinterest.com/pin/916552961646919720/",
+     "license": null,
+     "note": "fill-exact: Cùng pin với NG6, dòng dưới \"Còn lắng nghe tôi làm gì?\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 562,
+     "lowRes": true,
+     "dupOf": "muon-diem-cao-thi"
+    },
+    {
+     "file": "con-lang-nghe-toi-lam-gi-f2.webp",
+     "url": "https://i.pinimg.com/originals/48/c5/e4/48c5e4003e9b03e6e298d4356f992b00.jpg",
+     "page": "https://www.pinterest.com/pin/713116922254050226/",
+     "license": null,
+     "note": "audit-reject: fill-verify: Ảnh chủ yếu là chữ \"LẮNG NGHE\" trên nền hồ; cắt vuông giữa mất chữ L và E ở hai đầu, chỉ dính tên lá qua chữ chứ không có Thắng hay meme suỵt (trước: fill-concept: Ảnh chữ \"LẮNG NGHE\" trên mặt hồ)",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 735,
+     "height": 459,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thang-ngot-sybau",
+   "code": "NG8",
+   "name": "Thắng Ngọt Sybau",
+   "meme": "Pin ảnh đen trắng \"thắng ngọt sybau\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thang-ngot-sybau",
+    "name": "Thắng Ngọt Sybau",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thang-ngot-sybau-f1.webp",
+     "url": "https://i.pinimg.com/originals/6a/80/ee/6a80ee70ed8c63638ce80806efaf22d0.jpg",
+     "page": "https://www.pinterest.com/pin/1091630397190675958/",
+     "license": null,
+     "note": "fill-exact: Pin đen trắng Thắng Ngọt cạnh chữ \"Sybau\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 642,
+     "height": 637,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "full-hd-khong-che",
+   "code": "NG9",
+   "name": "Full HD Không Che",
+   "meme": "Pin \"full hd k che\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "full-hd-khong-che",
+    "name": "Full HD Không Che",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "full-hd-khong-che-f1.webp",
+     "url": "https://i.pinimg.com/originals/d2/86/e9/d286e95bdf5f429e3764306998cd7189.jpg",
+     "page": "https://www.pinterest.com/pin/1097119159234325367/",
+     "license": null,
+     "note": "fill-exact: Pin có tiêu đề \"full hd k che\" trong tìm kiếm Thắng Ngọt meme; người dùng cần xác nhận đúng ảnh",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1200,
+     "height": 2133,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cuoc-song-is-not-cuoc-doi-anymore",
+   "code": "NG10",
+   "name": "Cuộc Sống Is Not Cuộc Đời Anymore",
+   "meme": "Pin Thắng Ngọt \"'Cuộc sống' is not 'cuộc đời' anymore\" [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cuoc-song-is-not-cuoc-doi-anymore",
+    "name": "Cuộc Sống Is Not Cuộc Đời Anymore",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cuoc-song-is-not-cuoc-doi-anymore-f1.webp",
+     "url": "https://i.pinimg.com/originals/92/02/9e/92029ed9980cb3ac24223ee232693f02.jpg",
+     "page": "https://www.pinterest.com/pin/908179081091251444/",
+     "license": null,
+     "note": "fill-exact: Thắng Ngọt với caption \"'Cuộc sống' is not 'cuộc đời' anymore\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 734,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "album-ngot-2016",
+   "code": "NG11",
+   "name": "Album \"Ngọt\" (2016)",
+   "meme": "Album đầu tay *Ngọt* (13/05/2016) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-ngot-2016",
+    "name": "Album \"Ngọt\" (2016)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "album-ngot-2016-f1.webp",
+     "url": "https://i.pinimg.com/originals/72/4e/90/724e90acb27aa07bad0b3ce25232d4db.jpg",
+     "page": "https://www.pinterest.com/pin/601793568965019788/",
+     "license": null,
+     "note": "fill-exact: Bìa album \"Ngọt\" (2016), nét vẽ đen trắng chữ ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "album-ngot-2016-f2.webp",
+     "url": "https://i.pinimg.com/originals/04/b3/c3/04b3c33232ae31fc0591d45abe0a1731.jpg",
+     "page": "https://www.pinterest.com/pin/1085156472709829971/",
+     "license": null,
+     "note": "audit-reject: fill-verify: Trùng với album-ngot-2016-f1 (cùng bìa album Ngọt 2016) nhưng bìa nhỏ nằm giữa nền trắng lớn, kém hơn bản f1 (trước: fill-exact: Bìa album \"Ngọt\", bản nhỏ)",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 675,
+     "height": 1200,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "album-ng-bthg-2017",
+   "code": "NG12",
+   "name": "Album \"Ng'bthg\" (2017)",
+   "meme": "Album *Ng'bthg* (09/09/2017) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-ng-bthg-2017",
+    "name": "Album \"Ng'bthg\" (2017)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "album-ng-bthg-2017-f1.webp",
+     "url": "https://i.pinimg.com/originals/5c/d8/7a/5cd87a72df1bc380e314a2de20f0b7bb.jpg",
+     "page": "https://www.pinterest.com/pin/968062882396144467/",
+     "license": null,
+     "note": "fill-exact: Bìa album \"Ng'bthg\" (2017), nền hồng chấm bi",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1024,
+     "height": 1024,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "album-3-2019",
+   "code": "NG13",
+   "name": "Album \"3\" (2019)",
+   "meme": "Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-3-2019",
+    "name": "Album \"3\" (2019)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "album-3-2019-f1.webp",
+     "url": "https://i.pinimg.com/originals/0d/48/31/0d48313af7821167f625e22cbdc14ad7.jpg",
+     "page": "https://www.pinterest.com/pin/769200811381701905/",
+     "license": null,
+     "note": "fill-exact: Bìa album \"3\" (2019), hoa văn cam",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "album-gieo-2022",
+   "code": "NG14",
+   "name": "Album \"Gieo\" (2022)",
+   "meme": "Album *Gieo* (2022) [N1][N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-gieo-2022",
+    "name": "Album \"Gieo\" (2022)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "album-gieo-2022-f2.webp",
+     "url": "https://i.pinimg.com/originals/b8/ea/50/b8ea501781e9fc0fd9acc06b871fbb12.jpg",
+     "page": "https://www.pinterest.com/pin/601793568984876230/",
+     "license": null,
+     "note": "fill-related: Bìa có chữ \"PHẦN MỘT\", nhiều khả năng là bìa album Gieo; cần xác nhận",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "dupOf": null
+    },
+    {
+     "file": "album-gieo-2022-f1.webp",
+     "url": "https://i.pinimg.com/originals/ff/6b/64/ff6b6421f918d8b43f24039578f6a614.jpg",
+     "page": "https://www.pinterest.com/pin/594264113338664965/",
+     "license": null,
+     "note": "fill-related: Bìa nền xanh hoạ tiết đỏ trong bộ pin album Ngọt; cần xác nhận có phải \"Gieo\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 437,
+     "height": 433,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "em-dao-nay",
+   "code": "NG15",
+   "name": "Em Dạo Này",
+   "meme": "\"Em dạo này\", Bài hát của năm, Giải Cống hiến 2018 [N1][N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "em-dao-nay",
+    "name": "Em Dạo Này",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "em-dao-nay-f1.webp",
+     "url": "https://i.pinimg.com/originals/8c/18/e5/8c18e5f005c3d71e98c40132ab76ba16.jpg",
+     "page": "https://www.pinterest.com/pin/968062882389040766/",
+     "license": null,
+     "note": "fill-concept: Chân dung Thắng Ngọt với bong bóng thoại trống ở trên, hợp câu \"em dạo này ra sao\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 860,
+     "height": 1024,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cho-toi-di-theo",
+   "code": "NG16",
+   "name": "Cho Tôi Đi Theo",
+   "meme": "\"Cho tôi đi theo\", bài giới thiệu album *Ngọt* [N1][N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cho-toi-di-theo",
+    "name": "Cho Tôi Đi Theo",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cho-toi-di-theo-f1.webp",
+     "url": "https://i.pinimg.com/originals/b6/c6/66/b6c666963ace8e2acecc7f6950134ee1.jpg",
+     "page": "https://www.pinterest.com/pin/968062882389065820/",
+     "license": null,
+     "note": "fill-related: Thắng Ngọt ôm guitar chụp góc mắt cá, cảnh biểu diễn",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 714,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "lan-cuoi",
+   "code": "NG17",
+   "name": "Lần Cuối",
+   "meme": "\"Lần cuối\", album *3* [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "lan-cuoi",
+    "name": "Lần Cuối",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "lan-cuoi-f1.webp",
+     "url": "https://i.pinimg.com/originals/63/8b/68/638b68b7dc52a3bd052cf25c0118bdb5.jpg",
+     "page": "https://www.pinterest.com/pin/908179081090285959/",
+     "license": null,
+     "note": "fill-concept: Tranh chế \"Hết thời\" với bộ trống và logo Ngọt, hợp ý \"lần cuối\" (ban dừng hoạt động)",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 827,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thay-chua",
+   "code": "NG18",
+   "name": "Thấy Chưa",
+   "meme": "Single \"Thấy chưa\" (2022) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thay-chua",
+    "name": "Thấy Chưa",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thay-chua-f1.webp",
+     "url": "https://i.pinimg.com/originals/8a/35/76/8a3576b6c25d4fb4f720e90fe9ce8ce2.jpg",
+     "page": "https://www.pinterest.com/pin/782148660318085555/",
+     "license": null,
+     "note": "fill-exact: Bìa single \"Thấy Chưa\" của Ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "khong-lam-gi",
+   "code": "NG19",
+   "name": "Không Làm Gì",
+   "meme": "Single đầu tay \"Không làm gì\" (09/09/2016) [N1][N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "khong-lam-gi",
+    "name": "Không Làm Gì",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "khong-lam-gi-f1.webp",
+     "url": "https://i.pinimg.com/originals/46/db/3d/46db3d6a4fe875787e8259592f7106f5.jpg",
+     "page": "https://www.pinterest.com/pin/1122522275922144278/",
+     "license": null,
+     "note": "fill-concept: Nhân vật nằm nghe nhạc trên đồi cỏ cạnh các album Ngọt, hợp \"không làm gì\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 663,
+     "height": 1179,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "concert-ngot",
+   "code": "NG20",
+   "name": "Concert Ngọt",
+   "meme": "Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "concert-ngot",
+    "name": "Concert Ngọt",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "concert-ngot-f1.webp",
+     "url": "https://i.pinimg.com/736x/40/e5/a6/40e5a65f532310cef8d4a0de87d23edc.jpg",
+     "page": "https://www.pinterest.com/pin/919508448938827610/",
+     "license": null,
+     "note": "fill-related: Fan art Thắng Ngọt chơi guitar điện",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 735,
+     "height": 728,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "feat",
+   "code": "NG21",
+   "name": "Feat.",
+   "meme": "Kiểu ghi \"feat.\" trên bài hợp tác [KĐ]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "feat",
+    "name": "Feat.",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "feat-f1.webp",
+     "url": "https://i.pinimg.com/originals/c7/86/e2/c786e205133ea29e7a2b5a1b9c297377.jpg",
+     "page": "https://www.pinterest.com/pin/908179081089602447/",
+     "license": null,
+     "note": "fill-related: Ảnh chế Thắng Ngọt đứng cạnh nhân vật anime (Bocchi), kiểu \"feat.\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 796,
+     "height": 960,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "ban-nhac-ngot",
+   "code": "NG-E1",
+   "name": "Ban Nhạc Ngọt",
+   "meme": "Ban nhạc Ngọt (2013–2024) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "ban-nhac-ngot",
+    "name": "Ban Nhạc Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-nhac-ngot-f1.webp",
+     "url": "https://i.pinimg.com/originals/67/36/68/67366858061af07bb1dc378811309538.jpg",
+     "page": "https://www.pinterest.com/pin/904308800146922718/",
+     "license": null,
+     "note": "fill-concept: Logo chữ \"ngọt\" của ban",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "ban-nhac-ngot-f2.webp",
+     "url": "https://i.pinimg.com/originals/59/1c/e1/591ce171b2390cf1fd2d53b119ad5967.jpg",
+     "page": "https://www.pinterest.com/pin/339810734396570720/",
+     "license": null,
+     "note": "fill-concept: Biểu tượng xoắn của Ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cho-toi-lang-thang",
+   "code": "NG-E2",
+   "name": "Cho Tôi Lang Thang",
+   "meme": "Single hợp tác \"Cho tôi lang thang\" (2017) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cho-toi-lang-thang",
+    "name": "Cho Tôi Lang Thang",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cho-toi-lang-thang-f1.webp",
+     "url": "https://i.pinimg.com/originals/fe/f9/af/fef9afd688cd0ff9d800d3ec1e76656e.jpg",
+     "page": "https://www.pinterest.com/pin/1097119159233974353/",
+     "license": null,
+     "note": "fill-concept: Ảnh chế người đi giữa đồng hoa hướng dương, hợp ý \"lang thang\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "fandom-keo",
+   "code": "NG-E3",
+   "name": "Fandom Kẹo",
+   "meme": "Cộng đồng fan \"Kẹo\" [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "fandom-keo",
+    "name": "Fandom Kẹo",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "fandom-keo-f1.webp",
+     "url": "https://i.pinimg.com/originals/86/a0/63/86a063abdd6c6f4ca1d4989cb518ccfb.jpg",
+     "page": "https://www.pinterest.com/pin/769763761338126311/",
+     "license": null,
+     "note": "fill-related: Ảnh bao bì album Gieo chính thức (có huy hiệu Grammy) bày cùng đĩa, hợp bộ sưu tập của fan Kẹo",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 830,
+     "height": 467,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "fandom-keo-f2.webp",
+     "url": "https://i.pinimg.com/originals/31/d4/c3/31d4c3354677c723812003693ab44494.jpg",
+     "page": "https://www.pinterest.com/pin/968062882388883587/",
+     "license": null,
+     "note": "fill-related: \"Kẹo con starter pack\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": "keo-con"
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "o-dai-truyen-hinh",
+   "code": "NG-E4",
+   "name": "Ở Đài Truyền Hình",
+   "meme": "EP *Ở đài truyền hình* (2021) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "o-dai-truyen-hinh",
+    "name": "Ở Đài Truyền Hình",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "o-dai-truyen-hinh-f1.webp",
+     "url": "https://i.pinimg.com/originals/bc/f3/db/bcf3db4837188b177d768d0edf3533e2.jpg",
+     "page": "https://www.pinterest.com/pin/908179081090608876/",
+     "license": null,
+     "note": "fill-concept: Thắng Ngọt ngồi trước micro podcast, giơ ngón tay, hợp ý \"đang lên sóng\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "muoi-nam-ngot",
+   "code": "NG-E5",
+   "name": "Mười Năm Ngọt",
+   "meme": "Show kỷ niệm 10 năm ở Monsoon 2023 [N2]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "muoi-nam-ngot",
+    "name": "Mười Năm Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "muoi-nam-ngot-f1.webp",
+     "url": "https://i.pinimg.com/736x/92/35/a9/9235a9c36b2b7847caf32739715ccc28.jpg",
+     "page": "https://www.pinterest.com/pin/1097119159235396580/",
+     "license": null,
+     "note": "fill-related: Ảnh ghép các bìa album Ngọt qua các năm, hợp \"mười năm\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 736,
+     "height": 1173,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thang-ngot-meme-p-3",
+   "code": "CE1-NG1",
+   "name": "Thắng Ngọt Meme P.3",
+   "meme": "Pin chibi \"Thắng Ngọt meme p.3\" [expansion-07 N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-meme-p-3",
+    "name": "Thắng Ngọt Meme P.3",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thang-ngot-meme-p-3-f1.webp",
+     "url": "https://i.pinimg.com/736x/da/fb/2b/dafb2bf813c1e3bb70e4fbb00cf5c0e1.jpg",
+     "page": "https://www.pinterest.com/pin/1111404014321810603/",
+     "license": null,
+     "note": "fill-exact: Đúng pin chibi \"Thắng Ngọt meme p.3\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 736,
+     "height": 820,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thang-ngot-toc-vang",
+   "code": "CE1-NG2",
+   "name": "Thắng Ngọt Tóc Vàng",
+   "meme": "Pin ảnh chế Thắng Ngọt tóc vàng [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-toc-vang",
+    "name": "Thắng Ngọt Tóc Vàng",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thang-ngot-toc-vang-f1.webp",
+     "url": "https://i.pinimg.com/736x/6a/86/10/6a861070fbe1fba18fee609e5e011a9c.jpg",
+     "page": "https://www.pinterest.com/pin/1097119159231988984/",
+     "license": null,
+     "note": "fill-exact: Ảnh chế Thắng Ngọt tóc vàng dài",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 746,
+     "lowRes": true,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ngot-toc-vang-f2.webp",
+     "url": "https://i.pinimg.com/originals/32/42/e9/3242e94ff6186ba402126ffcd83f7428.jpg",
+     "page": "https://www.pinterest.com/pin/880101952163564845/",
+     "license": null,
+     "note": "fill-related: Thắng Ngọt đội tóc giả vàng \"Drama Queen\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1080,
+     "height": 1462,
+     "lowRes": false,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "thang-ngot-le-luoi",
+   "code": "CE1-NG3",
+   "name": "Thắng Ngọt Lè Lưỡi",
+   "meme": "Pin Thắng Ngọt lè lưỡi [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-le-luoi",
+    "name": "Thắng Ngọt Lè Lưỡi",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thang-ngot-le-luoi-f1.webp",
+     "url": "https://i.pinimg.com/originals/ce/08/77/ce08776381ef9aea149867e717282e42.jpg",
+     "page": "https://www.pinterest.com/pin/1066860599233164297/",
+     "license": null,
+     "note": "fill-exact: Thắng Ngọt lè lưỡi, ảnh đen trắng",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "may-khi",
+   "code": "CE1-NG4",
+   "name": "Mấy Khi",
+   "meme": "Single \"Mấy khi\" (2022) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "may-khi",
+    "name": "Mấy Khi",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "may-khi-f1.webp",
+     "url": "https://i.pinimg.com/originals/8d/2e/b3/8d2eb3dc0d2831d0d77fe6c7d8fe558a.jpg",
+     "page": "https://www.pinterest.com/pin/947796684063435154/",
+     "license": null,
+     "note": "fill-exact: Bìa single \"Mấy Khi\" của Ngọt",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "dot",
+   "code": "CE1-NG5",
+   "name": "Đốt",
+   "meme": "Single \"Đốt\" (2021) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "dot",
+    "name": "Đốt",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dot-f1.webp",
+     "url": "https://i.pinimg.com/736x/9f/70/6d/9f706d1f956710a6702646d6ca90da87.jpg",
+     "page": "https://www.pinterest.com/pin/1125196288183445922/",
+     "license": null,
+     "note": "fill-related: Ảnh chế Thắng Ngọt \"Diss tao xem nào, tao chả sợ quá\" với sét, hợp ý \"đốt\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 736,
+     "height": 639,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tim-nguoi-nha",
+   "code": "CE1-NG-E1",
+   "name": "Tìm Người Nhà",
+   "meme": "Single \"Tìm người nhà\" (2020) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt & meme Thắng Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "tim-nguoi-nha",
+    "name": "Tìm Người Nhà",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tim-nguoi-nha-f1.webp",
+     "url": "https://i.pinimg.com/originals/2f/b6/35/2fb63538c62f599a54171f4c335f7f07.jpg",
+     "page": "https://www.pinterest.com/pin/908179081089602436/",
+     "license": null,
+     "note": "fill-concept: Ảnh chế Thắng Ngọt áo sọc ngồi cạnh nhân vật anime trước hiên nhà, hợp ý \"người nhà\"",
+     "seen": true,
+     "context": "https://www.pinterest.com/search/pins/?q=th%E1%BA%AFng%20ng%E1%BB%8Dt%20meme",
+     "width": 1256,
+     "height": 657,
+     "lowRes": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  }
+ ]
+}
