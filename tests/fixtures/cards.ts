@@ -87,6 +87,7 @@ export const CARDS: CardDef[] = [
       actions: [{ type: 'negateEffect', duration: 'turn', target: { select: 'chosen' } }] }] },
   { id: 'group-anti-fan', name: 'Group anti-fan', kind: 'spell', subtype: 'field', tags: ['ca-khia'],
     effects: [
+      { type: 'activate' },
       { type: 'continuous', modifiers: [{ stat: 'atk', amount: 200, filter: { side: 'any', zone: 'mmz', kind: 'monster', faceUp: true, tag: 'ca-khia' } }] },
       { type: 'trigger', timing: 'if', when: { event: 'endPhase', by: 'self' }, actions: [{ type: 'damage', amount: 200, side: 'opponent' }] },
     ] },
@@ -116,7 +117,7 @@ export const CARDS: CardDef[] = [
       actions: [{ type: 'negate', target: { select: 'chainLink' } }, { type: 'destroy', target: { select: 'eventCard' } }] }] },
   { id: 'y-kien-hay', name: 'Ý kiến hay đấy nhưng…', kind: 'trap', subtype: 'counter', tags: ['ai-hoi'],
     effects: [{ type: 'activate', speed: 3, cost: [{ type: 'payLP', amount: 1500, side: 'self' }],
-      when: { event: 'summoned', by: 'opponent' },
+      when: { event: 'summoning', by: 'opponent' },
       actions: [{ type: 'negate', target: { select: 'eventCard' } }, { type: 'destroy', target: { select: 'eventCard' } }] }] },
   { id: 'ai-muon', name: 'Ai mượn?', kind: 'trap', subtype: 'normal', tags: ['ai-hoi'],
     effects: [{ type: 'activate', speed: 2, when: { event: 'attackDeclared', by: 'opponent' },

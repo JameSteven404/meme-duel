@@ -47,8 +47,10 @@ export interface EffectDef {
   checkAlways?: boolean;
 }
 
+// summoning: cửa sổ "đang triệu hồi" trước khi triệu hồi thành công; chỉ Tốc độ 3 được phản ứng,
+// vô hiệu ở đây thì quái không lên sân và hiệu ứng "khi được triệu hồi" của nó không xảy ra.
 export type GameEventType =
-  | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
+  | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
   | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField';

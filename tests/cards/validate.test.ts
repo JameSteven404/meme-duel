@@ -53,4 +53,19 @@ describe('validateCard', () => {
     expect(validateCard(null).ok).toBe(false);
     expect(errorsOf({ ...spell, subtype: 'counter' }).some((e) => e.startsWith('subtype'))).toBe(true);
   });
+
+  it('Phép/Bẫy phải có hiệu ứng activate (Phép Sân/Duy trì cũng vậy)', () => {
+    const field = { ...spell, subtype: 'field', effects: [{ type: 'continuous', modifiers: [{ stat: 'atk', amount: 100, filter: { side: 'any', zone: 'mmz', kind: 'monster' } }] }] };
+    expect(errorsOf(field)).toContain('effects: lá phép/bẫy cần một hiệu ứng activate');
+    expect(validateCard({ ...field, effects: [{ type: 'activate' }, ...field.effects] }).ok).toBe(true);
+  });
+
+  it('sự kiện summoning (vô hiệu triệu hồi) chỉ cho Tốc độ 3, và Ý kiến hay dùng nó', () => {
+    const trap = { id: 't', name: 'T', kind: 'trap', subtype: 'counter', tags: [],
+      effects: [{ type: 'activate', speed: 2, when: { event: 'summoning' }, actions: [{ type: 'negate', target: { select: 'eventCard' } }] }] };
+    expect(errorsOf(trap).some((e) => e.startsWith('effects[0].speed'))).toBe(true);
+    expect(validateCard({ ...trap, effects: [{ ...trap.effects[0], speed: 3 }] }).ok).toBe(true);
+    const yKien = CARDS.find((c) => c.id === 'y-kien-hay')!;
+    expect(yKien.effects[0].when?.event).toBe('summoning');
+  });
 });

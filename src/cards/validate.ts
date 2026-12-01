@@ -10,7 +10,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1 };
 const EVENTS: Record<GameEventType, 1> = {
-  summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
+  summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
 };
@@ -65,7 +65,12 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   }
 
   if (!Array.isArray(c.effects)) err('effects', 'phải là mảng');
-  else c.effects.forEach((e, i) => checkEffect(e, `effects[${i}]`, err));
+  else {
+    c.effects.forEach((e, i) => checkEffect(e, `effects[${i}]`, err));
+    // Phép/Bẫy nào cũng được kích hoạt như một lá (mở chuỗi), kể cả Phép Sân/Duy trì không có hành động lúc kích hoạt.
+    if ((c.kind === 'spell' || c.kind === 'trap') && !c.effects.some((e) => isObj(e) && e.type === 'activate'))
+      err('effects', 'lá phép/bẫy cần một hiệu ứng activate');
+  }
 
   return errors.length ? { ok: false, errors } : { ok: true, card: c as unknown as CardDef };
 }
@@ -84,6 +89,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
     if (!isObj(w)) err(`${p}.when`, 'phải là object');
     else {
       if (!inSet(EVENTS, w.event)) err(`${p}.when.event`, `sự kiện lạ: ${String(w.event)}`);
+      if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
     }
