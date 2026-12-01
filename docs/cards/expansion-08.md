@@ -1,6 +1,6 @@
 # Meme Duel — Mở rộng 08: Hệ F1 (bản nháp để duyệt)
 
-Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 Extra)
+Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **35 lá** (30 Main + 5 Extra)
 
 **Cách hiểu "F1":** đua xe Formula 1. Tìm "meme F1 Việt Nam" không ra meme Việt nào dùng "F1" theo nghĩa F0/F1 thời COVID; kết quả chỉ là định nghĩa y tế [F7]. Nên giữ nghĩa đua xe, không cần hỏi lại.
 
@@ -45,6 +45,15 @@ Khác Mèo (Synchro + loại bỏ tạm): F1 xoay vòng bằng trả quái về 
 | F1-19 | Is That Glock? | Phép Nhanh | — | Chỉ dùng khi LP đối thủ từ 1000 trở xuống: 1 quái F1 được tấn công trực tiếp thêm 1 lần ở lượt này ("vượt ở khúc cua cuối"). | Câu bình luận vượt xe ở khúc cua cuối Brazil 2008 [KĐ] |
 | F1-20 | Leclerc Khóc Rồi Đua Tiếp | Q · **Tag:** `lat-keo` | L4 1500/1300 | 1 lần/lượt: nếu lá này bị phá khi LP bạn thấp hơn đối thủ, ở Standby Phase kế tiếp của bạn triệu hồi đặc biệt nó từ mộ ("khóc xong đua tiếp"). Lá này cũng là quái Lật Kèo. **Liên kết F1 × Lật Kèo.** | Meme Charles Leclerc buồn bã sau những lần chiến thuật hỏng [F3] |
 | F1-21 | Vòng Phân Hạng | Phép Thường | — | Thêm 1 quái F1 từ bộ lên tay. Lượt này quái đó có thể được Triệu hồi Thường mà không cần tế ("xuất phát từ pole"). | Meme "F1" của mạng Trung Quốc (2024): video vòng phân hạng từ trên xe, dùng để chỉ "nhanh" [F4] |
+| F1-22 | We Look Like A Bunch Of W*nkers | Phép Thường | — | Chỉ dùng khi LP bạn thấp hơn đối thủ ít nhất 3000: xáo toàn bộ tay vào bộ, rồi bốc số lá bằng số lá vừa xáo +1 ("làm lại từ đầu cho đỡ quê"). | Câu nổi giận của Guenther Steiner trong *Drive to Survive* (tên lá che một chữ) [F3][KĐ] |
+| F1-23 | No Michael, No! That Was So Not Right! | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng thay đổi ATK/DEF của quái trong Damage Step: vô hiệu và phá lá đó. | Câu radio của Toto Wolff ở Abu Dhabi 2021 [F3]. *Lá chỉ dùng câu nói, không nhắm vào quan chức nào.* |
+| F1-24 | Mazespin | Q | L3 1200/800 | Khi lá này tuyên bố tấn công: tung 1 đồng xu. **Sấp:** đòn tấn công bị huỷ và lá này đổi sang thế thủ ("xoay vòng"). **Ngửa:** lá này +800 ATK tới hết Damage Step. | Biệt danh "Mazespin" (xe liên tục xoay vòng), mùa 2021 [F5]. *Chỉ đùa chuyện xoay xe, không đụng gia đình hay chính trị.* |
+| F1-25 | Multi 21 | Phép Nhanh | — | Chọn 2 quái F1 của bạn. Quái có ATK thấp hơn không thể tấn công lượt này; quái có ATK cao hơn +ATK bằng ATK của quái kia tới hết lượt ("lệnh đội… mà ai nghe"). | Lệnh đội "Multi 21" ở Malaysia 2013 [F3][KĐ] |
+| F1-26 | Steiner Trượt Băng | Phép Duy trì | — | Đối thủ không thể đổi thế quái trong lượt của họ ("đường băng trơn"). Quái F1 của bạn không bị đổi thế bởi hiệu ứng của đối thủ. | Guenther Steiner trượt băng ở GP Canada [F2] |
+| F1-27 | Shoey | Phép Thường | — | Chỉ dùng nếu ở lượt này quái F1 của bạn đã phá một quái trong chiến đấu: hồi 1000 LP, rồi bốc 1 lá ("ăn mừng kiểu uống từ giày"). | Màn ăn mừng "shoey" của Daniel Ricciardo trên bục [KĐ] |
+| F1-28 | El Plan | Phép Duy trì | — | Ở mỗi Standby Phase của bạn: đặt 1 counter Plan lên lá này. Khi có 3 counter: gửi lá này xuống mộ, thêm 1 quái F1 từ bộ lên tay, rồi quái F1 của bạn +500 ATK tới hết lượt. | Meme "El Plan" của Fernando Alonso (2023) [KĐ] |
+| F1-29 | Bono, My Tyres Are Gone | Bẫy Thường | — | Khi một Phép Trang bị "Lốp…" của bạn bị phá hoặc mòn: trả nó về tay thay vì gửi xuống mộ. | Câu radio của Lewis Hamilton với kỹ sư Bono [KĐ] |
+| F1-30 | Blue Flags! | Bẫy Duy trì | — | Đối thủ không thể chọn quái F1 có ATK cao nhất của bạn làm mục tiêu tấn công nếu quái tấn công có ATK thấp hơn nó ("cờ xanh, nhường đường"). | Tiếng than "Blue flags!" khi xe chậm không nhường đường [KĐ] |
 | **F1-E1** | Xe Đua Công Thức 1 | Synchro L6 | 2400/1800 | 1 Tuner + 1+ quái F1. Nếu lá này được trang bị "DRS", nó được tấn công 3 lần thay vì 2. | — |
 | **F1-E2** | Pit Crew Hai Giây | Synchro L4 | 1800/1200 | 1 Tuner + 1 quái. Nhanh (1 lần/lượt): trả 1 quái F1 khác của bạn về tay, rồi triệu hồi đặc biệt nó trở lại ("thay lốp trong 2 giây"). | Pit stop dưới 2 giây [KĐ] |
 | **F1-E3** | Drive To Survive | Synchro L7 | 2600/2200 | 1 Tuner + 1+ quái F1. Khi được Synchro Summon: thêm 1 lá F1 từ mộ lên tay. Lượt này quái F1 khác của bạn không bị phá. | Phim tài liệu *Drive to Survive* làm F1 nổi trên mạng [KĐ] |
@@ -56,6 +65,8 @@ Khác Mèo (Synchro + loại bỏ tạm): F1 xoay vòng bằng trả quái về 
 - **F1-9 Ferrari Clown Pitwall:** mỗi lượt vô hiệu lá thứ 2 của đối thủ, kéo dài 2 lượt.
 - **F1-5 DRS + F1-E1:** tấn công 3 lần.
 - **F1-10:** gần như miễn mọi Phép/Bẫy.
+- **F1-25 Multi 21:** gộp ATK hai quái thành một đòn rất mạnh.
+- **F1-22:** đổi cả tay khi đang thua nặng.
 
 ## Action engine cần thêm (ngoài các file trước)
 
@@ -71,14 +82,17 @@ Khác Mèo (Synchro + loại bỏ tạm): F1 xoay vòng bằng trả quái về 
 
 ## Meme F1 đã cân nhắc nhưng loại
 
+Ngày 2026-12-01 người dùng yêu cầu đưa vào **mọi meme F1 từng bị loại**, trừ F0/F1 thời COVID. Các meme đó giờ là F1-22…F1-27. Thêm 3 meme mới là F1-28…F1-30.
+
 | Meme | Lý do |
 |---|---|
-| "We look like a bunch of w*nkers" (Guenther Steiner) | Câu gốc tục, mà tên lá phải giữ nguyên câu. |
-| "No Michael, no!" (Abu Dhabi 2021) | Gắn với tranh cãi trọng tài, nhắm vào một quan chức có thật. Dễ thành công kích cá nhân. |
-| "Mazespin" | Chế giễu lỗi của một tay đua cụ thể, kèm tranh cãi chính trị quanh gia đình người này. |
-| "Multi 21" | Mâu thuẫn nội bộ đồng đội, chưa nghĩ ra hiệu ứng vui mà không đẩy chuyện riêng. |
-| Steiner trượt băng, "Shoey" (uống rượu từ giày) | Vui nhưng hiệu ứng khó tách khỏi lá đã có. "Shoey" lại liên quan rượu bia. |
 | F0/F1 thời COVID | Không thấy dùng làm meme F1. Đề tài dịch bệnh cũng không hợp làm trò đùa. |
+
+**Ghi chú cho các lá mới đưa vào:**
+- F1-22: che một chữ trong tên ("W*nkers") vì câu gốc tục; vẫn giữ nguyên câu meme.
+- F1-23: chỉ dùng câu nói, không nhắm vào quan chức.
+- F1-24: chỉ đùa chuyện xoay xe, không đụng gia đình hay tranh cãi chính trị quanh tay đua.
+- F1-27: có yếu tố rượu bia trong màn ăn mừng; lá không cổ vũ uống rượu.
 
 ## Nguồn
 - [F1] Know Your Meme, "Ferrari Clown Pitwall" (câu "We are checking"): https://knowyourmeme.com/memes/ferrari-clown-pitwall
