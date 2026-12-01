@@ -1,4 +1,4 @@
-# Meme Duel — Danh sách bài v1 (bản nháp để duyệt)
+# Meme Duel — Danh sách bài v1
 
 Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập + 20 lá meme quốc tế + 6 mảnh Bị Phong Ấn)
 
@@ -11,7 +11,8 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 - **Chỉ số:** `L4 1700/1000` là 4 sao, ATK 1700, DEF 1000. Quái Xyz ghi R (hạng), quái Link ghi LINK-n kèm mũi tên.
 - **"1 lần/lượt"** tính theo tên lá.
 - Cột "Meme gốc" cho biết lá lấy từ meme nào, để bạn tìm ảnh gắn vào.
-- Chỉ số và hiệu ứng là bản nháp. Sau khi có bộ mô phỏng sẽ chỉnh lại theo tỉ lệ thắng.
+- **Thuật ngữ thống nhất:** "triệu hồi thường", "triệu hồi đặc biệt", "triệu hồi Link / Xyz / Synchro / Pendulum / Dung hợp / Nghi lễ" (không viết "Link Summon"…). "Hội AE" = hệ Hội Anh Em. "Thêm … từ bộ lên tay" = tìm bài; "bốc" chỉ dùng cho lấy lá trên cùng bộ. "Loại bỏ" = banish. "Tháo 1 nguyên liệu" = detach của Xyz.
+- Kho bài đã đóng băng; giới hạn số bản và banlist ở `docs/balance/meta-v1.md`.
 - **v1.1 (2026-12-01):** đã chỉnh cân bằng theo ngân sách — lý do từng lá ở `docs/balance/changelog.md`, điểm ở `docs/balance/scores-v1.md`, hiệu ứng dạng dữ liệu ở `docs/balance/effects-v1.json`.
 
 ---
@@ -40,32 +41,32 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 15 | Block | Phép Nhanh | — | Chọn 1 quái ngửa của đối thủ; vô hiệu hiệu ứng của nó cho tới hết lượt. | "Block" |
 | 16 | Hóng biến | Phép Thường | — | Thêm 1 quái Ai Hỏi từ bộ lên tay. | "Hóng biến" |
 | 17 | Chế độ không làm phiền | Phép Duy trì | — | Lần đầu mỗi lượt đối thủ kích hoạt Phép: đối thủ mất 400 LP. | Chế độ DND trên điện thoại |
-| 18 | Phòng chat bị khoá | Phép Sân | — | Quái Ai Hỏi +300 ATK. Khi quái Link Ai Hỏi từ Link-2 trở lên được triệu hồi (1 lần/lượt): bốc 1 lá. | "Nhóm đã bị khoá chat" |
+| 18 | Phòng chat bị khoá | Phép Sân | — | Quái Ai Hỏi +300 ATK. 1 lần/lượt, khi quái Link Ai Hỏi từ Link-2 trở lên được triệu hồi: bốc 1 lá. | "Nhóm đã bị khoá chat" |
 | 19 | Hỏi lắm thế | Bẫy Duy trì | — | 1 lần/lượt, khi đối thủ thêm lá từ bộ lên tay ngoài lượt bốc: họ phải bỏ 1 lá. | "Hỏi lắm thế" |
 | 20 | Im lặng là vàng | Phép Thường | — | Lượt này hai bên không thể kích hoạt Bẫy. Bạn bốc 1 lá. | "Im lặng là vàng" |
-| **E1** | Seen 9 giờ trước | Link-1 | 800 ↓ | 1 quái Ai Hỏi từ 4 sao trở xuống. Khi được Link Summon: thêm 1 Bẫy Ai Hỏi từ bộ lên tay. | — |
-| **E2** | Rep tin nhắn | Link-2 | 1700 ↙↘ | 2 quái. Khi được Link Summon có dùng quái Ai Hỏi: bốc 1 lá. | — |
+| **E1** | Seen 9 giờ trước | Link-1 | 800 ↓ | 1 quái Ai Hỏi từ 4 sao trở xuống. Khi được triệu hồi Link: thêm 1 Bẫy Ai Hỏi từ bộ lên tay. | — |
+| **E2** | Rep tin nhắn | Link-2 | 1700 ↙↘ | 2 quái. Khi được triệu hồi Link có dùng quái Ai Hỏi: bốc 1 lá. | — |
 | **E3** | Ai Hỏi – Bộ Trưởng | Link-2 | 1600 ←→ | 2 quái Ai Hỏi. Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển, vô hiệu nó. | — |
 | **E4** | Không Ai Hỏi | Link-3 | 2400 ←↓→ | 2+ quái hiệu ứng. **Đối thủ không thể dùng các ô Main Monster Zone của họ nằm cùng cột với ô mà mũi tên ← → của lá này chỉ tới (tối đa 2 ô).** | — |
-| **E5** | Hội Đồng Không Ai Hỏi | Link-4 | 3000 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Ai Hỏi. Khi được Link Summon: trả tối đa 2 lá của đối thủ về tay. | — |
+| **E5** | Hội Đồng Không Ai Hỏi | Link-4 | 3000 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Ai Hỏi. Khi được triệu hồi Link: trả tối đa 2 lá của đối thủ về tay. | — |
 
 ---
 
 ## 2. Hệ LẬT KÈO — Phản đòn, mạnh khi đang thua (Pendulum)
 
-**Lối chơi:** quái bị phá thì quay về Extra Deck ngửa, sau đó gọi lại hàng loạt bằng Pendulum Summon. Hệ phản sát thương, và càng thua thì càng mạnh.
+**Lối chơi:** quái bị phá thì quay về Extra Deck ngửa, sau đó gọi lại hàng loạt bằng triệu hồi Pendulum. Hệ phản sát thương, và càng thua thì càng mạnh.
 **Thuộc tính:** Bóng tối · **Tộc:** Dân Quay Xe
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | 1 | Quay xe | P[S2] | L4 1500/1500 | **Pendulum** (1 lần/lượt): nếu LP bạn thấp hơn đối thủ, chọn 1 quái ngửa và hoán đổi ATK/DEF gốc của nó cho tới hết lượt. **Quái:** khi bị phá, đặt lá này vào ô Pendulum. | "Quay xe" |
-| 2 | Uno Reverse | P[S8] | L5 1600/1200 | **Pendulum** (1 lần/lượt): lần đầu bạn nhận sát thương hiệu ứng mỗi lượt, đối thủ nhận thay. **Quái:** khi bạn nhận sát thương chiến đấu, gây cùng lượng đó cho đối thủ (1 lần/lượt). | Lá Uno Reverse |
+| 2 | Uno Reverse | P[S8] | L5 1600/1200 | **Pendulum** (1 lần/lượt): lần đầu bạn nhận sát thương hiệu ứng mỗi lượt, đối thủ nhận thay. **Quái** (1 lần/lượt): khi bạn nhận sát thương chiến đấu, gây cùng lượng đó cho đối thủ. | Lá Uno Reverse |
 | 3 | Plot twist | P[S1] | L7 2400/2000 | Có thể triệu hồi đặc biệt từ tay nếu LP bạn không quá một nửa LP đối thủ. **Quái:** khi được triệu hồi, hoán đổi ATK/DEF của mọi quái ngửa của đối thủ. | "Plot twist" |
 | 4 | Hú hồn chim én | P[S3] | L3 1200/600 | **Quái:** khi bị chọn làm mục tiêu tấn công, đổi sang thế thủ. Không bị phá bởi chiến đấu 1 lần mỗi lượt. | "Hú hồn chim én" |
-| 5 | Tới công chuyện | P[S7] | L6 2400/1200 | **Quái:** khi được Pendulum Summon, quái Lật Kèo +500 ATK cho tới hết lượt. | "Tới công chuyện luôn" |
+| 5 | Tới công chuyện | P[S7] | L6 2400/1200 | **Quái:** khi được triệu hồi Pendulum, quái Lật Kèo +500 ATK cho tới hết lượt. | "Tới công chuyện luôn" |
 | 6 | Tôi biết nhưng không thể chứng minh | P[S5] | L4 1400/1600 | **Pendulum** (1 lần/lượt): xem lá trên cùng bộ bài của đối thủ, rồi đặt lại trên cùng hoặc dưới đáy. | Trend "Tôi biết nhưng không thể chứng minh" |
 | 7 | Gậy ông đập lưng ông | P[S4] | L5 1800/1600 | **Quái** (Nhanh, 1 lần/lượt): khi đối thủ kích hoạt hiệu ứng gây sát thương cho bạn, họ nhận sát thương đó thay bạn. | Thành ngữ |
-| 8 | Chọn sai nền văn minh | P[S6] | L1 300/300 | **Quái:** khi được Pendulum Summon, đổi thế 1 quái của đối thủ. | "Chọn sai nền văn minh" |
+| 8 | Chọn sai nền văn minh | P[S6] | L1 300/300 | **Quái:** khi được triệu hồi Pendulum, đổi thế 1 quái của đối thủ. | "Chọn sai nền văn minh" |
 | 9 | Tưởng thế nào | Q | L4 1600/1200 | Khi bị phá bởi chiến đấu: thêm 1 quái Pendulum Lật Kèo từ bộ lên tay. | "Tưởng thế nào, hoá ra…" |
 | 10 | Ăn hành | Tuner | L2 800/800 | Khi bạn nhận từ 1000 sát thương chiến đấu trở lên: triệu hồi đặc biệt lá này từ tay. | "Ăn hành ngập mặt" |
 | 11 | Đổi trắng thay đen | Bẫy Thường | — | Nếu LP bạn thấp hơn đối thủ từ 3000 trở lên: hoán đổi LP hai bên; sau đó lượt kế tiếp của bạn không có Battle Phase, và đối thủ không nhận sát thương hiệu ứng cho tới hết lượt đó. Mỗi trận chỉ kích hoạt được 1 lá có tên này. *(Chỉ được 1 bản trong bộ.)* | Lá "Đổi Trắng Thay Đen" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)* |
@@ -75,14 +76,14 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 15 | Plot armor | Phép Nhanh | — | 1 quái Lật Kèo không thể bị phá và +500 ATK cho tới hết lượt. | "Hào quang nhân vật chính" |
 | 16 | Quay đầu là bờ | Phép Thường | — | Thêm 1 quái Pendulum Lật Kèo ngửa từ Extra Deck lên tay; nếu LP bạn thấp hơn đối thủ, thêm tối đa 2 lá. | Thành ngữ |
 | 17 | Ván này tui gánh | Phép Duy trì | — | Mỗi lần bạn nhận sát thương, đặt 1 counter lên lá này (tối đa 5). Gửi lá này xuống mộ: gây 300 sát thương cho mỗi counter. | "Ván này tui gánh" |
-| 18 | Sân khấu lật kèo | Phép Sân | — | 1 lần/lượt, nếu LP bạn thấp hơn đối thủ: bạn có thể Pendulum Summon thêm 1 lần. Quái Lật Kèo được Pendulum Summon không bị phá bởi chiến đấu ở lượt đó. | — |
+| 18 | Sân khấu lật kèo | Phép Sân | — | 1 lần/lượt, nếu LP bạn thấp hơn đối thủ: bạn có thể triệu hồi Pendulum thêm 1 lần. Quái Lật Kèo được triệu hồi Pendulum không bị phá bởi chiến đấu ở lượt đó. | — |
 | 19 | Còn thở là còn gỡ | Phép Thường | — | Chỉ dùng được khi LP bạn thấp hơn đối thủ. Bốc 2 lá. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | "Còn thở là còn gỡ" |
 | 20 | Đừng tưởng bở | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt từ 2 lần trở lên trong lượt: phá 1 quái được triệu hồi đặc biệt; nếu đó là quái Extra Deck, bạn bốc 1 lá. | "Đừng tưởng bở" |
-| **E1** | Cú lừa | Link-2 | 1500 ↙↘ | 2 quái, có ít nhất 1 quái Pendulum. Khi được Link Summon: đặt 1 quái Pendulum Lật Kèo từ bộ vào ô Pendulum. | "Cú lừa" |
+| **E1** | Cú lừa | Link-2 | 1500 ↙↘ | 2 quái, có ít nhất 1 quái Pendulum. Khi được triệu hồi Link: đặt 1 quái Pendulum Lật Kèo từ bộ vào ô Pendulum. | "Cú lừa" |
 | **E2** | Quay xe 180° | Synchro L8 | 2700/2200 | 1 Tuner + 1+ quái Pendulum. 1 lần/lượt: hoán đổi ATK hiện tại của lá này với 1 quái của đối thủ. | — |
 | **E3** | Bị lừa rồi | Xyz R5 | 2600/2000 | 2 quái 5 sao. Tháo 1 nguyên liệu: lật úp 1 quái của đối thủ. | — |
-| **E4** | Lật Kèo Vương | Fusion L8 | 2800/2500 | "Uno Reverse" + "Plot twist". Triệu hồi bằng cách đưa 2 nguyên liệu trên sân hoặc ô Pendulum của bạn về Extra Deck ngửa (không cần phép Dung hợp). 1 lần/lượt: lần đầu bạn nhận sát thương trong lượt, đối thủ nhận thay. | — |
-| **E5** | Thánh lật kèo | Link-3 | 2600 ←↑→ | 2+ quái Pendulum. Ô mà lá này chỉ tới có thể dùng làm vùng Pendulum Summon từ Extra Deck. | — |
+| **E4** | Lật Kèo Vương | Dung hợp L8 | 2800/2500 | "Uno Reverse" + "Plot twist". Triệu hồi bằng cách đưa 2 nguyên liệu trên sân hoặc ô Pendulum của bạn về Extra Deck ngửa (không cần phép Dung hợp). 1 lần/lượt: lần đầu bạn nhận sát thương trong lượt, đối thủ nhận thay. | — |
+| **E5** | Thánh lật kèo | Link-3 | 2600 ←↑→ | 2+ quái Pendulum. Ô mà lá này chỉ tới có thể dùng làm vùng triệu hồi Pendulum từ Extra Deck. | — |
 
 ---
 
@@ -93,7 +94,7 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 1 | Thì? | Q | L4 1000/2000 | Nếu có thể tấn công, quái đối thủ phải tấn công lá này. Nếu bạn điều khiển lá `mat-cuoi`: lá này +2000 ATK. | Lá gốc "Thì?" (combo mặt cười) |
+| 1 | Thì? | Q | L4 1000/2000 | Nếu có thể tấn công, quái đối thủ phải tấn công lá này. Nếu bạn điều khiển lá có tag `mat-cuoi`: lá này +2000 ATK. | Lá gốc "Thì?" (combo mặt cười) |
 | 2 | Còn cái nịt | Q | L4 1500/1000 | Khi gây sát thương chiến đấu: đối thủ bỏ ngẫu nhiên 1 lá trên tay. | "Còn cái nịt" |
 | 3 | Ối dồi ôi | Q | L3 1200/800 | Khi được triệu hồi: gây 500 sát thương. | "Ối dồi ôi" |
 | 4 | Gét gô | Q | L4 1700/600 | Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Cà Khịa 3 sao từ tay. | "Gét gô" |
@@ -113,11 +114,11 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 18 | Mãi đỉnh | Phép Thường | — | Bỏ 1 lá: thêm 1 quái Cà Khịa và 1 "Cà khịa" từ bộ lên tay. Lượt này bạn không thể tấn công. | "Mãi đỉnh" |
 | 19 | Cà khịa đến cùng | Bẫy Duy trì | — | Mỗi lần đối thủ hồi LP: gây sát thương bằng lượng LP đó. | — |
 | 20 | Nói ít hiểu nhiều | Phép Nhanh | — | Lượt này 3 lần gây sát thương hiệu ứng tiếp theo của bạn, mỗi lần +200. | — |
-| **E1** | Thì? Max cấp | Fusion L7 | 2500/2000 | "Thì?" + 1 quái Cà Khịa. Quái đối thủ phải tấn công lá này. Khi gây sát thương chiến đấu: gây thêm 1000. | — |
-| **E2** | Còn cái nịt Tối Thượng | Fusion L8 | 3000/2000 | 3 quái Cà Khịa. Khi được Dung hợp: đối thủ bỏ ngẫu nhiên 2 lá trên tay. Khi gây sát thương chiến đấu: đối thủ bỏ ngẫu nhiên 1 lá. | — |
-| **E3** | Báo thủ vô đối | Fusion L6 | 2300/1500 | "Báo thủ" + 1 quái Lửa. Khi bị phá: gây 1500 sát thương. | — |
-| **E4** | Trùm khẩu nghiệp | Fusion L9 | 3000/2500 | "Hóng drama" + 2 quái Cà Khịa. Mỗi lần đối thủ kích hoạt một lá: gây 300 sát thương. | — |
-| **E5** | Anti-fan cứng | Fusion L5 | 2400/1600 | 1 quái Cà Khịa + 1 quái bất kỳ. Khi được Dung hợp: gây 800 sát thương. | — |
+| **E1** | Thì? Max cấp | Dung hợp L7 | 2500/2000 | "Thì?" + 1 quái Cà Khịa. Quái đối thủ phải tấn công lá này. Khi gây sát thương chiến đấu: gây thêm 1000. | — |
+| **E2** | Còn cái nịt Tối Thượng | Dung hợp L8 | 3000/2000 | 3 quái Cà Khịa. Khi được triệu hồi Dung hợp: đối thủ bỏ ngẫu nhiên 2 lá trên tay. Khi gây sát thương chiến đấu: đối thủ bỏ ngẫu nhiên 1 lá. | — |
+| **E3** | Báo thủ vô đối | Dung hợp L6 | 2300/1500 | "Báo thủ" + 1 quái Lửa. Khi bị phá: gây 1500 sát thương. | — |
+| **E4** | Trùm khẩu nghiệp | Dung hợp L9 | 3000/2500 | "Hóng drama" + 2 quái Cà Khịa. Mỗi lần đối thủ kích hoạt một lá: gây 300 sát thương. | — |
+| **E5** | Anti-fan cứng | Dung hợp L5 | 2400/1600 | 1 quái Cà Khịa + 1 quái bất kỳ. Khi được triệu hồi Dung hợp: gây 800 sát thương. | — |
 
 ---
 
@@ -128,7 +129,7 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 1 | Toang rồi | Tuner | L2 800/400 | Khi lá này vào mộ: bốc 1 lá (1 lần/lượt). | "Toang" |
+| 1 | Toang rồi | Tuner | L2 800/400 | 1 lần/lượt, khi lá này vào mộ: bốc 1 lá. | "Toang" |
 | 2 | Tôi ổn :) | Q (tag `mat-cuoi`) | L4 1600/1000 | Khi bị phá: triệu hồi đặc biệt 1 quái Toang từ 4 sao trở xuống, khác tên, từ mộ. | Mặt cười gượng "Tôi ổn" |
 | 3 | Chằm Zn | Tuner | L3 1000/1200 | (Trong mộ, 1 lần/lượt) Loại bỏ lá này: triệu hồi đặc biệt 1 quái Toang từ 4 sao trở xuống từ mộ. | "Chằm Zn" (trầm cảm) |
 | 4 | Deadline | Q | L5 2100/1000 | Có thể triệu hồi đặc biệt từ tay nếu trong mộ bạn có từ 3 quái Toang trở lên. | "Deadline dí" |
@@ -139,8 +140,8 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 9 | Vô tri | QT | L4 2000/600 | *(Không hiệu ứng.)* "Không nghĩ gì cả." | "Vô tri" |
 | 10 | Ra đê mà ở | Q | L3 1300/800 | Khi được triệu hồi đặc biệt từ mộ: trả 1 Phép/Bẫy của đối thủ về tay. | "Ra đê mà ở" |
 | 11 | Cột sống của team | Nghi lễ L8 | 2800/2600 | Triệu hồi bằng "Lễ cúng deadline". 1 lần/lượt: triệu hồi đặc biệt 1 quái Toang từ mộ. | "Cột sống" |
-| 12 | Hồi sinh sau deadline | Nghi lễ L6 | 2400/2000 | Triệu hồi bằng "Lễ cúng deadline". Khi được Nghi lễ triệu hồi: thêm 1 quái Toang từ mộ lên tay. | — |
-| 13 | Lễ cúng deadline | Phép Nghi lễ | — | Nghi lễ triệu hồi 1 quái Nghi lễ Toang. Có thể loại bỏ quái Toang trong mộ để dùng làm nguyên liệu tế. | — |
+| 12 | Hồi sinh sau deadline | Nghi lễ L6 | 2400/2000 | Triệu hồi bằng "Lễ cúng deadline". Khi được triệu hồi Nghi lễ: thêm 1 quái Toang từ mộ lên tay. | — |
+| 13 | Lễ cúng deadline | Phép Nghi lễ | — | Triệu hồi Nghi lễ 1 quái Nghi lễ Toang. Có thể loại bỏ quái Toang trong mộ để dùng làm nguyên liệu tế. | — |
 | 14 | Thôi xong | Phép Thường | — | Gửi 3 lá trên cùng của bộ bài xuống mộ. Nếu trong đó có lá Toang, bốc 1 lá. | "Thôi xong" |
 | 15 | Quá là mệt mỏi | Phép Duy trì | — | Mỗi lần quái Toang bị phá: hồi 800 LP. | "Quá là mệt mỏi" |
 | 16 | Lương về | Phép Nhanh | — | Thêm 1 quái Toang từ mộ lên tay. | "Lương về" |
@@ -148,11 +149,11 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 18 | Hồi sinh | Bẫy Thường | — | Triệu hồi đặc biệt 1 quái từ mộ của bạn. | — |
 | 19 | Mất ngủ | Bẫy Duy trì | — | 1 lần/lượt, khi một quái Toang được gửi xuống mộ: đối thủ gửi 2 lá trên cùng của bộ bài của họ xuống mộ. | — |
 | 20 | Nghỉ việc | Phép Thường | — | Gửi 1 quái Toang trên sân xuống mộ, rồi bốc 2 lá. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | "Nghỉ việc đi" |
-| **E1** | Toang Toàn Tập | Synchro L8 | 2800/2200 | 1 Tuner + 1+ quái không phải Tuner. Khi được Synchro Summon: triệu hồi đặc biệt 1 quái Toang từ mộ. | — |
+| **E1** | Toang Toàn Tập | Synchro L8 | 2800/2200 | 1 Tuner + 1+ quái không phải Tuner. Khi được triệu hồi Synchro: triệu hồi đặc biệt 1 quái Toang từ mộ. | — |
 | **E2** | Chằm Zn Cuối Tuần | Synchro L6 | 2000/1800 | 1 Tuner Toang + 1+ quái không phải Tuner. Nhanh (1 lần/lượt): loại bỏ 1 quái Toang trong mộ để vô hiệu 1 hiệu ứng của quái. | — |
 | **E3** | Ổn mà :) | Synchro L4 | 1500/1000 | 1 Tuner + 1 quái không phải Tuner (tag `mat-cuoi`). Khi bị phá: bốc 1 lá. | — |
 | **E4** | Đi làm như đi đày | Synchro L5 | 1900/1400 | 1 Tuner + 1+ quái không phải Tuner. Khi bị phá: triệu hồi đặc biệt 1 Tuner từ mộ. | — |
-| **E5** | Deadline Vô Tận | Synchro L10 | 3300/3000 | 1 Tuner + 2+ quái Toang. Nhận +100 ATK cho mỗi quái trong mộ của bạn (tối đa +1500). | — |
+| **E5** | Deadline Vô Tận | Synchro L10 | 3300/3000 | 1 Tuner + 2+ quái Toang. +100 ATK cho mỗi quái trong mộ của bạn (tối đa +1500). | — |
 
 ---
 
@@ -169,7 +170,7 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 4 | Đại đại đi | Q | L4 1600/800 | Khi được dùng làm nguyên liệu Xyz: quái Xyz đó +500 ATK. | "Đại đại đi" |
 | 5 | Tẻn tẻn | Q | L3 900/1500 | Khi được triệu hồi: thêm 1 quái Hội AE 3 sao từ bộ lên tay. | "Tẻn tẻn" |
 | 6 | Hội chị em bạn dì | Q | L4 1400/1600 | Các quái Hội AE khác của bạn +200 ATK. | "Hội chị em bạn dì" |
-| 7 | Chill guy | Q | L4 1200/2000 | Mỗi lượt, lần đầu bị đem ra chiến đấu thì không bị phá. | "Chill guy" |
+| 7 | Chill guy | Q | L4 1200/2000 | Không bị phá bởi chiến đấu 1 lần mỗi lượt. | "Chill guy" |
 | 8 | City boy | Q | L3 1400/600 | Khi được triệu hồi đặc biệt: bốc 1 lá, rồi bỏ 1 lá. | "City boy" |
 | 9 | Quẩy lên | Q | L4 1800/600 | Khi được triệu hồi: quái Hội AE +300 ATK cho tới hết lượt. | "Quẩy lên anh em" |
 | 10 | Thằng bạn thân | Q | L3 1200/1200 | Khi vào mộ làm nguyên liệu Xyz: tạo 1 token "Thằng bạn". | "Thằng bạn thân" |
@@ -179,7 +180,7 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 14 | Anh em chí cốt | Phép Nhanh | — | Gắn 1 quái Hội AE từ mộ vào 1 quái Xyz Hội AE làm nguyên liệu. | — |
 | 15 | Đánh hội đồng | Bẫy Thường | — | Nếu bạn điều khiển từ 3 quái trở lên: vô hiệu 1 đòn tấn công và phá quái tấn công. | "Đánh hội đồng" |
 | 16 | Ae đâu hết rồi | Bẫy Thường | — | Khi một quái Hội AE bị phá: tạo 2 token "Thằng bạn". | "Ae đâu hết rồi?" |
-| 17 | Group Zalo 100 người | Phép Duy trì | — | 1 lần/lượt, khi bạn Xyz Summon: bốc 1 lá. | — |
+| 17 | Group Zalo 100 người | Phép Duy trì | — | 1 lần/lượt, khi bạn triệu hồi Xyz: bốc 1 lá. | — |
 | 18 | Đi đâu cũng có nhau | Phép Thường | — | Triệu hồi đặc biệt 1 quái Hội AE từ mộ. Lượt này nó không thể tấn công. | — |
 | 19 | Tới luôn bác tài | Phép Nhanh | — | Quái Xyz Hội AE được tấn công thêm 1 lần trong lượt này. | "Tới luôn bác tài" |
 | 20 | Anh em bốn bể | Bẫy Duy trì | — | Token của bạn không thể bị phá bởi chiến đấu. | — |
@@ -198,7 +199,7 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | 1 | Tôi hỏi | Q (tag `lat-keo` + `ai-hoi`) | L4 1600/1000 | Nhanh (từ tay): khi đối thủ kích hoạt lá vô hiệu hoá, bỏ lá này để vô hiệu lá đó. Nếu là lá Ai Hỏi: phá nó. | Lá gốc "Tôi hỏi" ("Vô hiệu hoá (ai hỏi)") |
-| 2 | Mặt cười :) | Tuner (tag `mat-cuoi`) | L1 300/300 | Khi được triệu hồi: thêm 1 lá nhắc tới `mat-cuoi` từ bộ lên tay (1 lần/lượt). | Emoji :) |
+| 2 | Mặt cười :) | Tuner (tag `mat-cuoi`) | L1 300/300 | 1 lần/lượt, khi được triệu hồi: thêm 1 lá nhắc tới `mat-cuoi` từ bộ lên tay. | Emoji :) |
 | 3 | Gọi đồng bọn | Phép Thường | — | Thêm 1 quái từ 4 sao trở xuống có tag hệ từ bộ lên tay. *(Chỉ được 1 bản trong bộ.)* | — |
 | 4 | Tuyệt đối điện ảnh | Phép Thường | — | Bốc 2 lá, rồi bỏ 1 lá. *(Chỉ được 1 bản trong bộ.)* | "Tuyệt đối điện ảnh" |
 | 5 | Sao kê | Phép Thường | — | Hai bên công khai bài trên tay. Bạn bốc 1 lá. | "Sao kê" |
@@ -206,12 +207,12 @@ Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 7 | Liêm | Q | L4 1800/1400 | Không bị ảnh hưởng bởi Bẫy. | "Liêm" |
 | 8 | Dính chiêu 2 Điêu Thuyền | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: vô hiệu đòn tấn công và đổi quái đó sang thế thủ. | "Dính chiêu 2 Điêu Thuyền" |
 | 9 | Đen thôi đỏ quên đi | Phép Thường | — | Tung đồng xu. Ngửa: bốc 2 lá. Sấp: bốc 1 lá, rồi bỏ 1 lá. | "Đen thôi, đỏ quên đi" |
-| 10 | Phiên chợ đông | Phép Duy trì | — | Mỗi người được Normal Summon thêm 1 quái từ 4 sao trở xuống mỗi lượt. *(Chỉ được 1 bản trong bộ.)* | Trend thơ "Phiên chợ đông" |
+| 10 | Phiên chợ đông | Phép Duy trì | — | Mỗi người được triệu hồi thường thêm 1 quái từ 4 sao trở xuống mỗi lượt. *(Chỉ được 1 bản trong bộ.)* | Trend thơ "Phiên chợ đông" |
 | 11 | Trà xanh | Q | L3 1100/900 | Khi được triệu hồi thường: chiếm quyền điều khiển 1 quái từ 4 sao trở xuống của đối thủ cho tới End Phase. Quái đó không thể tấn công và không thể dùng làm nguyên liệu. | "Trà xanh" |
-| **E1** | Thì? :) | Fusion L8 (tag `ca-khia` + `mat-cuoi`) | 2500/2000 | "Thì?" + "Mặt cười :)". Quái đối thủ phải tấn công lá này. 1 lần/lượt: không bị phá bởi hiệu ứng. | Combo gốc "Thì?" + mặt cười |
-| **E2** | Bạn bè xã giao | Link-2 | 1800 ↓→ | 2 quái có tag hệ khác nhau. Khi được Link Summon: mỗi bên hồi 500 LP, rồi bạn đổi thế 1 quái của đối thủ. | — |
+| **E1** | Thì? :) | Dung hợp L8 (tag `ca-khia` + `mat-cuoi`) | 2500/2000 | "Thì?" + "Mặt cười :)". Quái đối thủ phải tấn công lá này. 1 lần/lượt: không bị phá bởi hiệu ứng. | Combo gốc "Thì?" + mặt cười |
+| **E2** | Bạn bè xã giao | Link-2 | 1800 ↓→ | 2 quái có tag hệ khác nhau. Khi được triệu hồi Link: mỗi bên hồi 500 LP, rồi bạn đổi thế 1 quái của đối thủ. | — |
 | **E3** | Tổng tài | Xyz R4 | 2400/2000 | 2 quái 4 sao bất kỳ. Tháo 1 nguyên liệu: lượt này 1 quái của đối thủ không thể tấn công. | Trend "tổng tài" |
-| **E4** | Hội người ổn | Synchro L6 | 2200/1800 | 1 Tuner + 1+ quái không phải Tuner. 1 lần/lượt: thêm 1 lá `mat-cuoi` từ mộ lên tay. | — |
+| **E4** | Hội người ổn | Synchro L6 | 2200/1800 | 1 Tuner + 1+ quái không phải Tuner. 1 lần/lượt: thêm 1 lá có tag `mat-cuoi` từ mộ lên tay. | — |
 
 ---
 
@@ -222,7 +223,7 @@ Mỗi lá mang tag của hệ tương ứng nên dùng chung combo với các l�
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
 | Q1 | Skill issue | Ai Hỏi | Bẫy Phản | — | Trả 1000 LP. Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu nó. Nếu bạn điều khiển "Ai hỏi?": phá quái đó. | "Skill issue" |
-| Q2 | Ratio | Ai Hỏi | Q | L4 1600/1200 | 1 lần/lượt: nếu bạn điều khiển nhiều lá hơn đối thủ, ATK của 1 quái đối thủ giảm một nửa cho tới hết lượt. | "Ratio" trên Twitter/X |
+| Q2 | Ratio | Ai Hỏi | Q | L4 1600/1200 | 1 lần/lượt, nếu bạn điều khiển nhiều lá hơn đối thủ: ATK của 1 quái đối thủ giảm một nửa cho tới hết lượt. | "Ratio" trên Twitter/X |
 | Q3 | Ight imma head out | Ai Hỏi | Phép Nhanh | — | Trả 1 quái của bạn về tay. Lượt này đối thủ không thể chọn quái của bạn làm mục tiêu. | "Ight imma head out" |
 | Q4 | To be continued | Lật Kèo | Bẫy Thường | — | Khi đòn tấn công trực tiếp sẽ khiến LP bạn về 0: vô hiệu đòn tấn công và kết thúc Battle Phase. Mỗi trận chỉ kích hoạt được 1 lá có tên này. | Mũi tên "To be continued" |
 | Q5 | Mission failed | Lật Kèo | P[S3] | L4 1300/1500 | **Quái:** khi bị phá, thêm 1 lá "Lật Kèo" từ bộ lên tay. "We'll get 'em next time." | "Mission failed, we'll get 'em next time" |
@@ -281,7 +282,7 @@ Trạng thái sau v1.1 (chi tiết: `docs/balance/changelog.md`, `docs/balance/a
 - **Không Ai Hỏi:** khoá ô sân của đối thủ. → *Sửa lỗi:* mũi tên ←↓→ không chỉ vào ô đối thủ nên hiệu ứng cũ không bao giờ chạy; viết lại thành khoá tối đa 2 ô cùng cột.
 - **Tôi hỏi:** hand trap. → *Nerf nhẹ:* 1800/1200 → 1600/1000.
 - **Tuyệt đối điện ảnh:** tương tự lá Pot of Desires; có thể giới hạn 1 bản. → *Đã giới hạn 1 bản.*
-- **Phiên chợ đông:** cho cả hai bên Normal Summon thêm, nên hệ swarm hưởng lợi nhiều nhất. → *Đã nerf:* chỉ quái từ 4 sao trở xuống, 1 bản/bộ.
+- **Phiên chợ đông:** cho cả hai bên triệu hồi thường thêm, nên hệ swarm hưởng lợi nhiều nhất. → *Đã nerf:* chỉ quái từ 4 sao trở xuống, 1 bản/bộ.
 - *Thêm sau khi chấm điểm:* **Thì? :)** (3000/3000 từ nguyên liệu 4 sao + 1 sao → 2500/2000), **It's over 9000** (ghép "Đỉnh nóc…" xuyên thủ = thắng ngay → không gây sát thương chiến đấu), **Emotional damage / Khẩu nghiệp / Nói ít hiểu nhiều** (đốt nửa LP trong lượt 1 → có trần, 1 lần/lượt).
 
 ## Meme trước đây để ngoài — nay chuyển sang `docs/cards/expansion-03.md`
