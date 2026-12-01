@@ -1,0 +1,64 @@
+// Tự kiểm logic gacha (không đụng tests/ của engine). Chạy: node design/gacha/selftest.mjs
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buildCatalog } from '../../src/ui/gacha/catalog.ts';
+import * as G from '../../src/ui/gacha/gacha.ts';
+
+const r = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+const cat = buildCatalog([
+  ['v1', 'docs/card-list-v1.md'], ['exp-01', 'docs/cards/expansion-01.md'], ['exp-02', 'docs/cards/expansion-02.md'],
+  ['exp-03', 'docs/cards/expansion-03.md'], ['exp-04', 'docs/cards/expansion-04.md'],
+].map(([set, f]) => ({ set, md: r(f) })));
+assert.equal(cat.length, 402, 'đọc đủ 402 lá');
+assert.equal(new Set(cat.map((c) => c.id)).size, 402, 'id không trùng');
+
+let seed = 42;
+const rng = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+
+for (const pack of G.PACKS) assert.ok(cat.some(pack.filter), 'pack có lá: ' + pack.id);
+
+const s = G.fresh();
+const N = 5000;
+s.likes = N * G.PACK_PRICE;
+const tally = { N: 0, R: 0, SR: 0, UR: 0 };
+let maxNoUR = 0, run = 0, maxNoSR = 0, runSR = 0;
+for (let i = 0; i < N; i++) {
+  const pulls = G.openPack(s, G.PACKS[0], cat, rng);
+  assert.equal(pulls.length, 8);
+  assert.notEqual(pulls[7].card.rarity, 'N', 'ô 8 bảo đảm R+');
+  for (const p of pulls) tally[p.card.rarity]++;
+  run = pulls.some((p) => p.card.rarity === 'UR') ? 0 : run + 1; maxNoUR = Math.max(maxNoUR, run);
+  runSR = pulls.some((p) => p.card.rarity === 'SR' || p.card.rarity === 'UR') ? 0 : runSR + 1; maxNoSR = Math.max(maxNoSR, runSR);
+}
+assert.ok(maxNoUR < G.PITY_UR, `pity UR: chuỗi dài nhất ${maxNoUR}`);
+assert.ok(maxNoSR < G.PITY_SR, `pity SR: chuỗi dài nhất ${maxNoSR}`);
+const ur = tally.UR / (N * 8);
+assert.ok(ur > 0.02 && ur < 0.04, 'tỉ lệ UR ~2,5–3%: ' + ur);
+assert.equal(G.openPack({ ...G.fresh(), likes: 50 }, G.PACKS[0], cat, rng), null, 'thiếu Like thì không mở');
+
+// chế tạo / phá
+const t = G.fresh();
+const ur1 = cat.find((c) => c.rarity === 'UR');
+assert.equal(G.craft(t, ur1, rng), null, 'thiếu bụi');
+t.dust = 10000;
+for (let i = 0; i < 4; i++) G.craft(t, ur1, rng);
+assert.equal(G.copies(t, ur1.id), 3, 'tối đa 3 bản');
+t.cards[ur1.id] = { base: 5, royal: 1 };
+const got = G.dismantleExtras(t, cat);
+assert.deepEqual(t.cards[ur1.id], { base: 2, royal: 1 }, 'giữ bản có finish');
+assert.equal(got, 3 * G.DUST_FROM.UR);
+
+// tiền
+const e = G.fresh();
+assert.equal(G.earnDuel(e, true), G.EARN.win + G.EARN.firstWin);
+for (let i = 0; i < 20; i++) G.earnDuel(e, true);
+assert.equal(e.day.duelLikes, G.EARN.duelCapPerDay, 'trần Like/ngày từ trận');
+for (let i = 0; i < 5; i++) G.earnMission(e);
+assert.equal(e.day.missions, 3);
+
+// xuất / nhập
+assert.deepEqual(G.parseSave(JSON.stringify(t)).cards, t.cards);
+assert.throws(() => G.parseSave('{"v":1,"likes":-5,"dust":0,"cards":{}}'));
+assert.throws(() => G.parseSave('{"v":1,"likes":5,"dust":0,"cards":{"x":{"hack":9}}}'));
+
+console.log('ok', { tally, maxNoUR, maxNoSR, urRate: ur.toFixed(4) });

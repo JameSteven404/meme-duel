@@ -1,0 +1,136 @@
+/* Finish của lá (lớp phủ trên component .mc của ui-design). Tất cả là CSS; JS chỉ cập nhật biến:
+   --px/--py: vị trí con trỏ trên lá 0–100 (%) · --rx/--ry: góc nghiêng (độ) · --hyp: khoảng cách tới tâm 0–1.
+   Ý tưởng lớp glare + holo color-dodge tham khảo kỹ thuật công khai của pokemon-cards-css (không chép code). */
+
+.gc {
+  --px: 50; --py: 50; --rx: 0; --ry: 0; --hyp: 0;
+  --round: 3.1% / 2.13%; /* = 0.65em bo góc của .mc, tính theo % để không phụ thuộc font-size */
+  position: relative;
+  display: inline-block;
+  flex: none;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.gc-in {
+  position: relative;
+  transform: rotateY(calc(var(--rx) * 1deg)) rotateX(calc(var(--ry) * -1deg));
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(.2,.8,.2,1);
+  border-radius: var(--round);
+}
+.gc.is-active .gc-in { transition: transform 0.06s linear; }
+.gc .mc { display: block; }
+
+.gc-fx, .gc-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  pointer-events: none;
+}
+/* Glare: đốm sáng theo con trỏ, mọi finish trừ base đều có */
+.gc-glare {
+  background: radial-gradient(farthest-corner circle at calc(var(--px) * 1%) calc(var(--py) * 1%),
+    rgba(255,255,255,.75) 0%, rgba(255,255,255,.18) 22%, rgba(0,0,0,.25) 90%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.gc.is-active .gc-glare { opacity: calc(.35 + var(--hyp) * .5); }
+.gc--base .gc-glare { display: none; }
+.gc--base .gc-fx { display: none; }
+
+/* ── Bóng (Glossy): vệt sáng chéo chạy theo góc nhìn ── */
+.gc--glossy .gc-fx {
+  background:
+    linear-gradient(115deg, transparent 32%, rgba(255,255,255,.85) 44%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.6) 55%, transparent 66%),
+    linear-gradient(180deg, rgba(255,255,255,.22), transparent 40%);
+  background-size: 260% 260%, 100% 100%;
+  background-position: calc(var(--px) * 1%) calc(var(--py) * 1%), 0 0;
+  mix-blend-mode: overlay;
+}
+.gc--glossy .gc-glare { opacity: .3; }
+
+/* ── Hoàng Gia (Royal): holo cầu vồng lăng kính trên ảnh + khung bạc ── */
+.gc--royal .gc-fx {
+  background:
+    repeating-linear-gradient(110deg,
+      hsl(0 100% 65%) 0%, hsl(50 100% 60%) 4%, hsl(130 90% 60%) 8%, hsl(190 100% 60%) 12%,
+      hsl(260 100% 70%) 16%, hsl(320 100% 65%) 20%, hsl(0 100% 65%) 24%),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.0) 0 3px, rgba(255,255,255,.25) 3px 4px);
+  background-size: 400% 400%, 100% 100%;
+  background-position: calc(var(--px) * 1%) calc(var(--py) * 1%), 0 0;
+  mix-blend-mode: color-dodge;
+  filter: brightness(.75) contrast(1.6) saturate(1.3);
+  opacity: calc(.4 + var(--hyp) * .45);
+  /* mạnh ở nửa trên (ảnh), nhạt dần ở ô chữ để còn đọc được */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 62%, rgba(0,0,0,.25) 70% 100%);
+          mask-image: linear-gradient(to bottom, #000 0 62%, rgba(0,0,0,.25) 70% 100%);
+}
+.gc--royal .mc { background: linear-gradient(135deg, #e8eef5, #8d99a8 40%, #f7fbff 55%, #6d7988); }
+
+/* ── Vàng Kim (Gold): khung dát vàng, ánh kim chạy theo góc nghiêng ── */
+.gc--gold .gc-fx {
+  padding: 5.5%;
+  background:
+    linear-gradient(calc(var(--rx) * 4deg + 120deg), #6b4a12 0%, #f8e08e 22%, #b8862b 40%, #fff6c8 52%, #a0721f 66%, #f3d27a 82%, #6b4a12 100%);
+  background-size: 200% 200%;
+  background-position: calc(var(--px) * 1%) calc(var(--py) * 1%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 0 0 1px rgba(255,240,190,.6);
+}
+.gc--gold .mc { filter: sepia(.18) saturate(1.15); }
+
+/* ── Khung Meme (khung đặc biệt, chỉ UR): viền cầu vồng quay + kim tuyến + holo nhẹ toàn lá ── */
+.gc--meme .gc-in::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  border-radius: 6% / 4%;
+  background: conic-gradient(from calc(var(--rx) * 6deg + var(--spin, 0deg)), #ff4d6d, #ffd166, #06d6a0, #4cc9f0, #b5179e, #ff4d6d);
+  filter: blur(1px) saturate(1.3);
+  transform: translateZ(-1px);
+  animation: gc-spin 4s linear infinite;
+}
+.gc--meme .gc-fx {
+  background:
+    radial-gradient(circle at 20% 30%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 15%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 70%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 60%, #fff 0 1px, transparent 2px),
+    repeating-linear-gradient(120deg, hsl(200 100% 70% / .5) 0%, hsl(300 100% 70% / .5) 6%, hsl(60 100% 70% / .5) 12%);
+  background-size: 37% 29%, 41% 31%, 33% 27%, 47% 37%, 300% 300%;
+  background-position:
+    calc(var(--px) * .3%) calc(var(--py) * .3%), calc(var(--px) * -.4%) 0, 0 calc(var(--py) * .5%), calc(var(--px) * .2%) calc(var(--py) * -.2%),
+    calc(var(--px) * 1%) calc(var(--py) * 1%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(.45 + var(--hyp) * .4);
+}
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes gc-spin { to { --spin: 360deg; } }
+
+/* Nhãn độ hiếm + finish (góc trên phải, ngoài lá) */
+.gc-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font: 800 11px/1.4 var(--font-body, system-ui);
+  letter-spacing: .03em;
+  color: #111;
+  background: #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+.gc-badge--N { background: #b8c2c6; }
+.gc-badge--R { background: #8fd3ff; }
+.gc-badge--SR { background: linear-gradient(180deg, #fff1b8, #e3b445); }
+.gc-badge--UR { background: linear-gradient(90deg, #ff9ad5, #a58bff, #6fe3ff); color: #160b2e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-in { transition: none; transform: none !important; }
+  .gc--meme .gc-in::before { animation: none; }
+}

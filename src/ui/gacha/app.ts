@@ -1,0 +1,348 @@
+// Ứng dụng gacha (prototype): cửa hàng pack, bộ sưu tập, chế tạo, xem finish. Gắn vào 1 phần tử gốc.
+import './gacha.css';
+import { TAGS } from '../card';
+import type { GachaCard, Rarity } from './catalog';
+import { RARITIES } from './catalog';
+import * as G from './gacha';
+import { enableGyro, enableTilt, renderFinishCard } from './finish';
+import { playOpening, renderPack } from './open';
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+const RANK: Record<Rarity, number> = { N: 0, R: 1, SR: 2, UR: 3 };
+const FRANK: Record<G.Finish, number> = { base: 0, glossy: 1, royal: 2, gold: 3, meme: 4 };
+const TAG_NAMES: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(TAGS).map(([k, v]) => [k, v.label])),
+  brainrot: 'Brainrot', meo: 'Mèo', 'sinh-vien': 'Sinh Viên', 'tong-tai': 'Tổng Tài', doraemon: 'Doraemon', 'phong-an': 'Phong Ấn',
+};
+
+function storage(): Storage | null {
+  try { return localStorage; } catch { return null; }
+}
+
+export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
+  const byId = new Map(catalog.map((c) => [c.id, c]));
+  let s = G.load(storage());
+  const persist = () => G.save(storage(), s);
+  // lá nổi bật trên mặt gói: UR có ATK cao nhất của pool
+  const featured = (p: G.PackDef) =>
+    catalog.filter(p.filter).sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || (b.atk ?? 0) - (a.atk ?? 0))[0];
+  const bestFinish = (id: string): G.Finish =>
+    (Object.keys(s.cards[id] ?? {}) as G.Finish[]).sort((a, b) => FRANK[b] - FRANK[a])[0] ?? 'base';
+
+  root.innerHTML = `
+    <header class="ga-bar">
+      <h1 class="meme-title">Cửa hàng Meme</h1>
+      <div class="ga-wallet" aria-live="polite"></div>
+    </header>
+    <main class="ga">
+      <nav class="ga-tabs" role="tablist"></nav>
+      <section data-tab="shop"></section>
+      <section data-tab="coll" hidden></section>
+      <section data-tab="craft" hidden></section>
+      <section data-tab="finish" hidden></section>
+    </main>`;
+  enableTilt(root);
+  const wallet = root.querySelector<HTMLElement>('.ga-wallet')!;
+  const sec = (t: string) => root.querySelector<HTMLElement>(`[data-tab="${t}"]`)!;
+  const TABS: [string, string][] = [['shop', 'Pack'], ['coll', 'Bộ sưu tập'], ['craft', 'Chế tạo'], ['finish', 'Finish']];
+  let tab = 'shop';
+  const tabs = root.querySelector<HTMLElement>('.ga-tabs')!;
+  tabs.innerHTML = TABS.map(([k, l]) => `<button role="tab" data-t="${k}">${l}</button>`).join('');
+  tabs.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-t]')?.dataset.t;
+    if (t) { tab = t; try { localStorage.setItem('meme-duel:gacha:tab', t); } catch { /* bỏ qua */ } render(); }
+  });
+  try { tab = localStorage.getItem('meme-duel:gacha:tab') ?? tab; } catch { /* bỏ qua */ }
+
+  function toast(msg: string) {
+    const el = document.createElement('div');
+    el.className = 'ga-toast';
+    el.textContent = msg;
+    document.body.append(el);
+    setTimeout(() => el.remove(), 2200);
+  }
+
+  function renderWallet() {
+    const owned = catalog.filter((c) => G.copies(s, c.id) > 0).length;
+    wallet.innerHTML = `
+      <span class="ga-coin" title="Like: tiền mở pack, nhận qua chơi">👍 ${s.likes.toLocaleString('vi')} <small>Like</small></span>
+      <span class="ga-coin" title="Bụi Meme: phá lá thừa để có, dùng để tạo lá">✨ ${s.dust.toLocaleString('vi')} <small>Bụi</small></span>
+      <span class="ga-coin" title="Số lá khác nhau đã có">📚 ${owned}/${catalog.length}</span>`;
+  }
+
+  function render() {
+    renderWallet();
+    for (const b of tabs.querySelectorAll<HTMLElement>('button')) b.classList.toggle('is-on', b.dataset.t === tab), b.setAttribute('aria-selected', String(b.dataset.t === tab));
+    for (const [k] of TABS) sec(k).hidden = k !== tab;
+    ({ shop: renderShop, coll: renderColl, craft: renderCraft, finish: renderShow } as Record<string, () => void>)[tab]?.();
+  }
+
+  // ───────── Cửa hàng ─────────
+  function renderShop() {
+    const el = sec('shop');
+    const sinceUR = G.PITY_UR - s.pity.sinceUR;
+    const sinceSR = G.PITY_SR - s.pity.sinceSR;
+    el.innerHTML = `
+      <div class="ga-earn panel">
+        <span>Nhận Like khi chơi (giả lập):</span>
+        <button class="btn btn--sm" data-earn="win">Thắng trận +${G.EARN.win}</button>
+        <button class="btn btn--sm" data-earn="loss">Thua trận +${G.EARN.loss}</button>
+        <button class="btn btn--sm" data-earn="mission">Nhiệm vụ ngày +${G.EARN.mission} (${s.day.missions}/${G.EARN.missionsPerDay})</button>
+        <span>Hôm nay từ trận: ${s.day.duelLikes}/${G.EARN.duelCapPerDay}${s.day.firstWin ? '' : ` · thắng đầu ngày +${G.EARN.firstWin}`}</span>
+      </div>
+      <p class="ga-note">Mỗi pack ${G.PACK_PRICE} Like, ${G.PACK_SIZE} lá. Lá 8 chắc chắn từ R. Bảo hiểm: SR+ chắc chắn sau <b>${Math.max(1, sinceSR)}</b> pack nữa, UR chắc chắn sau <b>${Math.max(1, sinceUR)}</b> pack nữa (đếm chung mọi pack). <a href="#" data-act="rates">Xem tỉ lệ</a></p>
+      <h2>Theo đợt</h2><div class="ga-packs" data-g="set"></div>
+      <h2>Theo hệ</h2><div class="ga-packs" data-g="he"></div>`;
+    for (const p of G.PACKS) {
+      const pool = catalog.filter(p.filter);
+      const own = pool.filter((c) => G.copies(s, c.id) > 0).length;
+      const tile = document.createElement('div');
+      tile.className = 'ga-pack panel';
+      tile.append(renderPack(p, featured(p)));
+      tile.insertAdjacentHTML('beforeend', `
+        <p>${esc(p.blurb)}<br>${pool.length} lá · ${RARITIES.map((r) => `${pool.filter((c) => c.rarity === r).length} ${r}`).join(' · ')}</p>
+        <div class="ga-own" style="--p:${(own / pool.length) * 100}%">Đã có ${own}/${pool.length}<i></i></div>
+        <div class="btns"><button class="btn btn--primary btn--sm" data-open="${p.id}" ${s.likes < G.PACK_PRICE ? 'disabled' : ''}>Mở 1 · ${G.PACK_PRICE}</button>
+        <button class="btn btn--sm" data-ten="${p.id}" ${s.likes < G.PACK_PRICE * 10 ? 'disabled' : ''}>Mở 10</button></div>`);
+      el.querySelector(`[data-g="${p.id.split(':')[0]}"]`)!.append(tile);
+    }
+  }
+
+  async function openOne(p: G.PackDef) {
+    const pulls = G.openPack(s, p, catalog);
+    if (!pulls) return toast('Không đủ Like. Đấu thêm vài trận nhé!');
+    persist();
+    renderWallet();
+    const next = await playOpening(p, featured(p), pulls, () => s.likes >= G.PACK_PRICE);
+    if (next === 'again') return openOne(p);
+    render();
+  }
+
+  function openTen(p: G.PackDef) {
+    const all: G.Pull[] = [];
+    for (let i = 0; i < 10; i++) { const r = G.openPack(s, p, catalog); if (!r) break; all.push(...r); }
+    persist();
+    all.sort((a, b) => RANK[b.card.rarity] - RANK[a.card.rarity] || FRANK[b.finish] - FRANK[a.finish]);
+    const ov = document.createElement('div');
+    ov.className = 'ga-ten';
+    ov.setAttribute('role', 'dialog');
+    ov.innerHTML = `<div class="ga-filters"><b class="meme-title" style="font-size:22px">10 × ${esc(p.name)}</b>
+      <span class="ga-note" style="margin:0">${RARITIES.slice().reverse().map((r) => `${all.filter((x) => x.card.rarity === r).length} ${r}`).join(' · ')} · ${all.filter((x) => x.isNew).length} lá mới</span>
+      <button class="btn btn--primary" style="margin-left:auto">Xong</button></div><div class="ga-grid"></div>`;
+    const grid = ov.querySelector('.ga-grid')!;
+    all.forEach((x, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'ga-cell';
+      cell.append(renderFinishCard(x.card, x.finish, 'md'));
+      if (x.isNew) cell.insertAdjacentHTML('beforeend', '<span class="ga-n"><b>MỚI</b></span>');
+      cell.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: Math.min(i, 40) * 25, fill: 'backwards' });
+      grid.append(cell);
+    });
+    enableTilt(ov);
+    ov.querySelector('button')!.addEventListener('click', () => { ov.remove(); render(); });
+    document.body.append(ov);
+  }
+
+  function showRates() {
+    const d = document.createElement('dialog');
+    d.innerHTML = `<h3>Tỉ lệ mỗi ô</h3>
+      <table class="ga-rates"><tr><th></th>${RARITIES.slice().reverse().map((r) => `<th>${r}</th>`).join('')}</tr>
+      <tr><td>Lá 1–7</td>${(['UR', 'SR', 'R', 'N'] as Rarity[]).map((r) => `<td>${(G.SLOT_RATES.normal[r] * 100).toFixed(1)}%</td>`).join('')}</tr>
+      <tr><td>Lá 8</td>${(['UR', 'SR', 'R', 'N'] as Rarity[]).map((r) => `<td>${(G.SLOT_RATES.last[r] * 100).toFixed(1)}%</td>`).join('')}</tr></table>
+      <h3 style="margin-top:14px">Finish</h3>
+      <table class="ga-rates"><tr><th></th>${G.FINISHES.slice(1).map((f) => `<th>${G.FINISH_LABEL[f]}</th>`).join('')}</tr>
+      ${RARITIES.map((r) => `<tr><td>${r}</td>${G.FINISHES.slice(1).map((f) => `<td>${G.FINISH_RATES[r][f] ? (G.FINISH_RATES[r][f]! * 100).toFixed(1) + '%' : '—'}</td>`).join('')}</tr>`).join('')}</table>
+      <p class="ga-note" style="margin-top:10px">Pack theo hệ không đủ bậc nào thì rơi xuống bậc thấp hơn gần nhất. Bảo hiểm: ${G.PITY_SR} pack không SR → lá 8 thành SR; ${G.PITY_UR} pack không UR → lá 8 thành UR.</p>
+      <form method="dialog"><button class="btn">Đóng</button></form>`;
+    document.body.append(d);
+    d.addEventListener('close', () => d.remove());
+    d.showModal();
+  }
+
+  sec('shop').addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const open = t.closest<HTMLElement>('[data-open]')?.dataset.open;
+    const ten = t.closest<HTMLElement>('[data-ten]')?.dataset.ten;
+    const earn = t.closest<HTMLElement>('[data-earn]')?.dataset.earn;
+    if (open) openOne(G.PACKS.find((p) => p.id === open)!);
+    if (ten) openTen(G.PACKS.find((p) => p.id === ten)!);
+    if (t.closest('[data-act="rates"]')) { e.preventDefault(); showRates(); }
+    if (earn) {
+      const got = earn === 'mission' ? G.earnMission(s) : G.earnDuel(s, earn === 'win');
+      persist();
+      toast(got ? `+${got} Like` : 'Hôm nay đã chạm trần, mai quay lại nhé');
+      render();
+    }
+  });
+
+  // ───────── Bộ sưu tập ─────────
+  const f = { q: '', rar: new Set<Rarity>(), tag: '', own: '', set: '' };
+  function cardGrid(list: GachaCard[]): HTMLElement {
+    const grid = document.createElement('div');
+    grid.className = 'ga-grid';
+    for (const c of list) {
+      const n = G.copies(s, c.id);
+      const cell = document.createElement('div');
+      cell.className = 'ga-cell' + (n ? '' : ' is-missing');
+      cell.dataset.id = c.id;
+      cell.tabIndex = 0;
+      cell.setAttribute('role', 'button');
+      cell.setAttribute('aria-label', `${c.name}, ${c.rarity}, có ${n} bản`);
+      cell.append(renderFinishCard(c, n ? bestFinish(c.id) : 'base', 'md'));
+      const fins = Object.keys(s.cards[c.id] ?? {}).filter((k) => k !== 'base').length;
+      cell.insertAdjacentHTML('beforeend', `<span class="ga-n">${n ? `<b>×${n}</b>` : 'chưa có'}${fins ? ` <span class="f">◆${fins}</span>` : ''}</span>`);
+      grid.append(cell);
+    }
+    grid.addEventListener('click', (e) => { const id = (e.target as HTMLElement).closest<HTMLElement>('.ga-cell')?.dataset.id; if (id) detail(byId.get(id)!); });
+    grid.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const id = (e.target as HTMLElement).closest<HTMLElement>('.ga-cell')?.dataset.id; if (id) detail(byId.get(id)!); } });
+    return grid;
+  }
+
+  function filtered(): GachaCard[] {
+    const q = f.q.trim().toLowerCase();
+    return catalog
+      .filter((c) => (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q))
+        && (!f.rar.size || f.rar.has(c.rarity)) && (!f.tag || c.tags.includes(f.tag) || (f.tag === '-' && !c.tags.length))
+        && (!f.set || c.set === f.set)
+        && (!f.own || (f.own === 'have' ? G.copies(s, c.id) > 0 : f.own === 'miss' ? G.copies(s, c.id) === 0 : G.copies(s, c.id) > G.MAX_COPIES)))
+      .sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.code.localeCompare(b.code, 'vi', { numeric: true }));
+  }
+
+  function renderColl() {
+    const el = sec('coll');
+    const tags = [...new Set(catalog.flatMap((c) => c.tags))];
+    el.innerHTML = `
+      <div class="ga-filters">
+        <input type="search" placeholder="Tìm tên / mã…" aria-label="Tìm lá" value="${esc(f.q)}">
+        ${RARITIES.slice().reverse().map((r) => `<button class="chip ${f.rar.has(r) ? 'is-on' : ''}" data-r="${r}">${r}</button>`).join('')}
+        <select data-k="tag" aria-label="Hệ"><option value="">Mọi hệ</option>${tags.map((t) => `<option value="${t}" ${f.tag === t ? 'selected' : ''}>${TAG_NAMES[t] ?? t}</option>`).join('')}<option value="-" ${f.tag === '-' ? 'selected' : ''}>Trung lập</option></select>
+        <select data-k="set" aria-label="Đợt"><option value="">Mọi đợt</option>${['v1', 'exp-01', 'exp-02', 'exp-03', 'exp-04'].map((x) => `<option ${f.set === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        <select data-k="own" aria-label="Sở hữu"><option value="">Tất cả</option><option value="have" ${f.own === 'have' ? 'selected' : ''}>Đã có</option><option value="miss" ${f.own === 'miss' ? 'selected' : ''}>Chưa có</option><option value="extra" ${f.own === 'extra' ? 'selected' : ''}>Dư (>3)</option></select>
+        <span style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn--sm" data-act="export">Xuất bộ sưu tập</button>
+          <label class="btn btn--sm">Nhập…<input type="file" accept="application/json,.json" hidden></label>
+          <button class="btn btn--sm btn--ghost" data-act="reset">Chơi lại từ đầu</button>
+        </span>
+      </div>
+      <p class="ga-note">Bộ sưu tập lưu trong trình duyệt này (localStorage). Đổi máy thì xuất ra file rồi nhập ở máy kia. Lá xám là chưa có; bấm lá để xem chi tiết, phá hoặc tạo.</p>`;
+    const list = filtered();
+    el.insertAdjacentHTML('beforeend', `<p class="ga-note">${list.length} lá</p>`);
+    el.append(cardGrid(list));
+    const q = el.querySelector<HTMLInputElement>('input[type=search]')!;
+    q.addEventListener('input', () => { f.q = q.value; const g = el.querySelector('.ga-grid')!; g.replaceWith(cardGrid(filtered())); });
+  }
+
+  sec('coll').addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const r = t.closest<HTMLElement>('[data-r]')?.dataset.r as Rarity | undefined;
+    if (r) { f.rar.has(r) ? f.rar.delete(r) : f.rar.add(r); renderColl(); }
+    const act = t.closest<HTMLElement>('[data-act]')?.dataset.act;
+    if (act === 'export') {
+      const blob = new Blob([JSON.stringify(s, null, 1)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `meme-duel-bo-suu-tap-${G.today()}.json` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    if (act === 'reset' && confirm('Xoá toàn bộ bộ sưu tập trong trình duyệt này và bắt đầu lại với 1000 Like? Nên xuất file trước.')) {
+      s = G.fresh(); persist(); render();
+    }
+  });
+  sec('coll').addEventListener('change', async (e) => {
+    const t = e.target as HTMLInputElement | HTMLSelectElement;
+    if (t instanceof HTMLInputElement && t.type === 'file' && t.files?.[0]) {
+      try {
+        const next = G.parseSave(await t.files[0].text());
+        if (!confirm(`Nhập bộ sưu tập ${Object.keys(next.cards).length} lá, ${next.likes} Like? Bộ hiện tại sẽ bị thay.`)) return;
+        s = next; persist(); render(); toast('Đã nhập bộ sưu tập');
+      } catch (err) { toast(err instanceof SyntaxError ? 'File không phải JSON.' : (err as Error).message); }
+      return;
+    }
+    const k = (t as HTMLElement).dataset.k as 'tag' | 'own' | 'set' | undefined;
+    if (k) { f[k] = t.value; renderColl(); }
+  });
+
+  // ───────── Chi tiết lá (xem, phá, tạo) ─────────
+  function detail(c: GachaCard, shown?: G.Finish) {
+    const fin = shown ?? (G.copies(s, c.id) ? bestFinish(c.id) : 'base');
+    const d = document.createElement('dialog');
+    d.className = 'ga-detail';
+    const own = s.cards[c.id] ?? {};
+    d.innerHTML = `<form method="dialog" class="x"><button class="btn btn--sm btn--ghost" aria-label="Đóng">✕</button></form>
+      <div class="wrap"><div class="pic"></div><div class="side">
+        <b class="meme-title" style="font-size:22px">${esc(c.name)}</b>
+        <div>${c.code} · <b>${c.rarity}</b> · đợt ${c.set}</div>
+        <div class="ga-note" style="margin:0">Vì sao ${c.rarity}: ${esc(c.why)}</div>
+        ${c.meme ? `<div class="ga-note" style="margin:0">Meme gốc: ${esc(c.meme)}</div>` : ''}
+        <div>Đang có: <b>${G.copies(s, c.id)}</b>/${G.MAX_COPIES} bản ${G.FINISHES.filter((x) => own[x]).map((x) => `· ${G.FINISH_LABEL[x]} ×${own[x]}`).join(' ')}</div>
+        <div class="fin">${G.FINISHES.filter((x) => own[x] || x === 'base').map((x) => `<button class="chip ${x === fin ? 'is-on' : ''}" data-show="${x}">${G.FINISH_LABEL[x]}</button>`).join('')}</div>
+        <div class="row">${G.FINISHES.filter((x) => own[x]).map((x) => `<button class="btn btn--sm btn--danger" data-dis="${x}">Phá 1 ${G.FINISH_LABEL[x]} → +${Math.round(G.DUST_FROM[c.rarity] * G.FINISH_DUST_MUL[x])} ✨</button>`).join('')}</div>
+        <div class="row"><button class="btn btn--primary btn--sm" data-craft ${s.dust < G.DUST_COST[c.rarity] || G.copies(s, c.id) >= G.MAX_COPIES ? 'disabled' : ''}>Tạo 1 bản · ${G.DUST_COST[c.rarity]} ✨</button>
+        <span class="ga-note" style="margin:0">Bạn có ${s.dust} ✨</span></div>
+      </div></div>`;
+    d.querySelector('.pic')!.append(renderFinishCard(c, fin, 'lg', false));
+    enableTilt(d);
+    d.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const show = t.closest<HTMLElement>('[data-show]')?.dataset.show as G.Finish | undefined;
+      const dis = t.closest<HTMLElement>('[data-dis]')?.dataset.dis as G.Finish | undefined;
+      if (show) return again(show);
+      if (dis && G.dismantle(s, c, dis)) { persist(); toast(`Đã phá, +${Math.round(G.DUST_FROM[c.rarity] * G.FINISH_DUST_MUL[dis])} ✨`); again(); }
+      if (t.closest('[data-craft]')) { const got = G.craft(s, c); if (got) { persist(); toast(`Đã tạo ${c.name}${got !== 'base' ? ' — ra ' + G.FINISH_LABEL[got] + '!' : ''}`); again(got); } }
+    });
+    function again(x?: G.Finish) { d.close(); detail(c, x); }
+    d.addEventListener('close', () => { d.remove(); if (!document.querySelector('.ga-detail')) render(); });
+    document.body.append(d);
+    d.showModal();
+  }
+
+  // ───────── Chế tạo ─────────
+  function renderCraft() {
+    const el = sec('craft');
+    const extra = catalog.reduce((a, c) => a + Math.max(0, G.copies(s, c.id) - G.MAX_COPIES), 0);
+    el.innerHTML = `<div class="ga-craft"><div class="panel">
+      <h3>Bụi Meme ✨ ${s.dust}</h3>
+      <p class="ga-note">Phá lá thừa để lấy Bụi, dùng Bụi tạo đúng lá bạn cần. Lá tạo ra cũng có thể trúng finish như mở pack.</p>
+      <table class="ga-rates"><tr><th>Bậc</th><th>Phá được</th><th>Tạo tốn</th></tr>
+      ${RARITIES.map((r) => `<tr><td><b>${r}</b></td><td>${G.DUST_FROM[r]}</td><td>${G.DUST_COST[r]}</td></tr>`).join('')}</table>
+      <p class="ga-note" style="margin-top:8px">Bản có finish phá được nhiều hơn: Bóng ×1,5 · Hoàng Gia ×3 · Vàng Kim ×5 · Khung Meme ×8.</p>
+      <button class="btn btn--danger" data-act="extras" ${extra ? '' : 'disabled'}>Phá ${extra} bản dư quá 3 (giữ bản có finish)</button>
+      </div><div><p class="ga-note">Lá còn thiếu (chưa đủ ${G.MAX_COPIES} bản). Bấm để tạo.</p></div></div>`;
+    const list = catalog.filter((c) => G.copies(s, c.id) < G.MAX_COPIES)
+      .sort((a, b) => Number(G.copies(s, b.id) > 0) - Number(G.copies(s, a.id) > 0) || RANK[b.rarity] - RANK[a.rarity]);
+    el.querySelector('.ga-craft > div:last-child')!.append(cardGrid(list.slice(0, 120)));
+  }
+  sec('craft').addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-act="extras"]')) {
+      const got = G.dismantleExtras(s, catalog); persist(); toast(`+${got} ✨`); render();
+    }
+  });
+
+  // ───────── Xem finish ─────────
+  let showId = catalog.find((c) => c.code === 'Q20')?.id ?? catalog[0]!.id;
+  function renderShow() {
+    const el = sec('finish');
+    const c = byId.get(showId)!;
+    el.innerHTML = `<div class="ga-filters">
+      <select aria-label="Chọn lá">${catalog.filter((x) => RANK[x.rarity] >= 2).map((x) => `<option value="${x.id}" ${x.id === showId ? 'selected' : ''}>${esc(x.name)} (${x.rarity})</option>`).join('')}</select>
+      <button class="btn btn--sm" data-act="gyro">Nghiêng điện thoại (gyroscope)</button>
+      <span class="ga-note" style="margin:0">Rê chuột / kéo ngón tay trên lá để nghiêng.</span></div>
+      <div class="ga-show"></div>`;
+    const DESC: Record<G.Finish, string> = {
+      base: 'Lá phẳng, mặc định.',
+      glossy: 'Vệt sáng chéo và đốm phản chiếu chạy theo góc nhìn.',
+      royal: 'Holo cầu vồng lăng kính trên ảnh, khung bạc. Chỉ SR/UR.',
+      gold: 'Khung dát vàng, ánh kim đổi hướng khi nghiêng. Chỉ SR/UR.',
+      meme: 'Khung đặc biệt: viền cầu vồng quay, kim tuyến. Chỉ UR, ~0,4%.',
+    };
+    for (const x of G.FINISHES) {
+      const fig = document.createElement('figure');
+      fig.append(renderFinishCard(c, x, 'lg', false));
+      fig.insertAdjacentHTML('beforeend', `<figcaption><b>${G.FINISH_LABEL[x]}</b>${DESC[x]}</figcaption>`);
+      el.querySelector('.ga-show')!.append(fig);
+    }
+    el.querySelector('select')!.addEventListener('change', (e) => { showId = (e.target as HTMLSelectElement).value; renderShow(); });
+    el.querySelector('[data-act="gyro"]')!.addEventListener('click', async () => toast((await enableGyro()) ? 'Đã bật: nghiêng máy để xem' : 'Máy này không có hoặc không cho dùng gyroscope'));
+  }
+
+  render();
+}
