@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (32 lá: 7 Brainrot, 21 CP, 3 RP, 1 CQ). Phiên balance **không sửa** các file đó; các chỉnh sửa trong cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" là **đề xuất mới, chưa áp**; "Điểm hiện tại" là điểm nếu áp.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -464,6 +464,13 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | RP1 | Cần Cù Thì Bù Siêng Năng | Phép normal | 500 | 620 | +24% | 2 → 1 Tín chỉ (+24%). | 470 | -6% | ổn |
 | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Phép normal | 500 | 680 | +36% | Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này. | 440 | -12% | ổn |
 | RP3 | Ngồi Chờ Một Mình | Q L4 | 2500 | 2320 | -7% | — | 2320 | -7% | ổn |
+| RP4 | Bảnh Ơi | Q L4 | 2500 | 2520 | +1% | — | 2520 | +1% | ổn |
+| RP5 | Cháo Gà Nguyên Lông | Phép normal | 500 | 375 | -25% | Yếu (−25%). Thay vế hồi 500 LP: nếu quái bỏ đi là quái Toang, gửi thêm 1 quái Toang từ bộ xuống mộ. | 390 | -22% | yếu |
+| RP6 | Bugatti Màu Gì? | Phép normal | 500 | 230 | -54% | Rất yếu (−44%). Bỏ vế cho đối thủ huỷ việc bốc bài. Vẫn −30%: lá thay thế chính nó, giữ cho vui. | 350 | -30% | yếu |
+| RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| RP8 | Giọng Trầm Bất Thường | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%). Rủi ro combo: mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương). Theo dõi; nếu thành vấn đề thì thêm "không dùng tên mượn cho nguyên liệu". | 300 | -33% | RẤT YẾU |
+| RP9 | Cười Mỉm Và Im Lặng | Q L3 | 1900 | 2154 | +13% | — | 2154 | +13% | ổn |
+| RP10 | Bán Cho Tôi Cây Bút Này | Phép normal | 500 | 800 | +60% | Vế nào cũng là +1 lá sạch (+60%). Đổi vế thứ hai thành "bạn bốc 2 lá rồi bỏ 1 lá"; đối thủ sẽ chọn vế đó. | 500 | 0% | ổn |
 | CQ1 | Concert quốc gia | Phép normal | 500 | 210 | -58% | Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link. | 420 | -16% | yếu |
 
 <details><summary>Chi tiết giá Mở rộng 03 — người thật (RP) và concert (CQ)</summary>
@@ -471,7 +478,114 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **RP1** 2 Tín chỉ +300; bốc 1 ×0.8 +320
 - **RP2** gửi 1 lá trên cùng bộ của mình xuống mộ (nhiên liệu) +150; bốc 2 ×0.6 (nếu là lá Toang) +480; hồi 500 LP ×0.4 +50
 - **RP3** 1200/1600 · bốc 1 ×0.8 (~40% lượt × 2) +320
+- **RP4** 1600/1200 · +200 ATK cho cả hệ ×2 +320
+- **RP5** bỏ 1 quái (với Toang là nhiên liệu) -100; bốc 1 +400; hồi 500 LP ×0.6 +75
+- **RP6** cho xem 1 quái Tổng Tài -50; bốc 1 ×0.7 (đối thủ huỷ được bằng cách lật 1 lá úp) +280
+- **RP7** 1700/1100 · quái ATK ≤ lá này không đánh được nó +300
+- **RP8** mượn tên 1 quái trên sân tới hết lượt +300
+- **RP9** 1100/1300 · miễn hiệu ứng chọn mục tiêu của đối thủ +350; đốt 300 ×0.3 +54
+- **RP10** đối thủ chọn: đưa bạn 1 lá ngẫu nhiên / bạn bốc 2 (cả hai ≈ +2 lá chênh lệch) +800
 - **CQ1** 2 token ×0.7 (token 1 sao, không có Xyz hạng 1) +210
+
+</details>
+
+## Mở rộng 04 — Túi Thần Kỳ (Doraemon)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| DO1 | "Doraemon Ơi!" | Q L2 | 1300 | 922 | -29% | Yếu (−29%): chỉ tìm bài khi bị nhắm. Thêm "khi được triệu hồi thường" vào điều kiện (chung giới hạn 1 lần/lượt). | 1125 | -13% | ổn |
+| DO2 | Doraemon Lục Túi | Q L4 | 2500 | 2565 | +3% | — | 2565 | +3% | ổn |
+| DO3 | Nobita Ngủ Trong 0,93 Giây | Q L1 | 700 | 1150 | +64% | Tường bất tử trên lá 1 sao (+64%). Chỉ không bị phá bởi chiến đấu **1 lần/lượt**; DEF 1200 → 1000. Vẫn +29% vì ngân sách 1 sao nhỏ. | 900 | +29% | mạnh |
+| DO4 | "Của Mày Là Của Tao" | Q L5 | 3000 | 3150 | +5% | Gặp "Hợp Đồng Hôn Nhân" thì cướp luôn quái đang bị mượn; theo dõi. | 3150 | +5% | ổn |
+| DO5 | Buổi Hoà Nhạc Của Chaien | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| DO6 | Xeko Khoe Đồ Chơi Mới | Q L3 | 1900 | 1940 | +2% | — | 1940 | +2% | ổn |
+| DO7 | Cánh Cửa Thần Kỳ | Phép quickplay | 450 | 600 | +33% | Gọi quái từ bộ ở tốc độ Phép Nhanh (+33%). Đổi thành Phép Thường. Vẫn +20%: lá trụ của mini-hệ. | 600 | +20% | mạnh |
+| DO8 | Chong Chóng Tre | Phép equip | 500 | 600 | +20% | +20%: chấp nhận. | 600 | +20% | mạnh |
+| DO9 | Bánh Mì Trí Nhớ | Phép normal | 500 | 550 | +10% | — | 550 | +10% | ổn |
+| DO10 | Cỗ Máy Thời Gian | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| DO11 | Đèn Pin Thu Nhỏ | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| DO12 | Bánh Rán | Phép equip | 500 | 686 | +37% | +800 → +500 ATK (+37%). | 476 | -5% | ổn |
+| DO-E1 | Nhóm Bạn Phố Nobita | Link-3 | 3300 | 2950 | -11% | — | 2950 | -11% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 04 — Túi Thần Kỳ (Doraemon)</summary>
+
+- **DO1** 300/300 · tìm 1 lá từ bộ ×1.0499999999999998 (khi bị nhắm, 1 lần/lượt) +472
+- **DO2** 1500/1500 · lật 1: Bảo Bối lên tay (~40%), không thì xuống mộ ×1.5 +315
+- **DO3** thế thủ không bao giờ chết do chiến đấu +400; hồi 300 LP ×2 +150
+- **DO4** 2100/1500 · cướp 1 Phép Duy trì/Trang bị ×0.5 +300
+- **DO5** mọi quái về thế thủ, đối thủ không đổi thế lượt này +500
+- **DO6** 1000/1000 · không bị chọn tấn công ×0.4 +120; bốc 1 ×0.8 +320
+- **DO7** gọi 1 quái từ bộ +600
+- **DO8** đánh trực tiếp, nửa sát thương (~2 lượt) +600
+- **DO9** bốc 2, trả 1 lên đầu bộ +550
+- **DO10** bốc 1 +400; xáo 3 lá mộ vào bộ +50
+- **DO11** +1000 ATK tới hết lượt +300; coi là 1 sao +100
+- **DO12** +800 ATK lâu dài +560; Lục Túi dùng 2 lần/lượt ×0.4 +126
+- **DO-E1** 2200/LINK · tìm 1 Bảo Bối từ bộ/mộ +450; quái doraemon được chỉ tới miễn phá bởi hiệu ứng đối thủ +300
+
+</details>
+
+## Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| CP22 | Chân Lý Chỉ Có Một | Phép quickplay | 450 | 370 | -18% | Hơi yếu (−18%); Phép Nhanh rẻ, giữ. | 370 | -18% | yếu |
+| CP23 | Thần Chết Học Sinh Tiểu Học | Q L3 | 1900 | 2080 | +9% | — | 2080 | +9% | ổn |
+| CP24 | Ảnh Phân Thân | Phép normal | 500 | 600 | +20% | +20%: 1 quái + lá này = 3 nguyên liệu Xyz cùng sao (Đại ca khu phố). Theo dõi. | 600 | +20% | mạnh |
+| CP25 | Chạy Kiểu Naruto | Phép quickplay | 450 | 250 | -44% | Yếu (−44%). +500 → +1000 ATK. | 400 | -11% | ổn |
+| CP26 | Thuật Thuyết Giáo | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| CP27 | Điệu Nhảy Hợp Thể | Phép fusion | 700 | 400 | -43% | Điểm thấp nhưng rủi ro là **mở Fusion cho mọi hệ** (Brainrot vat+do 4 sao, Thì? Max cấp, Anti-fan cứng, Thắt Lưng Và Dép Lào, Cặp Đôi Ngôn Tình). Thêm: "lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Fusion" và mỗi lượt 1 lá có tên này. Không cần ràng buộc cùng hệ (nguyên liệu cùng sao đã chặn "Thì? :)" 4+1 sao và Lật Kèo Vương 5+7 sao). | 350 | -50% | RẤT YẾU |
+| CP28 | Đậu Thần | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| CP29 | Kiếm Sĩ Lạc Đường | Q L5 | 3000 | 2600 | -13% | — | 2600 | -13% | ổn |
+| CP30 | Mr. Bean Chép Bài | Q L3 | 1900 | 1860 | -2% | — | 1860 | -2% | ổn |
+| CP31 | Banana! | Phép normal | 500 | 450 | -10% | 3 token = 3 vật tế cho Tổng Tài / 3 nguyên liệu Xyz hạng 1 (không có); giữ. | 450 | -10% | ổn |
+| CP32 | Đèn Đỏ Đèn Xanh | Phép continuous | 650 | 825 | +27% | Phá quái đối thủ mỗi lượt 50% (+27%). Sấp: vô hiệu đòn tấn công và đổi quái đó sang thế thủ (thay vì phá). | 675 | +4% | ổn |
+| CP33 | Kẹo Đường Dalgona | Phép normal | 500 | 250 | -50% | Trùng hiệu ứng bản gốc của "Đen thôi đỏ quên đi" (v1, đã buff vì quá yếu). Đổi: "Bỏ 1 lá, rồi tung đồng xu. Ngửa: bốc 3. Sấp: bốc 1." | 500 | 0% | ổn |
+| CP34 | "Tôi Có Thể Làm Cả Ngày" | Q L4 | 2500 | 3020 | +21% | DEF 1700 → 1300 (+21%). | 2820 | +13% | ổn |
+| CP35 | Tập Hợp! | Phép normal | 500 | 600 | +20% | Gần trùng tên/hiệu ứng với "Tập hợp anh em" (AE-11). Thêm giống AE-11: lượt này Extra Deck chỉ ra Xyz. Nên báo phiên dedup xét tên. | 500 | 0% | ổn |
+| CP36 | Cú Tát Của Người Dơi | Bẫy counter | 500 | 600 | +20% | +20%: lá khắc chế Cà Khịa; chấp nhận. | 600 | +20% | mạnh |
+| CP37 | Chúng Ta Sống Trong Một Xã Hội | Phép continuous | 650 | 450 | -31% | Yếu (−31%). Tính cả khi bị phá bởi chiến đấu. | 720 | +11% | ổn |
+| CP38 | Ta Chọn Ngươi! | Phép normal | 500 | 300 | -40% | Yếu (−40%) có chủ đích: lá gọi quái chung cho mọi hệ dễ thành mắt xích combo. | 300 | -40% | RẤT YẾU |
+| CP39 | Vịt Đau Đầu | Q L2 | 1300 | 1360 | +5% | — | 1360 | +5% | ổn |
+| CP40 | Lại Thất Bại Rồi! | Bẫy normal | 550 | 300 | -45% | Yếu (−45%). Đổi thành Bẫy Duy trì, 1 lần/lượt. | 600 | -8% | ổn |
+| CP41 | Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| CP42 | "Nah, I'd Win" | Phép quickplay | 450 | 150 | -67% | Rất yếu (−67%). Ở End Phase: ATK quái đó còn một nửa ("bị chém đôi") thay vì gửi xuống mộ. | 350 | -22% | yếu |
+| CP43 | Bành Trướng Lãnh Địa | Phép field | 650 | 860 | +32% | Khoá hand trap cả lượt + tăng ATK lâu dài (+32%). Bỏ vế +200 ATK. | 700 | +8% | ổn |
+| CP44 | Lùi Vào Bụi Cây | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%); giữ. | 300 | -33% | RẤT YẾU |
+| CP45 | Wubba Lubba Dub Dub | Phép normal | 500 | 350 | -30% | Yếu (−30%). Ngưỡng 2000 → 1000 sát thương. | 463 | -7% | ổn |
+| CP46 | Gấu Mặc Vest | Q L4 | 2500 | 2480 | -1% | — | 2480 | -1% | ổn |
+| CP47 | Vài Tiếng Sau… | Phép quickplay | 450 | 450 | 0% | — | 450 | 0% | ổn |
+| CP48 | Ôi Không… | Bẫy normal | 550 | 850 | +55% | Khi bị đánh trực tiếp bạn thường không có quái, nên vế "phá 1 quái của bạn" không tốn gì (+55%). Đổi: phá quái đó, rồi **bạn** nhận 1000 sát thương (đối thủ không nhận). | 600 | +9% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48)</summary>
+
+- **CP22** xem 1 lá úp +150; phá 1 lá ×0.4 (nếu là Bẫy) +220
+- **CP23** 1000/1200 · bốc 1/quái bị phá lượt này, tối đa 2 (~1.2) +480
+- **CP24** 2 token +600
+- **CP25** +500 ATK tới hết lượt +150; miễn Bẫy chọn mục tiêu +100
+- **CP26** khoá 1 quái về thủ tới hết lượt kế đối thủ +500
+- **CP27** Dung hợp cho mọi hệ (nguyên liệu cùng sao) +400
+- **CP28** hồi 1000 LP +250; xoá giảm chỉ số +150
+- **CP29** 2300/1200 · đối thủ chọn mục tiêu tấn công -300
+- **CP30** 1000/1000 · xem tay đối thủ +150; gọi thêm 1 quái từ tay ×0.6 +210
+- **CP31** 3 token +450
+- **CP32** phá 1 lá ×1.5 (½ phá quái tấn công đầu tiên, ~3 lượt) +825
+- **CP33** ½ bốc 2, ½ bỏ 1 +250
+- **CP34** 1500/1700 · không bị phá do chiến đấu 1 lần/lượt +250; +300/lần sống sót (~2) +420
+- **CP35** gọi 2 quái Hội AE từ tay +700; không tấn công -100
+- **CP36** vô hiệu 1 lá đốt ×0.5 +300; đốt 500 +300
+- **CP37** đốt 500 ×1.5 (chỉ khi bị đối thủ phá bằng hiệu ứng) +450
+- **CP38** gọi thêm 1 quái từ tay +350; không tấn công -50
+- **CP39** 600/800 · đối thủ bỏ 1 lá ×0.8 +360
+- **CP40** quái Toang chết trận về tay +300
+- **CP41** 1600/1200 · đổi thế 1 quái ×1.5 +300
+- **CP42** thắng 1 trận đấu với quái mạnh hơn +550; mất quái đó ở End Phase -400
+- **CP43** phá mọi Phép Sân khác +200; khoá hiệu ứng quái đối thủ lượt kích hoạt +500; +200 ATK cho cả hệ +160
+- **CP44** úp lại 1 quái của mình (né + dùng lại hiệu ứng Lật) +300
+- **CP45** tìm 1 lá từ bộ ×0.5 (nhận ≥2000 sát thương lượt trước) +225; hồi 500 LP +125
+- **CP46** 1400/1400 · +1000 ATK lâu dài ×0.4 +280; tag chéo +100
+- **CP47** trả 1000 LP -250; kết thúc Battle Phase đối thủ +700
+- **CP48** chặn đòn trực tiếp bằng cách phá quái tấn công +850
 
 </details>
 
@@ -487,6 +601,8 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Liên kết chéo mới (expansion-01 §10b) | 5 | +6% | 1 → 1 | 1 |
 | Mở rộng 02 (PN) | 31 | -7% | 19 → 10 | 13 |
 | Mở rộng 03 — nhân vật có bản quyền (CP) | 21 | +10% | 12 → 6 | 11 |
-| Mở rộng 03 — người thật (RP) và concert (CQ) | 4 | -10% | 3 → 1 | 3 |
+| Mở rộng 03 — người thật (RP) và concert (CQ) | 11 | -10% | 7 → 4 | 6 |
+| Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 5 → 3 | 4 |
+| Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -5% | 17 → 7 | 12 |
 
-Tổng: 190 lá.
+Tổng: 237 lá.

@@ -270,8 +270,76 @@ s('RP1', 'Cần Cù Thì Bù Siêng Năng', 'spell', 'normal', [P.x('2 Tín ch�
 s('RP2', 'Bánh Mì Kẹp Phô Mai Lễ Hội VIP', 'spell', 'normal', [P.mill(1), rep(P.draw(2), 0.6, 'nếu là lá Toang'), rep(P.heal(500), 0.4)],
   { text: 'Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này.', p: [P.mill(1), rep(P.draw(1), 0.6), rep(P.heal(500), 0.4)] });
 m('RP3', 'Ngồi Chờ Một Mình', 4, 1200, 1600, [rep(P.draw(1), 0.8, '~40% lượt × 2')]);
+// expansion-03 §3b (commit 9c04b86)
+m('RP4', 'Bảnh Ơi', 4, 1600, 1200, [rep(P.atkTeam(200), 2)]);
+s('RP5', 'Cháo Gà Nguyên Lông', 'spell', 'normal', [P.x('bỏ 1 quái (với Toang là nhiên liệu)', -100), P.draw(1), rep(P.heal(500), 0.6)],
+  { text: 'Yếu (−25%). Thay vế hồi 500 LP: nếu quái bỏ đi là quái Toang, gửi thêm 1 quái Toang từ bộ xuống mộ.', p: [P.x('bỏ 1 quái (với Toang là nhiên liệu)', -100), P.draw(1), rep(P.mill(1), 0.6)] });
+s('RP6', 'Bugatti Màu Gì?', 'spell', 'normal', [P.x('cho xem 1 quái Tổng Tài', -50), rep(P.draw(1), 0.7, 'đối thủ huỷ được bằng cách lật 1 lá úp')],
+  { text: 'Rất yếu (−44%). Bỏ vế cho đối thủ huỷ việc bốc bài.', note: 'Vẫn −30%: lá thay thế chính nó, giữ cho vui.', p: [P.x('cho xem 1 quái Tổng Tài', -50), P.draw(1)] });
+m('RP7', 'Ảnh Thẻ Đẹp Trai Nhất Đồn', 4, 1700, 1100, [P.x('quái ATK ≤ lá này không đánh được nó', 300)]);
+s('RP8', 'Giọng Trầm Bất Thường', 'spell', 'quickplay', [P.x('mượn tên 1 quái trên sân tới hết lượt', 300)],
+  { note: 'Lá tech (−33%). Rủi ro combo: mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương). Theo dõi; nếu thành vấn đề thì thêm "không dùng tên mượn cho nguyên liệu".' });
+m('RP9', 'Cười Mỉm Và Im Lặng', 3, 1100, 1300, [P.x('miễn hiệu ứng chọn mục tiêu của đối thủ', 350), rep(P.burn(300), 0.3)]);
+s('RP10', 'Bán Cho Tôi Cây Bút Này', 'spell', 'normal', [P.x('đối thủ chọn: đưa bạn 1 lá ngẫu nhiên / bạn bốc 2 (cả hai ≈ +2 lá chênh lệch)', 800)],
+  { text: 'Vế nào cũng là +1 lá sạch (+60%). Đổi vế thứ hai thành "bạn bốc 2 lá rồi bỏ 1 lá"; đối thủ sẽ chọn vế đó.', p: [P.x('đối thủ chọn; thường là bạn bốc 2 bỏ 1', 500)] });
 s('CQ1', 'Concert quốc gia', 'spell', 'normal', [rep(P.token(2, 150), 0.7, 'token 1 sao, không có Xyz hạng 1')],
   { text: 'Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link.', p: [rep(P.token(2, 300), 0.7)] });
+
+// ═════════ expansion-04 (commit 6ede5f2) ═════════
+sec('Mở rộng 04 — Túi Thần Kỳ (Doraemon)');
+m('DO1', '"Doraemon Ơi!"', 2, 300, 300, [rep(P.search(1), 0.7 * 1.5, 'khi bị nhắm, 1 lần/lượt')],
+  { text: 'Yếu (−29%): chỉ tìm bài khi bị nhắm. Thêm "khi được triệu hồi thường" vào điều kiện (chung giới hạn 1 lần/lượt).', p: [P.search(1), rep(P.search(1), 0.5)] });
+m('DO2', 'Doraemon Lục Túi', 4, 1500, 1500, [rep(P.x('lật 1: Bảo Bối lên tay (~40%), không thì xuống mộ', 210), 1.5)]);
+m('DO3', 'Nobita Ngủ Trong 0,93 Giây', 1, 0, 1200, [P.x('thế thủ không bao giờ chết do chiến đấu', 400), rep(P.heal(300), 2)],
+  { text: 'Tường bất tử trên lá 1 sao (+64%). Chỉ không bị phá bởi chiến đấu **1 lần/lượt**; DEF 1200 → 1000.', def: 1000, note: 'Vẫn +29% vì ngân sách 1 sao nhỏ.', p: [P.battleInd1(), rep(P.heal(300), 2)] });
+m('DO4', '"Của Mày Là Của Tao"', 5, 2100, 1500, [rep(P.x('cướp 1 Phép Duy trì/Trang bị', 600), 0.5)], { note: 'Gặp "Hợp Đồng Hôn Nhân" thì cướp luôn quái đang bị mượn; theo dõi.' });
+s('DO5', 'Buổi Hoà Nhạc Của Chaien', 'spell', 'normal', [P.x('mọi quái về thế thủ, đối thủ không đổi thế lượt này', 500)]);
+m('DO6', 'Xeko Khoe Đồ Chơi Mới', 3, 1000, 1000, [rep(P.x('không bị chọn tấn công', 300), 0.4), rep(P.draw(1), 0.8)]);
+s('DO7', 'Cánh Cửa Thần Kỳ', 'spell', 'quickplay', [P.ssDeck()],
+  { text: 'Gọi quái từ bộ ở tốc độ Phép Nhanh (+33%). Đổi thành Phép Thường.', kind: 'Phép normal', budget: SPELL_TRAP.spell.normal, note: 'Vẫn +20%: lá trụ của mini-hệ.' });
+s('DO8', 'Chong Chóng Tre', 'spell', 'equip', [P.x('đánh trực tiếp, nửa sát thương (~2 lượt)', 600)], { note: '+20%: chấp nhận.' });
+s('DO9', 'Bánh Mì Trí Nhớ', 'spell', 'normal', [P.x('bốc 2, trả 1 lên đầu bộ', 550)]);
+s('DO10', 'Cỗ Máy Thời Gian', 'spell', 'normal', [P.draw(1), P.x('xáo 3 lá mộ vào bộ', 50)]);
+s('DO11', 'Đèn Pin Thu Nhỏ', 'spell', 'quickplay', [P.atkTurn(1000), P.x('coi là 1 sao', 100)]);
+s('DO12', 'Bánh Rán', 'spell', 'equip', [P.atkSelf(800), rep(P.x('Lục Túi dùng 2 lần/lượt', 315), 0.4)], { text: '+800 → +500 ATK (+37%).', p: [P.atkSelf(500), rep(P.x('Lục Túi dùng 2 lần/lượt', 315), 0.4)] });
+x('DO-E1', 'Nhóm Bạn Phố Nobita', 'Link-3', B.link(3), 2200, 0, [P.x('tìm 1 Bảo Bối từ bộ/mộ', 450), P.x('quái doraemon được chỉ tới miễn phá bởi hiệu ứng đối thủ', 300)]);
+sec('Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48)');
+s('CP22', 'Chân Lý Chỉ Có Một', 'spell', 'quickplay', [P.x('xem 1 lá úp', 150), rep(P.destroy(1), 0.4, 'nếu là Bẫy')], { note: 'Hơi yếu (−18%); Phép Nhanh rẻ, giữ.' });
+m('CP23', 'Thần Chết Học Sinh Tiểu Học', 3, 1000, 1200, [P.x('bốc 1/quái bị phá lượt này, tối đa 2 (~1.2)', 480)]);
+s('CP24', 'Ảnh Phân Thân', 'spell', 'normal', [P.token(2)], { note: '+20%: 1 quái + lá này = 3 nguyên liệu Xyz cùng sao (Đại ca khu phố). Theo dõi.' });
+s('CP25', 'Chạy Kiểu Naruto', 'spell', 'quickplay', [P.atkTurn(500), P.x('miễn Bẫy chọn mục tiêu', 100)], { text: 'Yếu (−44%). +500 → +1000 ATK.', p: [P.atkTurn(1000), P.x('miễn Bẫy chọn mục tiêu', 100)] });
+s('CP26', 'Thuật Thuyết Giáo', 'spell', 'normal', [P.x('khoá 1 quái về thủ tới hết lượt kế đối thủ', 500)]);
+s('CP27', 'Điệu Nhảy Hợp Thể', 'spell', 'fusion', [P.x('Dung hợp cho mọi hệ (nguyên liệu cùng sao)', 400)],
+  { text: 'Điểm thấp nhưng rủi ro là **mở Fusion cho mọi hệ** (Brainrot vat+do 4 sao, Thì? Max cấp, Anti-fan cứng, Thắt Lưng Và Dép Lào, Cặp Đôi Ngôn Tình). Thêm: "lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Fusion" và mỗi lượt 1 lá có tên này. Không cần ràng buộc cùng hệ (nguyên liệu cùng sao đã chặn "Thì? :)" 4+1 sao và Lật Kèo Vương 5+7 sao).', p: [P.x('Dung hợp cho mọi hệ (nguyên liệu cùng sao)', 400), P.x('lượt này Extra chỉ ra Fusion', -50)] });
+s('CP28', 'Đậu Thần', 'spell', 'quickplay', [P.heal(1000), P.x('xoá giảm chỉ số', 150)]);
+m('CP29', 'Kiếm Sĩ Lạc Đường', 5, 2300, 1200, [P.x('đối thủ chọn mục tiêu tấn công', -300)]);
+m('CP30', 'Mr. Bean Chép Bài', 3, 1000, 1000, [P.reveal(), rep(P.ssHand(), 0.6)]);
+s('CP31', 'Banana!', 'spell', 'normal', [P.token(3, 150)], { note: '3 token = 3 vật tế cho Tổng Tài / 3 nguyên liệu Xyz hạng 1 (không có); giữ.' });
+s('CP32', 'Đèn Đỏ Đèn Xanh', 'spell', 'continuous', [rep(P.destroy(1), 1.5, '½ phá quái tấn công đầu tiên, ~3 lượt')],
+  { text: 'Phá quái đối thủ mỗi lượt 50% (+27%). Sấp: vô hiệu đòn tấn công và đổi quái đó sang thế thủ (thay vì phá).', p: [rep(P.x('chặn + về thủ', 450), 1.5)] });
+s('CP33', 'Kẹo Đường Dalgona', 'spell', 'normal', [P.x('½ bốc 2, ½ bỏ 1', 250)],
+  { text: 'Trùng hiệu ứng bản gốc của "Đen thôi đỏ quên đi" (v1, đã buff vì quá yếu). Đổi: "Bỏ 1 lá, rồi tung đồng xu. Ngửa: bốc 3. Sấp: bốc 1."', p: [P.discardSelf(1), P.x('½ bốc 3, ½ bốc 1', 800)] });
+m('CP34', '"Tôi Có Thể Làm Cả Ngày"', 4, 1500, 1700, [P.battleInd1(), P.x('+300/lần sống sót (~2)', 420)], { text: 'DEF 1700 → 1300 (+21%).', def: 1300 });
+s('CP35', 'Tập Hợp!', 'spell', 'normal', [P.x('gọi 2 quái Hội AE từ tay', 700), P.x('không tấn công', -100)],
+  { text: 'Gần trùng tên/hiệu ứng với "Tập hợp anh em" (AE-11). Thêm giống AE-11: lượt này Extra Deck chỉ ra Xyz. Nên báo phiên dedup xét tên.', p: [P.x('gọi 2 quái Hội AE từ tay', 700), P.x('không tấn công', -100), P.x('Extra chỉ ra Xyz', -100)] });
+s('CP36', 'Cú Tát Của Người Dơi', 'trap', 'counter', [rep(P.x('vô hiệu 1 lá đốt', 600), 0.5), P.burn(500)], { note: '+20%: lá khắc chế Cà Khịa; chấp nhận.' });
+s('CP37', 'Chúng Ta Sống Trong Một Xã Hội', 'spell', 'continuous', [rep(P.burn(500), 1.5, 'chỉ khi bị đối thủ phá bằng hiệu ứng')],
+  { text: 'Yếu (−31%). Tính cả khi bị phá bởi chiến đấu.', p: [rep(P.burn(500), 2.4)] });
+s('CP38', 'Ta Chọn Ngươi!', 'spell', 'normal', [P.ssHand(), P.x('không tấn công', -50)], { note: 'Yếu (−40%) có chủ đích: lá gọi quái chung cho mọi hệ dễ thành mắt xích combo.' });
+m('CP39', 'Vịt Đau Đầu', 2, 600, 800, [rep(P.discardOpp(1), 0.8)]);
+s('CP40', 'Lại Thất Bại Rồi!', 'trap', 'normal', [P.x('quái Toang chết trận về tay', 300)], { text: 'Yếu (−45%). Đổi thành Bẫy Duy trì, 1 lần/lượt.', kind: 'Bẫy continuous', budget: SPELL_TRAP.trap.continuous, p: [rep(P.x('quái Toang chết trận về tay', 300), 2)] });
+m('CP41', 'Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước', 4, 1600, 1200, [rep(P.pos(), 1.5)]);
+s('CP42', '"Nah, I\'d Win"', 'spell', 'quickplay', [P.x('thắng 1 trận đấu với quái mạnh hơn', 550), P.x('mất quái đó ở End Phase', -400)],
+  { text: 'Rất yếu (−67%). Ở End Phase: ATK quái đó còn một nửa ("bị chém đôi") thay vì gửi xuống mộ.', p: [P.x('thắng 1 trận đấu với quái mạnh hơn', 550), P.x('ATK còn một nửa', -200)] });
+s('CP43', 'Bành Trướng Lãnh Địa', 'spell', 'field', [P.x('phá mọi Phép Sân khác', 200), P.x('khoá hiệu ứng quái đối thủ lượt kích hoạt', 500), P.atkTeam(200)],
+  { text: 'Khoá hand trap cả lượt + tăng ATK lâu dài (+32%). Bỏ vế +200 ATK.', p: [P.x('phá mọi Phép Sân khác', 200), P.x('khoá hiệu ứng quái đối thủ lượt kích hoạt', 500)] });
+s('CP44', 'Lùi Vào Bụi Cây', 'spell', 'quickplay', [P.x('úp lại 1 quái của mình (né + dùng lại hiệu ứng Lật)', 300)], { note: 'Lá tech (−33%); giữ.' });
+s('CP45', 'Wubba Lubba Dub Dub', 'spell', 'normal', [rep(P.search(1), 0.5, 'nhận ≥2000 sát thương lượt trước'), P.heal(500)],
+  { text: 'Yếu (−30%). Ngưỡng 2000 → 1000 sát thương.', p: [rep(P.search(1), 0.75), P.heal(500)] });
+m('CP46', 'Gấu Mặc Vest', 4, 1400, 1400, [rep(P.atkSelf(1000), 0.4), P.x('tag chéo', 100)]);
+s('CP47', 'Vài Tiếng Sau…', 'spell', 'quickplay', [P.pay(1000), P.x('kết thúc Battle Phase đối thủ', 700)]);
+s('CP48', 'Ôi Không…', 'trap', 'normal', [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850)],
+  { text: 'Khi bị đánh trực tiếp bạn thường không có quái, nên vế "phá 1 quái của bạn" không tốn gì (+55%). Đổi: phá quái đó, rồi **bạn** nhận 1000 sát thương (đối thủ không nhận).', p: [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850), P.pay(1000)] });
 
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
@@ -280,7 +348,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (32 lá: 7 Brainrot, 21 CP, 3 RP, 1 CQ). Phiên balance **không sửa** các file đó; các chỉnh sửa trong cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" là **đề xuất mới, chưa áp**; "Điểm hiện tại" là điểm nếu áp.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];

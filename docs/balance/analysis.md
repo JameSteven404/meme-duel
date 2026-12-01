@@ -123,3 +123,11 @@ Mọi nhóm mở rộng về trong ±10% trung bình (Mèo Meme +23% → +9%, T�
 - **Pikachu Ngạc Nhiên** (−1000 ATK quái thắng + bốc 1): +14%, ổn.
 - **Anh Em Ném Bom** (3 xu × 800 sát thương): −30% trên giấy, giữ; chuỗi Bombardiro không còn dọn 4 lá.
 - **Cân Bằng Hoàn Hảo** (cân bằng số lá trên tay): **+170%** — bạn còn 1 lá thì đối thủ cầm 5 lá phải bỏ 4. Đề xuất mới: bên nhiều lá hơn bỏ tối đa 2 lá (chờ áp).
+
+### RP4–RP10 và expansion-04 (47 lá, đề xuất chưa áp)
+
+- **Điệu Nhảy Hợp Thể (CP27):** điểm thấp nhưng là phép Dung hợp cho mọi hệ. Ràng buộc "nguyên liệu cùng sao" đã chặn sẵn 2 Fusion nguy hiểm nhất (Thì? :) 4+1 sao, Lật Kèo Vương 5+7 sao), nên không cần "cùng hệ". Đề xuất: lượt dùng chỉ được ra Fusion từ Extra Deck, 1 lá/lượt.
+- **Bán Cho Tôi Cây Bút Này (+60%):** cả hai lựa chọn của đối thủ đều là +1 lá sạch → vế 2 thành "bốc 2 bỏ 1".
+- **Ôi Không… (+55%):** bị đánh trực tiếp thì thường không có quái, nên vế tự phá quái không tốn gì → bạn nhận 1000 sát thương.
+- **Kẹo Đường Dalgona** trùng hiệu ứng bản gốc của "Đen thôi đỏ quên đi"; **Tập Hợp!** gần trùng "Tập hợp anh em" (nên để phiên dedup xét tên).
+- Doraemon (+3% sau đề xuất): ổn; Nobita Ngủ là tường bất tử 1 sao → chỉ 1 lần/lượt.
