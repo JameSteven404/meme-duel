@@ -274,6 +274,23 @@ Có 7 cặp (5 cao, 2 vừa), đều thuộc phiên card-expansion. Đề xuất
 **Hai chỗ card-expansion nêu:** CKG10 với PT22 (meme khác, hiệu ứng khác) và việc chỉ dùng ảnh "absolute sangtraan" cho CKG-E3 mà không làm lá nhại "Tuyệt đối điện ảnh": đồng ý.
 **Chấp nhận được (mức thấp):** MX-E5 và MX1 (cùng câu "Hí anh em", coi là dạng Extra; MX7/8/9/11/18 chứa chữ "Tộc Trưởng" của MX-E4, engine phải so cả tên); CKG6 "Lửa" trùng tên thuộc tính mà CK-E3 (Báo thủ vô đối) gọi là "quái Lửa": nên đổi tên nếu engine so chuỗi; MX6 với DO11 (-1000 ATK); MX14 (thêm một lá chống hiệu ứng chọn mục tiêu); MX15 với PN24; CKG2 với CP22 và PN21; CKG4 với AE-01 và MX2 (khuôn gọi đồng hệ); CKG19 với TG-16 và CP35; CKG10/CKG11 với CP12; PT28 cùng điều kiện "đối thủ tìm bài" với Q6, AH-19, PN16, PT11: kho đã quá nhiều, không nên thêm.
 
+## Lượt 11 — Hệ Ngọt trong expansion-07 (25 lá, beb5c7c) và expansion-09.md Vocaloid (28 lá, f0de783)
+
+So với toàn kho, tổng 549 lá, 549 id khác nhau (hệ CKG vẫn ghi tạm CKG…). Script: không tên mới nào trùng y hệt; các tên chứa nhau gồm Kẹo Con (NG1/2/3), Rải Cẩu Lương, Crush (đều là dạng Extra hoặc cùng chủ đề) và Senbonzakura (cặp 65). Đọc tay: không meme gốc nào dùng lại cụm đã khoá. **Cặp 56–62 vẫn mở** (các lá đó chưa đổi).
+
+**Hệ Ngọt: không có cặp nào cần sửa.** Mức thấp: NG13 với PN15 (trang bị +500, có hiệu ứng khi rời sân); NG16 thêm một lá phạt đối thủ tìm bài (sau AH-19, Q6, PN16, PT11, PT28: không nên thêm); NG-E5 gọi nguyên liệu "Kẹo Con", tên này nằm trong NG2 và NG3 nên engine phải so cả tên. CP33 Dalgona không bị làm lại.
+
+**Vocaloid:** 3 cặp, thuộc phiên vocaloid-chiikawa-sekai. Đề xuất chưa được chấm sức mạnh.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 63 | AH-15 Block | VC20 Mesmerizer | c (Phép Nhanh, vô hiệu 1 quái đối thủ tới hết lượt; VC20 thêm khoá tấn công và không đòi quái Vocaloid nên hơn hẳn) | Chỉ dùng khi bạn điều khiển quái Vocaloid; chọn 1 quái đối thủ: lượt này khi nó tấn công, bạn đổi mục tiêu sang quái khác của đối thủ ("bị thôi miên"). Giữ vế Miku + Teto | cao | vocaloid-chiikawa-sekai |
+| 64 | CKG16 Idol Giới Trẻ À | VC15 Miku Cầm Bình Xịt Muỗi | c (đối thủ triệu hồi quái thì quái đó -800 ATK; VC15 rộng hơn và thêm 500 sát thương) | Khi đối thủ triệu hồi từ 2 quái trở lên cùng lúc ("xịt cả đàn"): mỗi quái đó -800 ATK vĩnh viễn | vừa | vocaloid-chiikawa-sekai |
+| 65 | VC17 Senbonzakura | VC-E5 Senbonzakura Miku | b (tên A nằm trong tên B; VC-E5 có điều kiện gọi "Senbonzakura" nên so chuỗi sẽ tự thoả), c (cả hai phá 1 Phép/Bẫy) | Đổi tên VC-E5 thành "Ngàn Cánh Hoa Miku"; tách 1 nguyên liệu: quái Vocaloid của bạn +300 ATK mỗi Phép/Bẫy trong mộ đối thủ, tối đa +1500, tới hết lượt; nếu có "Senbonzakura" thì phá thêm 1 Phép/Bẫy | vừa | vocaloid-chiikawa-sekai |
+
+**Chấp nhận được (mức thấp):** VC1 và VC2 cùng meme Leekspin / Ievan Polkka (chủ đề của hệ, khác chức năng); VC18 và VC-E3 (Triple Baka, dạng Extra); VC22 với AH-15 (VC22 còn xoá tên, kéo dài hơn); VC5 với SV-07; VC23 với LK-16; VC23 "Miku Expo" với CQ1 (khác meme).
+**Cho expansion-10 và 11:** NG20 đã mang tag `chiikawa`; đồ ngọt dễ thương đã là chủ đề của Hệ Ngọt. Tra registry trước khi viết.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

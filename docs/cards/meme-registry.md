@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27) và `expansion-07.md` (52 lá: MX…, CKG…, PT28–PT29), tổng 496 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…) và `expansion-09.md` (28 lá: VC…), tổng 549 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -535,3 +535,56 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] | CKG-E5 | Chiến Thắng Bữa Tối Gà | CKG | expansion-07.md |
 | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") | PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | expansion-07.md |
 | Ảnh lau mồ hôi "Nghe nói mà vã cả mồ hôi": https://www.pinterest.com/pin/735634920419597940/ | PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Toang | expansion-07.md |
+| Hashtag và meme "kẹo con" trên TikTok [N1] | NG1 | Kẹo Con | Ngọt | expansion-07.md |
+| "Quái vật kẹo con", meme ngọt ngào hài hước trên TikTok [N1] | NG2 | Quái Vật Kẹo Con | Ngọt | expansion-07.md |
+| Clip TikTok "Kẹo con trong giờ thi" [N2] | NG3 | Kẹo Con Trong Giờ Thi | Ngọt | expansion-07.md |
+| Trend "thả thính", pin tổng hợp câu thả thính: https://www.pinterest.com/pin/574138652498820789/ | NG4 | Thả Thính | Ngọt | expansion-07.md |
+| "Dính thính" [N3] · pin: https://www.pinterest.com/pin/1006765691670470338/ | NG5 | Dính Thính Rồi | Ngọt | expansion-07.md |
+| "Rải / phát cẩu lương" [N4][N5] · pin giải thích: https://www.pinterest.com/pin/932948879032866844/ | NG6 | Rải Cẩu Lương | Ngọt | expansion-07.md |
+| Cách tự gọi vui "cẩu độc thân" [N4] · board meme cẩu lương: https://www.pinterest.com/chamhoihiuman/c%E1%BA%A9u-l%C6%B0%C6%A1ng-/ | NG7 | Cẩu Độc Thân | Ngọt | expansion-07.md |
+| Thành ngữ mạng "ăn cơm chó" [N4] | NG8 | Ăn Cơm Chó | Ngọt | expansion-07.md |
+| Ăn kẹo nhiều thì sâu răng [KĐ] | NG9 | Sâu Răng | Ngọt | expansion-07.md |
+| Câu đùa "Kẹo này không rút ra được đâu" [N6] | NG10 | Kẹo Này Không Rút Ra Được Đâu | Ngọt | expansion-07.md |
+| Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] | NG11 | Gấu Mèo Rửa Kẹo Bông | Ngọt | expansion-07.md |
+| Thành ngữ "dễ như lấy kẹo của trẻ con" [KĐ] | NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Ngọt | expansion-07.md |
+| Văn hoá trà sữa của giới trẻ [KĐ] | NG13 | Trà Sữa Full Topping | Ngọt | expansion-07.md |
+| Câu khen combo trong game xếp kẹo nổi tiếng [KĐ] | NG14 | Sweet! Delicious! Divine! | Ngọt | expansion-07.md |
+| "Sugar rush" sau khi ăn đồ ngọt [KĐ] | NG15 | Sugar Rush | Ngọt | expansion-07.md |
+| Meme "Condescending Wonka" (ông chủ xưởng kẹo cười mỉa) [KĐ] | NG16 | Ồ, Kể Tôi Nghe Thêm Đi | Ngọt | expansion-07.md |
+| "Thả thính crush" [N3] | NG17 | Crush | Ngọt | expansion-07.md |
+| Kiểu tặng quà "ngọt" mà có bẫy [KĐ] | NG18 | Quà Tặng Ngọt Ngào | Ngọt | expansion-07.md |
+| Ghép đôi sau khi "dính thính" [N3] | NG19 | Hẹn Hò | Ngọt | expansion-07.md |
+| Chủ đề "đồ ngọt dễ thương" chung với Chiikawa [KĐ] | NG20 | Chia Bánh Cho Bạn Nhỏ | Ngọt | expansion-07.md |
+| "Cặp đôi rải cẩu lương" [N4] | NG-E1 | Cặp Đôi Rải Cẩu Lương | Ngọt | expansion-07.md |
+| "Crush đổ", thả thính thành công [N3] | NG-E2 | Crush Đổ Rồi | Ngọt | expansion-07.md |
+| Xưởng kẹo, vua kẹo [KĐ] | NG-E3 | Vua Kẹo | Ngọt | expansion-07.md |
+| Kẹo bông gòn [KĐ] | NG-E4 | Kẹo Bông Khổng Lồ | Ngọt | expansion-07.md |
+| "Thả thính" [N3] | NG-E5 | Hũ Thính Vạn Năng | Ngọt | expansion-07.md |
+| Miku chibi cầm cọng hành, gốc của trò xoay hành (Leekspin): https://www.pinterest.com/pin/779545016721720696/ | VC1 | Miku Xoay Hành Lá | Vocaloid | expansion-09.md |
+| Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/ | VC2 | Ievan Polkka | Vocaloid | expansion-09.md |
+| Câu hô "1 2 3 Miku Miku Beam!!!" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/ | VC3 | 1, 2, 3, Miku Miku Beam!!! | Vocaloid | expansion-09.md |
+| Rin cùng chiếc xe lu "Road roller": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/ | VC4 | Kagamine Rin | Vocaloid | expansion-09.md |
+| Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/ | VC5 | Kagamine Len | Vocaloid | expansion-09.md |
+| Meme "Rodarora da!" (xe lu): https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/ | VC6 | Road Roller Da! | Vocaloid | expansion-09.md |
+| Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/ | VC7 | Luka Vác Cá Ngừ | Vocaloid | expansion-09.md |
+| KAITO mê kem: https://in.pinterest.com/pin/875668721296410169/ | VC8 | KAITO Và Que Kem | Vocaloid | expansion-09.md |
+| MEIKO, "đàn chị" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/ | VC9 | MEIKO Chị Cả | Vocaloid | expansion-09.md |
+| GUMI và củ cà rốt: https://www.pinterest.com/pin/gumi-zanahoria--352406739612118260/ | VC10 | GUMI Cưỡi Cà Rốt | Vocaloid | expansion-09.md |
+| Kasane Teto ôm bánh mì Pháp, câu "My favorite food is baguette which goes best with margarine!": https://www.pinterest.com/pin/790663278318663784/ | VC11 | Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật | Vocaloid | expansion-09.md |
+| Neru luôn cầm điện thoại nắp gập: https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/ | VC12 | Akita Neru Bấm Điện Thoại | Vocaloid | expansion-09.md |
+| Miku chibi kiểu "Hachune" cầm hành: https://br.pinterest.com/pin/869335534302565517/ | VC13 | Hachune Miku | Vocaloid | expansion-09.md |
+| Linh vật Mikudayo "đáng sợ": https://www.pinterest.com/pin/720646377915446100/ | VC14 | Mikudayo | Vocaloid | expansion-09.md |
+| Miku giơ bình xịt côn trùng hét vào camera: https://www.pinterest.com/pin/70509550408983666/ | VC15 | Miku Cầm Bình Xịt Muỗi | Vocaloid | expansion-09.md |
+| Miku đội vương miện trong "World is Mine": https://in.pinterest.com/pin/597641813088015694/ | VC16 | World is Mine | Vocaloid | expansion-09.md |
+| Miku trang phục Senbonzakura: https://www.pinterest.com/pin/senbonzakura-miku--647814727625295435/ | VC17 | Senbonzakura | Vocaloid | expansion-09.md |
+| Bộ ba "Triple Baka" Miku, Teto, Neru: https://www.pinterest.com/pin/teto-neru-and-miku-in-triple-baka--313211349055545026/ | VC18 | Triple Baka | Vocaloid | expansion-09.md |
+| Bài "Rolling Girl" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/ | VC19 | Rolling Girl | Vocaloid | expansion-09.md |
+| Miku và Teto trong "Mesmerizer": https://www.pinterest.com/pin/969610994793369348/ | VC20 | Mesmerizer | Vocaloid | expansion-09.md |
+| Bài "Tetoris" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ *(bảng ghim)* | VC21 | Tetoris | Vocaloid | expansion-09.md |
+| Video hoạt hình bóng đen "Bad Apple!!" (bài của Touhou, không phải Vocaloid; giữ trong hệ vì fan hay ghép chung): https://www.pinterest.com/pin/touhou-bad-apple-hq--441845413416363749/ | VC22 | Bad Apple!! | Vocaloid | expansion-09.md |
+| Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/ | VC23 | Miku Expo: Biển Que Phát Sáng | Vocaloid | expansion-09.md |
+| "39" đọc là "san-kyu" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/ | VC-E1 | Miku 39 — Cảm Ơn Mọi Người | Vocaloid | expansion-09.md |
+| Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/ | VC-E2 | Song Ca Kagamine | Vocaloid | expansion-09.md |
+| "Triple Baka Trio — Neru, Miku, and Teto": https://www.pinterest.com/pin/333125703658613136/ | VC-E3 | Bộ Ba Ngốc Nghếch | Vocaloid | expansion-09.md |
+| Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ *(ideas)* | VC-E4 | Magical Mirai: Cả Nhà Lên Sân Khấu | Vocaloid | expansion-09.md |
+| Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/ | VC-E5 | Senbonzakura Miku | Vocaloid | expansion-09.md |
