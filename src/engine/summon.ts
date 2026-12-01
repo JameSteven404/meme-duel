@@ -92,7 +92,8 @@ export function finishSummon(s: GameState): GameEvent[] {
   const before = ps.before ?? [];
   if (ps.negated || s.cards[ps.uid]?.moveSeq !== ps.seq) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
-    return oneStep(before);
+    // Chỉ tới đây sau khi chain resolve: không mở bước mới, để hành động cuối của chain (phá quái) vẫn là bước cuối.
+    return before;
   }
   return oneStep([...before, ...succeed(s, ps)]);
 }

@@ -32,6 +32,11 @@ const EXTRA: CardDef[] = [
   // Như on-ma nhưng không đòi tag ở quái không phải Tuner.
   { id: 'on-ma-any', name: 'Ổn mà (bất kỳ)', kind: 'monster', monsterType: 'synchro', level: 4, atk: 1800, def: 1500, tags: [],
     synchroMaterials: { nonTunerMax: 1 }, effects: [] },
+  // Synchro có trigger "when" tuỳ chọn khi bị phá (lỡ thời điểm nếu việc phá không phải bước cuối).
+  { id: 'on-ma-destroyed', name: 'Ổn mà (bị phá)', kind: 'monster', monsterType: 'synchro', level: 2, atk: 1800, def: 1500, tags: [],
+    synchroMaterials: { nonTunerMax: 1 },
+    effects: [{ type: 'trigger', timing: 'when', optional: true, when: { event: 'destroyed', card: 'self' },
+      actions: [{ type: 'draw', amount: 1, side: 'self' }] }] },
 ];
 const db = [...CARDS, ...EXTRA];
 
@@ -138,6 +143,23 @@ test.each([false, true])('trigger "when" tuỳ chọn của nguyên liệu khôn
   if (s.prompt?.kind === 'zone') s = pick(s, 0);
   if (withTrap) { expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 }); s = act(s, 1, { type: 'pass' }); }
   expect(s.cards[m].zone).toBe('mmz');
+  expect(s.log.some(l => l.includes('lỡ thời điểm'))).toBe(false);
+  expect(s.prompt).toMatchObject({ kind: 'optionalTrigger', player: 0 });
+  s = passAll(pick(s, 0));
+  expect(s.players[0].hand).toHaveLength(1);
+});
+
+test('Synchro bị y-kien-hay vô hiệu rồi phá: trigger "when" tuỳ chọn khi bị phá không lỡ thời điểm', () => {
+  let s = scenario({ db, p0: { mmz: [{ id: 'mat-cuoi' }, { id: 'quai-l1' }], extra: ['on-ma-destroyed'], deck: ['vo-tri'] },
+    p1: { stz: [{ id: 'y-kien-hay', set: true, setTurn: 0 }] } });
+  const [m] = byId(s, 'on-ma-destroyed');
+  s = act(s, 0, { type: 'extraSummon', uid: m, method: 'synchro' });
+  if (s.prompt?.kind === 'materials') s = pick(s, uid(s, 0, 'mmz', 0), uid(s, 0, 'mmz', 1));
+  if (s.prompt?.kind === 'zone') s = pick(s, 0);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
+  s = act(s, 1, { type: 'activate', uid: uid(s, 1, 'stz', 0), effectIndex: 0 });
+  s = passAll(s);
+  expect(s.cards[m].zone).toBe('gy');
   expect(s.log.some(l => l.includes('lỡ thời điểm'))).toBe(false);
   expect(s.prompt).toMatchObject({ kind: 'optionalTrigger', player: 0 });
   s = passAll(pick(s, 0));
