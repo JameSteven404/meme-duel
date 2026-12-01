@@ -4,6 +4,7 @@ import { seqsOf } from './effects/actions';
 import { advancePhase } from './phases';
 import { changePosition, flipSummon, normalSummon } from './summon';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
+import { buildTriggerChain, checkSpecialWin, collectTriggers, lastStepStart, respondTrigger } from './triggers';
 import { checkWin } from './win';
 import { moveCard } from './zones';
 
@@ -47,8 +48,11 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve) thì cửa sổ phản hồi link trên cùng vẫn mở.
   if (a.type !== 'respond' && !(a.type === 'pass' && s.chain.length)) s.eventsThisStep = events;
-  // Trigger xử lý ở Task 8.
+  checkSpecialWin(s); // thắng đặc biệt chạy ngay, không qua chain
   checkWin(s);
+  collectTriggers(s, events, lastStepStart(events));
+  buildTriggerChain(s);
+  checkWin(s); // cost của trigger có thể đổi LP
   return { state: s, events };
 }
 
@@ -75,6 +79,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       continueActivation(s);
       return [];
     }
+    case 'optionalTrigger':
+    case 'triggerOrder':
+      respondTrigger(s, pr.kind, pr.options, choice);
+      return [];
     default:
       throw new IllegalActionError(`Loại lựa chọn "${pr.kind}" chưa được hỗ trợ.`);
   }

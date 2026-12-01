@@ -1,0 +1,133 @@
+import { continueActivation, eventMatches, modeOptions, speedOf } from './activate';
+import { givePriority } from './chain';
+import { runAction } from './effects/actions';
+import { evalCondition } from './effects/condition';
+import { defOf, isNegated } from './effects/filter';
+import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
+
+export type { PendingTrigger };
+
+const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
+
+/**
+ * Đưa trigger khớp các event vào s.pendingTriggers. Lá phải ngửa trên sân và không bị vô hiệu, trừ khi chính nó là lá của event.
+ * Trigger tuỳ chọn timing 'when' chỉ xếp khi event nằm ở bước cuối (index ≥ lastEventIndex); không thì lỡ thời điểm.
+ * flip: trigger bắt buộc khi chính lá được lật.
+ */
+export function collectTriggers(s: GameState, events: GameEvent[], lastEventIndex: number): void {
+  if (s.winner !== null) return;
+  events.forEach((e, i) => {
+    for (const c of Object.values(s.cards)) {
+      defOf(s, c.uid).effects.forEach((eff, k) => {
+        const self = e.card === c.uid;
+        const hit = eff.type === 'flip' ? e.type === 'flipped' && self
+          : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
+        if (!hit) return;
+        if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp && !isNegated(s, c.uid))) return;
+        if (s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return; // một lần cho mỗi bước
+        const optional = eff.type === 'trigger' && !!eff.optional;
+        if (optional && eff.timing !== 'if' && i < lastEventIndex) {
+          s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
+          return;
+        }
+        s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card });
+      });
+    }
+  });
+}
+
+/** Trigger còn kích hoạt được không: lá còn, chưa dùng oncePerTurn, condition đúng, đủ mục tiêu. */
+function canTrigger(s: GameState, t: PendingTrigger): boolean {
+  if (!s.cards[t.uid]) return false;
+  const def = defOf(s, t.uid);
+  const eff = def.effects[t.effectIndex];
+  return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(`${def.id}:${t.effectIndex}`))
+    && evalCondition(s, t.controller, eff.condition, t.uid) && modeOptions(s, t.controller, t.uid, eff).length > 0;
+}
+
+/** Đặt trigger lên chain: trả cost, thêm link rồi hỏi mode/mục tiêu. */
+function pushTrigger(s: GameState, t: PendingTrigger): void {
+  const c = s.cards[t.uid];
+  const def = defOf(s, t.uid);
+  const eff = def.effects[t.effectIndex];
+  const p = t.controller;
+  const pl = s.players[p];
+  const key = `${def.id}:${t.effectIndex}`;
+  pl.activationsThisTurn++;
+  if (eff.oncePerTurn) pl.usedOnce.push(key);
+  s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
+  const events: GameEvent[] = [];
+  for (const a of eff.cost ?? []) events.push(...runAction(s, { source: t.uid, controller: p, targets: [], isCost: true }, a));
+  const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
+  events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: kind, player: p, card: t.uid, from: c.zone });
+  s.eventsThisStep = [...s.eventsThisStep, ...events]; // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
+  s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false,
+    eventCard: t.eventCard, trigger: true });
+  continueActivation(s);
+}
+
+/**
+ * Xếp trigger đang chờ lên chain theo SEGOC: bắt buộc người có lượt, bắt buộc đối thủ, tuỳ chọn người có lượt, tuỳ chọn đối thủ.
+ * Tuỳ chọn thì hỏi optionalTrigger; một người có ≥ 2 trigger cùng nhóm thì hỏi triggerOrder. Xếp xong thì trao priority.
+ * Chỉ chạy khi không có prompt nào đang chờ; respond gọi lại qua applyAction.
+ */
+export function buildTriggerChain(s: GameState): void {
+  while (s.winner === null && !s.prompt && s.pendingTriggers.length) {
+    // Trigger không kích hoạt được (vd. không có mục tiêu) thì bỏ, không tính vào thứ tự.
+    for (const t of s.pendingTriggers.filter(t => !canTrigger(s, t)))
+      if (s.cards[t.uid]) s.log.push(`Hiệu ứng của ${defOf(s, t.uid).name} không kích hoạt được.`);
+    const pend = (s.pendingTriggers = s.pendingTriggers.filter(t => canTrigger(s, t)));
+    if (!pend.length) break;
+    const tp = s.turnPlayer, opp = (1 - tp) as PlayerId;
+    const groups: [PlayerId, boolean][] = [[tp, false], [opp, false], [tp, true], [opp, true]];
+    const [p, opt] = groups.find(([q, o]) => pend.some(t => t.controller === q && t.optional === o))!;
+    const idx = pend.flatMap((t, i) => (t.controller === p && t.optional === opt ? [i] : []));
+    const ask = idx.find(i => opt && !pend[i].accepted);
+    if (ask !== undefined) {
+      s.prompt = { id: s.nextUid++, player: p, kind: 'optionalTrigger', options: [ask], min: 0, max: 1,
+        context: { uid: pend[ask].uid, effectIndex: pend[ask].effectIndex } };
+      return;
+    }
+    if (idx.length >= 2 && !idx.every(i => pend[i].ordered)) {
+      s.prompt = { id: s.nextUid++, player: p, kind: 'triggerOrder', options: idx, min: idx.length, max: idx.length,
+        context: idx.map(i => pend[i].uid) };
+      return;
+    }
+    pushTrigger(s, pend.splice(idx[0], 1)[0]);
+  }
+  const top = s.chain[s.chain.length - 1];
+  if (s.winner === null && !s.prompt && top && s.priority === null) givePriority(s, (1 - top.controller) as PlayerId);
+}
+
+/** Trả lời optionalTrigger (chọn [i] = có, [] = không) hoặc triggerOrder (thứ tự chọn = thứ tự xếp lên chain). */
+export function respondTrigger(s: GameState, kind: 'optionalTrigger' | 'triggerOrder', options: number[], choice: number[]): void {
+  const pend = s.pendingTriggers;
+  if (kind === 'optionalTrigger') {
+    if (choice.length) pend[options[0]].accepted = true;
+    else pend.splice(options[0], 1);
+    return;
+  }
+  const picked = choice.map(i => ({ ...pend[i], ordered: true }));
+  const rest = pend.filter((_, i) => !options.includes(i));
+  rest.splice(Math.min(...options), 0, ...picked);
+  s.pendingTriggers = rest;
+}
+
+/** Thắng đặc biệt: lá trên tay có continuous + checkAlways mà condition đúng thì chạy actions ngay, không qua chain. */
+export function checkSpecialWin(s: GameState): void {
+  for (const p of [0, 1] as PlayerId[])
+    for (const u of [...s.players[p].hand]) {
+      if (s.winner !== null) return;
+      for (const eff of defOf(s, u).effects)
+        if (eff.type === 'continuous' && eff.checkAlways && evalCondition(s, p, eff.condition, u))
+          for (const a of eff.actions ?? []) runAction(s, { source: u, controller: p, targets: [] }, a);
+    }
+}
+
+/** Đầu bước cuối trong danh sách event: bỏ event dọn chain ở cuối, rồi lùi qua các event cùng lá với event cuối. */
+export function lastStepStart(events: GameEvent[]): number {
+  let i = events.length - 1;
+  while (i >= 0 && events[i].cleanup) i--;
+  while (i > 0 && !events[i - 1].cleanup && events[i - 1].card === events[i].card) i--;
+  return i;
+}

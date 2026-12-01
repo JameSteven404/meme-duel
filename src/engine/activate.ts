@@ -34,7 +34,7 @@ function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
 const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
-function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
+export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m);
     return !t || candidates(s, p, t.filter ?? {}, uid).length >= minTargets(t);
@@ -120,5 +120,6 @@ export function continueActivation(s: GameState): void {
   if (eff.modes && link.mode === undefined) return ask('mode', modeOptions(s, p, link.uid, eff), 1, 1);
   const t = targetSpec(eff, link.mode);
   if (t && link.targetSeqs === undefined) return ask('target', candidates(s, p, t.filter ?? {}, link.uid), minTargets(t), t.count ?? 1);
+  if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);
 }

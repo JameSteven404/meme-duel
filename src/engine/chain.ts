@@ -78,6 +78,6 @@ export function resolveChain(s: GameState): GameEvent[] {
     if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
       cleanup.push({ uid: link.uid, seq: c.moveSeq });
   }
-  for (const { uid, seq } of cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy'));
+  for (const { uid, seq } of cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy').map(e => ({ ...e, cleanup: true as const })));
   return events;
 }

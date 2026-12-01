@@ -26,18 +26,24 @@ export interface PlayerState {
 }
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
-export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone }
+export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
+  /** Phép/Bẫy vào mộ sau khi cả chain resolve: không tính là event cuối nên không làm trigger "khi" lỡ thời điểm. */
+  cleanup?: true }
 
 // Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
 export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
   /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. Tuỳ chọn để khớp brief Task 7. */
-  targetSeqs?: number[]; negated: boolean; eventCard?: number; mode?: number }
+  targetSeqs?: number[]; negated: boolean; eventCard?: number; mode?: number;
+  /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
+  trigger?: boolean }
 export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
   options: number[]; min: number; max: number; context?: unknown;
 };
-export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number }
+export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;
+  /** Đã trả lời "có" ở prompt optionalTrigger / đã được xếp thứ tự ở prompt triggerOrder. */
+  accepted?: boolean; ordered?: boolean }
 
 export interface GameState {
   seed: number; rng: number; db: Record<string, CardDef>; turn: number; turnPlayer: PlayerId; phase: Phase;

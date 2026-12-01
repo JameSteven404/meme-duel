@@ -60,7 +60,9 @@ test('Set nằm úp thế thủ; Flip Summon cùng lượt ném lỗi; lượt s
   const r = applyAction(s, 0, { type: 'flipSummon', uid: u });
   expect([r.state.cards[u].faceUp, r.state.cards[u].position]).toEqual([true, 'atk']);
   expect(r.events.map(e => e.type)).toContain('flipped');
-  expect(r.state.pendingTriggers).toEqual([{ uid: u, effectIndex: 0, controller: 0, optional: false }]);
+  // flip là trigger bắt buộc: lên chain ngay và hỏi mục tiêu (Task 8).
+  expect(r.state.chain).toMatchObject([{ uid: u, effectIndex: 0, controller: 0 }]);
+  expect(r.state.prompt).toMatchObject({ kind: 'target', player: 0 });
   // đã lật thì không đổi thế được nữa trong lượt
   expect(() => applyAction(r.state, 0, { type: 'changePosition', uid: u })).toThrow(IllegalActionError);
 });

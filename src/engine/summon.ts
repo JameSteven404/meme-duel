@@ -55,9 +55,6 @@ export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
   if (c.setTurn === null || c.setTurn >= s.turn) fail('Quái úp trong lượt này chưa lật được.');
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
   Object.assign(c, { faceUp: true, position: 'atk', positionChangedTurn: s.turn, summonedTurn: s.turn });
-  s.db[c.defId].effects.forEach((e, i) => {
-    if (e.type === 'flip') s.pendingTriggers.push({ uid, effectIndex: i, controller: p, optional: false });
-  });
   s.log.push(`Người chơi ${p + 1} Triệu hồi lật ${name(s, uid)}.`);
   return [{ type: 'flipped', player: p, card: uid, from: 'mmz' }, { type: 'summoned', player: p, card: uid, from: 'mmz' }];
 }
