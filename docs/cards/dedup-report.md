@@ -1,4 +1,6 @@
-# Báo cáo trùng lặp — lượt 1
+# Báo cáo trùng lặp
+
+## Lượt 1 — card-list-v1.md
 
 Ngày: 2026-12-01 · Phạm vi: `card-list-v1.md` (165 lá). **Chưa có file `docs/cards/expansion-*.md` nào lúc quét**, nên chưa so được lá mở rộng.
 
@@ -51,9 +53,51 @@ Bơ đẹp · Skill issue · Thuê bao quý khách · Hóng biến / Điểm dan
 
 Chưa lá nào trong `card-list-v1.md` dùng các meme này. Phiên card-expansion không dùng cho tới khi balance chốt.
 
+## Lượt 2 — expansion-01.md (127 lá, commit c6be201)
+
+Đã so với 165 lá v1 và so trong nội bộ file. Không có tên trùng y hệt (kiểm bằng script, bỏ qua dấu câu); script cũng liệt kê các tên chứa nhau. Trùng meme và hiệu ứng là đọc tay. `card-list-v1.md` chưa đổi so với lượt 1 nên 19 cặp ở trên vẫn mở.
+
+Mọi dòng dưới đây thuộc phiên **card-expansion**.
+
+### Mức cao
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Phiên sở hữu |
+|---|---|---|---|---|---|
+| 20 | X1–X5 (v1, Bị Phong Ấn) | X1–X5 (expansion-01, liên kết chéo) | trùng id | Đổi id lá liên kết chéo thành LC1–LC5 | card-expansion |
+| 21 | MM-E2 Mèo Chín Mạng | MM-14 Chín Mạng | a, b, c (9 counter Mạng, thay cho bị phá) | Đổi MM-14 thành **"Pate Thưởng"**: khi kích hoạt, đặt 1 counter Mạng lên mỗi quái Mèo của bạn; 1 lần/lượt đặt thêm 1 | card-expansion |
+| 22 | TT-06 Trời Lạnh Rồi… Phá Sản Đi | TT-19 Phá Sản | a, b | Đổi tên và meme TT-19 thành **"Phong Sát"** (trope phong sát), giữ hiệu ứng | card-expansion |
+| 23 | TT-05 "Nữ Nhân, Cô Đã Thu Hút…" | TT-E2 Bá Đạo Tổng Tài | c (cùng cướp 1 quái ATK thấp hơn tới End Phase) | Đổi TT-E2: tháo 1 nguyên liệu, lượt này đối thủ không thể kích hoạt hiệu ứng của quái có ATK thấp hơn lá này | card-expansion |
+| 24 | TG-06 Cuối tháng hết tiền; TG-14 Thôi xong | N18 Ví Mỏng Như Lá Lúa | a (cụm khoá "Cuối tháng / hết tiền"), c (gửi 3 lá đầu bộ rồi bốc, giống TG-14) | Đổi thành **"Bay Màu"**: gửi 2 quái Toang khác tên từ bộ xuống mộ; lượt này bạn không thể tấn công | card-expansion |
+
+### Mức vừa
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Phiên sở hữu |
+|---|---|---|---|---|---|
+| 25 | SV-13 Học Lại | N16 Học Lại Lần Ba | a, b (tag liên kết không làm hai lá cần đến nhau) | Giữ hiệu ứng, đổi N16 thành **"Cảnh Báo Học Vụ"** | card-expansion |
+| 26 | SV-07 Bạn Cùng Phòng Cũng Chín Rồi | N15 Chín Rồi | a, b, d (hai lá không nhắc nhau; N15 hồi sinh tối đa 3 sao nên không gọi được SV-07, 4 sao) | Đổi N15 thành **"Xỉu Ngang"**. Hoặc nới thành 4 sao và ghi rõ là cặp liên kết | card-expansion |
+| 27 | TL-11 Trà xanh | TT-16 Thu Mua Công Ty | c (cướp 1 quái tới End Phase, không tấn công) | Đổi TT-16: trả LP bằng nửa ATK của 1 quái đối thủ rồi dùng nó làm vật tế ngay, không chuyển quyền điều khiển trước | card-expansion |
+| 28 | MM-15 Hộp Các-tông | MM-09 Mèo Chui Vào Hộp | a | Đổi MM-09 thành **"Mèo Chất Lỏng"**, giữ hiệu ứng | card-expansion |
+| 29 | BR-16 Đọc Tên Ba Lần | BR-17 Hét Tralala | a (cùng trend gọi tên; "Tralala" lại là meme của BR-01) | Đổi BR-17 thành **"Tay Chụm Kiểu Ý"** | card-expansion |
+| 30 | Q3 Ight imma head out | N2 Tin Nhắn Đã Thu Hồi | c (Phép Nhanh, trả quái mình về tay để né mục tiêu) | Đổi N2: chọn 1 Phép/Bẫy của bạn trên sân, trả về tay ("thu hồi tin nhắn") | card-expansion |
+| 31 | TT-10 Nữ Chính Trùng Sinh | TT-E5 Tổng Tài Trùng Sinh | a (cùng trend; TT-E5 không phải dạng tiến hoá, hiệu ứng không liên quan hồi sinh) | Đổi TT-E5 thành **"Truy Thê Hoả Táng Tràng"** | card-expansion |
+
+### Ba chỗ card-expansion hỏi
+
+1. Hệ Tổng Tài quanh TL-E3: **đồng ý**, liên kết có chủ đích. Nhờ balance quyết tag `tong-tai`. Lọc tên phải so cả tên, vì "Tổng tài" nằm trong 4 tên lá khác.
+2. "Chín Rồi" và SV-07: **nên sửa**, xem cặp 26.
+3. "Học Lại Lần Ba" và "Học Lại": **nên sửa**, xem cặp 25.
+
+### Chấp nhận được
+
+- Cặp hoặc tiến hoá có chủ đích: BR-01/BR-02/BR-E1, BR-03/BR-E2, BR-06/BR-E5, MM-02/MM-E3, N5/N6, N13/N14, N19/N20, MM-18/MM-20/MM-E1 (chủ đề Con Sen).
+- Cùng chủ đề, khác chức năng: SV-05/SV-06 (tủ), SV-17/SV-18 (môn), TT-08/TT-15 (séc), N3/AH-14 (Tắt…), N22/AE-03 (tự triệu hồi khi có đồng đội).
+- Hiệu ứng cùng khuôn, mức thấp: MM-13 với các lá vô hiệu hiệu ứng chọn mục tiêu (LK-12, AH-E3) có thêm vế loại bỏ tạm; N8 với TL-09 (tung đồng xu bốc bài); SV-20 với N10 (đối thủ chọn hình phạt). Kho đã có nhiều lá vô hiệu mục tiêu, không nên thêm nữa.
+- Meme giữ chỗ ở lượt 1: card-expansion đã gỡ "Điểm danh". Tên thay thế đề xuất ở lượt 2 (Pate Thưởng, Phong Sát, Bay Màu, Cảnh Báo Học Vụ, Xỉu Ngang, Mèo Chất Lỏng, Tay Chụm Kiểu Ý, Truy Thê Hoả Táng Tràng) chưa có trong hai file bài.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
 
 - **balance:** 10 cặp mức cao (tóm tắt) và đường dẫn báo cáo.
-- **card-expansion:** đường dẫn registry, các cụm đã khoá, các meme đang giữ chỗ.
+- **card-expansion:** đường dẫn registry, các cụm đã khoá, các meme đang giữ chỗ. Đã đọc (họ trả lời kèm expansion-01).
+- **card-expansion, lượt 2:** 12 cặp cần xử lý (cặp 20–31).
