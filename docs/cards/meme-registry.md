@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…) và `expansion-17.md` (27 lá: VT…), tổng 807 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (26 lá: GI…) và `expansion-19.md` (27 lá: HY…), tổng 860 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -846,3 +846,56 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Video "Ranking ALL Dramas of 2025": https://www.youtube.com/watch?v=0EPdalI5MEM | ACN-E3 | Xếp Hạng Tất Cả Drama Năm 2025 | ACN | expansion-16.md |
 | Video "Newton's fourth law, which I cannot explain:": https://www.youtube.com/watch?v=vMy7yhfu2oI | ACN-E4 | Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được | ACN | expansion-16.md |
 | Bài đăng cộng đồng về MEGALIVE: https://www.youtube.com/post/UgkxTLr1eBpRL5aA6FICCpK28I2m9eWlPLtF | ACN-E5 | MEGALIVE | ACN | expansion-16.md |
+| Câu cửa miệng "Ehe te nandayo?" của Paimon: https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/ | GI1 | Ehe Te Nandayo?! | Genshin | expansion-18.md |
+| "Paimon is NOT emergency food": https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/ | GI2 | Paimon Không Phải Lương Thực Khẩn Cấp! | Genshin | expansion-18.md |
+| Venti "Ehe": https://www.pinterest.com/pin/791296597067162501/ | GI3 | Ehe~ (Venti) | Genshin | expansion-18.md |
+| "I'm just as broke as Zhongli": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/ | GI4 | Zhongli Quên Mang Mora | Genshin | expansion-18.md |
+| Childe "hối lộ" Zhongli bằng tiền: https://id.pinterest.com/pin/705024516670065593/ | GI5 | Childe Bao Hết | Genshin | expansion-18.md |
+| Meme "việc làm thật" của Zhongli *(khớp lỏng)*: https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/ | GI6 | Hợp Đồng Của Morax | Genshin | expansion-18.md |
+| Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/ | GI7 | Thiên Tinh! | Genshin | expansion-18.md |
+| "Boo Tao": https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/ | GI8 | Boo Tao | Genshin | expansion-18.md |
+| "Venti trộm chiêu Musou no Hitotachi của Raiden": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/ | GI9 | Musou No Hitotachi | Genshin | expansion-18.md |
+| "Nahida knows all the lore": https://www.pinterest.com/pin/681239881168609462/ | GI10 | Nahida Biết Hết Lore | Genshin | expansion-18.md |
+| Furina *(khớp lỏng; card-images cần tìm cảnh khóc)*: https://www.pinterest.com/pin/furina--93168286035516413/ | GI11 | Furina Khóc | Genshin | expansion-18.md |
+| "I am sorry Neuvillette, but we really need rain": https://in.pinterest.com/pin/931963716647304207/ | GI12 | Neuvillette Buồn Thì Trời Mưa | Genshin | expansion-18.md |
+| "Kaeya and Diluc meme": https://www.pinterest.com/pin/838373286890501345/ | GI13 | Kaeya Lại Trêu Diluc | Genshin | expansion-18.md |
+| Diluc, chủ tửu trang Dawn Winery: https://www.pinterest.com/pin/dawn-winery--825566175464370198/ | GI14 | Diluc Chủ Tửu Trang | Genshin | expansion-18.md |
+| "Klee Bomb (Jumpy Dumpty)": https://www.pinterest.com/pin/1098596902821735325/ | GI15 | Klee Ném Bom Nảy Nảy | Genshin | expansion-18.md |
+| "long qiqi is here to ruin your 50/50": https://www.pinterest.com/pin/long-qiqi-is-here-to-ruin-your-5050-in-2024--437834395042133322/ | GI16 | Long Qiqi Đến Phá 50/50 Của Bạn | Genshin | expansion-18.md |
+| "Genshin Impact Hilichurl Meme": https://de.pinterest.com/pin/genshin-impact-hilichurl-meme--838373286887056236/ | GI17 | Hilichurl | Genshin | expansion-18.md |
+| "primogem supremacy": https://www.pinterest.com/pin/primogem-supremacy--579275570849567386/ | GI18 | Cầu Nguyện | Genshin | expansion-18.md |
+| "i lost the 50/50 to diluc (my archnemesis)…": https://uk.pinterest.com/pin/i-lost-the-5050-to-diluc-my-archnemisis-and-then-did-a-single-pull-and-neuvi-came-home-in-2024--580823683225222980/ | GI19 | Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp | Genshin | expansion-18.md |
+| "Man breaks PS4 to protest Genshin Impact for copying Breath of the Wild": https://www.pinterest.com/pin/837247386960569357/ | GI20 | Genshin Không Phải Bản Sao Zelda | Genshin | expansion-18.md |
+| Ganyu, biệt danh Cocogoat: https://in.pinterest.com/pin/784400460108067257/ | GI21 | Cocogoat Tăng Ca | Genshin | expansion-18.md |
+| "Zhongli is Rex Lapis": https://www.pinterest.com/pin/123637952260294452/ | GI-E1 | Rex Lapis, Nham Thần | Genshin | expansion-18.md |
+| "Raiden Shogun Musou no Hitotachi": https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/ | GI-E2 | Raiden Shogun, Lôi Thần | Genshin | expansion-18.md |
+| Bộ Bảy Archon: https://www.pinterest.com/pin/768637861452346550/ | GI-E3 | Barbatos, Phong Thần | Genshin | expansion-18.md |
+| "Nahida Memes": https://mx.pinterest.com/pin/645703665345555087/ | GI-E4 | Nahida, Thảo Thần | Genshin | expansion-18.md |
+| Bộ Bảy Archon (edit): https://www.pinterest.com/pin/615726580333766441/ | GI-E5 | Furina, Thủy Thần | Genshin | expansion-18.md |
+| Thùng rác Belobog mà Khai Phá Giả hay lục *(merch)*: https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/ | HY1 | Khai Phá Giả Lục Thùng Rác | HoYoverse | expansion-19.md |
+| Herta "kuru kuru kururin": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/ | HY2 | Kuru Kuru Kururin! | HoYoverse | expansion-19.md |
+| "Mommy Kafka": https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/ | HY3 | Mommy Kafka | HoYoverse | expansion-19.md |
+| "Silver Wolf has gaming in her blood": https://www.pinterest.com/pin/honkai-star-rail--562457440976844891/ | HY4 | Silver Wolf Hack Game | HoYoverse | expansion-19.md |
+| March 7th *(chung)*: https://www.pinterest.com/pin/honkai-star-rail--376050637655863810/ | HY5 | March 7th Xin Chụp Một Tấm | HoYoverse | expansion-19.md |
+| Pom-Pom, trưởng tàu thỏ *(chung)*: https://www.pinterest.com/pin/pompom-from-honkai-star-rail-a-cute-conductor-bunny-honkaistarrail-pompom--48765608458378773/ | HY6 | Pom-Pom Trưởng Tàu | HoYoverse | expansion-19.md |
+| "grandpa Welt Yang": https://www.pinterest.com/pin/grandpa-welt-yang--8233211826058176/ | HY7 | Ông Nội Welt | HoYoverse | expansion-19.md |
+| "Sparkle is the goat": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/ | HY8 | Sparkle Là Goat | HoYoverse | expansion-19.md |
+| "love is in the air? wrong, let's go gambling" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ *(ideas)* | HY9 | Đi Đánh Bạc Thôi | HoYoverse | expansion-19.md |
+| Meme mèo Himeko trên tàu Astral Express: https://www.pinterest.com/pin/himeko4--634937247490420314/ | HY10 | Đoàn Tàu Astral Express | HoYoverse | expansion-19.md |
+| "Pulling for Jade" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/ | HY11 | Đi Quay Ngọc Sao | HoYoverse | expansion-19.md |
+| "i lost my 50/50 to bailu bro": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/ | HY12 | Thua 50/50 Cho Bailu Rồi | HoYoverse | expansion-19.md |
+| Meme Stellaron Hunters: "MY DAILY LOGIN BONUS!": https://www.pinterest.com/pin/hsr--21673641950230724/ | HY13 | Nhiệm Vụ Hằng Ngày | HoYoverse | expansion-19.md |
+| Bangboo: https://www.pinterest.com/pin/bangboo-zenless-zone-zero--301389400082357541/ | HY14 | Bangboo "En Nah! Ah!" | HoYoverse | expansion-19.md |
+| Nicole Demara mắt tiền: https://www.pinterest.com/pin/1115696507684124315/ | HY15 | Nicole Cháy Túi | HoYoverse | expansion-19.md |
+| "Just Another Day At The Video Store": https://www.pinterest.com/pin/4602045590254615040/ | HY16 | Tiệm Băng Đĩa Random Play | HoYoverse | expansion-19.md |
+| Ellen Joe, cô hầu gái cá mập: https://www.pinterest.com/pin/ellen-joe--118078821473894801/ | HY17 | Ellen Joe Muốn Tan Ca | HoYoverse | expansion-19.md |
+| "Literally Billy the kid": https://www.pinterest.com/pin/1094163671987915313/ | HY18 | Đúng Là Billy The Kid | HoYoverse | expansion-19.md |
+| "Kiana meme": https://www.pinterest.com/pin/kiana-meme--403212972912085365/ | HY19 | Kiana Vung Gậy Bóng Chày | HoYoverse | expansion-19.md |
+| "Elysia meme": https://www.pinterest.com/pin/elysia-meme--225602262577600614/ | HY20 | Elysia, Tiểu Tiên Hồng | HoYoverse | expansion-19.md |
+| "Bronya Zaychik: Weird Knowledge Added": https://www.pinterest.com/pin/921126930040314230/ | HY21 | Kiến Thức Kì Quái Đã Được Thêm Vào | HoYoverse | expansion-19.md |
+| "Genshin vs HSR players": https://www.pinterest.com/pin/genshin-vs-hsr-players--46936021111786039/ | HY22 | Người Chơi Genshin Vs Người Chơi HSR | HoYoverse | expansion-19.md |
+| Kafka (HSR) *(chung)*: https://www.pinterest.com/pin/honkai-star-rail-kafka--284782376429971348/ | HY-E1 | Kafka, Thợ Săn Stellaron | HoYoverse | expansion-19.md |
+| "Kuru kuru": https://www.pinterest.com/pin/kuru-kuru--693132198922330663/ | HY-E2 | Herta Thật, Không Phải Con Rối | HoYoverse | expansion-19.md |
+| Firefly *(chung)*: https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/ | HY-E3 | Firefly, SAM | HoYoverse | expansion-19.md |
+| Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/ | HY-E4 | Ẩm Nguyệt | HoYoverse | expansion-19.md |
+| "#zzz #meme #belle #wise": https://www.pinterest.com/pin/575897871125356159/ | HY-E5 | Proxy Belle Và Wise | HoYoverse | expansion-19.md |

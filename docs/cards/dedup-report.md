@@ -416,6 +416,24 @@ Registry đủ 807 lá. Script: không tên mới nào trùng y hệt; "Hóng dr
 
 **Không còn cặp nào mở trong kho 807 lá.**
 
+## Lượt 20 — expansion-18.md Genshin (26 lá, 616a7e2), expansion-19.md HoYoverse (27 lá, c9f8641); cân bằng ACN 77d0054
+
+Registry đủ 860 lá. Script: không tên mới nào trùng hoặc chứa tên cũ. Đọc tay: không dùng lại meme đã khoá. 77d0054 (expansion-16): không tạo cặp mới; ACN16 giờ có chi phí. Có 6 cặp hiệu ứng (4 cao, 2 vừa), thuộc phiên vocaloid-chiikawa-sekai. Đề xuất chưa được chấm sức mạnh.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 80 | AH-17 Chế độ không làm phiền | GI6 Hợp Đồng Của Morax | c (phạt LP khi đối thủ kích hoạt lá; tuyên bố Phép thì GI6 hơn hẳn: 500 mọi lần so với 400 lần đầu mỗi lượt) | Giữ vế tuyên bố loại: sau khi đối thủ kích hoạt 1 lá loại đó, lượt đó họ không kích hoạt thêm lá cùng loại ("khế ước chỉ cho một lần") | vừa | vocaloid-chiikawa-sekai |
+| 81 | JJ22 Is This a JoJo Reference? | GI20 Genshin Không Phải Bản Sao Zelda | c (đối thủ kích hoạt lá trùng tên lá đã dùng trong lượt: vô hiệu và phá; trùng nguyên bản cũ của ACN20 đã đổi ở cặp 79) | Bẫy Thường: khi đối thủ triệu hồi quái cùng sao với một quái bạn điều khiển ("đồ nhái"): quái của bạn +ATK bằng ATK gốc quái đó tới hết lượt kế tiếp | cao | vocaloid-chiikawa-sekai |
+| 82 | TT-03 Tài Xế Riêng | GI21 Cocogoat Tăng Ca | c (được tính là 2 vật tế cho quái Tổng Tài; GI21 chỉ số cao hơn và thêm hiệu ứng) | Bỏ vế 2 vật tế: khi bị tế để Tribute Summon quái Tổng Tài, thêm 1 Phép/Bẫy từ mộ lên tay | vừa | vocaloid-chiikawa-sekai |
+| 83 | TL-11 Trà xanh | HY3 Mommy Kafka | c (khi triệu hồi: cướp 1 quái tới 4 sao đến End Phase; cùng lỗi đã sửa ở cặp 27) | Khi được triệu hồi: đổi 1 quái đối thủ tới 4 sao sang thế thủ; lượt này bạn được dùng nó làm nguyên liệu Synchro cho quái HoYo ("ngoan, nghe lời") | cao | vocaloid-chiikawa-sekai |
+| 84 | TT-05 "Nữ Nhân, Cô Đã Thu Hút…" | HY-E1 Kafka, Thợ Săn Stellaron | c (cướp 1 quái tới End Phase; cùng lỗi đã sửa ở cặp 23 và 60) | Bỏ 2 Sức Bền: tới hết lượt kế tiếp của đối thủ, 1 quái của họ không kích hoạt được hiệu ứng và phải tấn công nếu có thể | cao | vocaloid-chiikawa-sekai |
+| 85 | RP7 Ảnh Thẻ Đẹp Trai Nhất Đồn | HY20 Elysia, Tiểu Tiên Hồng | a, c (cùng ý "đẹp quá không nỡ đánh"; quái ATK thấp hơn không được tấn công lá này) | Bỏ vế cấm tấn công: 1 lần/lượt, khi quái đối thủ tấn công lá này, hồi LP bằng nửa ATK quái đó | cao | vocaloid-chiikawa-sekai |
+
+**Những chỗ phiên viết nhờ xem:** GI15 không dùng counter Bom/C4: ổn. GI6 với TT-12: khác (nhưng GI6 trùng AH-17, cặp 80). GI18 với PJ20: khác. HY21 với PT20: liên kết có ghi rõ, hiệu ứng cùng khuôn là chủ ý: chấp nhận. HY12 với GI19 (50/50): khác loại lá và hiệu ứng: chấp nhận.
+**Mức thấp:** GI1 với DD4 và PT24 (không bị tấn công khi có quái khác); GI3 với JJ4; GI4 với DD5 và PN5; HY1 với PN7 (lấy Phép từ mộ, nhưng HY1 là quái dùng lại mỗi lượt: balance nên xem); HY12 thêm một lá phạt đối thủ tìm bài (không nên thêm), và câu chữ cần ghi rõ ai bốc 1 lá; HY18 với CKG6.
+
+**Còn mở 6 cặp: 80–85.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
