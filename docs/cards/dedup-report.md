@@ -395,6 +395,8 @@ So từng dòng bằng script: không lá nào đổi tên hay meme gốc, regis
 
 **Đã đóng cặp 76** (commit f3d632e): F1-6 khớp đề xuất, đã bỏ vế kết thúc Battle Phase và chi phí LP; không tạo trùng mới. c445078 (sửa lỗi OP5, OP22): không đổi tên hay meme gốc, không tạo cặp mới; token của OP5 giờ 3 sao 0/0 giống token "Thằng bạn" nhưng khác ràng buộc, chấp nhận được.
 
+8c11e34 (cân bằng Đấu Đồ): so từng dòng bằng script, không lá nào đổi tên hay meme gốc, không tạo cặp mới.
+
 **Không còn cặp nào mở trong kho 780 lá.**
 
 ## Đã gửi đề xuất
