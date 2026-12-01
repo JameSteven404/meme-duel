@@ -1,0 +1,984 @@
+{
+ "cards": [
+  {
+   "id": "peko-peko",
+   "code": "VT1",
+   "name": "Peko Peko",
+   "meme": "Đuôi câu \"peko\" và kiểu cười của Usada Pekora [V2][V3]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "peko-peko",
+    "name": "Peko Peko",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Usada Pekora (hololive JP gen 3) gắn đuôi \"peko\" vào câu và nổi tiếng với tiếng cười đặc trưng.",
+   "candidates": [
+    {
+     "file": "peko-peko-1.webp",
+     "url": "https://i.imgflip.com/5t7jrl.jpg",
+     "page": "https://imgflip.com/meme/351391953/Pekora-Crying",
+     "license": null,
+     "note": "Fanart Pekora (tai thỏ, tóc xanh trắng, cà rốt) há miệng kêu \"あぁぁ\", template imgflip; không có người thật",
+     "seen": true,
+     "context": null,
+     "width": 1003,
+     "height": 1416,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134086,
+     "dupOf": null
+    },
+    {
+     "file": "peko-peko-2.webp",
+     "url": "https://i.imgflip.com/6izk5d.jpg",
+     "page": "https://imgflip.com/meme/394689217/do-you-see-this-shit-peko-hololive",
+     "license": null,
+     "note": "Meme hoạt hình Pekora + Moona trên mái nhà, phụ đề \"do you see this shit peko\" (có chữ tục nhẹ)",
+     "seen": true,
+     "context": null,
+     "width": 2048,
+     "height": 1572,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 65312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "a",
+   "code": "VT2",
+   "name": "A",
+   "meme": "Lời chào một chữ \"a\" của Gawr Gura [V3]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "a",
+    "name": "A",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Gawr Gura (hololive EN Myth) mở stream bằng một tiếng \"a\" ngắn, thành meme lời chào.",
+   "candidates": [
+    {
+     "file": "a-1.webp",
+     "url": "https://i.imgflip.com/6j6rgi.png",
+     "page": "https://imgflip.com/meme/395025282/gura-a",
+     "license": null,
+     "note": "Gura trong hoodie cá mập, chữ \"a\" lớn, nền sóng; đúng meme \"a\"",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38908,
+     "dupOf": null
+    },
+    {
+     "file": "a-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Gawr_gura_ilustraci%C3%B3n.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Gawr_gura_ilustración.png",
+     "license": "CC BY 4.0",
+     "note": "Fanart vẽ tay đơn giản Gura nói \"A\" trong bóng thoại; nhỏ nhưng có license",
+     "seen": true,
+     "context": null,
+     "width": 377,
+     "height": 335,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14258,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "senpai-tax",
+   "code": "VT3",
+   "name": "Senpai Tax",
+   "meme": "Gura đặt ra \"senpai tax\" trong collab Minecraft, và lần \"giết senpai\" trên server Nhật [V2]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "senpai-tax",
+    "name": "Senpai Tax",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Trong collab Minecraft với server JP, Gura đòi \"senpai tax\" và vô tình giết senpai.",
+   "candidates": [
+    {
+     "file": "senpai-tax-1.webp",
+     "url": "https://i.imgflip.com/4h1xwm.png",
+     "page": "https://imgflip.com/meme/270508774/Gawr-Gura",
+     "license": null,
+     "note": "Chân dung Gura hoodie cá mập mỉm cười; chỉ minh hoạ nhân vật, không có cảnh senpai tax",
+     "seen": true,
+     "context": null,
+     "width": 498,
+     "height": 497,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33152,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doog",
+   "code": "VT4",
+   "name": "Doog",
+   "meme": "Biệt danh \"doog\" và câu đòi \"yubi yubi\" của Inugami Korone [V2][KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "doog",
+    "name": "Doog",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Inugami Korone (hololive GAMERS) bị fan gọi là \"doog\" và hay đòi \"yubi yubi\" (ngón tay).",
+   "candidates": [
+    {
+     "file": "doog-1.webp",
+     "url": "https://i.imgflip.com/am2sx4.jpg",
+     "page": "https://imgflip.com/meme/641744104/Inugami-Korone-Chibi",
+     "license": null,
+     "note": "Korone dạng chó chibi lè lưỡi (kẹp xương, bím tóc) — rất hợp \"doog\"",
+     "seen": true,
+     "context": null,
+     "width": 431,
+     "height": 452,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14776,
+     "dupOf": null
+    },
+    {
+     "file": "doog-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Inugami_Korone_2021.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Inugami_Korone_2021.png",
+     "license": "CC BY 3.0",
+     "note": "Ảnh chụp model Live2D chính thức của Korone, nền Sonic Green Hill",
+     "seen": true,
+     "context": null,
+     "width": 609,
+     "height": 714,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64232,
+     "dupOf": null
+    },
+    {
+     "file": "doog-3.webp",
+     "url": "https://i.imgflip.com/7apd3l.png",
+     "page": "https://imgflip.com/meme/441242769/Inugami-Korone-dog-vtuber",
+     "license": null,
+     "note": "Fanart Korone giơ tay kiểu chó, cười",
+     "seen": true,
+     "context": null,
+     "width": 560,
+     "height": 999,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 82670,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ahoy",
+   "code": "VT5",
+   "name": "Ahoy!",
+   "meme": "Lời chào \"Ahoy!\" của thuyền trưởng Houshou Marine; meme \"ai muốn vào hololive phải giả giọng Marine\" [V2]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "ahoy",
+    "name": "Ahoy!",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Houshou Marine chào \"Ahoy!\"; meme ai vào hololive cũng phải giả giọng Marine.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh 2D sạch: imgflip không có template Marine; Commons chỉ có ảnh xe itasha đông người qua đường / art gợi cảm; reddit, KYM bị chặn.",
+   "failed": []
+  },
+  {
+   "id": "elite",
+   "code": "VT6",
+   "name": "Elite",
+   "meme": "\"Elite\" và \"Elite English\" của Sakura Miko; Tứ Thiên Vương trên server Minecraft [V2]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "elite",
+    "name": "Elite",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Sakura Miko tự xưng \"elite miko\", tiếng Anh \"Elite English\" thành meme.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh Miko 2D phù hợp (imgflip/Commons không có; reddit, KYM bị chặn).",
+   "failed": []
+  },
+  {
+   "id": "shuba-shuba",
+   "code": "VT7",
+   "name": "Shuba Shuba",
+   "meme": "Tiếng \"Shuba shuba\" của Oozora Subaru [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "shuba-shuba",
+    "name": "Shuba Shuba",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Oozora Subaru phát ra tiếng \"shuba shuba\"; fan biến thành \"Shuba duck\" (vịt đội mũ lưỡi trai).",
+   "candidates": [
+    {
+     "file": "shuba-shuba-1.webp",
+     "url": "https://i.imgflip.com/6ubvne.png",
+     "page": "https://imgflip.com/meme/413739770/Shuba-Duck",
+     "license": null,
+     "note": "Vịt trắng đội mũ lưỡi trai đỏ-xanh của Subaru — đúng Shuba duck",
+     "seen": true,
+     "context": null,
+     "width": 521,
+     "height": 610,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14596,
+     "dupOf": null
+    },
+    {
+     "file": "shuba-shuba-2.webp",
+     "url": "https://i.imgflip.com/59hxr2.jpg",
+     "page": "https://imgflip.com/meme/318284318/Shuba-Duck",
+     "license": null,
+     "note": "Bản Shuba duck nhỏ, nền kem",
+     "seen": true,
+     "context": null,
+     "width": 164,
+     "height": 200,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5536,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "comet",
+   "code": "VT8",
+   "name": "Comet",
+   "meme": "\"Comet\" và biệt danh \"Suicopath\" của Hoshimachi Suisei [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "comet",
+    "name": "Comet",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Hoshimachi Suisei — \"sao chổi\" của hololive, bị gọi \"Suicopath\" vì vẻ dễ thương nhưng đáng sợ.",
+   "candidates": [
+    {
+     "file": "comet-1.webp",
+     "url": "https://i.imgflip.com/6m52k1.jpg",
+     "page": "https://imgflip.com/meme/399985201/Sweet-to-Psychopath-Hoshimachi-Suisei",
+     "license": null,
+     "note": "Hai khung Suisei cười dễ thương vs mặt tối cầm dao (máu vẽ hoạt hình) — đúng meme Suicopath",
+     "seen": true,
+     "context": null,
+     "width": 704,
+     "height": 499,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38438,
+     "dupOf": null
+    },
+    {
+     "file": "comet-2.webp",
+     "url": "https://i.imgflip.com/5of5c0.jpg",
+     "page": "https://imgflip.com/meme/343348416/Hoshimachi-Suisei",
+     "license": null,
+     "note": "Fanart Suisei đội vương miện nền vũ trụ, an toàn hơn",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 126770,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "i-m-a-fox-not-a-cat",
+   "code": "VT9",
+   "name": "I'm a Fox, Not a Cat",
+   "meme": "Câu đính chính \"I'm a fox, not a cat!\" của Shirakami Fubuki [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "i-m-a-fox-not-a-cat",
+    "name": "I'm a Fox, Not a Cat",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Shirakami Fubuki hay bị gọi là mèo và luôn cãi \"I'm a fox, not a cat!\".",
+   "candidates": [
+    {
+     "file": "i-m-a-fox-not-a-cat-1.webp",
+     "url": "https://i.imgflip.com/4ovcqz.jpg",
+     "page": "https://imgflip.com/meme/283638347/Fubuki-pogchamp",
+     "license": null,
+     "note": "Fanart Fubuki (tai cáo trắng) giơ tay; minh hoạ nhân vật",
+     "seen": true,
+     "context": null,
+     "width": 850,
+     "height": 1202,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 164658,
+     "dupOf": null
+    },
+    {
+     "file": "i-m-a-fox-not-a-cat-2.webp",
+     "url": "https://i.imgflip.com/51jslf.jpg",
+     "page": "https://imgflip.com/meme/304934019/Shirakami-Fubuki-glasses",
+     "license": null,
+     "note": "Template 4 ô Fubuki đeo kính",
+     "seen": true,
+     "context": null,
+     "width": 1628,
+     "height": 1151,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 34282,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ground-pound",
+   "code": "VT10",
+   "name": "Ground Pound",
+   "meme": "\"Ground pound\" của Amelia Watson [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "ground-pound",
+    "name": "Ground Pound",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Amelia Watson (hololive EN) với meme \"ground pound\".",
+   "candidates": [
+    {
+     "file": "ground-pound-1.webp",
+     "url": "https://i.imgflip.com/8w10pr.png",
+     "page": "https://imgflip.com/meme/537524703/Amelia-Watson",
+     "license": null,
+     "note": "Amelia mũ thám tử cầm kính lúp, nền đen; minh hoạ nhân vật, không có cảnh ground pound",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55976,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kusa",
+   "code": "VT11",
+   "name": "草 (Kusa)",
+   "meme": "\"草 / kusa\" (cười trong tiếng Nhật), văn hoá chat VTuber [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "kusa",
+    "name": "草 (Kusa)",
+    "kind": "trap",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "\"草\" (kusa = cỏ) là cách viết \"cười\" kiểu w của Nhật, phổ biến trong chat VTuber.",
+   "candidates": [
+    {
+     "file": "kusa-1.webp",
+     "url": "https://i.imgflip.com/6izlc2.png",
+     "page": "https://imgflip.com/meme/394690754/HEHEHAHA-okayu-hololive",
+     "license": null,
+     "note": "Okayu cười điên \"HEHEHAHA\" mắt đỏ — minh hoạ tiếng cười, không có chữ 草",
+     "seen": true,
+     "context": null,
+     "width": 459,
+     "height": 335,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22518,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "superchat-doc-ten",
+   "code": "VT12",
+   "name": "Superchat Đọc Tên",
+   "meme": "Superchat và cảnh VTuber đọc tên người donate [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "superchat-doc-ten",
+    "name": "Superchat Đọc Tên",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Superchat: người xem trả tiền để tin nhắn nổi bật, VTuber đọc tên cảm ơn.",
+   "candidates": [
+    {
+     "file": "superchat-doc-ten-1.webp",
+     "url": "https://i.imgflip.com/6izjtz.png",
+     "page": "https://imgflip.com/meme/394688807/nene-hololive-shut-up-and-take-my-money",
+     "license": null,
+     "note": "Momosuzu Nene cầm tiền, chữ \"SHUT UP AND TAKE MY MONEY!\" — hợp chủ đề donate",
+     "seen": true,
+     "context": null,
+     "width": 1500,
+     "height": 1125,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 69356,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "clip-cat-dung-luc",
+   "code": "VT13",
+   "name": "Clip Cắt Đúng Lúc",
+   "meme": "Clipper cắt và dịch khoảnh khắc stream [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "clip-cat-dung-luc",
+    "name": "Clip Cắt Đúng Lúc",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Clipper cắt và dịch khoảnh khắc stream VTuber.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh minh hoạ đúng chủ đề clipper.",
+   "failed": []
+  },
+  {
+   "id": "collab",
+   "code": "VT14",
+   "name": "Collab",
+   "meme": "Collab giữa các VTuber [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "collab",
+    "name": "Collab",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Collab giữa các VTuber.",
+   "candidates": [
+    {
+     "file": "collab-1.webp",
+     "url": "https://i.imgflip.com/6p1wag.jpg",
+     "page": "https://imgflip.com/meme/404875960/Hololive-the-boys",
+     "license": null,
+     "note": "Nhóm VTuber hololive ngồi xem cùng nhau, phong cách anime — không khí collab",
+     "seen": true,
+     "context": null,
+     "width": 852,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36520,
+     "dupOf": null
+    },
+    {
+     "file": "collab-2.webp",
+     "url": "https://i.imgflip.com/6izb7b.png",
+     "page": "https://imgflip.com/meme/394677623/hololive",
+     "license": null,
+     "note": "Suisei và Coco 3D ngồi cạnh nhau (2 khung)",
+     "seen": true,
+     "context": null,
+     "width": 460,
+     "height": 496,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57744,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ra-mat-3d",
+   "code": "VT15",
+   "name": "Ra Mắt 3D",
+   "meme": "Sự kiện ra mắt model 3D [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "ra-mat-3d",
+    "name": "Ra Mắt 3D",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Ra mắt model 3D là sự kiện lớn của VTuber.",
+   "candidates": [
+    {
+     "file": "ra-mat-3d-1.webp",
+     "url": "https://i.imgflip.com/6k9428.png",
+     "page": "https://imgflip.com/meme/396814544/VTuber",
+     "license": null,
+     "note": "Model 3D Kizuna AI (VTuber 3D đời đầu) chính diện",
+     "seen": true,
+     "context": null,
+     "width": 477,
+     "height": 485,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24130,
+     "dupOf": null
+    },
+    {
+     "file": "ra-mat-3d-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Kizuna_AI_artwork.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Kizuna_AI_artwork.png",
+     "license": "CC BY-SA 3.0",
+     "note": "Artwork Kizuna AI vẫy tay, nền trong suốt; bản lớn",
+     "seen": true,
+     "context": null,
+     "width": 4836,
+     "height": 4976,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 146406,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "graduation",
+   "code": "VT16",
+   "name": "Graduation",
+   "meme": "Khái niệm \"tốt nghiệp\" (graduation) trong cộng đồng VTuber, không nhắc người cụ thể [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "graduation",
+    "name": "Graduation",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "\"Tốt nghiệp\" = VTuber giải nghệ.",
+   "candidates": [],
+   "skip": "Commons bị rate-limit (429), không lấy được ảnh minh hoạ khái niệm; không dùng người cụ thể.",
+   "failed": []
+  },
+  {
+   "id": "livestream-bat-dau",
+   "code": "VT17",
+   "name": "Livestream Bắt Đầu!",
+   "meme": "Màn chờ \"stream starting soon\" [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "livestream-bat-dau",
+    "name": "Livestream Bắt Đầu!",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Màn chờ \"stream starting soon\".",
+   "candidates": [],
+   "skip": "Template imgflip \"Stream is starting\" tải lỗi, không tìm được ảnh thay.",
+   "failed": []
+  },
+  {
+   "id": "neuro-sama",
+   "code": "VT18",
+   "name": "Neuro-sama",
+   "meme": "VTuber AI Neuro-sama và câu \"Filtered.\" [V4]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "neuro-sama",
+    "name": "Neuro-sama",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vtuber"
+    ]
+   },
+   "origin": "Neuro-sama là VTuber AI do Vedal tạo; câu bị lọc hiện \"Filtered.\"",
+   "candidates": [
+    {
+     "file": "neuro-sama-1.webp",
+     "url": "https://i.imgflip.com/a211am.png",
+     "page": "https://imgflip.com/meme/608069326/Neuro-sama",
+     "license": null,
+     "note": "Model Live2D Neuro-sama đứng chính diện (tóc nâu, nơ đỏ, áo len vàng), nền đen",
+     "seen": true,
+     "context": null,
+     "width": 353,
+     "height": 595,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35174,
+     "dupOf": null
+    },
+    {
+     "file": "neuro-sama-2.webp",
+     "url": "https://i.imgflip.com/ahj6po.jpg",
+     "page": "https://imgflip.com/meme/634110396/Neuro-sama",
+     "license": null,
+     "note": "Neuro-sama bản nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 197,
+     "height": 255,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15376,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "heart-heart-heart",
+   "code": "VT19",
+   "name": "Heart Heart Heart",
+   "meme": "Tật nói \"heart heart heart…\" của Neuro-sama [V4]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "heart-heart-heart",
+    "name": "Heart Heart Heart",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Neuro-sama từng lặp \"heart heart heart…\" do lỗi lặp chữ.",
+   "candidates": [
+    {
+     "file": "heart-heart-heart-1.webp",
+     "url": "https://i.imgflip.com/agjbwt.png",
+     "page": "https://imgflip.com/meme/632437517/Neuro-sama-Sleeping",
+     "license": null,
+     "note": "Neuro-sama ngủ trong chăn hoạ tiết trái tim — minh hoạ, không có chữ heart",
+     "seen": true,
+     "context": null,
+     "width": 402,
+     "height": 369,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22810,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "con-rua-lap-trinh",
+   "code": "VT20",
+   "name": "Con Rùa Lập Trình",
+   "meme": "Avatar con rùa của người tạo Neuro-sama [V5]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "con-rua-lap-trinh",
+    "name": "Con Rùa Lập Trình",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Vedal, người tạo Neuro-sama, dùng avatar con rùa xanh.",
+   "candidates": [
+    {
+     "file": "con-rua-lap-trinh-1.webp",
+     "url": "https://i.imgflip.com/afpojf.png",
+     "page": "https://imgflip.com/meme/631054203/VedalReaction",
+     "license": null,
+     "note": "Avatar rùa xanh 3D của Vedal đội mũ tiệc trong phòng Neuro — đúng con rùa",
+     "seen": true,
+     "context": null,
+     "width": 384,
+     "height": 362,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23202,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cover-bai-vocaloid",
+   "code": "VT21",
+   "name": "Cover Bài Vocaloid",
+   "meme": "VTuber hát cover bài Vocaloid trong karaoke stream [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "cover-bai-vocaloid",
+    "name": "Cover Bài Vocaloid",
+    "kind": "spell",
+    "tags": [
+     "vocaloid",
+     "vtuber"
+    ]
+   },
+   "origin": "VTuber hát cover Vocaloid trong karaoke stream.",
+   "candidates": [
+    {
+     "file": "cover-bai-vocaloid-1.webp",
+     "url": "https://i.imgflip.com/37ln1x.png",
+     "page": "https://imgflip.com/meme/194165493/Hatsune-Miku-holding-a-sign",
+     "license": null,
+     "note": "Hatsune Miku cầm bảng trắng — minh hoạ Vocaloid, không phải VTuber",
+     "seen": true,
+     "context": null,
+     "width": 853,
+     "height": 895,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 120408,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "unicorn",
+   "code": "VT22",
+   "name": "Unicorn",
+   "meme": "Meme fan \"unicorn\" trong cộng đồng VTuber [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "kind": "trap",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "\"Unicorn\" = fan chỉ muốn idol/VTuber nữ không dính dáng tới nam.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh meme unicorn VTuber (KYM bị chặn).",
+   "failed": []
+  },
+  {
+   "id": "holo-collab-lon",
+   "code": "VT-E1",
+   "name": "Holo Collab Lớn",
+   "meme": "Collab nhiều thành viên [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "holo-collab-lon",
+    "name": "Holo Collab Lớn",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Collab nhiều thành viên.",
+   "candidates": [
+    {
+     "file": "holo-collab-lon-1.webp",
+     "url": "https://i.imgflip.com/8nfa0w.jpg",
+     "page": "https://imgflip.com/meme/523073408/holomyth-hololive-myth-english-en-1",
+     "license": null,
+     "note": "Banner 5 thành viên HoloMyth (Kiara, Calli, Ame, Ina, Gura) cạnh nhau",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 576,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 131548,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "superchat-do",
+   "code": "VT-E2",
+   "name": "Superchat Đỏ",
+   "meme": "Superchat mức cao nhất [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "superchat-do",
+    "name": "Superchat Đỏ",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Superchat đỏ mức cao nhất.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh superchat đỏ riêng (có thể dùng chung ảnh Nene \"take my money\" của VT12).",
+   "failed": []
+  },
+  {
+   "id": "doi-3d-live",
+   "code": "VT-E3",
+   "name": "Đội 3D Live",
+   "meme": "Concert 3D [KĐ]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "doi-3d-live",
+    "name": "Đội 3D Live",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Concert 3D của VTuber.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh concert 3D sạch (Commons rate-limit).",
+   "failed": []
+  },
+  {
+   "id": "gen-cung-debut",
+   "code": "VT-E4",
+   "name": "Gen Cùng Debut",
+   "meme": "Các thành viên cùng \"gen\" ra mắt [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "gen-cung-debut",
+    "name": "Gen Cùng Debut",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Các thành viên cùng gen debut.",
+   "candidates": [
+    {
+     "file": "gen-cung-debut-1.webp",
+     "url": "https://i.imgflip.com/6izoro.jpg",
+     "page": "https://imgflip.com/meme/394695204/gen-1-shocked-hololive",
+     "license": null,
+     "note": "Ba thành viên hololive cùng sốc kiểu manga, template \"gen 1 shocked\"",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73448,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "clip-viral-1-trieu-view",
+   "code": "VT-E5",
+   "name": "Clip Viral 1 Triệu View",
+   "meme": "Clip dịch lan khắp mạng [V1]",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "clip-viral-1-trieu-view",
+    "name": "Clip Viral 1 Triệu View",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Clip dịch lan khắp mạng.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh minh hoạ đúng chủ đề.",
+   "failed": []
+  }
+ ]
+}
