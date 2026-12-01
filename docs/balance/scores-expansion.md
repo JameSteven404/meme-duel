@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), `docs/cards/expansion-08.md` (26 lá F1; đề xuất **chưa áp**), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), `docs/cards/expansion-08.md` (26 lá F1; đề xuất **chưa áp**), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm `docs/cards/expansion-11.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-12.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1081,6 +1081,284 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 10 — Hệ Chiikawa
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| CW1 | Chiikawa Khóc | Q L2 | 1300 | 1590 | +22% | **Luật Khóc (áp cho cả hệ):** chặn cả hiệu ứng phá thì mỗi quái 2 sao có 1 lần miễn phá mỗi lượt, kể cả trước "Chiến Tranh Meme" hay Raigeki-loại. Chỉ chặn **đòn tấn công** (hiệu ứng phá dành cho "Mắt Rưng Rưng"). Với luật đó lá này +11%. | 1440 | +11% | ổn |
+| CW2 | Nantoka Nare! (Rồi Sẽ Ổn Thôi!) | Q L3 | 1900 | 2060 | +8% | — | 2060 | +8% | ổn |
+| CW3 | Hachiware Ôm Đàn Hát | Q L3 | 1900 | 1803 | -5% | — | 1803 | -5% | ổn |
+| CW4 | Ura! Yaha! | Q L3 | 1900 | 2030 | +7% | +7%: không quá mạnh — kỳ vọng chỉ ~0.33 quái bị phá, và 1/6 tự mất lá. Giữ. | 2030 | +7% | ổn |
+| CW5 | Usagi Cướp Đồ Ăn | Q L2 | 1300 | 1206 | -7% | — | 1206 | -7% | ổn |
+| CW6 | Momonga Đòi Được Khen | Q L2 | 1300 | 1912 | +47% | Thân 2 sao 900 ATK + Khóc + đốt (+47%). 900/700 → 600/500; Khóc theo luật mới (chỉ chặn đòn tấn công). | 1362 | +5% | ổn |
+| CW7 | Rakko Ăn Parfait | Q L6 | 3400 | 4172 | +23% | Quái 6 sao tự gọi không cần tế + tìm bài mỗi lần thắng trận (+23%). 2400/1800 → 2200/1600. | 3872 | +14% | ổn |
+| CW8 | Kurimanju "Puhaa!" | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| CW9 | Shisa Làm Thêm Ở Tiệm Ramen | Q L3 | 1900 | 1925 | +1% | — | 1925 | +1% | ổn |
+| CW10 | Kani | Q L1 | 700 | 1100 | +57% | Lá 1 sao = 2 nguyên liệu Link (+57%; cùng khuôn CKG10 đã bỏ vế bốc bài). 500/500 → 300/300. Vẫn +14% vì ngân sách 1 sao nhỏ. | 800 | +14% | ổn |
+| CW11 | Áo Giáp Lao Động | Q L4 | 2500 | 2960 | +18% | Cùng "Nhổ Cỏ" là bốc 1 mỗi lượt trên thân 4 sao chỉ số đầy đủ (+18%). DEF 1800 → 1400. | 2760 | +10% | ổn |
+| CW12 | Kimera | Q L4 | 2500 | 1680 | -33% | Điểm thấp (−33%) nhưng **lỗi thiết kế:** quái đặt sang sân đối thủ thì đối thủ dùng được — đánh bạn 1800, tế để Tribute Summon (Tổng Tài), làm nguyên liệu Xyz hạng 4 / Link. Thêm: "khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế và không làm nguyên liệu, trừ cho quái Chiikawa". "Bốc 4 lá" mà phiên Chiikawa lo không xảy ra: 1 Kimera không thể vừa bị phá trong chiến đấu vừa làm nguyên liệu cho "Hachiware Hóa Kimera". | 2080 | -17% | yếu |
+| CW13 | Nhổ Cỏ | Phép continuous | 650 | 635 | -2% | — | 635 | -2% | ổn |
+| CW14 | Kỳ Thi Thảo Phạt Cấp 5 | Phép field | 650 | 800 | +23% | +500 → +300 ATK (+23%). | 640 | -2% | ổn |
+| CW15 | Cây Chĩa Sasumata | Phép equip | 500 | 665 | +33% | +700/+1200 → +500/+900 (+33%). | 490 | -2% | ổn |
+| CW16 | Nanka Chiisakute Kawaii Yatsu | Phép normal | 500 | 585 | +17% | +17%: lá tìm bài của hệ; chấp nhận. | 585 | +17% | mạnh |
+| CW17 | Ôm Nhau Đông Đủ | Bẫy normal | 550 | 540 | -2% | — | 540 | -2% | ổn |
+| CW18 | Mắt Rưng Rưng | Bẫy counter | 500 | 575 | +15% | — | 575 | +15% | ổn |
+| CW19 | Ramen Rou Lấy Rồi!! | Phép normal | 500 | 410 | -18% | Hơi yếu (−18%); giữ. | 410 | -18% | yếu |
+| CW20 | Chui Vào Chăn | Phép quickplay | 450 | 595 | +32% | Bảo vệ 2 quái khỏi mọi kiểu phá (+33%). Chỉ không bị phá **bởi chiến đấu**. | 500 | +11% | ổn |
+| CW-E1 | Đội Thảo Phạt Ba Người | Link-3 | 3300 | 3270 | -1% | — | 3270 | -1% | ổn |
+| CW-E2 | Chiikawa Nổi Giận | Link-2 | 2200 | 1760 | -20% | Yếu (−20%). ATK gốc 1200 → 1400. | 1960 | -11% | ổn |
+| CW-E3 | Chiikawa Và Hachiware | Link-2 | 2200 | 2200 | 0% | — | 2200 | 0% | ổn |
+| CW-E4 | Rakko Hạng Nhất Bảng Thảo Phạt | Link-4 | 4400 | 3580 | -19% | Thấp trên giấy (−19%) nhưng "đánh mọi quái" là dọn sân; giữ. | 3580 | -19% | yếu |
+| CW-E5 | Hachiware Hóa Kimera | Link-2 | 2200 | 2200 | 0% | 0%. Ghi chú: cho đối thủ bốc 1 cũng giúp bộ Phong Ấn đối diện; chấp nhận vì nhỏ. | 2200 | 0% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 10 — Hệ Chiikawa</summary>
+
+- **CW1** 500/800 · Có thể Khóc (chặn đòn tấn công HOẶC hiệu ứng phá, 1 lần/lượt) +450; bốc 1 ×0.6 (làm nguyên liệu Link khi có Dũng Cảm) +240
+- **CW2** 1200/1000 · gọi 1 quái từ bộ ×0.6 (cần "Chiikawa Khóc") +360
+- **CW3** 1000/1200 · hồi 500 + 1 Dũng Cảm khi bạn Khóc ×0.9 +203
+- **CW4** 1400/600 · xúc xắc: 1/3 phá 1 quái, 1/3 bốc 1, 1/6 phá Phép/Bẫy, 1/6 tự phá +330
+- **CW5** 1000/300 · xúc xắc: lẻ đối thủ bỏ 1 / chẵn bạn bỏ 1 ×0.75 +56
+- **CW6** 900/700 · Có thể Khóc (chặn đòn tấn công HOẶC hiệu ứng phá, 1 lần/lượt) +450; đốt 300 ×0.9 (mỗi lần Khóc) +162; tag chéo +100; khó làm nguyên liệu Link -50
+- **CW7** 2400/1800 · tự triệu hồi đặc biệt (khả năng 0.6) +300; tìm 1 lá từ bộ ×1.0499999999999998 (mỗi lần phá quái trong chiến đấu) +472; tag chéo +100
+- **CW8** 1200/1600 · hồi 600 LP ×2 +300; 2 tag chéo +100
+- **CW9** 1000/1400 · bỏ 2 Cỏ: tìm 1 Phép ×1.5 +225
+- **CW10** 500/500 · tính là 2 nguyên liệu Link +350
+- **CW11** 1500/1800 · bốc 1 ×1.4 (mỗi lượt có đặt Cỏ (Nhổ Cỏ)) +560
+- **CW12** 1800/0 · gửi thân 1800 ATK sang đối thủ (họ đánh / tế / làm nguyên liệu được) -600; bốc 2 ×0.6 (bị quái Chiikawa phá trong chiến đấu) +480
+- **CW13** 1 Cỏ ×3.9 (1–2 Cỏ mỗi lượt) +585; đổi 3 Cỏ lấy 1 quái +50
+- **CW14** +500 ATK cho cả hệ +400; thắng quái mạnh hơn: 2 Cỏ hoặc bốc 1 ×1 +400
+- **CW15** +700 ATK lâu dài +490; +500 ATK lâu dài ×0.5 (thêm +500 cho quái ≤2 sao) +175
+- **CW16** tìm 1 lá từ bộ +450; tìm 1 lá từ bộ ×0.3 (không có quái: tìm 2) +135
+- **CW17** hồi sinh 2 ×0.6 +540
+- **CW18** vô hiệu 1 hiệu ứng bất kỳ ×0.5 (chỉ lá phá quái Chiikawa) +375; Dũng Cảm cho mọi quái Chiikawa (~2) +200
+- **CW19** hồi 1000 LP +250; bốc 1 ×0.4 (cần Shisa) +160
+- **CW20** 1 quái về thủ + không bị phá 1 lượt ×1.7 +595
+- **CW-E1** 2400/LINK · quái được chỉ tới Khóc thêm 1 lần ×1.5 +450; bốc 1 ×1.05 +420
+- **CW-E2** 1200/LINK · +400/Dũng Cảm của nguyên liệu (~2) +560
+- **CW-E3** 1600/LINK · quái Chiikawa được chỉ tới không bị nhắm +300; 1 Cỏ ×2 +300
+- **CW-E4** 3000/LINK · đánh mọi quái đối thủ ×0.5 +400; 2 Cỏ ×0.6 +180
+- **CW-E5** 1800/LINK · bạn bốc 2, đối thủ bốc 1 +400
+
+</details>
+
+## Mở rộng 11 — Hệ Project Sekai
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| PJ1 | Hoshino Ichika | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
+| PJ2 | Tenma Saki | Q L3 | 1900 | 1940 | +2% | — | 1940 | +2% | ổn |
+| PJ3 | Shizuku Lạc Đường | Q L4 | 2500 | 2600 | +4% | Ổn; lưu ý lá vắng mặt suốt lượt đối thủ nên không chặn đòn được. | 2600 | +4% | ổn |
+| PJ4 | Airi Không Bỏ Cuộc | Q L3 | 1900 | 2330 | +23% | Quái 3 sao bị phá là gọi quái từ bộ (+23%). 1300/1100 → 1100/900. | 2030 | +7% | ổn |
+| PJ5 | Akito Và Thẻ Một Sao | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| PJ6 | Toya Mất Full Combo | Q L4 | 2500 | 2595 | +4% | — | 2595 | +4% | ổn |
+| PJ7 | Tenma Tsukasa, Ngôi Sao Tương Lai! | Q L4 | 2500 | 2620 | +5% | — | 2620 | +5% | ổn |
+| PJ8 | Wonderhoy! | Q L3 | 1900 | 1920 | +1% | — | 1920 | +1% | ổn |
+| PJ9 | Rui Và Phát Minh Nổ Tung | Q L4 | 2500 | 2700 | +8% | Điểm ổn (+8%) nhưng có vòng lặp: phá "Airi Không Bỏ Cuộc" (PJ4, bị phá thì gọi quái từ bộ) hoặc "Toya" là mỗi lượt +1 lá. Đổi chi phí thành **gửi** 1 lá khác của bạn xuống mộ (không tính là bị phá). | 2475 | -1% | ổn |
+| PJ10 | Nene-Robo | Q L2 | 1300 | 1275 | -2% | — | 1275 | -2% | ổn |
+| PJ11 | Kanade Không Ngủ | Q L4 | 2500 | 3040 | +22% | Đặt Combo ở End Phase của **cả hai** người (~6 Combo / 3 vòng, +22%), Full Combo quá nhanh. Chỉ End Phase **của bạn**. | 2645 | +6% | ổn |
+| PJ12 | Mafuyu Mắt Vô Hồn | Q L4 | 2500 | 3300 | +32% | Tường không chết trong chiến đấu với chỉ số cao + gọi "25-ji" (Synchro 8 sao vô hiệu hiệu ứng) không cần Tuner (+32%). 1600/1600 → 1400/1000. **Luật:** quái Extra Deck gọi "bỏ qua điều kiện" không được tính là triệu hồi đúng cách, nên rời sân rồi thì không hồi sinh được; engine cần cờ này. | 2800 | +12% | ổn |
+| PJ13 | Miku Sekai Lớp Học | Q L2 | 1300 | 1740 | +34% | Tuner 2 sao vừa sinh Combo vừa bốc bài (+34%). 800/800 → 500/500. | 1290 | -1% | ổn |
+| PJ14 | Miku Sekai Sân Khấu | Q L3 | 1900 | 2250 | +18% | DEF 1000 → 600 (+18%). Cùng khuôn "gọi từ tay + đổi mục tiêu" với CKG13 (expansion-07); phiên dedup có thể xét. | 2050 | +8% | ổn |
+| PJ15 | Miku Sekai Đường Phố | Q L3 | 1900 | 1925 | +1% | — | 1925 | +1% | ổn |
+| PJ16 | KAITO Sekai Xứ Sở Diệu Kỳ | Q L2 | 1300 | 1788 | +38% | Tuner 2 sao hồi máu mỗi lượt + lấy lại bài (+38%). 700/900 → 500/500. | 1388 | +7% | ổn |
+| PJ17 | Miku Sekai Trống Rỗng | Q L1 | 700 | 1100 | +57% | Lá 1 sao (+57%, kiểu "Mặt cười :)"). 400/400 → 200/200. | 800 | +14% | ổn |
+| PJ18 | Live! Cả Unit Lên Sân Khấu | Phép normal | 500 | 910 | +82% | 1 lá ra 3 thân quái (+82%). Tối đa **2** quái (1 có thể là Virtual Singer từ bộ); lượt này chỉ triệu hồi đặc biệt từ Extra Deck quái Synchro Sekai. Vẫn +20%: lá trụ của hệ. | 600 | +20% | mạnh |
+| PJ19 | Event: Cày Rank Xuyên Đêm | Phép field | 650 | 600 | -8% | Máy Combo của hệ; Combo tính nửa giá vì đã tính ở lá tiêu Combo. | 600 | -8% | ổn |
+| PJ20 | Gacha Lệch | Phép normal | 500 | 485 | -3% | — | 485 | -3% | ổn |
+| PJ21 | Rớt Combo Ở Nốt Cuối | Bẫy normal | 550 | 108 | -80% | Rất yếu (−80%): chuỗi 3 mắt xích hiếm. Ngưỡng 3 → 2 mắt xích. Vẫn yếu: lá tech. | 180 | -67% | RẤT YẾU |
+| PJ22 | All Perfect! | Phép quickplay | 450 | 903 | +101% | Đổi Combo lấy phá bài quá rẻ: 9 Combo = 4 lá (+101%). Cứ **3** Combo phá 1 lá, **tối đa 2** lá. | 518 | +15% | ổn |
+| PJ23 | Chơi Ngón Cái Hay Ngón Trỏ? | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| PJ-E1 | Leo/need: Ready Steady | Synchro L7 | 3740 | 4190 | +12% | — | 4190 | +12% | ổn |
+| PJ-E2 | MORE MORE JUMP!: Thần Tượng Đứng Dậy | Synchro L7 | 3740 | 4185 | +12% | — | 4185 | +12% | ổn |
+| PJ-E3 | Vivid BAD SQUAD: Vượt Qua RAD WEEKEND | Synchro L8 | 4250 | 4410 | +4% | — | 4410 | +4% | ổn |
+| PJ-E4 | Wonderlands×Showtime: Show Phải Tiếp Tục | Synchro L7 | 3740 | 4260 | +14% | — | 4260 | +14% | ổn |
+| PJ-E5 | 25-ji, Nightcord de.: Bài Hát Cứu Rỗi | Synchro L8 | 4250 | 5213 | +23% | Synchro vô hiệu hiệu ứng quái mỗi lượt, lại là đích của "Mafuyu" (gọi không cần Tuner) (+23%). 2600/2600 → 2400/2000. | 4713 | +11% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 11 — Hệ Project Sekai</summary>
+
+- **PJ1** 1600/1200 · tìm 1 lá từ bộ +450
+- **PJ2** 1200/1000 · bốc 1 ×0.6 (khi Synchro quái leoneed) +240
+- **PJ3** 1800/1000 · không đánh: biến mất tới Standby sau + bốc 1 ×0.6 +300
+- **PJ4** 1300/1100 · gọi 1 quái từ bộ ×0.8 +480
+- **PJ5** 1700/1000 · tính 1 hoặc 4 sao cho Synchro +200
+- **PJ6** 1500/1500 · rớt combo: tự gọi từ tay/mộ + 2 Combo ×0.5 +345
+- **PJ7** 1800/800 · khiêu khích (taunt) +300; 1 Combo +120
+- **PJ8** 1000/1000 · 2 Combo +240; tìm 1 lá từ bộ ×0.4 (cần Tsukasa) +180
+- **PJ9** 1400/1400 · phá 1 lá mình để phá 1 lá đối thủ (với quái "khi bị phá" thì là lợi) ×1.5 +600
+- **PJ10** quái wxs không chết trong chiến đấu 1 lần/lượt ×1.5 +375
+- **PJ11** 1300/1700 · 6 Combo +720; −300 DEF mỗi End Phase -200; 1 Tín chỉ ×1.8 (nếu có quái Sinh Viên) +270; tag chéo +100
+- **PJ12** 1600/1600 · không chết trong chiến đấu +400; sau 3 lần: gọi Synchro niigo bỏ qua điều kiện ×0.4 +400; tag chéo +100
+- **PJ13** 800/800 · 1 Combo +120; bốc 1 ×0.8 (làm nguyên liệu Synchro leoneed) +320; tag vocaloid +100
+- **PJ14** 1000/1000 · gọi thêm 1 quái từ tay +350; đổi mục tiêu tấn công +300; tag vocaloid +100
+- **PJ15** 1200/800 · +500 ATK tới hết lượt +150; +500 ATK tới hết lượt ×0.5 (Full Combo: +1000) +75; tag vocaloid +100
+- **PJ16** 700/900 · hồi 500 LP ×1.5 +188; lấy 1 lá từ mộ/Extra +350; tag vocaloid +100
+- **PJ17** 400/400 · từ mộ: loại bỏ + tìm 1 Phép Sekai +400; tag vocaloid +100
+- **PJ18** gọi tới 3 quái (1 Virtual Singer từ bộ) ×0.7 (chỉ làm nguyên liệu Synchro) +910
+- **PJ19** 6 Combo +360; +300 ATK cho cả hệ +240; bỏ 7 Combo: bốc 2 (đổi ngang) +0
+- **PJ20** trả 1000 LP -250; lật 3: lấy mọi quái Sekai (~1.5), không có thì bốc 1 +735
+- **PJ21** đốt 600 ×0.3 (cần chuỗi ≥3 mắt xích) +108
+- **PJ22** 2 Combo = phá 1 lá (6 Combo → 3 lá) ×0.7 (cần Full Combo) +903
+- **PJ23** ngón cái: 1 Combo +300 / ngón trỏ: đánh thêm 1 lần +400
+- **PJ-E1** 2500/2000 · tìm 1 lá từ bộ +450; quái leoneed khác miễn phá bởi hiệu ứng ×0.6 +240
+- **PJ-E2** 2400/2400 · quái mmj bị phá: hồi 1000 + bốc 1 ×0.9 +585
+- **PJ-E3** 2600/2000 · +200/Combo (~4) +560; Full Combo: đánh 2 lần ×0.5 +250
+- **PJ-E4** 2500/2200 · 1 quái đối thủ không đánh 2 lượt ×1.5 +600; 1 Combo +60
+- **PJ-E5** 2600/2600 · vô hiệu hiệu ứng quái ×1.5 +900; phá 1 lá ×0.75 (Full Combo: phá luôn) +413
+
+</details>
+
+## Mở rộng 12 — Hệ Đấu Đồ (DD)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| DD1 | Gấu Trúc Mặt Người 熊猫头 | Q L4 | 2500 | 3110 | +24% | Vừa đào bài bằng Scale vừa tìm Phép/Bẫy khi Pendulum Summon (+30%); cùng "Nhóm Chat Đấu Đồ" là mỗi Phép/Bẫy của đối thủ cho bạn bốc 2 (đề xuất chính ở DD11). 1500/1200 → 1300/1000. Vẫn +12%: lá mở hệ. | 2810 | +12% | ổn |
+| DD2 | Kim Quán Trường Cười Ha Hả 金馆长 | Q L3 | 1900 | 2450 | +29% | "Khi được triệu hồi" (mọi kiểu) nên mỗi lần Pendulum Summon lại nhét thêm quái vào Extra (+29%). Hiệu ứng quái 1 lần/lượt theo tên; 1200/900 → 1000/800. Vẫn +16%. | 2200 | +16% | mạnh |
+| DD3 | Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì? | Q L2 | 1300 | 1825 | +40% | Lá 2 sao có cả Scale Nhanh lẫn hiệu ứng khi triệu hồi (+40%). 700/700 → 300/300. | 1225 | -6% | ổn |
+| DD4 | Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油 | Q L1 | 700 | 763 | +9% | — | 763 | +9% | ổn |
+| DD5 | Nằm Thẳng 躺平 | Q L3 | 1900 | 1750 | -8% | — | 1750 | -8% | ổn |
+| DD6 | City Không City? City不City | Q L4 | 2500 | 2730 | +9% | — | 2730 | +9% | ổn |
+| DD7 | Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc | Q L4 | 2500 | 2805 | +12% | — | 2805 | +12% | ổn |
+| DD8 | Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力 | Q L6 | 3400 | 3625 | +7% | — | 3625 | +7% | ổn |
+| DD9 | Tôi Khó Quá Rồi 我太难了 | Q L2 | 1300 | 1818 | +40% | Lá 2 sao có Scale lấy lại bài + tự quay về Vùng Pendulum (+40%). 600/900 → 300/600. | 1368 | +5% | ổn |
+| DD10 | Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力 | Q L4 | 2500 | 2462 | -2% | — | 2462 | -2% | ổn |
+| DD11 | Nhóm Chat Đấu Đồ 斗图群 | Phép field | 650 | 960 | +48% | Bốc 1 mỗi lượt chỉ bằng việc nối chuỗi (+48%); cùng Scale của DD1 là mỗi Phép/Bẫy của đối thủ cho bạn bốc 2. Chỉ bốc khi lá Đấu Đồ của bạn là **rep cuối** (mắt xích cuối) của chuỗi. | 560 | -14% | ổn |
+| DD12 | Thơm Thật! 真香 | Phép quickplay | 450 | 550 | +22% | Chép được cả lá giới hạn 1 bản ("Chiến Tranh Meme" PN17, "Cân Bằng Hoàn Hảo" CP9) = thêm 1 lần dùng lá tuyệt chiêu (+22%). Không chọn được lá có giới hạn 1 bản/bộ (cùng luật đã áp cho "Rơi Não" PN7). | 500 | +11% | ổn |
+| DD13 | Duang~ | Phép quickplay | 450 | 820 | +82% | Bảo vệ + tăng ATK + tìm Scale từ 1 Phép Nhanh (+82%). Bỏ +500 ATK; vế đặt Scale chỉ khi lá này là **rep cuối** (không phải chỉ rep ảnh). Vẫn +29%: lá trụ của cơ chế rep cuối; theo dõi. | 580 | +29% | mạnh |
+| DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm | Phép normal | 500 | 700 | +40% | Nhìn đối xứng nhưng quái Fusion/Synchro/Xyz/Link của đối thủ bị trả về Extra Deck = bị xoá, còn quái của bạn chỉ về tay (+40%). Chỉ chọn quái **Main Deck**. | 400 | -20% | yếu |
+| DD15 | Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟 | Bẫy counter | 500 | 600 | +20% | +20%. Lưu ý: nếu quái tấn công là quái Extra Deck thì "về tay" = về Extra Deck (xoá luôn); mạnh hơn điểm một chút, chấp nhận vì là Bẫy Phản 1 lần. | 600 | +20% | mạnh |
+| DD16 | Rất Mạn Diệu 很曼妙 | Bẫy normal | 550 | 620 | +13% | — | 620 | +13% | ổn |
+| DD17 | No Zuo No Die 不作死就不会死 | Bẫy normal | 550 | 225 | -59% | Lá tech (−59%), khắc chế Skill issue, Ý kiến hay đấy, Ký Séc, Thẻ Đen…; giữ. | 225 | -59% | RẤT YẾU |
+| DD18 | Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản | Phép normal | 500 | 525 | +5% | — | 525 | +5% | ổn |
+| DD19 | Đặt Mục Tiêu Nhỏ Trước Đã… | Phép normal | 500 | 400 | -20% | Hơi yếu (−20%); hợp bộ đốt/hút máu (Cà Khịa, CKG). Giữ. | 400 | -20% | yếu |
+| DD20 | Nội Quyển 内卷 | Phép continuous | 650 | 450 | -31% | Hơi yếu (−31%), lá tech chống tìm bài. **Cách đếm Tín chỉ:** lá mang tag `sinh-vien` nên đã là "lá Sinh Viên ngửa" theo luật Sinh Viên; Tín chỉ trên nó được cộng chung như mọi Tín chỉ trên sân, không cần luật mới. Câu "Bạn có thể dùng Tín chỉ trên lá này cho hiệu ứng Sinh Viên" thừa, có thể bỏ. | 450 | -31% | RẤT YẾU |
+| DD-E1 | Đấu Đồ Ba Trăm Hiệp | Xyz R4 | 4250 | 4300 | +1% | — | 4300 | +1% | ổn |
+| DD-E2 | Vua Đấu Đồ 斗图王 | Synchro L7 | 3740 | 4213 | +13% | — | 4213 | +13% | ổn |
+| DD-E3 | Kho Biểu Cảm 表情包 | Link-2 | 2200 | 2325 | +6% | — | 2325 | +6% | ổn |
+| DD-E4 | Gấu Trúc Kim Quán Trường | Link-3 | 3300 | 2975 | -10% | −10%: ổn. Vô hiệu mọi thứ mỗi lượt nhưng trả 1 lá mỗi lần là giá chuẩn; nguyên liệu chỉ định 2 lá tên riêng. Giữ, theo dõi. | 2975 | -10% | ổn |
+| DD-E5 | Nhìn Gì? Nhìn Mày Thì Sao? | Xyz R4 | 4250 | 4200 | -1% | — | 4200 | -1% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 12 — Hệ Đấu Đồ (DD)</summary>
+
+- **DD1** 1500/1200 · Pendulum: bị phá thì về Extra Deck +200; Scale Nhanh: nhét 1 quái Pendulum vào Extra + bốc 1 ×1.5 +450; tìm 1 lá từ bộ ×0.8 +360
+- **DD2** 1200/900 · Pendulum: bị phá thì về Extra Deck +200; Scale: quái vừa Pendulum Summon không chết do chiến đấu +200; gửi 1 quái Pendulum từ bộ vào Extra ngửa (= tìm cho Pendulum Summon) +400
+- **DD3** 700/700 · Pendulum: bị phá thì về Extra Deck +200; Scale Nhanh: quái kích hoạt hiệu ứng không được tấn công ×1.5 +375; đổi thế 1 quái +200
+- **DD4** 100/100 · Pendulum: bị phá thì về Extra Deck +200; hồi 300 LP ×1.5 +113; không bị chọn làm mục tiêu +300
+- **DD5** Pendulum: bị phá thì về Extra Deck +200; Scale: quái thủ +300 DEF +100; thế thủ không chết do chiến đấu +400
+- **DD6** 1600/1000 · Pendulum: bị phá thì về Extra Deck +200; +300 ATK tới hết lượt ×2 +180; đánh 2 lần ×0.5 +250
+- **DD7** 1400/1400 · Pendulum: bị phá thì về Extra Deck +200; 1 token ×0.7 +105; 2 token +400
+- **DD8** 2300/1000 · Pendulum: bị phá thì về Extra Deck +200; +500 ATK tới hết lượt ×1.5 +225; +1000 ATK tới hết lượt ×1.5 +450; về thủ ở End Phase -50
+- **DD9** 600/900 · Pendulum: bị phá thì về Extra Deck +200; lấy 1 lá từ mộ/Extra ×1.05 (Scale Nhanh khi quái Đấu Đồ bị phá) +368; bị phá thì lên Vùng Pendulum +200
+- **DD10** 1800/600 · Pendulum: bị phá thì về Extra Deck +200; đốt 300 ×0.9 +162; bị đánh: mỗi bên mất 500 (đối xứng) +0
+- **DD11** +200 ATK cho cả hệ +160; bốc 1 ×2 (mỗi lần rep ảnh, 1 lần/lượt) +800
+- **DD12** chép 1 Phép Thường trong mộ đối thủ +500; loại bỏ lá đó +50
+- **DD13** không bị phá bởi hiệu ứng +400; +500 ATK tới hết lượt +150; đặt 1 quái Pendulum từ bộ vào Vùng Pendulum ×0.6 (nếu là rep ảnh) +270
+- **DD14** bốc 1 +400; quái Extra Deck của đối thủ bị "trả về tay" = về Extra (xoá) +300
+- **DD15** vô hiệu đòn tấn công +300; trả 1 lá về tay +450; trả quái của mình về tay (dùng lại được) -150
+- **DD16** vô hiệu hiệu ứng quái ×0.7 +420; úp lại dùng tiếp ×0.5 (nếu là rep cuối) +200
+- **DD17** vô hiệu + phá lá trả LP làm chi phí ×0.3 +225
+- **DD18** tìm 1 (Main 1) hoặc tìm 2 bỏ 1 (Main 2) +525
+- **DD19** bốc 2 ×0.5 (đối thủ mất ≥1000 LP trong lượt) +400
+- **DD20** 1 Tín chỉ ×3 (mỗi lần đối thủ tìm bài, tối đa 5) +450; bỏ 3: mỗi bên xáo 1 lá tay vào bộ (đối xứng) +0
+- **DD-E1** 2400/1800 · vô hiệu Phép ×2 +900; rep cuối: gắn lá bị vô hiệu làm nguyên liệu +100
+- **DD-E2** 2600/2000 · phá 1 lá ×0.75 (chuỗi ≥3, rep cuối của bạn) +413; bị phá: đặt Scale từ Extra +200
+- **DD-E3** 1500/LINK · không bị chọn làm mục tiêu +300; lấy 1 lá từ mộ/Extra ×1.5 +525
+- **DD-E4** 2300/LINK · Nhanh: bỏ 1 lá, vô hiệu 1 lần kích hoạt bất kỳ ×1.5 +675
+- **DD-E5** 2500/1600 · ép chiến đấu ngay ở Main 1 (xoá 1 quái yếu hơn) ×2 +900
+
+</details>
+
+## Mở rộng 12 — lá lẻ meme Trung Quốc (CN)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| CN1 | Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi! | Bẫy normal | 550 | 300 | -45% | Lá tech (−45%); giữ. | 300 | -45% | RẤT YẾU |
+| CN2 | Bảy Mươi Hai Phép Biến Hoá | Phép quickplay | 450 | 300 | -33% | Lá nối hệ (−33%); giữ. Rủi ro: thay nguyên liệu đích danh cho "Anh Em Ném Bom" (Bombardiro + Bombombini) — chấp nhận. | 300 | -33% | RẤT YẾU |
+| CN3 | Yêu Quái, Ăn Một Gậy Của Lão Tôn! | Phép quickplay | 450 | 370 | -18% | Hơi yếu (−18%); giữ. | 370 | -18% | yếu |
+| CN4 | Ăn Thịt Đường Tăng Trường Sinh Bất Lão | Phép normal | 500 | 455 | -9% | — | 455 | -9% | ổn |
+| CN5 | Thần Thiếp Làm Không Được A! | Bẫy counter | 500 | 360 | -28% | Lá tech (−28%); giữ. | 360 | -28% | yếu |
+| CN6 | Dung Ma Ma Châm Kim | Bẫy continuous | 650 | 420 | -35% | Yếu (−35%): −300 mỗi lượt quá chậm. −300 → −500. | 700 | +8% | ổn |
+| CN7 | Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp | Phép normal | 500 | 400 | -20% | Hơi yếu (−20%); giữ. | 400 | -20% | yếu |
+| CN8 | Bing Chilling 冰淇淋 | Phép quickplay | 450 | 500 | +11% | +11%: ổn trung bình, nhưng là lá khoá cứng các bộ đốt/hút máu (Cà Khịa, CKG) và chặn cả "Đổi trắng thay đen". Cần ghi rõ: **chi phí trả LP vẫn trả được** (không phải hiệu ứng), và sát thương chiến đấu không bị chặn. | 500 | +11% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 12 — lá lẻ meme Trung Quốc (CN)</summary>
+
+- **CN1** gọi 1 quái từ bộ ×0.5 (khi quái bị cướp/trả về/loại bỏ) +300
+- **CN2** biến 1 quái thành Brainrot + thay nguyên liệu chỉ định +300
+- **CN3** lật ngửa 1 quái úp +150; phá 1 lá ×0.4 (nếu là quái hiệu ứng) +220
+- **CN4** hồi 1500 LP +375; bốc 1 ×0.2 +80
+- **CN5** hiệu ứng bỏ bài/gửi mộ/mất LP áp cả lên đối thủ ×0.4 +360
+- **CN6** 1 quái −300 ATK mỗi Standby đối thủ ×2 +420
+- **CN7** hồi 1000 hoặc tìm 1 quái Tổng Tài +450; không đánh thẳng lượt này -50
+- **CN8** đóng băng LP 2 bên trước hiệu ứng tới hết lượt kế +500
+
+</details>
+
+## Mở rộng 15 — Hệ One Piece
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| OP1 | Tôi Sẽ Trở Thành Vua Hải Tặc! | Q L4 | 2500 | 2710 | +8% | — | 2710 | +8% | ổn |
+| OP2 | Thịt!!! | Q L3 | 1900 | 2050 | +8% | — | 2050 | +8% | ổn |
+| OP3 | Nothing Happened | Q L4 | 2500 | 2855 | +14% | — | 2855 | +14% | ổn |
+| OP4 | Nami Mắt Beri | Q L3 | 1900 | 1930 | +2% | — | 1930 | +2% | ổn |
+| OP5 | Usopp, Thuyền Trưởng Của 8000 Quân | Q L3 | 1900 | 2150 | +13% | **Vế chết:** token 1 sao không làm nguyên liệu được cho Xyz Hội Anh Em nào (hệ chỉ có hạng 3 và 4). Đổi token thành 3 sao, hoặc bỏ câu "dùng được làm nguyên liệu Xyz cho Hội Anh Em". | 2150 | +13% | ổn |
+| OP6 | Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc! | Q L2 | 1300 | 1675 | +29% | Lá 2 sao lấy lại 1 quái mỗi lượt (+29%). 600/800 → 400/600. | 1375 | +6% | ổn |
+| OP7 | Let Sanji Cook | Q L4 | 2500 | 2300 | -8% | — | 2300 | -8% | ổn |
+| OP8 | SUPER! | Q L4 | 2500 | 3035 | +21% | Thân 4 sao chỉ số cao kèm 2 vế tăng ATK (+21%). 1700/1500 → 1600/1200. | 2785 | +11% | ổn |
+| OP9 | Yohohoho — Skull Joke! | Q L4 | 2500 | 2420 | -3% | — | 2420 | -3% | ổn |
+| OP10 | Tôi Muốn Sống! | Q L4 | 2500 | 2635 | +5% | — | 2635 | +5% | ổn |
+| OP11 | Cảm Ơn Vì Đã Yêu Thương Em | Q L4 | 2500 | 2588 | +4% | — | 2588 | +4% | ổn |
+| OP12 | Buggy Sống Sót Trước Ba Đô Đốc | Q L2 | 1300 | 1170 | -10% | — | 1170 | -10% | ổn |
+| OP13 | Râu Đen Viết Luận | Q L5 | 3000 | 3370 | +12% | — | 3370 | +12% | ổn |
+| OP14 | The One Piece Is Real! | Phép field | 650 | 1210 | +86% | Phép Sân tìm bài mỗi lượt (+86%, cùng khuôn "Miku Expo"). Chỉ tìm 1 Trái Ác Quỷ **khi kích hoạt**. | 760 | +17% | mạnh |
+| OP15 | Gomu Gomu no Mi | Phép equip | 500 | 1220 | +144% | Ba lợi trên 1 lá (+144%), và vế "2 nguyên liệu khác tên" cho ra Gear 5 (Link-4) chỉ với 3 quái từ lượt 2. Bỏ vế 2 nguyên liệu; +800 → +500 ATK. Vẫn +32%: Trái Ác Quỷ được phép mạnh vì có Sợ nước và luật "ăn 2 trái là nổ". | 660 | +32% | RẤT MẠNH |
+| OP16 | Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi | Phép equip | 500 | 970 | +94% | +1000 ATK + miễn Bẫy (+94%). +1000 → +500 ATK. Vẫn +24%, cùng lý do OP15. | 620 | +24% | mạnh |
+| OP17 | Sao Không Thả Nổi Mà Chill? | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| OP18 | God Usopp | Bẫy normal | 550 | 530 | -4% | — | 530 | -4% | ổn |
+| OP19 | Galaxy Impact | Phép quickplay | 450 | 560 | +24% | +24%: Phép Nhanh chỉ cho quái one-piece; chấp nhận. | 560 | +24% | mạnh |
+| OP20 | Shanks Haki 🥶 | Bẫy normal | 550 | 990 | +80% | Khoá đổi thế 2 lượt = đối thủ mất trọn 1 lượt tấn công (+80%); bản 5 Truy nã gần như "Stop Defense" toàn sân. Bỏ vế "không thể đổi thế" và vế 5 Truy nã; chỉ còn đổi quái ≤4 sao về thủ. | 600 | +9% | ổn |
+| OP21 | Truy Nã: Dead or Alive | Phép normal | 500 | 230 | -54% | Rất yếu (−54%). Số Truy nã bằng **2 ×** số thành viên. | 480 | -4% | ổn |
+| OP22 | Going Merry Về Với Biển | Phép continuous | 650 | 500 | -23% | **Thiếu cách tự kích:** lá chỉ chạy "khi bị gửi xuống mộ" mà không có cách nào để bạn tự gửi nó → phụ thuộc đối thủ phá giúp. Thêm: "Khởi động, khi có từ 3 Ký ức: gửi lá này xuống mộ". | 590 | -9% | ổn |
+| OP23 | Oda Nghỉ Tuần | Bẫy normal | 550 | 500 | -9% | −9%: ổn. Khoá cả hai bên nên tự khoá luôn hệ mộ của chính mình; khắc chế Toang/Vocaloid/Mèo mạnh nhưng chỉ 2 lượt, yếu hơn "Tắt thông báo" (khoá vĩnh viễn, 1 bên). Giữ. | 500 | -9% | ổn |
+| OP-E1 | Gear Second | Link-2 | 2200 | 2570 | +17% | +17%: như Star Platinum sau khi siết (2 lần, chỉ vào quái); chấp nhận. | 2570 | +17% | mạnh |
+| OP-E2 | Gear Fourth: Boundman | Link-3 | 3300 | 3515 | +7% | — | 3515 | +7% | ổn |
+| OP-E3 | Gear 5: Nika Cười Ha Ha Ha | Link-4 | 4400 | 4800 | +9% | Tự đặt ATK của chính nó lên 6000 + đối thủ không phản ứng khi tấn công = 1 đòn gần đủ kết liễu. Theo gợi ý của phiên One Piece: **chỉ chọn quái của đối thủ** (giữ 0…2×, dùng để hạ quái đối thủ). | 4575 | +4% | ổn |
+| OP-E4 | Bow Down to Shanks | Link-3 | 3300 | 3760 | +14% | +14%; giữ. | 3760 | +14% | ổn |
+| OP-E5 | Sabo Còn Sống! | Link-2 | 2200 | 2830 | +29% | Link-2 tự quay lại Extra Deck và còn gọi Luffy (+29%). ATK 1800 → 1500. | 2530 | +15% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 15 — Hệ One Piece</summary>
+
+- **OP1** 1700/1000 · tìm 1 lá từ bộ +450; 1 Truy nã (+100 ATK lâu dài, đổi được ra bài) ×0.6 +60
+- **OP2** 1200/1200 · bỏ 1 lá: +500 ATK + 1 Truy nã ×1.5 +0; hồi 1000 LP +250
+- **OP3** 1600/1600 · gánh 1 lần bị phá cho quái mu-rom khác (−1000 ATK/DEF) ×1.5 +405; nối CP29 +50
+- **OP4** 1000/1200 · bỏ 2 Truy nã: bốc 1 ×1.5 +300; 1 Truy nã (+100 ATK lâu dài, đổi được ra bài) ×0.3 +30
+- **OP5** 900/1100 · 2 token mồi, mỗi cái chặn 1 đòn +600; tag chéo +100
+- **OP6** 600/800 · hồi 300 LP ×2 +150; lấy 1 lá từ mộ/Extra ×1.5 +525
+- **OP7** 1600/1200 · bỏ 1 lá: hồi 400 × số thành viên ×1.5 +0; tag chéo +100
+- **OP8** 1700/1500 · +300 ATK lâu dài ×1.5 +315; cả sân về thế công +300 ×1 +270
+- **OP9** 1400/1000 · 1 lần/ván tự hồi sinh +450; 0.7 Truy nã (+100 ATK lâu dài, đổi được ra bài) +70
+- **OP10** 1500/1400 · +500 ATK tới hết lượt ×0.8 (cả băng, chỉ khi bị đối thủ đưa xuống mộ) +120; hồi sinh 1 ×0.7 +315
+- **OP11** 1900/0 · lá luffy +1000 vĩnh viễn + 2 Truy nã ×0.7 +588; tag chéo +100
+- **OP12** 500/500 · vô hiệu hiệu ứng quái ×0.2 (đồng xu, khi bị nhắm) +120; 2 Truy nã (+100 ATK lâu dài, đổi được ra bài) +200; tag chéo +100
+- **OP13** 2100/1600 · bốc 1 bỏ 1 + 1 Tín chỉ ×1.5 +300; +500 ATK lâu dài ×0.2 +70; tag chéo +100
+- **OP14** +200 ATK cho cả hệ +160; 1 Truy nã (+100 ATK lâu dài, đổi được ra bài) ×1.5 +150; tìm 1 lá từ bộ ×2 (mỗi lượt tìm 1 Trái Ác Quỷ) +900
+- **OP15** +800 ATK lâu dài +560; không chết trong chiến đấu (gần như mọi quái đối thủ không có Truy nã) ×0.9 +360; tính là 2 nguyên liệu Link khác tên +350; Sợ nước -50
+- **OP16** +1000 ATK lâu dài +700; miễn Bẫy +250; Sợ nước -50; 0.7 Truy nã (+100 ATK lâu dài, đổi được ra bài) +70
+- **OP17** bỏ Sợ nước + không chết trong chiến đấu 1 lượt, hoặc lấy lại 1 Trái +400
+- **OP18** xem tay đối thủ +150; vô hiệu đòn tấn công +300; 2 Truy nã (+100 ATK lâu dài, đổi được ra bài) ×0.4 +80
+- **OP19** không chết + xuyên giáp + phá được quái "không bị phá" ×0.8 +560
+- **OP20** mọi quái ≤4 sao đối thủ về thủ, khoá đổi thế tới hết lượt kế +900; có 5 Truy nã: mọi quái không phải Link ×0.3 +90
+- **OP21** 2.5 Truy nã (+100 ATK lâu dài, đổi được ra bài) +250; không đánh thẳng lượt này -20
+- **OP22** hồi sinh 2 ×0.5 (cần 3 Ký ức và bị gửi xuống mộ) +450; tag chéo +50
+- **OP23** khoá hồi sinh + hiệu ứng mộ cả hai bên tới hết lượt kế +500
+- **OP-E1** 2000/LINK · đánh quái 2 lần +500; 0.7 Truy nã (+100 ATK lâu dài, đổi được ra bài) +70
+- **OP-E2** 2600/LINK · Nâng cấp từ Gear Second +300; bỏ 2 Truy nã: phá 1 lá ×1.5 +615
+- **OP-E3** 3000/LINK · Nâng cấp từ Gear Fourth +300; Nâng cấp: mọi quái đối thủ về thủ ×0.5 +200; đặt ATK 1 quái 0…2× gốc (hạ quái đối thủ về 0 hoặc tự lên 6000) ×1.5 +900; đối thủ không phản ứng khi nó tấn công +400
+- **OP-E4** 2500/LINK · quái ≤4 sao đối thủ không tấn công được +600; 1 lần/ván: tìm Luffy + 3 Truy nã +660
+- **OP-E5** 1800/LINK · +1000 ATK lâu dài ×0.4 (nếu Ace ở mộ) +280; bị phá: về Extra + gọi Luffy từ mộ +750
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1105,5 +1383,10 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 07 — Hệ Ngọt (NG) | 25 | -12% | 12 → 11 | 5 |
 | Mở rộng 08 — Hệ F1 | 26 | -3% | 16 → 11 | 7 |
 | Mở rộng 13 — Hệ JoJo | 28 | -4% | 10 → 6 | 7 |
+| Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 13 → 4 | 10 |
+| Mở rộng 11 — Hệ Project Sekai | 28 | +2% | 11 → 2 | 12 |
+| Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 12 → 7 | 8 |
+| Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 6 → 5 | 1 |
+| Mở rộng 15 — Hệ One Piece | 28 | +7% | 11 → 5 | 10 |
 
-Tổng: 438 lá.
+Tổng: 552 lá.

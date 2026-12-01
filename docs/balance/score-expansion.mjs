@@ -625,6 +625,180 @@ x('JJ-E4', 'Killer Queen Daisan no Bakudan: Bites the Dust', 'Link-3', B.link(3)
   { text: 'Điểm ổn (0%) nhưng "tua lại lượt" cần engine chụp toàn bộ trạng thái — lá duy nhất cần, rủi ro lỗi cao. Dùng phương án dự phòng của phiên JoJo: "triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này; trả các quái đối thủ triệu hồi trong lượt này về tay/Extra Deck".', p: [P.x('1 lần/trận: hồi tối đa 3 quái + đẩy quái mới của đối thủ về', 1350), P.x('hiến 1 người dùng', -400), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)] });
 x('JJ-E5', 'Gold Experience Requiem', 'Link-4', B.link(4), 3000, 0, [rep(P.x('vô hiệu + xáo vào bộ lá nhắm nó hoặc quái được chỉ tới', 1200), 0.9, '1 lần/lượt')], { note: '−7%: ổn nhờ "1 lần/lượt"; không cần siết thêm.' });
 
+// ═════════ expansion-10 (commit 8cb7cac, phiên vocaloid-chiikawa-sekai): Hệ Chiikawa — đề xuất chưa áp ═════════
+const CO = (n = 1) => it(`${n} Cỏ`, 150 * n); // 3 Cỏ = tìm 1 quái; 2 Cỏ = tìm 1 Phép
+const KHOC = it('Có thể Khóc (chặn đòn tấn công HOẶC hiệu ứng phá, 1 lần/lượt)', 450);
+const KHOC_ATK = it('Có thể Khóc (chỉ chặn đòn tấn công)', 300); // theo đề xuất siết luật Khóc
+sec('Mở rộng 10 — Hệ Chiikawa');
+m('CW1', 'Chiikawa Khóc', 2, 500, 800, [KHOC, rep(P.draw(1), 0.6, 'làm nguyên liệu Link khi có Dũng Cảm')],
+  { text: '**Luật Khóc (áp cho cả hệ):** chặn cả hiệu ứng phá thì mỗi quái 2 sao có 1 lần miễn phá mỗi lượt, kể cả trước "Chiến Tranh Meme" hay Raigeki-loại. Chỉ chặn **đòn tấn công** (hiệu ứng phá dành cho "Mắt Rưng Rưng"). Với luật đó lá này +11%.', p: [KHOC_ATK, rep(P.draw(1), 0.6)] });
+m('CW2', 'Nantoka Nare! (Rồi Sẽ Ổn Thôi!)', 3, 1200, 1000, [rep(P.ssDeck(), 0.6, 'cần "Chiikawa Khóc"')]);
+m('CW3', 'Hachiware Ôm Đàn Hát', 3, 1000, 1200, [rep(P.x('hồi 500 + 1 Dũng Cảm khi bạn Khóc', 225), 0.9)]);
+m('CW4', 'Ura! Yaha!', 3, 1400, 600, [P.x('xúc xắc: 1/3 phá 1 quái, 1/3 bốc 1, 1/6 phá Phép/Bẫy, 1/6 tự phá', 330)],
+  { note: '+7%: không quá mạnh — kỳ vọng chỉ ~0.33 quái bị phá, và 1/6 tự mất lá. Giữ.' });
+m('CW5', 'Usagi Cướp Đồ Ăn', 2, 1000, 300, [rep(P.x('xúc xắc: lẻ đối thủ bỏ 1 / chẵn bạn bỏ 1', 75), 0.75)]);
+m('CW6', 'Momonga Đòi Được Khen', 2, 900, 700, [KHOC, rep(P.burn(300), 0.9, 'mỗi lần Khóc'), P.x('tag chéo', 100), P.x('khó làm nguyên liệu Link', -50)],
+  { text: 'Thân 2 sao 900 ATK + Khóc + đốt (+47%). 900/700 → 600/500; Khóc theo luật mới (chỉ chặn đòn tấn công).', atk: 600, def: 500, p: [KHOC_ATK, rep(P.burn(300), 0.9), P.x('tag chéo', 100), P.x('khó làm nguyên liệu Link', -50)] });
+m('CW7', 'Rakko Ăn Parfait', 6, 2400, 1800, [P.ssSelf(0.6), rep(P.search(1), 0.7 * 1.5, 'mỗi lần phá quái trong chiến đấu'), P.x('tag chéo', 100)],
+  { text: 'Quái 6 sao tự gọi không cần tế + tìm bài mỗi lần thắng trận (+23%). 2400/1800 → 2200/1600.', atk: 2200, def: 1600 });
+m('CW8', 'Kurimanju "Puhaa!"', 4, 1200, 1600, [rep(P.heal(600), 2), P.x('2 tag chéo', 100)]);
+m('CW9', 'Shisa Làm Thêm Ở Tiệm Ramen', 3, 1000, 1400, [rep(P.x('bỏ 2 Cỏ: tìm 1 Phép', 150), 1.5)]);
+m('CW10', 'Kani', 1, 500, 500, [P.x('tính là 2 nguyên liệu Link', 350)],
+  { text: 'Lá 1 sao = 2 nguyên liệu Link (+57%; cùng khuôn CKG10 đã bỏ vế bốc bài). 500/500 → 300/300.', atk: 300, def: 300, note: 'Vẫn +14% vì ngân sách 1 sao nhỏ.' });
+m('CW11', 'Áo Giáp Lao Động', 4, 1500, 1800, [rep(P.draw(1), 1.4, 'mỗi lượt có đặt Cỏ (Nhổ Cỏ)')],
+  { text: 'Cùng "Nhổ Cỏ" là bốc 1 mỗi lượt trên thân 4 sao chỉ số đầy đủ (+18%). DEF 1800 → 1400.', def: 1400 });
+m('CW12', 'Kimera', 4, 1800, 0, [P.x('gửi thân 1800 ATK sang đối thủ (họ đánh / tế / làm nguyên liệu được)', -600), rep(P.draw(2), 0.6, 'bị quái Chiikawa phá trong chiến đấu')],
+  { text: 'Điểm thấp (−33%) nhưng **lỗi thiết kế:** quái đặt sang sân đối thủ thì đối thủ dùng được — đánh bạn 1800, tế để Tribute Summon (Tổng Tài), làm nguyên liệu Xyz hạng 4 / Link. Thêm: "khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế và không làm nguyên liệu, trừ cho quái Chiikawa". "Bốc 4 lá" mà phiên Chiikawa lo không xảy ra: 1 Kimera không thể vừa bị phá trong chiến đấu vừa làm nguyên liệu cho "Hachiware Hóa Kimera".', p: [P.x('gửi mồi 1800 ATK sang đối thủ (chỉ làm bia)', -200), rep(P.draw(2), 0.6)] });
+s('CW13', 'Nhổ Cỏ', 'spell', 'continuous', [rep(CO(1), 3.9, '1–2 Cỏ mỗi lượt'), P.x('đổi 3 Cỏ lấy 1 quái', 50)]);
+s('CW14', 'Kỳ Thi Thảo Phạt Cấp 5', 'spell', 'field', [P.atkTeam(500), rep(P.x('thắng quái mạnh hơn: 2 Cỏ hoặc bốc 1', 400), 1)], { text: '+500 → +300 ATK (+23%).', p: [P.atkTeam(300), P.x('thắng quái mạnh hơn: 2 Cỏ hoặc bốc 1', 400)] });
+s('CW15', 'Cây Chĩa Sasumata', 'spell', 'equip', [P.atkSelf(700), rep(P.atkSelf(500), 0.5, 'thêm +500 cho quái ≤2 sao')], { text: '+700/+1200 → +500/+900 (+33%).', p: [P.atkSelf(500), rep(P.atkSelf(400), 0.5)] });
+s('CW16', 'Nanka Chiisakute Kawaii Yatsu', 'spell', 'normal', [P.search(1), rep(P.search(1), 0.3, 'không có quái: tìm 2')], { note: '+17%: lá tìm bài của hệ; chấp nhận.' });
+s('CW17', 'Ôm Nhau Đông Đủ', 'trap', 'normal', [rep(P.ssGY(2), 0.6)]);
+s('CW18', 'Mắt Rưng Rưng', 'trap', 'counter', [rep(P.negAny(), 0.5, 'chỉ lá phá quái Chiikawa'), P.x('Dũng Cảm cho mọi quái Chiikawa (~2)', 200)]);
+s('CW19', 'Ramen Rou Lấy Rồi!!', 'spell', 'normal', [P.heal(1000), rep(P.draw(1), 0.4, 'cần Shisa')], { note: 'Hơi yếu (−18%); giữ.' });
+s('CW20', 'Chui Vào Chăn', 'spell', 'quickplay', [rep(P.x('1 quái về thủ + không bị phá 1 lượt', 350), 1.7)], { text: 'Bảo vệ 2 quái khỏi mọi kiểu phá (+33%). Chỉ không bị phá **bởi chiến đấu**.', p: [rep(P.x('1 quái về thủ + không chết do chiến đấu 1 lượt', 250), 2)] });
+x('CW-E1', 'Đội Thảo Phạt Ba Người', 'Link-3', B.link(3), 2400, 0, [rep(P.x('quái được chỉ tới Khóc thêm 1 lần', 300), 1.5), rep(P.draw(1), 1.05)]);
+x('CW-E2', 'Chiikawa Nổi Giận', 'Link-2', B.link(2), 1200, 0, [P.x('+400/Dũng Cảm của nguyên liệu (~2)', 560)], { text: 'Yếu (−20%). ATK gốc 1200 → 1400.', atk: 1400 });
+x('CW-E3', 'Chiikawa Và Hachiware', 'Link-2', B.link(2), 1600, 0, [P.x('quái Chiikawa được chỉ tới không bị nhắm', 300), rep(CO(1), 2)]);
+x('CW-E4', 'Rakko Hạng Nhất Bảng Thảo Phạt', 'Link-4', B.link(4), 3000, 0, [rep(P.x('đánh mọi quái đối thủ', 800), 0.5), rep(CO(2), 0.6)],
+  { note: 'Thấp trên giấy (−19%) nhưng "đánh mọi quái" là dọn sân; giữ.' });
+x('CW-E5', 'Hachiware Hóa Kimera', 'Link-2', B.link(2), 1800, 0, [P.x('bạn bốc 2, đối thủ bốc 1', 400)],
+  { note: '0%. Ghi chú: cho đối thủ bốc 1 cũng giúp bộ Phong Ấn đối diện; chấp nhận vì nhỏ.' });
+
+// ═════════ expansion-11 (phiên vocaloid-chiikawa-sekai): Hệ Project Sekai — đề xuất chưa áp ═════════
+// 1 Combo ≈ 120 khi chỉ sinh ra; Phép Sân Event tính nửa giá (60) vì giá trị thật nằm ở lá tiêu Combo (All Perfect, bốc 2).
+const CB11 = (n = 1, each = 120) => it(`${n} Combo`, each * n);
+sec('Mở rộng 11 — Hệ Project Sekai');
+m('PJ1', 'Hoshino Ichika', 4, 1600, 1200, [P.search(1)]);
+m('PJ2', 'Tenma Saki', 3, 1200, 1000, [rep(P.draw(1), 0.6, 'khi Synchro quái leoneed')]);
+m('PJ3', 'Shizuku Lạc Đường', 4, 1800, 1000, [rep(P.x('không đánh: biến mất tới Standby sau + bốc 1', 500), 0.6)], { note: 'Ổn; lưu ý lá vắng mặt suốt lượt đối thủ nên không chặn đòn được.' });
+m('PJ4', 'Airi Không Bỏ Cuộc', 3, 1300, 1100, [rep(P.ssDeck(), 0.8)], { text: 'Quái 3 sao bị phá là gọi quái từ bộ (+23%). 1300/1100 → 1100/900.', atk: 1100, def: 900 });
+m('PJ5', 'Akito Và Thẻ Một Sao', 4, 1700, 1000, [P.x('tính 1 hoặc 4 sao cho Synchro', 200)]);
+m('PJ6', 'Toya Mất Full Combo', 4, 1500, 1500, [rep(P.x('rớt combo: tự gọi từ tay/mộ + 2 Combo', 690), 0.5)]);
+m('PJ7', 'Tenma Tsukasa, Ngôi Sao Tương Lai!', 4, 1800, 800, [P.taunt(), CB11(1)]);
+m('PJ8', 'Wonderhoy!', 3, 1000, 1000, [CB11(2), rep(P.search(1), 0.4, 'cần Tsukasa')]);
+m('PJ9', 'Rui Và Phát Minh Nổ Tung', 4, 1400, 1400, [rep(P.x('phá 1 lá mình để phá 1 lá đối thủ (với quái "khi bị phá" thì là lợi)', 400), 1.5)],
+  { text: 'Điểm ổn (+8%) nhưng có vòng lặp: phá "Airi Không Bỏ Cuộc" (PJ4, bị phá thì gọi quái từ bộ) hoặc "Toya" là mỗi lượt +1 lá. Đổi chi phí thành **gửi** 1 lá khác của bạn xuống mộ (không tính là bị phá).', p: [rep(P.x('gửi 1 lá mình xuống mộ để phá 1 lá đối thủ', 250), 1.5)] });
+m('PJ10', 'Nene-Robo', 2, 0, 1800, [rep(P.x('quái wxs không chết trong chiến đấu 1 lần/lượt', 250), 1.5)]);
+m('PJ11', 'Kanade Không Ngủ', 4, 1300, 1700, [CB11(6), P.x('−300 DEF mỗi End Phase', -200), rep(TC(1), 1.8, 'nếu có quái Sinh Viên'), P.x('tag chéo', 100)],
+  { text: 'Đặt Combo ở End Phase của **cả hai** người (~6 Combo / 3 vòng, +22%), Full Combo quá nhanh. Chỉ End Phase **của bạn**.', p: [CB11(3), P.x('−300 DEF mỗi End Phase', -100), rep(TC(1), 0.9), P.x('tag chéo', 100)] });
+m('PJ12', 'Mafuyu Mắt Vô Hồn', 4, 1600, 1600, [P.x('không chết trong chiến đấu', 400), rep(P.x('sau 3 lần: gọi Synchro niigo bỏ qua điều kiện', 1000), 0.4), P.x('tag chéo', 100)],
+  { text: 'Tường không chết trong chiến đấu với chỉ số cao + gọi "25-ji" (Synchro 8 sao vô hiệu hiệu ứng) không cần Tuner (+32%). 1600/1600 → 1400/1000. **Luật:** quái Extra Deck gọi "bỏ qua điều kiện" không được tính là triệu hồi đúng cách, nên rời sân rồi thì không hồi sinh được; engine cần cờ này.', atk: 1400, def: 1000 });
+m('PJ13', 'Miku Sekai Lớp Học', 2, 800, 800, [CB11(1), rep(P.draw(1), 0.8, 'làm nguyên liệu Synchro leoneed'), P.x('tag vocaloid', 100)],
+  { text: 'Tuner 2 sao vừa sinh Combo vừa bốc bài (+34%). 800/800 → 500/500.', atk: 500, def: 500 });
+m('PJ14', 'Miku Sekai Sân Khấu', 3, 1000, 1000, [P.ssHand(), P.x('đổi mục tiêu tấn công', 300), P.x('tag vocaloid', 100)],
+  { text: 'DEF 1000 → 600 (+18%).', def: 600, note: 'Cùng khuôn "gọi từ tay + đổi mục tiêu" với CKG13 (expansion-07); phiên dedup có thể xét.' });
+m('PJ15', 'Miku Sekai Đường Phố', 3, 1200, 800, [P.atkTurn(500), rep(P.atkTurn(500), 0.5, 'Full Combo: +1000'), P.x('tag vocaloid', 100)]);
+m('PJ16', 'KAITO Sekai Xứ Sở Diệu Kỳ', 2, 700, 900, [rep(P.heal(500), 1.5), P.recover(1), P.x('tag vocaloid', 100)], { text: 'Tuner 2 sao hồi máu mỗi lượt + lấy lại bài (+38%). 700/900 → 500/500.', atk: 500, def: 500 });
+m('PJ17', 'Miku Sekai Trống Rỗng', 1, 400, 400, [P.x('từ mộ: loại bỏ + tìm 1 Phép Sekai', 400), P.x('tag vocaloid', 100)], { text: 'Lá 1 sao (+57%, kiểu "Mặt cười :)"). 400/400 → 200/200.', atk: 200, def: 200 });
+s('PJ18', 'Live! Cả Unit Lên Sân Khấu', 'spell', 'normal', [rep(P.x('gọi tới 3 quái (1 Virtual Singer từ bộ)', 1300), 0.7, 'chỉ làm nguyên liệu Synchro')],
+  { text: '1 lá ra 3 thân quái (+82%). Tối đa **2** quái (1 có thể là Virtual Singer từ bộ); lượt này chỉ triệu hồi đặc biệt từ Extra Deck quái Synchro Sekai.', note: 'Vẫn +20%: lá trụ của hệ.', p: [rep(P.x('gọi tới 2 quái (1 Virtual Singer từ bộ)', 950), 0.7), P.x('Extra chỉ ra Synchro Sekai', -65)] });
+s('PJ19', 'Event: Cày Rank Xuyên Đêm', 'spell', 'field', [CB11(6, 60), P.atkTeam(300), P.x('bỏ 7 Combo: bốc 2 (đổi ngang)', 0)], { note: 'Máy Combo của hệ; Combo tính nửa giá vì đã tính ở lá tiêu Combo.' });
+s('PJ20', 'Gacha Lệch', 'spell', 'normal', [P.pay(1000), P.x('lật 3: lấy mọi quái Sekai (~1.5), không có thì bốc 1', 735)]);
+s('PJ21', 'Rớt Combo Ở Nốt Cuối', 'trap', 'normal', [rep(P.burn(600), 0.3, 'cần chuỗi ≥3 mắt xích')],
+  { text: 'Rất yếu (−80%): chuỗi 3 mắt xích hiếm. Ngưỡng 3 → 2 mắt xích.', note: 'Vẫn yếu: lá tech.', p: [rep(P.burn(600), 0.5)] });
+s('PJ22', 'All Perfect!', 'spell', 'quickplay', [rep(P.x('2 Combo = phá 1 lá (6 Combo → 3 lá)', 1290), 0.7, 'cần Full Combo')],
+  { text: 'Đổi Combo lấy phá bài quá rẻ: 9 Combo = 4 lá (+101%). Cứ **3** Combo phá 1 lá, **tối đa 2** lá.', p: [rep(P.x('3 Combo = phá 1 lá, tối đa 2', 740), 0.7)] });
+s('PJ23', 'Chơi Ngón Cái Hay Ngón Trỏ?', 'spell', 'quickplay', [P.x('ngón cái: 1 Combo +300 / ngón trỏ: đánh thêm 1 lần', 400)]);
+x('PJ-E1', 'Leo/need: Ready Steady', 'Synchro L7', B.synchro(7), 2500, 2000, [P.search(1), rep(P.x('quái leoneed khác miễn phá bởi hiệu ứng', 400), 0.6)]);
+x('PJ-E2', 'MORE MORE JUMP!: Thần Tượng Đứng Dậy', 'Synchro L7', B.synchro(7), 2400, 2400, [rep(P.x('quái mmj bị phá: hồi 1000 + bốc 1', 650), 0.9)]);
+x('PJ-E3', 'Vivid BAD SQUAD: Vượt Qua RAD WEEKEND', 'Synchro L8', B.synchro(8), 2600, 2000, [P.x('+200/Combo (~4)', 560), rep(P.x('Full Combo: đánh 2 lần', 500), 0.5)]);
+x('PJ-E4', 'Wonderlands×Showtime: Show Phải Tiếp Tục', 'Synchro L7', B.synchro(7), 2500, 2200, [rep(P.x('1 quái đối thủ không đánh 2 lượt', 400), 1.5), CB11(1, 60)]);
+x('PJ-E5', '25-ji, Nightcord de.: Bài Hát Cứu Rỗi', 'Synchro L8', B.synchro(8), 2600, 2600, [rep(P.negMon(), 1.5), rep(P.destroy(1), 0.75, 'Full Combo: phá luôn')],
+  { text: 'Synchro vô hiệu hiệu ứng quái mỗi lượt, lại là đích của "Mafuyu" (gọi không cần Tuner) (+23%). 2600/2600 → 2400/2000.', atk: 2400, def: 2000 });
+
+// ═════════ expansion-12 (commit 3f9822c, phiên card-expansion-cn): Hệ Đấu Đồ + meme Trung Quốc — đề xuất chưa áp ═════════
+sec('Mở rộng 12 — Hệ Đấu Đồ (DD)');
+m('DD1', 'Gấu Trúc Mặt Người 熊猫头', 4, 1500, 1200, [P.pend(), rep(P.x('Scale Nhanh: nhét 1 quái Pendulum vào Extra + bốc 1', 300), 1.5), rep(P.search(1), 0.8)],
+  { text: 'Vừa đào bài bằng Scale vừa tìm Phép/Bẫy khi Pendulum Summon (+30%); cùng "Nhóm Chat Đấu Đồ" là mỗi Phép/Bẫy của đối thủ cho bạn bốc 2 (đề xuất chính ở DD11). 1500/1200 → 1300/1000.', atk: 1300, def: 1000, note: 'Vẫn +12%: lá mở hệ.' });
+m('DD2', 'Kim Quán Trường Cười Ha Hả 金馆长', 3, 1200, 900, [P.pend(), P.x('Scale: quái vừa Pendulum Summon không chết do chiến đấu', 200), P.x('gửi 1 quái Pendulum từ bộ vào Extra ngửa (= tìm cho Pendulum Summon)', 400)],
+  { text: '"Khi được triệu hồi" (mọi kiểu) nên mỗi lần Pendulum Summon lại nhét thêm quái vào Extra (+29%). Hiệu ứng quái 1 lần/lượt theo tên; 1200/900 → 1000/800.', atk: 1000, def: 800, note: 'Vẫn +16%.' });
+m('DD3', 'Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì?', 2, 700, 700, [P.pend(), rep(P.x('Scale Nhanh: quái kích hoạt hiệu ứng không được tấn công', 250), 1.5), P.pos()],
+  { text: 'Lá 2 sao có cả Scale Nhanh lẫn hiệu ứng khi triệu hồi (+40%). 700/700 → 300/300.', atk: 300, def: 300 });
+m('DD4', 'Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油', 1, 100, 100, [P.pend(), rep(P.heal(300), 1.5), P.untargetable()]);
+m('DD5', 'Nằm Thẳng 躺平', 3, 0, 2100, [P.pend(), P.x('Scale: quái thủ +300 DEF', 100), P.x('thế thủ không chết do chiến đấu', 400)]);
+m('DD6', 'City Không City? City不City', 4, 1600, 1000, [P.pend(), rep(P.atkTurn(300), 2), rep(P.x('đánh 2 lần', 500), 0.5)]);
+m('DD7', 'Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc', 4, 1400, 1400, [P.pend(), rep(P.token(1, 150), 0.7), P.token(2, 200)]);
+m('DD8', 'Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力', 6, 2300, 1000, [P.pend(), rep(P.atkTurn(500), 1.5), rep(P.atkTurn(1000), 1.5), P.x('về thủ ở End Phase', -50)]);
+m('DD9', 'Tôi Khó Quá Rồi 我太难了', 2, 600, 900, [P.pend(), rep(P.recover(1), 1.05, 'Scale Nhanh khi quái Đấu Đồ bị phá'), P.x('bị phá thì lên Vùng Pendulum', 200)],
+  { text: 'Lá 2 sao có Scale lấy lại bài + tự quay về Vùng Pendulum (+40%). 600/900 → 300/600.', atk: 300, def: 600 });
+m('DD10', 'Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力', 4, 1800, 600, [P.pend(), rep(P.burn(300), 0.9), P.x('bị đánh: mỗi bên mất 500 (đối xứng)', 0)]);
+s('DD11', 'Nhóm Chat Đấu Đồ 斗图群', 'spell', 'field', [P.atkTeam(200), rep(P.draw(1), 2, 'mỗi lần rep ảnh, 1 lần/lượt')],
+  { text: 'Bốc 1 mỗi lượt chỉ bằng việc nối chuỗi (+48%); cùng Scale của DD1 là mỗi Phép/Bẫy của đối thủ cho bạn bốc 2. Chỉ bốc khi lá Đấu Đồ của bạn là **rep cuối** (mắt xích cuối) của chuỗi.', p: [P.atkTeam(200), rep(P.draw(1), 1)] });
+s('DD12', 'Thơm Thật! 真香', 'spell', 'quickplay', [P.x('chép 1 Phép Thường trong mộ đối thủ', 500), P.x('loại bỏ lá đó', 50)],
+  { text: 'Chép được cả lá giới hạn 1 bản ("Chiến Tranh Meme" PN17, "Cân Bằng Hoàn Hảo" CP9) = thêm 1 lần dùng lá tuyệt chiêu (+22%). Không chọn được lá có giới hạn 1 bản/bộ (cùng luật đã áp cho "Rơi Não" PN7).', p: [P.x('chép 1 Phép Thường (không giới hạn 1 bản)', 450), P.x('loại bỏ lá đó', 50)] });
+s('DD13', 'Duang~', 'spell', 'quickplay', [P.effInd(), P.atkTurn(500), rep(P.x('đặt 1 quái Pendulum từ bộ vào Vùng Pendulum', 450), 0.6, 'nếu là rep ảnh')],
+  { text: 'Bảo vệ + tăng ATK + tìm Scale từ 1 Phép Nhanh (+82%). Bỏ +500 ATK; vế đặt Scale chỉ khi lá này là **rep cuối** (không phải chỉ rep ảnh).', note: 'Vẫn +29%: lá trụ của cơ chế rep cuối; theo dõi.', p: [P.effInd(), rep(P.x('đặt 1 quái Pendulum từ bộ vào Vùng Pendulum', 450), 0.4)] });
+s('DD14', 'Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm', 'spell', 'normal', [P.draw(1), P.x('quái Extra Deck của đối thủ bị "trả về tay" = về Extra (xoá)', 300)],
+  { text: 'Nhìn đối xứng nhưng quái Fusion/Synchro/Xyz/Link của đối thủ bị trả về Extra Deck = bị xoá, còn quái của bạn chỉ về tay (+40%). Chỉ chọn quái **Main Deck**.', p: [P.draw(1)] });
+s('DD15', 'Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟', 'trap', 'counter', [P.negAttack(), P.bounce(1), P.x('trả quái của mình về tay (dùng lại được)', -150)],
+  { note: '+20%. Lưu ý: nếu quái tấn công là quái Extra Deck thì "về tay" = về Extra Deck (xoá luôn); mạnh hơn điểm một chút, chấp nhận vì là Bẫy Phản 1 lần.' });
+s('DD16', 'Rất Mạn Diệu 很曼妙', 'trap', 'normal', [rep(P.negMon(), 0.7), rep(P.x('úp lại dùng tiếp', 400), 0.5, 'nếu là rep cuối')]);
+s('DD17', 'No Zuo No Die 不作死就不会死', 'trap', 'normal', [rep(P.x('vô hiệu + phá lá trả LP làm chi phí', 750), 0.3)], { note: 'Lá tech (−59%), khắc chế Skill issue, Ý kiến hay đấy, Ký Séc, Thẻ Đen…; giữ.' });
+s('DD18', 'Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản', 'spell', 'normal', [P.x('tìm 1 (Main 1) hoặc tìm 2 bỏ 1 (Main 2)', 525)]);
+s('DD19', 'Đặt Mục Tiêu Nhỏ Trước Đã…', 'spell', 'normal', [rep(P.draw(2), 0.5, 'đối thủ mất ≥1000 LP trong lượt')], { note: 'Hơi yếu (−20%); hợp bộ đốt/hút máu (Cà Khịa, CKG). Giữ.' });
+s('DD20', 'Nội Quyển 内卷', 'spell', 'continuous', [rep(TC(1), 3, 'mỗi lần đối thủ tìm bài, tối đa 5'), P.x('bỏ 3: mỗi bên xáo 1 lá tay vào bộ (đối xứng)', 0)],
+  { note: 'Hơi yếu (−31%), lá tech chống tìm bài. **Cách đếm Tín chỉ:** lá mang tag `sinh-vien` nên đã là "lá Sinh Viên ngửa" theo luật Sinh Viên; Tín chỉ trên nó được cộng chung như mọi Tín chỉ trên sân, không cần luật mới. Câu "Bạn có thể dùng Tín chỉ trên lá này cho hiệu ứng Sinh Viên" thừa, có thể bỏ.' });
+x('DD-E1', 'Đấu Đồ Ba Trăm Hiệp', 'Xyz R4', B.xyz(4), 2400, 1800, [rep(P.negSpell(), 2), P.x('rep cuối: gắn lá bị vô hiệu làm nguyên liệu', 100)]);
+x('DD-E2', 'Vua Đấu Đồ 斗图王', 'Synchro L7', B.synchro(7), 2600, 2000, [rep(P.destroy(1), 0.75, 'chuỗi ≥3, rep cuối của bạn'), P.x('bị phá: đặt Scale từ Extra', 200)]);
+x('DD-E3', 'Kho Biểu Cảm 表情包', 'Link-2', B.link(2), 1500, 0, [P.untargetable(), rep(P.recover(1), 1.5)]);
+x('DD-E4', 'Gấu Trúc Kim Quán Trường', 'Link-3', B.link(3), 2300, 0, [rep(P.x('Nhanh: bỏ 1 lá, vô hiệu 1 lần kích hoạt bất kỳ', 450), 1.5)],
+  { note: '−10%: ổn. Vô hiệu mọi thứ mỗi lượt nhưng trả 1 lá mỗi lần là giá chuẩn; nguyên liệu chỉ định 2 lá tên riêng. Giữ, theo dõi.' });
+x('DD-E5', 'Nhìn Gì? Nhìn Mày Thì Sao?', 'Xyz R4', B.xyz(4), 2500, 1600, [rep(P.x('ép chiến đấu ngay ở Main 1 (xoá 1 quái yếu hơn)', 450), 2)]);
+sec('Mở rộng 12 — lá lẻ meme Trung Quốc (CN)');
+s('CN1', 'Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi!', 'trap', 'normal', [rep(P.ssDeck(), 0.5, 'khi quái bị cướp/trả về/loại bỏ')], { note: 'Lá tech (−45%); giữ.' });
+s('CN2', 'Bảy Mươi Hai Phép Biến Hoá', 'spell', 'quickplay', [P.x('biến 1 quái thành Brainrot + thay nguyên liệu chỉ định', 300)], { note: 'Lá nối hệ (−33%); giữ. Rủi ro: thay nguyên liệu đích danh cho "Anh Em Ném Bom" (Bombardiro + Bombombini) — chấp nhận.' });
+s('CN3', 'Yêu Quái, Ăn Một Gậy Của Lão Tôn!', 'spell', 'quickplay', [P.x('lật ngửa 1 quái úp', 150), rep(P.destroy(1), 0.4, 'nếu là quái hiệu ứng')], { note: 'Hơi yếu (−18%); giữ.' });
+s('CN4', 'Ăn Thịt Đường Tăng Trường Sinh Bất Lão', 'spell', 'normal', [P.heal(1500), rep(P.draw(1), 0.2)]);
+s('CN5', 'Thần Thiếp Làm Không Được A!', 'trap', 'counter', [rep(P.x('hiệu ứng bỏ bài/gửi mộ/mất LP áp cả lên đối thủ', 900), 0.4)], { note: 'Lá tech (−28%); giữ.' });
+s('CN6', 'Dung Ma Ma Châm Kim', 'trap', 'continuous', [rep(P.x('1 quái −300 ATK mỗi Standby đối thủ', 210), 2)],
+  { text: 'Yếu (−35%): −300 mỗi lượt quá chậm. −300 → −500.', p: [rep(P.x('1 quái −500 ATK mỗi Standby đối thủ', 350), 2)] });
+s('CN7', 'Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp', 'spell', 'normal', [P.x('hồi 1000 hoặc tìm 1 quái Tổng Tài', 450), P.x('không đánh thẳng lượt này', -50)], { note: 'Hơi yếu (−20%); giữ.' });
+s('CN8', 'Bing Chilling 冰淇淋', 'spell', 'quickplay', [P.x('đóng băng LP 2 bên trước hiệu ứng tới hết lượt kế', 500)],
+  { note: '+11%: ổn trung bình, nhưng là lá khoá cứng các bộ đốt/hút máu (Cà Khịa, CKG) và chặn cả "Đổi trắng thay đen". Cần ghi rõ: **chi phí trả LP vẫn trả được** (không phải hiệu ứng), và sát thương chiến đấu không bị chặn.' });
+
+// ═════════ expansion-15 (commit 1efd116, phiên One Piece): Hệ One Piece — đề xuất chưa áp ═════════
+const BT = (n = 1) => it(`${n} Truy nã (+100 ATK lâu dài, đổi được ra bài)`, 100 * n);
+sec('Mở rộng 15 — Hệ One Piece');
+m('OP1', 'Tôi Sẽ Trở Thành Vua Hải Tặc!', 4, 1700, 1000, [P.search(1), rep(BT(1), 0.6)]);
+m('OP2', 'Thịt!!!', 3, 1200, 1200, [rep(P.x('bỏ 1 lá: +500 ATK + 1 Truy nã', 0), 1.5), P.heal(1000)]);
+m('OP3', 'Nothing Happened', 4, 1600, 1600, [rep(P.x('gánh 1 lần bị phá cho quái mu-rom khác (−1000 ATK/DEF)', 270), 1.5), P.x('nối CP29', 50)]);
+m('OP4', 'Nami Mắt Beri', 3, 1000, 1200, [rep(P.x('bỏ 2 Truy nã: bốc 1', 200), 1.5), rep(BT(1), 0.3)]);
+m('OP5', 'Usopp, Thuyền Trưởng Của 8000 Quân', 3, 900, 1100, [P.x('2 token mồi, mỗi cái chặn 1 đòn', 600), P.x('tag chéo', 100)],
+  { note: '**Vế chết:** token 1 sao không làm nguyên liệu được cho Xyz Hội Anh Em nào (hệ chỉ có hạng 3 và 4). Đổi token thành 3 sao, hoặc bỏ câu "dùng được làm nguyên liệu Xyz cho Hội Anh Em".' });
+m('OP6', 'Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc!', 2, 600, 800, [rep(P.heal(300), 2), rep(P.recover(1), 1.5)],
+  { text: 'Lá 2 sao lấy lại 1 quái mỗi lượt (+29%). 600/800 → 400/600.', atk: 400, def: 600 });
+m('OP7', 'Let Sanji Cook', 4, 1600, 1200, [rep(P.x('bỏ 1 lá: hồi 400 × số thành viên', 0), 1.5), P.x('tag chéo', 100)]);
+m('OP8', 'SUPER!', 4, 1700, 1500, [rep(P.atkSelf(300), 1.5), rep(P.x('cả sân về thế công +300', 270), 1)], { text: 'Thân 4 sao chỉ số cao kèm 2 vế tăng ATK (+21%). 1700/1500 → 1600/1200.', atk: 1600, def: 1200 });
+m('OP9', 'Yohohoho — Skull Joke!', 4, 1400, 1000, [P.x('1 lần/ván tự hồi sinh', 450), BT(0.7)]);
+m('OP10', 'Tôi Muốn Sống!', 4, 1500, 1400, [rep(P.atkTurn(500), 0.8, 'cả băng, chỉ khi bị đối thủ đưa xuống mộ'), rep(P.ssGY(1), 0.7)]);
+m('OP11', 'Cảm Ơn Vì Đã Yêu Thương Em', 4, 1900, 0, [rep(P.x('lá luffy +1000 vĩnh viễn + 2 Truy nã', 840), 0.7), P.x('tag chéo', 100)]);
+m('OP12', 'Buggy Sống Sót Trước Ba Đô Đốc', 2, 500, 500, [rep(P.negMon(), 0.2, 'đồng xu, khi bị nhắm'), BT(2), P.x('tag chéo', 100)]);
+m('OP13', 'Râu Đen Viết Luận', 5, 2100, 1600, [rep(P.x('bốc 1 bỏ 1 + 1 Tín chỉ', 200), 1.5), rep(P.atkSelf(500), 0.2), P.x('tag chéo', 100)]);
+s('OP14', 'The One Piece Is Real!', 'spell', 'field', [P.atkTeam(200), rep(BT(1), 1.5), rep(P.search(1), 2, 'mỗi lượt tìm 1 Trái Ác Quỷ')],
+  { text: 'Phép Sân tìm bài mỗi lượt (+86%, cùng khuôn "Miku Expo"). Chỉ tìm 1 Trái Ác Quỷ **khi kích hoạt**.', p: [P.atkTeam(200), rep(BT(1), 1.5), P.search(1)] });
+s('OP15', 'Gomu Gomu no Mi', 'spell', 'equip', [P.atkSelf(800), rep(P.x('không chết trong chiến đấu (gần như mọi quái đối thủ không có Truy nã)', 400), 0.9), P.x('tính là 2 nguyên liệu Link khác tên', 350), P.x('Sợ nước', -50)],
+  { text: 'Ba lợi trên 1 lá (+144%), và vế "2 nguyên liệu khác tên" cho ra Gear 5 (Link-4) chỉ với 3 quái từ lượt 2. Bỏ vế 2 nguyên liệu; +800 → +500 ATK.', note: 'Vẫn +32%: Trái Ác Quỷ được phép mạnh vì có Sợ nước và luật "ăn 2 trái là nổ".', p: [P.atkSelf(500), rep(P.x('không chết trong chiến đấu', 400), 0.9), P.x('Sợ nước', -50)] });
+s('OP16', 'Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi', 'spell', 'equip', [P.atkSelf(1000), P.unaffTrap(), P.x('Sợ nước', -50), BT(0.7)],
+  { text: '+1000 ATK + miễn Bẫy (+94%). +1000 → +500 ATK.', note: 'Vẫn +24%, cùng lý do OP15.', p: [P.atkSelf(500), P.unaffTrap(), P.x('Sợ nước', -50), BT(0.7)] });
+s('OP17', 'Sao Không Thả Nổi Mà Chill?', 'spell', 'quickplay', [P.x('bỏ Sợ nước + không chết trong chiến đấu 1 lượt, hoặc lấy lại 1 Trái', 400)]);
+s('OP18', 'God Usopp', 'trap', 'normal', [P.reveal(), P.negAttack(), rep(BT(2), 0.4)]);
+s('OP19', 'Galaxy Impact', 'spell', 'quickplay', [rep(P.x('không chết + xuyên giáp + phá được quái "không bị phá"', 700), 0.8)], { note: '+24%: Phép Nhanh chỉ cho quái one-piece; chấp nhận.' });
+s('OP20', 'Shanks Haki 🥶', 'trap', 'normal', [P.x('mọi quái ≤4 sao đối thủ về thủ, khoá đổi thế tới hết lượt kế', 900), rep(P.x('có 5 Truy nã: mọi quái không phải Link', 300), 0.3)],
+  { text: 'Khoá đổi thế 2 lượt = đối thủ mất trọn 1 lượt tấn công (+80%); bản 5 Truy nã gần như "Stop Defense" toàn sân. Bỏ vế "không thể đổi thế" và vế 5 Truy nã; chỉ còn đổi quái ≤4 sao về thủ.', p: [P.x('mọi quái ≤4 sao đối thủ về thế thủ', 600)] });
+s('OP21', 'Truy Nã: Dead or Alive', 'spell', 'normal', [BT(2.5), P.x('không đánh thẳng lượt này', -20)],
+  { text: 'Rất yếu (−54%). Số Truy nã bằng **2 ×** số thành viên.', p: [BT(5), P.x('không đánh thẳng lượt này', -20)] });
+s('OP22', 'Going Merry Về Với Biển', 'spell', 'continuous', [rep(P.ssGY(2), 0.5, 'cần 3 Ký ức và bị gửi xuống mộ'), P.x('tag chéo', 50)],
+  { text: '**Thiếu cách tự kích:** lá chỉ chạy "khi bị gửi xuống mộ" mà không có cách nào để bạn tự gửi nó → phụ thuộc đối thủ phá giúp. Thêm: "Khởi động, khi có từ 3 Ký ức: gửi lá này xuống mộ".', p: [rep(P.ssGY(2), 0.6), P.x('tag chéo', 50)] });
+s('OP23', 'Oda Nghỉ Tuần', 'trap', 'normal', [P.x('khoá hồi sinh + hiệu ứng mộ cả hai bên tới hết lượt kế', 500)],
+  { note: '−9%: ổn. Khoá cả hai bên nên tự khoá luôn hệ mộ của chính mình; khắc chế Toang/Vocaloid/Mèo mạnh nhưng chỉ 2 lượt, yếu hơn "Tắt thông báo" (khoá vĩnh viễn, 1 bên). Giữ.' });
+x('OP-E1', 'Gear Second', 'Link-2', B.link(2), 2000, 0, [P.x('đánh quái 2 lần', 500), BT(0.7)], { note: '+17%: như Star Platinum sau khi siết (2 lần, chỉ vào quái); chấp nhận.' });
+x('OP-E2', 'Gear Fourth: Boundman', 'Link-3', B.link(3), 2600, 0, [P.x('Nâng cấp từ Gear Second', 300), rep(P.x('bỏ 2 Truy nã: phá 1 lá', 410), 1.5)]);
+x('OP-E3', 'Gear 5: Nika Cười Ha Ha Ha', 'Link-4', B.link(4), 3000, 0, [P.x('Nâng cấp từ Gear Fourth', 300), rep(P.x('Nâng cấp: mọi quái đối thủ về thủ', 400), 0.5), rep(P.x('đặt ATK 1 quái 0…2× gốc (hạ quái đối thủ về 0 hoặc tự lên 6000)', 600), 1.5), P.x('đối thủ không phản ứng khi nó tấn công', 400)],
+  { text: 'Tự đặt ATK của chính nó lên 6000 + đối thủ không phản ứng khi tấn công = 1 đòn gần đủ kết liễu. Theo gợi ý của phiên One Piece: **chỉ chọn quái của đối thủ** (giữ 0…2×, dùng để hạ quái đối thủ).', p: [P.x('Nâng cấp từ Gear Fourth', 300), rep(P.x('Nâng cấp: mọi quái đối thủ về thủ', 400), 0.5), rep(P.x('đặt ATK 1 quái đối thủ 0…2× gốc', 450), 1.5), P.x('đối thủ không phản ứng khi nó tấn công', 400)] });
+x('OP-E4', 'Bow Down to Shanks', 'Link-3', B.link(3), 2500, 0, [P.x('quái ≤4 sao đối thủ không tấn công được', 600), P.x('1 lần/ván: tìm Luffy + 3 Truy nã', 660)], { note: '+14%; giữ.' });
+x('OP-E5', 'Sabo Còn Sống!', 'Link-2', B.link(2), 1800, 0, [rep(P.atkSelf(1000), 0.4, 'nếu Ace ở mộ'), P.x('bị phá: về Extra + gọi Luffy từ mộ', 750)], { text: 'Link-2 tự quay lại Extra Deck và còn gọi Luffy (+29%). ATK 1800 → 1500.', atk: 1500 });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -632,7 +806,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất **chưa áp**), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất **chưa áp**), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-11.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-12.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
