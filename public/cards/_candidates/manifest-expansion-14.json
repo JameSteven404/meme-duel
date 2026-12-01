@@ -1,0 +1,1021 @@
+{
+ "cards": [
+  {
+   "id": "bomman-nguoi-min",
+   "code": "5B1",
+   "name": "Bomman — Người Mìn",
+   "meme": "Biệt danh và fanpage \"Người Mìn\" · tên \"Bomman\" (bom)",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "bomman-nguoi-min",
+    "name": "Bomman — Người Mìn",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "origin": "Bomman, caster CS:GO, biệt danh \"Người Mìn\".",
+   "candidates": [
+    {
+     "file": "bomman-nguoi-min-1.webp",
+     "url": "https://api.500bros.gg/assets/media/bomman-2.jpg",
+     "page": "https://www.500bros.com/en/gosu/bomman1",
+     "license": null,
+     "note": "Đã xem: ảnh hồ sơ chính thức của Bomman trên trang 500Bros, nền logo 500Bros. Nét cao.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "width": 726,
+     "height": 1096,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 121866,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kip-no",
+   "code": "5B2",
+   "name": "Kíp Nổ",
+   "meme": "Chơi chữ \"Bom-man / Người Mìn\"",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "kip-no",
+    "name": "Kíp Nổ",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 2,
+    "atk": 300,
+    "def": 1800
+   },
+   "origin": "Chơi chữ Bom-man / Người Mìn.",
+   "candidates": [
+    {
+     "file": "kip-no-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Blasting_cap_%26_Box.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Blasting_cap_%26_Box.JPG",
+     "license": "CC BY-SA 3.0",
+     "note": "Đã xem: hộp kíp nổ trưng bày trong tủ kính, không có người. Ảnh thay thế.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Blasting_cap_%26_Box.JPG",
+     "width": 1152,
+     "height": 1728,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 148226,
+     "dupOf": null
+    },
+    {
+     "file": "kip-no-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Electric_blasting_cap.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Electric_blasting_cap.png",
+     "license": "Public domain",
+     "note": "Đã xem: hình vẽ mặt cắt kíp nổ điện (sách cũ). Thay thế.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Electric_blasting_cap.png",
+     "width": 950,
+     "height": 380,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46846,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "min-up-duong",
+   "code": "5B3",
+   "name": "Mìn Úp Đường",
+   "meme": "\"Người Mìn\" + mìn trong game bắn súng",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "min-up-duong",
+    "name": "Mìn Úp Đường",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 3,
+    "atk": 0,
+    "def": 2000
+   },
+   "origin": "\"Người Mìn\" + mìn trong game bắn súng.",
+   "candidates": [
+    {
+     "file": "min-up-duong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Type_59_anti-tank_mine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Type_59_anti-tank_mine.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: mìn chống tăng Type 59 trưng bày, không người.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Type_59_anti-tank_mine.jpg",
+     "width": 2000,
+     "height": 1448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47424,
+     "dupOf": null
+    },
+    {
+     "file": "min-up-duong-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Type_72_metallic_anti-tank_mine_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Type_72_metallic_anti-tank_mine_1.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: mìn Type 72 trưng bày, chữ Hán khắc trên vỏ.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Type_72_metallic_anti-tank_mine_1.jpg",
+     "width": 2000,
+     "height": 1883,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 79964,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mot-vien-awp",
+   "code": "5B4",
+   "name": "Một Viên AWP",
+   "meme": "Súng ngắm AWP \"một phát một mạng\" trong CS:GO, game Bomman bình luận",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "mot-vien-awp",
+    "name": "Một Viên AWP",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1900,
+    "def": 600
+   },
+   "origin": "Súng ngắm AWP trong CS:GO, dựa trên Accuracy International Arctic Warfare.",
+   "candidates": [
+    {
+     "file": "mot-vien-awp-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Accuracy_International_Arctic_Warfare_-_Psg_90_G24.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Accuracy_International_Arctic_Warfare_-_Psg_90_G24.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Đã xem: ảnh nghiêng súng Arctic Warfare (PSG 90), nền trong; dáng giống AWP trong game. Ảnh nhỏ.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Accuracy_International_Arctic_Warfare_-_Psg_90_G24.png",
+     "width": 650,
+     "height": 180,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15820,
+     "dupOf": null
+    },
+    {
+     "file": "mot-vien-awp-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Arctic_Warfare_Police_Model.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Arctic_Warfare_Police_Model.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Đã xem: súng AW bản cảnh sát trên bàn ở trường bắn, không người.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Arctic_Warfare_Police_Model.jpg",
+     "width": 800,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 101876,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rush-b-khong-dung",
+   "code": "5B5",
+   "name": "Rush B Không Dừng",
+   "meme": "Meme \"Rush B\" của cộng đồng CS (chỉ lấy hai chữ \"Rush B\", bỏ phần chửi tục đi kèm)",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "rush-b-khong-dung",
+    "name": "Rush B Không Dừng",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần cảnh CS:GO trong game (Liquipedia, Fandom chặn bằng Cloudflare); không dùng mặt người.",
+   "failed": []
+  },
+  {
+   "id": "cam-goc",
+   "code": "5B6",
+   "name": "Cắm Góc",
+   "meme": "Kiểu chơi \"cắm góc\" (camp) trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "cam-goc",
+    "name": "Cắm Góc",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 3,
+    "atk": 800,
+    "def": 1500
+   },
+   "origin": "Kiểu chơi \"cắm góc\" (camp) trong CS.",
+   "candidates": [
+    {
+     "file": "cam-goc-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Marine_sniper_ghillie_suit.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Marine_sniper_ghillie_suit.JPG",
+     "license": "Public domain",
+     "note": "Đã xem: lính bắn tỉa mặc ghillie nấp trong bụi, không thấy mặt. Thay thế cho \"cắm góc\".",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Marine_sniper_ghillie_suit.JPG",
+     "width": 2830,
+     "height": 1890,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 195112,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "clutch-1-danh-5",
+   "code": "5B7",
+   "name": "Clutch 1 Đánh 5",
+   "meme": "Khoảnh khắc \"clutch 1v5\" mà caster gào trên sóng",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "clutch-1-danh-5",
+    "name": "Clutch 1 Đánh 5",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần cảnh CS trong game hoặc ảnh sân khấu giải.",
+   "failed": []
+  },
+  {
+   "id": "caster-giai-ao-lang",
+   "code": "5B8",
+   "name": "Caster Giải Ao Làng",
+   "meme": "Bomman cùng Độ Mixi và Mimosa bình luận giải PUBG \"Ao Làng\"",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "caster-giai-ao-lang",
+    "name": "Caster Giải Ao Làng",
+    "tags": [
+     "500bro",
+     "mixi"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "Bomman bình luận giải PUBG \"Ao Làng\" của Độ Mixi.",
+   "candidates": [
+    {
+     "file": "caster-giai-ao-lang-1.webp",
+     "url": "https://i.vietgiaitri.com/2022/7/19/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-636-6549043.jpg",
+     "page": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "license": null,
+     "note": "Đã xem: ba caster tại bàn bình luận, phông \"AO LÀNG ALLSTAR\"; bài báo chú thích Bomman cùng Độ Mixi và Mimosa bình luận giải Ao Làng.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "width": 620,
+     "height": 349,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29508,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+   "code": "5B9",
+   "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+   "meme": "Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+    "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "Clip kèo nhậu Độ Mixi thắng Bomman 1-0 (2019).",
+   "candidates": [
+    {
+     "file": "ky-nang-1-tam-su-ky-nang-2-bia-ruou-1.webp",
+     "url": "http://static.gamehub.vn/img/files/2019/10/08/GameHubVN-Ch%E1%BA%BFt_c%C6%B0%E1%BB%9Di_khi_%C4%90%E1%BB%99_Mixi_h%E1%BA%A1_g%E1%BB%A5c_thanh_t%E1%BB%ADu_Bomman_ngay_tren_ban_nh%E1%BA%ADu-1.jpg",
+     "page": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "license": null,
+     "note": "Đã xem: khung hình clip kèo nhậu, Bomman nói vào camera, Độ Mixi phía sau (logo GameHub ở góc). Cùng clip với ảnh của 5B22.",
+     "seen": true,
+     "context": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "width": 700,
+     "height": 425,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40946,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cai-bom",
+   "code": "5B10",
+   "name": "Cài Bom",
+   "meme": "Hành động \"cài bom\" của phe tấn công CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "cai-bom",
+    "name": "Cài Bom",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Hành động cài bom của phe tấn công CS.",
+   "candidates": [
+    {
+     "file": "cai-bom-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/US_Navy_111214-N-BA263-667_Lt._j.g._Jacob_Mello%2C_assigned_to_Commander%2C_Task_Group_%28CTG%29_56.1%2C_places_a_three-block_composite_C-4_demolition_charge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:US_Navy_111214-N-BA263-667_Lt._j.g._Jacob_Mello,_assigned_to_Commander,_Task_Group_(CTG)_56.1,_places_a_three-block_composite_C-4_demolition_charge.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: bàn tay đặt khối thuốc nổ khi huấn luyện, không thấy mặt.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:US_Navy_111214-N-BA263-667_Lt._j.g._Jacob_Mello,_assigned_to_Commander,_Task_Group_(CTG)_56.1,_places_a_three-block_composite_C-4_demolition_charge.jpg",
+     "width": 2100,
+     "height": 1500,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 72224,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bom-da-duoc-cai-dat",
+   "code": "5B11",
+   "name": "Bom Đã Được Cài Đặt",
+   "meme": "Câu thông báo \"The bomb has been planted\" trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "bom-da-duoc-cai-dat",
+    "name": "Bom Đã Được Cài Đặt",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần cảnh bom C4 đếm giờ trong CS (Fandom chặn).",
+   "failed": []
+  },
+  {
+   "id": "flash-mu-mat",
+   "code": "5B12",
+   "name": "Flash Mù Mắt",
+   "meme": "Lựu đạn choáng (flashbang) trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "flash-mu-mat",
+    "name": "Flash Mù Mắt",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Lựu đạn choáng (flashbang) trong CS.",
+   "candidates": [
+    {
+     "file": "flash-mu-mat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/IDF_stun_grenade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:IDF_stun_grenade.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Đã xem: lựu đạn choáng đặt trên nền đá, không người.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:IDF_stun_grenade.jpg",
+     "width": 595,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28866,
+     "dupOf": null
+    },
+    {
+     "file": "flash-mu-mat-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/M84_stun_grenade_diagram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:M84_stun_grenade_diagram.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: sơ đồ cấu tạo lựu đạn choáng M84.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:M84_stun_grenade_diagram.jpg",
+     "width": 1010,
+     "height": 602,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50724,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bom-khoi",
+   "code": "5B13",
+   "name": "Bom Khói",
+   "meme": "Lựu khói (smoke) che tầm nhìn trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "bom-khoi",
+    "name": "Bom Khói",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Lựu khói (smoke) trong CS.",
+   "candidates": [
+    {
+     "file": "bom-khoi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Purple_smoke_grenade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Purple_smoke_grenade.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: khói tím bốc lên, người lính nhỏ phía xa, không thấy mặt.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Purple_smoke_grenade.jpg",
+     "width": 2823,
+     "height": 1999,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 119276,
+     "dupOf": null
+    },
+    {
+     "file": "bom-khoi-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/M18_smoke_grenade_white_plastic.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:M18_smoke_grenade_white_plastic.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Đã xem: vỏ lựu khói M18 trắng, không người. Ảnh nhỏ.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:M18_smoke_grenade_white_plastic.jpg",
+     "width": 358,
+     "height": 578,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19670,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "luu-no-dien-rong",
+   "code": "5B14",
+   "name": "Lựu Nổ Diện Rộng",
+   "meme": "Lựu nổ (HE grenade) trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "luu-no-dien-rong",
+    "name": "Lựu Nổ Diện Rộng",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Lựu nổ (HE grenade) trong CS.",
+   "candidates": [
+    {
+     "file": "luu-no-dien-rong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/120919-F-MQ656-062_-_1-21_soldiers_train_with_M67_hand_grenades_%28Image_2_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:120919-F-MQ656-062_-_1-21_soldiers_train_with_M67_hand_grenades_(Image_2_of_7).jpg",
+     "license": "Public domain",
+     "note": "Đã xem: hàng ống đựng lựu đạn M67 xếp chồng, không người.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:120919-F-MQ656-062_-_1-21_soldiers_train_with_M67_hand_grenades_(Image_2_of_7).jpg",
+     "width": 4256,
+     "height": 2832,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 35982,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "studio-500bros",
+   "code": "5B15",
+   "name": "Studio 500Bros",
+   "meme": "500Bros Studio do Bomman lập",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "studio-500bros",
+    "name": "Studio 500Bros",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "500Bros Studio do Bomman lập.",
+   "candidates": [
+    {
+     "file": "studio-500bros-1.webp",
+     "url": "https://i.ytimg.com/vi/tbOevrE69OQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tbOevrE69OQ",
+     "license": null,
+     "note": "Đã xem: thumbnail showmatch CS:GO của 500Bros (Team Già vs Team Trẻ), logo 500 BROS lớn ở giữa, hai streamer ở khung cam.",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=tbOevrE69OQ",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64282,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vao-doi-hinh",
+   "code": "5B16",
+   "name": "Vào Đội Hình!",
+   "meme": "Đội hình 5 người của một đội CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "vao-doi-hinh",
+    "name": "Vào Đội Hình!",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần ảnh đội 5 người của 500Bros (CS).",
+   "failed": []
+  },
+  {
+   "id": "molotov-vao-chuong-ga",
+   "code": "5B17",
+   "name": "Molotov Vào Chuồng Gà",
+   "meme": "Lựu lửa (molotov) trong CS đối đầu \"Chicken Gang\" trong showmatch",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "molotov-vao-chuong-ga",
+    "name": "Molotov Vào Chuồng Gà",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Lựu lửa (molotov) trong CS.",
+   "candidates": [
+    {
+     "file": "molotov-vao-chuong-ga-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Molotov_cocktail_2013-11_1385830506.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Molotov_cocktail_2013-11_1385830506.JPG",
+     "license": "CC BY-SA 4.0",
+     "note": "Đã xem: chai molotov trưng bày trong bảo tàng, không người. Bỏ ảnh chai bia vì lộ nhãn hiệu.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Molotov_cocktail_2013-11_1385830506.JPG",
+     "width": 2624,
+     "height": 3936,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 100998,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "caster-doc-tran",
+   "code": "5B18",
+   "name": "Caster Đọc Trận",
+   "meme": "Bomman làm caster PUBG/Valorant, \"đọc\" trận trước khi đội kịp ra chiêu",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "caster-doc-tran",
+    "name": "Caster Đọc Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Bomman làm caster PUBG/Valorant.",
+   "candidates": [
+    {
+     "file": "caster-doc-tran-1.webp",
+     "url": "https://i.vietgiaitri.com/2022/7/19/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-882-6549043.jpg",
+     "page": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "license": null,
+     "note": "Đã xem: chân dung Bomman mặc vest; bài báo chú thích là Bomman.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "width": 620,
+     "height": 569,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phan-tich-sau-tran",
+   "code": "5B19",
+   "name": "Phân Tích Sau Trận",
+   "meme": "Màn phân tích sau trận của nhà đài · reaction showmatch 500Bros vs CKG",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "phan-tich-sau-tran",
+    "name": "Phân Tích Sau Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần ảnh bàn phân tích của 500Bros; ảnh ESL có người không nổi tiếng nên bỏ.",
+   "failed": []
+  },
+  {
+   "id": "giu-site",
+   "code": "5B20",
+   "name": "Giữ Site",
+   "meme": "Phe thủ CS \"giữ site\" không cho đặt bom",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "giu-site",
+    "name": "Giữ Site",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần cảnh bomb site trong CS.",
+   "failed": []
+  },
+  {
+   "id": "showmatch-500bros-vs-ckg",
+   "code": "5B21",
+   "name": "Showmatch 500Bros vs CKG",
+   "meme": "Showmatch 500Bros vs CKG (Valorant, 2022) và trailer \"Đại chiến 2 thế giới\"",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "showmatch-500bros-vs-ckg",
+    "name": "Showmatch 500Bros vs CKG",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Showmatch 500Bros vs CKG.",
+   "candidates": [
+    {
+     "file": "showmatch-500bros-vs-ckg-1.webp",
+     "url": "https://i.ytimg.com/vi/AYkixNlq7Lg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AYkixNlq7Lg",
+     "license": null,
+     "note": "Đã xem: thumbnail \"SHOWMATCH 500BROS VS CKG #REACTION\", có khung cam 500BROS và CHICKENGANG.",
+     "seen": true,
+     "context": "https://www.facebook.com/bommancsgo/videos/reaction-showmatch-500bros-vs-ckg/5225082047528007/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 81702,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tang-2-de-hom-sau",
+   "code": "5B22",
+   "name": "Tăng 2 Để Hôm Sau",
+   "meme": "Bomman thua Độ Mixi \"1-0\" trên bàn nhậu, xin \"tăng 2 để hôm sau\"",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "tang-2-de-hom-sau",
+    "name": "Tăng 2 Để Hôm Sau",
+    "tags": [
+     "500bro",
+     "mixi"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Bomman xin \"tăng 2 để hôm sau\" sau khi thua Độ Mixi trên bàn nhậu.",
+   "candidates": [
+    {
+     "file": "tang-2-de-hom-sau-1.webp",
+     "url": "http://static.gamehub.vn/img/files/2019/10/08/GameHubVN-Ch%E1%BA%BFt_c%C6%B0%E1%BB%9Di_khi_%C4%90%E1%BB%99_Mixi_h%E1%BA%A1_g%E1%BB%A5c_thanh_t%E1%BB%ADu_Bomman_ngay_tren_ban_nh%E1%BA%ADu-38Relo.jpg",
+     "page": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "license": null,
+     "note": "Đã xem: ảnh bìa bài GameHub, Bomman và Độ Mixi trong clip kèo nhậu. Đúng khoảnh khắc của lá.",
+     "seen": true,
+     "context": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41408,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "500-anh-em",
+   "code": "5B-E1",
+   "name": "500 Anh Em",
+   "meme": "Tên 500Bros (\"500 Brothers\"), đội 5 người",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "500-anh-em",
+    "name": "500 Anh Em",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 10,
+    "atk": 3000,
+    "def": 2500
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh riêng: có thể dùng logo 500Bros (thumbnail của 5B15).",
+   "failed": []
+  },
+  {
+   "id": "nguoi-min-phat-no",
+   "code": "5B-E2",
+   "name": "Người Mìn Phát Nổ",
+   "meme": "\"Người Mìn\"",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "nguoi-min-phat-no",
+    "name": "Người Mìn Phát Nổ",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 6,
+    "atk": 2400,
+    "def": 1800
+   },
+   "origin": "\"Người Mìn\" phát nổ.",
+   "candidates": [
+    {
+     "file": "nguoi-min-phat-no-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Bilateral_Demolition_Range_%287368134%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "page": "https://commons.wikimedia.org/wiki/File:Bilateral_Demolition_Range_(7368134).jpg",
+     "license": "Public domain",
+     "note": "Đã xem: vụ nổ phá dỡ có kiểm soát giữa bãi trống, không người.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Bilateral_Demolition_Range_(7368134).jpg",
+     "width": 6720,
+     "height": 4480,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 128932,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hai-caster-mot-tran",
+   "code": "5B-E3",
+   "name": "Hai Caster Một Trận",
+   "meme": "Cặp caster bình luận song song",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "hai-caster-mot-tran",
+    "name": "Hai Caster Một Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 5,
+    "atk": 2000,
+    "def": 2000
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh riêng: có thể dùng ảnh bàn caster Ao Làng (5B8).",
+   "failed": []
+  },
+  {
+   "id": "ace-nam-mang",
+   "code": "5B-E4",
+   "name": "Ace Năm Mạng",
+   "meme": "\"Ace\": một người hạ cả 5 đối thủ trong CS",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "ace-nam-mang",
+    "name": "Ace Năm Mạng",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 7,
+    "atk": 2600,
+    "def": 1500
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Chưa có ảnh: cần cảnh \"ACE\" trong CS.",
+   "failed": []
+  },
+  {
+   "id": "dai-chien-hai-the-gioi",
+   "code": "5B-E5",
+   "name": "Đại Chiến Hai Thế Giới",
+   "meme": "Trailer showmatch \"ĐẠI CHIẾN 2 THẾ GIỚI\" · 12 streamer hai nhóm ở Predator Fest 2023",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "dai-chien-hai-the-gioi",
+    "name": "Đại Chiến Hai Thế Giới",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 8,
+    "atk": 2700,
+    "def": 2200
+   },
+   "origin": "Showmatch Valorant \"Fracture // Đại chiến 2 thế giới\", 14/09/2021.",
+   "candidates": [
+    {
+     "file": "dai-chien-hai-the-gioi-1.webp",
+     "url": "https://i.ytimg.com/vi/s4VBdzfTevo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=s4VBdzfTevo",
+     "license": null,
+     "note": "Đã xem: poster \"VALORANT SHOWMATCH, Đại chiến 2 thế giới, 20h00 14.09.2021\", hàng streamer hai đội.",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=s4VBdzfTevo",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64948,
+     "dupOf": null
+    },
+    {
+     "file": "dai-chien-hai-the-gioi-2.webp",
+     "url": "https://nghenhinvietnam.vn/uploads/global/phongtran/231210/anh_chup_man_hinh_2023-12-12_luc_10.29.04-2.jpg",
+     "page": "https://nghenhinvietnam.vn/predator-fest-2023-reborn-of-the-king-dai-tiec-cong-nghe",
+     "license": null,
+     "note": "Đã xem: sân khấu Predator Fest 2023, nơi streamer 500Bros và CKG cùng tham gia; khán giả nhỏ, không rõ mặt.",
+     "seen": true,
+     "context": "https://nghenhinvietnam.vn/predator-fest-2023-reborn-of-the-king-dai-tiec-cong-nghe",
+     "width": 2048,
+     "height": 1148,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101848,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

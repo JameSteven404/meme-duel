@@ -18,7 +18,7 @@ Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **27 
 - Có một clip "kèo nhậu" nổi tiếng: Độ Mixi thắng Bomman "1-0", Bomman xin thua và hẹn: *"Tăng 2 để hôm sau anh ạ"*. Mimosa trêu anh có hai kỹ năng: "tâm sự" và "bia rượu". [N6]
 
 ### Quan hệ với CKG
-- Hai nhóm từng đấu **Showmatch 500Bros vs CKG** (Valorant, khoảng tháng 7/2022). Video trailer có tên "ĐẠI CHIẾN 2 THẾ GIỚI". Video reaction của Bomman trên Facebook có khoảng 131 nghìn lượt xem và 9,3 nghìn bình luận. [N7][N8]
+- Hai nhóm từng đấu **Showmatch 500Bros vs CKG** (Valorant, map Fracture, 20h00 ngày 14/09/2021, theo poster trailer "ĐẠI CHIẾN 2 THẾ GIỚI"). Bản reaction được đăng lại trên Bilibili vào tháng 7/2022. Video reaction của Bomman trên Facebook có khoảng 131 nghìn lượt xem và 9,3 nghìn bình luận. [N7][N8]
 - Năm 2023, 12 streamer của hai nhóm 500Bros và CKG cùng tham gia Predator Fest. [N9]
 - **Điều chưa xác minh được:** mình không tìm thấy nguồn nào ghi kết quả trận showmatch, cũng không thấy bài viết nào gọi 500Bros là "khắc tinh" của CKG. Cách gọi này dựa theo lời người dùng và cộng đồng. Vì vậy các lá khắc chế dưới đây dựa trên những điều đã xác minh:
   - (1) Hai nhóm có thật sự đối đầu trong một showmatch.
@@ -32,6 +32,9 @@ Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **27 
 - Không làm lá về án phạt gian lận của tuyển thủ khác trong hệ thống 500Bros.
 - Không dùng biệt danh về cơ thể.
 Xem mục "Đã cân nhắc nhưng loại".
+
+### Ảnh
+Ứng viên ảnh ở `public/cards/_candidates/manifest-expansion-14.json`: 18/27 lá có ảnh. Lá về Bomman dùng ảnh báo, ảnh hồ sơ 500Bros và thumbnail video. Lá CS dùng ảnh vật thể từ Wikimedia Commons, không có mặt người. 9 lá còn thiếu ảnh cảnh CS trong game, vì Liquipedia và Fandom chặn bằng Cloudflare.
 
 ### Pinterest
 Đã tìm "bomman", "bomman meme" và "500bros" trên Pinterest (trình duyệt của người dùng). Gần như không có pin nào về Bomman, các kết quả trả về đều là meme khác như "mi bombo". Vì vậy cột "Meme gốc" dẫn link video hoặc bài báo thay cho link pin. Các lá dựa trên meme CS:GO kinh điển được ghi [KĐ]. card-images có thể dùng ảnh minh hoạ chung (bom, lựu đạn, bàn caster) mà không dùng ảnh người thật.
@@ -76,7 +79,7 @@ Xem mục "Đã cân nhắc nhưng loại".
 | 5B18 | Caster Đọc Trận | Bẫy Thường | — | Trả 800 LP (chi phí). Khi đối thủ kích hoạt hiệu ứng có chi phí tháo nguyên liệu Xyz: vô hiệu hiệu ứng đó (nguyên liệu đã tháo không được trả lại). **Khắc CKG.** | Bomman làm caster PUBG/Valorant, "đọc" trận trước khi đội kịp ra chiêu [N1][N5] |
 | 5B19 | Phân Tích Sau Trận | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng vừa làm bạn mất LP vừa giúp họ hồi LP: vô hiệu phần hồi LP; thay vào đó **bạn** hồi đúng lượng đó. Phần mất LP vẫn giữ nguyên. Rồi bạn bốc 1 lá. **Khắc CKG.** | Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] |
 | 5B20 | Giữ Site | Bẫy Thường | — | Khi quái của đối thủ tuyên bố tấn công trực tiếp: triệu hồi đặc biệt 1 quái 500BRO từ 4 sao trở xuống từ tay ở thế thủ úp; quái tấn công phải tấn công quái đó. **Khắc CKG.** | Phe thủ CS "giữ site" không cho đặt bom [KĐ] |
-| 5B21 | Showmatch 500Bros vs CKG | Phép Thường | — | Chỉ dùng được nếu đối thủ điều khiển quái `ckg`. Mỗi người chọn 1 quái ngửa mình điều khiển. Nếu quái của đối thủ là Xyz, tháo 1 nguyên liệu của nó trước. Rồi hai quái chiến đấu với nhau như thể quái của bạn tấn công; không bên nào nhận sát thương chiến đấu. 1 lần/lượt. **Khắc CKG.** | Showmatch 500Bros vs CKG (Valorant, 2022) và trailer "Đại chiến 2 thế giới" [N7][N8] |
+| 5B21 | Showmatch 500Bros vs CKG | Phép Thường | — | Chỉ dùng được nếu đối thủ điều khiển quái `ckg`. Mỗi người chọn 1 quái ngửa mình điều khiển. Nếu quái của đối thủ là Xyz, tháo 1 nguyên liệu của nó trước. Rồi hai quái chiến đấu với nhau như thể quái của bạn tấn công; không bên nào nhận sát thương chiến đấu. 1 lần/lượt. **Khắc CKG.** | Showmatch 500Bros vs CKG (Valorant, 14/09/2021) và trailer "Đại chiến 2 thế giới" [N7][N8] |
 | 5B22 | Tăng 2 Để Hôm Sau | Phép Nhanh · **Tag:** `500bro` `mixi` | — | 1 lần/lượt. Nếu lượt này một quái 500BRO của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc "Phòng Stream Của Tộc Trưởng", đặt thêm 1 Donate. **Liên kết 500BRO × Mixi.** | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] |
 | **5B-E1** | 500 Anh Em | Dung hợp L10 | 3000/2500 | 5 quái 500BRO (úp, qua "Vào Đội Hình!"). Khi được triệu hồi: đặt 1 C4 lên mỗi lá đối thủ điều khiển. 1 lần/lượt: phá tối đa 2 lá có từ 2 C4. | Tên 500Bros ("500 Brothers"), đội 5 người [N2] |
 | **5B-E2** | Người Mìn Phát Nổ | Dung hợp L6 | 2400/1800 | "Bomman — Người Mìn" + 1 quái úp. Mỗi khi một lá có C4 bị phá: gây 300 sát thương cho đối thủ (tối đa 900 mỗi lượt). | "Người Mìn" [N1][N6] |
@@ -94,7 +97,7 @@ Xem mục "Đã cân nhắc nhưng loại".
 | **Tháo nguyên liệu** làm chi phí (CKG-E1, E2, E3, E5, CKG12) | 5B18 **Caster Đọc Trận** | Caster đọc trước bài của đội | Bẫy dùng một lần, trả 800 LP; chỉ vô hiệu 1 hiệu ứng, quái Xyz vẫn còn trên sân. |
 | **Hút LP** "Đưa tiền đây" (CKG1, CKG-E1, CKG6) | 5B19 **Phân Tích Sau Trận** | Nhà đài mổ xẻ sau trận, lật lại kết quả | Bẫy Phản dùng một lần, chỉ kích hoạt được khi gặp hiệu ứng hút LP; sát thương vẫn trúng, chỉ cướp phần hồi LP; không chặn được sát thương đơn thuần như "Giận Dữ" (CKG7). |
 | Kết liễu bằng **đánh trực tiếp** (CKG-E5 "Chiến Thắng Bữa Tối Gà") | 5B20 **Giữ Site** | Phe thủ CS giữ site | Cần có quái 500BRO 4 sao trở xuống trên tay; quái chặn có thể bị phá; không chặn sát thương hiệu ứng. |
-| Xyz chồng nhiều nguyên liệu (CKG-E3 +300/nguyên liệu) | 5B21 **Showmatch**, 5B-E5 **Đại Chiến Hai Thế Giới** | Hai nhóm đối đầu thật trong showmatch 2022 | Showmatch chỉ tháo 1 nguyên liệu, kết quả chiến đấu do ATK quyết định (CKG-E3 có thể vẫn thắng); E5 chỉ mạnh lên khi CKG chồng nhiều. |
+| Xyz chồng nhiều nguyên liệu (CKG-E3 +300/nguyên liệu) | 5B21 **Showmatch**, 5B-E5 **Đại Chiến Hai Thế Giới** | Hai nhóm đối đầu thật trong showmatch 2021 | Showmatch chỉ tháo 1 nguyên liệu, kết quả chiến đấu do ATK quyết định (CKG-E3 có thể vẫn thắng); E5 chỉ mạnh lên khi CKG chồng nhiều. |
 
 **CKG vẫn có cửa:**
 - **Gỡ bom:** CKG hồi LP nhiều nên trả 500 LP để gỡ C4 rất nhẹ.
