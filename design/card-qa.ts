@@ -27,8 +27,8 @@ const SIZES = [64, 120, 300] as const;
 const ZOOMS = [1, 1.25, 1.5] as const;
 const TOL = 0.5;
 
-// bố cục riêng của cỡ sm (bảng "Cỡ sm" trong CARD-SPEC.md)
-const SM = { name: [2, 2, 57, 11] as Box, art: [2, 12, 57, 67] as Box, pendArt: [2, 12, 57, 58] as Box, pend: [2, 58, 57, 67] as Box, mini: [2, 69, 57, 84] as Box };
+// chế độ field (cỡ sm), bảng "Chế độ field" trong CARD-SPEC.md
+const SM = { art: [3, 3, 56, 56] as Box, attr: [42, 3, 56, 17] as Box, mini: [3, 58, 56, 83] as Box };
 
 type Fail = { frame: string; size: number; zoom: number; what: string; want: number; got: number };
 const fails: Fail[] = [];
@@ -59,7 +59,7 @@ for (const zoom of ZOOMS) {
 
 /** Lưới chồng: vẽ đúng các hộp/đường trong bảng số đo lên lá (để nhìn bằng mắt). */
 function overlay(el: HTMLElement, sm: boolean): void {
-  const boxes: Box[] = sm ? [SM.name, el.classList.contains('mc--pend') ? SM.pendArt : SM.art, SM.mini] : [SPEC.name, SPEC.text, SPEC.artOuter, SPEC.art];
+  const boxes: Box[] = sm ? [SM.art, SM.attr, SM.mini] : [SPEC.name, SPEC.text, SPEC.artOuter, SPEC.art];
   if (!sm && el.classList.contains('mc--pend')) boxes.push(SPEC.pendArt, SPEC.pend);
   const lines = sm ? [] : [SPEC.nameText.baseline, SPEC.type.capTop, SPEC.type.baseline, SPEC.eff.capTop, SPEC.rule.y, SPEC.stats.baseline, SPEC.stats.capTop];
   const svg = `<svg class="qa-grid" viewBox="0 0 59 86" preserveAspectRatio="none">${boxes
@@ -90,9 +90,9 @@ function measure(): void {
     };
     const pend = el.classList.contains('mc--pend');
     if (size === 64) {
-      box('sm.name', '.mc-name', SM.name);
-      box('sm.art', '.mc-art', pend ? SM.pendArt : SM.art);
-      if (pend) box('sm.pend', '.mc-pend', SM.pend);
+      box('field.art', '.mc-art', SM.art);
+      box('field.attr', '.mc-attr', SM.attr);
+      box('field.mini', '.mc-mini', SM.mini);
       continue;
     }
     box('name', '.mc-name', SPEC.name);
@@ -147,9 +147,11 @@ function measure(): void {
     if (el.querySelector('.mc-stats')) {
       const rule = getComputedStyle(el.querySelector('.mc-text')!, '::after');
       const text = rel('.mc-text')!;
-      eq('rule.y', SPEC.rule.y, text.t + parseFloat(rule.top) / (k / zoom));
-      eq('rule.x1', SPEC.rule.x1, text.l + parseFloat(rule.left) / (k / zoom));
-      eq('rule.x2', SPEC.rule.x2, text.l + (parseFloat(rule.left) + parseFloat(rule.width)) / (k / zoom));
+      // giá trị computed là px bố cục của mặt lá (chế độ hand vẽ ở 300 px rồi scale), đổi ra mm theo bề rộng mặt lá
+      const lk = parseFloat(getComputedStyle(el.querySelector('.mc-face')!).width) / 59;
+      eq('rule.y', SPEC.rule.y, text.t + parseFloat(rule.top) / lk);
+      eq('rule.x1', SPEC.rule.x1, text.l + parseFloat(rule.left) / lk);
+      eq('rule.x2', SPEC.rule.x2, text.l + (parseFloat(rule.left) + parseFloat(rule.width)) / lk);
       const spans = [...el.querySelectorAll('.mc-stats > span')].map((s) => s.getBoundingClientRect());
       spans.forEach((r, i) => {
         eq(`stats${i + 1}.capTop`, SPEC.stats.capTop, (r.top - card.top) / k);

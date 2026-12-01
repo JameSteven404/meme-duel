@@ -39,10 +39,16 @@ for (const { c, el } of els) {
     if (!n) return;
     const sx = parseFloat(n.style.getPropertyValue('--sx') || '1');
     const shrunk = !!n.style.fontSize;
-    if (shrunk) rows.push({ ...base, what: label, detail: `ép ngang ${MIN_SCALE_X} vẫn chưa vừa, phải giảm cỡ còn ${Math.round((parseFloat(n.style.fontSize) / parseFloat(n.dataset.base!)) * 100)} %`, chars: text.length });
+    if (n.classList.contains('is-2line')) rows.push({ ...base, what: label, detail: `xuống 2 dòng, cỡ 62 %, ép ngang ${Math.round(sx * 100)} %`, chars: text.length });
+    else if (shrunk) rows.push({ ...base, what: label, detail: `ép ngang ${MIN_SCALE_X} vẫn chưa vừa, phải giảm cỡ còn ${Math.round((parseFloat(n.style.fontSize) / parseFloat(n.dataset.base!)) * 100)} %`, chars: text.length });
     else if (sx < 0.7) rows.push({ ...base, what: `${label} (gần ngưỡng)`, detail: `ép ngang ${Math.round(sx * 100)} %`, chars: text.length });
   };
   line('.mc-name > span', 'tên', c.name);
+  // tên (kể cả 2 dòng) phải nằm trong thanh tên, chừa chỗ cho vòng thuộc tính
+  const nb = el.querySelector('.mc-name')!.getBoundingClientRect();
+  const ns = el.querySelector('.mc-name > span')!.getBoundingClientRect();
+  if (ns.top < nb.top || ns.bottom > nb.bottom || ns.right > el.querySelector('.mc-attr')!.getBoundingClientRect().left + 0.5)
+    hidden.push({ ...base, what: 'tên', detail: 'tràn thanh tên', chars: c.name.length });
   line('.mc-type', 'dòng loại', el.querySelector('.mc-type')?.textContent ?? '');
   for (const [sel, label, text] of [['.mc-eff', 'hiệu ứng', c.text ?? c.flavor ?? ''], ['.mc-pend p', 'hiệu ứng Pendulum', c.pendulumText ?? '']] as const) {
     const p = el.querySelector<HTMLElement>(sel);
@@ -67,7 +73,7 @@ const md = `# Báo cáo chữ dài trên lá
 Sinh bởi \`design/text-audit.html\`: vẽ toàn bộ ${cards.length} lá trong \`docs/card-list-v1.md\` + \`docs/cards/expansion-*.md\` (cùng nguồn với trang Kho bài) ở cỡ phóng to (300 px), sau khi phông đã tải và \`fitCards()\` co xong.
 
 Quy tắc co (src/ui/card/render.ts):
-- Tên, dòng [Tộc / Loại]: một dòng; ép ngang tới ${MIN_SCALE_X}, chưa vừa mới giảm cỡ chữ. Không cắt chữ ở cỡ md/lg.
+- Tên, dòng [Tộc / Loại]: một dòng; ép ngang tới ${MIN_SCALE_X}, chưa vừa mới giảm cỡ chữ. Không cắt chữ ở cỡ md/lg. Tên phải giảm dưới 80 % thì xuống 2 dòng (cỡ 62 %) cho đọc được trên điện thoại.
 - Chữ hiệu ứng: bậc ${EFF_STEPS.join(' → ')} mm → bậc chặt (dòng sát, chữ hẹp) → giảm tiếp dưới cỡ tối thiểu. Không bao giờ bị che.
 
 ## Tóm tắt
@@ -75,10 +81,11 @@ Quy tắc co (src/ui/card/render.ts):
 - Chữ bị che (phải là 0): **${hidden.length}**
 - Hiệu ứng dưới cỡ tối thiểu ${minFs} mm: **${count((r) => r.detail.startsWith('dưới'))}**
 - Hiệu ứng phải dùng bậc chặt: **${count((r) => r.detail.includes('bậc chặt'))}**
-- Tên / dòng loại phải giảm cỡ (ép ngang ${MIN_SCALE_X} chưa đủ): **${count((r) => r.detail.includes('giảm cỡ'))}**
+- Tên xuống 2 dòng ở md/lg (ép ${MIN_SCALE_X} vẫn phải giảm cỡ dưới 80 %): **${count((r) => r.detail.startsWith('xuống 2 dòng'))}**
+- Tên / dòng loại phải giảm cỡ 80–100 % (ép ngang ${MIN_SCALE_X} chưa đủ): **${count((r) => r.detail.includes('giảm cỡ'))}**
 - Tên / dòng loại ép ngang dưới 70 % (gần ngưỡng, chưa phải sửa): **${count((r) => r.what.includes('gần'))}**
 
-Nên rút gọn: các dòng "dưới cỡ tối thiểu", "bậc chặt" và "giảm cỡ" bên dưới.
+Tên meme dài được giữ nguyên (người dùng đã chốt); bảng này để theo dõi cỡ chữ, không phải danh sách bắt buộc rút gọn. Chữ hiệu ứng "dưới cỡ tối thiểu" / "bậc chặt" (nếu có) thì nên rút gọn.
 
 ## Chi tiết
 
@@ -86,5 +93,5 @@ ${table(rows)}
 ${hidden.length ? `\n## Chữ bị che\n\n${table(hidden)}\n` : ''}`;
 
 document.getElementById('md')!.textContent = md;
-document.getElementById('sum')!.textContent = `${cards.length} lá · bị che ${hidden.length} · dưới tối thiểu ${count((r) => r.detail.startsWith('dưới'))} · bậc chặt ${count((r) => r.detail.includes('bậc chặt'))} · tên/dòng loại giảm cỡ ${count((r) => r.detail.includes('giảm cỡ'))}`;
+document.getElementById('sum')!.textContent = `${cards.length} lá · bị che ${hidden.length} · dưới tối thiểu ${count((r) => r.detail.startsWith('dưới'))} · bậc chặt ${count((r) => r.detail.includes('bậc chặt'))} · tên 2 dòng ${count((r) => r.detail.startsWith('xuống 2 dòng'))} · giảm cỡ ${count((r) => r.detail.includes('giảm cỡ'))}`;
 Object.assign(window, { __textAudit: { total: cards.length, rows, hidden, md } });

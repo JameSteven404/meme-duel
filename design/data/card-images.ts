@@ -24,11 +24,14 @@ export function loadCardImages(): Promise<Map<string, CardImage>> {
       .then((r) => (r.ok ? r.json() : {}))
       .catch(() => ({}));
     const out = new Map<string, CardImage>();
+    // tra theo tên chỉ khi slug tên là duy nhất ("Thì?" và "Thì? :)" cùng slug "thi" → không tra theo tên)
+    const slugCount = new Map<string, number>();
+    for (const e of Object.values(index)) if (e.name) slugCount.set(slug(e.name), (slugCount.get(slug(e.name)) ?? 0) + 1);
     for (const [id, e] of Object.entries(index)) {
       const src = OFFICIAL.has(id) ? `${BASE}cards/${id}.webp` : e.file ? `${BASE}cards/_candidates/${e.file}` : '';
       const img: CardImage = { src, meme: e.meme ?? undefined };
       out.set(id, img);
-      if (e.name) out.set(`name:${slug(e.name)}`, img);
+      if (e.name && slugCount.get(slug(e.name)) === 1) out.set(`name:${slug(e.name)}`, img);
     }
     for (const id of OFFICIAL) if (!out.has(id)) out.set(id, { src: `${BASE}cards/${id}.webp` });
     return out;

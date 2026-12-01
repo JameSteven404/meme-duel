@@ -107,10 +107,18 @@ function textBox(c: CardView, o: RenderOpts): string {
   return `<div class="mc-text mc-text--mon"><div class="mc-type">[${esc(typeLine(c))}]</div>${body}<div class="mc-stats">${stats}</div></div>`;
 }
 
+/** Dải dưới ảnh ở chế độ field (cỡ sm): ATK/DEF chữ to (Link: ATK + LINK-n), Phép/Bẫy: loại; sao/hạng ở góc ảnh. */
 function mini(c: CardView, o: RenderOpts): string {
-  if (c.kind !== 'monster') return '';
-  const right = c.monsterType === 'link' ? `L${c.linkRating ?? 0}` : stat(c.def, o.def);
-  return `<div class="mc-mini"><span>${stat(c.atk, o.atk)}<i>/</i>${right}</span></div>`;
+  if (c.kind !== 'monster') {
+    const sub = (c.kind === 'spell' ? SPELL_SUB : TRAP_SUB)[c.subtype ?? 'normal'] ?? '';
+    return `<div class="mc-mini mc-mini--st"><span>${c.kind === 'spell' ? 'PHÉP' : 'BẪY'}</span><small>${esc(sub)}</small></div>`;
+  }
+  const lv =
+    c.monsterType === 'link'
+      ? ''
+      : `<b class="mc-lv${c.monsterType === 'xyz' ? ' mc-lv--rank' : ''}">★${c.monsterType === 'xyz' ? c.rank ?? c.level ?? 0 : c.level ?? 0}</b>`;
+  const right = c.monsterType === 'link' ? `<small>LINK-</small>${c.linkRating ?? 0}` : stat(c.def, o.def);
+  return `${lv}<div class="mc-mini"><span class="mc-mini-atk">${stat(c.atk, o.atk)}</span><span class="mc-mini-def">${right}</span></div>`;
 }
 
 function setNo(c: CardView): string {
@@ -126,13 +134,15 @@ function badges(o: RenderOpts): string {
   return s;
 }
 
+const MODE_SIZE = { field: 'sm', hand: 'md', detail: 'lg' } as const;
+
 /**
  * Vẽ 1 lá thành phần tử DOM. Không giữ state: dữ liệu đổi thì gọi lại.
  * Phần tử có `data-id` = id lá. Sau khi gắn vào trang, tên và chữ hiệu ứng tự co cho vừa.
  */
 export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   const el = document.createElement('div');
-  const size = o.size ?? 'md';
+  const size = o.size ?? MODE_SIZE[o.mode ?? 'hand'];
   const cls = ['mc', `mc--${size}`];
   if (o.position === 'def') cls.push('mc--def');
   if (o.selected) cls.push('is-selected');
@@ -149,6 +159,7 @@ export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   }
 
   cls.push(`mc--${frameOf(c)}`);
+  if (size === 'sm') el.title = c.name; // trên sân không có tên: rê chuột / chạm mở chi tiết để xem đủ
   if (c.pendulum) cls.push('mc--pend');
   el.className = cls.join(' ');
   el.innerHTML =
@@ -173,6 +184,9 @@ export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
 // Lá chưa gắn / chưa có kích thước (vd. trong dialog chưa mở) thì thử lại tối đa 30 khung hình rồi bỏ:
 // vẫn còn bậc co bằng CSS làm phương án dự phòng.
 
+/** Bề rộng (px) vẽ mặt lá ở chế độ hand trước khi thu nhỏ; = cỡ lg mặc định. */
+export const HAND_BASE = 300;
+
 const pending = new Map<HTMLElement, number>();
 let frame = 0;
 
@@ -190,8 +204,14 @@ function flushFit(): void {
     else if (tries < 30) pending.set(el, tries + 1);
   }
   // đọc tên + dòng [Tộc / Loại]: một dòng, ép ngang trước (tối thiểu 0,55), thiếu nữa mới giảm cỡ chữ. Không cắt chữ ở md/lg.
+  // chế độ hand (md): vẽ mặt lá ở bề rộng gốc HAND_BASE rồi scale() xuống, để mọi khối và cách ngắt dòng giống hệt lá lớn
+  for (const el of ready) {
+    if (!el.classList.contains('mc--md')) continue;
+    el.style.setProperty('--k', (el.offsetWidth / HAND_BASE).toFixed(5));
+    el.classList.add('is-scaled');
+  }
   const lines = ready.flatMap((el) => {
-    const mm = el.offsetWidth / 59;
+    const mm = (el.classList.contains('is-scaled') ? HAND_BASE : el.offsetWidth) / 59;
     const sm = el.classList.contains('mc--sm');
     const out: LineFit[] = [];
     const name = el.querySelector<HTMLElement>('.mc-name > span');
@@ -202,6 +222,8 @@ function flushFit(): void {
     return out;
   });
   for (const l of lines) writeLine(l);
+  // tên quá dài ở md/lg (ép 0,55 vẫn phải giảm cỡ dưới 80 %): xuống 2 dòng ở cỡ 62 % cho dễ đọc trên điện thoại
+  for (const l of lines) if (l.el.parentElement?.classList.contains('mc-name') && !l.clip && l.k < 0.8) twoLines(l);
   // chữ hiệu ứng: co theo bậc cố định EFF_STEPS tới khi vừa, rồi tới các bậc chặt (xem stepToFit)
   for (const el of ready) {
     if (el.classList.contains('mc--sm')) continue;
@@ -223,6 +245,11 @@ export const MIN_SCALE_X = 0.55;
 interface LineFit { el: HTMLElement; px: number; k: number; sx: number; clip: boolean; avail: number }
 
 function measureLine(el: HTMLElement, avail: number, allowClip: boolean): LineFit {
+  if (el.classList.contains('is-2line')) {
+    // đo lại từ trạng thái 1 dòng
+    el.classList.remove('is-2line');
+    el.style.width = el.style.fontSize = '';
+  }
   // tính từ cỡ chữ gốc (lưu ở data-base) để đo lại lần nữa không bị thu nhỏ chồng lên
   const cur = parseFloat(getComputedStyle(el).fontSize);
   const base = Number(el.dataset.base) || cur;
@@ -235,10 +262,24 @@ function measureLine(el: HTMLElement, avail: number, allowClip: boolean): LineFi
 }
 
 function writeLine(l: LineFit): void {
+  l.el.classList.remove('is-2line');
+  l.el.style.width = '';
   l.el.style.fontSize = l.k < 1 ? `${(l.px * l.k).toFixed(2)}px` : '';
   l.el.style.setProperty('--sx', l.sx.toFixed(3));
   l.el.style.maxWidth = l.clip ? `${(l.avail / l.sx).toFixed(1)}px` : '';
   l.el.classList.toggle('is-clip', l.clip);
+}
+
+function twoLines(l: LineFit): void {
+  const el = l.el;
+  el.classList.add('is-2line');
+  const px = l.px * 0.62;
+  el.style.fontSize = `${px.toFixed(2)}px`;
+  for (const sx of [1, 0.9, 0.8, 0.7, 0.62, MIN_SCALE_X]) {
+    el.style.width = `${(l.avail / sx).toFixed(1)}px`;
+    el.style.setProperty('--sx', String(sx));
+    if (el.offsetHeight <= px * 1.8) return; // hộp cắt theo chữ hoa: 2 dòng ≈ 1 em + 1 chữ hoa
+  }
 }
 
 /** Các bậc chặt khi đã ở cỡ nhỏ nhất của EFF_STEPS: dòng sát hơn, rồi chữ hẹp hơn (trục wdth của Noto Serif). */

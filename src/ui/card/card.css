@@ -112,6 +112,7 @@
 }
 .mc--xyz .mc-name span, .mc--spell .mc-name span, .mc--trap .mc-name span { text-shadow: 0 0.06em 0.05em rgba(0, 0, 0, 0.85); }
 /* cỡ sm: hết mức ép ngang thì cắt "…" (tên đủ ở title và ở lá phóng to); clip-margin giữ dấu trên chữ hoa */
+.mc-name span.is-2line { white-space: normal; text-wrap: balance; }
 .mc-name span.is-clip { overflow: clip; overflow-clip-margin: 0.6em; text-overflow: ellipsis; }
 /* bậc co sẵn bằng CSS (khi chưa đo được); fitCards() ép ngang (≥ 0,55) rồi mới giảm cỡ chữ */
 .mc-name.is-long span { font-stretch: 70%; }
@@ -491,8 +492,6 @@
 .mc--def .mc-badge { transform: rotate(90deg); }
 .mc-badge--ctr { top: auto; bottom: -7px; background: #3ddc97; }
 
-/* ---- chỉ số thu gọn (chỉ cỡ sm) ---- */
-.mc-mini { display: none; }
 
 /* ---- trạng thái ---- */
 .mc.is-selected { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #ffd400, 0 0 18px 4px rgba(255, 212, 0, 0.7); }
@@ -513,47 +512,97 @@
   background: rgba(255, 255, 255, 0.88);
 }
 
-/* ---- cỡ nhỏ (trên sân, 64 px): bố cục riêng, chữ trên lá không đọc được nên thay bằng tên to + chỉ số to.
-   Số đo của bố cục này: bảng "Cỡ sm" trong design/CARD-SPEC.md. ---- */
-.mc--sm { --bx1: round(calc(2 * var(--u)), 1px); --bx2: round(calc(57 * var(--u)), 1px); border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
-.mc--sm .mc-face { box-shadow: inset 0 0 0 1px var(--rim); }
-.mc--sm .mc-name { top: round(calc(2 * var(--u)), 1px); height: calc(round(calc(11 * var(--u)), 1px) - round(calc(2 * var(--u)), 1px)); box-shadow: none; }
-.mc--sm .mc-name span { left: calc(2 * var(--u)); bottom: calc((9 - 5.36) / 2 * var(--u)); font-size: calc(7.5 * var(--u)); font-stretch: 75%; }
-.mc--sm .mc-attr, .mc--sm .mc-line, .mc--sm .mc-setno, .mc--sm .mc-foot, .mc--sm .mc-art::after, .mc--sm .mc-art::before { display: none; }
+/* ---- chế độ field (cỡ sm, trên sân), theo Master Duel: chỉ ô ảnh vuông viền màu khung + dải ATK/DEF chữ to,
+   thuộc tính và sao/hạng ở góc ảnh, không tên, không chữ hiệu ứng. Số đo: bảng "Chế độ field" trong CARD-SPEC.md. ---- */
+.mc--sm { border-radius: calc(2.3 * var(--u)); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
+.mc--sm .mc-face { box-shadow: inset 0 0 0 max(1px, calc(0.8 * var(--u))) var(--rim); }
+.mc--sm .mc-name, .mc--sm .mc-line, .mc--sm .mc-setno, .mc--sm .mc-foot, .mc--sm .mc-text, .mc--sm .mc-pend,
+.mc--sm .mc-art::after, .mc--sm .mc-art::before { display: none; }
+/* ảnh vuông 3–56 × 3–56 (Pendulum cũng vậy: trên sân không cần ô Scale) */
 .mc--sm .mc-art, .mc--sm.mc--pend .mc-art {
-  left: var(--bx1);
-  top: round(calc(12 * var(--u)), 1px);
-  width: calc(var(--bx2) - var(--bx1));
-  height: calc(round(calc(67 * var(--u)), 1px) - round(calc(12 * var(--u)), 1px));
-  box-shadow: 0 0 0 1px #1d140c;
+  left: round(calc(3 * var(--u)), 1px);
+  top: round(calc(3 * var(--u)), 1px);
+  width: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
+  height: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
+  box-shadow: 0 0 0 max(1px, calc(0.5 * var(--u))) rgba(0, 0, 0, 0.75);
 }
-.mc--sm.mc--pend .mc-art { height: calc(round(calc(58 * var(--u)), 1px) - round(calc(12 * var(--u)), 1px)); }
-.mc--sm .mc-pend { top: round(calc(58 * var(--u)), 1px); height: calc(round(calc(67 * var(--u)), 1px) - round(calc(58 * var(--u)), 1px)); box-shadow: none; }
-.mc--sm .mc-pend p, .mc--sm .mc-scale i { display: none; }
-.mc--sm .mc-scale { width: 50%; }
-.mc--sm .mc-scale b { font-size: calc(7 * var(--u)); }
-.mc--sm .mc-text { top: round(calc(69 * var(--u)), 1px); height: calc(round(calc(84 * var(--u)), 1px) - round(calc(69 * var(--u)), 1px)); box-shadow: none; }
-.mc--sm .mc-text > *, .mc--sm .mc-text::after { display: none; }
+/* thuộc tính: ⌀ 14, góc trên phải ảnh (tâm 49; 10) */
+.mc--sm .mc-attr {
+  left: round(calc(42 * var(--u)), 1px);
+  top: round(calc(3 * var(--u)), 1px);
+  width: round(calc(14 * var(--u)), 1px);
+  height: round(calc(14 * var(--u)), 1px);
+  border-width: max(1px, calc(0.8 * var(--u)));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.mc--sm .mc-attr b { font-size: calc(4.2 * var(--u)); letter-spacing: -0.04em; }
+/* sao / hạng: góc trên trái ảnh */
+.mc-lv { display: none; }
+.mc--sm .mc-lv {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: round(calc(3 * var(--u)), 1px);
+  top: round(calc(3 * var(--u)), 1px);
+  padding: calc(1 * var(--u)) calc(1.6 * var(--u));
+  border-bottom-right-radius: calc(2.5 * var(--u));
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffb43a;
+  font: 800 calc(6.5 * var(--u)) / 1 var(--sans);
+}
+.mc--sm .mc-lv--rank { color: #ffe16a; background: rgba(20, 20, 26, 0.9); }
+/* dải chỉ số 3–56 × 58–83: ATK to, DEF / LINK dưới */
+.mc-mini { display: none; }
 .mc--sm .mc-mini {
   position: absolute;
-  left: var(--bx1);
-  width: calc(var(--bx2) - var(--bx1));
-  top: round(calc(69 * var(--u)), 1px);
-  height: calc(round(calc(84 * var(--u)), 1px) - round(calc(69 * var(--u)), 1px));
+  left: round(calc(3 * var(--u)), 1px);
+  top: round(calc(58 * var(--u)), 1px);
+  width: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
+  height: calc(round(calc(83 * var(--u)), 1px) - round(calc(58 * var(--u)), 1px));
   display: grid;
-  place-items: center;
-  font-family: system-ui, sans-serif;
+  align-content: center;
+  justify-items: center;
+  gap: calc(0.8 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+  background: linear-gradient(180deg, rgba(8, 12, 18, 0.92), rgba(8, 12, 18, 0.8));
+  box-shadow: inset 0 0 0 max(1px, calc(0.4 * var(--u))) rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-family: var(--sans);
   font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
-.mc--sm .mc-mini > span { font-size: calc(9.5 * var(--u)); line-height: 1; }
-.mc--sm .mc-mini i { font-style: normal; opacity: 0.5; }
+.mc--sm .mc-mini-atk { font-size: calc(10.5 * var(--u)); text-shadow: 0 1px 1px #000; }
+.mc--sm .mc-mini-def { font-size: calc(7.5 * var(--u)); color: #b9d4ff; }
+.mc--sm .mc-mini small { font-size: 0.75em; }
+.mc--sm .mc-mini .is-up { color: #5dff8f; }
+.mc--sm .mc-mini .is-down { color: #ff6b6b; }
+.mc--sm .mc-mini--st span { font-size: calc(8 * var(--u)); letter-spacing: 0.06em; }
+.mc--sm .mc-mini--st small { font-size: calc(5.5 * var(--u)); font-weight: 600; color: #cfeee7; }
+.mc--sm.mc--trap .mc-mini--st small { color: #f6d3e6; }
 .mc--sm .mc-ph { padding: 0 calc(2 * var(--u)); }
-.mc--sm .mc-ph b { font-size: calc(8 * var(--u)); -webkit-line-clamp: 3; }
+.mc--sm .mc-ph b { font-size: calc(7 * var(--u)); -webkit-line-clamp: 3; }
 .mc--sm .mc-ph small { display: none; }
 .mc--sm .mc-arr { scale: 1.6; }
 .mc--sm .mc-back { border-width: calc(3 * var(--u)); box-shadow: inset 0 0 0 var(--u) #f6dc94; }
 .mc--sm .mc-back span { font-size: calc(13 * var(--u)); }
 .mc--sm.is-negated::after { font-size: calc(9 * var(--u)); }
 
-/* ---- cỡ vừa (tay bài): bỏ chữ in nhỏ ---- */
-.mc--md .mc-foot { display: none; }
+/* ---- chế độ hand (cỡ md): mặt lá vẽ ở bề rộng gốc 300 px (HAND_BASE) rồi scale(--k) xuống,
+   nên là bản thu nhỏ đồng nhất của lá lớn (cùng làm tròn, cùng ngắt dòng). fitCards() gắn .is-scaled + --k;
+   trước đó (1 khung hình) lá vẽ theo --u của chính nó, cũng đúng tỉ lệ. ---- */
+.mc--md.is-scaled .mc-face {
+  --w: 300px;
+  --u: calc(var(--w) / 59);
+  --bx1: round(calc(3.12 * var(--u)), 1px);
+  --bx2: round(calc(55.88 * var(--u)), 1px);
+  inset: auto;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: round(calc(var(--w) * 86 / 59), 1px);
+  font-size: var(--u);
+  border-radius: calc(2.3 * var(--u));
+  transform-origin: 0 0;
+  transform: scale(var(--k, 1));
+}

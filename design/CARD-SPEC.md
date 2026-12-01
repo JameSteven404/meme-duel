@@ -100,16 +100,29 @@ Lấy từ bảng trên. Các dòng "suy ra" không có trên lá thật mẫu n
 | Pendulum: ô hiệu ứng | 3,12–55,88 × 54,86–61,69, cột Scale rộng 6,02 | |
 | Mũi tên Link | thiết kế riêng quanh ô ảnh | không có số đo tương ứng |
 
-## Cỡ sm (trên sân, 64 px)
+## Ba chế độ hiển thị (theo Master Duel)
 
-Ở 64 px chữ trên lá không đọc được nên cỡ sm có bố cục riêng: tên to và chỉ số to. Cạnh trái/phải chung 2–57 mm.
+`renderCard(view, { mode })`, `mode` = `'field' | 'hand' | 'detail'` (tên cũ `size` = `sm | md | lg` vẫn dùng được).
+
+- **detail** (lg): lá đầy đủ theo các bảng trên. Trang tự đặt ô văn bản hiệu ứng ngoài lá để đọc (như bảng chi tiết màn đấu).
+- **hand** (md): bản thu nhỏ đồng nhất của lá lớn. Mặt lá vẽ ở bề rộng gốc 300 px (`HAND_BASE`) rồi `transform: scale()` xuống, nên mọi khối, cách làm tròn và cách ngắt dòng giống hệt lá lớn. Chữ hiệu ứng không cần đọc được ở cỡ này.
+- **field** (sm): ô trên sân, bố cục riêng: ảnh vuông viền màu khung + dải chỉ số, không tên, không chữ hiệu ứng. Tên đủ ở `title`; trang mở chi tiết khi chạm.
+
+### Chế độ field (mm trên lá 59 × 86)
 
 | Phần | mm |
 |---|---|
-| Thanh tên | 2–57 × 2–11 (chữ cỡ 7,5, chữ hoa giữa thanh) |
-| Ảnh | 2–57 × 12–67 (Pendulum: 12–58) |
-| Ô Pendulum | 2–57 × 58–67 |
-| Chỉ số ATK/DEF | 2–57 × 69–84 |
+| Ảnh vuông | 3–56 × 3–56 (Pendulum cũng vậy, không có ô Scale) |
+| Vòng thuộc tính | 42–56 × 3–17 (⌀ 14, góc trên phải ảnh) |
+| Sao / hạng | góc trên trái ảnh (3; 3), chữ 6,5 |
+| Dải chỉ số | 3–56 × 58–83: ATK chữ 10,5 (xanh lá khi tăng, đỏ khi giảm), DEF / LINK-n chữ 7,5; Phép/Bẫy: "PHÉP"/"BẪY" + loại |
+| Nguyên liệu Xyz, counter | huy hiệu tròn ở góc lá (như cũ) |
+
+Thế thủ xoay cả lá 90°, lá úp hiện mặt sau.
+
+### Tên dài ở hand/detail
+
+Tên giữ nguyên câu meme. Một dòng, ép ngang tới 0,55; còn thiếu thì giảm cỡ; nếu phải giảm dưới 80 % thì xuống 2 dòng ở cỡ 62 % (vẫn neo chân chữ 8,42, nằm trong thanh tên).
 
 ## Cách dựng trong CSS
 

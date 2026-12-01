@@ -33,6 +33,9 @@ const clean = (s: string) =>
 export const slug = (s: string) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Tên lá trùng slug với lá khác: id cố định, khớp public/cards/_candidates/index.json. */
+const ID_ALIAS: Record<string, string> = { 'thì? :)': 'thi-mat-cuoi' };
+
 /** Tên hệ viết khác tag: slug(tên) → tag. */
 const ALIAS: Record<string, string> = {
   'hoi-anh-em': 'hoi-ae', 'hoi-ae': 'hoi-ae', 'meo-meme': 'meo', meo: 'meo', 'tui-than-ky-doraemon': 'doraemon',
@@ -113,6 +116,18 @@ function systemHeading(line: string): { name: string; tag?: string; summon?: str
 export function parseCatalog(files: { file: string; md: string }[]): Catalog {
   const systems = new Map<string, CatSystem>();
   const byName = new Map<string, CatCard>();
+  // id = slug(tên); hai tên khác nhau trùng slug thì dùng id của kho ảnh (ID_ALIAS) hoặc thêm hậu tố -2, -3…
+  const idOfName = new Map<string, string>();
+  const cardId = (name: string): string => {
+    const key = name.trim().toLowerCase();
+    let id = idOfName.get(key);
+    if (id) return id;
+    id = ID_ALIAS[key] ?? slug(name);
+    const taken = new Set(idOfName.values());
+    for (let n = 2; taken.has(id); n++) id = `${slug(name)}-${n}`;
+    idOfName.set(key, id);
+    return id;
+  };
   const problems: Problem[] = [];
   let overridden = 0;
 
@@ -177,7 +192,7 @@ export function parseCatalog(files: { file: string; md: string }[]): Catalog {
       const system = systemFromText(get('Hệ') || get('Nối')) ?? section ?? neutral(file);
       const s = systems.get(system);
       const card: CatCard = {
-        id: slug(name),
+        id: cardId(name),
         code: clean(cells[0]!),
         file,
         system,
@@ -188,7 +203,8 @@ export function parseCatalog(files: { file: string; md: string }[]): Catalog {
         meme: clean(get('Meme gốc')) || undefined,
         ...splitEffect(get('Hiệu ứng')),
       } as CatCard;
-      // cùng tên ở file sau = bản sửa (đổi tên, chỉnh chỉ số) → giữ bản sau
+      // cùng tên ở file sau = bản sửa (đổi tên, chỉnh chỉ số) → giữ bản sau. So theo tên đầy đủ, không theo slug:
+      // "Thì?" và "Thì? :)" cùng slug "thi" nhưng là hai lá khác nhau.
       if (byName.has(card.id)) overridden++;
       byName.set(card.id, card);
     });

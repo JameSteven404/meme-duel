@@ -61,7 +61,12 @@ export interface CardState {
 
 export type CardSize = 'sm' | 'md' | 'lg';
 
+/** Cách hiển thị (theo Master Duel): field = ô trên sân (ảnh vuông + dải ATK/DEF), hand = bản thu nhỏ đúng tỉ lệ của lá lớn, detail = lá lớn đọc được. */
+export type CardMode = 'field' | 'hand' | 'detail';
+
 export interface RenderOpts extends CardState {
-  /** sm = trên sân, md = tay bài / kho bài, lg = xem chi tiết. */
+  /** Ưu tiên dùng `mode`. field ↔ sm, hand ↔ md, detail ↔ lg. */
+  mode?: CardMode;
+  /** sm = trên sân, md = tay bài / kho bài, lg = xem chi tiết (tên cũ của `mode`, vẫn dùng được). */
   size?: CardSize;
 }
