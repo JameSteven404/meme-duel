@@ -1,17 +1,23 @@
-# Gacha / mở pack — đề xuất thiết kế (bản nháp, chờ người dùng chốt)
+# Gacha / mở pack — đề xuất thiết kế
 
 Ngày: 2026-12-01 · Phiên: gacha · Nghiên cứu: `RESEARCH.md` · Prototype: `design/gacha/index.html`, mã ở `src/ui/gacha/`.
 
 **Không có thanh toán tiền thật.** Mọi tiền tệ chỉ nhận qua chơi. Không có cửa hàng nạp, không có quảng cáo.
 
-## 0. Câu hỏi mở cho người dùng (phải chốt trước khi làm thật)
+## 0. Xây bộ: tự do hay phải sở hữu — **đã chốt: B, bắt buộc sở hữu** (người dùng, 2026-12-01)
 
-Spec hiện tại (mục 10) cho xây bộ tự do từ toàn bộ kho. Gacha thay đổi điều đó. Ba phương án:
+Mọi chế độ chỉ dùng lá đã mở hoặc đã tạo. Hệ quả cần làm khi nối vào trò chơi:
+- Spec mục 10 (xây bộ tự do) phải sửa theo quyết định này. Phiên gacha không sửa spec; việc này để phiên sở hữu spec làm.
+- Màn Xây bộ (`design/deck.html`) cần lọc theo bộ sưu tập và giới hạn số bản theo số đã có.
+- Người mới cần đủ lá để ghép một bộ 40 lá ngay. 1000 Like ban đầu = 10 pack = 80 lá ngẫu nhiên, có thể chưa đủ một hệ. Đề xuất (chưa chốt): tặng thêm 1 bộ khởi đầu theo hệ người chơi chọn.
+- Vì bộ sưu tập nằm ở localStorage nên đây là luật danh dự giữa bạn bè, không chống gian lận được.
+
+Ba phương án đã đưa ra để chọn:
 
 | Phương án | Xây bộ | Ưu | Nhược |
 |---|---|---|---|
-| **A. Song song** (đề xuất) | Đấu với bạn (phòng mã) mặc định **tự do**, toàn bộ kho. Chủ phòng bật được "Chỉ lá đã sở hữu". Đấu bot/xếp hạng (nếu có) dùng bộ sưu tập. | Bạn mới vào chơi ngay, không bị chặn; gacha là phần sưu tầm + khoe finish | Gacha bớt "ý nghĩa" khi đấu bạn bè |
-| B. Bắt buộc sở hữu | Mọi chế độ chỉ dùng lá đã có | Gacha có trọng lượng, có mục tiêu cày | Bạn mới bị thiệt; lưu localStorage nên ai cũng sửa được dữ liệu, không công bằng thật |
+| A. Song song | Đấu với bạn (phòng mã) mặc định **tự do**, toàn bộ kho. Chủ phòng bật được "Chỉ lá đã sở hữu". Đấu bot/xếp hạng (nếu có) dùng bộ sưu tập. | Bạn mới vào chơi ngay, không bị chặn; gacha là phần sưu tầm + khoe finish | Gacha bớt "ý nghĩa" khi đấu bạn bè |
+| **B. Bắt buộc sở hữu** (đã chọn) | Mọi chế độ chỉ dùng lá đã có | Gacha có trọng lượng, có mục tiêu cày | Bạn mới bị thiệt; lưu localStorage nên ai cũng sửa được dữ liệu, không công bằng thật |
 | C. Chỉ trang trí | Xây bộ tự do mọi nơi; gacha chỉ mở **finish** (bóng, holo…) | Không ảnh hưởng cân bằng | Mất cảm giác "mở được lá mới" |
 
 Lưu ý kỹ thuật: dự án là web tĩnh, không backend, bộ sưu tập nằm ở localStorage. Ai cũng sửa được file xuất ra, nên phương án B chỉ là "luật danh dự" giữa bạn bè.
@@ -83,7 +89,7 @@ Secret Pack kiểu Master Duel (mở khoá 24 giờ): **để ngoài v1**. Pack 
 | Thắng trận đầu tiên trong ngày | +50 | 1 lần/ngày |
 | Nhiệm vụ ngày (vd. "Triệu hồi Link 3 lần", "Thắng bằng hệ Toang") | 40 mỗi nhiệm vụ | 3/ngày |
 
-Chơi đều ~1 giờ/ngày được khoảng 300 Like = 3 pack. Nếu chọn phương án A, đấu với bạn ở chế độ tự do vẫn cộng Like.
+Chơi đều ~1 giờ/ngày được khoảng 300 Like = 3 pack. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
 Chưa làm: danh sách nhiệm vụ cụ thể (cần engine phát event), chống gian lận (không thể khi không có backend).
 
@@ -132,7 +138,7 @@ Mọi finish vẽ bằng CSS (`src/ui/gacha/finish.css`). Nghiêng theo chuột/
 ## 9. Chưa làm / để sau
 
 - Âm thanh (chưa có hệ âm thanh chung).
-- Nối với engine: Like từ trận thật, nhiệm vụ, chế độ xây bộ theo câu hỏi mục 0.
+- Nối với engine: Like từ trận thật, nhiệm vụ, xây bộ chỉ từ lá đã sở hữu (mục 0).
 - Ảnh meme thật (component lá đang dùng ô ảnh tạm).
 - Secret Pack, sự kiện, bảng xếp hạng sưu tầm.
 - Không thêm thư viện nào; mọi thứ là CSS + TypeScript sẵn có.
