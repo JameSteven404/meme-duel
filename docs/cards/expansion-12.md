@@ -114,7 +114,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 - `flipFaceUp` quái úp của đối thủ (CN3).
 - Counter Tín chỉ đặt trên Phép không phải Sinh Viên (DD20); cần phiên balance xác nhận cách đếm chung.
 
-## 6. Mở rộng lần 2: thêm 8 lá Đấu Đồ (chờ duyệt)
+## 6. Mở rộng lần 2: thêm 8 lá Đấu Đồ (đã được duyệt 2026-12-01)
 
 Thêm 8 lá cho hệ Đấu Đồ, lấy từ các câu hot trên mạng Trung giai đoạn 2020–2022. Các lá này chưa qua dedup và balance. Lá nào ghi [KĐ] là chưa có link đối chiếu nguồn.
 

@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 23: Hệ HALLYU (K-pop & phim Hàn) (bản nháp để duyệt)
+# Meme Duel — Mở rộng 23: Hệ HALLYU (K-pop & phim Hàn) (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **25 lá** (20 Main + 5 Extra)
 

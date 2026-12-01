@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 31: Hệ CS (CS:GO / CS2) (bản nháp để duyệt)
+# Meme Duel — Mở rộng 31: Hệ CS (CS:GO / CS2) (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-3 · Tổng: **25 lá** (20 Main + 5 Extra)
 
