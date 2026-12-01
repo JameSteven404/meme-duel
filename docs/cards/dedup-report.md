@@ -634,6 +634,27 @@ Registry đủ 1311 lá, 1311 id khác nhau. Chưa quét: `expansion-29.md` (ch�
 
 **Còn mở 5 cặp: 100–103 (Truyện Tranh), 116 (Minecraft 32).**
 
+## Lượt 30 — expansion-29.md Murica (27 lá, c89269a), cân bằng Hallyu, Đấu Đồ, MN, CE1
+
+Registry đủ 1338 lá, 1338 id khác nhau. Đã cập nhật tên MN21 và CE1-BR5 (nay là "Khoá Căn Cứ").
+
+**Đã đóng cặp 116** (95a8bf8): MN21 đổi tên thành "Chạy Về Nhặt Đồ Trong 5 Phút".
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 118 | TN15 Philomena Cunk Hỏi | US20 Cho Tôi Gặp Quản Lý! | c (Bẫy Phản chặn mọi hiệu ứng, kèm vế "đối thủ chọn, không thì bạn bốc"; US20 không tốn chi phí nên mạnh hơn hẳn) | Bỏ vế "gọi quản lý"; thêm chi phí "nhận 3 Hoá Đơn". Còn chờ người dùng quyết về meme Karen | vừa | murica |
+| 119 | #19 Phong Sát | HL17 Xe Tải Từ Đâu Lao Ra | c (Bẫy Thường: đối thủ triệu hồi đặc biệt thì phá quái đó; sau 780f575 HL17 không còn chi phí, thành bản rộng hơn #19 mà không cần Tổng Tài) | Thêm vế đền: "rồi đối thủ bốc 1 lá" (hoặc trả lại chi phí LP) | vừa | hallyu |
+
+**Meme Mỹ:** tìm theo từ khoá trong cột "Meme gốc" và tên lá, không thấy meme nào của Murica bị làm lại dưới tên khác, ngoài các liên kết đã ghi rõ.
+- Naruto run nay có 4 lá (CP25, NR21, US17, US-E4). US-E4 và US17 cùng sự kiện Area 51. Chấp nhận vì có ghi liên kết; không nên thêm lá thứ năm.
+- US18 (X1) và US19 (Q18): liên kết có chủ ý. Phiên chủ báo US18-1 dùng chung nguồn ảnh với X1, US19-2 dùng chung ảnh với Q18: nên chọn ảnh khác. Ghi chú US18 nói meme là Ricardo Milos, trong khi expansion-02 từng loại ảnh Ricardo: cần người dùng quyết thống nhất.
+
+**Mức thấp, giữ được:** US22 và MC22 cùng khuôn "trả LP, không thì bị chặn" (khác ở chỗ chặn Phép hay chặn đòn tấn công); US14 là kiểu bốc 2 trả giá sau bằng Hoá Đơn; US16 khoá làm nguyên liệu giống một vế của RL25; CE1-BR5 và CE1-BR6 cùng có vế chống trả bài.
+
+**Không phải trùng, phiên chủ đang chờ người dùng quyết:** ảnh US4, meme Karen (US20; theo phiên chủ, ảnh US20-1 là ảnh người thật), nợ công (US-E5).
+
+**Còn mở 6 cặp: 100–103 (Truyện Tranh), 118 (Murica), 119 (Hallyu).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

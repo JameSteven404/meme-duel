@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), tổng 1311 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), `expansion-29.md` (27 lá: US…), tổng 1338 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1172,7 +1172,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Đười ươi thân quả dứa [KĐ] | CE1-BR2 | Orangutini Ananassini | Mở rộng CE1 | expansion-ce1.md |
 | Nhân vật Brainrot tiếng nổ "baraboom" [KĐ] | CE1-BR3 | Tric Trac Baraboom | Mở rộng CE1 | expansion-ce1.md |
 | Nhân vật Brainrot lặp âm "din din" [KĐ] | CE1-BR4 | Udin Din Din Din Dun | Mở rộng CE1 | expansion-ce1.md |
-| Trò chơi "Steal a Brainrot" trên Roblox [KĐ] | CE1-BR5 | Trộm Brainrot | Mở rộng CE1 | expansion-ce1.md |
+| Nút "khoá căn cứ" trong game Brainrot trên Roblox [KĐ] *(MC20 "Trộm Brainrot Về Căn Cứ" ở expansion-27 đã lấy cảnh trộm)* | CE1-BR5 | Khoá Căn Cứ | Mở rộng CE1 | expansion-ce1.md |
 | Video "tiến hoá" nhân vật Brainrot [KĐ] | CE1-BR6 | Brainrot Tiến Hoá | Mở rộng CE1 | expansion-ce1.md |
 | Mèo nhảy theo nhạc "Chipi chipi chapa chapa" [KĐ] | CE1-MM1 | Chipi Chipi Chapa Chapa | Mở rộng CE1 | expansion-ce1.md |
 | Mèo nhảy cẫng "happy happy happy" [KĐ] | CE1-MM2 | Happy Happy Happy | Mở rộng CE1 | expansion-ce1.md |
@@ -1345,9 +1345,36 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] | MN18 | Alex | Minecraft Ngày & Đêm | expansion-32.md |
 | Mob Sniffer đánh hơi hạt giống cổ [KĐ] | MN19 | Sniffer Đánh Hơi | Minecraft Ngày & Đêm | expansion-32.md |
 | Lò nung quặng [KĐ] | MN20 | Lò Nung | Minecraft Ngày & Đêm | expansion-32.md |
-| Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] | MN21 | Chết Mất Hết Đồ | Minecraft Ngày & Đêm | expansion-32.md |
+| Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] | MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Minecraft Ngày & Đêm | expansion-32.md |
 | Làng dân trong Minecraft [KĐ] | MN-E1 | Ngôi Làng | Minecraft Ngày & Đêm | expansion-32.md |
 | Sự kiện Raid cướp làng [KĐ] | MN-E2 | Raid Cướp Làng | Minecraft Ngày & Đêm | expansion-32.md |
 | Nether Fortress [KĐ] | MN-E3 | Pháo Đài Nether | Minecraft Ngày & Đêm | expansion-32.md |
 | Danh tiếng server lâu đời nhất 2b2t [KĐ] | MN-E4 | Server Lâu Đời Nhất | Minecraft Ngày & Đêm | expansion-32.md |
 | Trào lưu speedrun [M3] | MN-E5 | Speedrunner | Minecraft Ngày & Đêm | expansion-32.md |
+| Cách viết chế giễu "America" để chỉ lòng yêu nước thái quá: đại bàng, cờ, pháo hoa [KĐ] | US1 | 'MURICA | Murica | expansion-29.md |
+| Tiếng thét "đại bàng" trong phim thực ra là của diều hâu đuôi đỏ [S1] | US2 | Tiếng Thét Đại Bàng Hói | Murica | expansion-29.md |
+| Đại bàng hói thật kêu chíp chíp, nghe rất "thất vọng" [S1] | US3 | Đại Bàng Hói Kêu Thật (Chíp Chíp) | Murica | expansion-29.md |
+| "What the f* is a kilometer", meme chống hệ mét của người Mỹ, có bản Team Fortress 2 [K1]. Giữ câu meme, đổi chữ tục thành "hell". | US4 | What The Hell Is A Kilometer | Murica | expansion-29.md |
+| "Banana for scale"; người Mỹ đo bằng mọi thứ trừ hệ mét [K3] | US5 | Dùng Chuối Để So Sánh | Murica | expansion-29.md |
+| Trope "Florida Man" trong tiêu đề báo, ví dụ vụ ném cá sấu qua cửa drive-thru (2015) [KĐ]. Không dùng ảnh tù của người thật. | US6 | Florida Man | Murica | expansion-29.md |
+| "Yeehaw Agenda" (2019) và emoji cao bồi 🤠 [KĐ] | US7 | Yeehaw! 🤠 | Murica | expansion-29.md |
+| Tranh cổ động "I Want You" của James Montgomery Flagg (1917), template chế vô số [KĐ] | US8 | Uncle Sam: I WANT YOU | Murica | expansion-29.md |
+| Tiếng hô "FREEDOM!" đi kèm ảnh đại bàng và cờ Mỹ [KĐ] | US9 | FREEDOM! | Murica | expansion-29.md |
+| "Freedom units": dặm, feet, độ F, cốc… [KĐ] | US10 | Đơn Vị Tự Do | Murica | expansion-29.md |
+| Ngày Độc Lập, pháo hoa và tiệc nướng, mùa nổi lại của mọi meme Murica [K1][KĐ] | US11 | Ngày 4 Tháng 7 | Murica | expansion-29.md |
+| Câu "Everything's bigger in Texas" [KĐ] | US12 | Mọi Thứ Đều To Hơn Ở Texas | Murica | expansion-29.md |
+| Meme hoá đơn viện phí Mỹ: chữa xong là nợ [KĐ] | US13 | Hoá Đơn Viện Phí | Murica | expansion-29.md |
+| Bữa sáng pancake, bacon, siro chất cao, kiểu meme "American breakfast" [KĐ] | US14 | Bữa Sáng Kiểu Mỹ | Murica | expansion-29.md |
+| Walmart, "cái gì cũng có", mua trả góp bằng thẻ [KĐ] | US15 | Quẹt Thẻ Ở Walmart | Murica | expansion-29.md |
+| Ảnh nhân viên giẫm lên rau diếp (4chan, 2012), câu "Number 15: Burger King foot lettuce" [K2] | US16 | Burger King Foot Lettuce | Murica | expansion-29.md |
+| Sự kiện đùa "Storm Area 51" (20/9/2019), "Naruto run nhanh hơn đạn" [K4] | US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Murica | expansion-29.md |
+| Quần đùi cờ Mỹ của Ricardo Milos, đã là X1 "Kẻ Nhảy Múa Bị Phong Ấn" [KĐ] | US18 | Quần Đùi Cờ Mỹ | Murica | expansion-29.md |
+| "Stonks" đã là Q18. Lá này nhắc tên, không dùng lại câu meme. | US19 | Đảo Nợ Là Stonks | Murica | expansion-29.md |
+| "Karen" và câu "Can I speak to the manager?" [KĐ] · cần người dùng quyết (xem ranh giới) | US20 | Cho Tôi Gặp Quản Lý! | Murica | expansion-29.md |
+| Meme "đừng gọi xe cứu thương, tôi không trả nổi" về chi phí y tế Mỹ [KĐ] | US21 | Đừng Gọi Xe Cứu Thương! | Murica | expansion-29.md |
+| Văn hoá tip và màn hình tip 18/20/25% ở Mỹ [KĐ] | US22 | Bạn Muốn Tip Bao Nhiêu? | Murica | expansion-29.md |
+| Đại bàng hói + cờ Mỹ, hình tượng 'Murica [KĐ] | US-E1 | Đại Bàng Tự Do | Murica | expansion-29.md |
+| Super Bowl, halftime show và quảng cáo đắt nhất năm [KĐ] | US-E2 | Touchdown! Super Bowl | Murica | expansion-29.md |
+| Trend TikTok 6/2023: uống ly shake tím sinh nhật Grimace rồi "nằm bất động" trong cảnh rùng rợn giả [KĐ] | US-E3 | Grimace Shake | Murica | expansion-29.md |
+| Câu "They can't stop all of us" của sự kiện Storm Area 51 [K4] | US-E4 | Họ Không Thể Cản Tất Cả Chúng Ta | Murica | expansion-29.md |
+| Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] · cần người dùng quyết | US-E5 | Đồng Hồ Nợ Quốc Gia | Murica | expansion-29.md |
