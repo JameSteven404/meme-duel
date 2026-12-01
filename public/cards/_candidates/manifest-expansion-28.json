@@ -1,0 +1,768 @@
+{
+ "cards": [
+  {
+   "id": "la-mot-mo-hinh-ngon-ngu-lon",
+   "code": "AT1",
+   "name": "Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể…",
+   "meme": "Câu mở đầu \"As an AI language model…\" của ChatGPT (2023) [KĐ] · ảnh: https://www.youtube.com/watch?v=vfhtQ_QpH9I",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "la-mot-mo-hinh-ngon-ngu-lon",
+    "name": "Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể…",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "la-mot-mo-hinh-ngon-ngu-lon-1.webp",
+     "url": "https://i.ytimg.com/vi/vfhtQ_QpH9I/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vfhtQ_QpH9I",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: tinh tinh với hộp chữ As an AI Language Model",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34248,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-tay-sau-ngon",
+   "code": "AT2",
+   "name": "Bàn Tay Sáu Ngón",
+   "meme": "AI vẽ tay sai số ngón [KĐ] · ảnh: https://www.youtube.com/watch?v=M6wcaz6BEDw",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ban-tay-sau-ngon",
+    "name": "Bàn Tay Sáu Ngón",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-tay-sau-ngon-1.webp",
+     "url": "https://i.ytimg.com/vi/M6wcaz6BEDw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=M6wcaz6BEDw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: thumbnail Why does AI fail at hands",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34078,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "strawberry-co-may-chu-r",
+   "code": "AT3",
+   "name": "Strawberry Có Mấy Chữ R?",
+   "meme": "Câu hỏi \"strawberry có mấy chữ r\" làm AI trả lời sai (2024): https://www.youtube.com/watch?v=4IL-7HeoF7k",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "strawberry-co-may-chu-r",
+    "name": "Strawberry Có Mấy Chữ R?",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "strawberry-co-may-chu-r-1.webp",
+     "url": "https://i.ytimg.com/vi/4IL-7HeoF7k/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4IL-7HeoF7k",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: quả dâu, chữ Why can t AI spell",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54890,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bo-qua-moi-chi-dan-truoc-do",
+   "code": "AT4",
+   "name": "Bỏ Qua Mọi Chỉ Dẫn Trước Đó",
+   "meme": "Câu \"Ignore all previous instructions\" dùng để lật mặt bot (2024) [KĐ] · ảnh: clip người xem thử với Neuro-sama https://www.youtube.com/watch?v=YdknXMnPYuw",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "bo-qua-moi-chi-dan-truoc-do",
+    "name": "Bỏ Qua Mọi Chỉ Dẫn Trước Đó",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "bo-qua-moi-chi-dan-truoc-do-1.webp",
+     "url": "https://i.ytimg.com/vi/YdknXMnPYuw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=YdknXMnPYuw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Neuro-sama đội mũ ếch (VTuber AI)",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87432,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ai-khong-the-thay-the-nhung-meme",
+   "code": "AT5",
+   "name": "AI Không Thể Thay Thế Những Meme Này",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ai-khong-the-thay-the-nhung-meme",
+    "name": "AI Không Thể Thay Thế Những Meme Này",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người chưa rõ danh tính; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-video-ai-nay-dang-tro-nen",
+   "code": "AT6",
+   "name": "Những Video AI Này Đang Trở Nên Mất Kiểm Soát",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=ixpDfktEfuU (636 nghìn)",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "nhung-video-ai-nay-dang-tro-nen",
+    "name": "Những Video AI Này Đang Trở Nên Mất Kiểm Soát",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-video-ai-nay-dang-tro-nen-1.webp",
+     "url": "https://i.ytimg.com/vi/ixpDfktEfuU/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ixpDfktEfuU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ảnh AI mèo mặc quân phục. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32802,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-nho-chatgpt-cuu-khoi-ca-map",
+   "code": "AT7",
+   "name": "Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=Mw7jVF6dcPU",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "dung-nho-chatgpt-cuu-khoi-ca-map",
+    "name": "Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-nho-chatgpt-cuu-khoi-ca-map-1.webp",
+     "url": "https://i.ytimg.com/vi/Mw7jVF6dcPU/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Mw7jVF6dcPU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: người cầm điện thoại cạnh màn hình cá mập, không thấy mặt. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18664,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "robot-gia-lap-vo-la-mot-con",
+   "code": "AT8",
+   "name": "Robot Giả Lập Vợ Là Một \"Con Ếch\" Phát Nổ",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=JiwQmg1nahg",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "robot-gia-lap-vo-la-mot-con",
+    "name": "Robot Giả Lập Vợ Là Một \"Con Ếch\" Phát Nổ",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "hai người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "chiec-xe-nay-se-khong-bay-di",
+   "code": "AT9",
+   "name": "Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả",
+   "meme": "Video ACN về \"xe bay\": https://www.youtube.com/watch?v=5nS4XXOVkgM",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "chiec-xe-nay-se-khong-bay-di",
+    "name": "Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả",
+    "kind": "monster",
+    "tags": [
+     "ai-tech",
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "chiec-xe-nay-se-khong-bay-di-1.webp",
+     "url": "https://i.ytimg.com/vi/5nS4XXOVkgM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5nS4XXOVkgM",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: xe bay phun khói",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17708,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-khong-phai-la-nguoi-may",
+   "code": "AT10",
+   "name": "Tôi Không Phải Là Người Máy",
+   "meme": "Ô CAPTCHA \"I'm not a robot\" [KĐ] · ảnh: https://www.youtube.com/watch?v=fsF7enQY8uI",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "toi-khong-phai-la-nguoi-may",
+    "name": "Tôi Không Phải Là Người Máy",
+    "kind": "trap",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-khong-phai-la-nguoi-may-1.webp",
+     "url": "https://i.ytimg.com/vi/fsF7enQY8uI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=fsF7enQY8uI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: cánh tay robot bấm captcha",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54374,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ghibli-hoa-moi-thu",
+   "code": "AT11",
+   "name": "Ghibli Hoá Mọi Thứ",
+   "meme": "Trend ảnh kiểu Ghibli bằng ChatGPT (3/2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=fmmrmIzIZaw. *Chỉ dùng tên trend.*",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ghibli-hoa-moi-thu",
+    "name": "Ghibli Hoá Mọi Thứ",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "thumbnail có ảnh Ghibli hoá một lãnh đạo chính trị thật; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "vibe-coding",
+   "code": "AT12",
+   "name": "Vibe Coding",
+   "meme": "Trào lưu \"vibe coding\" (2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=hZxU4A3F9T4",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "vibe-coding",
+    "name": "Vibe Coding",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "da-thu-tat-di-bat-lai-chua",
+   "code": "AT13",
+   "name": "Đã Thử Tắt Đi Bật Lại Chưa?",
+   "meme": "Câu thoại trong *The IT Crowd* [KĐ] · ảnh: https://www.youtube.com/watch?v=5UT8RkSmN4k",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "da-thu-tat-di-bat-lai-chua",
+    "name": "Đã Thử Tắt Đi Bật Lại Chưa?",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "da-thu-tat-di-bat-lai-chua-1.webp",
+     "url": "https://i.ytimg.com/vi/5UT8RkSmN4k/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5UT8RkSmN4k",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: cảnh The IT Crowd, không thấy rõ mặt",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55016,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "man-hinh-xanh-chet-choc",
+   "code": "AT14",
+   "name": "Màn Hình Xanh Chết Chóc",
+   "meme": "Màn hình xanh lỗi Windows (BSOD) [KĐ] · ảnh: https://www.youtube.com/watch?v=Q9B8XYKotDk",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "man-hinh-xanh-chet-choc",
+    "name": "Màn Hình Xanh Chết Chóc",
+    "kind": "trap",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "man-hinh-xanh-chet-choc-1.webp",
+     "url": "https://i.ytimg.com/vi/Q9B8XYKotDk/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Q9B8XYKotDk",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: bảng các màn hình xanh Windows. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68172,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "404-not-found",
+   "code": "AT15",
+   "name": "404 Not Found",
+   "meme": "Lỗi 404 [KĐ] · ảnh: https://www.youtube.com/watch?v=gM4tSbc9hc8",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "404-not-found",
+    "name": "404 Not Found",
+    "kind": "trap",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "thumbnail sai chủ đề (chữ Sweatshirt); cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "luat-nuoi-con-va-luat-ai-dang",
+   "code": "AT16",
+   "name": "Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=4Z1Tgn2p1Vg",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "luat-nuoi-con-va-luat-ai-dang",
+    "name": "Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "luat-nuoi-con-va-luat-ai-dang-1.webp",
+     "url": "https://i.ytimg.com/vi/4Z1Tgn2p1Vg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4Z1Tgn2p1Vg",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: truyện tranh AI tô màu tiếng Việt",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65960,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giao-vien-bi-chi-trich-vi-cham",
+   "code": "AT17",
+   "name": "Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=aS5fXL5oq64",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "giao-vien-bi-chi-trich-vi-cham",
+    "name": "Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI",
+    "kind": "trap",
+    "tags": [
+     "ai-tech",
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "giao-vien-bi-chi-trich-vi-cham-1.webp",
+     "url": "https://i.ytimg.com/vi/aS5fXL5oq64/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=aS5fXL5oq64",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: hình nhân lửa hoạt hình, chữ Sự phẫn nộ của người lửa; liên quan yếu",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25928,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-viet-va-tac-pham-phim-bang",
+   "code": "AT18",
+   "name": "Người Việt Và \"Tác Phẩm\" Phim Bằng AI Của Anh Ấy",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=P6H6OhbkjrQ. *Không nêu tên người làm phim.*",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "nguoi-viet-va-tac-pham-phim-bang",
+    "name": "Người Việt Và \"Tác Phẩm\" Phim Bằng AI Của Anh Ấy",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nguoi-viet-va-tac-pham-phim-bang-1.webp",
+     "url": "https://i.ytimg.com/vi/P6H6OhbkjrQ/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=P6H6OhbkjrQ",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ảnh AI cặp đôi pharaoh. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25416,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bao-ve-ngay-tan-the-ngay-cang",
+   "code": "AT19",
+   "name": "Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=4Tiz_8GO_5o",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "bao-ve-ngay-tan-the-ngay-cang",
+    "name": "Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "bao-ve-ngay-tan-the-ngay-cang-1.webp",
+     "url": "https://i.ytimg.com/vi/4Tiz_8GO_5o/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4Tiz_8GO_5o",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: nhân vật manhwa. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12204,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-choi-minecraft-do-ai-tao-ra",
+   "code": "AT20",
+   "name": "Tôi Chơi Minecraft Do AI Tạo Ra",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=qvs6Zty7q1U",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "toi-choi-minecraft-do-ai-tao-ra",
+    "name": "Tôi Chơi Minecraft Do AI Tạo Ra",
+    "kind": "spell",
+    "tags": [
+     "ai-tech",
+     "khoi"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-choi-minecraft-do-ai-tao-ra-1.webp",
+     "url": "https://i.ytimg.com/vi/qvs6Zty7q1U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qvs6Zty7q1U",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: bàn chế tạo Minecraft",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20146,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ai-so-thi-di-ve",
+   "code": "AT21",
+   "name": "AI Sợ Thì Đi Về",
+   "meme": "Tiêu đề tập \"AI SỢ THÌ ĐI VỀ.. và xem tôi đánh giá abcxyz #6\" của ACN: https://www.youtube.com/watch?v=rdwod56E0aw",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ai-so-thi-di-ve",
+    "name": "AI Sợ Thì Đi Về",
+    "kind": "spell",
+    "tags": [
+     "ai-tech",
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người thật chưa rõ danh tính; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "biet-tuot",
+   "code": "AT-E1",
+   "name": "Biết Tuốt",
+   "meme": "Chatbot \"biết tuốt nhưng hay bịa\" [KĐ]",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "biet-tuot",
+    "name": "Biết Tuốt",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa có ảnh",
+   "failed": []
+  },
+  {
+   "id": "may-ve-sau-ngon",
+   "code": "AT-E2",
+   "name": "Máy Vẽ Sáu Ngón",
+   "meme": "Ảnh AI \"gần đúng mà sai\" [KĐ]",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "may-ve-sau-ngon",
+    "name": "Máy Vẽ Sáu Ngón",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa có ảnh",
+   "failed": []
+  },
+  {
+   "id": "ao-giac-tu-tin",
+   "code": "AT-E3",
+   "name": "Ảo Giác Tự Tin",
+   "meme": "Hiện tượng \"AI hallucination\" [KĐ]",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ao-giac-tu-tin",
+    "name": "Ảo Giác Tự Tin",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa có ảnh",
+   "failed": []
+  },
+  {
+   "id": "sieu-may-tinh-card-do-hoa",
+   "code": "AT-E4",
+   "name": "Siêu Máy Tính Card Đồ Hoạ",
+   "meme": "Cơn sốt GPU cho AI; giá RAM tăng \"vì reels\" (video ACN https://www.youtube.com/watch?v=WeXooNW7hCs)",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "sieu-may-tinh-card-do-hoa",
+    "name": "Siêu Máy Tính Card Đồ Hoạ",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "ảnh AI Người Nhện, không khớp chủ đề card đồ hoạ; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "tro-ly-ao",
+   "code": "AT-E5",
+   "name": "Trợ Lý Ảo",
+   "meme": "Trợ lý ảo trên điện thoại [KĐ]",
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "tro-ly-ao",
+    "name": "Trợ Lý Ảo",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa có ảnh",
+   "failed": []
+  }
+ ]
+}
