@@ -162,7 +162,8 @@ export function parseCardMarkdown(md: string, set: string): Raw[] {
       tags: tags.filter((x) => x !== 'trung-lap'),
       ...t,
       ...(t.kind === 'monster' ? { attribute: a.attribute, race: a.race } : {}),
-      meme: clean(get('Meme gốc')) || undefined,
+      // bỏ link nguồn trong cột meme ("…: https://www.pinterest…", "· ảnh: https://…") để ô ảnh tạm chỉ hiện tên meme
+      meme: clean(get('Meme gốc')).replace(/\s*(?:[·:,]\s*)?(?:ảnh:\s*)?<?https?:\/\/\S+/g, '').trim() || undefined,
     } as Raw;
     const split = card.pendulum ? /^(.*?)\s*\*\*Quái:\*\*\s*(.*)$/.exec(get('Hiệu ứng')) : null;
     if (split) {

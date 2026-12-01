@@ -233,7 +233,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
         && (!f.rar.size || f.rar.has(c.rarity)) && (!f.tag || c.tags.includes(f.tag) || (f.tag === '-' && !c.tags.length))
         && (!f.set || c.set === f.set)
         && (!f.own || (f.own === 'have' ? G.copies(s, c.id) > 0 : f.own === 'miss' ? G.copies(s, c.id) === 0 : G.copies(s, c.id) > G.MAX_COPIES)))
-      .sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || a.code.localeCompare(b.code, 'vi', { numeric: true }));
+      .sort((a, b) => Number(G.copies(s, b.id) > 0) - Number(G.copies(s, a.id) > 0) || RANK[b.rarity] - RANK[a.rarity] || a.code.localeCompare(b.code, 'vi', { numeric: true }));
   }
 
   function renderColl() {
