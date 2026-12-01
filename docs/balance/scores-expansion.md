@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1485,7 +1485,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 <details><summary>Chi tiết giá Mở rộng 14 — Hệ 500BRO</summary>
 
-- **5B1** 1600/1200 · 1.5 Bom ×0.8 (Lật: 1 Bom, 2 nếu lá đã có Bom) +180
+- **5B1** 1600/1200 · 1.5 C4 ×0.8 (Lật: 1 Bom, 2 nếu lá đã có Bom) +180
 - **5B2** 300/1800 · phá 1 lá ×0.48 (Lật: phá 1 lá có Bom) +264
 - **5B3** bị đánh khi úp: 2 Bom lên quái tấn công +300; +500 ATK tới hết lượt ×0.8 +120
 - **5B4** 1900/600 · Lật: phá 1 quái có Bom, hoặc −800 ATK ×0.8 +340
@@ -1494,14 +1494,14 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **5B7** 1800/1000 · Lật: quái duy nhất → phá tới 2 lá có Bom; không thì 1 Bom ×0.8 +348
 - **5B8** 1500/1500 · tìm 1 lá từ bộ ×0.8 +360; tính là quái Mixi khi làm nguyên liệu Link +100
 - **5B9** 1400/1400 · Lật: chọn +1 lá chênh lệch hoặc −400 ATK cả sân 2 lượt ×0.8 +320
-- **5B10** 2 Bom ×1 (cần quái úp) +300
+- **5B10** 2 C4 ×1 (cần quái úp) +300
 - **5B11** mỗi Standby +1 Bom lên MỌI lá đang có Bom (~2 lá nổ trong 2 lượt) +880
 - **5B12** 1 quái không tấn công 1 lượt +250; vô hiệu hiệu ứng 1 quái tới hết lượt ×0.5 (nếu nó có Bom) +175
 - **5B13** úp lại 1 quái 500BRO (dùng lại hiệu ứng Lật) +350; quái úp không bị nhắm 1 lượt +150
 - **5B14** +500 ATK tới hết lượt ×2 +300; quái có Bom −1000 thay vì −500 +150
 - **5B15** 1 lần/lượt úp lại 1 quái 500BRO ×1.4 +490; bốc 1 ×1.2 (lần đầu mỗi lượt 1 lá có Bom bị phá) +480
 - **5B16** Dung hợp, chỉ bằng quái úp (hiệu ứng Lật không chạy) +400
-- **5B17** phá tới 2 Token (trung bình mọi thế trận; với CKG ~600) +300; mất 300/Token -75; 1 Bom ×0.4 (nếu là Gà Chiên) +60
+- **5B17** phá tới 2 Token (trung bình mọi thế trận; với CKG ~600) +300; mất 300/Token -75; 1 C4 ×0.4 (nếu là Gà Chiên) +60
 - **5B18** trả 800 LP -200; vô hiệu 1 hiệu ứng có chi phí tháo nguyên liệu Xyz ×0.6 (cần đối thủ chơi Xyz) +360
 - **5B19** gửi 1 quái úp xuống mộ (chi phí) -300; cướp phần hồi LP của hiệu ứng hút máu ×0.6 +150
 - **5B20** gọi úp 1 quái 500BRO từ tay +350; ép đòn đánh thẳng vào nó +300
@@ -1511,7 +1511,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **5B-E2** 2400/1800 · đốt 300 ×2.4 (~2 lá có Bom bị phá × 2 lượt, trần 900/lượt) +432
 - **5B-E3** 2000/2000 · bỏ 2 Bom đối thủ: vô hiệu hiệu ứng quái ×1.5 +450
 - **5B-E4** 2600/1500 · đánh thêm tới 2 lần (quái có Bom) +600; không đánh trực tiếp -200
-- **5B-E5** 2700/2200 · +200/nguyên liệu Xyz đối thủ (gặp CKG ~+600) +200; 1 Bom ×0.6 (lên quái Xyz đối thủ) +90
+- **5B-E5** 2700/2200 · +200/nguyên liệu Xyz đối thủ (gặp CKG ~+600) +200; 1 C4 ×0.6 (lên quái Xyz đối thủ) +90
 
 </details>
 
