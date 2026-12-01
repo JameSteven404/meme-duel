@@ -5,7 +5,7 @@ Ngày 2026-12-01. Kho bài **đã đóng băng**: 1341 lá, gồm 166 lá v1 (`d
 **Cách làm:**
 - Mọi lá được chấm lại theo chữ hiện tại, dùng chung một bảng giá (`budget.md`).
 - Ở 5 nhóm file mở rộng, 419 mục chấm đã cũ (đề xuất đã áp, phiên dedup sửa chữ). Các mục này đã được gộp lại cho khớp với lá.
-- Tier dưới đây là **phân tích tĩnh**: tốc độ ra đòn, độ bền sau khi bị quét sân, khả năng tương tác ở lượt đối thủ. Chưa có mô phỏng bot đấu bot, vì phiên demo-bot chưa có bộ chạy trận. Khi có thì chạy theo spec §9 và cập nhật file này.
+- Tier dưới đây là **phân tích tĩnh**: tốc độ ra đòn, độ bền sau khi bị quét sân, khả năng tương tác ở lượt đối thủ. Mô phỏng bot đấu bot lần 1 ở mục 6 mới phủ 4 bộ v1 và chưa có Extra Deck, nên chỉ dùng để tham khảo.
 
 Điểm từng lá: `scores-v1.md` và `scores-expansion.md`. Cột **Chờ áp** là các đề xuất của lượt này, đã gửi cho phiên sở hữu từng file theo `docs/cards/NUMBERS.md`.
 
@@ -110,7 +110,38 @@ Danh sách đề xuất theo phiên:
 
 Lá v1 không cần đổi số trong lượt này: mọi lá lệch quá ±20% đều đã có lý do ghi trong `scores-v1.md`. Chữ hiệu ứng v1 đã được đánh bóng: thống nhất thuật ngữ triệu hồi, vị trí "1 lần/lượt", và cách gọi tag.
 
-## 6. Việc còn lại
+## 6. Mô phỏng bot đấu bot (lần 1)
 
-- **Mô phỏng** (spec §9): khi phiên demo-bot có bộ chạy trận, chạy ~500 ván mỗi cặp giữa các bộ mẫu. Ưu tiên các hệ tier A, đánh dấu lá có tỉ lệ thắng-khi-có-trên-tay lệch quá 10%. Hiện engine mới chạy được 166 lá v1 (`effects-v1.json`, 119 mục còn thiếu ở `engine-gaps.md`).
+Chạy bằng `SIM=1 SIM_N=500 npx vitest run tests/balance/_sim.test.ts` (engine của phiên demo-bot, commit 136888a). 500 ván mỗi cặp, hai bên luân phiên đi trước, mất khoảng 10 phút. Kết quả thô ở `sim-v1.json`.
+
+| Bộ mẫu | Tỉ lệ thắng |
+|---|---|
+| Ai Hỏi | 72.7% |
+| Toang | 72.3% |
+| Hội Anh Em | 35.2% |
+| Cà Khịa | 19.9% |
+
+Theo cặp (bên trái thắng): Ai Hỏi–Cà Khịa 82%, Ai Hỏi–Toang 60%, Ai Hỏi–Hội AE 76%, Toang–Cà Khịa 88%, Hội AE–Cà Khịa 70%, Toang–Hội AE 89%. Không có ván hoà hay kẹt. Trung bình 9–11 lượt mỗi ván.
+
+**Vì sao chưa dùng số này để chỉnh lá:**
+- Engine mới chạy được 69/166 lá v1, chưa có lá Pendulum, Link hay Xyz. Quái Fusion và Synchro chưa nạp, nên **Extra Deck của mọi bộ đang rỗng**.
+- Cà Khịa (Dung hợp) và Hội AE (Xyz) mất hẳn lối thắng chính, nên đứng cuối là điều dễ đoán. Ai Hỏi và Toang chủ yếu dựa vào lá Main Deck nên ít bị ảnh hưởng.
+- Bot tham lam một bước (spec §9 đã lường trước): nó tấn công vào bài úp mà không cân nhắc, và đánh giá quá cao quái chỉ số lớn.
+
+**Lá lệch >10 điểm (thắng khi có trên tay so với khi không thấy):**
+- Ai Mượn +43: Bẫy vô hiệu đòn tấn công rồi gọi quái. Bot tấn công vào bài úp nên dính liên tục.
+- Vô tri +25.
+- Thân chưa mà giỡn +23.
+- Gét gô +19.
+- Tôi ổn :) +16.
+- Hồi sinh +12.
+- Hỏi gì nói nấy +11.
+
+Đa số là quái thường chỉ số cao, hoặc lá trừng phạt bot đánh liều. Đó là dấu hiệu của bot đơn giản, chưa phải lá quá mạnh. **Theo dõi Ai Mượn**: nếu bot tốt hơn mà vẫn lệch, giới hạn 2 bản.
+
+Kết luận: chưa đổi lá nào theo mô phỏng. Chạy lại khi engine nạp được lá Extra Deck và lá mở rộng.
+
+## 7. Việc còn lại
+
+- **Mô phỏng lần 2** (spec §9): chạy lại `tests/balance/_sim.test.ts` khi engine nạp được quái Extra Deck (Fusion, Synchro, Xyz, Link), Pendulum và lá mở rộng (119 mục còn thiếu ở `engine-gaps.md`).
 - Sau khi các phiên áp đề xuất: chạy lại `node docs/balance/score-expansion.mjs`, rồi bỏ "Chờ áp" bằng cách đưa `p` của đề xuất vào thành điểm chính.

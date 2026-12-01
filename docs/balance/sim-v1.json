@@ -1,0 +1,122 @@
+{
+  "N": 500,
+  "decks": {
+    "ai-hoi": 72.7,
+    "ca-khia": 19.9,
+    "toang": 72.3,
+    "hoi-ae": 35.2
+  },
+  "pairs": {
+    "ai-hoi|ca-khia": {
+      "a": "ai-hoi",
+      "b": "ca-khia",
+      "n": 500,
+      "winA": 411,
+      "winB": 89,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 9.1
+    },
+    "ai-hoi|toang": {
+      "a": "ai-hoi",
+      "b": "toang",
+      "n": 500,
+      "winA": 301,
+      "winB": 199,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 10
+    },
+    "ai-hoi|hoi-ae": {
+      "a": "ai-hoi",
+      "b": "hoi-ae",
+      "n": 500,
+      "winA": 378,
+      "winB": 122,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 11.3
+    },
+    "ca-khia|toang": {
+      "a": "ca-khia",
+      "b": "toang",
+      "n": 500,
+      "winA": 61,
+      "winB": 439,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 10.3
+    },
+    "ca-khia|hoi-ae": {
+      "a": "ca-khia",
+      "b": "hoi-ae",
+      "n": 500,
+      "winA": 148,
+      "winB": 352,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 9.3
+    },
+    "toang|hoi-ae": {
+      "a": "toang",
+      "b": "hoi-ae",
+      "n": 500,
+      "winA": 446,
+      "winB": 54,
+      "draw": 0,
+      "stuck": 0,
+      "avgTurns": 10.7
+    }
+  },
+  "flagged": [
+    {
+      "key": "ai-hoi:ai-muon",
+      "wSeen": 0.8910463861920173,
+      "wNot": 0.4607329842931937,
+      "seen": 927,
+      "delta": 43
+    },
+    {
+      "key": "toang:vo-tri",
+      "wSeen": 0.7855871886120996,
+      "wNot": 0.5345744680851063,
+      "seen": 1124,
+      "delta": 25.1
+    },
+    {
+      "key": "ca-khia:than-chua-ma-gion",
+      "wSeen": 0.3057644110275689,
+      "wNot": 0.07692307692307693,
+      "seen": 798,
+      "delta": 22.9
+    },
+    {
+      "key": "ca-khia:get-go",
+      "wSeen": 0.2811004784688995,
+      "wNot": 0.09487951807228916,
+      "seen": 836,
+      "delta": 18.6
+    },
+    {
+      "key": "toang:toi-on",
+      "wSeen": 0.7776628748707343,
+      "wNot": 0.6228893058161351,
+      "seen": 967,
+      "delta": 15.5
+    },
+    {
+      "key": "toang:hoi-sinh",
+      "wSeen": 0.7632898696088265,
+      "wNot": 0.6421471172962226,
+      "seen": 997,
+      "delta": 12.1
+    },
+    {
+      "key": "ai-hoi:hoi-gi-noi-nay",
+      "wSeen": 0.7709923664122137,
+      "wNot": 0.6569468267581475,
+      "seen": 917,
+      "delta": 11.4
+    }
+  ]
+}
