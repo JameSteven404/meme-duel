@@ -1166,7 +1166,7 @@ m('TB16', 'Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giớ
 m('TB17', 'Nhật Kí Mèo Mốc', 3, 1000, 1000, [rep(LIKE26(1), 1), P.x('tag chéo', 100)]);
 m('TB18', 'Vàng Và Xám', 4, 1400, 1800, [rep(P.x('đổi ATK/DEF chính nó', 200), 1), rep(P.burn(200), 3, 'khi ATK > DEF, mỗi lần đối thủ kích hoạt')], { note: 'Đúng ngưỡng (+14%); là máy đốt nhỏ ghép được với Cà Khịa; theo dõi.' });
 m('TB19', 'Én Quên Não', 2, 600, 400, [rep(P.x('1 quái của bạn mất hiệu ứng 1 lượt', -100), 1.5), rep(P.draw(1), 1.5)],
-  { text: 'Phiên dedup đổi (cặp 100–103) thành "1 quái của bạn mất hiệu ứng tới hết lượt, rồi bốc 1": chọn chính lá này thì gần như miễn phí → bốc 1 lá mỗi lượt từ 1 Tuner 2 sao, đào bài cho bộ Phong Ấn. Quái được chọn phải là **quái khác** (không phải lá này).', note: '0% trên giấy; sửa vì combo, không vì điểm.' });
+  { text: 'Phiên dedup đổi (cặp 100–103) thành "1 quái của bạn mất hiệu ứng tới hết lượt, rồi bốc 1": chọn chính lá này thì gần như miễn phí → bốc 1 lá mỗi lượt từ 1 Tuner 2 sao, đào bài cho bộ Phong Ấn. Quái được chọn phải là **quái khác** (không phải lá này).', note: 'Đã áp ("cards: TB19 chỉ chọn quái khác"). Sửa vì combo, không vì điểm.' });
 s('TB20', 'Hổ Tên Thỏ, Thỏ Tên Hổ', 'spell', 'quickplay', [P.x('đổi tên/thuộc tính/tộc 2 quái 1 lượt', 300)],
   { note: 'Lá tech (−33%). Rủi ro combo như "Giọng Trầm Bất Thường": mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương) hoặc làm hỏng điều kiện tag/thuộc tính của hệ khác trong 1 lượt. Theo dõi.' });
 s('TB21', 'Ai Rồi Cũng Khác', 'spell', 'continuous', [rep(P.x('biến 1 quái thành quái Thường lâu dài (cộng dồn mỗi lượt)', 500), 3), rep(LIKE26(1), 3)],
