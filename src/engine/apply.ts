@@ -1,4 +1,5 @@
 import { advancePhase } from './phases';
+import { changePosition, flipSummon, normalSummon } from './summon';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
 import { checkWin } from './win';
 import { moveCard } from './zones';
@@ -15,6 +16,16 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     case 'nextPhase':
       if (p !== s.turnPlayer) throw new IllegalActionError('Chỉ người chơi lượt này mới được chuyển pha.');
       events = advancePhase(s);
+      break;
+    case 'normalSummon':
+    case 'set':
+      events = normalSummon(s, p, a.uid, a.tributes, a.type === 'set');
+      break;
+    case 'flipSummon':
+      events = flipSummon(s, p, a.uid);
+      break;
+    case 'changePosition':
+      events = changePosition(s, p, a.uid);
       break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
