@@ -1,122 +1,283 @@
 {
   "N": 500,
   "decks": {
-    "ai-hoi": 72.7,
-    "ca-khia": 19.9,
-    "toang": 72.3,
-    "hoi-ae": 35.2
+    "ai-hoi": 29.5,
+    "ca-khia": 61.1,
+    "toang": 42.6,
+    "hoi-ae": 66.8
   },
   "pairs": {
     "ai-hoi|ca-khia": {
       "a": "ai-hoi",
       "b": "ca-khia",
       "n": 500,
-      "winA": 411,
-      "winB": 89,
+      "winA": 106,
+      "winB": 394,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 9.1
+      "avgTurns": 30.8
     },
     "ai-hoi|toang": {
       "a": "ai-hoi",
       "b": "toang",
       "n": 500,
-      "winA": 301,
-      "winB": 199,
+      "winA": 225,
+      "winB": 275,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 10
+      "avgTurns": 14.2
     },
     "ai-hoi|hoi-ae": {
       "a": "ai-hoi",
       "b": "hoi-ae",
       "n": 500,
-      "winA": 378,
-      "winB": 122,
+      "winA": 111,
+      "winB": 389,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 11.3
+      "avgTurns": 14.3
     },
     "ca-khia|toang": {
       "a": "ca-khia",
       "b": "toang",
       "n": 500,
-      "winA": 61,
-      "winB": 439,
+      "winA": 345,
+      "winB": 155,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 10.3
+      "avgTurns": 18
     },
     "ca-khia|hoi-ae": {
       "a": "ca-khia",
       "b": "hoi-ae",
       "n": 500,
-      "winA": 148,
-      "winB": 352,
+      "winA": 178,
+      "winB": 322,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 9.3
+      "avgTurns": 14.2
     },
     "toang|hoi-ae": {
       "a": "toang",
       "b": "hoi-ae",
       "n": 500,
-      "winA": 446,
-      "winB": 54,
+      "winA": 209,
+      "winB": 291,
       "draw": 0,
       "stuck": 0,
-      "avgTurns": 10.7
+      "avgTurns": 12.3
     }
   },
   "flagged": [
     {
+      "key": "hoi-ae:ae-dau-het-roi",
+      "wSeen": 0.9153567110036276,
+      "wNot": 0.3640416047548291,
+      "seen": 827,
+      "delta": 55.1
+    },
+    {
+      "key": "ca-khia:lam-gi-kho-coi-vay-troi",
+      "wSeen": 0.7907488986784141,
+      "wNot": 0.33614864864864863,
+      "seen": 908,
+      "delta": 45.5
+    },
+    {
+      "key": "ca-khia:ca-khia",
+      "wSeen": 0.7475538160469667,
+      "wNot": 0.3200836820083682,
+      "seen": 1022,
+      "delta": 42.7
+    },
+    {
+      "key": "ca-khia:et-o-et",
+      "wSeen": 0.753731343283582,
+      "wNot": 0.3736654804270463,
+      "seen": 938,
+      "delta": 38
+    },
+    {
       "key": "ai-hoi:ai-muon",
-      "wSeen": 0.8910463861920173,
-      "wNot": 0.4607329842931937,
-      "seen": 927,
-      "delta": 43
-    },
-    {
-      "key": "toang:vo-tri",
-      "wSeen": 0.7855871886120996,
-      "wNot": 0.5345744680851063,
-      "seen": 1124,
-      "delta": 25.1
-    },
-    {
-      "key": "ca-khia:than-chua-ma-gion",
-      "wSeen": 0.3057644110275689,
-      "wNot": 0.07692307692307693,
-      "seen": 798,
-      "delta": 22.9
+      "wSeen": 0.440925700365408,
+      "wNot": 0.11782032400589101,
+      "seen": 821,
+      "delta": 32.3
     },
     {
       "key": "ca-khia:get-go",
-      "wSeen": 0.2811004784688995,
-      "wNot": 0.09487951807228916,
-      "seen": 836,
-      "delta": 18.6
+      "wSeen": 0.7287761852260198,
+      "wNot": 0.4317032040472175,
+      "seen": 907,
+      "delta": 29.7
     },
     {
-      "key": "toang:toi-on",
-      "wSeen": 0.7776628748707343,
-      "wNot": 0.6228893058161351,
-      "seen": 967,
+      "key": "ca-khia:mai-dinh",
+      "wSeen": 0.7651991614255765,
+      "wNot": 0.5395894428152492,
+      "seen": 477,
+      "delta": 22.6
+    },
+    {
+      "key": "ca-khia:ua-em",
+      "wSeen": 0.689010989010989,
+      "wNot": 0.4915254237288136,
+      "seen": 910,
+      "delta": 19.7
+    },
+    {
+      "key": "ca-khia:hong-drama",
+      "wSeen": 0.6710130391173521,
+      "wNot": 0.49304174950298213,
+      "seen": 997,
+      "delta": 17.8
+    },
+    {
+      "key": "ca-khia:than-chua-ma-gion",
+      "wSeen": 0.6513840830449827,
+      "wNot": 0.47674418604651164,
+      "seen": 1156,
+      "delta": 17.5
+    },
+    {
+      "key": "ca-khia:boc-phot",
+      "wSeen": 0.6715176715176715,
+      "wNot": 0.5037174721189591,
+      "seen": 962,
+      "delta": 16.8
+    },
+    {
+      "key": "ca-khia:dinh-noc-kich-tran-bay-phap-phoi",
+      "wSeen": 0.6631067961165048,
+      "wNot": 0.4978723404255319,
+      "seen": 1030,
+      "delta": 16.5
+    },
+    {
+      "key": "ai-hoi:ratio",
+      "wSeen": 0.3561946902654867,
+      "wNot": 0.20134228187919462,
+      "seen": 904,
       "delta": 15.5
     },
     {
-      "key": "toang:hoi-sinh",
-      "wSeen": 0.7632898696088265,
-      "wNot": 0.6421471172962226,
-      "seen": 997,
-      "delta": 12.1
+      "key": "ca-khia:thi",
+      "wSeen": 0.66015625,
+      "wNot": 0.5063025210084033,
+      "seen": 1024,
+      "delta": 15.4
     },
     {
-      "key": "ai-hoi:hoi-gi-noi-nay",
-      "wSeen": 0.7709923664122137,
-      "wNot": 0.6569468267581475,
-      "seen": 917,
-      "delta": 11.4
+      "key": "ca-khia:ga",
+      "wSeen": 0.6577645895153313,
+      "wNot": 0.5153374233128835,
+      "seen": 1011,
+      "delta": 14.2
+    },
+    {
+      "key": "ca-khia:oi-doi-oi",
+      "wSeen": 0.6525172754195459,
+      "wNot": 0.5256673511293635,
+      "seen": 1013,
+      "delta": 12.7
+    },
+    {
+      "key": "ai-hoi:bo-truong-tra-loi",
+      "wSeen": 0.31191222570532917,
+      "wNot": 0.19642857142857142,
+      "seen": 1276,
+      "delta": 11.5
+    },
+    {
+      "key": "ca-khia:bao-thu",
+      "wSeen": 0.6491053677932406,
+      "wNot": 0.5344129554655871,
+      "seen": 1006,
+      "delta": 11.5
+    },
+    {
+      "key": "toang:task-failed-successfully",
+      "wSeen": 0.3450413223140496,
+      "wNot": 0.4645669291338583,
+      "seen": 484,
+      "delta": -12
+    },
+    {
+      "key": "toang:toi-on",
+      "wSeen": 0.36325678496868474,
+      "wNot": 0.5369003690036901,
+      "seen": 958,
+      "delta": -17.4
+    },
+    {
+      "key": "toang:luong-ve",
+      "wSeen": 0.3586626139817629,
+      "wNot": 0.5555555555555556,
+      "seen": 987,
+      "delta": -19.7
+    },
+    {
+      "key": "toang:thoi-xong",
+      "wSeen": 0.35500515995872034,
+      "wNot": 0.5555555555555556,
+      "seen": 969,
+      "delta": -20.1
+    },
+    {
+      "key": "toang:vo-tri",
+      "wSeen": 0.3493723849372385,
+      "wNot": 0.5606617647058824,
+      "seen": 956,
+      "delta": -21.1
+    },
+    {
+      "key": "toang:cot-song-cua-team",
+      "wSeen": 0.37244444444444447,
+      "wNot": 0.5866666666666667,
+      "seen": 1125,
+      "delta": -21.4
+    },
+    {
+      "key": "toang:cham-zn",
+      "wSeen": 0.35404339250493094,
+      "wNot": 0.5761316872427984,
+      "seen": 1014,
+      "delta": -22.2
+    },
+    {
+      "key": "toang:deadline",
+      "wSeen": 0.35787511649580617,
+      "wNot": 0.5971896955503513,
+      "seen": 1073,
+      "delta": -23.9
+    },
+    {
+      "key": "toang:thu-hai",
+      "wSeen": 0.34095427435387676,
+      "wNot": 0.5991902834008097,
+      "seen": 1006,
+      "delta": -25.8
+    },
+    {
+      "key": "toang:cuoi-thang-het-tien",
+      "wSeen": 0.349146110056926,
+      "wNot": 0.6076233183856502,
+      "seen": 1054,
+      "delta": -25.8
+    },
+    {
+      "key": "toang:ra-de-ma-o",
+      "wSeen": 0.34823977164605135,
+      "wNot": 0.6080178173719376,
+      "seen": 1051,
+      "delta": -26
+    },
+    {
+      "key": "toang:hoi-sinh-sau-deadline",
+      "wSeen": 0.34575955265610436,
+      "wNot": 0.6276346604215457,
+      "seen": 1073,
+      "delta": -28.2
     }
   ]
 }

@@ -141,6 +141,33 @@ Theo cặp (bên trái thắng): Ai Hỏi–Cà Khịa 82%, Ai Hỏi–Toang 60%
 
 Kết luận: chưa đổi lá nào theo mô phỏng. Chạy lại khi engine nạp được lá Extra Deck và lá mở rộng.
 
+### Lần 2
+
+Lần chạy này khác lần 1 ở ba chỗ:
+- Bot cân nhắc Phép/Bẫy úp của đối thủ trước khi tấn công (commit 7d3732d).
+- `effects-v1.json` dùng trường nguyên liệu của engine (a4f7530): Cà Khịa có 3/5 quái Dung hợp cùng phép "Cà khịa", Toang có 4/5 Synchro cùng Nghi lễ. Ai Hỏi (Link) và Hội AE (Xyz) vẫn chưa có Extra Deck.
+- Đã sửa lỗi hand trap kích hoạt được cả khi đang trên sân (860f194).
+
+500 ván mỗi cặp, mất khoảng 15 phút. `sim-v1.json` giờ chứa kết quả lần 2.
+
+| Bộ mẫu | Lần 1 | **Lần 2** |
+|---|---|---|
+| Hội Anh Em | 35.2% | **66.8%** |
+| Cà Khịa | 19.9% | **61.1%** |
+| Toang | 72.3% | **42.6%** |
+| Ai Hỏi | 72.7% | **29.5%** |
+
+Theo cặp (bên trái thắng): Cà Khịa–Ai Hỏi 79%, Hội AE–Ai Hỏi 78%, Cà Khịa–Toang 69%, Hội AE–Cà Khịa 64%, Toang–Ai Hỏi 55%, Hội AE–Toang 58%. Cà Khịa gặp Ai Hỏi kéo dài trung bình 31 lượt (đốt máu từ từ), các cặp còn lại 12–18 lượt. Không có ván kẹt.
+
+**Đọc kết quả:**
+- **Thứ hạng đảo gần như hoàn toàn chỉ vì đổi bot và nạp Extra Deck.** Tỉ lệ thắng lệch tới ±40 điểm giữa hai lần chạy. Vì vậy số liệu này còn phụ thuộc vào bot hơn là vào lá, chưa đủ tin để sửa số.
+- Ai Hỏi tụt mạnh: bot không còn tấn công liều vào bài úp, nên Bẫy của Ai Hỏi ít trúng hơn, và hệ vẫn thiếu toàn bộ quái Link. Cần chạy lại khi có Link (kế hoạch 4).
+- Hội AE thắng 67% dù không có Xyz: Token và "Ae đâu hết rồi" (+55 điểm khi có trên tay) giữ sân rất tốt trước bot. Đây là lá đáng theo dõi đầu tiên khi có lần chạy có Xyz.
+- Bẫy đốt của Cà Khịa ("Làm gì khó coi vậy trời" +46, "Ét ô ét" +38) mạnh vì bot triệu hồi đặc biệt và tấn công nhiều. Hai lá này đã có trần, nên theo dõi chứ chưa sửa.
+- Gần như mọi lá Toang đều lệch âm (−12 đến −28) cùng một lúc. Đó là sai lệch do độ dài ván (ván dài thì thấy nhiều lá hơn, và Toang thua ở các ván dài), không phải 13 lá cùng yếu. Phép đo "thắng khi có trên tay" chỉ đáng tin với lá xuất hiện lệch hẳn so với cả bộ.
+
+Kết luận lần 2: vẫn chưa đổi lá. Danh sách theo dõi: Ae đâu hết rồi, Làm gì khó coi vậy trời, Ét ô ét, Ai mượn? (+32, giảm từ +43). Chạy lại khi Ai Hỏi có Link và Hội AE có Xyz, để cả 4 bộ cùng đủ cơ chế.
+
 ## 7. Việc còn lại
 
 - **Mô phỏng lần 2** (spec §9): chạy lại `tests/balance/_sim.test.ts` khi engine nạp được quái Extra Deck (Fusion, Synchro, Xyz, Link), Pendulum và lá mở rộng (119 mục còn thiếu ở `engine-gaps.md`).
