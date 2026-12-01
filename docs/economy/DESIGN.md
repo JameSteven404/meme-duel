@@ -106,22 +106,21 @@ Mô phỏng ở `tests/economy/balance.test.ts`, dùng đúng mã ví và mã ga
 
 | Hệ | Số ngày | Pack đã mở | Lá trong pool |
 |---|---|---|---|
-| Ai Hỏi | 8 | 51 | 47 |
-| Lật Kèo | 6 | 43 | 42 |
+| Ai Hỏi | 9 | 57 | 47 |
 | Sinh Viên | 7 | 46 | 30 |
+| Lật Kèo | 6 | 43 | 42 |
 | Cà Khịa | 5 | 36 | 46 |
+| Tổng Tài | 5 | 36 | 31 |
 | Brainrot | 4 | 33 | 32 |
+| Mèo Meme | 4 | 33 | 31 |
 | Toang | 3 | 28 | 46 |
 | Hội Anh Em | 3 | 28 | 45 |
-| Tổng Tài | 1 | 20 | 31 |
-| Mèo Meme | 0 | 16 | 31 |
-| **Trung vị** | **4** | 33 | |
+| **Trung vị** | **5** | 36 | |
 
 Ngày 0 là ngày tải game.
 
 - **UR đầu tiên:** ngay ngày 0 ở mọi hệ: 10 pack đầu đã chạm pity UR (20 pack) hoặc trúng tỉ lệ 2,5%. Chế riêng 1 UR (800 Bụi) bằng Bụi từ phá lá dư mất khoảng 3–5 ngày.
-- Đa số hệ hoàn chỉnh trong **3–8 ngày**, đúng mức "nhẹ ~1 tuần".
-- **Mèo Meme, Tổng Tài xong gần như ngay** vì hệ ít SR/UR, quỹ 1000 Like ban đầu đã đủ. Đây là đặc điểm pool của gacha (đã báo phiên gacha), không phải do mức thưởng. Muốn cân thì thêm SR/UR cho hai hệ này, hoặc tính "hoàn chỉnh" cả lá R.
+- Mọi hệ hoàn chỉnh trong **3–9 ngày**, đúng mức "nhẹ ~1 tuần". Chạy lại sau khi gacha cân lại Mèo Meme và Tổng Tài (commit 2133a1d, mỗi hệ 10 SR + 3 UR); trước đó hai hệ này xong ngay ngày 0–1.
 - Test sẽ đỏ nếu sau này ai chỉnh số làm trung vị ra ngoài 4–10 ngày, hoặc UR đầu tiên chậm hơn 2 ngày.
 - Sưu tầm trọn 402 lá × 3 bản thì lâu hơn nhiều (vài tháng). Đó là mục tiêu dài hạn cho người thích sưu tầm, không phải để chơi.
 
