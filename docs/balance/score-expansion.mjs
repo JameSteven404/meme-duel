@@ -518,6 +518,114 @@ x('VC-E4', 'Magical Mirai: Cả Nhà Lên Sân Khấu', 'Link-4', B.link(4), 300
   { note: '−5%: ổn khi "Tetoris" có giới hạn 1 lần/lượt (đề xuất ở VC21).' });
 x('VC-E5', 'Senbonzakura Miku', 'Xyz R4', B.xyz(4), 2500, 2000, [rep(P.destroy(1), 1.5, 'Phép/Bẫy'), rep(P.destroy(1), 0.5 * 1.5, 'thêm 1 nếu có "Senbonzakura"')]);
 
+// ═════════ expansion-07 §4 (commit beb5c7c): Hệ Ngọt — đề xuất chưa áp ═════════
+const TK = it('1 Token Kẹo gài sang sân đối thủ (chiếm ô)', 150);
+sec('Mở rộng 07 — Hệ Ngọt (NG)');
+m('NG1', 'Kẹo Con', 1, 300, 300, [TK]);
+m('NG2', 'Quái Vật Kẹo Con', 4, 1500, 1200, [P.x('+200/Token Kẹo (~1.5)', 210)]);
+m('NG3', 'Kẹo Con Trong Giờ Thi', 2, 600, 800, [P.x('1 Tín chỉ hoặc 1 Token Kẹo', 150), P.x('tag chéo', 100)]);
+s('NG4', 'Thả Thính', 'spell', 'quickplay', [rep(P.x('biến 1 quái đối thủ thành nguyên liệu Dung hợp của bạn', 550), 0.6, 'cần "Hẹn Hò"')], { note: 'Lá mở combo (−27%); giá trị thật nằm ở "Hẹn Hò".' });
+s('NG5', 'Dính Thính Rồi', 'trap', 'normal', [rep(P.x('chặn đòn + cướp quái tới End Phase', 800), 0.5, 'quái phải có Thính')], { note: 'Hơi yếu (−27%); giữ.' });
+s('NG6', 'Rải Cẩu Lương', 'spell', 'continuous', [rep(P.burn(500), 1.8, '200 × ~2.5 quái, cần quái Fusion Ngọt')], { note: 'Hơi yếu (−17%); đốt chậm, giữ.' });
+m('NG7', 'Cẩu Độc Thân', 3, 1200, 1000, [rep(P.atkSelf(1000), 0.3), P.x('tag chéo', 100)]);
+s('NG8', 'Ăn Cơm Chó', 'spell', 'normal', [P.burn(500), P.draw(1), P.x('giúp đối thủ gỡ 1 token', -100)], { note: '+20%: cần Token Kẹo sẵn; chấp nhận.' });
+s('NG9', 'Sâu Răng', 'trap', 'continuous', [rep(P.burn(500), 2, '~2 token rời sân')],
+  { note: 'Một mình không mạnh (−8%). Nguy hiểm là combo với "Kẹo Này Không Rút Ra Được Đâu" (NG10) và "Quà Tặng Ngọt Ngào" (NG18): xem NG10.' });
+s('NG10', 'Kẹo Này Không Rút Ra Được Đâu', 'spell', 'continuous', [P.x('token không gỡ được: mỗi token = 1 ô quái đối thủ mất vĩnh viễn (~2)', 600)],
+  { text: '**Khoá sân:** token đối thủ không tế, không làm nguyên liệu, không bị phá bởi hiệu ứng của họ được → gài đủ token (NG16 ra 2, NG-E4 ra 3) là đối thủ hết ô quái, không triệu hồi được gì. Bỏ vế "không bị phá bởi hiệu ứng" (đối thủ vẫn gỡ được, nhưng mất LP nếu có Sâu Răng), và thêm luật hệ: **đối thủ điều khiển tối đa 3 Token Kẹo**.', p: [P.x('token không tế / không làm nguyên liệu được (~2)', 450)] });
+s('NG11', 'Gấu Mèo Rửa Kẹo Bông', 'spell', 'quickplay', [rep(P.x('loại bỏ 1 quái có Thính (hoặc 1 token)', 600), 0.65)]);
+s('NG12', 'Dễ Như Lấy Kẹo Của Trẻ Con', 'trap', 'normal', [rep(P.x('cướp vĩnh viễn quái vừa triệu hồi', 700), 0.4, 'chỉ quái ≤2 sao')],
+  { text: 'Rất yếu (−49%): ít quái ≤2 sao đáng cướp. Ngưỡng 2 → 4 sao.', p: [rep(P.x('cướp vĩnh viễn quái vừa triệu hồi', 700), 0.7)] });
+s('NG13', 'Trà Sữa Full Topping', 'spell', 'equip', [P.atkSelf(500), P.heal(500)]);
+s('NG14', 'Sweet! Delicious! Divine!', 'spell', 'normal', [rep(P.draw(2), 0.5, 'cần 2 lá banh-keo trước đó')], { note: 'Hơi yếu (−20%), điều kiện combo; giữ.' });
+s('NG15', 'Sugar Rush', 'spell', 'quickplay', [rep(P.atkTurn(700), 2), P.x('về thủ ở End Phase', -50)], { note: 'Hơi yếu (−18%); giữ.' });
+s('NG16', 'Ồ, Kể Tôi Nghe Thêm Đi', 'trap', 'normal', [TK, TK], { note: 'Lá tech (−45%) chống tìm bài; mạnh hơn nhiều khi có Sâu Răng / Vua Kẹo.' });
+m('NG17', 'Crush', 4, 1700, 1000, [rep(P.draw(1), 0.8)]);
+m('NG18', 'Quà Tặng Ngọt Ngào', 2, 0, 1000, [P.x('tự gọi sang sân đối thủ (chiếm ô, thân 0 ATK)', 400), rep(P.burn(1000), 0.5, 'nếu bị phá trên sân đối thủ')],
+  { note: '−8%. Đối thủ vẫn gỡ được bằng cách tế hoặc làm nguyên liệu (không mất LP, trừ khi có Sâu Răng). Chỉ thành khoá khi có NG10; đề xuất ở NG10.' });
+s('NG19', 'Hẹn Hò', 'spell', 'fusion', [P.x('Dung hợp', 400), P.x('dùng quái của đối thủ làm nguyên liệu = xoá 1 quái', 550)],
+  { text: 'Dung hợp dùng được quái đối thủ (kiểu "Super Polymerization") = Fusion + xoá 1 quái đối thủ từ 1 lá (+36%). Thêm chi phí: bỏ 1 lá.', p: [P.x('Dung hợp', 400), P.x('dùng quái của đối thủ làm nguyên liệu = xoá 1 quái', 550), P.discardSelf(1)] });
+s('NG20', 'Chia Bánh Cho Bạn Nhỏ', 'spell', 'normal', [P.search(1)]);
+x('NG-E1', 'Cặp Đôi Rải Cẩu Lương', 'Fusion L6', B.fusion([4, 4]), 2300, 2000, [P.burn(600)], { note: 'Yếu trên giấy (−24%); nhưng nguyên liệu thứ 2 là quái đối thủ (đã tính ở "Hẹn Hò"). Giữ.' });
+x('NG-E2', 'Crush Đổ Rồi', 'Fusion L5', B.fusion([4, 3], true), 2100, 1700, [rep(P.x('không bị chọn tấn công khi có Token Kẹo', 300), 0.6)],
+  { text: 'Yếu (−37%). 2100/1700 → 2400/1800.', atk: 2400, def: 1800, note: 'Vẫn −30% (nguyên liệu chỉ định đích danh làm ngân sách cao).' });
+x('NG-E3', 'Vua Kẹo', 'Fusion L8', B.fusion([4, 4]), 2600, 2200, [P.x('+300/Token Kẹo (~1.5)', 315), rep(P.x('nổ mọi Token Kẹo: 400 mỗi cái (~1.5)', 260), 1.5)]);
+x('NG-E4', 'Kẹo Bông Khổng Lồ', 'Fusion L7', B.fusion([2, 1]), 2500, 2500, [P.x('không chết do chiến đấu', 400), P.x('bị phá bởi hiệu ứng: 3 Token Kẹo sang sân đối thủ', 450)],
+  { text: 'Nguyên liệu chỉ 1 quái 1–2 sao + 1 Token Kẹo mà ra quái 2500/2500 bất tử trong chiến đấu (+100%). 1500/1500; bỏ vế không bị phá bởi chiến đấu.', atk: 1500, def: 1500, note: 'Vẫn +18%.', p: [P.x('bị phá bởi hiệu ứng: 3 Token Kẹo sang sân đối thủ', 450)] });
+x('NG-E5', 'Hũ Thính Vạn Năng', 'Fusion L4', B.fusion([1, 3], true), 1600, 1600, [P.x('Thính lên mọi quái ngửa đối thủ (~2)', 660)]);
+
+// ═════════ expansion-08 (commit 051149c): Hệ F1 — đề xuất chưa áp ═════════
+sec('Mở rộng 08 — Hệ F1');
+m('F1-1', 'Kỹ Sư Đường Đua', 2, 800, 600, [P.search(1)], { text: 'Tuner 2 sao tìm bài (+19%). 800/600 → 600/400.', atk: 600, def: 400 });
+s('F1-2', 'Box, Box', 'spell', 'quickplay', [P.x('trả 1 quái F1 về tay (né + dùng lại hiệu ứng)', 200), P.ssHand()], { note: '+22%: lá trụ "pit stop" của hệ; chấp nhận.' });
+s('F1-3', 'Lốp Mềm', 'spell', 'equip', [P.x('+800 ATK ~2 lượt', 400)], { note: 'Hơi yếu (−20%), cố ý: lốp mềm mòn nhanh.' });
+s('F1-4', 'Lốp Cứng', 'spell', 'equip', [P.atkSelf(300), P.x('miễn phá bởi hiệu ứng đối thủ', 400)], { note: '+22%: chấp nhận.' });
+s('F1-5', 'DRS', 'spell', 'equip', [rep(P.x('đánh 2 lần', 1000), 0.5, 'chỉ khi đối thủ đông quái hơn')]);
+s('F1-6', 'Safety Car', 'spell', 'quickplay', [P.x('kết thúc Battle Phase', 700), P.x('không ai đánh trực tiếp tới hết lượt kế', 200)],
+  { text: 'Phép Nhanh chặn cả Battle Phase không tốn gì (+100%); "Vài Tiếng Sau…" bản gốc làm việc này phải trả 1000 LP. Thêm chi phí 1000 LP; bỏ vế "không ai đánh trực tiếp".', p: [P.x('kết thúc Battle Phase', 700), P.pay(1000)] });
+s('F1-7', 'We Are Checking', 'trap', 'normal', [P.x('hoãn 1 hiệu ứng quái tới End Phase (mất nhịp)', 450)], { note: 'Không quá mạnh (−18%): hiệu ứng vẫn giải quyết, chỉ trễ; mạnh nhất khi chặn combo Main Phase 1. Giữ.' });
+s('F1-8', 'Plan B', 'spell', 'quickplay', [rep(P.search(1), 0.4)], { note: 'Lá tech (−60%); giữ.' });
+s('F1-9', 'Ferrari Clown Pitwall', 'trap', 'continuous', [rep(P.negAny(), 2.1, 'lá thứ 2 mỗi lượt, ~3 lượt')],
+  { text: 'Vô hiệu 1 lá mỗi lượt suốt ~3 lượt, kể cả lượt của bạn (+142%). Chỉ trong **lượt của đối thủ**; phá lá này ở End Phase **đầu tiên** của đối thủ.', p: [rep(P.negAny(), 0.8)] });
+m('F1-10', 'Leave Me Alone, I Know What I\'m Doing', 5, 2100, 1500, [P.x('miễn mọi Phép/Bẫy trừ Lốp/DRS', 400)]);
+m('F1-11', 'Bwoah', 3, 1000, 1000, [rep(P.draw(1), 0.6)]);
+s('F1-12', 'Bỏ Đua Đi Du Thuyền', 'spell', 'quickplay', [P.x('cứu quái F1 về tay', 350), P.heal(1000)], { text: 'Hồi 1000 → 500 LP (+33%).', p: [P.x('cứu quái F1 về tay', 350), P.heal(500)] });
+s('F1-13', 'GP2 Engine, GP2!', 'trap', 'normal', [P.x('quái tấn công còn nửa ATK gốc', 450)], { note: 'Hơi yếu (−18%); giữ.' });
+m('F1-14', 'Ghế Phơi Nắng Bên Đường Đua', 4, 1200, 2000, [rep(P.heal(300), 1.5), P.x('tag chéo', 100)]);
+m('F1-15', 'Smooth Operator', 4, 1700, 1100, [rep(P.x('đánh thẳng khi đối thủ toàn quái thủ', 1000), 0.3)]);
+s('F1-16', 'Is It Hammer Time?', 'spell', 'quickplay', [P.atkTurn(1000), P.x('ATK gốc −500 vĩnh viễn', -350)],
+  { text: 'Âm giá trị (−111%): +1000 một lượt đổi lấy −500 vĩnh viễn. +1500 ATK; hình phạt chỉ −500 ATK tới hết lượt kế tiếp.', p: [P.atkTurn(1500), P.x('−500 ATK tới hết lượt kế', -75)] });
+m('F1-17', 'Simply Lovely', 7, 2700, 2000, [rep(P.draw(1), 1.05)]);
+s('F1-18', 'Toto Đập Bàn', 'trap', 'normal', [rep(P.destroy(1), 0.8)], { note: 'Hơi yếu (−20%); giữ.' });
+s('F1-19', 'Is That Glock?', 'spell', 'quickplay', [P.x('thêm 1 đòn đánh thẳng khi đối thủ ≤1000 LP', 300)], { note: 'Lá kết liễu hẹp (−33%); giữ.' });
+m('F1-20', 'Leclerc Khóc Rồi Đua Tiếp', 4, 1500, 1300, [rep(P.atkSelf(1000), 0.5), P.x('tag chéo', 100)]);
+s('F1-21', 'Vòng Phân Hạng', 'spell', 'normal', [P.search(1), rep(P.x('triệu hồi thường không cần tế', 500), 0.5)],
+  { text: 'Tìm + gọi quái 7 sao ("Simply Lovely" 2700) không cần tế ngay lượt đó (+40%). Đổi "không cần tế" thành "chỉ cần 1 vật tế".', p: [P.search(1), rep(P.x('bớt 1 vật tế', 250), 0.5)] });
+x('F1-E1', 'Xe Đua Công Thức 1', 'Synchro L6', B.synchro(6), 2400, 1800, [rep(P.x('có DRS: đánh 3 lần', 800), 0.3)], { note: 'Combo DRS: 3 đòn 2400 chỉ khi đối thủ đông quái hơn, nên thường dùng để dọn sân, khó kết liễu. Giữ.' });
+x('F1-E2', 'Pit Crew Hai Giây', 'Synchro L4', B.synchro(4), 1800, 1200, [rep(P.x('Nhanh: trả + gọi lại 1 quái F1 (né + dùng lại hiệu ứng)', 400), 1.5)], { text: 'Synchro 4 sao né hiệu ứng mỗi lượt (+36%). 1800/1200 → 1500/1000.', atk: 1500, def: 1000, note: 'Vẫn +18%.' });
+x('F1-E3', 'Drive To Survive', 'Synchro L7', B.synchro(7), 2600, 2200, [P.recover(1), P.x('quái F1 khác không bị phá lượt này', 300)], { note: '+16%: đúng ngưỡng; giữ.' });
+x('F1-E4', 'Nhà Vô Địch Thế Giới', 'Synchro L9 (3 ng.liệu)', B.synchro(9, 3), 3100, 2500, [P.x('miễn hiệu ứng quái yếu hơn của đối thủ', 400)]);
+x('F1-E5', 'Cờ Ca-rô Về Đích', 'Synchro L8', B.synchro(8), 2800, 2000, [rep(P.x('khoá Bẫy khi tấn công', 300), 0.5)]);
+
+// ═════════ expansion-13 (commit c1b0812, phiên JoJo): Hệ JoJo — đề xuất chưa áp ═════════
+const GO = (n = 1) => it(`${n} ゴ`, 150 * n);
+sec('Mở rộng 13 — Hệ JoJo');
+m('JJ1', 'Yare Yare Daze', 4, 1600, 1200, [P.search(1)]);
+m('JJ2', 'Kono Dio Da!', 4, 1200, 1500, [rep(P.x('Lật: gọi Stand từ bộ + trang bị', 600), 0.7)]);
+m('JJ3', 'Oh? You\'re Approaching Me?', 4, 1500, 1500, [rep(P.x('bị đánh: gắn Stand từ tay + quái tấn công −500', 300), 0.6)]);
+m('JJ4', 'NIGERUNDAYO!', 3, 1100, 900, [rep(P.x('chặn đòn, tự về tay cùng Stand', 300), 1.5), P.x('mất nhịp', -100)]);
+m('JJ5', 'Câu Tiếp Theo Của Ngươi Là…', 4, 1400, 1400, [rep(P.draw(1), 0.6, 'đoán đúng loại')]);
+m('JJ6', 'I, Giorno Giovanna, Have a Dream', 4, 1700, 1000, [P.ssGY(1), rep(P.atkSelf(300), 0.4)]);
+m('JJ7', 'Rerorerorero', 3, 1200, 800, [rep(P.search(1), 0.75, '~50% lật trúng lá jojo')]);
+m('JJ8', 'WRYYYYY', 5, 2000, 1000, [rep(P.effInd(), 0.7), rep(GO(1), 1.4)]);
+m('JJ9', 'ORA ORA ORA', 4, 1500, 1000, [P.atkSelf(500), P.x('người dùng đánh quái 2 lần', 500)], { note: '+14%. Cùng Star Platinum (JJ-E2) là nguồn đánh nhiều lần chính; đề xuất siết ở JJ-E2.' });
+m('JJ10', 'MUDA MUDA MUDA', 4, 1400, 1100, [P.atkSelf(400), P.x('đối thủ không phản ứng khi người dùng tấn công', 400)]);
+m('JJ11', 'ZA HANDO!', 3, 1200, 600, [rep(P.bounce(1), 1.5), P.x('lượt đó không đánh thẳng', -50)]);
+m('JJ12', 'Killer Queen Đã Chạm Vào Lá Đó', 4, 1300, 1100, [rep(P.destroy(1), 1.5, 'counter Bom rồi phá')]);
+m('JJ13', 'Arrivederci', 4, 1400, 1200, [P.x('quái bị phá trong chiến đấu bị loại bỏ', 100)], { text: 'Yếu (−16%). Thêm: khi trang bị, người dùng +300 ATK.', p: [P.x('quái bị phá trong chiến đấu bị loại bỏ', 100), P.atkSelf(300)] });
+s('JJ14', 'ゴゴゴゴ', 'spell', 'field', [P.x('quái đối thủ −100/ゴ (~3 ゴ × 2 quái)', 480)], { note: 'Hơi yếu (−26%) riêng lẻ; ゴ còn trả cho Pillar Men và Roundabout. Giữ.' });
+s('JJ15', 'Toki wo Tomare', 'spell', 'normal', [rep(P.x('đối thủ không phản ứng suốt Battle Phase', 900), 0.6, 'cần ZA WARUDO'), P.x('mất Battle Phase lượt sau', -300)],
+  { text: 'Điểm thấp nhưng là đường **thắng trong 1 lượt**: khoá phản ứng + Star Platinum đánh 3 lần + "ROAD ROLLER DA!". Theo gợi ý của phiên JoJo: lượt đó tổng sát thương chiến đấu bạn gây ra tối đa 4000.', note: 'Giữ "1 lần/trận" và hình phạt mất Battle Phase.' });
+s('JJ16', 'ROAD ROLLER DA!', 'spell', 'normal', [P.destroy(1), P.burn(500)],
+  { text: 'Phá 1 quái không điều kiện + đốt 500 (+70%; cùng khuôn "Ngươi Đã Chết Rồi" đã bị bỏ vế đốt). Chỉ dùng khi bạn điều khiển quái `jojo`; bỏ vế 500 sát thương.', p: [rep(P.destroy(1), 0.9)] });
+s('JJ17', 'JoJo Pose', 'spell', 'quickplay', [P.x('1 quái miễn mục tiêu + miễn phá 1 lượt', 500), GO(1)],
+  { text: 'Phép Nhanh bảo vệ 2 lớp + thêm ゴ (+44%). Bỏ vế "không bị phá bởi hiệu ứng", giữ không bị chọn làm mục tiêu.', p: [P.x('1 quái không bị chọn làm mục tiêu 1 lượt', 300), GO(1)] });
+s('JJ18', 'Giorno\'s Theme', 'spell', 'continuous', [rep(P.destroy(1), 1.8, 'mọi quái chiến đấu với người dùng mang Stand')],
+  { text: 'Mỗi trận chiến với người dùng mang Stand là xoá quái đó, không giới hạn (+54%). **1 lần/lượt**.', p: [rep(P.destroy(1), 1.4)] });
+s('JJ19', 'Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không?', 'trap', 'normal', [P.x('quái tấn công −100/lá mộ đối thủ (tối đa −1500)', 450)], { note: 'Hơi yếu (−18%); giữ.' });
+m('JJ20', 'Pillar Men Thức Giấc', 8, 2700, 2000, [P.x('tự gọi: tế 1 + bỏ 3 ゴ', 50), rep(P.atkTurn(300), 3)]);
+s('JJ21', 'Roundabout', 'spell', 'quickplay', [rep(P.x('tìm "To be continued" / 2 ゴ + bốc 1', 450), 0.7, 'khi đang thua')], { note: 'Lá nối hệ (−27%); giữ.' });
+s('JJ22', 'Is This a JoJo Reference?', 'trap', 'counter', [rep(P.negAny(), 0.7, 'bản thứ 2+ của 1 lá (bộ hay chơi 3 bản)'), P.x('loại bỏ', 50)]);
+s('JJ23', 'Daga Kotowaru', 'trap', 'counter', [rep(P.x('vô hiệu bỏ bài/gửi mộ/cướp quái + bốc 1', 1000), 0.3)], { note: 'Lá tech (−40%); giữ.' });
+x('JJ-E1', 'Mũi Tên Stand', 'Link-1', B.link(1), 700, 0, [P.search(1), P.x('chỉ đánh khi có người dùng được chỉ tới', -50)]);
+x('JJ-E2', 'Yare Yare… Star Platinum', 'Link-2', B.link(2), 2000, 0, [P.x('đánh quái tới 3 lần (lần 2–3 −500)', 1000), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)],
+  { text: 'Link-2 dọn 3 quái/lượt (+32%), và là mắt xích của combo Toki wo Tomare. Tối đa **2** lần.', p: [P.x('đánh quái tới 2 lần (lần 2 −500)', 500), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)] });
+x('JJ-E3', 'ZA WARUDO', 'Link-3', B.link(3), 2500, 0, [P.x('1 lần/trận: bỏ Battle Phase đối thủ', 750), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)],
+  { note: '−5%: ổn. Đồng ý gợi ý của phiên JoJo (chỉ dùng khi có người dùng ở ô mũi tên) nếu muốn khớp chất "Stand không rời người dùng"; không bắt buộc. Lưu ý cộng dồn với "To be continued", "Nói Thế Thì Chịu": mỗi lá 1 lần/trận nên chấp nhận được.' });
+x('JJ-E4', 'Killer Queen Daisan no Bakudan: Bites the Dust', 'Link-3', B.link(3), 2300, 0, [P.x('1 lần/trận: tua lại lượt đối thủ', 1500), P.x('hiến 1 người dùng', -400), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)],
+  { text: 'Điểm ổn (0%) nhưng "tua lại lượt" cần engine chụp toàn bộ trạng thái — lá duy nhất cần, rủi ro lỗi cao. Dùng phương án dự phòng của phiên JoJo: "triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này; trả các quái đối thủ triệu hồi trong lượt này về tay/Extra Deck".', p: [P.x('1 lần/trận: hồi tối đa 3 quái + đẩy quái mới của đối thủ về', 1350), P.x('hiến 1 người dùng', -400), P.x('chỉ đánh khi có người dùng được chỉ tới', -100)] });
+x('JJ-E5', 'Gold Experience Requiem', 'Link-4', B.link(4), 3000, 0, [rep(P.x('vô hiệu + xáo vào bộ lá nhắm nó hoặc quái được chỉ tới', 1200), 0.9, '1 lần/lượt')], { note: '−7%: ổn nhờ "1 lần/lượt"; không cần siết thêm.' });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -525,7 +633,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất **chưa áp**), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất **chưa áp**), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];

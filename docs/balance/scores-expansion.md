@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất **chưa áp**), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), `docs/cards/expansion-08.md` (26 lá F1; đề xuất **chưa áp**), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -893,6 +893,194 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 07 — Hệ Ngọt (NG)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| NG1 | Kẹo Con | Q L1 | 700 | 600 | -14% | — | 600 | -14% | ổn |
+| NG2 | Quái Vật Kẹo Con | Q L4 | 2500 | 2310 | -8% | — | 2310 | -8% | ổn |
+| NG3 | Kẹo Con Trong Giờ Thi | Q L2 | 1300 | 1250 | -4% | — | 1250 | -4% | ổn |
+| NG4 | Thả Thính | Phép quickplay | 450 | 330 | -27% | Lá mở combo (−27%); giá trị thật nằm ở "Hẹn Hò". | 330 | -27% | yếu |
+| NG5 | Dính Thính Rồi | Bẫy normal | 550 | 400 | -27% | Hơi yếu (−27%); giữ. | 400 | -27% | yếu |
+| NG6 | Rải Cẩu Lương | Phép continuous | 650 | 540 | -17% | Hơi yếu (−17%); đốt chậm, giữ. | 540 | -17% | yếu |
+| NG7 | Cẩu Độc Thân | Q L3 | 1900 | 2010 | +6% | — | 2010 | +6% | ổn |
+| NG8 | Ăn Cơm Chó | Phép normal | 500 | 600 | +20% | +20%: cần Token Kẹo sẵn; chấp nhận. | 600 | +20% | mạnh |
+| NG9 | Sâu Răng | Bẫy continuous | 650 | 600 | -8% | Một mình không mạnh (−8%). Nguy hiểm là combo với "Kẹo Này Không Rút Ra Được Đâu" (NG10) và "Quà Tặng Ngọt Ngào" (NG18): xem NG10. | 600 | -8% | ổn |
+| NG10 | Kẹo Này Không Rút Ra Được Đâu | Phép continuous | 650 | 600 | -8% | **Khoá sân:** token đối thủ không tế, không làm nguyên liệu, không bị phá bởi hiệu ứng của họ được → gài đủ token (NG16 ra 2, NG-E4 ra 3) là đối thủ hết ô quái, không triệu hồi được gì. Bỏ vế "không bị phá bởi hiệu ứng" (đối thủ vẫn gỡ được, nhưng mất LP nếu có Sâu Răng), và thêm luật hệ: **đối thủ điều khiển tối đa 3 Token Kẹo**. | 450 | -31% | RẤT YẾU |
+| NG11 | Gấu Mèo Rửa Kẹo Bông | Phép quickplay | 450 | 390 | -13% | — | 390 | -13% | ổn |
+| NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Bẫy normal | 550 | 280 | -49% | Rất yếu (−49%): ít quái ≤2 sao đáng cướp. Ngưỡng 2 → 4 sao. | 490 | -11% | ổn |
+| NG13 | Trà Sữa Full Topping | Phép equip | 500 | 475 | -5% | — | 475 | -5% | ổn |
+| NG14 | Sweet! Delicious! Divine! | Phép normal | 500 | 400 | -20% | Hơi yếu (−20%), điều kiện combo; giữ. | 400 | -20% | yếu |
+| NG15 | Sugar Rush | Phép quickplay | 450 | 370 | -18% | Hơi yếu (−18%); giữ. | 370 | -18% | yếu |
+| NG16 | Ồ, Kể Tôi Nghe Thêm Đi | Bẫy normal | 550 | 300 | -45% | Lá tech (−45%) chống tìm bài; mạnh hơn nhiều khi có Sâu Răng / Vua Kẹo. | 300 | -45% | RẤT YẾU |
+| NG17 | Crush | Q L4 | 2500 | 2520 | +1% | — | 2520 | +1% | ổn |
+| NG18 | Quà Tặng Ngọt Ngào | Q L2 | 1300 | 1200 | -8% | −8%. Đối thủ vẫn gỡ được bằng cách tế hoặc làm nguyên liệu (không mất LP, trừ khi có Sâu Răng). Chỉ thành khoá khi có NG10; đề xuất ở NG10. | 1200 | -8% | ổn |
+| NG19 | Hẹn Hò | Phép fusion | 700 | 950 | +36% | Dung hợp dùng được quái đối thủ (kiểu "Super Polymerization") = Fusion + xoá 1 quái đối thủ từ 1 lá (+36%). Thêm chi phí: bỏ 1 lá. | 650 | -7% | ổn |
+| NG20 | Chia Bánh Cho Bạn Nhỏ | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| NG-E1 | Cặp Đôi Rải Cẩu Lương | Fusion L6 | 4845 | 3660 | -24% | Yếu trên giấy (−24%); nhưng nguyên liệu thứ 2 là quái đối thủ (đã tính ở "Hẹn Hò"). Giữ. | 3660 | -24% | yếu |
+| NG-E2 | Crush Đổ Rồi | Fusion L5 | 4985 | 3130 | -37% | Yếu (−37%). 2100/1700 → 2400/1800. Vẫn −30% (nguyên liệu chỉ định đích danh làm ngân sách cao). | 3480 | -30% | yếu |
+| NG-E3 | Vua Kẹo | Fusion L8 | 4845 | 4405 | -9% | — | 4405 | -9% | ổn |
+| NG-E4 | Kẹo Bông Khổng Lồ | Fusion L7 | 2295 | 4600 | +100% | Nguyên liệu chỉ 1 quái 1–2 sao + 1 Token Kẹo mà ra quái 2500/2500 bất tử trong chiến đấu (+100%). 1500/1500; bỏ vế không bị phá bởi chiến đấu. Vẫn +18%. | 2700 | +18% | mạnh |
+| NG-E5 | Hũ Thính Vạn Năng | Fusion L4 | 3226 | 3060 | -5% | — | 3060 | -5% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 07 — Hệ Ngọt (NG)</summary>
+
+- **NG1** 300/300 · 1 Token Kẹo gài sang sân đối thủ (chiếm ô) +150
+- **NG2** 1500/1200 · +200/Token Kẹo (~1.5) +210
+- **NG3** 600/800 · 1 Tín chỉ hoặc 1 Token Kẹo +150; tag chéo +100
+- **NG4** biến 1 quái đối thủ thành nguyên liệu Dung hợp của bạn ×0.6 (cần "Hẹn Hò") +330
+- **NG5** chặn đòn + cướp quái tới End Phase ×0.5 (quái phải có Thính) +400
+- **NG6** đốt 500 ×1.8 (200 × ~2.5 quái, cần quái Fusion Ngọt) +540
+- **NG7** 1200/1000 · +1000 ATK lâu dài ×0.3 +210; tag chéo +100
+- **NG8** đốt 500 +300; bốc 1 +400; giúp đối thủ gỡ 1 token -100
+- **NG9** đốt 500 ×2 (~2 token rời sân) +600
+- **NG10** token không gỡ được: mỗi token = 1 ô quái đối thủ mất vĩnh viễn (~2) +600
+- **NG11** loại bỏ 1 quái có Thính (hoặc 1 token) ×0.65 +390
+- **NG12** cướp vĩnh viễn quái vừa triệu hồi ×0.4 (chỉ quái ≤2 sao) +280
+- **NG13** +500 ATK lâu dài +350; hồi 500 LP +125
+- **NG14** bốc 2 ×0.5 (cần 2 lá banh-keo trước đó) +400
+- **NG15** +700 ATK tới hết lượt ×2 +420; về thủ ở End Phase -50
+- **NG16** 1 Token Kẹo gài sang sân đối thủ (chiếm ô) +150; 1 Token Kẹo gài sang sân đối thủ (chiếm ô) +150
+- **NG17** 1700/1000 · bốc 1 ×0.8 +320
+- **NG18** tự gọi sang sân đối thủ (chiếm ô, thân 0 ATK) +400; đốt 1000 ×0.5 (nếu bị phá trên sân đối thủ) +300
+- **NG19** Dung hợp +400; dùng quái của đối thủ làm nguyên liệu = xoá 1 quái +550
+- **NG20** tìm 1 lá từ bộ +450
+- **NG-E1** 2300/2000 · đốt 600 +360
+- **NG-E2** 2100/1700 · không bị chọn tấn công khi có Token Kẹo ×0.6 +180
+- **NG-E3** 2600/2200 · +300/Token Kẹo (~1.5) +315; nổ mọi Token Kẹo: 400 mỗi cái (~1.5) ×1.5 +390
+- **NG-E4** 2500/2500 · không chết do chiến đấu +400; bị phá bởi hiệu ứng: 3 Token Kẹo sang sân đối thủ +450
+- **NG-E5** 1600/1600 · Thính lên mọi quái ngửa đối thủ (~2) +660
+
+</details>
+
+## Mở rộng 08 — Hệ F1
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| F1-1 | Kỹ Sư Đường Đua | Q L2 | 1300 | 1550 | +19% | Tuner 2 sao tìm bài (+19%). 800/600 → 600/400. | 1250 | -4% | ổn |
+| F1-2 | Box, Box | Phép quickplay | 450 | 550 | +22% | +22%: lá trụ "pit stop" của hệ; chấp nhận. | 550 | +22% | mạnh |
+| F1-3 | Lốp Mềm | Phép equip | 500 | 400 | -20% | Hơi yếu (−20%), cố ý: lốp mềm mòn nhanh. | 400 | -20% | yếu |
+| F1-4 | Lốp Cứng | Phép equip | 500 | 610 | +22% | +22%: chấp nhận. | 610 | +22% | mạnh |
+| F1-5 | DRS | Phép equip | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| F1-6 | Safety Car | Phép quickplay | 450 | 900 | +100% | Phép Nhanh chặn cả Battle Phase không tốn gì (+100%); "Vài Tiếng Sau…" bản gốc làm việc này phải trả 1000 LP. Thêm chi phí 1000 LP; bỏ vế "không ai đánh trực tiếp". | 450 | 0% | ổn |
+| F1-7 | We Are Checking | Bẫy normal | 550 | 450 | -18% | Không quá mạnh (−18%): hiệu ứng vẫn giải quyết, chỉ trễ; mạnh nhất khi chặn combo Main Phase 1. Giữ. | 450 | -18% | yếu |
+| F1-8 | Plan B | Phép quickplay | 450 | 180 | -60% | Lá tech (−60%); giữ. | 180 | -60% | RẤT YẾU |
+| F1-9 | Ferrari Clown Pitwall | Bẫy continuous | 650 | 1575 | +142% | Vô hiệu 1 lá mỗi lượt suốt ~3 lượt, kể cả lượt của bạn (+142%). Chỉ trong **lượt của đối thủ**; phá lá này ở End Phase **đầu tiên** của đối thủ. | 600 | -8% | ổn |
+| F1-10 | Leave Me Alone, I Know What I'm Doing | Q L5 | 3000 | 3250 | +8% | — | 3250 | +8% | ổn |
+| F1-11 | Bwoah | Q L3 | 1900 | 1740 | -8% | — | 1740 | -8% | ổn |
+| F1-12 | Bỏ Đua Đi Du Thuyền | Phép quickplay | 450 | 600 | +33% | Hồi 1000 → 500 LP (+33%). | 475 | +6% | ổn |
+| F1-13 | GP2 Engine, GP2! | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
+| F1-14 | Ghế Phơi Nắng Bên Đường Đua | Q L4 | 2500 | 2413 | -3% | — | 2413 | -3% | ổn |
+| F1-15 | Smooth Operator | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| F1-16 | Is It Hammer Time? | Phép quickplay | 450 | -50 | -111% | Âm giá trị (−111%): +1000 một lượt đổi lấy −500 vĩnh viễn. +1500 ATK; hình phạt chỉ −500 ATK tới hết lượt kế tiếp. | 375 | -17% | yếu |
+| F1-17 | Simply Lovely | Q L7 | 3800 | 4120 | +8% | — | 4120 | +8% | ổn |
+| F1-18 | Toto Đập Bàn | Bẫy normal | 550 | 440 | -20% | Hơi yếu (−20%); giữ. | 440 | -20% | yếu |
+| F1-19 | Is That Glock? | Phép quickplay | 450 | 300 | -33% | Lá kết liễu hẹp (−33%); giữ. | 300 | -33% | RẤT YẾU |
+| F1-20 | Leclerc Khóc Rồi Đua Tiếp | Q L4 | 2500 | 2600 | +4% | — | 2600 | +4% | ổn |
+| F1-21 | Vòng Phân Hạng | Phép normal | 500 | 700 | +40% | Tìm + gọi quái 7 sao ("Simply Lovely" 2700) không cần tế ngay lượt đó (+40%). Đổi "không cần tế" thành "chỉ cần 1 vật tế". | 575 | +15% | ổn |
+| F1-E1 | Xe Đua Công Thức 1 | Synchro L6 | 3230 | 3540 | +10% | Combo DRS: 3 đòn 2400 chỉ khi đối thủ đông quái hơn, nên thường dùng để dọn sân, khó kết liễu. Giữ. | 3540 | +10% | ổn |
+| F1-E2 | Pit Crew Hai Giây | Synchro L4 | 2210 | 3000 | +36% | Synchro 4 sao né hiệu ứng mỗi lượt (+36%). 1800/1200 → 1500/1000. Vẫn +18%. | 2600 | +18% | mạnh |
+| F1-E3 | Drive To Survive | Synchro L7 | 3740 | 4350 | +16% | +16%: đúng ngưỡng; giữ. | 4350 | +16% | mạnh |
+| F1-E4 | Nhà Vô Địch Thế Giới | Synchro L9 (3 ng.liệu) | 4845 | 4750 | -2% | — | 4750 | -2% | ổn |
+| F1-E5 | Cờ Ca-rô Về Đích | Synchro L8 | 4250 | 3950 | -7% | — | 3950 | -7% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 08 — Hệ F1</summary>
+
+- **F1-1** 800/600 · tìm 1 lá từ bộ +450
+- **F1-2** trả 1 quái F1 về tay (né + dùng lại hiệu ứng) +200; gọi thêm 1 quái từ tay +350
+- **F1-3** +800 ATK ~2 lượt +400
+- **F1-4** +300 ATK lâu dài +210; miễn phá bởi hiệu ứng đối thủ +400
+- **F1-5** đánh 2 lần ×0.5 (chỉ khi đối thủ đông quái hơn) +500
+- **F1-6** kết thúc Battle Phase +700; không ai đánh trực tiếp tới hết lượt kế +200
+- **F1-7** hoãn 1 hiệu ứng quái tới End Phase (mất nhịp) +450
+- **F1-8** tìm 1 lá từ bộ ×0.4 +180
+- **F1-9** vô hiệu 1 hiệu ứng bất kỳ ×2.1 (lá thứ 2 mỗi lượt, ~3 lượt) +1575
+- **F1-10** 2100/1500 · miễn mọi Phép/Bẫy trừ Lốp/DRS +400
+- **F1-11** 1000/1000 · bốc 1 ×0.6 +240
+- **F1-12** cứu quái F1 về tay +350; hồi 1000 LP +250
+- **F1-13** quái tấn công còn nửa ATK gốc +450
+- **F1-14** 1200/2000 · hồi 300 LP ×1.5 +113; tag chéo +100
+- **F1-15** 1700/1100 · đánh thẳng khi đối thủ toàn quái thủ ×0.3 +300
+- **F1-16** +1000 ATK tới hết lượt +300; ATK gốc −500 vĩnh viễn -350
+- **F1-17** 2700/2000 · bốc 1 ×1.05 +420
+- **F1-18** phá 1 lá ×0.8 +440
+- **F1-19** thêm 1 đòn đánh thẳng khi đối thủ ≤1000 LP +300
+- **F1-20** 1500/1300 · +1000 ATK lâu dài ×0.5 +350; tag chéo +100
+- **F1-21** tìm 1 lá từ bộ +450; triệu hồi thường không cần tế ×0.5 +250
+- **F1-E1** 2400/1800 · có DRS: đánh 3 lần ×0.3 +240
+- **F1-E2** 1800/1200 · Nhanh: trả + gọi lại 1 quái F1 (né + dùng lại hiệu ứng) ×1.5 +600
+- **F1-E3** 2600/2200 · lấy 1 lá từ mộ/Extra +350; quái F1 khác không bị phá lượt này +300
+- **F1-E4** 3100/2500 · miễn hiệu ứng quái yếu hơn của đối thủ +400
+- **F1-E5** 2800/2000 · khoá Bẫy khi tấn công ×0.5 +150
+
+</details>
+
+## Mở rộng 13 — Hệ JoJo
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| JJ1 | Yare Yare Daze | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
+| JJ2 | Kono Dio Da! | Q L4 | 2500 | 2370 | -5% | — | 2370 | -5% | ổn |
+| JJ3 | Oh? You're Approaching Me? | Q L4 | 2500 | 2430 | -3% | — | 2430 | -3% | ổn |
+| JJ4 | NIGERUNDAYO! | Q L3 | 1900 | 1900 | 0% | — | 1900 | 0% | ổn |
+| JJ5 | Câu Tiếp Theo Của Ngươi Là… | Q L4 | 2500 | 2340 | -6% | — | 2340 | -6% | ổn |
+| JJ6 | I, Giorno Giovanna, Have a Dream | Q L4 | 2500 | 2734 | +9% | — | 2734 | +9% | ổn |
+| JJ7 | Rerorerorero | Q L3 | 1900 | 1938 | +2% | — | 1938 | +2% | ổn |
+| JJ8 | WRYYYYY | Q L5 | 3000 | 2990 | 0% | — | 2990 | 0% | ổn |
+| JJ9 | ORA ORA ORA | Q L4 | 2500 | 2850 | +14% | +14%. Cùng Star Platinum (JJ-E2) là nguồn đánh nhiều lần chính; đề xuất siết ở JJ-E2. | 2850 | +14% | ổn |
+| JJ10 | MUDA MUDA MUDA | Q L4 | 2500 | 2630 | +5% | — | 2630 | +5% | ổn |
+| JJ11 | ZA HANDO! | Q L3 | 1900 | 2125 | +12% | — | 2125 | +12% | ổn |
+| JJ12 | Killer Queen Đã Chạm Vào Lá Đó | Q L4 | 2500 | 2675 | +7% | — | 2675 | +7% | ổn |
+| JJ13 | Arrivederci | Q L4 | 2500 | 2100 | -16% | Yếu (−16%). Thêm: khi trang bị, người dùng +300 ATK. | 2310 | -8% | ổn |
+| JJ14 | ゴゴゴゴ | Phép field | 650 | 480 | -26% | Hơi yếu (−26%) riêng lẻ; ゴ còn trả cho Pillar Men và Roundabout. Giữ. | 480 | -26% | yếu |
+| JJ15 | Toki wo Tomare | Phép normal | 500 | 240 | -52% | Điểm thấp nhưng là đường **thắng trong 1 lượt**: khoá phản ứng + Star Platinum đánh 3 lần + "ROAD ROLLER DA!". Theo gợi ý của phiên JoJo: lượt đó tổng sát thương chiến đấu bạn gây ra tối đa 4000. Giữ "1 lần/trận" và hình phạt mất Battle Phase. | 240 | -52% | RẤT YẾU |
+| JJ16 | ROAD ROLLER DA! | Phép normal | 500 | 850 | +70% | Phá 1 quái không điều kiện + đốt 500 (+70%; cùng khuôn "Ngươi Đã Chết Rồi" đã bị bỏ vế đốt). Chỉ dùng khi bạn điều khiển quái `jojo`; bỏ vế 500 sát thương. | 495 | -1% | ổn |
+| JJ17 | JoJo Pose | Phép quickplay | 450 | 650 | +44% | Phép Nhanh bảo vệ 2 lớp + thêm ゴ (+44%). Bỏ vế "không bị phá bởi hiệu ứng", giữ không bị chọn làm mục tiêu. | 450 | 0% | ổn |
+| JJ18 | Giorno's Theme | Phép continuous | 650 | 990 | +52% | Mỗi trận chiến với người dùng mang Stand là xoá quái đó, không giới hạn (+54%). **1 lần/lượt**. | 770 | +18% | mạnh |
+| JJ19 | Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không? | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
+| JJ20 | Pillar Men Thức Giấc | Q L8 | 4200 | 4020 | -4% | — | 4020 | -4% | ổn |
+| JJ21 | Roundabout | Phép quickplay | 450 | 315 | -30% | Lá nối hệ (−27%); giữ. | 315 | -30% | yếu |
+| JJ22 | Is This a JoJo Reference? | Bẫy counter | 500 | 575 | +15% | — | 575 | +15% | ổn |
+| JJ23 | Daga Kotowaru | Bẫy counter | 500 | 300 | -40% | Lá tech (−40%); giữ. | 300 | -40% | RẤT YẾU |
+| JJ-E1 | Mũi Tên Stand | Link-1 | 1100 | 1100 | 0% | — | 1100 | 0% | ổn |
+| JJ-E2 | Yare Yare… Star Platinum | Link-2 | 2200 | 2900 | +32% | Link-2 dọn 3 quái/lượt (+32%), và là mắt xích của combo Toki wo Tomare. Tối đa **2** lần. | 2400 | +9% | ổn |
+| JJ-E3 | ZA WARUDO | Link-3 | 3300 | 3150 | -5% | −5%: ổn. Đồng ý gợi ý của phiên JoJo (chỉ dùng khi có người dùng ở ô mũi tên) nếu muốn khớp chất "Stand không rời người dùng"; không bắt buộc. Lưu ý cộng dồn với "To be continued", "Nói Thế Thì Chịu": mỗi lá 1 lần/trận nên chấp nhận được. | 3150 | -5% | ổn |
+| JJ-E4 | Killer Queen Daisan no Bakudan: Bites the Dust | Link-3 | 3300 | 3300 | 0% | Điểm ổn (0%) nhưng "tua lại lượt" cần engine chụp toàn bộ trạng thái — lá duy nhất cần, rủi ro lỗi cao. Dùng phương án dự phòng của phiên JoJo: "triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này; trả các quái đối thủ triệu hồi trong lượt này về tay/Extra Deck". | 3150 | -5% | ổn |
+| JJ-E5 | Gold Experience Requiem | Link-4 | 4400 | 4080 | -7% | −7%: ổn nhờ "1 lần/lượt"; không cần siết thêm. | 4080 | -7% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 13 — Hệ JoJo</summary>
+
+- **JJ1** 1600/1200 · tìm 1 lá từ bộ +450
+- **JJ2** 1200/1500 · Lật: gọi Stand từ bộ + trang bị ×0.7 +420
+- **JJ3** 1500/1500 · bị đánh: gắn Stand từ tay + quái tấn công −500 ×0.6 +180
+- **JJ4** 1100/900 · chặn đòn, tự về tay cùng Stand ×1.5 +450; mất nhịp -100
+- **JJ5** 1400/1400 · bốc 1 ×0.6 (đoán đúng loại) +240
+- **JJ6** 1700/1000 · hồi sinh 1 +450; +300 ATK lâu dài ×0.4 +84
+- **JJ7** 1200/800 · tìm 1 lá từ bộ ×0.75 (~50% lật trúng lá jojo) +338
+- **JJ8** 2000/1000 · không bị phá bởi hiệu ứng ×0.7 +280; 1 ゴ ×1.4 +210
+- **JJ9** 1500/1000 · +500 ATK lâu dài +350; người dùng đánh quái 2 lần +500
+- **JJ10** 1400/1100 · +400 ATK lâu dài +280; đối thủ không phản ứng khi người dùng tấn công +400
+- **JJ11** 1200/600 · trả 1 lá về tay ×1.5 +675; lượt đó không đánh thẳng -50
+- **JJ12** 1300/1100 · phá 1 lá ×1.5 (counter Bom rồi phá) +825
+- **JJ13** 1400/1200 · quái bị phá trong chiến đấu bị loại bỏ +100
+- **JJ14** quái đối thủ −100/ゴ (~3 ゴ × 2 quái) +480
+- **JJ15** đối thủ không phản ứng suốt Battle Phase ×0.6 (cần ZA WARUDO) +540; mất Battle Phase lượt sau -300
+- **JJ16** phá 1 lá +550; đốt 500 +300
+- **JJ17** 1 quái miễn mục tiêu + miễn phá 1 lượt +500; 1 ゴ +150
+- **JJ18** phá 1 lá ×1.8 (mọi quái chiến đấu với người dùng mang Stand) +990
+- **JJ19** quái tấn công −100/lá mộ đối thủ (tối đa −1500) +450
+- **JJ20** 2700/2000 · tự gọi: tế 1 + bỏ 3 ゴ +50; +300 ATK tới hết lượt ×3 +270
+- **JJ21** tìm "To be continued" / 2 ゴ + bốc 1 ×0.7 (khi đang thua) +315
+- **JJ22** vô hiệu 1 hiệu ứng bất kỳ ×0.7 (bản thứ 2+ của 1 lá (bộ hay chơi 3 bản)) +525; loại bỏ +50
+- **JJ23** vô hiệu bỏ bài/gửi mộ/cướp quái + bốc 1 ×0.3 +300
+- **JJ-E1** 700/LINK · tìm 1 lá từ bộ +450; chỉ đánh khi có người dùng được chỉ tới -50
+- **JJ-E2** 2000/LINK · đánh quái tới 3 lần (lần 2–3 −500) +1000; chỉ đánh khi có người dùng được chỉ tới -100
+- **JJ-E3** 2500/LINK · 1 lần/trận: bỏ Battle Phase đối thủ +750; chỉ đánh khi có người dùng được chỉ tới -100
+- **JJ-E4** 2300/LINK · 1 lần/trận: tua lại lượt đối thủ +1500; hiến 1 người dùng -400; chỉ đánh khi có người dùng được chỉ tới -100
+- **JJ-E5** 3000/LINK · vô hiệu + xáo vào bộ lá nhắm nó hoặc quái được chỉ tới ×0.9 (1 lần/lượt) +1080
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -914,5 +1102,8 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -2% | 14 → 8 | 7 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
 | Mở rộng 09 — Vocaloid | 28 | +4% | 18 → 6 | 14 |
+| Mở rộng 07 — Hệ Ngọt (NG) | 25 | -12% | 12 → 11 | 5 |
+| Mở rộng 08 — Hệ F1 | 26 | -3% | 16 → 11 | 7 |
+| Mở rộng 13 — Hệ JoJo | 28 | -4% | 10 → 6 | 7 |
 
-Tổng: 359 lá.
+Tổng: 438 lá.
