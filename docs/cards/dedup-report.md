@@ -321,7 +321,7 @@ Registry đủ 603 lá. Script: có 1 tên trùng y hệt (cặp 67). Đọc tay
 **Mức thấp:** CW5 thêm một lá phạt đối thủ tìm bài (cùng AH-19, Q6, PN16, PT11, PT28, NG16: không nên thêm); CW12 đặt quái mình sang sân đối thủ như NG18 và token Ngọt, nên câu "chưa hệ nào có" ở phần lối chơi không đúng, nhưng phần thưởng khác; CW19 với MX10 (hồi 1000 và thưởng theo hệ); CW16 cùng khuôn "không có quái thì lấy 2" với CP35; CW-E4 với N20 (đánh mọi quái).
 **Cách ghi tên cần chốt:** "Kimera" (CW12) nằm trong tên "Hachiware Hóa Kimera" (CW-E5), nên điều kiện theo tên phải so cả tên. CW-E3 đòi "1 Hachiware" nhưng CW2 là Hachiware mà tên không có chữ đó: nên ghi rõ những lá nào được tính.
 
-**Cặp 63–67 vẫn mở** (expansion-09 chưa đổi). Hiện mở tổng cộng: 59 và 63–67.
+**Đã đóng cặp 66** (commit f9ee371, khớp đề xuất, không tạo trùng mới). **Cặp 63–65 và 67 vẫn mở** (expansion-09 chưa đổi). Hiện mở tổng cộng 5 cặp: 59, 63, 64, 65, 67.
 
 ## Đã gửi đề xuất
 
