@@ -64,7 +64,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 | US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Phép Thường · **Tag:** `murica` + `naruto` | — | Triệu hồi đặc biệt tối đa 2 quái `murica` từ 4 sao trở xuống từ tay ở thế thủ. Nếu "Chạy Kiểu Naruto" (CP25) hoặc "Naruto Run Đúng Chuẩn" (NR21) ở trên sân hoặc trong mộ của bạn: có thể triệu hồi thêm 1 quái từ mộ, và lượt này các quái đó không thể bị chọn làm mục tiêu bởi Bẫy. Rồi nhận 1 Hoá Đơn. Lượt này bạn chỉ có thể triệu hồi từ Extra Deck quái Synchro `murica`. **Liên kết Murica × Naruto run.** | Sự kiện đùa "Storm Area 51" (20/9/2019), "Naruto run nhanh hơn đạn" [K4] |
 | US18 | Quần Đùi Cờ Mỹ | Phép Trang bị · **Tag:** `murica` + `phong-an` | — | Trang bị cho 1 quái: +500 ATK. Nếu quái được trang bị là "Kẻ Nhảy Múa Bị Phong Ấn" hoặc lá "…của Kẻ Nhảy Múa": nó không bị phá bởi chiến đấu. Khi lá này vào mộ: thêm 1 lá có "Kẻ Nhảy Múa" trong tên từ mộ lên tay, rồi nhận 2 Hoá Đơn. **Liên kết Murica × Phong Ấn (X1).** | Quần đùi cờ Mỹ của Ricardo Milos, đã là X1 "Kẻ Nhảy Múa Bị Phong Ấn" [KĐ] |
 | US19 | Đảo Nợ Là Stonks | Phép Thường · **Tag:** `murica` + `hoi-ae` | — | Mỗi bộ bài chỉ được có 1 lá tên này. Xoá mọi Hoá Đơn của bạn. Nếu bạn điều khiển "Stonks" (Q18): đặt lên nó 1 counter cho mỗi Hoá Đơn bị xoá (tối đa 4). Nếu không: hồi 200 LP cho mỗi Hoá Đơn bị xoá. **Liên kết Murica × Stonks.** | "Stonks" đã là Q18. Lá này nhắc tên, không dùng lại câu meme. |
-| US20 | Cho Tôi Gặp Quản Lý! | Bẫy Counter `murica` | — | Chi phí: nhận 3 Hoá Đơn ("phí làm phiền quản lý"). Khi đối thủ kích hoạt hiệu ứng lá: vô hiệu kích hoạt đó. | "Karen" và câu "Can I speak to the manager?" [KĐ] · **cần người dùng quyết** (xem ranh giới) |
+| US20 | Cho Tôi Gặp Quản Lý! | Bẫy Counter `murica` | — | Chi phí: nhận 2 Hoá Đơn ("phí làm phiền quản lý"). Khi đối thủ kích hoạt hiệu ứng lá: vô hiệu kích hoạt đó. | "Karen" và câu "Can I speak to the manager?" [KĐ] · **cần người dùng quyết** (xem ranh giới) |
 | US21 | Đừng Gọi Xe Cứu Thương! | Bẫy Thường `murica` | — | Khi quái `murica` của bạn bị phá: triệu hồi đặc biệt nó từ mộ. Rồi nhận 1 Hoá Đơn ("xe cứu thương 3000 đô"). | Meme "đừng gọi xe cứu thương, tôi không trả nổi" về chi phí y tế Mỹ [KĐ] |
 | US22 | Bạn Muốn Tip Bao Nhiêu? | Bẫy Duy trì `murica` | — | Mỗi lần đối thủ kích hoạt Phép: họ chọn trả 500 LP ("tip 20%"), nếu không thì hiệu ứng đó bị vô hiệu. | Văn hoá tip và màn hình tip 18/20/25% ở Mỹ [KĐ] |
 | **US-E1** | Đại Bàng Tự Do | Synchro L8 `murica` · Gió | 2700/2200 | 1 Tuner + 1+ quái không Tuner. Khi được Synchro Summon: FREEDOM! tối đa 2 lần. (1 lần/lượt, Nhanh) Nhận 1 Hoá Đơn: vô hiệu kích hoạt 1 Bẫy của đối thủ. | Đại bàng hói + cờ Mỹ, hình tượng 'Murica [KĐ] |
@@ -84,7 +84,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 
 ## Lá mình lo bị quá mạnh (cho phiên balance)
 
-**Đã áp đề xuất của balance (`docs/balance/scores-expansion.md`):** US5, US6, US10, US11, US12, US14, US15, US17, US19, US21, US-E1, US-E2, US-E3, US-E5. US20 giữ chi phí 3 Hoá Đơn theo dedup 118 (balance đề xuất 1). US18 giữ nguyên, balance theo dõi.
+**Đã áp đề xuất của balance (`docs/balance/scores-expansion.md`):** US5, US6, US10, US11, US12, US14, US15, US17, US19, US21, US-E1, US-E2, US-E3, US-E5. US20 tốn 2 Hoá Đơn: dedup 118 đề xuất có chi phí, balance chấm 3 là quá đắt (−58%), 2 là −22%. US18 giữ nguyên, balance theo dõi.
 
 Danh sách lo ban đầu:
 
@@ -117,4 +117,4 @@ Danh sách lo ban đầu:
 - `synchroLevelAs: [1,2,3,4]` (US5); `nameAlias` (US2).
 - `diceRoll` với bảng 6 nhánh (US6).
 - `immuneToRestrictions` (US-E1); `payOrNegate` (US22, giống `payOrNegateAttack` của MC22).
-- US20 dùng `cost: [{ "type": "addPlayerCounter", "counter": "bill", "count": 3 }]` (sửa theo dedup 118: bỏ vế "gọi quản lý" trùng TN15).
+- US20 dùng `cost: [{ "type": "addPlayerCounter", "counter": "bill", "count": 2 }]` (sửa theo dedup 118: bỏ vế "gọi quản lý" trùng TN15).
