@@ -16,7 +16,7 @@
 
 - Tất cả ràng buộc của kế hoạch 1 vẫn áp dụng: tất định theo seed, không DOM, không mạng, log bằng tiếng Việt; Main 40–60, Extra 0–15, tối đa 3 bản mỗi lá; LP 8000.
 - Quái `monsterType` là `fusion`, `synchro`, `xyz` hoặc `link` chỉ được nằm trong Extra Deck. Quái `ritual` nằm trong Main Deck.
-- Master Rule 2020: quái Fusion, Synchro, Xyz và Ritual được triệu hồi vào Main Monster Zone **hoặc** vào Extra Monster Zone. Mỗi người chỉ được điều khiển tối đa 1 quái trong EMZ. Người chơi tự chọn ô qua prompt `zone`.
+- Master Rule 2020: quái từ Extra Deck (Fusion, Synchro, Xyz) được triệu hồi vào Main Monster Zone **hoặc** vào Extra Monster Zone; quái Ritual (nằm trong Main Deck) **chỉ vào Main Monster Zone**. Hàm thực tế: `freeSummonZones(s, p, fromExtra: boolean)`; kế hoạch 3–4 gọi với `fromExtra = true`. (Sửa sau review cuối kế hoạch 2.) Mỗi người chỉ được điều khiển tối đa 1 quái trong EMZ. Người chơi tự chọn ô qua prompt `zone`.
 - Quái Extra Deck rời sân mà đích là tay hoặc bộ bài thì quay về Extra Deck (úp mặt).
 - **Proper summon (luật Nomi):** quái Fusion/Ritual chỉ được hồi sinh hoặc triệu hồi đặc biệt bằng hiệu ứng khác nếu trước đó đã từng được triệu hồi đúng cách. Ghi nhận bằng cờ `properlySummoned` trên `CardInst`; cờ này giữ nguyên khi lá vào mộ hay bị loại bỏ, và reset khi lá về Extra Deck, tay hoặc bộ bài. Quái Fusion/Ritual không được Normal Summon hay Set.
 - Nguyên liệu Dung hợp và vật tế Nghi lễ được gửi vào mộ (`sentToGrave` kèm `reason: 'material'`), trừ khi lá nói là loại bỏ. Khi đó event là `banished` kèm `reason: 'material'`.
