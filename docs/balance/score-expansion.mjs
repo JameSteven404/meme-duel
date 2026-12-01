@@ -353,7 +353,6 @@ s('TN4', 'Đám Tang Giả Để Nghỉ Làm Chơi GTA 6', 'spell', 'normal', [P
 s('TN5', 'What Was General Grant Doing On The Thermostat?', 'trap', 'continuous', [P.untargetable(), P.x('không bị phá (cả chiến đấu lẫn hiệu ứng), lâu dài', 700)],
   { text: 'Quái ≤2 sao bất tử + né mục tiêu = tường vĩnh viễn (+54%); ghép "Burbaloni Luliloli" (đối thủ không được đánh quái Brainrot khác) hoặc "Nobita Ngủ" là khoá Battle Phase. Chỉ "không bị phá bởi **hiệu ứng**" (vẫn chết khi chiến đấu).', p: [P.untargetable(), P.effInd()] });
 s('TN6', 'I Got So Mad', 'spell', 'quickplay', [P.x('đồng xu: phá 1 lá / đốt 100', 305)], { text: 'Yếu (−32%). Sấp: 100 → 500 sát thương.', p: [P.x('đồng xu: phá 1 lá / đốt 500', 425)] });
-s('TN7', 'O Algo Keys', 'trap', 'normal', [P.x('3 xu, mỗi ngửa quái tấn công −500 (~−750)', 400), P.x('tag chéo', 50)], { note: 'Hơi yếu (−18%); giữ.' });
 s('TN8', 'Remember November 2026 Is Coming', 'spell', 'continuous', [rep(P.recover(1), 0.7, 'chậm 3 lượt')],
   { text: 'Rất yếu (−62%). Lấy lại ở Standby thứ **2**, được chọn tối đa **2** lá trong mộ.', p: [rep(P.recover(2), 0.8)] });
 m('TN9', 'Hôn Mê Sau Bữa Tối Lễ Tạ Ơn', 4, 1200, 2000, [P.x('không đánh lượt ra sân', -50), rep(P.x('quái đánh vào nó bị cấm đánh lượt sau', 300), 0.5 * 1.5)], { note: 'Phiên dedup đổi hiệu ứng (28e7536).' });
@@ -702,7 +701,7 @@ s('PJ23', 'Chơi Ngón Cái Hay Ngón Trỏ?', 'spell', 'quickplay', [P.x('ngón
 // expansion-11 đợt 2 (PJ24–PJ31)
 m('PJ24', 'Honami Chăm Cả Nhóm', 3, 1000, 1400, [P.heal(500), rep(CB11(1), 0.5)]);
 m('PJ25', 'Shiho Lạnh Lùng', 4, 1700, 900, [P.x('miễn đổi thế bởi đối thủ', 100), rep(P.atkSelf(500), 0.4, 'Synchro leoneed')]);
-m('PJ26', 'Minori Không Bao Giờ Bỏ Cuộc', 3, 1100, 1100, [rep(P.ssGY(1), 0.5, 'khi Combo về 0')]);
+m('PJ26', 'Minori Không Bao Giờ Bỏ Cuộc', 3, 1100, 1100, [P.x('sắp bị phá: bỏ 3 Combo thay thế', 100)], { note: 'Phiên dedup đổi (478f881): không còn hồi sinh khi Combo về 0. −8%, ổn.' });
 m('PJ27', 'Haruka, Idol Hoàn Hảo', 4, 1600, 1400, [rep(CB11(1), 0.6)]);
 m('PJ28', 'Kohane Buồn Ngủ', 3, 800, 1400, [rep(CB11(1), 2)]);
 m('PJ29', 'An Shiraishi', 4, 1700, 1000, [rep(CB11(2), 0.9)]);
@@ -1182,6 +1181,81 @@ x('TB-E3', 'Chị Đậu Đỏ Và Anh Đậu Xanh', 'Fusion L5', B.fusion([2, 3
 x('TB-E4', 'Hội Fanpage Truyện Tranh Việt', 'Link-3', B.link(3), 2400, 0, [P.x('quái được chỉ tới +300/fanpage (~3)', 720), rep(P.x('bỏ 2 Like: tìm 1 Bẫy cau-che', 300), 1.5)]);
 x('TB-E5', 'Mèo Mốc Và Đồng Bọn', 'Xyz R3', B.xyz(3), 1900, 1500, [rep(P.x('tách: 2 Like + bốc 1 nếu là quái meo', 310), 1.5), P.x('tag chéo', 100)]);
 
+// ═════════ expansion-22 (commit 8373d8d, phiên vocaloid-chiikawa-sekai): Hệ Pokémon — đề xuất chưa áp ═════════
+// Ngân sách Nghi lễ "Tiến Hoá": tế đúng con bất kể sao nên tính như vật tế 4 sao (3 lá: quái gốc + phép + quái Nghi lễ).
+const RIT22 = Math.round((BM[4] + SPELL_TRAP.spell.ritual + 400) * 0.85);
+sec('Mở rộng 22 — Hệ Pokémon');
+m('PK1', 'Pikachu Không Chịu Vào Bóng', 4, 1600, 1000, [P.x('miễn bị chiếm quyền', 150), rep(P.atkTurn(500), 0.5)]);
+s('PK2', "Who's That Pokémon?", 'spell', 'normal', [P.draw(1), rep(P.draw(1), 0.5, 'đối thủ đoán sai')], { note: '+20%: lá bốc bài có thêm may rủi; chấp nhận.' });
+m('PK3', 'Ash Mãi Mãi 10 Tuổi', 4, 1500, 1500, [rep(P.search(1), 1.5, '1 lần/lượt, mọi lượt'), P.x('miễn đổi sao', 50)],
+  { text: 'Thân 4 sao tìm bài **mỗi lượt** (+19%). Chỉ tìm khi được triệu hồi (1 lần/lượt theo tên).', p: [P.search(1), P.x('miễn đổi sao', 50)] });
+m('PK4', 'Magikarp Dùng Splash!', 1, 0, 0, [P.x('vật tế tiến hoá cho Gyarados', 300)], { note: 'Cố ý vô dụng (−57%); giá trị nằm ở Gyarados.' });
+x('PK5', 'Gyarados Nổi Giận', 'Nghi lễ L7 (tế Magikarp)', RIT22, 2800, 2000, [P.x('phá mọi Phép/Bẫy đối thủ (~2)', 1000)],
+  { text: '"Tế đúng con bất kể sao" nên Magikarp 1 sao → quái 7 sao 2800 kèm phá cả hàng Phép/Bẫy, chỉ từ 3 lá (+57% so với ngân sách tính theo vật tế 4 sao). 2800/2000 → 2200/1800; chỉ phá **1** Phép/Bẫy.', atk: 2200, def: 1800, p: [P.destroy(1)], note: 'Vẫn +18%: lá trụ, cần đúng Magikarp.' });
+s('PK6', "It's Super Effective!", 'spell', 'quickplay', [rep(P.x('nhân đôi ATK khi đang khắc', 700), 0.6)]);
+s('PK7', "It's Not Very Effective…", 'trap', 'normal', [P.x('giảm nửa / về 0 sát thương 1 đòn', 300)], { note: 'Lá tech (−45%); giữ.' });
+m('PK8', 'Snorlax Chặn Đường', 6, 1000, 3000, [P.ssSelf(0.6), P.taunt(), P.x('đối thủ không đánh trực tiếp khi lá này thủ', 300)]);
+s('PK9', "Gotta Catch 'Em All", 'spell', 'continuous', [rep(P.draw(1), 0.9, 'mỗi lần bắt bằng Poké Ball'), rep(P.atkSelf(300), 0.5)], { note: 'Hơi yếu (−28%); phụ thuộc Poké Ball, giữ.' });
+m('PK10', 'Sudowoodo Giả Làm Cây', 4, 1400, 1600, [P.x('úp: miễn phá bởi hiệu ứng', 200), P.x('bị đánh lúc úp: lật + chặn đòn', 300)]);
+s('PK11', 'Poké Ball', 'spell', 'normal', [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.8, 'điều kiện "ATK thấp hơn gốc" gần như luôn có')],
+  { text: '**Lỗi combo:** "ATK hiện tại thấp hơn ATK gốc" bị thoả bởi mọi lá giảm ATK lâu dài trong kho (ゴゴゴゴ −100/ゴ, Đầm Lầy −400, Melt −500…) → bắt được cả boss đối thủ từ 1 lá. Đổi điều kiện thành "ATK hiện tại **từ một nửa ATK gốc trở xuống**, hoặc từ 1000 trở xuống". Giữ vế "thoát bóng" (đối thủ bỏ 1 lá) — đó là lý do không cần cấm làm nguyên liệu như Trà xanh/ACN4 (quái bị bắt vĩnh viễn thì tế hay giữ đều như nhau).', p: [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.5)], note: 'Sau sửa −35% trên giấy; chấp nhận để đổi lấy hết combo bắt boss.' });
+s('PK12', 'Bóng Rung Ba Lần Rồi Vỡ', 'trap', 'counter', [rep(P.x('vô hiệu + phá lá cướp quái', 700), 0.35)], { note: 'Lá tech (−51%) chống cướp quái (Trà xanh, Hợp Đồng Hôn Nhân, ACN4, Poké Ball); giữ.' });
+s('PK13', 'Tiến Hoá', 'spell', 'ritual', [P.x('Nghi lễ', 400), rep(P.x('lấy quái Nghi lễ thẳng từ bộ', 450), 0.5), P.x('tế bất kể sao', 300)],
+  { text: 'Gọi quái Nghi lễ thẳng từ bộ + tế bất kể sao (+32%). Bỏ "hoặc bộ": chỉ gọi từ tay.', p: [P.x('Nghi lễ', 400), P.x('tế bất kể sao', 300)] });
+s('PK14', 'Bấm B Huỷ Tiến Hoá', 'trap', 'counter', [P.negSummon(), P.x('chỉ Extra/Nghi lễ (đáng giá hơn)', 100)],
+  { text: 'Vô hiệu triệu hồi + phá, không chi phí (+60%); mọi bẫy cùng loại trong kho đều có giá (CKG12 tháo nguyên liệu, Ý kiến hay đấy trả 1000 LP). Thêm chi phí: trả 1000 LP.', p: [P.negSummon(), P.x('chỉ Extra/Nghi lễ', 100), P.pay(1000)] });
+s('PK15', 'Kẹo Hiếm', 'spell', 'quickplay', [P.x('+1 sao +500 ATK hoặc tìm "Tiến Hoá"', 450)]);
+x('PK16', 'Charizard Không Thèm Nghe Lời', 'Nghi lễ L8 (tế 1 quái Lửa)', RIT22, 2900, 2300, [P.x('½ tự bỏ đòn tấn công', -300), P.x('miễn hiệu ứng đối thủ trong Battle Phase', 300)],
+  { text: 'Quái 8 sao từ 1 quái Lửa bất kỳ (+32%). 2900/2300 → 2600/2000.', atk: 2600, def: 2000, note: 'Vẫn +18%; đồng xu tự phạt bù lại.' });
+m('PK17', 'Biệt Đội Rùa Kính Râm', 3, 1300, 1100, [P.x('+300/quái Nước hoặc Hội AE khác (~1.5)', 315), P.x('tag chéo', 100)], { text: '1300/1100 → 1100/1000 (+19%).', atk: 1100, def: 1000 });
+m('PK18', 'Ditto Biến Hình', 2, 0, 0, [P.x('mỗi lượt chép tên/chỉ số/hiệu ứng 1 quái tới End Phase', 1200)], { note: 'Mạnh theo thứ đối thủ có; −8% trên giấy. Khi chép "Eevee" thì làm nguyên liệu PK-E2 được (không cần luật riêng).' });
+m('PK19', 'Slowpoke Phản Ứng Chậm', 3, 900, 1500, [rep(P.burn(1000), 0.6, 'nửa ATK quái tấn công, lượt sau'), P.x('tag chéo', 100)]);
+m('PK20', 'Metapod Dùng Harden', 2, 0, 2000, [P.x('+500 DEF mỗi lượt', 150)]);
+s('PK21', 'Giáo Sư Oak: Cháu Là Trai Hay Gái?', 'spell', 'normal', [P.search(1)]);
+x('PK-E1', 'Pikachu Gigantamax', 'Xyz R4', B.xyz(4), 3000, 2000, [rep(P.destroy(1), 1.5, 'quái yếu hơn'), P.x('tự về Extra sau 3 lượt', -400)]);
+x('PK-E2', 'Hệ Eevee', 'Fusion L6 tiếp xúc', B.fusion([3, 3], true, true), 2400, 2000, [P.x('1 hiệu ứng theo thuộc tính nguyên liệu (~)', 400)],
+  { text: '**Quyết định "Eevee":** thêm 1 lá Main **PK22 "Eevee"** (Q L3 1000/1000, Gió): "Khi được triệu hồi thường: thêm 1 \'Tiến Hoá\' hoặc \'Kẹo Hiếm\' từ bộ lên tay." (chấm riêng bên dưới, +3%). Và vì Hệ Pokémon không có phép Dung hợp ("Tiến Hoá" là Nghi lễ; "Điệu Nhảy Hợp Thể" cần 2 nguyên liệu cùng sao), cho PK-E2 **Dung hợp tiếp xúc**: gửi "Eevee" + 1 quái từ sân xuống mộ (như Lật Kèo Vương, VC-E3). Bỏ luật tạm "coi Ditto như Eevee" — Ditto chép tên Eevee trên sân thì tự tính là Eevee.' });
+m('PK22', 'Eevee (đề xuất mới)', 3, 1000, 1000, [P.search(1)], { note: 'Lá đề xuất cho PK-E2; chưa có trong expansion-22.' });
+x('PK-E3', 'Mewtwo', 'Link-3', B.link(3), 2800, 0, [P.x('miễn bị chiếm quyền', 150), rep(P.negEffTurn(), 1.5)]);
+x('PK-E4', 'Dragonite Đưa Thư', 'Link-2', B.link(2), 1800, 0, [rep(P.draw(1), 0.6, 'chỉ bạn bốc khi có quái đã bắt; không thì cả hai')]);
+
+// ═════════ đợt 2 (commit d099bce): Vocaloid VC24–VC32, Chiikawa CW21–CW26, HoYoverse HY23–HY29 — đề xuất chưa áp ═════════
+sec('Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32)');
+s('VC24', 'Melt', 'spell', 'continuous', [rep(NH(1), 3), rep(P.atkTurn(500), 1.5, 'quái đánh vào lá Miku')], { note: 'Lưu ý: −500 ATK cho quái tấn công thoả điều kiện "ATK thấp hơn gốc" của Poké Ball (PK11) — đã xử lý ở PK11.' });
+s('VC25', 'Love is War', 'spell', 'quickplay', [P.x('đổi ≤4 Nhịp lấy +300 ATK/Nhịp (đổi lỗ so với 4 Nhịp = gọi 1 quái)', 150)],
+  { text: 'Rất yếu (−67%): 4 Nhịp chỉ đổi được +1200 ATK một lượt. +300 → +500 ATK mỗi Nhịp.', p: [P.x('đổi ≤4 Nhịp lấy +500 ATK/Nhịp', 350)], note: 'Vẫn −22%: lá đổi tài nguyên.' });
+s('VC26', 'Matryoshka', 'spell', 'normal', [P.discardSelf(1), P.x('quái Vocaloid vào mộ (nhiên liệu cho Luka)', 100), P.search(1), rep(P.search(1), 0.2, 'lặp với GUMI')], { note: 'Hơi yếu (−32%), là lá lọc bài + nuôi mộ; giữ.' });
+s('VC27', 'Meltdown', 'trap', 'normal', [rep(P.x('gửi Rin: phá tối đa 2 quái đối thủ', 700), 0.7, 'cần Rin trên sân')]);
+s('VC28', 'Ghost Rule', 'trap', 'normal', [rep(P.negMon(), 0.6), rep(NH(2), 0.5)]);
+s('VC29', 'PoPiPo', 'spell', 'normal', [P.heal(600), rep(P.draw(1), 0.3, 'cần ≥3 Phép bài hát')],
+  { text: 'Rất yếu (−46%). Hồi 500 mỗi Phép bài hát; bốc thêm khi có từ **2** bài.', p: [P.heal(1000), rep(P.draw(1), 0.6)] });
+m('VC30', 'Miku Trong Fortnite', 4, 1500, 1200, [P.pend(), rep(P.heal(200), 1.5), NH(1), P.x('là lá Miku', 50)]);
+s('VC31', 'Just Be Friends', 'spell', 'quickplay', [P.x('2 quái không đánh nhau 2 lượt', 200), P.draw(1)],
+  { text: 'Cắt 1 trận chiến + bốc 1 (+33%). Chỉ bốc nếu quái đối thủ được chọn có ATK cao hơn quái của bạn.', p: [P.x('2 quái không đánh nhau 2 lượt', 200), rep(P.draw(1), 0.5)] });
+s('VC32', 'Servant of Evil', 'trap', 'normal', [P.x('Len chết thay Rin', 100), P.x('Len rời sân', 100)],
+  { text: 'Rất yếu (−64%): đổi 1 lá lấy 1 lá. Thêm "sau đó bốc 1 lá". **Lưu ý luật:** Len ngửa trên sân là quái Pendulum, rời sân thì về Extra Deck ngửa, không vào mộ — ghi "gửi xuống mộ (hoặc Extra Deck ngửa nếu là Pendulum)".', p: [P.x('Len chết thay Rin', 100), P.x('Len rời sân', 100), P.draw(1)] });
+
+sec('Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26)');
+s('CW21', 'Hang Nhà Hachiware', 'spell', 'continuous', [P.x('quái Chiikawa thủ +500 DEF', 200), rep(P.heal(300), 3)],
+  { text: 'Yếu (−35%). Hồi 300 → 500 LP.', p: [P.x('quái Chiikawa thủ +500 DEF', 200), rep(P.heal(500), 3)] });
+s('CW22', 'Pyaa!', 'spell', 'quickplay', [rep(P.x('xúc xắc: chẵn phá 1 Phép/Bẫy, lẻ đổi thế 1 quái', 350), 0.6, 'cần Usagi')],
+  { text: 'Rất yếu (−53%). Bỏ điều kiện "điều khiển Usagi"; giữ hiệu ứng xúc xắc.', p: [P.x('xúc xắc: chẵn phá 1 Phép/Bẫy, lẻ đổi thế 1 quái', 350)], note: 'Vẫn −22%.' });
+m('CW23', 'Furuhonya', 4, 1300, 1500, [rep(P.x('xáo 1 lá mộ vào bộ, bốc 1', 350), 1.5)], { note: 'Bốc 1 mỗi lượt (+1 lá/lượt) — theo dõi với bộ Phong Ấn.' });
+s('CW24', 'Tiệm Bánh Chiikawa', 'spell', 'normal', [P.search(1), rep(P.heal(500), 0.4), P.x('tag chéo', 100)], { note: '+20%: lá tìm bài nối hệ; chấp nhận.' });
+s('CW25', 'Tiệc Ngủ Pyjama', 'spell', 'normal', [rep(P.ssGY(1), 2 * 0.9, '~2 quái ≤2 sao khác tên'), P.x('không tấn công', -100)],
+  { text: '1 lá hồi sinh 2–3 thân quái = 2–3 nguyên liệu Link (+60%). Tối đa **2** quái; lượt này chỉ được triệu hồi đặc biệt từ Extra Deck quái Link Chiikawa.', p: [rep(P.ssGY(1), 1.6), P.x('không tấn công', -100), P.x('Extra chỉ ra Link Chiikawa', -100)] });
+s('CW26', 'Kurimanju Và Cốc Bia', 'spell', 'quickplay', [rep(P.x('hồi 1000 + bốc 1 nếu LP cao hơn', 450), 0.5, 'cần Kurimanju')], { note: 'Lá cặp (−50%); giữ.' });
+
+sec('Mở rộng 19 — HoYoverse (đợt 2: HY23–HY29)');
+m('HY23', 'Cảnh Nguyên Ngủ Gật', 6, 2400, 2000, [P.x('+300/Sức Bền (~3)', 630), P.x('không đánh lượt ra sân', -100)],
+  { text: '+300/Sức Bền tới +1800 (+16%). +200 mỗi Sức Bền, tối đa +1200.', p: [P.x('+200/Sức Bền (~3)', 420), P.x('không đánh lượt ra sân', -100)] });
+m('HY24', 'Blade', 5, 2200, 1000, [rep(P.x('trả 1000: +1000 ATK 1 lượt', 50), 1.5), rep(P.x('không chết do chiến đấu khi LP ≤2000', 400), 0.3)]);
+m('HY25', 'Topaz Và Numby', 4, 1500, 1200, [P.x('Token Numby (Tuner 1 sao 500/500)', 400)]);
+m('HY26', 'Ruan Mei', 4, 1200, 1600, [rep(P.atkSelf(500), 0.6, 'Synchro HoYo')]);
+m('HY27', 'Argenti Tặng Hoa Hồng', 4, 1700, 1000, [P.draw(1), P.x('đối thủ hồi 500', -125)]);
+m('HY28', 'Robin Hát', 4, 1400, 1400, [rep(P.x('bỏ 1 Sức Bền: cả hệ +400 ATK 1 lượt', 180), 1.5)]);
+s('HY29', 'Dr. Ratio: Đồ Ngốc', 'spell', 'quickplay', [P.pos(), P.x('−500 DEF', 50), rep(TC(1), 0.3), P.x('tag chéo', 50)], { note: 'Hơi yếu (−23%); lá nối hệ, giữ.' });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -1189,7 +1263,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất **chưa áp**). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất **chưa áp**). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-22.md\` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
