@@ -568,6 +568,8 @@ Gồm `expansion-ce1.md` (54), 500BRO mở rộng 5B23–5B29 và 5B-E6 (8), ACN
 **Mức thấp:** 5B26 với ACN5 (xem và xếp lại 3 lá đầu bộ đối thủ); CE1-TT2 với TT-04; CE1-MM5 và MC5 thêm lá chặn đòn hoặc sát thương (cùng CP32, BR-17, PT14: không nên thêm); CE1-CKG3 thêm lá soi lá úp; CE1-MX1 với DD5 và PN5; CE1-VT2 với MX13; MC19 với Q18; ACN27 với JJ23 và PK12.
 **So tên:** "Ký Séc" nằm trong "Ký Séc Trắng"; "Tộc Trưởng" (MX-E4) nằm trong tên 5 lá CE1-MX; "Chuồng Gà" (CE1-CKG5) nằm trong tên 5B17; "KIM CƯƠNG" (MC11) nằm trong tên RL27.
 
+c3df92a (cân bằng Bóng Đá Việt): không đổi tên hay meme gốc, không tạo cặp mới. `expansion-25.md` (đúng số đã giữ trong NUMBERS.md) và phần mới của `expansion-28.md` chưa commit nên chưa quét.
+
 **Còn mở 12 cặp: 100–103 (Truyện Tranh) và 104–111.**
 
 ## Đã gửi đề xuất
