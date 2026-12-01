@@ -1,0 +1,1082 @@
+{
+ "cards": [
+  {
+   "id": "dam-cay",
+   "code": "MN1",
+   "name": "Đấm Cây",
+   "meme": "Câu đùa \"we're punching trees over here\", việc đầu tiên khi vào game [M1]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "dam-cay",
+    "name": "Đấm Cây",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Việc đầu tiên khi vào Minecraft sinh tồn là đấm cây bằng tay không để lấy gỗ.",
+   "candidates": [
+    {
+     "file": "dam-cay-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Minecraft_Beta_1.8.1_%E2%80%93_Crafting_a_Wooden_Sword.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Minecraft_Beta_1.8.1_%E2%80%93_Crafting_a_Wooden_Sword.png",
+     "license": "CC BY 3.0",
+     "note": "Bàn chế tạo gỗ: ván gỗ + gậy ra kiếm gỗ — bước ngay sau khi đấm cây lấy gỗ",
+     "seen": true,
+     "context": null,
+     "width": 1182,
+     "height": 625,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22360,
+     "dupOf": null
+    },
+    {
+     "file": "dam-cay-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Minecraft_Beta_1.8.1_Gameplay_Screenshot.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Minecraft_Beta_1.8.1_Gameplay_Screenshot.png",
+     "license": "CC BY 3.0",
+     "note": "Cảnh rừng cây ngày đầu, tay cầm kiếm gỗ",
+     "seen": true,
+     "context": null,
+     "width": 1494,
+     "height": 791,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57308,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dem-dau-tien",
+   "code": "MN2",
+   "name": "Đêm Đầu Tiên",
+   "meme": "Kinh nghiệm sống sót đêm đầu tiên [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "dem-dau-tien",
+    "name": "Đêm Đầu Tiên",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Đêm đầu tiên trong Minecraft là thử thách kinh điển cho người chơi mới.",
+   "candidates": [
+    {
+     "file": "dem-dau-tien-1.webp",
+     "url": "https://i.imgflip.com/8rrkst.jpg",
+     "page": "https://imgflip.com/meme/530365709/What-To-Do-On-Your-First-Night",
+     "license": null,
+     "note": "Template 'What To Do On Your First Night' — thumbnail video Minecraft có chữ đúng chủ đề",
+     "seen": true,
+     "context": null,
+     "width": 326,
+     "height": 546,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27774,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-ngay",
+   "code": "MN3",
+   "name": "Ban Ngày",
+   "meme": "Mob đêm bốc cháy dưới mặt trời [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "ban-ngay",
+    "name": "Ban Ngày",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Zombie/skeleton trong Minecraft bốc cháy khi ra ánh mặt trời.",
+   "candidates": [
+    {
+     "file": "ban-ngay-1.webp",
+     "url": "https://i.imgflip.com/2f37rp.jpg",
+     "page": "https://imgflip.com/meme/146276629/minecraft-Zombie-Army",
+     "license": null,
+     "note": "3 zombie Minecraft với nền lửa cháy — hợp ý mob đêm bốc cháy",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57428,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-dem",
+   "code": "MN4",
+   "name": "Ban Đêm",
+   "meme": "Mob xuất hiện khi trời tối [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "ban-dem",
+    "name": "Ban Đêm",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Khi trời tối, mob thù địch (creeper, zombie…) xuất hiện trong Minecraft.",
+   "candidates": [
+    {
+     "file": "ban-dem-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Minecraft_Creeper.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Minecraft_Creeper.png",
+     "license": "CC BY 3.0",
+     "note": "Ảnh chụp game ban đêm: creeper xuất hiện cạnh đuốc (có phụ đề tiếng Tây Ban Nha ở trên)",
+     "seen": true,
+     "context": null,
+     "width": 1824,
+     "height": 1029,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51056,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "zombie-go-cua",
+   "code": "MN5",
+   "name": "Zombie Gõ Cửa",
+   "meme": "Zombie đập cửa lúc nửa đêm [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "zombie-go-cua",
+    "name": "Zombie Gõ Cửa",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Zombie Minecraft đập/phá cửa gỗ vào ban đêm.",
+   "candidates": [
+    {
+     "file": "zombie-go-cua-1.webp",
+     "url": "https://i.imgflip.com/2zfqor.jpg",
+     "page": "https://imgflip.com/meme/180453339/wooden-door-vs-iron-door",
+     "license": null,
+     "note": "Hai khung: zombie đập cửa gỗ vs cửa sắt",
+     "seen": true,
+     "context": null,
+     "width": 840,
+     "height": 850,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 67292,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "skeleton-ban-nhu-aimbot",
+   "code": "MN6",
+   "name": "Skeleton Bắn Như Aimbot",
+   "meme": "Meme skeleton bắn trúng từ rất xa [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "skeleton-ban-nhu-aimbot",
+    "name": "Skeleton Bắn Như Aimbot",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Skeleton trong Minecraft nổi tiếng bắn cung cực chuẩn.",
+   "candidates": [
+    {
+     "file": "skeleton-ban-nhu-aimbot-1.webp",
+     "url": "https://i.imgflip.com/6dnad6.jpg",
+     "page": "https://imgflip.com/meme/385718586/Minecraft-Skeleton-will-decide-your-fate",
+     "license": null,
+     "note": "Skeleton Minecraft cầm cung đứng dưới nước",
+     "seen": true,
+     "context": null,
+     "width": 1174,
+     "height": 1287,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 40932,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phantom-vi-khong-chiu-ngu",
+   "code": "MN7",
+   "name": "Phantom Vì Không Chịu Ngủ",
+   "meme": "Phantom xuất hiện khi người chơi lâu không ngủ [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "phantom-vi-khong-chiu-ngu",
+    "name": "Phantom Vì Không Chịu Ngủ",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Phantom xuất hiện khi người chơi không ngủ 3 đêm liền.",
+   "candidates": [
+    {
+     "file": "phantom-vi-khong-chiu-ngu-1.webp",
+     "url": "https://i.imgflip.com/4kfeum.jpg",
+     "page": "https://imgflip.com/meme/276176110/Minecraft-Phantom",
+     "license": null,
+     "note": "Mob Phantom xanh bay, nền trắng (ảnh nhỏ 299x168)",
+     "seen": true,
+     "context": null,
+     "width": 299,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7326,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chet-vi-cat-roi",
+   "code": "MN8",
+   "name": "Chết Vì Cát Rơi",
+   "meme": "Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "chet-vi-cat-roi",
+    "name": "Chết Vì Cát Rơi",
+    "kind": "trap",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Cát/sỏi rơi đè ngạt thở là cái chết lãng xẹt quen thuộc trong Minecraft.",
+   "candidates": [
+    {
+     "file": "chet-vi-cat-roi-1.webp",
+     "url": "https://i.imgflip.com/4ys407.png",
+     "page": "https://imgflip.com/meme/300283207/Minecraft-Sand",
+     "license": null,
+     "note": "Template 'Minecraft sand': Squidward nằm chết trên cát, rơi cuốc + mũ kim cương — chết lãng xẹt vì cát (khớp lỏng)",
+     "seen": true,
+     "context": null,
+     "width": 1124,
+     "height": 876,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77368,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "roi-vao-lava-mat-het-do",
+   "code": "MN9",
+   "name": "Rơi Vào Lava Mất Hết Đồ",
+   "meme": "Nỗi đau rơi vào lava mất sạch đồ [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "roi-vao-lava-mat-het-do",
+    "name": "Rơi Vào Lava Mất Hết Đồ",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Rơi vào lava là mất sạch đồ vì vật phẩm cũng cháy.",
+   "candidates": [
+    {
+     "file": "roi-vao-lava-mat-het-do-1.webp",
+     "url": "https://i.imgflip.com/8efsh1.jpg",
+     "page": "https://imgflip.com/meme/507980773/Minecraft-Lava",
+     "license": null,
+     "note": "Texture lava Minecraft toàn khung (chỉ minh hoạ lava)",
+     "seen": true,
+     "context": null,
+     "width": 1500,
+     "height": 1500,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 12592,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giuong-no-trong-nether",
+   "code": "MN10",
+   "name": "Giường Nổ Trong Nether",
+   "meme": "Ngủ trên giường trong Nether thì giường phát nổ [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "giuong-no-trong-nether",
+    "name": "Giường Nổ Trong Nether",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Ngủ trên giường ở Nether/End làm giường phát nổ.",
+   "candidates": [
+    {
+     "file": "giuong-no-trong-nether-1.webp",
+     "url": "https://i.imgflip.com/881tp1.png",
+     "page": "https://imgflip.com/meme/497251477/Minecraft-Steve-exploding",
+     "license": null,
+     "note": "Steve pixel nổ tung — minh hoạ giường nổ",
+     "seen": true,
+     "context": null,
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18140,
+     "dupOf": null
+    },
+    {
+     "file": "giuong-no-trong-nether-2.webp",
+     "url": "https://i.imgflip.com/54zltx.png",
+     "page": "https://imgflip.com/meme/310710597/Minecraft-bed",
+     "license": null,
+     "note": "Giường đỏ Minecraft (icon nhỏ)",
+     "seen": true,
+     "context": null,
+     "width": 225,
+     "height": 225,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5878,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cam-bien-sculk",
+   "code": "MN11",
+   "name": "Cảm Biến Sculk",
+   "meme": "Khối sculk phát hiện rung động [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "cam-bien-sculk",
+    "name": "Cảm Biến Sculk",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Sculk sensor (bản 1.17/1.19) phát tín hiệu khi phát hiện rung động.",
+   "candidates": [
+    {
+     "file": "cam-bien-sculk-1.webp",
+     "url": "https://i.imgflip.com/6mz502.jpg",
+     "page": "https://imgflip.com/meme/401388050/Sculk-Sensor",
+     "license": null,
+     "note": "Khối sculk sensor nền đen",
+     "seen": true,
+     "context": null,
+     "width": 360,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6096,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cong-nether",
+   "code": "MN12",
+   "name": "Cổng Nether",
+   "meme": "Khung cổng obsidian [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "cong-nether",
+    "name": "Cổng Nether",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Cổng Nether dựng từ khung obsidian rồi đốt lửa.",
+   "candidates": [
+    {
+     "file": "cong-nether-1.webp",
+     "url": "https://i.imgflip.com/2ta563.png",
+     "page": "https://imgflip.com/meme/170114475/Nether-Portal",
+     "license": null,
+     "note": "Ảnh chụp game cổng Nether obsidian tím đang hoạt động, độ phân giải lớn",
+     "seen": true,
+     "context": null,
+     "width": 2524,
+     "height": 1419,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54778,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "warden",
+   "code": "MN13",
+   "name": "Warden",
+   "meme": "Warden mù, đánh theo tiếng động [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "warden",
+    "name": "Warden",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Warden (1.19) là mob mù, săn theo tiếng động ở Deep Dark.",
+   "candidates": [
+    {
+     "file": "warden-1.webp",
+     "url": "https://i.imgflip.com/4l0qww.png",
+     "page": "https://imgflip.com/meme/277171520/Minecraft-Warden",
+     "license": null,
+     "note": "Warden render nền đen",
+     "seen": true,
+     "context": null,
+     "width": 312,
+     "height": 499,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14018,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ghast-khoc",
+   "code": "MN14",
+   "name": "Ghast Khóc",
+   "meme": "Ghast khóc ở Nether [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "ghast-khoc",
+    "name": "Ghast Khóc",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Ghast ở Nether có mặt khóc và bắn cầu lửa.",
+   "candidates": [
+    {
+     "file": "ghast-khoc-1.webp",
+     "url": "https://i.imgflip.com/9wm31t.png",
+     "page": "https://imgflip.com/meme/598973681/Minecraft-Sad--Happy-Ghast",
+     "license": null,
+     "note": "Ghast khóc trong Nether (trái) và Happy Ghast (phải)",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30128,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "speedrun-any",
+   "code": "MN15",
+   "name": "Speedrun Any%",
+   "meme": "Trào lưu speedrun Minecraft nổi cùng các YouTuber Minecraft 2020 [M3]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "speedrun-any",
+    "name": "Speedrun Any%",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Speedrun Minecraft bùng nổ năm 2020 với Dream và các YouTuber.",
+   "candidates": [
+    {
+     "file": "speedrun-any-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Dream_Minecraft_skin.webp",
+     "page": "https://commons.wikimedia.org/wiki/File:Dream_Minecraft_skin.webp",
+     "license": "Public domain",
+     "note": "Skin xanh lá mặt cười của Dream — biểu tượng trào lưu speedrun Minecraft 2020",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15402,
+     "dupOf": null
+    },
+    {
+     "file": "speedrun-any-2.webp",
+     "url": "https://i.imgflip.com/6l32f6.png",
+     "page": "https://imgflip.com/meme/398212098/Spongebob-speedruns-Minecraft",
+     "license": null,
+     "note": "Ảnh chế DALL·E mini 'Spongebob speedruns Minecraft' (dự phòng)",
+     "seen": true,
+     "context": null,
+     "width": 768,
+     "height": 924,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 140216,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "2b2t-server-khong-luat-le",
+   "code": "MN16",
+   "name": "2b2t — Server Không Luật Lệ",
+   "meme": "Server 2b2t nổi tiếng không luật lệ [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "2b2t-server-khong-luat-le",
+    "name": "2b2t — Server Không Luật Lệ",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "2b2t là server anarchy lâu đời nhất, không luật lệ, spawn bị phá nát.",
+   "candidates": [
+    {
+     "file": "2b2t-server-khong-luat-le-1.webp",
+     "url": "https://i.imgflip.com/8440y0.jpg",
+     "page": "https://imgflip.com/meme/490635720/2b2t",
+     "license": null,
+     "note": "Ảnh chụp game spawn 2b2t đổ nát, lava chảy",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 120220,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/IronException_2b2t_Spawn_Render_July_2019.png",
+     "error": "quá lớn"
+    }
+   ]
+  },
+  {
+   "id": "mach-redstone",
+   "code": "MN17",
+   "name": "Mạch Redstone",
+   "meme": "Máy redstone của người chơi [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "mach-redstone",
+    "name": "Mạch Redstone",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Người chơi xây máy móc phức tạp bằng redstone.",
+   "candidates": [
+    {
+     "file": "mach-redstone-1.webp",
+     "url": "https://i.imgflip.com/3k7abe.png",
+     "page": "https://imgflip.com/meme/215330810/redstone-dust",
+     "license": null,
+     "note": "Item bụi redstone pixel",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 620,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 10522,
+     "dupOf": null
+    },
+    {
+     "file": "mach-redstone-2.webp",
+     "url": "https://i.imgflip.com/38qpc1.png",
+     "page": "https://imgflip.com/meme/196081345/Skeleton-Placing-Redstone-Block-on-TNT",
+     "license": null,
+     "note": "Skeleton đặt khối redstone lên TNT (ảnh chụp game)",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 813,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65774,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "alex",
+   "code": "MN18",
+   "name": "Alex",
+   "meme": "Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "alex",
+    "name": "Alex",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Alex là nhân vật mặc định thứ hai của Minecraft, cặp với Steve.",
+   "candidates": [
+    {
+     "file": "alex-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Minecraft_Alex_with_Iron_Sword.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Minecraft_Alex_with_Iron_Sword.jpg",
+     "license": "CC BY 3.0",
+     "note": "Alex cầm kiếm sắt đứng trước nhà",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49450,
+     "dupOf": null
+    },
+    {
+     "file": "alex-2.webp",
+     "url": "https://i.imgflip.com/6jg2f1.png",
+     "page": "https://imgflip.com/meme/395459389/minecraft-alex",
+     "license": null,
+     "note": "Alex render nửa người",
+     "seen": true,
+     "context": null,
+     "width": 349,
+     "height": 810,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15108,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sniffer-danh-hoi",
+   "code": "MN19",
+   "name": "Sniffer Đánh Hơi",
+   "meme": "Mob Sniffer đánh hơi hạt giống cổ [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "sniffer-danh-hoi",
+    "name": "Sniffer Đánh Hơi",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Sniffer (1.20 Trails & Tales) đánh hơi hạt giống cổ.",
+   "candidates": [
+    {
+     "file": "sniffer-danh-hoi-1.webp",
+     "url": "https://i.imgflip.com/6w6b49.png",
+     "page": "https://imgflip.com/meme/416839113/Minecraft-Sniffer",
+     "license": null,
+     "note": "Sniffer render nền đen",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 613,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26650,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lo-nung",
+   "code": "MN20",
+   "name": "Lò Nung",
+   "meme": "Lò nung quặng [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "lo-nung",
+    "name": "Lò Nung",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Lò nung để nung quặng/nấu ăn trong Minecraft.",
+   "candidates": [
+    {
+     "file": "lo-nung-1.webp",
+     "url": "https://i.imgflip.com/2ngacv.jpg",
+     "page": "https://imgflip.com/meme/160323439/Minecraft-furnace",
+     "license": null,
+     "note": "Giao diện lò nung Minecraft (ô vào, lửa, ô ra)",
+     "seen": true,
+     "context": null,
+     "width": 702,
+     "height": 434,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 4764,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chet-mat-het-do",
+   "code": "MN21",
+   "name": "Chết Mất Hết Đồ",
+   "meme": "Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "chet-mat-het-do",
+    "name": "Chết Mất Hết Đồ",
+    "kind": "spell",
+    "tags": [
+     "minecraft",
+     "toang",
+     "undead"
+    ]
+   },
+   "origin": "Chết trong Minecraft thì đồ rơi ra và biến mất sau 5 phút.",
+   "candidates": [
+    {
+     "file": "chet-mat-het-do-1.webp",
+     "url": "https://i.imgflip.com/54ylj6.png",
+     "page": "https://imgflip.com/meme/310663554/Minecraft-death-screen",
+     "license": null,
+     "note": "Màn hình 'You died!' nền đỏ, nút Respawn",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 721,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14518,
+     "dupOf": null
+    },
+    {
+     "file": "chet-mat-het-do-2.webp",
+     "url": "https://i.imgflip.com/48a5c3.png",
+     "page": "https://imgflip.com/meme/255775107/Minecraft-death",
+     "license": null,
+     "note": "Tin nhắn chết 'was yeeted out of existence'",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 340,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25148,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ngoi-lang",
+   "code": "MN-E1",
+   "name": "Ngôi Làng",
+   "meme": "Làng dân trong Minecraft [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "ngoi-lang",
+    "name": "Ngôi Làng",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Làng dân (villager) trong Minecraft.",
+   "candidates": [
+    {
+     "file": "ngoi-lang-1.webp",
+     "url": "https://i.imgflip.com/ndqh6.jpg",
+     "page": "https://imgflip.com/meme/39272010/Minecraft-Villagers",
+     "license": null,
+     "note": "3 dân làng Minecraft trong nhà gỗ",
+     "seen": true,
+     "context": null,
+     "width": 900,
+     "height": 638,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73614,
+     "dupOf": null
+    },
+    {
+     "file": "ngoi-lang-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Minecraft_-_1.14_villagers.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Minecraft_-_1.14_villagers.jpg",
+     "license": "CC BY 3.0",
+     "note": "Dân làng 1.14 cạnh khối nghề",
+     "seen": true,
+     "context": null,
+     "width": 832,
+     "height": 704,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33616,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "raid-cuop-lang",
+   "code": "MN-E2",
+   "name": "Raid Cướp Làng",
+   "meme": "Sự kiện Raid cướp làng [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "raid-cuop-lang",
+    "name": "Raid Cướp Làng",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Raid: pillager kéo đến cướp làng khi người chơi mang Bad Omen.",
+   "candidates": [
+    {
+     "file": "raid-cuop-lang-1.webp",
+     "url": "https://i.imgflip.com/39ncog.png",
+     "page": "https://imgflip.com/meme/197604592/Minecraft-Raid",
+     "license": null,
+     "note": "Ảnh chụp game có thanh 'Raid', pillager tràn vào làng (ảnh nhỏ 300x168)",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16812,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phao-dai-nether",
+   "code": "MN-E3",
+   "name": "Pháo Đài Nether",
+   "meme": "Nether Fortress [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "phao-dai-nether",
+    "name": "Pháo Đài Nether",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Nether Fortress là công trình gạch Nether có blaze, wither skeleton.",
+   "candidates": [
+    {
+     "file": "phao-dai-nether-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Screenshot_from_the_Minecraft_Nether.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Screenshot_from_the_Minecraft_Nether.png",
+     "license": "CC BY 3.0",
+     "note": "Cảnh Nether chung (netherrack, lava) — không thấy pháo đài, chỉ minh hoạ Nether",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 25886,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "server-lau-doi-nhat",
+   "code": "MN-E4",
+   "name": "Server Lâu Đời Nhất",
+   "meme": "Danh tiếng server lâu đời nhất 2b2t [KĐ]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "server-lau-doi-nhat",
+    "name": "Server Lâu Đời Nhất",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "2b2t (2010) là server anarchy lâu đời nhất Minecraft.",
+   "candidates": [
+    {
+     "file": "server-lau-doi-nhat-1.webp",
+     "url": "https://i.imgflip.com/91freb.png",
+     "page": "https://imgflip.com/meme/546610547/2b2t",
+     "license": null,
+     "note": "Dòng server 2b2t trong danh sách server (banner hẹp)",
+     "seen": true,
+     "context": null,
+     "width": 618,
+     "height": 82,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8046,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/IronException_2b2t_Spawn_Render_July_2019.png",
+     "error": "quá lớn"
+    }
+   ]
+  },
+  {
+   "id": "speedrunner",
+   "code": "MN-E5",
+   "name": "Speedrunner",
+   "meme": "Trào lưu speedrun [M3]",
+   "system": "Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ \"Cổng\" + chu kỳ Ngày/Đ",
+   "file": "expansion-32.md",
+   "view": {
+    "id": "speedrunner",
+    "name": "Speedrunner",
+    "kind": "monster",
+    "tags": [
+     "minecraft",
+     "undead"
+    ]
+   },
+   "origin": "Trào lưu speedrun Minecraft với Dream nổi tiếng nhất.",
+   "candidates": [
+    {
+     "file": "speedrunner-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Dream_Minecraft_skin.webp",
+     "page": "https://commons.wikimedia.org/wiki/File:Dream_Minecraft_skin.webp",
+     "license": "Public domain",
+     "note": "Skin xanh lá mặt cười của Dream — biểu tượng trào lưu speedrun Minecraft 2020",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15402,
+     "dupOf": "speedrun-any"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
