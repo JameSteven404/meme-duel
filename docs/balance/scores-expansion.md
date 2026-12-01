@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -827,6 +827,72 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 09 — Vocaloid
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| VC1 | Miku Xoay Hành Lá | Q L4 | 2500 | 3060 | +22% | Vừa sinh Nhịp vừa tìm bài (+22%). ATK 1600 → 1400. | 2860 | +14% | ổn |
+| VC2 | Ievan Polkka | Phép continuous | 650 | 550 | -15% | — | 550 | -15% | ổn |
+| VC3 | 1, 2, 3, Miku Miku Beam!!! | Phép quickplay | 450 | 540 | +20% | +20%: Phép Nhanh phá quái có điều kiện; chấp nhận. | 540 | +20% | mạnh |
+| VC4 | Kagamine Rin | Q L3 | 1900 | 2510 | +32% | Thân 3 sao + Scale tăng ATK + tìm Len (+32%). 1200/1000 → 1000/800. Vẫn +16% vì là cặp lá mở hệ. | 2210 | +16% | mạnh |
+| VC5 | Kagamine Len | Q L3 | 1900 | 2305 | +21% | DEF 1200 → 800 (+21%). | 2105 | +11% | ổn |
+| VC6 | Road Roller Da! | Phép normal | 500 | 413 | -17% | — | 413 | -17% | yếu |
+| VC7 | Luka Vác Cá Ngừ | Q L5 | 3000 | 3825 | +28% | Pendulum Summon kèm 1 quái từ mộ mỗi lượt (+28%). Chỉ quái từ mộ **từ 4 sao trở xuống**; ATK 2000 → 1800. | 3400 | +13% | ổn |
+| VC8 | KAITO Và Que Kem | Q L4 | 2500 | 3025 | +21% | Thân 4 sao tìm bài khi được **mọi** kiểu triệu hồi (+21%). 1500/1500 → 1400/1200. Tag `ngot` chưa có hệ nào: cần phiên card-expansion xác nhận, nếu không thì vế Pendulum vô dụng. | 2775 | +11% | ổn |
+| VC9 | MEIKO Chị Cả | Q L6 | 3400 | 3720 | +9% | — | 3720 | +9% | ổn |
+| VC10 | GUMI Cưỡi Cà Rốt | Q L4 | 2500 | 2790 | +12% | — | 2790 | +12% | ổn |
+| VC11 | Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật | Q L4 | 2500 | 3035 | +21% | ATK 1700 → 1500 (+21%). | 2835 | +13% | ổn |
+| VC12 | Akita Neru Bấm Điện Thoại | Q L3 | 1900 | 1825 | -4% | — | 1825 | -4% | ổn |
+| VC13 | Hachune Miku | Q L1 | 700 | 1235 | +76% | Lá 1 sao vừa sinh Nhịp vừa tìm bài khi vào mộ (+76%, kiểu "Mặt cười :)"). 300/300 → 0/0; vế tìm bài 1 lần/lượt theo tên. Vẫn +12%. | 785 | +12% | ổn |
+| VC14 | Mikudayo | Q L5 | 3000 | 2250 | -25% | Thấp trên giấy (−22%): 5 sao cần tế, 0 ATK, hiệu ứng Lật chậm. Hiệu ứng thật mạnh (Book of Moon cả sân) nhưng bị chậm bù lại; **đừng hạ xuống 4 sao**. Theo dõi. | 2250 | -25% | yếu |
+| VC15 | Miku Cầm Bình Xịt Muỗi | Bẫy normal | 550 | 590 | +7% | — | 590 | +7% | ổn |
+| VC16 | World is Mine | Phép continuous | 650 | 870 | +34% | +34%. Bỏ vế Liên khúc. | 750 | +15% | ổn |
+| VC17 | Senbonzakura | Phép continuous | 650 | 850 | +31% | Máy phá Phép/Bẫy mỗi lượt (+31%), trùng vai với "Senbonzakura Miku". Cần bỏ 3 Nhịp. | 550 | -15% | ổn |
+| VC18 | Triple Baka | Phép normal | 500 | 900 | +80% | Bốc 2–3 lá từ 1 lá (+80%). Bốc số lá bằng con số đó **trừ 1**; đủ cả 3 nhóm thì bốc thêm 1 rồi bỏ 1. | 500 | 0% | ổn |
+| VC19 | Rolling Girl | Q L4 | 2500 | 2875 | +15% | +15%: đúng ngưỡng; theo dõi. | 2875 | +15% | ổn |
+| VC20 | Mesmerizer | Phép quickplay | 450 | 550 | +22% | +18%; chấp nhận. | 550 | +22% | mạnh |
+| VC21 | Tetoris | Phép continuous | 650 | 1320 | +103% | Phá 1–2 lá **mỗi lần** Pendulum Summon (+103%); cùng "Magical Mirai" (Pendulum Summon 2 lần) là phá tới 4 lá/lượt. **1 lần/lượt**; phá 1 lá; đúng 4 quái thì thêm bốc 1 ("Tetris!"). | 740 | +14% | ổn |
+| VC22 | Bad Apple!! | Bẫy normal | 550 | 700 | +27% | Bỏ vế Liên khúc (+27%). | 500 | -9% | ổn |
+| VC23 | Miku Expo: Biển Que Phát Sáng | Phép field | 650 | 940 | +45% | Phép Sân lấy lại 1 lá mỗi lượt miễn phí (+45%). Thêm chi phí: bỏ 1 Nhịp. | 640 | -2% | ổn |
+| VC-E1 | Miku 39 — Cảm Ơn Mọi Người | Xyz R4 | 4250 | 4800 | +13% | ATK = 400 × số lá Vocaloid trên sân + mộ, tối đa 4000; tính trung bình 3200 (~8 lá). +13%: trần 4000 ổn. | 4800 | +13% | ổn |
+| VC-E2 | Song Ca Kagamine | Fusion L6 | 4399 | 4450 | +1% | Hệ không có phép Dung hợp riêng; gọi được nhờ "Điệu Nhảy Hợp Thể" (CP27, nguyên liệu cùng sao: Rin 3 + Len 3). | 4450 | +1% | ổn |
+| VC-E3 | Bộ Ba Ngốc Nghếch | Fusion L7 (3 ng.liệu) | 7429 | 4750 | -36% | **Không gọi được:** hệ không có phép Dung hợp, và "Điệu Nhảy Hợp Thể" (CP27) chỉ nhận 2 nguyên liệu cùng sao. Đề xuất: cho Dung hợp tiếp xúc (đưa 3 nguyên liệu trên sân/Vùng Pendulum về Extra Deck ngửa, như Lật Kèo Vương). Điểm thấp trên giấy vì công thức 3 nguyên liệu. | 4750 | -30% | yếu |
+| VC-E4 | Magical Mirai: Cả Nhà Lên Sân Khấu | Link-4 | 4400 | 4200 | -5% | −5%: ổn khi "Tetoris" có giới hạn 1 lần/lượt (đề xuất ở VC21). | 4200 | -5% | ổn |
+| VC-E5 | Senbonzakura Miku | Xyz R4 | 4250 | 4738 | +11% | — | 4738 | +11% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 09 — Vocaloid</summary>
+
+- **VC1** 1600/1200 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×2 +300; tìm 1 lá từ bộ ×0.8 +360
+- **VC2** 1 Nhịp ×3 +450; đổi 4 Nhịp lấy 1 quái từ tay/Extra +100
+- **VC3** phá 1 lá ×0.8 (cần lá Miku, ATK không cao hơn) +440; tuỳ chọn: bỏ 3 Nhịp phá thêm 1 +100
+- **VC4** 1200/1000 · Pendulum: bị phá thì về Extra Deck +200; +200 ATK cho cả hệ +160; tìm 1 lá từ bộ +450
+- **VC5** 1000/1200 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; Rin + Len không chết do chiến đấu ×0.7 +280
+- **VC6** phá mọi quái thế thủ đối thủ (~1.5) ×0.5 (cần cả Rin lẫn Len) +413
+- **VC7** 2000/1500 · Pendulum: bị phá thì về Extra Deck +200; hồi sinh 1 ×1.5 (Pendulum Summon thêm 1 quái từ mộ) +675; xuyên thủ +200
+- **VC8** 1500/1500 · Pendulum: bị phá thì về Extra Deck +200; hồi 300 khi dùng lá ngot +25; tìm 1 lá từ bộ +450; tag chéo +100
+- **VC9** 2200/1800 · Pendulum: bị phá thì về Extra Deck +200; +300 ATK cho cả hệ ×0.5 +120; triệu hồi thường không cần tế ×0.6 +300
+- **VC10** 1400/1600 · Pendulum: bị phá thì về Extra Deck +200; bỏ 2 Nhịp: bốc 1 ×1.5 +150; bốc 1 ×0.6 +240
+- **VC11** 1700/1100 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; tìm 1 lá từ bộ ×0.8 +360
+- **VC12** 1000/1200 · xem 1 lá tay đối thủ, chặn úp Bẫy đó ×1.5 +225
+- **VC13** 300/300 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; tìm 1 lá từ bộ ×0.8 +360
+- **VC14** Lật: úp mọi quái đối thủ ×0.6 (phải úp rồi sống sót tới lúc lật) +900; tag chéo +100
+- **VC15** +800 ATK tới hết lượt +240; đốt 500 +300; tag chéo +50
+- **VC16** 1 Nhịp ×3 +450; không bị chọn làm mục tiêu +300; Liên khúc: không bị chọn tấn công ×0.4 +120
+- **VC17** 1 Nhịp ×3 +450; bỏ 2 Nhịp: phá 1 Phép/Bẫy ×2 +400
+- **VC18** bốc = số nhóm Miku/Teto/Neru (~2–3) +900
+- **VC19** 1400/1000 · Pendulum: bị phá thì về Extra Deck +200; hồi sinh 1 ×1.5 (tự quay lại mỗi Standby) +675; tag chéo +100
+- **VC20** 1 quái không tấn công + vô hiệu 1 lượt +450; cướp quái tới hết lượt ×0.2 (có Miku + Teto: cướp thay vào đó) +100
+- **VC21** phá 1–2 lá mỗi lần Pendulum Summon ≥3 quái ×2 +1320
+- **VC22** 1 quái thành quái thường 2 lượt +500; Liên khúc: thêm 1 quái ×0.4 +200
+- **VC23** +300 ATK cho cả hệ +240; lấy 1 lá từ mộ/Extra ×2 (mỗi lượt lấy lại 1 quái Pendulum từ Extra) +700
+- **VC-E1** 3200/2000 · 2 Nhịp ×2 +600
+- **VC-E2** 2400/2000 · đánh 2 lần +600; hồi sinh 1 +450
+- **VC-E3** 2600/2200 · bốc tới 3 (~2) +800; miễn Bẫy +250
+- **VC-E4** 3000/LINK · Pendulum Summon thêm 1 lần ×1.5 +1050; Liên khúc: quái được chỉ tới miễn phá ×0.5 +150
+- **VC-E5** 2500/2000 · phá 1 lá ×1.5 (Phép/Bẫy) +825; phá 1 lá ×0.75 (thêm 1 nếu có "Senbonzakura") +413
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -847,5 +913,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 07 — Bộ Tộc Mixi | 25 | -6% | 11 → 5 | 6 |
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -2% | 14 → 8 | 7 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
+| Mở rộng 09 — Vocaloid | 28 | +4% | 18 → 6 | 14 |
 
-Tổng: 331 lá.
+Tổng: 359 lá.

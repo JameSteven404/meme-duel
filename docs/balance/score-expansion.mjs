@@ -474,6 +474,50 @@ s('PT28', 'Thôi, Cho Bần Tăng Xin', 'spell', 'quickplay', [rep(P.x('cướp 
   { note: '+7%: chênh 2 lá nhưng điều kiện khó. Ghi rõ: lá bị cướp không được là lá giới hạn 1 bản hay mảnh Phong Ấn (tránh "cướp" mảnh của đối thủ để chặn bộ Phong Ấn mãi mãi).' });
 m('PT29', 'Nghe Nói Mà Vã Cả Mồ Hôi', 3, 1000, 1300, [rep(P.draw(1), 0.4 * 1.5)]);
 
+// ═════════ expansion-09 (commit f0de783, phiên vocaloid-chiikawa-sekai): Hệ Vocaloid — đề xuất chưa áp ═════════
+const NH = (n = 1) => it(`${n} Nhịp`, 150 * n); // 4 Nhịp = gọi 1 quái; 2 Nhịp = bốc 1 / phá 1 Phép-Bẫy
+sec('Mở rộng 09 — Vocaloid');
+m('VC1', 'Miku Xoay Hành Lá', 4, 1600, 1200, [P.pend(), rep(NH(1), 2), rep(P.search(1), 0.8)], { text: 'Vừa sinh Nhịp vừa tìm bài (+22%). ATK 1600 → 1400.', atk: 1400 });
+s('VC2', 'Ievan Polkka', 'spell', 'continuous', [rep(NH(1), 3), P.x('đổi 4 Nhịp lấy 1 quái từ tay/Extra', 100)]);
+s('VC3', '1, 2, 3, Miku Miku Beam!!!', 'spell', 'quickplay', [rep(P.destroy(1), 0.8, 'cần lá Miku, ATK không cao hơn'), P.x('tuỳ chọn: bỏ 3 Nhịp phá thêm 1', 100)], { note: '+20%: Phép Nhanh phá quái có điều kiện; chấp nhận.' });
+m('VC4', 'Kagamine Rin', 3, 1200, 1000, [P.pend(), P.atkTeam(200), P.search(1)], { text: 'Thân 3 sao + Scale tăng ATK + tìm Len (+32%). 1200/1000 → 1000/800.', atk: 1000, def: 800, note: 'Vẫn +16% vì là cặp lá mở hệ.' });
+m('VC5', 'Kagamine Len', 3, 1000, 1200, [P.pend(), rep(NH(1), 1.5), rep(P.x('Rin + Len không chết do chiến đấu', 400), 0.7)], { text: 'DEF 1200 → 800 (+21%).', def: 800 });
+s('VC6', 'Road Roller Da!', 'spell', 'normal', [rep(P.x('phá mọi quái thế thủ đối thủ (~1.5)', 825), 0.5, 'cần cả Rin lẫn Len')]);
+m('VC7', 'Luka Vác Cá Ngừ', 5, 2000, 1500, [P.pend(), rep(P.ssGY(1), 1.5, 'Pendulum Summon thêm 1 quái từ mộ'), P.pierce()],
+  { text: 'Pendulum Summon kèm 1 quái từ mộ mỗi lượt (+28%). Chỉ quái từ mộ **từ 4 sao trở xuống**; ATK 2000 → 1800.', atk: 1800, p: [P.pend(), rep(P.x('Pendulum Summon thêm 1 quái ≤4 sao từ mộ', 300), 1.5), P.pierce()] });
+m('VC8', 'KAITO Và Que Kem', 4, 1500, 1500, [P.pend(), P.x('hồi 300 khi dùng lá ngot', 25), P.search(1), P.x('tag chéo', 100)],
+  { text: 'Thân 4 sao tìm bài khi được **mọi** kiểu triệu hồi (+21%). 1500/1500 → 1400/1200. Tag `ngot` chưa có hệ nào: cần phiên card-expansion xác nhận, nếu không thì vế Pendulum vô dụng.', atk: 1400, def: 1200 });
+m('VC9', 'MEIKO Chị Cả', 6, 2200, 1800, [P.pend(), rep(P.atkTeam(300), 0.5), rep(P.x('triệu hồi thường không cần tế', 500), 0.6)]);
+m('VC10', 'GUMI Cưỡi Cà Rốt', 4, 1400, 1600, [P.pend(), rep(P.x('bỏ 2 Nhịp: bốc 1', 100), 1.5), rep(P.draw(1), 0.6)]);
+m('VC11', 'Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật', 4, 1700, 1100, [P.pend(), rep(NH(1), 1.5), rep(P.search(1), 0.8)], { text: 'ATK 1700 → 1500 (+21%).', atk: 1500 });
+m('VC12', 'Akita Neru Bấm Điện Thoại', 3, 1000, 1200, [rep(P.x('xem 1 lá tay đối thủ, chặn úp Bẫy đó', 150), 1.5)]);
+m('VC13', 'Hachune Miku', 1, 300, 300, [P.pend(), rep(NH(1), 1.5), rep(P.search(1), 0.8)],
+  { text: 'Lá 1 sao vừa sinh Nhịp vừa tìm bài khi vào mộ (+76%, kiểu "Mặt cười :)"). 300/300 → 0/0; vế tìm bài 1 lần/lượt theo tên.', atk: 0, def: 0, note: 'Vẫn +12%.' });
+m('VC14', 'Mikudayo', 5, 0, 2500, [rep(P.x('Lật: úp mọi quái đối thủ', 1500), 0.6, 'phải úp rồi sống sót tới lúc lật'), P.x('tag chéo', 100)],
+  { note: 'Thấp trên giấy (−22%): 5 sao cần tế, 0 ATK, hiệu ứng Lật chậm. Hiệu ứng thật mạnh (Book of Moon cả sân) nhưng bị chậm bù lại; **đừng hạ xuống 4 sao**. Theo dõi.' });
+s('VC15', 'Miku Cầm Bình Xịt Muỗi', 'trap', 'normal', [P.atkTurn(800), P.burn(500), P.x('tag chéo', 50)]);
+s('VC16', 'World is Mine', 'spell', 'continuous', [rep(NH(1), 3), P.untargetable(), rep(P.x('Liên khúc: không bị chọn tấn công', 300), 0.4)],
+  { text: '+34%. Bỏ vế Liên khúc.', p: [rep(NH(1), 3), P.untargetable()] });
+s('VC17', 'Senbonzakura', 'spell', 'continuous', [rep(NH(1), 3), rep(P.x('bỏ 2 Nhịp: phá 1 Phép/Bẫy', 200), 2)],
+  { text: 'Máy phá Phép/Bẫy mỗi lượt (+31%), trùng vai với "Senbonzakura Miku". Cần bỏ 3 Nhịp.', p: [rep(NH(1), 3), rep(P.x('bỏ 3 Nhịp: phá 1 Phép/Bẫy', 50), 2)] });
+s('VC18', 'Triple Baka', 'spell', 'normal', [P.x('bốc = số nhóm Miku/Teto/Neru (~2–3)', 900)],
+  { text: 'Bốc 2–3 lá từ 1 lá (+80%). Bốc số lá bằng con số đó **trừ 1**; đủ cả 3 nhóm thì bốc thêm 1 rồi bỏ 1.', p: [P.x('bốc (số nhóm − 1) ≈ 1–2', 500)] });
+m('VC19', 'Rolling Girl', 4, 1400, 1000, [P.pend(), rep(P.ssGY(1), 1.5, 'tự quay lại mỗi Standby'), P.x('tag chéo', 100)], { note: '+15%: đúng ngưỡng; theo dõi.' });
+s('VC20', 'Mesmerizer', 'spell', 'quickplay', [P.x('1 quái không tấn công + vô hiệu 1 lượt', 450), rep(P.control(), 0.2, 'có Miku + Teto: cướp thay vào đó')], { note: '+18%; chấp nhận.' });
+s('VC21', 'Tetoris', 'spell', 'continuous', [rep(P.x('phá 1–2 lá mỗi lần Pendulum Summon ≥3 quái', 660), 2)],
+  { text: 'Phá 1–2 lá **mỗi lần** Pendulum Summon (+103%); cùng "Magical Mirai" (Pendulum Summon 2 lần) là phá tới 4 lá/lượt. **1 lần/lượt**; phá 1 lá; đúng 4 quái thì thêm bốc 1 ("Tetris!").', p: [rep(P.destroy(1), 1.2), rep(P.draw(1), 0.2)] });
+s('VC22', 'Bad Apple!!', 'trap', 'normal', [P.x('1 quái thành quái thường 2 lượt', 500), rep(P.x('Liên khúc: thêm 1 quái', 500), 0.4)], { text: 'Bỏ vế Liên khúc (+27%).', p: [P.x('1 quái thành quái thường 2 lượt', 500)] });
+s('VC23', 'Miku Expo: Biển Que Phát Sáng', 'spell', 'field', [P.atkTeam(300), rep(P.recover(1), 2, 'mỗi lượt lấy lại 1 quái Pendulum từ Extra')],
+  { text: 'Phép Sân lấy lại 1 lá mỗi lượt miễn phí (+45%). Thêm chi phí: bỏ 1 Nhịp.', p: [P.atkTeam(300), rep(P.x('bỏ 1 Nhịp: lấy lại 1 quái Pendulum', 200), 2)] });
+x('VC-E1', 'Miku 39 — Cảm Ơn Mọi Người', 'Xyz R4', B.xyz(4), 3200, 2000, [rep(NH(2), 2)], { note: 'ATK = 400 × số lá Vocaloid trên sân + mộ, tối đa 4000; tính trung bình 3200 (~8 lá). +13%: trần 4000 ổn.' });
+x('VC-E2', 'Song Ca Kagamine', 'Fusion L6', B.fusion([3, 3], true), 2400, 2000, [P.x('đánh 2 lần', 600), P.ssGY(1)],
+  { note: 'Hệ không có phép Dung hợp riêng; gọi được nhờ "Điệu Nhảy Hợp Thể" (CP27, nguyên liệu cùng sao: Rin 3 + Len 3).' });
+x('VC-E3', 'Bộ Ba Ngốc Nghếch', 'Fusion L7 (3 ng.liệu)', B.fusion([4, 4, 3], true), 2600, 2200, [P.x('bốc tới 3 (~2)', 800), P.unaffTrap()],
+  { text: '**Không gọi được:** hệ không có phép Dung hợp, và "Điệu Nhảy Hợp Thể" (CP27) chỉ nhận 2 nguyên liệu cùng sao. Đề xuất: cho Dung hợp tiếp xúc (đưa 3 nguyên liệu trên sân/Vùng Pendulum về Extra Deck ngửa, như Lật Kèo Vương).', kind: 'Fusion L7 tiếp xúc', budget: B.fusion([4, 4, 3], true, true), note: 'Điểm thấp trên giấy vì công thức 3 nguyên liệu.' });
+x('VC-E4', 'Magical Mirai: Cả Nhà Lên Sân Khấu', 'Link-4', B.link(4), 3000, 0, [rep(P.x('Pendulum Summon thêm 1 lần', 700), 1.5), rep(P.x('Liên khúc: quái được chỉ tới miễn phá', 300), 0.5)],
+  { note: '−5%: ổn khi "Tetoris" có giới hạn 1 lần/lượt (đề xuất ở VC21).' });
+x('VC-E5', 'Senbonzakura Miku', 'Xyz R4', B.xyz(4), 2500, 2000, [rep(P.destroy(1), 1.5, 'Phép/Bẫy'), rep(P.destroy(1), 0.5 * 1.5, 'thêm 1 nếu có "Senbonzakura"')]);
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -481,7 +525,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
