@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 02: meme từ các lá chế trên Pinterest (bản nháp để duyệt)
+# Meme Duel — Mở rộng 02: meme từ các lá chế trên Pinterest (đã được duyệt 2026-12-01; chỉ số còn chờ cân bằng)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 
