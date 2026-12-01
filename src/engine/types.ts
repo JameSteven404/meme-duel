@@ -1,4 +1,4 @@
-import type { CardDef, GameEventType, Zone } from '../cards/schema';
+import type { CardDef, GameEventType, StaticDef, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -17,6 +17,8 @@ export interface CardInst {
   moveSeq: number;
   /** takeControl tạm thời: trả quyền điều khiển cho `to` khi sang lượt sau `turn`. */
   controlUntil: { turn: number; to: PlayerId } | null;
+  /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
+  grants?: { k: StaticDef; untilTurn: number | null }[];
 }
 
 export interface PlayerState {
@@ -54,7 +56,8 @@ export interface GameState {
   emz: [number | null, number | null];
   cards: Record<number, CardInst>; nextUid: number; chain: ChainLink[]; priority: PlayerId | null; passes: number;
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
-  attack: { attacker: number; target: number | null; replay?: boolean } | null;
+  /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
+  attack: { attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
 }
 

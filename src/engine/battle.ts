@@ -1,0 +1,188 @@
+import { IllegalActionError } from './apply';
+import { givePriority, hasResponse } from './chain';
+import { currentAtk, currentDef, hasStatic } from './continuous';
+import { defOf } from './effects/filter';
+import type { GameEvent, GameState, PlayerId } from './types';
+import { moveCard } from './zones';
+
+/** Lựa chọn đặc biệt trong prompt replay (uid luôn ≥ 1). */
+export const REPLAY_DIRECT = 0;
+export const REPLAY_CANCEL = -1;
+
+const fail = (msg: string): never => { throw new IllegalActionError(msg); };
+const name = (s: GameState, uid: number) => defOf(s, uid).name;
+const monsters = (s: GameState, p: PlayerId) => s.players[p].mmz.filter((u): u is number => u !== null);
+
+/** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
+export function attackTargets(s: GameState, p: PlayerId): number[] {
+  const opp = monsters(s, (1 - p) as PlayerId);
+  const taunt = opp.filter(u => s.cards[u].faceUp && hasStatic(s, u, 'taunt'));
+  return taunt.length ? taunt : opp;
+}
+
+const onField = (s: GameState, uid: number, p: PlayerId) => s.cards[uid]?.zone === 'mmz' && s.cards[uid].controller === p;
+
+/** Tuyên bố tấn công. Cửa sổ priority sau đó do applyAction mở (battleTick). */
+export function declareAttack(s: GameState, p: PlayerId, attacker: number, target: number | null): GameEvent[] {
+  if (p !== s.turnPlayer) fail('Chỉ người chơi lượt này mới được tấn công.');
+  if (s.phase !== 'battle' || s.turn === 1 || (s.battleStep !== 'start' && s.battleStep !== 'battle') || s.attack || s.chain.length)
+    fail('Chỉ tấn công được ở Battle Step của Pha Chiến đấu.');
+  const c = s.cards[attacker];
+  if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
+  if (c.attacksThisTurn > 0) fail(`${name(s, attacker)} đã tấn công lượt này.`);
+  if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
+  const opp = (1 - p) as PlayerId;
+  if (target === null ? monsters(s, opp).length > 0 : !attackTargets(s, p).includes(target))
+    fail(target === null ? 'Đối thủ còn quái, không thể tấn công trực tiếp.' : 'Mục tiêu tấn công không hợp lệ.');
+
+  s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
+  c.attacksThisTurn++;
+  s.attack = { attacker, target, defenders: monsters(s, opp).length };
+  s.log.push(target === null
+    ? `${name(s, attacker)} tấn công trực tiếp Người chơi ${opp + 1}.`
+    : `${name(s, attacker)} tấn công ${s.cards[target].faceUp ? name(s, target) : 'một quái úp'}.`);
+  return [{ type: 'attackDeclared', player: p, card: attacker, stepStart: true }, { type: 'attackTargeted', player: opp, card: target ?? undefined }];
+}
+
+/**
+ * Mở cửa sổ priority cho bước hiện tại của đòn tấn công: người có lượt trước, rồi đối thủ.
+ * Không ai dùng được gì thì đi tiếp một bước (advanceBattle).
+ */
+export function battleTick(s: GameState): GameEvent[] {
+  for (const p of [s.turnPlayer, (1 - s.turnPlayer) as PlayerId]) {
+    s.priority = p; // canActivate chỉ cho người giữ priority
+    if (hasResponse(s, p)) {
+      givePriority(s, p);
+      return [];
+    }
+  }
+  s.priority = null;
+  return advanceBattle(s);
+}
+
+/** Pass trong cửa sổ của đòn tấn công (chain trống): người có lượt pass thì tới đối thủ, đối thủ pass thì đi tiếp. */
+export function passBattleWindow(s: GameState, p: PlayerId): GameEvent[] {
+  const opp = (1 - s.turnPlayer) as PlayerId;
+  if (p === s.turnPlayer) {
+    s.priority = opp;
+    if (hasResponse(s, opp)) {
+      givePriority(s, opp);
+      return [];
+    }
+  }
+  s.priority = null;
+  return advanceBattle(s);
+}
+
+/**
+ * Đi một bước của đòn tấn công sau khi cửa sổ đóng:
+ * battle → (replay nếu số quái bên bị tấn công đổi) → damage/beforeCalc (lật quái úp) → calc → afterCalc → hết đòn.
+ */
+function advanceBattle(s: GameState): GameEvent[] {
+  const at = s.attack!;
+  const tp = s.turnPlayer;
+  const opp = (1 - tp) as PlayerId;
+  if (!onField(s, at.attacker, tp) || s.cards[at.attacker].position !== 'atk') return endAttack(s); // quái tấn công rời sân / đổi thế
+  if (s.battleStep === 'battle') {
+    const gone = at.target !== null && !onField(s, at.target, opp);
+    if (gone || monsters(s, opp).length !== at.defenders) {
+      const direct = monsters(s, opp).length === 0 ? [REPLAY_DIRECT] : [];
+      s.prompt = { id: s.nextUid++, player: tp, kind: 'replay', options: [...attackTargets(s, tp), ...direct, REPLAY_CANCEL], min: 1, max: 1 };
+      s.log.push('Số quái của đối thủ thay đổi: chọn lại mục tiêu.');
+      return [];
+    }
+    s.battleStep = 'damage';
+    s.damageStep = 'beforeCalc';
+    const t = at.target !== null ? s.cards[at.target] : null;
+    if (t && !t.faceUp) {
+      t.faceUp = true; // lật ở đầu Damage Step; event 'flipped' phát sau damage calc để hiệu ứng flip resolve sau đó
+      at.flipped = true;
+      s.log.push(`${name(s, t.uid)} bị lật ngửa.`);
+    }
+    return [];
+  }
+  if (s.damageStep === 'beforeCalc') {
+    s.damageStep = 'afterCalc';
+    const events = damageCalc(s);
+    if (at.flipped && at.target !== null) events.push({ type: 'flipped', player: opp, card: at.target, from: 'mmz' });
+    if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ của damage calc xảy ra cùng lúc
+    return events;
+  }
+  return endAttack(s);
+}
+
+function endAttack(s: GameState): GameEvent[] {
+  Object.assign(s, { attack: null, battleStep: s.battleStep === 'end' ? 'end' : 'battle', damageStep: null });
+  return [];
+}
+
+/** Trả lời prompt replay: chọn mục tiêu mới, REPLAY_DIRECT hoặc REPLAY_CANCEL (quái vẫn tính là đã tấn công). */
+export function respondReplay(s: GameState, choice: number): void {
+  const at = s.attack!;
+  if (choice === REPLAY_CANCEL) {
+    s.log.push(`${name(s, at.attacker)} không tấn công nữa.`);
+    endAttack(s);
+    return;
+  }
+  at.target = choice === REPLAY_DIRECT ? null : choice;
+  at.replay = true;
+  at.defenders = monsters(s, (1 - s.turnPlayer) as PlayerId).length;
+  s.log.push(at.target === null ? `${name(s, at.attacker)} chuyển sang tấn công trực tiếp.` : `${name(s, at.attacker)} chuyển sang tấn công ${name(s, at.target)}.`);
+}
+
+function battleDamage(s: GameState, p: PlayerId, n: number): GameEvent[] {
+  if (n <= 0) return [];
+  s.players[p].lp = Math.max(0, s.players[p].lp - n);
+  s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);
+  return [{ type: 'battleDamage', player: p, amount: n }];
+}
+
+/** Quái có bị phá bởi chiến đấu không; bản OncePerTurn dùng lượt miễn phá (ghi battleIndestructibleUsedTurn). */
+function survives(s: GameState, uid: number): boolean {
+  if (hasStatic(s, uid, 'cannotBeDestroyedByBattle')) return true;
+  const c = s.cards[uid];
+  if (hasStatic(s, uid, 'cannotBeDestroyedByBattleOncePerTurn') && c.battleIndestructibleUsedTurn !== s.turn) {
+    c.battleIndestructibleUsedTurn = s.turn;
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Tính sát thương chiến đấu cho s.attack. Công đấu công: bên thấp hơn bị phá, chịu phần chênh lệch; bằng nhau thì cả hai
+ * bị phá (trừ khi cùng 0 ATK). Công đấu thủ: ATK > DEF phá quái thủ, chỉ gây sát thương khi có piercing; ATK < DEF người tấn
+ * công chịu chênh lệch. noBattleDamageInDef: quái thủ đó không để người điều khiển nó nhận sát thương chiến đấu.
+ */
+export function damageCalc(s: GameState): GameEvent[] {
+  const at = s.attack;
+  if (!at) return [];
+  const a = at.attacker;
+  const tp = s.cards[a].controller;
+  const opp = (1 - tp) as PlayerId;
+  const atk = currentAtk(s, a);
+  if (at.target === null) return battleDamage(s, opp, atk);
+  const t = at.target;
+  if (!onField(s, t, opp)) return []; // mục tiêu rời sân trong Damage Step: không tính
+  const events: GameEvent[] = [];
+  const lose: number[] = [];
+  if (s.cards[t].position === 'atk') {
+    const ta = currentAtk(s, t);
+    if (atk > ta) { events.push(...battleDamage(s, opp, atk - ta)); lose.push(t); }
+    else if (atk < ta) { events.push(...battleDamage(s, tp, ta - atk)); lose.push(a); }
+    else if (atk > 0) lose.push(t, a);
+  } else {
+    const td = currentDef(s, t);
+    if (atk > td) {
+      if (hasStatic(s, a, 'piercing') && !hasStatic(s, t, 'noBattleDamageInDef')) events.push(...battleDamage(s, opp, atk - td));
+      lose.push(t);
+    } else if (atk < td) events.push(...battleDamage(s, tp, td - atk));
+  }
+  // Xét miễn phá trước rồi mới đưa vào mộ: hai quái bị phá cùng lúc.
+  for (const u of lose.filter(u => !survives(s, u))) {
+    const c = s.cards[u];
+    events.push({ type: 'destroyed', player: c.controller, card: u, from: 'mmz' }, { type: 'destroyedByBattle', player: c.controller, card: u, from: 'mmz' });
+    s.log.push(`${name(s, u)} bị phá huỷ trong chiến đấu.`);
+    events.push(...moveCard(s, u, 'gy'));
+  }
+  return events;
+}

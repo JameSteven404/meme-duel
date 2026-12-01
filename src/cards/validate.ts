@@ -18,7 +18,7 @@ const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
-  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1,
+  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
@@ -135,6 +135,8 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.duration !== undefined && x.duration !== 'turn' && x.duration !== 'permanent') err(`${q}.duration`, 'không hợp lệ');
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
+    if (x.static !== undefined && !inSet(STATICS, x.static)) err(`${q}.static`, `static lạ: ${String(x.static)}`);
+    if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.token !== undefined) {

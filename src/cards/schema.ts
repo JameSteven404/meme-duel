@@ -101,7 +101,7 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame';
+  | 'winGame' | 'grantStatic';
 
 export type ActionDef = {
   type: ActionType;
@@ -114,6 +114,8 @@ export type ActionDef = {
   token?: { name: string; level: number; atk: number; def: number };
   position?: 'atk' | 'def';
   count?: number;
+  /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
+  static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
   condition?: Condition;
 };

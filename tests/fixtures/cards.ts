@@ -76,11 +76,11 @@ export const CARDS: CardDef[] = [
     effects: [{ type: 'activate', actions: [{ type: 'damage', amount: 800, side: 'opponent' }] }] },
   { id: 'tuyet-doi-dien-anh', name: 'Tuyệt đối điện ảnh', kind: 'spell', subtype: 'normal', tags: [],
     effects: [{ type: 'activate', actions: [{ type: 'draw', amount: 2, side: 'self' }, { type: 'discard', count: 1, side: 'self' }] }] },
-  // Chưa diễn tả: "Nếu là quái Cà Khịa, nó gây sát thương xuyên thủ" (chưa có action trao static).
   { id: 'dinh-noc', name: 'Đỉnh nóc kịch trần bay phấp phới', kind: 'spell', subtype: 'quickplay', tags: ['ca-khia'],
     effects: [{ type: 'activate', speed: 2,
       target: { select: 'chosen', count: 1, filter: { side: 'any', zone: 'mmz', kind: 'monster', faceUp: true } },
-      actions: [{ type: 'changeStat', stat: 'atk', amount: 1000, duration: 'turn', target: { select: 'chosen' } }] }] },
+      actions: [{ type: 'changeStat', stat: 'atk', amount: 1000, duration: 'turn', target: { select: 'chosen' } },
+        { type: 'grantStatic', static: 'piercing', duration: 'turn', target: { select: 'chosen', filter: { tag: 'ca-khia' } } }] }] },
   { id: 'block', name: 'Block', kind: 'spell', subtype: 'quickplay', tags: ['ai-hoi'],
     effects: [{ type: 'activate', speed: 2,
       target: { select: 'chosen', count: 1, filter: { side: 'opponent', zone: 'mmz', kind: 'monster', faceUp: true } },

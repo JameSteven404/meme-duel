@@ -2,6 +2,7 @@ import { canActivate } from './activate';
 import { IllegalActionError } from './apply';
 import { runAction } from './effects/actions';
 import { defOf } from './effects/filter';
+import { passBattleWindow } from './battle';
 import { advancePhase } from './phases';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
@@ -14,7 +15,7 @@ export function givePriority(s: GameState, p: PlayerId): void {
   s.prompt = { id: s.nextUid++, player: p, kind: 'priority', options: [], min: 0, max: 0 };
 }
 
-const hasResponse = (s: GameState, p: PlayerId): boolean =>
+export const hasResponse = (s: GameState, p: PlayerId): boolean =>
   Object.values(s.cards).some(c => c.controller === p && defOf(s, c.uid).effects.some((_, i) => canActivate(s, p, c.uid, i)));
 
 /** Người có lượt muốn đổi pha: đối thủ có hiệu ứng Speed ≥ 2 dùng được thì hỏi priority trước, không thì đổi pha ngay. */
@@ -32,7 +33,7 @@ export function requestNextPhase(s: GameState): GameEvent[] {
 }
 
 /**
- * Người giữ priority bỏ qua. Chain trống (cửa sổ trước khi đổi pha): đổi pha.
+ * Người giữ priority bỏ qua. Chain trống: cửa sổ của đòn tấn công thì đi tiếp (battle.ts), không thì đổi pha.
  * Chain có link: cần hai lần pass liên tiếp mới resolve. Người còn lại không có gì dùng được thì coi như pass luôn.
  */
 export function pass(s: GameState, p: PlayerId): GameEvent[] {
@@ -40,7 +41,7 @@ export function pass(s: GameState, p: PlayerId): GameEvent[] {
   s.prompt = null;
   s.priority = null;
   s.log.push(`Người chơi ${p + 1} bỏ qua.`);
-  if (!s.chain.length) return advancePhase(s);
+  if (!s.chain.length) return s.attack ? passBattleWindow(s, p) : advancePhase(s);
   s.passes++;
   const other = (1 - p) as PlayerId;
   s.priority = other; // canActivate chỉ cho người giữ priority

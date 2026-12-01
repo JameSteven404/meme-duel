@@ -231,6 +231,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
       }
       break;
+    case 'grantStatic':
+      // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
+      for (const u of onField)
+        if (a.static && (!a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source)))
+          (s.cards[u].grants ??= []).push({ k: a.static, untilTurn: a.duration === 'turn' ? s.turn : null });
+      break;
     case 'addCounter':
       for (const u of a.target ? onField : [ctx.source]) if (s.cards[u]) s.cards[u].counters += amount();
       break;
@@ -246,8 +252,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) s.cards[u].negatedUntilTurn = a.duration === 'turn' ? s.turn : Number.MAX_SAFE_INTEGER;
       break;
     case 'negateAttack':
-      if (s.attack) s.log.push('Đòn tấn công bị vô hiệu.');
-      s.attack = null;
+      if (s.attack) {
+        s.log.push('Đòn tấn công bị vô hiệu.');
+        Object.assign(s, { attack: null, battleStep: 'battle', damageStep: null }); // kể cả khi đang ở Damage Step
+      }
       break;
     case 'endBattlePhase':
       if (s.phase === 'battle') Object.assign(s, { battleStep: 'end', damageStep: null, attack: null });

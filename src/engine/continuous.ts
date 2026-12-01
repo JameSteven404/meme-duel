@@ -64,7 +64,9 @@ export const currentDef = (s: GameState, uid: number): number => stat(s, uid, 'd
  * có target.filter thì trao cho mọi lá khớp filter (nhìn từ người điều khiển lá nguồn).
  */
 export function hasStatic(s: GameState, uid: number, k: StaticDef): boolean {
-  if (!s.cards[uid]) return false;
+  const c = s.cards[uid];
+  if (!c) return false;
+  if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn))) return true;
   return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k) &&
     (eff.target?.filter ? matches(s, s.cards[src].controller, uid, eff.target.filter, src) : src === uid));
 }

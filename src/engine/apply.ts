@@ -1,4 +1,5 @@
 import { activate, continueActivation } from './activate';
+import { battleTick, declareAttack, respondReplay } from './battle';
 import { pass, requestNextPhase } from './chain';
 import { seqsOf } from './effects/actions';
 import { advancePhase } from './phases';
@@ -39,6 +40,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     case 'changePosition':
       events = changePosition(s, p, a.uid);
       break;
+    case 'attack':
+      events = declareAttack(s, p, a.attacker, a.target);
+      break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
       break;
@@ -46,14 +50,27 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       throw new IllegalActionError(`Hành động "${a.type}" chưa được hỗ trợ.`);
   }
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
-  // Pass chỉ trả priority (chain chưa resolve) thì cửa sổ phản hồi link trên cùng vẫn mở.
-  if (a.type !== 'respond' && !(a.type === 'pass' && s.chain.length)) s.eventsThisStep = events;
+  // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
+  if (a.type !== 'respond' && !(a.type === 'pass' && (s.chain.length || s.prompt?.kind === 'priority'))) s.eventsThisStep = events;
   checkSpecialWin(s); // thắng đặc biệt chạy ngay, không qua chain
+  settle(s, events);
+  // Đòn tấn công đang diễn ra và không còn gì chờ: mở cửa sổ của bước hiện tại, không ai dùng gì thì đi tiếp.
+  while (s.attack && s.winner === null && !s.prompt && !s.chain.length && !s.pendingTriggers.length) {
+    const ev = battleTick(s);
+    if (!ev.length && s.prompt) break; // đã trao priority / hỏi replay: giữ event cũ cho cửa sổ phản hồi
+    events.push(...ev);
+    s.eventsThisStep = ev;
+    settle(s, ev);
+  }
+  return { state: s, events };
+}
+
+/** checkWin, rồi xếp trigger của các event vừa xảy ra lên chain. */
+function settle(s: GameState, events: GameEvent[]): void {
   checkWin(s);
   collectTriggers(s, events, lastStepStart(events));
   buildTriggerChain(s);
   checkWin(s); // cost của trigger có thể đổi LP
-  return { state: s, events };
 }
 
 function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]): GameEvent[] {
@@ -79,6 +96,9 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       continueActivation(s);
       return [];
     }
+    case 'replay':
+      respondReplay(s, choice[0]);
+      return [];
     case 'optionalTrigger':
     case 'triggerOrder':
       respondTrigger(s, pr.kind, pr.options, choice);
