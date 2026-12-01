@@ -703,11 +703,11 @@ m('OP11', 'Cảm Ơn Vì Đã Yêu Thương Em', 4, 1900, 0, [rep(P.x('lá luffy
 m('OP12', 'Buggy Sống Sót Trước Ba Đô Đốc', 2, 500, 500, [rep(P.negMon(), 0.2, 'đồng xu, khi bị nhắm'), BT(2), P.x('tag chéo', 100)]);
 m('OP13', 'Râu Đen Viết Luận', 5, 2100, 1600, [rep(P.x('bốc 1 bỏ 1 + 1 Tín chỉ', 200), 1.5), rep(P.atkSelf(500), 0.2), P.x('tag chéo', 100)]);
 s('OP14', 'The One Piece Is Real!', 'spell', 'field', [P.atkTeam(200), rep(BT(1), 1.5), P.search(1)],
-  { text: 'Bản đã áp (chỉ tìm Trái Ác Quỷ khi kích hoạt) vẫn +17%: Phép Sân tìm bài + tăng ATK + Truy nã. Quái mu-rom +200 → +100 ATK.', p: [P.atkTeam(100), rep(BT(1), 1.5), P.search(1)] });
+  { pending: false, text: 'Đã áp ở 3e4ea97: Bản đã áp (chỉ tìm Trái Ác Quỷ khi kích hoạt) vẫn +17%: Phép Sân tìm bài + tăng ATK + Truy nã. Quái mu-rom +200 → +100 ATK.', p: [P.atkTeam(100), rep(BT(1), 1.5), P.search(1)] });
 s('OP15', 'Gomu Gomu no Mi', 'spell', 'equip', [P.atkSelf(500), rep(P.x('không chết trong chiến đấu với quái không mang Truy nã', 400), 0.9), P.x('Sợ nước', -50)],
-  { text: 'Bản đã áp vẫn +32%: +500 ATK cộng gần như bất tử trong chiến đấu (đối thủ hiếm khi có Truy nã). +500 → +300 ATK.', p: [P.atkSelf(300), rep(P.x('không chết trong chiến đấu với quái không mang Truy nã', 400), 0.9), P.x('Sợ nước', -50)] });
+  { pending: false, text: 'Đã áp ở 3e4ea97: Bản đã áp vẫn +32%: +500 ATK cộng gần như bất tử trong chiến đấu (đối thủ hiếm khi có Truy nã). +500 → +300 ATK.', p: [P.atkSelf(300), rep(P.x('không chết trong chiến đấu với quái không mang Truy nã', 400), 0.9), P.x('Sợ nước', -50)] });
 s('OP16', 'Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi', 'spell', 'equip', [P.atkSelf(500), P.unaffTrap(), P.x('Sợ nước', -50), BT(0.7)],
-  { text: 'Bản đã áp vẫn +24%. +500 → +300 ATK (giữ miễn Bẫy).', p: [P.atkSelf(300), P.unaffTrap(), P.x('Sợ nước', -50), BT(0.7)] });
+  { pending: false, text: 'Đã áp ở 3e4ea97: Bản đã áp vẫn +24%. +500 → +300 ATK (giữ miễn Bẫy).', p: [P.atkSelf(300), P.unaffTrap(), P.x('Sợ nước', -50), BT(0.7)] });
 s('OP17', 'Sao Không Thả Nổi Mà Chill?', 'spell', 'quickplay', [P.x('bỏ Sợ nước + không chết trong chiến đấu 1 lượt, hoặc lấy lại 1 Trái', 400)]);
 s('OP18', 'God Usopp', 'trap', 'normal', [P.reveal(), P.negAttack(), rep(BT(2), 0.4)]);
 s('OP19', 'Galaxy Impact', 'spell', 'quickplay', [rep(P.x('không chết + xuyên giáp + phá được quái "không bị phá"', 700), 0.8)], { note: '+24%: Phép Nhanh chỉ cho quái one-piece; chấp nhận.' });

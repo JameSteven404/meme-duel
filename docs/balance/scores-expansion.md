@@ -1331,9 +1331,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | OP11 | Cảm Ơn Vì Đã Yêu Thương Em | Q L4 | 2500 | 2588 | +4% | — | 2588 | +4% | ổn |
 | OP12 | Buggy Sống Sót Trước Ba Đô Đốc | Q L2 | 1300 | 1170 | -10% | — | 1170 | -10% | ổn |
 | OP13 | Râu Đen Viết Luận | Q L5 | 3000 | 3370 | +12% | — | 3370 | +12% | ổn |
-| OP14 | The One Piece Is Real! | Phép field | 650 | 760 | +17% | **Chờ áp:** Bản đã áp (chỉ tìm Trái Ác Quỷ khi kích hoạt) vẫn +17%: Phép Sân tìm bài + tăng ATK + Truy nã. Quái mu-rom +200 → +100 ATK. → sau khi áp: 680 (+5%) | 760 | +17% | mạnh |
-| OP15 | Gomu Gomu no Mi | Phép equip | 500 | 660 | +32% | **Chờ áp:** Bản đã áp vẫn +32%: +500 ATK cộng gần như bất tử trong chiến đấu (đối thủ hiếm khi có Truy nã). +500 → +300 ATK. → sau khi áp: 520 (+4%) | 660 | +32% | RẤT MẠNH |
-| OP16 | Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi | Phép equip | 500 | 620 | +24% | **Chờ áp:** Bản đã áp vẫn +24%. +500 → +300 ATK (giữ miễn Bẫy). → sau khi áp: 480 (-4%) | 620 | +24% | mạnh |
+| OP14 | The One Piece Is Real! | Phép field | 650 | 760 | +17% | Đã áp ở 3e4ea97: Bản đã áp (chỉ tìm Trái Ác Quỷ khi kích hoạt) vẫn +17%: Phép Sân tìm bài + tăng ATK + Truy nã. Quái mu-rom +200 → +100 ATK. | 680 | +5% | ổn |
+| OP15 | Gomu Gomu no Mi | Phép equip | 500 | 660 | +32% | Đã áp ở 3e4ea97: Bản đã áp vẫn +32%: +500 ATK cộng gần như bất tử trong chiến đấu (đối thủ hiếm khi có Truy nã). +500 → +300 ATK. | 520 | +4% | ổn |
+| OP16 | Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi | Phép equip | 500 | 620 | +24% | Đã áp ở 3e4ea97: Bản đã áp vẫn +24%. +500 → +300 ATK (giữ miễn Bẫy). | 480 | -4% | ổn |
 | OP17 | Sao Không Thả Nổi Mà Chill? | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
 | OP18 | God Usopp | Bẫy normal | 550 | 530 | -4% | — | 530 | -4% | ổn |
 | OP19 | Galaxy Impact | Phép quickplay | 450 | 560 | +24% | +24%: Phép Nhanh chỉ cho quái one-piece; chấp nhận. | 560 | +24% | mạnh |
@@ -2924,7 +2924,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 11 — Hệ Project Sekai | 36 | +1% | 2 → 2 | 2 |
 | Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 8 → 5 | 4 |
 | Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 5 → 5 | 0 |
-| Mở rộng 15 — Hệ One Piece | 28 | +7% | 5 → 5 | 3 |
+| Mở rộng 15 — Hệ One Piece | 28 | +4% | 5 → 2 | 3 |
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 5 → 5 | 0 |
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 5 → 5 | 1 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 13 → 13 | 0 |
