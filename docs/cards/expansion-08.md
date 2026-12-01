@@ -29,7 +29,7 @@ Khác Mèo (Synchro + loại bỏ tạm): F1 xoay vòng bằng trả quái về 
 | F1-3 | Lốp Mềm | Phép Trang bị | — | Chỉ trang bị cho quái F1: +800 ATK. Ở Standby Phase thứ 2 của bạn kể từ khi trang bị: phá lá này ("mòn lốp"). | Chiến thuật lốp mềm [KĐ] |
 | F1-4 | Lốp Cứng | Phép Trang bị | — | Chỉ trang bị cho quái F1: +300 ATK, và quái đó không bị phá bởi hiệu ứng của đối thủ. | Chiến thuật lốp cứng, chạy một lần dừng [KĐ] |
 | F1-5 | DRS | Phép Trang bị | — | Chỉ trang bị cho quái F1: nếu đối thủ điều khiển nhiều quái hơn bạn, quái đó được tấn công 2 lần mỗi Battle Phase. | Cánh gió mở DRS để vượt [KĐ] |
-| F1-6 | Safety Car | Phép Nhanh | — | Trả 1000 LP. Chỉ dùng trong Battle Phase: kết thúc Battle Phase. | Xe an toàn ra đường đua [KĐ] |
+| F1-6 | Safety Car | Phép Nhanh | — | Chỉ dùng trong Battle Phase. Tới hết lượt: không quái nào được tấn công trực tiếp, và mỗi quái chỉ được tấn công 1 lần ("xe an toàn dẫn đoàn"). | Xe an toàn ra đường đua [KĐ] |
 | F1-7 | We Are Checking | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng của quái: hiệu ứng đó không giải quyết ngay mà bị hoãn tới End Phase ("đang kiểm tra"). Nếu quái đó rời sân trước End Phase, hiệu ứng không áp dụng. | Câu radio Ferrari "We are checking", gắn với meme "Ferrari clown pitwall" [F1][F3] |
 | F1-8 | Plan B | Phép Nhanh | — | Khi một lá của bạn bị vô hiệu: thêm 1 lá cùng tên từ bộ lên tay. | Meme "Plan B" về chiến thuật đổi phút chót của Ferrari [F3] |
 | F1-9 | Ferrari Clown Pitwall | Bẫy Duy trì | — | Trong lượt của đối thủ, lá thứ 2 mà đối thủ kích hoạt bị vô hiệu ("chiến thuật hề"). Ở End Phase đầu tiên của đối thủ kể từ khi kích hoạt: phá lá này. | Ảnh pit wall Ferrari bị vẽ mặt hề [F1] |
