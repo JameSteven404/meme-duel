@@ -1,0 +1,91 @@
+# Meme Duel — Mở rộng 08: Hệ F1 (bản nháp để duyệt)
+
+Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 Extra)
+
+**Cách hiểu "F1":** đua xe Formula 1. Tìm "meme F1 Việt Nam" không ra meme Việt nào dùng "F1" theo nghĩa F0/F1 thời COVID; kết quả chỉ là định nghĩa y tế [F7]. Nên giữ nghĩa đua xe, không cần hỏi lại.
+
+**Về link pin:** lượt này trình duyệt không hiển thị được lưới ảnh Pinterest; cửa sổ Chrome có thể đang bị thu nhỏ. Tìm `site:pinterest.com` cũng không trả về pin F1 nào. Vì vậy mỗi lá ghi nguồn Know Your Meme, formula1.com, TV Tropes hoặc ghi [KĐ]; card-images nên tìm ảnh theo mô tả. Muốn có link pin thì mở lại Chrome cho phiên này duyệt lại Pinterest.
+
+---
+
+## Hệ F1 — tag `f1` (Synchro + "lốp / pit stop / DRS")
+
+**Lối chơi:** một đội đua.
+- **Tuner "Kỹ Sư Đường Đua"** cộng quái "xe/tay đua" thành Synchro.
+- **Lốp** là Phép Trang bị có hạn dùng: lốp mềm mạnh nhưng mòn nhanh, lốp cứng yếu nhưng bền. Hạn dùng tính bằng counter Vòng.
+- **Pit stop** trả quái về tay rồi gọi lại, để reset hiệu ứng và thay lốp.
+- **DRS** cho tấn công thêm khi đối thủ đông quái hơn.
+- **Safety car** huỷ Battle Phase.
+- Đối thủ bị dính **"chiến thuật Ferrari"**: hiệu ứng bị hoãn, lá bị huỷ.
+
+Khác Mèo (Synchro + loại bỏ tạm): F1 xoay vòng bằng trả quái về tay và Phép Trang bị có hạn.
+**Thuộc tính:** Gió · **Tộc:** Tay Đua
+**Counter Vòng:** đặt lên Phép Trang bị "Lốp…" ở mỗi Standby Phase của bạn. Đủ số vòng thì lốp mòn: phá lá lốp.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| F1-1 | Kỹ Sư Đường Đua | Tuner | L2 800/600 | Khi được triệu hồi: thêm 1 lá "Lốp…" hoặc "Box, Box" từ bộ lên tay. | Kỹ sư radio đội đua [KĐ] |
+| F1-2 | Box, Box | Phép Nhanh | — | Trả 1 quái F1 của bạn về tay ("vào pit"). Rồi triệu hồi đặc biệt 1 quái F1 khác có cùng sao từ tay. | Câu radio "box, box" gọi vào pit [KĐ][F3] |
+| F1-3 | Lốp Mềm | Phép Trang bị | — | Chỉ trang bị cho quái F1: +800 ATK. Ở Standby Phase thứ 2 của bạn kể từ khi trang bị: phá lá này ("mòn lốp"). | Chiến thuật lốp mềm [KĐ] |
+| F1-4 | Lốp Cứng | Phép Trang bị | — | Chỉ trang bị cho quái F1: +300 ATK, và quái đó không bị phá bởi hiệu ứng của đối thủ. | Chiến thuật lốp cứng, chạy một lần dừng [KĐ] |
+| F1-5 | DRS | Phép Trang bị | — | Chỉ trang bị cho quái F1: nếu đối thủ điều khiển nhiều quái hơn bạn, quái đó được tấn công 2 lần mỗi Battle Phase. | Cánh gió mở DRS để vượt [KĐ] |
+| F1-6 | Safety Car | Phép Nhanh | — | Chỉ dùng trong Battle Phase: kết thúc Battle Phase. Tới hết lượt kế tiếp của đối thủ, không bên nào được tấn công trực tiếp. | Xe an toàn ra đường đua [KĐ] |
+| F1-7 | We Are Checking | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng của quái: hiệu ứng đó không giải quyết ngay mà bị hoãn tới End Phase ("đang kiểm tra"). Nếu quái đó rời sân trước End Phase, hiệu ứng không áp dụng. | Câu radio Ferrari "We are checking", gắn với meme "Ferrari clown pitwall" [F1][F3] |
+| F1-8 | Plan B | Phép Nhanh | — | Khi một lá của bạn bị vô hiệu: thêm 1 lá cùng tên từ bộ lên tay. | Meme "Plan B" về chiến thuật đổi phút chót của Ferrari [F3] |
+| F1-9 | Ferrari Clown Pitwall | Bẫy Duy trì | — | Mỗi lượt, lá thứ 2 mà đối thủ kích hoạt bị vô hiệu ("chiến thuật hề"). Ở End Phase thứ 2 của đối thủ kể từ khi kích hoạt: phá lá này. | Ảnh pit wall Ferrari bị vẽ mặt hề [F1] |
+| F1-10 | Leave Me Alone, I Know What I'm Doing | Q | L5 2100/1500 | Lá này không bị ảnh hưởng bởi hiệu ứng của lá Phép/Bẫy, kể cả của bạn, trừ Phép Trang bị "Lốp…" và "DRS". | Câu radio nổi tiếng của Kimi Räikkönen (Abu Dhabi 2012) [F3] |
+| F1-11 | Bwoah | Tuner | L3 1000/1000 | Khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu: bạn bốc 1 lá, rồi hiệu ứng đó vẫn áp dụng bình thường ("bwoah, kệ"). | Tiếng "bwoah" kiểu Kimi trước khi trả lời phỏng vấn [F3][KĐ] |
+| F1-12 | Bỏ Đua Đi Du Thuyền | Phép Nhanh | — | Khi một quái F1 của bạn sắp bị phá: trả nó về tay thay vào đó, rồi hồi 1000 LP. | Kimi bỏ cuộc ở Monaco rồi đi thẳng lên du thuyền [F2] |
+| F1-13 | GP2 Engine, GP2! | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công quái F1: ATK quái đó thành một nửa ATK gốc tới hết Damage Step ("động cơ GP2"). | Câu radio của Fernando Alonso (Suzuka 2015) [F3] |
+| F1-14 | Ghế Phơi Nắng Bên Đường Đua | Q · **Tag:** `toang` | L4 1200/2000 | Lần đầu mỗi lượt lá này ở thế thủ bị tấn công: hồi 300 LP ("xe hỏng thì ra ghế ngồi"). Lá này cũng là quái Toang. **Liên kết F1 × Toang.** | Alonso ngồi ghế phơi nắng khi xe hỏng ở Brazil 2015 [F2] |
+| F1-15 | Smooth Operator | Q | L4 1700/1100 | Nếu đối thủ chỉ điều khiển quái ở thế thủ, lá này có thể tấn công trực tiếp. | Câu hát "Smooth operator" của Carlos Sainz [KĐ] |
+| F1-16 | Is It Hammer Time? | Phép Nhanh | — | Chỉ dùng trong Battle Phase: 1 quái F1 +1000 ATK tới hết lượt. Ở End Phase, ATK gốc của nó giảm 500 ("vắt kiệt lốp"). | Hamilton hỏi "Is it hammer time?", pit wall trả lời "We are checking" [F1] |
+| F1-17 | Simply Lovely | Q | L7 2700/2000 | Khi lá này phá một quái trong chiến đấu: bốc 1 lá. | Câu radio "Simply lovely" của Max Verstappen [KĐ] |
+| F1-18 | Toto Đập Bàn | Bẫy Thường | — | Khi quái F1 của bạn bị phá: phá 1 Phép/Bẫy của đối thủ ("đập tai nghe"). | Toto Wolff đập bàn hoặc tai nghe trong gara [KĐ] |
+| F1-19 | Is That Glock? | Phép Nhanh | — | Chỉ dùng khi LP đối thủ từ 1000 trở xuống: 1 quái F1 được tấn công trực tiếp thêm 1 lần ở lượt này ("vượt ở khúc cua cuối"). | Câu bình luận vượt xe ở khúc cua cuối Brazil 2008 [KĐ] |
+| F1-20 | Leclerc Khóc Rồi Đua Tiếp | Q · **Tag:** `lat-keo` | L4 1500/1300 | Khi LP bạn thấp hơn đối thủ: lá này +1000 ATK. Lá này cũng là quái Lật Kèo. **Liên kết F1 × Lật Kèo.** | Meme Charles Leclerc buồn bã sau những lần chiến thuật hỏng [F3] |
+| F1-21 | Vòng Phân Hạng | Phép Thường | — | Thêm 1 quái F1 từ bộ lên tay. Lượt này quái đó có thể được Triệu hồi Thường mà không cần tế ("xuất phát từ pole"). | Meme "F1" của mạng Trung Quốc (2024): video vòng phân hạng từ trên xe, dùng để chỉ "nhanh" [F4] |
+| **F1-E1** | Xe Đua Công Thức 1 | Synchro L6 | 2400/1800 | 1 Tuner + 1+ quái F1. Nếu lá này được trang bị "DRS", nó được tấn công 3 lần thay vì 2. | — |
+| **F1-E2** | Pit Crew Hai Giây | Synchro L4 | 1800/1200 | 1 Tuner + 1 quái. Nhanh (1 lần/lượt): trả 1 quái F1 khác của bạn về tay, rồi triệu hồi đặc biệt nó trở lại ("thay lốp trong 2 giây"). | Pit stop dưới 2 giây [KĐ] |
+| **F1-E3** | Drive To Survive | Synchro L7 | 2600/2200 | 1 Tuner + 1+ quái F1. Khi được Synchro Summon: thêm 1 lá F1 từ mộ lên tay. Lượt này quái F1 khác của bạn không bị phá. | Phim tài liệu *Drive to Survive* làm F1 nổi trên mạng [KĐ] |
+| **F1-E4** | Nhà Vô Địch Thế Giới | Synchro L9 | 3100/2500 | 1 Tuner + 2+ quái F1. Không bị ảnh hưởng bởi hiệu ứng của quái đối thủ có ATK thấp hơn lá này. | Chức vô địch thế giới [KĐ] |
+| **F1-E5** | Cờ Ca-rô Về Đích | Synchro L8 | 2800/2000 | 1 Tuner + 1+ quái F1. Nếu đối thủ điều khiển ít quái hơn bạn, đối thủ không thể kích hoạt Bẫy khi lá này tấn công. | Cờ ca-rô kết thúc chặng đua [KĐ] |
+
+## Lá mình lo bị quá mạnh
+- **F1-7 We Are Checking:** hoãn hiệu ứng tới End Phase. Có thể vô hiệu hoá hẳn các hiệu ứng "chỉ dùng trong Battle Phase".
+- **F1-9 Ferrari Clown Pitwall:** mỗi lượt vô hiệu lá thứ 2 của đối thủ, kéo dài 2 lượt.
+- **F1-5 DRS + F1-E1:** tấn công 3 lần.
+- **F1-10:** gần như miễn mọi Phép/Bẫy.
+
+## Action engine cần thêm (ngoài các file trước)
+
+| Tên | Kiểu | Dùng ở | Mô tả |
+|---|---|---|---|
+| `delayEffectToEndPhase` | action | F1-7 | Hoãn giải quyết một hiệu ứng tới End Phase; nếu nguồn rời sân thì huỷ. |
+| `negateNthActivation` | static | F1-9 | Vô hiệu lá thứ n đối thủ kích hoạt mỗi lượt. |
+| `halveOriginalAtk` | action | F1-13 | Đặt ATK bằng nửa ATK gốc. |
+| `extraAttack(n)` có điều kiện | static | F1-5, F1-E1 | Tấn công n lần khi thoả điều kiện (đối thủ đông quái hơn). |
+| `reduceOriginalAtk` | action | F1-16 | Giảm ATK gốc vĩnh viễn. |
+| `summonWithoutTributeThisTurn` cho lá vừa tìm | static | F1-21 | Lá vừa thêm lên tay được Triệu hồi Thường không cần tế trong lượt này. |
+| `unaffectedBySpellTrap` trừ filter | static | F1-10 | Miễn hiệu ứng Phép/Bẫy, trừ các lá khớp filter. |
+
+## Meme F1 đã cân nhắc nhưng loại
+
+| Meme | Lý do |
+|---|---|
+| "We look like a bunch of w*nkers" (Guenther Steiner) | Câu gốc tục, mà tên lá phải giữ nguyên câu. |
+| "No Michael, no!" (Abu Dhabi 2021) | Gắn với tranh cãi trọng tài, nhắm vào một quan chức có thật. Dễ thành công kích cá nhân. |
+| "Mazespin" | Chế giễu lỗi của một tay đua cụ thể, kèm tranh cãi chính trị quanh gia đình người này. |
+| "Multi 21" | Mâu thuẫn nội bộ đồng đội, chưa nghĩ ra hiệu ứng vui mà không đẩy chuyện riêng. |
+| Steiner trượt băng, "Shoey" (uống rượu từ giày) | Vui nhưng hiệu ứng khó tách khỏi lá đã có. "Shoey" lại liên quan rượu bia. |
+| F0/F1 thời COVID | Không thấy dùng làm meme F1. Đề tài dịch bệnh cũng không hợp làm trò đùa. |
+
+## Nguồn
+- [F1] Know Your Meme, "Ferrari Clown Pitwall" (câu "We are checking"): https://knowyourmeme.com/memes/ferrari-clown-pitwall
+- [F2] Formula1.com, "21 times F1 gave us meme-worthy moments" (Kimi đi thuyền, Alonso ghế phơi nắng): https://www.formula1.com/en/latest/article/watch-from-raikkonen-on-a-boat-to-alonso-in-a-deck-chair-21-times-f1-gave-us.2yPN7YfpJCFiiRuH5GaF5Z
+- [F3] TV Tropes, "Memes / Formula One" và "Formula One Drivers": https://tvtropes.org/pmwiki/pmwiki.php/Memes/FormulaOne · https://tvtropes.org/pmwiki/pmwiki.php/Memes/FormulaOneDrivers
+- [F4] Moegirlpedia, "F1 meme" (trào lưu mạng Trung Quốc 2024): https://zh.moegirl.org.cn/F1_meme
+- [F5] Know Your Meme, "21 memes from the Imola Grand Prix": https://knowyourmeme.com/editorials/21-memes-from-the-imola-grand-prix-for-fans-of-formula-1
+- [F6] GPFans, "F1 Twitter's best Ferrari memes 2022": https://www.gpfans.com/en/f1-news/98316/f1-twitter-best-ferrari-memes-2022
+- [F7] Báo Quốc tế, định nghĩa F0/F1 của Bộ Y tế (để loại nghĩa COVID): https://baoquocte.vn/bo-y-te-dua-dinh-nghia-moi-nhat-ve-f0-f1-169503.html
+- [KĐ] Câu radio hoặc khoảnh khắc nổi tiếng của F1; phiên này không mở bài nguồn riêng.
