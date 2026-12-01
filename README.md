@@ -1,5 +1,7 @@
 # Meme Duel
 
+🇻🇳 Tiếng Việt · 🇬🇧 [English](README.en.md)
+
 Game đấu bài **meme** chạy trên web, theo đúng luật Yu-Gi-Oh! (Master Rule), chơi với bạn bè qua mạng bằng mã phòng. Mỗi lá bài là một meme Việt hoặc quốc tế, và hiệu ứng của lá chính là câu đùa của meme đó. Ví dụ "Tôi hỏi" vô hiệu hoá "Ai hỏi", còn "Thì?" đi cùng "Mặt cười :)" thì ATK tăng vọt.
 
 > Dự án **phi lợi nhuận, mã nguồn mở**, làm để giải trí. Mời mọi người cùng góp meme, lá bài, hệ mới, hiệu ứng và giao diện.
@@ -10,12 +12,15 @@ Game đấu bài **meme** chạy trên web, theo đúng luật Yu-Gi-Oh! (Master
 
 | Phần | Trạng thái |
 |---|---|
-| Kho bài (~400 lá, 5 hệ Việt + nhiều hệ mở rộng) | ✅ có list, đã cân bằng sơ bộ: [`docs/card-list-v1.md`](docs/card-list-v1.md), [`docs/cards/`](docs/cards/) |
-| Engine luật (TypeScript, có test) | 🚧 đang code: [`src/engine/`](src/engine/) |
-| Giao diện (khung lá, trận đấu, xây bộ, tạo bài) | 🎨 prototype: [`design/`](design/), [`src/ui/`](src/ui/) |
-| Hoạt ảnh triệu hồi kiểu Master Duel | 🚧 đang làm: `design/fx/` |
-| Mở pack (gacha) + lá bóng/holo | 🔬 đang nghiên cứu: `docs/gacha/` |
-| Chơi qua mạng (PeerJS + TURN) | ⏳ chưa làm |
+| Kho bài (~1.340 lá, hơn 30 hệ) | ✅ đã chốt, đang cân bằng: [`docs/card-list-v1.md`](docs/card-list-v1.md), [`docs/cards/`](docs/cards/), [`docs/balance/`](docs/balance/) |
+| Engine luật (TypeScript, có test) | ✅ lõi luật, chain/SEGOC, Dung hợp, Nghi lễ · 🚧 Synchro/Xyz · ⏳ Pendulum/Link: [`src/engine/`](src/engine/) |
+| Khung lá và giao diện (trận đấu, xây bộ, tạo bài, kho bài) | 🎨 đang đánh bóng: [`design/`](design/), [`src/ui/`](src/ui/) |
+| Hoạt ảnh triệu hồi kiểu Master Duel | 🎨 đang đánh bóng: `design/fx/` |
+| Mở pack (gacha), độ hiếm, lá holo | ✅ prototype: `docs/gacha/`, `design/gacha/` |
+| Tiền tệ trong game (không tiền thật) | ✅ prototype: `docs/economy/` |
+| Đấu với bot | 🚧 đang làm: `design/play.html` |
+| Chơi qua mạng (PeerJS + TURN) | 🚧 đang làm: `src/net/` |
+| Ảnh lá bài | 🖼️ đang duyệt: `design/images-review.html` |
 
 Thiết kế tổng thể nằm ở [`docs/superpowers/specs/2026-12-01-meme-duel-design.md`](docs/superpowers/specs/2026-12-01-meme-duel-design.md).
 

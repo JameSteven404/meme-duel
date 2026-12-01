@@ -1,5 +1,9 @@
 # Đóng góp cho Meme Duel
 
+🇻🇳 Tiếng Việt · 🇬🇧 [English](CONTRIBUTING.en.md)
+
+> **Kho bài đang tạm đóng băng** (khoảng 1.340 lá) để cân bằng và đánh bóng. Ý tưởng lá hay hệ mới vẫn có thể mở issue để xét khi mở lại.
+
 Cảm ơn bạn ghé qua! Mọi kiểu đóng góp đều quý: meme mới, lá bài, hệ mới, chỉnh cân bằng, sửa luật, giao diện, hoạt ảnh, dịch, báo lỗi.
 
 ## Bắt đầu nhanh
