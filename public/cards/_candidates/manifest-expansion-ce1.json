@@ -1,0 +1,1876 @@
+{
+ "cards": [
+  {
+   "id": "bobrito-bandito",
+   "code": "CE1-BR1",
+   "name": "Bobrito Bandito",
+   "meme": "Hải ly đội mũ cầm súng nước, nhân vật Brainrot [KĐ]",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "bobrito-bandito",
+    "name": "Bobrito Bandito",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian Brainrot (AI, 2025): hải ly đội mũ phớt cầm súng.",
+   "candidates": [
+    {
+     "file": "bobrito-bandito-1.webp",
+     "url": "https://i.imgflip.com/a37alp.png",
+     "page": "https://imgflip.com/memesearch?q=bobrito+bandito",
+     "license": null,
+     "note": "Template imgflip 'Bobrito Bandito': hải ly mặc áo khoác, mũ phớt, cầm súng tommy, nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 370,
+     "height": 588,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38112,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "orangutini-ananassini",
+   "code": "CE1-BR2",
+   "name": "Orangutini Ananassini",
+   "meme": "Đười ươi thân quả dứa [KĐ]",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "orangutini-ananassini",
+    "name": "Orangutini Ananassini",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian Brainrot (AI, 2025): đười ươi có thân quả dứa.",
+   "candidates": [
+    {
+     "file": "orangutini-ananassini-1.webp",
+     "url": "https://i.imgflip.com/a3kyq5.png",
+     "page": "https://imgflip.com/memesearch?q=orangutini",
+     "license": null,
+     "note": "Template imgflip 'Orangutini Ananasini': đười ươi mình quả dứa, nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 303,
+     "height": 391,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33154,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tric-trac-baraboom",
+   "code": "CE1-BR3",
+   "name": "Tric Trac Baraboom",
+   "meme": "Nhân vật Brainrot tiếng nổ \"baraboom\" [KĐ]",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "tric-trac-baraboom",
+    "name": "Tric Trac Baraboom",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian Brainrot (AI, 2025) 'Tric Trac Barabum'.",
+   "candidates": [
+    {
+     "file": "tric-trac-baraboom-1.webp",
+     "url": "https://i.imgflip.com/a2o220.png",
+     "page": "https://imgflip.com/memesearch?q=tric+trac",
+     "license": null,
+     "note": "Template imgflip 'Tric Trac Barabum': sinh vật xanh dạng bí/khủng long chân người, nền đen. Chưa đối chiếu được nguồn thứ hai về hình dạng.",
+     "seen": true,
+     "context": null,
+     "width": 488,
+     "height": 664,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65824,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "udin-din-din-din-dun",
+   "code": "CE1-BR4",
+   "name": "Udin Din Din Din Dun",
+   "meme": "Nhân vật Brainrot lặp âm \"din din\" [KĐ]",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "udin-din-din-din-dun",
+    "name": "Udin Din Din Din Dun",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat"
+    ]
+   },
+   "origin": "Nhân vật Italian Brainrot (AI, 2025): quả cam cơ bắp đi giày, tiếng 'udin din din din dun'.",
+   "candidates": [
+    {
+     "file": "udin-din-din-din-dun-1.webp",
+     "url": "https://i.imgflip.com/a37f8k.png",
+     "page": "https://imgflip.com/memesearch?q=udin+din",
+     "license": null,
+     "note": "Template imgflip 'Udin Din Din Din Dun': quả cam mặt người cơ bắp, đi giày sneaker.",
+     "seen": true,
+     "context": null,
+     "width": 1050,
+     "height": 1365,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 115418,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "khoa-can-cu",
+   "code": "CE1-BR5",
+   "name": "Khoá Căn Cứ",
+   "meme": "Nút \"khoá căn cứ\" trong game Brainrot trên Roblox [KĐ] (MC20 \"Trộm Brainrot Về Căn Cứ\" ở expansion-27 đã lấy cảnh trộm)",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "khoa-can-cu",
+    "name": "Khoá Căn Cứ",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "origin": "Game Roblox 'Steal a Brainrot' (2025): trộm nhân vật Brainrot từ căn cứ người khác.",
+   "candidates": [],
+   "skip": "lá đã đổi meme sau khi tìm ảnh",
+   "failed": []
+  },
+  {
+   "id": "brainrot-tien-hoa",
+   "code": "CE1-BR6",
+   "name": "Brainrot Tiến Hoá",
+   "meme": "Video \"tiến hoá\" nhân vật Brainrot [KĐ]",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "brainrot-tien-hoa",
+    "name": "Brainrot Tiến Hoá",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không có ảnh meme cụ thể cho 'video tiến hoá Brainrot'; fandom wiki bị chặn (402/Cloudflare), không tìm được ảnh đúng.",
+   "failed": []
+  },
+  {
+   "id": "chipi-chipi-chapa-chapa",
+   "code": "CE1-MM1",
+   "name": "Chipi Chipi Chapa Chapa",
+   "meme": "Mèo nhảy theo nhạc \"Chipi chipi chapa chapa\" [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "chipi-chipi-chapa-chapa",
+    "name": "Chipi Chipi Chapa Chapa",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Mèo lắc đầu theo điệp khúc 'Chipi chipi chapa chapa' của bài Dubidubidu (Christell), viral cuối 2023.",
+   "candidates": [
+    {
+     "file": "chipi-chipi-chapa-chapa-1.webp",
+     "url": "https://i.imgflip.com/8b0id2.gif",
+     "page": "https://imgflip.com/gif/8b0id2",
+     "license": null,
+     "note": "GIF mèo xám nhún nhảy (clip chipi chipi gốc), có caption chữ trắng do người dùng thêm. Bản sạch chỉ có dạng mp4: https://i.imgflip.com/8dqfl3.mp4 (template 'chipi chipi chapa chapa cat').",
+     "seen": true,
+     "context": null,
+     "width": 260,
+     "height": 374,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15376,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "happy-happy-happy",
+   "code": "CE1-MM2",
+   "name": "Happy Happy Happy",
+   "meme": "Mèo nhảy cẫng \"happy happy happy\" [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "happy-happy-happy",
+    "name": "Happy Happy Happy",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Clip mèo con nhảy cẫng sau cửa kính tiệm thú cưng (Twitter Nhật, 11/2015), ghép âm 'Happy Happy Happy'.",
+   "candidates": [
+    {
+     "file": "happy-happy-happy-1.webp",
+     "url": "https://i.imgflip.com/8ks3rc.gif",
+     "page": "https://imgflip.com/meme/482522666/jumping-kitten",
+     "license": null,
+     "note": "GIF mèo con xám đứng hai chân nhảy, đúng clip 'happy happy happy cat'; có caption chữ của người dùng (template gốc 7za4ve không tải được bản gif).",
+     "seen": true,
+     "context": null,
+     "width": 260,
+     "height": 278,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14072,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-luom",
+   "code": "CE1-MM3",
+   "name": "Mèo Lườm",
+   "meme": "Ảnh mèo lườm nguýt (side-eye cat) [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "meo-luom",
+    "name": "Mèo Lườm",
+    "kind": "trap",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Ảnh mèo liếc ngang (bombastic side eye cat).",
+   "candidates": [
+    {
+     "file": "meo-luom-1.webp",
+     "url": "https://i.imgflip.com/7zciay.png",
+     "page": "https://imgflip.com/memesearch?q=side+eye+cat",
+     "license": null,
+     "note": "Template 'bombastic side eye cat': mèo xám trắng mắt tròn liếc ngang.",
+     "seen": true,
+     "context": null,
+     "width": 711,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12892,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-o-banh-mi",
+   "code": "CE1-MM4",
+   "name": "Mèo Ổ Bánh Mì",
+   "meme": "Mèo ngồi thu mình như ổ bánh mì (cat loaf) [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "meo-o-banh-mi",
+    "name": "Mèo Ổ Bánh Mì",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Cat loaf: mèo ngồi thu chân giống ổ bánh mì.",
+   "candidates": [
+    {
+     "file": "meo-o-banh-mi-1.webp",
+     "url": "https://i.imgflip.com/18pxjo.jpg",
+     "page": "https://imgflip.com/memesearch?q=cat+loaf",
+     "license": null,
+     "note": "Template 'cat loaf': mèo xám nằm giữa khay bánh mì trông y như một ổ bánh.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 373,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28946,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-den-di-ngang-duong",
+   "code": "CE1-MM5",
+   "name": "Mèo Đen Đi Ngang Đường",
+   "meme": "Mê tín mèo đen đi ngang đường [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "meo-den-di-ngang-duong",
+    "name": "Mèo Đen Đi Ngang Đường",
+    "kind": "trap",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Mê tín mèo đen đi ngang đường là điềm xui.",
+   "candidates": [
+    {
+     "file": "meo-den-di-ngang-duong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Blackcat-Lilith.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Blackcat-Lilith.jpg",
+     "license": "CC BY-SA 2.5",
+     "note": "Ảnh minh hoạ khái niệm: mèo đen mắt vàng (Commons).",
+     "seen": true,
+     "context": null,
+     "width": 473,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 119264,
+     "dupOf": null
+    },
+    {
+     "file": "meo-den-di-ngang-duong-2.webp",
+     "url": "https://i.imgflip.com/3d9nv3.png",
+     "page": "https://imgflip.com/memesearch?q=black+cat",
+     "license": null,
+     "note": "Template 'Oh No Black Cat': mèo đen hoảng hốt, 2 khung.",
+     "seen": true,
+     "context": null,
+     "width": 560,
+     "height": 718,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15450,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-chonky-ngoi-len-ghe-sep",
+   "code": "CE1-MM-E1",
+   "name": "Mèo Chonky Ngồi Lên Ghế Sếp",
+   "meme": "Mèo béo chiếm ghế văn phòng [KĐ]",
+   "system": "Mèo Meme (`meo`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "meo-chonky-ngoi-len-ghe-sep",
+    "name": "Mèo Chonky Ngồi Lên Ghế Sếp",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Meme mèo béo (chonky) ngồi chễm chệ.",
+   "candidates": [
+    {
+     "file": "meo-chonky-ngoi-len-ghe-sep-1.webp",
+     "url": "https://i.imgflip.com/665e3p.jpg",
+     "page": "https://imgflip.com/memesearch?q=chonky+cat",
+     "license": null,
+     "note": "Template 'chonky cat': mèo cam béo ngồi kiểu người. Không có ghế văn phòng.",
+     "seen": true,
+     "context": null,
+     "width": 526,
+     "height": 526,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 82050,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thi-xong-quen-sach",
+   "code": "CE1-SV1",
+   "name": "Thi Xong Quên Sạch",
+   "meme": "\"Thi xong là quên sạch\" [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thi-xong-quen-sach",
+    "name": "Thi Xong Quên Sạch",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Meme 'I already forgot everything' sau kỳ thi.",
+   "candidates": [
+    {
+     "file": "thi-xong-quen-sach-1.webp",
+     "url": "https://i.imgflip.com/b5qawz.png",
+     "page": "https://imgflip.com/memesearch?q=forgot+everything",
+     "license": null,
+     "note": "Template 'I already forgot everything': mũ tốt nghiệp trang trí cá Dory (Finding Dory) với chữ 'I already forgot everything'.",
+     "seen": true,
+     "context": null,
+     "width": 447,
+     "height": 447,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42642,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "diem-f-do-chot",
+   "code": "CE1-SV2",
+   "name": "Điểm F Đỏ Chót",
+   "meme": "Nỗi sợ điểm F [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "diem-f-do-chot",
+    "name": "Điểm F Đỏ Chót",
+    "kind": "trap",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Nỗi sợ điểm F khoanh đỏ.",
+   "candidates": [
+    {
+     "file": "diem-f-do-chot-1.webp",
+     "url": "https://i.imgflip.com/7v8g2k.jpg",
+     "page": "https://imgflip.com/memesearch?q=f+grade",
+     "license": null,
+     "note": "Template 'F Grade': chữ F đỏ khoanh tròn trên giấy kẻ dòng.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21586,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-hoc-muon-bi-ghi-ten",
+   "code": "CE1-SV3",
+   "name": "Đi Học Muộn Bị Ghi Tên",
+   "meme": "Đi học muộn bị lớp trưởng ghi tên [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "di-hoc-muon-bi-ghi-ten",
+    "name": "Đi Học Muộn Bị Ghi Tên",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Meme đi học muộn.",
+   "candidates": [
+    {
+     "file": "di-hoc-muon-bi-ghi-ten-1.webp",
+     "url": "https://i.imgflip.com/60c8y3.png",
+     "page": "https://imgflip.com/memesearch?q=late+class",
+     "license": null,
+     "note": "Template '1 minute late for class': nhân vật Roblox 'Me' vs 'The teacher' trong lớp học, không có người thật.",
+     "seen": true,
+     "context": null,
+     "width": 1719,
+     "height": 1525,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 29988,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "co-oi-cho-em-chep-kip",
+   "code": "CE1-SV4",
+   "name": "Cô Ơi Cho Em Chép Kịp",
+   "meme": "Xin cô chậm lại cho chép kịp [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "co-oi-cho-em-chep-kip",
+    "name": "Cô Ơi Cho Em Chép Kịp",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Meme SpongeBob ghi chép lia lịa.",
+   "candidates": [
+    {
+     "file": "co-oi-cho-em-chep-kip-1.webp",
+     "url": "https://i.imgflip.com/714pf2.jpg",
+     "page": "https://imgflip.com/memesearch?q=taking+notes",
+     "license": null,
+     "note": "Template 'Spongebob taking notes': SpongeBob cầm bút ghi vào sổ, 2 khung.",
+     "seen": true,
+     "context": null,
+     "width": 900,
+     "height": 441,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47150,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "do-an-nhom-mot-nguoi-ganh",
+   "code": "CE1-SV-E1",
+   "name": "Đồ Án Nhóm Một Người Gánh",
+   "meme": "Meme làm đồ án nhóm chỉ một người làm [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "do-an-nhom-mot-nguoi-ganh",
+    "name": "Đồ Án Nhóm Một Người Gánh",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Meme làm việc nhóm: một người vẽ con ngựa chi tiết, các khúc còn lại vẽ ẩu.",
+   "candidates": [
+    {
+     "file": "do-an-nhom-mot-nguoi-ganh-1.webp",
+     "url": "https://i.imgflip.com/92nyn0.png",
+     "page": "https://imgflip.com/memesearch?q=group+project",
+     "license": null,
+     "note": "Template 'Group Project': con ngựa ghép 4 đoạn từ ảnh thật dần thành nét vẽ nguệch ngoạc, đúng meme đồ án nhóm.",
+     "seen": true,
+     "context": null,
+     "width": 936,
+     "height": 496,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21872,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lop-truong",
+   "code": "CE1-SV-E2",
+   "name": "Lớp Trưởng",
+   "meme": "Vai trò lớp trưởng [KĐ]",
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "lop-truong",
+    "name": "Lớp Trưởng",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Khái niệm 'lớp trưởng' không có meme ảnh cụ thể; ảnh Commons tìm được là học sinh thật không nổi tiếng.",
+   "failed": []
+  },
+  {
+   "id": "thu-ky-moi-vao-lam",
+   "code": "CE1-TT1",
+   "name": "Thư Ký Mới Vào Làm",
+   "meme": "Trope nữ chính mới vào làm thư ký [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thu-ky-moi-vao-lam",
+    "name": "Thư Ký Mới Vào Làm",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Trope ngôn tình, không có ảnh meme gốc; ảnh minh hoạ tìm được là người thường (Secretary_at_work.jpg).",
+   "failed": []
+  },
+  {
+   "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+   "code": "CE1-TT2",
+   "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+   "meme": "Câu thoại tổng tài kinh điển [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+    "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Câu thoại tổng tài, không có ảnh meme gốc; ảnh phim/diễn viên có bản quyền.",
+   "failed": []
+  },
+  {
+   "id": "co-da-thanh-cong-choc-gian-toi",
+   "code": "CE1-TT3",
+   "name": "Cô Đã Thành Công Chọc Giận Tôi",
+   "meme": "Biến thể câu \"Nữ nhân, cô đã thành công…\" [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "co-da-thanh-cong-choc-gian-toi",
+    "name": "Cô Đã Thành Công Chọc Giận Tôi",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Biến thể câu thoại 'Nữ nhân, cô đã thành công…', không có ảnh meme gốc cố định.",
+   "failed": []
+  },
+  {
+   "id": "mang-thai-bo-tron",
+   "code": "CE1-TT4",
+   "name": "Mang Thai Bỏ Trốn",
+   "meme": "Trope phim ngắn \"mang thai bỏ trốn\" [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "mang-thai-bo-tron",
+    "name": "Mang Thai Bỏ Trốn",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Trope phim ngắn 'mang thai bỏ trốn', không có ảnh meme gốc; ảnh phim có diễn viên.",
+   "failed": []
+  },
+  {
+   "id": "hon-tran",
+   "code": "CE1-TT5",
+   "name": "Hôn Trán",
+   "meme": "Cảnh tổng tài hôn trán nữ chính [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "hon-tran",
+    "name": "Hôn Trán",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Cảnh hôn trán trong phim, không có ảnh meme gốc; ảnh phim có diễn viên.",
+   "failed": []
+  },
+  {
+   "id": "boi-thuong-gap-muoi",
+   "code": "CE1-TT6",
+   "name": "Bồi Thường Gấp Mười",
+   "meme": "Trope tổng tài đòi bồi thường gấp mười lần [KĐ]",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "boi-thuong-gap-muoi",
+    "name": "Bồi Thường Gấp Mười",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Tổng tài đưa séc khống (blank cheque) để ra giá.",
+   "candidates": [],
+   "skip": "lá đã đổi meme sau khi tìm ảnh",
+   "failed": []
+  },
+  {
+   "id": "toc-truong-doi-mu-bao-hiem-hong",
+   "code": "CE1-MX1",
+   "name": "Tộc Trưởng Đội Mũ Bảo Hiểm Hồng",
+   "meme": "Ảnh đội mũ bảo hiểm hồng: https://www.pinterest.com/pin/1101693127589647297/",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "toc-truong-doi-mu-bao-hiem-hong",
+    "name": "Tộc Trưởng Đội Mũ Bảo Hiểm Hồng",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "toc-truong-doi-mu-bao-hiem-hong-1.webp",
+     "url": "https://i.pinimg.com/736x/1b/46/a6/1b46a64528f1d026c831cd5bb08359cb.jpg",
+     "page": "https://www.pinterest.com/pin/1101693127589647297/",
+     "license": null,
+     "note": "Nam đội mũ bảo hiểm hồng tai gấu, áo Inter Miami hồng, chống nạnh nhìn lên. Bản /originals/.jpg trả 403, bản originals .webp (720x720) có: https://i.pinimg.com/originals/1b/46/a6/1b46a64528f1d026c831cd5bb08359cb.webp. Lưu ý: nhìn không rõ là Độ Mixi (không râu), cần người dùng xác nhận.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1101693127589647297/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 48916,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toc-truong-nhay-du",
+   "code": "CE1-MX2",
+   "name": "Tộc Trưởng Nhảy Dù",
+   "meme": "Ảnh nhảy dù có chữ LOVE: https://www.pinterest.com/pin/1049479519414796126/",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "toc-truong-nhay-du",
+    "name": "Tộc Trưởng Nhảy Dù",
+    "kind": "spell",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "toc-truong-nhay-du-1.webp",
+     "url": "https://i.pinimg.com/originals/8c/fe/9f/8cfe9faea4820dc0ff492de095894b4a.webp",
+     "page": "https://www.pinterest.com/pin/1049479519414796126/",
+     "license": null,
+     "note": "Người nhảy dù há miệng gió thổi, chữ LOVE trắng, watermark TikTok @mainchill. Bản .jpg originals 403, bản 736x .jpg (736x552) cũng có: https://i.pinimg.com/736x/8c/fe/9f/8cfe9faea4820dc0ff492de095894b4a.jpg. Không chắc là Độ Mixi.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1049479519414796126/",
+     "width": 1920,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56656,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toc-truong-keo-violin",
+   "code": "CE1-MX3",
+   "name": "Tộc Trưởng Kéo Violin",
+   "meme": "Ảnh kéo violin bên tai: https://www.pinterest.com/pin/1073897473662198725/",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "toc-truong-keo-violin",
+    "name": "Tộc Trưởng Kéo Violin",
+    "kind": "spell",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "toc-truong-keo-violin-1.webp",
+     "url": "https://i.pinimg.com/originals/32/f7/e4/32f7e48ba0d86855dccf09bf392527d3.jpg",
+     "page": "https://www.pinterest.com/pin/1073897473662198725/",
+     "license": null,
+     "note": "Ảnh đen trắng: người có cánh ngồi khoanh chân kéo violin cạnh một cái tai khổng lồ; ảnh dọc có viền xám, độ nét thấp.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1073897473662198725/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 34866,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toc-truong-cosplay-do-doc",
+   "code": "CE1-MX4",
+   "name": "Tộc Trưởng Cosplay Đô Đốc",
+   "meme": "Ảnh cosplay đô đốc tóc trắng: https://www.pinterest.com/pin/1003036148277499922/",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "toc-truong-cosplay-do-doc",
+    "name": "Tộc Trưởng Cosplay Đô Đốc",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "toc-truong-cosplay-do-doc-1.webp",
+     "url": "https://i.pinimg.com/originals/c1/9e/e5/c19ee56a916cc15d2f3a5324e98c36de.jpg",
+     "page": "https://www.pinterest.com/pin/1003036148277499922/",
+     "license": null,
+     "note": "Streamer tóc trắng mặc quân phục đô đốc trắng (kiểu One Piece), phun khói thành ria, đeo tai nghe, mic trước mặt.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1003036148277499922/",
+     "width": 1242,
+     "height": 1510,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 48748,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toc-truong-tu-ti-voi-hinh-anh",
+   "code": "CE1-MX5",
+   "name": "Tộc Trưởng Tự Ti Với Hình Ảnh",
+   "meme": "Ảnh đứng ngại ngùng: https://www.pinterest.com/pin/798403840195631490/",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "toc-truong-tu-ti-voi-hinh-anh",
+    "name": "Tộc Trưởng Tự Ti Với Hình Ảnh",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "toc-truong-tu-ti-voi-hinh-anh-1.webp",
+     "url": "https://i.pinimg.com/originals/c3/4f/9f/c34f9f95f12ee7431b88ef7c1c78148b.jpg",
+     "page": "https://www.pinterest.com/pin/798403840195631490/",
+     "license": null,
+     "note": "Ảnh studio: nam mặc vest đen cười, hai tay làm dấu rock. Không thấy vẻ 'ngại ngùng' như mô tả, nhưng đúng ảnh trong pin.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/798403840195631490/",
+     "width": 620,
+     "height": 930,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37194,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "buoi-live-24-gio",
+   "code": "CE1-MX-E1",
+   "name": "Buổi Live 24 Giờ",
+   "meme": "Các buổi live xuyên đêm [KĐ]",
+   "system": "Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "buoi-live-24-gio",
+    "name": "Buổi Live 24 Giờ",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm buổi live dài.",
+   "candidates": [
+    {
+     "file": "buoi-live-24-gio-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Tawalker%27s_home_studio_gear_%282007%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tawalker%27s_home_studio_gear_(2007).jpg",
+     "license": "CC BY 2.0",
+     "note": "Minh hoạ khái niệm: góc thu âm/stream tại nhà (mic, màn hình, thiết bị), không có người.",
+     "seen": true,
+     "context": null,
+     "width": 2592,
+     "height": 1944,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 63284,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "jett-tran-dance",
+   "code": "CE1-CKG1",
+   "name": "Jett Trần Dance",
+   "meme": "Clip nhảy kiểu nhân vật Jett: https://www.pinterest.com/pin/984036587336823154/",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "jett-tran-dance",
+    "name": "Jett Trần Dance",
+    "kind": "monster",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "jett-tran-dance-1.webp",
+     "url": "https://i.pinimg.com/originals/92/e4/21/92e421382a8a68a4a7db2207b811ac51.png",
+     "page": "https://www.pinterest.com/pin/984036587336823154/",
+     "license": null,
+     "note": "Người cosplay Jett (Valorant) tóc bạc, áo xanh, tạo dáng nhảy trong phòng stream đèn xanh.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/984036587336823154/",
+     "width": 454,
+     "height": 430,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17488,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "han-la-tin",
+   "code": "CE1-CKG2",
+   "name": "Hẳn Là Tin",
+   "meme": "Ảnh \"Hẳn là tin\": https://www.pinterest.com/pin/1031113277171306622/",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "han-la-tin",
+    "name": "Hẳn Là Tin",
+    "kind": "trap",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "han-la-tin-1.webp",
+     "url": "https://i.pinimg.com/originals/7f/e5/86/7fe5868f0cd01290b59f7dde93fdaaac.jpg",
+     "page": "https://www.pinterest.com/pin/1031113277171306622/",
+     "license": null,
+     "note": "Cận mặt streamer đeo kính, tai nghe, phụ đề 'tao cũng tin mày'. Phụ đề khác chữ 'Hẳn là tin' trong mô tả nhưng đúng ảnh của pin.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1031113277171306622/",
+     "width": 1200,
+     "height": 674,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20490,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-da-doan-dung",
+   "code": "CE1-CKG3",
+   "name": "Bạn Đã Đoán Đúng",
+   "meme": "Ảnh \"Bạn đã đoán đúng\": https://www.pinterest.com/pin/1031113277171306629/",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "ban-da-doan-dung",
+    "name": "Bạn Đã Đoán Đúng",
+    "kind": "spell",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Ảnh trong pin Pinterest do người dùng chọn.",
+   "candidates": [
+    {
+     "file": "ban-da-doan-dung-1.webp",
+     "url": "https://i.pinimg.com/originals/d4/43/a1/d443a1fa435d972d13e5c98400db002c.jpg",
+     "page": "https://www.pinterest.com/pin/1031113277171306629/",
+     "license": null,
+     "note": "Streamer đeo kính giơ hai ngón cái, chữ 'nạn nhân đang cố bảo rằng / bạn đã đoán đúng kẻ sát nhân'.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1031113277171306629/",
+     "width": 1200,
+     "height": 673,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31816,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ganh-team-valorant",
+   "code": "CE1-CKG4",
+   "name": "Gánh Team Valorant",
+   "meme": "Stream Valorant của nhóm [KĐ]",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "ganh-team-valorant",
+    "name": "Gánh Team Valorant",
+    "kind": "monster",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Biểu tượng game Valorant.",
+   "candidates": [
+    {
+     "file": "ganh-team-valorant-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/960px-Valorant_logo_-_pink_color_version.svg.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Valorant_logo_-_pink_color_version.svg",
+     "license": "Public domain",
+     "note": "Logo Valorant màu hồng đỏ (chữ V + VALORANT), PNG nền trong suốt render từ SVG.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 656,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32592,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chuong-ga",
+   "code": "CE1-CKG5",
+   "name": "Chuồng Gà",
+   "meme": "Tên nhóm \"Chicken Gang\" [KĐ]",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "chuong-ga",
+    "name": "Chuồng Gà",
+    "kind": "spell",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm chuồng gà (chơi chữ Chicken Gang).",
+   "candidates": [
+    {
+     "file": "chuong-ga-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Chicken_Coop_finally_finished.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chicken_Coop_finally_finished.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Chuồng gà gỗ mái đỏ có lồng lưới, đặt cạnh hàng rào sân sau, có tượng gà trống.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 533,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 130848,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ga-chien-vang",
+   "code": "CE1-CKG-E1",
+   "name": "Gà Chiên Vàng",
+   "meme": "Chơi chữ \"gà chiên\" của Chicken Gang [KĐ]",
+   "system": "CKG (`ckg`) — vá hai bẫy yếu",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "ga-chien-vang",
+    "name": "Gà Chiên Vàng",
+    "kind": "monster",
+    "tags": [
+     "ckg"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm gà rán (chơi chữ 'gà chiên').",
+   "candidates": [
+    {
+     "file": "ga-chien-vang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fried-Chicken-Set.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Fried-Chicken-Set.jpg",
+     "license": "CC0",
+     "note": "Đĩa gà rán vàng giòn, nền trắng.",
+     "seen": true,
+     "context": null,
+     "width": 5440,
+     "height": 3760,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101690,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "i-m-a-gummy-bear",
+   "code": "CE1-NG1",
+   "name": "I'm A Gummy Bear",
+   "meme": "Bài hát \"Gummy Bear\" lan khắp mạng [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "i-m-a-gummy-bear",
+    "name": "I'm A Gummy Bear",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "origin": "Bài hát 'I'm a Gummy Bear' của nhân vật hoạt hình Gummibär (2007).",
+   "candidates": [
+    {
+     "file": "i-m-a-gummy-bear-1.webp",
+     "url": "https://i.imgflip.com/9iykbc.png",
+     "page": "https://imgflip.com/memesearch?q=gummy+bear",
+     "license": null,
+     "note": "Template imgflip 'Oh I'm a gummy bear': nhân vật gấu xanh Gummibär bay trên nền trời (frame video).",
+     "seen": true,
+     "context": null,
+     "width": 612,
+     "height": 606,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16478,
+     "dupOf": null
+    },
+    {
+     "file": "i-m-a-gummy-bear-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Oursons_g%C3%A9latine_march%C3%A9_Rouffignac.jpg",
+     "license": "CC0",
+     "note": "Dự phòng minh hoạ: kẹo dẻo hình gấu nhiều màu ở chợ.",
+     "seen": true,
+     "context": null,
+     "width": 4592,
+     "height": 3056,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 115998,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "an-keo-khong-anh",
+   "code": "CE1-NG2",
+   "name": "Ăn Kẹo Không Anh?",
+   "meme": "Câu mời mọc \"ăn kẹo không anh?\" [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "an-keo-khong-anh",
+    "name": "Ăn Kẹo Không Anh?",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm kẹo.",
+   "candidates": [
+    {
+     "file": "an-keo-khong-anh-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/HardCandy.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:HardCandy.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Kẹo cứng nhiều màu bọc giấy.",
+     "seen": true,
+     "context": null,
+     "width": 2175,
+     "height": 1575,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 179774,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "socola-valentine-tu-mua",
+   "code": "CE1-NG3",
+   "name": "Socola Valentine Tự Mua",
+   "meme": "Meme người độc thân tự mua socola Valentine [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "socola-valentine-tu-mua",
+    "name": "Socola Valentine Tự Mua",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Meme độc thân ngày Valentine tự ôm socola.",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": [
+    {
+     "url": "https://i.imgflip.com/8f3zd7.jpg",
+     "error": "HTTP 404"
+    }
+   ]
+  },
+  {
+   "id": "keo-mut-ngam-mai-khong-het",
+   "code": "CE1-NG4",
+   "name": "Kẹo Mút Ngậm Mãi Không Hết",
+   "meme": "Kẹo mút to [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "keo-mut-ngam-mai-khong-het",
+    "name": "Kẹo Mút Ngậm Mãi Không Hết",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm kẹo mút.",
+   "candidates": [
+    {
+     "file": "keo-mut-ngam-mai-khong-het-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Farbenfrohe_Lollipops%2C_Austria.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Farbenfrohe_Lollipops,_Austria.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Nhiều kẹo mút xoắn to sặc sỡ.",
+     "seen": true,
+     "context": null,
+     "width": 4538,
+     "height": 3096,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 71076,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tim-dap-thinh-thich",
+   "code": "CE1-NG5",
+   "name": "Tim Đập Thình Thịch",
+   "meme": "Biểu tượng tim đập trong meme thả thính [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "tim-dap-thinh-thich",
+    "name": "Tim Đập Thình Thịch",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm trái tim.",
+   "candidates": [
+    {
+     "file": "tim-dap-thinh-thich-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/960px-Heart_coraz%C3%B3n.svg.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Heart_coraz%C3%B3n.svg",
+     "license": "CC BY-SA 3.0",
+     "note": "Biểu tượng trái tim đỏ, PNG render từ SVG.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 21346,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dam-cuoi-keo-ngot",
+   "code": "CE1-NG-E1",
+   "name": "Đám Cưới Kẹo Ngọt",
+   "meme": "Cái kết ngọt ngào sau \"cẩu lương\" [KĐ]",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "dam-cuoi-keo-ngot",
+    "name": "Đám Cưới Kẹo Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Minh hoạ khái niệm bánh cưới.",
+   "candidates": [
+    {
+     "file": "dam-cuoi-keo-ngot-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Wedding_cake_with_pillar_supports%2C_2009.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Wedding_cake_with_pillar_supports,_2009.jpg",
+     "license": "CC BY 2.0",
+     "note": "Bánh cưới nhiều tầng có cột đỡ, trang trí hoa.",
+     "seen": true,
+     "context": null,
+     "width": 1337,
+     "height": 2038,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 80382,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "get-in-there-lewis",
+   "code": "CE1-F1-1",
+   "name": "Get In There, Lewis!",
+   "meme": "Câu radio mừng chiến thắng của kỹ sư Mercedes [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "get-in-there-lewis",
+    "name": "Get In There, Lewis!",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Câu radio 'Get in there, Lewis!' của kỹ sư Mercedes (Peter Bonnington) khi Hamilton thắng.",
+   "candidates": [
+    {
+     "file": "get-in-there-lewis-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_(54566928382)_(cropped).jpg",
+     "license": "OGL 3",
+     "note": "Chân dung Lewis Hamilton (ảnh crop từ buổi gặp Thủ tướng Anh).",
+     "seen": true,
+     "context": null,
+     "width": 1430,
+     "height": 1907,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 190552,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "valtteri-it-s-james",
+   "code": "CE1-F1-2",
+   "name": "Valtteri, It's James",
+   "meme": "Câu radio \"Valtteri, it's James\" [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "valtteri-it-s-james",
+    "name": "Valtteri, It's James",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Câu radio 'Valtteri, it's James' của Mercedes (GP Nga 2018) yêu cầu Bottas nhường Hamilton.",
+   "candidates": [
+    {
+     "file": "valtteri-it-s-james-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_%28028A7556%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Valtteri_Bottas_at_the_2026_Adelaide_Motorsport_Festival_(028A7556).jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Chân dung Valtteri Bottas.",
+     "seen": true,
+     "context": null,
+     "width": 3865,
+     "height": 5797,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 95260,
+     "dupOf": null
+    },
+    {
+     "file": "valtteri-it-s-james-2.webp",
+     "url": "https://i.imgflip.com/5c2mm7.jpg",
+     "page": "https://imgflip.com/memesearch?q=bottas",
+     "license": null,
+     "note": "Dự phòng: template 'Valtteri Bottas Traditions' (Bottas cầm chai bia trên sofa, logo Netflix).",
+     "seen": true,
+     "context": null,
+     "width": 791,
+     "height": 447,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43248,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "honey-badger",
+   "code": "CE1-F1-3",
+   "name": "Honey Badger",
+   "meme": "Biệt danh \"honey badger\" của Daniel Ricciardo [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "honey-badger",
+    "name": "Honey Badger",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "'Honey badger' là biệt danh Daniel Ricciardo tự nhận.",
+   "candidates": [
+    {
+     "file": "honey-badger-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Daniel_Ricciardo_January_2024.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Daniel_Ricciardo_January_2024.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Chân dung Daniel Ricciardo.",
+     "seen": true,
+     "context": null,
+     "width": 1396,
+     "height": 1861,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 90246,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rain-master",
+   "code": "CE1-F1-4",
+   "name": "Rain Master",
+   "meme": "Biệt danh \"rain master\" cho tay đua giỏi đường ướt [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "rain-master",
+    "name": "Rain Master",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Biệt danh 'rain master' cho tay đua giỏi đường ướt.",
+   "candidates": [
+    {
+     "file": "rain-master-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Hamilton_-_2016_Monaco_GP_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Hamilton_-_2016_Monaco_GP_02.jpg",
+     "license": "CC BY 2.0",
+     "note": "Xe Mercedes của Hamilton chạy đường ướt tại GP Monaco 2016 (cuộc đua mưa Hamilton thắng).",
+     "seen": true,
+     "context": null,
+     "width": 4740,
+     "height": 3160,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134280,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pit-stop-1-8-giay",
+   "code": "CE1-F1-5",
+   "name": "Pit Stop 1.8 Giây",
+   "meme": "Kỷ lục pit stop dưới 2 giây [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "pit-stop-1-8-giay",
+    "name": "Pit Stop 1.8 Giây",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Pit stop F1 hiện đại chỉ khoảng 2 giây.",
+   "candidates": [
+    {
+     "file": "pit-stop-1-8-giay-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Pit_stop_raikkonen.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pit_stop_raikkonen.jpg",
+     "license": "CC BY 2.0",
+     "note": "Pit stop F1 của Ferrari (tên file: Räikkönen), đông thợ áo đỏ vây quanh xe trong pit lane.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 517,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 104784,
+     "dupOf": null
+    },
+    {
+     "file": "pit-stop-1-8-giay-2.webp",
+     "url": "https://i.imgflip.com/4ixosu.jpg",
+     "page": "https://imgflip.com/memesearch?q=pit+stop",
+     "license": null,
+     "note": "Dự phòng vui: Guido (phim Cars) thay lốp trong pit.",
+     "seen": true,
+     "context": null,
+     "width": 1199,
+     "height": 799,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 105070,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doi-dua-hai-tay-dua",
+   "code": "CE1-F1-E1",
+   "name": "Đội Đua Hai Tay Đua",
+   "meme": "Mỗi đội có hai tay đua [KĐ]",
+   "system": "F1 (`f1`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "doi-dua-hai-tay-dua",
+    "name": "Đội Đua Hai Tay Đua",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Mỗi đội F1 có hai tay đua, đồng đội thường cũng là đối thủ.",
+   "candidates": [
+    {
+     "file": "doi-dua-hai-tay-dua-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Nico_Rosberg_and_Lewis_Hamilton_2016_Malaysia.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Nico_Rosberg_and_Lewis_Hamilton_2016_Malaysia.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Hai đồng đội Mercedes Hamilton và Rosberg đứng cạnh nhau, đội mũ Mercedes (GP Malaysia 2016).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51078,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pekodam",
+   "code": "CE1-VT1",
+   "name": "Pekodam",
+   "meme": "Công trình Minecraft của Pekora, \"mộ\" cho golem bị bẫy [V2 – TV Tropes Running Gag Hololive]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "pekodam",
+    "name": "Pekodam",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Pekodam: công trình Minecraft của Usada Pekora (Hololive).",
+   "candidates": [
+    {
+     "file": "pekodam-1.webp",
+     "url": "https://i.imgflip.com/4kqr3p.png",
+     "page": "https://imgflip.com/memesearch?q=pekora",
+     "license": null,
+     "note": "Ảnh avatar Usada Pekora (cận mặt anime, tóc xanh trắng, mắt đỏ), template 'pekora pardun'. Không phải ảnh Pekodam.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18884,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "peanuts-peanuts",
+   "code": "CE1-VT2",
+   "name": "Peanuts Peanuts",
+   "meme": "Korone đổi \"DIE DIE DIE\" thành \"peanuts peanuts\" [V2]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "peanuts-peanuts",
+    "name": "Peanuts Peanuts",
+    "kind": "trap",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Inugami Korone (Hololive) hát 'DIE DIE DIE' rồi đổi thành 'peanuts peanuts'.",
+   "candidates": [
+    {
+     "file": "peanuts-peanuts-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Inugami_Korone_2021.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Inugami_Korone_2021.png",
+     "license": "CC BY 3.0",
+     "note": "Ảnh avatar chính thức Inugami Korone (SEGA Europe, collab Sonic), nền Green Hill.",
+     "seen": true,
+     "context": null,
+     "width": 609,
+     "height": 714,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64232,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mogu-mogu",
+   "code": "CE1-VT3",
+   "name": "Mogu Mogu",
+   "meme": "Okayu \"mogu mogu\" [KĐ]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "mogu-mogu",
+    "name": "Mogu Mogu",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "'Mogu mogu' của Nekomata Okayu (Hololive).",
+   "candidates": [
+    {
+     "file": "mogu-mogu-1.webp",
+     "url": "https://i.imgflip.com/7aqwiz.png",
+     "page": "https://imgflip.com/memesearch?q=okayu",
+     "license": null,
+     "note": "Fanart avatar: Okayu (tóc tím, tai mèo) ôm Korone. Không có ảnh 'mogu mogu' riêng.",
+     "seen": true,
+     "context": null,
+     "width": 346,
+     "height": 481,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31790,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wah",
+   "code": "CE1-VT4",
+   "name": "WAH!",
+   "meme": "Tiếng \"WAH\" của Ninomae Ina'nis [KĐ]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "wah",
+    "name": "WAH!",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Tiếng 'WAH' của Ninomae Ina'nis (Hololive EN).",
+   "candidates": [
+    {
+     "file": "wah-1.webp",
+     "url": "https://i.imgflip.com/66v1s0.png",
+     "page": "https://imgflip.com/memesearch?q=ninomae",
+     "license": null,
+     "note": "Template 'Ninomae Ina'nis Drake Meme': hai khung avatar Ina (tóc tím, xúc tu, vòng hào quang).",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34052,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kikkeriki",
+   "code": "CE1-VT5",
+   "name": "Kikkeriki",
+   "meme": "Câu chào \"Kikkeriki\" của Takanashi Kiara [KĐ]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "kikkeriki",
+    "name": "Kikkeriki",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Câu chào 'Kikkeriki' của Takanashi Kiara (Hololive EN).",
+   "candidates": [
+    {
+     "file": "kikkeriki-1.webp",
+     "url": "https://i.imgflip.com/4qed7i.jpg",
+     "page": "https://imgflip.com/memesearch?q=kiara",
+     "license": null,
+     "note": "Template 'Takanashi kiara': hai khung avatar Kiara (tóc cam, mũ, áo đỏ cam).",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 59658,
+     "dupOf": null
+    },
+    {
+     "file": "kikkeriki-2.webp",
+     "url": "https://i.imgflip.com/5oe26d.jpg",
+     "page": "https://imgflip.com/memesearch?q=kiara",
+     "license": null,
+     "note": "Dự phòng: cận mặt Kiara cười nhe răng.",
+     "seen": true,
+     "context": null,
+     "width": 342,
+     "height": 283,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20418,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "evil-neuro",
+   "code": "CE1-VT-E1",
+   "name": "Evil Neuro",
+   "meme": "Evil Neuro, \"chị em\" AI của Neuro-sama [V4]",
+   "system": "VTuber (`vtuber`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "evil-neuro",
+    "name": "Evil Neuro",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "origin": "Evil Neuro, AI VTuber 'chị em' của Neuro-sama (Vedal).",
+   "candidates": [
+    {
+     "file": "evil-neuro-1.webp",
+     "url": "https://i.imgflip.com/9a6iu4.jpg",
+     "page": "https://imgflip.com/memesearch?q=evil+neuro",
+     "license": null,
+     "note": "Template 'Evil Neuro Tapping Head': avatar Evil Neuro (tóc nâu, nơ đỏ, mắt đỏ) chỉ tay vào đầu.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 315,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25710,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
