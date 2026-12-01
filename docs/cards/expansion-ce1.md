@@ -23,7 +23,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-BR2 | Orangutini Ananassini | Q `vat` `do` | L5 1900/1700 | Có thể triệu hồi đặc biệt từ tay nếu bạn điều khiển quái Fusion Brainrot. Khi được triệu hồi: tung 1 đồng xu; **Ngửa:** bốc 1 lá. | Đười ươi thân quả dứa [KĐ] |
 | CE1-BR3 | Tric Trac Baraboom | Q `do` | L3 1100/900 | Khi lá này được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: gây 300 sát thương cho mỗi nguyên liệu khác cùng xáo vào. | Nhân vật Brainrot tiếng nổ "baraboom" [KĐ] |
 | CE1-BR4 | Udin Din Din Din Dun | Tuner `vat` | L2 500/500 | Khi được triệu hồi: thêm 1 Phép Brainrot từ bộ lên tay. Lá này cũng được tính là quái `do`. | Nhân vật Brainrot lặp âm "din din" [KĐ] |
-| CE1-BR5 | Trộm Brainrot | Phép Nhanh | — | Chọn 1 quái Fusion Brainrot trong Extra Deck của bạn, cho đối thủ xem. Lượt này, Dung hợp tiếp xúc gọi quái đó được dùng thêm nguyên liệu từ vùng loại bỏ của bạn. | Trò chơi "Steal a Brainrot" trên Roblox [KĐ] |
+| CE1-BR5 | Khoá Căn Cứ | Phép Duy trì | — | Quái Brainrot của bạn không thể bị đối thủ chiếm quyền điều khiển hay trả về tay. 1 lần/lượt: Dung hợp tiếp xúc của bạn được dùng thêm nguyên liệu từ vùng loại bỏ của bạn. | Nút "khoá căn cứ" trong game Brainrot trên Roblox [KĐ] *(MC20 "Trộm Brainrot Về Căn Cứ" ở expansion-27 đã lấy cảnh trộm)* |
 | CE1-BR6 | Brainrot Tiến Hoá | Phép Duy trì | — | Quái Fusion Brainrot của bạn +500 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ. | Video "tiến hoá" nhân vật Brainrot [KĐ] |
 
 ## Mèo Meme (`meo`)
