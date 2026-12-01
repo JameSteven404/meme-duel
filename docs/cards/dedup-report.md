@@ -212,6 +212,16 @@ So với toàn kho, tổng 402 lá, 402 id khác nhau. Script: không có tên m
 **Chấp nhận được (mức thấp):** RP8 (đổi tên tạm, không lá nào giống); CP26 với PN4 và BR-10 (khoá tấn công); CP31 với N19 và CQ1 (Hội AE đã có nhiều lá tạo token, không nên thêm); CP38 với CP35; CP36 với TT-18 và PN29 (cùng cái tát, khác meme); CP22 với AH-01 và PN21 (soi lá úp); DO5 với LK-13; DO9 với TL-04 (bốc 2 bỏ lại 1, không giới hạn số bản trong bộ: balance nên xem vì bộ Bị Phong Ấn hưởng lợi); CP32 với PN26; RP10 với SV-20 và N10; DO3 với PN5.
 **Ghi chú ngoài phạm vi lọc trùng:** lượt này chỉ kiểm trùng; không đánh giá rủi ro pháp lý hay bôi nhọ của các lá dùng ảnh người thật.
 
+## Lượt 7 — 17 chỉnh sửa cân bằng cho RP5, RP6, RP10 và expansion-04 (commit 84f290f)
+
+So từng dòng bằng script: không lá nào đổi tên, meme gốc hay hệ nên registry giữ nguyên. Đọc tay các hiệu ứng đã đổi: **không có cặp nào cần sửa.**
+
+**Gần hơn trước nhưng chấp nhận được (mức thấp):**
+- CP32 mặt sấp cho cùng kết quả với TL-08 (vô hiệu đòn, đổi thế thủ); khác ở chỗ CP32 là Phép Duy trì và chỉ ăn 50%. PN26 cũng chặn đòn đầu mỗi lượt. Kho không nên thêm lá chặn tấn công kiểu này.
+- CP25 và CK-15 đều là Phép Nhanh +1000 ATK; phần thưởng đi kèm khác nhau. Với quái không phải Cà Khịa, CP25 lợi hơn: balance nên xem.
+- DO3 gần AE-07 Chill guy (1 lần/lượt không bị phá bởi chiến đấu), khác ở điều kiện thế thủ và vế hồi LP.
+- CP48 gần TT-18 (phá quái đang tấn công), khác điều kiện và cái giá.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
