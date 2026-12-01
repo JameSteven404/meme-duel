@@ -19,7 +19,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1600,
-    "def": 1200
+    "def": 1200,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Câu cửa miệng 'yare yare daze' (chán thật đấy) của Jotaro Kujo trong Stardust Crusaders, mô phỏng giọng Clint Eastwood.",
    "candidates": [
@@ -76,7 +78,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1200,
-    "def": 1500
+    "def": 1500,
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Part 1: Dio cướp nụ hôn đầu của Erina rồi hét 'Kono Dio da!' (chính ta, Dio đây!), sau thành meme Dio lộ mặt bất ngờ.",
    "candidates": [
@@ -118,7 +122,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1500,
-    "def": 1500
+    "def": 1500,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Tập 46 Stardust Crusaders: Dio hỏi 'Oh? Ngươi đang tiến lại gần ta à?' và Jotaro đáp không lại gần thì sao đấm được.",
    "candidates": [
@@ -175,7 +181,9 @@
     "monsterType": "effect",
     "level": 3,
     "atk": 1100,
-    "def": 900
+    "def": 900,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Joseph Joestar (Part 2) hét 'Nigerundayo, Smokey!' (chạy thôi Smokey!) rồi bỏ chạy khỏi Straizo/ma cà rồng.",
    "candidates": [
@@ -247,7 +255,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1400,
-    "def": 1400
+    "def": 1400,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Joseph (Part 2) liên tục đoán trước 'Câu tiếp theo của ngươi là...' và đối thủ nói y hệt.",
    "candidates": [
@@ -289,7 +299,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1700,
-    "def": 1000
+    "def": 1000,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Giorno Giovanna (Part 5) tuyên bố 'Tôi, Giorno Giovanna, có một giấc mơ' kèm nhạc Il vento d'oro.",
    "candidates": [
@@ -346,7 +358,9 @@
     "monsterType": "effect",
     "level": 3,
     "atk": 1200,
-    "def": 800
+    "def": 800,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Kakyoin (và kẻ giả mạo Rubber Soul) liếm quả cherry 'rerorerorero' một cách kỳ quặc trong Stardust Crusaders.",
    "candidates": [
@@ -403,7 +417,9 @@
     "monsterType": "effect",
     "level": 5,
     "atk": 2000,
-    "def": 1000
+    "def": 1000,
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Tiếng gào 'WRYYYYY' đặc trưng của Dio Brando khi hưng phấn.",
    "candidates": [
@@ -460,7 +476,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1500,
-    "def": 1000
+    "def": 1000,
+    "race": "Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Tràng đấm 'ORA ORA ORA' của Star Platinum (Stand của Jotaro).",
    "candidates": [
@@ -517,7 +535,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1400,
-    "def": 1100
+    "def": 1100,
+    "race": "Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Tràng đấm 'MUDA MUDA MUDA' (vô ích) của Dio/The World và Giorno.",
    "candidates": [
@@ -574,7 +594,9 @@
     "monsterType": "effect",
     "level": 3,
     "atk": 1200,
-    "def": 600
+    "def": 600,
+    "race": "Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Okuyasu Nijimura (Part 4) gọi tên Stand 'Za Hando!' (The Hand), bàn tay xoá mọi thứ.",
    "candidates": [
@@ -646,7 +668,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1300,
-    "def": 1100
+    "def": 1100,
+    "race": "Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Kira Yoshikage (Part 4) tuyên bố 'Killer Queen đã chạm vào nắm cửa đó rồi' trước khi kích nổ.",
    "candidates": [
@@ -703,7 +727,9 @@
     "monsterType": "effect",
     "level": 4,
     "atk": 1400,
-    "def": 1200
+    "def": 1200,
+    "race": "Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Bruno Bucciarati (Part 5) chào 'Arrivederci' (tạm biệt) sau khi hạ gục đối thủ bằng Sticky Fingers.",
    "candidates": [
@@ -1122,7 +1148,9 @@
     "monsterType": "effect",
     "level": 8,
     "atk": 2700,
-    "def": 2000
+    "def": 2000,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Cảnh ba Pillar Men (Wamuu, Esidisi, Kars) thức giấc và tạo dáng với nhạc 'Awaken' trong Battle Tendency.",
    "candidates": [
@@ -1342,7 +1370,9 @@
     "atk": 700,
     "linkArrows": [
      "b"
-    ]
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Mũi tên làm từ thiên thạch, bắn trúng ai có tố chất thì người đó thức tỉnh Stand; xuyên suốt Part 3-5.",
    "candidates": [
@@ -1401,7 +1431,9 @@
     "linkArrows": [
      "bl",
      "br"
-    ]
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Star Platinum của Jotaro đấm liên hoàn kèm tiếng hô 'ORA ORA ORA!' (Part 3).",
    "candidates": [
@@ -1461,7 +1493,9 @@
      "l",
      "b",
      "r"
-    ]
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Tiếng Dio hô 'ZA WARUDO!' (The World) khi dừng thời gian, phát âm kiểu Nhật thành meme.",
    "candidates": [
@@ -1536,7 +1570,9 @@
      "tl",
      "tr",
      "b"
-    ]
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
    },
    "origin": "Kira (Kawajiri) kích hoạt quả bom thứ ba Bites the Dust để tua ngược thời gian; câu 'Killer Queen daisan no bakudan' thành meme.",
    "candidates": [
@@ -1612,7 +1648,9 @@
      "tr",
      "bl",
      "br"
-    ]
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
    },
    "origin": "Giorno dùng Gold Experience Requiem đẩy Diavolo vào vòng chết vô tận: 'ngươi sẽ không bao giờ chạm tới sự thật'.",
    "candidates": [
