@@ -985,7 +985,8 @@
     "id": "rex-lapis-nham-than",
     "name": "Rex Lapis, Nham Thần",
     "tags": [
-     "genshin"
+     "genshin",
+     "geo"
     ],
     "text": "2+ quái Genshin 4 sao. [C2] Quái Genshin khác của bạn không bị phá lần đầu mỗi lượt. [C4] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ, các quái còn lại của họ không thể tấn công tới hết lượt kế tiếp. [C6] Mỗi phản ứng của bạn cũng gây Kết Tinh.",
     "kind": "monster",
@@ -1028,7 +1029,8 @@
     "id": "raiden-shogun-loi-than",
     "name": "Raiden Shogun, Lôi Thần",
     "tags": [
-     "genshin"
+     "genshin",
+     "electro"
     ],
     "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ đang có Dấu. [C4] Lá này được tấn công 2 lần mỗi Battle Phase. [C6] Hiệu ứng của đối thủ không thể chọn lá này làm mục tiêu.",
     "kind": "monster",
@@ -1071,7 +1073,8 @@
     "id": "barbatos-phong-than",
     "name": "Barbatos, Phong Thần",
     "tags": [
-     "genshin"
+     "genshin",
+     "anemo"
     ],
     "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: gây Khuếch Tán lên 1 quái đối thủ đang có Dấu, không cần tấn công. [C4] 1 lần/lượt: tách 1 nguyên liệu; trả 1 quái của đối thủ về tay. [C6] Quái anemo của bạn không bị phá bởi chiến đấu.",
     "kind": "monster",
@@ -1114,7 +1117,8 @@
     "id": "nahida-thao-than",
     "name": "Nahida, Thảo Thần",
     "tags": [
-     "genshin"
+     "genshin",
+     "dendro"
     ],
     "text": "2+ quái Genshin 4 sao. [C2] Quái của đối thủ đang có Dấu Thảo không thể kích hoạt hiệu ứng. [C4] Mỗi khi bạn gây phản ứng Thảo (Thiêu Đốt, Nở Rộ, Sinh Trưởng): bốc 1 lá, 1 lần/lượt. [C6] 1 lần/lượt: đặt Dấu Thảo lên mọi quái của đối thủ.",
     "kind": "monster",
@@ -1157,7 +1161,8 @@
     "id": "furina-thuy-than",
     "name": "Furina, Thủy Thần",
     "tags": [
-     "genshin"
+     "genshin",
+     "hydro"
     ],
     "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: khi bạn nhận sát thương, hồi lại một nửa số đó. [C4] Quái hydro của bạn +500 ATK. [C6] 1 lần/lượt: tách 1 nguyên liệu; gây Bốc Hơi lên đòn tấn công kế tiếp của bạn trong lượt này.",
     "kind": "monster",
