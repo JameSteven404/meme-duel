@@ -53,7 +53,9 @@ Tính tự động bằng `src/ui/gacha/catalog.ts` → hàm `rate()`, đọc th
 
 **Ngưỡng:** ≥4 → **UR**, 2–3 → **SR**, 1 → **R**, ≤0 → **N**. Chỉnh tay (`OVERRIDE`): đầu Bị Phong Ấn là UR, 4 mảnh là SR (gom đủ bộ là một hành trình).
 
-**Kết quả:** 30 UR (7%) · 105 SR (26%) · 116 R (29%) · 151 N (38%). Mỗi pack theo hệ có đủ 4 bậc, trừ Túi Thần Kỳ (Doraemon) chưa có UR; khi đó ô UR rơi xuống SR.
+**Cân lại Mèo Meme và Tổng Tài** (người dùng duyệt 2026-12-01): bản đầu bỏ sót các meme mèo và ngôn tình rất nổi, nên hai hệ chỉ có 5 SR + 1 UR và 8 SR + 2 UR. Mô phỏng của phiên economy cho thấy 1000 Like ban đầu đã đủ bộ. Đã thêm vào `ICONIC`: Mèo "Hả?", Mèo Xoay Ú Ì Á, Mèo Chuối Khóc, Bingus, Mèo Cau Có, Mèo Cầu Vồng Bánh Quy, Mèo Xoay Vô Cực, "Nữ nhân, cô đã thu hút…", "Trời lạnh rồi, cho nhà họ Vương phá sản đi", Mẹ chồng "Cầm năm tỷ…", Bugatti Màu Gì?; và `OVERRIDE` Hoàng Thượng (MM-E1) lên UR. Giờ cả hai hệ có 10 SR + 3 UR, ngang Sinh Viên và Toang.
+
+**Kết quả:** 33 UR (8%) · 111 SR (28%) · 113 R (28%) · 145 N (36%). Mỗi pack theo hệ có đủ 4 bậc, trừ Túi Thần Kỳ (Doraemon) chưa có UR; khi đó ô UR rơi xuống SR.
 
 Người dùng muốn đổi bậc lá nào thì thêm vào `OVERRIDE` hoặc `ICONIC`; bảng ở cuối file sẽ khác sau khi chạy lại.
 
@@ -158,7 +160,7 @@ Mọi finish vẽ bằng CSS (`src/ui/gacha/finish.css`). Nghiêng theo chuột/
 
 ## Phụ lục: độ hiếm từng lá
 
-Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng sửa tay: sửa tiêu chí trong `catalog.ts` rồi chạy lại.
+Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01 (sau khi cân lại Mèo Meme / Tổng Tài). Đừng sửa tay: sửa tiêu chí trong `catalog.ts` rồi chạy lại.
 
 ### v1
 
@@ -359,13 +361,13 @@ Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng 
 | BR-E3 | Brainrot Hợp Thể | fusion L8 | brainrot | **UR** | boss Extra Deck |
 | BR-E4 | Hội Đồng Brainrot | fusion L10 | brainrot | **UR** | boss Extra Deck |
 | BR-E5 | Khỉ Chuối Siêu Cấp | fusion L7 | brainrot | **SR** | Extra Deck, tìm bài / lợi bài |
-| MM-01 | Mèo "Hả?" | effect L2 | meo | **N** | lá phổ thông |
-| MM-02 | Mèo Xoay Ú Ì Á | effect L1 | meo | **N** | lá phổ thông |
+| MM-01 | Mèo "Hả?" | effect L2 | meo | **SR** | meme rất nổi |
+| MM-02 | Mèo Xoay Ú Ì Á | effect L1 | meo | **SR** | meme rất nổi |
 | MM-03 | Mèo Xoay Vòng Vòng | effect L4 | meo | **N** | lá phổ thông |
 | MM-04 | Mèo Bị Quát | effect L4 | ca-khia | **N** | lá phổ thông |
 | MM-05 | Mèo Lịch Sự | effect L3 | meo | **R** | tìm bài / lợi bài |
-| MM-06 | Mèo Chuối Khóc | effect L2 | meo | **N** | lá phổ thông |
-| MM-07 | Mèo Trọc Bingus | effect L4 | meo | **N** | lá phổ thông |
+| MM-06 | Mèo Chuối Khóc | effect L2 | meo | **SR** | meme rất nổi |
+| MM-07 | Mèo Trọc Bingus | effect L4 | meo | **SR** | meme rất nổi |
 | MM-08 | Mèo Đẩy Ly Khỏi Bàn | effect L4 | meo | **N** | lá phổ thông |
 | MM-09 | Mèo Chất Lỏng | effect L3 | meo | **N** | lá phổ thông |
 | MM-10 | Mèo Ngồi Lên Laptop | effect L2 | meo | **R** | vô hiệu |
@@ -379,9 +381,9 @@ Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng 
 | MM-18 | Gọi Sen | Phép normal | meo | **N** | lá phổ thông |
 | MM-19 | Mèo Nhìn Chằm Chằm | Bẫy normal | meo | **N** | lá phổ thông |
 | MM-20 | Sen Hầu Hạ | Bẫy continuous | meo | **R** | lá nền dài hạn / tốc độ nhanh |
-| MM-E1 | Hoàng Thượng | synchro L6 | meo | **SR** | Extra Deck, điểm cân bằng "mạnh" |
+| MM-E1 | Hoàng Thượng | synchro L6 | meo | **UR** | boss mang tên hệ Mèo Meme ("Hoàng Thượng"), Extra Deck, điểm cân bằng "mạnh" |
 | MM-E2 | Mèo Chín Mạng | synchro L8 | meo | **UR** | boss Extra Deck |
-| MM-E3 | Mèo Xoay Vô Cực | synchro L5 | meo | **SR** | Extra Deck |
+| MM-E3 | Mèo Xoay Vô Cực | synchro L5 | meo | **UR** | Extra Deck, meme rất nổi |
 | MM-E4 | Mèo To Đùng | synchro L7 | meo | **SR** | Extra Deck |
 | MM-E5 | Mèo Đen Về Nhà | synchro L4 | meo | **SR** | Extra Deck |
 | SV-01 | Tân Sinh Viên | effect L2 | sinh-vien | **R** | tìm bài / lợi bài |
@@ -413,10 +415,10 @@ Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng 
 | TT-02 | Thư Ký Riêng | effect L4 | tong-tai | **N** | lá phổ thông |
 | TT-03 | Tài Xế Riêng | effect L2 | tong-tai | **N** | lá phổ thông |
 | TT-04 | Vệ Sĩ Áo Đen | effect L4 | tong-tai | **N** | lá phổ thông |
-| TT-05 | "Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi" | effect L6 | tong-tai | **R** | 5–6 sao |
-| TT-06 | "Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi" | effect L8 | tong-tai | **SR** | quái lớn ≥7 sao |
+| TT-05 | "Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi" | effect L6 | tong-tai | **SR** | 5–6 sao, meme rất nổi |
+| TT-06 | "Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi" | effect L8 | tong-tai | **UR** | quái lớn ≥7 sao, meme rất nổi |
 | TT-07 | Tổng Tài Giấu Thân Phận | effect L5 | tong-tai | **SR** | 5–6 sao, tìm bài / lợi bài |
-| TT-08 | Mẹ Chồng "Cầm Năm Tỷ Rời Xa Con Trai Tôi" | effect L5 | tong-tai | **R** | 5–6 sao |
+| TT-08 | Mẹ Chồng "Cầm Năm Tỷ Rời Xa Con Trai Tôi" | effect L5 | tong-tai | **SR** | 5–6 sao, meme rất nổi |
 | TT-09 | Bạch Nguyệt Quang | effect L4 | tong-tai | **N** | lá phổ thông |
 | TT-10 | Nữ Chính Trùng Sinh | effect L4 | lat-keo | **N** | lá phổ thông |
 | TT-11 | Cô Dâu Thế Thân | effect L3 | tong-tai | **R** | vô hiệu |
@@ -524,8 +526,8 @@ Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng 
 | CP13 | Feels Good Man | effect L4 | ca-khia | **N** | lá phổ thông |
 | CP14 | Ếch Buồn | effect L1 | toang | **R** | tìm bài / lợi bài |
 | CP15 | Nhưng Đó Không Phải Việc Của Tôi | Phép continuous | ai-hoi | **R** | lá nền dài hạn / tốc độ nhanh |
-| CP16 | Mèo Cau Có | effect L3 | meo, ai-hoi | **R** | vô hiệu |
-| CP17 | Mèo Cầu Vồng Bánh Quy | effect L3 | meo | **N** | lá phổ thông |
+| CP16 | Mèo Cau Có | effect L3 | meo, ai-hoi | **SR** | vô hiệu, meme rất nổi |
+| CP17 | Mèo Cầu Vồng Bánh Quy | effect L3 | meo | **SR** | meme rất nổi |
 | CP18 | Mèo Tom Cười Nham Hiểm | effect L4 | meo | **R** | vô hiệu |
 | CP19 | Kẻ Giả Mạo Chui Ống Thông Gió | Bẫy normal | — | **N** | lá phổ thông |
 | CP20 | Phản Đối! | Bẫy counter | ai-hoi | **SR** | Bẫy Phản, vô hiệu |
@@ -535,7 +537,7 @@ Sinh bởi `node design/gacha/gen-rarity.mjs --table` ngày 2026-12-01. Đừng 
 | RP3 | Ngồi Chờ Một Mình | effect L4 | ai-hoi | **N** | lá phổ thông |
 | RP4 | Bảnh Ơi | effect L4 | hoi-ae | **N** | lá phổ thông |
 | RP5 | Cháo Gà Nguyên Lông | Phép normal | toang | **R** | tìm bài / lợi bài |
-| RP6 | Bugatti Màu Gì? | Phép normal | tong-tai | **N** | lá phổ thông |
+| RP6 | Bugatti Màu Gì? | Phép normal | tong-tai | **SR** | meme rất nổi |
 | RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | effect L4 | — | **N** | lá phổ thông |
 | RP8 | Giọng Trầm Bất Thường | Phép quickplay | ca-khia | **R** | lá nền dài hạn / tốc độ nhanh |
 | RP9 | Cười Mỉm Và Im Lặng | effect L3 | ai-hoi | **N** | lá phổ thông |

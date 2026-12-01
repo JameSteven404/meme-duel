@@ -166,6 +166,10 @@ const ICONIC = [
   'gigachad', 'cheems', 'swole-doge', 'doge', 'stonks', 'rickroll', 'this-is-fine', 'uno-reverse', 'tralalero', 'tung-tung',
   'skill-issue', 'ai-hoi', 'quay-xe', 'thi', 'toang-roi', 'sau-bay', '6-7', 'nyan', 'over-9000', 'chill-guy', 'doraemon',
   'tuyet-doi-dien-anh', 'mat-cuoi', 'hide-the-pain', 'ong-cu', 'bombardiro', 'sahur', 'among-us', 'naruto',
+  // Mèo Meme + Tổng Tài: bổ sung 2026-12-01 (người dùng duyệt). Lần đầu bỏ sót nên hai hệ quá ít SR/UR,
+  // mô phỏng của phiên economy cho thấy chỉ ~10 pack là đủ bộ. Slug đầy đủ để không khớp nhầm lá cùng tiền tố.
+  'meo-ha', 'meo-xoay-u-i-a', 'meo-chuoi-khoc', 'meo-troc-bingus', 'meo-cau-co', 'meo-cau-vong-banh-quy', 'meo-xoay-vo-cuc',
+  'nu-nhan-co-da-thu-hut-su-chu-y-cua-toi', 'troi-lanh-roi-cho-nha-ho-vuong-pha-san-di', 'me-chong-cam-nam-ty-roi-xa-con-trai-toi', 'bugatti-mau-gi',
 ];
 
 /** Chỉnh tay khi công thức chưa nói hết (lá biểu tượng của game, lá thắng đặc biệt). */
@@ -175,6 +179,7 @@ const OVERRIDE: Record<string, { r: Rarity; why: string }> = {
   'X3': { r: 'SR', why: 'mảnh Bị Phong Ấn' },
   'X4': { r: 'SR', why: 'mảnh Bị Phong Ấn' },
   'X5': { r: 'SR', why: 'mảnh Bị Phong Ấn' },
+  'MM-E1': { r: 'UR', why: 'boss mang tên hệ Mèo Meme ("Hoàng Thượng"), Extra Deck, điểm cân bằng "mạnh"' },
 };
 
 export interface ScoreInfo { verdict: string }
