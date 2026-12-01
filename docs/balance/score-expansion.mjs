@@ -368,7 +368,7 @@ s('TN14', 'Khoe Profile Trong Một Bức Ảnh', 'spell', 'normal', [P.x('cho x
 s('TN15', 'Philomena Cunk Hỏi', 'trap', 'counter', [P.x('đối thủ chọn: tự vô hiệu (750) / bạn bốc 2 (800) → ≥750', 750)],
   { text: 'Vế nào cũng có lợi (+50%). Thêm chi phí trả 1000 LP; giữ hai vế.', p: [P.x('đối thủ chọn: tự vô hiệu / bạn bốc 2', 750), P.pay(1000)] });
 
-// ═════════ expansion-06 (commit ddd270c): Pinterest — đề xuất chưa áp ═════════
+// ═════════ expansion-06 (commit ddd270c): Pinterest — đề xuất đã áp ở 6032c6b ═════════
 sec('Mở rộng 06 — Pinterest (PT)');
 m('PT1', 'Thần Ngu Dốt', 2, 600, 800, [rep(P.x('chặn đòn đánh vào nó + về thủ', 300), 1.5)]);
 s('PT2', 'Tạ Ơn Hoàng Thượng', 'spell', 'quickplay', [rep(P.x('hồi 1000 + bốc 1', 650), 0.7, 'cần Hoàng Thượng / Synchro Mèo')]);
@@ -382,22 +382,22 @@ s('PT7', 'Cảnh Tượng Thực Tế Khi Đi Học', 'spell', 'continuous', [re
 m('PT8', 'Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì', 3, 0, 1800, [P.x('chống bỏ bài từ tay', 200)], { note: 'Lá tech (−42%): tường + khắc chế bỏ bài (Còn cái nịt, Tam Giác Biết Tuốt); giữ.' });
 s('PT9', 'Làm Ơn Đừng Làm Vậy', 'trap', 'counter', [P.pay(1000), rep(P.negAny(), 0.4, 'chỉ lá phá ≥2 lá')],
   { text: 'Rất yếu (−90%): trả 1000 LP cho lá rất hẹp. Bỏ chi phí, và phá luôn lá đó.', note: 'Vẫn yếu: lá tech chống phá hàng loạt.', p: [rep(P.x('vô hiệu + phá lá phá hàng loạt', 800), 0.4)] });
-s('PT10', 'Hiểu Rồi! Đừng Nói Nữa', 'trap', 'continuous', [P.x('khoá hiệu ứng 1 quái đối thủ lâu dài', 800)],
-  { note: '+23%: chấp nhận, vì là bẫy khoá 1 quái kiểu chuẩn (quái đó vẫn tấn công và làm nguyên liệu được). Cần ghi rõ: khi quái đó rời sân, phá lá này.' });
+s('PT10', 'Hiểu Rồi! Đừng Nói Nữa', 'trap', 'continuous', [P.x('cấm đối thủ dùng 1 tên lá đã có trong mộ họ (còn ≤2 bản)', 400)],
+  { text: 'Phiên dedup đổi (e1ac871) sang khoá theo tên lá trong mộ; bản mới yếu (−38%) vì chỉ khoá được lá đối thủ đã dùng hết 1 bản. Cho phép tuyên bố tên 1 lá trong mộ **hoặc ngửa trên sân** của đối thủ.', p: [P.x('cấm đối thủ dùng 1 tên lá đang thấy (mộ hoặc sân)', 550)] });
 s('PT11', 'Nước Đi Hay Đấy', 'trap', 'normal', [rep(P.search(1), 0.6, 'phải cùng loại, đối thủ phải tìm bài')],
   { text: 'Rất yếu (−51%). Đổi thành Bẫy Duy trì, 1 lần/lượt.', kind: 'Bẫy continuous', budget: SPELL_TRAP.trap.continuous, p: [rep(P.search(1), 0.6 * 2)] });
 s('PT12', 'Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe', 'spell', 'normal', [P.burn(-500 / 0.6 * 0.25), P.draw(2)],
   { text: 'Gần như "bốc 2" miễn phí (+35%), lại là máy đào bài cho bộ Phong Ấn. Tự nhận 500 → 1000 sát thương; mỗi lượt 1 lá có tên này.', p: [P.x('tự nhận 1000', -250), P.draw(2)] });
-s('PT13', 'Uống Miếng Nước Đi Rồi Sủa Tiếp', 'trap', 'normal', [rep(P.x('vô hiệu 1 lần đốt', 600), 0.5, 'lần thứ 2 trong lượt'), P.x('đối thủ hồi 300', -75)],
-  { text: 'Rất yếu (−59%). "Lần thứ 2" → "lần đầu" trong lượt.', p: [rep(P.x('vô hiệu 1 lần đốt', 600), 0.8), P.x('đối thủ hồi 300', -75)] });
+s('PT13', 'Uống Miếng Nước Đi Rồi Sủa Tiếp', 'trap', 'normal', [rep(P.x('1 quái Cà Khịa +1000 ATK tới hết lượt sau', 450), 0.6, 'cần đối thủ đốt máu')],
+  { text: 'Phiên dedup đổi (e1ac871) thành +1000 ATK; bản mới rất yếu (−51%): bẫy 1 lần, điều kiện hẹp. Thêm: "rồi bạn bốc 1 lá".', p: [rep(P.x('1 quái Cà Khịa +1000 ATK tới hết lượt sau + bốc 1', 850), 0.6)] });
 s('PT14', 'Đùa Tí, Làm Gì Căng', 'spell', 'quickplay', [P.x('cả lượt không ai nhận sát thương chiến đấu', 500)],
   { note: 'Không quá mạnh (+11%): quái vẫn bị phá trong chiến đấu, chỉ chặn sát thương, và áp cho cả hai bên. Giữ.' });
 m('PT15', 'Người Đẳng Cấp Không Chấp Kẻ Tầm Thường', 6, 2400, 1800, [P.x('miễn hiệu ứng quái ≤4 sao của đối thủ', 300)]);
 s('PT16', 'Đấm Làm Đau Con Hả? Cho Chừa Luôn', 'spell', 'quickplay', [rep(P.destroy(1), 0.5, 'chỉ Phép Sân / Duy trì')], { note: 'Lá tech (−39%); giữ.' });
 m('PT17', 'Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo', 4, 1600, 1000, [rep(P.heal(800), 1.5)]);
 m('PT18', 'Mày Nói J Cơ??', 4, 1700, 800, [P.x('phá Phép nhắm vào nó', 300)]);
-s('PT19', 'Nói Thế Thì Chịu', 'spell', 'quickplay', [rep(P.x('sống sót 1 đòn chết chắc', 750), 0.8, '1 lần/ván')],
-  { text: 'Thêm 1 "mạng" bên cạnh "To be continued" (+33%); bộ nào cũng chơi cả hai. Chỉ 1 bản/bộ.', note: 'Giữ hiệu ứng; +33% chấp nhận khi chỉ 1 bản.' });
+s('PT19', 'Nói Thế Thì Chịu', 'spell', 'quickplay', [rep(P.x('bỏ cả tay (~2 lá) để bốc 3', 600), 0.4, 'chỉ khi LP ≤1000')],
+  { text: 'Phiên dedup đổi (e1ac871): không còn cứu khỏi thua, nên đề xuất 1 bản/bộ cũ là vì lý do khác (đã áp). Bản mới yếu (−47%) vì LP ≤1000 hiếm khi còn kịp dùng. Ngưỡng 1000 → 2000 LP.', p: [rep(P.x('bỏ cả tay (~2 lá) để bốc 3', 600), 0.6)] });
 m('PT20', 'Kiến Thức Kì Quái Này Đã Được Tiếp Thu', 3, 1000, 1200, [P.banishGY(1), TC(2)]);
 s('PT21', 'Ọe Ọe Ọe Tao Ói Nè', 'spell', 'normal', [P.draw(2), P.discardSelf(2), P.x('2 lá vào mộ (nhiên liệu Toang)', 300)]);
 m('PT22', 'Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng', 4, 2000, 1000, [P.x('−500 ATK mỗi lượt', -300), rep(P.draw(2), 0.9)], { text: 'ATK 2000 → 1800 (+17%).', atk: 1800 });
@@ -415,7 +415,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1, trừ TN10 (đề xuất mới); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1, trừ TN10 (đề xuất mới); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất mới chưa áp). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
