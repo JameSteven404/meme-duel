@@ -65,7 +65,7 @@ Ngày: 2026-12-01 · Phiên: acn · Tổng: **26 lá** (21 Main + 5 Extra) · K�
 | **AT-E5** | Trợ Lý Ảo | Link-2 ↙↘ | 1500 | 2 quái AI & Công Nghệ. (1 lần/lượt) Gắn 1 lá từ mộ của bạn vào 1 Mô hình ở ô lá này trỏ tới. | Trợ lý ảo trên điện thoại [KĐ] |
 
 **Đường combo:**
-- **Mở:** AT1 tìm AT18 hoặc AT11. AT2 và AT11 cào dữ liệu từ mộ đối thủ vào AT-E1 → bốc 2 mỗi lượt.
+- **Mở:** AT1 tìm AT18 (gọi Mô hình). Sau đó AT2 và AT11 cào dữ liệu từ mộ đối thủ vào AT-E1, rồi tháo nguyên liệu để bốc bài.
 - **Thăng hạng:** AT12 đổ ra 6, hoặc chuyển nguyên liệu vào AT-E4 (+300 ATK mỗi nguyên liệu). AT19 bảo vệ khi có từ 3 nguyên liệu.
 - **Ảo giác có kiểm soát:** AT-E3 cho đổ lại xúc xắc cho AT3, AT6, AT7, AT12.
 - **Liên kết:** AT9 tìm Tesla/Jensen của Hệ ACN, AT20 nạp Khoáng cho Minecraft, AT17 nối Sinh Viên, AT4 nối Neuro-sama.
