@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm `docs/cards/expansion-11.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-12.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm `docs/cards/expansion-11.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1359,6 +1359,162 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 17 — Hệ VTuber
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1 | Peko Peko | Q L4 | 2500 | 2860 | +14% | — | 2860 | +14% | ổn |
+| VT2 | A | Q L3 | 1900 | 2410 | +27% | Thân 3 sao + Scale tăng ATK + tìm bài khi triệu hồi thường (+27%). 1000/1200 → 800/1000. | 2110 | +11% | ổn |
+| VT3 | Senpai Tax | Phép quickplay | 450 | 350 | -22% | Hơi yếu (−22%); giữ. | 350 | -22% | yếu |
+| VT4 | Doog | Q L4 | 2500 | 2775 | +11% | — | 2775 | +11% | ổn |
+| VT5 | Ahoy! | Q L5 | 3000 | 3450 | +15% | +15%, đúng ngưỡng. **Cần chặn:** không được lấy lá giới hạn 1 bản/bộ (vd. "Chiến Tranh Meme", "Tuyệt đối điện ảnh", "Búng Tay") — nếu không thì lá 1 bản của đối thủ thành lá của bạn. Giữ chỉ số. | 3450 | +15% | ổn |
+| VT6 | Elite | Q L4 | 2500 | 2900 | +16% | DEF 1500 → 1200 (+16%). | 2750 | +10% | ổn |
+| VT7 | Shuba Shuba | Q L3 | 1900 | 2170 | +14% | — | 2170 | +14% | ổn |
+| VT8 | Comet | Q L6 | 3400 | 4110 | +21% | Quái 6 sao Pendulum (gọi lại được) mỗi lần lên sân lại phá 1 Phép/Bẫy (+21%). 2300/1800 → 2100/1600. | 3810 | +12% | ổn |
+| VT9 | I'm a Fox, Not a Cat | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| VT10 | Ground Pound | Phép quickplay | 450 | 440 | -2% | — | 440 | -2% | ổn |
+| VT11 | 草 (Kusa) | Bẫy continuous | 650 | 675 | +4% | Một mình ổn (+4%); vấn đề là cộng dồn với "Livestream Bắt Đầu!" — đề xuất ở VT17. | 675 | +4% | ổn |
+| VT12 | Superchat Đọc Tên | Phép continuous | 650 | 540 | -17% | Hơi yếu (−17%); giữ. | 540 | -17% | yếu |
+| VT13 | Clip Cắt Đúng Lúc | Phép quickplay | 450 | 200 | -56% | Điểm thấp (−56%) vì Stream tính tiền, nhưng rủi ro là **chép Phép bốc bài** ("Còn thở là còn gỡ", "Ghi Âm Thử Giọng…" có giới hạn "1 lá có tên này/lượt") — chép hiệu ứng không phải kích hoạt lá nên lách được giới hạn đó, thành máy đào cho bộ Phong Ấn. Thêm: không chép Phép có giới hạn theo tên mỗi lượt (ngoài giới hạn 1 bản đã có). Giữ chi phí; sửa vì combo, không vì điểm. | 200 | -56% | RẤT YẾU |
+| VT14 | Collab | Phép normal | 500 | 630 | +26% | Pendulum Summon thêm cho **mọi** hệ Pendulum (Lật Kèo, Vocaloid, Đấu Đồ) (+26%). Các quái gọi bằng lần thêm này phải là quái VTuber khác tên. | 560 | +12% | ổn |
+| VT15 | Ra Mắt 3D | Phép normal | 500 | 250 | -50% | Yếu (−50%). Chi phí 5 → 3 Stream. | 550 | +10% | ổn |
+| VT16 | Graduation | Phép quickplay | 450 | 750 | +67% | Tìm bài + 2 Stream từ 1 Phép Nhanh (+67%). Bỏ vế đặt 2 Stream. | 450 | 0% | ổn |
+| VT17 | Livestream Bắt Đầu! | Phép field | 650 | 1325 | +104% | **Lá bạn lo đúng:** tới 3 Stream/lượt, cộng Kusa và Superchat là 5+ Stream/lượt chỉ vì đối thủ chơi bài (+104%). Tối đa **1** lần mỗi lượt. | 650 | 0% | ổn |
+| VT18 | Neuro-sama | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
+| VT19 | Heart Heart Heart | Phép normal | 500 | 188 | -62% | Rất yếu (−62%). Thêm: đặt 1 Stream cho mỗi quái VTuber bạn điều khiển. | 563 | +13% | ổn |
+| VT20 | Con Rùa Lập Trình | Q L2 | 1300 | 1430 | +10% | — | 1430 | +10% | ổn |
+| VT21 | Cover Bài Vocaloid | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| VT22 | Unicorn | Bẫy counter | 500 | -20 | -104% | Phiên dedup thêm chi phí bỏ 2 Stream: lá tech vốn đã hẹp nay âm giá trị (−104%). Chi phí chỉ **1** Stream, và phá luôn quái đó. Vẫn −66%: lá tech đối đầu Hệ Ngọt. | 170 | -66% | RẤT YẾU |
+| VT-E1 | Holo Collab Lớn | Link-3 | 3300 | 3050 | -8% | — | 3050 | -8% | ổn |
+| VT-E2 | Superchat Đỏ | Link-2 | 2200 | 2025 | -8% | — | 2025 | -8% | ổn |
+| VT-E3 | Đội 3D Live | Link-4 | 4400 | 3950 | -10% | −10%: ổn. Pendulum Summon thêm chỉ 1 lần (khi Link Summon), và "Tetoris" đã có giới hạn 1 lần/lượt nên không thành phá hàng loạt. | 3950 | -10% | ổn |
+| VT-E4 | Gen Cùng Debut | Xyz R4 | 4250 | 4300 | +1% | — | 4300 | +1% | ổn |
+| VT-E5 | Clip Viral 1 Triệu View | Link-2 | 2200 | 1375 | -37% | Điểm thấp (−34%) vì 4 Stream quá đắt. Chi phí 4 → 2 Stream, **1 lần/lượt**; và như VT13: không áp dụng Phép giới hạn 1 bản hoặc có giới hạn theo tên mỗi lượt. | 1825 | -17% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 17 — Hệ VTuber</summary>
+
+- **VT1** 1500/1300 · Pendulum: bị phá thì về Extra Deck +200; 1 Stream ×1 (khi đối thủ dùng Bẫy) +150; đốt 600 +360
+- **VT2** 1000/1200 · Pendulum: bị phá thì về Extra Deck +200; +200 ATK cho cả hệ +160; tìm 1 lá từ bộ +450
+- **VT3** bốc 1 + đối thủ mất 500 ×0.5 (phá quái sao cao hơn trong chiến đấu) +350
+- **VT4** 1700/1000 · Pendulum: bị phá thì về Extra Deck +200; Scale: quái VTuber tấn công miễn Bẫy chọn mục tiêu +150; đối thủ bỏ 1 lá ×0.5 +225
+- **VT5** 2000/1600 · Pendulum: bị phá thì về Extra Deck +200; lấy 1 Phép từ mộ đối thủ úp cho mình +450
+- **VT6** 1500/1500 · Pendulum: bị phá thì về Extra Deck +200; chuyển mục tiêu tấn công/hiệu ứng sang VTuber khác ×1.5 +450
+- **VT7** 1200/1000 · Pendulum: bị phá thì về Extra Deck +200; 2 Stream ×0.9 +270
+- **VT8** 2300/1800 · Pendulum: bị phá thì về Extra Deck +200; phá 1 Phép/Bẫy khi triệu hồi +500; +500 ATK lâu dài ×0.6 +210
+- **VT9** 1600/1200 · Pendulum: bị phá thì về Extra Deck +200; Scale: chặn hiệu ứng nhắm của quái Mèo (hẹp) +100
+- **VT10** phá 1 lá ×0.8 +440
+- **VT11** 1 Stream ×4.5 (~1.5 Phép đối thủ/lượt × 3 lượt) +675
+- **VT12** hồi 300 + 1 Stream ×2.4 +540
+- **VT13** chép hiệu ứng Phép Thường vừa dùng (~500) +500; bỏ 2 Stream -300
+- **VT14** Pendulum Summon thêm 1 lần ×0.9 +630
+- **VT15** bỏ 5 Stream -750; +1000 ATK/DEF gốc vĩnh viễn +1000
+- **VT16** tìm 1 lá từ bộ +450; 2 Stream +300
+- **VT17** 1 Stream ×7.5 (tới 3 lần/lượt × ~2.5 kích hoạt × 3 lượt) +1125; +100/3 Stream, tối đa +500 +200
+- **VT18** 1600/1200 · vô hiệu lần đốt đầu mỗi lượt +400; tag chéo +100
+- **VT19** hồi 750 LP +188
+- **VT20** 500/1500 · hồi sinh 1 ×0.4 (chỉ khi có Neuro-sama) +180
+- **VT21** tìm 1 lá từ bộ +450; tag chéo +50
+- **VT22** vô hiệu triệu hồi ×0.4 (chỉ Fusion / nguyên liệu có Thính) +280; -2 Stream -300
+- **VT-E1** 2300/LINK · 3 Stream +450; quái VTuber được chỉ tới miễn phá bởi hiệu ứng +300
+- **VT-E2** 1500/LINK · bỏ 3 Stream: bốc 2 ×1.5 +525
+- **VT-E3** 3000/LINK · Pendulum Summon thêm 1 lần khi ra sân +700; miễn Bẫy +250
+- **VT-E4** 2400/2000 · tháo 1: 2 Stream + 1 quái +500 ×2 +900
+- **VT-E5** 1600/LINK · bỏ 4 Stream: dùng lại 1 Phép Nhanh trong mộ rồi loại bỏ ×1.5 -225
+
+</details>
+
+## Mở rộng 08 — Hệ F1 (bổ sung F1-22…30)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| F1-22 | We Look Like A Bunch Of W*nkers | Phép normal | 500 | 210 | -58% | Không mạnh (−58%): chỉ +1 lá, điều kiện khó. Với bộ Phong Ấn còn bất lợi (xáo mảnh về bộ). Giữ. | 210 | -58% | RẤT YẾU |
+| F1-23 | No Michael, No! That Was So Not Right! | Bẫy counter | 500 | 240 | -52% | Lá tech (−52%); giữ. | 240 | -52% | RẤT YẾU |
+| F1-24 | Mazespin | Q L3 | 1900 | 1645 | -13% | — | 1645 | -13% | ổn |
+| F1-25 | Multi 21 | Phép quickplay | 450 | 450 | 0% | Một mình ổn (0%) vì mất đòn của quái kia. Rủi ro là ghép "DRS" / "Xe Đua Công Thức 1" (đánh 2–3 lần): phần ATK cộng thêm được nhân 2–3. Thêm: lượt này quái được cộng chỉ tấn công được 1 lần. | 450 | 0% | ổn |
+| F1-26 | Steiner Trượt Băng | Phép continuous | 650 | 450 | -31% | Lá tech (−31%); giữ. | 450 | -31% | RẤT YẾU |
+| F1-27 | Shoey | Phép normal | 500 | 520 | +4% | — | 520 | +4% | ổn |
+| F1-28 | El Plan | Phép continuous | 650 | 420 | -35% | Yếu (−35%), chậm. Cần 2 counter thay vì 3 (cùng cách đã sửa "Lucia Will Appreciate This"). | 510 | -22% | yếu |
+| F1-29 | Bono, My Tyres Are Gone | Bẫy normal | 550 | 350 | -36% | Yếu (−36%). Đổi thành Bẫy Duy trì, 1 lần/lượt. | 700 | +8% | ổn |
+| F1-30 | Blue Flags! | Bẫy continuous | 650 | 400 | -38% | Hơi yếu (−38%); bản Bẫy của "Ảnh Thẻ Đẹp Trai Nhất Đồn". Giữ. | 400 | -38% | RẤT YẾU |
+
+<details><summary>Chi tiết giá Mở rộng 08 — Hệ F1 (bổ sung F1-22…30)</summary>
+
+- **F1-22** đổi cả tay + bốc thêm 1 ×0.35 (thua ≥3000 LP) +210
+- **F1-23** vô hiệu + phá lá đổi ATK/DEF trong Damage Step ×0.4 +240
+- **F1-24** 1200/800 · đồng xu: +800 khi đánh / huỷ đòn và về thủ +45
+- **F1-25** gộp ATK 2 quái vào 1 (mất 1 đòn đánh) +450
+- **F1-26** đối thủ không đổi thế trong lượt họ +300; quái F1 miễn đổi thế bởi đối thủ +150
+- **F1-27** hồi 1000 + bốc 1 ×0.8 +520
+- **F1-28** tìm 1 quái F1 + cả đội +500 ×0.7 (chậm 3 lượt) +420
+- **F1-29** lấy 1 lá từ mộ/Extra +350
+- **F1-30** quái F1 mạnh nhất không bị quái yếu hơn đánh +400
+
+</details>
+
+## Mở rộng 14 — Hệ 500BRO
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| 5B1 | Bomman — Người Mìn | Q L4 | 2500 | 2380 | -5% | Một mình ổn (−5%). Cùng "Bom Đã Được Cài Đặt" mới thành phá hàng loạt: xem 5B11. | 2380 | -5% | ổn |
+| 5B2 | Kíp Nổ | Q L2 | 1300 | 1464 | +13% | — | 1464 | +13% | ổn |
+| 5B3 | Mìn Úp Đường | Q L3 | 1900 | 1420 | -25% | Thấp trên giấy (−26%) vì 0 ATK; thật ra là tường thủ + gần như nổ quái tấn công ở lượt sau (2 Bom + 1 Bom bất kỳ). Giữ. | 1420 | -25% | yếu |
+| 5B4 | Một Viên AWP | Q L4 | 2500 | 2540 | +2% | — | 2540 | +2% | ổn |
+| 5B5 | Rush B Không Dừng | Q L4 | 2500 | 2440 | -2% | — | 2440 | -2% | ổn |
+| 5B6 | Cắm Góc | Q L3 | 1900 | 2370 | +25% | Tường thủ 3 sao DEF 2100 miễn phá bởi hiệu ứng khi úp, Lật còn úp quái đối thủ (+29%). DEF 2100 → 1500. | 2070 | +9% | ổn |
+| 5B7 | Clutch 1 Đánh 5 | Q L4 | 2500 | 2648 | +6% | — | 2648 | +6% | ổn |
+| 5B8 | Caster Giải Ao Làng | Q L4 | 2500 | 2710 | +8% | — | 2710 | +8% | ổn |
+| 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | Q L4 | 2500 | 2420 | -3% | Vế "Tâm sự" (mỗi người bốc 1, bạn bốc thêm 1) đào bài cho bộ Phong Ấn; chậm vì phải Lật, chấp nhận. | 2420 | -3% | ổn |
+| 5B10 | Cài Bom | Phép normal | 500 | 300 | -40% | Yếu (−40%): 2 Bom chưa nổ, đối thủ gỡ được bằng 500 LP. Thêm: "lượt này đối thủ không thể gỡ Bom trên lá đó". | 400 | -20% | yếu |
+| 5B11 | Bom Đã Được Cài Đặt | Phép continuous | 650 | 880 | +35% | **Phá hàng loạt chậm:** sau 5B1/5B10/5B-E1, mọi lá có Bom lên 3 Bom trong 2 Standby và nổ; đối thủ chỉ gỡ được 1 lá/lượt (+35%). Chỉ đặt lên **tối đa 2** lá đang có Bom mỗi Standby. | 650 | 0% | ổn |
+| 5B12 | Flash Mù Mắt | Phép quickplay | 450 | 425 | -6% | — | 425 | -6% | ổn |
+| 5B13 | Bom Khói | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
+| 5B14 | Lựu Nổ Diện Rộng | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| 5B15 | Studio 500Bros | Phép field | 650 | 970 | +49% | Vừa úp lại (dùng lại Lật) vừa bốc 1 lá mỗi lượt, kể cả lượt đối thủ (+49%). Chỉ bốc trong **lượt của bạn**. | 730 | +12% | ổn |
+| 5B16 | Vào Đội Hình! | Phép fusion | 700 | 400 | -43% | Thấp (−43%) vì ràng buộc "chỉ quái úp" nặng; là lá trụ của hệ, không cần buff. Engine cần cờ "nguyên liệu phải úp". | 400 | -43% | RẤT YẾU |
+| 5B17 | Molotov Vào Chuồng Gà | Phép quickplay | 450 | 285 | -37% | **Thế trận 500BRO vs CKG ≈ 55% cho 500BRO, không phải hard counter (dưới ngưỡng 60%, chưa cần nới).** Lý do: (1) 5 lá khắc đều 1 lần hoặc có chi phí: Molotov phải đánh trúng lúc Token Gà chưa thành nguyên liệu Xyz (Gà Nhà gọi rồi Xyz ngay), Caster Đọc Trận tốn 800 LP và chỉ chặn 1 hiệu ứng tháo; (2) đường thắng chính của CKG là hút LP bằng Phép (Đưa Tiền Đây, Lửa, Giận Dữ, Chicken Gang) không cần chạm tới quái úp, mà Phân Tích Sau Trận gần như vô dụng (xem 5B19); (3) 500BRO thật sự chặn được đòn kết liễu CKG-E5 (Giữ Site, Mìn Úp Đường) và Đại Chiến Hai Thế Giới ăn ATK theo nguyên liệu Xyz. Lưu ý ngược: "Absolute Freaky" (CKG8) đổi thế quái úp lên ngửa = lật → hiệu ứng Lật của 500BRO vẫn chạy. Showmatch (5B21) và Molotov là lá chỉ dùng tốt khi gặp CKG/bộ token; với bộ khác gần như chết — tốt cho việc "khắc" không lan sang hệ khác. | 285 | -37% | RẤT YẾU |
+| 5B18 | Caster Đọc Trận | Bẫy normal | 550 | 160 | -71% | Lá tech (−71% trung bình; gặp CKG/Hội AE ~−27%). Giữ: đúng vai "khắc có chi phí". | 160 | -71% | RẤT YẾU |
+| 5B19 | Phân Tích Sau Trận | Bẫy counter | 500 | -150 | -130% | Âm giá trị: mất 1 quái úp để đổi chiều ~500 LP hồi máu (chỉ có tác dụng với CKG). Bỏ chi phí; thêm "rồi bạn bốc 1 lá". Vẫn yếu ngoài thế trận CKG; lá tech. | 390 | -22% | yếu |
+| 5B20 | Giữ Site | Bẫy normal | 550 | 650 | +18% | +18%: chặn đúng đòn kết liễu CKG-E5; với mọi bộ khác là bẫy chặn đánh thẳng bình thường. Chấp nhận. | 650 | +18% | mạnh |
+| 5B21 | Showmatch 500Bros vs CKG | Phép normal | 500 | 630 | +26% | +26% khi gặp CKG, chết với mọi bộ khác (điều kiện "đối thủ điều khiển quái ckg"). Lá chỉ để ăn thế trận; giữ, 1 lần/lượt đã có. | 630 | +26% | mạnh |
+| 5B22 | Tăng 2 Để Hôm Sau | Phép quickplay | 450 | 595 | +32% | Hồi sinh **mọi** quái (của bất kỳ hệ nào) bị phá trong chiến đấu (+33%). Chỉ quái 500BRO; 1 lần/lượt. | 505 | +12% | ổn |
+| 5B-E1 | 500 Anh Em | Fusion L10 (5 quái úp) | 11220 | 6500 | -42% | Công thức 5 nguyên liệu làm ngân sách vô nghĩa (11220). Nhưng định tính: ra sân đặt 1 Bom lên mọi lá, Standby sau "Bom Đã Được Cài Đặt" thêm 1 Bom → hiệu ứng "phá mọi lá có từ 2 Bom" là **dọn sạch sân đối thủ mỗi lượt**. Đổi thành "1 lần/lượt: phá **tối đa 2** lá có từ 2 Bom". Gọi được rất khó (5 quái úp cùng lúc = đầy cả 5 ô quái); nếu mô phỏng cho thấy không ai gọi được thì có thể giữ bản gốc. | 6200 | -45% | RẤT YẾU |
+| 5B-E2 | Người Mìn Phát Nổ | Fusion L6 | 5572 | 3732 | -33% | Thấp trên giấy (−28%) vì nguyên liệu chỉ định đích danh; giữ. | 3732 | -33% | RẤT YẾU |
+| 5B-E3 | Hai Caster Một Trận | Fusion L5 | 4845 | 3450 | -29% | Thấp trên giấy (−29%) vì chi phí là Bom (tài nguyên tấn công); giữ. | 3450 | -29% | yếu |
+| 5B-E4 | Ace Năm Mạng | Fusion L7 (3 ng.liệu) | 6970 | 3750 | -46% | Thấp trên giấy (−46%) do công thức 3 nguyên liệu; để mô phỏng quyết định. | 3750 | -46% | RẤT YẾU |
+| 5B-E5 | Đại Chiến Hai Thế Giới | Fusion L8 | 4845 | 4090 | -16% | Hơi yếu (−16%) ngoài thế trận Xyz; giữ. | 4090 | -16% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 14 — Hệ 500BRO</summary>
+
+- **5B1** 1600/1200 · 1.5 Bom ×0.8 (Lật: 1 Bom, 2 nếu lá đã có Bom) +180
+- **5B2** 300/1800 · phá 1 lá ×0.48 (Lật: phá 1 lá có Bom) +264
+- **5B3** bị đánh khi úp: 2 Bom lên quái tấn công +300; +500 ATK tới hết lượt ×0.8 +120
+- **5B4** 1900/600 · Lật: phá 1 quái có Bom, hoặc −800 ATK ×0.8 +340
+- **5B5** 1700/1000 · Lật: +500 ATK, miễn Phép/Bẫy đối thủ 1 lượt ×0.8 +240
+- **5B6** 800/2100 · khi úp: không bị phá bởi hiệu ứng +200; Lật: úp 1 quái đối thủ ×0.8 +320
+- **5B7** 1800/1000 · Lật: quái duy nhất → phá tới 2 lá có Bom; không thì 1 Bom ×0.8 +348
+- **5B8** 1500/1500 · tìm 1 lá từ bộ ×0.8 +360; tính là quái Mixi khi làm nguyên liệu Link +100
+- **5B9** 1400/1400 · Lật: chọn +1 lá chênh lệch hoặc −400 ATK cả sân 2 lượt ×0.8 +320
+- **5B10** 2 Bom ×1 (cần quái úp) +300
+- **5B11** mỗi Standby +1 Bom lên MỌI lá đang có Bom (~2 lá nổ trong 2 lượt) +880
+- **5B12** 1 quái không tấn công 1 lượt +250; vô hiệu hiệu ứng 1 quái tới hết lượt ×0.5 (nếu nó có Bom) +175
+- **5B13** úp lại 1 quái 500BRO (dùng lại hiệu ứng Lật) +350; quái úp không bị nhắm 1 lượt +150
+- **5B14** +500 ATK tới hết lượt ×2 +300; quái có Bom −1000 thay vì −500 +150
+- **5B15** 1 lần/lượt úp lại 1 quái 500BRO ×1.4 +490; bốc 1 ×1.2 (lần đầu mỗi lượt 1 lá có Bom bị phá) +480
+- **5B16** Dung hợp, chỉ bằng quái úp (hiệu ứng Lật không chạy) +400
+- **5B17** phá tới 2 Token (trung bình mọi thế trận; với CKG ~600) +300; mất 300/Token -75; 1 Bom ×0.4 (nếu là Gà Chiên) +60
+- **5B18** trả 800 LP -200; vô hiệu 1 hiệu ứng có chi phí tháo nguyên liệu Xyz ×0.6 (cần đối thủ chơi Xyz) +360
+- **5B19** gửi 1 quái úp xuống mộ (chi phí) -300; cướp phần hồi LP của hiệu ứng hút máu ×0.6 +150
+- **5B20** gọi úp 1 quái 500BRO từ tay +350; ép đòn đánh thẳng vào nó +300
+- **5B21** tháo 1 nguyên liệu + ép 2 quái đấu nhau (không sát thương) ×1 (chỉ khi đối thủ có quái ckg) +630
+- **5B22** hồi sinh 1 +450; úp lại = dùng lại Lật +100; +1 Donate ×0.3 +45
+- **5B-E1** 3000/2500 · ra sân: 1 Bom lên mọi lá đối thủ (~4) +600; phá mọi lá có ≥2 Bom (cùng 5B11 = dọn sân mỗi lượt) ×1.5 +1650
+- **5B-E2** 2400/1800 · đốt 300 ×2.4 (~2 lá có Bom bị phá × 2 lượt, trần 900/lượt) +432
+- **5B-E3** 2000/2000 · bỏ 2 Bom đối thủ: vô hiệu hiệu ứng quái ×1.5 +450
+- **5B-E4** 2600/1500 · đánh thêm tới 2 lần (quái có Bom) +600; không đánh trực tiếp -200
+- **5B-E5** 2700/2200 · +200/nguyên liệu Xyz đối thủ (gặp CKG ~+600) +200; 1 Bom ×0.6 (lên quái Xyz đối thủ) +90
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1388,5 +1544,8 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 12 → 7 | 8 |
 | Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 6 → 5 | 1 |
 | Mở rộng 15 — Hệ One Piece | 28 | +7% | 11 → 5 | 10 |
+| Mở rộng 17 — Hệ VTuber | 27 | -2% | 13 → 5 | 12 |
+| Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 6 → 5 | 3 |
+| Mở rộng 14 — Hệ 500BRO | 27 | -11% | 17 → 13 | 7 |
 
-Tổng: 552 lá.
+Tổng: 615 lá.

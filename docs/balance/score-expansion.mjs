@@ -798,6 +798,105 @@ x('OP-E3', 'Gear 5: Nika Cười Ha Ha Ha', 'Link-4', B.link(4), 3000, 0, [P.x('
 x('OP-E4', 'Bow Down to Shanks', 'Link-3', B.link(3), 2500, 0, [P.x('quái ≤4 sao đối thủ không tấn công được', 600), P.x('1 lần/ván: tìm Luffy + 3 Truy nã', 660)], { note: '+14%; giữ.' });
 x('OP-E5', 'Sabo Còn Sống!', 'Link-2', B.link(2), 1800, 0, [rep(P.atkSelf(1000), 0.4, 'nếu Ace ở mộ'), P.x('bị phá: về Extra + gọi Luffy từ mộ', 750)], { text: 'Link-2 tự quay lại Extra Deck và còn gọi Luffy (+29%). ATK 1800 → 1500.', atk: 1500 });
 
+// ═════════ expansion-17 (commit 4f7eaa5): Hệ VTuber — đề xuất chưa áp ═════════
+const STR17 = (n = 1) => it(`${n} Stream`, 150 * n); // Stream ≈ Donate/Nhịp: 2 = chép 1 Phép, 3 = bốc 2 (Link), 5 = +1000 vĩnh viễn
+sec('Mở rộng 17 — Hệ VTuber');
+m('VT1', 'Peko Peko', 4, 1500, 1300, [P.pend(), rep(STR17(1), 0.5 * 2, 'khi đối thủ dùng Bẫy'), P.burn(600)]);
+m('VT2', 'A', 3, 1000, 1200, [P.pend(), P.atkTeam(200), P.search(1)], { text: 'Thân 3 sao + Scale tăng ATK + tìm bài khi triệu hồi thường (+27%). 1000/1200 → 800/1000.', atk: 800, def: 1000 });
+s('VT3', 'Senpai Tax', 'spell', 'quickplay', [rep(P.x('bốc 1 + đối thủ mất 500', 700), 0.5, 'phá quái sao cao hơn trong chiến đấu')], { note: 'Hơi yếu (−22%); giữ.' });
+m('VT4', 'Doog', 4, 1700, 1000, [P.pend(), P.x('Scale: quái VTuber tấn công miễn Bẫy chọn mục tiêu', 150), rep(P.discardOpp(1), 0.5)]);
+m('VT5', 'Ahoy!', 5, 2000, 1600, [P.pend(), P.x('lấy 1 Phép từ mộ đối thủ úp cho mình', 450)],
+  { text: '+15%, đúng ngưỡng. **Cần chặn:** không được lấy lá giới hạn 1 bản/bộ (vd. "Chiến Tranh Meme", "Tuyệt đối điện ảnh", "Búng Tay") — nếu không thì lá 1 bản của đối thủ thành lá của bạn.', note: 'Giữ chỉ số.' });
+m('VT6', 'Elite', 4, 1500, 1500, [P.pend(), rep(P.x('chuyển mục tiêu tấn công/hiệu ứng sang VTuber khác', 300), 1.5)], { text: 'DEF 1500 → 1200 (+16%).', def: 1200 });
+m('VT7', 'Shuba Shuba', 3, 1200, 1000, [P.pend(), rep(STR17(2), 0.9)]);
+m('VT8', 'Comet', 6, 2300, 1800, [P.pend(), P.x('phá 1 Phép/Bẫy khi triệu hồi', 500), rep(P.atkSelf(500), 0.6)],
+  { text: 'Quái 6 sao Pendulum (gọi lại được) mỗi lần lên sân lại phá 1 Phép/Bẫy (+21%). 2300/1800 → 2100/1600.', atk: 2100, def: 1600 });
+m('VT9', "I'm a Fox, Not a Cat", 4, 1600, 1200, [P.pend(), P.x('Scale: chặn hiệu ứng nhắm của quái Mèo (hẹp)', 100)]);
+s('VT10', 'Ground Pound', 'spell', 'quickplay', [rep(P.destroy(1), 0.8)]);
+s('VT11', '草 (Kusa)', 'trap', 'continuous', [rep(STR17(1), 4.5, '~1.5 Phép đối thủ/lượt × 3 lượt')], { note: 'Một mình ổn (+4%); vấn đề là cộng dồn với "Livestream Bắt Đầu!" — đề xuất ở VT17.' });
+s('VT12', 'Superchat Đọc Tên', 'spell', 'continuous', [rep(P.x('hồi 300 + 1 Stream', 225), 2.4)], { note: 'Hơi yếu (−17%); giữ.' });
+s('VT13', 'Clip Cắt Đúng Lúc', 'spell', 'quickplay', [P.x('chép hiệu ứng Phép Thường vừa dùng (~500)', 500), P.x('bỏ 2 Stream', -300)],
+  { text: 'Điểm thấp (−56%) vì Stream tính tiền, nhưng rủi ro là **chép Phép bốc bài** ("Còn thở là còn gỡ", "Ghi Âm Thử Giọng…" có giới hạn "1 lá có tên này/lượt") — chép hiệu ứng không phải kích hoạt lá nên lách được giới hạn đó, thành máy đào cho bộ Phong Ấn. Thêm: không chép Phép có giới hạn theo tên mỗi lượt (ngoài giới hạn 1 bản đã có).', note: 'Giữ chi phí; sửa vì combo, không vì điểm.' });
+s('VT14', 'Collab', 'spell', 'normal', [rep(P.x('Pendulum Summon thêm 1 lần', 700), 0.9)],
+  { text: 'Pendulum Summon thêm cho **mọi** hệ Pendulum (Lật Kèo, Vocaloid, Đấu Đồ) (+26%). Các quái gọi bằng lần thêm này phải là quái VTuber khác tên.', p: [rep(P.x('Pendulum Summon thêm 1 lần (chỉ VTuber)', 700), 0.8)] });
+s('VT15', 'Ra Mắt 3D', 'spell', 'normal', [P.x('bỏ 5 Stream', -750), P.x('+1000 ATK/DEF gốc vĩnh viễn', 1000)], { text: 'Yếu (−50%). Chi phí 5 → 3 Stream.', p: [P.x('bỏ 3 Stream', -450), P.x('+1000 ATK/DEF gốc vĩnh viễn', 1000)] });
+s('VT16', 'Graduation', 'spell', 'quickplay', [P.search(1), STR17(2)], { text: 'Tìm bài + 2 Stream từ 1 Phép Nhanh (+67%). Bỏ vế đặt 2 Stream.', p: [P.search(1)] });
+s('VT17', 'Livestream Bắt Đầu!', 'spell', 'field', [rep(STR17(1), 7.5, 'tới 3 lần/lượt × ~2.5 kích hoạt × 3 lượt'), P.x('+100/3 Stream, tối đa +500', 200)],
+  { text: '**Lá bạn lo đúng:** tới 3 Stream/lượt, cộng Kusa và Superchat là 5+ Stream/lượt chỉ vì đối thủ chơi bài (+104%). Tối đa **1** lần mỗi lượt.', p: [rep(STR17(1), 3), P.x('+100/3 Stream, tối đa +500', 200)] });
+m('VT18', 'Neuro-sama', 4, 1600, 1200, [P.x('vô hiệu lần đốt đầu mỗi lượt', 400), P.x('tag chéo', 100)]);
+s('VT19', 'Heart Heart Heart', 'spell', 'normal', [P.heal(750)], { text: 'Rất yếu (−62%). Thêm: đặt 1 Stream cho mỗi quái VTuber bạn điều khiển.', p: [P.heal(750), STR17(2.5)] });
+m('VT20', 'Con Rùa Lập Trình', 2, 500, 1500, [rep(P.ssGY(1), 0.4, 'chỉ khi có Neuro-sama')]);
+s('VT21', 'Cover Bài Vocaloid', 'spell', 'normal', [P.search(1), P.x('tag chéo', 50)]);
+s('VT22', 'Unicorn', 'trap', 'counter', [rep(P.negSummon(), 0.4, 'chỉ Fusion / nguyên liệu có Thính'), STR17(-2)],
+  { text: 'Phiên dedup thêm chi phí bỏ 2 Stream: lá tech vốn đã hẹp nay âm giá trị (−104%). Chi phí chỉ **1** Stream, và phá luôn quái đó.', note: 'Vẫn −66%: lá tech đối đầu Hệ Ngọt.', p: [rep(P.x('vô hiệu + phá', 800), 0.4, 'chỉ Fusion / nguyên liệu có Thính'), STR17(-1)] });
+x('VT-E1', 'Holo Collab Lớn', 'Link-3', B.link(3), 2300, 0, [STR17(3), P.x('quái VTuber được chỉ tới miễn phá bởi hiệu ứng', 300)]);
+x('VT-E2', 'Superchat Đỏ', 'Link-2', B.link(2), 1500, 0, [rep(P.x('bỏ 3 Stream: bốc 2', 350), 1.5)]);
+x('VT-E3', 'Đội 3D Live', 'Link-4', B.link(4), 3000, 0, [P.x('Pendulum Summon thêm 1 lần khi ra sân', 700), P.unaffTrap()],
+  { note: '−10%: ổn. Pendulum Summon thêm chỉ 1 lần (khi Link Summon), và "Tetoris" đã có giới hạn 1 lần/lượt nên không thành phá hàng loạt.' });
+x('VT-E4', 'Gen Cùng Debut', 'Xyz R4', B.xyz(4), 2400, 2000, [rep(P.x('tháo 1: 2 Stream + 1 quái +500', 450), 2)]);
+x('VT-E5', 'Clip Viral 1 Triệu View', 'Link-2', B.link(2), 1600, 0, [rep(P.x('bỏ 4 Stream: dùng lại 1 Phép Nhanh trong mộ rồi loại bỏ', -150), 1.5)],
+  { text: 'Điểm thấp (−34%) vì 4 Stream quá đắt. Chi phí 4 → 2 Stream, **1 lần/lượt**; và như VT13: không áp dụng Phép giới hạn 1 bản hoặc có giới hạn theo tên mỗi lượt.', p: [rep(P.x('bỏ 2 Stream: dùng lại 1 Phép Nhanh trong mộ', 150), 1.5)] });
+
+sec('Mở rộng 08 — Hệ F1 (bổ sung F1-22…30)');
+s('F1-22', 'We Look Like A Bunch Of W*nkers', 'spell', 'normal', [rep(P.x('đổi cả tay + bốc thêm 1', 600), 0.35, 'thua ≥3000 LP')],
+  { note: 'Không mạnh (−58%): chỉ +1 lá, điều kiện khó. Với bộ Phong Ấn còn bất lợi (xáo mảnh về bộ). Giữ.' });
+s('F1-23', 'No Michael, No! That Was So Not Right!', 'trap', 'counter', [rep(P.x('vô hiệu + phá lá đổi ATK/DEF trong Damage Step', 600), 0.4)], { note: 'Lá tech (−52%); giữ.' });
+m('F1-24', 'Mazespin', 3, 1200, 800, [coin('+800 khi đánh / huỷ đòn và về thủ', 240, -150)]);
+s('F1-25', 'Multi 21', 'spell', 'quickplay', [P.x('gộp ATK 2 quái vào 1 (mất 1 đòn đánh)', 450)],
+  { text: 'Một mình ổn (0%) vì mất đòn của quái kia. Rủi ro là ghép "DRS" / "Xe Đua Công Thức 1" (đánh 2–3 lần): phần ATK cộng thêm được nhân 2–3. Thêm: lượt này quái được cộng chỉ tấn công được 1 lần.' });
+s('F1-26', 'Steiner Trượt Băng', 'spell', 'continuous', [P.x('đối thủ không đổi thế trong lượt họ', 300), P.x('quái F1 miễn đổi thế bởi đối thủ', 150)], { note: 'Lá tech (−31%); giữ.' });
+s('F1-27', 'Shoey', 'spell', 'normal', [rep(P.x('hồi 1000 + bốc 1', 650), 0.8)]);
+s('F1-28', 'El Plan', 'spell', 'continuous', [rep(P.x('tìm 1 quái F1 + cả đội +500', 600), 0.7, 'chậm 3 lượt')],
+  { text: 'Yếu (−35%), chậm. Cần 2 counter thay vì 3 (cùng cách đã sửa "Lucia Will Appreciate This").', p: [rep(P.x('tìm 1 quái F1 + cả đội +500', 600), 0.85)] });
+s('F1-29', 'Bono, My Tyres Are Gone', 'trap', 'normal', [P.recover(1)], { text: 'Yếu (−36%). Đổi thành Bẫy Duy trì, 1 lần/lượt.', kind: 'Bẫy continuous', budget: SPELL_TRAP.trap.continuous, p: [rep(P.recover(1), 2)] });
+s('F1-30', 'Blue Flags!', 'trap', 'continuous', [P.x('quái F1 mạnh nhất không bị quái yếu hơn đánh', 400)], { note: 'Hơi yếu (−38%); bản Bẫy của "Ảnh Thẻ Đẹp Trai Nhất Đồn". Giữ.' });
+
+// ═════════ expansion-14 (commit 9ce6de8, phiên 500bro): Hệ 500BRO (Bomman) — đề xuất chưa áp ═════════
+const BOM5 = (n = 1) => it(`${n} Bom`, 150 * n); // 3 Bom = nổ (phá 1 lá), đối thủ gỡ 1 lá/lượt bằng 500 LP
+const FL5 = 0.8; // hiệu ứng Lật: phải úp trước 1 lượt, chậm
+sec('Mở rộng 14 — Hệ 500BRO');
+m('5B1', 'Bomman — Người Mìn', 4, 1600, 1200, [rep(BOM5(1.5), FL5, 'Lật: 1 Bom, 2 nếu lá đã có Bom')],
+  { note: 'Một mình ổn (−5%). Cùng "Bom Đã Được Cài Đặt" mới thành phá hàng loạt: xem 5B11.' });
+m('5B2', 'Kíp Nổ', 2, 300, 1800, [rep(P.destroy(1), 0.6 * FL5, 'Lật: phá 1 lá có Bom')]);
+m('5B3', 'Mìn Úp Đường', 3, 0, 2000, [P.x('bị đánh khi úp: 2 Bom lên quái tấn công', 300), rep(P.atkTurn(500), FL5)],
+  { note: 'Thấp trên giấy (−26%) vì 0 ATK; thật ra là tường thủ + gần như nổ quái tấn công ở lượt sau (2 Bom + 1 Bom bất kỳ). Giữ.' });
+m('5B4', 'Một Viên AWP', 4, 1900, 600, [rep(P.x('Lật: phá 1 quái có Bom, hoặc −800 ATK', 425), FL5)]);
+m('5B5', 'Rush B Không Dừng', 4, 1700, 1000, [rep(P.x('Lật: +500 ATK, miễn Phép/Bẫy đối thủ 1 lượt', 300), FL5)]);
+m('5B6', 'Cắm Góc', 3, 800, 2100, [P.x('khi úp: không bị phá bởi hiệu ứng', 200), rep(P.x('Lật: úp 1 quái đối thủ', 400), FL5)],
+  { text: 'Tường thủ 3 sao DEF 2100 miễn phá bởi hiệu ứng khi úp, Lật còn úp quái đối thủ (+29%). DEF 2100 → 1500.', def: 1500 });
+m('5B7', 'Clutch 1 Đánh 5', 4, 1800, 1000, [rep(P.x('Lật: quái duy nhất → phá tới 2 lá có Bom; không thì 1 Bom', 435), FL5)]);
+m('5B8', 'Caster Giải Ao Làng', 4, 1500, 1500, [rep(P.search(1), FL5), P.x('tính là quái Mixi khi làm nguyên liệu Link', 100)]);
+m('5B9', 'Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu', 4, 1400, 1400, [rep(P.x('Lật: chọn +1 lá chênh lệch hoặc −400 ATK cả sân 2 lượt', 400), FL5)],
+  { note: 'Vế "Tâm sự" (mỗi người bốc 1, bạn bốc thêm 1) đào bài cho bộ Phong Ấn; chậm vì phải Lật, chấp nhận.' });
+s('5B10', 'Cài Bom', 'spell', 'normal', [rep(BOM5(2), 1, 'cần quái úp')],
+  { text: 'Yếu (−40%): 2 Bom chưa nổ, đối thủ gỡ được bằng 500 LP. Thêm: "lượt này đối thủ không thể gỡ Bom trên lá đó".', p: [BOM5(2), P.x('chặn gỡ Bom 1 lượt', 100)] });
+s('5B11', 'Bom Đã Được Cài Đặt', 'spell', 'continuous', [P.x('mỗi Standby +1 Bom lên MỌI lá đang có Bom (~2 lá nổ trong 2 lượt)', 880)],
+  { text: '**Phá hàng loạt chậm:** sau 5B1/5B10/5B-E1, mọi lá có Bom lên 3 Bom trong 2 Standby và nổ; đối thủ chỉ gỡ được 1 lá/lượt (+35%). Chỉ đặt lên **tối đa 2** lá đang có Bom mỗi Standby.', p: [P.x('mỗi Standby +1 Bom lên tối đa 2 lá có Bom', 650)] });
+s('5B12', 'Flash Mù Mắt', 'spell', 'quickplay', [P.x('1 quái không tấn công 1 lượt', 250), rep(P.negEffTurn(), 0.5, 'nếu nó có Bom')]);
+s('5B13', 'Bom Khói', 'spell', 'quickplay', [P.x('úp lại 1 quái 500BRO (dùng lại hiệu ứng Lật)', 350), P.x('quái úp không bị nhắm 1 lượt', 150)]);
+s('5B14', 'Lựu Nổ Diện Rộng', 'spell', 'normal', [rep(P.atkTurn(500), 2), P.x('quái có Bom −1000 thay vì −500', 150)]);
+s('5B15', 'Studio 500Bros', 'spell', 'field', [rep(P.x('1 lần/lượt úp lại 1 quái 500BRO', 350), 1.4), rep(P.draw(1), 1.2, 'lần đầu mỗi lượt 1 lá có Bom bị phá')],
+  { text: 'Vừa úp lại (dùng lại Lật) vừa bốc 1 lá mỗi lượt, kể cả lượt đối thủ (+49%). Chỉ bốc trong **lượt của bạn**.', p: [rep(P.x('1 lần/lượt úp lại 1 quái 500BRO', 350), 1.4), rep(P.draw(1), 0.6)] });
+s('5B16', 'Vào Đội Hình!', 'spell', 'fusion', [P.x('Dung hợp, chỉ bằng quái úp (hiệu ứng Lật không chạy)', 400)],
+  { note: 'Thấp (−43%) vì ràng buộc "chỉ quái úp" nặng; là lá trụ của hệ, không cần buff. Engine cần cờ "nguyên liệu phải úp".' });
+s('5B17', 'Molotov Vào Chuồng Gà', 'spell', 'quickplay', [P.x('phá tới 2 Token (trung bình mọi thế trận; với CKG ~600)', 300), P.x('mất 300/Token', -75), rep(BOM5(1), 0.4, 'nếu là Gà Chiên')],
+  { note: '**Thế trận 500BRO vs CKG ≈ 55% cho 500BRO, không phải hard counter (dưới ngưỡng 60%, chưa cần nới).** Lý do: (1) 5 lá khắc đều 1 lần hoặc có chi phí: Molotov phải đánh trúng lúc Token Gà chưa thành nguyên liệu Xyz (Gà Nhà gọi rồi Xyz ngay), Caster Đọc Trận tốn 800 LP và chỉ chặn 1 hiệu ứng tháo; (2) đường thắng chính của CKG là hút LP bằng Phép (Đưa Tiền Đây, Lửa, Giận Dữ, Chicken Gang) không cần chạm tới quái úp, mà Phân Tích Sau Trận gần như vô dụng (xem 5B19); (3) 500BRO thật sự chặn được đòn kết liễu CKG-E5 (Giữ Site, Mìn Úp Đường) và Đại Chiến Hai Thế Giới ăn ATK theo nguyên liệu Xyz. Lưu ý ngược: "Absolute Freaky" (CKG8) đổi thế quái úp lên ngửa = lật → hiệu ứng Lật của 500BRO vẫn chạy. Showmatch (5B21) và Molotov là lá chỉ dùng tốt khi gặp CKG/bộ token; với bộ khác gần như chết — tốt cho việc "khắc" không lan sang hệ khác.' });
+s('5B18', 'Caster Đọc Trận', 'trap', 'normal', [P.pay(800), rep(P.x('vô hiệu 1 hiệu ứng có chi phí tháo nguyên liệu Xyz', 600), 0.6, 'cần đối thủ chơi Xyz')],
+  { note: 'Lá tech (−71% trung bình; gặp CKG/Hội AE ~−27%). Giữ: đúng vai "khắc có chi phí".' });
+s('5B19', 'Phân Tích Sau Trận', 'trap', 'counter', [P.x('gửi 1 quái úp xuống mộ (chi phí)', -300), rep(P.x('cướp phần hồi LP của hiệu ứng hút máu', 250), 0.6)],
+  { text: 'Âm giá trị: mất 1 quái úp để đổi chiều ~500 LP hồi máu (chỉ có tác dụng với CKG). Bỏ chi phí; thêm "rồi bạn bốc 1 lá".', note: 'Vẫn yếu ngoài thế trận CKG; lá tech.', p: [rep(P.x('cướp phần hồi LP + bốc 1', 650), 0.6)] });
+s('5B20', 'Giữ Site', 'trap', 'normal', [P.x('gọi úp 1 quái 500BRO từ tay', 350), P.x('ép đòn đánh thẳng vào nó', 300)], { note: '+18%: chặn đúng đòn kết liễu CKG-E5; với mọi bộ khác là bẫy chặn đánh thẳng bình thường. Chấp nhận.' });
+s('5B21', 'Showmatch 500Bros vs CKG', 'spell', 'normal', [rep(P.x('tháo 1 nguyên liệu + ép 2 quái đấu nhau (không sát thương)', 630), 1, 'chỉ khi đối thủ có quái ckg')],
+  { note: '+26% khi gặp CKG, chết với mọi bộ khác (điều kiện "đối thủ điều khiển quái ckg"). Lá chỉ để ăn thế trận; giữ, 1 lần/lượt đã có.' });
+s('5B22', 'Tăng 2 Để Hôm Sau', 'spell', 'quickplay', [P.ssGY(1), P.x('úp lại = dùng lại Lật', 100), rep(P.x('+1 Donate', 150), 0.3)],
+  { text: 'Hồi sinh **mọi** quái (của bất kỳ hệ nào) bị phá trong chiến đấu (+33%). Chỉ quái 500BRO; 1 lần/lượt.', p: [rep(P.ssGY(1), 0.8), P.x('úp lại = dùng lại Lật', 100), rep(P.x('+1 Donate', 150), 0.3)] });
+x('5B-E1', '500 Anh Em', 'Fusion L10 (5 quái úp)', B.fusion([4, 4, 4, 4, 4]), 3000, 2500, [P.x('ra sân: 1 Bom lên mọi lá đối thủ (~4)', 600), rep(P.x('phá mọi lá có ≥2 Bom (cùng 5B11 = dọn sân mỗi lượt)', 1100), 1.5)],
+  { text: 'Công thức 5 nguyên liệu làm ngân sách vô nghĩa (11220). Nhưng định tính: ra sân đặt 1 Bom lên mọi lá, Standby sau "Bom Đã Được Cài Đặt" thêm 1 Bom → hiệu ứng "phá mọi lá có từ 2 Bom" là **dọn sạch sân đối thủ mỗi lượt**. Đổi thành "1 lần/lượt: phá **tối đa 2** lá có từ 2 Bom".', note: 'Gọi được rất khó (5 quái úp cùng lúc = đầy cả 5 ô quái); nếu mô phỏng cho thấy không ai gọi được thì có thể giữ bản gốc.', p: [P.x('ra sân: 1 Bom lên mọi lá đối thủ (~4)', 600), rep(P.x('phá tối đa 2 lá có ≥2 Bom', 900), 1.5)] });
+x('5B-E2', 'Người Mìn Phát Nổ', 'Fusion L6', B.fusion([4, 4], true), 2400, 1800, [rep(P.burn(300), 2.4, '~2 lá có Bom bị phá × 2 lượt, trần 900/lượt')], { note: 'Thấp trên giấy (−28%) vì nguyên liệu chỉ định đích danh; giữ.' });
+x('5B-E3', 'Hai Caster Một Trận', 'Fusion L5', B.fusion([4, 4]), 2000, 2000, [rep(P.x('bỏ 2 Bom đối thủ: vô hiệu hiệu ứng quái', 300), 1.5)], { note: 'Thấp trên giấy (−29%) vì chi phí là Bom (tài nguyên tấn công); giữ.' });
+x('5B-E4', 'Ace Năm Mạng', 'Fusion L7 (3 ng.liệu)', B.fusion([4, 4, 4]), 2600, 1500, [P.x('đánh thêm tới 2 lần (quái có Bom)', 600), P.x('không đánh trực tiếp', -200)], { note: 'Thấp trên giấy (−46%) do công thức 3 nguyên liệu; để mô phỏng quyết định.' });
+x('5B-E5', 'Đại Chiến Hai Thế Giới', 'Fusion L8', B.fusion([4, 4]), 2700, 2200, [P.x('+200/nguyên liệu Xyz đối thủ (gặp CKG ~+600)', 200), rep(BOM5(1), 0.6, 'lên quái Xyz đối thủ')], { note: 'Hơi yếu (−16%) ngoài thế trận Xyz; giữ.' });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -805,7 +904,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-11.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-12.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-11.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
