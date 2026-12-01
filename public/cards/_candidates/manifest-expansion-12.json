@@ -1935,6 +1935,505 @@
    ],
    "skip": null,
    "failed": []
+  },
+  {
+   "id": "nguoi-lam-cong",
+   "code": "DD21",
+   "name": "Người Làm Công 打工人",
+   "meme": "打工人 (2020)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "nguoi-lam-cong",
+    "name": "Người Làm Công 打工人",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 3,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Từ lóng Trung Quốc 2020 '打工人' (dân làm thuê) bùng nổ trên Weibo với câu chào '早安打工人' tự giễu đời công sở.",
+   "candidates": [
+    {
+     "file": "nguoi-lam-cong-1.webp",
+     "url": "https://ww4.sinaimg.cn/mw690/a007f1e0ly1hh5h6qqs87j20j60j63zt.jpg",
+     "page": "http://weibo.com/6290811808/OnJK2vU3n",
+     "license": null,
+     "note": "Sticker 熊猫头 ghi '打工人 — 今天上班超有活力的' (dân làm công hôm nay đi làm siêu hăng) (sinaimg chặn khi mở thẳng trong trình duyệt/UA trình duyệt; curl UA mặc định không Referer tải được)",
+     "seen": true,
+     "context": "Baidu Ảnh: 打工人 熊猫头",
+     "width": 690,
+     "height": 690,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25968,
+     "dupOf": null
+    },
+    {
+     "file": "nguoi-lam-cong-2.webp",
+     "url": "https://img.moegirl.org.cn/common/e/e1/%E6%89%93%E5%B7%A5%E4%BA%BA.jpg",
+     "page": "https://zh.moegirl.org.cn/打工人",
+     "license": null,
+     "note": "Ảnh đen trắng bức tường khẩu hiệu '不干活就没饭吃' (không làm thì không có cơm), ảnh minh hoạ trên Moegirl",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 501,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34390,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://sns-img-hw.xhscdn.com/1000g0081kgoflumb80005o47qoag890sv8j76e0?imageView2/2/h/1080/format/webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "van-hoc-versailles",
+   "code": "DD22",
+   "name": "Văn Học Versailles 凡尔赛文学",
+   "meme": "凡尔赛文学 (2020)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "van-hoc-versailles",
+    "name": "Văn Học Versailles 凡尔赛文学",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 5,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "'凡尔赛文学' (văn học Versailles) là kiểu khoe khéo giả vờ than phiền, nổi lên trên Weibo tháng 11/2020, tên lấy từ manga 'Hoa hồng Versailles'.",
+   "candidates": [
+    {
+     "file": "van-hoc-versailles-1.webp",
+     "url": "https://pic.rmb.bdstatic.com/bjh/news/01720cd8094e07701da75f33116b1037.jpeg",
+     "page": "http://baijiahao.baidu.com/s?id=1871911900202170300",
+     "license": null,
+     "note": "Sticker 熊猫头 với chữ '凡尔赛' lớn",
+     "seen": true,
+     "context": "Baidu Ảnh: 凡尔赛文学 表情包",
+     "width": 1454,
+     "height": 752,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12248,
+     "dupOf": null
+    },
+    {
+     "file": "van-hoc-versailles-2.webp",
+     "url": "https://wimg.588ku.com/gif620/21/02/03/4ebc1decb97c5847eb58e9f693e0870d.gif",
+     "page": "http://588ku.com/so/paomian/",
+     "license": null,
+     "note": "GIF hoạt hình: 'không ăn bào ngư tôm hùm, chỉ muốn ăn mì gói', câu khoe kiểu Versailles (server trả về webp dù đuôi .gif)",
+     "seen": true,
+     "context": "Baidu Ảnh: 凡尔赛文学 表情包",
+     "width": 620,
+     "height": 620,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45588,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://imagev2.xmcdn.com/storages/6dfd-audiofreehighqps/28/D2/CMCoOSMDkl2UAABOvABqIoZ9.jpg",
+     "error": "fetch failed"
+    }
+   ]
+  },
+  {
+   "id": "buong-xuoi",
+   "code": "DD23",
+   "name": "Buông Xuôi 摆烂",
+   "meme": "摆烂",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "buong-xuoi",
+    "name": "Buông Xuôi 摆烂",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 1,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 3,
+    "atk": 600,
+    "def": 600
+   },
+   "origin": "'摆烂' (buông xuôi, mặc kệ cho nát) là từ lóng 2022 của giới trẻ Trung Quốc, gốc từ chuyện đội NBA cố tình thua.",
+   "candidates": [
+    {
+     "file": "buong-xuoi-1.webp",
+     "url": "https://q5.itc.cn/q_70/images03/20240329/e454f0ad69224f52a9ebcb4b48094d00.jpeg",
+     "page": "http://news.sohu.com/a/767793631_619233",
+     "license": null,
+     "note": "Ảnh gấu trúc thật nằm vắt trên khúc gỗ, chữ '摆烂'",
+     "seen": true,
+     "context": "Baidu Ảnh: 摆烂 熊猫头表情包",
+     "width": 690,
+     "height": 717,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11722,
+     "dupOf": null
+    },
+    {
+     "file": "buong-xuoi-2.webp",
+     "url": "https://k.sinaimg.cn/n/sinakd20123/586/w690h696/20250817/0bca-3f0c2ef32cc3af0bc32ab08e8b5c13c1.jpg/w700d1q75cms.jpg",
+     "page": "http://k.sina.cn/article_2393857144_p8eaf5c78027013kwu.html",
+     "license": null,
+     "note": "Gấu trúc ngồi bệt ngoài trời, chữ '摆烂'",
+     "seen": true,
+     "context": "Baidu Ảnh: 摆烂 熊猫头表情包",
+     "width": 690,
+     "height": 696,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62694,
+     "dupOf": null
+    },
+    {
+     "file": "buong-xuoi-3.webp",
+     "url": "https://pic.rmb.bdstatic.com/bjh/other/21a09b8a69552f94f4aff7e1ad417f8b.png",
+     "page": "https://quanmin.baidu.com/sv?source=share-h5&pd=qm_share_search&vid=13069176008087782327",
+     "license": null,
+     "note": "Gấu trúc nằm dài trên cây, chữ '熊猫摆烂瘫' (gấu trúc buông xuôi nằm bẹp)",
+     "seen": true,
+     "context": "Baidu Ảnh: 摆烂 熊猫头表情包",
+     "width": 720,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 109418,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sat-thu-kem-que",
+   "code": "DD24",
+   "name": "Sát Thủ Kem Que 雪糕刺客",
+   "meme": "雪糕刺客 (2022)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "sat-thu-kem-que",
+    "name": "Sát Thủ Kem Que 雪糕刺客",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 7,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1700,
+    "def": 500
+   },
+   "origin": "'雪糕刺客' (sát thủ kem que) là meme 2022 chỉ những cây kem trông bình thường nhưng giá cắt cổ, chỉ phát hiện lúc tính tiền.",
+   "candidates": [
+    {
+     "file": "sat-thu-kem-que-1.webp",
+     "url": "https://b0.bdstatic.com/e2f81e171b549effa1bee4288aa2a0e0.jpg",
+     "page": "https://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4071556343768241010",
+     "license": null,
+     "note": "Emoji 'Sát thủ kem que' của Weibo: cây kem nhỏ kiểu ninja (ảnh nhỏ 254px)",
+     "seen": true,
+     "context": "Baidu Ảnh: 雪糕刺客 表情包",
+     "width": 254,
+     "height": 254,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 2764,
+     "dupOf": null
+    },
+    {
+     "file": "sat-thu-kem-que-2.webp",
+     "url": "https://wx4.sinaimg.cn/mw690/008sdD27gy1hff5ptfgumg30dw0dwdjc.gif",
+     "page": "http://weibo.com/7746048375/N7yjYA9hp",
+     "license": null,
+     "note": "GIF sticker hoạt hình mấy cây kem que '雪糕刺客' (trình duyệt mở thẳng bị 403, curl không Referer thì được) (sinaimg chặn khi mở thẳng trong trình duyệt/UA trình duyệt; curl UA mặc định không Referer tải được)",
+     "seen": true,
+     "context": "Baidu Ảnh: 雪糕刺客 表情包",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27554,
+     "dupOf": null
+    },
+    {
+     "file": "sat-thu-kem-que-3.webp",
+     "url": "https://pic1.zhimg.com/v2-7e17d9b354e9a6628c77efdf863e3bf8_r.jpg",
+     "page": "http://zhuanlan.zhihu.com/p/536600694",
+     "license": null,
+     "note": "Tranh hoạt hình nhân vật da xanh cầm cây kem, minh hoạ '麻吉的雪糕刺客' trên Zhihu",
+     "seen": true,
+     "context": "Baidu Ảnh: 雪糕刺客 表情包",
+     "width": 1176,
+     "height": 908,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57602,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tuyet-tuyet-tu",
+   "code": "DD25",
+   "name": "Tuyệt Tuyệt Tử 绝绝子",
+   "meme": "绝绝子 (2021)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "tuyet-tuyet-tu",
+    "name": "Tuyệt Tuyệt Tử 绝绝子",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "'绝绝子' là từ khen quá đà kiểu 'đỉnh của đỉnh', nổi từ fandom và Xiaohongshu khoảng 2020–2021, sau thành từ bị giễu vì lạm dụng.",
+   "candidates": [
+    {
+     "file": "tuyet-tuyet-tu-1.webp",
+     "url": "https://img.moegirl.org.cn/common/0/0e/%E7%BB%9D%E7%BB%9D%E5%AD%90.jpg",
+     "page": "https://zh.moegirl.org.cn/Oo子",
+     "license": null,
+     "note": "Sticker cô gái giơ hai ngón cái, chữ '绝绝子' và 'GOOD'",
+     "seen": true,
+     "context": null,
+     "width": 650,
+     "height": 651,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30834,
+     "dupOf": null
+    },
+    {
+     "file": "tuyet-tuyet-tu-2.webp",
+     "url": "https://wimg.588ku.com/gif620/21/05/25/585fb183e87e32b093e25e6b54625091.gif",
+     "page": "http://588ku.com/so/weixinliaotianliebiao-0-5/",
+     "license": null,
+     "note": "GIF bé tròn trắng với chữ '绝绝子' (server trả về webp dù đuôi .gif)",
+     "seen": true,
+     "context": "Baidu Ảnh: 绝绝子 表情包",
+     "width": 620,
+     "height": 620,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13218,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://wimg.588ku.com/gif320/24/07/09/08433a4dff0840979c0dfc8eddaeaea9.gif",
+     "error": "loại khi xem: trùng ảnh 1"
+    }
+   ]
+  },
+  {
+   "id": "pha-phong-roi",
+   "code": "DD26",
+   "name": "Phá Phòng Rồi 破防了",
+   "meme": "破防了",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "pha-phong-roi",
+    "name": "Phá Phòng Rồi 破防了",
+    "kind": "trap",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "'破防了' (bị phá phòng thủ) gốc từ game, thành từ lóng chỉ lúc cảm xúc vỡ oà hoặc bị chạm nọc, phổ biến khoảng 2021.",
+   "candidates": [
+    {
+     "file": "pha-phong-roi-1.webp",
+     "url": "https://pic.rmb.bdstatic.com/bjh/241007/dump/fa208ee8daed704510b3f0d2dd624aea.jpeg",
+     "page": "http://baijiahao.baidu.com/s?id=1812255859820430997",
+     "license": null,
+     "note": "Sticker 熊猫头 khóc, chữ '破大防了'",
+     "seen": true,
+     "context": "Baidu Ảnh: 破防了 熊猫头表情包",
+     "width": 570,
+     "height": 380,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19192,
+     "dupOf": null
+    },
+    {
+     "file": "pha-phong-roi-2.webp",
+     "url": "https://wx3.sinaimg.cn/mw690/005JFSVVly1hr5c5znmzsj308c08c0t0.jpg",
+     "page": "http://weibo.com/5518417097/Ol7T2jMvf",
+     "license": null,
+     "note": "Sticker hoạt hình chữ '破防了' với trái tim vỡ (sinaimg chặn khi mở thẳng trong trình duyệt/UA trình duyệt; curl UA mặc định không Referer tải được)",
+     "seen": true,
+     "context": "Baidu Ảnh: 破防了 熊猫头表情包",
+     "width": 300,
+     "height": 300,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13896,
+     "dupOf": null
+    },
+    {
+     "file": "pha-phong-roi-3.webp",
+     "url": "https://q1.itc.cn/q_70/images03/20240118/f983bd2acfb942e2837f3d3aad60b5f7.jpeg",
+     "page": "http://www.sohu.com/a/752654705_121118784",
+     "license": null,
+     "note": "Sticker 熊猫头 đội vòng hào quang, chữ '我的世界崩塌了' (thế giới của tôi sụp đổ)",
+     "seen": true,
+     "context": "Baidu Ảnh: 破防了 熊猫头表情包",
+     "width": 1000,
+     "height": 1056,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 44562,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lui-lui-lui",
+   "code": "DD27",
+   "name": "Lùi! Lùi! Lùi! 退！退！退！",
+   "meme": "退退退 (2022)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "lui-lui-lui",
+    "name": "Lùi! Lùi! Lùi! 退！退！退！",
+    "kind": "trap",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "'退！退！退！' là câu hô xua đuổi kèm động tác như đấu kiếm từ một clip cãi nhau năm 2022, thành meme 'đuổi xui'.",
+   "candidates": [
+    {
+     "file": "lui-lui-lui-1.webp",
+     "url": "https://b0.bdstatic.com/854a65f9f4e5d5ba276db71df8a0854b.jpg",
+     "page": "http://mbd.baidu.com/newspage/data/dtlandingsuper?nid=dt_4457097716676519792",
+     "license": null,
+     "note": "Sticker hình người hoạt hình đấu kiếm với chữ '退!' (không phải ảnh người thật)",
+     "seen": true,
+     "context": "Baidu Ảnh: 退退退 表情包 卡通",
+     "width": 1170,
+     "height": 1176,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 64468,
+     "dupOf": null
+    },
+    {
+     "file": "lui-lui-lui-2.webp",
+     "url": "http://ci.xiaohongshu.com/1bac25c1-5745-0ff8-9a96-b033349d492b?imageView2/2/w/1080/format/jpg",
+     "page": "http://www.xiaohongshu.com/discovery/item/6291fcce000000000102da18",
+     "license": null,
+     "note": "Thỏ trắng hoạt hình cầm kiếm, chữ '退！退！退！' (link http, không có đuôi file)",
+     "seen": true,
+     "context": "Baidu Ảnh: 退退退 表情包 卡通",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 43178,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://sns-img-hw.xhscdn.com/01026d01kdbzjzcizcz010pi0pu88vgl3q?imageView2/2/w/1080/format/webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "chet-xa-hoi",
+   "code": "DD28",
+   "name": "Chết Xã Hội 社死",
+   "meme": "社死 (2020)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "chet-xa-hoi",
+    "name": "Chết Xã Hội 社死",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "'社死' (社会性死亡, chết xã hội) là từ lóng chỉ khoảnh khắc xấu hổ tột độ trước đám đông, phổ biến từ 2020.",
+   "candidates": [
+    {
+     "file": "chet-xa-hoi-1.webp",
+     "url": "http://ci.xiaohongshu.com/612e18a6-273c-0f32-6c32-9b7e53fbce01?imageView2/2/w/1080/format/jpg",
+     "page": "http://www.xiaohongshu.com/discovery/item/6254220b0000000021035179",
+     "license": null,
+     "note": "Sticker hoạt hình ôm mặt, chữ '大型社死现场' (hiện trường chết xã hội cỡ lớn) (link http, không có đuôi file); trang https chặn ảnh http (mixed content) nên trình duyệt có thể không hiện",
+     "seen": true,
+     "context": "Baidu Ảnh: 社死现场 表情包",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 41050,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://sns-img-qc.xhscdn.com/0302af01kw6tu5b8gif010vtlzncfac1wa?imageView2/2/w/1080/format/webp",
+     "error": "HTTP 403"
+    }
+   ]
   }
  ]
 }

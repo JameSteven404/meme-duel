@@ -1,0 +1,1446 @@
+{
+ "cards": [
+  {
+   "id": "thuc-tap-sinh-7-nam",
+   "code": "HL1",
+   "name": "Thực Tập Sinh 7 Năm Chưa Được Debut",
+   "meme": "K-pop trainee",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "thuc-tap-sinh-7-nam",
+    "name": "Thực Tập Sinh 7 Năm Chưa Được Debut",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1200,
+    "def": 1000
+   },
+   "origin": "Thực tập sinh K-pop thường luyện tập nhiều năm trong công ty trước khi được debut, có người luyện 5–7 năm vẫn chưa ra mắt.",
+   "candidates": [
+    {
+     "file": "thuc-tap-sinh-7-nam-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Logo_de_Produce_101.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Logo_de_Produce_101.png",
+     "license": "Public domain",
+     "note": "Logo show sống còn thực tập sinh 'Produce 101'",
+     "seen": true,
+     "context": null,
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6526,
+     "dupOf": null
+    },
+    {
+     "file": "thuc-tap-sinh-7-nam-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/PRODUCE_101_JAPAN_THE_GIRLS_Costume_Exhibition_at_HMV%26BOOKS_SHIBUYA_%2854128781987%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:PRODUCE_101_JAPAN_THE_GIRLS_Costume_Exhibition_at_HMV%26BOOKS_SHIBUYA_(54128781987).jpg",
+     "license": "CC BY 2.0",
+     "note": "Triển lãm trang phục thực tập sinh show 'Produce 101 Japan The Girls' (ảnh rất lớn)",
+     "seen": true,
+     "context": null,
+     "width": 8064,
+     "height": 6048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 94898,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "visual-cua-nhom",
+   "code": "HL2",
+   "name": "Visual Của Nhóm",
+   "meme": "K-pop \"visual\"",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "visual-cua-nhom",
+    "name": "Visual Của Nhóm",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1800,
+    "def": 800
+   },
+   "origin": "'Visual' là cách fandom gọi thành viên được xem là gương mặt đẹp nhất, đại diện hình ảnh của nhóm.",
+   "candidates": [
+    {
+     "file": "visual-cua-nhom-1.webp",
+     "url": "https://citygramseoul.kr/wp-content/uploads/kpop-group-positions-explained.png",
+     "page": "https://citygramseoul.kr/kpop-positions-guide/",
+     "license": null,
+     "note": "Infographic hoạt hình giải thích các vị trí trong nhóm K-pop (có ô 'Visual')",
+     "seen": true,
+     "context": "Bing Ảnh: kpop group position main vocal main dancer visual chart",
+     "width": 533,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 56224,
+     "dupOf": null
+    },
+    {
+     "file": "visual-cua-nhom-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/K-pop_group_performance_on_stage%2C_three_male_dancers_in_black_suits%2C_dynamic_choreography%2C_live_concert.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:K-pop_group_performance_on_stage,_three_male_dancers_in_black_suits,_dynamic_choreography,_live_concert.jpg",
+     "license": "CC0",
+     "note": "Ảnh sân khấu nhóm nam K-pop biểu diễn (minh hoạ trung tính, không nhắm vào ai)",
+     "seen": true,
+     "context": null,
+     "width": 2561,
+     "height": 3841,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 150260,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "maknae-on-top",
+   "code": "HL3",
+   "name": "Maknae On Top",
+   "meme": "maknae",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "maknae-on-top",
+    "name": "Maknae On Top",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200
+   },
+   "origin": "'Maknae' là thành viên nhỏ tuổi nhất nhóm; câu 'maknae on top' đùa rằng em út mới là trùm.",
+   "candidates": [
+    {
+     "file": "maknae-on-top-1.webp",
+     "url": "https://i.ytimg.com/vi/lQYqXXTckgY/maxresdefault.jpg",
+     "page": "https://music.youtube.com/watch?v=lQYqXXTckgY",
+     "license": null,
+     "note": "Thumbnail bài 'Maknae On Top (막내온탑)' của I.N (Stray Kids), chữ 'MAKNAE ON TOP' lớn Ảnh bìa bài hát, có mặt idol thật; dùng trung tính.",
+     "seen": true,
+     "context": "Bing Ảnh: maknae on top",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 81492,
+     "dupOf": null
+    },
+    {
+     "file": "maknae-on-top-2.webp",
+     "url": "https://i.pinimg.com/originals/3d/47/6f/3d476f39f96daf220351a0aa2632efc1.jpg",
+     "page": "https://ru.pinterest.com/pin/622341242261209524/",
+     "license": null,
+     "note": "Ảnh fan edit chữ 'Maknae on Top!' (Pinterest)",
+     "seen": true,
+     "context": "Bing Ảnh: maknae on top meme",
+     "width": 1080,
+     "height": 1155,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 60598,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "main-vocal-len-not-cao",
+   "code": "HL4",
+   "name": "Main Vocal Lên Nốt Cao",
+   "meme": "main vocal high note",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "main-vocal-len-not-cao",
+    "name": "Main Vocal Lên Nốt Cao",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "'Main vocal' là thành viên hát chính, thường đảm nhận các nốt cao khó nhất của bài.",
+   "candidates": [
+    {
+     "file": "main-vocal-len-not-cao-1.webp",
+     "url": "https://citygramseoul.kr/wp-content/uploads/kpop-group-positions-explained.png",
+     "page": "https://citygramseoul.kr/kpop-positions-guide/",
+     "license": null,
+     "note": "Infographic hoạt hình các vị trí trong nhóm K-pop (có ô 'Main Vocal')",
+     "seen": true,
+     "context": "Bing Ảnh: kpop group position main vocal main dancer visual chart",
+     "width": 533,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 56224,
+     "dupOf": "visual-cua-nhom"
+    },
+    {
+     "file": "main-vocal-len-not-cao-2.webp",
+     "url": "https://clubkpop.com/content/uploads/photos/2026/06/clubkpop_e46ea17b5daf88021c33215106c81d23.png",
+     "page": "https://clubkpop.com/blogs/the-different-positions-in-a-k-pop-group-explained",
+     "license": null,
+     "note": "Poster 'The different positions in a K-pop group' (micro, các vai trò)",
+     "seen": true,
+     "context": "Bing Ảnh: kpop group position main vocal main dancer visual chart",
+     "width": 1536,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 150964,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "main-dancer",
+   "code": "HL5",
+   "name": "Main Dancer Nhảy Không Lệch Nhịp",
+   "meme": "main dancer",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "main-dancer",
+    "name": "Main Dancer Nhảy Không Lệch Nhịp",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1700,
+    "def": 700
+   },
+   "origin": "'Main dancer' là thành viên nhảy chính, giữ vị trí trung tâm ở đoạn vũ đạo khó.",
+   "candidates": [
+    {
+     "file": "main-dancer-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/K-pop_group_performance_on_stage%2C_three_male_dancers_in_black_suits%2C_dynamic_choreography%2C_live_concert.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:K-pop_group_performance_on_stage,_three_male_dancers_in_black_suits,_dynamic_choreography,_live_concert.jpg",
+     "license": "CC0",
+     "note": "Ba vũ công nam K-pop vest đen đang nhảy trên sân khấu",
+     "seen": true,
+     "context": null,
+     "width": 2561,
+     "height": 3841,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 150260,
+     "dupOf": "visual-cua-nhom"
+    },
+    {
+     "file": "main-dancer-2.webp",
+     "url": "https://2.bp.blogspot.com/-iLQYaq3Qw_I/WeSW3Qz2ckI/AAAAAAAAA1k/Owb8OczQ-S0CkgEdrwYZs9OX0d9U4z_xQCLcBGAs/s1600/KPOP%2BROLES-07.png",
+     "page": "https://bntnewsph.blogspot.com/2017/10/kpop-101-guide-to-kpop-group-roles_16.html",
+     "license": null,
+     "note": "Đồ hoạ 'MAIN DANCER' (BNT News 'KPOP 101') có ảnh vài idol làm ví dụ",
+     "seen": true,
+     "context": "Bing Ảnh: kpop group position main vocal main dancer visual chart",
+     "width": 1600,
+     "height": 1600,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 143882,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bias-wrecker",
+   "code": "HL6",
+   "name": "Bias Wrecker",
+   "meme": "bias wrecker",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "bias-wrecker",
+    "name": "Bias Wrecker",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1600,
+    "def": 1400
+   },
+   "origin": "'Bias wrecker' là thành viên khiến fan lung lay khỏi idol mình thích nhất (bias).",
+   "candidates": [
+    {
+     "file": "bias-wrecker-1.webp",
+     "url": "https://hellobias.com/wp-content/uploads/2025/05/bias-wrecker.png",
+     "page": "https://hellobias.com/bias-kpop-meaning/",
+     "license": null,
+     "note": "Đồ hoạ chữ 'What's a Bias Wrecker?'",
+     "seen": true,
+     "context": "Bing Ảnh: bias wrecker meaning",
+     "width": 2240,
+     "height": 1260,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 35288,
+     "dupOf": null
+    },
+    {
+     "file": "bias-wrecker-2.webp",
+     "url": "https://i.pinimg.com/736x/8e/fd/82/8efd825feca1f243557f514635dde44a.jpg",
+     "page": "https://career.kanzleibill.de/bias-wrecker-meaning-what-does-bias-and-bias-wrecker-mean-to-me/",
+     "license": null,
+     "note": "Ảnh chữ định nghĩa 'bias wrecker' kiểu từ điển Urban Dictionary",
+     "seen": true,
+     "context": "Bing Ảnh: bias wrecker meaning",
+     "width": 697,
+     "height": 712,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 74874,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oppa-saranghae",
+   "code": "HL7",
+   "name": "Oppa, Saranghae ♡",
+   "meme": "oppa / saranghae finger heart",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "oppa-saranghae",
+    "name": "Oppa, Saranghae ♡",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 3,
+    "atk": 1300,
+    "def": 900
+   },
+   "origin": "'Oppa' (anh) và 'Saranghae' (사랑해, anh yêu em) là hai câu fan quốc tế hay dùng, đi kèm động tác bắn tim bằng ngón tay.",
+   "candidates": [
+    {
+     "file": "oppa-saranghae-1.webp",
+     "url": "https://wallpapers.com/images/hd/oppa-saranghae-and-finger-heart-lhmz5tukb9k2jftw.jpg",
+     "page": "https://wallpapers.com/wallpapers/oppa-saranghae-and-finger-heart-lhmz5tukb9k2jftw.html",
+     "license": null,
+     "note": "Hình nền hồng: bàn tay vẽ bắn tim kèm chữ viết tay 'Oppa Saranghae'",
+     "seen": true,
+     "context": "Bing Ảnh: oppa saranghae finger heart",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 28168,
+     "dupOf": null
+    },
+    {
+     "file": "oppa-saranghae-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Finger_heart_2024.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Finger_heart_2024.jpg",
+     "license": "CC0",
+     "note": "Ảnh bàn tay làm động tác bắn tim",
+     "seen": true,
+     "context": null,
+     "width": 2244,
+     "height": 2992,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 220844,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "fan-cung-cam-lightstick",
+   "code": "HL8",
+   "name": "Fan Cứng Cầm Que Cổ Vũ",
+   "meme": "fan with lightstick",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "fan-cung-cam-lightstick",
+    "name": "Fan Cứng Cầm Que Cổ Vũ",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 2,
+    "atk": 400,
+    "def": 400
+   },
+   "origin": "Mỗi fandom K-pop có lightstick riêng, fan cầm thắp sáng cả khán đài khi đi concert.",
+   "candidates": [
+    {
+     "file": "fan-cung-cam-lightstick-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Btsthewingstour.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Btsthewingstour.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Khán đài concert BTS 'The Wings Tour' sáng rực lightstick",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 900,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 102702,
+     "dupOf": null
+    },
+    {
+     "file": "fan-cung-cam-lightstick-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Audience_raising_light_sticks_during_an_idol_performance_in_a_livehouse_in_Shanghai_20251006212444.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Audience_raising_light_sticks_during_an_idol_performance_in_a_livehouse_in_Shanghai_20251006212444.jpg",
+     "license": null,
+     "note": "Khán giả giơ lightstick khi xem idol diễn (Thượng Hải)",
+     "seen": true,
+     "context": null,
+     "width": 6000,
+     "height": 4000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 50678,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nam-phu-tot-bung-luon-thua",
+   "code": "HL9",
+   "name": "Nam Phụ Tốt Bụng Luôn Thua",
+   "meme": "second lead syndrome",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "nam-phu-tot-bung-luon-thua",
+    "name": "Nam Phụ Tốt Bụng Luôn Thua",
+    "kind": "monster",
+    "tags": [
+     "hallyu",
+     "toang"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1700,
+    "def": 1500
+   },
+   "origin": "'Second lead syndrome': khán giả phim Hàn mê nam phụ tốt bụng dù biết anh ấy chắc chắn không có được nữ chính.",
+   "candidates": [
+    {
+     "file": "nam-phu-tot-bung-luon-thua-1.webp",
+     "url": "https://d.wattpad.com/story_parts/332/images/147c083a83a62565662995985369.jpg",
+     "page": "https://www.wattpad.com/320607788-kdrama-memes-second-lead",
+     "license": null,
+     "note": "Meme 'When you watch a drama and feel yourself falling for the second lead'",
+     "seen": true,
+     "context": "Bing Ảnh: kdrama second male lead meme",
+     "width": 1007,
+     "height": 746,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41402,
+     "dupOf": null
+    },
+    {
+     "file": "nam-phu-tot-bung-luon-thua-2.webp",
+     "url": "https://i.pinimg.com/736x/29/32/4b/29324bc5c9b961af277bfbd6593bdabf.jpg",
+     "page": "https://in.pinterest.com/pin/kdramas--40180621665411215/",
+     "license": null,
+     "note": "Meme 'That Asian drama moment when...' về nam phụ",
+     "seen": true,
+     "context": "Bing Ảnh: kdrama second male lead meme",
+     "width": 500,
+     "height": 276,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33098,
+     "dupOf": null
+    },
+    {
+     "file": "nam-phu-tot-bung-luon-thua-3.webp",
+     "url": "https://i.pinimg.com/originals/d1/88/b6/d188b64128fdc525f300a145b57646e2.jpg",
+     "page": "https://www.pinterest.com/celestefelias/second-male-lead-syndrome/",
+     "license": null,
+     "note": "Meme nam phụ nhận ra hai nhân vật chính đã thành đôi",
+     "seen": true,
+     "context": "Bing Ảnh: kdrama second male lead meme",
+     "width": 595,
+     "height": 333,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37262,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "con-trai-chu-tich-gia-lam-nhan-vien",
+   "code": "HL10",
+   "name": "Con Trai Chủ Tịch Giả Làm Nhân Viên Mới",
+   "meme": "chaebol undercover trope",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "con-trai-chu-tich-gia-lam-nhan-vien",
+    "name": "Con Trai Chủ Tịch Giả Làm Nhân Viên Mới",
+    "kind": "monster",
+    "tags": [
+     "hallyu",
+     "tong-tai"
+    ],
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 6,
+    "atk": 2300,
+    "def": 1800
+   },
+   "origin": "Trope phim Hàn: con trai tài phiệt (chaebol) giấu thân phận vào công ty nhà mình làm nhân viên mới.",
+   "candidates": [
+    {
+     "file": "con-trai-chu-tich-gia-lam-nhan-vien-1.webp",
+     "url": "https://cdn1.wionews.com/prod/wion/images/2025/20250614/image-1749906092095.jpg",
+     "page": "https://www.wionews.com/photos/business-proposal-to-the-heirs-k-dramas-with-chaebol-storyline-you-shouldn-t-miss-1749900832841",
+     "license": null,
+     "note": "Ảnh phim Hàn đề tài chaebol trong bài tổng hợp 'Business Proposal to The Heirs'",
+     "seen": true,
+     "context": "Bing Ảnh: rich chaebol heir pretending to be employee kdrama",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29220,
+     "dupOf": null
+    },
+    {
+     "file": "con-trai-chu-tich-gia-lam-nhan-vien-2.webp",
+     "url": "https://0.soompi.io/wp-content/uploads/2022/11/18221441/Kim-Kang-Hoon-Cha-Sung-Jae-Kim-Young-Jae-1536x1024.jpg",
+     "page": "https://www.soompi.com/article/1554992wpp/song-joong-ki-changes-his-familys-fate-after-waking-up-in-1987-as-chaebol-heir-in-reborn-rich",
+     "license": null,
+     "note": "Ảnh phim 'Reborn Rich' (cậu ấm tài phiệt), không đúng hẳn trope giả làm nhân viên",
+     "seen": true,
+     "context": "Bing Ảnh: rich chaebol heir pretending to be employee kdrama",
+     "width": 1536,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 69766,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lightstick",
+   "code": "HL11",
+   "name": "Lightstick",
+   "meme": "K-pop lightstick",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "lightstick",
+    "name": "Lightstick",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "equip"
+   },
+   "origin": "Lightstick là gậy phát sáng chính thức của từng fandom, mỗi nhóm một kiểu dáng riêng.",
+   "candidates": [
+    {
+     "file": "lightstick-1.webp",
+     "url": "https://i.pinimg.com/originals/0e/34/48/0e3448343a4c0c74dc0666f84580db58.jpg",
+     "page": "https://in.pinterest.com/pin/my-lightstick-collection-as-of-may-2025--26036504092340312/",
+     "license": null,
+     "note": "Kệ trưng bày bộ sưu tập lightstick K-pop",
+     "seen": true,
+     "context": "Bing Ảnh: kpop lightstick collection",
+     "width": 1224,
+     "height": 1632,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 186124,
+     "dupOf": null
+    },
+    {
+     "file": "lightstick-2.webp",
+     "url": "https://media.karousell.com/media/photos/products/2020/10/22/kpop_lightstick_official_maste_1603385967_856d5748_progressive",
+     "page": "https://www.carousell.sg/p/po-kpop-lightstick-official-masterlist-nct-red-velvet-izone-iz-one-pentagon-btob-bigbang-got7-ikon-winner-monsta-x-gfriend-exo-twice-seventeen-day6-nuest-1043924478/",
+     "license": null,
+     "note": "Bảng tổng hợp hàng chục lightstick chính thức của các nhóm (URL không có đuôi file, là ảnh JPEG)",
+     "seen": true,
+     "context": "Bing Ảnh: kpop lightstick collection",
+     "width": 780,
+     "height": 644,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 123112,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Discarded_theme_park-themed_Momoland_bong_lightsticks.jpg",
+     "error": "loại khi xem: lightstick vứt như rác, sai ý"
+    }
+   ]
+  },
+  {
+   "id": "comeback",
+   "code": "HL12",
+   "name": "Comeback!",
+   "meme": "K-pop comeback",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "comeback",
+    "name": "Comeback!",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "'Comeback' trong K-pop là khi nhóm ra sản phẩm mới, kèm teaser, lịch quảng bá và sân khấu.",
+   "candidates": [
+    {
+     "file": "comeback-1.webp",
+     "url": "https://www.allkpop.com/upload/2025/04/content/221507/web_data/allkpop_1745349435_screenshot-2025-04-22-at-12.png",
+     "page": "https://www.allkpop.com/article/2025/04/the-5-stages-of-a-k-pop-comeback-as-told-by-memes",
+     "license": null,
+     "note": "Ảnh trong bài 'The 5 Stages of a K-Pop Comeback, as Told by Memes' (logo 'KPOP Comebacks')",
+     "seen": true,
+     "context": "Bing Ảnh: kpop comeback schedule meme",
+     "width": 1748,
+     "height": 990,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 70226,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://kpopofficial.com/wp-content/uploads/2026/01/Kpop-Comeback-Schedule-2026.webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "showcase-debut",
+   "code": "HL13",
+   "name": "Showcase Debut",
+   "meme": "debut showcase",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "showcase-debut",
+    "name": "Showcase Debut",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Nhóm tân binh K-pop thường ra mắt bằng một buổi showcase debut trước báo chí và fan.",
+   "candidates": [
+    {
+     "file": "showcase-debut-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Everglow_debut_showcase_March_2019.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Everglow_debut_showcase_March_2019.jpg",
+     "license": "CC BY 3.0",
+     "note": "Sân khấu showcase debut của Everglow (3/2019)",
+     "seen": true,
+     "context": null,
+     "width": 3229,
+     "height": 1837,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134866,
+     "dupOf": null
+    },
+    {
+     "file": "showcase-debut-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/2026-05-26_And2ble_debut_showcase_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:2026-05-26_And2ble_debut_showcase_02.jpg",
+     "license": "CC BY 4.0",
+     "note": "Showcase debut nhóm And2ble (5/2026)",
+     "seen": true,
+     "context": null,
+     "width": 3840,
+     "height": 2160,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 63948,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dang-fancam-duoi-moi-bai-viet",
+   "code": "HL14",
+   "name": "Đăng Fancam Dưới Mọi Bài Viết",
+   "meme": "fancam spam",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "dang-fancam-duoi-moi-bai-viet",
+    "name": "Đăng Fancam Dưới Mọi Bài Viết",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "continuous"
+   },
+   "origin": "Fan K-pop nổi tiếng với việc đăng 'fancam' (clip quay riêng idol) làm câu trả lời dưới các bài viết chẳng liên quan trên Twitter.",
+   "candidates": [
+    {
+     "file": "dang-fancam-duoi-moi-bai-viet-1.webp",
+     "url": "https://i.kym-cdn.com/entries/icons/original/000/031/416/kpop.jpg",
+     "page": "https://knowyourmeme.com/memes/k-pop-fancam-replies",
+     "license": null,
+     "note": "Ảnh đại diện mục 'K-Pop Fancam Replies' trên Know Your Meme (idol nữ trên sân khấu, ánh tím)",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32840,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://i.kym-cdn.com/photos/images/original/001/783/101/8db.jpeg",
+     "error": "loại khi xem: chữ chửi tục"
+    }
+   ]
+  },
+  {
+   "id": "fan-cung-di-vote",
+   "code": "HL15",
+   "name": "Fan Cứng Đi Vote Đến 3 Giờ Sáng",
+   "meme": "fandom voting",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "fan-cung-di-vote",
+    "name": "Fan Cứng Đi Vote Đến 3 Giờ Sáng",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Fandom K-pop thức khuya cày vote, cày stream để idol thắng cúp ở show âm nhạc.",
+   "candidates": [
+    {
+     "file": "fan-cung-di-vote-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Depiction_of_a_person_suffering_from_Insomnia_%28sleeplessness%29_%28cropped%29.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Depiction_of_a_person_suffering_from_Insomnia_(sleeplessness)_(cropped).png",
+     "license": "CC BY-SA 4.0",
+     "note": "Tranh minh hoạ người mất ngủ thức khuya bên đồng hồ (minh hoạ chung, không riêng K-pop); chưa tìm được ảnh fan vote trung tính",
+     "seen": true,
+     "context": null,
+     "width": 1539,
+     "height": 1667,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49704,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oppa-gangnam-style",
+   "code": "HL16",
+   "name": "Oppa Gangnam Style",
+   "meme": "Gangnam Style (2012)",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "oppa-gangnam-style",
+    "name": "Oppa Gangnam Style",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "MV 'Gangnam Style' của PSY (2012) là video đầu tiên vượt 1 tỷ lượt xem trên YouTube, nổi tiếng với điệu nhảy cưỡi ngựa.",
+   "candidates": [
+    {
+     "file": "oppa-gangnam-style-1.webp",
+     "url": "https://i.kym-cdn.com/photos/images/original/000/364/634/da7.jpg",
+     "page": "https://knowyourmeme.com/photos/364634-gangnam-style",
+     "license": null,
+     "note": "Meme 'Who needs ... when you have Gangnam Style' trên Know Your Meme",
+     "seen": true,
+     "context": null,
+     "width": 550,
+     "height": 390,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 48164,
+     "dupOf": null
+    },
+    {
+     "file": "oppa-gangnam-style-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Psy_does_Gangnam_Style_at_KIIS_FM_Jingle_Ball_2012.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Psy_does_Gangnam_Style_at_KIIS_FM_Jingle_Ball_2012.jpg",
+     "license": "CC BY 2.0",
+     "note": "PSY nhảy Gangnam Style trên sân khấu Jingle Ball 2012",
+     "seen": true,
+     "context": null,
+     "width": 4132,
+     "height": 2815,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 39980,
+     "dupOf": null
+    },
+    {
+     "file": "oppa-gangnam-style-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Psy_performing_Gangnam_Style_in_George_Town%2C_Penang_in_2013.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Psy_performing_Gangnam_Style_in_George_Town,_Penang_in_2013.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "PSY biểu diễn Gangnam Style ở Penang 2013",
+     "seen": true,
+     "context": null,
+     "width": 2182,
+     "height": 1632,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 106560,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xe-tai-tu-dau-lao-ra",
+   "code": "HL17",
+   "name": "Xe Tải Từ Đâu Lao Ra",
+   "meme": "K-drama truck of doom",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "xe-tai-tu-dau-lao-ra",
+    "name": "Xe Tải Từ Đâu Lao Ra",
+    "kind": "trap",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "'Truck of Doom': chiếc xe tải trắng lao ra đúng lúc cao trào là tai nạn kinh điển trong phim Hàn.",
+   "candidates": [
+    {
+     "file": "xe-tai-tu-dau-lao-ra-1.webp",
+     "url": "https://media1.tenor.com/m/3FyW9KFy9m0AAAAC/kdrama-truck-of-doom-truck-of-doom.gif",
+     "page": "https://tenor.com/view/kdrama-truck-of-doom-truck-of-doom-gif-24688928",
+     "license": null,
+     "note": "GIF cảnh xe tải lao tới, chữ 'Truck of Doom incoming'",
+     "seen": true,
+     "context": "Bing Ảnh: truck of doom kdrama meme",
+     "width": 498,
+     "height": 287,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32416,
+     "dupOf": null
+    },
+    {
+     "file": "xe-tai-tu-dau-lao-ra-2.webp",
+     "url": "https://blog.tkmarnell.com/images/truck-of-doom.jpg",
+     "page": "https://blog.tkmarnell.com/crafting-tragic-tragedies/",
+     "license": null,
+     "note": "Meme 'TRUCK IS COMING' cảnh nữ chính đứng giữa đường",
+     "seen": true,
+     "context": "Bing Ảnh: truck of doom kdrama meme",
+     "width": 236,
+     "height": 264,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18038,
+     "dupOf": null
+    },
+    {
+     "file": "xe-tai-tu-dau-lao-ra-3.webp",
+     "url": "https://i.pinimg.com/736x/a4/ba/72/a4ba7246dcffd1b6469b920deb57d681.jpg",
+     "page": "https://www.pinterest.com/pin/trucks-of-doom--399553798167003152/",
+     "license": null,
+     "note": "Ảnh ghép meme 'Trucks of doom' từ phim Hàn",
+     "seen": true,
+     "context": "Bing Ảnh: truck of doom kdrama meme",
+     "width": 500,
+     "height": 560,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57804,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mat-tri-nho-tap-cuoi",
+   "code": "HL18",
+   "name": "Mất Trí Nhớ Tập Cuối",
+   "meme": "K-drama amnesia",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "mat-tri-nho-tap-cuoi",
+    "name": "Mất Trí Nhớ Tập Cuối",
+    "kind": "trap",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Trope phim Hàn: nhân vật chính bị mất trí nhớ (thường sau tai nạn) đúng lúc hai người vừa đến được với nhau.",
+   "candidates": [
+    {
+     "file": "mat-tri-nho-tap-cuoi-1.webp",
+     "url": "https://i.pinimg.com/736x/fc/0e/ae/fc0eaeee97d7a397eb036a5f560388b4.jpg",
+     "page": "https://in.pinterest.com/pin/drama--309481805659068065/",
+     "license": null,
+     "note": "Cảnh phim Hàn trong phòng bệnh viện, nhân vật nằm giường bệnh",
+     "seen": true,
+     "context": "Bing Ảnh: kdrama amnesia hospital who are you scene",
+     "width": 736,
+     "height": 414,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33798,
+     "dupOf": null
+    },
+    {
+     "file": "mat-tri-nho-tap-cuoi-2.webp",
+     "url": "https://dramacurrent.com/wp-content/uploads/2019/06/KDrama-Amnesia.jpg",
+     "page": "https://dramacurrent.com/2019/09/07/the-beginners-guide-to-kdrama-cliches/",
+     "license": null,
+     "note": "Nam nhân vật ngơ ngác trong phòng bệnh, ảnh minh hoạ trope mất trí nhớ (DramaCurrent)",
+     "seen": true,
+     "context": "Bing Ảnh: kdrama amnesia hospital who are you scene",
+     "width": 1024,
+     "height": 576,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32578,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "an-mi-goi-roi-hay-ve",
+   "code": "HL19",
+   "name": "Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래?",
+   "meme": "라면 먹고 갈래",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "an-mi-goi-roi-hay-ve",
+    "name": "Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래?",
+    "kind": "spell",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Câu '라면 먹고 갈래?' (ăn mì gói rồi hãy về?) từ phim 'One Fine Spring Day' (봄날은 간다, 2001) thành câu mời tán tỉnh kinh điển.",
+   "candidates": [
+    {
+     "file": "an-mi-goi-roi-hay-ve-1.webp",
+     "url": "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http://t1.daumcdn.net/brunch/service/user/9LGn/image/ZsGr8GFea3OSY80e5LWiU-mI5pk.JPG",
+     "page": "https://brunch.co.kr/@tbntv/42",
+     "license": null,
+     "note": "Ảnh still phim 'One Fine Spring Day' (Lee Young-ae, Yoo Ji-tae)",
+     "seen": true,
+     "context": "Bing Ảnh: 라면 먹고 갈래 봄날은 간다",
+     "width": 870,
+     "height": 1233,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 217298,
+     "dupOf": null
+    },
+    {
+     "file": "an-mi-goi-roi-hay-ve-2.webp",
+     "url": "https://blogthumb.pstatic.net/MjAyNTA1MTZfMjgz/MDAxNzQ3MzU4ODU4MzUx.HDjzqSguKN7c9lhuNJVGojXK75GYxyuPEwzIV4inMkAg.s4mG2_Gh28vF82D3XweYpOSklWmn_3H5mInisH1OxAcg.PNG/%B6%F3%B8%E9_%B8%D4%C0%BB%B7%A1.png?type=w2",
+     "page": "https://blog.naver.com/sungjin972/223881468567",
+     "license": null,
+     "note": "Cảnh trong xe kèm phụ đề '라면 먹을래요?' (blog Naver giải thích nguồn gốc câu thoại)",
+     "seen": true,
+     "context": "Bing Ảnh: 라면 먹고 갈래 봄날은 간다",
+     "width": 743,
+     "height": 364,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44732,
+     "dupOf": null
+    },
+    {
+     "file": "an-mi-goi-roi-hay-ve-3.webp",
+     "url": "https://i.ytimg.com/vi/7ADnT5qsD24/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=7ADnT5qsD24",
+     "license": null,
+     "note": "Thumbnail YouTube 'ý nghĩa ẩn của 라면 먹고 갈래?' (cảnh phim + chữ cam)",
+     "seen": true,
+     "context": "Bing Ảnh: 라면 먹고 갈래 봄날은 간다",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39526,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nam-co-tay-keo-di",
+   "code": "HL20",
+   "name": "Nắm Cổ Tay Kéo Đi",
+   "meme": "K-drama wrist grab",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "nam-co-tay-keo-di",
+    "name": "Nắm Cổ Tay Kéo Đi",
+    "kind": "trap",
+    "tags": [
+     "hallyu"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Trope 'wrist grab': nam chính nắm cổ tay nữ chính kéo đi, cảnh quen thuộc trong phim Hàn.",
+   "candidates": [
+    {
+     "file": "nam-co-tay-keo-di-1.webp",
+     "url": "https://i.pinimg.com/736x/19/a8/ac/19a8ace6d64cb9c6ad54173eaee440ec.jpg",
+     "page": "https://www.pinterest.com/pin/the-11-most-dramatic-wrist-grabs-in-a-kdrama--497718196294255234/",
+     "license": null,
+     "note": "Cảnh phim Hàn: nam chính nắm cổ tay nữ chính (từ bài '11 cú nắm cổ tay kịch tính nhất')",
+     "seen": true,
+     "context": "Bing Ảnh: wrist grab kdrama scene",
+     "width": 686,
+     "height": 550,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46588,
+     "dupOf": null
+    },
+    {
+     "file": "nam-co-tay-keo-di-2.webp",
+     "url": "https://i.pinimg.com/originals/d7/85/87/d785874e900a029bf34ddb6971a71629.png",
+     "page": "https://www.pinterest.com/pin/the-11-most-dramatic-wrist-grabs-in-a-kdrama--232357662010260391/",
+     "license": null,
+     "note": "Cảnh nắm cổ tay trên phố đêm",
+     "seen": true,
+     "context": "Bing Ảnh: wrist grab kdrama scene",
+     "width": 1161,
+     "height": 769,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41990,
+     "dupOf": null
+    },
+    {
+     "file": "nam-co-tay-keo-di-3.webp",
+     "url": "https://i.pinimg.com/736x/fc/86/77/fc867794d97007948bc4f1d205fe9df9.jpg",
+     "page": "https://www.pinterest.com/pin/the-9-types-of-kdrama-wrist-grabs--57069120273559833/",
+     "license": null,
+     "note": "Cận cảnh hai bàn tay nắm cổ tay ('9 kiểu nắm cổ tay phim Hàn')",
+     "seen": true,
+     "context": "Bing Ảnh: wrist grab kdrama scene",
+     "width": 608,
+     "height": 442,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37544,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhom-tan-binh-debut",
+   "code": "HL-E1",
+   "name": "Nhóm Tân Binh Debut",
+   "meme": "rookie group debut",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "nhom-tan-binh-debut",
+    "name": "Nhóm Tân Binh Debut",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "xyz",
+    "attribute": "light",
+    "race": "Idol",
+    "rank": 4,
+    "atk": 2200,
+    "def": 1800
+   },
+   "origin": "Nhóm tân binh K-pop ra mắt bằng showcase debut, mở đầu hành trình leo hạng.",
+   "candidates": [
+    {
+     "file": "nhom-tan-binh-debut-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/180820_Loona_at_their_debut_showcase_%282%29.png",
+     "page": "https://commons.wikimedia.org/wiki/File:180820_Loona_at_their_debut_showcase_(2).png",
+     "license": "CC BY 3.0",
+     "note": "Loona tại showcase debut (8/2018)",
+     "seen": true,
+     "context": null,
+     "width": 1569,
+     "height": 1011,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134938,
+     "dupOf": null
+    },
+    {
+     "file": "nhom-tan-binh-debut-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Everglow_debut_showcase_March_2019.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Everglow_debut_showcase_March_2019.jpg",
+     "license": "CC BY 3.0",
+     "note": "Showcase debut Everglow (3/2019)",
+     "seen": true,
+     "context": null,
+     "width": 3229,
+     "height": 1837,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134866,
+     "dupOf": "showcase-debut"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "comeback-len-top-1",
+   "code": "HL-E2",
+   "name": "Lên Top 1 Show Âm Nhạc",
+   "meme": "music show #1 win",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "comeback-len-top-1",
+    "name": "Lên Top 1 Show Âm Nhạc",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "xyz",
+    "attribute": "light",
+    "race": "Idol",
+    "rank": 5,
+    "atk": 2500,
+    "def": 2000
+   },
+   "origin": "Sau comeback, giành cúp hạng 1 ở show âm nhạc (Music Bank, Inkigayo...) là cột mốc lớn của nhóm.",
+   "candidates": [
+    {
+     "file": "comeback-len-top-1-1.webp",
+     "url": "https://i.pinimg.com/originals/f0/bc/be/f0bcbed9aed407f74c55c089347ba43b.jpg",
+     "page": "https://forum.allkpop.com/thread/17766-best-looking-music-show-trophy/",
+     "license": null,
+     "note": "Bàn tay cầm cúp vàng show âm nhạc (chủ đề 'cúp show âm nhạc đẹp nhất')",
+     "seen": true,
+     "context": "Bing Ảnh: kpop music show first win trophy",
+     "width": 756,
+     "height": 1136,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 116624,
+     "dupOf": null
+    },
+    {
+     "file": "comeback-len-top-1-2.webp",
+     "url": "https://staticg.sportskeeda.com/editor/2022/02/ac625-16456507319287-1920.jpg",
+     "page": "https://leeraner-bz.de/these-are-the-top-10-fastest-first-kpop-music-show-wins/",
+     "license": null,
+     "note": "Nhóm nam trên sân khấu cầm cúp chiến thắng show âm nhạc",
+     "seen": true,
+     "context": "Bing Ảnh: kpop music show first win trophy",
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 95198,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "all-kill-bang-xep-hang",
+   "code": "HL-E3",
+   "name": "All-Kill Bảng Xếp Hạng",
+   "meme": "chart all-kill",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "all-kill-bang-xep-hang",
+    "name": "All-Kill Bảng Xếp Hạng",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "xyz",
+    "attribute": "light",
+    "race": "Idol",
+    "rank": 6,
+    "atk": 2800,
+    "def": 2200
+   },
+   "origin": "'All-kill' là khi bài hát đứng hạng 1 trên mọi bảng xếp hạng nhạc số Hàn cùng lúc ('Perfect All-Kill' trên iChart).",
+   "candidates": [
+    {
+     "file": "all-kill-bang-xep-hang-1.webp",
+     "url": "https://i0.wp.com/www.korseries.com/wp-content/uploads/2023/02/NewJeans-Ditto-perfect-all-kills.png?w=800&ssl=1",
+     "page": "https://www.korseries.com/newjeans-takes-ditto-to-no1-the-longest-running-perfect-all-kill-in-ichart-history/",
+     "license": null,
+     "note": "Ảnh chụp màn hình iChart với trạng thái Perfect All-Kill",
+     "seen": true,
+     "context": "Bing Ảnh: perfect all kill ichart",
+     "width": 800,
+     "height": 872,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76326,
+     "dupOf": null
+    },
+    {
+     "file": "all-kill-bang-xep-hang-2.webp",
+     "url": "https://0.soompi.io/wp-content/uploads/2025/03/02081645/G-Dragon-Perfect-All-Kill.jpg",
+     "page": "https://koreanindo.net/2025/03/03/lagu-g-dragon-too-bad-jadi-lagu-kedua-raih-perfect-all-kill-di-2025/",
+     "license": null,
+     "note": "Ảnh chụp iChart Perfect All-Kill (Soompi)",
+     "seen": true,
+     "context": "Bing Ảnh: perfect all kill ichart",
+     "width": 1383,
+     "height": 1417,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 87164,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://iutsc.com/wp-content/uploads/2024/08/img_6475-1.png",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "daesang",
+   "code": "HL-E4",
+   "name": "Daesang — Đại Thưởng",
+   "meme": "daesang award",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "daesang",
+    "name": "Daesang — Đại Thưởng",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "xyz",
+    "attribute": "light",
+    "race": "Idol",
+    "rank": 7,
+    "atk": 3200,
+    "def": 2500
+   },
+   "origin": "'Daesang' (대상) là giải thưởng lớn nhất của các lễ trao giải âm nhạc Hàn như MAMA, MMA, Golden Disc.",
+   "candidates": [
+    {
+     "file": "daesang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/BTS_win_first_Daesang_%28Grand_Prize%29_at_Melon_Music_Awards%2C_19_November_2016_02.png",
+     "page": "https://commons.wikimedia.org/wiki/File:BTS_win_first_Daesang_(Grand_Prize)_at_Melon_Music_Awards,_19_November_2016_02.png",
+     "license": "CC BY 4.0",
+     "note": "BTS nhận Daesang đầu tiên tại Melon Music Awards 2016 (khoảnh khắc trên sân khấu trao giải)",
+     "seen": true,
+     "context": null,
+     "width": 2043,
+     "height": 1429,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 74472,
+     "dupOf": null
+    },
+    {
+     "file": "daesang-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/BTS_win_Artist_of_the_Year_at_Mnet_Asian_Music_Awards%2C_2_December_2016_02.png",
+     "page": "https://commons.wikimedia.org/wiki/File:BTS_win_Artist_of_the_Year_at_Mnet_Asian_Music_Awards,_2_December_2016_02.png",
+     "license": "CC BY 4.0",
+     "note": "BTS nhận Daesang 'Nghệ sĩ của năm' tại MAMA 2016",
+     "seen": true,
+     "context": null,
+     "width": 2390,
+     "height": 1396,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 92730,
+     "dupOf": null
+    },
+    {
+     "file": "daesang-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/32nd_Golden_Disc_Awards.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:32nd_Golden_Disc_Awards.jpg",
+     "license": "Public domain",
+     "note": "Poster/logo lễ trao giải Golden Disc Awards lần 32",
+     "seen": true,
+     "context": null,
+     "width": 446,
+     "height": 633,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19202,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "loi-nguyen-nam-thu-7",
+   "code": "HL-E5",
+   "name": "Lời Nguyền Năm Thứ 7",
+   "meme": "K-pop 7-year curse",
+   "system": "Hallyu",
+   "file": "expansion-23.md",
+   "view": {
+    "id": "loi-nguyen-nam-thu-7",
+    "name": "Lời Nguyền Năm Thứ 7",
+    "kind": "monster",
+    "tags": [
+     "hallyu"
+    ],
+    "monsterType": "xyz",
+    "attribute": "light",
+    "race": "Idol",
+    "rank": 4,
+    "atk": 2000,
+    "def": 2000
+   },
+   "origin": "'Lời nguyền năm thứ 7': nhiều nhóm K-pop tan rã khi hết hợp đồng tiêu chuẩn 7 năm với công ty.",
+   "candidates": [
+    {
+     "file": "loi-nguyen-nam-thu-7-1.webp",
+     "url": "https://i.ytimg.com/vi/HS2bjPnMcIo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HS2bjPnMcIo",
+     "license": null,
+     "note": "Thumbnail video '7 YEAR CURSE! real or myth?' (chữ lớn)",
+     "seen": true,
+     "context": "Bing Ảnh: kpop 7 year curse",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65912,
+     "dupOf": null
+    },
+    {
+     "file": "loi-nguyen-nam-thu-7-2.webp",
+     "url": "https://i.ytimg.com/vi/n_rBQguYdss/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=n_rBQguYdss",
+     "license": null,
+     "note": "Thumbnail video 'The seven-year curse of K-pop girl groups'",
+     "seen": true,
+     "context": "Bing Ảnh: kpop 7 year curse",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 90286,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

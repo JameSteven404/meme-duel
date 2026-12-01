@@ -1,0 +1,1379 @@
+{
+ "cards": [
+  {
+   "id": "rank-bac-doan-ket",
+   "code": "CS1",
+   "name": "Rank Bạc Đoàn Kết",
+   "meme": "CS:GO Silver rank",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "rank-bac-doan-ket",
+    "name": "Rank Bạc Đoàn Kết",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-t"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 2,
+    "atk": 500,
+    "def": 500
+   },
+   "origin": "Rank Silver thấp nhất của CS:GO, bị cộng đồng trêu là nơi tụ tập người chơi gà, 'silver' thành câu chửi vui.",
+   "candidates": [
+    {
+     "file": "rank-bac-doan-ket-1.webp",
+     "url": "https://i.imgflip.com/pnuz6.jpg",
+     "page": "https://imgflip.com/tag/silver%20rank",
+     "license": null,
+     "note": "Meme 'All the things': 'Chúng ta là ai? SILVERS! Muốn gì? RANK UP!' kèm icon rank Silver.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 352,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43140,
+     "dupOf": null
+    },
+    {
+     "file": "rank-bac-doan-ket-2.webp",
+     "url": "https://static.totalcsgo.com/totalcsgo-strapi/silver_1_46a99a39f8.png",
+     "page": "https://totalcsgo.com/ranks",
+     "license": null,
+     "note": "Icon rank Silver I gốc của CS:GO (nhỏ, 200x80).",
+     "seen": true,
+     "context": null,
+     "width": 200,
+     "height": 80,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 2548,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thang-ban-cam-p90-chay-thang",
+   "code": "CS2",
+   "name": "Thằng Bạn Cầm P90 Chạy Thẳng",
+   "meme": "P90 rush",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "thang-ban-cam-p90-chay-thang",
+    "name": "Thằng Bạn Cầm P90 Chạy Thẳng",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-t"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 3,
+    "atk": 1400,
+    "def": 300
+   },
+   "origin": "Meme 'P90 rush B, no stop': người chơi cầm P90 chạy thẳng vào site, biểu tượng lối chơi thiếu não ở rank thấp.",
+   "candidates": [
+    {
+     "file": "thang-ban-cam-p90-chay-thang-1.webp",
+     "url": "https://i.redd.it/d9ermayynam31.jpg",
+     "page": "https://www.reddit.com/r/csgo/comments/d3kfib/p90_for_the_win/",
+     "license": null,
+     "note": "Meme Reddit r/csgo 'P90 For the win' (chưa xem được ảnh, Reddit bị chặn trong trình duyệt).",
+     "seen": true,
+     "context": null,
+     "width": 850,
+     "height": 708,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57228,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ban-cam-p90-chay-thang-2.webp",
+     "url": "https://static.wikia.nocookie.net/cswikia/images/5/54/CSGO_P90_Inventory.png/revision/latest?cb=20130813201421",
+     "page": "https://counterstrike.fandom.com/wiki/P90",
+     "license": null,
+     "note": "Ảnh inventory khẩu P90 trong CS:GO (Fandom, có thể chặn hotlink từ trình duyệt; curl trả về webp).",
+     "seen": true,
+     "context": null,
+     "width": 512,
+     "height": 384,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15728,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ban-cam-p90-chay-thang-3.webp",
+     "url": "https://static.wikia.nocookie.net/cswikia/images/c/ce/CS2_P90_Inventory.png/revision/latest?cb=20230928175210",
+     "page": "https://counterstrike.fandom.com/wiki/P90",
+     "license": null,
+     "note": "Ảnh inventory P90 bản CS2 (Fandom).",
+     "seen": true,
+     "context": null,
+     "width": 512,
+     "height": 384,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15196,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tactical-crouch",
+   "code": "CS3",
+   "name": "Tactical Crouch",
+   "meme": "tactical crouch",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "tactical-crouch",
+    "name": "Tactical Crouch",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-ct"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 4,
+    "atk": 1200,
+    "def": 1900
+   },
+   "origin": "Thói quen ngồi xổm/đứng lên liên tục (crouch spam) trong CS, thành meme 'Press B to crouch' với GIF lính nhún nhảy.",
+   "candidates": [
+    {
+     "file": "tactical-crouch-1.webp",
+     "url": "https://i.kym-cdn.com/photos/images/newsfeed/000/850/220/bbe.gif",
+     "page": "https://knowyourmeme.com/photos/850220-counter-strike",
+     "license": null,
+     "note": "GIF lính CT ngồi xổm nhún nhảy, chú thích 'Press B to crouch'.",
+     "seen": true,
+     "context": null,
+     "width": 645,
+     "height": 454,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40998,
+     "dupOf": null
+    },
+    {
+     "file": "tactical-crouch-2.webp",
+     "url": "https://media.tenor.com/3cEmEhUUpXQAAAAC/csgo-funny.gif",
+     "page": "https://tenor.com/view/csgo-funny-walk-gif-14827565",
+     "license": null,
+     "note": "Cùng GIF lính crouch-dance, bản Tenor không chữ.",
+     "seen": true,
+     "context": null,
+     "width": 498,
+     "height": 273,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22984,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mot-phat-deagle",
+   "code": "CS4",
+   "name": "Một Phát Deagle",
+   "meme": "one deag",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "mot-phat-deagle",
+    "name": "Một Phát Deagle",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-ct"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "'One deag' — một phát Desert Eagle headshot hạ gục đối thủ, câu cửa miệng khi mua Deagle ở vòng eco.",
+   "candidates": [
+    {
+     "file": "mot-phat-deagle-1.webp",
+     "url": "https://i.ytimg.com/vi/TpZ4NcIhBKo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TpZ4NcIhBKo",
+     "license": null,
+     "note": "Thumbnail 'ONE DEAG' cảnh in-game CS:GO, có avatar hoạt hình của kênh.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84124,
+     "dupOf": null
+    },
+    {
+     "file": "mot-phat-deagle-2.webp",
+     "url": "https://static.wikia.nocookie.net/cswikia/images/f/f3/CSGO_Desert_Eagle_Inventory.png/revision/latest?cb=20130903115839",
+     "page": "https://counterstrike.fandom.com/wiki/Desert_Eagle",
+     "license": null,
+     "note": "Ảnh inventory Desert Eagle trong CS:GO (Fandom, có thể chặn hotlink).",
+     "seen": true,
+     "context": null,
+     "width": 512,
+     "height": 384,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15428,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ok-lets-go",
+   "code": "CS5",
+   "name": "Ok Let's Go",
+   "meme": "ok let's go",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "ok-lets-go",
+    "name": "Ok Let's Go",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-t"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200
+   },
+   "origin": "Câu thoại 'Okay, let's go!' của nhân vật CS khi bắt đầu round, thành meme âm thanh.",
+   "candidates": [
+    {
+     "file": "ok-lets-go-1.webp",
+     "url": "https://media.tenor.com/UZg4pNiAdOEAAAAM/cs-go-lets-goo.gif",
+     "page": "https://tenor.com/en-GB/search/cs-go-gifs",
+     "license": null,
+     "note": "GIF lính CS:GO cầm súng, 'let's goo' (dọc, nhỏ).",
+     "seen": true,
+     "context": null,
+     "width": 220,
+     "height": 396,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18536,
+     "dupOf": null
+    },
+    {
+     "file": "ok-lets-go-2.webp",
+     "url": "https://www.meme-arsenal.com/memes/cf7adb30ac1850bd51dfa818d80fb6cb.jpg",
+     "page": "https://www.meme-arsenal.com/en/create/meme/1245309",
+     "license": null,
+     "note": "Meme 'Ok let's Go' lính đeo kính đen (nhỏ).",
+     "seen": true,
+     "context": null,
+     "width": 225,
+     "height": 245,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15512,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bot-dung-im-o-spawn",
+   "code": "CS6",
+   "name": "Bot Đứng Im Ở Spawn",
+   "meme": "CS bot",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "bot-dung-im-o-spawn",
+    "name": "Bot Đứng Im Ở Spawn",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "Bot CS:GO nổi tiếng ngớ ngẩn: đứng im, kẹt tường hoặc ngắm chỗ kỳ quặc, thành meme 'bots in CS:GO'.",
+   "candidates": [
+    {
+     "file": "bot-dung-im-o-spawn-1.webp",
+     "url": "https://64.media.tumblr.com/847b61730c16f5c4f938babef2d0ccae/tumblr_o2rc8gdwXv1rjfm42o1_1280.jpg",
+     "page": "https://csgogifs.tumblr.com/post/139555248978/bots-in-csgo",
+     "license": null,
+     "note": "Ảnh in-game 'BOTS KNOW THE BEST AWPING SPOTS' — bot đứng ngắm AWP chỗ vô lý (Tumblr có thể chuyển trình duyệt sang trang HTML; curl lấy được jpeg).",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 576,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71250,
+     "dupOf": null
+    },
+    {
+     "file": "bot-dung-im-o-spawn-2.webp",
+     "url": "https://i.redd.it/nvvp3vobck351.jpg",
+     "page": "https://www.reddit.com/r/memes/comments/gylzpk/csgo_bots_have_aimbot/",
+     "license": null,
+     "note": "Meme 'csgo bots have aimbot' (chưa xem được).",
+     "seen": true,
+     "context": null,
+     "width": 448,
+     "height": 1064,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 63798,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "smurf-o-rank-bac",
+   "code": "CS7",
+   "name": "Smurf Ở Rank Bạc",
+   "meme": "smurf",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "smurf-o-rank-bac",
+    "name": "Smurf Ở Rank Bạc",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-t"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 4,
+    "atk": 1900,
+    "def": 600
+   },
+   "origin": "Smurf: người chơi giỏi lập acc mới để 'hành' rank Silver, đề tài meme muôn thuở của CS:GO.",
+   "candidates": [
+    {
+     "file": "smurf-o-rank-bac-1.webp",
+     "url": "https://i.ytimg.com/vi/xzbW-9WaJ08/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xzbW-9WaJ08",
+     "license": null,
+     "note": "Thumbnail 'SILVER SMURF' cảnh in-game T và CT.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 81484,
+     "dupOf": null
+    },
+    {
+     "file": "smurf-o-rank-bac-2.webp",
+     "url": "https://preview.redd.it/2o2p7d0u5e321.jpg?auto=webp&s=fb604484480f10f5c582349ec93f76c79d1226fe",
+     "page": "https://www.reddit.com/r/csgo/comments/a4t1b5/to_all_smurfs_in_silver/",
+     "license": null,
+     "note": "Meme Reddit 'To all smurfs in silver' (chưa xem được).",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 520,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 75212,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-bo-bang-shift",
+   "code": "CS8",
+   "name": "Đi Bộ Bằng Shift",
+   "meme": "shift walking",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "di-bo-bang-shift",
+    "name": "Đi Bộ Bằng Shift",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-ct"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 3,
+    "atk": 800,
+    "def": 1800
+   },
+   "origin": "Giữ Shift để đi bộ không gây tiếng bước chân — mẹo cơ bản bị trêu thành 'tactical' khi cả đội rón rén.",
+   "candidates": [
+    {
+     "file": "di-bo-bang-shift-1.webp",
+     "url": "https://www.esports.net/wp-content/uploads/2023/03/CSGO-CT-min.png",
+     "page": "https://www.esports.net/news/counter-strike/csgo-terrorists-counter-terrorists/",
+     "license": null,
+     "note": "Ba lính CT CS:GO đi rón rén cầm súng, ảnh in-game.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77900,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://media.tenor.com/3cEmEhUUpXQAAAAd/csgo-funny.gif",
+     "error": "loại khi xem: trùng ảnh Tactical Crouch, sai meme"
+    }
+   ]
+  },
+  {
+   "id": "kennys-no-scope",
+   "code": "CS9",
+   "name": "kennyS No-Scope",
+   "meme": "kennyS no-scope",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "kennys-no-scope",
+    "name": "kennyS No-Scope",
+    "kind": "monster",
+    "tags": [
+     "cs",
+     "phe-ct"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 7,
+    "atk": 2600,
+    "def": 1500
+   },
+   "origin": "kennyS (Kenny Schrub), AWPer Pháp nổi tiếng với các pha no-scope và 360 no-scope trên sân khấu lớn.",
+   "candidates": [
+    {
+     "file": "kennys-no-scope-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/KennyS_at_IEM_Katowice_2019.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:KennyS_at_IEM_Katowice_2019.jpg",
+     "license": "CC (Wikimedia Commons, xem trang file)",
+     "note": "kennyS mặc áo G2 ngồi phỏng vấn tại IEM Katowice 2019, ảnh trung tính.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 33810,
+     "dupOf": null
+    },
+    {
+     "file": "kennys-no-scope-2.webp",
+     "url": "https://i.ytimg.com/vi/qoFt8kZRAS4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qoFt8kZRAS4",
+     "license": null,
+     "note": "Thumbnail 'NO SCOPE kennyS 1HP' — pha 360 no-scope IEM Gamescom 2015, có mặt kennyS.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://liquipedia.net/commons/images/b/b5/KennyS_at_DreamHack_Open_Cluj-Napoca_2015.jpg",
+     "error": "HTTP 429 sau nhiều lần thử"
+    }
+   ]
+  },
+  {
+   "id": "global-elite",
+   "code": "CS10",
+   "name": "Global Elite",
+   "meme": "Global Elite rank",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "global-elite",
+    "name": "Global Elite",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 5,
+    "atk": 2200,
+    "def": 1800
+   },
+   "origin": "Global Elite — rank cao nhất CS:GO, biểu tượng quả địa cầu, mơ ước của mọi người chơi matchmaking.",
+   "candidates": [
+    {
+     "file": "global-elite-1.webp",
+     "url": "https://www.pngfind.com/pngs/m/23-235729_global-elite-cs-go-rank-png-transparent-png.png",
+     "page": "https://www.pngfind.com/mpng/ioxwxo_global-elite-cs-go-rank-png-transparent-png/",
+     "license": null,
+     "note": "Icon rank Global Elite cỡ lớn, nền trong suốt (chỉ thấy tiêu đề tab, chưa xem ảnh).",
+     "seen": true,
+     "context": null,
+     "width": 840,
+     "height": 584,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 56122,
+     "dupOf": null
+    },
+    {
+     "file": "global-elite-2.webp",
+     "url": "https://csgoconsole.com/content/ranks/ge.png",
+     "page": "https://csgoconsole.com/ranks/",
+     "license": null,
+     "note": "Icon rank Global Elite gốc (nhỏ).",
+     "seen": true,
+     "context": null,
+     "width": 200,
+     "height": 80,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6210,
+     "dupOf": null
+    },
+    {
+     "file": "global-elite-3.webp",
+     "url": "https://static.totalcsgo.com/totalcsgo-strapi/global_elite_0e7e234eeb.png",
+     "page": "https://totalcsgo.com/ranks",
+     "license": null,
+     "note": "Icon Global Elite (totalcsgo).",
+     "seen": true,
+     "context": null,
+     "width": 200,
+     "height": 80,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7128,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dust-2",
+   "code": "CS11",
+   "name": "Dust 2",
+   "meme": "Dust 2 map",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "dust-2",
+    "name": "Dust 2",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "field"
+   },
+   "origin": "de_dust2 — bản đồ huyền thoại nhất của Counter-Strike, nơi sinh ra 'rush B'.",
+   "candidates": [
+    {
+     "file": "dust-2-1.webp",
+     "url": "https://www.nme.com/wp-content/uploads/2023/03/Counter-Strike-2-Dust-2.jpg",
+     "page": "https://www.nme.com/",
+     "license": null,
+     "note": "Ảnh Dust 2 bản CS2, cổng vòm đá sáng, độ phân giải cao.",
+     "seen": true,
+     "context": null,
+     "width": 2000,
+     "height": 1270,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 73896,
+     "dupOf": null
+    },
+    {
+     "file": "dust-2-2.webp",
+     "url": "http://media.steampowered.com/apps/csgo/images/dust2/small_screens/shot16b.jpg?v=1",
+     "page": "http://www.counter-strike.net/dust2/",
+     "license": null,
+     "note": "Ảnh chính thức Valve 'The Return of Dust II' — đường Long A (http).",
+     "seen": true,
+     "context": null,
+     "width": 892,
+     "height": 558,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 105778,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "eco-round",
+   "code": "CS12",
+   "name": "Eco Round",
+   "meme": "eco round",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "eco-round",
+    "name": "Eco Round",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Eco round: vòng tiết kiệm tiền, cả đội chỉ cầm súng lục, thường thua nhưng đôi khi lật kèo.",
+   "candidates": [
+    {
+     "file": "eco-round-1.webp",
+     "url": "https://i.redd.it/je642xqg5vu21.jpg",
+     "page": "https://www.reddit.com/r/csgo/comments/bi308c/eco_round/",
+     "license": null,
+     "note": "Meme Reddit 'Eco round' (chưa xem được).",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 2340,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51412,
+     "dupOf": null
+    },
+    {
+     "file": "eco-round-2.webp",
+     "url": "https://i.redd.it/nci4i7v0hk831.png",
+     "page": "https://www.reddit.com/r/csgo/comments/c9mm60/typical_eco_rounds/",
+     "license": null,
+     "note": "Meme Reddit 'Typical Eco Rounds' (chưa xem được). Ảnh tuyển thủ thật trong meme; câu chữ có \"hell\".",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 91464,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "full-buy",
+   "code": "CS13",
+   "name": "Full Buy",
+   "meme": "full buy",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "full-buy",
+    "name": "Full Buy",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Full buy: mua đủ súng trường, giáp, lựu đạn — đối lập với eco, menu mua đồ CS:GO.",
+   "candidates": [
+    {
+     "file": "full-buy-1.webp",
+     "url": "https://interfaceingame.com/wp-content/uploads/counter-strike-global-offensive/counter-strike-global-offensive-buy-menu-1920x1080.png",
+     "page": "https://interfaceingame.com/screenshots/counter-strike-global-offensive-buy-menu/",
+     "license": null,
+     "note": "Ảnh chụp menu mua đồ (vòng tròn) của CS:GO, Full HD.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 26028,
+     "dupOf": null
+    },
+    {
+     "file": "full-buy-2.webp",
+     "url": "https://mmos.com/wp-content/uploads/2015/05/Counter-Strike-Global-Offensive-buy-menu.jpg",
+     "page": "https://mmos.com/review/counter-strike-global-offensive/",
+     "license": null,
+     "note": "Menu mua đồ CS:GO, có watermark MMOs.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 24226,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "skin-dao-gia-bang-can-nha",
+   "code": "CS14",
+   "name": "Skin Dao Giá Bằng Một Căn Nhà",
+   "meme": "expensive knife skin",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "skin-dao-gia-bang-can-nha",
+    "name": "Skin Dao Giá Bằng Một Căn Nhà",
+    "kind": "spell",
+    "tags": [
+     "cs",
+     "tong-tai"
+    ],
+    "subtype": "equip"
+   },
+   "origin": "Skin dao CS:GO như Karambit Fade có giá hàng nghìn USD, bị đùa là 'đắt bằng căn nhà'.",
+   "candidates": [
+    {
+     "file": "skin-dao-gia-bang-can-nha-1.webp",
+     "url": "https://hellagood.marketing/wp-content/uploads/2024/03/cs2-karambit-fade-knife.jpg",
+     "page": "https://hellagood.marketing/pt/blog/melhor-cs2-faca-skins/",
+     "license": null,
+     "note": "Dao Karambit Fade (hồng-tím-vàng) model in-game, chữ 'Karambit Fade Knife' và logo CS2.",
+     "seen": true,
+     "context": null,
+     "width": 1107,
+     "height": 556,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32256,
+     "dupOf": null
+    },
+    {
+     "file": "skin-dao-gia-bang-can-nha-2.webp",
+     "url": "https://addskins.gg/images/skin_full/karambit-fade.webp",
+     "page": "https://addskins.gg/cs/karambit-fade/",
+     "license": null,
+     "note": "Ảnh Karambit Fade (curl không HEAD được, chưa xem).",
+     "seen": true,
+     "context": null,
+     "width": 1513,
+     "height": 908,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 18522,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mo-case-knife-pls",
+   "code": "CS15",
+   "name": "Mở Case: Knife Pls",
+   "meme": "case unboxing",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "mo-case-knife-pls",
+    "name": "Mở Case: Knife Pls",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Mở case CS:GO cầu được dao hiếm (~0.26%), thường chỉ ra skin xanh rẻ tiền — meme 'case unboxing'.",
+   "candidates": [
+    {
+     "file": "mo-case-knife-pls-1.webp",
+     "url": "https://i.ytimg.com/vi/MxJxpH-sY6w/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=MxJxpH-sY6w",
+     "license": null,
+     "note": "Thumbnail 'KNIFE UNBOXING' với màn hình mở case CS:GO (dải vật phẩm).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59050,
+     "dupOf": null
+    },
+    {
+     "file": "mo-case-knife-pls-2.webp",
+     "url": "https://i.redd.it/n7afmhob9ql71.png",
+     "page": "https://www.reddit.com/r/csgo/",
+     "license": null,
+     "note": "Ảnh màn hình mở case ra dao (Reddit, chưa xem được).",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 18520,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "headshot",
+   "code": "CS16",
+   "name": "Headshot!",
+   "meme": "headshot",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "headshot",
+    "name": "Headshot!",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Headshot — biểu tượng đầu bị bắn trên kill feed CS, thước đo kỹ năng của mọi game thủ.",
+   "candidates": [
+    {
+     "file": "headshot-1.webp",
+     "url": "https://img.ifunny.co/images/c2ee73cfee5ea15e1b7bd223d7d031d904ff31edbaf72c9b683d68162a93d606_1.jpg",
+     "page": "https://ifunny.co/picture/killfeed-icons-in-csgo-blinded-kill-noscope-through-smoke-headshot-Pw4IXYB28",
+     "license": null,
+     "note": "Bảng icon kill feed CS:GO: Headshot, NoScope, Blinded, Through smoke, Wallbang (nền đen, có thêm icon Siege). Bảng icon kill feed CS:GO, kèm vài icon của game Siege ở dưới; nên crop phần trên.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 958,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 39272,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "fire-in-the-hole",
+   "code": "CS17",
+   "name": "Fire In The Hole!",
+   "meme": "fire in the hole",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "fire-in-the-hole",
+    "name": "Fire In The Hole!",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Câu thoại 'Fire in the hole!' khi ném lựu đạn HE trong CS, sau lan sang meme Geometry Dash.",
+   "candidates": [
+    {
+     "file": "fire-in-the-hole-1.webp",
+     "url": "https://assetsio.gnwcdn.com/HE-Grenade.jpg?width=690&quality=80&format=jpg&dpr=2&auto=webp",
+     "page": "https://www.rockpapershotgun.com/csgo-grenades-guide",
+     "license": null,
+     "note": "Lựu đạn HE in-game CS:GO trên nền tối, nhãn 'High Explosive Grenade'.",
+     "seen": true,
+     "context": null,
+     "width": 576,
+     "height": 266,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 4366,
+     "dupOf": null
+    },
+    {
+     "file": "fire-in-the-hole-2.webp",
+     "url": "https://i.imgflip.com/8hswzp.jpg",
+     "page": "https://imgflip.com/i/8hswzp",
+     "license": null,
+     "note": "Meme 'FIRE IN THE HOLE' mặt xanh Geometry Dash. Meme \"Fire in the hole\" bản Geometry Dash, không phải CS.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 511,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28118,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ninja-defuse",
+   "code": "CS18",
+   "name": "Ninja Defuse",
+   "meme": "ninja defuse",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "ninja-defuse",
+    "name": "Ninja Defuse",
+    "kind": "trap",
+    "tags": [
+     "cs",
+     "500bro"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Ninja defuse: CT lẻn gỡ bom ngay giữa đám T mà không bị phát hiện, pha trêu ngươi kinh điển.",
+   "candidates": [
+    {
+     "file": "ninja-defuse-1.webp",
+     "url": "https://i.ytimg.com/vi/yx8IE84ZNfA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=yx8IE84ZNfA",
+     "license": null,
+     "note": "Thumbnail 'Best Ninja Defuse EVER!' — cả đám T đứng quanh bom trên Dust 2.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 105700,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://liquipedia.net/commons/images/8/8d/Defuserhud_csgo.png",
+     "error": "HTTP 429 sau nhiều lần thử"
+    }
+   ]
+  },
+  {
+   "id": "vac-ban",
+   "code": "CS19",
+   "name": "VAC Ban",
+   "meme": "VAC ban",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "vac-ban",
+    "name": "VAC Ban",
+    "kind": "trap",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "counter"
+   },
+   "origin": "VAC ban — lệnh cấm vĩnh viễn của Valve Anti-Cheat dành cho kẻ dùng hack, dòng chữ đỏ trên hồ sơ Steam.",
+   "candidates": [
+    {
+     "file": "vac-ban-1.webp",
+     "url": "https://developer.valvesoftware.com/w/images/8/84/VAC_Banned_Steam_alert.jpg",
+     "page": "https://developer.valvesoftware.com/wiki/Valve_Anti-Cheat",
+     "license": null,
+     "note": "Thông báo Steam 'You've been permanently banned ... by Valve Anti-Cheat' (CS: Source).",
+     "seen": true,
+     "context": null,
+     "width": 942,
+     "height": 291,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24768,
+     "dupOf": null
+    },
+    {
+     "file": "vac-ban-2.webp",
+     "url": "https://i.redd.it/tdwfyr24x8vb1.jpg",
+     "page": "https://www.reddit.com/r/csgo/",
+     "license": null,
+     "note": "Ảnh thông báo VAC ban (Reddit, chưa xem được).",
+     "seen": true,
+     "context": null,
+     "width": 1170,
+     "height": 2535,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 59064,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "fnatic-manager-here",
+   "code": "CS20",
+   "name": "Fnatic Manager Here, Please Delete This",
+   "meme": "Olofboost 2014",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "fnatic-manager-here",
+    "name": "Fnatic Manager Here, Please Delete This",
+    "kind": "spell",
+    "tags": [
+     "cs"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Olofboost: Fnatic đứng chồng lên nhau ra ngoài map Overpass ở DreamHack Winter 2014; về sau mọi pha khó tin đều bị đùa 'Fnatic manager here, please delete this'.",
+   "candidates": [
+    {
+     "file": "fnatic-manager-here-1.webp",
+     "url": "https://i.kym-cdn.com/photos/images/original/001/860/074/859.jpg",
+     "page": "https://knowyourmeme.com/photos/1860074-fnatic-manager-here-please-delete-this",
+     "license": null,
+     "note": "Tweet 'Fnatic manager here, please delete this...' kèm ảnh in-game lính đứng boost trên thùng.",
+     "seen": true,
+     "context": null,
+     "width": 700,
+     "height": 738,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 90656,
+     "dupOf": null
+    },
+    {
+     "file": "fnatic-manager-here-2.webp",
+     "url": "https://www.hotspawn.com/wp-content/uploads/2025/10/Olofboost-Overpass-CSGO-Graffiti.jpg",
+     "page": "https://www.hotspawn.com/counter-strike/news/every-csgo-graffiti",
+     "license": null,
+     "note": "Graffiti kỷ niệm Olofboost ngay tại vị trí boost trên Overpass, in-game.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 675,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 60124,
+     "dupOf": null
+    },
+    {
+     "file": "fnatic-manager-here-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fnatic_at_the_DreamHack_Winter_2014_Quarterfinals.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Fnatic_at_the_DreamHack_Winter_2014_Quarterfinals.jpg",
+     "license": "CC (Wikimedia Commons, xem trang file)",
+     "note": "Fnatic thi đấu tứ kết DreamHack Winter 2014 (trận có Olofboost).",
+     "seen": true,
+     "context": null,
+     "width": 2631,
+     "height": 1755,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 59278,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doi-hinh-5-nguoi",
+   "code": "CS-E1",
+   "name": "Đội Hình 5 Người",
+   "meme": "5-man team",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "doi-hinh-5-nguoi",
+    "name": "Đội Hình 5 Người",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1500,
+    "attribute": "earth",
+    "race": "Xạ Thủ"
+   },
+   "origin": "Đội hình 5 người — một team CS chuẩn, cả đội đứng ở spawn trước round.",
+   "candidates": [
+    {
+     "file": "doi-hinh-5-nguoi-1.webp",
+     "url": "https://www.esports.net/wp-content/uploads/2023/03/terrorist-csgo.jpg",
+     "page": "https://www.esports.net/news/counter-strike/csgo-terrorists-counter-terrorists/",
+     "license": null,
+     "note": "Năm lính phe T CS:GO đứng hàng ngang, in-game.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61220,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "counter-terrorists-win",
+   "code": "CS-E2",
+   "name": "Counter-Terrorists Win",
+   "meme": "CT win",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "counter-terrorists-win",
+    "name": "Counter-Terrorists Win",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2300,
+    "attribute": "earth",
+    "race": "Xạ Thủ"
+   },
+   "origin": "Câu thông báo 'Counter-Terrorists Win' kết thúc round khi phe CT thắng.",
+   "candidates": [
+    {
+     "file": "counter-terrorists-win-1.webp",
+     "url": "https://i.ytimg.com/vi/X-71v4Xdo7U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=X-71v4Xdo7U",
+     "license": null,
+     "note": "Thumbnail chữ 'Counter-Terrorists Win!' trên cảnh in-game cầm AWP.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71234,
+     "dupOf": null
+    },
+    {
+     "file": "counter-terrorists-win-2.webp",
+     "url": "https://www.esports.net/wp-content/uploads/2023/03/CSGO-CT-min.png",
+     "page": "https://www.esports.net/news/counter-strike/csgo-terrorists-counter-terrorists/",
+     "license": null,
+     "note": "Ba lính CT CS:GO, in-game (dự phòng không chữ).",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77900,
+     "dupOf": "di-bo-bang-shift"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "terrorists-win",
+   "code": "CS-E3",
+   "name": "Terrorists Win",
+   "meme": "T win",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "terrorists-win",
+    "name": "Terrorists Win",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2400,
+    "attribute": "earth",
+    "race": "Xạ Thủ"
+   },
+   "origin": "Câu thông báo 'Terrorists Win' kết thúc round khi phe T thắng, âm thanh huyền thoại từ CS 1.6.",
+   "candidates": [
+    {
+     "file": "terrorists-win-1.webp",
+     "url": "https://i.ytimg.com/vi/HIb31dAHUuQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HIb31dAHUuQ",
+     "license": null,
+     "note": "Thumbnail chữ 'TERRORIST WIN' đỏ trắng trên cảnh in-game CS:GO.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39650,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://www.esports.net/wp-content/uploads/2023/03/terrorist-csgo.jpg",
+     "error": "loại khi xem: trùng ảnh Đội Hình 5 Người"
+    }
+   ]
+  },
+  {
+   "id": "s1mple-goat",
+   "code": "CS-E4",
+   "name": "s1mple — GOAT",
+   "meme": "s1mple",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "s1mple-goat",
+    "name": "s1mple — GOAT",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "attribute": "earth",
+    "race": "Xạ Thủ"
+   },
+   "origin": "s1mple (Oleksandr Kostyliev), AWPer NAVI, được cộng đồng gọi là GOAT của CS:GO, Major 2021.",
+   "candidates": [
+    {
+     "file": "s1mple-goat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Oleksandr_s1mple_Kostyliev.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Oleksandr_s1mple_Kostyliev.jpg",
+     "license": "CC (Wikimedia Commons, xem trang file)",
+     "note": "s1mple đeo tai nghe tập trung thi đấu tại sự kiện ESL, cận mặt.",
+     "seen": true,
+     "context": null,
+     "width": 6000,
+     "height": 4000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54566,
+     "dupOf": null
+    },
+    {
+     "file": "s1mple-goat-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/IEM_Katowice_2019_s1mple_IMG_1699_%2847347470082%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:IEM_Katowice_2019_s1mple_IMG_1699_(47347470082).jpg",
+     "license": "CC (Wikimedia Commons, xem trang file)",
+     "note": "s1mple áo NAVI trên sân khấu IEM Katowice 2019.",
+     "seen": true,
+     "context": null,
+     "width": 6000,
+     "height": 4000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 87846,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://liquipedia.net/commons/images/5/59/S1mple_at_IEM_Rio_2023.jpg",
+     "error": "HTTP 429 sau nhiều lần thử"
+    }
+   ]
+  },
+  {
+   "id": "spinbot-360-do",
+   "code": "CS-E5",
+   "name": "Spinbot 360 Độ",
+   "meme": "spinbot hacker",
+   "system": "CS",
+   "file": "expansion-31.md",
+   "view": {
+    "id": "spinbot-360-do",
+    "name": "Spinbot 360 Độ",
+    "kind": "monster",
+    "tags": [
+     "cs"
+    ],
+    "monsterType": "link",
+    "linkRating": 1,
+    "atk": 800,
+    "attribute": "earth",
+    "race": "Xạ Thủ"
+   },
+   "origin": "Spinbot: hack khiến nhân vật xoay tít 360 độ và bắn trúng mọi thứ, hình ảnh kẻ gian lận lộ liễu nhất.",
+   "candidates": [
+    {
+     "file": "spinbot-360-do-1.webp",
+     "url": "https://i.ytimg.com/vi/a9Zaf5AfwBI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=a9Zaf5AfwBI",
+     "license": null,
+     "note": "Thumbnail 'SPINBOT' mũi tên chỉ nhân vật đang xoay, góc nhìn cheater.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55950,
+     "dupOf": null
+    },
+    {
+     "file": "spinbot-360-do-2.webp",
+     "url": "https://i.ytimg.com/vi/DkGvi1-Hs9s/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DkGvi1-Hs9s",
+     "license": null,
+     "note": "Thumbnail 'SPINBOT.EXE' lính CS xoay nhòe kèm mặt troll.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84752,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
