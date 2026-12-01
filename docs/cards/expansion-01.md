@@ -2,6 +2,7 @@
 
 
 > **Cân bằng:** đã áp mọi đề xuất trong `docs/balance/scores-expansion.md` (commit ff5e61c) ngày 2026-12-01; không đề xuất nào bị từ chối.
+
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 - **4 hệ mới** × 25 lá = 100 lá:
   - Brainrot (Dung hợp tiếp xúc)

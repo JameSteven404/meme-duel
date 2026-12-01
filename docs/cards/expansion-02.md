@@ -2,6 +2,7 @@
 
 
 > **Cân bằng:** đã áp mọi đề xuất trong `docs/balance/scores-expansion.md` (commit ff5e61c) ngày 2026-12-01; không đề xuất nào bị từ chối.
+
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 
 **Nguồn ý tưởng:**
