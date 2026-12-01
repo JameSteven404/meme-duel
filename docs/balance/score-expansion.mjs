@@ -647,9 +647,9 @@ x('PJ-E5', '25-ji, Nightcord de.: Bài Hát Cứu Rỗi', 'Synchro L8', B.synchr
 // ═════════ expansion-12 (commit 3f9822c, phiên card-expansion-cn): Hệ Đấu Đồ + meme Trung Quốc — đề xuất chưa áp ═════════
 sec('Mở rộng 12 — Hệ Đấu Đồ (DD)');
 m('DD1', 'Gấu Trúc Mặt Người 熊猫头', 4, 1300, 1000, [P.pend(), rep(P.x('Scale Nhanh: nhét 1 quái Pendulum vào Extra + bốc 1', 300), 1.5), rep(P.search(1), 0.8)], { note: 'Đã áp 1300/1000. Lá mở hệ.' });
-m('DD2', 'Kim Quán Trường Cười Ha Hả 金馆长', 3, 1000, 800, [P.pend(), P.x('Scale: quái vừa Pendulum Summon không chết do chiến đấu', 200), P.x('gửi 1 quái Pendulum từ bộ vào Extra ngửa (= tìm cho Pendulum Summon)', 400)], { text: 'Đã áp 1000/800 + 1 lần/lượt; vẫn +16%. DEF 800 → 600.', def: 600 });
+m('DD2', 'Kim Quán Trường Cười Ha Hả 金馆长', 3, 1000, 800, [P.pend(), P.x('Scale: quái vừa Pendulum Summon không chết do chiến đấu', 200), P.x('gửi 1 quái Pendulum từ bộ vào Extra ngửa (= tìm cho Pendulum Summon)', 400)], { pending: false, text: 'Đã áp ở f724c75: Đã áp 1000/800 + 1 lần/lượt; vẫn +16%. DEF 800 → 600.', def: 600 });
 m('DD3', 'Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì?', 2, 300, 300, [P.pend(), rep(P.x('Scale Nhanh: quái kích hoạt hiệu ứng không được tấn công', 250), 1.5), P.pos()], { note: 'Đã áp 300/300.' });
-m('DD4', 'Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油', 1, 100, 100, [P.pend(), rep(P.heal(300), 1.5), P.untargetable(), P.x('Tuner (Tuner duy nhất của hệ, mở DD-E2)', 100)], { text: 'Bản mới thêm Tuner (+23%): Tuner 1 sao không bị chọn làm mục tiêu cả đòn lẫn hiệu ứng, khó gỡ trước khi Synchro. Bỏ vế "mục tiêu hiệu ứng", chỉ giữ không bị chọn tấn công.', p: [P.pend(), rep(P.heal(300), 1.5), P.x('không bị chọn tấn công khi có quái khác', 150), P.x('Tuner (Tuner duy nhất của hệ, mở DD-E2)', 100)] });
+m('DD4', 'Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油', 1, 100, 100, [P.pend(), rep(P.heal(300), 1.5), P.untargetable(), P.x('Tuner (Tuner duy nhất của hệ, mở DD-E2)', 100)], { pending: false, text: 'Đã áp ở f724c75: Bản mới thêm Tuner (+23%): Tuner 1 sao không bị chọn làm mục tiêu cả đòn lẫn hiệu ứng, khó gỡ trước khi Synchro. Bỏ vế "mục tiêu hiệu ứng", chỉ giữ không bị chọn tấn công.', p: [P.pend(), rep(P.heal(300), 1.5), P.x('không bị chọn tấn công khi có quái khác', 150), P.x('Tuner (Tuner duy nhất của hệ, mở DD-E2)', 100)] });
 m('DD5', 'Nằm Thẳng 躺平', 3, 0, 2100, [P.pend(), P.x('Scale: quái thủ +300 DEF', 100), P.x('thế thủ không chết do chiến đấu', 400)]);
 m('DD6', 'City Không City? City不City', 4, 1600, 1000, [P.pend(), rep(P.atkTurn(300), 2), rep(P.x('đánh 2 lần', 500), 0.5)]);
 m('DD7', 'Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc', 4, 1400, 1400, [P.pend(), rep(P.token(1, 150), 0.7), P.token(2, 200)]);
@@ -658,8 +658,8 @@ m('DD9', 'Tôi Khó Quá Rồi 我太难了', 2, 300, 600, [P.pend(), rep(P.reco
 m('DD10', 'Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力', 4, 1800, 600, [P.pend(), rep(P.burn(300), 0.9), P.x('bị đánh: mỗi bên mất 500 (đối xứng)', 0)]);
 s('DD11', 'Nhóm Chat Đấu Đồ 斗图群', 'spell', 'field', [P.atkTeam(200), rep(P.draw(1), 1)], { note: 'Đã áp: chỉ bốc khi rep cuối là lá Đấu Đồ của bạn.' });
 s('DD12', 'Thơm Thật! 真香', 'spell', 'quickplay', [P.x('chép 1 Phép Thường (không giới hạn 1 bản)', 450), P.x('loại bỏ lá đó', 50)], { note: 'Đã áp: trừ lá giới hạn 1 bản, 1 lá/lượt.' });
-s('DD13', 'Duang~', 'spell', 'quickplay', [P.effInd(), rep(P.x('đặt 1 quái Pendulum từ bộ vào Vùng Pendulum', 450), 0.4)], { text: 'Đã áp bỏ +500 ATK, vế Scale chỉ khi rep cuối; vẫn +29%, là lá trụ của cơ chế rep cuối. Giới hạn 2 bản/bộ.' });
-s('DD14', 'Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm', 'spell', 'normal', [P.draw(1), P.x('cả hai trả 1 quái Main ≤6 sao về tay (đối xứng)', 0)], { text: 'Đã áp chỉ quái Main ≤6 sao; còn −20%. Đổi thành Phép Nhanh (trả quái đối thủ về tay giữa Battle Phase).', kind: 'Phép quickplay', budget: SPELL_TRAP.spell.quickplay });
+s('DD13', 'Duang~', 'spell', 'quickplay', [P.effInd(), rep(P.x('đặt 1 quái Pendulum từ bộ vào Vùng Pendulum', 450), 0.4)], { pending: false, text: 'Đã áp ở f724c75: Đã áp bỏ +500 ATK, vế Scale chỉ khi rep cuối; vẫn +29%, là lá trụ của cơ chế rep cuối. Giới hạn 2 bản/bộ.' });
+s('DD14', 'Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm', 'spell', 'normal', [P.draw(1), P.x('cả hai trả 1 quái Main ≤6 sao về tay (đối xứng)', 0)], { pending: false, text: 'Đã áp ở f724c75: Đã áp chỉ quái Main ≤6 sao; còn −20%. Đổi thành Phép Nhanh (trả quái đối thủ về tay giữa Battle Phase).', kind: 'Phép quickplay', budget: SPELL_TRAP.spell.quickplay });
 s('DD15', 'Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟', 'trap', 'counter', [P.negAttack(), P.bounce(1), P.x('trả quái của mình về tay (dùng lại được)', -150)],
   { note: '+20%. Lưu ý: nếu quái tấn công là quái Extra Deck thì "về tay" = về Extra Deck (xoá luôn); mạnh hơn điểm một chút, chấp nhận vì là Bẫy Phản 1 lần.' });
 s('DD16', 'Rất Mạn Diệu 很曼妙', 'trap', 'normal', [rep(P.negMon(), 0.7), rep(P.x('úp lại dùng tiếp', 400), 0.5, 'nếu là rep cuối')]);
@@ -1395,7 +1395,7 @@ m('HL9', 'Nam Phụ Tốt Bụng Luôn Thua', 4, 1700, 1500, [rep(P.draw(1), 0.6
 m('HL10', 'Con Trai Chủ Tịch Giả Làm Nhân Viên Mới', 6, 2300, 1800, [P.x('tế bằng 1 quái Xyz', 100), P.search(1), P.x('tag chéo', 100)]);
 s('HL11', 'Lightstick', 'spell', 'equip', [P.atkSelf(500), P.x('Xyz miễn Bẫy chọn mục tiêu', 150)]);
 s('HL12', 'Comeback!', 'spell', 'normal', [P.x('thăng hạng Xyz +1, giữ nguyên liệu (1 lá/lượt)', 800), P.x('quái mới không tấn công lượt đó', -150)],
-  { text: 'Đã thành Phép Thường (+30%) nhưng vẫn là đường duy nhất lên hạng 5–7 và mang theo mọi nguyên liệu. **Giới hạn 2 bản** (Daesang vẫn tới được nhưng phải bốc/tìm đủ lá, không chạy 3 bản liền).', p: [P.x('thăng hạng Xyz +1, giữ nguyên liệu (1 lá/lượt)', 800), P.x('quái mới không tấn công lượt đó', -150)], note: 'Giới hạn bản không đổi điểm.' });
+  { pending: false, text: 'Đã áp ở f724c75: Đã thành Phép Thường (+30%) nhưng vẫn là đường duy nhất lên hạng 5–7 và mang theo mọi nguyên liệu. **Giới hạn 2 bản** (Daesang vẫn tới được nhưng phải bốc/tìm đủ lá, không chạy 3 bản liền).', p: [P.x('thăng hạng Xyz +1, giữ nguyên liệu (1 lá/lượt)', 800), P.x('quái mới không tấn công lượt đó', -150)], note: 'Giới hạn bản không đổi điểm.' });
 s('HL13', 'Showcase Debut', 'spell', 'normal', [P.x('Xyz hạng 4 thẳng từ 2 quái trên tay', 600)], { note: '+20%: vẫn tốn 2 lá trên tay, có "1 lá/lượt"; theo dõi vì mở Xyz không cần quái trên sân.' });
 s('HL14', 'Đăng Fancam Dưới Mọi Bài Viết', 'spell', 'continuous', [rep(MAT23, 2.4, '1 lần/lượt, khi đối thủ dùng Phép')]);
 s('HL15', 'Fan Cứng Đi Vote Đến 3 Giờ Sáng', 'spell', 'normal', [rep(MAT23, 2)], { note: '+20%: 2 nguyên liệu = 2 lần dùng hiệu ứng tháo (tìm bài, phá Phép/Bẫy); chấp nhận.' });
@@ -1404,7 +1404,7 @@ s('HL17', 'Xe Tải Từ Đâu Lao Ra', 'trap', 'normal', [rep(P.destroy(1), 0.7
 s('HL18', 'Mất Trí Nhớ Tập Cuối', 'trap', 'normal', [rep(P.x('tháo hết nguyên liệu 1 Xyz đối thủ (~2)', 600), 0.6)], { note: 'Lá tech chống Xyz (−35%); giữ.' });
 s('HL19', 'Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래?', 'spell', 'normal', [P.x('cho xem 1 quái', -50), rep(P.draw(2), 0.4, 'đối thủ không tấn công'), rep(P.draw(1), 0.6, 'đối thủ có tấn công')]);
 s('HL20', 'Nắm Cổ Tay Kéo Đi', 'trap', 'normal', [P.x('chuyển mục tiêu tấn công sang quái Hallyu thủ', 300), P.x('quái tấn công −500 tới hết lượt', 150)],
-  { text: 'Đã áp −500 nhưng vẫn yếu (−18%). Quái tấn công −500 → **−800** ATK tới hết lượt.', p: [P.x('chuyển mục tiêu tấn công sang quái Hallyu thủ', 300), P.x('quái tấn công −800 tới hết lượt', 240)] });
+  { pending: false, text: 'Đã áp ở f724c75: Đã áp −500 nhưng vẫn yếu (−18%). Quái tấn công −500 → **−800** ATK tới hết lượt.', p: [P.x('chuyển mục tiêu tấn công sang quái Hallyu thủ', 300), P.x('quái tấn công −800 tới hết lượt', 240)] });
 x('HL-E1', 'Nhóm Tân Binh Debut', 'Xyz R4', B.xyz(4), 2200, 1800, [rep(P.search(1), 2)]);
 x('HL-E2', 'Lên Top 1 Show Âm Nhạc', 'Xyz R5', B.xyz(5), 2500, 2000, [rep(P.x('phá 1 Phép/Bẫy', 500), 2)],
   { note: 'Nguyên liệu ghi "2 quái 5 sao" không giới hạn hệ: hệ khác (Lật Kèo có Uno Reverse, Gậy ông…) cũng gọi được, ngang "Bị lừa rồi" (R5). Hệ Hallyu không có quái 5 sao nên chỉ lên được bằng Comeback!. Chấp nhận; nếu muốn giữ riêng cho Hallyu thì ghi "chỉ triệu hồi bằng Comeback!" như Daesang.' });
@@ -1416,7 +1416,7 @@ x('HL-E5', 'Lời Nguyền Năm Thứ 7', 'Xyz R4', B.xyz(4), 2000, 2000, [rep(P
 sec('Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28)');
 m('DD21', 'Người Làm Công 打工人', 4, 1500, 1300, [P.pend(), rep(P.x('Scale: bốc 1 bỏ 1 khi không tấn công', 150), 0.75), rep(P.heal(500), 1.5)], { note: 'Đã áp: Scale bốc 1 rồi bỏ 1.' });
 m('DD22', 'Văn Học Versailles 凡尔赛文学', 4, 1200, 1600, [P.pend(), rep(P.draw(1), 0.6, 'Scale: cho xem quái 7+ sao'), rep(P.atkSelf(800), 0.4, 'tay ≥4 lá')]);
-m('DD23', 'Buông Xuôi 摆烂', 3, 800, 800, [P.pend(), rep(P.effInd(), 0.4, 'Scale: khi đang thua, quái thủ'), P.x('bị phá: mỗi người bỏ 1 lá', 0)], { text: 'Đã áp 800/800; còn −18%. ATK 800 → 1000.', atk: 1000 });
+m('DD23', 'Buông Xuôi 摆烂', 3, 800, 800, [P.pend(), rep(P.effInd(), 0.4, 'Scale: khi đang thua, quái thủ'), P.x('bị phá: mỗi người bỏ 1 lá', 0)], { pending: false, text: 'Đã áp ở f724c75: Đã áp 800/800; còn −18%. ATK 800 → 1000.', atk: 1000 });
 m('DD24', 'Sát Thủ Kem Que 雪糕刺客', 4, 1700, 500, [P.pend(), rep(P.burn(300), 0.75, 'Scale: khi đối thủ hồi LP'), rep(P.burn(1000), 0.5, 'chết trong chiến đấu')]);
 s('DD25', 'Tuyệt Tuyệt Tử 绝绝子', 'spell', 'quickplay', [P.atkTurn(800), rep(P.battleInd1(), 0.5, 'nếu là rep cuối')], { note: 'Hơi yếu (−19%); Phép Nhanh rẻ, giữ.' });
 s('DD26', 'Phá Phòng Rồi 破防了', 'trap', 'normal', [P.x('DEF quái thủ đối thủ về 0 + đổi sang thế công', 400)], { note: 'Lá tech (−27%); giữ.' });
@@ -1518,7 +1518,7 @@ m('US2', 'Tiếng Thét Đại Bàng Hói', 3, 1200, 600, [P.ssHand(), P.x('tên
 m('US3', 'Đại Bàng Hói Kêu Thật (Chíp Chíp)', 4, 800, 1600, [rep(P.atkSelf(1600), 0.5, 'ATK gốc 2400 khi có US2'), rep(P.atkSelf(500), 0.4, 'Synchro Gió dùng lá này')]);
 m('US4', 'What The Hell Is A Kilometer', 4, 1600, 1200, [rep(DDV29, 1.5)]);
 m('US5', 'Dùng Chuối Để So Sánh', 1, 300, 300, [P.x('Tuner 1–4 sao chỉ cho Synchro murica', 150), DDV29],
-  { text: 'Đã khoá vào Synchro `murica` nhưng vẫn +29% (ngân sách 1 sao nhỏ, có thêm Đổi Đơn Vị từ mộ). 300/300 → **200/200** (+7%).', atk: 200, def: 200 });
+  { pending: false, text: 'Đã áp ở 5e61a51: Đã khoá vào Synchro `murica` nhưng vẫn +29% (ngân sách 1 sao nhỏ, có thêm Đổi Đơn Vị từ mộ). 300/300 → **200/200** (+7%).', atk: 200, def: 200 });
 m('US6', 'Florida Man', 4, 1500, 1500, [rep(P.x('xúc xắc mỗi Standby (TB 6 mặt; mặt 3: quái cướp không tế, không làm nguyên liệu)', 237), 1.5)], { note: '+4%: ổn trung bình.' });
 m('US7', 'Yeehaw! 🤠', 4, 1600, 1300, [rep(P.x('khoá 1 quái đối thủ ở thế thủ 2 lượt', 300), 1.5)]);
 m('US8', 'Uncle Sam: I WANT YOU', 4, 1400, 1400, [P.x('gọi 1 quái ≤4 sao từ mộ bất kỳ (vô hiệu, thế thủ)', 450), HD29(1)]);
@@ -1537,12 +1537,12 @@ s('US18', 'Quần Đùi Cờ Mỹ', 'spell', 'equip', [P.atkSelf(500), rep(P.rec
   { note: 'Yếu (−67%) với hệ thường. Với bộ Phong Ấn: lấy lại mảnh đối thủ đã ép bỏ (Còn cái nịt…) — giảm cách khắc chế. Chấp nhận vì tốn 2 Hoá Đơn và lá phải vào mộ; theo dõi.' });
 s('US19', 'Đảo Nợ Là Stonks', 'spell', 'normal', [P.x('xoá mọi Hoá Đơn (~3)', 540), P.x('Stonks +counter (tối đa 4) / hồi 200 mỗi Hoá Đơn', 150)], { note: '+38%: chấp nhận vì đã áp 1 bản/bộ.' });
 s('US20', 'Cho Tôi Gặp Quản Lý!', 'trap', 'counter', [P.negAny(), HD29(2)],
-  { text: 'Bản đã áp 2 Hoá Đơn vẫn −22%. Chi phí 2 → **1** Hoá Đơn (+14%).', p: [P.negAny(), HD29(1)] });
+  { pending: false, text: 'Đã áp ở 5e61a51: Bản đã áp 2 Hoá Đơn vẫn −22%. Chi phí 2 → **1** Hoá Đơn (+14%).', p: [P.negAny(), HD29(1)] });
 s('US21', 'Đừng Gọi Xe Cứu Thương!', 'trap', 'normal', [P.ssGY(1), HD29(1)],
-  { text: 'Đã áp 1 Hoá Đơn nhưng vẫn −51%. Thêm: quái được hồi sinh +800 ATK tới hết lượt ("tôi ổn mà").', p: [P.ssGY(1), HD29(1), P.atkTurn(800)] });
+  { pending: false, text: 'Đã áp ở 5e61a51: Đã áp 1 Hoá Đơn nhưng vẫn −51%. Thêm: quái được hồi sinh +800 ATK tới hết lượt ("tôi ổn mà").', p: [P.ssGY(1), HD29(1), P.atkTurn(800)] });
 s('US22', 'Bạn Muốn Tip Bao Nhiêu?', 'trap', 'continuous', [rep(P.x('đối thủ trả 500 LP mỗi Phép (hoặc bị vô hiệu)', 125), 6, '~2 Phép/lượt × 3 lượt')]);
 x('US-E1', 'Đại Bàng Tự Do', 'Synchro L8', B.synchro(8), 2700, 2200, [P.x('FREEDOM! tối đa 2 lá', 825), rep(P.x('1 Hoá Đơn: vô hiệu 1 Bẫy', 220), 1.5)],
-  { text: 'Đã áp (FREEDOM! tối đa 2, bỏ miễn khoá, 2700/2200) nhưng vẫn +17% cho Synchro chung 1 Tuner + 1. ATK 2700 → **2500**.', atk: 2500 });
+  { pending: false, text: 'Đã áp ở 5e61a51: Đã áp (FREEDOM! tối đa 2, bỏ miễn khoá, 2700/2200) nhưng vẫn +17% cho Synchro chung 1 Tuner + 1. ATK 2700 → **2500**.', atk: 2500 });
 x('US-E2', 'Touchdown! Super Bowl', 'Synchro L7', B.synchro(7), 2400, 2000, [P.pierce(), rep(P.x('đánh trúng: +300 (+xu 100)', 210), 1.5), P.x('Nhanh lượt đối thủ: kết thúc Battle Phase, hai bên bốc 1, 2 Hoá Đơn', 340)]);
 x('US-E3', 'Grimace Shake', 'Synchro L4', B.synchro(4), 1400, 800, [P.recover(1), P.x('bị phá: úp 1 quái đối thủ', 300)]);
 x('US-E4', 'Họ Không Thể Cản Tất Cả Chúng Ta', 'Link-3', B.link(3), 2300, 0, [rep(P.x('quái được chỉ tới miễn mục tiêu đối thủ', 300), 1.5), rep(P.x('+1000 và miễn phá bởi hiệu ứng (có Naruto run)', 1100), 0.3)]);

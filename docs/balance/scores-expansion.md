@@ -1233,9 +1233,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
 | DD1 | Gấu Trúc Mặt Người 熊猫头 | Q L4 | 2500 | 2810 | +12% | Đã áp 1300/1000. Lá mở hệ. | 2810 | +12% | ổn |
-| DD2 | Kim Quán Trường Cười Ha Hả 金馆长 | Q L3 | 1900 | 2200 | +16% | **Chờ áp:** Đã áp 1000/800 + 1 lần/lượt; vẫn +16%. DEF 800 → 600. → sau khi áp: 2100 (+11%) | 2200 | +16% | mạnh |
+| DD2 | Kim Quán Trường Cười Ha Hả 金馆长 | Q L3 | 1900 | 2200 | +16% | Đã áp ở f724c75: Đã áp 1000/800 + 1 lần/lượt; vẫn +16%. DEF 800 → 600. | 2100 | +11% | ổn |
 | DD3 | Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì? | Q L2 | 1300 | 1225 | -6% | Đã áp 300/300. | 1225 | -6% | ổn |
-| DD4 | Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油 | Q L1 | 700 | 863 | +23% | **Chờ áp:** Bản mới thêm Tuner (+23%): Tuner 1 sao không bị chọn làm mục tiêu cả đòn lẫn hiệu ứng, khó gỡ trước khi Synchro. Bỏ vế "mục tiêu hiệu ứng", chỉ giữ không bị chọn tấn công. → sau khi áp: 713 (+2%) | 863 | +23% | mạnh |
+| DD4 | Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油 | Q L1 | 700 | 863 | +23% | Đã áp ở f724c75: Bản mới thêm Tuner (+23%): Tuner 1 sao không bị chọn làm mục tiêu cả đòn lẫn hiệu ứng, khó gỡ trước khi Synchro. Bỏ vế "mục tiêu hiệu ứng", chỉ giữ không bị chọn tấn công. | 713 | +2% | ổn |
 | DD5 | Nằm Thẳng 躺平 | Q L3 | 1900 | 1750 | -8% | — | 1750 | -8% | ổn |
 | DD6 | City Không City? City不City | Q L4 | 2500 | 2730 | +9% | — | 2730 | +9% | ổn |
 | DD7 | Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc | Q L4 | 2500 | 2805 | +12% | — | 2805 | +12% | ổn |
@@ -1244,8 +1244,8 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | DD10 | Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力 | Q L4 | 2500 | 2462 | -2% | — | 2462 | -2% | ổn |
 | DD11 | Nhóm Chat Đấu Đồ 斗图群 | Phép field | 650 | 560 | -14% | Đã áp: chỉ bốc khi rep cuối là lá Đấu Đồ của bạn. | 560 | -14% | ổn |
 | DD12 | Thơm Thật! 真香 | Phép quickplay | 450 | 500 | +11% | Đã áp: trừ lá giới hạn 1 bản, 1 lá/lượt. | 500 | +11% | ổn |
-| DD13 | Duang~ | Phép quickplay | 450 | 580 | +29% | **Chờ áp:** Đã áp bỏ +500 ATK, vế Scale chỉ khi rep cuối; vẫn +29%, là lá trụ của cơ chế rep cuối. Giới hạn 2 bản/bộ. → sau khi áp: 580 (+29%) | 580 | +29% | mạnh |
-| DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm | Phép normal | 500 | 400 | -20% | **Chờ áp:** Đã áp chỉ quái Main ≤6 sao; còn −20%. Đổi thành Phép Nhanh (trả quái đối thủ về tay giữa Battle Phase). → sau khi áp: 400 (-11%) | 400 | -20% | yếu |
+| DD13 | Duang~ | Phép quickplay | 450 | 580 | +29% | Đã áp ở f724c75: Đã áp bỏ +500 ATK, vế Scale chỉ khi rep cuối; vẫn +29%, là lá trụ của cơ chế rep cuối. Giới hạn 2 bản/bộ. | 580 | +29% | mạnh |
+| DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm | Phép normal | 500 | 400 | -20% | Đã áp ở f724c75: Đã áp chỉ quái Main ≤6 sao; còn −20%. Đổi thành Phép Nhanh (trả quái đối thủ về tay giữa Battle Phase). | 400 | -11% | ổn |
 | DD15 | Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟 | Bẫy counter | 500 | 600 | +20% | +20%. Lưu ý: nếu quái tấn công là quái Extra Deck thì "về tay" = về Extra Deck (xoá luôn); mạnh hơn điểm một chút, chấp nhận vì là Bẫy Phản 1 lần. | 600 | +20% | mạnh |
 | DD16 | Rất Mạn Diệu 很曼妙 | Bẫy normal | 550 | 620 | +13% | — | 620 | +13% | ổn |
 | DD17 | No Zuo No Die 不作死就不会死 | Bẫy normal | 550 | 225 | -59% | Lá tech (−59%), khắc chế Skill issue, Ý kiến hay đấy, Ký Séc, Thẻ Đen…; giữ. | 225 | -59% | RẤT YẾU |
@@ -2605,7 +2605,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | HL9 | Nam Phụ Tốt Bụng Luôn Thua | Q L4 | 2500 | 2790 | +12% | — | 2790 | +12% | ổn |
 | HL10 | Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Q L6 | 3400 | 3850 | +13% | — | 3850 | +13% | ổn |
 | HL11 | Lightstick | Phép equip | 500 | 500 | 0% | — | 500 | 0% | ổn |
-| HL12 | Comeback! | Phép normal | 500 | 650 | +30% | **Chờ áp:** Đã thành Phép Thường (+30%) nhưng vẫn là đường duy nhất lên hạng 5–7 và mang theo mọi nguyên liệu. **Giới hạn 2 bản** (Daesang vẫn tới được nhưng phải bốc/tìm đủ lá, không chạy 3 bản liền). → sau khi áp: 650 (+30%) Giới hạn bản không đổi điểm. | 650 | +30% | mạnh |
+| HL12 | Comeback! | Phép normal | 500 | 650 | +30% | Đã áp ở f724c75: Đã thành Phép Thường (+30%) nhưng vẫn là đường duy nhất lên hạng 5–7 và mang theo mọi nguyên liệu. **Giới hạn 2 bản** (Daesang vẫn tới được nhưng phải bốc/tìm đủ lá, không chạy 3 bản liền). Giới hạn bản không đổi điểm. | 650 | +30% | mạnh |
 | HL13 | Showcase Debut | Phép normal | 500 | 600 | +20% | +20%: vẫn tốn 2 lá trên tay, có "1 lá/lượt"; theo dõi vì mở Xyz không cần quái trên sân. | 600 | +20% | mạnh |
 | HL14 | Đăng Fancam Dưới Mọi Bài Viết | Phép continuous | 650 | 720 | +11% | — | 720 | +11% | ổn |
 | HL15 | Fan Cứng Đi Vote Đến 3 Giờ Sáng | Phép normal | 500 | 600 | +20% | +20%: 2 nguyên liệu = 2 lần dùng hiệu ứng tháo (tìm bài, phá Phép/Bẫy); chấp nhận. | 600 | +20% | mạnh |
@@ -2613,7 +2613,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy normal | 550 | 385 | -30% | Đã áp: "phá quái đó, rồi mỗi người chơi bốc 1 lá" (khác Phong Sát #19). −30%, bẫy hẹp, chấp nhận. | 385 | -30% | yếu |
 | HL18 | Mất Trí Nhớ Tập Cuối | Bẫy normal | 550 | 360 | -35% | Lá tech chống Xyz (−35%); giữ. | 360 | -35% | RẤT YẾU |
 | HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Phép normal | 500 | 510 | +2% | — | 510 | +2% | ổn |
-| HL20 | Nắm Cổ Tay Kéo Đi | Bẫy normal | 550 | 450 | -18% | **Chờ áp:** Đã áp −500 nhưng vẫn yếu (−18%). Quái tấn công −500 → **−800** ATK tới hết lượt. → sau khi áp: 540 (-2%) | 450 | -18% | yếu |
+| HL20 | Nắm Cổ Tay Kéo Đi | Bẫy normal | 550 | 450 | -18% | Đã áp ở f724c75: Đã áp −500 nhưng vẫn yếu (−18%). Quái tấn công −500 → **−800** ATK tới hết lượt. | 540 | -2% | ổn |
 | HL-E1 | Nhóm Tân Binh Debut | Xyz R4 | 4250 | 4000 | -6% | — | 4000 | -6% | ổn |
 | HL-E2 | Lên Top 1 Show Âm Nhạc | Xyz R5 | 5100 | 4500 | -12% | Nguyên liệu ghi "2 quái 5 sao" không giới hạn hệ: hệ khác (Lật Kèo có Uno Reverse, Gậy ông…) cũng gọi được, ngang "Bị lừa rồi" (R5). Hệ Hallyu không có quái 5 sao nên chỉ lên được bằng Comeback!. Chấp nhận; nếu muốn giữ riêng cho Hallyu thì ghi "chỉ triệu hồi bằng Comeback!" như Daesang. | 4500 | -12% | ổn |
 | HL-E3 | All-Kill Bảng Xếp Hạng | Xyz R6 | 5780 | 4500 | -22% | Thấp trên giấy (−22%) vì ngân sách hạng 6 tính theo 2 quái 6 sao; thực tế lên bằng Comeback! mang theo nguyên liệu cũ (thường 3–4). Giữ. "2 quái 6 sao" cũng không giới hạn hệ. | 4500 | -22% | yếu |
@@ -2656,7 +2656,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 |---|---|---|---|---|---|---|---|---|---|
 | DD21 | Người Làm Công 打工人 | Q L4 | 2500 | 2651 | +6% | Đã áp: Scale bốc 1 rồi bỏ 1. | 2651 | +6% | ổn |
 | DD22 | Văn Học Versailles 凡尔赛文学 | Q L4 | 2500 | 2664 | +7% | — | 2664 | +7% | ổn |
-| DD23 | Buông Xuôi 摆烂 | Q L3 | 1900 | 1560 | -18% | **Chờ áp:** Đã áp 800/800; còn −18%. ATK 800 → 1000. → sau khi áp: 1760 (-7%) | 1560 | -18% | yếu |
+| DD23 | Buông Xuôi 摆烂 | Q L3 | 1900 | 1560 | -18% | Đã áp ở f724c75: Đã áp 800/800; còn −18%. ATK 800 → 1000. | 1760 | -7% | ổn |
 | DD24 | Sát Thủ Kem Que 雪糕刺客 | Q L4 | 2500 | 2585 | +3% | — | 2585 | +3% | ổn |
 | DD25 | Tuyệt Tuyệt Tử 绝绝子 | Phép quickplay | 450 | 365 | -19% | Hơi yếu (−19%); Phép Nhanh rẻ, giữ. | 365 | -19% | yếu |
 | DD26 | Phá Phòng Rồi 破防了 | Bẫy normal | 550 | 400 | -27% | Lá tech (−27%); giữ. | 400 | -27% | yếu |
@@ -2840,7 +2840,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | US2 | Tiếng Thét Đại Bàng Hói | Q L3 | 1900 | 1900 | 0% | — | 1900 | 0% | ổn |
 | US3 | Đại Bàng Hói Kêu Thật (Chíp Chíp) | Q L4 | 2500 | 2300 | -8% | — | 2300 | -8% | ổn |
 | US4 | What The Hell Is A Kilometer | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
-| US5 | Dùng Chuối Để So Sánh | Q L1 | 700 | 900 | +29% | **Chờ áp:** Đã khoá vào Synchro `murica` nhưng vẫn +29% (ngân sách 1 sao nhỏ, có thêm Đổi Đơn Vị từ mộ). 300/300 → **200/200** (+7%). → sau khi áp: 750 (+7%) | 900 | +29% | mạnh |
+| US5 | Dùng Chuối Để So Sánh | Q L1 | 700 | 900 | +29% | Đã áp ở 5e61a51: Đã khoá vào Synchro `murica` nhưng vẫn +29% (ngân sách 1 sao nhỏ, có thêm Đổi Đơn Vị từ mộ). 300/300 → **200/200** (+7%). | 750 | +7% | ổn |
 | US6 | Florida Man | Q L4 | 2500 | 2606 | +4% | +4%: ổn trung bình. | 2606 | +4% | ổn |
 | US7 | Yeehaw! 🤠 | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
 | US8 | Uncle Sam: I WANT YOU | Q L4 | 2500 | 2370 | -5% | — | 2370 | -5% | ổn |
@@ -2855,10 +2855,10 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Phép normal | 500 | 555 | +11% | — | 555 | +11% | ổn |
 | US18 | Quần Đùi Cờ Mỹ | Phép equip | 500 | 165 | -67% | Yếu (−67%) với hệ thường. Với bộ Phong Ấn: lấy lại mảnh đối thủ đã ép bỏ (Còn cái nịt…) — giảm cách khắc chế. Chấp nhận vì tốn 2 Hoá Đơn và lá phải vào mộ; theo dõi. | 165 | -67% | RẤT YẾU |
 | US19 | Đảo Nợ Là Stonks | Phép normal | 500 | 690 | +38% | +38%: chấp nhận vì đã áp 1 bản/bộ. | 690 | +38% | RẤT MẠNH |
-| US20 | Cho Tôi Gặp Quản Lý! | Bẫy counter | 500 | 390 | -22% | **Chờ áp:** Bản đã áp 2 Hoá Đơn vẫn −22%. Chi phí 2 → **1** Hoá Đơn (+14%). → sau khi áp: 570 (+14%) | 390 | -22% | yếu |
-| US21 | Đừng Gọi Xe Cứu Thương! | Bẫy normal | 550 | 270 | -51% | **Chờ áp:** Đã áp 1 Hoá Đơn nhưng vẫn −51%. Thêm: quái được hồi sinh +800 ATK tới hết lượt ("tôi ổn mà"). → sau khi áp: 510 (-7%) | 270 | -51% | RẤT YẾU |
+| US20 | Cho Tôi Gặp Quản Lý! | Bẫy counter | 500 | 390 | -22% | Đã áp ở 5e61a51: Bản đã áp 2 Hoá Đơn vẫn −22%. Chi phí 2 → **1** Hoá Đơn (+14%). | 570 | +14% | ổn |
+| US21 | Đừng Gọi Xe Cứu Thương! | Bẫy normal | 550 | 270 | -51% | Đã áp ở 5e61a51: Đã áp 1 Hoá Đơn nhưng vẫn −51%. Thêm: quái được hồi sinh +800 ATK tới hết lượt ("tôi ổn mà"). | 510 | -7% | ổn |
 | US22 | Bạn Muốn Tip Bao Nhiêu? | Bẫy continuous | 650 | 750 | +15% | — | 750 | +15% | ổn |
-| US-E1 | Đại Bàng Tự Do | Synchro L8 | 4250 | 4955 | +17% | **Chờ áp:** Đã áp (FREEDOM! tối đa 2, bỏ miễn khoá, 2700/2200) nhưng vẫn +17% cho Synchro chung 1 Tuner + 1. ATK 2700 → **2500**. → sau khi áp: 4755 (+12%) | 4955 | +17% | mạnh |
+| US-E1 | Đại Bàng Tự Do | Synchro L8 | 4250 | 4955 | +17% | Đã áp ở 5e61a51: Đã áp (FREEDOM! tối đa 2, bỏ miễn khoá, 2700/2200) nhưng vẫn +17% cho Synchro chung 1 Tuner + 1. ATK 2700 → **2500**. | 4755 | +12% | ổn |
 | US-E2 | Touchdown! Super Bowl | Synchro L7 | 3740 | 4255 | +14% | — | 4255 | +14% | ổn |
 | US-E3 | Grimace Shake | Synchro L4 | 2210 | 2450 | +11% | — | 2450 | +11% | ổn |
 | US-E4 | Họ Không Thể Cản Tất Cả Chúng Ta | Link-3 | 3300 | 3080 | -7% | — | 3080 | -7% | ổn |
@@ -2922,7 +2922,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 13 — Hệ JoJo | 28 | -4% | 6 → 6 | 1 |
 | Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 4 → 4 | 1 |
 | Mở rộng 11 — Hệ Project Sekai | 36 | +1% | 2 → 2 | 2 |
-| Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 8 → 8 | 4 |
+| Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 8 → 5 | 4 |
 | Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 5 → 5 | 0 |
 | Mở rộng 15 — Hệ One Piece | 28 | +7% | 5 → 5 | 3 |
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 5 → 5 | 0 |
@@ -2948,11 +2948,11 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -17% | 4 → 4 | 0 |
 | Mở rộng 32 — Hệ Khối (gộp từ MN) | 26 | -11% | 7 → 7 | 1 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 7 → 7 | 0 |
-| Mở rộng 23 — Hệ Hallyu | 25 | -3% | 9 → 9 | 2 |
-| Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 1 |
+| Mở rộng 23 — Hệ Hallyu | 25 | -3% | 9 → 8 | 2 |
+| Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -10% | 4 → 3 | 1 |
 | Mở rộng 24 — Hệ Naruto | 27 | -10% | 6 → 6 | 2 |
 | Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |
 | Mở rộng 30 — Hệ League of Legends | 27 | -9% | 10 → 10 | 0 |
-| Mở rộng 29 — Hệ Murica | 27 | -3% | 9 → 9 | 4 |
+| Mở rộng 29 — Hệ Murica | 27 | -2% | 9 → 5 | 4 |
 
 Tổng: 1175 lá.
