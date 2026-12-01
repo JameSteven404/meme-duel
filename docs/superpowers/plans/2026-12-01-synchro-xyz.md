@@ -113,7 +113,7 @@
 - `legalActions`: ở trạng thái mở có thêm `extraSummon` cho mỗi quái Synchro có ít nhất 1 tổ hợp.
 
 - [ ] **Step 1: Viết test thất bại:**
-  - `toang-roi` (Tuner L2) và `thu-hai` (L4) cùng `chan-zn`... cụ thể: Tuner L2 + L4 + Tuner? Không: Tuner L3 `chan-zn` + `thu-hai` L4 + 1 quái L1 → tổng 8 → `toang-toan-tap` lên sân, có event `synchroSummoned`, trigger hồi sinh 1 quái Toang từ mộ;
+  - Tuner `chan-zn` (L3) + `thu-hai` (L4) + một quái L1 không phải Tuner (thêm fixture `quai-l1`, Q L1 100/100 không hiệu ứng) → tổng 8 → `toang-toan-tap` lên sân, có event `synchroSummoned`, trigger hồi sinh 1 quái Toang từ mộ;
   - tổng 7 hoặc 9 → không có trong `synchroOptions`;
   - 2 Tuner (không còn quái không phải Tuner) → không hợp lệ;
   - **(Review Focus 5)** quái úp mặt, hoặc `dong-nhu-kien` làm nguyên liệu → không hợp lệ;
