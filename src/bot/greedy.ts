@@ -63,11 +63,14 @@ function scoreAction(s: GameState, p: PlayerId, a: Action): number {
     }
     case 'attack': {
       const atk = currentAtk(s, a.attacker);
-      if (a.target === null) return 30 + atk / 100;
+      // Đối thủ có Phép/Bẫy úp: đánh bằng quái yếu trước để dụ bẫy (vô hiệu đòn, phá quái tấn công…), lời ít thì thôi.
+      const sets = s.players[1 - p].stz.filter(u => u !== null && !s.cards[u].faceUp).length;
+      const risk = sets ? 4 * sets + atk / 50 : 0; // trừ nhanh hơn phần cộng theo ATK: quái yếu được chọn trước
+      if (a.target === null) return 30 + atk / 100 - risk;
       const t = s.cards[a.target];
-      if (!t.faceUp) return atk >= 1600 ? 5 : -1; // lá úp: liều khi quái đủ mạnh
+      if (!t.faceUp) return atk >= 1600 ? 5 - risk / 2 : -1; // quái úp: liều khi quái đủ mạnh
       const v = t.position === 'atk' ? currentAtk(s, a.target) : currentDef(s, a.target);
-      return atk > v ? 20 + v / 100 : -1;
+      return atk > v ? 20 + v / 100 - risk : -1;
     }
     case 'respond': return respondScore(s, p, a.choice);
   }

@@ -116,3 +116,23 @@ describe('stats và simulate', () => {
     expect(simulate({ decks: [deck('toang'), deck('ca-khia')], seed: 4 })).toEqual(r);
   });
 });
+
+describe('bot cân nhắc bài úp', () => {
+  test('đối thủ có bài úp: tấn công bằng quái yếu trước', () => {
+    const s = createGame({ decks: [deck('ai-hoi'), deck('ca-khia')], seed: 1, db: CARD_DB });
+    s.turn = 3; s.phase = 'battle'; s.battleStep = 'battle';
+    const [a, b] = s.players[0].hand.filter(u => CARD_DB[s.cards[u].defId].kind === 'monster').slice(0, 2);
+    for (const [i, u] of [a, b].entries()) {
+      s.players[0].hand = s.players[0].hand.filter(x => x !== u);
+      s.players[0].mmz[i] = u; Object.assign(s.cards[u], { zone: 'mmz', faceUp: true, position: 'atk', summonedTurn: 1 });
+    }
+    const trap = s.players[1].hand[0];
+    s.players[1].hand = s.players[1].hand.slice(1);
+    s.players[1].stz[0] = trap; Object.assign(s.cards[trap], { zone: 'stz', faceUp: false, setTurn: 1 });
+    const acts = legalActions(s, 0).filter(x => x.type === 'attack') as { attacker: number }[];
+    const weak = [a, b].sort((x, y) => (CARD_DB[s.cards[x].defId].atk ?? 0) - (CARD_DB[s.cards[y].defId].atk ?? 0))[0];
+    expect(acts.length).toBeGreaterThan(0);
+    const pick = chooseAction(s, 0, legalActions(s, 0));
+    if (pick.type === 'attack') expect(pick.attacker).toBe(weak);
+  });
+});
