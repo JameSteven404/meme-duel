@@ -655,6 +655,10 @@ Registry đủ 1338 lá, 1338 id khác nhau. Đã cập nhật tên MN21 và CE1
 
 **Còn mở 6 cặp: 100–103 (Truyện Tranh), 118 (Murica), 119 (Hallyu).**
 
+**Đã đóng cặp 119** (4f28f23): HL17 khớp đề xuất. 2ebd59b chỉ thêm một giới hạn cho MN21, không tạo cặp mới.
+
+**Còn mở 5 cặp: 100–103 (Truyện Tranh), 118 (Murica).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
