@@ -41,7 +41,7 @@ Quái Extra Deck và Nghi lễ được quy đổi từ **những gì người c
 | Dung hợp tiếp xúc (không cần phép) | bỏ phần 700 | Lật Kèo Vương |
 | Nguyên liệu chỉ định **đích danh tên lá** | × 1.15 (khó gom đủ) | Thì? :) |
 | **Nghi lễ** sao L | `K × (BM(L) + 700 phép + 400 chính lá Nghi lễ)` | L8: 0.85 × (4200+700+400) = 4505 |
-| **Link**-n | bảng cố định: Link-1 1100, Link-2 2200, Link-3 3300, Link-4 4400 | Link nhận nguyên liệu bất kỳ (cả token) và không có DEF nên rẻ hơn Xyz/Synchro cùng số nguyên liệu |
+| **Link**-n | bảng cố định: Link-1 1100, Link-2 2200, Link-3 3300, Link-4 4400, Link-5 5500 | Link nhận nguyên liệu bất kỳ (cả token) và không có DEF nên rẻ hơn Xyz/Synchro cùng số nguyên liệu |
 | **Pendulum** | ngân sách như quái thường cùng sao; tính thêm `+200` cho cơ chế quay về Extra Deck và giá hiệu ứng Scale riêng | |
 
 > Ghi chú: Dung hợp/Xyz cần **3 nguyên liệu** có ngân sách cao (≈6000–7000) vì công thức coi mỗi nguyên liệu là 1 quái 4 sao đầy đủ. Với hệ gọi đông/token, nguyên liệu thật rẻ hơn thế; các lá 3 nguyên liệu (Đại ca khu phố, Còn cái nịt Tối Thượng, Trùm khẩu nghiệp) vì vậy hiện "yếu" trên giấy. Để mô phỏng quyết định trước khi buff thêm.
