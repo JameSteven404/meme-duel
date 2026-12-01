@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-12.md` (33 lá: DD…, CN…) và `expansion-13.md` (28 lá: JJ…), tổng 661 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…) và `expansion-15.md` (28 lá: OP…), tổng 717 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -700,3 +700,59 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Cảnh Dung ma ma lấy kim châm trong *Hoàn Châu Cách Cách* (1998), quen thuộc với khán giả Việt [KĐ] · cần pin | CN6 | Dung Ma Ma Châm Kim | Trung lập | expansion-12.md |
 | Câu trả lời của một thí sinh show hẹn hò *If You Are the One* (2010) [S4]. *Bản gốc nói tên một hãng xe; lá đổi thành "xe sang" theo lệ không dùng tên thương hiệu.* | CN7 | Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp 宁愿坐在宝马车里哭 | Tổng Tài | expansion-12.md |
 | Clip một diễn viên Mỹ ăn kem và nói "冰淇淋" trên Weibo (5/2021); người nói tiếng Anh nghe thành "Bing Chilling" [S11] · cần pin | CN8 | Bing Chilling 冰淇淋 | Trung lập | expansion-12.md |
+| Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/ | PJ1 | Hoshino Ichika | Project Sekai | expansion-11.md |
+| Meme Saki: https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/ | PJ2 | Tenma Saki | Project Sekai | expansion-11.md |
+| Meme Shizuku *(chưa tìm được pin đúng cảnh lạc đường)*: https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/ | PJ3 | Shizuku Lạc Đường | Project Sekai | expansion-11.md |
+| Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/ | PJ4 | Airi Không Bỏ Cuộc | Project Sekai | expansion-11.md |
+| "If I don't see at least 5 Akito memes in one day…": https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/ | PJ5 | Akito Và Thẻ Một Sao | Project Sekai | expansion-11.md |
+| "Toya lost his full combo": https://in.pinterest.com/pin/178032991515561436/ | PJ6 | Toya Mất Full Combo | Project Sekai | expansion-11.md |
+| Meme Tsukasa *(chưa chắc đúng tư thế ngôi sao)*: https://www.pinterest.com/pin/903956956453310914/ | PJ7 | Tenma Tsukasa, Ngôi Sao Tương Lai! | Project Sekai | expansion-11.md |
+| Emu "Wonderhoy!": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/ | PJ8 | Wonderhoy! | Project Sekai | expansion-11.md |
+| "rui explode": https://www.pinterest.com/pin/rui-explode--603060206384612487/ | PJ9 | Rui Và Phát Minh Nổ Tung | Project Sekai | expansion-11.md |
+| Robo-Nene: https://se.pinterest.com/pin/412642384626078492/ | PJ10 | Nene-Robo | Project Sekai | expansion-11.md |
+| "Kanade is such a cup noodle eater": https://www.pinterest.com/pin/884887026786199996/ | PJ11 | Kanade Không Ngủ | Project Sekai | expansion-11.md |
+| Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/ | PJ12 | Mafuyu Mắt Vô Hồn | Project Sekai | expansion-11.md |
+| School SEKAI Miku: https://www.pinterest.com/pin/school-sekai-miku--928586016900210272/ | PJ13 | Miku Sekai Lớp Học | Project Sekai | expansion-11.md |
+| Mô hình Miku "Stage no Sekai" *(khớp lỏng)*: https://www.pinterest.com/pin/627267054355852942/ | PJ14 | Miku Sekai Sân Khấu | Project Sekai | expansion-11.md |
+| Street SEKAI Miku: https://www.pinterest.com/pin/street-sekai-miku--928586016900210385/ | PJ15 | Miku Sekai Đường Phố | Project Sekai | expansion-11.md |
+| Wonderland SEKAI KAITO: https://www.pinterest.com/pin/wonderland-sekai-kaito--928586016900514105/ | PJ16 | KAITO Sekai Xứ Sở Diệu Kỳ | Project Sekai | expansion-11.md |
+| Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/ | PJ17 | Miku Sekai Trống Rỗng | Project Sekai | expansion-11.md |
+| Key visual Connect Live, kỷ niệm 3 năm: https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/ | PJ18 | Live! Cả Unit Lên Sân Khấu | Project Sekai | expansion-11.md |
+| "Grind gigi when" (cày event): https://www.pinterest.com/pin/989877193098662155/ | PJ19 | Event: Cày Rank Xuyên Đêm | Project Sekai | expansion-11.md |
+| Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ *(ideas)* | PJ20 | Gacha Lệch | Project Sekai | expansion-11.md |
+| "pjsk but every combo break Emu comes on screen": https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/ | PJ21 | Rớt Combo Ở Nốt Cuối | Project Sekai | expansion-11.md |
+| "I FULL COMBOED A SONG THAT I NEVER DID BEFORE": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/ | PJ22 | All Perfect! | Project Sekai | expansion-11.md |
+| Tranh cãi quen thuộc của người chơi rhythm game *(chưa tìm được pin; card-images cần tìm ảnh)* | PJ23 | Chơi Ngón Cái Hay Ngón Trỏ? | Project Sekai | expansion-11.md |
+| "Ready Steady" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/ | PJ-E1 | Leo/need: Ready Steady | Project Sekai | expansion-11.md |
+| MORE MORE JUMP!: https://www.pinterest.com/pin/more-more-jump--132715520263298991/ | PJ-E2 | MORE MORE JUMP!: Thần Tượng Đứng Dậy | Project Sekai | expansion-11.md |
+| Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/ | PJ-E3 | Vivid BAD SQUAD: Vượt Qua RAD WEEKEND | Project Sekai | expansion-11.md |
+| Wonderlands×Showtime: https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/ | PJ-E4 | Wonderlands×Showtime: Show Phải Tiếp Tục | Project Sekai | expansion-11.md |
+| 25-ji, Nightcord de. (phát hành nhạc lúc "25 giờ"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/ | PJ-E5 | 25-ji, Nightcord de.: Bài Hát Cứu Rỗi | Project Sekai | expansion-11.md |
+| Câu "I'M GONNA BE KING OF THE PIRATES" của Luffy: https://www.pinterest.com/pin/pretty-much-manga-and-stuff--510525307740028929/ | OP1 | Tôi Sẽ Trở Thành Vua Hải Tặc! | One Piece | expansion-15.md |
+| Luffy ngấu nghiến thịt: https://www.pinterest.com/pin/luffy-eating-gif-luffy-eating-hungry-discover-share-gifs--648659152590236942/ | OP2 | Thịt!!! | One Piece | expansion-15.md |
+| Zoro đứng đẫm máu ở Thriller Bark, trả lời "Nothing happened": https://in.pinterest.com/pin/nothing-happened-zoro--909656824715523815/ | OP3 | Nothing Happened | One Piece | expansion-15.md |
+| Nami mắt hình tiền Beri: https://www.pinterest.com/pin/one-piece--348184614942828306/ | OP4 | Nami Mắt Beri | One Piece | expansion-15.md |
+| Usopp khoe chỉ huy "đội quân 8000 người": https://www.pinterest.com/pin/382454193349532155/ | OP5 | Usopp, Thuyền Trưởng Của 8000 Quân | One Piece | expansion-15.md |
+| Chopper vừa vui vừa chối "Your compliment doesn't make me happy, baka": https://www.pinterest.com/pin/341992165451769962/ | OP6 | Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc! | One Piece | expansion-15.md |
+| "Let Sanji cook": https://www.pinterest.com/pin/let-sanji-cook-in-2023--717268678172594688/ | OP7 | Let Sanji Cook | One Piece | expansion-15.md |
+| Franky tạo dáng "SUPER!": https://www.pinterest.com/pin/17944098507161382/ | OP8 | SUPER! | One Piece | expansion-15.md |
+| Brook và "skull joke": https://in.pinterest.com/pin/skull-joke--229261437255109305/ | OP9 | Yohohoho — Skull Joke! | One Piece | expansion-15.md |
+| Robin hét "I want to live!" ở Enies Lobby: https://www.pinterest.com/pin/785807834980057318/ | OP10 | Tôi Muốn Sống! | One Piece | expansion-15.md |
+| Lời cuối của Ace, "Thank you… for loving me": https://www.pinterest.com/pin/643029653037941995/ | OP11 | Cảm Ơn Vì Đã Yêu Thương Em | One Piece | expansion-15.md |
+| Buggy may mắn thoát ba đô đốc ở Marineford: https://www.pinterest.com/pin/one-piece-superlucky-buggy-the-clown-survived-from-attack-by-3-admirals-in-marineford-war--59672763791387599/ | OP12 | Buggy Sống Sót Trước Ba Đô Đốc | One Piece | expansion-15.md |
+| Format meme "Blackbeard writing": https://www.pinterest.com/ideas/blackbeard-writing-one-piece/928382558600/ *(ideas)* | OP13 | Râu Đen Viết Luận | One Piece | expansion-15.md |
+| Râu Trắng hét "THE ONE PIECE IS REAL!": https://www.pinterest.com/pin/one-piece--23362491812019438/ | OP14 | The One Piece Is Real! | One Piece | expansion-15.md |
+| Trái Ác Quỷ, quiz "What Devil Fruit suits you": https://www.pinterest.com/pin/746964288176736523/ | OP15 | Gomu Gomu no Mi | One Piece | expansion-15.md |
+| Meme Trái Ác Quỷ đổi sức mạnh lấy khả năng bơi: https://www.pinterest.com/pin/hilarious-one-piece-meme-the-first-devil-fruit-user-in-the-ocean--778137641851025141/ | OP16 | Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi | One Piece | expansion-15.md |
+| Câu hỏi "sao người ăn trái không thả nổi mà chill?": https://www.pinterest.com/pin/660551470329305751/ *(pin cùng chủ đề; phiên card-images nên mở xem trước khi dùng)* | OP17 | Sao Không Thả Nổi Mà Chill? | One Piece | expansion-15.md |
+| "God Usopp": https://www.pinterest.com/pin/783907878884102691/ | OP18 | God Usopp | One Piece | expansion-15.md |
+| Cú đấm Galaxy Impact của Garp: https://www.pinterest.com/pin/595460382022276073/ | OP19 | Galaxy Impact | One Piece | expansion-15.md |
+| Shanks toả Haki Bá Vương: https://uk.pinterest.com/pin/shanks-haki--873979871417173611/ | OP20 | Shanks Haki 🥶 | One Piece | expansion-15.md |
+| Lệnh truy nã Luffy Gear 5: https://in.pinterest.com/pin/wanted-poster-luffy-gear-5-funny-meme-sticker-in-2025--180003317648077661/ | OP21 | Truy Nã: Dead or Alive | One Piece | expansion-15.md |
+| Luffy khóc tiễn Going Merry: https://www.pinterest.com/pin/luffy-crying-for-going-merry--135952482482165760/ | OP22 | Going Merry Về Với Biển | One Piece | expansion-15.md |
+| Fan than vì One Piece nghỉ tuần: https://www.pinterest.com/pin/847028642422064167/ | OP23 | Oda Nghỉ Tuần | One Piece | expansion-15.md |
+| Gear 5 laugh và các Gear của Luffy (dùng chung trang chủ đề): https://www.pinterest.com/ideas/one-piece-gear-5-meme/913610058547/ *(ideas)* | OP-E1 | Gear Second | One Piece | expansion-15.md |
+| Như trên, trang meme Gear: https://www.pinterest.com/ideas/luffy-gear-evil-meme/914169602532/ *(ideas)* | OP-E2 | Gear Fourth: Boundman | One Piece | expansion-15.md |
+| Luffy Gear 5 cười: https://www.pinterest.com/pin/602637993922283335/ | OP-E3 | Gear 5: Nika Cười Ha Ha Ha | One Piece | expansion-15.md |
+| "Bow Down to Shanks": https://br.pinterest.com/pin/761812093195115114/ | OP-E4 | Bow Down to Shanks | One Piece | expansion-15.md |
+| Fan khẳng định "Sabo is alive": https://www.pinterest.com/pin/307722587010643802/ | OP-E5 | Sabo Còn Sống! | One Piece | expansion-15.md |

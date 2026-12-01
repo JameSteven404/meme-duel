@@ -343,6 +343,20 @@ Registry đủ 603 lá. Script: có 1 tên trùng y hệt (cặp 67). Đọc tay
 
 Hiện mở tổng cộng 9 cặp: 63, 64, 65, 67 (Vocaloid) và 68–72 (Đấu Đồ). expansion-11 chưa có file.
 
+## Lượt 16 — expansion-11.md Project Sekai (28 lá, 6b0e8df) và expansion-15.md One Piece (28 lá, 1efd116)
+
+Registry đủ 717 lá. Script: không tên mới nào trùng y hệt. Đọc tay: không meme gốc nào dùng lại cụm đã khoá. `expansion-12.md` đang có sửa chưa commit nên chưa quét lại; cặp 68–72 vẫn mở, cặp 63–65 và 67 cũng vậy.
+
+**One Piece: không có cặp nào cần sửa.** Meme Zoro lạc đường không bị làm lại (chỉ gọi CP29). Mức thấp: OP12 với BR-04 (tung xu để vô hiệu hiệu ứng chọn mục tiêu); OP23 với AH-14 (khoá hiệu ứng mộ, khác thời hạn và phạm vi); OP9 với TT-10 (hồi sinh 1 lần/ván); OP18 thêm một lá chặn tấn công; PJ-E4 và các lá khoá tấn công khác: kho không nên thêm.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 73 | CP29 Kiếm Sĩ Lạc Đường | PJ3 Shizuku Lạc Đường | a, b, c (cùng meme lạc đường; khi tấn công thì đối thủ chọn mục tiêu thay bạn: y hệt) | Ở End Phase của bạn, nếu lá này không tấn công: loại bỏ tạm nó tới Standby Phase kế tiếp của bạn, rồi bốc 1 lá ("đi lạc rồi tự về"). Giữ tên được nếu ghi rõ là liên kết với CP29 | cao | vocaloid-chiikawa-sekai |
+| 74 | CP20 Phản Đối! | PJ21 Rớt Combo Ở Nốt Cuối | c (Bẫy Phản, vô hiệu lá hoặc hiệu ứng khi chuỗi đã dài) | Khi một chuỗi từ 3 mắt xích trở lên giải quyết xong: đối thủ mất 400 LP cho mỗi mắt xích của họ | vừa | vocaloid-chiikawa-sekai |
+
+**Mức thấp khác (Sekai):** PJ14 với CKG13 (gọi từ tay rồi chuyển đòn đánh); PJ7 với CK-01 (ép đối thủ tấn công); PJ5 với CKG11; PJ12 với TG-02 (liên kết có ghi rõ, không dùng câu "I'm fine": đồng ý); PJ11 tránh chữ "mì gói": đồng ý.
+**expansion-12, hai chỗ phiên viết hỏi:** DD12 với LK-01 chấp nhận (đã ghi ở lượt 15); CN4 đi cặp với PT5 và PT28 là liên kết có chủ đích.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
