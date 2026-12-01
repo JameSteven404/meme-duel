@@ -30,8 +30,12 @@ const fGroup = document.getElementById('f-group') as HTMLSelectElement;
 const fStatus = document.getElementById('f-status') as HTMLSelectElement;
 const stats = document.getElementById('stats')!;
 
-const res = await fetch(`${BASE}cards/_candidates/manifest.json`);
-const entries: Entry[] = res.ok ? (await res.json()).cards : [];
+// Gộp mọi manifest*.json: manifest.json (đợt 1) + manifest-expansion-XX.json do các phiên mở rộng tự ghi.
+// Danh sách file chốt lúc build; ảnh vẫn nạp từ public lúc chạy. Lá trùng id: manifest sau ghi đè.
+const manifests = import.meta.glob<{ cards: Entry[] }>('../public/cards/_candidates/manifest*.json', { eager: true, import: 'default' });
+const byId = new Map<string, Entry>();
+for (const path of Object.keys(manifests).sort()) for (const e of manifests[path].cards ?? []) byId.set(e.id, { ...e, candidates: e.candidates ?? [], view: e.view ?? { id: e.id, name: e.name, kind: 'monster', tags: [] } });
+const entries: Entry[] = [...byId.values()];
 if (!entries.length) grid.textContent = 'Chưa có manifest.json.';
 
 const choice = (e: Entry): Choice => state[e.id] ?? { status: 'pending', pick: 0 };

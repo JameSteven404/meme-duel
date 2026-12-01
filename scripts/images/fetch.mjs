@@ -1,6 +1,7 @@
 // Tải ảnh ứng viên cho lá bài, kiểm tra là ảnh thật, chuẩn hoá về webp rộng tối đa 840px (giữ tỉ lệ, không crop,
 // không phóng to) ≤ ~250KB, ghi manifest. Crop vuông do người duyệt chọn trên trang duyệt, áp khi gắn ảnh chính thức.
-// Dùng: node scripts/images/fetch.mjs <cards.json> <research-dir> <raw-dir>
+// Dùng: node scripts/images/fetch.mjs <cards.json> <research-dir> <raw-dir> [manifest-name]
+//   manifest-name mặc định manifest.json; phiên mở rộng dùng manifest-expansion-XX.json (trang duyệt gộp mọi manifest*.json).
 //   cards.json: [{ code, meme, system, file, view: CardView }]
 //   research-dir: các file out-*.json [{ id, code, candidates: [{url,page,license,note}], skip }]
 //   raw-dir: thư mục tạm NGOÀI repo để giữ file gốc.
@@ -10,7 +11,8 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
-const [cardsPath, researchDir, rawDir] = process.argv.slice(2);
+const [cardsPath, researchDir, rawDir, manName = 'manifest.json'] = process.argv.slice(2);
+if (!/^manifest[\w.-]*\.json$/.test(manName)) throw new Error('Tên manifest phải dạng manifest*.json');
 if (!rawDir) throw new Error('Thiếu tham số: <cards.json> <research-dir> <raw-dir>');
 const OUT = resolve(import.meta.dirname, '../../public/cards/_candidates');
 const W = 840, MAX_H = 1260, MAX_BYTES = 250 * 1024, MAX_DL = 25 * 1024 * 1024;
@@ -87,7 +89,7 @@ const research = readdirSync(researchDir).filter((f) => /^out\d*-.*\.json$/.test
   .flatMap((f) => JSON.parse(readFileSync(join(researchDir, f), 'utf8')));
 /** hash ảnh gốc → id lá đầu tiên dùng nó, để đánh dấu ảnh trùng giữa các lá. */
 const seen = new Map();
-const manPath = join(OUT, 'manifest.json');
+const manPath = join(OUT, manName);
 const manifest = existsSync(manPath) ? JSON.parse(readFileSync(manPath, 'utf8')) : { cards: [] };
 const SYS = { 'Hội AE': 'Hội Anh Em' };
 
