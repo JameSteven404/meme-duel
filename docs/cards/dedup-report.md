@@ -503,7 +503,11 @@ Gồm Vocaloid đợt 2 (9), Chiikawa đợt 2 (6), HoYoverse đợt 2 (7) ở d
 
 `expansion-15.md` đang có sửa chưa commit nên chưa quét lại.
 
-**Còn mở 4 cặp: 93, 94, 95, 96.**
+**Đã đóng cặp 93** (commit 478f881): PJ26 khớp đề xuất, không tạo trùng mới.
+
+**Còn mở 3 cặp: 94, 95, 96 (Hallyu).**
+
+**Chưa quét** (commit vào trong lúc quét lượt này): `expansion-22.md` Pokémon (8373d8d), One Piece đợt 2 OP24–OP30 và `expansion-26.md` (973b5c7).
 
 ## Đã gửi đề xuất
 
