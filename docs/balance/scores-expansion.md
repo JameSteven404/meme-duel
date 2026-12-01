@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 áp sau đó); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
