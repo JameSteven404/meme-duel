@@ -744,7 +744,9 @@ Lúc quét lần đầu, 12 file (01–08, 17, 21, 32, ce1) còn đang sửa d�
 
 **Cách quét và giới hạn:** so mọi cặp cùng loại trong 1341 lá bằng script (bỏ câu đùa, thay tên, tag, tên hệ, con số bằng ký hiệu chung); đọc tay khoảng 100 cặp điểm cao nhất, 70 cặp Phép/Bẫy đứng đầu, và toàn bộ 165 Bẫy theo nhóm điều kiện. Cặp điểm thấp hơn và Phép/quái cùng ý nhưng viết rất khác chữ vẫn có thể sót. Không xem ảnh, không kiểm nguồn meme bên ngoài.
 
-**Còn mở: cặp 122, lỗi A và lỗi B.**
+**Cập nhật ngay sau lượt cuối** (5625d00, 7f6f832): **đóng cặp 122** (MN-E5 nay trả về Extra Deck ở End Phase, bỏ vế khoá quái khác) và **đóng lỗi B** (5 Xyz Genshin đã có tag nguyên tố; không còn tag nào được gọi mà không lá nào mang). Dòng số 32 trong `NUMBERS.md` đã sửa. Registry vẫn khớp 1341 lá.
+
+**Còn mở: lỗi A (game đọc ra 1340/1341 lá) và dòng số 25 trong `NUMBERS.md`.**
 
 ## Đã gửi đề xuất
 
