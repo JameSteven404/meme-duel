@@ -1870,18 +1870,18 @@
   },
   {
    "id": "keo-con",
-   "code": "NG1",
+   "code": "NG2",
    "name": "Kẹo Con",
-   "meme": "Hashtag và meme \"kẹo con\" trên TikTok [N1]",
-   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "meme": "Tên gọi fan Ngọt \"Kẹo\" [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
    "file": "expansion-07.md",
    "view": {
     "id": "keo-con",
     "name": "Kẹo Con",
     "kind": "monster",
     "tags": [
-     "banh-keo",
-     "ngot"
+     "ngot",
+     "album"
     ]
    },
    "origin": null,
@@ -2210,18 +2210,17 @@
   },
   {
    "id": "gau-meo-rua-keo-bong",
-   "code": "NG11",
+   "code": "PT30",
    "name": "Gấu Mèo Rửa Kẹo Bông",
-   "meme": "Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ]",
-   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "meme": "Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] (trước là NG11)",
+   "system": "Trung lập",
    "file": "expansion-07.md",
    "view": {
     "id": "gau-meo-rua-keo-bong",
     "name": "Gấu Mèo Rửa Kẹo Bông",
     "kind": "spell",
     "tags": [
-     "ngot",
-     "banh-keo"
+     "ngot"
     ]
    },
    "origin": "Clip TV Nhật (2016, lan truyền qua Vine) gấu mèo nhúng kẹo bông vào nước, kẹo tan mất.",
@@ -2394,18 +2393,17 @@
   },
   {
    "id": "o-ke-toi-nghe-them-di",
-   "code": "NG16",
+   "code": "PT31",
    "name": "Ồ, Kể Tôi Nghe Thêm Đi",
-   "meme": "Meme \"Condescending Wonka\" (ông chủ xưởng kẹo cười mỉa) [KĐ]",
-   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "meme": "Meme \"Condescending Wonka\" [KĐ] (trước là NG16)",
+   "system": "Trung lập",
    "file": "expansion-07.md",
    "view": {
     "id": "o-ke-toi-nghe-them-di",
     "name": "Ồ, Kể Tôi Nghe Thêm Đi",
     "kind": "trap",
     "tags": [
-     "ngot",
-     "banh-keo"
+     "ngot"
     ]
    },
    "origin": "Gene Wilder vai Willy Wonka trong phim 1971, thành meme \"Condescending Wonka\".",
@@ -2723,6 +2721,987 @@
    "origin": null,
    "candidates": [],
    "skip": "Không tìm được ảnh hũ thính (bột gạo rang) có license; ảnh thả thính đã dùng cho NG4/NG5.",
+   "failed": []
+  },
+  {
+   "id": "thang-ngot",
+   "code": "NG1",
+   "name": "Thắng Ngọt",
+   "meme": "Ảnh chế Thắng Ngọt đeo kính tròn [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thang-ngot",
+    "name": "Thắng Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "thang-ngot-1.webp",
+     "url": "https://i.pinimg.com/originals/c4/7a/5b/c47a5b80ec5cb233daf31c35120c021f.jpg",
+     "page": "https://www.pinterest.com/victoryvinh86/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Ảnh đen trắng Thắng đeo kính tròn, nhìn thẳng, nền tường chữ ký. Bản sạch (trên board có bản ghép ria mép kiểu Hitler, KHÔNG dùng bản đó).",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 700,
+     "height": 700,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69330,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ngot-2.webp",
+     "url": "https://i.pinimg.com/originals/d3/c6/cf/d3c6cfabcfa80bf102bdcad0008e0b45.jpg",
+     "page": "https://www.pinterest.com/swifty148/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Thắng đội mũ lông, kính tròn gọng đen, cận mặt, ảnh màu.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 720,
+     "height": 712,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-la-con-nho-keo-con",
+   "code": "NG3",
+   "name": "Đúng Là Con Nhỏ Kẹo Con",
+   "meme": "Meme manga \"Đúng là con nhỏ kẹo con\", cô gái khóc giữa các bìa album Ngọt [N6]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "dung-la-con-nho-keo-con",
+    "name": "Đúng Là Con Nhỏ Kẹo Con",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "kha-khen-ong-troi",
+   "code": "NG4",
+   "name": "Kha Khen Ông Trời",
+   "meme": "Pin \"kha khen ong troi\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "kha-khen-ong-troi",
+    "name": "Kha Khen Ông Trời",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [],
+   "skip": "Không thấy pin \"kha khen ong troi\" (Thắng kính, mặt nghiêng) trong ~15 board Pinterest về Thắng Ngọt đã quét (~200 ảnh); trang tìm kiếm Pinterest chỉ dựng bằng JS nên dừng, web search không ra ID pin.",
+   "failed": []
+  },
+  {
+   "id": "khum-bit-noi-j",
+   "code": "NG5",
+   "name": "Khum Bít Nói J",
+   "meme": "Pin \"khum bit noi j\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "khum-bit-noi-j",
+    "name": "Khum Bít Nói J",
+    "kind": "trap",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [],
+   "skip": "Không thấy pin \"khum bit noi j\" (vest cầm cúp) trong ~15 board Pinterest về Thắng Ngọt đã quét (~200 ảnh); trang tìm kiếm Pinterest chỉ dựng bằng JS nên dừng, web search không ra ID pin.",
+   "failed": []
+  },
+  {
+   "id": "muon-diem-cao-thi",
+   "code": "NG6",
+   "name": "Muốn Điểm Cao Thì…",
+   "meme": "Pin Thắng Ngọt đặt ngón tay lên môi, caption \"Muốn điểm cao thì…\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "muon-diem-cao-thi",
+    "name": "Muốn Điểm Cao Thì…",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "sinh-vien",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "muon-diem-cao-thi-1.webp",
+     "url": "https://i.pinimg.com/originals/69/ee/3a/69ee3a11f35b3916e0a2c8ae92dbef2b.jpg",
+     "page": "https://www.pinterest.com/victoryvinh86/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Thắng mặc vest, kính tròn, đặt ngón tay lên môi; caption trên \"Muốn điểm cao thì đi học đi\", dưới \"Còn lắng nghe tôi làm gì ?\". Một ảnh chứa cả hai caption, dùng chung cho NG6/NG7 (cắt nửa trên/dưới nếu muốn tách). Có watermark TikTok nhỏ góc dưới.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 720,
+     "height": 562,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59090,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "con-lang-nghe-toi-lam-gi",
+   "code": "NG7",
+   "name": "Còn Lặng Nghe Tôi Làm Gì",
+   "meme": "Pin Thắng Ngọt suỵt, caption \"Còn lặng nghe tôi làm gì\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "con-lang-nghe-toi-lam-gi",
+    "name": "Còn Lặng Nghe Tôi Làm Gì",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "con-lang-nghe-toi-lam-gi-1.webp",
+     "url": "https://i.pinimg.com/originals/69/ee/3a/69ee3a11f35b3916e0a2c8ae92dbef2b.jpg",
+     "page": "https://www.pinterest.com/victoryvinh86/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Cùng ảnh với NG6, caption dưới \"Còn lắng nghe tôi làm gì ?\". Có watermark TikTok nhỏ dưới caption.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 720,
+     "height": 562,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59090,
+     "dupOf": "muon-diem-cao-thi"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thang-ngot-sybau",
+   "code": "NG8",
+   "name": "Thắng Ngọt Sybau",
+   "meme": "Pin ảnh đen trắng \"thắng ngọt sybau\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thang-ngot-sybau",
+    "name": "Thắng Ngọt Sybau",
+    "kind": "trap",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "thang-ngot-sybau-1.webp",
+     "url": "https://i.pinimg.com/originals/2a/58/24/2a5824e677cade873231aac316745457.jpg",
+     "page": "https://www.pinterest.com/yurita3882/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Thắng đen trắng, kính tròn, giơ hai tay; chữ \"Sybau\" trắng và tim vỡ đỏ, nền hoa văn đỏ.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 1077,
+     "height": 975,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 138444,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "full-hd-khong-che",
+   "code": "NG9",
+   "name": "Full HD Không Che",
+   "meme": "Pin \"full hd k che\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "full-hd-khong-che",
+    "name": "Full HD Không Che",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [],
+   "skip": "Không thấy pin \"full hd k che\" (áo xanh, tạp dề) trong ~15 board Pinterest về Thắng Ngọt đã quét (~200 ảnh); trang tìm kiếm Pinterest chỉ dựng bằng JS nên dừng, web search không ra ID pin.",
+   "failed": []
+  },
+  {
+   "id": "cuoc-song-is-not-cuoc-doi-anymore",
+   "code": "NG10",
+   "name": "Cuộc Sống Is Not Cuộc Đời Anymore",
+   "meme": "Pin Thắng Ngọt \"'Cuộc sống' is not 'cuộc đời' anymore\" [N5]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cuoc-song-is-not-cuoc-doi-anymore",
+    "name": "Cuộc Sống Is Not Cuộc Đời Anymore",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "cuoc-song-is-not-cuoc-doi-anymore-1.webp",
+     "url": "https://i.pinimg.com/originals/92/02/9e/92029ed9980cb3ac24223ee232693f02.jpg",
+     "page": "https://www.pinterest.com/aophmanh/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Thắng tóc dài, kính, mặt chán đời; caption trắng \"\"Cuộc sống\" is not \"cuộc đời\" anymore\". Gáy một người khác lấp ló góc dưới (không thấy mặt).",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 734,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52536,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "album-ngot-2016",
+   "code": "NG11",
+   "name": "Album \"Ngọt\" (2016)",
+   "meme": "Album đầu tay Ngọt (13/05/2016) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-ngot-2016",
+    "name": "Album \"Ngọt\" (2016)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Album đầu tay của Ngọt, phát hành 13/05/2016.",
+   "candidates": [
+    {
+     "file": "album-ngot-2016-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/85/68/7c/85687cf6-6e0e-30bd-3a78-f52ffb9aaadb/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/ng%E1%BB%8Dt/1605739274",
+     "license": null,
+     "note": "Bìa album Ngọt: tranh vẽ đen trắng dày đặc chi tiết, chữ \"ngọt\" logo kẹo mút ở giữa.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Ngọt (13/05/2016)",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 80,
+     "bytes": 239072,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "album-ng-bthg-2017",
+   "code": "NG12",
+   "name": "Album \"Ng'bthg\" (2017)",
+   "meme": "Album Ng'bthg (09/09/2017) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-ng-bthg-2017",
+    "name": "Album \"Ng'bthg\" (2017)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Album thứ hai Ng'bthg (2017).",
+   "candidates": [
+    {
+     "file": "album-ng-bthg-2017-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1b/67/4a/1b674adb-8249-641c-ab7e-81443642e6f2/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/ngbthg/1607501461",
+     "license": null,
+     "note": "Bìa Ng'bthg: chữ viết tay \"ngbthg\" trên vệt màu hồng, nền kem. File nhẹ (66 KB), có thể bản gốc nhỏ được phóng lên.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Ng'bthg",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 18154,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "album-3-2019",
+   "code": "NG13",
+   "name": "Album \"3\" (2019)",
+   "meme": "Album 3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-3-2019",
+    "name": "Album \"3\" (2019)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Album \"3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)\".",
+   "candidates": [
+    {
+     "file": "album-3-2019-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d8/12/b4/d812b498-92d8-fffe-7055-ec4f4489cb3c/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/3-tuy%E1%BB%83n-t%E1%BA%ADp-nh%E1%BA%A1c-ng%E1%BB%8Dt-m%E1%BB%9Bi-tr%E1%BA%BB-s%C3%B4i-%C4%91%E1%BB%99ng-2019/1606802192",
+     "license": null,
+     "note": "Bìa album 3: hoa văn trắng trên nền cam, số \"3\" ở giữa.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: 3 (2019)",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 80,
+     "bytes": 246062,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "album-gieo-2022",
+   "code": "NG14",
+   "name": "Album \"Gieo\" (2022)",
+   "meme": "Album Gieo (2022) [N1][N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "album-gieo-2022",
+    "name": "Album \"Gieo\" (2022)",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Album Gieo (25/11/2022); bao bì được đề cử Grammy 2024 (Best Boxed or Special Limited Edition Package).",
+   "candidates": [
+    {
+     "file": "album-gieo-2022-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/fe/f5/d1/fef5d129-547d-1e63-d308-4663fb319542/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/gieo/1656315118",
+     "license": null,
+     "note": "Bìa Gieo: hàng nghìn đầu người nhiều màu xếp phối cảnh hội tụ, kiểu ảo giác.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Gieo",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 228136,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "em-dao-nay",
+   "code": "NG15",
+   "name": "Em Dạo Này",
+   "meme": "\"Em dạo này\", Bài hát của năm, Giải Cống hiến 2018 [N1][N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "em-dao-nay",
+    "name": "Em Dạo Này",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "\"Em dạo này\" (album Ng'bthg), Bài hát của năm, Giải Cống hiến 2018.",
+   "candidates": [
+    {
+     "file": "em-dao-nay-1.webp",
+     "url": "https://i1.sndcdn.com/artworks-000246609327-fst9b5-original.jpg",
+     "page": "https://soundcloud.com/ngot/em-dao-nay",
+     "license": null,
+     "note": "Artwork track \"Em Dạo Này\": giấy note đỏ viết tay \"Em dạo này / Ngọt\".",
+     "seen": true,
+     "context": "SoundCloud chính thức của Ngọt, artwork track",
+     "width": 918,
+     "height": 918,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 82562,
+     "dupOf": null
+    },
+    {
+     "file": "em-dao-nay-2.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/68/35/fc/6835fc8b-c0b7-02dc-4d3c-c23a41462953/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/c%C3%B1g%C4%91c-ep/1605747014",
+     "license": null,
+     "note": "Phương án phụ: bìa EP Cñgđc (sóng nét vẽ trắng đen, kẹo mút đỏ), EP có bài \"Em Dạo Này\".",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Cñgđc - EP (có Em Dạo Này)",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52626,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cho-toi-di-theo",
+   "code": "NG16",
+   "name": "Cho Tôi Đi Theo",
+   "meme": "\"Cho tôi đi theo\", bài giới thiệu album Ngọt [N1][N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cho-toi-di-theo",
+    "name": "Cho Tôi Đi Theo",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "\"Cho tôi đi theo\", bài mở đầu album Ngọt (2016).",
+   "candidates": [
+    {
+     "file": "cho-toi-di-theo-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/85/68/7c/85687cf6-6e0e-30bd-3a78-f52ffb9aaadb/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/ng%E1%BB%8Dt/1605739274",
+     "license": null,
+     "note": "Bìa album Ngọt (bài \"Cho Tôi Đi Theo\" nằm trong album này). TRÙNG ảnh NG11; không tìm được bìa single hay ảnh MV riêng.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Ngọt (13/05/2016)",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 80,
+     "bytes": 239072,
+     "dupOf": "album-ngot-2016"
+    },
+    {
+     "file": "cho-toi-di-theo-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Ngot_HSC2016.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ngot_HSC2016.jpg",
+     "license": "CC BY 3.0 (DangTungDuong)",
+     "note": "Phương án phụ: Thắng hát acoustic ở Hanoi Social Club 2016 (thời album Ngọt). Ảnh tối, có lưng khán giả ở tiền cảnh.",
+     "seen": true,
+     "context": null,
+     "width": 1195,
+     "height": 798,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 78560,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lan-cuoi",
+   "code": "NG17",
+   "name": "Lần Cuối",
+   "meme": "\"Lần cuối\", album 3 [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "lan-cuoi",
+    "name": "Lần Cuối",
+    "kind": "trap",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "\"Lần cuối (đi bên em xót xa người ơi)\", single 23/09/2019, album 3.",
+   "candidates": [
+    {
+     "file": "lan-cuoi-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/22/3f/e5/223fe5a3-01d7-aaa2-fdfd-112245dba172/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/l%E1%BA%A7n-cu%E1%BB%91i-%C4%91i-b%C3%AAn-em-x%C3%B3t-xa-ng%C6%B0%E1%BB%9Di-%C6%A1i-single/1618465267",
+     "license": null,
+     "note": "Bìa single Lần cuối: hoạ tiết hình người nhỏ màu cam lặp lại trên nền trắng.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: LẦN CUỐI - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 110850,
+     "dupOf": null
+    },
+    {
+     "file": "lan-cuoi-2.webp",
+     "url": "https://i.pinimg.com/originals/b2/ca/dc/b2cadc1680bc890f81cd521c32a22756.jpg",
+     "page": "https://www.pinterest.com/aophmanh/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Ảnh chế mòng biển \"Inhaling Seagull\": \"Vậy là\" / \"LẦN CUỐI ĐI BÊN NHAU\" (hét lời bài hát). Vui hơn bìa.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 884,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 61602,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thay-chua",
+   "code": "NG18",
+   "name": "Thấy Chưa",
+   "meme": "Single \"Thấy chưa\" (2022) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "thay-chua",
+    "name": "Thấy Chưa",
+    "kind": "trap",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Single \"Thấy chưa\" (31/08/2022), sau nằm trong Gieo.",
+   "candidates": [
+    {
+     "file": "thay-chua-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ea/d0/a1/ead0a1c6-2a47-5d84-c372-110e0e8b3558/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/th%E1%BA%A5y-ch%C6%B0a-single/1641863920",
+     "license": null,
+     "note": "Bìa single Thấy chưa: tranh đối xứng nhiều màu, chữ \"THẤY CHƯA / Ngọt\" giữa vệt cam, viền xanh dương.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Thấy Chưa - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 250386,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "khong-lam-gi",
+   "code": "NG19",
+   "name": "Không Làm Gì",
+   "meme": "Single đầu tay \"Không làm gì\" (09/09/2016) [N1][N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "khong-lam-gi",
+    "name": "Không Làm Gì",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Single đầu tay \"Không làm gì\" (09/09/2016).",
+   "candidates": [
+    {
+     "file": "khong-lam-gi-1.webp",
+     "url": "https://i1.sndcdn.com/artworks-000211046061-herdj3-original.jpg",
+     "page": "https://soundcloud.com/ngot/khong-lam-gi",
+     "license": null,
+     "note": "Artwork \"Không Làm Gì\": tranh vẽ đen trắng chi tiết trên nền vàng, chữ \"ngọt\" trắng ở giữa.",
+     "seen": true,
+     "context": "SoundCloud chính thức của Ngọt, artwork track",
+     "width": 540,
+     "height": 540,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 157778,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "concert-ngot",
+   "code": "NG20",
+   "name": "Concert Ngọt",
+   "meme": "Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "concert-ngot",
+    "name": "Concert Ngọt",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Các đêm diễn của Ngọt.",
+   "candidates": [
+    {
+     "file": "concert-ngot-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ngot_NTPMM_2023_Hanoi.jpg/1280px-Ngot_NTPMM_2023_Hanoi.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ngot_NTPMM_2023_Hanoi.jpg",
+     "license": "CC BY-SA 4.0 (DangTungDuong)",
+     "note": "Ngọt diễn tại NTPMM 2023 Hà Nội: sân khấu lớn đỏ rực, màn hình chiếu Thắng. Bản gốc 4000x1846; nên cắt về phía sân khấu.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 591,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47816,
+     "dupOf": null
+    },
+    {
+     "file": "concert-ngot-2.webp",
+     "url": "https://i.pinimg.com/originals/3e/d9/0d/3ed90d4d4aaa6fc4ed18e214c6d1df92.jpg",
+     "page": "https://www.pinterest.com/pekaling/th%E1%BA%AFng/",
+     "license": null,
+     "note": "Phương án phụ: Ngọt trên sân khấu, chùm bóng đèn tròn, Thắng tóc bạc cầm guitar.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61556,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "feat",
+   "code": "NG21",
+   "name": "Feat.",
+   "meme": "Kiểu ghi \"feat.\" trên bài hợp tác [KĐ]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "feat",
+    "name": "Feat.",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Lá khái niệm \"feat.\", người dùng cho phép skip.",
+   "failed": []
+  },
+  {
+   "id": "ban-nhac-ngot",
+   "code": "NG-E1",
+   "name": "Ban Nhạc Ngọt",
+   "meme": "Ban nhạc Ngọt (2013–2024) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "ban-nhac-ngot",
+    "name": "Ban Nhạc Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ban nhạc indie rock Ngọt, Hà Nội (2013–2024).",
+   "candidates": [
+    {
+     "file": "ban-nhac-ngot-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/13-oct-2023/feature-1697167893809.jpg",
+     "page": "https://vietcetera.com/vn/ngot-10-nam-tieng-reo-goi-tam-hon-ngan-vang-dau-day",
+     "license": null,
+     "note": "Ảnh bìa bài Vietcetera: bốn thành viên Hoàng Chí Trung, Phan Việt Hoàng, Vũ Đinh Trọng Thắng, Nguyễn Hùng Nam Anh cười, khoác vai. Góc dưới phải có khối hình học trang trí.",
+     "seen": true,
+     "context": null,
+     "width": 768,
+     "height": 432,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54668,
+     "dupOf": null
+    },
+    {
+     "file": "ban-nhac-ngot-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Ngot_2016.jpg/1280px-Ngot_2016.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ngot_2016.jpg",
+     "license": "CC BY 3.0 (DangTungDuong)",
+     "note": "Ngọt biểu diễn đủ đội hình tại REC Room 2016; khán giả ở tiền cảnh (gáy, không rõ mặt).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 734,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 67592,
+     "dupOf": null
+    },
+    {
+     "file": "ban-nhac-ngot-3.webp",
+     "url": "https://i.pinimg.com/736x/1a/af/55/1aaf554d2d21215f691d31db73b81b21.jpg",
+     "page": "https://www.pinterest.com/nguyenanh082011/ban-nh%E1%BA%A1c-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Ảnh band 4 người, nền hồng, trang phục denim và hoa văn.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 736,
+     "height": 985,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 102832,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cho-toi-lang-thang",
+   "code": "NG-E2",
+   "name": "Cho Tôi Lang Thang",
+   "meme": "Single hợp tác \"Cho tôi lang thang\" (2017) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "cho-toi-lang-thang",
+    "name": "Cho Tôi Lang Thang",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Single hợp tác Ngọt & Đen \"Cho tôi lang thang\" (07/03/2017).",
+   "candidates": [
+    {
+     "file": "cho-toi-lang-thang-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a9/08/59/a9085986-396e-c7ff-dd2f-fc916a81be6e/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/cho-t%C3%B4i-lang-thang-single/1607511236",
+     "license": null,
+     "note": "Bìa single: chữ lớn \"CHO TÔI LANG THANG\" thành con đường, \"NGỌT với cả ĐEN\" góc trên.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Cho Tôi Lang Thang - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 71180,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "fandom-keo",
+   "code": "NG-E3",
+   "name": "Fandom Kẹo",
+   "meme": "Cộng đồng fan \"Kẹo\" [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "fandom-keo",
+    "name": "Fandom Kẹo",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Cộng đồng fan \"Kẹo\" của Ngọt.",
+   "candidates": [
+    {
+     "file": "fandom-keo-1.webp",
+     "url": "https://i1.sndcdn.com/avatars-000699683875-m5pnre-original.jpg",
+     "page": "https://soundcloud.com/ngot",
+     "license": null,
+     "note": "Logo \"ngọt\" với chữ o là cây kẹo mút đỏ nhỏ giọt, nền trắng (gốc của tên fan \"Kẹo\").",
+     "seen": true,
+     "context": "Avatar SoundCloud chính thức của Ngọt",
+     "width": 3304,
+     "height": 3304,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 15816,
+     "dupOf": null
+    },
+    {
+     "file": "fandom-keo-2.webp",
+     "url": "https://i.pinimg.com/originals/de/f0/0a/def00a7ae40a140e79a1a975d12773c2.jpg",
+     "page": "https://www.pinterest.com/hary_notplayhack/th%E1%BA%AFng-ng%E1%BB%8Dttt/",
+     "license": null,
+     "note": "Ảnh chế \"AINT NO WAY... Jenny Huynh là kẹo con?\" (video của YouTuber Jenny Huỳnh dùng bài Lần cuối). Nhỏ (580x409), nhiều emoji.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 580,
+     "height": 409,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42422,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "o-dai-truyen-hinh",
+   "code": "NG-E4",
+   "name": "Ở Đài Truyền Hình",
+   "meme": "EP Ở đài truyền hình (2021) [N1]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "o-dai-truyen-hinh",
+    "name": "Ở Đài Truyền Hình",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "EP Ở đài truyền hình (25/08/2021), bản thu ở chương trình Cuộc Hẹn Cuối Tuần.",
+   "candidates": [
+    {
+     "file": "o-dai-truyen-hinh-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/47/c3/ff/47c3ff81-30d1-1b94-d925-d4d3184d770c/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/%E1%BB%9F-%C4%91%C3%A0i-truy%E1%BB%81n-h%C3%ACnh-single/1605777987",
+     "license": null,
+     "note": "Bìa EP: sinh vật đỏ kết bằng nhiều kèn saxophone trên nền vàng nhạt.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Ở Đài Truyền Hình",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 170948,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "muoi-nam-ngot",
+   "code": "NG-E5",
+   "name": "Mười Năm Ngọt",
+   "meme": "Show kỷ niệm 10 năm ở Monsoon 2023 [N2]",
+   "system": "4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "muoi-nam-ngot",
+    "name": "Mười Năm Ngọt",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "album"
+    ]
+   },
+   "origin": "Ngọt mừng 10 năm thành lập bằng set 90 phút ở Monsoon Music Festival 2023, Hoàng thành Thăng Long.",
+   "candidates": [
+    {
+     "file": "muoi-nam-ngot-1.webp",
+     "url": "https://cdn.tuoitre.vn/471584752817336320/2023/10/25/ngot-1698197364056331171663.jpg",
+     "page": "https://tuoitre.vn/ngot-10-nam-va-chuyen-di-ve-tuong-lai-20231025083322111.htm",
+     "license": null,
+     "note": "Chú thích Tuổi Trẻ: \"Ban nhạc Ngọt mừng 10 năm thành lập trên sân khấu Monsoon 2023\", ảnh BTC. Cả ban áo trắng trên sân khấu, màn hình lớn.",
+     "seen": true,
+     "context": null,
+     "width": 1941,
+     "height": 1176,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 67278,
+     "dupOf": null
+    },
+    {
+     "file": "muoi-nam-ngot-2.webp",
+     "url": "https://cdn.tuoitre.vn/471584752817336320/2023/10/25/capture-16982018319321798549766.jpg",
+     "page": "https://tuoitre.vn/ngot-10-nam-va-chuyen-di-ve-tuong-lai-20231025083322111.htm",
+     "license": null,
+     "note": "Ngọt cầm băng rôn logo ngọt trước biển khán giả Monsoon 2023. Khán giả ở xa, không nhận ra mặt.",
+     "seen": true,
+     "context": null,
+     "width": 1328,
+     "height": 716,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 85974,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   }
  ]
