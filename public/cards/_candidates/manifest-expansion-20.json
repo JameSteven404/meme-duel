@@ -1,0 +1,739 @@
+{
+ "cards": [
+  {
+   "id": "roi-den-roi-den-roi-den-roi",
+   "code": "RL1",
+   "name": "Rồi Đến Rồi Đến Rồi Đến Rồi Đến…",
+   "meme": "Video có tiêu đề lặp \"Rồi đến\" 12 lần: https://www.youtube.com/watch?v=nfjrUTTchfw",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "roi-den-roi-den-roi-den-roi",
+    "name": "Rồi Đến Rồi Đến Rồi Đến Rồi Đến…",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "meme-nay-khong-he-oi-oi-oi",
+   "code": "RL2",
+   "name": "Meme Này Không Hề Oi Oi Oi Tí Nào",
+   "meme": "https://www.youtube.com/watch?v=ABFXoDUTMXE (1,2 triệu lượt xem)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-nay-khong-he-oi-oi-oi",
+    "name": "Meme Này Không Hề Oi Oi Oi Tí Nào",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "meme-nay-khong-he-oi-oi-oi-1.webp",
+     "url": "https://i.ytimg.com/vi/ABFXoDUTMXE/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ABFXoDUTMXE",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: mặt sinh vật đỏ hoạt hình. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14376,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meme-nay-se-lam-ban-thung-thung",
+   "code": "RL3",
+   "name": "Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur",
+   "meme": "https://www.youtube.com/watch?v=CR8gJoN0w2o (886 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-nay-se-lam-ban-thung-thung",
+    "name": "Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur",
+    "kind": "monster",
+    "tags": [
+     "reels",
+     "brainrot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "meme-nay-se-lam-ban-thung-thung-1.webp",
+     "url": "https://i.ytimg.com/vi/CR8gJoN0w2o/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=CR8gJoN0w2o",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: cá mập đi giày (Tralalero Tralala). Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30582,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-ghet-loai-rickroll-moi-nay-tren",
+   "code": "RL4",
+   "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+   "meme": "https://www.youtube.com/watch?v=5EqKGBuRIhc (983 nghìn). Cụm \"Rickroll\" đã khoá cho Q6; lá này là lá liên kết.",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "toi-ghet-loai-rickroll-moi-nay-tren",
+    "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+    "kind": "monster",
+    "tags": [
+     "reels",
+     "lat-keo"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "xem-tiktok-viet-nam-vi-toi-la",
+   "code": "RL5",
+   "name": "Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn",
+   "meme": "https://www.youtube.com/watch?v=z7bXL1emQz8",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "xem-tiktok-viet-nam-vi-toi-la",
+    "name": "Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nha-rang-tao-noi-dung",
+   "code": "RL6",
+   "name": "Nhà Ráng Tạo Nội Dung",
+   "meme": "Chơi chữ \"nhà sáng tạo nội dung\": https://www.youtube.com/watch?v=IR9qGlzXtMk (2,6 triệu, video Reels nhiều view nhất kênh)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nha-rang-tao-noi-dung",
+    "name": "Nhà Ráng Tạo Nội Dung",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-reels-nay-khong-he-real",
+   "code": "RL7",
+   "name": "Những Reels Này Không Hề Real",
+   "meme": "https://www.youtube.com/watch?v=BEIZRKajQls",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-reels-nay-khong-he-real",
+    "name": "Những Reels Này Không Hề Real",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "toi-khong-the-tin-vao-video-tren",
+   "code": "RL8",
+   "name": "Tôi Không Thể Tin Vào Video Trên Reels Được Nữa",
+   "meme": "https://www.youtube.com/watch?v=20KPDg14ekA (947 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "toi-khong-the-tin-vao-video-tren",
+    "name": "Tôi Không Thể Tin Vào Video Trên Reels Được Nữa",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-khong-the-tin-vao-video-tren-1.webp",
+     "url": "https://i.ytimg.com/vi/20KPDg14ekA/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=20KPDg14ekA",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: mèo cận mặt. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14198,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-reels-bi-toi-lang-quen-tu",
+   "code": "RL9",
+   "name": "Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước",
+   "meme": "https://www.youtube.com/watch?v=DpM78bbthTQ",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-reels-bi-toi-lang-quen-tu",
+    "name": "Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-reels-bi-toi-lang-quen-tu-1.webp",
+     "url": "https://i.ytimg.com/vi/DpM78bbthTQ/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DpM78bbthTQ",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: nhà nổ tung. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17614,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lop-hoc-tren-tiktok-la-mot-thu",
+   "code": "RL10",
+   "name": "Lớp Học Trên TikTok Là Một Thứ Gì Đó",
+   "meme": "https://www.youtube.com/watch?v=geRD5RZeMAQ (1,1 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "lop-hoc-tren-tiktok-la-mot-thu",
+    "name": "Lớp Học Trên TikTok Là Một Thứ Gì Đó",
+    "kind": "monster",
+    "tags": [
+     "reels",
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người chưa rõ danh tính; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "tiktok-xung-dang-giai-nobel-khoa-hoc",
+   "code": "RL11",
+   "name": "Tiktok Xứng Đáng Giải Nobel Khoa Học",
+   "meme": "https://www.youtube.com/watch?v=Ca3BbcIhJwk (1,3 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-xung-dang-giai-nobel-khoa-hoc",
+    "name": "Tiktok Xứng Đáng Giải Nobel Khoa Học",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tiktok-xung-dang-giai-nobel-khoa-hoc-1.webp",
+     "url": "https://i.ytimg.com/vi/Ca3BbcIhJwk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ca3BbcIhJwk",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: người tắm biển nhỏ, không nhận ra mặt",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43974,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tiktok-dang-dan-tro-thanh-instagram",
+   "code": "RL12",
+   "name": "Tiktok Đang Dần Trở Thành Instagram",
+   "meme": "https://www.youtube.com/watch?v=e5wI0_6P-hw",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-dang-dan-tro-thanh-instagram",
+    "name": "Tiktok Đang Dần Trở Thành Instagram",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tiktok-dang-dan-tro-thanh-instagram-1.webp",
+     "url": "https://i.ytimg.com/vi/e5wI0_6P-hw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=e5wI0_6P-hw",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: ô tô trên ngọn dừa",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16240,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-ngon-ngu-instagram-de-hieu-ma",
+   "code": "RL13",
+   "name": "Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra",
+   "meme": "https://www.youtube.com/watch?v=GguC6lfAcqE",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-ngon-ngu-instagram-de-hieu-ma",
+    "name": "Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người đóng giả lãnh đạo chính trị; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "xem-tiktok-da-giup-toi-co-iphone",
+   "code": "RL14",
+   "name": "Xem Tiktok Đã Giúp Tôi Có iPhone 16",
+   "meme": "https://www.youtube.com/watch?v=eto8p5R-_hk (1,5 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "xem-tiktok-da-giup-toi-co-iphone",
+    "name": "Xem Tiktok Đã Giúp Tôi Có iPhone 16",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "học sinh, người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "reels-facebook-da-khien-toi-so-hai",
+   "code": "RL15",
+   "name": "Reels Facebook Đã Khiến Tôi Sợ Hãi",
+   "meme": "https://www.youtube.com/watch?v=ouQ-iT7C-Zg (1,05 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "reels-facebook-da-khien-toi-so-hai",
+    "name": "Reels Facebook Đã Khiến Tôi Sợ Hãi",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "qua-du-reels-cho-ngay-hom-nay",
+   "code": "RL16",
+   "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+   "meme": "https://www.youtube.com/watch?v=A6ovB2ICw4Y",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "qua-du-reels-cho-ngay-hom-nay",
+    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-video-tu-temu",
+   "code": "RL17",
+   "name": "Những Video Từ Temu",
+   "meme": "https://www.youtube.com/watch?v=ZJcLmpFLoTk",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-video-tu-temu",
+    "name": "Những Video Từ Temu",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "ảnh có chủ đề ma tuý và người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "ke-dien-nao-da-lam-ra-nhung",
+   "code": "RL18",
+   "name": "Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này?",
+   "meme": "https://www.youtube.com/watch?v=7TJgIKc7PPY (1,4 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "ke-dien-nao-da-lam-ra-nhung",
+    "name": "Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này?",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ke-dien-nao-da-lam-ra-nhung-1.webp",
+     "url": "https://i.ytimg.com/vi/7TJgIKc7PPY/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=7TJgIKc7PPY",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: game kiểu anime trên TikTok. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30752,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-thu-hai-toi-muc-khien-ban",
+   "code": "RL19",
+   "name": "Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì",
+   "meme": "https://www.youtube.com/watch?v=de1bvxCUZc4",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-thu-hai-toi-muc-khien-ban",
+    "name": "Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-thu-hai-toi-muc-khien-ban-1.webp",
+     "url": "https://i.ytimg.com/vi/de1bvxCUZc4/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=de1bvxCUZc4",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: mèo đeo nơ. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18414,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hinh-phat-cho-ke-thau-dem-xem",
+   "code": "RL20",
+   "name": "Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok",
+   "meme": "https://www.youtube.com/watch?v=jLjhDwZyTvc (871 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "hinh-phat-cho-ke-thau-dem-xem",
+    "name": "Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hinh-phat-cho-ke-thau-dem-xem-1.webp",
+     "url": "https://i.ytimg.com/vi/jLjhDwZyTvc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jLjhDwZyTvc",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: mèo vàng mặt cau có",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32826,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-da-hoi-han-khi-dung-instagram",
+   "code": "RL21",
+   "name": "Tôi Đã Hối Hận Khi Dùng Instagram",
+   "meme": "https://www.youtube.com/watch?v=9JEqMSobWLQ",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "toi-da-hoi-han-khi-dung-instagram",
+    "name": "Tôi Đã Hối Hận Khi Dùng Instagram",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-da-hoi-han-khi-dung-instagram-1.webp",
+     "url": "https://i.ytimg.com/vi/9JEqMSobWLQ/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9JEqMSobWLQ",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: ảnh stock \"10 năm trước từ chối ăn rau và nói 36\". Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32216,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-dung-instagram-viet-nam",
+   "code": "RL22",
+   "name": "Đừng Dùng Instagram Việt Nam…",
+   "meme": "https://www.youtube.com/watch?v=jky_qrpHaoY (672 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "dung-dung-instagram-viet-nam",
+    "name": "Đừng Dùng Instagram Việt Nam…",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-meme-den-tu-nam-2030",
+   "code": "RL-E1",
+   "name": "Những Meme Đến Từ Năm 2030",
+   "meme": "https://www.youtube.com/watch?v=3GBF3nPPY2Q (991 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-meme-den-tu-nam-2030",
+    "name": "Những Meme Đến Từ Năm 2030",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "meme-tiktok-ma-ban-se-thay-o",
+   "code": "RL-E2",
+   "name": "Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911",
+   "meme": "https://www.youtube.com/watch?v=Xx9fV2vxZYk",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-tiktok-ma-ban-se-thay-o",
+    "name": "Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "meme-tiktok-ma-ban-se-thay-o-1.webp",
+     "url": "https://i.ytimg.com/vi/Xx9fV2vxZYk/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Xx9fV2vxZYk",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: \"π = 9.11\". Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7096,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-meme-nang-nhat-internet",
+   "code": "RL-E3",
+   "name": "Những Meme NẶNG Nhất Internet",
+   "meme": "https://www.youtube.com/watch?v=rp7Bx54s-BM (1,1 triệu)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-meme-nang-nhat-internet",
+    "name": "Những Meme NẶNG Nhất Internet",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "đùa ngoại hình người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-thu-ma-den-ai-cung-khong",
+   "code": "RL-E4",
+   "name": "Những Thứ Mà Đến AI Cũng Không Thể Tạo",
+   "meme": "https://www.youtube.com/watch?v=gTyuj2LbtPs · \"Những reels mà AI không thể tạo\": https://www.youtube.com/watch?v=Er0iTS0899U",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-thu-ma-den-ai-cung-khong",
+    "name": "Những Thứ Mà Đến AI Cũng Không Thể Tạo",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường (meme ngập nước), mặt nhận ra được; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "tiktok-da-bi-fan-mu-xam-chiem",
+   "code": "RL-E5",
+   "name": "Tiktok Đã Bị Fan MU Xâm Chiếm",
+   "meme": "https://www.youtube.com/watch?v=cF0L-tbGDog (1,2 triệu). *Chỉ đùa về cộng đồng fan, không nhắm cầu thủ.*",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-da-bi-fan-mu-xam-chiem",
+    "name": "Tiktok Đã Bị Fan MU Xâm Chiếm",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tiktok-da-bi-fan-mu-xam-chiem-1.webp",
+     "url": "https://i.ytimg.com/vi/cF0L-tbGDog/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=cF0L-tbGDog",
+     "license": "thumbnail video kênh ACN",
+     "note": "Đã xem: người đội tóc giả cạnh Bocchi, có thể là ACN; cần xác nhận. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": "https://www.youtube.com/@ACN2511",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33838,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
