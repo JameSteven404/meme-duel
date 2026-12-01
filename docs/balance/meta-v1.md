@@ -66,7 +66,7 @@ Với các lá dùng chung quá tốt, ưu tiên giới hạn số bản thay v�
 | Mã Đề Thách Đố (SV-19) | Sinh Viên, exp-01 | **1** | Floodgate chung. Dùng cùng Tắt Bình Luận + Cấm Sủa Bậy là khoá cứng bộ combo. |
 | Tắt Bình Luận (N3) | Trung lập, exp-01 | **1** | Như trên. |
 | Cấm Sủa Bậy (PN6) | Trung lập, exp-02 | **1** | Như trên. |
-| Giường Nổ Trong Nether (MN10) | Hệ Khối, exp-32 | **1** | Dọn sân bộ token/gọi đông. Ghi chú cũ nói "1 bản" nhưng trên lá chưa ghi. |
+| Giường Nổ Trong Nether (MN10) | Hệ Khối, exp-32 | **1** | Dọn sân bộ token/gọi đông. Trên lá đã ghi sẵn "1 bản" từ trước. |
 | Mèo Ngồi Lên Laptop (MEO-10) | Mèo, exp-01 | **2** | Hand trap chặn bốc/tìm bài, không cần Mèo. |
 | Comeback! (HL12) | Hallyu, exp-23 | **2** | +30%, lá không thể thiếu của hệ. |
 | Live! (PJ18) | Project Sekai, exp-11 | **2** | +20%, gọi 2 quái, có 1 Tuner từ bộ. |
@@ -96,7 +96,9 @@ Lá yếu thật nên xem lại nếu có lượt sau: CE1-SV4 (−56%), CE1-CKG
 
 ## 5. Đề xuất của lượt này
 
-Có 64 đề xuất **Chờ áp** trong `scores-expansion.md`, gửi tới các phiên sau:
+**Trạng thái: 64/64 đã áp** (cùng ngày). Commit: 64ff42d (500BRO), 3c6e088 (ACN), 5e61a51 (Murica), f724c75 (Đấu Đồ + Hallyu), 3e4ea97 (One Piece), 18654c9 (card-expansion-2), 29fecfe (JoJo/Naruto), 3599b9f (card-expansion). Giới hạn bản được viết thống nhất trên lá là "Bộ bài chỉ được có 1 bản lá này." hoặc "Bộ bài chỉ được có tối đa 2 bản lá này." Sau khi áp, Hệ Ngọt lên trung bình −16%, nhưng vẫn ở tier C.
+
+Danh sách đề xuất theo phiên:
 - **card-expansion:** BR-16, N3, N9, N21, MEO-10, PN1, PN6, PN7, PN28, CP3, CP15, CP42, RP6, CQ1, DO3, DO4, DO7, PT9, PT11, PT19, NG11, NG12, NG13, NG16, NG19, F1-16, F1-28, F1-E2, SV-12, SV-19, TT-15, TT-16, TT-E3, MN10.
 - **card-expansion-2:** VC4, VC6, VC25, CW12, CW22, PJ18, PJ21, GI17, PK2, PK11.
 - **card-expansion-3:** DD2, DD4, DD13, DD14, DD23, HL12, HL20.

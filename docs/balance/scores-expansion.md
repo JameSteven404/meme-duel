@@ -25,7 +25,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | BR-13 | Cá Rô Cầm Dép Lào | Q L1 | 700 | 700 | 0% | — | 700 | 0% | ổn |
 | BR-14 | Lò Đúc Brainrot AI | Phép field | 650 | 600 | -8% | — | 600 | -8% | ổn |
 | BR-15 | Bảy Câu Prompt | Phép fusion | 700 | 700 | 0% | Lá ghi Phép Thường (Dung hợp tiếp xúc không phải phép Dung hợp) nhưng làm đúng việc của phép Dung hợp: chấm theo ngân sách Phép Dung hợp (700). | 700 | 0% | ổn |
-| BR-16 | Đọc Tên Ba Lần | Phép normal | 500 | 631 | +26% | **Chờ áp:** Vẫn +26% sau khi thành Phép Thường, tối đa 2, mỗi lượt 1 lá. Thêm: "Mỗi mặt sấp: bạn mất 200 LP." → sau khi áp: 556 (+11%) | 631 | +26% | mạnh |
+| BR-16 | Đọc Tên Ba Lần | Phép normal | 500 | 631 | +26% | Đã áp ở 3599b9f: Vẫn +26% sau khi thành Phép Thường, tối đa 2, mỗi lượt 1 lá. Thêm: "Mỗi mặt sấp: bạn mất 200 LP." | 556 | +11% | ổn |
 | BR-17 | Tay Chụm Kiểu Ý | Bẫy normal | 550 | 525 | -5% | — | 525 | -5% | ổn |
 | BR-18 | Thuật Toán Đề Xuất | Phép continuous | 650 | 600 | -8% | — | 600 | -8% | ổn |
 | BR-19 | Brainrot Lây Lan | Bẫy continuous | 650 | 700 | +8% | — | 700 | +8% | ổn |
@@ -93,7 +93,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | MEO-7 | Mèo Trọc Bingus | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
 | MEO-8 | Mèo Đẩy Ly Khỏi Bàn | Q L4 | 2500 | 2750 | +10% | — | 2750 | +10% | ổn |
 | MEO-9 | Mèo Chất Lỏng | Q L3 | 1900 | 1950 | +3% | — | 1950 | +3% | ổn |
-| MEO-10 | Mèo Ngồi Lên Laptop | Q L2 | 1300 | 1450 | +12% | **Chờ áp:** Meta: hand trap không cần Mèo, mọi bộ đều chèn → **Giới hạn 2 bản**. → sau khi áp: 1450 (+12%) | 1450 | +12% | ổn |
+| MEO-10 | Mèo Ngồi Lên Laptop | Q L2 | 1300 | 1450 | +12% | Đã áp ở 3599b9f: Meta: hand trap không cần Mèo, mọi bộ đều chèn → **Giới hạn 2 bản**. | 1450 | +12% | ổn |
 | MEO-11 | Mèo Lắc Đầu Theo Nhạc | Q L4 | 2500 | 2890 | +16% | +16%: tăng mạnh khi đông Mèo; theo dõi. | 2890 | +16% | mạnh |
 | MEO-12 | Hoàng Thượng Ngủ Trưa | Q L5 | 3000 | 3325 | +11% | — | 3325 | +11% | ổn |
 | MEO-13 | Gọi Mãi Không Thèm Quay Lại | Q L3 | 1900 | 2140 | +13% | — | 2140 | +13% | ổn |
@@ -155,14 +155,14 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | SV-9 | Thi Online Treo Thời Khoá Biểu | Q L2 | 1300 | 1650 | +27% | +27% vì lá 2 sao ngân sách nhỏ; tường thủ, giữ. | 1650 | +27% | mạnh |
 | SV-10 | Giảng Đường | Phép field | 650 | 750 | +15% | — | 750 | +15% | ổn |
 | SV-11 | Bảo Vệ Đồ Án | Phép ritual | 700 | 600 | -14% | — | 600 | -14% | ổn |
-| SV-12 | Nộp Bài Lúc 23:59 | Phép quickplay | 450 | 550 | +22% | **Chờ áp:** Vẫn +22% sau khi giới hạn ≤6 sao, mỗi lượt 1 lá: lá trụ của hệ (gọi Nghi lễ ở lượt đối thủ không mất quái). Giới hạn 2 bản/bộ. → sau khi áp: 550 (+22%) | 550 | +22% | mạnh |
+| SV-12 | Nộp Bài Lúc 23:59 | Phép quickplay | 450 | 550 | +22% | Đã áp ở 3599b9f: Vẫn +22% sau khi giới hạn ≤6 sao, mỗi lượt 1 lá: lá trụ của hệ (gọi Nghi lễ ở lượt đối thủ không mất quái). Giới hạn 2 bản/bộ. | 550 | +22% | mạnh |
 | SV-13 | Học Lại | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
 | SV-14 | 24 Giờ Trước Khi Thi | Phép normal | 500 | 500 | 0% | Đã 1 bản/bộ. | 500 | 0% | ổn |
 | SV-15 | Phao Thi | Phép equip | 500 | 460 | -8% | — | 460 | -8% | ổn |
 | SV-16 | Cô Ơi Em Ốm | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); bẫy phòng thủ rẻ, giữ. | 450 | -18% | yếu |
 | SV-17 | Qua Môn | Bẫy normal | 550 | 660 | +20% | — | 660 | +20% | mạnh |
 | SV-18 | Tạch Môn | Bẫy normal | 550 | 540 | -2% | — | 540 | -2% | ổn |
-| SV-19 | Mã Đề Thách Đố | Bẫy continuous | 650 | 500 | -23% | **Chờ áp:** Meta: floodgate chung, cùng Tắt Bình Luận + Cấm Sủa Bậy khoá cứng bộ combo → **Giới hạn 1 bản**. → sau khi áp: 500 (-23%) | 500 | -23% | yếu |
+| SV-19 | Mã Đề Thách Đố | Bẫy continuous | 650 | 500 | -23% | Đã áp ở 3599b9f: Meta: floodgate chung, cùng Tắt Bình Luận + Cấm Sủa Bậy khoá cứng bộ combo → **Giới hạn 1 bản**. | 500 | -23% | yếu |
 | SV-20 | Kiểm Tra 15 Phút Đột Xuất | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | SV-R1 | Thủ Khoa | Nghi lễ L8 | 4505 | 4700 | +4% | — | 4700 | +4% | ổn |
 | SV-R2 | Đồ Án 10 Điểm | Nghi lễ L6 | 3825 | 3925 | +3% | — | 3925 | +3% | ổn |
@@ -218,15 +218,15 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | TT-12 | Hợp Đồng Hôn Nhân Một Năm | Phép equip | 500 | 700 | +40% | Vẫn +40%: lá tuyệt chiêu của hệ, đã giới hạn 1 bản/bộ (giới hạn là bản sửa). Giữ. | 700 | +40% | RẤT MẠNH |
 | TT-13 | Thẻ Đen Không Hạn Mức | Phép continuous | 650 | 650 | 0% | — | 650 | 0% | ổn |
 | TT-14 | Tập Đoàn Đa Quốc Gia | Phép field | 650 | 578 | -11% | — | 578 | -11% | ổn |
-| TT-15 | Ký Séc | Phép quickplay | 450 | 425 | -6% | **Chờ áp:** Meta: Phép Nhanh phá 1 lá không cần quái Tổng Tài → staple cho mọi bộ. **Giới hạn 1 bản** (giữ nguyên hiệu ứng). → sau khi áp: 425 (-6%) | 425 | -6% | ổn |
-| TT-16 | Thu Mua Công Ty | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20%. Thêm: quái Tổng Tài gọi bằng cách này không thể tấn công lượt đó. → sau khi áp: 500 (0%) | 600 | +20% | mạnh |
+| TT-15 | Ký Séc | Phép quickplay | 450 | 425 | -6% | Đã áp ở 3599b9f: Meta: Phép Nhanh phá 1 lá không cần quái Tổng Tài → staple cho mọi bộ. **Giới hạn 1 bản** (giữ nguyên hiệu ứng). | 425 | -6% | ổn |
+| TT-16 | Thu Mua Công Ty | Phép normal | 500 | 600 | +20% | Đã áp ở 3599b9f: Vẫn +20%. Thêm: quái Tổng Tài gọi bằng cách này không thể tấn công lượt đó. | 500 | 0% | ổn |
 | TT-17 | Đừng Khinh Thiếu Niên Nghèo | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | TT-18 | Cái Tát Giữa Tiệc Đính Hôn | Bẫy normal | 550 | 595 | +8% | — | 595 | +8% | ổn |
 | TT-19 | Phong Sát | Bẫy normal | 550 | 455 | -17% | — | 455 | -17% | yếu |
 | TT-20 | Hôn Ước Từ Nhỏ | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | TT-E1 | Hội Đồng Quản Trị | Link-3 | 3300 | 3100 | -6% | — | 3100 | -6% | ổn |
 | TT-E2 | Bá Đạo Tổng Tài | Xyz R6 | 5780 | 5100 | -12% | — | 5100 | -12% | ổn |
-| TT-E3 | Cặp Đôi Ngôn Tình | Fusion L8 tiếp xúc | 5767 | 4490 | -22% | **Chờ áp:** Yếu (−22%): Dung hợp tiếp xúc tế 1 Tổng Tài (thường 5+ sao) + 1 lá đích danh. Thêm: "Khi được triệu hồi: thêm 1 quái Tổng Tài từ bộ lên tay" ("về chung một nhà"). → sau khi áp: 4940 (-14%) | 4490 | -22% | yếu |
+| TT-E3 | Cặp Đôi Ngôn Tình | Fusion L8 tiếp xúc | 5767 | 4490 | -22% | Đã áp ở 3599b9f: Yếu (−22%): Dung hợp tiếp xúc tế 1 Tổng Tài (thường 5+ sao) + 1 lá đích danh. Thêm: "Khi được triệu hồi: thêm 1 quái Tổng Tài từ bộ lên tay" ("về chung một nhà"). | 4940 | -14% | ổn |
 | TT-E4 | Trợ Lý Đặc Biệt | Link-2 | 2200 | 1950 | -11% | — | 1950 | -11% | ổn |
 | TT-E5 | Truy Thê Hoả Táng Tràng | Synchro L9 | 4675 | 4825 | +3% | Hệ Tổng Tài không có Tuner: cần Tuner hệ khác (Con Sen, Toang). | 4825 | +3% | ổn |
 
@@ -266,13 +266,13 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 |---|---|---|---|---|---|---|---|---|---|
 | N1 | Thả Haha | Bẫy counter | 500 | 450 | -10% | — | 450 | -10% | ổn |
 | N2 | Tin Nhắn Đã Thu Hồi | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
-| N3 | Tắt Bình Luận | Phép continuous | 650 | 600 | -8% | **Chờ áp:** Meta: floodgate chung → **Giới hạn 1 bản**. → sau khi áp: 600 (-8%) | 600 | -8% | ổn |
+| N3 | Tắt Bình Luận | Phép continuous | 650 | 600 | -8% | Đã áp ở 3599b9f: Meta: floodgate chung → **Giới hạn 1 bản**. | 600 | -8% | ổn |
 | N4 | Hỏi Câu Nào Khó Câu Đó | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
 | N5 | Thắng Đời | Q L4 | 2500 | 2570 | +3% | — | 2570 | +3% | ổn |
 | N6 | Thua Đời | Q L3 | 1900 | 1996 | +5% | — | 1996 | +5% | ổn |
 | N7 | Aura Farming | Q L4 | 2500 | 2720 | +9% | — | 2720 | +9% | ổn |
 | N8 | Bốc Trúng Sít Rịt | Phép normal | 500 | 560 | +12% | Đã có "mỗi lượt 1 lá có tên này" (máy đào bài cho bộ Phong Ấn). | 560 | +12% | ổn |
-| N9 | Plus Ultra | Phép quickplay | 450 | 360 | -20% | **Chờ áp:** Yếu (−20%). +2000 → +2500 ATK. → sau khi áp: 450 (0%) | 360 | -20% | yếu |
+| N9 | Plus Ultra | Phép quickplay | 450 | 360 | -20% | Đã áp ở 3599b9f: Yếu (−20%). +2000 → +2500 ATK. | 450 | 0% | ổn |
 | N10 | Cơm Nước Gì Chưa Người Đẹp? | Q L3 | 1900 | 1800 | -5% | — | 1800 | -5% | ổn |
 | N11 | Fen Ơi | Q L2 | 1300 | 1400 | +8% | — | 1400 | +8% | ổn |
 | N12 | Clanker | Bẫy normal | 550 | 510 | -7% | Đánh được cả token Hội AE và Con Sen của Mèo, không chỉ Brainrot; chấp nhận vì là lá khắc chế chung cho bộ token. | 510 | -7% | ổn |
@@ -284,7 +284,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | N18 | Bay Màu | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | N19 | 100 Người Đấu 1 Khỉ Đột | Phép normal | 500 | 450 | -10% | Đã có: Token "Người" không làm nguyên liệu Extra Deck. Điểm thấp vì token 1 sao chỉ còn là tường/vật tế. | 450 | -10% | ổn |
 | N20 | Một Con Khỉ Đột | Q L8 | 4200 | 4750 | +13% | — | 4750 | +13% | ổn |
-| N21 | Đi Bão | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20%. +300 → +200 ATK. → sau khi áp: 510 (+2%) | 600 | +20% | mạnh |
+| N21 | Đi Bão | Phép normal | 500 | 600 | +20% | Đã áp ở 3599b9f: Vẫn +20%. +300 → +200 ATK. | 510 | +2% | ổn |
 | N22 | Bàn Nhậu Thiếu Một Người | Q L3 | 1900 | 1750 | -8% | — | 1750 | -8% | ổn |
 
 <details><summary>Chi tiết giá Bổ sung hệ cũ (expansion-01 §10)</summary>
@@ -338,13 +338,13 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
-| PN1 | OK. | Phép quickplay | 450 | 375 | -17% | **Chờ áp:** Hơi yếu (−17%). Điều kiện → "tay bạn có tối đa 2 lá khác". → sau khi áp: 450 (0%) | 375 | -17% | yếu |
+| PN1 | OK. | Phép quickplay | 450 | 375 | -17% | Đã áp ở 3599b9f: Hơi yếu (−17%). Điều kiện → "tay bạn có tối đa 2 lá khác". | 450 | 0% | ổn |
 | PN2 | Đỡ Đòn Đẩy Hướng | Bẫy counter | 500 | 540 | +8% | — | 540 | +8% | ổn |
 | PN3 | Tam Giác Biết Tuốt | Phép normal | 500 | 465 | -7% | — | 465 | -7% | ổn |
 | PN4 | Keo Dán Mắt | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
 | PN5 | Điện Thoại Cục Gạch Bất Tử | Q L2 | 1300 | 1150 | -12% | — | 1150 | -12% | ổn |
-| PN6 | Cấm Sủa Bậy | Bẫy continuous | 650 | 500 | -23% | **Chờ áp:** Meta: floodgate chung → **Giới hạn 1 bản**. → sau khi áp: 500 (-23%) | 500 | -23% | yếu |
-| PN7 | Rơi Não | Phép normal | 500 | 350 | -30% | **Chờ áp:** Yếu (−30%) sau khi cấm lấy lá giới hạn 1 bản và khoá tên lá đó lượt này. Thêm: "Nếu bạn điều khiển quái Toang, thêm tối đa 2 Phép khác tên". → sau khi áp: 525 (+5%) | 350 | -30% | yếu |
+| PN6 | Cấm Sủa Bậy | Bẫy continuous | 650 | 500 | -23% | Đã áp ở 3599b9f: Meta: floodgate chung → **Giới hạn 1 bản**. | 500 | -23% | yếu |
+| PN7 | Rơi Não | Phép normal | 500 | 350 | -30% | Đã áp ở 3599b9f: Yếu (−30%) sau khi cấm lấy lá giới hạn 1 bản và khoá tên lá đó lượt này. Thêm: "Nếu bạn điều khiển quái Toang, thêm tối đa 2 Phép khác tên". | 525 | +5% | ổn |
 | PN8 | Né Cực Mạnh | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
 | PN9 | Xoá Ký Ức | Phép quickplay | 450 | 250 | -44% | Lá tech (−44%), khắc chế Phong Ấn; giữ. | 250 | -44% | RẤT YẾU |
 | PN10 | Cầm Chữ L Về | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
@@ -365,7 +365,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PN25 | Chống Rickroll | Phép continuous | 650 | 450 | -31% | Lá tech (−31%); giữ. | 450 | -31% | RẤT YẾU |
 | PN26 | Ngươi Không Được Qua! | Bẫy continuous | 650 | 600 | -8% | — | 600 | -8% | ổn |
 | PN27 | Lợi Thế Địa Hình | Phép continuous | 650 | 660 | +2% | — | 660 | +2% | ổn |
-| PN28 | Lâu Đài Tình Ái | Phép continuous | 650 | 480 | -26% | **Chờ áp:** Yếu (−26%). Thêm: "Khi kích hoạt: đặt 1 counter Gạch lên lá này". → sau khi áp: 600 (-8%) | 480 | -26% | yếu |
+| PN28 | Lâu Đài Tình Ái | Phép continuous | 650 | 480 | -26% | Đã áp ở 3599b9f: Yếu (−26%). Thêm: "Khi kích hoạt: đặt 1 counter Gạch lên lá này". | 600 | -8% | ổn |
 | PN29 | Bạt Tai Thập Bát Chưởng | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
 | PN30 | IQ Căng Cực | Q L4 | 2500 | 2300 | -8% | — | 2300 | -8% | ổn |
 | PN31 | Lưu Về Máy | Phép continuous | 650 | 675 | +4% | — | 675 | +4% | ổn |
@@ -412,7 +412,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 |---|---|---|---|---|---|---|---|---|---|
 | CP1 | Pikachu Ngạc Nhiên | Q L3 | 1900 | 2160 | +14% | Phiên dedup đã đổi hiệu ứng (không còn phá quái); điểm tính theo bản mới. | 2160 | +14% | ổn |
 | CP2 | BọT bIểN cHế NhẠo | Phép quickplay | 450 | 480 | +7% | — | 480 | +7% | ổn |
-| CP3 | Trí Tưởng Tượng | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20% (token nửa chỉ số của quái 7–8 sao vẫn là 2 vật tế / nguyên liệu cùng sao). Chỉ chọn quái **Hội AE** của bạn. → sau khi áp: 480 (-4%) | 600 | +20% | mạnh |
+| CP3 | Trí Tưởng Tượng | Phép normal | 500 | 600 | +20% | Đã áp ở 3599b9f: Vẫn +20% (token nửa chỉ số của quái 7–8 sao vẫn là 2 vật tế / nguyên liệu cùng sao). Chỉ chọn quái **Hội AE** của bạn. | 480 | -4% | ổn |
 | CP4 | Mình Wumbo, Bạn Wumbo | Phép quickplay | 450 | 540 | +20% | +20%: chỉ 1 lượt; chấp nhận. | 540 | +20% | mạnh |
 | CP5 | Mực Ngồi Cửa Sổ | Q L4 | 2500 | 2580 | +3% | — | 2580 | +3% | ổn |
 | CP6 | Mực Đẹp Trai | Q L7 | 3800 | 3950 | +4% | — | 3950 | +4% | ổn |
@@ -424,7 +424,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | CP12 | Big Chungus | Q L4 | 2500 | 2200 | -12% | — | 2200 | -12% | ổn |
 | CP13 | Feels Good Man | Q L4 | 2500 | 2338 | -6% | — | 2338 | -6% | ổn |
 | CP14 | Ếch Buồn | Q L1 | 700 | 615 | -12% | — | 615 | -12% | ổn |
-| CP15 | Nhưng Đó Không Phải Việc Của Tôi | Phép continuous | 650 | 530 | -18% | **Chờ áp:** Yếu (−18%). "1 lần/lượt" → "tối đa 2 lần mỗi lượt". → sau khi áp: 690 (+6%) | 530 | -18% | yếu |
+| CP15 | Nhưng Đó Không Phải Việc Của Tôi | Phép continuous | 650 | 530 | -18% | Đã áp ở 3599b9f: Yếu (−18%). "1 lần/lượt" → "tối đa 2 lần mỗi lượt". | 690 | +6% | ổn |
 | CP16 | Mèo Cau Có | Q L3 | 1900 | 2075 | +9% | — | 2075 | +9% | ổn |
 | CP17 | Mèo Cầu Vồng Bánh Quy | Q L3 | 1900 | 2100 | +11% | — | 2100 | +11% | ổn |
 | CP18 | Mèo Tom Cười Nham Hiểm | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
@@ -467,12 +467,12 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | RP3 | Ngồi Chờ Một Mình | Q L4 | 2500 | 2320 | -7% | — | 2320 | -7% | ổn |
 | RP4 | Bảnh Ơi | Q L4 | 2500 | 2500 | 0% | Phiên dedup đổi hiệu ứng (437cad9). | 2500 | 0% | ổn |
 | RP5 | Cháo Gà Nguyên Lông | Phép normal | 500 | 480 | -4% | Gửi Toang **chọn** từ bộ tính 300 như "Bay Màu" (không phải lá trên cùng 150). | 480 | -4% | ổn |
-| RP6 | Bugatti Màu Gì? | Phép normal | 500 | 350 | -30% | **Chờ áp:** Yếu (−30%). Thêm: "Lượt này bạn có thể Tribute Summon thêm 1 lần quái Tổng Tài" ("khoe xe xong đi mua công ty"). → sau khi áp: 560 (+12%) | 350 | -30% | yếu |
+| RP6 | Bugatti Màu Gì? | Phép normal | 500 | 350 | -30% | Đã áp ở 3599b9f: Yếu (−30%). Thêm: "Lượt này bạn có thể Tribute Summon thêm 1 lần quái Tổng Tài" ("khoe xe xong đi mua công ty"). | 560 | +12% | ổn |
 | RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
 | RP8 | Giọng Trầm Bất Thường | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%). Rủi ro combo: mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương). Theo dõi; nếu thành vấn đề thì thêm "không dùng tên mượn cho nguyên liệu". | 300 | -33% | RẤT YẾU |
 | RP9 | Cười Mỉm Và Im Lặng | Q L3 | 1900 | 2050 | +8% | Phiên dedup đổi hiệu ứng (437cad9). | 2050 | +8% | ổn |
 | RP10 | Bán Cho Tôi Cây Bút Này | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
-| CQ1 | Concert quốc gia | Phép normal | 500 | 420 | -16% | **Chờ áp:** Hơi yếu (−16%). Điều kiện 3 → 2 quái Hội AE. → sau khi áp: 510 (+2%) | 420 | -16% | yếu |
+| CQ1 | Concert quốc gia | Phép normal | 500 | 420 | -16% | Đã áp ở 3599b9f: Hơi yếu (−16%). Điều kiện 3 → 2 quái Hội AE. | 510 | +2% | ổn |
 
 <details><summary>Chi tiết giá Mở rộng 03 — người thật (RP) và concert (CQ)</summary>
 
@@ -496,11 +496,11 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 |---|---|---|---|---|---|---|---|---|---|
 | DO1 | "Doraemon Ơi!" | Q L2 | 1300 | 1125 | -13% | — | 1125 | -13% | ổn |
 | DO2 | Doraemon Lục Túi | Q L4 | 2500 | 2565 | +3% | — | 2565 | +3% | ổn |
-| DO3 | Nobita Ngủ Trong 0,93 Giây | Q L1 | 700 | 900 | +29% | **Chờ áp:** Vẫn +29% vì ngân sách 1 sao nhỏ. DEF 1000 → 600. → sau khi áp: 700 (0%) | 900 | +29% | mạnh |
-| DO4 | "Của Mày Là Của Tao" | Q L5 | 3000 | 3150 | +5% | **Chờ áp:** Combo chéo: cướp "Hợp Đồng Hôn Nhân" = giữ luôn quái đang bị mượn. Thêm: "không chọn được lá đang chiếm quyền điều khiển một quái". → sau khi áp: 3150 (+5%) | 3150 | +5% | ổn |
+| DO3 | Nobita Ngủ Trong 0,93 Giây | Q L1 | 700 | 900 | +29% | Đã áp ở 3599b9f: Vẫn +29% vì ngân sách 1 sao nhỏ. DEF 1000 → 600. | 700 | 0% | ổn |
+| DO4 | "Của Mày Là Của Tao" | Q L5 | 3000 | 3150 | +5% | Đã áp ở 3599b9f: Combo chéo: cướp "Hợp Đồng Hôn Nhân" = giữ luôn quái đang bị mượn. Thêm: "không chọn được lá đang chiếm quyền điều khiển một quái". | 3150 | +5% | ổn |
 | DO5 | Buổi Hoà Nhạc Của Chaien | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | DO6 | Xeko Khoe Đồ Chơi Mới | Q L3 | 1900 | 1820 | -4% | Phiên dedup đổi hiệu ứng (437cad9). | 1820 | -4% | ổn |
-| DO7 | Cánh Cửa Thần Kỳ | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20%. Thêm: "Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái tag `doraemon`". → sau khi áp: 500 (0%) | 600 | +20% | mạnh |
+| DO7 | Cánh Cửa Thần Kỳ | Phép normal | 500 | 600 | +20% | Đã áp ở 3599b9f: Vẫn +20%. Thêm: "Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái tag `doraemon`". | 500 | 0% | ổn |
 | DO8 | Chong Chóng Tre | Phép equip | 500 | 600 | +20% | +20%: chấp nhận. | 600 | +20% | mạnh |
 | DO9 | Bánh Mì Trí Nhớ | Phép normal | 500 | 550 | +10% | — | 550 | +10% | ổn |
 | DO10 | Cỗ Máy Thời Gian | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
@@ -550,7 +550,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | CP39 | Vịt Đau Đầu | Q L2 | 1300 | 1360 | +5% | — | 1360 | +5% | ổn |
 | CP40 | Lại Thất Bại Rồi! | Bẫy continuous | 650 | 600 | -8% | — | 600 | -8% | ổn |
 | CP41 | Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
-| CP42 | "Nah, I'd Win" | Phép quickplay | 450 | 350 | -22% | **Chờ áp:** Yếu (−22%). Vế "chém đôi" chỉ kéo dài tới hết lượt kế tiếp của đối thủ (không vĩnh viễn). → sau khi áp: 450 (0%) | 350 | -22% | yếu |
+| CP42 | "Nah, I'd Win" | Phép quickplay | 450 | 350 | -22% | Đã áp ở 3599b9f: Yếu (−22%). Vế "chém đôi" chỉ kéo dài tới hết lượt kế tiếp của đối thủ (không vĩnh viễn). | 450 | 0% | ổn |
 | CP43 | Bành Trướng Lãnh Địa | Phép field | 650 | 700 | +8% | — | 700 | +8% | ổn |
 | CP44 | Lùi Vào Bụi Cây | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%); giữ. | 300 | -33% | RẤT YẾU |
 | CP45 | Wubba Lubba Dub Dub | Phép normal | 500 | 463 | -7% | — | 463 | -7% | ổn |
@@ -640,9 +640,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PT6 | Siêu Bá Khí | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
 | PT7 | Cảnh Tượng Thực Tế Khi Đi Học | Phép continuous | 650 | 675 | +4% | — | 675 | +4% | ổn |
 | PT8 | Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì | Q L3 | 1900 | 1100 | -42% | Lá tech (−42%): tường + khắc chế bỏ bài (Còn cái nịt, Tam Giác Biết Tuốt); giữ. | 1100 | -42% | RẤT YẾU |
-| PT9 | Làm Ơn Đừng Làm Vậy | Bẫy counter | 500 | 320 | -36% | **Chờ áp:** Rất yếu (−36%), lá tech chống phá hàng loạt. Thêm: "rồi bạn bốc 1 lá". → sau khi áp: 480 (-4%) | 320 | -36% | RẤT YẾU |
+| PT9 | Làm Ơn Đừng Làm Vậy | Bẫy counter | 500 | 320 | -36% | Đã áp ở 3599b9f: Rất yếu (−36%), lá tech chống phá hàng loạt. Thêm: "rồi bạn bốc 1 lá". | 480 | -4% | ổn |
 | PT10 | Hiểu Rồi! Đừng Nói Nữa | Bẫy continuous | 650 | 550 | -15% | — | 550 | -15% | ổn |
-| PT11 | Nước Đi Hay Đấy | Bẫy continuous | 650 | 540 | -17% | **Chờ áp:** Hơi yếu (−17%). Bỏ ràng buộc "cùng loại": thêm 1 lá bất kỳ từ bộ. → sau khi áp: 630 (-3%) | 540 | -17% | yếu |
+| PT11 | Nước Đi Hay Đấy | Bẫy continuous | 650 | 540 | -17% | Đã áp ở 3599b9f: Hơi yếu (−17%). Bỏ ràng buộc "cùng loại": thêm 1 lá bất kỳ từ bộ. | 630 | -3% | ổn |
 | PT12 | Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe | Phép normal | 500 | 550 | +10% | — | 550 | +10% | ổn |
 | PT13 | Uống Miếng Nước Đi Rồi Sủa Tiếp | Bẫy normal | 550 | 510 | -7% | — | 510 | -7% | ổn |
 | PT14 | Đùa Tí, Làm Gì Căng | Phép quickplay | 450 | 500 | +11% | Không quá mạnh (+11%): quái vẫn bị phá trong chiến đấu, chỉ chặn sát thương, và áp cho cả hai bên. Giữ. | 500 | +11% | ổn |
@@ -650,7 +650,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PT16 | Đấm Làm Đau Con Hả? Cho Chừa Luôn | Phép quickplay | 450 | 275 | -39% | Lá tech (−39%); giữ. | 275 | -39% | RẤT YẾU |
 | PT17 | Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
 | PT18 | Mày Nói J Cơ?? | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
-| PT19 | Nói Thế Thì Chịu | Phép quickplay | 450 | 360 | -20% | **Chờ áp:** Yếu (−20%). Ngưỡng 2000 → 3000 LP (vẫn 1 lần/ván, 1 bản/bộ). → sau khi áp: 450 (0%) | 360 | -20% | yếu |
+| PT19 | Nói Thế Thì Chịu | Phép quickplay | 450 | 360 | -20% | Đã áp ở 3599b9f: Yếu (−20%). Ngưỡng 2000 → 3000 LP (vẫn 1 lần/ván, 1 bản/bộ). | 450 | 0% | ổn |
 | PT20 | Kiến Thức Kì Quái Này Đã Được Tiếp Thu | Q L3 | 1900 | 2050 | +8% | — | 2050 | +8% | ổn |
 | PT21 | Ọe Ọe Ọe Tao Ói Nè | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | PT22 | Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng | Q L4 | 2500 | 2720 | +9% | — | 2720 | +9% | ổn |
@@ -906,15 +906,15 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | NG8 | Thắng Ngọt Sybau | Bẫy normal | 550 | 600 | +9% | Đã áp: thêm bốc 1. | 600 | +9% | ổn |
 | NG9 | Full HD Không Che | Phép normal | 500 | 350 | -30% | Yếu (−30%); lá thông tin, giữ. | 350 | -30% | yếu |
 | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép quickplay | 450 | 300 | -33% | −33%, lá tình huống; giữ. | 300 | -33% | RẤT YẾU |
-| NG11 | Album "Ngọt" (2016) | Phép continuous | 650 | 440 | -32% | **Chờ áp:** Hệ Ngọt yếu nhất kho (TB −20%). +300 → **+500 ATK**. → sau khi áp: 600 (-8%) | 440 | -32% | RẤT YẾU |
-| NG12 | Album "Ng'bthg" (2017) | Phép continuous | 650 | 350 | -46% | **Chờ áp:** Hệ Ngọt yếu nhất kho. Thêm: "nếu bạn điều khiển từ 3 Album khác tên trở lên, bốc thêm 1 lá" (vẫn 1 lần/lượt). → sau khi áp: 590 (-9%) | 350 | -46% | RẤT YẾU |
-| NG13 | Album "3" (2019) | Phép continuous | 650 | 450 | -31% | **Chờ áp:** Hệ Ngọt yếu nhất kho. Điều kiện 3 Album khác → **2 Album khác**. → sau khi áp: 575 (-12%) | 450 | -31% | RẤT YẾU |
+| NG11 | Album "Ngọt" (2016) | Phép continuous | 650 | 440 | -32% | Đã áp ở 3599b9f: Hệ Ngọt yếu nhất kho (TB −20%). +300 → **+500 ATK**. | 600 | -8% | ổn |
+| NG12 | Album "Ng'bthg" (2017) | Phép continuous | 650 | 350 | -46% | Đã áp ở 3599b9f: Hệ Ngọt yếu nhất kho. Thêm: "nếu bạn điều khiển từ 3 Album khác tên trở lên, bốc thêm 1 lá" (vẫn 1 lần/lượt). | 590 | -9% | ổn |
+| NG13 | Album "3" (2019) | Phép continuous | 650 | 450 | -31% | Đã áp ở 3599b9f: Hệ Ngọt yếu nhất kho. Điều kiện 3 Album khác → **2 Album khác**. | 575 | -12% | ổn |
 | NG14 | Album "Gieo" (2022) | Phép continuous | 650 | 700 | +8% | Đã áp. | 700 | +8% | ổn |
 | NG15 | Em Dạo Này | Phép normal | 500 | 350 | -30% | −30%; giữ. | 350 | -30% | yếu |
-| NG16 | Cho Tôi Đi Theo | Phép quickplay | 450 | 300 | -33% | **Chờ áp:** Đã áp +500/Token; vẫn −33%. Thêm: "Nếu bạn điều khiển 3 Token Kẹo Con: bốc 1 lá". → sau khi áp: 420 (-7%) | 300 | -33% | RẤT YẾU |
+| NG16 | Cho Tôi Đi Theo | Phép quickplay | 450 | 300 | -33% | Đã áp ở 3599b9f: Đã áp +500/Token; vẫn −33%. Thêm: "Nếu bạn điều khiển 3 Token Kẹo Con: bốc 1 lá". | 420 | -7% | ổn |
 | NG17 | Lần Cuối | Bẫy normal | 550 | 270 | -51% | Yếu (−51%); giữ. | 270 | -51% | RẤT YẾU |
 | NG18 | Thấy Chưa | Bẫy normal | 550 | 275 | -50% | −50% trên giấy. Combo với NG14 Gieo đã xử lý ở NG14; sau sửa Gieo thì đối thủ vẫn phá được Token ở lượt sau. | 275 | -50% | RẤT YẾU |
-| NG19 | Không Làm Gì | Phép normal | 500 | 600 | +20% | **Chờ áp:** Đã áp "1 lá/lượt"; vẫn +20% và là lá bốc 2 tự do cho mọi bộ (kể cả Phong Ấn). Thêm: "Chỉ kích hoạt khi bạn điều khiển quái Ngọt". → sau khi áp: 520 (+4%) | 600 | +20% | mạnh |
+| NG19 | Không Làm Gì | Phép normal | 500 | 600 | +20% | Đã áp ở 3599b9f: Đã áp "1 lá/lượt"; vẫn +20% và là lá bốc 2 tự do cho mọi bộ (kể cả Phong Ấn). Thêm: "Chỉ kích hoạt khi bạn điều khiển quái Ngọt". | 520 | +4% | ổn |
 | NG20 | Concert Ngọt | Phép normal | 500 | 525 | +5% | +5%. Ổn khi Token không làm nguyên liệu Link (xem NG2). | 525 | +5% | ổn |
 | NG21 | Feat. | Phép fusion | 700 | 500 | -29% | −29%, lá trụ của hệ; giữ. | 500 | -29% | yếu |
 | NG-E1 | Ban Nhạc Ngọt | Fusion L8 | 8015 | 4525 | -44% | −44% trên giấy (3 nguyên liệu chỉ định đích danh nên ngân sách cao). Album tối đa 4 tên → trần 4000 ATK, không vượt; ổn. | 4525 | -44% | RẤT YẾU |
@@ -977,14 +977,14 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | F1-13 | GP2 Engine, GP2! | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
 | F1-14 | Ghế Phơi Nắng Bên Đường Đua | Q L4 | 2500 | 2413 | -3% | — | 2413 | -3% | ổn |
 | F1-15 | Smooth Operator | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
-| F1-16 | Is It Hammer Time? | Phép quickplay | 450 | 375 | -17% | **Chờ áp:** Đã áp; còn −17%. Bỏ hình phạt −500 ATK ở End Phase. → sau khi áp: 450 (0%) | 375 | -17% | yếu |
+| F1-16 | Is It Hammer Time? | Phép quickplay | 450 | 375 | -17% | Đã áp ở 3599b9f: Đã áp; còn −17%. Bỏ hình phạt −500 ATK ở End Phase. | 450 | 0% | ổn |
 | F1-17 | Simply Lovely | Q L7 | 3800 | 4120 | +8% | — | 4120 | +8% | ổn |
 | F1-18 | Toto Đập Bàn | Bẫy normal | 550 | 440 | -20% | Hơi yếu (−20%); giữ. | 440 | -20% | yếu |
 | F1-19 | Is That Glock? | Phép quickplay | 450 | 300 | -33% | Lá kết liễu hẹp (−33%); giữ. | 300 | -33% | RẤT YẾU |
 | F1-20 | Leclerc Khóc Rồi Đua Tiếp | Q L4 | 2500 | 2588 | +4% | Phiên dedup đổi (f9ee371): bỏ +1000 ATK. | 2588 | +4% | ổn |
 | F1-21 | Vòng Phân Hạng | Phép normal | 500 | 575 | +15% | Đã áp: chỉ cần 1 vật tế. | 575 | +15% | ổn |
 | F1-E1 | Xe Đua Công Thức 1 | Synchro L6 | 3230 | 3540 | +10% | Combo DRS: 3 đòn 2400 chỉ khi đối thủ đông quái hơn, nên thường dùng để dọn sân, khó kết liễu. Giữ. | 3540 | +10% | ổn |
-| F1-E2 | Pit Crew Hai Giây | Synchro L4 | 2210 | 2600 | +18% | **Chờ áp:** Đã áp 1500/1000; vẫn +18% (Synchro 4 sao chỉ cần "1 Tuner + 1 quái" bất kỳ, né hiệu ứng mỗi lượt). ATK 1500 → 1300. → sau khi áp: 2400 (+9%) | 2600 | +18% | mạnh |
+| F1-E2 | Pit Crew Hai Giây | Synchro L4 | 2210 | 2600 | +18% | Đã áp ở 3599b9f: Đã áp 1500/1000; vẫn +18% (Synchro 4 sao chỉ cần "1 Tuner + 1 quái" bất kỳ, né hiệu ứng mỗi lượt). ATK 1500 → 1300. | 2400 | +9% | ổn |
 | F1-E3 | Drive To Survive | Synchro L7 | 3740 | 4350 | +16% | +16%: đúng ngưỡng; giữ. | 4350 | +16% | mạnh |
 | F1-E4 | Nhà Vô Địch Thế Giới | Synchro L9 (3 ng.liệu) | 4845 | 4750 | -2% | — | 4750 | -2% | ổn |
 | F1-E5 | Cờ Ca-rô Về Đích | Synchro L8 | 4250 | 3950 | -7% | — | 3950 | -7% | ổn |
@@ -1454,7 +1454,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | F1-25 | Multi 21 | Phép quickplay | 450 | 450 | 0% | Đã áp: quái được cộng chỉ tấn công 1 lần lượt đó (chặn combo DRS / Xe Đua Công Thức 1). | 450 | 0% | ổn |
 | F1-26 | Steiner Trượt Băng | Phép continuous | 650 | 450 | -31% | Lá tech (−31%); giữ. | 450 | -31% | RẤT YẾU |
 | F1-27 | Shoey | Phép normal | 500 | 520 | +4% | — | 520 | +4% | ổn |
-| F1-28 | El Plan | Phép continuous | 650 | 510 | -22% | **Chờ áp:** Đã áp 2 counter; vẫn −22%. Khi kích hoạt: đặt ngay 1 counter Plan. → sau khi áp: 600 (-8%) | 510 | -22% | yếu |
+| F1-28 | El Plan | Phép continuous | 650 | 510 | -22% | Đã áp ở 3599b9f: Đã áp 2 counter; vẫn −22%. Khi kích hoạt: đặt ngay 1 counter Plan. | 600 | -8% | ổn |
 | F1-29 | Bono, My Tyres Are Gone | Bẫy continuous | 650 | 700 | +8% | Đã áp: Bẫy Duy trì, 1 lần/lượt. | 700 | +8% | ổn |
 | F1-30 | Blue Flags! | Bẫy continuous | 650 | 400 | -38% | Hơi yếu (−38%); bản Bẫy của "Ảnh Thẻ Đẹp Trai Nhất Đồn". Giữ. | 400 | -38% | RẤT YẾU |
 
@@ -2481,7 +2481,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | MN7 | Phantom Vì Không Chịu Ngủ | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
 | MN8 | Chết Vì Cát Rơi | Bẫy normal | 550 | 500 | -9% | Đã áp (4858188). −9%, ổn. | 500 | -9% | ổn |
 | MN9 | Rơi Vào Lava Mất Hết Đồ | Phép quickplay | 450 | 488 | +8% | Bản đã áp (95a8bf8). +8%, ổn. | 488 | +8% | ổn |
-| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | **Chờ áp:** Meta: dọn sân bộ token/gọi đông, ghi chú cũ "1 bản" chưa có trên lá → **Giới hạn 1 bản**. → sau khi áp: 175 (-65%) | 175 | -65% | RẤT YẾU |
+| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | Đã áp ở 3599b9f: Meta: dọn sân bộ token/gọi đông, ghi chú cũ "1 bản" chưa có trên lá → **Giới hạn 1 bản**. | 175 | -65% | RẤT YẾU |
 | MN11 | Cảm Biến Sculk | Bẫy continuous | 650 | 540 | -17% | Đã áp (4858188): thêm Đào 1 khi kích hoạt. −17%, nguồn Khoáng chậm có chủ ý (khỏi đẩy nhanh Herobrine); giữ. | 540 | -17% | yếu |
 | MN12 | Cổng Nether | Phép fusion | 700 | 730 | +4% | Phép Thường Dung hợp, chấm theo ngân sách Phép Dung hợp (700). +4%, ổn: bản "Bàn Chế Tạo" dùng 1 lần, không đá ô Phép Sân. | 730 | +4% | ổn |
 | MN13 | Warden | Fusion L10 | 6460 | 5620 | -13% | Bản 736426a: cấm Token, "Noob Vàng" và Khoáng làm nguyên liệu → phải dùng đủ 3 quái Khối thật + Bàn Chế Tạo/Cổng Nether (~4 lá). −13%, không còn đường gọi rẻ. Gỡ được bằng chiến đấu ≥3500 hoặc lá không chọn mục tiêu. Giữ. | 5620 | -13% | ổn |
@@ -2900,25 +2900,25 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
 |---|---|---|---|---|
-| Brainrot | 32 | 0% | 6 → 6 | 1 |
+| Brainrot | 32 | -1% | 6 → 5 | 1 |
 | Mèo Meme | 25 | +8% | 2 → 2 | 1 |
 | Sinh Viên | 25 | 0% | 5 → 5 | 2 |
-| Tổng Tài | 25 | +3% | 4 → 4 | 3 |
-| Bổ sung hệ cũ (expansion-01 §10) | 22 | -1% | 3 → 3 | 3 |
+| Tổng Tài | 25 | +2% | 4 → 2 | 3 |
+| Bổ sung hệ cũ (expansion-01 §10) | 22 | -1% | 3 → 1 | 3 |
 | Liên kết chéo mới (expansion-01 §10b) | 5 | +6% | 1 → 1 | 0 |
-| Mở rộng 02 (PN) | 31 | -7% | 9 → 9 | 4 |
-| Mở rộng 03 — nhân vật có bản quyền (CP) | 21 | +6% | 6 → 6 | 2 |
-| Mở rộng 03 — người thật (RP) và concert (CQ) | 11 | -10% | 4 → 4 | 2 |
-| Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 3 → 3 | 3 |
-| Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -8% | 8 → 8 | 1 |
+| Mở rộng 02 (PN) | 31 | -5% | 9 → 6 | 4 |
+| Mở rộng 03 — nhân vật có bản quyền (CP) | 21 | +6% | 6 → 4 | 2 |
+| Mở rộng 03 — người thật (RP) và concert (CQ) | 11 | -4% | 4 → 2 | 2 |
+| Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | -1% | 3 → 1 | 3 |
+| Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -7% | 8 → 7 | 1 |
 | Mở rộng 05 — trend cuối 11/2026 (TN) | 14 | -6% | 1 → 1 | 0 |
-| Mở rộng 06 — Pinterest (PT) | 27 | -5% | 6 → 6 | 3 |
+| Mở rộng 06 — Pinterest (PT) | 27 | -3% | 6 → 3 | 3 |
 | Mở rộng 07 — Bộ Tộc Mixi | 25 | -7% | 5 → 5 | 0 |
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -5% | 7 → 7 | 0 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
 | Mở rộng 09 — Vocaloid | 28 | +3% | 6 → 4 | 2 |
-| Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4) | 28 | -20% | 19 → 19 | 5 |
-| Mở rộng 08 — Hệ F1 | 26 | -3% | 11 → 11 | 2 |
+| Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4) | 28 | -16% | 19 → 14 | 5 |
+| Mở rộng 08 — Hệ F1 | 26 | -3% | 11 → 9 | 2 |
 | Mở rộng 13 — Hệ JoJo | 28 | -5% | 6 → 5 | 1 |
 | Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 4 → 3 | 1 |
 | Mở rộng 11 — Hệ Project Sekai | 36 | +2% | 2 → 2 | 2 |
@@ -2926,7 +2926,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 5 → 5 | 0 |
 | Mở rộng 15 — Hệ One Piece | 28 | +4% | 5 → 2 | 3 |
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 5 → 5 | 0 |
-| Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 5 → 5 | 1 |
+| Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -21% | 5 → 4 | 1 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 13 → 13 | 0 |
 | Mở rộng 16 — Hệ ACN | 27 | -2% | 7 → 6 | 1 |
 | Mở rộng 18 — Hệ Genshin | 32 | -2% | 4 → 3 | 1 |
