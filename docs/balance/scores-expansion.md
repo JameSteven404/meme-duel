@@ -2603,7 +2603,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | HL14 | Đăng Fancam Dưới Mọi Bài Viết | Phép continuous | 650 | 720 | +11% | — | 720 | +11% | ổn |
 | HL15 | Fan Cứng Đi Vote Đến 3 Giờ Sáng | Phép normal | 500 | 600 | +20% | +20%: 2 nguyên liệu = 2 lần dùng hiệu ứng tháo (tìm bài, phá Phép/Bẫy); chấp nhận. | 600 | +20% | mạnh |
 | HL16 | Oppa Gangnam Style | Phép normal | 500 | 630 | +26% | +26%. +300 ATK chỉ cho quái Xyz được chọn, không cho cả hệ. | 450 | -10% | ổn |
-| HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy normal | 550 | 105 | -81% | Bản dedup #119 "phá rồi đối thủ bốc 1" gần như vô giá trị (−81%): đối thủ được bù ngay 1 lá. Đổi vế cuối thành "**mỗi người chơi** bốc 1 lá" — vẫn khác Phong Sát (#19), lá thành đổi 1-lấy-1 công bằng. Sau đổi −30%: bẫy hẹp, chấp nhận. | 385 | -30% | yếu |
+| HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy normal | 550 | 385 | -30% | Đã áp: "phá quái đó, rồi mỗi người chơi bốc 1 lá" (khác Phong Sát #19). −30%, bẫy hẹp, chấp nhận. | 385 | -30% | yếu |
 | HL18 | Mất Trí Nhớ Tập Cuối | Bẫy normal | 550 | 360 | -35% | Lá tech chống Xyz (−35%); giữ. | 360 | -35% | RẤT YẾU |
 | HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Phép normal | 500 | 270 | -46% | Bản dedup (94–96) rất yếu (−46%): đối thủ tự chọn có cho bạn bốc hay không. Thêm: nếu họ có tấn công thì bạn bốc 1. | 510 | +2% | ổn |
 | HL20 | Nắm Cổ Tay Kéo Đi | Bẫy normal | 550 | 300 | -45% | Yếu (−45%). Thêm: quái tấn công −500 ATK tới hết Damage Step. | 450 | -18% | yếu |
@@ -2631,7 +2631,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **HL14** 1 nguyên liệu Xyz ×2.4 (1 lần/lượt, khi đối thủ dùng Phép) +720
 - **HL15** 1 nguyên liệu Xyz ×2 +600
 - **HL16** +300 ATK tới hết lượt ×3 +270; 1 Xyz đánh mỗi quái đối thủ 1 lần ×0.6 +360
-- **HL17** phá 1 lá ×0.7 (quái ≥2000 vừa triệu hồi đặc biệt) +385; đối thủ bốc 1 ×0.7 -280
+- **HL17** phá 1 lá ×0.7 (quái ≥2000 vừa triệu hồi đặc biệt) +385; mỗi bên bốc 1 (bù nhau) ×0.7 +0
 - **HL18** tháo hết nguyên liệu 1 Xyz đối thủ (~2) ×0.6 +360
 - **HL19** cho xem 1 quái -50; bốc 2 ×0.4 (đối thủ chọn không tấn công) +320
 - **HL20** chuyển mục tiêu tấn công sang quái thủ +300
@@ -2941,7 +2941,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -16% | 5 → 4 | 3 |
 | Mở rộng 32 — Hệ Minecraft (MN) | 26 | -9% | 10 → 7 | 7 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 12 → 7 | 8 |
-| Mở rộng 23 — Hệ Hallyu | 25 | -3% | 12 → 9 | 6 |
+| Mở rộng 23 — Hệ Hallyu | 25 | -3% | 12 → 9 | 5 |
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 2 |
 | Mở rộng 24 — Hệ Naruto | 27 | -10% | 13 → 6 | 11 |
 | Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |

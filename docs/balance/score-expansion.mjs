@@ -1602,8 +1602,7 @@ s('HL14', 'Đăng Fancam Dưới Mọi Bài Viết', 'spell', 'continuous', [rep
 s('HL15', 'Fan Cứng Đi Vote Đến 3 Giờ Sáng', 'spell', 'normal', [rep(MAT23, 2)], { note: '+20%: 2 nguyên liệu = 2 lần dùng hiệu ứng tháo (tìm bài, phá Phép/Bẫy); chấp nhận.' });
 s('HL16', 'Oppa Gangnam Style', 'spell', 'normal', [rep(P.atkTurn(300), 3), rep(P.x('1 Xyz đánh mỗi quái đối thủ 1 lần', 600), 0.6)],
   { text: '+26%. +300 ATK chỉ cho quái Xyz được chọn, không cho cả hệ.', p: [P.atkTurn(300), rep(P.x('1 Xyz đánh mỗi quái đối thủ 1 lần', 600), 0.6)] });
-s('HL17', 'Xe Tải Từ Đâu Lao Ra', 'trap', 'normal', [rep(P.destroy(1), 0.7, 'quái ≥2000 vừa triệu hồi đặc biệt'), rep(P.x('đối thủ bốc 1', -400), 0.7)],
-  { text: 'Bản dedup #119 "phá rồi đối thủ bốc 1" gần như vô giá trị (−81%): đối thủ được bù ngay 1 lá. Đổi vế cuối thành "**mỗi người chơi** bốc 1 lá" — vẫn khác Phong Sát (#19), lá thành đổi 1-lấy-1 công bằng.', p: [rep(P.destroy(1), 0.7, 'quái ≥2000 vừa triệu hồi đặc biệt'), rep(P.x('mỗi bên bốc 1 (bù nhau)', 0), 0.7)], note: 'Sau đổi −30%: bẫy hẹp, chấp nhận.' });
+s('HL17', 'Xe Tải Từ Đâu Lao Ra', 'trap', 'normal', [rep(P.destroy(1), 0.7, 'quái ≥2000 vừa triệu hồi đặc biệt'), rep(P.x('mỗi bên bốc 1 (bù nhau)', 0), 0.7)], { note: 'Đã áp: "phá quái đó, rồi mỗi người chơi bốc 1 lá" (khác Phong Sát #19). −30%, bẫy hẹp, chấp nhận.' });
 s('HL18', 'Mất Trí Nhớ Tập Cuối', 'trap', 'normal', [rep(P.x('tháo hết nguyên liệu 1 Xyz đối thủ (~2)', 600), 0.6)], { note: 'Lá tech chống Xyz (−35%); giữ.' });
 s('HL19', 'Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래?', 'spell', 'normal', [P.x('cho xem 1 quái', -50), rep(P.draw(2), 0.4, 'đối thủ chọn không tấn công')],
   { text: 'Bản dedup (94–96) rất yếu (−46%): đối thủ tự chọn có cho bạn bốc hay không. Thêm: nếu họ có tấn công thì bạn bốc 1.', p: [P.x('cho xem 1 quái', -50), rep(P.draw(2), 0.4), rep(P.draw(1), 0.6)] });
