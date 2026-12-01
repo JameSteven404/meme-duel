@@ -527,7 +527,11 @@ Registry đủ 1076 lá, 1076 id khác nhau. Script: không tên mới nào trù
 
 `expansion-27.md` đang có sửa chưa commit nên chưa quét.
 
-**Còn mở 7 cặp: 97–99 (Pokémon) và 100–103 (Truyện Tranh).**
+**Đã đóng cặp 97, 98, 99** (commit 4a77160): đã đọc diff, khớp đề xuất; PK3 và PK15 đã ghi "tên đúng là". Không tạo trùng mới.
+
+8adf050: bộ Phong Ấn thêm X6 "Phần Giữa của Kẻ Nhảy Múa" (card-list-v1 thành 166 lá): cùng bộ meme có chủ đích, không trùng tên hay meme với lá khác; registry đã thêm.
+
+**Còn mở 4 cặp: 100–103 (Truyện Tranh).**
 
 5dfcf58: TN7 "O Algo Keys" đã bị gỡ khỏi expansion-05 (biếm hoạ sắc tộc); registry đã xoá lá này và khoá cụm "O Algo". Kho đã quét còn 1075 lá.
 

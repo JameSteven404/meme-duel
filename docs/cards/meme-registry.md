@@ -1,10 +1,10 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (25 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1075 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (25 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1076 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
-**Mã id:** `card-list-v1.md` đánh số theo từng hệ nên registry thêm tiền tố: AH (Ai Hỏi), LK (Lật Kèo), CK (Cà Khịa), TG (Toang), AE (Hội Anh Em), TL (Trung lập). Q1–Q20, N1–N22, X1–X5 (Bị Phong Ấn) và LC1–LC5 (liên kết chéo) giữ nguyên. Hệ mới: BR (Brainrot), MM (Mèo Meme), SV (Sinh Viên), TT (Tổng Tài).
+**Mã id:** `card-list-v1.md` đánh số theo từng hệ nên registry thêm tiền tố: AH (Ai Hỏi), LK (Lật Kèo), CK (Cà Khịa), TG (Toang), AE (Hội Anh Em), TL (Trung lập). Q1–Q20, N1–N22, X1–X6 (Bị Phong Ấn) và LC1–LC5 (liên kết chéo) giữ nguyên. Hệ mới: BR (Brainrot), MM (Mèo Meme), SV (Sinh Viên), TT (Tổng Tài).
 
 ## Bí danh: cùng một meme, viết khác
 
@@ -205,6 +205,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | X the Forbidden One (bộ mảnh phong ấn) | X3 | Tay Trái của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
 | X the Forbidden One (bộ mảnh phong ấn) | X4 | Chân Phải của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
 | X the Forbidden One (bộ mảnh phong ấn) | X5 | Chân Trái của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
+| X the Forbidden One (bộ mảnh phong ấn) | X6 | Phần Giữa của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
 | Tralalero Tralala [S1][S2] | BR-01 | Tralalero Tralala | Brainrot | expansion-01.md |
 | Bombardiro Crocodilo [S1][S2] | BR-02 | Bombardiro Crocodilo | Brainrot | expansion-01.md |
 | Tung Tung Tung Sahur [S1][S3] | BR-03 | Tung Tung Tung Sahur | Brainrot | expansion-01.md |
