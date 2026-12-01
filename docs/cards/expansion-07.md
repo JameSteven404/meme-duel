@@ -30,30 +30,30 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| MX1 | Hí Anh Em | Q | L3 1000/1000 | Khi được triệu hồi thường: thêm 1 "Phòng Stream Của Tộc Trưởng" từ bộ lên tay. Nếu bạn bỏ qua Battle Phase lượt này ("hôm nay không live"), bốc thêm 1 lá. | Câu báo không lên sóng "Hí anh em" [S1] |
+| MX1 | Hí Anh Em | Q | L3 1000/1000 | Khi được triệu hồi thường: thêm 1 "Phòng Stream Của Tộc Trưởng" từ bộ lên tay. Ở End Phase của lượt đó, nếu bạn không vào Battle Phase ("hôm nay không live"): bốc 1 lá. | Câu báo không lên sóng "Hí anh em" [S1] |
 | MX2 | Alo Vũ Hả Vũ? | Q | L4 1500/1200 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mixi từ 4 sao trở xuống từ tay ("gọi đồng đội"). | Ảnh cầm điện thoại "Alo Vũ hả Vũ": https://www.pinterest.com/pin/898960775640579694/ · ảnh gọi điện: https://www.pinterest.com/pin/1074882636078769328/ |
-| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 2 Donate (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
-| MX4 | Tưởng Thế Là Kinh À | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ triệu hồi một quái có từ 2000 ATK trở lên, lá này +800 ATK tới hết lượt kế tiếp. | Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ |
-| MX5 | Mày Tới Số Rồi À!!! | Phép Trang bị | — | Chỉ trang bị cho quái Mixi: +700 ATK ("cây chổi"). Khi quái được trang bị phá một quái của đối thủ trong chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ. | Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ |
-| MX6 | Ném Dép | Phép Nhanh | — | Chọn 1 quái của đối thủ: -1000 ATK tới hết lượt. Nếu bạn có từ 3 Donate trở lên, có thể bỏ 3 Donate để loại bỏ quái đó. | Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ |
+| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Khi đối thủ triệu hồi một quái hoặc kích hoạt hiệu ứng của quái, bỏ 2 Donate (chi phí): vô hiệu lần triệu hồi hoặc lần kích hoạt đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
+| MX4 | Tưởng Thế Là Kinh À | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ triệu hồi một quái có ATK từ 2000 trở lên, lá này +800 ATK tới hết lượt kế tiếp. | Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ |
+| MX5 | Mày Tới Số Rồi À!!! | Phép Trang bị | — | Chỉ trang bị cho quái Mixi. Quái được trang bị +700 ATK ("cây chổi"). Khi quái được trang bị phá một quái của đối thủ bằng chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ. | Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ |
+| MX6 | Ném Dép | Phép Nhanh | — | Chọn 1 quái của đối thủ: quái đó -1000 ATK tới hết lượt. Sau đó, nếu bạn có từ 3 Donate trở lên, bạn có thể bỏ 3 Donate để loại bỏ quái đó. | Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ |
 | MX7 | Tộc Trưởng Say Hi | Q | L2 800/600 | Khi được triệu hồi: đặt 1 Donate. | Ảnh giơ hai ngón tay chào: https://www.pinterest.com/pin/898960775640579724/ |
 | MX8 | Tộc Trưởng Há Hốc Mồm | Q | L3 1100/1100 | 1 lần/lượt: khi đối thủ kích hoạt một lá Bẫy, đặt 1 Donate ("chat đang dậy sóng"). | Ảnh há hốc mồm: https://www.pinterest.com/pin/898960775640579714/ |
 | MX9 | Tộc Trưởng Like Mạnh | Q | L4 1500/1300 | Mỗi lần bạn hồi LP: quái Mixi của bạn +300 ATK tới hết lượt. | Ảnh giơ ngón cái: https://www.pinterest.com/pin/898960775640579709/ |
 | MX10 | Hăm Tơ Bán Khô Gà | Phép Thường | — | Hồi 1000 LP, rồi đặt thêm 1 Donate. | Ảnh ôm hũ khô gà: https://www.pinterest.com/pin/695524736246730364/ · https://www.pinterest.com/pin/898960775640579700/ |
-| MX11 | Phòng Stream Của Tộc Trưởng | Phép Sân | — | Mỗi lần bạn hồi LP: đặt 1 Donate lên lá này (tối đa 1 lần mỗi lượt). Quái Mixi +100 ATK cho mỗi 2 Donate trên sân của bạn (tối đa +500). | Phòng stream ghế gaming quen thuộc (khái niệm chung, không dùng ảnh cụ thể) |
-| MX12 | Donate Đi Anh Em | Phép Nhanh | — | Bỏ 2 Donate: bốc 1 lá. Hoặc bỏ 4 Donate: thêm 1 quái Mixi từ bộ lên tay. | Văn hoá donate khi xem live [KĐ] |
-| MX13 | Vui Vẻ Không Quạu Nha | Phép Duy trì | — | Mỗi lượt, lần đầu bạn nhận sát thương hiệu ứng: thay vào đó bạn hồi lượng LP bằng nửa sát thương đó. | Câu cửa miệng "Vui vẻ không quạu nha" [S2] |
+| MX11 | Phòng Stream Của Tộc Trưởng | Phép Sân | — | 1 lần/lượt: khi bạn hồi LP, đặt 1 Donate lên lá này. Quái Mixi +100 ATK cho mỗi 2 Donate trên sân của bạn (tối đa +500). | Phòng stream ghế gaming quen thuộc (khái niệm chung, không dùng ảnh cụ thể) |
+| MX12 | Donate Đi Anh Em | Phép Nhanh | — | Chọn 1: bỏ 2 Donate (chi phí) để bốc 1 lá; hoặc bỏ 4 Donate (chi phí) để thêm 1 quái Mixi từ bộ lên tay. | Văn hoá donate khi xem live [KĐ] |
+| MX13 | Vui Vẻ Không Quạu Nha | Phép Duy trì | — | Lần đầu mỗi lượt bạn nhận sát thương hiệu ứng: thay vào đó, bạn hồi LP bằng một nửa sát thương đó. | Câu cửa miệng "Vui vẻ không quạu nha" [S2] |
 | MX14 | Chúng Tôi Không Làm Gì Sai Cả | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn quái Mixi làm mục tiêu: vô hiệu hiệu ứng đó, rồi hồi 500 LP. | Câu nói được xếp vào nhóm "meme quốc dân" [S1] |
-| MX15 | Kệ Đi | Phép Nhanh | — | Chọn 1 Phép/Bẫy Duy trì trên sân: vô hiệu hiệu ứng của nó tới hết lượt. Đặt 1 Donate. | Câu "Kệ đi!" [S1] |
+| MX15 | Kệ Đi | Phép Nhanh | — | Chọn 1 Phép/Bẫy Duy trì trên sân: vô hiệu hiệu ứng của lá đó tới hết lượt. Sau đó đặt 1 Donate. | Câu "Kệ đi!" [S1] |
 | MX16 | Nghèo Nhưng Không Hèn | Q | L4 1400/1600 | Nếu LP bạn thấp hơn đối thủ, lá này không bị phá bởi hiệu ứng. | Câu "Nghèo nhưng không hèn" [S1] |
 | MX17 | Âu Mài Gót | Phép Nhanh | — | Khi đối thủ triệu hồi đặc biệt từ Extra Deck: bạn hồi 1000 LP ("Oh my god"). | Câu "Âu mài gót!" [S1] |
 | MX18 | Tộc Trưởng Hoá Thần Tài | Phép Duy trì | — | Ở mỗi Standby Phase của bạn: hồi 300 LP. | Ảnh hoá trang Thần Tài cầm mía: https://www.pinterest.com/pin/898960775640580006/ · https://www.pinterest.com/pin/1015632153485378251/ |
 | MX19 | Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi | Phép Thường · **Tag:** `sinh-vien` | — | Chọn 1: đặt 2 Tín chỉ; hoặc, nếu bạn điều khiển quái Mixi, bốc 1 lá. **Liên kết Mixi × Sinh Viên.** | Ảnh mặc áo cử nhân kèm câu khuyên học: https://www.pinterest.com/pin/807903620639435253/ |
 | MX20 | Anh Em Bộ Tộc | Phép Thường | — | Triệu hồi 2 Token "Anh Em Bộ Tộc" (L1 0/0, Đất). Token chỉ được dùng làm nguyên liệu Link cho quái Mixi. | Cách gọi cộng đồng fan "anh em Bộ Tộc" [S2] |
-| **MX-E1** | Mod Bộ Tộc | Link-1 | 800 ↓ | 1 quái Mixi. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn quái Mixi khác làm mục tiêu, bỏ 1 Donate để vô hiệu nó. | Đội mod kênh chat [KĐ] |
-| **MX-E2** | Bộ Tộc MixiGaming | Link-2 | 1700 ↙↘ | 2 quái, có ít nhất 1 quái Mixi. Khi được Link Summon: đặt 2 Donate lên lá này. | Cộng đồng "Bộ Tộc MixiGaming" [S2] |
-| **MX-E3** | Mixi City | Link-3 | 2300 ←↓→ | 2+ quái, có ít nhất 1 quái Mixi. Quái Mixi ở ô mũi tên chỉ tới không bị phá bởi chiến đấu. 1 lần/lượt: bỏ 2 Donate để loại bỏ 1 Phép/Bẫy của đối thủ. | Server nhập vai Mixi City [KĐ] |
-| **MX-E4** | Tộc Trưởng | Link-4 | 3000 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Mixi. +100 ATK cho mỗi Donate trên sân của bạn. 1 lần/lượt: bỏ 2 Donate để loại bỏ 1 lá đối thủ điều khiển. | Biệt danh "Tộc Trưởng" [S2] |
+| **MX-E1** | Mod Bộ Tộc | Link-1 | 800 ↓ | 1 quái Mixi. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn quái Mixi khác làm mục tiêu, bỏ 1 Donate (chi phí): vô hiệu hiệu ứng đó. | Đội mod kênh chat [KĐ] |
+| **MX-E2** | Bộ Tộc MixiGaming | Link-2 | 1700 ↙↘ | 2 quái, có ít nhất 1 quái Mixi. Khi được triệu hồi Link: đặt 2 Donate lên lá này. | Cộng đồng "Bộ Tộc MixiGaming" [S2] |
+| **MX-E3** | Mixi City | Link-3 | 2300 ←↓→ | 2+ quái, có ít nhất 1 quái Mixi. Quái Mixi ở ô mũi tên chỉ tới không bị phá bởi chiến đấu. 1 lần/lượt: bỏ 2 Donate (chi phí): loại bỏ 1 Phép/Bẫy của đối thủ. | Server nhập vai Mixi City [KĐ] |
+| **MX-E4** | Tộc Trưởng | Link-4 | 3000 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Mixi. +100 ATK cho mỗi Donate trên sân của bạn. 1 lần/lượt: bỏ 2 Donate (chi phí): loại bỏ 1 lá đối thủ điều khiển. | Biệt danh "Tộc Trưởng" [S2] |
 | **MX-E5** | Hí Anh Em, Hẹn Mai Live | Link-2 | 1600 ←→ | 2 quái Mixi. Khi lá này rời sân: thêm 1 quái Mixi từ mộ lên tay và đặt 1 Donate. | Câu "Hí anh em" [S1] |
 
 ---
@@ -72,30 +72,30 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | CKG1 | Đưa Tiền Đây | Phép Thường | — | Đối thủ mất 500 LP, rồi bạn hồi 500 LP. Nếu bạn điều khiển "Sangtraan Phán Xét Bạn", lượng này thành 1000. | Câu "đưa tiền đây" của Sangtraan [S3] · ảnh cầm tiền "donate điii": https://www.pinterest.com/pin/1096063628062927246/ |
-| CKG2 | Sangtraan Phán Xét Bạn | Q | L4 1700/1000 | Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Phép, phá nó. | https://www.pinterest.com/pin/1079949185700010137/ |
-| CKG3 | Angseng | Q | L4 1300/1300 | Khi đối thủ triệu hồi một quái có từ 2500 ATK trở lên: triệu hồi đặc biệt lá này từ tay. | Ảnh ôm đầu hoảng hốt: https://www.pinterest.com/pin/924786104725279132/ |
+| CKG2 | Sangtraan Phán Xét Bạn | Q | L4 1700/1000 | Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Phép: phá lá đó. | https://www.pinterest.com/pin/1079949185700010137/ |
+| CKG3 | Angseng | Q | L4 1300/1300 | Khi đối thủ triệu hồi một quái có ATK từ 2500 trở lên: triệu hồi đặc biệt lá này từ tay. | Ảnh ôm đầu hoảng hốt: https://www.pinterest.com/pin/924786104725279132/ |
 | CKG4 | Nếu Mày Nhảy Thì Tao Nhảy | Q | L4 1500/1300 | Khi được triệu hồi: nếu bạn điều khiển quái CKG khác, triệu hồi đặc biệt 1 quái CKG 4 sao từ tay. | Câu của Remind trên stream [S3] · ảnh nhảy: https://www.pinterest.com/pin/958844576920446190/ |
 | CKG5 | Remind Pikachu | Q | L4 1400/1400 | Khi lá này bị phá: thêm 1 "Lửa" hoặc "Giận Dữ" từ bộ lên tay. | Bộ đồ vàng tai thỏ trên stream: https://www.pinterest.com/pin/1103030133767348024/ |
-| CKG6 | Lửa | Phép Nhanh | — | Gây 300 sát thương cho mỗi quái CKG bạn điều khiển, tối đa 1200. Bạn hồi lượng LP bằng nửa sát thương đó. | Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ |
+| CKG6 | Lửa | Phép Nhanh | — | Gây sát thương cho đối thủ bằng 300 × số quái CKG bạn điều khiển (tối đa 1200), rồi bạn hồi LP bằng một nửa sát thương đó. | Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ |
 | CKG7 | Giận Dữ | Bẫy Thường | — | Khi quái CKG của bạn bị phá: gây 800 sát thương cho đối thủ, rồi bạn hồi 400 LP. | Ảnh mặt đỏ giữa lửa "Giận dữ": https://www.pinterest.com/pin/709598485058605502/ |
 | CKG8 | Absolute Freaky | Q | L4 1600/1100 | Khi được triệu hồi: đổi thế 1 quái của đối thủ. | Ảnh HK15 thè lưỡi "absolute FREAKY": https://www.pinterest.com/pin/984036587330370764/ |
-| CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đòi Intro | Phép Nhanh | — | Chỉ dùng trong Battle Phase của bạn: Xyz Summon 1 quái CKG bằng nguyên liệu trên sân ("vào thẳng nội dung"). | https://www.pinterest.com/pin/925349054713499231/ |
+| CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đòi Intro | Phép Nhanh | — | Chỉ dùng được trong Battle Phase của bạn. Triệu hồi Xyz 1 quái CKG bằng nguyên liệu trên sân ("vào thẳng nội dung"). | https://www.pinterest.com/pin/925349054713499231/ |
 | CKG10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | Q · **Tag:** `toang` | L2 500/500 | Khi dùng làm nguyên liệu Xyz cho quái CKG, lá này được tính là 2 nguyên liệu 4 sao. Lá này cũng là quái Toang. **Liên kết CKG × Toang.** | Ảnh hai khung "welp, real": https://www.pinterest.com/pin/935341416386134724/ *(khác PT22 "Giờ vô dụng": meme khác)* |
 | CKG11 | I Have Two Sides | Q | L4 1400/1400 | Khi làm nguyên liệu Xyz, lá này được tính là 3 sao hoặc 4 sao, tuỳ bạn chọn. | Ảnh ghép hai mặt "I have two sides": https://www.pinterest.com/pin/984036587336973891/ |
-| CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy Phản | — | Tháo 1 nguyên liệu từ một quái Xyz CKG của bạn (chi phí). Khi đối thủ triệu hồi đặc biệt từ Extra Deck: vô hiệu việc triệu hồi đó và phá quái đó. | https://www.pinterest.com/pin/829788300133437483/ |
+| CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy Phản | — | Khi đối thủ triệu hồi đặc biệt từ Extra Deck, tháo 1 nguyên liệu từ một quái Xyz CKG của bạn (chi phí): vô hiệu lần triệu hồi đó và phá quái đó. | https://www.pinterest.com/pin/829788300133437483/ |
 | CKG13 | Đâu, Thằng Nào Chọc Đàn Em Của Tao? | Bẫy Thường | — | Khi quái CKG của bạn bị chọn làm mục tiêu tấn công: triệu hồi đặc biệt 1 quái CKG từ tay, rồi chuyển mục tiêu tấn công sang quái đó. | https://www.pinterest.com/pin/925349054711271457/ |
 | CKG14 | Longaoden Shocked | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, gây 400 sát thương cho đối thủ và bạn hồi 400 LP. | https://www.pinterest.com/pin/1079949185698147034/ |
-| CKG15 | Anh Long Ẩm Thực | Phép Thường | — | Hồi 800 LP. Nếu bạn điều khiển Xyz CKG, gắn lá này vào nó làm nguyên liệu thay vì gửi xuống mộ. | https://www.pinterest.com/pin/984036587335935925/ |
+| CKG15 | Anh Long Ẩm Thực | Phép Thường | — | Hồi 800 LP. Nếu bạn điều khiển quái Xyz CKG: gắn lá này vào quái đó làm nguyên liệu thay vì gửi xuống mộ. | https://www.pinterest.com/pin/984036587335935925/ |
 | CKG16 | Idol Giới Trẻ À | Phép Nhanh | — | Khi đối thủ triệu hồi quái có ATK cao nhất sân: quái đó -800 ATK tới hết lượt kế tiếp. | https://www.pinterest.com/pin/925349054713119094/ |
 | CKG17 | Remind Sau Lưng Anh Kìa.. | Bẫy Thường | — | Khi một quái của bạn bị tấn công, nếu bạn điều khiển quái CKG: phá 1 Phép/Bẫy của đối thủ ("đánh lén từ sau lưng"). | https://www.pinterest.com/pin/1096063628067140855/ |
 | CKG18 | Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện… | Bẫy Thường | — | Bạn và đối thủ cùng chọn kín "Có" hoặc "Không". Nếu hai bên chọn giống nhau, bạn bốc 2 lá. | https://www.pinterest.com/pin/925349054711821321/ |
-| CKG19 | Tư Liệu Hiếm | Phép Thường | — | Thêm 1 quái CKG từ mộ lên tay; nếu bạn điều khiển Xyz CKG, thêm tối đa 2. | https://www.pinterest.com/pin/925349054712963442/ |
+| CKG19 | Tư Liệu Hiếm | Phép Thường | — | Thêm 1 quái CKG từ mộ lên tay; nếu bạn điều khiển quái Xyz CKG, thêm tối đa 2 lá. | https://www.pinterest.com/pin/925349054712963442/ |
 | CKG20 | Gà Nhà | Phép Thường | — | Triệu hồi 2 Token Gà Chiên. Lượt này bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz CKG. | Tên nhóm "Chicken Gang" [S3] |
-| **CKG-E1** | Chicken Gang | Xyz R4 | 2400/2000 | 2+ quái 4 sao. 1 lần/lượt: tháo 1 nguyên liệu để đối thủ mất 500 LP, rồi bạn hồi 500 LP. | Nhóm CKG [S4] |
-| **CKG-E2** | CKG But Weezer | Xyz R4 | 2500/2200 | 3 quái 4 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy của đối thủ. Nếu lá này có 4 nguyên liệu khác tên trở lên, nó không bị phá bởi hiệu ứng. | Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ |
-| **CKG-E3** | Sangtraan Đại Ca | Xyz R4 | 2600/2000 | 2+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chọn 1 quái của đối thủ có ATK thấp hơn lá này; ATK của nó còn một nửa tới hết lượt. | Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ |
+| **CKG-E1** | Chicken Gang | Xyz R4 | 2400/2000 | 2+ quái 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: đối thủ mất 500 LP, rồi bạn hồi 500 LP. | Nhóm CKG [S4] |
+| **CKG-E2** | CKG But Weezer | Xyz R4 | 2500/2200 | 3 quái 4 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy của đối thủ. Khi lá này có từ 4 nguyên liệu khác tên trở lên: lá này không bị phá bởi hiệu ứng. | Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ |
+| **CKG-E3** | Sangtraan Đại Ca | Xyz R4 | 2600/2000 | 2+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chọn 1 quái của đối thủ có ATK thấp hơn lá này; ATK của quái đó còn một nửa tới hết lượt. | Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ |
 | **CKG-E4** | CKG Mất Chất | Xyz R2 | 1000/1000 | 2 quái 2 sao. Tháo 1 nguyên liệu: bốc 1 lá. | https://www.pinterest.com/pin/1079949185702844082/ |
-| **CKG-E5** | Chiến Thắng Bữa Tối Gà | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. 1 lần/lượt: tháo 1 nguyên liệu; lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
+| **CKG-E5** | Chiến Thắng Bữa Tối Gà | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
 
 ---
 
@@ -103,7 +103,7 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | Phép Nhanh | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: thay vào đó, lá đó được thêm lên tay **bạn** nếu bạn có cùng loại lá đó trên sân. Không áp dụng với lá có giới hạn 1 bản/bộ hoặc lá của bộ Bị Phong Ấn. | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") |
+| PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | Phép Nhanh | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: thay vào đó, lá đó được thêm lên tay **bạn** nếu bạn có lá cùng loại (Quái, Phép hoặc Bẫy) với lá đó trên sân. Không áp dụng với lá có giới hạn 1 bản/bộ hoặc lá của bộ Bị Phong Ấn. | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") |
 | PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Toang | Q | L3 1000/1300 | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng gây sát thương, bạn bốc 1 lá sau khi hiệu ứng đó giải quyết. | Ảnh lau mồ hôi "Nghe nói mà vã cả mồ hôi": https://www.pinterest.com/pin/735634920419597940/ |
 
 ---
@@ -139,25 +139,25 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 | NG5 | Khum Bít Nói J | Bẫy Thường | — | Khi đối thủ kích hoạt Phép hoặc Bẫy chọn mục tiêu một quái Ngọt của bạn: vô hiệu lần kích hoạt đó ("cạn lời"). | Pin "khum bit noi j" [N5] |
 | NG6 | Muốn Điểm Cao Thì… | Q · **Tag:** `sinh-vien` | L2 600/800 | Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo Con. Lá này cũng là quái Sinh Viên. **Liên kết Ngọt × Sinh Viên.** | Pin Thắng Ngọt đặt ngón tay lên môi, caption "Muốn điểm cao thì…" [N5] |
 | NG7 | Còn Lặng Nghe Tôi Làm Gì | Phép Nhanh | — | Chọn 1 quái mặt ngửa của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển Token Kẹo Con: bốc 1 lá. | Pin Thắng Ngọt suỵt, caption "Còn lặng nghe tôi làm gì" [N5] |
-| NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Gửi 1 Token Kẹo Con của bạn vào mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó ("im đi"), rồi bạn bốc 1 lá. | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
+| NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Gửi 1 Token Kẹo Con của bạn xuống mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó ("im đi"), rồi bạn bốc 1 lá. | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
 | NG9 | Full HD Không Che | Phép Thường | — | Đối thủ lật cho bạn xem bài trên tay họ. Nếu trong đó có Bẫy: bạn bốc 1 lá. | Pin "full hd k che" [N5] |
 | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép Nhanh | — | Chọn 1 quái mặt ngửa: đổi ATK và DEF gốc của nó với nhau tới hết lượt. | Pin Thắng Ngọt "'Cuộc sống' is not 'cuộc đời' anymore" [N5] |
 | NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +300 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
 | NG12 | Album "Ng'bthg" (2017) | Phép Duy trì `album` | — | 1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP. | Album *Ng'bthg* (09/09/2017) [N1] |
 | NG13 | Album "3" (2019) | Phép Duy trì `album` | — | Nếu bạn điều khiển từ 3 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con. | Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] |
-| NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Lần đầu mỗi lượt mỗi Token Kẹo Con của bạn lẽ ra bị phá trong chiến đấu: nó không bị phá. | Album *Gieo* (2022) [N1][N2] |
+| NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Lần đầu mỗi lượt mỗi Token Kẹo Con của bạn lẽ ra bị phá bởi chiến đấu: nó không bị phá. | Album *Gieo* (2022) [N1][N2] |
 | NG15 | Em Dạo Này | Phép Thường | — | Thêm 1 quái Ngọt từ mộ lên tay ("dạo này ra sao rồi"). | "Em dạo này", Bài hát của năm, Giải Cống hiến 2018 [N1][N2] |
 | NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +500 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
 | NG17 | Lần Cuối | Bẫy Thường | — | Khi một quái Ngọt của bạn bị phá: triệu hồi đặc biệt nó lại từ mộ. Ở End Phase, loại bỏ nó ("lần cuối"). | "Lần cuối", album *3* [N1] |
 | NG18 | Thấy Chưa | Bẫy Thường | — | Khi đối thủ tuyên bố tấn công: nếu bạn điều khiển 3 Token Kẹo Con, vô hiệu đòn tấn công và kết thúc Battle Phase. | Single "Thấy chưa" (2022) [N1] |
 | NG19 | Không Làm Gì | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chỉ dùng ở Main Phase 1. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
 | NG20 | Concert Ngọt | Phép Thường | — | Triệu hồi đặc biệt quái Ngọt từ 4 sao trở xuống từ tay ở thế thủ. Số quái tối đa bằng số Token Kẹo Con bạn điều khiển (tối đa 3). | Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2] |
-| NG21 | Feat. | Phép Dung hợp | — | Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu. | Kiểu ghi "feat." trên bài hợp tác [KĐ] |
+| NG21 | Feat. | Phép Dung hợp | — | Dung hợp 1 quái Dung hợp Ngọt, nguyên liệu lấy từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu. | Kiểu ghi "feat." trên bài hợp tác [KĐ] |
 | **NG-E1** | Ban Nhạc Ngọt | Fusion L8 | 2800/2400 | "Thắng Ngọt" + 2 quái Ngọt. Lá này +300 ATK cho mỗi Album khác tên bạn điều khiển. | Ban nhạc Ngọt (2013–2024) [N1] |
-| **NG-E2** | Cho Tôi Lang Thang | Fusion L6 | 2300/1800 | 1 quái Ngọt + 1 quái không phải Ngọt ("feat."). Khi được Fusion Summon: thêm 1 Album từ bộ lên tay. | Single hợp tác "Cho tôi lang thang" (2017) [N1] |
+| **NG-E2** | Cho Tôi Lang Thang | Fusion L6 | 2300/1800 | 1 quái Ngọt + 1 quái không phải Ngọt ("feat."). Khi được Dung hợp: thêm 1 Album từ bộ lên tay. | Single hợp tác "Cho tôi lang thang" (2017) [N1] |
 | **NG-E3** | Fandom Kẹo | Fusion L5 | 1600/1600 | 3 Token Kẹo Con. Đối thủ không thể chọn quái Ngọt khác của bạn làm mục tiêu tấn công. | Cộng đồng fan "Kẹo" [N1] |
-| **NG-E4** | Ở Đài Truyền Hình | Fusion L7 | 2500/2000 | "Thắng Ngọt" + 1 quái Ngọt. Khi được Fusion Summon: đối thủ không thể kích hoạt Bẫy tới hết lượt ("đang lên sóng"). | EP *Ở đài truyền hình* (2021) [N1] |
-| **NG-E5** | Mười Năm Ngọt | Fusion L10 | 3000/2500 | 4 quái Ngọt, gồm "Thắng Ngọt". Chỉ Fusion Summon được nếu bạn điều khiển từ 4 Album khác tên. Khi được Fusion Summon: bốc 1 lá cho mỗi Album khác tên bạn điều khiển (tối đa 3). | Show kỷ niệm 10 năm ở Monsoon 2023 [N2] |
+| **NG-E4** | Ở Đài Truyền Hình | Fusion L7 | 2500/2000 | "Thắng Ngọt" + 1 quái Ngọt. Khi được Dung hợp: đối thủ không thể kích hoạt Bẫy tới hết lượt ("đang lên sóng"). | EP *Ở đài truyền hình* (2021) [N1] |
+| **NG-E5** | Mười Năm Ngọt | Fusion L10 | 3000/2500 | 4 quái Ngọt, gồm "Thắng Ngọt". Chỉ có thể được Dung hợp nếu bạn điều khiển từ 4 Album khác tên trở lên. Khi được Dung hợp: bốc 1 lá cho mỗi Album khác tên bạn điều khiển (tối đa 3). | Show kỷ niệm 10 năm ở Monsoon 2023 [N2] |
 
 **Nguồn hệ Ngọt:**
 - [N1] Wikipedia, "Ngọt": https://en.wikipedia.org/wiki/Ng%E1%BB%8Dt

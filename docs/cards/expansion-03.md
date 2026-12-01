@@ -70,16 +70,16 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 |---|---|---|---|---|---|---|
 | CP1 | Pikachu Ngạc Nhiên | Lật Kèo | Q | L3 1000/1000 | Khi lá này bị phá bởi chiến đấu: quái đã phá nó -1000 ATK, rồi bạn bốc 1 lá ("hậu quả tới, ai ngờ"). | Surprised Pikachu [S5] |
 | CP2 | BọT bIểN cHế NhẠo | Cà Khịa | Phép Nhanh | — | Ngay sau khi một hiệu ứng **do đối thủ kích hoạt** gây sát thương cho bạn được giải quyết (không tính trả LP làm chi phí): áp dụng lại hiệu ứng đó lên chính đối thủ, tối đa 1000 sát thương ("nhại lại"). | Mocking SpongeBob [S6] |
-| CP3 | Trí Tưởng Tượng | Hội AE | Phép Thường | — | Chọn 1 quái của bạn. Triệu hồi 1 Token "Tưởng Tượng" có cùng sao với quái đó, ATK và DEF bằng một nửa của nó. Token không có hiệu ứng. | SpongeBob "Imagination" (tay vẽ cầu vồng) [S6] |
+| CP3 | Trí Tưởng Tượng | Hội AE | Phép Thường | — | Chọn 1 quái của bạn. Triệu hồi 1 token "Tưởng Tượng" có cùng sao với quái đó, ATK và DEF bằng một nửa của quái đó. Token này không có hiệu ứng. | SpongeBob "Imagination" (tay vẽ cầu vồng) [S6] |
 | CP4 | Mình Wumbo, Bạn Wumbo | Hội AE | Phép Nhanh | — | Tới hết lượt, mọi quái Hội AE +100 ATK cho mỗi quái trên sân, tính cả hai bên. | SpongeBob và Patrick, tập "Wumbo" [KĐ] |
 | CP5 | Mực Ngồi Cửa Sổ | Ai Hỏi | Q | L4 1500/1500 | Nếu đối thủ điều khiển từ 4 quái trở lên: lá này +1000 ATK và không bị phá bởi chiến đấu. **Lá khắc chế các bộ swarm.** | Squidward nhìn ra cửa sổ ghen tị [KĐ] |
-| CP6 | Mực Đẹp Trai | Tổng Tài | Q | L7 2300/1700 | Có thể Tribute Summon lá này chỉ với 1 vật tế. Khi được Tribute Summon: đối thủ không thể chọn lá này làm mục tiêu bởi hiệu ứng tới hết lượt kế tiếp. | Handsome Squidward [KĐ] |
+| CP6 | Mực Đẹp Trai | Tổng Tài | Q | L7 2300/1700 | Có thể triệu hồi hiến tế lá này chỉ với 1 vật tế. Khi được triệu hồi hiến tế: đối thủ không thể chọn lá này làm mục tiêu bởi hiệu ứng tới hết lượt kế tiếp. | Handsome Squidward [KĐ] |
 | CP7 | Ông Cua Bối Rối | Toang | Tuner | L2 700/700 | Nếu đối thủ kích hoạt từ 3 lá hoặc hiệu ứng trở lên trong một lượt: triệu hồi đặc biệt lá này từ tay. | Confused Mr. Krabs [KĐ] |
 | CP8 | Búng Tay | Trung lập | Phép Thường | — | Mỗi người chơi phá ngẫu nhiên một nửa số quái mình điều khiển (làm tròn xuống). Bộ bài chỉ được có 1 bản lá này. | Thanos snap [S7] |
 | CP9 | Cân Bằng Hoàn Hảo | Trung lập | Phép Thường | — | Chỉ dùng khi bạn điều khiển ít nhất 1 quái và tay bạn còn ít nhất 1 lá khác. Nếu số lá trên tay hai bên khác nhau: người có nhiều lá hơn bỏ bài tới khi hai bên bằng nhau, tối đa 2 lá. Bộ bài chỉ được có 1 bản lá này. | "Perfectly balanced, as all things should be" [S7] |
 | CP10 | Mày Làm Gì Trong Đầm Lầy Của Tao?! | Trung lập | Phép Sân | — | Quái của đối thủ được triệu hồi đặc biệt bị -400 ATK. Đối thủ không thể kích hoạt Phép Sân. | Shrek, "What are you doing in my swamp?!" [S8] |
-| CP11 | Chằn Tinh Có Nhiều Lớp | Trung lập | Q | L7 2500/2000 | Nếu bạn điều khiển "Mày Làm Gì Trong Đầm Lầy Của Tao?!": có thể Tribute Summon lá này chỉ với 1 vật tế. Mỗi lượt, lần đầu lá này sắp bị phá: thay vào đó, lá này -700 ATK ("bóc một lớp hành"). | Shrek, "Ogres are like onions" [S8] |
-| CP12 | Big Chungus | Hội AE | Q | L4 1200/1200 | Khi Xyz Summon quái Hội AE, lá này được tính là 2 nguyên liệu. | Big Chungus [S9] |
+| CP11 | Chằn Tinh Có Nhiều Lớp | Trung lập | Q | L7 2500/2000 | Nếu bạn điều khiển "Mày Làm Gì Trong Đầm Lầy Của Tao?!": có thể triệu hồi hiến tế lá này chỉ với 1 vật tế. Mỗi lượt, lần đầu lá này sắp bị phá: thay vào đó, lá này -700 ATK ("bóc một lớp hành"). | Shrek, "Ogres are like onions" [S8] |
+| CP12 | Big Chungus | Hội AE | Q | L4 1200/1200 | Khi bạn triệu hồi Xyz một quái Hội AE, lá này được tính là 2 nguyên liệu. | Big Chungus [S9] |
 | CP13 | Feels Good Man | Cà Khịa | Q | L4 1600/1100 | 1 lần/lượt: khi đối thủ mất LP do hiệu ứng của bạn, bạn hồi 500 LP. | Pepe "Feels good man" (chỉ bản gốc của tác giả) [S10] |
 | CP14 | Ếch Buồn | Toang | Tuner | L1 200/200 | Khi bị phá: thêm 1 quái Toang có tag `mat-cuoi` từ bộ lên tay. | Sad Pepe [S10] |
 | CP15 | Nhưng Đó Không Phải Việc Của Tôi | Ai Hỏi | Phép Duy trì | — | Bạn không bị ảnh hưởng bởi hiệu ứng gây sát thương cho "cả hai người chơi". 1 lần/lượt: khi đối thủ mất LP vì hiệu ứng của chính họ (kể cả trả LP làm chi phí), bạn bốc 1 lá. | Kermit uống trà, "But that's none of my business" [KĐ] |
@@ -88,7 +88,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 | CP18 | Mèo Tom Cười Nham Hiểm | Mèo | Q | L4 1600/1000 | Nhanh (1 lần/lượt): khi quái đối thủ tuyên bố tấn công một quái Mèo, loại bỏ tạm quái Mèo đó. Đòn tấn công bị vô hiệu. | Tom (Tom & Jerry) cười đểu, meme Việt rất phổ biến [KĐ] |
 | CP19 | Kẻ Giả Mạo Chui Ống Thông Gió | Trung lập | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt một quái từ mộ: loại bỏ quái đó. | Among Us "sus" / kẻ giả mạo [KĐ] |
 | CP20 | Phản Đối! | Ai Hỏi | Bẫy Phản | — | Chỉ kích hoạt khi chain đang có từ 2 khâu trở lên: vô hiệu hiệu ứng đối thủ vừa kích hoạt. | "Objection!" (Phoenix Wright) [KĐ] |
-| CP21 | Người Nhện Chỉ Tay Nhau | Hội AE | Q | L4 1200/1200 | Khi được triệu hồi thường (1 lần/lượt theo tên): triệu hồi đặc biệt 1 "Người Nhện Chỉ Tay Nhau" từ bộ. Khi bạn điều khiển từ 2 lá cùng tên này, đối thủ không thể chọn chúng làm mục tiêu. | Spider-Man pointing at Spider-Man [S12] |
+| CP21 | Người Nhện Chỉ Tay Nhau | Hội AE | Q | L4 1200/1200 | 1 lần/lượt (tính theo tên): khi lá này được triệu hồi thường, triệu hồi đặc biệt 1 "Người Nhện Chỉ Tay Nhau" từ bộ. Khi bạn điều khiển từ 2 lá cùng tên này trở lên, đối thủ không thể chọn chúng làm mục tiêu bởi hiệu ứng. | Spider-Man pointing at Spider-Man [S12] |
 
 **Ghi chú:**
 - **Pepe:** chỉ dùng các bản gốc, vui vẻ, của tác giả ("Feels good man", Pepe buồn). **Không** dùng bất kỳ biến thể nào từng bị các nhóm thù ghét chiếm dụng làm biểu tượng [S10].
@@ -105,8 +105,8 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| RP1 | Cần Cù Thì Bù Siêng Năng | Sinh Viên | Phép Thường | — | Đặt 1 Tín chỉ. Nếu bạn đã Triệu hồi Thường ở lượt này ("có làm thì mới có ăn"), bốc 1 lá. | Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án. |
-| RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Gửi lá trên cùng bộ xuống mộ. Nếu đó là quái Toang, thêm chính lá đó từ mộ lên tay. Nếu không, hồi 500 LP ("ít ra còn có bánh mì"). | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. |
+| RP1 | Cần Cù Thì Bù Siêng Năng | Sinh Viên | Phép Thường | — | Đặt 1 Tín chỉ. Nếu bạn đã triệu hồi thường ở lượt này: bốc 1 lá ("có làm thì mới có ăn"). | Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án. |
+| RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | Phép Thường | — | Gửi lá trên cùng của bộ bài xuống mộ. Nếu đó là quái Toang: thêm chính lá đó từ mộ lên tay. Nếu không: hồi 500 LP ("ít ra còn có bánh mì"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. |
 | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | Q | L4 1200/1600 | Nếu lá này là quái duy nhất bạn điều khiển và đối thủ không tấn công ở lượt của họ: ở End Phase của lượt đó, bạn bốc 1 lá. | Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] |
 
 ### 3b. Mở rộng nhánh người thật (thêm 7 lá, đã được duyệt 2026-12-01)
@@ -119,11 +119,11 @@ Lá nào dùng ảnh thì cột "Meme gốc" ghi rõ khoảnh khắc nào để 
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| RP4 | Bảnh Ơi | Hội AE | Q | L4 1600/1200 | Khi được triệu hồi thường: chọn 1 quái Hội AE khác của bạn; tới hết lượt, nó được coi là quái 4 sao ("bảnh như nhau"). | Trend gọi nhau là "bảnh" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. **Ảnh:** ảnh đời thường đeo kính đen, cười tươi. **Không** dùng clip "múa quạt". |
+| RP4 | Bảnh Ơi | Hội AE | Q | L4 1600/1200 | Khi được triệu hồi thường: chọn 1 quái Hội AE khác của bạn; quái đó được coi là quái 4 sao tới hết lượt ("bảnh như nhau"). | Trend gọi nhau là "bảnh" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. **Ảnh:** ảnh đời thường đeo kính đen, cười tươi. **Không** dùng clip "múa quạt". |
 | RP5 | Cháo Gà Nguyên Lông | Toang | Phép Thường | — | Gửi 1 quái từ tay xuống mộ, rồi bốc 1 lá. Nếu quái đó là quái Toang, gửi thêm 1 quái Toang từ bộ xuống mộ ("nấu hỏng thì cho lợn ăn"). | Video nồi cháo thả nguyên con gà chưa vặt lông (2020) [S19]. **Ảnh:** khoảnh khắc nồi cháo có con gà nguyên lông. Người làm video bị **phạt hành chính** (không phải án hình sự); lá chỉ cười món ăn thất bại. |
 | RP6 | Bugatti Màu Gì? | Tổng Tài | Phép Thường | — | Cho đối thủ xem 1 quái Tổng Tài trên tay bạn, rồi bốc 1 lá. | Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. **Ảnh:** ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này. |
 | RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | Trung lập | Q | L4 1700/1100 | Quái của đối thủ có ATK thấp hơn hoặc bằng lá này không thể tấn công lá này ("đẹp quá không nỡ đánh"). | Meme "hot felon" (2014), ảnh chân dung mắt xanh viral [KĐ]. **Ảnh:** chính ảnh chân dung đó. Lá chỉ đùa về ngoại hình, không nhắc tới vụ án. Người này sau đó làm người mẫu. |
-| RP8 | Giọng Trầm Bất Thường | Cà Khịa | Phép Nhanh | — | Chọn 1 quái của bạn: tới hết lượt nó được coi là có tên của 1 quái bất kỳ trên sân ("giả giọng"). | Meme giọng trầm "giả" của một nữ CEO công nghệ (2019) [S20]. **Ảnh:** ảnh mặc áo cổ lọ đen phát biểu. Lá chỉ đùa về giọng nói, không nhắc tới vụ gian lận. |
+| RP8 | Giọng Trầm Bất Thường | Cà Khịa | Phép Nhanh | — | Chọn 1 quái của bạn: quái đó được coi là mang tên của 1 quái bất kỳ trên sân tới hết lượt ("giả giọng"). | Meme giọng trầm "giả" của một nữ CEO công nghệ (2019) [S20]. **Ảnh:** ảnh mặc áo cổ lọ đen phát biểu. Lá chỉ đùa về giọng nói, không nhắc tới vụ gian lận. |
 | RP9 | Cười Mỉm Và Im Lặng | Ai Hỏi | Q | L3 1100/1300 | 1 lần/lượt: khi đối thủ chọn lá này làm mục tiêu của hiệu ứng, đổi lá này sang thế thủ và bạn bốc 1 lá ("xin quyền im lặng"). | Loạt ảnh cười mỉm tại buổi điều trần Quốc hội Mỹ (02/2016) [S21]. **Ảnh:** khoảnh khắc cười mỉm trước micro. Không nhắc tới vụ án. |
 | RP10 | Bán Cho Tôi Cây Bút Này | Tổng Tài | Phép Thường | — | Đối thủ chọn 1 trong 2: đưa 1 lá ngẫu nhiên trên tay cho bạn, hoặc để bạn bốc 2 lá rồi bỏ 1 lá. | Câu "Sell me this pen", nổi tiếng qua một phim điện ảnh (2013) và các buổi dạy bán hàng của người được dựng thành phim [KĐ]. **Ảnh:** cảnh cầm cây bút trong phim. Lá đùa kỹ năng chào hàng, không nhắc tới vụ án. |
 
@@ -151,7 +151,7 @@ Lá nào dùng ảnh thì cột "Meme gốc" ghi rõ khoảnh khắc nào để 
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| CQ1 | Concert quốc gia | Hội AE | Phép Thường | — | Chỉ dùng khi bạn điều khiển từ 3 quái Hội AE trở lên: triệu hồi Token "Khán Giả" (L3 0/0, Đất, không thể tấn công) vào mọi ô quái còn trống của bạn. Không thể tế Token này để Tribute Summon, và không thể dùng nó làm nguyên liệu Link. Lượt này, bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz. | Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] |
+| CQ1 | Concert quốc gia | Hội AE | Phép Thường | — | Chỉ dùng khi bạn điều khiển từ 3 quái Hội AE trở lên: triệu hồi token "Khán Giả" (L3 0/0, Đất, không thể tấn công) vào mọi ô quái còn trống của bạn. Không thể tế token này để triệu hồi hiến tế, và không thể dùng nó làm nguyên liệu Link. Lượt này, bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz. | Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] |
 
 **Cách làm để tránh hiểu lệch:**
 - Lá chỉ dùng nghĩa slang "đông nghẹt như concert quốc gia", tức là cảnh biển người.

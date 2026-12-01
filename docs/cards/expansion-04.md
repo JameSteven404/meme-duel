@@ -26,7 +26,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **40 lá**
 |---|---|---|---|---|---|
 | DO1 | "Doraemon Ơi!" | Q | L2 300/300 | 1 lần/lượt: khi lá này được triệu hồi thường, hoặc bị chọn làm mục tiêu tấn công hay mục tiêu hiệu ứng, thêm 1 Phép Bảo Bối từ bộ lên tay. | Câu Nobita mếu máo gọi Doraemon mỗi khi gặp chuyện [KĐ] |
 | DO2 | Doraemon Lục Túi | Q | L4 1500/1500 | 1 lần/lượt: lật lá trên cùng bộ. Nếu đó là Phép Bảo Bối: thêm lên tay. Nếu không: gửi xuống mộ ("lấy nhầm đồ"). | Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ] |
-| DO3 | Nobita Ngủ Trong 0,93 Giây | Q | L1 0/1000 | Khi lá này ở thế thủ, nó không bị phá bởi chiến đấu (1 lần/lượt). Ở End Phase của bạn, nếu lá này ở thế thủ: hồi 300 LP. | "Kỷ lục" ngủ 0,93 giây của Nobita [KĐ] |
+| DO3 | Nobita Ngủ Trong 0,93 Giây | Q | L1 0/1000 | 1 lần/lượt: khi lá này ở thế thủ, lá này không bị phá bởi chiến đấu. Ở End Phase của bạn, nếu lá này ở thế thủ: hồi 300 LP. | "Kỷ lục" ngủ 0,93 giây của Nobita [KĐ] |
 | DO4 | "Của Mày Là Của Tao" | Q | L5 2100/1500 | Khi được triệu hồi: chiếm quyền điều khiển 1 Phép Duy trì hoặc Phép Trang bị ngửa của đối thủ (Phép Trang bị thì chuyển sang 1 quái của bạn). | Câu cửa miệng của Chaien: "Của mày là của tao, của tao vẫn là của tao" [KĐ] |
 | DO5 | Buổi Hoà Nhạc Của Chaien | Phép Thường | — | Mọi quái trên sân, trừ quái "Của Mày Là Của Tao", đổi sang thế thủ. Lượt này đối thủ không thể đổi thế quái. | Chaien hát dở tới mức cả xóm ngất [KĐ] |
 | DO6 | Xeko Khoe Đồ Chơi Mới | Q | L3 1000/1000 | Nếu bạn điều khiển "Của Mày Là Của Tao", đối thủ không thể chọn lá này làm mục tiêu tấn công. Khi được triệu hồi: bạn có thể triệu hồi đặc biệt "Của Mày Là Của Tao" từ tay ("gọi đại ca tới"). | Xeko khoe đồ, núp sau Chaien [KĐ] |
@@ -35,8 +35,8 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **40 lá**
 | DO9 | Bánh Mì Trí Nhớ | Phép Thường `bao-boi` | — | Bốc 2 lá, rồi đặt 1 lá từ tay lên đầu bộ ("ăn vào thì nhớ, đi vệ sinh là quên"). | Bảo bối "Bánh mì trí nhớ", dùng để học bài [KĐ] |
 | DO10 | Cỗ Máy Thời Gian | Phép Thường `bao-boi` | — | Xáo tối đa 3 lá từ mộ của bạn vào bộ, rồi bốc 1 lá. | Cỗ máy thời gian trong ngăn kéo bàn học [KĐ] |
 | DO11 | Đèn Pin Thu Nhỏ | Phép Nhanh `bao-boi` | — | Chọn 1 quái mặt ngửa: tới hết lượt, nó -1000 ATK và được coi là quái 1 sao. | Bảo bối "Đèn pin thu nhỏ" [KĐ] |
-| DO12 | Bánh Rán | Phép Trang bị `bao-boi` | — | Chỉ trang bị cho quái tag `doraemon`: +500 ATK. Nếu trang bị cho "Doraemon Lục Túi", lá đó được dùng hiệu ứng 2 lần mỗi lượt. | Doraemon mê bánh rán (dorayaki) [KĐ] |
-| DO-E1 | Nhóm Bạn Phố Nobita | Link-3 | 2200 ←↓→ | 3 quái tag `doraemon`. Khi được Link Summon: thêm 1 Phép Bảo Bối từ bộ hoặc mộ lên tay. Quái tag `doraemon` ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng của đối thủ. | Nhóm bạn Nobita, Chaien, Xeko… [KĐ] |
+| DO12 | Bánh Rán | Phép Trang bị `bao-boi` | — | Chỉ trang bị được cho quái tag `doraemon`. Quái được trang bị +500 ATK. Nếu trang bị cho "Doraemon Lục Túi", lá đó được dùng hiệu ứng 2 lần mỗi lượt. | Doraemon mê bánh rán (dorayaki) [KĐ] |
+| DO-E1 | Nhóm Bạn Phố Nobita | Link-3 | 2200 ←↓→ | 3 quái tag `doraemon`. Khi được triệu hồi Link: thêm 1 Phép Bảo Bối từ bộ hoặc mộ lên tay. Quái tag `doraemon` ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng của đối thủ. | Nhóm bạn Nobita, Chaien, Xeko… [KĐ] |
 
 ---
 
@@ -46,25 +46,25 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **40 lá**
 |---|---|---|---|---|---|---|
 | CP22 | Chân Lý Chỉ Có Một | Ai Hỏi | Phép Nhanh | — | Xem 1 lá úp của đối thủ. Nếu đó là Bẫy, phá nó. | Câu "Chân lý chỉ có một!" (Thám tử lừng danh Conan) [KĐ] |
 | CP23 | Thần Chết Học Sinh Tiểu Học | Toang | Q | L3 1000/1200 | Khi được triệu hồi: lượt này, mỗi lần có quái bị phá (bất kỳ bên nào), bạn bốc 1 lá, tối đa 2. | Meme "Conan đi đâu cũng có án" [KĐ] |
-| CP24 | Ảnh Phân Thân | Hội AE | Phép Nhanh | — | Chọn 1 Token của bạn: tới hết lượt, nó mang tên và sao của 1 quái Hội AE khác mà bạn điều khiển. | "Kage Bunshin" (Naruto) [KĐ] |
+| CP24 | Ảnh Phân Thân | Hội AE | Phép Nhanh | — | Chọn 1 token của bạn: tới hết lượt, token đó mang tên và sao của 1 quái Hội AE khác mà bạn điều khiển. | "Kage Bunshin" (Naruto) [KĐ] |
 | CP25 | Chạy Kiểu Naruto | Trung lập | Phép Nhanh | — | 1 quái của bạn +1000 ATK tới hết lượt. Lượt này đối thủ không thể chọn nó làm mục tiêu bằng Bẫy. | "Naruto run" [KĐ] |
 | CP26 | Thuật Thuyết Giáo | Cà Khịa | Phép Thường | — | Chọn 1 quái của đối thủ: đổi nó sang thế thủ. Tới hết lượt kế tiếp của đối thủ, nó không thể tấn công hay đổi thế ("bị cảm hoá"). | Meme "Talk no Jutsu" (Naruto) [KĐ] |
-| CP27 | Điệu Nhảy Hợp Thể | Trung lập | Phép Dung hợp | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Gọi 1 quái Fusion bằng 2 nguyên liệu **cùng sao** từ tay hoặc sân, của bất kỳ hệ nào, miễn đúng nguyên liệu ghi trên lá Fusion. Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Fusion. | "Fusion dance" (Dragon Ball) [KĐ] |
+| CP27 | Điệu Nhảy Hợp Thể | Trung lập | Phép Dung hợp | — | Dung hợp 1 quái Fusion bằng 2 nguyên liệu **cùng sao** từ tay hoặc sân, của bất kỳ hệ nào, miễn đúng nguyên liệu ghi trên lá Fusion. Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Fusion. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | "Fusion dance" (Dragon Ball) [KĐ] |
 | CP28 | Đậu Thần | Trung lập | Phép Nhanh | — | Hồi 1000 LP. Chọn 1 quái của bạn: ATK/DEF của nó trở về giá trị gốc. | "Senzu bean" (Dragon Ball) [KĐ] |
 | CP29 | Kiếm Sĩ Lạc Đường | Trung lập | Q | L5 2300/1200 | Khi lá này tuyên bố tấn công: đối thủ chọn mục tiêu tấn công thay bạn (có thể là tấn công trực tiếp nếu họ không có quái). | Meme Zoro lạc đường (One Piece) [KĐ] |
 | CP30 | Mr. Bean Chép Bài | Sinh Viên | Q | L3 1000/1000 | Khi được triệu hồi: xem tay đối thủ. Nếu tay họ có quái, bạn có thể triệu hồi đặc biệt từ tay mình 1 quái có cùng sao với một quái trong đó ("chép bài"). | Cảnh Mr. Bean liếc bài thi của bạn [KĐ] |
-| CP31 | Banana! | Hội AE | Phép Thường | — | Triệu hồi 3 Token "Minion" (L1 100/100, Đất). Mỗi Token +100 ATK cho mỗi Token "Minion" khác. Token không dùng làm nguyên liệu Link. | Minions la "Banana!" [KĐ] |
+| CP31 | Banana! | Hội AE | Phép Thường | — | Triệu hồi 3 token "Minion" (L1 100/100, Đất). Mỗi token này +100 ATK cho mỗi token "Minion" khác. Các token này không thể dùng làm nguyên liệu Link. | Minions la "Banana!" [KĐ] |
 | CP32 | Đèn Đỏ Đèn Xanh | Trung lập | Phép Duy trì | — | Mỗi lượt, lần đầu một quái của đối thủ tuyên bố tấn công: tung 1 đồng xu. **Sấp:** vô hiệu đòn tấn công và đổi quái đó sang thế thủ ("cử động lúc đèn đỏ"). | Trò "Đèn đỏ đèn xanh" (Squid Game) [KĐ] |
 | CP33 | Kẹo Đường Dalgona | Trung lập | Phép Thường | — | Tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ. **Đoán đúng:** thêm lá đó lên tay. **Đoán sai:** xáo lá đó vào bộ và bạn mất 500 LP ("vỡ hình"). Dù đúng hay sai, sau đó bạn bốc 1 lá. | Trò tách kẹo đường (Squid Game) [KĐ] |
-| CP34 | "Tôi Có Thể Làm Cả Ngày" | Lật Kèo | Q | L4 1500/1700 | Khi LP bạn thấp hơn đối thủ: lá này +ATK bằng một nửa chênh lệch LP hai bên, tối đa +1000. | "I can do this all day" (Captain America) [KĐ] |
+| CP34 | "Tôi Có Thể Làm Cả Ngày" | Lật Kèo | Q | L4 1500/1700 | Nếu LP bạn thấp hơn đối thủ: lá này +ATK bằng một nửa chênh lệch LP hai bên, tối đa +1000. | "I can do this all day" (Captain America) [KĐ] |
 | CP35 | Avengers, Tập Kết! | Hội AE | Phép Thường | — | Thêm 1 quái Hội AE từ mộ của bạn lên tay. Nếu bạn không điều khiển quái nào, thay vào đó thêm tối đa 2 quái Hội AE khác tên. | "Avengers, assemble!" [KĐ] |
 | CP36 | Cú Tát Của Người Dơi | Cà Khịa | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng gây sát thương: vô hiệu nó, rồi gây 500 sát thương cho đối thủ. | Meme "Batman slapping Robin" [KĐ] |
 | CP37 | Chúng Ta Sống Trong Một Xã Hội | Toang | Phép Duy trì | — | 1 lần/lượt: khi một quái Toang của bạn bị phá bởi chiến đấu hoặc bởi hiệu ứng của đối thủ, gây 500 sát thương cho đối thủ. | "We live in a society" (meme Joker) [KĐ] |
 | CP38 | Ta Chọn Ngươi! | Trung lập | Phép Thường | — | Triệu hồi đặc biệt 1 quái từ 4 sao trở xuống từ tay. Lượt này nó không thể tấn công. | "I choose you!" (Pokémon) [KĐ] |
 | CP39 | Vịt Đau Đầu | Toang | Tuner | L2 600/800 | Khi bị phá: đối thủ bỏ 1 lá ngẫu nhiên trên tay ("cơn đau đầu bùng nổ"). | Psyduck ôm đầu (Pokémon) [KĐ] |
-| CP40 | Lại Thất Bại Rồi! | Toang | Bẫy Duy trì | — | 1 lần/lượt: khi một quái Toang của bạn bị phá bởi chiến đấu: trả nó về tay thay vì gửi xuống mộ ("bay xa tít tắp"). | Team Rocket "blasting off again" (Pokémon) [KĐ] |
+| CP40 | Lại Thất Bại Rồi! | Toang | Bẫy Duy trì | — | 1 lần/lượt: khi một quái Toang của bạn bị phá bởi chiến đấu, trả quái đó về tay thay vì gửi xuống mộ ("bay xa tít tắp"). | Team Rocket "blasting off again" (Pokémon) [KĐ] |
 | CP41 | Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước | Ai Hỏi | Q | L4 1600/1200 | Khi đối thủ triệu hồi một quái có ATK thấp hơn lá này: đổi quái đó sang thế thủ. | "Luigi death stare" [KĐ] |
-| CP42 | "Nah, I'd Win" | Lật Kèo | Phép Nhanh | — | Khi quái của bạn chiến đấu với quái có ATK cao hơn: tới hết Damage Step, quái của bạn +ATK bằng chênh lệch +100. Ở End Phase: ATK của quái đó chỉ còn một nửa ("thắng… rồi bị chém đôi"). | "Nah, I'd win", Jujutsu Kaisen chương 221 [S1] |
+| CP42 | "Nah, I'd Win" | Lật Kèo | Phép Nhanh | — | Khi quái của bạn chiến đấu với quái có ATK cao hơn: tới hết Damage Step, quái của bạn +ATK bằng phần chênh lệch cộng thêm 100. Ở End Phase: ATK của quái đó chỉ còn một nửa ("thắng… rồi bị chém đôi"). | "Nah, I'd win", Jujutsu Kaisen chương 221 [S1] |
 | CP43 | Bành Trướng Lãnh Địa | Trung lập | Phép Sân | — | Khi kích hoạt: phá mọi Phép Sân khác. Lượt kích hoạt lá này, đối thủ không thể kích hoạt hiệu ứng quái. | "Domain Expansion" (Jujutsu Kaisen) [S1] |
 | CP44 | Lùi Vào Bụi Cây | Ai Hỏi | Phép Nhanh | — | Đổi 1 quái của bạn sang thế thủ úp. | Homer lùi vào bụi cây (The Simpsons) [KĐ] |
 | CP45 | Wubba Lubba Dub Dub | Toang | Phép Thường | — | Chỉ dùng nếu bạn đã nhận từ 1000 sát thương trở lên ở lượt trước: thêm 1 quái Toang từ bộ lên tay, rồi hồi 500 LP. | Câu cửa miệng của Rick (Rick and Morty), nghĩa là "tôi đang rất đau khổ" [KĐ] |

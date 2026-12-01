@@ -13,7 +13,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **27 lá** (22 Main + 5 E
 ## Hệ VTUBER — tag `vtuber` (Pendulum "model" + Stream / Superchat / Clip / Graduation)
 
 **Lối chơi:**
-- **Model là Pendulum.** Quái VTuber là quái Pendulum: đặt "model" vào ô Pendulum, rồi "lên sóng" hàng loạt bằng Pendulum Summon.
+- **Model là Pendulum.** Quái VTuber là quái Pendulum: đặt "model" vào ô Pendulum, rồi "lên sóng" hàng loạt bằng triệu hồi Pendulum.
 - **Counter Stream** đặt lên Phép Sân "Livestream Bắt Đầu!". Mỗi lần **đối thủ kích hoạt lá**, chat sôi lên: đặt thêm 1 counter Stream. Bạn tiêu Stream để dùng hiệu ứng.
 - **Superchat:** đối thủ càng chơi nhiều, bạn càng được thưởng (hồi LP, bốc bài).
 - **Clip:** sao chép hiệu ứng Phép vừa dùng.
@@ -24,38 +24,38 @@ Khác Lật Kèo (Pendulum phản đòn khi đang thua): VTuber sống nhờ đ�
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| VT1 | Peko Peko | P[S2] | L4 1500/1300 | **Pendulum:** 1 lần/lượt, khi đối thủ kích hoạt Bẫy, đặt 1 Stream. **Quái:** khi được Pendulum Summon, đối thủ mất 300 LP cho mỗi quái VTuber được Pendulum Summon cùng lúc (tiếng cười "HA↑HA↑HA↑"). | Đuôi câu "peko" và kiểu cười của Usada Pekora [V2][V3] |
-| VT2 | A | P[S1] | L3 800/1000 | **Pendulum:** quái VTuber 3 sao trở xuống của bạn +200 ATK. **Quái:** khi được Triệu hồi Thường, thêm 1 quái VTuber 3 sao trở xuống từ bộ lên tay. | Lời chào một chữ "a" của Gawr Gura [V3] |
-| VT3 | Senpai Tax | Phép Nhanh | — | Khi quái VTuber của bạn phá trong chiến đấu một quái có sao cao hơn nó: bốc 1 lá, và đối thủ mất 500 LP. | Gura đặt ra "senpai tax" trong collab Minecraft, và lần "giết senpai" trên server Nhật [V2] |
-| VT4 | Doog | P[S7] | L4 1700/1000 | **Pendulum:** quái VTuber của bạn khi tấn công không thể bị chọn làm mục tiêu bởi Bẫy. **Quái:** khi lá này gây sát thương chiến đấu, đối thủ bỏ 1 lá ngẫu nhiên trên tay ("Yubi yubi!"). | Biệt danh "doog" và câu đòi "yubi yubi" của Inugami Korone [V2][KĐ] |
-| VT5 | Ahoy! | P[S6] | L5 2000/1600 | **Quái:** khi được triệu hồi, chọn 1 Phép trong mộ đối thủ (trừ lá giới hạn 1 bản/bộ) và úp nó vào vùng Phép/Bẫy của bạn ("cướp biển"). Bạn có thể kích hoạt nó từ lượt sau. | Lời chào "Ahoy!" của thuyền trưởng Houshou Marine; meme "ai muốn vào hololive phải giả giọng Marine" [V2] |
-| VT6 | Elite | P[S3] | L4 1500/1200 | **Quái:** 1 lần/lượt, khi lá này bị chọn làm mục tiêu tấn công hoặc hiệu ứng, chuyển mục tiêu sang 1 quái VTuber khác của bạn ("Tứ Thiên Vương của Miko"). | "Elite" và "Elite English" của Sakura Miko; Tứ Thiên Vương trên server Minecraft [V2] |
-| VT7 | Shuba Shuba | P[S5] | L3 1200/1000 | **Quái:** khi được Pendulum Summon, đặt 2 Stream. | Tiếng "Shuba shuba" của Oozora Subaru [KĐ] |
-| VT8 | Comet | P[S8] | L6 2100/1600 | **Quái:** khi được triệu hồi, phá 1 Phép/Bẫy của đối thủ ("sao chổi"). Khi lá này phá một quái trong chiến đấu: +500 ATK vĩnh viễn ("Suicopath"). | "Comet" và biệt danh "Suicopath" của Hoshimachi Suisei [KĐ] |
-| VT9 | I'm a Fox, Not a Cat | P[S4] | L4 1600/1200 | **Pendulum:** vô hiệu các hiệu ứng của đối thủ chọn quái VTuber làm mục tiêu nếu hiệu ứng đó đến từ quái Mèo. **Quái:** lá này không bao giờ được coi là quái Mèo. **Lá đối đầu hệ Mèo.** | Câu đính chính "I'm a fox, not a cat!" của Shirakami Fubuki [KĐ] |
-| VT10 | Ground Pound | Phép Nhanh | — | Khi một quái VTuber của bạn bị phá: phá 1 quái của đối thủ có sao bằng hoặc thấp hơn quái đó. | "Ground pound" của Amelia Watson [KĐ] |
+| VT1 | Peko Peko | P[S2] | L4 1500/1300 | **Pendulum** (1 lần/lượt): khi đối thủ kích hoạt Bẫy, đặt 1 Stream. **Quái:** khi được triệu hồi Pendulum, đối thủ mất 300 LP cho mỗi quái VTuber được triệu hồi Pendulum cùng lúc ("HA↑HA↑HA↑"). | Đuôi câu "peko" và kiểu cười của Usada Pekora [V2][V3] |
+| VT2 | A | P[S1] | L3 800/1000 | **Pendulum:** quái VTuber từ 3 sao trở xuống của bạn +200 ATK. **Quái:** khi được triệu hồi thường, thêm 1 quái VTuber từ 3 sao trở xuống từ bộ lên tay. | Lời chào một chữ "a" của Gawr Gura [V3] |
+| VT3 | Senpai Tax | Phép Nhanh | — | Khi quái VTuber của bạn phá một quái có số sao cao hơn nó trong chiến đấu: bạn bốc 1 lá, và đối thủ mất 500 LP. | Gura đặt ra "senpai tax" trong collab Minecraft, và lần "giết senpai" trên server Nhật [V2] |
+| VT4 | Doog | P[S7] | L4 1700/1000 | **Pendulum:** khi quái VTuber của bạn tấn công, quái đó không thể bị chọn làm mục tiêu bởi Bẫy. **Quái:** khi lá này gây sát thương chiến đấu, đối thủ bỏ ngẫu nhiên 1 lá trên tay ("Yubi yubi!"). | Biệt danh "doog" và câu đòi "yubi yubi" của Inugami Korone [V2][KĐ] |
+| VT5 | Ahoy! | P[S6] | L5 2000/1600 | **Quái:** khi được triệu hồi, chọn 1 Phép trong mộ đối thủ (trừ lá giới hạn 1 bản/bộ) và úp lá đó vào vùng Phép/Bẫy của bạn ("cướp biển"). Bạn có thể kích hoạt lá đó từ lượt sau. | Lời chào "Ahoy!" của thuyền trưởng Houshou Marine; meme "ai muốn vào hololive phải giả giọng Marine" [V2] |
+| VT6 | Elite | P[S3] | L4 1500/1200 | **Quái** (1 lần/lượt): khi lá này bị chọn làm mục tiêu tấn công hoặc mục tiêu của hiệu ứng, chuyển mục tiêu sang 1 quái VTuber khác của bạn ("Tứ Thiên Vương của Miko"). | "Elite" và "Elite English" của Sakura Miko; Tứ Thiên Vương trên server Minecraft [V2] |
+| VT7 | Shuba Shuba | P[S5] | L3 1200/1000 | **Quái:** khi được triệu hồi Pendulum, đặt 2 Stream. | Tiếng "Shuba shuba" của Oozora Subaru [KĐ] |
+| VT8 | Comet | P[S8] | L6 2100/1600 | **Quái:** khi được triệu hồi, phá 1 Phép/Bẫy của đối thủ ("sao chổi"). Khi lá này phá một quái trong chiến đấu: lá này +500 ATK vĩnh viễn ("Suicopath"). | "Comet" và biệt danh "Suicopath" của Hoshimachi Suisei [KĐ] |
+| VT9 | I'm a Fox, Not a Cat | P[S4] | L4 1600/1200 | **Pendulum:** vô hiệu hiệu ứng của đối thủ chọn quái VTuber làm mục tiêu, nếu hiệu ứng đó đến từ quái Mèo. **Quái:** lá này không bao giờ được coi là quái Mèo. **Lá đối đầu hệ Mèo.** | Câu đính chính "I'm a fox, not a cat!" của Shirakami Fubuki [KĐ] |
+| VT10 | Ground Pound | Phép Nhanh | — | Khi một quái VTuber của bạn bị phá: phá 1 quái của đối thủ có số sao bằng hoặc thấp hơn quái đó. | "Ground pound" của Amelia Watson [KĐ] |
 | VT11 | 草 (Kusa) | Bẫy Duy trì | — | Mỗi lần đối thủ kích hoạt Phép: đặt 1 Stream ("chat spam cỏ"). | "草 / kusa" (cười trong tiếng Nhật), văn hoá chat VTuber [KĐ] |
-| VT12 | Superchat Đọc Tên | Phép Duy trì | — | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng quái, bạn hồi 300 LP và đặt 1 Stream. | Superchat và cảnh VTuber đọc tên người donate [KĐ] |
-| VT13 | Clip Cắt Đúng Lúc | Phép Nhanh | — | Bỏ 2 Stream: áp dụng lại hiệu ứng của Phép Thường bạn đã kích hoạt ngay trước đó trong lượt này ("clip"). Không dùng được với lá giới hạn 1 bản/bộ, hay Phép có giới hạn "1 lá có tên này mỗi lượt". | Clipper cắt và dịch khoảnh khắc stream [V1] |
-| VT14 | Collab | Phép Thường | — | Lượt này bạn được Pendulum Summon thêm 1 lần, chỉ để gọi quái VTuber. Các quái gọi ra bằng lần thêm này phải khác tên nhau. | Collab giữa các VTuber [V1] |
-| VT15 | Ra Mắt 3D | Phép Thường | — | Chỉ dùng khi có từ 3 Stream trở lên: bỏ 3 Stream để 1 quái VTuber +1000 ATK/DEF gốc vĩnh viễn ("đội 3D"). | Sự kiện ra mắt model 3D [KĐ] |
+| VT12 | Superchat Đọc Tên | Phép Duy trì | — | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn hồi 300 LP và đặt 1 Stream. | Superchat và cảnh VTuber đọc tên người donate [KĐ] |
+| VT13 | Clip Cắt Đúng Lúc | Phép Nhanh | — | Bỏ 2 Stream: áp dụng lại hiệu ứng của Phép Thường mà bạn đã kích hoạt ngay trước đó trong lượt này ("clip"). Không dùng được với lá giới hạn 1 bản/bộ, hay Phép có giới hạn "Mỗi lượt chỉ kích hoạt được 1 lá có tên này". | Clipper cắt và dịch khoảnh khắc stream [V1] |
+| VT14 | Collab | Phép Thường | — | Lượt này bạn được triệu hồi Pendulum thêm 1 lần, chỉ để gọi quái VTuber. Các quái gọi ra bằng lần thêm này phải khác tên nhau. | Collab giữa các VTuber [V1] |
+| VT15 | Ra Mắt 3D | Phép Thường | — | Chỉ dùng khi bạn có từ 3 Stream trở lên: bỏ 3 Stream để 1 quái VTuber +1000 ATK/DEF gốc vĩnh viễn ("đội 3D"). | Sự kiện ra mắt model 3D [KĐ] |
 | VT16 | Graduation | Phép Nhanh | — | Khi một quái VTuber của bạn được đưa ngửa vào Extra Deck: thêm 1 quái VTuber khác tên từ bộ lên tay ("di sản để lại"). | Khái niệm "tốt nghiệp" (graduation) trong cộng đồng VTuber, không nhắc người cụ thể [V1] |
-| VT17 | Livestream Bắt Đầu! | Phép Sân | — | Mỗi lần đối thủ kích hoạt một lá: đặt 1 Stream lên lá này (tối đa 1 lần mỗi lượt). Quái VTuber +100 ATK cho mỗi 3 Stream (tối đa +500). | Màn chờ "stream starting soon" [KĐ] |
-| VT18 | Neuro-sama | Q · **Tag:** `brainrot` | L4 1600/1200 | Mỗi lượt, lần đầu đối thủ kích hoạt hiệu ứng gây sát thương: vô hiệu nó ("Filtered."). Lá này cũng là quái Brainrot (sinh vật AI). **Liên kết VTuber × Brainrot.** | VTuber AI Neuro-sama và câu "Filtered." [V4] |
-| VT19 | Heart Heart Heart | Phép Thường | — | Hồi 300 LP và đặt 1 Stream cho mỗi quái VTuber bạn điều khiển. | Tật nói "heart heart heart…" của Neuro-sama [V4] |
-| VT20 | Con Rùa Lập Trình | Q | L2 500/1500 | Khi "Neuro-sama" của bạn bị phá: triệu hồi đặc biệt nó từ mộ ("sửa code"). | Avatar con rùa của người tạo Neuro-sama [V5] |
+| VT17 | Livestream Bắt Đầu! | Phép Sân | — | 1 lần/lượt: khi đối thủ kích hoạt một lá, đặt 1 Stream lên lá này. Quái VTuber +100 ATK cho mỗi 3 Stream (tối đa +500). | Màn chờ "stream starting soon" [KĐ] |
+| VT18 | Neuro-sama | Q · **Tag:** `brainrot` | L4 1600/1200 | Mỗi lượt, lần đầu đối thủ kích hoạt hiệu ứng gây sát thương: vô hiệu hiệu ứng đó ("Filtered."). Lá này cũng là quái Brainrot (sinh vật AI). **Liên kết VTuber × Brainrot.** | VTuber AI Neuro-sama và câu "Filtered." [V4] |
+| VT19 | Heart Heart Heart | Phép Thường | — | Với mỗi quái VTuber bạn điều khiển: hồi 300 LP và đặt 1 Stream. | Tật nói "heart heart heart…" của Neuro-sama [V4] |
+| VT20 | Con Rùa Lập Trình | Q | L2 500/1500 | Khi "Neuro-sama" của bạn bị phá: triệu hồi đặc biệt lá đó từ mộ ("sửa code"). | Avatar con rùa của người tạo Neuro-sama [V5] |
 | VT21 | Cover Bài Vocaloid | Phép Thường · **Tag:** `vocaloid` | — | Thêm 1 lá `vocaloid` hoặc 1 quái VTuber từ bộ lên tay. **Liên kết VTuber × Vocaloid** (hệ của phiên card-expansion-2). | VTuber hát cover bài Vocaloid trong karaoke stream [KĐ] |
-| VT22 | Unicorn | Bẫy Phản | — | Bỏ 1 Stream (chi phí). Khi đối thủ triệu hồi một quái Fusion, hoặc dùng quái có counter Thính làm nguyên liệu: vô hiệu việc đó và phá quái đó ("fan unicorn phản đối"). **Lá đối đầu hệ Ngọt.** | Meme fan "unicorn" trong cộng đồng VTuber [KĐ] |
-| **VT-E1** | Holo Collab Lớn | Link-3 | 2300 ←↓→ | 2+ quái VTuber khác tên. Khi được Link Summon: đặt 3 Stream. Quái VTuber ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng. | Collab nhiều thành viên [V1] |
+| VT22 | Unicorn | Bẫy Phản | — | Bỏ 1 Stream (chi phí). Khi đối thủ Dung hợp một quái: vô hiệu lần triệu hồi đó và phá quái đó ("fan unicorn phản đối"). **Lá đối đầu hệ Dung hợp, ví dụ hệ Ngọt.** | Meme fan "unicorn" trong cộng đồng VTuber [KĐ] |
+| **VT-E1** | Holo Collab Lớn | Link-3 | 2300 ←↓→ | 2+ quái VTuber khác tên. Khi được triệu hồi Link: đặt 3 Stream. Quái VTuber ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng. | Collab nhiều thành viên [V1] |
 | **VT-E2** | Superchat Đỏ | Link-2 | 1500 ↙↘ | 2 quái, có ít nhất 1 quái VTuber. 1 lần/lượt: bỏ 3 Stream để bốc 2 lá. | Superchat mức cao nhất [KĐ] |
-| **VT-E3** | Đội 3D Live | Link-4 | 3000 ↖↗↙↘ | 3+ quái VTuber. Khi được Link Summon: Pendulum Summon ngay 1 lần (ngoài lượt thông thường). Không bị ảnh hưởng bởi hiệu ứng của Bẫy. | Concert 3D [KĐ] |
+| **VT-E3** | Đội 3D Live | Link-4 | 3000 ↖↗↙↘ | 3+ quái VTuber. Khi được triệu hồi Link: bạn triệu hồi Pendulum ngay 1 lần (ngoài lần triệu hồi Pendulum thông thường của lượt). Lá này không bị ảnh hưởng bởi hiệu ứng của Bẫy. | Concert 3D [KĐ] |
 | **VT-E4** | Gen Cùng Debut | Xyz R4 | 2400/2000 | 2+ quái VTuber 4 sao. Tháo 1 nguyên liệu: đặt 2 Stream, và 1 quái VTuber +500 ATK tới hết lượt. | Các thành viên cùng "gen" ra mắt [V1] |
-| **VT-E5** | Clip Viral 1 Triệu View | Link-2 | 1600 ←→ | 2 quái VTuber. 1 lần/lượt: bỏ 2 Stream để áp dụng lại hiệu ứng của 1 Phép Nhanh trong mộ của bạn, rồi loại bỏ Phép đó. Không dùng với lá giới hạn 1 bản/bộ, hay Phép có giới hạn "1 lá có tên này mỗi lượt". | Clip dịch lan khắp mạng [V1] |
+| **VT-E5** | Clip Viral 1 Triệu View | Link-2 | 1600 ←→ | 2 quái VTuber. 1 lần/lượt: bỏ 2 Stream để áp dụng lại hiệu ứng của 1 Phép Nhanh trong mộ của bạn, rồi loại bỏ Phép đó. Không dùng với lá giới hạn 1 bản/bộ, hay Phép có giới hạn "Mỗi lượt chỉ kích hoạt được 1 lá có tên này". | Clip dịch lan khắp mạng [V1] |
 
 ## Lá mình lo bị quá mạnh
 - **VT17 + VT11 + VT12:** đối thủ càng chơi nhiều thì bạn càng nhiều Stream. Bộ combo dài sẽ "nuôi" bạn.
 - **VT13 / VT-E5 (Clip):** nhân đôi Phép, dễ thành vòng lặp với lá bốc bài. Đã chặn lá giới hạn 1 bản.
-- **VT-E3:** thêm 1 lần Pendulum Summon, và miễn Bẫy.
+- **VT-E3:** thêm 1 lần triệu hồi Pendulum, và miễn Bẫy.
 
 ## Action engine cần thêm (ngoài các file trước)
 
@@ -63,7 +63,7 @@ Khác Lật Kèo (Pendulum phản đòn khi đang thua): VTuber sống nhờ đ�
 |---|---|---|---|
 | event `opponentActivated` | event | VT11, VT12, VT17 | Trigger mỗi lần đối thủ kích hoạt lá hoặc hiệu ứng (lọc theo loại). |
 | `replayLastSpellEffect` | action | VT13, VT-E5 | Áp dụng lại hiệu ứng của Phép vừa dùng, hoặc của Phép trong mộ. |
-| `extraPendulumSummon` | action | VT14, VT-E3 | Thêm 1 lần Pendulum Summon trong lượt. |
+| `extraPendulumSummon` | action | VT14, VT-E3 | Thêm 1 lần triệu hồi Pendulum trong lượt. |
 | event `sentToExtraFaceUp` | event | VT16 | Trigger khi quái Pendulum về Extra Deck ngửa. |
 | `setFromOpponentGrave` | action | VT5 | Úp Phép từ mộ đối thủ vào sân bạn. |
 | `notTreatedAsTag` | static | VT9 | Lá không bao giờ được coi là mang một tag (ở đây là `meo`). |
