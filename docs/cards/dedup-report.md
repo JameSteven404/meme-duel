@@ -666,6 +666,12 @@ Registry đủ 1338 lá, 1338 id khác nhau. Đã cập nhật tên MN21 và CE1
 
 **Cặp 119 vẫn đóng** (9c62bc9): bản cuối của HL17 do phiên cân bằng chốt là "phá quái đó, rồi mỗi người chơi bốc 1 lá". Vẫn khác #19 vì điều kiện (quái từ 2000 ATK, không cần Tổng Tài) và vế bốc bài.
 
+**Đã đóng cặp 118** (80cf031): US20 khớp đề xuất (nhận 3 Hoá Đơn, bỏ vế "gọi quản lý"). Tên và meme gốc không đổi nên registry giữ nguyên; meme Karen vẫn chờ người dùng quyết. Theo phiên Murica, ảnh US18 và US19-2 đã được thay, còn video NUYvbT6vTPs đang làm ảnh ứng viên của X1 không phải Ricardo (họ sẽ báo phiên card-images).
+
+652d32f: LL7 có trần 500 sát thương mỗi lượt, giảm phần cộng dồn với E4 đã nêu ở trên.
+
+**Còn mở 4 cặp: 100–103 (Truyện Tranh).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
