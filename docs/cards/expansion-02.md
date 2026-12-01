@@ -37,7 +37,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 | PN20 | Thức Tỉnh Đê | Toang | Phép Nhanh | — | Quái Toang của bạn +500 ATK tới hết lượt. Hiệu ứng làm giảm ATK của chúng bị vô hiệu tới hết lượt. | Lá chế "Thức tỉnh đê" [P1] |
 | PN21 | À Ra Thế | Ai Hỏi | Q | L3 1100/1300 | Khi được triệu hồi: xem mọi lá úp của đối thủ. | Lá chế "I See — dùng khi bạn hiểu ra điều gì đó" [P1] |
 | PN22 | Mày Đã Kích Hoạt Bài Bẫy Của Tao! | Trung lập | Bẫy Thường | — | Nếu lá này đang úp và bị hiệu ứng của đối thủ phá: lật lên và phá 1 lá đối thủ điều khiển. Lá này không thể được kích hoạt theo cách thông thường. | Câu "You've activated my trap card!" (meme từ một series chế nhại hoạt hình Yu-Gi-Oh) [P1]. *Chỉ dùng câu nói.* |
-| PN23 | Bảo Vệ Chính Tả | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt một lá mà tên có từ 5 chữ trở lên: vô hiệu và phá lá đó. | Lá chế "Bảo vệ chính tả" (dùng khi ai viết sai chính tả) [P1] |
+| PN23 | Bảo Vệ Chính Tả | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt một lá mà tên có từ 8 chữ trở lên: vô hiệu và phá lá đó. | Lá chế "Bảo vệ chính tả" (dùng khi ai viết sai chính tả) [P1] |
 | PN24 | Giải Trừ Cấm Bài | Trung lập | Phép Nhanh | — | Vô hiệu và phá 1 lá Phép/Bẫy Duy trì đang ngửa. Lá đó phải đang ngăn bạn kích hoạt lá hoặc triệu hồi. | Lá chế "Giải trừ CẤM BÀI" [P1] *(lá khắc chế hệ Ai Hỏi)* |
 | PN25 | Chống Rickroll | Trung lập | Phép Duy trì | — | Hiệu ứng của "Rickroll" (Q6) không áp dụng lên bạn. Khi đối thủ kích hoạt Bẫy Thường: gửi lá này xuống mộ để vô hiệu Bẫy đó. | Lá chế "Rick Roll Protection", "Un-Rick Roll" [P1] |
 | PN26 | Ngươi Không Được Qua! | Trung lập | Bẫy Duy trì | — | Mỗi lượt, đòn tấn công đầu tiên của đối thủ bị vô hiệu. Ở End Phase thứ 3 của đối thủ kể từ khi kích hoạt: phá lá này. | Câu "You shall not pass!" [P1] *(chỉ dùng câu nói, không vẽ nhân vật)* |
@@ -50,7 +50,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 ## Lá mình lo bị quá mạnh
 - **PN17 Chiến Tranh Meme:** giống lá Raigeki hoặc Dark Hole. Đã giới hạn 1 bản; có thể cần cấm hẳn trong chế độ xếp hạng.
 - **PN3 Tam Giác Biết Tuốt:** vừa xem tay đối thủ vừa bắt họ bỏ bài.
-- **PN23 Bảo Vệ Chính Tả:** rất nhiều tên lá meme dài từ 5 chữ trở lên. Có thể cần nâng ngưỡng lên 6 chữ.
+- **PN23 Bảo Vệ Chính Tả:** ngưỡng đã nâng lên 8 chữ, vì người dùng muốn giữ tên lá dài miễn là vui (2026-12-01). Lá này chỉ nên phạt những tên dài kiểu câu thoại, như "Mẹ Chồng \"Cầm Năm Tỷ Rời Xa Con Trai Tôi\"" (10 chữ).
 
 ## Action engine cần thêm (ngoài danh sách của expansion-01)
 
