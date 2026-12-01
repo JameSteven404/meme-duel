@@ -36,7 +36,7 @@ const confirmCustom: ConfirmCustom = (cards, who) => new Promise(resolve => {
 export const roomLink = (code: string) => `${location.origin}${location.pathname}?room=${code}`;
 
 /** Gắn khung phòng vào root. `?room=XXXXXX` trên URL thì điền sẵn mã. */
-export function mountLobby(root: HTMLElement, onReady: (game: NetGame) => void): void {
+export function mountLobby(root: HTMLElement, onReady: (game: NetGame, myName: string) => void): void {
   const fromUrl = normalizeCode(new URLSearchParams(location.search).get('room') ?? '');
   const box = h(`<section class="net-lobby panel" aria-label="Chơi với bạn">
     <h2>Chơi với bạn</h2>
@@ -67,11 +67,13 @@ export function mountLobby(root: HTMLElement, onReady: (game: NetGame) => void):
   code.value = fromUrl;
   const say = (text: string, kind: 'ok' | 'bad' | '' = '') => { msg.textContent = text; msg.className = `join-msg${kind ? ` is-${kind}` : ''}`; };
   const busy = (on: boolean) => box.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('button:not(#net-copy), input, select').forEach(el => { el.disabled = on; });
+  let myName = '';
   const me = (): Hello => {
     save(NAME_KEY, name.value.trim()); save(DECK_KEY, deck.value);
-    return { name: name.value.trim() || 'Bạn', deck: DECKS.find(d => d.id === deck.value)!.list, custom: myCustomCards() };
+    myName = name.value.trim() || 'Bạn';
+    return { name: myName, deck: DECKS.find(d => d.id === deck.value)!.list, custom: myCustomCards() };
   };
-  const done = (game: NetGame) => { box.remove(); onReady(game); };
+  const done = (game: NetGame) => { box.remove(); onReady(game, myName); };
   const fail = (e: unknown) => { busy(false); $('net-room').hidden = true; say((e as Error).message, 'bad'); };
 
   $('net-create').onclick = async () => {
@@ -116,7 +118,7 @@ export function netStatusBar(game: NetGame): HTMLElement {
   resign.onclick = () => { if (confirm('Đầu hàng ván này?')) game.resign(); };
   const draw = (s: NetStatus) => {
     el.dataset.phase = s.phase;
-    resign.hidden = s.phase !== 'playing';
+    resign.hidden = s.phase !== 'playing' || game.match.viewOf(game.me).view.winner !== null;
     const vs = `vs ${game.opponent.name}`;
     if (s.phase === 'playing') text.textContent = `${vs} · Đã kết nối${s.rtt === null ? '' : ` · ${s.rtt} ms`}`;
     else if (s.phase === 'ended') text.textContent = `${vs} · ${s.message ?? 'Ván đã kết thúc.'} ${s.winner === game.me ? 'Bạn thắng!' : 'Bạn thua.'}`;
@@ -125,6 +127,7 @@ export function netStatusBar(game: NetGame): HTMLElement {
   };
   draw(game.status());
   game.onStatus(draw);
+  game.match.subscribe(game.me, () => draw(game.status()));
   return el;
 }
 
@@ -141,9 +144,9 @@ export function mountNetIfAsked(startDuel: (o: DuelStart) => void): boolean {
   if (setup) setup.hidden = true;
   const holder = h(`<section class="setup net-setup"></section>`);
   document.body.append(holder);
-  mountLobby(holder, game => {
+  mountLobby(holder, (game, myName) => {
     holder.remove();
-    const myName = load(NAME_KEY) || 'Bạn';
+    if (import.meta.env.DEV) (window as unknown as { __netGame: NetGame }).__netGame = game; // để thử 2 tab bằng script
     const names: [string, string] = game.me === 0 ? [myName, game.opponent.name] : [game.opponent.name, myName];
     startDuel({ match: game.match, me: game.me, names, db: game.db });
     (document.querySelector('.topbar') ?? document.body).append(netStatusBar(game));

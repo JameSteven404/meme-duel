@@ -23,10 +23,8 @@ drawFan();
 attachImages(ids.map(byId), drawFan);
 
 const $ = (id: string) => document.getElementById(id)!;
-$('create').onclick = () => {
-  $('room').hidden = false;
-  $('create').setAttribute('aria-expanded', 'true');
-};
+// Phòng thật nằm ở trang chơi (kết nối PeerJS không sống qua chuyển trang), nên trang chủ chỉ chuyển sang đó.
+$('create').onclick = () => { location.href = './play.html?net=host'; };
 $('copy').onclick = async () => {
   const b = $('copy');
   try {
@@ -55,7 +53,6 @@ input.oninput = () => {
     input.focus();
     return;
   }
-  msg.textContent = `Đang vào phòng ${input.value}… (mockup)`;
-  msg.className = 'join-msg is-ok';
+  location.href = `./play.html?room=${input.value}`;
 };
 $('rules').onclick = () => ($('rules-dlg') as HTMLDialogElement).showModal();

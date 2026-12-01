@@ -7,6 +7,7 @@
 .net-custom .net-row { justify-content: flex-end; }
 .net-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px;
   background: rgb(0 0 0 / 0.45); font-size: 13px; color: var(--muted); }
+.net-status [hidden] { display: none; }
 .net-status i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
 .net-status[data-phase='closed'] { color: var(--danger); }
 .net-status[data-phase='closed'] i { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
