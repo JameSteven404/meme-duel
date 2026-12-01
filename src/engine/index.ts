@@ -15,3 +15,6 @@ export * from './battle';
 export * from './legal';
 export * from './fusion';
 export * from './ritual';
+export { synchroOptions } from './synchro';
+export { xyzOptions } from './xyz';
+export { attach, detach, levelOf } from './overlay';

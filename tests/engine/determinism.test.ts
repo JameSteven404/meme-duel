@@ -36,7 +36,7 @@ test('cùng seed 77 → state cuối giống hệt', () => {
 });
 
 test('index.ts export đủ API công khai', () => {
-  for (const k of ['createGame', 'applyAction', 'legalActions', 'viewFor', 'currentAtk', 'currentDef'] as const)
+  for (const k of ['createGame', 'applyAction', 'legalActions', 'viewFor', 'currentAtk', 'currentDef', 'synchroOptions', 'xyzOptions', 'attach', 'detach', 'levelOf'] as const)
     expect(typeof engine[k]).toBe('function');
   const s = createGame({ decks: [{ main: pool.slice(0, 40), extra: [] }, { main: pool.slice(0, 40), extra: [] }], seed: 1, db });
   const v = viewFor(s, 0);
