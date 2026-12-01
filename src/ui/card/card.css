@@ -342,18 +342,19 @@
 .mc--xyz .mc-foot, .mc--link .mc-foot, .mc--spell .mc-foot, .mc--trap .mc-foot { color: rgba(255, 255, 255, 0.55); }
 
 /* ---- mặt sau ---- */
-.mc--back { background: #120d08; }
+.mc--back { background: #061016; }
 .mc-back {
   height: 100%;
   display: grid;
   place-items: center;
   box-sizing: border-box;
   border-radius: 0.55em;
-  border: 0.35em solid #5a3a1c;
-  box-shadow: inset 0 0 0 0.15em #c99a4a, inset 0 0 1.5em rgba(0, 0, 0, 0.7);
+  border: 0.35em solid #8a6a2a;
+  box-shadow: inset 0 0 0 0.15em #f6dc94, inset 0 0 1.6em rgba(0, 0, 0, 0.75);
   background:
-    radial-gradient(circle at 50% 50%, #7a3fd0 0 18%, transparent 19%),
-    repeating-conic-gradient(from 0deg at 50% 50%, #3b1d6e 0 10deg, #24104a 10deg 20deg);
+    radial-gradient(circle at 50% 50%, #1d4250 0 22%, transparent 23%),
+    radial-gradient(circle at 50% 50%, transparent 0 25%, rgba(217, 178, 95, 0.55) 25.5% 27%, transparent 27.5%),
+    repeating-conic-gradient(from 0deg at 50% 50%, #12303b 0 10deg, #0b1f27 10deg 20deg);
   overflow: hidden;
 }
 .mc-back span {
@@ -361,10 +362,10 @@
   font-size: 2.6em;
   line-height: 0.95;
   text-align: center;
-  color: #ffd400;
-  -webkit-text-stroke: 0.05em #000;
+  color: #f6dc94;
+  -webkit-text-stroke: 0.04em #061016;
   paint-order: stroke fill;
-  text-shadow: 0.08em 0.08em 0 #000;
+  text-shadow: 0 0.06em 0 #8a6a2a, 0 0 0.4em rgba(217, 178, 95, 0.5);
   transform: rotate(-14deg);
 }
 
@@ -437,7 +438,7 @@
 .mc--sm .mc-art::after { display: none; }
 .mc--sm .mc-ph b { font-size: 7px; -webkit-text-stroke: 1px #000; padding: 0 2px; }
 .mc--sm .mc-ph small { display: none; }
-.mc--sm .mc-back { border-width: 2px; box-shadow: inset 0 0 0 1px #c99a4a; }
+.mc--sm .mc-back { border-width: 2px; box-shadow: inset 0 0 0 1px #f6dc94; }
 .mc--sm .mc-back span { font-size: 13px; }
 .mc--sm.is-negated::after { font-size: 8px; }
 

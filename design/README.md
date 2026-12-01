@@ -24,7 +24,9 @@ Mở `http://localhost:5173/design/`. Khi repo đã có `package.json` với Vit
 
 Khung lá theo kiểu "lá Yu-Gi-Oh chế meme" phổ biến trên Pinterest: tên chữ có chân trong thanh nổi, hàng sao tròn cam to chạy ngang, ảnh lớn ~55% chiều cao, ô chữ màu kem (Phép/Bẫy: màu nhạt theo khung), viền có vân giấy. Tất cả vẽ bằng CSS: không dùng ảnh khung, logo, phông hay chữ của Konami. Thuộc tính ghi bằng chữ Việt ("Lửa", "Nước"…), không dùng chữ Hán như lá gốc.
 
-Giao diện ngoài lá (nút, panel) theo kiểu "sticker": viền đen dày, bóng đổ cứng, tiêu đề phông Anton.
+Giao diện ngoài lá dùng bảng màu **xanh đêm + vàng kim**: nền xanh navy/xanh rêu đậm, viền và nút chính vàng kim ánh kim loại, bên mình xanh ngọc, đối thủ đỏ cam. Tiêu đề lớn là chữ trắng viền đen kiểu caption meme, đổ bóng vàng.
+
+**Môi trường sân** (tham khảo cách Master Duel dựng sân, nhưng đơn giản và theo chủ đề meme): mặt sân lát đá xanh đêm, viền dát vàng ba lớp, vạch giữa sân vàng, huy hiệu ":)" ở giữa, bệ tròn ở 4 góc (xanh ngọc phía mình, đỏ cam phía đối thủ). Thay cho tượng và đồ trang trí quanh sân là các bong bóng chat meme ("Ai hỏi?", "Thì?", "Toang rồi"…) trôi mờ hai bên (`mountAmbience()` trong `design/shared.ts`, tắt chuyển động khi người dùng chọn giảm chuyển động).
 
 ## Component lá: `src/ui/card/`
 
@@ -71,7 +73,17 @@ Tỉ lệ lá 59:86. Bên trong lá mọi số đo tính theo `em` với `font-s
 
 ### Giao diện (`design/base.css`)
 
-`--bg #15112b`, `--panel #251e4f`, `--accent #ffd400` (nút chính, điểm nhấn), `--danger #ff4d6d`, `--ok #3ddc97`, `--me #3aa0ff` / `--opp #ff5c7a` (màu hai phe), `--shadow-hard 4px 4px 0 #0d0b1a`.
+| Token | Giá trị | Dùng cho |
+|---|---|---|
+| `--bg` / `--bg-2` | `#0b1a24` / `#102631` | nền |
+| `--panel` | `rgba(16,38,49,.92)` | panel, hộp thoại |
+| `--gold` / `--gold-hi` / `--gold-lo` | `#d9b25f` / `#f6dc94` / `#8a6a2a` | viền, nút chính (`--frame-gold` là gradient 3 màu này), chữ nhấn |
+| `--me` | `#4fd6d0` | phe mình (ô sân, LP, chain) |
+| `--opp` | `#ff6a4d` | phe đối thủ |
+| `--text` / `--muted` | `#eef3f1` / `#8fa9ad` | chữ |
+| `--line` | `rgba(217,178,95,.28)` | viền mảnh |
+
+Mặt sau lá cũng theo bảng này (xanh đêm, chữ "MEME DUEL" vàng kim).
 
 ### Phông
 

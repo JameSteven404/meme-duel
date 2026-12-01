@@ -2,12 +2,13 @@
 // chi tiết lá bên trái, nút pha tròn bên phải, LP ở hai góc). State giả, thao tác giả.
 // Khi nối engine: thay `state` bằng góc nhìn đã lọc từ engine, `actionsFor()` lấy từ legalActions,
 // và mở prompt theo `state.prompt` thay vì nút "Mockup".
-import { mountNav, h } from './shared';
+import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
 import { renderCard, type CardView, type RenderOpts } from '../src/ui/card';
 import { byId } from './data/sample-cards';
 
 mountNav();
+mountAmbience(document.getElementById('stage')!);
 
 type Who = 'me' | 'opp';
 interface Slot { id: string; faceDown?: boolean; position?: 'atk' | 'def'; atk?: number; materials?: number; counters?: number }
@@ -146,6 +147,7 @@ function renderBoard(): void {
     } else mid.append(h(`<div class="z z--none"></div>`));
   }
   board.append(...sideRows('opp'), mid, ...sideRows('me'));
+  for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
   fitBoard();
 }
 

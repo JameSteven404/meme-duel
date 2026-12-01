@@ -1,9 +1,10 @@
-import { mountNav } from './shared';
+import { mountNav, mountAmbience } from './shared';
 import './screens.css';
 import { renderCard } from '../src/ui/card';
 import { byId } from './data/sample-cards';
 
 mountNav();
+mountAmbience(document.querySelector('.home')!);
 
 const fan = document.getElementById('fan')!;
 const ids = ['ai-hoi-trap', 'thi', 'quay-xe', 'khong-ai-hoi', 'thi-cuoi'];
