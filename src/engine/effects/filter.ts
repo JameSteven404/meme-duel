@@ -11,7 +11,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   const d = defOf(s, uid);
   if (f.side === 'self' && c.controller !== viewer) return false;
   if (f.side === 'opponent' && c.controller === viewer) return false;
-  if (f.zone !== undefined && !(Array.isArray(f.zone) ? f.zone : [f.zone]).includes(c.zone)) return false;
+  if (f.zone !== undefined) {
+    const zs: string[] = Array.isArray(f.zone) ? f.zone : [f.zone];
+    // Dữ liệu lá dùng zone 'mmz' cho "quái trên sân"; quái trong EMZ cũng đang trên sân (Master Rule 2020).
+    if (!zs.includes(c.zone) && !(c.zone === 'emz' && zs.includes('mmz'))) return false;
+  }
   if (f.kind !== undefined && d.kind !== f.kind) return false;
   if (f.tag !== undefined && !d.tags.includes(f.tag)) return false;
   if (f.id !== undefined && d.id !== f.id) return false;

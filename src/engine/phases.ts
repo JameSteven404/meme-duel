@@ -49,6 +49,7 @@ function startTurn(s: GameState): GameEvent[] {
     if (back && back.turn < s.turn) {
       c.controlUntil = null;
       // Trả quyền điều khiển; bên kia hết ô quái thì lá vào mộ.
+      if (c.zone === 'emz') { c.controller = back.to; continue; } // EMZ: trả quyền tại chỗ
       events.push(...(s.players[back.to].mmz.includes(null)
         ? moveCard(s, c.uid, 'mmz', { controller: back.to, faceUp: c.faceUp, position: c.position })
         : moveCard(s, c.uid, 'gy')));

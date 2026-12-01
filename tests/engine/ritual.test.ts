@@ -6,6 +6,7 @@ import { legalActions } from '../../src/engine/legal';
 import { ritualOptions } from '../../src/engine/ritual';
 import type { Action, GameEvent, GameState, PlayerId } from '../../src/engine/types';
 import { CARDS } from '../fixtures/cards';
+import { newCard } from '../../src/engine/setup';
 import { scenario, uid } from '../helpers/scenario';
 
 let lastEvents: GameEvent[] = [];
@@ -24,7 +25,12 @@ const EXTRA: CardDef[] = [
     effects: [{ type: 'activate', target: { select: 'chosen', count: 1, filter: { side: 'opponent', zone: 'mmz', kind: 'monster' } },
       actions: [{ type: 'bounce', to: 'hand', target: { select: 'chosen' } }] }] },
 ];
-const DB = [...CARDS, ...EXTRA];
+const DB = [...CARDS, ...EXTRA,
+  { id: 'test-ritual-he', name: 'Nghi lễ tay/EMZ', kind: 'spell', subtype: 'ritual', tags: [],
+    effects: [{ type: 'activate', actions: [{ type: 'ritualSummon', ritual: { levelMode: 'atLeast', tributeZones: ['hand', 'emz'] } }] }] },
+  { id: 'test-ritual-4', name: 'Ritual 4 sao', kind: 'monster', monsterType: 'ritual', level: 4, atk: 1800, def: 1000, tags: [],
+    ritualSpell: 'test-ritual-he', effects: [] },
+] as CardDef[];
 
 /** Kích hoạt lá Nghi lễ của P0, P1 bỏ qua, chain resolve tới prompt đầu tiên. */
 function activateRitual(s: GameState, card: number): GameState {
@@ -155,4 +161,22 @@ test('cot-song hồi sinh 1 quái Toang từ mộ (ignition); lần thứ 2 cùn
   expect(s.cards[vo].zone).toBe('mmz');
   expect(canActivate(s, 0, cot, 0)).toBe(false);
   expect(legalActions(s, 0)).not.toContainEqual({ type: 'activate', uid: cot, effectIndex: 0 });
+});
+
+test('(RF5) MMZ đầy, vật tế chỉ trên tay hoặc trong EMZ → Ritual không có ô, không kích hoạt được', () => {
+  const heSpec = { levelMode: 'atLeast' as const, tributeZones: ['hand', 'emz'] as ('hand' | 'emz')[] };
+  const full = Array(5).fill({ id: 'vo-tri' });
+  // vật tế trên tay
+  const s = scenario({ db: DB, p0: { hand: ['test-ritual-4', 'test-ritual-he', 'thu-hai'], mmz: full } });
+  s.emz[0] = newCard(s, 'thi-max', 0, 'emz', true);
+  expect(ritualOptions(s, 0, heSpec, 'test-ritual-he')).toEqual([]);
+  expect(canActivate(s, 0, s.players[0].hand[1], 0)).toBe(false);
+  // vật tế duy nhất ở EMZ: tế nó không mở ô MMZ
+  const s2 = scenario({ db: DB, p0: { hand: ['test-ritual-4', 'test-ritual-he'], mmz: full } });
+  s2.emz[0] = newCard(s2, 'thi-max', 0, 'emz', true);
+  expect(ritualOptions(s2, 0, heSpec, 'test-ritual-he')).toEqual([]);
+  expect(canActivate(s2, 0, s2.players[0].hand[1], 0)).toBe(false);
+  // đối chứng: còn 1 ô MMZ thì hợp lệ
+  const s3 = scenario({ db: DB, p0: { hand: ['test-ritual-4', 'test-ritual-he', 'thu-hai'], mmz: full.slice(0, 4) } });
+  expect(canActivate(s3, 0, s3.players[0].hand[1], 0)).toBe(true);
 });

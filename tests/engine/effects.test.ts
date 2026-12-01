@@ -3,7 +3,8 @@ import { evalAmount } from '../../src/engine/effects/amount';
 import { evalCondition } from '../../src/engine/effects/condition';
 import { candidates, matches } from '../../src/engine/effects/filter';
 import { advancePhase } from '../../src/engine/phases';
-import type { ChainLink, GameState } from '../../src/engine/types';
+import { newCard } from '../../src/engine/setup';
+import type { ChainLink, GameState, PlayerId } from '../../src/engine/types';
 import { moveCard } from '../../src/engine/zones';
 import { scenario, uid } from '../helpers/scenario';
 
@@ -11,6 +12,8 @@ const PIECES = ['phong-an-dau', 'phong-an-tay-phai', 'phong-an-tay-trai', 'phong
 const ctx = (over: Partial<EffectCtx> = {}): EffectCtx => ({ source: 0, controller: 0, targets: [], targetSeqs: [], ...over });
 /** Chọn mục tiêu như lúc kích hoạt: chụp moveSeq. */
 const pick = (s: GameState, ...targets: number[]) => ({ targets, targetSeqs: seqsOf(s, targets) });
+/** Đặt quái vào EMZ i cho người chơi p. */
+const putEmz = (s: GameState, p: PlayerId, id: string, i: 0 | 1): number => (s.emz[i] = newCard(s, id, p, 'emz', true));
 
 test('damage 800 → LP đối thủ còn 7200', () => {
   const s = scenario({});
@@ -206,4 +209,30 @@ test('cannotBeDestroyedByEffect: destroy bằng hiệu ứng không phá đượ
   const t = uid(s, 1, 'mmz');
   expect(runAction(s, ctx(pick(s, t)), { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
   expect(s.cards[t].zone).toBe('mmz');
+});
+
+test('evalAmount monstersOnMyField đếm cả quái trong EMZ (Fusion)', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  putEmz(s, 1, 'thi-max', 0);
+  expect(evalAmount(s, 1, { per: 'monstersOnMyField', value: 500 }, ctx({ controller: 1 }))).toBe(1000);
+  expect(evalAmount(s, 0, { per: 'monstersOnMyField', side: 'opponent', value: 500 }, ctx())).toBe(1000);
+  expect(evalAmount(s, 0, { per: 'monstersOnMyField', value: 500 }, ctx())).toBe(0);
+});
+
+test('filter zone mmz khớp cả quái trong EMZ (quái trên sân)', () => {
+  const s = scenario({});
+  const f = putEmz(s, 1, 'thi-max', 0);
+  expect(candidates(s, 0, { side: 'opponent', zone: 'mmz', faceUp: true })).toEqual([f]);
+  expect(candidates(s, 0, { side: 'opponent', zone: ['hand', 'mmz'] })).toEqual([f]);
+  expect(candidates(s, 0, { side: 'opponent', zone: 'gy' })).toEqual([]);
+});
+
+test('takeControl quái trong EMZ: đổi chủ tại chỗ, sang lượt sau trả lại', () => {
+  const s = scenario({ phase: 'end', p0: { mmz: [{ id: 'vo-tri' }, { id: 'vo-tri' }, { id: 'vo-tri' }, { id: 'vo-tri' }, { id: 'vo-tri' }] },
+    p1: { deck: ['vo-tri'] } });
+  const f = putEmz(s, 1, 'thi-max', 1);
+  runAction(s, ctx(pick(s, f)), { type: 'takeControl', duration: 'turn', target: { select: 'chosen' } });
+  expect([s.cards[f].controller, s.cards[f].zone, s.emz[1]]).toEqual([0, 'emz', f]);
+  advancePhase(s);
+  expect([s.turn, s.cards[f].controller, s.cards[f].zone, s.emz[1]]).toEqual([2, 1, 'emz', f]);
 });

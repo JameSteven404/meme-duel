@@ -192,9 +192,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       // duration 'turn': startTurn (phases.ts) trả lại quyền điều khiển khi sang lượt sau.
       for (const u of onField) {
         const c = s.cards[u];
-        if (c.zone !== 'mmz' || c.controller === ctx.controller || !s.players[ctx.controller].mmz.includes(null)) continue;
+        if (c.controller === ctx.controller) continue;
         const prev = c.controller;
-        events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
+        if (c.zone === 'emz') c.controller = ctx.controller; // quái EMZ đổi chủ tại chỗ, không chiếm ô MMZ
+        else if (c.zone === 'mmz' && s.players[ctx.controller].mmz.includes(null))
+          events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
+        else continue;
         c.controlUntil = a.duration === 'turn' ? { turn: s.turn, to: prev } : null;
         s.log.push(`${who(ctx.controller)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
       }
