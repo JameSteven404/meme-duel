@@ -20,7 +20,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc (nổi từ ngày nào) |
 |---|---|---|---|---|---|---|
-| TN1 | Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi | Ai Hỏi · **Tag:** `hoi-ae` | Q | L3 1000/1200 | Nếu lá này là quái duy nhất bạn điều khiển và đối thủ điều khiển từ 3 quái trở lên: lá này +1500 ATK. Lá này cũng là quái Hội AE. **Liên kết Ai Hỏi × Hội AE** ("lẻ loi nhưng vẫn có hội"). | Clip Roblox nhân vật dắt bóng than "in this town everybody goes out partying except me", đăng TikTok **13/11/2026**, khoảng 36 triệu view sau 6 ngày [S1] |
+| TN1 | Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi | Ai Hỏi · **Tag:** `hoi-ae` | Q | L3 1000/1200 | 1 lần/lượt: nếu lá này là quái duy nhất bạn điều khiển, thêm 1 quái Hội AE 3 sao từ bộ lên tay ("rủ thêm bạn đi quẩy"). Lá này cũng là quái Hội AE. **Liên kết Ai Hỏi × Hội AE.** | Clip Roblox nhân vật dắt bóng than "in this town everybody goes out partying except me", đăng TikTok **13/11/2026**, khoảng 36 triệu view sau 6 ngày [S1] |
 | TN2 | Huss Huss Huss | Hội AE | Phép Nhanh | — | Tới hết lượt, mọi quái Hội AE của bạn +300 ATK. Nếu bạn điều khiển "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi", lá đó cũng được +300 ATK và lượt này được tấn công 2 lần ("remix lên là quẩy"). | Tiếng thở "huss, huss, huss" trong cùng clip, cùng bản remix funk/Jersey club ngày **15/11/2026** [S1] |
 | TN3 | Lucia Will Appreciate This | Tổng Tài | Phép Duy trì | — | Mỗi lần bạn kích hoạt một Phép Thường ("làm việc vặt"): đặt 1 counter Thiện Cảm lên lá này (tối đa 1 lần mỗi lượt). Khi có 3 counter: gửi lá này xuống mộ, rồi bốc 2 lá. | Hộp nhiệm vụ phụ trong GTA 6 (mua đồ, mua hoa cho Lucia), bị chế thành meme từ khoảng **18/11/2026**. Game ra mắt 19/11 [S2] |
 | TN4 | Đám Tang Giả Để Nghỉ Làm Chơi GTA 6 | Toang · **Tag:** `lat-keo` | Phép Thường | — | Gửi 1 quái Toang hoặc Lật Kèo của bạn trên sân xuống mộ ("giả chết"). Ở Standby Phase kế tiếp của bạn: triệu hồi đặc biệt quái đó từ mộ, +500 ATK tới hết lượt ("đi làm lại sau kỳ nghỉ"). **Liên kết Toang × Lật Kèo.** | Một chuỗi gà rán ở Úc lên kế hoạch "đám tang giả" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng **17/11/2026** [S3] *(không ghi tên thương hiệu)* |
@@ -28,24 +28,24 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 | TN6 | I Got So Mad | Cà Khịa | Phép Nhanh | — | Khi một quái của bạn bị phá: tung 1 đồng xu. **Ngửa:** phá 1 lá đối thủ điều khiển ("tức quá bẻ đôi thanh sắt"). **Sấp:** gây 100 sát thương cho đối thủ ("tức quá xoá Candy Crush của mẹ"). | Trend kể những việc "tức quá nên đã…" phi lý. Bắt đầu 31/10, đỉnh điểm **đầu–giữa tháng 11/2026**, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5] |
 | TN7 | O Algo Keys | Brainrot `do` · **Tag:** `ai-hoi` | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tung 3 đồng xu. Mỗi mặt ngửa làm quái tấn công -500 ATK tới hết lượt ("chìa khoá rơi trúng đầu"). Lá này cũng là lá Ai Hỏi. **Liên kết Brainrot × Ai Hỏi.** | Video AI "O Algo" nói "keys" rồi bị chìa khoá rơi trúng, trend **tháng 11/2026**, sau đó nhập với "Jupiter Incident 2011" [S6] |
 | TN8 | Remember November 2026 Is Coming | Trung lập | Phép Duy trì | — | Khi kích hoạt: chọn 1 lá trong mộ của bạn. Ở Standby Phase thứ 3 của bạn kể từ khi kích hoạt: thêm lá đó lên tay, rồi gửi lá này xuống mộ ("lời tiên tri đã thành sự thật"). | Meme gấu Bắc Cực AI "Remember November 2026" (gốc 2023), hồi sinh mạnh trong chính tháng **11/2026** [S7] |
-| TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | Q | L4 1200/2000 | Lá này không thể tấn công ở lượt được triệu hồi. Ở End Phase của bạn, nếu lá này ở thế thủ: hồi 500 LP. | Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] |
-| TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | Phép Thường | — | Cho đối thủ xem tay bạn ("ra phố gặp fan"). Triệu hồi đặc biệt 1 quái từ tay; lượt này nó không thể tấn công. | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. |
-| TN11 | Được Rồi Đi Thôi | Hội AE | Phép Nhanh | — | Chỉ dùng ở Main Phase 1 của bạn: vào Battle Phase ngay. Tới hết lượt, mọi quái Hội AE +300 ATK. | Câu rap trong bản hợp tác *Siren* với tlinh, gây sốt mạng xã hội khoảng **28/11/2026** [S11] |
+| TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | Q | L4 1200/2000 | Lá này không thể tấn công ở lượt được triệu hồi. Khi lá này ở thế thủ và bị tấn công: quái đã tấn công nó không thể tấn công ở lượt kế tiếp của đối thủ ("ăn no quá lây cơn buồn ngủ"). | Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] |
+| TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | Phép Thường | — | Cho đối thủ xem tay bạn ("ra phố gặp fan"). Chọn 1 quái trong bộ, cho đối thủ xem ("nghe trước bài mới"), rồi xáo bộ và đặt lá đó lên đầu bộ. | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. |
+| TN11 | Được Rồi Đi Thôi | Hội AE | Phép Nhanh | — | Chỉ dùng ở Main Phase 2 của bạn: quay lại Battle Phase; trong lần này chỉ các quái Hội AE chưa tấn công ở lượt này mới được tấn công. | Câu rap trong bản hợp tác *Siren* với tlinh, gây sốt mạng xã hội khoảng **28/11/2026** [S11] |
 | TN12 | Một Ngày Trăm Họ, Một Đời Đôi Ta | Tổng Tài | Phép Nhanh | — | Chọn 2 quái của bạn. Tới hết lượt kế tiếp của đối thủ: nếu một trong hai bị phá, quái còn lại +1000 ATK. | Trend chụp ảnh cưới lan rộng từ đầu tháng 11, Tuổi Trẻ đưa vào loạt trend tuần **13/11/2026** [S12] *(nổi trước 16/11 nhưng vẫn đang nóng)* |
 | TN13 | Thả Tim Bằng Cơ Bắp | Trung lập | Q | L4 1700/900 | 1 lần/lượt: trả 500 LP; lá này +1000 ATK tới hết lượt ("gồng"). | Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận **13/11/2026** [S12] |
-| TN14 | Khoe Profile Trong Một Bức Ảnh | Trung lập | Phép Thường | — | Cho đối thủ xem 1 quái trên tay ("khoe năm sinh, chiều cao, cung hoàng đạo"). Thêm 1 quái có cùng sao từ bộ lên tay ("tìm người hợp"). | Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha **25/11/2026** [S13] |
+| TN14 | Khoe Profile Trong Một Bức Ảnh | Trung lập | Phép Thường | — | Cho đối thủ xem 1 quái trên tay ("khoe năm sinh, chiều cao, cung hoàng đạo"). Thêm 1 quái có cùng sao từ bộ lên tay ("tìm người hợp"), trừ các lá của bộ Bị Phong Ấn. | Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha **25/11/2026** [S13] |
 | TN15 | Philomena Cunk Hỏi | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng: đối thủ chọn 1 trong 2: vô hiệu hiệu ứng đó, hoặc để bạn bốc 2 lá ("câu hỏi ngô nghê không ai trả lời được"). | Trend ghép hình nhân vật hài Philomena Cunk với câu hỏi chơi chữ ngô nghê, 24h **29/11/2026** [S14] |
 
 ## Lá mình lo bị quá mạnh
 - **TN5:** biến một quái nhỏ thành bất tử và không bị nhắm. Khi ghép với quái 1–2 sao có hiệu ứng mạnh, có thể thành khoá.
 - **TN15:** lá Bẫy Phản luôn được lợi: đối thủ chọn vế nào cũng có lợi cho bạn.
-- **TN2 + TN1:** quái 3 sao lên 2800 ATK và đánh 2 lần.
+- **TN2 + TN1:** TN1 tự tìm thêm quái Hội AE; TN2 cho nó +300 ATK và đánh 2 lần.
 
 ## Action engine cần thêm (ngoài các file trước)
 
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
-| `enterBattlePhaseNow` | action | TN11 | Chuyển thẳng từ Main 1 sang Battle Phase. |
+| `extraBattlePhase` | action | TN11 | Từ Main 2 quay lại Battle Phase thêm một lần, chỉ cho quái khớp filter chưa tấn công. |
 | `delayedReviveSelf` | effect wrapper | TN4 | Gửi một quái xuống mộ, rồi tự triệu hồi lại nó ở Standby kế tiếp (dùng `delayed` cùng `specialSummon`). |
 | event `coinFlipped` theo từng xu | event | TN7 | Đã có `coinFlip` ở expansion-01; cần hiệu ứng theo từng mặt ngửa. |
 
