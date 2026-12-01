@@ -14,12 +14,12 @@ import type { Action, CardInst, GameEvent, Phase, PlayerId } from '../src/engine
 import type { HiddenCard, PlayerView } from '../src/engine/view';
 import {
   setFxConfig, playSummonFx, playActivateFx, playAttackFx, playDamageFx, playTurnFx, playPhaseFx, playDuelStartFx,
-  playResultFx, clearChainFx, type SummonKind,
+  playResultFx, clearChainFx, playDestroyFx, playBanishFx, playDetachFx, playDrawFx, type SummonKind,
 } from '../src/ui/fx';
 
 mountNav();
 mountAmbience(document.getElementById('stage')!);
-setFxConfig({ shakeTarget: document.getElementById('stage'), speed: 1.4 });
+setFxConfig({ shakeTarget: document.getElementById('stage'), stage: document.getElementById('stage'), speed: 1.4, quality: 'auto' });
 
 // Ghế của máy này; chơi qua mạng thì khách ngồi ghế 1 (startDuel đặt lại).
 let ME: PlayerId = 0;
@@ -254,6 +254,9 @@ async function drain(): Promise<void> {
   try {
     while (queue.length) {
       const prev = shown;
+      const next = queue[0]!;
+      // phá huỷ / loại bỏ / tháo nguyên liệu: diễn trên DOM cũ (lá còn đó) rồi mới vẽ khung mới
+      if (prev) await Promise.race([preFx(next).catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 4000))]);
       shown = queue.shift()!;
       closeMenu();
       render();
@@ -272,6 +275,19 @@ const SUMMON_KIND: Partial<Record<GameEvent['type'], SummonKind>> = {
   normalSummoned: 'normal', specialSummoned: 'special', fusionSummoned: 'fusion', ritualSummoned: 'ritual', synchroSummoned: 'synchro', xyzSummoned: 'xyz',
 };
 
+async function preFx(cur: Frame): Promise<void> {
+  const gone = new Set<number>();
+  for (const e of cur.events) {
+    if (e.card === undefined) continue;
+    if (e.type === 'detached' && e.host !== undefined) { const el = at(e.host); if (el) await playDetachFx(el); continue; }
+    if ((e.type !== 'destroyed' && e.type !== 'banished') || gone.has(e.card)) continue;
+    const el = document.querySelector<HTMLElement>(`.z .mc[data-uid="${e.card}"]`); // chỉ lá trên sân
+    if (!el) continue;
+    gone.add(e.card);
+    await (e.type === 'banished' ? playBanishFx(el) : playDestroyFx(el));
+  }
+}
+
 async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
   const pv: PlayerView | undefined = prev?.mv.view;
   const vw = cur.mv.view;
@@ -289,6 +305,13 @@ async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
     const kind = k === 'normal' && (d?.level ?? 0) >= 5 ? 'tribute' : k;
     await playSummonFx(kind, el, inst(uid)?.faceUp && d ? { card: cardView(d) } : { cutIn: false });
   }
+  const drawn: [number[], number] = [[], 0]; // lá mình rút (uid), số lá đối thủ rút
+  for (const e of cur.events) if (e.type === 'drew' && pv) e.player === ME ? e.card !== undefined && drawn[0].push(e.card) : drawn[1]++;
+  const deck = (p: PlayerId) => document.querySelector<HTMLElement>(`.z--pile[data-pile="${p}:deck"]`);
+  const mine = drawn[0].map(at).filter((x): x is HTMLElement => !!x);
+  if (mine.length && deck(ME)) await playDrawFx(deck(ME)!, mine);
+  const oppEls = [...$('hand-opp').children].slice(-drawn[1]) as HTMLElement[];
+  if (drawn[1] && oppEls.length && deck(OPP)) await playDrawFx(deck(OPP)!, oppEls, { faceDown: true });
   for (const e of cur.events) {
     if (e.type === 'activated' && e.card !== undefined) {
       const el = at(e.card);
