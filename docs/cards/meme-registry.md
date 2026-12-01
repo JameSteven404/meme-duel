@@ -1328,32 +1328,32 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu thông báo phe T thắng round [KĐ] | CS-E3 | Terrorists Win | CS | expansion-31.md |
 | Tuyển thủ s1mple, thường được cộng đồng gọi là "GOAT" [KĐ]. *Chỉ dùng danh hiệu khen.* | CS-E4 | s1mple — GOAT | CS | expansion-31.md |
 | Kiểu hack quay tròn bắn mọi hướng [KĐ]. *Lá đùa chuyện hack bị phạt, không cổ vũ hack.* | CS-E5 | Spinbot 360 Độ | CS | expansion-31.md |
-| Câu đùa "we're punching trees over here", việc đầu tiên khi vào game [M1] | MN1 | Đấm Cây | Minecraft Ngày & Đêm | expansion-32.md |
-| Kinh nghiệm sống sót đêm đầu tiên [KĐ] | MN2 | Đêm Đầu Tiên | Minecraft Ngày & Đêm | expansion-32.md |
-| Mob đêm bốc cháy dưới mặt trời [KĐ] | MN3 | Ban Ngày | Minecraft Ngày & Đêm | expansion-32.md |
-| Mob xuất hiện khi trời tối [KĐ] | MN4 | Ban Đêm | Minecraft Ngày & Đêm | expansion-32.md |
-| Zombie đập cửa lúc nửa đêm [KĐ] | MN5 | Zombie Gõ Cửa | Minecraft Ngày & Đêm | expansion-32.md |
-| Meme skeleton bắn trúng từ rất xa [KĐ] | MN6 | Skeleton Bắn Như Aimbot | Minecraft Ngày & Đêm | expansion-32.md |
-| Phantom xuất hiện khi người chơi lâu không ngủ [KĐ] | MN7 | Phantom Vì Không Chịu Ngủ | Minecraft Ngày & Đêm | expansion-32.md |
-| Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ] | MN8 | Chết Vì Cát Rơi | Minecraft Ngày & Đêm | expansion-32.md |
-| Nỗi đau rơi vào lava mất sạch đồ [KĐ] | MN9 | Rơi Vào Lava Mất Hết Đồ | Minecraft Ngày & Đêm | expansion-32.md |
-| Ngủ trên giường trong Nether thì giường phát nổ [KĐ] | MN10 | Giường Nổ Trong Nether | Minecraft Ngày & Đêm | expansion-32.md |
-| Khối sculk phát hiện rung động [KĐ] | MN11 | Cảm Biến Sculk | Minecraft Ngày & Đêm | expansion-32.md |
-| Khung cổng obsidian [KĐ] | MN12 | Cổng Nether | Minecraft Ngày & Đêm | expansion-32.md |
-| Warden mù, đánh theo tiếng động [KĐ] | MN13 | Warden | Minecraft Ngày & Đêm | expansion-32.md |
-| Ghast khóc ở Nether [KĐ] | MN14 | Ghast Khóc | Minecraft Ngày & Đêm | expansion-32.md |
-| Trào lưu speedrun Minecraft nổi cùng các YouTuber Minecraft 2020 [M3] | MN15 | Speedrun Any% | Minecraft Ngày & Đêm | expansion-32.md |
-| Server 2b2t nổi tiếng không luật lệ [KĐ] | MN16 | 2b2t — Server Không Luật Lệ | Minecraft Ngày & Đêm | expansion-32.md |
-| Máy redstone của người chơi [KĐ] | MN17 | Mạch Redstone | Minecraft Ngày & Đêm | expansion-32.md |
-| Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] | MN18 | Alex | Minecraft Ngày & Đêm | expansion-32.md |
-| Mob Sniffer đánh hơi hạt giống cổ [KĐ] | MN19 | Sniffer Đánh Hơi | Minecraft Ngày & Đêm | expansion-32.md |
-| Lò nung quặng [KĐ] | MN20 | Lò Nung | Minecraft Ngày & Đêm | expansion-32.md |
-| Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] | MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Minecraft Ngày & Đêm | expansion-32.md |
-| Làng dân trong Minecraft [KĐ] | MN-E1 | Ngôi Làng | Minecraft Ngày & Đêm | expansion-32.md |
-| Sự kiện Raid cướp làng [KĐ] | MN-E2 | Raid Cướp Làng | Minecraft Ngày & Đêm | expansion-32.md |
-| Nether Fortress [KĐ] | MN-E3 | Pháo Đài Nether | Minecraft Ngày & Đêm | expansion-32.md |
-| Danh tiếng server lâu đời nhất 2b2t [KĐ] | MN-E4 | Server Lâu Đời Nhất | Minecraft Ngày & Đêm | expansion-32.md |
-| Trào lưu speedrun [M3] | MN-E5 | Speedrunner | Minecraft Ngày & Đêm | expansion-32.md |
+| Câu đùa "we're punching trees over here", việc đầu tiên khi vào game [M1] | MN1 | Đấm Cây | Khối (phần 2) | expansion-32.md |
+| Kinh nghiệm sống sót đêm đầu tiên [KĐ] | MN2 | Đêm Đầu Tiên | Khối (phần 2) | expansion-32.md |
+| Mob đêm bốc cháy dưới mặt trời [KĐ] | MN3 | Ban Ngày | Khối (phần 2) | expansion-32.md |
+| Mob xuất hiện khi trời tối [KĐ] | MN4 | Ban Đêm | Khối (phần 2) | expansion-32.md |
+| Zombie đập cửa lúc nửa đêm [KĐ] | MN5 | Zombie Gõ Cửa | Khối (phần 2) | expansion-32.md |
+| Meme skeleton bắn trúng từ rất xa [KĐ] | MN6 | Skeleton Bắn Như Aimbot | Khối (phần 2) | expansion-32.md |
+| Phantom xuất hiện khi người chơi lâu không ngủ [KĐ] | MN7 | Phantom Vì Không Chịu Ngủ | Khối (phần 2) | expansion-32.md |
+| Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ] | MN8 | Chết Vì Cát Rơi | Khối (phần 2) | expansion-32.md |
+| Nỗi đau rơi vào lava mất sạch đồ [KĐ] | MN9 | Rơi Vào Lava Mất Hết Đồ | Khối (phần 2) | expansion-32.md |
+| Ngủ trên giường trong Nether thì giường phát nổ [KĐ] | MN10 | Giường Nổ Trong Nether | Khối (phần 2) | expansion-32.md |
+| Khối sculk phát hiện rung động [KĐ] | MN11 | Cảm Biến Sculk | Khối (phần 2) | expansion-32.md |
+| Khung cổng obsidian [KĐ] | MN12 | Cổng Nether | Khối (phần 2) | expansion-32.md |
+| Warden mù, đánh theo tiếng động [KĐ] | MN13 | Warden | Khối (phần 2) | expansion-32.md |
+| Ghast khóc ở Nether [KĐ] | MN14 | Ghast Khóc | Khối (phần 2) | expansion-32.md |
+| Trào lưu speedrun Minecraft nổi cùng các YouTuber Minecraft 2020 [M3] | MN15 | Speedrun Any% | Khối (phần 2) | expansion-32.md |
+| Server 2b2t nổi tiếng không luật lệ [KĐ] | MN16 | 2b2t — Server Không Luật Lệ | Khối (phần 2) | expansion-32.md |
+| Máy redstone của người chơi [KĐ] | MN17 | Mạch Redstone | Khối (phần 2) | expansion-32.md |
+| Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] | MN18 | Alex | Khối (phần 2) | expansion-32.md |
+| Mob Sniffer đánh hơi hạt giống cổ [KĐ] | MN19 | Sniffer Đánh Hơi | Khối (phần 2) | expansion-32.md |
+| Lò nung quặng [KĐ] | MN20 | Lò Nung | Khối (phần 2) | expansion-32.md |
+| Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] | MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Khối (phần 2) | expansion-32.md |
+| Làng dân trong Minecraft [KĐ] | MN-E1 | Ngôi Làng | Khối (phần 2) | expansion-32.md |
+| Sự kiện Raid cướp làng [KĐ] | MN-E2 | Raid Cướp Làng | Khối (phần 2) | expansion-32.md |
+| Nether Fortress [KĐ] | MN-E3 | Pháo Đài Nether | Khối (phần 2) | expansion-32.md |
+| Danh tiếng server lâu đời nhất 2b2t [KĐ] | MN-E4 | Server Lâu Đời Nhất | Khối (phần 2) | expansion-32.md |
+| Trào lưu speedrun [M3] | MN-E5 | Speedrunner | Khối (phần 2) | expansion-32.md |
 | Cách viết chế giễu "America" để chỉ lòng yêu nước thái quá: đại bàng, cờ, pháo hoa [KĐ] | US1 | 'MURICA | Murica | expansion-29.md |
 | Tiếng thét "đại bàng" trong phim thực ra là của diều hâu đuôi đỏ [S1] | US2 | Tiếng Thét Đại Bàng Hói | Murica | expansion-29.md |
 | Đại bàng hói thật kêu chíp chíp, nghe rất "thất vọng" [S1] | US3 | Đại Bàng Hói Kêu Thật (Chíp Chíp) | Murica | expansion-29.md |

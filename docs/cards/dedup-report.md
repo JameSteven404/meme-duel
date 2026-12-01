@@ -701,6 +701,14 @@ Registry đã gỡ toàn bộ dòng Ngọt cũ, thêm NG1–NG21, NG-E1–E5, PT
 
 **Tag đã nhất quán** (60e592d, 22ac357): OP7 chuyển sang `do-ngot`; CW8, CW24 đã sửa dòng liên kết. Đã tìm trong card-list và các file mở rộng: ngoài expansion-07 và ce1, chỉ còn một câu ghi chú trong expansion-10 nhắc tag `ngot`. Hiệu ứng khác không đổi, không có cặp mới. Còn chờ người dùng quyết: tên NG8.
 
+## Lượt 32 — expansion-32 gộp vào Hệ Khối (72df727)
+
+Tên lá và cột "Meme gốc" không đổi. Registry đổi hệ của 26 lá MN thành "Khối (phần 2)"; vẫn 1341 lá. **Không có cặp trùng mới.**
+
+- **MN12 Cổng Nether và MC4 Đây Là… Nether:** giữ cả hai. Khác meme (khung cổng obsidian và câu thoại phim), hiệu ứng cũng khác (Phép gọi Dung hợp và loại tạm quái rồi đưa về).
+- **MN12 và MC12 Bàn Chế Tạo** (mức thấp, giữ được): vế Dung hợp từ tay hoặc sân, 3 Khoáng thay 1 nguyên liệu, gần như trùng chữ. Chấp nhận là lá Dung hợp dự phòng cùng hệ: MC12 là Phép Sân giữ Khoáng và dùng lặp mỗi lượt, còn MN12 là Phép Thường dùng một lần, kèm thưởng khi gọi Ghast Khóc.
+- **MN11 và MX8** (mức thấp): cùng khuôn "1 lần/lượt, đối thủ kích hoạt thì được counter".
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
