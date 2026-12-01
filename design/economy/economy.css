@@ -35,19 +35,35 @@
 .ec-lv.is-open { border-color: var(--gold); }
 .ec-lv.is-claimed { opacity: .5; }
 .ec-lv.is-big { background: linear-gradient(180deg, rgba(217,178,95,.18), var(--panel)); }
-.ec-swatch { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); }
+.ec-lv .look { --h: 54px; }
 
 /* Cửa hàng */
 .ec-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
 .ec-pack { display: grid; justify-items: center; gap: 8px; padding: 14px 10px; text-align: center; }
 .ec-pack .gp { --pw: 120px; }
 .ec-pack p { margin: 0; font-size: 12px; color: var(--muted); }
-.ec-cos { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 10px 12px; }
-.ec-cos .look { width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--line); }
-.ec-cos.k-avatar .look { border-radius: 50%; }
-.ec-cos.k-frame .look { border-radius: 50%; box-shadow: inset 0 0 0 10px rgba(0,0,0,.0); outline: 6px solid transparent; }
+.ec-cos { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: center; padding: 10px 12px; }
+.ec-cos .look { --h: 72px; justify-self: center; }
+.ec-cos .look--field { --h: 46px; }
+.ec-lv .look--field { --h: 40px; max-width: 100%; }
+.ec-cos.is-own { border-color: var(--gold); }
+
+/* Mẫu cosmetic. --h là chiều cao; sleeve theo đúng tỉ lệ và bo góc khung lá (--card-ratio, --card-radius từ spec.ts). */
+.look { display: grid; place-items: center; height: var(--h, 64px); background: var(--look); flex: none; }
+.look--avatar { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--line); }
+.look--frame { aspect-ratio: 1; border-radius: 50%; padding: 12%; }
+.look--frame i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #0d1d26; font-style: normal; font-size: calc(var(--h, 64px) * .38); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.look--sleeve { aspect-ratio: var(--card-ratio, 59 / 86); border-radius: var(--card-radius, 4% / 2.7%); position: relative;
+  box-shadow: inset 0 0 0 calc(var(--h, 64px) * .035) rgba(246,220,148,.75), inset 0 0 0 calc(var(--h, 64px) * .07) rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.4); }
+.look--sleeve i { font: 400 calc(var(--h, 64px) * .13)/1 var(--font-meme); font-style: normal; text-align: center; color: var(--gold-hi); letter-spacing: .04em;
+  padding: 18% 8%; border: 1px solid rgba(246,220,148,.6); border-radius: 50%; text-shadow: 0 1px 2px #000; }
+.look--field { aspect-ratio: 16 / 10; border-radius: 6px; border: 2px solid var(--line); position: relative; overflow: hidden; }
+.look--field i { position: absolute; width: 22%; aspect-ratio: var(--card-ratio, 59 / 86); border-radius: 2px; border: 1px dashed rgba(255,255,255,.45); top: 18%; }
+.look--field i:first-child { left: 22%; }
+.look--field i:last-child { right: 22%; }
 .ec-cos .info { display: grid; gap: 4px; font-size: 13px; }
 .ec-cos .info b { font-size: 14px; }
+.ec-cos .info > :last-child { justify-self: start; }
 
 /* Ví */
 .ec-ledger { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -57,6 +73,14 @@
 .ec-ledger .minus { color: var(--danger); }
 .ec-table-wrap { overflow-x: auto; }
 .ec-io { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ec-back { font-size: 13px; color: var(--muted); text-decoration: none; }
+.ec-back:hover { color: var(--gold-hi); }
+.ec-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 4px; }
+.ec-stat { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 12px 14px; }
+.ec-stat-ic { grid-row: span 3; font-size: 30px; }
+.ec-stat b { font: 400 26px/1 var(--font-meme); color: var(--gold-hi); }
+.ec-stat small { color: var(--muted); font-weight: 600; }
+.ec-exch { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-top: 12px; }
 
 .ec .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
 .ec-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99; padding: 10px 16px; max-width: calc(100vw - 32px); }
