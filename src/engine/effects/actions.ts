@@ -1,4 +1,5 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
+import { currentAtk, currentDef, isUnaffected } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
@@ -74,7 +75,8 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll)) return [];
   const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
-  const targets = resolveTargets(s, ctx, a);
+  // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
+  const targets = resolveTargets(s, ctx, a).filter(u => ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source));
   const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
   const events: GameEvent[] = [];
 
@@ -210,12 +212,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'swapStats':
-      // shortcut: đổi theo chỉ số gốc; đổi sang currentAtk/currentDef khi có Task 9.
+      // shortcut: đổi theo ATK/DEF hiện tại nên phần cộng của hiệu ứng duy trì bị tính lại sau khi đổi; tách tầng nếu có lá cần.
       for (const u of onField) {
-        const d = defOf(s, u);
+        const [atk, def] = [currentAtk(s, u), currentDef(s, u)];
         const untilTurn = a.duration === 'turn' ? s.turn : null;
-        s.cards[u].mods.push({ stat: 'atk', value: d.def ?? 0, mode: 'set', untilTurn, source: ctx.source },
-          { stat: 'def', value: d.atk ?? 0, mode: 'set', untilTurn, source: ctx.source });
+        s.cards[u].mods.push({ stat: 'atk', value: def, mode: 'set', untilTurn, source: ctx.source },
+          { stat: 'def', value: atk, mode: 'set', untilTurn, source: ctx.source });
       }
       break;
     case 'changePosition':

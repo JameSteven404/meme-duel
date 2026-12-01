@@ -10,3 +10,4 @@ export * from './summon';
 export * from './activate';
 export * from './chain';
 export * from './triggers';
+export * from './continuous';

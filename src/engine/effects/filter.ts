@@ -1,4 +1,5 @@
 import type { CardDef, Filter } from '../../cards/schema';
+import { currentAtk, hasStatic } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
@@ -18,9 +19,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.race !== undefined && d.race !== f.race) return false;
   if (f.levelMin !== undefined && !(d.level !== undefined && d.level >= f.levelMin)) return false;
   if (f.levelMax !== undefined && !(d.level !== undefined && d.level <= f.levelMax)) return false;
-  // shortcut: atkMin/atkMax so với ATK gốc; đổi sang currentAtk khi có Task 9.
-  if (f.atkMin !== undefined && !(d.atk !== undefined && d.atk >= f.atkMin)) return false;
-  if (f.atkMax !== undefined && !(d.atk !== undefined && d.atk <= f.atkMax)) return false;
+  if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
+  if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.self && uid !== sourceUid) return false;
@@ -28,22 +28,15 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   return true;
 }
 
-/** Lá đang bị vô hiệu hiệu ứng? negatedUntilTurn là lượt cuối còn hiệu lực. Task 9 hasStatic dùng chung hàm này. */
+/** Lá đang bị vô hiệu hiệu ứng? negatedUntilTurn là lượt cuối còn hiệu lực. hasStatic (continuous.ts) dùng chung hàm này. */
 export const isNegated = (s: GameState, uid: number): boolean => {
   const n = s.cards[uid].negatedUntilTurn;
   return n !== null && n >= s.turn;
 };
 
-// shortcut: chỉ xét static của chính lá; Task 9 thay bằng hasStatic (gồm static được trao và bị vô hiệu).
-const untargetable = (s: GameState, uid: number): boolean => {
-  const c = s.cards[uid];
-  return c.faceUp && !isNegated(s, uid) && (c.zone === 'mmz' || c.zone === 'stz' || c.zone === 'field')
-    && defOf(s, uid).effects.some(e => e.static?.includes('cannotBeTargetedByOpponent'));
-};
-
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid. */
 export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number): number[] {
   return Object.values(s.cards)
-    .filter(c => matches(s, viewer, c.uid, f, sourceUid) && !(c.controller !== viewer && untargetable(s, c.uid)))
+    .filter(c => matches(s, viewer, c.uid, f, sourceUid) && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')))
     .map(c => c.uid);
 }

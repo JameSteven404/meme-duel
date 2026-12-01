@@ -1,7 +1,7 @@
 import type { Amount } from '../../cards/schema';
+import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import type { EffectCtx } from './actions';
-import { defOf } from './filter';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
 export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx): number {
@@ -15,8 +15,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'counters': n = s.cards[ctx.source]?.counters ?? 0; break;
     case 'targetAtk': {
       const t = ctx.targets[0] ?? ctx.eventCard;
-      // shortcut: ATK gốc; đổi sang currentAtk khi có Task 9.
-      n = t !== undefined && s.cards[t] ? defOf(s, t).atk ?? 0 : 0;
+      n = t !== undefined && s.cards[t] ? currentAtk(s, t) : 0;
       break;
     }
   }
