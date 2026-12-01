@@ -6147,7 +6147,8 @@
             "tay-phai-cua-ke-nhay-mua",
             "tay-trai-cua-ke-nhay-mua",
             "chan-phai-cua-ke-nhay-mua",
-            "chan-trai-cua-ke-nhay-mua"
+            "chan-trai-cua-ke-nhay-mua",
+            "phan-giua-cua-ke-nhay-mua"
           ]
         },
         "actions": [
@@ -6213,6 +6214,22 @@
   {
     "id": "chan-trai-cua-ke-nhay-mua",
     "name": "Chân Trái của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": []
+  },
+  {
+    "id": "phan-giua-cua-ke-nhay-mua",
+    "name": "Phần Giữa của Kẻ Nhảy Múa",
     "kind": "monster",
     "monsterType": "normal",
     "attribute": "bong-toi",

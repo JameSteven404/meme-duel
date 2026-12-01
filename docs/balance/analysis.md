@@ -131,3 +131,7 @@ Mọi nhóm mở rộng về trong ±10% trung bình (Mèo Meme +23% → +9%, T�
 - **Ôi Không… (+55%):** bị đánh trực tiếp thì thường không có quái, nên vế tự phá quái không tốn gì → bạn nhận 1000 sát thương.
 - **Kẹo Đường Dalgona** trùng hiệu ứng bản gốc của "Đen thôi đỏ quên đi"; **Tập Hợp!** gần trùng "Tập hợp anh em" (nên để phiên dedup xét tên).
 - Doraemon (+3% sau đề xuất): ổn; Nobita Ngủ là tường bất tử 1 sao → chỉ 1 lần/lượt.
+
+### Bộ Phong Ấn: 6 mảnh (cập nhật 2026-12-01)
+
+Bộ meme gốc "Ricardo the Forbidden One" có 6 lá, nên thêm X6 "Phần Giữa của Kẻ Nhảy Múa" và điều kiện thắng cần đủ 6 lá. Với bộ 40 lá, xác suất đã thấy đủ các mảnh sau 25 lá đầu bộ là ≈ 4,6% (6 mảnh) so với ≈ 8% (5 mảnh): chậm gần gấp đôi. **Không nới** các lá tìm/bốc bài (Tuyệt đối điện ảnh, Stonks, Còn thở là còn gỡ…), vì đó là lá chung, nới thì mọi hệ đều mạnh lên; bộ Phong Ấn được giữ là bộ vui, hiếm khi thắng. Các lá chặn tìm mảnh (Khoe Profile TN14, Thơm Thật! DD12, Rơi Não…) vẫn giữ.

@@ -1,6 +1,6 @@
 # Meme Duel — Danh sách bài v1 (bản nháp để duyệt)
 
-Ngày: 2026-12-01 · Tổng: **165 lá** (5 hệ × 25 lá + 15 lá trung lập + 20 lá meme quốc tế + 5 mảnh Bị Phong Ấn)
+Ngày: 2026-12-01 · Tổng: **166 lá** (5 hệ × 25 lá + 15 lá trung lập + 20 lá meme quốc tế + 6 mảnh Bị Phong Ấn)
 
 **Cách đọc:**
 - **Loại:**
@@ -244,17 +244,18 @@ Mỗi lá mang tag của hệ tương ứng nên dùng chung combo với các l�
 
 ---
 
-## 8. Bộ BỊ PHONG ẤN — Thắng đặc biệt kiểu Exodia (5 lá)
+## 8. Bộ BỊ PHONG ẤN — Thắng đặc biệt kiểu Exodia (6 lá)
 
-**Cơ chế:** ở Standby Phase của bạn, nếu bạn có đủ cả 5 lá dưới đây trên tay (công khai chúng), **bạn thắng ván đấu**. Mỗi lá chỉ được 1 bản trong bộ. Bản này mô phỏng meme "X the Forbidden One"; ảnh do bạn tự gắn, ví dụ meme anh nhảy múa trong ảnh bạn gửi.
+**Cơ chế:** ở Standby Phase của bạn, nếu bạn có đủ cả 6 lá dưới đây trên tay (công khai chúng), **bạn thắng ván đấu**. *(Bộ meme gốc có 6 lá, gồm cả "Phần Giữa".)* Mỗi lá chỉ được 1 bản trong bộ. Bản này mô phỏng meme "X the Forbidden One"; ảnh do bạn tự gắn, ví dụ meme anh nhảy múa trong ảnh bạn gửi.
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng |
 |---|---|---|---|---|
-| X1 | Kẻ Nhảy Múa Bị Phong Ấn | Q | L3 1000/1000 | Ở Standby Phase của bạn, nếu bạn có lá này cùng "Tay Phải", "Tay Trái", "Chân Phải", "Chân Trái" của Kẻ Nhảy Múa trên tay: công khai chúng, bạn thắng ván đấu. |
+| X1 | Kẻ Nhảy Múa Bị Phong Ấn | Q | L3 1000/1000 | Ở Standby Phase của bạn, nếu bạn có lá này cùng "Tay Phải", "Tay Trái", "Chân Phải", "Chân Trái", "Phần Giữa" của Kẻ Nhảy Múa trên tay: công khai chúng, bạn thắng ván đấu. |
 | X2 | Tay Phải của Kẻ Nhảy Múa | QT | L1 200/300 | *(Mảnh phong ấn.)* |
 | X3 | Tay Trái của Kẻ Nhảy Múa | QT | L1 200/300 | *(Mảnh phong ấn.)* |
 | X4 | Chân Phải của Kẻ Nhảy Múa | QT | L1 200/300 | *(Mảnh phong ấn.)* |
 | X5 | Chân Trái của Kẻ Nhảy Múa | QT | L1 200/300 | *(Mảnh phong ấn.)* |
+| X6 | Phần Giữa của Kẻ Nhảy Múa | QT | L1 200/300 | *(Mảnh phong ấn.)* Phần giữa mặc quần cờ Mỹ. |
 
 Để bộ này chơi được, các lá bốc bài và tìm bài (Tuyệt đối điện ảnh, Stonks, Còn thở là còn gỡ…) là đồng minh tự nhiên của nó; các lá này đã bị giới hạn (1 bản, tối đa 2 lá, 1 lần/lượt) để bộ Phong Ấn không đào hết bộ trong 1 lượt. Còn "Not stonks" (giờ là Bẫy Duy trì), "Rickroll", "Còn cái nịt" và "Hỏi lắm thế" là các lá khắc chế; đối thủ có 1 lượt để dùng chúng vì điều kiện thắng chỉ kiểm tra ở Standby Phase. Engine cần action `winGame`, điều kiện `handHasAll`, và trigger kích hoạt từ tay.
 

@@ -108,5 +108,5 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 
 ### Phong Ấn
 
-- **X1 Kẻ Nhảy Múa Bị Phong Ấn**: Thắng "ngay khi" đủ 5 lá cho phép bốc–tìm liên tục trong 1 lượt rồi thắng, đối thủ không kịp đáp. Chỉ kiểm tra ở Standby Phase của bạn: đối thủ có 1 lượt để phá tay (Còn cái nịt, Not stonks, Hỏi lắm thế). Kèm: Tuyệt đối điện ảnh 1 bản, Stonks tối đa 2, Còn thở là còn gỡ / Nghỉ việc 1 lần/lượt, Thôi xong chỉ bốc khi có lá Toang.
+- **X1 Kẻ Nhảy Múa Bị Phong Ấn**: Thắng "ngay khi" đủ 5 lá cho phép bốc–tìm liên tục trong 1 lượt rồi thắng, đối thủ không kịp đáp. Chỉ kiểm tra ở Standby Phase của bạn: đối thủ có 1 lượt để phá tay (Còn cái nịt, Not stonks, Hỏi lắm thế). Kèm: Tuyệt đối điện ảnh 1 bản, Stonks tối đa 2, Còn thở là còn gỡ / Nghỉ việc 1 lần/lượt, Thôi xong chỉ bốc khi có lá Toang. Bổ sung (theo bộ meme gốc "Ricardo the Forbidden One" có 6 lá): thêm mảnh thứ 6 "Phần Giữa của Kẻ Nhảy Múa", cần đủ 6 lá. Xác suất đã thấy đủ 6 mảnh sau 25 lá đầu bộ (40 lá) ≈ 4,6%, so với ≈ 8% khi 5 mảnh: bộ chậm gần gấp đôi, nhưng KHÔNG nới các lá tìm/bốc bài, vì chúng là lá chung và nới sẽ giúp mọi hệ. Bộ Phong Ấn được giữ là bộ vui, ít khi thắng.
 

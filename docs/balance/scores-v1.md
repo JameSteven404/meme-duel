@@ -208,6 +208,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | X3 | Tay Trái của Kẻ Nhảy Múa | normal L1 | 700 | 350 | — | 350 | — | thắng đặc biệt | chỉ số 350 |
 | X4 | Chân Phải của Kẻ Nhảy Múa | normal L1 | 700 | 350 | — | 350 | — | thắng đặc biệt | chỉ số 350 |
 | X5 | Chân Trái của Kẻ Nhảy Múa | normal L1 | 700 | 350 | — | 350 | — | thắng đặc biệt | chỉ số 350 |
+| X6 | Phần Giữa của Kẻ Nhảy Múa | normal L1 | 700 | 350 | — | 350 | — | thắng đặc biệt | chỉ số 350 |
 
 ## Tổng hợp theo hệ
 
@@ -220,6 +221,6 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | Hội Anh Em | 25 | -2% | -2% | 9 → 6 | 8 |
 | Trung lập | 15 | +4% | +1% | 8 → 2 | 9 |
 | Quốc tế | 20 | +15% | +2% | 10 → 4 | 10 |
-| Phong Ấn | 5 | — | — | — | 1 |
+| Phong Ấn | 6 | — | — | — | 1 |
 
-Tổng: 165 lá.
+Tổng: 166 lá.

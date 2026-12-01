@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1797,6 +1797,66 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 21 — Hệ Bóng Đá Việt
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| BD1 | Quang Hải Đang Làm Thơ Trên Sân Cỏ | Q L4 | 2500 | 2290 | -8% | — | 2290 | -8% | ổn |
+| BD2 | Treo Bóng Kiểu Lá Vàng Rơi | Phép quickplay | 450 | 336 | -25% | Hơi yếu (−25%); giữ. | 336 | -25% | yếu |
+| BD3 | Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu | Phép normal | 500 | 330 | -34% | Yếu (−34%). Bỏ điều kiện "LP bạn thấp hơn đối thủ". | 510 | +2% | ổn |
+| BD4 | Đứng Hình Tránh Việt Vị | Phép quickplay | 450 | 600 | +33% | Dùng trong lượt đối thủ thì hình phạt "không tấn công" mất tác dụng (+33%). Đổi thành: nó không được tấn công **tới hết lượt kế tiếp của bạn**. | 450 | 0% | ổn |
+| BD5 | Bị Bốn Cầu Thủ Kẹp | Q L4 | 2500 | 2700 | +8% | +8%: không quá mạnh. Đạt 3000 ATK chỉ khi đối thủ có 4 quái — đó là lá khắc bộ gọi đông, đúng ý. Giữ. | 2700 | +8% | ổn |
+| BD6 | Thầy Park | Q L7 | 3800 | 3950 | +4% | — | 3950 | +4% | ổn |
+| BD7 | Đừng Có Đụng Vào Học Trò Của Tôi! | Bẫy normal | 550 | 770 | +40% | Phá quái tấn công gần như vô điều kiện + đốt (+40%), cùng khuôn "Cái Tát Giữa Tiệc Đính Hôn" (TT-18) đã được siết. Chỉ dùng khi bạn điều khiển "Thầy Park" hoặc quái Xyz Bóng Đá; bỏ vế 500 sát thương. | 510 | -7% | ổn |
+| BD8 | Thầy Park Xem Trộm VAR | Bẫy counter | 500 | 345 | -31% | Lá tech (−31%); giữ. | 345 | -31% | RẤT YẾU |
+| BD9 | VAR | Phép quickplay | 450 | 550 | +22% | Phép Nhanh xoá quái Extra Deck vừa ra (+22%; cùng lý do DD14). Chỉ dùng khi bạn điều khiển quái Bóng Đá. | 440 | -2% | ổn |
+| BD10 | Kim Sang-sik Nhảy Hip-hop | Phép normal | 500 | 270 | -46% | Không mạnh trên giấy (−46%): Bàn Thắng chỉ có khi đánh trực tiếp, nên có 3 Bàn Thắng nghĩa là bạn đã đang thắng. Cùng BD-E2 thì 1 quái lên +2000 nhưng không thắng ngay. Giữ; xem đề xuất BD18. | 270 | -46% | RẤT YẾU |
+| BD11 | Xin Cảm Ơn, Việt Nam Vô Địch | Phép normal | 500 | 410 | -18% | Hơi yếu (−18%); giữ. | 410 | -18% | yếu |
+| BD12 | Tấm Ảnh May Mắn Của Người Hâm Mộ | Phép continuous | 650 | 113 | -83% | Gần như vô dụng (−83%). Thêm: "1 lần/lượt: bỏ 1 Bàn Thắng; bốc 1 lá". Vẫn −25%. | 488 | -25% | yếu |
+| BD13 | Khoảnh Khắc Chúa Hề | Q L3 | 1900 | 1778 | -6% | — | 1778 | -6% | ổn |
+| BD14 | Bình Luận Cười Đau Ruột | Q L3 | 1900 | 1840 | -3% | Đốt nhỏ; ghép bộ đốt Cà Khịa không đáng kể (100/lần). | 1840 | -3% | ổn |
+| BD15 | Thủ Môn Bắt Penalty | Q L4 | 2500 | 2238 | -10% | Bản dedup e928542. Một trong 2 nguồn Bàn Thắng không cần đánh trực tiếp. | 2238 | -10% | ổn |
+| BD16 | Loạt Sút Luân Lưu | Phép normal | 500 | 60 | -88% | Gần như vô dụng (−88%): vế đặt cược cân bằng nên giá trị ≈ 0. Nếu bạn thắng: đặt 1 Bàn Thắng **và bốc 1 lá**. Vẫn yếu; lá may rủi. | 220 | -56% | RẤT YẾU |
+| BD17 | Đi Bão Cả Đêm | Phép normal | 500 | 550 | +10% | Lưu ý: "Đi Bão" (N21) chỉ tác dụng lên quái Hội AE, mà hệ Bóng Đá không có quái nào mang tag `hoi-ae` → vế lấy "Đi Bão" chỉ có ích cho bộ lai Hội AE. | 550 | +10% | ổn |
+| BD18 | Trận Chung Kết | Phép field | 650 | 420 | -35% | **Lỗi cơ chế của hệ:** Bàn Thắng chỉ sinh khi gây sát thương trực tiếp, nên gặp đối thủ luôn giữ quái thì BD10, BD11, BD-E5 gần như chết. Thêm cho Phép Sân: "1 lần/lượt, khi bạn Xyz Summon quái Bóng Đá: đặt 1 Bàn Thắng lên lá này". | 645 | -1% | ổn |
+| BD19 | Tiền Vệ Kiến Tạo | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| BD20 | Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân | Q L4 | 2500 | 2170 | -13% | — | 2170 | -13% | ổn |
+| BD-E1 | U23 Thường Châu | Xyz R4 | 4250 | 4200 | -1% | — | 4200 | -1% | ổn |
+| BD-E2 | Đội Tuyển Vô Địch AFF | Xyz R4 | 4250 | 4220 | -1% | Cùng BD10 thành 4500 ATK 1 lượt; không thắng ngay, giữ. | 4220 | -1% | ổn |
+| BD-E3 | Thầy Park Và Các Học Trò | Xyz R4 (3 ng.liệu) | 6375 | 4090 | -36% | Yếu trên giấy (−36%) vì công thức 3 nguyên liệu; giữ. | 4090 | -36% | RẤT YẾU |
+| BD-E4 | Cái Chân Trái Ma Thuật | Xyz R4 | 4250 | 4490 | +6% | +6%: ổn vì tốn 2 nguyên liệu (1 lần dùng). | 4490 | +6% | ổn |
+| BD-E5 | Cúp Vàng | Xyz R5 | 5100 | 5075 | 0% | 0%: không quá mạnh vì 3 Bàn Thắng mỗi lần rất khó gom (chỉ từ đánh trực tiếp). Nếu áp đề xuất BD18 (Bàn Thắng khi Xyz) thì theo dõi tốc độ đốt, nhất là khi ghép bộ đốt Cà Khịa. Lưu ý: kho không có quái Bóng Đá 5 sao, nên cách gọi "2 quái 5 sao" không dùng được; chỉ còn cách chồng lên Xyz hạng 4. | 5075 | 0% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 21 — Hệ Bóng Đá Việt</summary>
+
+- **BD1** 1700/1000 · 1 Bàn Thắng ×0.6 (cần đánh trực tiếp) +90
+- **BD2** đốt 800 ×0.7 (quái Bóng Đá phá quái trong chiến đấu) +336
+- **BD3** +1500 ATK tới hết lượt ×0.6 (chỉ khi đang thua) +270; 1 Bàn Thắng ×0.4 +60
+- **BD4** 1 quái miễn mục tiêu + miễn phá 1 lượt +700; không tấn công lượt đó -100
+- **BD5** 1400/1200 · +400/quái đối thủ (~2.5, tối đa +1600) +700
+- **BD6** 2500/2000 · không bị chọn làm mục tiêu ×1.5 (cả hệ (trừ chính nó)) +450
+- **BD7** phá quái tấn công ×0.8 +680; đốt 500 ×0.3 (có "Thầy Park") +90
+- **BD8** ½ vô hiệu + phá lá phá quái / ½ bốc 1 ×0.6 +345
+- **BD9** trả quái vừa triệu hồi đặc biệt về tay (Extra Deck = xoá) +550
+- **BD10** cả đội +1000 ATK 1 lượt ×0.3 (cần 3 Bàn Thắng) +270
+- **BD11** hồi 1000 LP +250; bốc 1 ×0.4 (có 2 Bàn Thắng) +160
+- **BD12** hồi 300 LP ×1.5 +113
+- **BD13** 1100/900 · đổi thế quái thắng + đốt 300 ×0.6 +228
+- **BD14** 1000/1200 · đốt 100 ×4 (~2 đòn/lượt × 2 lượt) +240
+- **BD15** 800/2200 · bị đánh: ½ chặn đòn + 1 Bàn Thắng ×0.75 +338
+- **BD16** mỗi bên 3 xu, bên ít ngửa mất 1000 (≈ 0) +0; 1 Bàn Thắng ×0.4 +60
+- **BD17** tìm 1 lá từ bộ +450; tag chéo +100
+- **BD18** +300 ATK cho cả hệ +240; 1 Bàn Thắng ×1.2 (chỉ khi đánh trực tiếp) +180
+- **BD19** 1500/1300 · gọi thêm 1 quái từ tay +350
+- **BD20** 1600/800 · 1 Bàn Thắng ×0.6 +90; về thủ sau khi ghi bàn -20; tag chéo +100
+- **BD-E1** 2400/2000 · cả hệ không chết do chiến đấu 1 lượt ×2 +800
+- **BD-E2** 2500/2000 · +1000 ATK 1 lượt (+1 Bàn Thắng nếu đánh thẳng) ×2 +720
+- **BD-E3** 2300/2300 · không bị phá bởi hiệu ứng +400; +300 ATK cho cả hệ +240
+- **BD-E4** 2600/1600 · tháo 2: phá 1 quái + đốt nửa ATK +1090
+- **BD-E5** 2800/2400 · không chết do chiến đấu +400; bỏ 3 Bàn Thắng: đốt 1500 ×1.5 +675
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1833,5 +1893,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 18 — Hệ Genshin | 32 | -1% | 7 → 4 | 5 |
 | Mở rộng 19 — Hệ HoYoverse | 27 | +1% | 6 → 4 | 7 |
 | Mở rộng 20 — Hệ Lướt Reels | 27 | -5% | 12 → 10 | 3 |
+| Mở rộng 21 — Hệ Bóng Đá Việt | 25 | -10% | 12 → 7 | 7 |
 
-Tổng: 736 lá.
+Tổng: 761 lá.

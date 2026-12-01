@@ -216,5 +216,5 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 
 ## Tóm tắt
 
-- 165 lá trong effects-v1.json; 55 lá biểu diễn được bằng đúng kiểu của kế hoạch 1 (không tính phần ⏭).
+- 166 lá trong effects-v1.json; 56 lá biểu diễn được bằng đúng kiểu của kế hoạch 1 (không tính phần ⏭).
 - 110 lá cần ít nhất một mục mới ở trên.
