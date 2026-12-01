@@ -27,7 +27,8 @@ export function cropFilter(crop) {
     bottom: `crop=${sq}:(iw-ow)/2:ih-oh`,
     left: `crop=${sq}:0:(ih-oh)/2`,
     right: `crop=${sq}:iw-ow:(ih-oh)/2`,
-    contain: "pad='max(iw,ih)':'max(iw,ih)':(ow-iw)/2:(oh-ih)/2:black",
+    // làm tròn lên số chẵn: yuv420 làm tròn kích thước xuống, ảnh cạnh lẻ sẽ thành "pad nhỏ hơn ảnh" và lỗi.
+    contain: "pad='ceil(max(iw,ih)/2)*2':'ceil(max(iw,ih)/2)*2':(ow-iw)/2:(oh-ih)/2:black",
   }[crop ?? 'center'];
   if (!f) throw new Error(`Kiểu crop lạ: ${crop}`);
   return `${f},scale='min(${SIZE},iw)':'min(${SIZE},ih)':flags=lanczos`;
@@ -73,10 +74,22 @@ for (const a of input.approved) {
       license: cand?.license ?? a.license ?? null, crop: a.crop ?? 'center', quality: q,
     };
     done.push(a.id);
-  } catch (err) { problems.push(`${a.id}: ${err.message}`); }
+  } catch (err) {
+    try { unlinkSync(join(OUT, `${a.id}.webp`)); } catch { /* chưa có file */ } // không để lại file rỗng/hỏng
+    problems.push(`${a.id}: ${String(err.message).split(/\r?\n/)[0]}`);
+  }
 }
 
 writeFileSync(creditsPath, JSON.stringify(credits, null, 1));
+// Lá bị loại: ghi lại mọi ảnh ứng viên lúc loại, để build-index không đưa chúng vào game; ảnh thêm sau vẫn được dùng.
+const rejPath = join(OUT, 'rejected.json');
+const rejected = existsSync(rejPath) ? JSON.parse(readFileSync(rejPath, 'utf8')) : {};
+for (const id of input.rejected ?? []) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) continue;
+  rejected[id] = [...new Set([...(rejected[id] ?? []), ...(byId.get(id)?.candidates ?? []).map((c) => c.file)])];
+}
+for (const id of done) delete rejected[id]; // lá đã gắn ảnh thì không còn là bị loại
+writeFileSync(rejPath, JSON.stringify(rejected, null, 1));
 const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 const link = (u, t) => (u && /^https?:\/\//.test(u) ? `[${t}](${u})` : '');
 const rows = Object.entries(credits).sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) =>

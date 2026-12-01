@@ -37,7 +37,16 @@ export function buildIndex(dir = DIR) {
   const dupCodes = [...codeCount].filter(([, n]) => n > 1).map(([c]) => c);
   if (dupCodes.length) console.warn(`Mã lá trùng (không ghi code vào index): ${dupCodes.join(', ')}`);
   const index = {};
-  for (const e of sorted) index[e.id] = { file: pick(e.candidates), meme: e.meme ?? null, name: e.name ?? null, code: codeCount.get(e.code) === 1 ? e.code : null };
+  // Lá đã có ảnh chính thức (public/cards/<id>.webp, do apply-approved.mjs ghi): file trỏ sang ảnh đó. Các bộ đọc ghép
+  // `cards/_candidates/${file}` nên dùng "../<id>.webp" để mọi bộ đọc tự lấy ảnh chính thức, không phải sửa code.
+  const official = new Set(readdirSync(resolve(dir, '..')).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)));
+  let rejected = {};
+  try { rejected = JSON.parse(readFileSync(resolve(dir, '..', 'rejected.json'), 'utf8')); } catch { /* chưa có */ }
+  const usable = (e) => (e.candidates ?? []).filter((c) => !(rejected[e.id] ?? []).includes(c.file));
+  for (const e of sorted) index[e.id] = {
+    file: official.has(e.id) ? `../${e.id}.webp` : pick(usable(e)), official: official.has(e.id),
+    meme: e.meme ?? null, name: e.name ?? null, code: codeCount.get(e.code) === 1 ? e.code : null,
+  };
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
 
   // review-index.json: dữ liệu gọn cho trang duyệt (lưới không cần tải 70+ manifest).
