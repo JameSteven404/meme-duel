@@ -1016,6 +1016,338 @@
    ],
    "skip": null,
    "failed": []
+  },
+  {
+   "id": "tam-thai-tu",
+   "code": "5B23",
+   "name": "Tam Thái Tử",
+   "meme": "Tam Thái Tử",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "tam-thai-tu",
+    "name": "Tam Thái Tử",
+    "kind": "spell",
+    "tags": [
+     "500bro",
+     "mixi"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "tam-thai-tu-1.webp",
+     "url": "https://i.ytimg.com/vi/b-XP-Aq0F28/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=b-XP-Aq0F28",
+     "license": null,
+     "note": "Đã xem: thumbnail \"Tam Thái Tử\" của kênh Bomman: ba streamer Refund (Rambo, Dev, Nhism) hoá trang hoàng tử, Bomman áo xanh ở giữa.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 107816,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "35-tuoi-nhung-cac-thai-tu-khong-cho-nghi-huu",
+   "code": "5B24",
+   "name": "35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu",
+   "meme": "35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "35-tuoi-nhung-cac-thai-tu-khong-cho-nghi-huu",
+    "name": "35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu",
+    "kind": "monster",
+    "tags": [
+     "500bro"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "35-tuoi-nhung-cac-thai-tu-khong-cho-nghi-huu-1.webp",
+     "url": "https://i.ytimg.com/vi/pXH8XJwlL3E/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=pXH8XJwlL3E",
+     "license": null,
+     "note": "Đã xem: thumbnail \"NEW TAM THÁI TỬ\": Bomman ngả người mệt mỏi, ba streamer trẻ phía sau. Hợp ý \"không cho nghỉ hưu\". Không dùng thumbnail của video \"35 tuổi\" vì có tên người chơi đùa về bệnh tật trên bảng điểm.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 109080,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "igl-bomman-call-team",
+   "code": "5B25",
+   "name": "IGL Bomman Call Team",
+   "meme": "IGL Bomman Call Team",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "igl-bomman-call-team",
+    "name": "IGL Bomman Call Team",
+    "kind": "monster",
+    "tags": [
+     "500bro"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "igl-bomman-call-team-1.webp",
+     "url": "https://i.ytimg.com/vi/STn9sJo4oP0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=STn9sJo4oP0",
+     "license": null,
+     "note": "Đã xem: thumbnail \"GÁNH MỌI MẶT TRẬN\" trên kênh Bomman: Bomman áo xanh đeo tai nghe, nền CS2 → Valorant. Thumbnail của video IGL chỉ có tuyển thủ nước ngoài nên không dùng.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 112420,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phan-tich-demo",
+   "code": "5B26",
+   "name": "Phân Tích Demo",
+   "meme": "Phân Tích Demo",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "phan-tich-demo",
+    "name": "Phân Tích Demo",
+    "kind": "spell",
+    "tags": [
+     "500bro"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "phan-tich-demo-1.webp",
+     "url": "https://i.ytimg.com/vi/Ljd2UXPlZQU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ljd2UXPlZQU",
+     "license": null,
+     "note": "Đã xem: thumbnail \"PHÂN TÍCH DEMO\" (Vitality thua FURIA 13-0): Bomman bên phải, ba tuyển thủ chuyên nghiệp nổi tiếng, bảng tỉ số.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 147720,
+     "dupOf": null
+    },
+    {
+     "file": "phan-tich-demo-2.webp",
+     "url": "https://i.ytimg.com/vi/jDRAz_dz0wE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jDRAz_dz0wE",
+     "license": null,
+     "note": "Đã xem: thumbnail phân tích demo NaVi vs: Bomman áo đỏ và một caster, logo NaVi.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 144074,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bac-si-theanh96-bat-benh",
+   "code": "5B27",
+   "name": "Bác Sĩ TheAnh96 Bắt Bệnh",
+   "meme": "Bác Sĩ TheAnh96 Bắt Bệnh",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "bac-si-theanh96-bat-benh",
+    "name": "Bác Sĩ TheAnh96 Bắt Bệnh",
+    "kind": "spell",
+    "tags": [
+     "500bro"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "bac-si-theanh96-bat-benh-1.webp",
+     "url": "https://i.ytimg.com/vi/LdLM5P8VK9o/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LdLM5P8VK9o",
+     "license": null,
+     "note": "Đã xem: thumbnail \"Bác Sĩ TheAnh96 Bắt Bệnh Bomman\": Bomman và streamer TheAnh96 cầm tai nghe, chữ \"TAI NGHE CHỐNG ỒN\".",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 86312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "buoi-hoc-tieng-anh-loan-lac",
+   "code": "5B28",
+   "name": "Buổi Học Tiếng Anh Loạn Lạc",
+   "meme": "Buổi Học Tiếng Anh Loạn Lạc",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "buoi-hoc-tieng-anh-loan-lac",
+    "name": "Buổi Học Tiếng Anh Loạn Lạc",
+    "kind": "spell",
+    "tags": [
+     "500bro"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "buoi-hoc-tieng-anh-loan-lac-1.webp",
+     "url": "https://i.ytimg.com/vi/kGr-qZ54o0Y/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kGr-qZ54o0Y",
+     "license": null,
+     "note": "Đã xem: thumbnail \"Buổi học tiếng Anh\": các streamer trẻ đùa nghịch, Bomman ôm đầu bên phải.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 101088,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "0-11-1-roi-comeback",
+   "code": "5B29",
+   "name": "0/11/1 Rồi Comeback",
+   "meme": "0/11/1 Rồi Comeback",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "0-11-1-roi-comeback",
+    "name": "0/11/1 Rồi Comeback",
+    "kind": "monster",
+    "tags": [
+     "500bro"
+    ],
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 3,
+    "atk": 0,
+    "def": 1100
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "0-11-1-roi-comeback-1.webp",
+     "url": "https://i.ytimg.com/vi/DaqS614JGn0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DaqS614JGn0",
+     "license": null,
+     "note": "Đã xem: thumbnail chữ lớn \"0/11/1\", Bomman và các streamer cười.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 110108,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tu-dai-ac-nhan",
+   "code": "5B-E6",
+   "name": "Tứ Đại Ác Nhân",
+   "meme": "Tứ Đại Ác Nhân",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "tu-dai-ac-nhan",
+    "name": "Tứ Đại Ác Nhân",
+    "kind": "monster",
+    "tags": [
+     "500bro"
+    ],
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 8,
+    "atk": 2700,
+    "def": 2000
+   },
+   "origin": "Video trên kênh YouTube của Bomman (500Bros).",
+   "candidates": [
+    {
+     "file": "tu-dai-ac-nhan-1.webp",
+     "url": "https://i.ytimg.com/vi/YuJHNVFVSZc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=YuJHNVFVSZc",
+     "license": null,
+     "note": "Đã xem: thumbnail chữ \"TỨ ĐẠI ÁC NHÂN\": bốn streamer cầm súng Valorant, Bomman ở góc dưới.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 108912,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
   }
  ]
 }

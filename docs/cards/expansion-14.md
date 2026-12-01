@@ -1,6 +1,6 @@
 # Meme Duel — Mở rộng 14: Hệ 500BRO (Bomman) (bản nháp để duyệt)
 
-Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **27 lá** (22 Main + 5 Extra)
+Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **35 lá** (29 Main + 6 Extra; 8 lá mở rộng ở mục 1b)
 
 **Cách đọc:** giống expansion-07. Mã id: `5B…` cho Main, `5B-E…` cho Extra. Đã tra `meme-registry.md`: không có lá nào trùng "Rush B", "AWP", "Clutch", "Flash", "Molotov", "cài bom", "caster", "Ao Làng", "showmatch". Chỉ số chỉ là ước lượng; phiên balance sẽ chỉnh.
 
@@ -87,6 +87,22 @@ Xem mục "Đã cân nhắc nhưng loại".
 | **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO. Lá này được tấn công quái thêm số lần bằng số quái có C4 đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
 | **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO. +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 C4 lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
 
+
+### 1b. Mở rộng 500BRO (8 lá, theo các series trên kênh YouTube của Bomman [N10])
+
+Cả 8 lá lấy từ các series có thật trên kênh YouTube của Bomman: chơi cùng các "Thái Tử" (streamer trẻ), "Tứ Đại Ác Nhân", "Phân tích demo" và "buổi học tiếng Anh". Ảnh dùng thumbnail video của chính kênh.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| 5B23 | Tam Thái Tử | Phép Thường · **Tag:** `500bro` `mixi` | — | Triệu hồi 3 Token "Thái Tử" (L2 500/500, Đất, tộc Caster) ở thế thủ úp. Token có thể làm nguyên liệu cho "Vào Đội Hình!" và được tính là quái 500BRO. Token không thể bị Hiến tế; ở End Phase của lượt kế tiếp, phá chúng. **Liên kết 500BRO × Mixi** (Rambo, Dev, Nhism của Refund Gaming). | Video "VALORANT CÙNG TAM THÁI TỬ REFUND RAMBO DEV NHISM" và series "Tam Thái Tử" trên kênh Bomman [N10] |
+| 5B24 | 35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu | Q | L4 1500/1500 | Khi lá này bị gửi từ sân xuống mộ: nếu bạn điều khiển Token "Thái Tử" hoặc quái 500BRO khác, úp lại lá này lên sân ở End Phase. 1 lần/lượt. | Video "35 TUỔI NHƯNG CÁC THÁI TỬ KHÔNG CHO NGHỈ HƯU..." [N10] |
+| 5B25 | IGL Bomman Call Team | Q | L4 1400/1600 | **Lật:** lật ngửa tối đa 2 quái 500BRO úp khác của bạn (hiệu ứng Lật của chúng được kích hoạt). Lượt này các quái đó không thể tấn công. 1 lần/lượt. | Video "IGL BOMMAN CALL TEAM NHƯ VCT ĐƯA TỨ ĐẠI ÁC NHÂN ĐẾN VỚI CHIẾN THẮNG" [N10]; Bomman làm IGL đội CS [N2] |
+| 5B26 | Phân Tích Demo | Phép Nhanh | — | Xem 3 lá trên cùng bộ bài của đối thủ, rồi đặt lại theo thứ tự bạn chọn. Nếu bạn điều khiển quái úp, đặt thêm 1 C4 lên 1 lá đối thủ điều khiển. | Series "PHÂN TÍCH DEMO" (Vitality, NaVi…) trên kênh Bomman [N10] |
+| 5B27 | Bác Sĩ TheAnh96 Bắt Bệnh | Phép Nhanh | — | Chọn 1 lá úp trên sân và xem nó. Nếu đó là Bẫy của đối thủ, lá đó không thể kích hoạt tới hết lượt. Nếu đó là quái úp của bạn, bạn có thể lật ngửa nó (hiệu ứng Lật được kích hoạt). | Video "Bác Sĩ TheAnh96 Bắt Bệnh Bomman Không Trượt Phát nào!!!" [N10] |
+| 5B28 | Buổi Học Tiếng Anh Loạn Lạc | Phép Thường | — | Mỗi người bỏ 1 lá trên tay, rồi bốc 1 lá. Nếu bạn điều khiển Token "Thái Tử", bạn bốc thêm 1 lá. | Video "BUỔI HỌC TIẾNG ANH THỨ 2: LOẠN LẠC CÙNG TAM THÁI TỬ" [N10] |
+| 5B29 | 0/11/1 Rồi Comeback | Q | L3 0/1100 | Nếu LP của bạn thấp hơn đối thủ từ 3000 trở lên, ATK gốc của lá này thành 2500. **Lật:** nếu LP bạn thấp hơn đối thủ, đặt 1 C4 lên 1 quái của đối thủ. | Video "MỆT NÃO VỚI EM BẮP 0/11/1 VÀ MÀN COMEBACK KHÔNG TƯỞNG" (chỉ số lấy theo KDA 0/11/1) [N10] |
+| **5B-E6** | Tứ Đại Ác Nhân | Dung hợp L8 | 2700/2000 | 4 quái 500BRO (úp, qua "Vào Đội Hình!"). 1 lần/lượt: chọn 1 trong 4: đặt 2 C4 lên 1 lá; phá 1 lá có C4; lá này +800 ATK tới hết lượt; hoặc úp 1 quái 500BRO từ mộ lên sân. Mỗi lựa chọn chỉ dùng 1 lần mỗi ván. | Video "BOMMAN SUÝT HÓA ĐIÊN KHI CHƠI CÙNG TỨ ĐẠI ÁC NHÂN" và "IGL BOMMAN CALL TEAM… TỨ ĐẠI ÁC NHÂN" [N10] |
+
 ---
 
 ## 2. Vì sao 500BRO khắc CKG
@@ -158,5 +174,6 @@ Phiên balance chấm thế trận 500BRO vs CKG ≈ 55% cho 500BRO: có lợi t
 - [N6] GameHub, "Chết cười khi Độ Mixi hạ gục thánh tửu Bomman ngay trên bàn nhậu": https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/ · Kenh14 về fanpage Bomman: https://kenh14.vn/fanpage-bomman-tu-nhan-thich-nghi-chinh-chu-thi-bao-tai-thang-admin-cong-dong-cuoi-o-anh-dung-van-vo-20200406122926986.chn *(chỉ dùng để xác nhận tên fanpage "Người Mìn", không dùng nội dung đời tư)*
 - [N7] Reaction Showmatch 500BROS vs CKG, Facebook Bomman: https://www.facebook.com/bommancsgo/videos/reaction-showmatch-500bros-vs-ckg/5225082047528007/ · YouTube: https://www.youtube.com/watch?v=AYkixNlq7Lg · Bilibili (7/2022): https://www.bilibili.tv/video/2040836225
 - [N8] Trailer "SHOWMATCH VALORANT - ĐẠI CHIẾN 2 THẾ GIỚI": https://www.youtube.com/watch?v=s4VBdzfTevo
+- [N10] Kênh YouTube Bomman: https://www.youtube.com/@Bomman/videos · các video: Tam Thái Tử Refund https://www.youtube.com/watch?v=b-XP-Aq0F28 · New Tam Thái Tử https://www.youtube.com/watch?v=pXH8XJwlL3E · 35 tuổi https://www.youtube.com/watch?v=0zmZnwOmsqA · IGL Bomman https://www.youtube.com/watch?v=FG8ka7_jE-E · Tứ Đại Ác Nhân https://www.youtube.com/watch?v=YuJHNVFVSZc · Phân tích demo https://www.youtube.com/watch?v=Ljd2UXPlZQU · Bác Sĩ TheAnh96 https://www.youtube.com/watch?v=LdLM5P8VK9o · Học tiếng Anh https://www.youtube.com/watch?v=kGr-qZ54o0Y · 0/11/1 https://www.youtube.com/watch?v=DaqS614JGn0 · Gánh mọi mặt trận https://www.youtube.com/watch?v=STn9sJo4oP0
 - [N9] Predator Fest 2023 (12 streamer 500Bros và CKG): https://nghenhinvietnam.vn/predator-fest-2023-reborn-of-the-king-dai-tiec-cong-nghe
 - [KĐ] Meme hoặc thuật ngữ CS:GO kinh điển (Rush B, AWP, clutch, ace, flash, smoke, molotov, "The bomb has been planted"); không có bài nguồn riêng.
