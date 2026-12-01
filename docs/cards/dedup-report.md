@@ -242,6 +242,8 @@ So với toàn kho, tổng 417 lá, 417 id khác nhau. Script: không tên mới
 
 So với toàn kho, tổng 444 lá, 444 id khác nhau. Script: không tên mới nào trùng y hệt; "Tạ Ơn Hoàng Thượng" chứa "Hoàng Thượng" (liên kết có chủ đích). Đọc tay: không meme gốc nào dùng lại cụm đã khoá. Có 3 cặp hiệu ứng (2 cao, 1 vừa), thuộc phiên card-expansion. Đề xuất chưa được chấm sức mạnh. **Đã đóng cả 4 cặp 49–52** (commit 28e7536, vào trong lúc quét lượt này): đã đọc diff, khớp đề xuất; TN14 thêm vế trừ bộ Bị Phong Ấn nên ghi chú cân bằng ở lượt 8 đã được xử lý; không tên hay meme gốc nào đổi. TN1 mới (tìm quái Hội AE 3 sao, theo đề xuất ở cặp 52) gần AE-05 Tẻn tẻn: khác điều kiện (phải là quái duy nhất, dùng mỗi lượt) nên xếp mức thấp, chấp nhận được.
 
+**Bổ sung (commit 896c5c1):** chỉnh cân bằng TN3/4/5/6/8/12/14/15 trong expansion-05: không đổi tên hay meme gốc, không tạo cặp trùng mới.
+
 | # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
 |---|---|---|---|---|---|---|
 | 53 | N4 Hỏi Câu Nào Khó Câu Đó | PT10 Hiểu Rồi! Đừng Nói Nữa | c (cùng hệ: chọn 1 quái đối thủ, khoá hiệu ứng của nó khi lá này còn trên sân) | Khi kích hoạt, tuyên bố tên 1 lá trong mộ đối thủ: khi lá này còn trên sân, đối thủ không thể kích hoạt lá hay hiệu ứng có tên đó | cao | card-expansion |
