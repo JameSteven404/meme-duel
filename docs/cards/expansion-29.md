@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 29: Hệ Murica (bản nháp để duyệt)
+# Meme Duel — Mở rộng 29: Hệ Murica (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main + 5 Extra) · Kèm ảnh ứng viên: `public/cards/_candidates/manifest-expansion-29.json`
 
@@ -25,7 +25,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 - Chỉ đùa văn hoá, trope và khoảnh khắc meme. Không đùa định kiến sắc tộc. Không có lá về súng đạn hay xả súng.
 - Không dùng ảnh người bình thường: bỏ ảnh tù Florida Man và khung "Call an ambulance but not for me" (có súng).
 - Meme tổng thống Mỹ: **không làm lá nào**. Xem mục "Meme đã cân nhắc".
-- Cần người dùng quyết: US4 (ảnh TF2 có súng hoạt hình), US20 (Karen, ảnh là người nổi tiếng truyền hình thực tế), US-E5 (nợ công, hơi dính chính trị nhưng không thiên đảng nào).
+- Người dùng đã duyệt giữ cả ba lá nhạy cảm (2026-12-01): US4 (ảnh TF2 có súng hoạt hình), US20 (Karen, ảnh là người nổi tiếng truyền hình thực tế), US-E5 (nợ công).
 
 ---
 
@@ -64,14 +64,14 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 | US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Phép Thường · **Tag:** `murica` + `naruto` | — | Triệu hồi đặc biệt tối đa 2 quái `murica` từ 4 sao trở xuống từ tay ở thế thủ. Nếu "Chạy Kiểu Naruto" (CP25) hoặc "Naruto Run Đúng Chuẩn" (NR21) ở trên sân hoặc trong mộ của bạn: có thể triệu hồi thêm 1 quái từ mộ, và lượt này các quái đó không thể bị chọn làm mục tiêu bởi Bẫy. Rồi nhận 1 Hoá Đơn. Lượt này bạn chỉ có thể triệu hồi từ Extra Deck quái Synchro `murica`. **Liên kết Murica × Naruto run.** | Sự kiện đùa "Storm Area 51" (20/9/2019), "Naruto run nhanh hơn đạn" [K4] |
 | US18 | Quần Đùi Cờ Mỹ | Phép Trang bị · **Tag:** `murica` + `phong-an` | — | Trang bị cho 1 quái: +500 ATK. Nếu quái được trang bị là "Kẻ Nhảy Múa Bị Phong Ấn" hoặc lá "…của Kẻ Nhảy Múa": nó không bị phá bởi chiến đấu. Khi lá này vào mộ: thêm 1 lá có "Kẻ Nhảy Múa" trong tên từ mộ lên tay, rồi nhận 2 Hoá Đơn. **Liên kết Murica × Phong Ấn (X1).** | Quần đùi cờ Mỹ của Ricardo Milos, đã là X1 "Kẻ Nhảy Múa Bị Phong Ấn" [KĐ] |
 | US19 | Đảo Nợ Là Stonks | Phép Thường · **Tag:** `murica` + `hoi-ae` | — | Mỗi bộ bài chỉ được có 1 lá tên này. Xoá mọi Hoá Đơn của bạn. Nếu bạn điều khiển "Stonks" (Q18): đặt lên nó 1 counter cho mỗi Hoá Đơn bị xoá (tối đa 4). Nếu không: hồi 200 LP cho mỗi Hoá Đơn bị xoá. **Liên kết Murica × Stonks.** | "Stonks" đã là Q18. Lá này nhắc tên, không dùng lại câu meme. |
-| US20 | Cho Tôi Gặp Quản Lý! | Bẫy Counter `murica` | — | Chi phí: nhận 2 Hoá Đơn ("phí làm phiền quản lý"). Khi đối thủ kích hoạt hiệu ứng lá: vô hiệu kích hoạt đó. | "Karen" và câu "Can I speak to the manager?" [KĐ] · **cần người dùng quyết** (xem ranh giới) |
+| US20 | Cho Tôi Gặp Quản Lý! | Bẫy Counter `murica` | — | Chi phí: nhận 2 Hoá Đơn ("phí làm phiền quản lý"). Khi đối thủ kích hoạt hiệu ứng lá: vô hiệu kích hoạt đó. | "Karen" và câu "Can I speak to the manager?" [KĐ] |
 | US21 | Đừng Gọi Xe Cứu Thương! | Bẫy Thường `murica` | — | Khi quái `murica` của bạn bị phá: triệu hồi đặc biệt nó từ mộ. Rồi nhận 1 Hoá Đơn ("xe cứu thương 3000 đô"). | Meme "đừng gọi xe cứu thương, tôi không trả nổi" về chi phí y tế Mỹ [KĐ] |
 | US22 | Bạn Muốn Tip Bao Nhiêu? | Bẫy Duy trì `murica` | — | Mỗi lần đối thủ kích hoạt Phép: họ chọn trả 500 LP ("tip 20%"), nếu không thì hiệu ứng đó bị vô hiệu. | Văn hoá tip và màn hình tip 18/20/25% ở Mỹ [KĐ] |
 | **US-E1** | Đại Bàng Tự Do | Synchro L8 `murica` · Gió | 2700/2200 | 1 Tuner + 1+ quái không Tuner. Khi được Synchro Summon: FREEDOM! tối đa 2 lần. (1 lần/lượt, Nhanh) Nhận 1 Hoá Đơn: vô hiệu kích hoạt 1 Bẫy của đối thủ. | Đại bàng hói + cờ Mỹ, hình tượng 'Murica [KĐ] |
 | **US-E2** | Touchdown! Super Bowl | Synchro L7 `murica` · Đất | 2400/2000 | 1 Tuner + 1+ quái không Tuner. Xuyên giáp. Khi lá này gây sát thương chiến đấu: gây thêm 300 sát thương ("touchdown"), rồi tung đồng xu, ngửa thì thêm 100 ("extra point"). (1 lần/lượt, Nhanh, trong lượt đối thủ) Kết thúc Battle Phase; mỗi người chơi bốc 1 lá; bạn nhận 2 Hoá Đơn ("giờ nghỉ giữa hiệp, quảng cáo 7 triệu đô"). | Super Bowl, halftime show và quảng cáo đắt nhất năm [KĐ] |
 | **US-E3** | Grimace Shake | Synchro L4 `murica` · Bóng tối | 1400/800 | 1 Tuner + 1 quái không Tuner. Khi được Synchro Summon: thêm 1 Phép `murica` từ mộ lên tay. Khi lá này bị phá: đổi 1 quái của đối thủ sang thế thủ úp ("uống xong nằm bất động"). | Trend TikTok 6/2023: uống ly shake tím sinh nhật Grimace rồi "nằm bất động" trong cảnh rùng rợn giả [KĐ] |
 | **US-E4** | Họ Không Thể Cản Tất Cả Chúng Ta | Link-3 ↙↓↘ · **Tag:** `murica` + `naruto` · Gió | 2300 | 3 quái, có ít nhất 1 quái `murica`. Quái ở ô lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. Nếu "Chạy Kiểu Naruto" (CP25) hoặc "Naruto Run Đúng Chuẩn" (NR21) ở trong mộ của bạn: lá này +1000 ATK và không thể bị phá bởi hiệu ứng. **Liên kết Murica × Naruto run.** | Câu "They can't stop all of us" của sự kiện Storm Area 51 [K4] |
-| **US-E5** | Đồng Hồ Nợ Quốc Gia | Synchro L10 `murica` · Bóng tối | ?/2500 | 1 Tuner + 2+ quái `murica` không Tuner. ATK lá này = 2000 + 300 × số Hoá Đơn của bạn (tối đa +3000, tức 10 Hoá Đơn). Khi lá này ở sân, bạn không mất LP vì Hoá Đơn ("cứ in thêm tiền"). Khi lá này rời sân: bạn mất 500 LP cho mỗi Hoá Đơn, tối đa 3000 LP ("vỡ nợ"). | Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] · **cần người dùng quyết** |
+| **US-E5** | Đồng Hồ Nợ Quốc Gia | Synchro L10 `murica` · Bóng tối | ?/2500 | 1 Tuner + 2+ quái `murica` không Tuner. ATK lá này = 2000 + 300 × số Hoá Đơn của bạn (tối đa +3000, tức 10 Hoá Đơn). Khi lá này ở sân, bạn không mất LP vì Hoá Đơn ("cứ in thêm tiền"). Khi lá này rời sân: bạn mất 500 LP cho mỗi Hoá Đơn, tối đa 3000 LP ("vỡ nợ"). | Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] |
 
 **Đường combo:**
 - **Mở màn:** US1 tìm US11 hoặc US9. US2 gọi US3 (thành 2400 ATK), rồi Synchro L7 → US-E2, hoặc thêm US5 (tính L1) → US-E1 L8 (+500 ATK nhờ US3).
