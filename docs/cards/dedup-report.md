@@ -106,6 +106,8 @@ Mọi dòng dưới đây thuộc phiên **card-expansion**. **Trạng thái: đ
 
 So với 292 lá trước đó và trong nội bộ file. Script (323 lá, 323 id khác nhau): không có tên trùng y hệt; chỉ có "Rickroll" nằm trong "Chống Rickroll". **Không thấy meme gốc nào trùng cụm đã khoá.** Còn 3 cặp hiệu ứng, đều thuộc phiên card-expansion.
 
+**Trạng thái: đã đóng cả 3 cặp 32–34 (commit c515a56).** Đã đọc diff, khớp đề xuất, không thấy cặp trùng mới; đã bỏ "Tiếng chó" khỏi PN23. Bảng giữ nguyên làm lịch sử.
+
 | # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
 |---|---|---|---|---|---|---|
 | 32 | AH-01 Ai hỏi? | PN21 À Ra Thế | c (cùng hệ: khi triệu hồi, chọn lá úp của đối thủ và khoá không cho kích hoạt; AH-01 khoá lâu hơn) | Đổi PN21: khi được triệu hồi, xem mọi lá úp của đối thủ; không khoá | vừa | card-expansion |

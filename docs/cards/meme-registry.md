@@ -353,7 +353,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Lá chế "Thức tỉnh đê" [P1] | PN20 | Thức Tỉnh Đê | Toang | expansion-02.md |
 | Lá chế "I See — dùng khi bạn hiểu ra điều gì đó" [P1] | PN21 | À Ra Thế | Ai Hỏi | expansion-02.md |
 | Câu "You've activated my trap card!" (meme từ một series chế nhại hoạt hình Yu-Gi-Oh) [P1]. *Chỉ dùng câu nói.* | PN22 | Mày Đã Kích Hoạt Bài Bẫy Của Tao! | Trung lập | expansion-02.md |
-| Lá chế "Bảo vệ chính tả", "Tiếng chó" (dùng khi ai viết sai chính tả) [P1] | PN23 | Bảo Vệ Chính Tả | Ai Hỏi | expansion-02.md |
+| Lá chế "Bảo vệ chính tả" (dùng khi ai viết sai chính tả) [P1] | PN23 | Bảo Vệ Chính Tả | Ai Hỏi | expansion-02.md |
 | Lá chế "Giải trừ CẤM BÀI" [P1] *(lá khắc chế hệ Ai Hỏi)* | PN24 | Giải Trừ Cấm Bài | Trung lập | expansion-02.md |
 | Lá chế "Rick Roll Protection", "Un-Rick Roll" [P1] | PN25 | Chống Rickroll | Trung lập | expansion-02.md |
 | Câu "You shall not pass!" [P1] *(chỉ dùng câu nói, không vẽ nhân vật)* | PN26 | Ngươi Không Được Qua! | Trung lập | expansion-02.md |
