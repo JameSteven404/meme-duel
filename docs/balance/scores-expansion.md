@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất **chưa áp**), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), `docs/cards/expansion-08.md` (26 lá F1; đề xuất **chưa áp**), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất **chưa áp**), `docs/cards/expansion-08.md` (26 lá F1; đề xuất **chưa áp**), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -838,19 +838,19 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | VC5 | Kagamine Len | Q L3 | 1900 | 2305 | +21% | DEF 1200 → 800 (+21%). | 2105 | +11% | ổn |
 | VC6 | Road Roller Da! | Phép normal | 500 | 413 | -17% | — | 413 | -17% | yếu |
 | VC7 | Luka Vác Cá Ngừ | Q L5 | 3000 | 3825 | +28% | Pendulum Summon kèm 1 quái từ mộ mỗi lượt (+28%). Chỉ quái từ mộ **từ 4 sao trở xuống**; ATK 2000 → 1800. | 3400 | +13% | ổn |
-| VC8 | KAITO Và Que Kem | Q L4 | 2500 | 3025 | +21% | Thân 4 sao tìm bài khi được **mọi** kiểu triệu hồi (+21%). 1500/1500 → 1400/1200. Tag `ngot` chưa có hệ nào: cần phiên card-expansion xác nhận, nếu không thì vế Pendulum vô dụng. | 2775 | +11% | ổn |
+| VC8 | KAITO Và Que Kem | Q L4 | 2500 | 3025 | +21% | Thân 4 sao tìm bài khi được **mọi** kiểu triệu hồi (+21%). 1500/1500 → 1400/1200. Tag `ngot` đã có (Hệ Ngọt). | 2775 | +11% | ổn |
 | VC9 | MEIKO Chị Cả | Q L6 | 3400 | 3720 | +9% | — | 3720 | +9% | ổn |
 | VC10 | GUMI Cưỡi Cà Rốt | Q L4 | 2500 | 2790 | +12% | — | 2790 | +12% | ổn |
 | VC11 | Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật | Q L4 | 2500 | 3035 | +21% | ATK 1700 → 1500 (+21%). | 2835 | +13% | ổn |
 | VC12 | Akita Neru Bấm Điện Thoại | Q L3 | 1900 | 1825 | -4% | — | 1825 | -4% | ổn |
 | VC13 | Hachune Miku | Q L1 | 700 | 1235 | +76% | Lá 1 sao vừa sinh Nhịp vừa tìm bài khi vào mộ (+76%, kiểu "Mặt cười :)"). 300/300 → 0/0; vế tìm bài 1 lần/lượt theo tên. Vẫn +12%. | 785 | +12% | ổn |
 | VC14 | Mikudayo | Q L5 | 3000 | 2250 | -25% | Thấp trên giấy (−22%): 5 sao cần tế, 0 ATK, hiệu ứng Lật chậm. Hiệu ứng thật mạnh (Book of Moon cả sân) nhưng bị chậm bù lại; **đừng hạ xuống 4 sao**. Theo dõi. | 2250 | -25% | yếu |
-| VC15 | Miku Cầm Bình Xịt Muỗi | Bẫy normal | 550 | 590 | +7% | — | 590 | +7% | ổn |
+| VC15 | Miku Cầm Bình Xịt Muỗi | Bẫy normal | 550 | 440 | -20% | Phiên dedup đổi điều kiện (da831b5). Hơi yếu (−20%), là lá khắc bộ gọi đông (Hội AE, Pendulum); giữ. | 440 | -20% | yếu |
 | VC16 | World is Mine | Phép continuous | 650 | 870 | +34% | +34%. Bỏ vế Liên khúc. | 750 | +15% | ổn |
 | VC17 | Senbonzakura | Phép continuous | 650 | 850 | +31% | Máy phá Phép/Bẫy mỗi lượt (+31%), trùng vai với "Senbonzakura Miku". Cần bỏ 3 Nhịp. | 550 | -15% | ổn |
 | VC18 | Triple Baka | Phép normal | 500 | 900 | +80% | Bốc 2–3 lá từ 1 lá (+80%). Bốc số lá bằng con số đó **trừ 1**; đủ cả 3 nhóm thì bốc thêm 1 rồi bỏ 1. | 500 | 0% | ổn |
 | VC19 | Rolling Girl | Q L4 | 2500 | 2875 | +15% | +15%: đúng ngưỡng; theo dõi. | 2875 | +15% | ổn |
-| VC20 | Mesmerizer | Phép quickplay | 450 | 550 | +22% | +18%; chấp nhận. | 550 | +22% | mạnh |
+| VC20 | Mesmerizer | Phép quickplay | 450 | 500 | +11% | Phiên dedup đổi (da831b5): đổi mục tiêu thay cho vô hiệu. +11%, ổn. | 500 | +11% | ổn |
 | VC21 | Tetoris | Phép continuous | 650 | 1320 | +103% | Phá 1–2 lá **mỗi lần** Pendulum Summon (+103%); cùng "Magical Mirai" (Pendulum Summon 2 lần) là phá tới 4 lá/lượt. **1 lần/lượt**; phá 1 lá; đúng 4 quái thì thêm bốc 1 ("Tetris!"). | 740 | +14% | ổn |
 | VC22 | Bad Apple!! | Bẫy normal | 550 | 700 | +27% | Bỏ vế Liên khúc (+27%). | 500 | -9% | ổn |
 | VC23 | Miku Expo: Biển Que Phát Sáng | Phép field | 650 | 940 | +45% | Phép Sân lấy lại 1 lá mỗi lượt miễn phí (+45%). Thêm chi phí: bỏ 1 Nhịp. | 640 | -2% | ổn |
@@ -876,12 +876,12 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **VC12** 1000/1200 · xem 1 lá tay đối thủ, chặn úp Bẫy đó ×1.5 +225
 - **VC13** 300/300 · Pendulum: bị phá thì về Extra Deck +200; 1 Nhịp ×1.5 +225; tìm 1 lá từ bộ ×0.8 +360
 - **VC14** Lật: úp mọi quái đối thủ ×0.6 (phải úp rồi sống sót tới lúc lật) +900; tag chéo +100
-- **VC15** +800 ATK tới hết lượt +240; đốt 500 +300; tag chéo +50
+- **VC15** mỗi quái vừa ra −800 (~2) + đốt 500 ×0.5 (chỉ khi đối thủ gọi ≥2 quái cùng lúc) +390; tag chéo +50
 - **VC16** 1 Nhịp ×3 +450; không bị chọn làm mục tiêu +300; Liên khúc: không bị chọn tấn công ×0.4 +120
 - **VC17** 1 Nhịp ×3 +450; bỏ 2 Nhịp: phá 1 Phép/Bẫy ×2 +400
 - **VC18** bốc = số nhóm Miku/Teto/Neru (~2–3) +900
 - **VC19** 1400/1000 · Pendulum: bị phá thì về Extra Deck +200; hồi sinh 1 ×1.5 (tự quay lại mỗi Standby) +675; tag chéo +100
-- **VC20** 1 quái không tấn công + vô hiệu 1 lượt +450; cướp quái tới hết lượt ×0.2 (có Miku + Teto: cướp thay vào đó) +100
+- **VC20** chọn lại mục tiêu tấn công của 1 quái đối thủ (kể cả quái phe họ) +400; cướp quái tới hết lượt ×0.2 (có Miku + Teto: cướp thay vào đó) +100
 - **VC21** phá 1–2 lá mỗi lần Pendulum Summon ≥3 quái ×2 +1320
 - **VC22** 1 quái thành quái thường 2 lượt +500; Liên khúc: thêm 1 quái ×0.4 +200
 - **VC23** +300 ATK cho cả hệ +240; lấy 1 lá từ mộ/Extra ×2 (mỗi lượt lấy lại 1 quái Pendulum từ Extra) +700
@@ -1101,7 +1101,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 07 — Bộ Tộc Mixi | 25 | -7% | 11 → 5 | 6 |
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -5% | 13 → 8 | 6 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
-| Mở rộng 09 — Vocaloid | 28 | +4% | 18 → 6 | 14 |
+| Mở rộng 09 — Vocaloid | 28 | +2% | 18 → 6 | 14 |
 | Mở rộng 07 — Hệ Ngọt (NG) | 25 | -12% | 12 → 11 | 5 |
 | Mở rộng 08 — Hệ F1 | 26 | -3% | 16 → 11 | 7 |
 | Mở rộng 13 — Hệ JoJo | 28 | -4% | 10 → 6 | 7 |
