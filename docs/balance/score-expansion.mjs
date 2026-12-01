@@ -244,8 +244,8 @@ m('CP6', 'Mực Đẹp Trai', 6, 2300, 1700, [P.x('"Tribute Summon chỉ với 1
   { text: '**Hiệu ứng thừa:** quái 6 sao vốn chỉ cần 1 vật tế. Đổi thành 7 sao (giữ chỉ số) để "chỉ với 1 vật tế" có tác dụng.', kind: 'Q L7', budget: BM[7], p: [P.x('7 sao chỉ cần 1 vật tế', 500), P.untargetable()] });
 m('CP7', 'Ông Cua Bối Rối', 2, 700, 700, [P.ssSelf(0.5)]);
 s('CP8', 'Búng Tay', 'spell', 'normal', [P.x('mỗi bên mất nửa số quái (ngẫu nhiên); dùng khi đối thủ đông hơn', 600)], { note: '+20%: đã 1 bản/bộ. Toang và Hội AE hưởng lợi khi bị phá; theo dõi.' });
-s('CP9', 'Cân Bằng Hoàn Hảo', 'spell', 'normal', [P.discardOpp(3), P.x('(bản mới: cân bằng số lá trên tay; bạn còn 1–2 lá, đối thủ 4–5 → bỏ ~3)', 0)],
-  { pending: true, text: 'Phiên dedup đã đổi sang cân bằng **số lá trên tay**: khi bạn còn 1 lá, đối thủ cầm 5 lá phải bỏ 4 (+170%). Bên nhiều lá hơn bỏ **tối đa 2 lá**.', note: 'Sau khi áp vẫn +80%: chấp nhận vì 1 bản/bộ (tuyệt chiêu).', p: [P.discardOpp(2)] });
+s('CP9', 'Cân Bằng Hoàn Hảo', 'spell', 'normal', [P.discardOpp(2)],
+  { note: 'Đã áp (54fd704): bản cân bằng **số lá trên tay**, bỏ tối đa 2 lá, cần ≥1 quái và ≥1 lá khác trên tay, 1 bản/bộ. Bản chưa giới hạn là +170% (đối thủ bỏ tới 4). Còn +80%: chấp nhận vì là tuyệt chiêu 1 bản.' });
 s('CP10', 'Mày Làm Gì Trong Đầm Lầy Của Tao?!', 'spell', 'field', [P.x('quái đối thủ triệu hồi đặc biệt −500 ATK (lâu dài)', 750), P.x('đối thủ không dùng Phép Sân', 100)],
   { text: '−500 → −400 ATK (+31%).', p: [P.x('quái đối thủ triệu hồi đặc biệt −400 ATK', 600), P.x('đối thủ không dùng Phép Sân', 100)] });
 m('CP11', 'Chằn Tinh Có Nhiều Lớp', 7, 2700, 2300, [rep(P.x('tế 1 khi có Phép Sân Đầm Lầy', 500), 0.5), P.x('1 lần/lượt mất 700 ATK thay vì bị phá', 600)],
@@ -267,11 +267,11 @@ m('CP21', 'Người Nhện Chỉ Tay Nhau', 4, 1400, 1400, [P.ssDeck(), rep(P.un
   { text: '1 lần triệu hồi thường ra 2 quái 4 sao = Xyz hạng 4 ngay (+18%). 1400/1400 → 1200/1200; hiệu ứng gọi bản sao 1 lần/lượt theo tên.', atk: 1200, def: 1200 });
 sec('Mở rộng 03 — người thật (RP) và concert (CQ)');
 s('RP1', 'Cần Cù Thì Bù Siêng Năng', 'spell', 'normal', [P.x('2 Tín chỉ', 300), rep(P.draw(1), 0.8)], { text: '2 → 1 Tín chỉ (+24%).', p: [P.x('1 Tín chỉ', 150), rep(P.draw(1), 0.8)] });
-s('RP2', 'Bánh Mì Kẹp Phô Mai Lễ Hội VIP', 'spell', 'normal', [P.mill(1), rep(P.draw(2), 0.6, 'nếu là lá Toang'), rep(P.heal(500), 0.4)],
-  { text: 'Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này.', p: [P.mill(1), rep(P.draw(1), 0.6), rep(P.heal(500), 0.4)] });
+s('RP2', 'Bánh Mì Kẹp Phô Mai Lễ Hội VIP', 'spell', 'normal', [P.mill(1), rep(P.x('lấy lại chính quái Toang vừa gửi', 400), 0.4, '~40% là quái Toang'), rep(P.heal(500), 0.6)],
+  { note: 'Phiên dedup đổi (20d4d5b): lấy lại chính quái Toang thay vì bốc 1. Hơi yếu (−23%) vì chỉ quái Toang mới tính; chấp nhận, có "1 lá/lượt".' });
 m('RP3', 'Ngồi Chờ Một Mình', 4, 1200, 1600, [rep(P.draw(1), 0.8, '~40% lượt × 2')]);
 // expansion-03 §3b (commit 9c04b86)
-m('RP4', 'Bảnh Ơi', 4, 1600, 1200, [rep(P.atkTeam(200), 2)]);
+m('RP4', 'Bảnh Ơi', 4, 1600, 1200, [P.x('1 quái Hội AE khác thành 4 sao tới hết lượt (mở Xyz hạng 4)', 300)], { note: 'Phiên dedup đổi hiệu ứng (437cad9).' });
 s('RP5', 'Cháo Gà Nguyên Lông', 'spell', 'normal', [P.x('bỏ 1 quái (với Toang là nhiên liệu)', -100), P.draw(1), rep(P.heal(500), 0.6)],
   { text: 'Yếu (−25%). Thay vế hồi 500 LP: nếu quái bỏ đi là quái Toang, gửi thêm 1 quái Toang từ bộ xuống mộ.', p: [P.x('bỏ 1 quái (với Toang là nhiên liệu)', -100), P.draw(1), rep(P.mill(1), 0.6)] });
 s('RP6', 'Bugatti Màu Gì?', 'spell', 'normal', [P.x('cho xem 1 quái Tổng Tài', -50), rep(P.draw(1), 0.7, 'đối thủ huỷ được bằng cách lật 1 lá úp')],
@@ -279,7 +279,7 @@ s('RP6', 'Bugatti Màu Gì?', 'spell', 'normal', [P.x('cho xem 1 quái Tổng T�
 m('RP7', 'Ảnh Thẻ Đẹp Trai Nhất Đồn', 4, 1700, 1100, [P.x('quái ATK ≤ lá này không đánh được nó', 300)]);
 s('RP8', 'Giọng Trầm Bất Thường', 'spell', 'quickplay', [P.x('mượn tên 1 quái trên sân tới hết lượt', 300)],
   { note: 'Lá tech (−33%). Rủi ro combo: mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương). Theo dõi; nếu thành vấn đề thì thêm "không dùng tên mượn cho nguyên liệu".' });
-m('RP9', 'Cười Mỉm Và Im Lặng', 3, 1100, 1300, [P.x('miễn hiệu ứng chọn mục tiêu của đối thủ', 350), rep(P.burn(300), 0.3)]);
+m('RP9', 'Cười Mỉm Và Im Lặng', 3, 1100, 1300, [rep(P.x('bị nhắm: về thủ + bốc 1', 500), 0.4 * 1.5, '1 lần/lượt, khi bị nhắm')], { note: 'Phiên dedup đổi hiệu ứng (437cad9).' });
 s('RP10', 'Bán Cho Tôi Cây Bút Này', 'spell', 'normal', [P.x('đối thủ chọn: đưa bạn 1 lá ngẫu nhiên / bạn bốc 2 (cả hai ≈ +2 lá chênh lệch)', 800)],
   { text: 'Vế nào cũng là +1 lá sạch (+60%). Đổi vế thứ hai thành "bạn bốc 2 lá rồi bỏ 1 lá"; đối thủ sẽ chọn vế đó.', p: [P.x('đối thủ chọn; thường là bạn bốc 2 bỏ 1', 500)] });
 s('CQ1', 'Concert quốc gia', 'spell', 'normal', [rep(P.token(2, 150), 0.7, 'token 1 sao, không có Xyz hạng 1')],
@@ -294,7 +294,7 @@ m('DO3', 'Nobita Ngủ Trong 0,93 Giây', 1, 0, 1200, [P.x('thế thủ không b
   { text: 'Tường bất tử trên lá 1 sao (+64%). Chỉ không bị phá bởi chiến đấu **1 lần/lượt**; DEF 1200 → 1000.', def: 1000, note: 'Vẫn +29% vì ngân sách 1 sao nhỏ.', p: [P.battleInd1(), rep(P.heal(300), 2)] });
 m('DO4', '"Của Mày Là Của Tao"', 5, 2100, 1500, [rep(P.x('cướp 1 Phép Duy trì/Trang bị', 600), 0.5)], { note: 'Gặp "Hợp Đồng Hôn Nhân" thì cướp luôn quái đang bị mượn; theo dõi.' });
 s('DO5', 'Buổi Hoà Nhạc Của Chaien', 'spell', 'normal', [P.x('mọi quái về thế thủ, đối thủ không đổi thế lượt này', 500)]);
-m('DO6', 'Xeko Khoe Đồ Chơi Mới', 3, 1000, 1000, [rep(P.x('không bị chọn tấn công', 300), 0.4), rep(P.draw(1), 0.8)]);
+m('DO6', 'Xeko Khoe Đồ Chơi Mới', 3, 1000, 1000, [rep(P.x('không bị chọn tấn công', 300), 0.4), rep(P.x('gọi "Của Mày Là Của Tao" (5 sao) từ tay miễn phí', 500), 0.4, 'nếu có trên tay')], { note: 'Phiên dedup đổi hiệu ứng (437cad9).' });
 s('DO7', 'Cánh Cửa Thần Kỳ', 'spell', 'quickplay', [P.ssDeck()],
   { text: 'Gọi quái từ bộ ở tốc độ Phép Nhanh (+33%). Đổi thành Phép Thường.', kind: 'Phép normal', budget: SPELL_TRAP.spell.normal, note: 'Vẫn +20%: lá trụ của mini-hệ.' });
 s('DO8', 'Chong Chóng Tre', 'spell', 'equip', [P.x('đánh trực tiếp, nửa sát thương (~2 lượt)', 600)], { note: '+20%: chấp nhận.' });
@@ -306,7 +306,7 @@ x('DO-E1', 'Nhóm Bạn Phố Nobita', 'Link-3', B.link(3), 2200, 0, [P.x('tìm 
 sec('Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48)');
 s('CP22', 'Chân Lý Chỉ Có Một', 'spell', 'quickplay', [P.x('xem 1 lá úp', 150), rep(P.destroy(1), 0.4, 'nếu là Bẫy')], { note: 'Hơi yếu (−18%); Phép Nhanh rẻ, giữ.' });
 m('CP23', 'Thần Chết Học Sinh Tiểu Học', 3, 1000, 1200, [P.x('bốc 1/quái bị phá lượt này, tối đa 2 (~1.2)', 480)]);
-s('CP24', 'Ảnh Phân Thân', 'spell', 'normal', [P.token(2)], { note: '+20%: 1 quái + lá này = 3 nguyên liệu Xyz cùng sao (Đại ca khu phố). Theo dõi.' });
+s('CP24', 'Ảnh Phân Thân', 'spell', 'quickplay', [P.x('1 token mượn tên + sao quái Hội AE (nguyên liệu Xyz)', 250)], { note: 'Phiên dedup đổi hiệu ứng (437cad9). Lá tech (−44%), cần token sẵn; giữ.' });
 s('CP25', 'Chạy Kiểu Naruto', 'spell', 'quickplay', [P.atkTurn(500), P.x('miễn Bẫy chọn mục tiêu', 100)], { text: 'Yếu (−44%). +500 → +1000 ATK.', p: [P.atkTurn(1000), P.x('miễn Bẫy chọn mục tiêu', 100)] });
 s('CP26', 'Thuật Thuyết Giáo', 'spell', 'normal', [P.x('khoá 1 quái về thủ tới hết lượt kế đối thủ', 500)]);
 s('CP27', 'Điệu Nhảy Hợp Thể', 'spell', 'fusion', [P.x('Dung hợp cho mọi hệ (nguyên liệu cùng sao)', 400)],
@@ -317,11 +317,11 @@ m('CP30', 'Mr. Bean Chép Bài', 3, 1000, 1000, [P.reveal(), rep(P.ssHand(), 0.6
 s('CP31', 'Banana!', 'spell', 'normal', [P.token(3, 150)], { note: '3 token = 3 vật tế cho Tổng Tài / 3 nguyên liệu Xyz hạng 1 (không có); giữ.' });
 s('CP32', 'Đèn Đỏ Đèn Xanh', 'spell', 'continuous', [rep(P.destroy(1), 1.5, '½ phá quái tấn công đầu tiên, ~3 lượt')],
   { text: 'Phá quái đối thủ mỗi lượt 50% (+27%). Sấp: vô hiệu đòn tấn công và đổi quái đó sang thế thủ (thay vì phá).', p: [rep(P.x('chặn + về thủ', 450), 1.5)] });
-s('CP33', 'Kẹo Đường Dalgona', 'spell', 'normal', [P.x('½ bốc 2, ½ bỏ 1', 250)],
-  { text: 'Trùng hiệu ứng bản gốc của "Đen thôi đỏ quên đi" (v1, đã buff vì quá yếu). Đổi: "Bỏ 1 lá, rồi tung đồng xu. Ngửa: bốc 3. Sấp: bốc 1."', p: [P.discardSelf(1), P.x('½ bốc 3, ½ bốc 1', 800)] });
-m('CP34', '"Tôi Có Thể Làm Cả Ngày"', 4, 1500, 1700, [P.battleInd1(), P.x('+300/lần sống sót (~2)', 420)], { text: 'DEF 1700 → 1300 (+21%).', def: 1300 });
-s('CP35', 'Tập Hợp!', 'spell', 'normal', [P.x('gọi 2 quái Hội AE từ tay', 700), P.x('không tấn công', -100)],
-  { text: 'Gần trùng tên/hiệu ứng với "Tập hợp anh em" (AE-11). Thêm giống AE-11: lượt này Extra Deck chỉ ra Xyz. Nên báo phiên dedup xét tên.', p: [P.x('gọi 2 quái Hội AE từ tay', 700), P.x('không tấn công', -100), P.x('Extra chỉ ra Xyz', -100)] });
+s('CP33', 'Kẹo Đường Dalgona', 'spell', 'normal', [P.x('đoán đúng loại (~50%): thêm lá đó', 225), P.x('đoán sai: mất 500 LP', -63)],
+  { text: 'Phiên dedup đổi (437cad9), nhưng bản mới rất yếu (−68%): nửa số lần mất lá mà không được gì. Thêm: "Dù đúng hay sai, sau đó bạn bốc 1 lá."', p: [P.draw(1), P.x('đoán đúng loại (~50%): thêm lá đó', 225), P.x('đoán sai: mất 500 LP', -63)] });
+m('CP34', '"Tôi Có Thể Làm Cả Ngày"', 4, 1500, 1700, [rep(P.atkSelf(800), 0.5, 'khi đang thua, ½ chênh lệch LP, tối đa +1000')], { note: 'Phiên dedup đổi hiệu ứng (437cad9); đề xuất hạ DEF trước đó không còn cần.' });
+s('CP35', 'Avengers, Tập Kết!', 'spell', 'normal', [P.recover(2)],
+  { text: 'Phiên dedup đổi (437cad9) thành lấy 2 quái từ mộ: +40%. Thêm 1 quái; nếu bạn không điều khiển quái, thêm tối đa 2.', p: [P.recover(1), rep(P.recover(1), 0.5)] });
 s('CP36', 'Cú Tát Của Người Dơi', 'trap', 'counter', [rep(P.x('vô hiệu 1 lá đốt', 600), 0.5), P.burn(500)], { note: '+20%: lá khắc chế Cà Khịa; chấp nhận.' });
 s('CP37', 'Chúng Ta Sống Trong Một Xã Hội', 'spell', 'continuous', [rep(P.burn(500), 1.5, 'chỉ khi bị đối thủ phá bằng hiệu ứng')],
   { text: 'Yếu (−31%). Tính cả khi bị phá bởi chiến đấu.', p: [rep(P.burn(500), 2.4)] });
@@ -337,7 +337,7 @@ s('CP44', 'Lùi Vào Bụi Cây', 'spell', 'quickplay', [P.x('úp lại 1 quái 
 s('CP45', 'Wubba Lubba Dub Dub', 'spell', 'normal', [rep(P.search(1), 0.5, 'nhận ≥2000 sát thương lượt trước'), P.heal(500)],
   { text: 'Yếu (−30%). Ngưỡng 2000 → 1000 sát thương.', p: [rep(P.search(1), 0.75), P.heal(500)] });
 m('CP46', 'Gấu Mặc Vest', 4, 1400, 1400, [rep(P.atkSelf(1000), 0.4), P.x('tag chéo', 100)]);
-s('CP47', 'Vài Tiếng Sau…', 'spell', 'quickplay', [P.pay(1000), P.x('kết thúc Battle Phase đối thủ', 700)]);
+s('CP47', 'Vài Tiếng Sau…', 'spell', 'quickplay', [P.x('+2 counter hoặc cho 1 lá có thời hạn hết hạn ngay', 300)], { note: 'Phiên dedup đổi hiệu ứng (437cad9). Lá tech (−33%): mạnh khi ghép Stonks, Ván này tui gánh, Aura Farming, Hợp Đồng Hôn Nhân; giữ, theo dõi.' });
 s('CP48', 'Ôi Không…', 'trap', 'normal', [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850)],
   { text: 'Khi bị đánh trực tiếp bạn thường không có quái, nên vế "phá 1 quái của bạn" không tốn gì (+55%). Đổi: phá quái đó, rồi **bạn** nhận 1000 sát thương (đối thủ không nhận).', p: [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850), P.pay(1000)] });
 
