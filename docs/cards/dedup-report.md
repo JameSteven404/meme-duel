@@ -678,6 +678,23 @@ Cũng đã đọc phần thay đổi ở expansion-15, 26, 29 (25fbdc5 → 30b15
 
 **Không còn cặp nào mở (cặp 1–119 đã đóng; cặp 11 và 65 được chấp nhận một phần vì có chủ ý).**
 
+## Lượt 31 — Hệ Ngọt làm lại (87207a4: expansion-07 mục 4, ce1)
+
+Registry đã gỡ toàn bộ dòng Ngọt cũ, thêm NG1–NG21, NG-E1–E5, PT30, PT31 và 6 lá CE1-NG mới: tổng 1341 lá, 1341 id khác nhau. Meme của các lá cũ đã gỡ (thả thính, cẩu lương, crush…) không còn bị khoá. Đã cập nhật cột meme của US20, US-E5; theo 0a0571a, Murica đã được duyệt và giữ US4, US20, US-E5.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 120 | HY12 Thua 50/50 Cho Bailu Rồi | PT31 Ồ, Kể Tôi Nghe Thêm Đi | c (Bẫy Thường: đối thủ thêm lá từ bộ lên tay thì bạn bốc 1: y hệt) | Giữ meme: "Khi đối thủ kích hoạt một Phép: để nó giải quyết, rồi đối thủ chọn 1 lá trên tay đặt xuống đáy bộ (kể nữa đi, kể hết ra)" | cao | card-expansion (07) |
+| 121 | Q6 Rickroll; RL22 | NG8 Thắng Ngọt Sybau | c (phạt tìm bài, mẫu đã quá nhiều trong kho; NG8 vô hiệu mà không tốn gì) | Thêm chi phí của hệ: "gửi 1 Token Kẹo Con vào mộ", và bỏ vế triệu hồi Token | vừa | card-expansion (07) |
+
+**Lỗi nhất quán do đổi nghĩa tag (không phải cặp trùng, cần sửa):** tag `ngot` nay là ban nhạc, nhưng VC8, CW7, CW8, CW24 và OP7 vẫn dùng `ngot` theo nghĩa đồ ăn ngọt (kem, parfait, tiệm bánh, nấu ăn). Hiện chúng thành quái hoặc phép của ban nhạc, và VC8 hay CW7 có thể tìm bài của ban nhạc. CW8 và CW24 còn dùng tag con `banh-keo` đã bỏ khỏi hệ Ngọt. Đề xuất: bỏ liên kết và tag `ngot` ở 5 lá, hoặc đổi sang tag riêng (ví dụ `do-an`). Phiên sở hữu: card-expansion cùng chủ của expansion-09, 10, 15.
+
+**Mức thấp, giữ được:** NG10 cùng hiệu ứng đổi ATK/DEF với TB15, TB-E2 (khác loại lá); NG9 cùng kiểu xem tay đối thủ với DD28, PN3; NG19 là kiểu bỏ Battle Phase để bốc, gần một vế của MX1. Tên trùng một phần do script báo: tên cùng hệ chứa "Thắng Ngọt" hoặc "Kẹo Con", và NG19 với MX14 (cụm từ thường).
+
+**Lưu ý ranh giới nội dung (cần người dùng hoặc phiên chủ xem):** NG8 đặt tên theo "sybau". Theo hiểu biết chung của tôi (chưa tra nguồn), đây thường là viết tắt của một câu chửi tục tiếng Anh nghĩa "im đi", lại nhắm vào một người thật. Kho đã từng bỏ phần chửi tục (5B5) và đổi chữ tục (US4). Các lá khác của hệ cũng dùng ảnh chế người thật; tôi chưa xem ảnh nào.
+
+**Còn mở 2 cặp: 120–121.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

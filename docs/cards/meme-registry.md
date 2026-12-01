@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), `expansion-29.md` (27 lá: US…), tổng 1338 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (80 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), `expansion-29.md` (27 lá: US…), tổng 1341 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -536,31 +536,34 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] | CKG-E5 | Chiến Thắng Bữa Tối Gà | CKG | expansion-07.md |
 | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") | PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | expansion-07.md |
 | Ảnh lau mồ hôi "Nghe nói mà vã cả mồ hôi": https://www.pinterest.com/pin/735634920419597940/ | PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Toang | expansion-07.md |
-| Hashtag và meme "kẹo con" trên TikTok [N1] | NG1 | Kẹo Con | Ngọt | expansion-07.md |
-| "Quái vật kẹo con", meme ngọt ngào hài hước trên TikTok [N1] | NG2 | Quái Vật Kẹo Con | Ngọt | expansion-07.md |
-| Clip TikTok "Kẹo con trong giờ thi" [N2] | NG3 | Kẹo Con Trong Giờ Thi | Ngọt | expansion-07.md |
-| Trend "thả thính", pin tổng hợp câu thả thính: https://www.pinterest.com/pin/574138652498820789/ | NG4 | Thả Thính | Ngọt | expansion-07.md |
-| "Dính thính" [N3] · pin: https://www.pinterest.com/pin/1006765691670470338/ | NG5 | Dính Thính Rồi | Ngọt | expansion-07.md |
-| "Rải / phát cẩu lương" [N4][N5] · pin giải thích: https://www.pinterest.com/pin/932948879032866844/ | NG6 | Rải Cẩu Lương | Ngọt | expansion-07.md |
-| Cách tự gọi vui "cẩu độc thân" [N4] · board meme cẩu lương: https://www.pinterest.com/chamhoihiuman/c%E1%BA%A9u-l%C6%B0%C6%A1ng-/ | NG7 | Cẩu Độc Thân | Ngọt | expansion-07.md |
-| Thành ngữ mạng "ăn cơm chó" [N4] | NG8 | Ăn Cơm Chó | Ngọt | expansion-07.md |
-| Ăn kẹo nhiều thì sâu răng [KĐ] | NG9 | Sâu Răng | Ngọt | expansion-07.md |
-| Câu đùa "Kẹo này không rút ra được đâu" [N6] | NG10 | Kẹo Này Không Rút Ra Được Đâu | Ngọt | expansion-07.md |
-| Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] | NG11 | Gấu Mèo Rửa Kẹo Bông | Ngọt | expansion-07.md |
-| Thành ngữ "dễ như lấy kẹo của trẻ con" [KĐ] | NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Ngọt | expansion-07.md |
-| Văn hoá trà sữa của giới trẻ [KĐ] | NG13 | Trà Sữa Full Topping | Ngọt | expansion-07.md |
-| Câu khen combo trong game xếp kẹo nổi tiếng [KĐ] | NG14 | Sweet! Delicious! Divine! | Ngọt | expansion-07.md |
-| "Sugar rush" sau khi ăn đồ ngọt [KĐ] | NG15 | Sugar Rush | Ngọt | expansion-07.md |
-| Meme "Condescending Wonka" (ông chủ xưởng kẹo cười mỉa) [KĐ] | NG16 | Ồ, Kể Tôi Nghe Thêm Đi | Ngọt | expansion-07.md |
-| "Thả thính crush" [N3] | NG17 | Crush | Ngọt | expansion-07.md |
-| Kiểu tặng quà "ngọt" mà có bẫy [KĐ] | NG18 | Quà Tặng Ngọt Ngào | Ngọt | expansion-07.md |
-| Ghép đôi sau khi "dính thính" [N3] | NG19 | Hẹn Hò | Ngọt | expansion-07.md |
-| Chủ đề "đồ ngọt dễ thương" chung với Chiikawa [KĐ] | NG20 | Chia Bánh Cho Bạn Nhỏ | Ngọt | expansion-07.md |
-| "Cặp đôi rải cẩu lương" [N4] | NG-E1 | Cặp Đôi Rải Cẩu Lương | Ngọt | expansion-07.md |
-| "Crush đổ", thả thính thành công [N3] | NG-E2 | Crush Đổ Rồi | Ngọt | expansion-07.md |
-| Xưởng kẹo, vua kẹo [KĐ] | NG-E3 | Vua Kẹo | Ngọt | expansion-07.md |
-| Kẹo bông gòn [KĐ] | NG-E4 | Kẹo Bông Khổng Lồ | Ngọt | expansion-07.md |
-| "Thả thính" [N3] | NG-E5 | Hũ Thính Vạn Năng | Ngọt | expansion-07.md |
+| Ảnh chế Thắng Ngọt đeo kính tròn [N5] | NG1 | Thắng Ngọt | Ngọt | expansion-07.md |
+| Tên gọi fan Ngọt "Kẹo" [N1] | NG2 | Kẹo Con | Ngọt | expansion-07.md |
+| Meme manga "Đúng là con nhỏ kẹo con", cô gái khóc giữa các bìa album Ngọt [N6] | NG3 | Đúng Là Con Nhỏ Kẹo Con | Ngọt | expansion-07.md |
+| Pin "kha khen ong troi" [N5] | NG4 | Kha Khen Ông Trời | Ngọt | expansion-07.md |
+| Pin "khum bit noi j" [N5] | NG5 | Khum Bít Nói J | Ngọt | expansion-07.md |
+| Pin Thắng Ngọt đặt ngón tay lên môi, caption "Muốn điểm cao thì…" [N5] | NG6 | Muốn Điểm Cao Thì… | Ngọt | expansion-07.md |
+| Pin Thắng Ngọt suỵt, caption "Còn lặng nghe tôi làm gì" [N5] | NG7 | Còn Lặng Nghe Tôi Làm Gì | Ngọt | expansion-07.md |
+| Pin ảnh đen trắng "thắng ngọt sybau" [N5] | NG8 | Thắng Ngọt Sybau | Ngọt | expansion-07.md |
+| Pin "full hd k che" [N5] | NG9 | Full HD Không Che | Ngọt | expansion-07.md |
+| Pin Thắng Ngọt "'Cuộc sống' is not 'cuộc đời' anymore" [N5] | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Ngọt | expansion-07.md |
+| Album đầu tay *Ngọt* (13/05/2016) [N1] | NG11 | Album "Ngọt" (2016) | Ngọt | expansion-07.md |
+| Album *Ng'bthg* (09/09/2017) [N1] | NG12 | Album "Ng'bthg" (2017) | Ngọt | expansion-07.md |
+| Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] | NG13 | Album "3" (2019) | Ngọt | expansion-07.md |
+| Album *Gieo* (2022) [N1][N2] | NG14 | Album "Gieo" (2022) | Ngọt | expansion-07.md |
+| "Em dạo này", Bài hát của năm, Giải Cống hiến 2018 [N1][N2] | NG15 | Em Dạo Này | Ngọt | expansion-07.md |
+| "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] | NG16 | Cho Tôi Đi Theo | Ngọt | expansion-07.md |
+| "Lần cuối", album *3* [N1] | NG17 | Lần Cuối | Ngọt | expansion-07.md |
+| Single "Thấy chưa" (2022) [N1] | NG18 | Thấy Chưa | Ngọt | expansion-07.md |
+| Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] | NG19 | Không Làm Gì | Ngọt | expansion-07.md |
+| Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2] | NG20 | Concert Ngọt | Ngọt | expansion-07.md |
+| Kiểu ghi "feat." trên bài hợp tác [KĐ] | NG21 | Feat. | Ngọt | expansion-07.md |
+| Ban nhạc Ngọt (2013–2024) [N1] | NG-E1 | Ban Nhạc Ngọt | Ngọt | expansion-07.md |
+| Single hợp tác "Cho tôi lang thang" (2017) [N1] | NG-E2 | Cho Tôi Lang Thang | Ngọt | expansion-07.md |
+| Cộng đồng fan "Kẹo" [N1] | NG-E3 | Fandom Kẹo | Ngọt | expansion-07.md |
+| EP *Ở đài truyền hình* (2021) [N1] | NG-E4 | Ở Đài Truyền Hình | Ngọt | expansion-07.md |
+| Show kỷ niệm 10 năm ở Monsoon 2023 [N2] | NG-E5 | Mười Năm Ngọt | Ngọt | expansion-07.md |
+| Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] (trước là NG11) | PT30 | Gấu Mèo Rửa Kẹo Bông | Trung lập | expansion-07.md |
+| Meme "Condescending Wonka" [KĐ] (trước là NG16) | PT31 | Ồ, Kể Tôi Nghe Thêm Đi | Trung lập | expansion-07.md |
 | Miku chibi cầm cọng hành, gốc của trò xoay hành (Leekspin): https://www.pinterest.com/pin/779545016721720696/ | VC1 | Miku Xoay Hành Lá | Vocaloid | expansion-09.md |
 | Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/ | VC2 | Ievan Polkka | Vocaloid | expansion-09.md |
 | Câu hô "1 2 3 Miku Miku Beam!!!" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/ | VC3 | 1, 2, 3, Miku Miku Beam!!! | Vocaloid | expansion-09.md |
@@ -1204,12 +1207,12 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Stream Valorant của nhóm [KĐ] | CE1-CKG4 | Gánh Team Valorant | Mở rộng CE1 | expansion-ce1.md |
 | Tên nhóm "Chicken Gang" [KĐ] | CE1-CKG5 | Chuồng Gà | Mở rộng CE1 | expansion-ce1.md |
 | Chơi chữ "gà chiên" của Chicken Gang [KĐ] | CE1-CKG-E1 | Gà Chiên Vàng | Mở rộng CE1 | expansion-ce1.md |
-| Bài hát "Gummy Bear" lan khắp mạng [KĐ] | CE1-NG1 | I'm A Gummy Bear | Mở rộng CE1 | expansion-ce1.md |
-| Câu mời mọc "ăn kẹo không anh?" [KĐ] | CE1-NG2 | Ăn Kẹo Không Anh? | Mở rộng CE1 | expansion-ce1.md |
-| Meme người độc thân tự mua socola Valentine [KĐ] | CE1-NG3 | Socola Valentine Tự Mua | Mở rộng CE1 | expansion-ce1.md |
-| Kẹo mút to [KĐ] | CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Mở rộng CE1 | expansion-ce1.md |
-| Biểu tượng tim đập trong meme thả thính [KĐ] | CE1-NG5 | Tim Đập Thình Thịch | Mở rộng CE1 | expansion-ce1.md |
-| Cái kết ngọt ngào sau "cẩu lương" [KĐ] | CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Mở rộng CE1 | expansion-ce1.md |
+| Pin chibi "Thắng Ngọt meme p.3" [expansion-07 N5] | CE1-NG1 | Thắng Ngọt Meme P.3 | Mở rộng CE1 | expansion-ce1.md |
+| Pin ảnh chế Thắng Ngọt tóc vàng [N5] | CE1-NG2 | Thắng Ngọt Tóc Vàng | Mở rộng CE1 | expansion-ce1.md |
+| Pin Thắng Ngọt lè lưỡi [N5] | CE1-NG3 | Thắng Ngọt Lè Lưỡi | Mở rộng CE1 | expansion-ce1.md |
+| Single "Mấy khi" (2022) [N1] | CE1-NG4 | Mấy Khi | Mở rộng CE1 | expansion-ce1.md |
+| Single "Đốt" (2021) [N1] | CE1-NG5 | Đốt | Mở rộng CE1 | expansion-ce1.md |
+| Single "Tìm người nhà" (2020) [N1] | CE1-NG-E1 | Tìm Người Nhà | Mở rộng CE1 | expansion-ce1.md |
 | Câu radio mừng chiến thắng của kỹ sư Mercedes [KĐ] | CE1-F1-1 | Get In There, Lewis! | Mở rộng CE1 | expansion-ce1.md |
 | Câu radio "Valtteri, it's James" [KĐ] | CE1-F1-2 | Valtteri, It's James | Mở rộng CE1 | expansion-ce1.md |
 | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] | CE1-F1-3 | Honey Badger | Mở rộng CE1 | expansion-ce1.md |
@@ -1370,11 +1373,11 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Sự kiện đùa "Storm Area 51" (20/9/2019), "Naruto run nhanh hơn đạn" [K4] | US17 | Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Murica | expansion-29.md |
 | Quần đùi cờ Mỹ của Ricardo Milos, đã là X1 "Kẻ Nhảy Múa Bị Phong Ấn" [KĐ] | US18 | Quần Đùi Cờ Mỹ | Murica | expansion-29.md |
 | "Stonks" đã là Q18. Lá này nhắc tên, không dùng lại câu meme. | US19 | Đảo Nợ Là Stonks | Murica | expansion-29.md |
-| "Karen" và câu "Can I speak to the manager?" [KĐ] · cần người dùng quyết (xem ranh giới) | US20 | Cho Tôi Gặp Quản Lý! | Murica | expansion-29.md |
+| "Karen" và câu "Can I speak to the manager?" [KĐ] | US20 | Cho Tôi Gặp Quản Lý! | Murica | expansion-29.md |
 | Meme "đừng gọi xe cứu thương, tôi không trả nổi" về chi phí y tế Mỹ [KĐ] | US21 | Đừng Gọi Xe Cứu Thương! | Murica | expansion-29.md |
 | Văn hoá tip và màn hình tip 18/20/25% ở Mỹ [KĐ] | US22 | Bạn Muốn Tip Bao Nhiêu? | Murica | expansion-29.md |
 | Đại bàng hói + cờ Mỹ, hình tượng 'Murica [KĐ] | US-E1 | Đại Bàng Tự Do | Murica | expansion-29.md |
 | Super Bowl, halftime show và quảng cáo đắt nhất năm [KĐ] | US-E2 | Touchdown! Super Bowl | Murica | expansion-29.md |
 | Trend TikTok 6/2023: uống ly shake tím sinh nhật Grimace rồi "nằm bất động" trong cảnh rùng rợn giả [KĐ] | US-E3 | Grimace Shake | Murica | expansion-29.md |
 | Câu "They can't stop all of us" của sự kiện Storm Area 51 [K4] | US-E4 | Họ Không Thể Cản Tất Cả Chúng Ta | Murica | expansion-29.md |
-| Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] · cần người dùng quyết | US-E5 | Đồng Hồ Nợ Quốc Gia | Murica | expansion-29.md |
+| Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] | US-E5 | Đồng Hồ Nợ Quốc Gia | Murica | expansion-29.md |
