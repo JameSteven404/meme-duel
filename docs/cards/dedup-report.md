@@ -505,9 +505,29 @@ Gồm Vocaloid đợt 2 (9), Chiikawa đợt 2 (6), HoYoverse đợt 2 (7) ở d
 
 **Đã đóng cặp 93** (commit 478f881): PJ26 khớp đề xuất, không tạo trùng mới.
 
-**Còn mở 3 cặp: 94, 95, 96 (Hallyu).**
+**Đã đóng cặp 94, 95, 96** (commit 02a3074): đã đọc diff, khớp đề xuất; HL-E2 đổi tên "Lên Top 1 Show Âm Nhạc", HL8 đổi "Fan Cứng Cầm Que Cổ Vũ" (hết lỗi tên chứa nhau). Registry đã cập nhật.
 
-**Chưa quét** (commit vào trong lúc quét lượt này): `expansion-22.md` Pokémon (8373d8d), One Piece đợt 2 OP24–OP30 và `expansion-26.md` (973b5c7).
+## Lượt 25 — One Piece đợt 2 OP24–OP30 và expansion-26.md Truyện Tranh (973b5c7), expansion-22.md Pokémon (8373d8d)
+
+Registry đủ 1076 lá, 1076 id khác nhau. Script: không tên mới nào trùng y hệt tên cũ. Đọc tay (tên, loại, hiệu ứng): không thấy meme đã có lá bị làm lại; PK1 là meme Pikachu khác CP1; Zoro lạc đường không bị làm lại. Lá cũ chỉ có PJ26 (cặp 93), BD7, BD15 (cặp 92) đổi hiệu ứng.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 97 | CP33 Kẹo Đường Dalgona | PK2 Who's That Pokémon? | c (đoán Quái/Phép/Bẫy rồi lật lá đầu bộ và lấy lên tay, thêm 1 lá; PK2 không có rủi ro) | Úp 1 quái Pokémon từ tay vào thế thủ; đối thủ đoán thuộc tính; đoán sai thì bạn bốc 2 | vừa | vocaloid-chiikawa-sekai |
+| 98 | JJ23 Daga Kotowaru | PK12 Bóng Rung Ba Lần Rồi Vỡ | c (Bẫy Phản chống cướp quái; JJ23 làm được việc đó, rộng hơn và bốc 1, nên PK12 thua hẳn) | Khi quái của bạn bị đối thủ cướp: không vô hiệu; ở End Phase nó về lại bạn và đối thủ mất LP bằng nửa ATK của nó | vừa | vocaloid-chiikawa-sekai |
+| 99 | AH-12 Ý kiến hay đấy nhưng… | PK14 Bấm B Huỷ Tiến Hoá | c (Bẫy Phản vô hiệu triệu hồi từ Extra Deck hoặc Nghi lễ rồi phá, không tốn gì; lỗi đã sửa ở cặp 61 và 75) | Thêm chi phí: gửi 1 quái Pokémon từ tay xuống mộ | cao | vocaloid-chiikawa-sekai |
+| 100 | PN2 Đỡ Đòn Đẩy Hướng | TB2 Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ | c (Bẫy Phản đổi mục tiêu của hiệu ứng sang lá khác; TB2 rộng hơn) | Không đổi mục tiêu: đối thủ cũng phải chọn 1 quái của họ chịu cùng hiệu ứng đó | cao | one-piece |
+| 101 | TN15 Philomena Cunk Hỏi | TB3 Nói Lại Xem Nào | c (Bẫy Phản: đối thủ chọn giữa bị vô hiệu và cho bạn bốc 2; TB3 không tốn gì; lỗi đã sửa ở cặp 62) | Khi đối thủ kích hoạt Phép/Bẫy: để nó giải quyết, sau đó trả lá về tay chủ thay vì xuống mộ, và họ không kích hoạt được lá tên đó tới hết lượt kế tiếp | cao | one-piece |
+| 102 | TT-05 "Nữ Nhân, Cô Đã Thu Hút…" | TB11 Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn | c (cướp quái tới End Phase, dùng mỗi lượt, không giới hạn ATK hay sao; lỗi đã sửa ở cặp 23, 60, 84, 96) | Giữ vế đổi tộc và thuộc tính; thay vế cướp: tới hết lượt kế tiếp, quái đó không thể tấn công quái `tho-bay-mau` ("tưởng là bạn") | cao | one-piece |
+| 103 | AH-15 Block; N4 Hỏi Câu Nào Khó Câu Đó | TB19 Én Quên Não | c (quái, mỗi lượt vô hiệu hiệu ứng 1 quái bất kỳ tới hết lượt, không điều kiện) | Chỉ chọn quái của bạn: nó mất hiệu ứng tới hết lượt, bạn bốc 1 | vừa | one-piece |
+
+**Mức thấp:** TB8 với HY9 (tung xu bốc hoặc bỏ bài, cùng liên kết Brainrot); OP26 thêm một lá "ngủ ở thế thủ" (cùng DO3, TN9); PK10 với 5B6; PK8 với CK-01; PK7 với PN19; TB15 với LK-01; TB18 với CK-06; TB21 vô hiệu quái lâu dài và dùng lại mỗi lượt (balance nên xem).
+**Ghi chú ngoài trùng lặp:** OP27 ghi "được tấn công ngay lượt được triệu hồi", vốn là luật mặc định nên vế này không thêm gì.
+**So tên:** "Tiến Hoá" (PK13) nằm trong tên PK14, mà nhiều lá gọi "Tiến Hoá"; "SUPER!" (OP8) nằm trong tên PK6; "Thỏ Bảy Màu" (TB1) nằm trong tên 5 lá khác, mà TB-E1 đòi đúng TB1; "Quỳnh Aka" (TB15) nằm trong TB-E2. Engine phải so cả tên.
+
+`expansion-27.md` đang có sửa chưa commit nên chưa quét.
+
+**Còn mở 7 cặp: 97–99 (Pokémon) và 100–103 (Truyện Tranh).**
 
 ## Đã gửi đề xuất
 

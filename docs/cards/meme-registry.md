@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), tổng 1017 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (25 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1076 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1011,7 +1011,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Vai trò "main dancer" [K3] | HL5 | Main Dancer Nhảy Không Lệch Nhịp | Hallyu | expansion-23.md |
 | "Bias wrecker": thành viên khiến fan lung lay khỏi idol mình thích nhất [K2] | HL6 | Bias Wrecker | Hallyu | expansion-23.md |
 | Hai câu cửa miệng "Oppa" và "Saranghae" (사랑해, anh yêu em) kèm động tác bắn tim bằng ngón tay [KĐ] | HL7 | Oppa, Saranghae ♡ | Hallyu | expansion-23.md |
-| Văn hoá fan cầm lightstick riêng của từng nhóm [KĐ] | HL8 | Fan Cứng Cầm Lightstick | Hallyu | expansion-23.md |
+| Văn hoá fan cầm lightstick riêng của từng nhóm [KĐ] | HL8 | Fan Cứng Cầm Que Cổ Vũ | Hallyu | expansion-23.md |
 | "Second lead syndrome": khán giả mê nam phụ dù biết anh ấy sẽ thua [K1] | HL9 | Nam Phụ Tốt Bụng Luôn Thua | Hallyu | expansion-23.md |
 | Trope tài phiệt (chaebol) giấu thân phận vào công ty làm nhân viên [K1][KĐ]. *Khác TT-08.* | HL10 | Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Hallyu | expansion-23.md |
 | Lightstick của fandom [KĐ] | HL11 | Lightstick | Hallyu | expansion-23.md |
@@ -1025,7 +1025,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu mời "ăn mì gói rồi hãy về" thành câu tán tỉnh kinh điển trong phim Hàn [KĐ] | HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Hallyu | expansion-23.md |
 | Trope "wrist grab": nam chính nắm cổ tay nữ chính kéo đi [K1] | HL20 | Nắm Cổ Tay Kéo Đi | Hallyu | expansion-23.md |
 | Nhóm tân binh [KĐ] | HL-E1 | Nhóm Tân Binh Debut | Hallyu | expansion-23.md |
-| Lên hạng 1 show âm nhạc sau comeback [KĐ] | HL-E2 | Comeback Lên Top 1 | Hallyu | expansion-23.md |
+| Lên hạng 1 show âm nhạc sau comeback [KĐ] | HL-E2 | Lên Top 1 Show Âm Nhạc | Hallyu | expansion-23.md |
 | "All-kill": bài hát đứng đầu mọi bảng xếp hạng nhạc số cùng lúc [KĐ] | HL-E3 | All-Kill Bảng Xếp Hạng | Hallyu | expansion-23.md |
 | "Daesang" (대상): giải thưởng lớn nhất của lễ trao giải âm nhạc [K2] | HL-E4 | Daesang — Đại Thưởng | Hallyu | expansion-23.md |
 | Chuyện nhiều nhóm tan rã khi hết hợp đồng 7 năm [KĐ] | HL-E5 | Lời Nguyền Năm Thứ 7 | Hallyu | expansion-23.md |
@@ -1056,3 +1056,62 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Bát Vĩ trong người Killer B [S3] | NR-E3 | Bát Vĩ Gyūki | Naruto | expansion-24.md |
 | Bộ giáp chakra Susanoo của nhà Uchiha [S3] | NR-E4 | Susanoo | Naruto | expansion-24.md |
 | Thập Vĩ, gốc của mọi Vĩ Thú [S3] | NR-E5 | Thập Vĩ | Naruto | expansion-24.md |
+| Usopp mắc "bệnh không thể vào hòn đảo này": https://www.pinterest.com/pin/usopp-zoro-robin-luffy-funny-comic-text-quote-i-cant-enter-that-island-disease-one-piece--12103492734774074/ | OP24 | Bệnh "Không Thể Vào Hòn Đảo Này" | One Piece | expansion-15.md |
+| Brook kéo đàn bài "Binks' Sake": https://www.pinterest.com/pin/binks-sake-brook-phone-wallpaper--816066395007544890/ | OP25 | Binks' Sake | One Piece | expansion-15.md |
+| Zoro ngủ, "Keep Calm and Take a Nap": https://www.pinterest.com/pin/178103360242658200/ | OP26 | Zoro Ngủ Trưa | One Piece | expansion-15.md |
+| Kizaru troll, nói chậm mà đánh nhanh: https://www.pinterest.com/pin/417779302927282820/ | OP27 | Kizaru "Ôi, Đáng Sợ Quá~" | One Piece | expansion-15.md |
+| Ace, Sabo và Luffy uống rượu kết nghĩa: https://www.pinterest.com/pin/669206825924071573/ | OP28 | Rượu Kết Nghĩa Ba Anh Em | One Piece | expansion-15.md |
+| Luffy hét "Robin, SAY YOU WANT TO LIVE!!!": https://www.pinterest.com/pin/222998619028008200/ | OP29 | Robin, SAY YOU WANT TO LIVE!!! | One Piece | expansion-15.md |
+| Luffy Gear 5 mặt hài, mắt lồi: https://www.pinterest.com/ideas/funny-luffy-gear-5/905191341145/ *(ideas)* | OP30 | Gear 5 Mắt Lồi | One Piece | expansion-15.md |
+| "I'm not going to my pokeball": https://www.pinterest.com/pin/716353884456495673/ | PK1 | Pikachu Không Chịu Vào Bóng | Pokémon | expansion-22.md |
+| Trò đoán bóng đen "Who's That Pokémon?": https://www.pinterest.com/pin/whos-that-pokmon-game-using-silhouettes--45036065003773765/ | PK2 | Who's That Pokémon? | Pokémon | expansion-22.md |
+| "Yes, Ash. You are forever 10.": https://www.pinterest.com/pin/537195061778657554/ | PK3 | Ash Mãi Mãi 10 Tuổi | Pokémon | expansion-22.md |
+| "Look! Magikarp used Splash!!": https://www.pinterest.com/pin/358176976591973872/ | PK4 | Magikarp Dùng Splash! | Pokémon | expansion-22.md |
+| Magikarp hóa Gyarados: https://www.pinterest.com/pin/499125571184384289/ | PK5 | Gyarados Nổi Giận | Pokémon | expansion-22.md |
+| "It's super effective": https://www.pinterest.com/pin/767863805188514302/ | PK6 | It's Super Effective! | Pokémon | expansion-22.md |
+| "Snorlax used motivation. It's not very effective.": https://www.pinterest.com/pin/475692779371207544/ | PK7 | It's Not Very Effective… | Pokémon | expansion-22.md |
+| "A wild Snorlax blocks your path": https://www.pinterest.com/pin/a-wild-snorlax-blocks-your-path--407786941244612398/ | PK8 | Snorlax Chặn Đường | Pokémon | expansion-22.md |
+| "One does not simply gotta catch 'em all": https://www.pinterest.com/pin/71-funny-pokmon-memes-trainers-will-love--342836590385604798/ | PK9 | Gotta Catch 'Em All | Pokémon | expansion-22.md |
+| "Sudowoodo: The Fake Tree": https://www.pinterest.com/pin/362821313748765988/ | PK10 | Sudowoodo Giả Làm Cây | Pokémon | expansion-22.md |
+| "I came in like a Pokéball" *(khớp lỏng)*: https://www.pinterest.com/pin/i-came-in-like-a-pokeball-lol--20055160814840141/ | PK11 | Poké Ball | Pokémon | expansion-22.md |
+| "No pokemon outside of pokeballs" *(khớp lỏng)*: https://www.pinterest.com/pin/45739752439985616/ | PK12 | Bóng Rung Ba Lần Rồi Vỡ | Pokémon | expansion-22.md |
+| Màn hình tiến hoá: https://www.pinterest.com/pin/782781978969165751/ | PK13 | Tiến Hoá | Pokémon | expansion-22.md |
+| "What really happens when you cancel an evolution": https://www.pinterest.com/pin/what-really-happens-when-you-cancel-an-evolution--499829258616474651/ | PK14 | Bấm B Huỷ Tiến Hoá | Pokémon | expansion-22.md |
+| "Dope = rare candies?": https://www.pinterest.com/pin/386183736770199683/ | PK15 | Kẹo Hiếm | Pokémon | expansion-22.md |
+| Charizard phớt lờ Ash: https://www.pinterest.com/pin/203225001930792646/ | PK16 | Charizard Không Thèm Nghe Lời | Pokémon | expansion-22.md |
+| Squirtle Squad đeo kính râm: https://www.pinterest.com/pin/811422057868441098/ | PK17 | Biệt Đội Rùa Kính Râm | Pokémon | expansion-22.md |
+| "Ditto. Transform into this. *Points to A+ Test*": https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/ | PK18 | Ditto Biến Hình | Pokémon | expansion-22.md |
+| "Slowpoke meme": https://www.pinterest.com/pin/510384570255245900/ | PK19 | Slowpoke Phản Ứng Chậm | Pokémon | expansion-22.md |
+| "Metapod Used Harden": https://www.pinterest.com/pin/797066834034092511/ | PK20 | Metapod Dùng Harden | Pokémon | expansion-22.md |
+| "So are you a Boy or Girl?": https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/ | PK21 | Giáo Sư Oak: Cháu Là Trai Hay Gái? | Pokémon | expansion-22.md |
+| "GIGANTAMAX PIKACHU": https://www.pinterest.com/pin/gigantamax-pikachu-by-alexalan-on-deviantart--481392647679066283/ | PK-E1 | Pikachu Gigantamax | Pokémon | expansion-22.md |
+| "Eevee memes": https://www.pinterest.com/pin/215117319686927222/ | PK-E2 | Hệ Eevee | Pokémon | expansion-22.md |
+| "Mew don't care about you Mewtwo": https://www.pinterest.com/pin/602919468857815932/ | PK-E3 | Mewtwo | Pokémon | expansion-22.md |
+| "Magical Dragonite Delivering Mail": https://www.pinterest.com/pin/magical-dragonite-delivering-mail--150589181283049040/ | PK-E4 | Dragonite Đưa Thư | Pokémon | expansion-22.md |
+| Nhân vật của hoạ sĩ Huỳnh Thái Ngọc (từ 2014): https://www.pinterest.com/ideas/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-avatar/904246199421/ *(ideas)* | TB1 | Thỏ Bảy Màu | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Khẩu hiệu của Thỏ Bảy Màu (Tuổi Trẻ ghi "nghe lời thỏ, coi như bỏ"): https://www.pinterest.com/linhn2111/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB2 | Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Ảnh comment "Nói lại xem nào — Thỏ bảy màu" (bản tóm tắt nguồn gốc gọi là "Bạn thử nói lại xem"): https://www.pinterest.com/nguyenvaletina/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB3 | Nói Lại Xem Nào | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Câu meme Thỏ Bảy Màu "Đáng ăn đòn" [KĐ]: https://www.pinterest.com/minkhainh1/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB4 | Đáng Ăn Đòn | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Câu meme Thỏ Bảy Màu "Tôi ghi nhận sự nỗ lực của em" [KĐ]: https://www.pinterest.com/4a4loptoiyeu/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB5 | Tôi Ghi Nhận Sự Nỗ Lực Của Em | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Dòng chữ "Muốn bùng cháy" bên bức vẽ thỏ trắng (caiwin): https://www.pinterest.com/plinngoc/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB6 | Muốn Bùng Cháy | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Xô, chị gái của Thỏ: https://www.pinterest.com/ideas/ch%E1%BB%8B-x%C3%B4-th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/905706898921/ *(ideas)* | TB7 | Chị Xô | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Phim ngắn "Thỏ Bảy Màu — Thần Bài Miền Tây": https://www.pinterest.com/ideas/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-th%E1%BA%A7n-b%C3%A0i-mi%E1%BB%81n-t%C3%A2y/920052333745/ *(ideas)* | TB8 | Thỏ Bảy Màu Thần Bài Miền Tây | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Ảnh chế "Thỏ Bảy Màu làm giang hồ": https://www.pinterest.com/ideas/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-l%C3%A0m-giang-h%E1%BB%93/923249309146/ *(ideas)* | TB9 | Thỏ Bảy Màu Làm Giang Hồ | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Cuốn sách đầu tiên (2015), theo Tuổi Trẻ: https://www.pinterest.com/kimparkadventure/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB10 | Thỏ Bảy Màu — Timeline Của Tôi Có Gì? | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Cuốn sách thứ hai, ra 7 năm sau tập 1, theo Tuổi Trẻ: https://www.pinterest.com/anime4192/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB11 | Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Dự án hoạt hình Thỏ Bảy Màu gọi vốn cộng đồng hơn 1,3 tỷ đồng (Tuổi Trẻ): https://www.pinterest.com/ideas/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-wallpaper/955554998997/ *(ideas)* | TB12 | Gọi Vốn Làm Phim Hoạt Hình | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Hai cuốn sách in của Thỏ Bảy Màu: https://www.pinterest.com/missnganthu/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-%C4%91%E1%BA%ADu-%C4%91%E1%BB%8F-tung-t%C4%83ng/ *(bảng ghim)* | TB13 | Xuất Bản Sách | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Phần phim "Chiến tranh cầu cá" của Thỏ Bảy Màu trên YouTube (Tuổi Trẻ): https://www.pinterest.com/men776655/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB14 | Chiến Tranh Cầu Cá | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Nhân vật Quỳnh Aka (vợ là Quỳnh, chồng là Cải), tác giả Lưu Thuý Quỳnh: https://www.pinterest.com/pin/663929170065678423/ | TB15 | Quỳnh Aka | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Câu giới thiệu của fanpage Đậu Đỏ Tung Tăng (Vietcetera): https://www.pinterest.com/nalau1607/%C4%91%E1%BA%ADu-%C4%91%E1%BB%8F-tung-t%C4%83ng/ *(bảng ghim)* | TB16 | Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Truyện tranh mèo đen Mốc, mỗi khung là một dòng nhật kí: https://www.pinterest.com/pin/468022586286111844/ | TB17 | Nhật Kí Mèo Mốc | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Comic Vàng Xám: https://www.pinterest.com/pin/160018593003964892/ | TB18 | Vàng Và Xám | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Chim Én "quên não" (Vietcetera); Én xanh của tác giả Trần Tuấn Dũng: https://www.pinterest.com/dinhthuthuy91929/%C3%A9n-xanh-comic/ *(bảng ghim)* | TB19 | Én Quên Não | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Fanpage Đầm Lầy: hổ tên Thỏ và thỏ tên Hổ (Vietcetera, không tìm được pin): https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam *(không phải Pinterest)* | TB20 | Hổ Tên Thỏ, Thỏ Tên Hổ | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Câu "Ai rồi cũng khác" phổ biến làm tiểu sử Facebook; không gắn riêng với fanpage nào [KĐ]: https://ar.pinterest.com/pin/659707045448304342/ | TB21 | Ai Rồi Cũng Khác | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Thỏ và Én từng đối thoại, rồi ra chung bộ sticker trên Facebook (Tuổi Trẻ): https://www.pinterest.com/thiennhuu1902/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u/ *(bảng ghim)* | TB22 | Crossover Hai Fanpage | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Bộ sticker Thỏ Bảy Màu & Én xanh ra mắt trên Facebook (Tuổi Trẻ 15/03/2025): https://www.pinterest.com/ideas/th%E1%BB%8F-b%E1%BA%A3y-m%C3%A0u-v%C3%A0-ch%E1%BB%8B-x%C3%B4/901679946894/ *(ideas, chung chủ đề)* | TB-E1 | Thỏ Bảy Màu Và Én Xanh | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| QAKA Studio, "Quỳnh Aka & Củ Cải Trắng": https://in.pinterest.com/pin/qunh-aka--755619643715725683/ | TB-E2 | Quỳnh Aka Và Củ Cải | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Chị Đậu đỏ và chồng là Đậu xanh (BlogAnChoi): https://www.pinterest.com/Liti1212/%C4%91%E1%BA%ADu-%C4%91%E1%BB%8F-tung-t%C4%83ng/ *(bảng ghim)* | TB-E3 | Chị Đậu Đỏ Và Anh Đậu Xanh | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| Danh sách fanpage truyện tranh Việt (Vietcetera/BlogAnChoi): https://www.pinterest.com/quynhhoa010606/comic/ *(bảng ghim)* | TB-E4 | Hội Fanpage Truyện Tranh Việt | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
+| "Những câu chuyện ngắn của con mèo đen tên Mốc và đồng bọn của nó": https://www.pinterest.com/pin/659777414153017277/ | TB-E5 | Mèo Mốc Và Đồng Bọn | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
