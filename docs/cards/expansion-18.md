@@ -48,7 +48,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 M
 | GI3 | Ehe~ (Venti) | Q `anemo` | L4 1600/1200 | 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công: trả lá này về tay, rồi đặt Dấu Phong lên quái tấn công ("ehe~"). | Venti "Ehe": https://www.pinterest.com/pin/791296597067162501/ |
 | GI4 | Zhongli Quên Mang Mora | Q `geo` | L4 1400/1500 | Khi ở thế thủ, lá này không bị phá bởi chiến đấu ("khiên ngọc"). 1 lần/lượt: nếu bạn điều khiển "Childe Bao Hết", bốc 1 lá ("ghi nợ cho Childe"). | "I'm just as broke as Zhongli": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/ |
 | GI5 | Childe Bao Hết | Q `hydro` | L4 1700/1000 | 1 lần/lượt: trả 500 LP; bốc 1 lá ("Childe trả tiền"). Nếu bạn điều khiển "Zhongli Quên Mang Mora": không cần trả LP. | Childe "hối lộ" Zhongli bằng tiền: https://id.pinterest.com/pin/705024516670065593/ |
-| GI6 | Hợp Đồng Của Morax | Bẫy Duy trì | — | Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Từ lần thứ 2 trong mỗi lượt đối thủ kích hoạt lá thuộc loại đó, mỗi lần họ mất 1000 LP ("phá khế ước thì chịu phạt"). | Meme "việc làm thật" của Zhongli *(khớp lỏng)*: https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/ |
+| GI6 | Hợp Đồng Của Morax | Bẫy Duy trì | — | Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Lần đầu mỗi lượt đối thủ kích hoạt lá thuộc loại đó lần thứ 2: họ mất 500 LP ("phá khế ước thì chịu phạt"; tối đa 1 lần mỗi lượt). | Meme "việc làm thật" của Zhongli *(khớp lỏng)*: https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/ |
 | GI7 | Thiên Tinh! | Phép Thường | — | Chỉ dùng khi bạn điều khiển quái `geo`. Phá 1 quái của đối thủ ("thiên thạch rơi"). | Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/ |
 | GI8 | Boo Tao | Q `pyro` | L4 1800/600 | Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Mỗi khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK ("khách hàng mới"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK. | "Boo Tao": https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/ |
 | GI9 | Musou No Hitotachi | Phép Nhanh | — | Chỉ dùng khi bạn điều khiển quái `electro`. Phá 1 quái của đối thủ đang có Dấu nguyên tố. Nếu bạn điều khiển "Raiden Shogun, Lôi Thần": phá 1 lá bất kỳ thay vì quái có Dấu. | "Venti trộm chiêu Musou no Hitotachi của Raiden": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/ |
@@ -102,3 +102,18 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 M
 
 - Raiden nấu ăn, Diluc "nhà giàu", Ningguang, Xiao "Yaksha", Slime: không làm lá, hoặc dùng pin khác.
 - GI6 và GI11 chỉ có pin khớp lỏng.
+
+---
+
+## Bổ sung đợt 2 (2026-12-01): 6 lá
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| GI22 | Mona Không Có Mora | Q `hydro` | L4 1300/1300 | Bạn không thể trả LP để làm chi phí ("không có Mora"). 1 lần/lượt: xem 3 lá trên cùng bộ của bạn, rồi xếp lại theo thứ tự tùy ý ("chiêm tinh"). | "this broke astrologist": https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/ |
+| GI23 | Qiqi Quên Mất Rồi | Q `cryo` | L3 900/1500 | Mỗi ván 1 lần: khi lá này bị phá, triệu hồi đặc biệt nó lại ở thế thủ ("quên là mình đã chết"). | Đoạn giới thiệu Qiqi "Icy Resurrection": https://www.pinterest.com/pin/582371795561956648/ |
+| GI24 | Wanderer Và Cái Mũ To | Q `anemo` | L4 1700/900 | Lá này không bị ảnh hưởng bởi Phép Trang bị của đối thủ. Nếu mọi quái của đối thủ đều đang có Dấu nguyên tố, lá này được tấn công trực tiếp ("bay qua đầu"). | "I would like his hat": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/ |
+| GI25 | Ước Gì Mình Là Slime | Q | L1 0/0 | Khi được triệu hồi: chọn 1 nguyên tố; lá này mang tag nguyên tố đó. Khi làm nguyên liệu Xyz cho quái Genshin, lá này được tính là 4 sao. | "I wish I was that slime": https://www.pinterest.com/pin/655836764483604180/ |
+| GI26 | Nhà Lữ Hành Đổi Nguyên Tố | Q `anemo` | L4 1600/1400 | 1 lần/lượt: đổi tag nguyên tố của lá này sang một nguyên tố khác tới hết lượt ("chạm Tượng Thất Thiên"). | Lữ Khách, Paimon và Kaeya chibi: https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/ |
+| GI27 | Quần Ngọc Các | Phép Sân | — | Quái Genshin +200 ATK. 1 lần/lượt: trả 1000 LP; thêm 1 quái Genshin 4 sao từ bộ lên tay ("Ningguang giàu nhất Liyue"). | Quần Ngọc Các (Jade Chamber): https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/ |
+
+**Ghi chú:** GI22 Mona và GI27 trả LP đi ngược nhau, nên Mona khoá luôn đường tìm bài của Quần Ngọc Các. Đó là cái giá của meme "không có Mora".
