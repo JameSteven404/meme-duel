@@ -695,6 +695,10 @@ Registry đã gỡ toàn bộ dòng Ngọt cũ, thêm NG1–NG21, NG-E1–E5, PT
 
 **Còn mở 2 cặp: 120–121.**
 
+**Đã đóng cặp 120, 121** (aec2d2e): PT31 đúng hiệu ứng đề xuất; NG8 đã thêm chi phí 1 Token Kẹo Con và bỏ vế triệu hồi Token. Tên và meme gốc không đổi.
+
+**Không còn cặp trùng mở.** Còn ngoài phạm vi cặp: tên NG8 ("sybau") chờ người dùng quyết (phiên chủ giữ tạm, sẽ hỏi; phương án thay: "Thắng Ngọt Im Đi"); OP7 còn tag `ngot`; dòng liên kết CW8, CW24 còn ghi "× Hệ Ngọt".
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
