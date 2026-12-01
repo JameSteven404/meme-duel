@@ -962,7 +962,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | F1-3 | Lốp Mềm | Phép equip | 500 | 400 | -20% | Hơi yếu (−20%), cố ý: lốp mềm mòn nhanh. | 400 | -20% | yếu |
 | F1-4 | Lốp Cứng | Phép equip | 500 | 610 | +22% | +22%: chấp nhận. | 610 | +22% | mạnh |
 | F1-5 | DRS | Phép equip | 500 | 500 | 0% | — | 500 | 0% | ổn |
-| F1-6 | Safety Car | Phép quickplay | 450 | 900 | +100% | Phép Nhanh chặn cả Battle Phase không tốn gì (+100%); "Vài Tiếng Sau…" bản gốc làm việc này phải trả 1000 LP. Thêm chi phí 1000 LP; bỏ vế "không ai đánh trực tiếp". | 450 | 0% | ổn |
+| F1-6 | Safety Car | Phép quickplay | 450 | 450 | 0% | Phiên dedup đổi (f3d632e): không còn kết thúc Battle Phase. 0%, ổn: chặn đòn kết liễu trực tiếp và các lá đánh nhiều lần, nhưng quái vẫn đánh nhau được. | 450 | 0% | ổn |
 | F1-7 | We Are Checking | Bẫy normal | 550 | 450 | -18% | Không quá mạnh (−18%): hiệu ứng vẫn giải quyết, chỉ trễ; mạnh nhất khi chặn combo Main Phase 1. Giữ. | 450 | -18% | yếu |
 | F1-8 | Plan B | Phép quickplay | 450 | 180 | -60% | Lá tech (−60%); giữ. | 180 | -60% | RẤT YẾU |
 | F1-9 | Ferrari Clown Pitwall | Bẫy continuous | 650 | 1575 | +142% | Vô hiệu 1 lá mỗi lượt suốt ~3 lượt, kể cả lượt của bạn (+142%). Chỉ trong **lượt của đối thủ**; phá lá này ở End Phase **đầu tiên** của đối thủ. | 600 | -8% | ổn |
@@ -991,7 +991,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **F1-3** +800 ATK ~2 lượt +400
 - **F1-4** +300 ATK lâu dài +210; miễn phá bởi hiệu ứng đối thủ +400
 - **F1-5** đánh 2 lần ×0.5 (chỉ khi đối thủ đông quái hơn) +500
-- **F1-6** kết thúc Battle Phase +700; không ai đánh trực tiếp tới hết lượt kế +200
+- **F1-6** lượt này không ai đánh trực tiếp, mỗi quái đánh 1 lần +450
 - **F1-7** hoãn 1 hiệu ứng quái tới End Phase (mất nhịp) +450
 - **F1-8** tìm 1 lá từ bộ ×0.4 +180
 - **F1-9** vô hiệu 1 hiệu ứng bất kỳ ×2.1 (lá thứ 2 mỗi lượt, ~3 lượt) +1575
@@ -1381,7 +1381,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
 | Mở rộng 09 — Vocaloid | 28 | +2% | 18 → 6 | 14 |
 | Mở rộng 07 — Hệ Ngọt (NG) | 25 | -12% | 12 → 11 | 5 |
-| Mở rộng 08 — Hệ F1 | 26 | -3% | 16 → 11 | 7 |
+| Mở rộng 08 — Hệ F1 | 26 | -3% | 15 → 11 | 6 |
 | Mở rộng 13 — Hệ JoJo | 28 | -4% | 10 → 6 | 7 |
 | Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 13 → 4 | 10 |
 | Mở rộng 11 — Hệ Project Sekai | 28 | +2% | 11 → 2 | 12 |

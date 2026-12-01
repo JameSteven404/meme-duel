@@ -560,8 +560,7 @@ s('F1-2', 'Box, Box', 'spell', 'quickplay', [P.x('trả 1 quái F1 về tay (né
 s('F1-3', 'Lốp Mềm', 'spell', 'equip', [P.x('+800 ATK ~2 lượt', 400)], { note: 'Hơi yếu (−20%), cố ý: lốp mềm mòn nhanh.' });
 s('F1-4', 'Lốp Cứng', 'spell', 'equip', [P.atkSelf(300), P.x('miễn phá bởi hiệu ứng đối thủ', 400)], { note: '+22%: chấp nhận.' });
 s('F1-5', 'DRS', 'spell', 'equip', [rep(P.x('đánh 2 lần', 1000), 0.5, 'chỉ khi đối thủ đông quái hơn')]);
-s('F1-6', 'Safety Car', 'spell', 'quickplay', [P.x('kết thúc Battle Phase', 700), P.x('không ai đánh trực tiếp tới hết lượt kế', 200)],
-  { text: 'Phép Nhanh chặn cả Battle Phase không tốn gì (+100%); "Vài Tiếng Sau…" bản gốc làm việc này phải trả 1000 LP. Thêm chi phí 1000 LP; bỏ vế "không ai đánh trực tiếp".', p: [P.x('kết thúc Battle Phase', 700), P.pay(1000)] });
+s('F1-6', 'Safety Car', 'spell', 'quickplay', [P.x('lượt này không ai đánh trực tiếp, mỗi quái đánh 1 lần', 450)], { note: 'Phiên dedup đổi (f3d632e): không còn kết thúc Battle Phase. 0%, ổn: chặn đòn kết liễu trực tiếp và các lá đánh nhiều lần, nhưng quái vẫn đánh nhau được.' });
 s('F1-7', 'We Are Checking', 'trap', 'normal', [P.x('hoãn 1 hiệu ứng quái tới End Phase (mất nhịp)', 450)], { note: 'Không quá mạnh (−18%): hiệu ứng vẫn giải quyết, chỉ trễ; mạnh nhất khi chặn combo Main Phase 1. Giữ.' });
 s('F1-8', 'Plan B', 'spell', 'quickplay', [rep(P.search(1), 0.4)], { note: 'Lá tech (−60%); giữ.' });
 s('F1-9', 'Ferrari Clown Pitwall', 'trap', 'continuous', [rep(P.negAny(), 2.1, 'lá thứ 2 mỗi lượt, ~3 lượt')],
