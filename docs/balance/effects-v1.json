@@ -1,0 +1,6225 @@
+[
+  {
+    "id": "ai-hoi",
+    "name": "Ai hỏi?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "stz",
+            "faceUp": false
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "cannotActivate",
+            "duration": "untilNextTurnEnd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seen-khong-rep",
+    "name": "Seen không rep",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent",
+          "card": {
+            "zone": "hand"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bo-truong-tra-loi",
+    "name": "Bộ trưởng trả lời?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 6,
+    "atk": 2200,
+    "def": 1600,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "from": "hand",
+        "condition": {
+          "oppActivationsThisTurnAtLeast": 2
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "targets": {
+              "side": "self",
+              "tag": "ai-hoi"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-cham",
+    "name": "Hỏi chấm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 2,
+    "atk": 600,
+    "def": 600,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "optional": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "ai-hoi",
+                "levelMax": 4
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ua-alo",
+    "name": "Ủa alo?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "opponent"
+            },
+            "min": 1
+          },
+          "controlNone": {
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khum-quan-tam",
+    "name": "Khum quan tâm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1800,
+    "def": 800,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dang-soan-tin",
+    "name": "Đang soạn tin…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self"
+        },
+        "materialFor": "link",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotBeDestroyedByBattle"
+            ],
+            "target": {
+              "select": "summonedWithMaterial"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "can-loi",
+    "name": "Cạn lời",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "ai-hoi",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thue-bao-quy-khach",
+    "name": "Thuê bao quý khách…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 5,
+    "atk": 2100,
+    "def": 1200,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "gy"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "banish"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-gi-noi-nay",
+    "name": "Hỏi gì nói nấy",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1900,
+    "def": 1200,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": []
+  },
+  {
+    "id": "bo-dep",
+    "name": "Bơ đẹp",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLinkCard"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "y-kien-hay-day-nhung",
+    "name": "Ý kiến hay đấy nhưng…",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ],
+        "when": {
+          "event": "summonAttempt",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateSummon"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-muon",
+    "name": "Ai mượn?",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "ai-hoi"
+              },
+              "count": 1,
+              "min": 0
+            },
+            "optional": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tat-thong-bao",
+    "name": "Tắt thông báo",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "oppCannotActivateFromGY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "block",
+    "name": "Block",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hong-bien",
+    "name": "Hóng biến",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "ai-hoi"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "che-do-khong-lam-phien",
+    "name": "Chế độ không làm phiền",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 400
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phong-chat-bi-khoa",
+    "name": "Phòng chat bị khoá",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "ai-hoi",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "oncePerTurn": true,
+        "when": {
+          "event": "linkSummoned",
+          "by": "self",
+          "card": {
+            "tag": "ai-hoi",
+            "linkRatingMin": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-lam-the",
+    "name": "Hỏi lắm thế",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "oncePerTurn": true,
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "card": {
+            "notByDraw": true
+          }
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            },
+            "chooser": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "im-lang-la-vang",
+    "name": "Im lặng là vàng",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotActivateTraps"
+            ],
+            "side": "both",
+            "duration": "turn"
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seen-9-gio-truoc",
+    "name": "Seen 9 giờ trước",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "linkRating": 1,
+    "linkArrows": [
+      "bottom"
+    ],
+    "atk": 800,
+    "tags": [
+      "ai-hoi"
+    ],
+    "materials": {
+      "link": {
+        "min": 1,
+        "max": 1,
+        "filter": {
+          "zone": "mmz",
+          "kind": "monster",
+          "tag": "ai-hoi",
+          "levelMax": 4
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "trap",
+                "tag": "ai-hoi"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rep-tin-nhan",
+    "name": "Rep tin nhắn",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "atk": 1700,
+    "tags": [
+      "ai-hoi"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "condition": {
+          "materialsInclude": {
+            "tag": "ai-hoi"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-hoi-bo-truong",
+    "name": "Ai Hỏi – Bộ Trưởng",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "linkRating": 2,
+    "linkArrows": [
+      "left",
+      "right"
+    ],
+    "atk": 1600,
+    "tags": [
+      "ai-hoi"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "max": 2,
+        "filter": {
+          "zone": "mmz",
+          "kind": "monster",
+          "tag": "ai-hoi"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "targets": {
+              "side": "self"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khong-ai-hoi",
+    "name": "Không Ai Hỏi",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "atk": 2400,
+    "tags": [
+      "ai-hoi"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "filter": {
+          "zone": "mmz",
+          "kind": "monster",
+          "monsterType": "effect"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "lockOppZonesInArrowColumns"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-dong-khong-ai-hoi",
+    "name": "Hội Đồng Không Ai Hỏi",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "linkRating": 4,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "atk": 3000,
+    "tags": [
+      "ai-hoi"
+    ],
+    "materials": {
+      "link": {
+        "min": 3,
+        "include": {
+          "monsterType": "link",
+          "tag": "ai-hoi"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ]
+          },
+          "count": 2,
+          "min": 0
+        },
+        "actions": [
+          {
+            "type": "bounce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quay-xe",
+    "name": "Quay xe",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 2,
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "side": "any"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "swapStats",
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "optional": true,
+        "condition": {
+          "fromZone": "mmz"
+        },
+        "actions": [
+          {
+            "type": "placeInPendulumZone",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uno-reverse",
+    "name": "Uno Reverse",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 5,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 8,
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "oncePerTurn": true,
+        "static": [
+          "reflectFirstEffectDamage"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage"
+        },
+        "oncePerTurn": true,
+        "condition": {
+          "damagedPlayer": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plot-twist",
+    "name": "Plot twist",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 7,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 1,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "lpAtMostHalfOpponent": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "swapStats",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "opponent",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hu-hon-chim-en",
+    "name": "Hú hồn chim én",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 3,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-cong-chuyen",
+    "name": "Tới công chuyện",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 6,
+    "atk": 2400,
+    "def": 1200,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 7,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "lat-keo",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-biet-nhung-khong-the-chung-minh",
+    "name": "Tôi biết nhưng không thể chứng minh",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 5,
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "lookTopDeck",
+            "side": "opponent",
+            "count": 1,
+            "then": "topOrBottom"
+          }
+        ]
+      }
+    ],
+    "effects": []
+  },
+  {
+    "id": "gay-ong-dap-lung-ong",
+    "name": "Gậy ông đập lưng ông",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 5,
+    "atk": 1800,
+    "def": 1600,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 4,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "effectDamageIncoming",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "reflectDamage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chon-sai-nen-van-minh",
+    "name": "Chọn sai nền văn minh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 6,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "changePosition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuong-the-nao",
+    "name": "Tưởng thế nào",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "lat-keo",
+                "pendulum": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "an-hanh",
+    "name": "Ăn hành",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 2,
+    "atk": 800,
+    "def": 800,
+    "tags": [
+      "lat-keo"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "from": "hand",
+        "when": {
+          "event": "battleDamage"
+        },
+        "condition": {
+          "damagedPlayer": "self",
+          "eventAmountAtLeast": 1000
+        },
+        "optional": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doi-trang-thay-den",
+    "name": "Đổi trắng thay đen",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "condition": {
+          "lpDiffAtLeast": 3000,
+          "lpLowerThanOpponent": true
+        },
+        "oncePerDuel": true,
+        "actions": [
+          {
+            "type": "swapLP"
+          },
+          {
+            "type": "skipPhase",
+            "phase": "battle",
+            "side": "self",
+            "turn": "next"
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "noEffectDamage"
+            ],
+            "side": "opponent",
+            "duration": "untilNextTurnEnd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gay-som",
+    "name": "Gáy sớm",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 800
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "targets": {
+              "side": "self"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chainLinkCard"
+            },
+            "condition": {
+              "chainLinkCardKind": "monster"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quay-xe-gap",
+    "name": "Quay xe gấp",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "any",
+                "position": "atk",
+                "faceUp": true
+              }
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuong-ngon",
+    "name": "Tưởng ngon",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "card": {
+            "fromZone": "extra"
+          }
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 0,
+            "duration": "untilNextTurnEnd",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plot-armor",
+    "name": "Plot armor",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "lat-keo",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotBeDestroyed"
+            ],
+            "duration": "turn"
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quay-dau-la-bo",
+    "name": "Quay đầu là bờ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "extra",
+                "faceUp": true,
+                "pendulum": true,
+                "tag": "lat-keo"
+              },
+              "count": 1
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "extra",
+                "faceUp": true,
+                "pendulum": true,
+                "tag": "lat-keo"
+              },
+              "count": 1,
+              "min": 0
+            },
+            "condition": {
+              "lpLowerThanOpponent": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "van-nay-tui-ganh",
+    "name": "Ván này tui gánh",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "damageTaken"
+        },
+        "condition": {
+          "damagedPlayer": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "max": 5
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "counters",
+              "value": 300
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "san-khau-lat-keo",
+    "name": "Sân khấu lật kèo",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "pendulumSummonedBattleIndestructibleThisTurn"
+        ]
+      },
+      {
+        "type": "continuous",
+        "oncePerTurn": true,
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "static": [
+          "extraPendulumSummon"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-tho-la-con-go",
+    "name": "Còn thở là còn gỡ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": "name",
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-tuong-bo",
+    "name": "Đừng tưởng bở",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "condition": {
+          "summonsThisTurnAtLeast": {
+            "side": "opponent",
+            "kind": "special",
+            "n": 2
+          }
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "summonedThisTurn": "special"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "destroy"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "targetFromExtra": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cu-lua",
+    "name": "Cú lừa",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "atk": 1500,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "max": 2,
+        "include": {
+          "pendulum": true
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "placeInPendulumZone",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "pendulum": true,
+                "tag": "lat-keo"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quay-xe-180",
+    "name": "Quay xe 180°",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 8,
+    "atk": 2700,
+    "def": 2200,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 1,
+        "filter": {
+          "pendulum": true
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "swapCurrentAtkWithTarget"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bi-lua-roi",
+    "name": "Bị lừa rồi",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "rank": 5,
+    "atk": 2600,
+    "def": 2000,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 5,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "faceDownDef"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lat-keo-vuong",
+    "name": "Lật Kèo Vương",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 8,
+    "atk": 2800,
+    "def": 2500,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "uno-reverse"
+        },
+        {
+          "id": "plot-twist"
+        }
+      ],
+      "contact": {
+        "from": [
+          "mmz",
+          "pendulumZone"
+        ],
+        "to": "extraFaceUp"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "oncePerTurn": true,
+        "static": [
+          "reflectFirstDamageEachTurn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thanh-lat-keo",
+    "name": "Thánh lật kèo",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "top",
+      "right"
+    ],
+    "atk": 2600,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "filter": {
+          "pendulum": true
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "linkedZonesAllowPendulumFromExtra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thi",
+    "name": "Thì?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 2000,
+            "filter": {
+              "select": "self"
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "tag": "mat-cuoi",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-cai-nit",
+    "name": "Còn cái nịt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamageDealt",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oi-doi-oi",
+    "name": "Ối dồi ôi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "get-go",
+    "name": "Gét gô",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1700,
+    "def": 600,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "optional": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "ca-khia",
+                "level": 3
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bao-thu",
+    "name": "Báo thủ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 800
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ua-em",
+    "name": "Ủa em?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ga",
+    "name": "Gà",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "fusionSubstitute"
+        ],
+        "filter": {
+          "tag": "ca-khia"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hong-drama",
+    "name": "Hóng drama",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": {
+            "side": "opponent",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "than-chua-ma-gion",
+    "name": "Thân chưa mà giỡn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 5,
+    "atk": 2000,
+    "def": 1300,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 600
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boc-phot",
+    "name": "Bóc phốt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 3,
+    "atk": 1300,
+    "def": 700,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca-khia",
+    "name": "Cà khịa",
+    "kind": "spell",
+    "subtype": "fusion",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "filter": {
+              "tag": "ca-khia"
+            },
+            "materialsFrom": [
+              "hand",
+              "mmz"
+            ]
+          },
+          {
+            "type": "damage",
+            "amount": {
+              "per": "materialsUsed",
+              "value": 200,
+              "max": 600
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khau-nghiep",
+    "name": "Khẩu nghiệp",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": "name",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 600
+          },
+          {
+            "type": "damage",
+            "amount": 600,
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "tag": "ca-khia",
+                  "monsterType": "fusion"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "et-o-et",
+    "name": "Ét ô ét",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "damage",
+            "amount": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "livestream-boc-phot",
+    "name": "Livestream bóc phốt",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dinh-noc-kich-tran-bay-phap-phoi",
+    "name": "Đỉnh nóc kịch trần bay phấp phới",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1000,
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "piercing"
+            ],
+            "duration": "turn",
+            "condition": {
+              "targetTag": "ca-khia"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lam-gi-kho-coi-vay-troi",
+    "name": "Làm gì khó coi vậy trời",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "card": {
+            "nthThisTurn": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "group-anti-fan",
+    "name": "Group anti-fan",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "ca-khia",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mai-dinh",
+    "name": "Mãi đỉnh",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "cost": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "ca-khia"
+              },
+              "count": 1
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "ca-khia"
+              },
+              "count": 1
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotAttack"
+            ],
+            "side": "self",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca-khia-den-cung",
+    "name": "Cà khịa đến cùng",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noi-it-hieu-nhieu",
+    "name": "Nói ít hiểu nhiều",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "effectDamageBonus"
+            ],
+            "value": 200,
+            "uses": 3,
+            "side": "self",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thi-max-cap",
+    "name": "Thì? Max cấp",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "thi"
+        },
+        {
+          "tag": "ca-khia"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamageDealt",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-cai-nit-toi-thuong",
+    "name": "Còn cái nịt Tối Thượng",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 8,
+    "atk": 3000,
+    "def": 2000,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "tag": "ca-khia"
+        },
+        {
+          "tag": "ca-khia"
+        },
+        {
+          "tag": "ca-khia"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamageDealt",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bao-thu-vo-doi",
+    "name": "Báo thủ vô đối",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 6,
+    "atk": 2300,
+    "def": 1500,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "bao-thu"
+        },
+        {
+          "attribute": "lua"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trum-khau-nghiep",
+    "name": "Trùm khẩu nghiệp",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 9,
+    "atk": 3000,
+    "def": 2500,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "hong-drama"
+        },
+        {
+          "tag": "ca-khia"
+        },
+        {
+          "tag": "ca-khia"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anti-fan-cung",
+    "name": "Anti-fan cứng",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 5,
+    "atk": 2400,
+    "def": 1600,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "tag": "ca-khia"
+        },
+        {}
+      ]
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 800
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toang-roi",
+    "name": "Toang rồi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 800,
+    "def": 400,
+    "tags": [
+      "toang"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "oncePerTurn": "name",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-on",
+    "name": "Tôi ổn :)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "toang",
+      "mat-cuoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang",
+                "levelMax": 4,
+                "notSameName": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cham-zn",
+    "name": "Chằm Zn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "toang"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "gy",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang",
+                "levelMax": 4
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadline",
+    "name": "Deadline",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 5,
+    "atk": 2100,
+    "def": 1000,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "gyCount": {
+            "filter": {
+              "side": "self",
+              "zone": "gy",
+              "kind": "monster",
+              "tag": "toang"
+            },
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thu-hai",
+    "name": "Thứ Hai",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "mill",
+            "count": 1,
+            "side": "self"
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "permanent",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "milledTag": "toang"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuoi-thang-het-tien",
+    "name": "Cuối tháng hết tiền",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "tags": [
+      "toang"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "mill",
+            "count": 3,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chet-chum",
+    "name": "Chết chùm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "battleOpponent"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuu",
+    "name": "Cứu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 600,
+    "def": 1000,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "from": "hand",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "toang",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotBeDestroyed"
+            ],
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vo-tri",
+    "name": "Vô tri",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 2000,
+    "def": 600,
+    "tags": [
+      "toang"
+    ],
+    "effects": []
+  },
+  {
+    "id": "ra-de-ma-o",
+    "name": "Ra đê mà ở",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 3,
+    "atk": 1300,
+    "def": 800,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "card": "self"
+        },
+        "condition": {
+          "summonedFrom": "gy"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "stz"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "bounce"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cot-song-cua-team",
+    "name": "Cột sống của team",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 8,
+    "atk": 2800,
+    "def": 2600,
+    "tags": [
+      "toang"
+    ],
+    "ritualSpell": "le-cung-deadline",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-sinh-sau-deadline",
+    "name": "Hồi sinh sau deadline",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+      "toang"
+    ],
+    "ritualSpell": "le-cung-deadline",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "le-cung-deadline",
+    "name": "Lễ cúng deadline",
+    "kind": "spell",
+    "subtype": "ritual",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "filter": {
+              "tag": "toang",
+              "monsterType": "ritual"
+            },
+            "tributesFrom": [
+              "hand",
+              "mmz",
+              {
+                "zone": "gy",
+                "tag": "toang",
+                "banish": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thoi-xong",
+    "name": "Thôi xong",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "mill",
+            "count": 3,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "milledTag": "toang"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuoi-trong-dau-kho",
+    "name": "Cười trong đau khổ",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "toang"
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 800
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luong-ve",
+    "name": "Lương về",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phong-tro-8-met-vuong",
+    "name": "Phòng trọ 8 mét vuông",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "toang",
+              "faceUp": true
+            }
+          }
+        ],
+        "static": [
+          "oppCannotBanishMyGY"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-sinh",
+    "name": "Hồi sinh",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat-ngu",
+    "name": "Mất ngủ",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "toang"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "mill",
+            "count": 2,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nghi-viec",
+    "name": "Nghỉ việc",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": "name",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toang-toan-tap",
+    "name": "Toang Toàn Tập",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 8,
+    "atk": 2800,
+    "def": 2200,
+    "tags": [
+      "toang"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cham-zn-cuoi-tuan",
+    "name": "Chằm Zn Cuối Tuần",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 6,
+    "atk": 2000,
+    "def": 1800,
+    "tags": [
+      "toang"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1,
+        "filter": {
+          "tag": "toang"
+        }
+      },
+      "nonTuner": {
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 1
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "on-ma",
+    "name": "Ổn mà :)",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "toang",
+      "mat-cuoi"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "count": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-lam-nhu-di-day",
+    "name": "Đi làm như đi đày",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 5,
+    "atk": 1900,
+    "def": 1400,
+    "tags": [
+      "toang"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tuner": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadline-vo-tan",
+    "name": "Deadline Vô Tận",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 10,
+    "atk": 3300,
+    "def": 3000,
+    "tags": [
+      "toang"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 2,
+        "filter": {
+          "tag": "toang"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "monstersInMyGY",
+              "value": 100,
+              "max": 1500
+            },
+            "filter": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-em-oi",
+    "name": "Anh em ơi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "optional": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "level": 4
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goi-hoi",
+    "name": "Gọi hội",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "name": "Thằng bạn",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "tags": [
+                "hoi-ae"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ae-minh-cu-the-thoi-he-he",
+    "name": "Ae mình cứ thế thôi hẹ hẹ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1700,
+    "def": 1300,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "hoi-ae",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dai-dai-di",
+    "name": "Đại đại đi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1600,
+    "def": 800,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self"
+        },
+        "materialFor": "xyz",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "permanent",
+            "target": {
+              "select": "summonedWithMaterial"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ten-ten",
+    "name": "Tẻn tẻn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 900,
+    "def": 1500,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "level": 3
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-chi-em-ban-di",
+    "name": "Hội chị em bạn dì",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "hoi-ae",
+              "notSelf": true,
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chill-guy",
+    "name": "Chill guy",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1200,
+    "def": 2000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "city-boy",
+    "name": "City boy",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 1400,
+    "def": 600,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quay-len",
+    "name": "Quẩy lên",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1800,
+    "def": 600,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "hoi-ae",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thang-ban-than",
+    "name": "Thằng bạn thân",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self"
+        },
+        "materialFor": "xyz",
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "name": "Thằng bạn",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "tags": [
+                "hoi-ae"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tap-hop-anh-em",
+    "name": "Tập hợp anh em",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "sameLevel": true
+              },
+              "count": 2,
+              "min": 1
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "extraDeckOnlyXyz"
+            ],
+            "side": "self",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keo-nhau",
+    "name": "Kèo nhậu",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quan-nhau-via-he",
+    "name": "Quán nhậu vỉa hè",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "monstersOnMyField",
+              "value": 100
+            },
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "hoi-ae",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-em-chi-cot",
+    "name": "Anh em chí cốt",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "hoi-ae",
+            "monsterType": "xyz"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "attach",
+            "from": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "danh-hoi-dong",
+    "name": "Đánh hội đồng",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self"
+            },
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "attacker"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ae-dau-het-roi",
+    "name": "Ae đâu hết rồi",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "destroyed",
+          "by": "any",
+          "card": {
+            "side": "self",
+            "tag": "hoi-ae"
+          }
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "name": "Thằng bạn",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "tags": [
+                "hoi-ae"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "group-zalo-100-nguoi",
+    "name": "Group Zalo 100 người",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "xyzSummoned",
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-dau-cung-co-nhau",
+    "name": "Đi đâu cũng có nhau",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 1
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotAttack"
+            ],
+            "target": {
+              "select": "summonedByThis"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-luon-bac-tai",
+    "name": "Tới luôn bác tài",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "hoi-ae",
+            "monsterType": "xyz",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "extraAttack",
+            "count": 1,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-em-bon-be",
+    "name": "Anh em bốn bể",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "tokensCannotBeDestroyedByBattle"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dong-nhu-kien",
+    "name": "Đông như kiến",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "rank": 4,
+    "atk": 2200,
+    "def": 1800,
+    "tags": [
+      "hoi-ae"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 4,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "materialsAttached",
+              "value": 300
+            },
+            "filter": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ]
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "destroy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-anh-em-cot-cheo",
+    "name": "Hội Anh Em Cột Chèo",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "rank": 3,
+    "atk": 1800,
+    "def": 1500,
+    "tags": [
+      "hoi-ae"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 3,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "name": "Thằng bạn",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "tags": [
+                "hoi-ae"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dai-ca-khu-pho",
+    "name": "Đại ca khu phố",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "rank": 4,
+    "atk": 3000,
+    "def": 2000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 4,
+        "count": 3
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotBeTargetedByOpponent",
+              "cannotBeDestroyedByEffect"
+            ],
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "hoi-ae"
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ae-minh-cu-the-thoi",
+    "name": "Ae mình cứ thế thôi",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "rank": 4,
+    "atk": 2000,
+    "def": 2000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 4,
+        "count": 2,
+        "filter": {
+          "tag": "hoi-ae"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotBeDestroyedByEffect"
+            ],
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "hoi-ae"
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiec-tat-nien",
+    "name": "Tiệc tất niên",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "rank": 3,
+    "atk": 2400,
+    "def": 1700,
+    "tags": [
+      "hoi-ae"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 3,
+        "count": 3
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "hoi-ae",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-hoi",
+    "name": "Tôi hỏi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "lat-keo",
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "from": "hand",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "isNegationEffect": true
+          }
+        },
+        "cost": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLinkCard"
+            },
+            "condition": {
+              "chainLinkCardTag": "ai-hoi"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mat-cuoi",
+    "name": "Mặt cười :)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tags": [
+      "mat-cuoi"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "oncePerTurn": "name",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "mentions": "mat-cuoi"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goi-dong-bon",
+    "name": "Gọi đồng bọn",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "levelMax": 4,
+                "hasArchetypeTag": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuyet-doi-dien-anh",
+    "name": "Tuyệt đối điện ảnh",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          },
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sao-ke",
+    "name": "Sao kê",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "revealHand",
+            "side": "both"
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6-7",
+    "name": "6-7",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "trung-lap"
+    ],
+    "pendulum": true,
+    "pendulumScale": 6,
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "static": [
+          "rightScaleIs7"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ]
+              },
+              "count": 1
+            },
+            "condition": {
+              "roll": 6
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "liem",
+    "name": "Liêm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1800,
+    "def": 1400,
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByTraps"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dinh-chieu-2-dieu-thuyen",
+    "name": "Dính chiêu 2 Điêu Thuyền",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "attacker"
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "den-thoi-do-quen-di",
+    "name": "Đen thôi đỏ quên đi",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "condition": {
+              "roll": "heads"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": "tails"
+            }
+          },
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            },
+            "condition": {
+              "roll": "tails"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phien-cho-dong",
+    "name": "Phiên chợ đông",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "extraNormalSummonLevel4OrLowerBothPlayers"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tra-xanh",
+    "name": "Trà xanh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "levelMax": 4
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "takeControl",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotAttack",
+              "cannotBeMaterial"
+            ],
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thi-mat-cuoi",
+    "name": "Thì? :)",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 8,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "ca-khia",
+      "mat-cuoi"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "thi"
+        },
+        {
+          "id": "mat-cuoi"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffectOncePerTurn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ban-be-xa-giao",
+    "name": "Bạn bè xã giao",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottom",
+      "right"
+    ],
+    "atk": 1800,
+    "tags": [
+      "trung-lap"
+    ],
+    "materials": {
+      "link": {
+        "min": 2,
+        "max": 2,
+        "distinctArchetypeTags": true
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "opponent"
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "opponent",
+                "faceUp": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tong-tai",
+    "name": "Tổng tài",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "rank": 4,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+      "trung-lap"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 4,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "cannotAttack"
+            ],
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-nguoi-on",
+    "name": "Hội người ổn",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 6,
+    "atk": 2200,
+    "def": 1800,
+    "tags": [
+      "trung-lap"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "mat-cuoi"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "skill-issue",
+    "name": "Skill issue",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ],
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLinkCard"
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "id": "ai-hoi",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ratio",
+    "name": "Ratio",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "condition": {
+          "moreCardsThanOpponent": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ight-imma-head-out",
+    "name": "Ight imma head out",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self"
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "bounce"
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "myMonstersCannotBeTargetedByOpponent"
+            ],
+            "side": "self",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "to-be-continued",
+    "name": "To be continued",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "oncePerDuel": true,
+        "when": {
+          "event": "directAttackLethal",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "endBattlePhase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mission-failed",
+    "name": "Mission failed",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 3,
+    "pendulumEffects": [],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "lat-keo"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rickroll",
+    "name": "Rickroll",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "card": {
+            "byEffect": true,
+            "fromZone": "deck"
+          }
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emotional-damage",
+    "name": "Emotional damage",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": "name",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "cardsInHand",
+              "side": "opponent",
+              "value": 200,
+              "max": 1000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bruh",
+    "name": "Bruh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "condition": {
+          "oppActivationsThisTurnEquals": 3
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 700
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trollface",
+    "name": "Trollface",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "tags": [
+      "ca-khia",
+      "mat-cuoi"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "chooser": "opponent",
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "opponent",
+                "faceUp": true
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it-s-over-9000",
+    "name": "It's over 9000",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "ca-khia",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 9001,
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": [
+              "noBattleDamageToOpponent"
+            ],
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "task-failed-successfully",
+    "name": "Task failed successfully",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 4,
+    "atk": 1400,
+    "def": 1800,
+    "tags": [
+      "toang",
+      "mat-cuoi"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "noBattleDamageInDef"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "any"
+        },
+        "condition": {
+          "cardsSentToGYThisTurn": {
+            "tag": "toang",
+            "side": "self",
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "coffin-dance",
+    "name": "Coffin dance",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "destroyed",
+          "by": "any",
+          "card": {
+            "side": "opponent",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventCardBaseAtk",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "press-f",
+    "name": "Press F",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "destroyed",
+          "by": "any",
+          "card": {
+            "side": "self",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "eventCard"
+            },
+            "position": "def"
+          },
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "eventCard"
+            },
+            "duration": "permanent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doomer",
+    "name": "Doomer",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 700,
+    "def": 700,
+    "tags": [
+      "toang"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "mill",
+            "count": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "swole-doge",
+    "name": "Swole Doge",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1900,
+    "def": 1000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "select": "self"
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "id": "cheems",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cheems",
+    "name": "Cheems",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 800,
+    "def": 800,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "swole-doge"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sigma",
+    "name": "Sigma",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByOtherMonsters"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stonks",
+    "name": "Stonks",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "counters",
+              "value": 0.5,
+              "floor": true,
+              "max": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "not-stonks",
+    "name": "Not stonks",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "drew",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "condition": {
+          "oppEffectDrawsThisTurnAtLeast": 2
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gigachad",
+    "name": "Gigachad",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "rank": 4,
+    "atk": 2700,
+    "def": 2200,
+    "tags": [
+      "trung-lap"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 4,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": [
+              "unaffectedByOpponent"
+            ],
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ke-nhay-mua-bi-phong-an",
+    "name": "Kẻ Nhảy Múa Bị Phong Ấn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "trigger",
+        "from": "hand",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "condition": {
+          "handHasAll": [
+            "ke-nhay-mua-bi-phong-an",
+            "tay-phai-cua-ke-nhay-mua",
+            "tay-trai-cua-ke-nhay-mua",
+            "chan-phai-cua-ke-nhay-mua",
+            "chan-trai-cua-ke-nhay-mua"
+          ]
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "side": "self"
+          },
+          {
+            "type": "winGame"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tay-phai-cua-ke-nhay-mua",
+    "name": "Tay Phải của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": []
+  },
+  {
+    "id": "tay-trai-cua-ke-nhay-mua",
+    "name": "Tay Trái của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": []
+  },
+  {
+    "id": "chan-phai-cua-ke-nhay-mua",
+    "name": "Chân Phải của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": []
+  },
+  {
+    "id": "chan-trai-cua-ke-nhay-mua",
+    "name": "Chân Trái của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+      "phong-an"
+    ],
+    "limit": 1,
+    "effects": []
+  }
+]

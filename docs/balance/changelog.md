@@ -1,0 +1,110 @@
+# Changelog cân bằng
+
+Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch ngân sách gốc → mới, thay đổi và lý do. Phân tích theo hệ: `analysis.md`.
+
+## v1.1 — 2026-12-01
+
+### Ai Hỏi
+
+- **AH-02 Seen không rep** (+26% → +5%): Vô hiệu lặp lại mỗi lần triệu hồi lại + chỉ số cao so với lá 3 sao (+21%). Hạ chỉ số, giữ hiệu ứng.
+- **AH-03 Bộ trưởng trả lời?** (+22% → +13%): Tự gọi từ tay mà chỉ số ngang quái 6 sao cần tế, thêm vô hiệu lặp lại (+22%). Hạ chỉ số.
+- **AH-06 Khum quan tâm** (-16% → 0%): Yếu (−16%): 4 sao 1800/0 chỉ có né mục tiêu. Tăng DEF 0 → 800.
+- **AH-07 Đã đọc → Đang soạn tin…** (-36% → -14%): Trùng meme "đã xem/đã đọc" với Seen không rep, và trùng hiệu ứng tìm Bẫy với "Seen 9 giờ trước" (dùng làm nguyên liệu cho nó là tìm 2 lá). Đổi tên + hiệu ứng theo dedup-report #5, đổi tìm bài thành bốc 1.
+- **AH-09 Chặn luôn → Thuê bao quý khách…** (+5% → -5%): Trùng meme "Block" với lá Block, và trùng vế khoá mộ với "Tắt thông báo" (dedup #3, #13). Đổi tên, bỏ vế khoá mộ; điểm vẫn trong ngân sách (−5%).
+- **AH-11 Ai hỏi (bẫy) → Bơ đẹp** (0% → 0%): Trùng tên/meme với quái "Ai hỏi?" (dedup #1). Chỉ đổi tên, hiệu ứng giữ nguyên (đúng ngân sách).
+- **AH-12 Ý kiến hay đấy nhưng…** (-35% → -10%): Yếu (−41%): trả 1500 LP cho 1 lần vô hiệu triệu hồi đắt hơn mọi bẫy cùng loại trong bộ. Giảm chi phí 1500 → 1000.
+- **AH-16 Đọc mà không rep → Hóng biến** (-10% → -10%): Trùng meme với "Seen không rep" (dedup #4). Chỉ đổi tên.
+- **AH-17 Chế độ không làm phiền** (+11% → -11%): Đốt máu lặp lại mỗi lượt đối thủ, ghép được vào bộ đốt máu Cà Khịa (Ai Hỏi không nên đốt ngang hệ đốt). 500 → 400.
+- **AH-18 Phòng chat bị khoá** (+29% → -2%): Phép Sân vừa +ATK vừa bốc bài mỗi lượt (+29%); "Seen 9 giờ trước" (Link-1) quá rẻ để kích. Chỉ tính quái Link-2 trở lên.
+- **AH-19 Hỏi lắm thế** (-45% → -17%): Yếu (−35%): bẫy thường dùng 1 lần, điều kiện hẹp. Đổi thành Bẫy Duy trì, 1 lần/lượt.
+- **AH-E2 Rep tin nhắn** (-17% → -8%): Yếu (−17%). ATK 1500 → 1700.
+- **AH-E4 Không Ai Hỏi** (-27% → -9%): Mũi tên ←↓→ chỉ vào ô của chính mình, nên câu "ô của đối thủ bị mũi tên chỉ vào" không bao giờ xảy ra (lá thành quái thường, −27%). Viết lại rõ: khoá ô đối thủ cùng cột với ô mà ← → chỉ tới (tối đa 2 ô).
+
+### Lật Kèo
+
+- **LK-02 Uno Reverse** (+37% → +14%): Hai vế phản sát thương (Scale + quái) cộng chỉ số cao (+37%); là nửa bộ "OTK bằng sát thương". Hạ chỉ số, giữ hiệu ứng.
+- **LK-03 Plot twist** (+18% → +13%): Quái 7 sao tự gọi miễn phí khi thua + đảo chỉ số cả sân đối thủ (+18%). ATK 2600 → 2400.
+- **LK-04 Hú hồn chim én** (+24% → +13%): Hai lớp phòng thủ trên lá 3 sao (+24%). DEF 1000 → 600.
+- **LK-07 Gậy ông đập lưng ông** (+18% → +10%): Lá thứ hai của bộ phản sát thương; chỉ số 5 sao cao (+18%). DEF 2100 → 1600.
+- **LK-11 Đổi trắng thay đen** (+178% → +69%): Ghép với đốt máu là thắng ngay trong lượt (đổi LP rồi đốt nốt). Thêm: chỉ 1 bản/bộ; lượt sau bạn không có Battle Phase và đối thủ không nhận sát thương hiệu ứng cho tới hết lượt đó. Vẫn vượt ngân sách (+69%) — chấp nhận vì là lá tuyệt chiêu 1 lần/trận, cần theo dõi bằng mô phỏng.
+- **LK-12 Uno Reverse Card → Gáy sớm** (+74% → -11%): Tên trùng "Uno Reverse" (Lật Kèo Vương gọi nguyên liệu theo tên) — đổi tên theo dedup #6. Vô hiệu + trả về tay miễn phí (+74%): thêm chi phí 800 LP, chỉ trả về tay nếu là quái.
+- **LK-13 Quay xe gấp** (+27% → -9%): Lá 1 bản chặn cả lượt tấn công (+27%). Giờ đổi thế mọi quái thế công trên sân, cả của bạn.
+- **LK-14 Tưởng ngon** (-27% → 0%): Yếu (−27%): đối thủ chỉ cần chờ hết lượt. Kéo dài tới hết lượt kế tiếp.
+- **LK-15 Plot armor** (-22% → +11%): Yếu (−22%). Thêm +500 ATK tới hết lượt.
+- **LK-16 Quay đầu là bờ** (-30% → +5%): Yếu (−30%). Nếu LP bạn thấp hơn đối thủ: thêm tối đa 2 lá.
+- **LK-17 Ván này tui gánh** (+131% → +11%): Không giới hạn counter: gặp bộ đốt nhiều lần nhỏ thì thành 3000+ sát thương. Tối đa 5 counter.
+- **LK-18 Sân khấu lật kèo** (+38% → -15%): Pendulum Summon 2 lần mỗi lượt vô điều kiện (+38%). Chỉ khi LP bạn thấp hơn đối thủ (đúng chất "lật kèo").
+- **LK-19 Còn thở là còn gỡ** (+12% → +12%): Bốc 2 có điều kiện dễ, là đồng minh của bộ Phong Ấn. Thêm "mỗi lượt chỉ dùng 1 lá có tên này".
+- **LK-20 Đừng tưởng bở** (-40% → +16%): Yếu (−40%). Ngưỡng 3 → 2 lần; nếu phá quái Extra Deck thì bốc 1.
+- **LK-E3 Bị lừa rồi** (-16% → -14%): Hơi yếu (−16%). ATK 2500 → 2600.
+- **LK-E4 Lật Kèo Vương** (+17% → -19%): "Mọi sát thương bạn nhận được chuyển sang đối thủ": không thể thua bằng LP, bộ đốt máu đối diện tự sát. Chỉ chuyển lần sát thương đầu tiên mỗi lượt. Ngoài ra hệ Lật Kèo không có phép Dung hợp nào gọi được lá này, nên đổi thành Dung hợp tiếp xúc: đưa 2 nguyên liệu trên sân/ô Pendulum về Extra Deck ngửa (Pendulum về Extra là tự nhiên).
+- **LK-E5 Thánh lật kèo** (-18% → -9%): Yếu (−18%): hiệu ứng gần như là luật sẵn có của Link. ATK 2300 → 2600.
+
+### Cà Khịa
+
+- **CK-08 Hóng drama** (+9% → -6%): Tính cả Phép/Bẫy đã dùng → 4–6 lần mỗi lượt, thành máy đốt riêng. Chỉ tính quái của đối thủ.
+- **CK-11 Cà khịa** (+9% → -9%): Thưởng đốt 300/nguyên liệu không giới hạn (3 nguyên liệu = 900). 200/nguyên liệu, tối đa 600.
+- **CK-12 Khẩu nghiệp** (+34% → +1%): 3 bản × 800–1600 = nửa LP đối thủ chỉ trong 1 lượt (+34%). 800/1600 → 600/1200 và mỗi lượt 1 lá có tên này.
+- **CK-13 Ét ô ét** (+75% → +9%): Chặn đòn + đốt nửa ATK quái to (+75%). Đốt cố định 500.
+- **CK-16 Làm gì khó coi vậy trời** (+31% → -13%): 1500 cho 1 bẫy gần như chắc kích hoạt (+31%). 1500 → 1000.
+- **CK-18 Mãi đỉnh** (+50% → -10%): Tìm 2 lá từ 1 lá (+50%). Thêm chi phí bỏ 1 lá.
+- **CK-20 Nói ít hiểu nhiều** (+60% → -20%): Nhân đôi tác dụng của mọi lá đốt (+60%). +300 không giới hạn → +200 cho tối đa 3 lần.
+- **CK-E2 Còn cái nịt Tối Thượng** (-33% → -19%): Yếu (−31%) so với chi phí 3 nguyên liệu. ATK 2800 → 3000; bỏ bài thành ngẫu nhiên; thêm: gây sát thương chiến đấu thì đối thủ bỏ thêm 1 lá.
+- **CK-E4 Trùm khẩu nghiệp** (-25% → -33%): 500 mỗi lần đối thủ kích hoạt = đối thủ gần như không được chơi bài (3 lá = 1500). 500 → 300; điểm thấp hơn ngân sách là cố ý vì đốt máu được tính chạy nhanh hơn chỉ số.
+- **CK-E5 Anti-fan cứng** (-34% → -15%): Rất yếu (−39%): Dung hợp tốn 3 lá mà ra quái 2000/1000. 2000/1000 → 2400/1600, đốt 600 → 800.
+
+### Toang
+
+- **TG-01 Toang rồi** (+8% → +8%): Bốc mỗi lần vào mộ, kể cả khi bị gửi từ bộ (Thôi xong, Thứ Hai, Cuối tháng…): lặp được nhiều lần/lượt. Thêm 1 lần/lượt.
+- **TG-06 Cuối tháng hết tiền** (-57% → -36%): Rất yếu (−57%). Gửi 2 → 3 lá.
+- **TG-07 Gòi xong → Chết chùm** (+3% → +3%): "Gòi xong" là cách nói trại của "Rồi xong", trùng cụm meme với "Thôi xong" (dedup #7). Chỉ đổi tên.
+- **TG-09 Vô tri** (-24% → -8%): Quái thường yếu (−24%). 1900/0 → 2000/600.
+- **TG-14 Thôi xong** (+70% → +38%): Gửi 3 + bốc 1 vô điều kiện (+70%), bộ nào cũng chơi được để đào bài (kể cả bộ Phong Ấn). Chỉ bốc nếu trong 3 lá có lá Toang.
+- **TG-15 Cười trong đau khổ** (-42% → -8%): Rất yếu (−42%). Hồi 500 → 800.
+- **TG-17 Phòng trọ cuối tháng → Phòng trọ 8 mét vuông** (-29% → -17%): Yếu (−29%): +200 → +300. Đổi tên vì trùng cụm "cuối tháng" với lá TG-06 (dedup #15).
+- **TG-19 Mất ngủ** (-54% → -8%): Rất yếu (−54%). Đối thủ gửi 1 → 2 lá.
+- **TG-20 Nghỉ việc** (0% → 0%): Cộng "Toang rồi" (vào mộ thì bốc) thành bốc 3 từ 1 lá, lặp được. Mỗi lượt 1 lá có tên này.
+- **TG-E2 Chằm Zn Cuối Tuần** (+30% → +11%): Vô hiệu MỌI hiệu ứng mỗi lượt, chi phí là tài nguyên Toang có thừa (+30%). Chỉ vô hiệu hiệu ứng quái; 2300/2000 → 2000/1800.
+- **TG-E3 Ổn mà :)** (+33% → +9%): Synchro 4 sao (nguyên liệu 1+3 sao) mà chỉ số ngang quái 4 sao thường, lại bốc khi chết (+33%). 1800/1500 → 1500/1000.
+- **TG-E4 Đi làm như đi đày** (+23% → +12%): Bị phá thì gọi lại Tuner = làm Synchro tiếp ngay (+23%). 2100/1600 → 1900/1400.
+- **TG-E5 Deadline Vô Tận** (0% → 0%): Tăng ATK không giới hạn: cuối trận Toang có 15–20 quái trong mộ → 5000+ ATK. Tối đa +1500.
+
+### Hội Anh Em
+
+- **AE-02 Gọi hội** (+11% → +11%): "Khi được triệu hồi" (mọi kiểu) cho phép hồi sinh/gọi lại để ra thêm token liên tục. Chỉ khi triệu hồi thường.
+- **AE-09 Quẩy lên** (-21% → -9%): Yếu (−21%). DEF 0 → 600.
+- **AE-11 Tập hợp anh em** (+40% → +20%): +2 thân quái từ 1 lá (+40%), và gỡ đường ra Link của hệ khác. Lượt này chỉ được triệu hồi đặc biệt từ Extra Deck quái Xyz.
+- **AE-E1 Đông như kiến** (+9% → +2%): Không có giới hạn lượt: tháo 2 nguyên liệu phá 2 lá ngay lượt ra sân. Thêm 1 lần/lượt.
+- **AE-E2 Hội Anh Em Cột Chèo** (+16% → +7%): Không giới hạn lượt: 1 lá ra 4 token ngay, đủ nguyên liệu cho 2 Xyz nữa. Thêm 1 lần/lượt.
+- **AE-E3 Đại ca khu phố** (-31% → -22%): Yếu (−31%) so với chi phí 3 nguyên liệu. ATK 2800 → 3000; thêm "không bị phá bởi hiệu ứng".
+- **AE-E4 Ae mình cứ thế thôi** (-12% → -11%): Trùng hiệu ứng với "Ai Hỏi – Bộ Trưởng" (dedup #10). Đổi thành: lượt này quái Hội AE không bị phá bởi hiệu ứng.
+- **AE-E5 Tiệc tất niên** (-21% → -14%): Yếu (−21%). ATK 2100 → 2400.
+
+### Trung lập
+
+- **TL-01 Tôi hỏi** (+20% → +8%): Hand trap kèm thân 4 sao 1800/1200 (+20%). Hạ 1600/1000.
+- **TL-02 Mặt cười :)** (+29% → +29%): Mở combo "Thì? :)" lượt 1; gọi lại nhiều lần thì tìm nhiều lần. Thêm "1 lần/lượt theo tên".
+- **TL-04 Tuyệt đối điện ảnh** (0% → 0%): Đúng ngân sách, nhưng là lá đào bài tốt nhất cho bộ Phong Ấn (đã lo ở mục "lá quá mạnh"). Giới hạn 1 bản.
+- **TL-09 Đen thôi đỏ quên đi** (-50% → -5%): Rất yếu (−50%): mặt sấp mất trắng 1 lá. Sấp: bốc 1 rồi bỏ 1.
+- **TL-10 Phiên chợ đông** (+23% → -8%): Đối xứng trên giấy nhưng Hội AE ăn gấp đôi (mỗi lần triệu hồi thường là 2–3 quái), lại cho triệu hồi thường quái 5+ sao. Chỉ quái từ 4 sao trở xuống, 1 bản/bộ.
+- **TL-11 Trà xanh** (+24% → +8%): Cướp quái rồi dùng làm nguyên liệu Xyz/Link = xoá vĩnh viễn quái đối thủ từ 1 lá 3 sao (+24%). Quái bị cướp không thể dùng làm nguyên liệu.
+- **TL-E1 Thì? :)** (+36% → +6%): Nguyên liệu chỉ 4 sao + 1 sao (Mặt cười tự tìm Thì?) mà ra 3000/3000 khiêu khích, không bị phá bởi hiệu ứng ngay lượt 1 (+65%). 2500/2000, chỉ miễn phá 1 lần/lượt. Thêm tag `ca-khia` để phép "Cà khịa" gọi được (trước đây không phép Dung hợp nào gọi được lá này).
+- **TL-E2 Bạn bè xã giao** (-9% → -9%): Trùng hiệu ứng với "Rep tin nhắn" (Link-2, 2 quái, bốc 1) — đổi theo dedup #9: mỗi bên hồi 500 LP, rồi đổi thế 1 quái đối thủ; ATK 1600 → 1800 để bù.
+- **TL-E4 Hội người ổn** (+18% → +12%): Synchro chung lấy lại bài mỗi lượt (+18%). 2300/2000 → 2200/1800.
+
+### Quốc tế
+
+- **Q1 Nobody asked → Skill issue** (+64% → +14%): Vô hiệu mọi hiệu ứng quái không tốn gì (+64%). Thêm chi phí 1000 LP. Đổi tên vì là bản dịch của "Ai hỏi" (dedup #2).
+- **Q4 To be continued** (+36% → +9%): Chơi 3 bản = 3 lần thoát chết (+36%). Mỗi trận chỉ kích hoạt 1 lá có tên này.
+- **Q7 Emotional damage** (+62% → +8%): Lượt đầu đối thủ cầm 5–6 lá = 1500–1800 sát thương mỗi bản (+62%). 300 → 200 mỗi lá, tối đa 1000, mỗi lượt 1 lá có tên này.
+- **Q10 It's over 9000** (+233% → +22%): Ghép với "Đỉnh nóc kịch trần…" (xuyên thủ) đánh vào quái thủ = 9000+ sát thương, thắng ngay từ 2 lá. Lượt này đối thủ không nhận sát thương chiến đấu từ quái đó (thay cho "không tấn công trực tiếp").
+- **Q11 This is fine → Task failed successfully** (+12% → +12%): Trùng ý và tag với "Tôi ổn :)" (dedup #8). Chỉ đổi tên.
+- **Q12 Coffin dance** (-27% → +9%): Yếu (−27%). Hồi 1000 → hồi bằng ATK gốc của quái đó.
+- **Q16 Cheems** (-35% → -12%): Yếu (−35%). 500/500 → 800/800.
+- **Q18 Stonks** (+23% → -2%): Máy bốc của bộ Phong Ấn. Tối đa 3 → 2 lá.
+- **Q19 Not stonks** (-65% → -17%): Rất yếu (−59%), trong khi là lá khắc chế chính của bộ Phong Ấn. Đổi thành Bẫy Duy trì, 1 lần/lượt.
+
+### Phong Ấn
+
+- **X1 Kẻ Nhảy Múa Bị Phong Ấn**: Thắng "ngay khi" đủ 5 lá cho phép bốc–tìm liên tục trong 1 lượt rồi thắng, đối thủ không kịp đáp. Chỉ kiểm tra ở Standby Phase của bạn: đối thủ có 1 lượt để phá tay (Còn cái nịt, Not stonks, Hỏi lắm thế). Kèm: Tuyệt đối điện ảnh 1 bản, Stonks tối đa 2, Còn thở là còn gỡ / Nghỉ việc 1 lần/lượt, Thôi xong chỉ bốc khi có lá Toang.
+

@@ -1,0 +1,219 @@
+# Khoảng trống engine — những gì `effects-v1.json` cần mà kế hoạch 1 chưa có
+
+Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `docs/superpowers/plans/2026-12-01-engine-core.md` Task 2. Lá nào dùng mục dưới đây thì engine cần thêm mục đó trước khi nạp được lá.
+
+**Quy ước dùng trong effects-v1.json** (đề xuất, chưa có trong kế hoạch):
+- Action không có `target` thì tác động lên `ctx.targets` (mục tiêu chọn lúc kích hoạt qua `effect.target`).
+- `effect.from`: vùng mà hiệu ứng kích hoạt được (`hand`, `gy`; mặc định là sân). Cần cho hand trap, tự triệu hồi từ tay, hiệu ứng mộ.
+- `action.condition`: chỉ chạy action đó khi điều kiện đúng (xúc xắc, "nếu là quái Fusion"…).
+- `oncePerTurn: "name"` = giới hạn theo tên cho Phép/Bẫy ("mỗi lượt chỉ kích hoạt 1 lá có tên này"); `oncePerDuel` = 1 lần/trận.
+- `grantStatic`: trao static tạm thời (`static`, `duration`, `target` hoặc `side`).
+- Lá Extra Deck có `materials`; Pendulum có `pendulumScale` + `pendulumEffects`; Xyz dùng `rank`, Link dùng `linkRating` + `linkArrows` (theo spec mục 7). Lá Nghi lễ có `ritualSpell`.
+- Token "Thằng bạn" mang thêm `tags` để tính là quái Hội AE.
+- Id lá đổi do đổi tên: bộ lá test của kế hoạch 1 dùng `ai-hoi-trap` → nay là `bo-dep`.
+- Bộ Phong Ấn dùng trigger `standby` từ tay (luật mới, xem changelog), không dùng `checkAlways`.
+
+Đánh dấu ⏭ = có trong spec mục 7 hoặc thuộc kế hoạch 2–4 (Dung hợp/Nghi lễ/Synchro/Xyz/Pendulum/Link), không phải thiếu sót của kế hoạch 1.
+
+## Action
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `grantStatic` | 17 | Đang soạn tin…, Im lặng là vàng, Đổi trắng thay đen, Plot armor, Đỉnh nóc kịch trần bay phấp phới, Mãi đỉnh, Nói ít hiểu nhiều, Cứu, Tập hợp anh em, Đi đâu cũng có nhau, Đại ca khu phố, Ae mình cứ thế thôi, Trà xanh, Tổng tài, Ight imma head out, It's over 9000, Gigachad |
+| `detachMaterial` ⏭ | 8 | Bị lừa rồi, Đông như kiến, Hội Anh Em Cột Chèo, Đại ca khu phố, Ae mình cứ thế thôi, Tiệc tất niên, Tổng tài, Gigachad |
+| `placeInPendulumZone` | 2 | Quay xe, Cú lừa |
+| `cannotActivate` | 1 | Ai hỏi? |
+| `negateSummon` | 1 | Ý kiến hay đấy nhưng… |
+| `lookTopDeck` | 1 | Tôi biết nhưng không thể chứng minh |
+| `skipPhase` ⏭ | 1 | Đổi trắng thay đen |
+| `swapCurrentAtkWithTarget` | 1 | Quay xe 180° |
+| `fusionSummon` ⏭ | 1 | Cà khịa |
+| `ritualSummon` ⏭ | 1 | Lễ cúng deadline |
+| `attach` ⏭ | 1 | Anh em chí cốt |
+| `extraAttack` | 1 | Tới luôn bác tài |
+
+## Trường của ActionDef
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `static` | 17 | Đang soạn tin…, Im lặng là vàng, Đổi trắng thay đen, Plot armor, Đỉnh nóc kịch trần bay phấp phới, Mãi đỉnh, Nói ít hiểu nhiều, Cứu, Tập hợp anh em, Đi đâu cũng có nhau, Đại ca khu phố, Ae mình cứ thế thôi, Trà xanh, Tổng tài, Ight imma head out, It's over 9000, Gigachad |
+| `condition` | 11 | Gáy sớm, Quay đầu là bờ, Đừng tưởng bở, Khẩu nghiệp, Đỉnh nóc kịch trần bay phấp phới, Thứ Hai, Thôi xong, Tôi hỏi, 6-7, Đen thôi đỏ quên đi, Skill issue |
+| `filter` | 2 | Cà khịa, Lễ cúng deadline |
+| `optional` | 1 | Ai mượn? |
+| `chooser` | 1 | Hỏi lắm thế |
+| `then` | 1 | Tôi biết nhưng không thể chứng minh |
+| `phase` | 1 | Đổi trắng thay đen |
+| `turn` | 1 | Đổi trắng thay đen |
+| `max` | 1 | Ván này tui gánh |
+| `materialsFrom` | 1 | Cà khịa |
+| `value` | 1 | Nói ít hiểu nhiều |
+| `uses` | 1 | Nói ít hiểu nhiều |
+| `tributesFrom` | 1 | Lễ cúng deadline |
+| `from` | 1 | Anh em chí cốt |
+
+## Sự kiện (GameEventType)
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `linkSummoned` | 6 | Phòng chat bị khoá, Seen 9 giờ trước, Rep tin nhắn, Hội Đồng Không Ai Hỏi, Cú lừa, Bạn bè xã giao |
+| `usedAsMaterial` | 3 | Đang soạn tin…, Đại đại đi, Thằng bạn thân |
+| `battleDamageDealt` | 3 | Còn cái nịt, Thì? Max cấp, Còn cái nịt Tối Thượng |
+| `pendulumSummoned` | 2 | Tới công chuyện, Chọn sai nền văn minh |
+| `fusionSummoned` | 2 | Còn cái nịt Tối Thượng, Anti-fan cứng |
+| `summonAttempt` | 1 | Ý kiến hay đấy nhưng… |
+| `effectDamageIncoming` | 1 | Gậy ông đập lưng ông |
+| `damageTaken` | 1 | Ván này tui gánh |
+| `ritualSummoned` | 1 | Hồi sinh sau deadline |
+| `synchroSummoned` | 1 | Toang Toàn Tập |
+| `xyzSummoned` | 1 | Group Zalo 100 người |
+| `directAttackLethal` | 1 | To be continued |
+
+## Condition
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `damagedPlayer` | 3 | Uno Reverse, Ăn hành, Ván này tui gánh |
+| `milledTag` | 2 | Thứ Hai, Thôi xong |
+| `roll` | 2 | 6-7, Đen thôi đỏ quên đi |
+| `controlNone` | 1 | Ủa alo? |
+| `materialsInclude` | 1 | Rep tin nhắn |
+| `fromZone` | 1 | Quay xe |
+| `eventAmountAtLeast` | 1 | Ăn hành |
+| `chainLinkCardKind` | 1 | Gáy sớm |
+| `targetFromExtra` | 1 | Đừng tưởng bở |
+| `targetTag` | 1 | Đỉnh nóc kịch trần bay phấp phới |
+| `summonedFrom` | 1 | Ra đê mà ở |
+| `chainLinkCardTag` | 1 | Tôi hỏi |
+| `moreCardsThanOpponent` | 1 | Ratio |
+| `oppActivationsThisTurnEquals` | 1 | Bruh |
+| `cardsSentToGYThisTurn` | 1 | Task failed successfully |
+| `oppEffectDrawsThisTurnAtLeast` | 1 | Not stonks |
+
+## Trường Filter
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `targets` | 3 | Bộ trưởng trả lời?, Ai Hỏi – Bộ Trưởng, Gáy sớm |
+| `pendulum` | 3 | Tưởng thế nào, Quay đầu là bờ, Cú lừa |
+| `level` | 3 | Gét gô, Anh em ơi, Tẻn tẻn |
+| `monsterType` | 3 | Khẩu nghiệp, Anh em chí cốt, Tới luôn bác tài |
+| `fromZone` | 2 | Tưởng ngon, Rickroll |
+| `linkRatingMin` | 1 | Phòng chat bị khoá |
+| `notByDraw` | 1 | Hỏi lắm thế |
+| `summonedThisTurn` | 1 | Đừng tưởng bở |
+| `nthThisTurn` | 1 | Làm gì khó coi vậy trời |
+| `notSameName` | 1 | Tôi ổn :) |
+| `tuner` | 1 | Đi làm như đi đày |
+| `sameLevel` | 1 | Tập hợp anh em |
+| `isNegationEffect` | 1 | Tôi hỏi |
+| `mentions` | 1 | Mặt cười :) |
+| `hasArchetypeTag` | 1 | Gọi đồng bọn |
+| `byEffect` | 1 | Rickroll |
+
+## StaticDef
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `cannotBeDestroyed` | 2 | Plot armor, Cứu |
+| `cannotBeDestroyedByEffect` | 2 | Đại ca khu phố, Ae mình cứ thế thôi |
+| `cannotActivateTraps` | 1 | Im lặng là vàng |
+| `lockOppZonesInArrowColumns` | 1 | Không Ai Hỏi |
+| `reflectFirstEffectDamage` | 1 | Uno Reverse |
+| `noEffectDamage` | 1 | Đổi trắng thay đen |
+| `pendulumSummonedBattleIndestructibleThisTurn` | 1 | Sân khấu lật kèo |
+| `extraPendulumSummon` | 1 | Sân khấu lật kèo |
+| `reflectFirstDamageEachTurn` | 1 | Lật Kèo Vương |
+| `linkedZonesAllowPendulumFromExtra` | 1 | Thánh lật kèo |
+| `fusionSubstitute` | 1 | Gà |
+| `effectDamageBonus` | 1 | Nói ít hiểu nhiều |
+| `oppCannotBanishMyGY` | 1 | Phòng trọ 8 mét vuông |
+| `extraDeckOnlyXyz` | 1 | Tập hợp anh em |
+| `tokensCannotBeDestroyedByBattle` | 1 | Anh em bốn bể |
+| `rightScaleIs7` | 1 | 6-7 |
+| `extraNormalSummonLevel4OrLowerBothPlayers` | 1 | Phiên chợ đông |
+| `cannotBeMaterial` | 1 | Trà xanh |
+| `cannotBeDestroyedByEffectOncePerTurn` | 1 | Thì? :) |
+| `myMonstersCannotBeTargetedByOpponent` | 1 | Ight imma head out |
+| `noBattleDamageToOpponent` | 1 | It's over 9000 |
+
+## Trường của EffectDef
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `from` | 10 | Bộ trưởng trả lời?, Ủa alo?, Plot twist, Ăn hành, Chằm Zn, Deadline, Cứu, Ae mình cứ thế thôi hẹ hẹ, Tôi hỏi, Kẻ Nhảy Múa Bị Phong Ấn |
+| `oncePerTurn:"name"` | 6 | Còn thở là còn gỡ, Khẩu nghiệp, Toang rồi, Nghỉ việc, Mặt cười :), Emotional damage |
+| `materialFor` | 3 | Đang soạn tin…, Đại đại đi, Thằng bạn thân |
+| `oncePerDuel` | 2 | Đổi trắng thay đen, To be continued |
+| `filter` | 1 | Gà |
+| `chooser` | 1 | Trollface |
+
+## TargetSpec.select
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `chainLinkCard` | 4 | Bơ đẹp, Gáy sớm, Tôi hỏi, Skill issue |
+| `summonedWithMaterial` | 2 | Đang soạn tin…, Đại đại đi |
+| `attacker` | 2 | Đánh hội đồng, Dính chiêu 2 Điêu Thuyền |
+| `battleOpponent` | 1 | Chết chùm |
+| `summonedByThis` | 1 | Đi đâu cũng có nhau |
+
+## Amount.per
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `eventAmount` | 2 | Uno Reverse, Cà khịa đến cùng |
+| `materialsUsed` | 1 | Cà khịa |
+| `monstersInMyGY` | 1 | Deadline Vô Tận |
+| `materialsAttached` | 1 | Đông như kiến |
+| `eventCardBaseAtk` | 1 | Coffin dance |
+
+## Trường Amount
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `max` | 4 | Cà khịa, Deadline Vô Tận, Emotional damage, Stonks |
+| `floor` | 1 | Stonks |
+
+## Thời hạn (duration)
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `untilNextTurnEnd` | 3 | Ai hỏi?, Đổi trắng thay đen, Tưởng ngon |
+
+## Trường CardDef
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `materials` ⏭ | 30 | Seen 9 giờ trước, Rep tin nhắn, Ai Hỏi – Bộ Trưởng, Không Ai Hỏi, Hội Đồng Không Ai Hỏi, Cú lừa, Quay xe 180°, Bị lừa rồi, Lật Kèo Vương, Thánh lật kèo, Thì? Max cấp, Còn cái nịt Tối Thượng, Báo thủ vô đối, Trùm khẩu nghiệp, Anti-fan cứng, Toang Toàn Tập, Chằm Zn Cuối Tuần, Ổn mà :), Đi làm như đi đày, Deadline Vô Tận, Đông như kiến, Hội Anh Em Cột Chèo, Đại ca khu phố, Ae mình cứ thế thôi, Tiệc tất niên, Thì? :), Bạn bè xã giao, Tổng tài, Hội người ổn, Gigachad |
+| `pendulumScale` ⏭ | 10 | Quay xe, Uno Reverse, Plot twist, Hú hồn chim én, Tới công chuyện, Tôi biết nhưng không thể chứng minh, Gậy ông đập lưng ông, Chọn sai nền văn minh, 6-7, Mission failed |
+| `pendulumEffects` ⏭ | 10 | Quay xe, Uno Reverse, Plot twist, Hú hồn chim én, Tới công chuyện, Tôi biết nhưng không thể chứng minh, Gậy ông đập lưng ông, Chọn sai nền văn minh, 6-7, Mission failed |
+| `linkRating` ⏭ | 8 | Seen 9 giờ trước, Rep tin nhắn, Ai Hỏi – Bộ Trưởng, Không Ai Hỏi, Hội Đồng Không Ai Hỏi, Cú lừa, Thánh lật kèo, Bạn bè xã giao |
+| `linkArrows` ⏭ | 8 | Seen 9 giờ trước, Rep tin nhắn, Ai Hỏi – Bộ Trưởng, Không Ai Hỏi, Hội Đồng Không Ai Hỏi, Cú lừa, Thánh lật kèo, Bạn bè xã giao |
+| `rank` ⏭ | 8 | Bị lừa rồi, Đông như kiến, Hội Anh Em Cột Chèo, Đại ca khu phố, Ae mình cứ thế thôi, Tiệc tất niên, Tổng tài, Gigachad |
+| `ritualSpell` ⏭ | 2 | Cột sống của team, Hồi sinh sau deadline |
+
+## Trường token
+
+| Mục | Số lá | Lá |
+|---|---|---|
+| `tags` | 4 | Gọi hội, Thằng bạn thân, Ae đâu hết rồi, Hội Anh Em Cột Chèo |
+
+## Ưu tiên (mở khoá nhiều lá nhất)
+
+1. Action `grantStatic` — 17 lá
+2. Trường của ActionDef `static` — 17 lá
+3. Trường của ActionDef `condition` — 11 lá
+4. Trường của EffectDef `from` — 10 lá
+5. Sự kiện (GameEventType) `linkSummoned` — 6 lá
+6. Trường của EffectDef `oncePerTurn:"name"` — 6 lá
+7. TargetSpec.select `chainLinkCard` — 4 lá
+8. Trường Amount `max` — 4 lá
+9. Trường token `tags` — 4 lá
+10. Thời hạn (duration) `untilNextTurnEnd` — 3 lá
+11. Trường Filter `targets` — 3 lá
+12. Trường của EffectDef `materialFor` — 3 lá
+
+## Tóm tắt
+
+- 165 lá trong effects-v1.json; 55 lá biểu diễn được bằng đúng kiểu của kế hoạch 1 (không tính phần ⏭).
+- 110 lá cần ít nhất một mục mới ở trên.
