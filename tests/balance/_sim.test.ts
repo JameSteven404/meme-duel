@@ -1,13 +1,15 @@
 // Mô phỏng bot đấu bot theo spec §9. Chỉ chạy khi SIM=1 (lâu: ~30 phút với 500 ván/cặp).
 // SIM=1 SIM_N=500 npx vitest run tests/balance/_sim.test.ts  → ghi docs/balance/sim-v1.json
-import { writeFileSync } from 'node:fs';
+// Không dùng kiểu Node (repo chưa có @types/node): lấy env và fs qua globalThis / import động.
+const env: Record<string, string | undefined> = (globalThis as any).process?.env ?? {};
+const FS = 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { simulate, DECKS } from '../../src/game';
 
-const N = Number(process.env.SIM_N ?? 500);
+const N = Number(env.SIM_N ?? 500);
 
-describe.skipIf(!process.env.SIM)('balance sim', () => {
-  it('bot đấu bot giữa các bộ mẫu', () => {
+describe.skipIf(!env.SIM)('balance sim', () => {
+  it('bot đấu bot giữa các bộ mẫu', async () => {
     const pairs: Record<string, { a: string; b: string; n: number; winA: number; winB: number; draw: number; stuck: number; avgTurns: number }> = {};
     const deckStat: Record<string, { n: number; w: number }> = {};
     const card: Record<string, { seen: number; seenWin: number; notSeen: number; notSeenWin: number; deck: string }> = {};
@@ -40,6 +42,7 @@ describe.skipIf(!process.env.SIM)('balance sim', () => {
       .filter((x) => Math.abs(x.delta) > 10)
       .sort((a, b) => b.delta - a.delta);
     const decks = Object.fromEntries(Object.entries(deckStat).map(([k, v]) => [k, Math.round((v.w / v.n) * 1000) / 10]));
+    const { writeFileSync } = await import(/* @vite-ignore */ FS);
     writeFileSync('docs/balance/sim-v1.json', JSON.stringify({ N, decks, pairs, flagged }, null, 2));
     expect(Object.keys(pairs).length).toBeGreaterThan(0);
   }, 6 * 3600 * 1000);
