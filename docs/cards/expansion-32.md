@@ -4,7 +4,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 E
 
 **Gộp với expansion-27:** người dùng chọn gộp (2026-12-01). File này là **phần 2 của Hệ Minecraft & Roblox** ở expansion-27 (phiên ACN), không phải hệ riêng.
 - **Tag:** `khoi`, tag con `minecraft`, giống các lá MC của 27. Thêm tag con `undead` cho mob đêm. Mọi chữ "quái Minecraft" trong file này nghĩa là quái `minecraft` của Hệ Khối, gồm cả các lá MC ở 27.
-- **Token dùng chung:** Token "Khối Đất" của 27, thay cho Token Khối riêng (0/0) của bản nháp.
+- **Token dùng chung:** Token "Khối Đất" của 27, thay cho Token Khối riêng (0/0) của bản nháp. Theo luật 27, Token "Khối Đất" không làm được nguyên liệu Link, nên MN-E1, MN-E3, MN-E4 không dùng được Token.
 - **Counter dùng chung:** Khoáng trên "Bàn Chế Tạo" (MC12). Mạch Redstone đào Khoáng thay vì dùng counter riêng.
 - **Cách gọi boss dùng chung:** Dung hợp "chế tạo" qua "Bàn Chế Tạo". Warden và Ghast đổi từ Nghi lễ sang Fusion Khối; bản nháp không còn Nghi lễ.
 - **Phần 32 thêm vào hệ:** chu kỳ Ban Ngày/Ban Đêm, phe mob `undead`, và các lá Extra Link/Xyz.
@@ -42,7 +42,7 @@ Phần 32 dùng chung Khoáng, Bàn Chế Tạo và Token "Khối Đất" Đất
 | MN10 | Giường Nổ Trong Nether | Phép Thường | — | Phá mọi quái có ATK từ 1500 trở xuống của **cả hai bên**, rồi bạn mất 1000 LP. Bộ bài chỉ được có 1 bản lá này. | Ngủ trên giường trong Nether thì giường phát nổ [KĐ] |
 | MN11 | Cảm Biến Sculk | Bẫy Duy trì | — | 1 lần/lượt: khi đối thủ kích hoạt một lá, Đào 1 ("phát hiện rung động"). Nếu bạn điều khiển "Warden": Đào 2 thay vào đó. | Khối sculk phát hiện rung động [KĐ] |
 | MN12 | Cổng Nether | Phép Thường | — | Dung hợp 1 quái Fusion Khối `minecraft` từ Extra Deck, dùng nguyên liệu từ tay hoặc sân của bạn. Có thể bỏ 3 Khoáng trên "Bàn Chế Tạo" thay cho 1 nguyên liệu. Nếu gọi được "Ghast Khóc": triệu hồi 1 Token "Khối Đất". | Khung cổng obsidian [KĐ] |
-| MN13 | Warden | Fusion L10 `minecraft` | 3500/3000 | 3 quái Khối; không dùng được Token. Không thể bị chọn làm mục tiêu bởi hiệu ứng ("bị mù"). Mỗi lần đối thủ kích hoạt một lá: lá này +300 ATK tới hết lượt ("cảm nhận rung động"). | Warden mù, đánh theo tiếng động [KĐ] |
+| MN13 | Warden | Fusion L10 `minecraft` | 3500/3000 | 3 quái Khối; không dùng được Token, "Noob Vàng" hay Khoáng để thay nguyên liệu (giống Wither). Không thể bị chọn làm mục tiêu bởi hiệu ứng ("bị mù"). Mỗi lần đối thủ kích hoạt một lá: lá này +300 ATK tới hết lượt ("cảm nhận rung động"). | Warden mù, đánh theo tiếng động [KĐ] |
 | MN14 | Ghast Khóc | Fusion L7 `minecraft` | 2500/2000 | 1 quái `undead` + 1 quái Khối. Khi được Dung hợp: gây 800 sát thương cho đối thủ ("quả cầu lửa"). Ở End Phase của bạn: hồi 300 LP ("nước mắt Ghast"). | Ghast khóc ở Nether [KĐ] |
 | MN15 | Speedrun Any% | Phép Nhanh | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chỉ dùng nếu bạn có từ 3 lá Minecraft trong mộ: bốc 1 lá. Lượt này một quái Minecraft của bạn được tấn công trực tiếp. | Trào lưu speedrun Minecraft nổi cùng các YouTuber Minecraft 2020 [M3] |
 | MN16 | 2b2t — Server Không Luật Lệ | Phép Duy trì | — | Ở mỗi Standby Phase của **mỗi người chơi**, người đó chọn 1: phá 1 lá của chính mình, hoặc mất 500 LP ("vô chính phủ"). | Server 2b2t nổi tiếng không luật lệ [KĐ] |
