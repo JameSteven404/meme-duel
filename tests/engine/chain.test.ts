@@ -181,3 +181,39 @@ test('Phép đã resolve chỉ vào mộ sau khi cả chain resolve xong', () =>
   expect(r.state.players[1].gy).toContain(b);
   expect(r.state.players[0].gy).toContain(k);
 });
+
+// Phản hồi kiểu "khi kích hoạt" chỉ nối được vào link ngay dưới, không với tới link cũ hơn trong chain.
+const LINKS: CardDef[] = [...CARDS,
+  { id: 'test-plain-trap', name: 'Bẫy thường thử', kind: 'trap', subtype: 'normal', tags: [],
+    effects: [{ type: 'activate', actions: [{ type: 'damage', amount: 100, side: 'opponent' }] }] },
+  { id: 'test-quick-dmg', name: 'Phép nhanh thử', kind: 'spell', subtype: 'quickplay', tags: [],
+    effects: [{ type: 'activate', actions: [{ type: 'damage', amount: 100, side: 'opponent' }] }] }];
+
+test('ai-hoi-trap không chain được vào Phép ở CL1 khi link ngay dưới là Bẫy', () => {
+  let s = scenario({ db: LINKS, turn: 3, p0: { hand: ['test-cost-spell'], stz: [{ id: 'test-plain-trap', set: true, setTurn: 2 }] },
+    p1: { stz: [{ id: 'test-plain-trap', set: true, setTurn: 2 }, { id: 'ai-hoi-trap', set: true, setTurn: 2 }] } });
+  const [ownTrap, oppTrap, aiHoi] = [uid(s, 0, 'stz'), uid(s, 1, 'stz', 0), uid(s, 1, 'stz', 1)];
+  s = activate(s, 0, uid(s, 0, 'hand')); // CL1: Phép của P0
+  s = activate(s, 1, oppTrap); // CL2: Bẫy của chính P1
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 0 });
+  expect(canActivate({ ...s, priority: 1 }, 1, aiHoi, 0)).toBe(false); // không đè lên Bẫy của mình để với tới Phép
+  const afterPass = act(s, 0, { type: 'pass' }); // P1 không còn gì dùng được → chain resolve
+  expect(afterPass.chain).toEqual([]);
+  expect(afterPass.cards[aiHoi]).toMatchObject({ zone: 'stz', faceUp: false });
+  s = activate(s, 0, ownTrap); // CL3: Bẫy của P0
+  expect(canActivate(s, 1, aiHoi, 0)).toBe(false);
+});
+
+test('ai-hoi-trap ở CL3 phá Phép ở CL2 (link ngay dưới), không phá Phép ở CL1', () => {
+  let s = scenario({ db: LINKS, turn: 3, p0: { hand: ['test-cost-spell', 'test-quick-dmg'] },
+    p1: { stz: [{ id: 'ai-hoi-trap', set: true, setTurn: 2 }] } });
+  const [a, b, aiHoi] = [uid(s, 0, 'hand', 0), uid(s, 0, 'hand', 1), uid(s, 1, 'stz')];
+  s = activate(s, 0, a);
+  s = act(s, 1, { type: 'pass' });
+  s = activate(s, 0, b);
+  s = activate(s, 1, aiHoi);
+  expect(s.chain[2].eventCard).toBe(b); // "destroy eventCard" nhắm Phép vừa kích hoạt
+  while (s.chain.length) s = act(s, s.prompt!.player, { type: 'pass' });
+  expect(s.players[0].gy).toEqual(expect.arrayContaining([a, b]));
+  expect(s.players[1].lp).toBe(7500); // A resolve (500), B bị vô hiệu
+});

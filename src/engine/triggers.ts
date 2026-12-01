@@ -1,4 +1,4 @@
-import { continueActivation, eventMatches, modeOptions, speedOf } from './activate';
+import { continueActivation, eventMatches, modeOptions, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
@@ -62,7 +62,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   for (const a of eff.cost ?? []) events.push(...runAction(s, { source: t.uid, controller: p, targets: [], isCost: true }, a));
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: kind, player: p, card: t.uid, from: c.zone });
-  s.eventsThisStep = [...s.eventsThisStep, ...events]; // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
+  pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false,
     eventCard: t.eventCard, trigger: true });
   continueActivation(s);

@@ -17,6 +17,14 @@ export function speedOf(def: CardDef, eff: EffectDef): 1 | 2 | 3 {
 }
 
 /** Event e có khớp mẫu `when` không, nhìn từ người điều khiển p của lá uid. */
+const ACTIVATION_EVENTS = ['activated', 'activateSpell', 'activateTrap', 'activateMonsterEffect'];
+
+/** Thêm event của link mới: giữ event gốc của thời điểm (vd. attackDeclared), bỏ event kích hoạt của link cũ
+ *  để phản hồi "khi kích hoạt" chỉ nối được vào link ngay dưới. */
+export function pushLinkEvents(s: GameState, events: GameEvent[]): void {
+  s.eventsThisStep = [...s.eventsThisStep.filter(e => !ACTIVATION_EVENTS.includes(e.type)), ...events];
+}
+
 export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPattern, e: GameEvent): boolean {
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
