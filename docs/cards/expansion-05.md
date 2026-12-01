@@ -1,6 +1,6 @@
 # Meme Duel — Mở rộng 05: Trend cuối tháng 11/2026 (đã được duyệt 2026-12-01)
 
-Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
+Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **14 lá**
 
 **Phạm vi:** meme nổi trong khoảng **16/11 – 01/12/2026**, cả Việt lẫn quốc tế.
 - Tìm bằng web search chế độ "extended", và đọc trực tiếp bài #NowTrending của Advertising Vietnam bằng trình duyệt.
@@ -26,7 +26,6 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 | TN4 | Đám Tang Giả Để Nghỉ Làm Chơi GTA 6 | Toang · **Tag:** `lat-keo` | Phép Thường | — | Gửi 1 quái Toang hoặc Lật Kèo của bạn trên sân xuống mộ ("giả chết"). Ở Standby Phase kế tiếp của bạn: triệu hồi đặc biệt quái đó từ mộ hoặc từ Extra Deck ngửa (quái Pendulum), +500 ATK tới hết lượt ("đi làm lại sau kỳ nghỉ"). **Liên kết Toang × Lật Kèo.** | Một chuỗi gà rán ở Úc lên kế hoạch "đám tang giả" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng **17/11/2026** [S3] *(không ghi tên thương hiệu)* |
 | TN5 | What Was General Grant Doing On The Thermostat? | Trung lập | Bẫy Duy trì | — | Chọn 1 quái từ 2 sao trở xuống mà bạn điều khiển ("đặt lên máy điều nhiệt, khoanh đỏ"). Khi lá này còn trên sân, quái đó không thể bị chọn làm mục tiêu và không bị phá bởi hiệu ứng ("OFF LIMITS"); nó vẫn có thể bị phá bởi chiến đấu. | Cảnh phim *Diary of a Wimpy Kid: Rodrick Rules* (2011): người bố tra hỏi ai đặt tượng tướng Grant lên máy điều nhiệt. Thành trend đặt đồ chơi lên máy điều nhiệt rồi khoanh đỏ, **giữa tháng 11/2026** [S4] |
 | TN6 | I Got So Mad | Cà Khịa | Phép Nhanh | — | Khi một quái của bạn bị phá: tung 1 đồng xu. **Ngửa:** phá 1 lá đối thủ điều khiển ("tức quá bẻ đôi thanh sắt"). **Sấp:** gây 500 sát thương cho đối thủ ("tức quá xoá Candy Crush của mẹ"). | Trend kể những việc "tức quá nên đã…" phi lý. Bắt đầu 31/10, đỉnh điểm **đầu–giữa tháng 11/2026**, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5] |
-| TN7 | O Algo Keys | Brainrot `do` · **Tag:** `ai-hoi` | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tung 3 đồng xu. Mỗi mặt ngửa làm quái tấn công -500 ATK tới hết lượt ("chìa khoá rơi trúng đầu"). Lá này cũng là lá Ai Hỏi. **Liên kết Brainrot × Ai Hỏi.** | Video AI "O Algo" nói "keys" rồi bị chìa khoá rơi trúng, trend **tháng 11/2026**, sau đó nhập với "Jupiter Incident 2011" [S6] |
 | TN8 | Remember November 2026 Is Coming | Trung lập | Phép Duy trì | — | Khi kích hoạt: chọn tối đa 2 lá trong mộ của bạn. Ở Standby Phase thứ 2 của bạn kể từ khi kích hoạt: thêm các lá đó lên tay, rồi gửi lá này xuống mộ ("lời tiên tri đã thành sự thật"). | Meme gấu Bắc Cực AI "Remember November 2026" (gốc 2023), hồi sinh mạnh trong chính tháng **11/2026** [S7] |
 | TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | Q | L4 1200/2000 | Lá này không thể tấn công ở lượt được triệu hồi. Khi lá này ở thế thủ và bị tấn công: quái đã tấn công nó không thể tấn công ở lượt kế tiếp của đối thủ ("ăn no quá lây cơn buồn ngủ"). | Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] |
 | TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | Phép Thường | — | Chọn 1 quái trong bộ, cho đối thủ xem ("ra phố cho fan nghe trước bài mới"), rồi xáo bộ, đặt lá đó lên đầu bộ và bốc 1 lá. | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. |
@@ -52,6 +51,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 
 | Meme | Lý do |
 |---|---|
+| "O Algo Keys" (đã làm TN7 rồi gỡ) | Khi tìm ảnh mới phát hiện "O Algo" là nhân vật Meximutt thuộc họ Soyjak, một hình biếm hoạ người Mexico, và gây tranh cãi [S6]. Vi phạm quy tắc không đùa dựa trên sắc tộc, nên gỡ lá. |
 | "Hey Siri, tua đến đoạn…", "1 mình sống 6 cuộc đời", chú ngựa Mã Tiểu Dã, "Hù ai dợ" | Bài #NowTrending "15–30/11" có các trend này, nhưng đối chiếu Tuổi Trẻ (18/11/2025) và VOH thì đây là đợt **tháng 11/2025**, không phải 2026. Ngoài khoảng thời gian yêu cầu. |
 | 12 tấn KitKat bị trộm, các brand "báo mất hàng" | Nổi từ **27–31/3/2026**. Ngoài khoảng. |
 | Tin đồn hẹn hò Miranda Cosgrove – Awkwafina (27–28/11/2026) | Bắt nguồn từ một "blind item" bịa đặt về người thật. Làm lá là lan truyền chuyện không có thật. |

@@ -1,0 +1,502 @@
+{
+ "cards": [
+  {
+   "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi",
+   "code": "TN1",
+   "name": "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi",
+   "meme": "Clip Roblox nhân vật dắt bóng than \"in this town everybody goes out partying except me\", đăng TikTok 13/11/2026, khoảng 36 triệu view sau 6 ngày [S1]",
+   "system": "Ai Hỏi · Tag: `hoi-ae`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi",
+    "name": "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi",
+     "hoi-ae"
+    ]
+   },
+   "origin": "Clip Roblox của TikToker @larpniverse (giữa tháng 11/2026): nhân vật dắt bóng rổ, than cả thị trấn đi quẩy trừ mình (KYM: Huss Huss Huss / In This Town Everybody Goes Out Partying Except Me).",
+   "candidates": [],
+   "skip": "Không lấy được ảnh: trang KYM (knowyourmeme.com) trả 403, Tenor lỗi kết nối, imgflip không có template. Trang ngữ cảnh: https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
+   "failed": []
+  },
+  {
+   "id": "huss-huss-huss",
+   "code": "TN2",
+   "name": "Huss Huss Huss",
+   "meme": "Tiếng thở \"huss, huss, huss\" trong cùng clip, cùng bản remix funk/Jersey club ngày 15/11/2026 [S1]",
+   "system": "Hội Anh Em",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "huss-huss-huss",
+    "name": "Huss Huss Huss",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Tiếng thở 'huss, huss, huss' trong cùng clip Roblox của @larpniverse; 'huss' là từ lóng tượng thanh lan từ meme 'Huss Valley' năm 2026.",
+   "candidates": [],
+   "skip": "Không lấy được ảnh: KYM 403, Tenor lỗi kết nối; template imgflip 'Hussvaley' (b0btgp) trả 404 ở bản full. Ngữ cảnh: https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me",
+   "failed": []
+  },
+  {
+   "id": "lucia-will-appreciate-this",
+   "code": "TN3",
+   "name": "Lucia Will Appreciate This",
+   "meme": "Hộp nhiệm vụ phụ trong GTA 6 (mua đồ, mua hoa cho Lucia), bị chế thành meme từ khoảng 18/11/2026. Game ra mắt 19/11 [S2]",
+   "system": "Tổng Tài",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "lucia-will-appreciate-this",
+    "name": "Lucia Will Appreciate This",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Ảnh chụp màn hình hộp thông báo nhiệm vụ phụ GTA 6 '+♥ Lucia will appreciate this', thành template chế meme khoảng 18-19/11/2026.",
+   "candidates": [
+    {
+     "file": "lucia-will-appreciate-this-1.webp",
+     "url": "https://i.imgflip.com/b6d64s.jpg",
+     "page": "https://imgflip.com/meme/675820108/Lucia-will-appreciate-this",
+     "license": null,
+     "note": "Ảnh chụp TV bản đồ GTA 6, hộp tím có avatar Lucia và dòng '+♥ Lucia will appreciate this'; template phổ biến nhất (600+ caption). Không watermark.",
+     "seen": true,
+     "context": null,
+     "width": 1079,
+     "height": 578,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35882,
+     "dupOf": null
+    },
+    {
+     "file": "lucia-will-appreciate-this-2.webp",
+     "url": "https://i.imgflip.com/b6fl08.jpg",
+     "page": "https://imgflip.com/meme/675932696/Lucia-will-appreciate-this",
+     "license": null,
+     "note": "Bản upload trùng của cùng ảnh, dự phòng.",
+     "seen": true,
+     "context": null,
+     "width": 1079,
+     "height": 578,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37704,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dam-tang-gia-de-nghi-lam-choi-gta-6",
+   "code": "TN4",
+   "name": "Đám Tang Giả Để Nghỉ Làm Chơi GTA 6",
+   "meme": "Một chuỗi gà rán ở Úc lên kế hoạch \"đám tang giả\" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng 17/11/2026 [S3] (không ghi tên thương hiệu)",
+   "system": "Toang · Tag: `lat-keo`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "dam-tang-gia-de-nghi-lam-choi-gta-6",
+    "name": "Đám Tang Giả Để Nghỉ Làm Chơi GTA 6",
+    "kind": "spell",
+    "tags": [
+     "toang",
+     "lat-keo"
+    ]
+   },
+   "origin": "Chiêu marketing ở Úc: một chuỗi gà rán tổ chức 'đám tang giả' cho nhân vật bịa 'Ann Alibi' ngày 19/11/2026 để game thủ có cớ nghỉ làm chơi GTA 6.",
+   "candidates": [
+    {
+     "file": "dam-tang-gia-de-nghi-lam-choi-gta-6-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Four_Chinese_Flower_Coffins_from_Local_Funeral_Shop_in_Yau_Ma_Tei.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Four_Chinese_Flower_Coffins_from_Local_Funeral_Shop_in_Yau_Ma_Tei.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm: 4 cỗ quan tài sơn đỏ trong tiệm đồ tang, không có người và không có thương hiệu. Ảnh trong bài báo chỉ là screenshot GTA 6, không có cảnh đám tang.",
+     "seen": true,
+     "context": null,
+     "width": 5184,
+     "height": 2920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89616,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "what-was-general-grant-doing-on-the-thermostat",
+   "code": "TN5",
+   "name": "What Was General Grant Doing On The Thermostat?",
+   "meme": "Cảnh phim Diary of a Wimpy Kid: Rodrick Rules (2011): người bố tra hỏi ai đặt tượng tướng Grant lên máy điều nhiệt. Thành trend đặt đồ chơi lên máy điều nhiệt rồi khoanh đỏ, giữa tháng 11/2026 [S4]",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "what-was-general-grant-doing-on-the-thermostat",
+    "name": "What Was General Grant Doing On The Thermostat?",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Cảnh phim Diary of a Wimpy Kid: Rodrick Rules (2011), người bố hỏi ai đặt tượng tướng Grant lên máy điều nhiệt; thành trend giữa tháng 11/2026.",
+   "candidates": [
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Honeywell_round_thermostat.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Honeywell_round_thermostat.jpg",
+     "license": "CC BY 2.0",
+     "note": "Ảnh minh hoạ khái niệm: máy điều nhiệt tròn Honeywell trên tường gỗ. Không tìm được ảnh/khung phim gốc của meme vì KYM bị 403.",
+     "seen": true,
+     "context": null,
+     "width": 3888,
+     "height": 2592,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 67632,
+     "dupOf": null
+    },
+    {
+     "file": "what-was-general-grant-doing-on-the-thermostat-2.webp",
+     "url": "https://i.imgflip.com/6zmtud.png",
+     "page": "https://imgflip.com/meme/422648725/General-Grant",
+     "license": "Public domain (ảnh chân dung Ulysses S. Grant thời Nội chiến)",
+     "note": "Chân dung Grant đang cười, đen trắng. Ảnh nhỏ, có thể ghép lên máy điều nhiệt.",
+     "seen": true,
+     "context": null,
+     "width": 290,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26624,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "i-got-so-mad",
+   "code": "TN6",
+   "name": "I Got So Mad",
+   "meme": "Trend kể những việc \"tức quá nên đã…\" phi lý. Bắt đầu 31/10, đỉnh điểm đầu–giữa tháng 11/2026, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5]",
+   "system": "Cà Khịa",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "i-got-so-mad",
+    "name": "I Got So Mad",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Trend TikTok kể những việc phi lý mình làm khi 'tức quá', bắt đầu 31/10/2026 (@elisha67865), nổ to tháng 11/2026.",
+   "candidates": [],
+   "skip": "Trend chủ yếu là chữ kèm ảnh chế hoặc ảnh AI của người thường; không có ảnh biểu tượng. Bài giải thích của KYM bị 403.",
+   "failed": []
+  },
+  {
+   "id": "o-algo-keys",
+   "code": "TN7",
+   "name": "O Algo Keys",
+   "meme": "Video AI \"O Algo\" nói \"keys\" rồi bị chìa khoá rơi trúng, trend tháng 11/2026, sau đó nhập với \"Jupiter Incident 2011\" [S6]",
+   "system": "Brainrot `do` · Tag: `ai-hoi`",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "o-algo-keys",
+    "name": "O Algo Keys",
+    "kind": "trap",
+    "tags": [
+     "brainrot",
+     "do",
+     "ai-hoi"
+    ]
+   },
+   "origin": "Video AI nhân vật 'O Algo' (Meximutt, họ Soyjak) nói 'keys' rồi bị chìa khoá rơi trúng, tháng 11/2026.",
+   "candidates": [],
+   "skip": "Nhân vật O Algo/Meximutt là hình biếm hoạ sắc tộc (người Mexico/Hispanic) gốc từ imageboard, nhạy cảm. Cũng không tìm được ảnh cảnh 'keys' (KYM 403).",
+   "failed": []
+  },
+  {
+   "id": "remember-november-2026-is-coming",
+   "code": "TN8",
+   "name": "Remember November 2026 Is Coming",
+   "meme": "Meme gấu Bắc Cực AI \"Remember November 2026\" (gốc 2023), hồi sinh mạnh trong chính tháng 11/2026 [S7]",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "remember-november-2026-is-coming",
+    "name": "Remember November 2026 Is Coming",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Ảnh AI gấu Bắc Cực 'Polar Bear 2026' (TikTok Nga, 3/2023) hồi sinh thành 'Remember November 2026 is coming' từ 8-9/2026.",
+   "candidates": [
+    {
+     "file": "remember-november-2026-is-coming-1.webp",
+     "url": "https://i.imgflip.com/b4v0gt.jpg",
+     "page": "https://imgflip.com/i/b4v0gt",
+     "license": null,
+     "note": "Đúng ảnh gấu Bắc Cực AI ngồi trên tuyết, trời tím, rừng thông; chữ 'DOES ANYONE GET THIS YET? / REMEMBER NOVEMBER 2026'; watermark imgflip nhỏ ở góc.",
+     "seen": true,
+     "context": null,
+     "width": 672,
+     "height": 372,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32652,
+     "dupOf": null
+    },
+    {
+     "file": "remember-november-2026-is-coming-2.webp",
+     "url": "https://i.imgflip.com/b4r33a.jpg",
+     "page": "https://imgflip.com/i/b4r33a",
+     "license": null,
+     "note": "Cùng ảnh gấu, khung dọc, caption chữ ở trên ('The November 2026 polar bear is coming...').",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 572,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21728,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hon-me-sau-bua-toi-le-ta-on",
+   "code": "TN9",
+   "name": "Hôn Mê Sau Bữa Tối Lễ Tạ Ơn",
+   "meme": "Meme \"food coma\" sau Lễ Tạ Ơn 26/11/2026, tổng hợp ngày 25–30/11 [S8]",
+   "system": "Toang",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "hon-me-sau-bua-toi-le-ta-on",
+    "name": "Hôn Mê Sau Bữa Tối Lễ Tạ Ơn",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Meme 'food coma' sau bữa tối Lễ Tạ Ơn 26/11/2026.",
+   "candidates": [
+    {
+     "file": "hon-me-sau-bua-toi-le-ta-on-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Our_%28Almost_Traditional%29_Thanksgiving_Dinner.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Our_(Almost_Traditional)_Thanksgiving_Dinner.jpg",
+     "license": "CC BY 2.0",
+     "note": "Ảnh minh hoạ khái niệm: bàn tiệc Tạ Ơn đầy món, gà tây quay, khoai nghiền, nến, không có người. Template imgflip 'Food Coma' (người thường gục trên bàn) bị bỏ qua theo quy định.",
+     "seen": true,
+     "context": null,
+     "width": 2256,
+     "height": 1496,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 150790,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "son-tung-cung-phai-xuong-duong-marketing-nhac",
+   "code": "TN10",
+   "name": "Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc",
+   "meme": "Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày 29/11/2026 để quảng bá SUPERCAR [S9][S10]. Lá chỉ dùng câu nói, không chê bai.",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "son-tung-cung-phai-xuong-duong-marketing-nhac",
+    "name": "Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Câu cư dân mạng bàn tán sau khi Sơn Tùng M-TP bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày 29/11/2026 để quảng bá SUPERCAR.",
+   "candidates": [
+    {
+     "file": "son-tung-cung-phai-xuong-duong-marketing-nhac-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Son_Tung_M-TP_1_%282021%29.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Son_Tung_M-TP_1_(2021).png",
+     "license": "CC BY 3.0",
+     "note": "Sơn Tùng M-TP vest trắng hát micro cổ điển ở Honda Youth Fest 2021 (TP.HCM). Người nổi tiếng, ảnh trung tính, không phải ảnh sự kiện Nguyễn Huệ.",
+     "seen": true,
+     "context": null,
+     "width": 788,
+     "height": 1028,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33110,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "duoc-roi-di-thoi",
+   "code": "TN11",
+   "name": "Được Rồi Đi Thôi",
+   "meme": "Câu rap trong bản hợp tác Siren với tlinh, gây sốt mạng xã hội khoảng 28/11/2026 [S11]",
+   "system": "Hội Anh Em",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "duoc-roi-di-thoi",
+    "name": "Được Rồi Đi Thôi",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Câu rap trong bản hợp tác Siren với tlinh, gây sốt khoảng 28/11/2026.",
+   "candidates": [
+    {
+     "file": "duoc-roi-di-thoi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/TLINH_%E2%80%93_CF%26Y_2023_%E2%80%93_OFFICIAL_PORTRAIT_PHOTO.png",
+     "page": "https://commons.wikimedia.org/wiki/File:TLINH_%E2%80%93_CF%26Y_2023_%E2%80%93_OFFICIAL_PORTRAIT_PHOTO.png",
+     "license": "CC BY 3.0",
+     "note": "Ảnh chân dung chính thức của tlinh (CF&Y 2023): mũ len trắng đính phụ kiện, tóc tết, cánh lông trắng. Đây là ca sĩ trong bài, không phải ảnh meme.",
+     "seen": true,
+     "context": null,
+     "width": 1256,
+     "height": 1536,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 70476,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mot-ngay-tram-ho-mot-doi-doi-ta",
+   "code": "TN12",
+   "name": "Một Ngày Trăm Họ, Một Đời Đôi Ta",
+   "meme": "Trend chụp ảnh cưới lan rộng từ đầu tháng 11, Tuổi Trẻ đưa vào loạt trend tuần 13/11/2026 [S12] (nổi trước 16/11 nhưng vẫn đang nóng)",
+   "system": "Tổng Tài",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "mot-ngay-tram-ho-mot-doi-doi-ta",
+    "name": "Một Ngày Trăm Họ, Một Đời Đôi Ta",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Trend chụp ảnh cưới lan rộng từ đầu tháng 11/2026 (Tuổi Trẻ, 13/11/2026).",
+   "candidates": [
+    {
+     "file": "mot-ngay-tram-ho-mot-doi-doi-ta-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bouqet.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bouqet.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm: cặp nhẫn cưới đặt trong bông hồng cam giữa bó hoa cưới, không có người.",
+     "seen": true,
+     "context": null,
+     "width": 6000,
+     "height": 4000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77266,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tha-tim-bang-co-bap",
+   "code": "TN13",
+   "name": "Thả Tim Bằng Cơ Bắp",
+   "meme": "Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận 13/11/2026 [S12]",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "tha-tim-bang-co-bap",
+    "name": "Thả Tim Bằng Cơ Bắp",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận 13/11/2026.",
+   "candidates": [],
+   "skip": "Ảnh thật của trend là người thường; ứng viên tượng Hercules trên Commons có khoả thân lộ bộ phận nên bỏ. Không tìm thêm.",
+   "failed": []
+  },
+  {
+   "id": "khoe-profile-trong-mot-buc-anh",
+   "code": "TN14",
+   "name": "Khoe Profile Trong Một Bức Ảnh",
+   "meme": "Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha 25/11/2026 [S13]",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "khoe-profile-trong-mot-buc-anh",
+    "name": "Khoe Profile Trong Một Bức Ảnh",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Trend giới trẻ khoe thông số trong một bức ảnh để tìm người yêu trước Tết (Soha, 25/11/2026).",
+   "candidates": [],
+   "skip": "Ảnh của trend là ảnh cá nhân người thường; không có ảnh biểu tượng hay ảnh khái niệm phù hợp.",
+   "failed": []
+  },
+  {
+   "id": "philomena-cunk-hoi",
+   "code": "TN15",
+   "name": "Philomena Cunk Hỏi",
+   "meme": "Trend ghép hình nhân vật hài Philomena Cunk với câu hỏi chơi chữ ngô nghê, 24h 29/11/2026 [S14]",
+   "system": "Ai Hỏi",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "philomena-cunk-hoi",
+    "name": "Philomena Cunk Hỏi",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Philomena Cunk (Diane Morgan đóng, BBC) là nhân vật phỏng vấn hỏi ngô nghê; trend ghép ảnh Cunk với câu hỏi chơi chữ ngày 29/11/2026.",
+   "candidates": [
+    {
+     "file": "philomena-cunk-hoi-1.webp",
+     "url": "https://i.imgflip.com/a5h8pn.jpg",
+     "page": "https://imgflip.com/meme/613864283/Philomena-cunk-speech-bubble",
+     "license": null,
+     "note": "Template 'Philomena cunk speech bubble': Cunk áo dạ caro trước tàn tích La Mã, có bong bóng thoại trắng phía dưới. Rất hợp khung 'Cunk hỏi'.",
+     "seen": true,
+     "context": null,
+     "width": 869,
+     "height": 869,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49980,
+     "dupOf": null
+    },
+    {
+     "file": "philomena-cunk-hoi-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Diane_Morgan_x_Candid_Portraits_Ltd.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Diane_Morgan_x_Candid_Portraits_Ltd.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh Diane Morgan (người đóng Cunk) ở BFI Southbank, tóc đỏ, vest sọc. Có giấy phép rõ nhưng không phải tạo hình Cunk.",
+     "seen": true,
+     "context": null,
+     "width": 1330,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 59558,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
