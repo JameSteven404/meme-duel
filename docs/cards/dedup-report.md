@@ -366,6 +366,21 @@ Script trên 717 lá: tên trùng y hệt chỉ còn CK-01 / TL-E1 (tiến hoá 
 
 **Còn mở 2 cặp: 73, 74** (expansion-11 chưa đổi). `expansion-14.md` chưa commit nên chưa quét.
 
+## Lượt 17 — expansion-14.md 500BRO (27 lá, 9ce6de8), expansion-17.md VTuber (27 lá, 4f7eaa5); bản sửa 166172c
+
+**Đã đóng cặp 73 và 74** (166172c): PJ3 và PJ21 khớp đề xuất, không tạo trùng mới.
+Registry đủ 771 lá. Script: không tên mới nào trùng y hệt tên cũ. Đọc tay: không meme gốc nào dùng lại cụm đã khoá.
+
+**500BRO: không có cặp nào cần sửa.** Ba chỗ phiên viết nhờ xem đều ổn: 5B13 Bom Khói với JJ4 (khác meme, khác hiệu ứng); 5B-E1 "500 Anh Em" với các lá "anh em" của Hội AE và Mixi (tên và chức năng khác); 5B14 với BR-E6 (giảm ATK, khác hẳn lá ném bom đốt LP). Mức thấp: 5B20 với CKG13 và PJ14 (gọi từ tay rồi hứng đòn); 5B21 với DD-E5 (ép chiến đấu); 5B12 thêm một lá khoá tấn công.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 75 | AH-12 Ý kiến hay đấy nhưng…; CKG12 (đã thêm chi phí ở cặp 61) | VT22 Unicorn | c (Bẫy Phản vô hiệu việc triệu hồi, ở đây là mọi quái Fusion, không tốn gì; cùng lỗi đã sửa ở cặp 61) | Thêm chi phí bỏ 2 Stream | vừa | card-expansion |
+
+**Mức thấp (VTuber):** VT5 với DD12 (dùng Phép trong mộ đối thủ); VT14 với LK-18 (thêm lượt Pendulum Summon); VT18 với MX13 (xử lý sát thương hiệu ứng lần đầu mỗi lượt). VT2 tên chỉ có một chữ "A": engine phải so cả tên, không so chuỗi con.
+
+**Còn mở 1 cặp: 75.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

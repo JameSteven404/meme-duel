@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…) và `expansion-15.md` (28 lá: OP…), tổng 717 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…) và `expansion-17.md` (27 lá: VT…), tổng 771 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -756,3 +756,57 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Luffy Gear 5 cười: https://www.pinterest.com/pin/602637993922283335/ | OP-E3 | Gear 5: Nika Cười Ha Ha Ha | One Piece | expansion-15.md |
 | "Bow Down to Shanks": https://br.pinterest.com/pin/761812093195115114/ | OP-E4 | Bow Down to Shanks | One Piece | expansion-15.md |
 | Fan khẳng định "Sabo is alive": https://www.pinterest.com/pin/307722587010643802/ | OP-E5 | Sabo Còn Sống! | One Piece | expansion-15.md |
+| Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) | 5B1 | Bomman — Người Mìn | 500BRO | expansion-14.md |
+| Chơi chữ "Bom-man / Người Mìn" [N1] | 5B2 | Kíp Nổ | 500BRO | expansion-14.md |
+| "Người Mìn" [N1] + mìn trong game bắn súng [KĐ] | 5B3 | Mìn Úp Đường | 500BRO | expansion-14.md |
+| Súng ngắm AWP "một phát một mạng" trong CS:GO, game Bomman bình luận [KĐ][N2] | 5B4 | Một Viên AWP | 500BRO | expansion-14.md |
+| Meme "Rush B" của cộng đồng CS (chỉ lấy hai chữ "Rush B", bỏ phần chửi tục đi kèm) [KĐ] | 5B5 | Rush B Không Dừng | 500BRO | expansion-14.md |
+| Kiểu chơi "cắm góc" (camp) trong CS [KĐ] | 5B6 | Cắm Góc | 500BRO | expansion-14.md |
+| Khoảnh khắc "clutch 1v5" mà caster gào trên sóng [KĐ] | 5B7 | Clutch 1 Đánh 5 | 500BRO | expansion-14.md |
+| Bomman cùng Độ Mixi và Mimosa bình luận giải PUBG "Ao Làng" [N1] | 5B8 | Caster Giải Ao Làng | 500BRO | expansion-14.md |
+| Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi [N6] | 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | 500BRO | expansion-14.md |
+| Hành động "cài bom" của phe tấn công CS [KĐ] | 5B10 | Cài Bom | 500BRO | expansion-14.md |
+| Câu thông báo "The bomb has been planted" trong CS [KĐ] | 5B11 | Bom Đã Được Cài Đặt | 500BRO | expansion-14.md |
+| Lựu đạn choáng (flashbang) trong CS [KĐ] | 5B12 | Flash Mù Mắt | 500BRO | expansion-14.md |
+| Lựu khói (smoke) che tầm nhìn trong CS [KĐ] | 5B13 | Bom Khói | 500BRO | expansion-14.md |
+| Lựu nổ (HE grenade) trong CS [KĐ] | 5B14 | Lựu Nổ Diện Rộng | 500BRO | expansion-14.md |
+| 500Bros Studio do Bomman lập [N1][N2] | 5B15 | Studio 500Bros | 500BRO | expansion-14.md |
+| Đội hình 5 người của một đội CS [KĐ] | 5B16 | Vào Đội Hình! | 500BRO | expansion-14.md |
+| Lựu lửa (molotov) trong CS đối đầu "Chicken Gang" trong showmatch [KĐ][N7] | 5B17 | Molotov Vào Chuồng Gà | 500BRO | expansion-14.md |
+| Bomman làm caster PUBG/Valorant, "đọc" trận trước khi đội kịp ra chiêu [N1][N5] | 5B18 | Caster Đọc Trận | 500BRO | expansion-14.md |
+| Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] | 5B19 | Phân Tích Sau Trận | 500BRO | expansion-14.md |
+| Phe thủ CS "giữ site" không cho đặt bom [KĐ] | 5B20 | Giữ Site | 500BRO | expansion-14.md |
+| Showmatch 500Bros vs CKG (Valorant, 2022) và trailer "Đại chiến 2 thế giới" [N7][N8] | 5B21 | Showmatch 500Bros vs CKG | 500BRO | expansion-14.md |
+| Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] | 5B22 | Tăng 2 Để Hôm Sau | 500BRO | expansion-14.md |
+| Tên 500Bros ("500 Brothers"), đội 5 người [N2] | 5B-E1 | 500 Anh Em | 500BRO | expansion-14.md |
+| "Người Mìn" [N1][N6] | 5B-E2 | Người Mìn Phát Nổ | 500BRO | expansion-14.md |
+| Cặp caster bình luận song song [N1] | 5B-E3 | Hai Caster Một Trận | 500BRO | expansion-14.md |
+| "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] | 5B-E4 | Ace Năm Mạng | 500BRO | expansion-14.md |
+| Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] | 5B-E5 | Đại Chiến Hai Thế Giới | 500BRO | expansion-14.md |
+| Đuôi câu "peko" và kiểu cười của Usada Pekora [V2][V3] | VT1 | Peko Peko | VTuber | expansion-17.md |
+| Lời chào một chữ "a" của Gawr Gura [V3] | VT2 | A | VTuber | expansion-17.md |
+| Gura đặt ra "senpai tax" trong collab Minecraft, và lần "giết senpai" trên server Nhật [V2] | VT3 | Senpai Tax | VTuber | expansion-17.md |
+| Biệt danh "doog" và câu đòi "yubi yubi" của Inugami Korone [V2][KĐ] | VT4 | Doog | VTuber | expansion-17.md |
+| Lời chào "Ahoy!" của thuyền trưởng Houshou Marine; meme "ai muốn vào hololive phải giả giọng Marine" [V2] | VT5 | Ahoy! | VTuber | expansion-17.md |
+| "Elite" và "Elite English" của Sakura Miko; Tứ Thiên Vương trên server Minecraft [V2] | VT6 | Elite | VTuber | expansion-17.md |
+| Tiếng "Shuba shuba" của Oozora Subaru [KĐ] | VT7 | Shuba Shuba | VTuber | expansion-17.md |
+| "Comet" và biệt danh "Suicopath" của Hoshimachi Suisei [KĐ] | VT8 | Comet | VTuber | expansion-17.md |
+| Câu đính chính "I'm a fox, not a cat!" của Shirakami Fubuki [KĐ] | VT9 | I'm a Fox, Not a Cat | VTuber | expansion-17.md |
+| "Ground pound" của Amelia Watson [KĐ] | VT10 | Ground Pound | VTuber | expansion-17.md |
+| "草 / kusa" (cười trong tiếng Nhật), văn hoá chat VTuber [KĐ] | VT11 | 草 (Kusa) | VTuber | expansion-17.md |
+| Superchat và cảnh VTuber đọc tên người donate [KĐ] | VT12 | Superchat Đọc Tên | VTuber | expansion-17.md |
+| Clipper cắt và dịch khoảnh khắc stream [V1] | VT13 | Clip Cắt Đúng Lúc | VTuber | expansion-17.md |
+| Collab giữa các VTuber [V1] | VT14 | Collab | VTuber | expansion-17.md |
+| Sự kiện ra mắt model 3D [KĐ] | VT15 | Ra Mắt 3D | VTuber | expansion-17.md |
+| Khái niệm "tốt nghiệp" (graduation) trong cộng đồng VTuber, không nhắc người cụ thể [V1] | VT16 | Graduation | VTuber | expansion-17.md |
+| Màn chờ "stream starting soon" [KĐ] | VT17 | Livestream Bắt Đầu! | VTuber | expansion-17.md |
+| VTuber AI Neuro-sama và câu "Filtered." [V4] | VT18 | Neuro-sama | VTuber | expansion-17.md |
+| Tật nói "heart heart heart…" của Neuro-sama [V4] | VT19 | Heart Heart Heart | VTuber | expansion-17.md |
+| Avatar con rùa của người tạo Neuro-sama [V5] | VT20 | Con Rùa Lập Trình | VTuber | expansion-17.md |
+| VTuber hát cover bài Vocaloid trong karaoke stream [KĐ] | VT21 | Cover Bài Vocaloid | VTuber | expansion-17.md |
+| Meme fan "unicorn" trong cộng đồng VTuber [KĐ] | VT22 | Unicorn | VTuber | expansion-17.md |
+| Collab nhiều thành viên [V1] | VT-E1 | Holo Collab Lớn | VTuber | expansion-17.md |
+| Superchat mức cao nhất [KĐ] | VT-E2 | Superchat Đỏ | VTuber | expansion-17.md |
+| Concert 3D [KĐ] | VT-E3 | Đội 3D Live | VTuber | expansion-17.md |
+| Các thành viên cùng "gen" ra mắt [V1] | VT-E4 | Gen Cùng Debut | VTuber | expansion-17.md |
+| Clip dịch lan khắp mạng [V1] | VT-E5 | Clip Viral 1 Triệu View | VTuber | expansion-17.md |
