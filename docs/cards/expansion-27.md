@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 27: Hệ Minecraft & Roblox (bản nháp để duyệt)
+# Meme Duel — Mở rộng 27: Hệ Minecraft & Roblox (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: acn · Tổng: **27 lá** (22 Main + 5 Extra) · Kèm ảnh ứng viên: `public/cards/_candidates/manifest-expansion-27.json`
 

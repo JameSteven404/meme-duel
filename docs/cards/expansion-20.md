@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 20: Hệ Lướt Reels (bản nháp để duyệt)
+# Meme Duel — Mở rộng 20: Hệ Lướt Reels (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: acn · Tổng: **27 lá** (22 Main + 5 Extra)
 

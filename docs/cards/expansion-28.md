@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 28: Hệ AI & Công Nghệ (bản nháp để duyệt)
+# Meme Duel — Mở rộng 28: Hệ AI & Công Nghệ (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: acn · Tổng: **26 lá** (21 Main + 5 Extra) · Kèm ảnh ứng viên: `public/cards/_candidates/manifest-expansion-28.json`
 
