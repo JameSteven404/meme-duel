@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 10: Hệ Chiikawa (bản nháp để duyệt)
+# Meme Duel — Mở rộng 10: Hệ Chiikawa (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **25 lá** (20 Main + 5 Extra)
 

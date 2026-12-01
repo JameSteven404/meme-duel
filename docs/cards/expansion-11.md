@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 11: Hệ Project Sekai (bản nháp để duyệt)
+# Meme Duel — Mở rộng 11: Hệ Project Sekai (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **28 lá** (23 Main + 5 Extra)
 

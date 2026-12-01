@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 09: Hệ Vocaloid (bản nháp để duyệt)
+# Meme Duel — Mở rộng 09: Hệ Vocaloid (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **28 lá** (23 Main + 5 Extra)
 
