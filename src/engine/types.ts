@@ -23,12 +23,18 @@ export interface CardInst {
   properlySummoned: boolean;
   /** Nguyên liệu Xyz nằm dưới lá này (các lá ở zone 'overlay'), theo thứ tự gắn. */
   overlay: number[];
+  /** Lượt được Triệu hồi Pendulum gần nhất; reset khi rời sân. */
+  pendulumSummonedTurn: number | null;
+  /** uid nguyên liệu của lần triệu hồi Link/Synchro/Xyz/Fusion gần nhất; reset khi rời sân. */
+  summonMaterials: number[];
 }
 
 export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
   specialSummonsThisTurn: number; usedOnce: string[];
+  /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
+  pendulumSummonsThisTurn: number;
 }
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
@@ -56,7 +62,9 @@ export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes'
     /** Dung hợp/Nghi lễ lúc resolve: chọn quái → chọn tổ hợp nguyên liệu (context.sets) → chọn ô (MMZ i = i, EMZ i = 5 + i). */
-    | 'fusionMonster' | 'ritualMonster' | 'materials' | 'zone';
+    | 'fusionMonster' | 'ritualMonster' | 'materials' | 'zone'
+    /** Triệu hồi Pendulum: chọn từng quái một (rồi prompt 'zone'), chọn xong thì một cửa sổ triệu hồi chung. */
+    | 'pendulumMonster';
   options: number[]; min: number; max: number; context?: unknown;
 };
 export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;
@@ -75,8 +83,12 @@ export interface GameState {
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
   /** Triệu hồi thường/lật đang chờ cửa sổ "summoning" (chỉ Tốc độ 3). events phát khi triệu hồi thành công; negated: bị vô hiệu. */
   /** before: event đã xảy ra trước cửa sổ (nguyên liệu vào mộ), phát khi cửa sổ đóng dù thành công hay bị vô hiệu.
-   *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn. */
-  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true } | null;
+   *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn.
+   *  group: các quái khác được triệu hồi cùng lúc (Pendulum); vô hiệu thì phá cả nhóm. */
+  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true;
+    group?: { uid: number; seq: number }[] } | null;
+  /** Triệu hồi Pendulum đang chọn quái: picks đã chọn (uid + ô), current: quái đang chờ chọn ô. */
+  pendingPendulum?: { player: PlayerId; picks: { uid: number; zone: number }[]; current?: number };
   /** Triệu hồi Synchro/Xyz bằng thủ tục gốc đang hỏi prompt 'materials'/'zone' (không có chain). events: event nguyên liệu chờ phát. */
   pendingExtra?: { uid: number; method: 'synchro' | 'xyz' | 'xyzAlt'; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
@@ -95,7 +107,10 @@ export type Action =
   | { type: 'nextPhase' }
   | { type: 'pass' }
   | { type: 'respond'; promptId: number; choice: number[] }
-  /** Triệu hồi Synchro/Xyz bằng thủ tục gốc từ Extra Deck (uid lá trong Extra Deck); hỏi tiếp prompt 'materials' rồi 'zone'. */
-  | { type: 'extraSummon'; uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' };
+  /** Triệu hồi Synchro/Xyz/Link bằng thủ tục gốc từ Extra Deck (uid lá trong Extra Deck); hỏi tiếp prompt 'materials' rồi 'zone'. */
+  | { type: 'extraSummon'; uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' | 'link' }
+  /** Kích hoạt lá Pendulum trên tay vào Vùng Pendulum (stz[0] hoặc stz[4]). */
+  | { type: 'placePendulum'; uid: number; index: 0 | 4 }
+  | { type: 'pendulumSummon' };
 
 export interface DeckList { main: string[]; extra: string[] }

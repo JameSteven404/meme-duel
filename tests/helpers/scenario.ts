@@ -11,8 +11,11 @@ export interface SideSpec {
   mmz?: (MonsterSpec | null)[];
   /** emz[i] là Extra Monster Zone i (dùng chung hai bên); null để trống. */
   emz?: (MonsterSpec | null)[];
+  /** Lá Pendulum (quái) chỉ được đặt ngửa ở ô 0/4 (Vùng Pendulum). */
   stz?: ({ id: string; set?: boolean; setTurn?: number } | null)[];
   field?: string; gy?: string[]; extra?: string[];
+  /** Quái Pendulum ngửa trong Extra Deck, thêm sau `extra`. */
+  extraFaceUp?: string[];
 }
 
 /** Dựng state trực tiếp, bỏ qua kiểm tra bộ bài. deck[0] là đỉnh bộ. db mặc định là bộ lá test. */
@@ -31,6 +34,7 @@ export function scenario(spec: { db?: CardDef[]; turn?: number; turnPlayer?: Pla
     pl.lp = side.lp ?? 8000;
     for (const z of ['deck', 'hand', 'gy', 'extra'] as const)
       pl[z] = (side[z] ?? []).map(id => mk(id, z, z !== 'deck' && z !== 'extra'));
+    pl.extra.push(...(side.extraFaceUp ?? []).map(id => mk(id, 'extra', true)));
     const monster = (m: MonsterSpec, zone: 'mmz' | 'emz') => {
       const u = mk(m.id, zone, !m.faceDown);
       Object.assign(s.cards[u], { position: m.pos ?? (m.faceDown ? 'def' : 'atk'), summonedTurn: m.summonedTurn ?? null });
@@ -41,6 +45,9 @@ export function scenario(spec: { db?: CardDef[]; turn?: number; turnPlayer?: Pla
     (side.emz ?? []).forEach((m, i) => { if (m) s.emz[i] = monster(m, 'emz'); });
     (side.stz ?? []).forEach((t, i) => {
       if (!t) return;
+      const d = s.db[t.id];
+      if (d?.kind === 'monster' && !(d.pendulum && !t.set && (i === 0 || i === 4)))
+        throw new Error(`scenario: quái "${t.id}" chỉ vào ô Phép/Bẫy khi là Pendulum ngửa ở ô 0/4`);
       const u = mk(t.id, 'stz', !t.set);
       s.cards[u].setTurn = t.setTurn ?? null;
       pl.stz[i] = u;

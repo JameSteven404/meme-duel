@@ -10,6 +10,7 @@ export class DeckError extends Error { name = 'DeckError'; }
 const emptyPlayer = (): PlayerState => ({
   lp: 8000, deck: [], hand: [], mmz: [null, null, null, null, null], stz: [null, null, null, null, null], field: null,
   gy: [], banished: [], extra: [], normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [],
+  pendulumSummonsThisTurn: 0,
 });
 
 /** State trống ở main1 lượt 1; createGame và helper scenario của test đều dựng từ đây. */
@@ -29,7 +30,7 @@ export function newCard(s: GameState, defId: string, owner: PlayerId, zone: Zone
     uid, defId, owner, controller: owner, zone, faceUp, position: 'atk', setTurn: null, summonedTurn: null,
     positionChangedTurn: null, counters: 0, mods: [], equippedTo: null, token: false, negatedUntilTurn: null,
     attacksThisTurn: 0, battleIndestructibleUsedTurn: null, moveSeq: 0, controlUntil: null, properlySummoned: false,
-    overlay: [],
+    overlay: [], pendulumSummonedTurn: null, summonMaterials: [],
   };
   return uid;
 }

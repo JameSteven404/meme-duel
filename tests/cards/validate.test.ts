@@ -121,7 +121,7 @@ describe('validateCard: Synchro/Xyz', () => {
       { type: 'continuous', modifiers: [{ stat: 'atk', amount: { per: 'overlayCount', value: 300 }, filter: { self: true } }] },
     ];
     expect(errorsOf({ ...xyz, effects: fx })).toEqual([]);
-    const bad = { ...xyz, effects: [{ type: 'trigger', when: { event: 'usedAsMaterial', materialFor: 'link' } }] };
+    const bad = { ...xyz, effects: [{ type: 'trigger', when: { event: 'usedAsMaterial', materialFor: 'pendulum' } }] };
     expect(errorsOf(bad).some((e) => e.startsWith('effects[0].when.materialFor'))).toBe(true);
   });
 
@@ -129,6 +129,59 @@ describe('validateCard: Synchro/Xyz', () => {
     const ids = CARDS.map((c) => c.id);
     for (const id of ['toang-toan-tap', 'on-ma', 'dong-nhu-kien', 'hoi-ae-cot-cheo', 'tong-tai', 'dai-dai-di', 'thang-ban-than', 'ck10',
       'bd-e5', 'toang-roi', 'chan-zn', 'mat-cuoi', 'vo-tri', 'thu-hai', 'y-kien-hay'])
+      expect(ids).toContain(id);
+  });
+});
+
+describe('validateCard: Pendulum/Link', () => {
+  const link = { id: 'l', name: 'L', kind: 'monster', monsterType: 'link', linkRating: 2, linkArrows: ['bottomLeft', 'bottomRight'],
+    atk: 1500, tags: [], effects: [], linkMaterials: { min: 2, max: 2 } };
+  const pend = { ...monster, monsterType: 'effect', pendulum: true, pendulumScale: 4,
+    pendulumEffects: [{ type: 'ignition', oncePerTurn: true, actions: [{ type: 'draw', amount: 1 }] }] };
+
+  it('chấp nhận Link và Pendulum tối thiểu hợp lệ', () => {
+    expect(errorsOf(link)).toEqual([]);
+    expect(errorsOf(pend)).toEqual([]);
+  });
+
+  it('từ chối Link có def, level hoặc rank', () => {
+    expect(errorsOf({ ...link, def: 1000 }).some((e) => e.startsWith('def'))).toBe(true);
+    expect(errorsOf({ ...link, level: 2 }).some((e) => e.startsWith('level'))).toBe(true);
+    expect(errorsOf({ ...link, rank: 2 }).some((e) => e.startsWith('rank'))).toBe(true);
+  });
+
+  it('từ chối Link có số mũi tên khác linkRating, mũi tên trùng/lạ, rating ngoài 1–6, thiếu linkMaterials', () => {
+    expect(errorsOf({ ...link, linkRating: 3 }).some((e) => e.startsWith('linkArrows'))).toBe(true);
+    expect(errorsOf({ ...link, linkArrows: ['top', 'top'] }).some((e) => e.startsWith('linkArrows'))).toBe(true);
+    expect(errorsOf({ ...link, linkArrows: ['top', 'up'] }).some((e) => e.startsWith('linkArrows'))).toBe(true);
+    expect(errorsOf({ ...link, linkRating: 7 }).some((e) => e.startsWith('linkRating'))).toBe(true);
+    const { linkMaterials: _m, ...noMats } = link;
+    expect(errorsOf(noMats).some((e) => e.startsWith('linkMaterials'))).toBe(true);
+    expect(errorsOf({ ...link, linkMaterials: { min: 0 } }).some((e) => e.startsWith('linkMaterials.min'))).toBe(true);
+    expect(errorsOf({ ...link, linkMaterials: { min: 2, filter: { monsterType: 'pendulum' } } })
+      .some((e) => e.startsWith('linkMaterials.filter.monsterType'))).toBe(true);
+  });
+
+  it('từ chối linkRating/linkArrows ở lá không phải Link', () => {
+    expect(errorsOf({ ...monster, linkRating: 1 }).some((e) => e.startsWith('linkRating'))).toBe(true);
+    expect(errorsOf({ ...monster, linkArrows: ['top'] }).some((e) => e.startsWith('linkArrows'))).toBe(true);
+  });
+
+  it('từ chối pendulumScale/pendulumEffects khi thiếu pendulum: true, và Pendulum thiếu scale', () => {
+    const { pendulum: _p, ...noFlag } = pend;
+    expect(errorsOf(noFlag).some((e) => e.startsWith('pendulumScale'))).toBe(true);
+    expect(errorsOf(noFlag).some((e) => e.startsWith('pendulumEffects'))).toBe(true);
+    const { pendulumScale: _s, ...noScale } = pend;
+    expect(errorsOf(noScale).some((e) => e.startsWith('pendulumScale'))).toBe(true);
+    expect(errorsOf({ ...pend, pendulumScale: 14 }).some((e) => e.startsWith('pendulumScale'))).toBe(true);
+    expect(errorsOf({ ...pend, pendulumEffects: [{ type: 'teleport' }] }).some((e) => e.startsWith('pendulumEffects[0].type'))).toBe(true);
+  });
+
+  it('fixture có đủ các lá Pendulum/Link của kế hoạch 4', () => {
+    const ids = CARDS.map((c) => c.id);
+    for (const id of ['quay-xe', 'toi-cong-chuyen', 'chon-sai-nen-van-minh', 'toi-biet', 'mission-failed', '6-7', 'seen-9-gio',
+      'rep-tin-nhan', 'khong-ai-hoi', 'hoi-dong', 'cu-lua', 'ban-be-xa-giao', 'link-top', 'san-khau', 'ai-hoi-q', 'synchro-l7',
+      'vo-tri', 'y-kien-hay', 'ai-hoi-trap', 'chan-zn'])
       expect(ids).toContain(id);
   });
 });

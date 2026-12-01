@@ -8,6 +8,8 @@ export type CardKind = 'monster' | 'spell' | 'trap';
 export type SpellSub = 'normal' | 'continuous' | 'equip' | 'field' | 'quickplay' | 'ritual';
 export type TrapSub = 'normal' | 'continuous' | 'counter';
 export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+/** Hướng mũi tên Link nhìn từ phía người điều khiển. */
+export type LinkArrow = 'topLeft' | 'top' | 'topRight' | 'left' | 'right' | 'bottomLeft' | 'bottom' | 'bottomRight';
 
 export interface CardDef {
   id: string;
@@ -40,6 +42,14 @@ export interface CardDef {
   xyzMaterials?: { count: number; filter?: Filter; alt?: { onTopOf: Filter; condition?: Condition } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
+  /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
+  pendulumScale?: number;
+  pendulumEffects?: EffectDef[];
+  /** Quái Link: không có level/def, số mũi tên bằng linkRating. */
+  linkRating?: number;
+  linkArrows?: LinkArrow[];
+  /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -74,9 +84,9 @@ export type GameEventType =
   | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
-  | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached';
+  | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned';
 
-export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz';
+export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
 export interface EventPattern {
   event: GameEventType;
@@ -103,6 +113,12 @@ export interface Filter {
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
   notSelf?: boolean;
+  pendulum?: boolean;
+  linkRatingMin?: number;
+  /** 'effect' khớp mọi quái có effects.length > 0; các giá trị khác so khớp đúng monsterType. */
+  monsterType?: MonsterType;
+  /** Được Triệu hồi Pendulum trong lượt này. */
+  pendulumSummonedThisTurn?: boolean;
 }
 
 export interface TargetSpec {
@@ -130,7 +146,9 @@ export type ActionType =
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
-  | 'attachMaterial' | 'detachMaterial';
+  | 'attachMaterial' | 'detachMaterial'
+  /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
+  | 'placeInPendulumZone';
 
 export type ActionDef = {
   type: ActionType;
@@ -164,6 +182,8 @@ export interface Condition {
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
+  /** Đúng khi một trong các nguyên liệu đã dùng để triệu hồi lá mang hiệu ứng khớp filter. */
+  materialsInclude?: Filter;
 }
 
 export type StaticDef =
@@ -171,7 +191,10 @@ export type StaticDef =
   | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'
   | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack' | 'cannotBeDestroyedByEffect'
   /** Thay được 1 nguyên liệu Dung hợp có `id` cụ thể; không thay nguyên liệu dạng `filter`. */
-  | 'fusionSubstitute';
+  | 'fusionSubstitute'
+  /** extraPendulumSummon: thêm 1 lần Triệu hồi Pendulum mỗi lượt. rightScaleIs7: Thang của lá này tính là 7 khi ở Vùng Pendulum phải.
+   *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
+  | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

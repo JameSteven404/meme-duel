@@ -52,6 +52,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = declareAttack(s, p, a.attacker, a.target);
       break;
     case 'extraSummon':
+      if (a.method === 'link') throw new IllegalActionError('Triệu hồi Link chưa được hỗ trợ.'); // Task sau thay bằng thủ tục Link
       events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
       break;
     case 'respond':

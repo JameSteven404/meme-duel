@@ -65,7 +65,7 @@ export function moveCard(
     events.push({ type: 'leftField', player: c.controller, card: uid, from });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,
-      position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null,
+      position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
     });
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
   }
