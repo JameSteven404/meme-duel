@@ -766,6 +766,8 @@ Câu "game làm mất lá" ghi trước đây **là sai ở phạm vi**. Chạy 
 
 **Cách sửa đã chạy thử trong bộ nhớ:** đổi tên "Thì? :)" thành **"Thì? Mặt Cười"** (rút gọn đúng bằng id sẵn có `thi-mat-cuoi`). Kết quả: `parseCatalog` đủ 166 lá, hai bộ gắn ảnh đều đúng ảnh, không cần sửa code. Khi đổi cần sửa cả nơi ghi tên cũ (`card-list-v1`, `sample-cards.ts`, `effects-v1.json`, `build.mjs`, `tests/fixtures/cards.ts`, `index.json` và `manifest.json` của ảnh) rồi cập nhật registry.
 
+**Đóng lỗi A** (6e4e932, 09065f1; không đổi tên lá). Chạy lại script tái hiện trên 6e4e932: `parseCatalog` đọc đủ **1341 lá**, 0 lá bị đè, 0 dòng lỗi; "Thì? :)" lấy id `thi-mat-cuoi`; `card-images.ts` và `src/ui/gacha/images.ts` đều gắn đúng ảnh cho cả hai lá (gacha vẫn dùng id `thi-2` nội bộ nhưng không còn nhận nhầm ảnh). Chưa mở trang trên trình duyệt. Dòng số 25 trong `NUMBERS.md` đã sửa.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
