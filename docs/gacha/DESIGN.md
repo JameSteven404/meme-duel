@@ -88,12 +88,14 @@ Tóm tắt mức thưởng Like hiện tại (số chính xác xem file economy)
 | Nguồn | Like | Giới hạn |
 |---|---|---|
 | Người chơi mới | 1000 (10 pack) + bộ khởi đầu (mục 4a) | 1 lần |
-| Thắng / thua trận | 30 / 10 | tổng từ trận ≤250/ngày; đầu hàng không nhận |
+| Thắng / thua trận | 20 / 10 | tổng từ trận ≤150/ngày; đầu hàng không nhận |
 | Thắng trận đầu tiên trong ngày | +50 | 1 lần/ngày |
-| Nhiệm vụ ngày | 50 mỗi nhiệm vụ | 3/ngày |
-| Nhiệm vụ tuần, đăng nhập, Duel Pass | xem `docs/economy/DESIGN.md` | |
+| Nhiệm vụ ngày | 30 mỗi nhiệm vụ | 3/ngày |
+| Điểm danh | 20 | 1 lần/ngày |
+| Nhiệm vụ tuần | 100 Like + 50 Bụi mỗi nhiệm vụ | 3/tuần |
+| Duel Pass (28 ngày, 30 cấp, nhánh miễn phí) | tổng 480 Like / 480 Bụi / 240 Flex | 1 mùa |
 
-Tổng ~550 Like/ngày khi chơi đều 1 giờ. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
+Theo mô phỏng của phiên economy (`tests/economy/balance.test.ts`, chạy bằng mã gacha này): đủ SR/UR cho bộ một hệ mất trung vị 4 ngày (3–8 ngày). **Mèo Meme và Tổng Tài xong ngay ngày 0–1** vì hai hệ ít SR/UR (Mèo 5 SR + 1 UR, Tổng Tài 8 SR + 2 UR). Nếu muốn cân, chỉnh độ hiếm hai hệ này qua `OVERRIDE`/`ICONIC` trong `catalog.ts` — chưa làm, chờ người dùng. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
 Hằng số `EARN` trong `src/ui/gacha/gacha.ts` chỉ dùng cho các nút "giả lập" trong trang demo gacha; khi nối ví thì thưởng đi qua `src/economy/`.
 

@@ -35,7 +35,7 @@ export const FINISH_DUST_MUL: Record<Finish, number> = { base: 1, glossy: 1.5, r
 export const MAX_COPIES = 3;
 
 /** Nguồn Like cho nút giả lập của demo. Nguồn thật: src/economy/ (docs/economy/DESIGN.md); giữ số khớp với đó. */
-export const EARN = { win: 30, loss: 10, firstWin: 50, mission: 50, duelCapPerDay: 250, missionsPerDay: 3, newPlayer: 1000 };
+export const EARN = { win: 20, loss: 10, firstWin: 50, mission: 30, duelCapPerDay: 150, missionsPerDay: 3, newPlayer: 1000 };
 
 // ─────────── Pack ───────────
 export interface PackDef { id: string; name: string; blurb: string; hue: number; filter: (c: GachaCard) => boolean }
