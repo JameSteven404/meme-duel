@@ -32,7 +32,7 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 |---|---|---|---|---|---|
 | MX1 | Hí Anh Em | Q | L3 1000/1000 | Khi được triệu hồi thường: thêm 1 "Phòng Stream Của Tộc Trưởng" từ bộ lên tay. Nếu bạn bỏ qua Battle Phase lượt này ("hôm nay không live"), bốc thêm 1 lá. | Câu báo không lên sóng "Hí anh em" [S1] |
 | MX2 | Alo Vũ Hả Vũ? | Q | L4 1500/1200 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mixi từ 4 sao trở xuống từ tay ("gọi đồng đội"). | Ảnh cầm điện thoại "Alo Vũ hả Vũ": https://www.pinterest.com/pin/898960775640579694/ · ảnh gọi điện: https://www.pinterest.com/pin/1074882636078769328/ |
-| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 3 Donate hoặc trả 1000 LP (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
+| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 3 Donate (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
 | MX4 | Tưởng Thế Là Kinh À | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ triệu hồi một quái có từ 2000 ATK trở lên, lá này +800 ATK tới hết lượt kế tiếp. | Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ |
 | MX5 | Mày Tới Số Rồi À!!! | Phép Trang bị | — | Chỉ trang bị cho quái Mixi: +700 ATK ("cây chổi"). Khi quái được trang bị phá một quái của đối thủ trong chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ. | Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ |
 | MX6 | Ném Dép | Phép Nhanh | — | Chọn 1 quái của đối thủ: -1000 ATK tới hết lượt. Nếu bạn có từ 3 Donate trở lên, có thể bỏ 3 Donate để loại bỏ quái đó. | Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ |
@@ -169,7 +169,7 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 ---
 
 ## Lá mình lo bị quá mạnh
-- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 3 Donate hoặc 1000 LP.
+- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 3 Donate.
 - **CKG12:** vô hiệu và phá mọi lần triệu hồi Extra Deck.
 - **CKG-E5 + CKG1/CKG6:** hút LP liên tục, rồi mỗi lượt tháo 1 nguyên liệu để đánh thẳng.
 - **NG9 Sâu Răng + NG1/NG18/NG16:** token rời sân là đối thủ mất LP; đối thủ khó gỡ token mà không bị phạt.
