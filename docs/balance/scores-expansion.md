@@ -464,7 +464,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | RP1 | Cần Cù Thì Bù Siêng Năng | Phép normal | 500 | 620 | +24% | 2 → 1 Tín chỉ (+24%). | 470 | -6% | ổn |
 | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Phép normal | 500 | 680 | +36% | Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này. | 440 | -12% | ổn |
 | RP3 | Ngồi Chờ Một Mình | Q L4 | 2500 | 2320 | -7% | — | 2320 | -7% | ổn |
-| CQ1 | Đông Như Concert Quốc Gia | Phép normal | 500 | 210 | -58% | Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link. | 420 | -16% | yếu |
+| CQ1 | Concert quốc gia | Phép normal | 500 | 210 | -58% | Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link. | 420 | -16% | yếu |
 
 <details><summary>Chi tiết giá Mở rộng 03 — người thật (RP) và concert (CQ)</summary>
 

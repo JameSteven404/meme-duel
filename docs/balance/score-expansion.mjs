@@ -270,7 +270,7 @@ s('RP1', 'Cần Cù Thì Bù Siêng Năng', 'spell', 'normal', [P.x('2 Tín ch�
 s('RP2', 'Bánh Mì Kẹp Phô Mai Lễ Hội VIP', 'spell', 'normal', [P.mill(1), rep(P.draw(2), 0.6, 'nếu là lá Toang'), rep(P.heal(500), 0.4)],
   { text: 'Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này.', p: [P.mill(1), rep(P.draw(1), 0.6), rep(P.heal(500), 0.4)] });
 m('RP3', 'Ngồi Chờ Một Mình', 4, 1200, 1600, [rep(P.draw(1), 0.8, '~40% lượt × 2')]);
-s('CQ1', 'Đông Như Concert Quốc Gia', 'spell', 'normal', [rep(P.token(2, 150), 0.7, 'token 1 sao, không có Xyz hạng 1')],
+s('CQ1', 'Concert quốc gia', 'spell', 'normal', [rep(P.token(2, 150), 0.7, 'token 1 sao, không có Xyz hạng 1')],
   { text: 'Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link.', p: [rep(P.token(2, 300), 0.7)] });
 
 // ───────────────────────── Xuất ─────────────────────────
