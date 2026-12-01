@@ -412,7 +412,9 @@ Registry đủ 807 lá. Script: không tên mới nào trùng y hệt; "Hóng dr
 **Hai chỗ phiên viết nhờ xem:** ACN13 với CK-08 là liên kết có ghi rõ, hiệu ứng khác: chấp nhận; effect của ACN13 gọi "Hóng drama" (CK-08) nên engine phải so cả tên. ACN21 liên kết Mixi: chấp nhận.
 **Mức thấp:** ACN14 với CK-19 (phạt khi đối thủ hồi LP); ACN17 với N3 và F1-9 (giới hạn số lần kích hoạt: balance nên xem); ACN8 thêm một lá chống hiệu ứng chọn mục tiêu; ACN-E2 với CP20 (dạng Extra có chi phí tháo nguyên liệu).
 
-**Còn mở 3 cặp: 77, 78, 79.**
+**Đã đóng cả 3 cặp 77, 78, 79** (commit 17260bd): đã so bằng script trên các file bài, chỉ 3 lá này đổi hiệu ứng, khớp đề xuất, không tạo trùng mới; không đổi tên hay meme gốc nên registry giữ nguyên.
+
+**Không còn cặp nào mở trong kho 807 lá.**
 
 ## Đã gửi đề xuất
 
