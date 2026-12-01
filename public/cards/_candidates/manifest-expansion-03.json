@@ -1,0 +1,1400 @@
+{
+ "cards": [
+  {
+   "id": "bombombini-gusini",
+   "code": "BR-21",
+   "name": "Bombombini Gusini",
+   "meme": "Ngỗng chiến đấu cơ, \"em trai\" của Bombardiro [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bombombini-gusini",
+    "name": "Bombombini Gusini",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot AI 2025: ngỗng kiêm máy bay chiến đấu, 'em' của Bombardiro Crocodilo.",
+   "candidates": [
+    {
+     "file": "bombombini-gusini-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bombini_Gusini.webp",
+     "page": "https://commons.wikimedia.org/wiki/File:Bombini_Gusini.webp",
+     "license": "Public domain",
+     "note": "Ảnh AI gốc: ngỗng trắng gắn động cơ cánh quạt máy bay, đúng Bombombini Gusini.",
+     "seen": true,
+     "context": null,
+     "width": 686,
+     "height": 386,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57590,
+     "dupOf": null
+    },
+    {
+     "file": "bombombini-gusini-2.webp",
+     "url": "https://static.bitrue.com/bitrue-cms/upload/image_d2145387f7.png",
+     "page": "https://www.bitrue.com/blog/italian-brain-rot-dictionary-complete-with-illustrations",
+     "license": null,
+     "note": "Bản vẽ hoạt hình ngỗng gắn cánh/động cơ phản lực; dự phòng, không phải ảnh AI gốc.",
+     "seen": true,
+     "context": null,
+     "width": 506,
+     "height": 403,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25908,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "la-vaca-saturno-saturnita",
+   "code": "BR-22",
+   "name": "La Vaca Saturno Saturnita",
+   "meme": "Con bò mang thân sao Thổ [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "la-vaca-saturno-saturnita",
+    "name": "La Vaca Saturno Saturnita",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot AI 2025: con bò có thân là sao Thổ, đi bằng chân người.",
+   "candidates": [
+    {
+     "file": "la-vaca-saturno-saturnita-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Saturno_Saturnito.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Saturno_Saturnito.png",
+     "license": "CC BY 4.0",
+     "note": "Ảnh chụp màn hình TikTok dọc: nửa trên là bò-sao Thổ có chân người + chữ 'La Vaca Saturno Saturnita'; nửa dưới là nhân vật khác (dưa hấu) và UI TikTok -> cần crop nửa trên.",
+     "seen": true,
+     "context": null,
+     "width": 828,
+     "height": 1792,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 111816,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "trulimero-trulicina",
+   "code": "BR-23",
+   "name": "Trulimero Trulicina",
+   "meme": "Cá đầu mèo có chân người [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "trulimero-trulicina",
+    "name": "Trulimero Trulicina",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "meo"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot AI 2025: cá thân vàng, đầu mèo, bốn chân người.",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": [
+    {
+     "url": "https://bloxinformer.com/wp-content/uploads/2025/09/Trulimero-Trulicina.webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "glorbo-fruttodrillo",
+   "code": "BR-24",
+   "name": "Glorbo Fruttodrillo",
+   "meme": "Cá sấu thân quả dưa hấu [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "glorbo-fruttodrillo",
+    "name": "Glorbo Fruttodrillo",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot: cá sấu có thân là quả dưa hấu.",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": [
+    {
+     "url": "https://bloxinformer.com/wp-content/uploads/2025/09/GlorboFruttodrillo.webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "burbaloni-luliloli",
+   "code": "BR-25",
+   "name": "Burbaloni Luliloli",
+   "meme": "Chuột lang nước ngồi trong quả dừa [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "burbaloni-luliloli",
+    "name": "Burbaloni Luliloli",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot: chuột lang nước ngồi trong quả dừa.",
+   "candidates": [],
+   "skip": "Không lấy được ảnh: ảnh gốc ở i.namu.wiki trả 403, fandom bị Cloudflare chặn, không thấy trên Commons.",
+   "failed": []
+  },
+  {
+   "id": "svinino-bombondino",
+   "code": "BR-26",
+   "name": "Svinino Bombondino",
+   "meme": "Lợn hình quả bom [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "svinino-bombondino",
+    "name": "Svinino Bombondino",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "do"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot: con lợn hình quả bom.",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": [
+    {
+     "url": "https://bloxinformer.com/wp-content/uploads/2026/07/svinino-bombondino-brainrot-catch-a-brainrot.webp",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "anh-em-nem-bom",
+   "code": "BR-E6",
+   "name": "Anh Em Ném Bom",
+   "meme": "Cặp anh em Bombardiro / Bombombini [S2]",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "anh-em-nem-bom",
+    "name": "Anh Em Ném Bom",
+    "kind": "monster",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "origin": "Bombardiro Crocodilo (cá sấu-máy bay ném bom) và 'em' Bombombini Gusini (ngỗng-máy bay), Italian brainrot 2025.",
+   "candidates": [
+    {
+     "file": "anh-em-nem-bom-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Bombardiro_Crocodillo.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bombardiro_Crocodillo.jpg",
+     "license": "Public domain",
+     "note": "Ảnh AI gốc Bombardiro Crocodilo: đầu cá sấu trên thân máy bay ném bom, đang thả bom. Ghép với ảnh Bombini Gusini để thành cặp.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47882,
+     "dupOf": null
+    },
+    {
+     "file": "anh-em-nem-bom-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Bombini_Gusini.webp",
+     "page": "https://commons.wikimedia.org/wiki/File:Bombini_Gusini.webp",
+     "license": "Public domain",
+     "note": "Ảnh AI gốc Bombombini Gusini (người em). Không có ảnh chung hai nhân vật.",
+     "seen": true,
+     "context": null,
+     "width": 686,
+     "height": 386,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57590,
+     "dupOf": "bombombini-gusini"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pikachu-ngac-nhien",
+   "code": "CP1",
+   "name": "Pikachu Ngạc Nhiên",
+   "meme": "Surprised Pikachu [S5]",
+   "system": "Lật Kèo",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "pikachu-ngac-nhien",
+    "name": "Pikachu Ngạc Nhiên",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Khung hình Pikachu há miệng ngạc nhiên trong anime Pokémon, thành meme từ 2018.",
+   "candidates": [
+    {
+     "file": "pikachu-ngac-nhien-1.webp",
+     "url": "https://i.imgflip.com/2kbn1e.jpg",
+     "page": "https://imgflip.com/memetemplate/155067746/Surprised-Pikachu",
+     "license": null,
+     "note": "Template Surprised Pikachu, bản vuông lớn; phần trên có dải trắng cần crop.",
+     "seen": true,
+     "context": null,
+     "width": 1893,
+     "height": 1892,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 19032,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bot-bien-che-nhao",
+   "code": "CP2",
+   "name": "BọT bIểN cHế NhẠo",
+   "meme": "Mocking SpongeBob [S6]",
+   "system": "Cà Khịa",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bot-bien-che-nhao",
+    "name": "BọT bIểN cHế NhẠo",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Khung hình SpongeBob cúi người như gà (tập 'Little Yellow Book'), meme Mocking SpongeBob 2017.",
+   "candidates": [
+    {
+     "file": "bot-bien-che-nhao-1.webp",
+     "url": "https://i.imgflip.com/1otk96.jpg",
+     "page": "https://imgflip.com/memetemplate/102156234/Mocking-Spongebob",
+     "license": null,
+     "note": "Đúng ảnh SpongeBob cúi người, mắt lệch.",
+     "seen": true,
+     "context": null,
+     "width": 502,
+     "height": 353,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27214,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tri-tuong-tuong",
+   "code": "CP3",
+   "name": "Trí Tưởng Tượng",
+   "meme": "SpongeBob \"Imagination\" (tay vẽ cầu vồng) [S6]",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "tri-tuong-tuong",
+    "name": "Trí Tưởng Tượng",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "SpongeBob giơ tay vẽ cầu vồng 'Imagination' (tập 'Idiot Box').",
+   "candidates": [
+    {
+     "file": "tri-tuong-tuong-1.webp",
+     "url": "https://i.imgflip.com/3i7p.jpg",
+     "page": "https://imgflip.com/memetemplate/163573/Imagination-Spongebob",
+     "license": null,
+     "note": "Đúng ảnh SpongeBob giơ hai tay, cầu vồng sau lưng.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 366,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36142,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "minh-wumbo-ban-wumbo",
+   "code": "CP4",
+   "name": "Mình Wumbo, Bạn Wumbo",
+   "meme": "SpongeBob và Patrick, tập \"Wumbo\" [KĐ]",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "minh-wumbo-ban-wumbo",
+    "name": "Mình Wumbo, Bạn Wumbo",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Tập 'Mermaid Man and Barnacle Boy IV': Patrick giải thích 'I wumbo, you wumbo...' cho SpongeBob (thắt lưng chữ W).",
+   "candidates": [
+    {
+     "file": "minh-wumbo-ban-wumbo-1.webp",
+     "url": "https://i.imgflip.com/amind.jpg",
+     "page": "https://imgflip.com/memetemplate/17846761/Patrick-Wumbo",
+     "license": null,
+     "note": "Patrick cầm cây nhỏ nói với SpongeBob đeo thắt lưng chữ W, cảnh tập Wumbo.",
+     "seen": true,
+     "context": null,
+     "width": 450,
+     "height": 336,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41032,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "muc-ngoi-cua-so",
+   "code": "CP5",
+   "name": "Mực Ngồi Cửa Sổ",
+   "meme": "Squidward nhìn ra cửa sổ ghen tị [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "muc-ngoi-cua-so",
+    "name": "Mực Ngồi Cửa Sổ",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Squidward nhìn qua rèm cửa sổ thấy SpongeBob và Patrick đang chơi.",
+   "candidates": [
+    {
+     "file": "muc-ngoi-cua-so-1.webp",
+     "url": "https://i.imgflip.com/145qvv.jpg",
+     "page": "https://imgflip.com/memetemplate/Squidward-window",
+     "license": null,
+     "note": "Đúng ảnh Squidward quay lưng nhìn qua rèm, SpongeBob và Patrick bên ngoài.",
+     "seen": true,
+     "context": null,
+     "width": 598,
+     "height": 420,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36956,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "muc-dep-trai",
+   "code": "CP6",
+   "name": "Mực Đẹp Trai",
+   "meme": "Handsome Squidward [KĐ]",
+   "system": "Tổng Tài",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "muc-dep-trai",
+    "name": "Mực Đẹp Trai",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Squidward đẹp trai sau khi bị ngã đập mặt (tập 'The Two Faces of Squidward').",
+   "candidates": [
+    {
+     "file": "muc-dep-trai-1.webp",
+     "url": "https://i.imgflip.com/200b2p.jpg",
+     "page": "https://imgflip.com/memetemplate/120946705/Handsome-Squidward",
+     "license": null,
+     "note": "Bản vẽ Handsome Squidward chi tiết, có chữ ký hoạ sĩ fan góc dưới (không phải khung hình gốc).",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 963,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 33958,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ong-cua-boi-roi",
+   "code": "CP7",
+   "name": "Ông Cua Bối Rối",
+   "meme": "Confused Mr. Krabs [KĐ]",
+   "system": "Toang",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "ong-cua-boi-roi",
+    "name": "Ông Cua Bối Rối",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ông Krabs bối rối, ảnh mờ xoay (tập 'Squilliam Returns').",
+   "candidates": [
+    {
+     "file": "ong-cua-boi-roi-1.webp",
+     "url": "https://i.imgflip.com/1ltryj.jpg",
+     "page": "https://imgflip.com/memetemplate/97127371/Confused-Mr-Krabs",
+     "license": null,
+     "note": "Ông Krabs bối rối, nền mờ chuyển động, khung vuông.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32338,
+     "dupOf": null
+    },
+    {
+     "file": "ong-cua-boi-roi-2.webp",
+     "url": "https://i.imgflip.com/1ighfi.jpg",
+     "page": "https://imgflip.com/memetemplate/91468350/MrKrabs-Confused",
+     "license": null,
+     "note": "Cùng cảnh, khung ngang.",
+     "seen": true,
+     "context": null,
+     "width": 625,
+     "height": 415,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38530,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bung-tay",
+   "code": "CP8",
+   "name": "Búng Tay",
+   "meme": "Thanos snap [S7]",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bung-tay",
+    "name": "Búng Tay",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Thanos búng tay với Găng Vô Cực trong Avengers: Infinity War (2018).",
+   "candidates": [
+    {
+     "file": "bung-tay-1.webp",
+     "url": "https://i.imgflip.com/2agyqz.jpg",
+     "page": "https://imgflip.com/memetemplate/138520043/Thanos-snap",
+     "license": null,
+     "note": "Thanos giơ tay đeo găng, chuẩn bị búng tay.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 559,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25328,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "can-bang-hoan-hao",
+   "code": "CP9",
+   "name": "Cân Bằng Hoàn Hảo",
+   "meme": "\"Perfectly balanced, as all things should be\" [S7]",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "can-bang-hoan-hao",
+    "name": "Cân Bằng Hoàn Hảo",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Câu thoại của Thanos trong Avengers: Infinity War khi cầm con dao.",
+   "candidates": [
+    {
+     "file": "can-bang-hoan-hao-1.webp",
+     "url": "https://i.imgflip.com/447p3r.png",
+     "page": "https://imgflip.com/memetemplate/248942295/Thanos-Balance",
+     "license": null,
+     "note": "Hai khung: tay cầm dao 'Perfectly balanced...' và mặt Thanos '...As all things should be'. Có phụ đề sẵn.",
+     "seen": true,
+     "context": null,
+     "width": 1535,
+     "height": 1604,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 53680,
+     "dupOf": null
+    },
+    {
+     "file": "can-bang-hoan-hao-2.webp",
+     "url": "https://i.imgflip.com/3prnp0.jpg",
+     "page": "https://imgflip.com/memetemplate/224679348/thanos-perfectly-balanced-as-all-things-should-be-meme-template",
+     "license": null,
+     "note": "Cùng hai khung, không có phụ đề.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 566,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30680,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "may-lam-gi-trong-dam-lay-cua-tao",
+   "code": "CP10",
+   "name": "Mày Làm Gì Trong Đầm Lầy Của Tao?!",
+   "meme": "Shrek, \"What are you doing in my swamp?!\" [S8]",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "may-lam-gi-trong-dam-lay-cua-tao",
+    "name": "Mày Làm Gì Trong Đầm Lầy Của Tao?!",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Shrek (2001) quát 'What are you doing in my swamp?!' khi các nhân vật cổ tích tràn vào đầm lầy.",
+   "candidates": [
+    {
+     "file": "may-lam-gi-trong-dam-lay-cua-tao-1.webp",
+     "url": "https://i.imgflip.com/3rrul3.png",
+     "page": "https://imgflip.com/memetemplate/228047511/Shrek-What-are-you-doing-in-my-swamp",
+     "license": null,
+     "note": "Shrek đứng ở cửa, dang tay quát.",
+     "seen": true,
+     "context": null,
+     "width": 1122,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43202,
+     "dupOf": null
+    },
+    {
+     "file": "may-lam-gi-trong-dam-lay-cua-tao-2.webp",
+     "url": "https://i.imgflip.com/2j9jye.jpg",
+     "page": "https://imgflip.com/memetemplate/153290822/Shrek-What-are-you-doing-in-my-swamp",
+     "license": null,
+     "note": "Cận mặt Shrek há miệng quát ở cửa.",
+     "seen": true,
+     "context": null,
+     "width": 737,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30482,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chan-tinh-co-nhieu-lop",
+   "code": "CP11",
+   "name": "Chằn Tinh Có Nhiều Lớp",
+   "meme": "Shrek, \"Ogres are like onions\" [S8]",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "chan-tinh-co-nhieu-lop",
+    "name": "Chằn Tinh Có Nhiều Lớp",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Shrek (2001) giải thích cho Donkey 'Ogres are like onions' giữa cánh đồng hướng dương.",
+   "candidates": [
+    {
+     "file": "chan-tinh-co-nhieu-lop-1.webp",
+     "url": "https://i.imgflip.com/6bd30h.jpg",
+     "page": "https://imgflip.com/memetemplate/381883265/Onions-have-Layers",
+     "license": null,
+     "note": "Shrek và Donkey trên cánh đồng hướng dương, Shrek cầm hành.",
+     "seen": true,
+     "context": null,
+     "width": 734,
+     "height": 599,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 48626,
+     "dupOf": null
+    },
+    {
+     "file": "chan-tinh-co-nhieu-lop-2.webp",
+     "url": "https://i.imgflip.com/fbpyu.jpg",
+     "page": "https://imgflip.com/memetemplate/25741110/SHREK--ONIONS",
+     "license": null,
+     "note": "Cùng cảnh, nhỏ hơn.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 258,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27144,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "big-chungus",
+   "code": "CP12",
+   "name": "Big Chungus",
+   "meme": "Big Chungus [S9]",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "big-chungus",
+    "name": "Big Chungus",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Khung hình Bugs Bunny béo ú trong 'Wabbit Twouble' (1941), thành meme Big Chungus 2018.",
+   "candidates": [
+    {
+     "file": "big-chungus-1.webp",
+     "url": "https://i.imgflip.com/3gw3pc.png",
+     "page": "https://imgflip.com/memetemplate/209770176/big-chungus",
+     "license": null,
+     "note": "Bugs Bunny béo đứng, bản PNG tách nền (sticker).",
+     "seen": true,
+     "context": null,
+     "width": 626,
+     "height": 1180,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46784,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "feels-good-man",
+   "code": "CP13",
+   "name": "Feels Good Man",
+   "meme": "Pepe \"Feels good man\" (chỉ bản gốc của tác giả) [S10]",
+   "system": "Cà Khịa",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "feels-good-man",
+    "name": "Feels Good Man",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Câu 'feels good man' của Pepe trong truyện tranh Boy's Club của Matt Furie (2005).",
+   "candidates": [
+    {
+     "file": "feels-good-man-1.webp",
+     "url": "https://i.imgflip.com/5im421.png",
+     "page": "https://imgflip.com/memetemplate/333595657/Pepe-feels-good-man-Sticker",
+     "license": null,
+     "note": "Pepe giơ hai tay, áo ba lỗ xanh, bóng thoại 'feels good, man.' — đúng nét vẽ gốc Boy's Club. PNG nền trong.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76476,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ech-buon",
+   "code": "CP14",
+   "name": "Ếch Buồn",
+   "meme": "Sad Pepe [S10]",
+   "system": "Toang",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "ech-buon",
+    "name": "Ếch Buồn",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Biến thể Pepe the Frog mặt buồn (Sad Frog/Feels Bad Man).",
+   "candidates": [
+    {
+     "file": "ech-buon-1.webp",
+     "url": "https://i.imgflip.com/i3h2t.jpg",
+     "page": "https://imgflip.com/memetemplate/30395189/Sad-frog",
+     "license": null,
+     "note": "Pepe mặt buồn, mắt rưng rưng, áo xanh.",
+     "seen": true,
+     "context": null,
+     "width": 385,
+     "height": 385,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18578,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhung-do-khong-phai-viec-cua-toi",
+   "code": "CP15",
+   "name": "Nhưng Đó Không Phải Việc Của Tôi",
+   "meme": "Kermit uống trà, \"But that's none of my business\" [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "nhung-do-khong-phai-viec-cua-toi",
+    "name": "Nhưng Đó Không Phải Việc Của Tôi",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Kermit nhâm nhi trà Lipton kèm câu 'But that's none of my business' (2014).",
+   "candidates": [
+    {
+     "file": "nhung-do-khong-phai-viec-cua-toi-1.webp",
+     "url": "https://i.imgflip.com/9sw43.jpg",
+     "page": "https://imgflip.com/memetemplate/16464531/But-Thats-None-Of-My-Business",
+     "license": null,
+     "note": "Kermit uống cốc trà Lipton bên cửa sổ.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26852,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-cau-co",
+   "code": "CP16",
+   "name": "Mèo Cau Có",
+   "meme": "Grumpy Cat [S11]",
+   "system": "Mèo · Tag: `ai-hoi`",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "meo-cau-co",
+    "name": "Mèo Cau Có",
+    "kind": "monster",
+    "tags": [
+     "meo",
+     "ai-hoi"
+    ]
+   },
+   "origin": "Mèo Tardar Sauce (Grumpy Cat) với gương mặt cau có, viral 2012.",
+   "candidates": [
+    {
+     "file": "meo-cau-co-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Grumpy_Cat_%2814556024763%29_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Grumpy_Cat_(14556024763)_(cropped).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Ảnh thật Grumpy Cat được bế, mặt cau có. Tác giả Gage Skidmore.",
+     "seen": true,
+     "context": null,
+     "width": 1118,
+     "height": 1546,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 72882,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-cau-vong-banh-quy",
+   "code": "CP17",
+   "name": "Mèo Cầu Vồng Bánh Quy",
+   "meme": "Nyan Cat [KĐ]",
+   "system": "Mèo",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "meo-cau-vong-banh-quy",
+    "name": "Mèo Cầu Vồng Bánh Quy",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Nyan Cat: mèo pixel thân bánh Pop-Tart bay để lại cầu vồng (Chris Torres, 2011).",
+   "candidates": [
+    {
+     "file": "meo-cau-vong-banh-quy-1.webp",
+     "url": "https://i.imgflip.com/3xz49.jpg",
+     "page": "https://imgflip.com/memetemplate/6624009/nyan-catjpg",
+     "license": null,
+     "note": "Nyan Cat pixel kèm vệt cầu vồng trên nền xanh đêm; ảnh nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 284,
+     "height": 177,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5730,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-tom-cuoi-nham-hiem",
+   "code": "CP18",
+   "name": "Mèo Tom Cười Nham Hiểm",
+   "meme": "Tom (Tom & Jerry) cười đểu, meme Việt rất phổ biến [KĐ]",
+   "system": "Mèo",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "meo-tom-cuoi-nham-hiem",
+    "name": "Mèo Tom Cười Nham Hiểm",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Mèo Tom (Tom and Jerry) với nụ cười tự mãn, dùng nhiều trong meme Việt.",
+   "candidates": [
+    {
+     "file": "meo-tom-cuoi-nham-hiem-1.webp",
+     "url": "https://i.imgflip.com/6aysz3.png",
+     "page": "https://imgflip.com/memetemplate/381217071/tom",
+     "license": null,
+     "note": "Tom chống tay, cười mỉm tự mãn. Gần với 'cười đểu' nhưng không phải bản nhếch mép gian xảo kinh điển.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 471,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30890,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ke-gia-mao-chui-ong-thong-gio",
+   "code": "CP19",
+   "name": "Kẻ Giả Mạo Chui Ống Thông Gió",
+   "meme": "Among Us \"sus\" / kẻ giả mạo [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "ke-gia-mao-chui-ong-thong-gio",
+    "name": "Kẻ Giả Mạo Chui Ống Thông Gió",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Among Us (2018, bùng nổ 2020): kẻ giả mạo, 'sus', chui ống thông gió.",
+   "candidates": [
+    {
+     "file": "ke-gia-mao-chui-ong-thong-gio-1.webp",
+     "url": "https://i.imgflip.com/4h9r81.png",
+     "page": "https://imgflip.com/memetemplate/270873361/Among-us-red-crewmate",
+     "license": null,
+     "note": "Crewmate đỏ Among Us, PNG tách nền.",
+     "seen": true,
+     "context": null,
+     "width": 360,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12740,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phan-doi",
+   "code": "CP20",
+   "name": "Phản Đối!",
+   "meme": "\"Objection!\" (Phoenix Wright) [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "phan-doi",
+    "name": "Phản Đối!",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Phoenix Wright chỉ tay hô 'Objection!' trong loạt game Ace Attorney (Capcom).",
+   "candidates": [
+    {
+     "file": "phan-doi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Phoenix_Wright_in_Phoenix_Wright_Ace_Attorney.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Phoenix_Wright_in_Phoenix_Wright_Ace_Attorney.png",
+     "license": "CC BY 3.0",
+     "note": "Phoenix Wright đứng bục, chỉ tay về phía trước — đúng tư thế Objection (chưa có bóng chữ).",
+     "seen": true,
+     "context": null,
+     "width": 1608,
+     "height": 904,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 53966,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-nhen-chi-tay-nhau",
+   "code": "CP21",
+   "name": "Người Nhện Chỉ Tay Nhau",
+   "meme": "Spider-Man pointing at Spider-Man [S12]",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "nguoi-nhen-chi-tay-nhau",
+    "name": "Người Nhện Chỉ Tay Nhau",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Hai Người Nhện chỉ tay vào nhau, từ hoạt hình Spider-Man 1967.",
+   "candidates": [
+    {
+     "file": "nguoi-nhen-chi-tay-nhau-1.webp",
+     "url": "https://i.imgflip.com/1tkjq9.jpg",
+     "page": "https://imgflip.com/memetemplate/110133729/spiderman-pointing-at-spiderman",
+     "license": null,
+     "note": "Hai Spider-Man chỉ tay vào nhau trước xe NYPD.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36054,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "can-cu-thi-bu-sieng-nang",
+   "code": "RP1",
+   "name": "Cần Cù Thì Bù Siêng Năng",
+   "meme": "Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án.",
+   "system": "Sinh Viên",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "can-cu-thi-bu-sieng-nang",
+    "name": "Cần Cù Thì Bù Siêng Năng",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Câu 'Có làm thì mới có ăn... cần cù thì bù siêng năng' của Huấn Hoa Hồng, viral từ livestream ~2018.",
+   "candidates": [],
+   "skip": "Không có ảnh meme riêng (lá dùng câu nói); ảnh người này trên báo hiện gắn với tin khởi tố/tạm giam -> không lấy. Nên làm lá dạng chữ.",
+   "failed": []
+  },
+  {
+   "id": "banh-mi-kep-pho-mai-le-hoi-vip",
+   "code": "RP2",
+   "name": "Bánh Mì Kẹp Phô Mai Lễ Hội VIP",
+   "meme": "Bữa tối \"sang chảnh\" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống \"kỳ vọng vs thực tế\", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này.",
+   "system": "Toang",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "banh-mi-kep-pho-mai-le-hoi-vip",
+    "name": "Bánh Mì Kẹp Phô Mai Lễ Hội VIP",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Tweet của Trevor DeHaas (27/4/2017) chụp hộp xốp bánh mì kẹp phô mai + salad tại Fyre Festival.",
+   "candidates": [
+    {
+     "file": "banh-mi-kep-pho-mai-le-hoi-vip-1.webp",
+     "url": "https://www.vice.com/wp-content/uploads/sites/2/2019/04/1556537938096-fyre-fest-cheese-sandwich.png?w=2000",
+     "page": "https://www.vice.com/en/article/the-full-story-of-the-legendary-fyre-festival-cheese-sandwich/",
+     "license": null,
+     "note": "Ảnh ghép 2 nửa: trái là lều trại, phải là hộp xốp có 2 lát bánh mì + phô mai + salad (ảnh gốc) -> crop nửa phải (x 1000-2000). Không có người.",
+     "seen": true,
+     "context": null,
+     "width": 2000,
+     "height": 1125,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 91838,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ngoi-cho-mot-minh",
+   "code": "RP3",
+   "name": "Ngồi Chờ Một Mình",
+   "meme": "Meme \"Lonely Pablo\" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác \"chờ mà không ai tới\", không nhắc tới tội phạm ma tuý. [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "ngoi-cho-mot-minh",
+    "name": "Ngồi Chờ Một Mình",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Cảnh Pablo Escobar (Wagner Moura) ngồi chờ buồn chán trong phim Narcos, thành meme 'Lonely/Sad Pablo' 2017.",
+   "candidates": [
+    {
+     "file": "ngoi-cho-mot-minh-1.webp",
+     "url": "https://i.imgflip.com/1c1uej.jpg",
+     "page": "https://imgflip.com/memetemplate/80707627/Sad-Pablo-Escobar",
+     "license": null,
+     "note": "Ba khung: ngồi xích đu, ngồi bàn ăn, đứng cạnh hồ cạn — đúng meme Lonely Pablo.",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 709,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 72812,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "banh-oi",
+   "code": "RP4",
+   "name": "Bảnh Ơi",
+   "meme": "Trend gọi nhau là \"bảnh\" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. Ảnh: ảnh đời thường đeo kính đen, cười tươi. Không dùng clip \"múa quạt\".",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "banh-oi",
+    "name": "Bảnh Ơi",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Ngô Bá Khá (Khá Bảnh) tự xưng 'Bảnh' trên livestream 2018, giới trẻ gọi nhau 'bảnh'.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh đời thường đeo kính đen đã xác minh; ảnh trên báo đều gắn với tin bắt giữ/xét xử -> skip.",
+   "failed": []
+  },
+  {
+   "id": "chao-ga-nguyen-long",
+   "code": "RP5",
+   "name": "Cháo Gà Nguyên Lông",
+   "meme": "Video nồi cháo thả nguyên con gà chưa vặt lông (2020) [S19]. Ảnh: khoảnh khắc nồi cháo có con gà nguyên lông. Người làm video bị phạt hành chính (không phải án hình sự); lá chỉ cười món ăn thất bại.",
+   "system": "Toang",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "chao-ga-nguyen-long",
+    "name": "Cháo Gà Nguyên Lông",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Video 'Troll em gái, em trai ăn nồi cháo gà nguyên lông' của Hưng Vlog (9/2020), bị Sở TT&TT Bắc Giang phạt 7,5 triệu.",
+   "candidates": [],
+   "skip": "khung hình có trẻ em là người thường; cần ảnh khác chỉ có nồi cháo",
+   "failed": []
+  },
+  {
+   "id": "bugatti-mau-gi",
+   "code": "RP6",
+   "name": "Bugatti Màu Gì?",
+   "meme": "Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. Ảnh: ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này.",
+   "system": "Tổng Tài",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bugatti-mau-gi",
+    "name": "Bugatti Màu Gì?",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Tweet của Andrew Tate (27/12/2022) khoe 33 xe kèm ảnh đổ xăng Bugatti, Greta Thunberg đáp trả viral.",
+   "candidates": [],
+   "skip": "Không tìm được bản ảnh gốc đổ xăng Bugatti từ nguồn truy cập được (bài báo chỉ có ảnh chân dung ghép Greta/Tate).",
+   "failed": []
+  },
+  {
+   "id": "anh-the-dep-trai-nhat-don",
+   "code": "RP7",
+   "name": "Ảnh Thẻ Đẹp Trai Nhất Đồn",
+   "meme": "Meme \"hot felon\" (2014), ảnh chân dung mắt xanh viral [KĐ]. Ảnh: chính ảnh chân dung đó. Lá chỉ đùa về ngoại hình, không nhắc tới vụ án. Người này sau đó làm người mẫu.",
+   "system": "Trung lập",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "anh-the-dep-trai-nhat-don",
+    "name": "Ảnh Thẻ Đẹp Trai Nhất Đồn",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Ảnh chân dung (mugshot) của Jeremy Meeks do cảnh sát Stockton đăng 6/2014, viral với biệt danh 'hot felon'.",
+   "candidates": [
+    {
+     "file": "anh-the-dep-trai-nhat-don-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Jeremy_Meeks_Mug_Shot.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Jeremy_Meeks_Mug_Shot.jpg",
+     "license": "Public domain",
+     "note": "Đúng ảnh chân dung mắt xanh viral 2014 (lá ghi rõ dùng chính ảnh này). Nền xám, không có bảng số.",
+     "seen": true,
+     "context": null,
+     "width": 781,
+     "height": 957,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 96344,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giong-tram-bat-thuong",
+   "code": "RP8",
+   "name": "Giọng Trầm Bất Thường",
+   "meme": "Meme giọng trầm \"giả\" của một nữ CEO công nghệ (2019) [S20]. Ảnh: ảnh mặc áo cổ lọ đen phát biểu. Lá chỉ đùa về giọng nói, không nhắc tới vụ gian lận.",
+   "system": "Cà Khịa",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "giong-tram-bat-thuong",
+    "name": "Giọng Trầm Bất Thường",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Giọng trầm của Elizabeth Holmes (Theranos) thành meme sau phim tài liệu 'The Inventor' (2019).",
+   "candidates": [
+    {
+     "file": "giong-tram-bat-thuong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Elizabeth_Holmes_2014_%28cropped_2%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Elizabeth_Holmes_2014_(cropped_2).jpg",
+     "license": "CC BY 2.0",
+     "note": "Holmes mặc áo cổ lọ đen tại TechCrunch Disrupt 2014 (ảnh Max Morse/TechCrunch). Ảnh chân dung, không phải lúc phát biểu.",
+     "seen": true,
+     "context": null,
+     "width": 593,
+     "height": 791,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53438,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cuoi-mim-va-im-lang",
+   "code": "RP9",
+   "name": "Cười Mỉm Và Im Lặng",
+   "meme": "Loạt ảnh cười mỉm tại buổi điều trần Quốc hội Mỹ (02/2016) [S21]. Ảnh: khoảnh khắc cười mỉm trước micro. Không nhắc tới vụ án.",
+   "system": "Ai Hỏi",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "cuoi-mim-va-im-lang",
+    "name": "Cười Mỉm Và Im Lặng",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Martin Shkreli cười mỉm khi từ chối trả lời tại phiên điều trần Hạ viện Mỹ 4/2/2016.",
+   "candidates": [
+    {
+     "file": "cuoi-mim-va-im-lang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Mr._Shkreli_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mr._Shkreli_(cropped).jpg",
+     "license": "Public domain",
+     "note": "Đúng khoảnh khắc cười mỉm trước micro, biển tên 'MR.' tại phiên điều trần (ảnh của Ủy ban Giám sát Hạ viện).",
+     "seen": true,
+     "context": null,
+     "width": 924,
+     "height": 1233,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57180,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-cho-toi-cay-but-nay",
+   "code": "RP10",
+   "name": "Bán Cho Tôi Cây Bút Này",
+   "meme": "Câu \"Sell me this pen\", nổi tiếng qua một phim điện ảnh (2013) và các buổi dạy bán hàng của người được dựng thành phim [KĐ]. Ảnh: cảnh cầm cây bút trong phim. Lá đùa kỹ năng chào hàng, không nhắc tới vụ án.",
+   "system": "Tổng Tài",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "ban-cho-toi-cay-but-nay",
+    "name": "Bán Cho Tôi Cây Bút Này",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Cảnh 'Sell me this pen' trong phim The Wolf of Wall Street (2013).",
+   "candidates": [
+    {
+     "file": "ban-cho-toi-cay-but-nay-1.webp",
+     "url": "https://i.imgflip.com/3muyq0.jpg",
+     "page": "https://imgflip.com/memetemplate/219794760/Sell-me-this-pen",
+     "license": null,
+     "note": "Leonardo DiCaprio áo sơ mi trắng chìa cây bút ra.",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 299,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16212,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "concert-quoc-gia",
+   "code": "CQ1",
+   "name": "Concert quốc gia",
+   "meme": "Slang \"concert quốc gia\" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16]",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "concert-quoc-gia",
+    "name": "Concert quốc gia",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "'Concert quốc gia' — cách giới trẻ gọi các show quy mô lớn 2025 như 'Tổ quốc trong tim' (10/8/2025, SVĐ Mỹ Đình, ~50.000 khán giả).",
+   "candidates": [
+    {
+     "file": "concert-quoc-gia-1.webp",
+     "url": "https://cdn-i.vtcnews.vn/resize/1200x900/upload/2025/08/10/53110446441645506038171838355840236981672392n-23155444.jpg",
+     "page": "https://vtcnews.vn/concert-quoc-gia-la-gi-ar962516.html",
+     "license": null,
+     "note": "Toàn cảnh sân khấu Tổ quốc trong tim: pháo hoa, đèn laser, biển khán giả. Ảnh báo VTC News.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 823,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 132868,
+     "dupOf": null
+    },
+    {
+     "file": "concert-quoc-gia-2.webp",
+     "url": "https://cdn-i.vtcnews.vn/resize/1200x900/upload/2025/08/10/tuo-23201567.png",
+     "page": "https://vtcnews.vn/50-nghin-khan-gia-hat-quoc-ca-ho-vang-to-quoc-trong-tim-o-svd-my-dinh-ar959013.html",
+     "license": null,
+     "note": "Sân khấu chữ V đỏ, màn hình lời bài hát, khán giả.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 763,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 94532,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
