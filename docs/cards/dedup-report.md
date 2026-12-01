@@ -383,6 +383,18 @@ Registry đủ 771 lá. Script: không tên mới nào trùng y hệt tên cũ. 
 
 **Còn mở 1 cặp: 75.**
 
+## Lượt 18 — commit d303137 (sửa cặp 75, cân bằng Hệ Ngọt và F1, MX3)
+
+**Đã đóng cặp 75:** VT22 thêm chi phí bỏ 2 Stream. VT2 "A": phiên viết xác nhận không lá nào gọi tên này.
+**MX3 hạ xuống 2 Donate** (theo balance): vẫn chỉ tốn Donate, không có lựa chọn trả LP, nên **cặp 59 vẫn đóng**.
+So từng dòng bằng script: không lá nào đổi tên hay meme gốc, registry giữ nguyên. NG10, NG12, NG19, NG-E4, F1-9, F1-12, F1-16, F1-21: không tạo cặp mới.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 76 | Q4 To be continued | F1-6 Safety Car | c (sau cân bằng chỉ còn "trả 1000 LP: kết thúc Battle Phase"; không đòi đòn kết liễu, không giới hạn 1 lần/trận, không đòi quái F1. Trùng gần như nguyên văn CP47 bản cũ, đã đổi ở cặp 46 vì lý do này) | Chỉ dùng trong Battle Phase: tới hết lượt, không quái nào được tấn công trực tiếp và mỗi quái chỉ được tấn công 1 lần ("xe an toàn, cấm vượt") | vừa | card-expansion |
+
+**Còn mở 1 cặp: 76.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
