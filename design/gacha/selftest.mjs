@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { buildCatalog, systemNames } from '../../src/ui/gacha/catalog.ts';
 import * as G from '../../src/ui/gacha/gacha.ts';
+import { makeResolver } from '../../src/ui/gacha/images.ts';
 
 const r = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const FILES = [['v1', 'docs/card-list-v1.md'], ...readdirSync(new URL('../../docs/cards/', import.meta.url))
@@ -77,6 +78,14 @@ for (const tag of ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot'
 const st = G.fresh();
 assert.ok(G.claimStarter(st, cat, 'toang'));
 assert.ok(!G.claimStarter(st, cat, 'ai-hoi'), 'chỉ nhận 1 lần');
+
+// tra ảnh: theo id chỉ khi tên khớp; tên rút gọn trùng thì không lấy ảnh ("Thì? :)" không ăn ảnh "Thì?")
+{
+  const res = makeResolver({ thi: { name: 'Thì?', file: 'a' }, 'thi-mat-cuoi': { name: 'Thì? :)', file: 'b' }, x: { name: 'Lá X', file: 'c', code: 'Q1' } });
+  assert.equal(res({ id: 'thi-2', name: 'Thì? :)' }), null);
+  assert.equal(res({ id: 'thi', name: 'Thì?' }), 'thi', 'id có trong index và tên khớp');
+  assert.equal(res({ id: 'zz', name: 'Khác', code: 'Q1' }), 'x', 'theo mã lá');
+}
 
 // xuất / nhập
 assert.deepEqual(G.parseSave(JSON.stringify(t)).cards, t.cards);
