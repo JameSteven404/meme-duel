@@ -36,6 +36,12 @@ const manifests = import.meta.glob<{ cards: Entry[] }>('../public/cards/_candida
 const byId = new Map<string, Entry>();
 for (const path of Object.keys(manifests).sort()) for (const e of manifests[path].cards ?? []) byId.set(e.id, { ...e, candidates: e.candidates ?? [], view: e.view ?? { id: e.id, name: e.name, kind: 'monster', tags: [] } });
 const entries: Entry[] = [...byId.values()];
+// Ảnh trùng giữa các manifest khác nhau: script chỉ bắt được trùng trong một lần chạy, nên so URL gốc ở đây.
+const firstByUrl = new Map<string, string>();
+for (const e of entries) for (const c of e.candidates) {
+  const owner = firstByUrl.get(c.url);
+  if (owner && owner !== e.id) c.dupOf ??= owner; else if (!owner) firstByUrl.set(c.url, e.id);
+}
 if (!entries.length) grid.textContent = 'Chưa có manifest.json.';
 
 const choice = (e: Entry): Choice => state[e.id] ?? { status: 'pending', pick: 0 };
