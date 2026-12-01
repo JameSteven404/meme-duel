@@ -3,7 +3,7 @@
 
 > **Cân bằng:** đã áp mọi đề xuất trong `docs/balance/scores-expansion.md` (commit ff5e61c) ngày 2026-12-01; không đề xuất nào bị từ chối.
 
-Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **32 lá mới**, cộng **đổi tên 11 lá Brainrot** trong `expansion-01.md`
+Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **39 lá mới**, cộng **đổi tên 11 lá Brainrot** trong `expansion-01.md`
 
 Người dùng mở lại 4 nhóm meme trước đây bị loại:
 1. Italian Brainrot dùng tên gốc.
@@ -96,7 +96,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 
 ---
 
-## 3. Meme dựa trên người thật có án tích: xét từng meme (3 lá)
+## 3. Meme dựa trên người thật có án tích: xét từng meme (10 lá)
 
 **Nguyên tắc:**
 - Chỉ lấy câu nói hoặc tình huống đã thành meme độc lập.
@@ -109,19 +109,41 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Gửi lá trên cùng bộ xuống mộ. Nếu đó là lá Toang, bốc 1 lá. Nếu không, hồi 500 LP ("ít ra còn có bánh mì"). | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. |
 | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | Q | L4 1200/1600 | Nếu lá này là quái duy nhất bạn điều khiển và đối thủ không tấn công ở lượt của họ: ở End Phase của lượt đó, bạn bốc 1 lá. | Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] |
 
-**Đã cân nhắc nhưng loại:**
+### 3b. Mở rộng nhánh người thật (thêm 7 lá, 2026-12-01)
 
-| Meme / người | Lý do |
-|---|---|
-| Khá Bảnh (múa quạt, "lắc") | Meme gắn liền với hình ảnh dùng chất kích thích. Làm lá là cổ vũ hành vi đó. |
-| Tiến Bịp, Đường Nhuệ, Hưng Vlog | Meme xoay quanh chính hành vi phạm tội (lừa đảo, đánh người, video gây hại). Không tách ra được câu nói vô hại. |
-| Bà Phương Hằng (ngoài "Sao kê" đã có ở v1) | Các câu nói khác chủ yếu là công kích người khác, dễ thành bôi nhọ người thật. |
-| Lê Văn Luyện, Tuấn Khỉ và các vụ án mạng | Có nạn nhân thiệt mạng. Không làm dưới bất kỳ hình thức nào. |
-| Ảnh chụp lúc bị bắt (mugshot) của chính khách, ví dụ Donald Trump | Chính trị. |
-| Andrew Tate | Đang bị cáo buộc các tội liên quan tới bạo lực với phụ nữ. Meme gắn với tư tưởng kỳ thị phụ nữ. |
-| "Carole Baskin killed her husband" (Tiger King) | Meme buộc tội giết người một người chưa từng bị kết án, nên là bôi nhọ. |
-| Jeremy Meeks ("hot felon") | Meme xoay quanh ảnh bị bắt và ngoại hình của người thật. Không có câu nói hay tình huống nào tách ra được. |
-| Thêm câu khác của nhân vật ở RP1 (ngoài "Ra đê mà ở" đã có ở v1) | Phần lớn có vế sau tục tĩu. Chỉ giữ một câu sạch. |
+Người dùng muốn mở rộng nhánh này và cho phép dùng **hình ảnh** meme, không chỉ câu nói. Phiên này đã xét lại 9 meme từng loại và tìm thêm meme mới. Ranh giới vẫn giữ:
+- Chỉ đùa vào câu nói, biểu cảm, tình huống đã thành meme.
+- Không lấy tội danh hay nạn nhân làm điểm gây cười, không bịa thêm chuyện xấu, không cổ vũ phạm tội.
+
+Lá nào dùng ảnh thì cột "Meme gốc" ghi rõ khoảnh khắc nào để người dùng tự gắn.
+
+| # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|---|
+| RP4 | Bảnh Ơi | Hội AE | Q | L4 1600/1200 | Khi lá này ngửa trên sân: quái Hội AE khác của bạn +200 ATK. | Trend gọi nhau là "bảnh" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. **Ảnh:** ảnh đời thường đeo kính đen, cười tươi. **Không** dùng clip "múa quạt". |
+| RP5 | Cháo Gà Nguyên Lông | Toang | Phép Thường | — | Gửi 1 quái từ tay xuống mộ, rồi bốc 1 lá. Nếu quái đó là quái Toang, hồi 500 LP ("nấu hỏng thì cho lợn ăn"). | Video nồi cháo thả nguyên con gà chưa vặt lông (2020) [S19]. **Ảnh:** khoảnh khắc nồi cháo có con gà nguyên lông. Người làm video bị **phạt hành chính** (không phải án hình sự); lá chỉ cười món ăn thất bại. |
+| RP6 | Bugatti Màu Gì? | Tổng Tài | Phép Thường | — | Cho đối thủ xem 1 quái Tổng Tài trên tay bạn, rồi bốc 1 lá. Nếu đối thủ có lá Phép/Bẫy úp, họ có thể lật 1 lá úp của chính họ cho bạn xem để huỷ việc bốc bài ("bị đáp trả"). | Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. **Ảnh:** ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này. |
+| RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | Trung lập | Q | L4 1700/1100 | Quái của đối thủ có ATK thấp hơn hoặc bằng lá này không thể tấn công lá này ("đẹp quá không nỡ đánh"). | Meme "hot felon" (2014), ảnh chân dung mắt xanh viral [KĐ]. **Ảnh:** chính ảnh chân dung đó. Lá chỉ đùa về ngoại hình, không nhắc tới vụ án. Người này sau đó làm người mẫu. |
+| RP8 | Giọng Trầm Bất Thường | Cà Khịa | Phép Nhanh | — | Chọn 1 quái của bạn: tới hết lượt nó được coi là có tên của 1 quái bất kỳ trên sân ("giả giọng"). | Meme giọng trầm "giả" của một nữ CEO công nghệ (2019) [S20]. **Ảnh:** ảnh mặc áo cổ lọ đen phát biểu. Lá chỉ đùa về giọng nói, không nhắc tới vụ gian lận. |
+| RP9 | Cười Mỉm Và Im Lặng | Ai Hỏi | Q | L3 1100/1300 | Lá này không bị ảnh hưởng bởi hiệu ứng chọn mục tiêu của đối thủ ("xin quyền im lặng"). Khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá này: gây 300 sát thương cho họ. | Loạt ảnh cười mỉm tại buổi điều trần Quốc hội Mỹ (02/2016) [S21]. **Ảnh:** khoảnh khắc cười mỉm trước micro. Không nhắc tới vụ án. |
+| RP10 | Bán Cho Tôi Cây Bút Này | Tổng Tài | Phép Thường | — | Đối thủ chọn 1 trong 2: đưa 1 lá ngẫu nhiên trên tay cho bạn, hoặc để bạn bốc 2 lá. | Câu "Sell me this pen", nổi tiếng qua một phim điện ảnh (2013) và các buổi dạy bán hàng của người được dựng thành phim [KĐ]. **Ảnh:** cảnh cầm cây bút trong phim. Lá đùa kỹ năng chào hàng, không nhắc tới vụ án. |
+
+**Xét lại 9 meme từng loại:**
+
+| Meme / người | Kết quả | Lý do |
+|---|---|---|
+| Khá Bảnh | **Đưa vào** (RP4) | Trend "bảnh" đã thành cách xưng hô độc lập [S18]. Vẫn **loại** clip "múa quạt", vì nó gắn với hình ảnh dùng chất kích thích. |
+| Hưng Vlog | **Đưa vào** (RP5) | Chỉ bị phạt hành chính [S19], không có án hình sự. Meme là món ăn thất bại, không có nạn nhân. |
+| Andrew Tate | **Đưa vào** (RP6) | Chỉ dùng màn khoe xe. Không đụng tới các cáo buộc hình sự hay tư tưởng của người này. |
+| Jeremy Meeks | **Đưa vào** (RP7) | Meme đùa ngoại hình, và người này sau đó thành người mẫu. Không nhắc tội danh. |
+| Bà Phương Hằng (ngoài "Sao kê") | Vẫn loại | Phiên này không xác minh được câu nói nào khác vừa đã thành meme vừa không công kích người khác. Ví dụ "lùa gà" chưa có nguồn nối với người này. Gán sai là bịa. |
+| Tiến Bịp | Vẫn loại | Không tìm được câu nói hay khoảnh khắc meme cụ thể. Biệt danh của người này chính là tội danh ("bịp"). |
+| Đường Nhuệ | Vẫn loại | Các clip nổi tiếng chủ yếu là đe doạ, hành hung. Không tách ra được khoảnh khắc vô hại đã thành meme. |
+| Lê Văn Luyện, Tuấn Khỉ và các vụ án mạng | Vẫn loại | Có nạn nhân thiệt mạng. Không làm dưới bất kỳ hình thức nào. |
+| Ảnh chụp lúc bị bắt của chính khách đương nhiệm (Donald Trump) | Vẫn loại | Ảnh gắn trực tiếp với vụ án, và người này là đương kim tổng thống. Đề tài chính trị đang nóng, dễ bị đọc là lá bài chính trị. |
+| "Carole Baskin killed her husband" (Tiger King) | Vẫn loại | Người này chưa từng bị kết án. Meme là lời buộc tội giết người, nên là bôi nhọ. |
+| Joe Exotic (Tiger King) | Loại (mới xét) | Án thuê người giết người và ngược đãi động vật. Meme dính chặt với vụ án. |
+| Các rapper có án bạo lực hoặc tình dục; "snitch" của Tekashi 6ix9ine | Loại (mới xét) | Có nạn nhân. Còn meme "snitch" thì lấy chính việc khai trong vụ án làm điểm cười. |
+| Thêm câu khác của nhân vật ở RP1 (ngoài "Ra đê mà ở" đã có ở v1) | Vẫn loại | Phần lớn có vế sau tục tĩu. Chỉ giữ một câu sạch. |
 
 ---
 
@@ -158,6 +180,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 | `destroyReplacementStatLoss` | static | CP11 | Thay việc bị phá bằng việc mất ATK. |
 | `fillEmptyZonesWithTokens` | action | CQ1 | Lấp mọi ô quái trống bằng token. |
 | `chainLengthMin` | condition | CP20 | Điều kiện số khâu trong chain. |
+| `aliasName` | action | RP8 | Tới hết lượt, coi một quái như mang tên của quái khác. |
 
 ## Nguồn
 - [S2] The Tab, danh sách đầy đủ nhân vật Italian brainrot (04/2025): https://thetab.com/2025/04/24/here-is-the-full-list-from-the-bizzare-italian-brainrot-trend-thats-everywhere
@@ -173,5 +196,10 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 - [S14] NPR, người tổ chức Fyre Festival lãnh 6 năm tù (10/2018): https://www.npr.org/2018/10/11/656480640/fyre-festival-co-founder-billy-mcfarland-sentenced-in-manhattan
 - [S15] VTC News, "Concert quốc gia là gì?" (09/2025): https://vtcnews.vn/concert-quoc-gia-la-gi-ar962516.html
 - [S16] VTC News, 50 nghìn khán giả tại Mỹ Đình, trang đăng ký sập sau 9 phút: https://vtcnews.vn/50-nghin-khan-gia-hat-quoc-ca-ho-vang-to-quoc-trong-tim-o-svd-my-dinh-ar959013.html
+- [S17] Shopee Blog, trend "bảnh" bắt nguồn từ Ngô Bá Khá: https://shopee.vn/blog/?p=143493
+- [S18] Vietcetera, "Bảnh là ai mà đi đâu cũng gặp?": https://vietcetera.com/vn/banh-la-ai-ma-di-dau-cung-gap
+- [S19] PLO, xử phạt hành chính vụ video nấu gà nguyên lông: https://plo.vn/con-trai-ba-tan-vlog-bi-xu-phat-vi-video-nau-ga-nguyen-long-post592613.html
+- [S20] Daily Dot, meme giọng trầm: https://dailydot.com/elizabeth-holmes-deep-voice-twitter-memes · Know Your Meme: https://knowyourmeme.com/memes/elizabeth-holmes-theranos-fraud-case
+- [S21] CBS News, "The many smirks of …" (buổi điều trần 02/2016): https://www.cbsnews.com/pictures/martin-shkreli-on-capitol-hill
 - [KĐ] Meme kinh điển; phiên này không mở bài nguồn cụ thể.
 - *Các nguồn S5–S12 là trang Know Your Meme dựng theo đường dẫn chuẩn. Phiên này chưa mở từng trang, nên cần kiểm tra lại link.*
