@@ -97,7 +97,7 @@ Tóm tắt mức thưởng Like hiện tại (số chính xác xem file economy)
 | Nhiệm vụ tuần | 100 Like + 50 Bụi mỗi nhiệm vụ | 3/tuần |
 | Duel Pass (28 ngày, 30 cấp, nhánh miễn phí) | tổng 480 Like / 480 Bụi / 240 Flex | 1 mùa |
 
-Theo mô phỏng của phiên economy (`tests/economy/balance.test.ts`, chạy bằng mã gacha này): đủ SR/UR cho bộ một hệ mất trung vị 4 ngày (3–8 ngày). **Mèo Meme và Tổng Tài xong ngay ngày 0–1** vì hai hệ ít SR/UR (Mèo 5 SR + 1 UR, Tổng Tài 8 SR + 2 UR). Nếu muốn cân, chỉnh độ hiếm hai hệ này qua `OVERRIDE`/`ICONIC` trong `catalog.ts` — chưa làm, chờ người dùng. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
+Theo mô phỏng của phiên economy (`tests/economy/balance.test.ts`, chạy trên commit 2133a1d sau khi cân lại Mèo Meme / Tổng Tài ở mục 2), số ngày để đủ SR/UR cho bộ một hệ: Ai Hỏi 9, Sinh Viên 7, Lật Kèo 6, Cà Khịa 5, Tổng Tài 5, Mèo Meme 4, Brainrot 4, Toang 3, Hội Anh Em 3. Trung vị 5 ngày, đúng mức "~1 tuần" người dùng chọn. UR đầu tiên thường ra ngay ngày 0. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
 Hằng số `EARN` trong `src/ui/gacha/gacha.ts` chỉ dùng cho các nút "giả lập" trong trang demo gacha; khi nối ví thì thưởng đi qua `src/economy/`.
 
