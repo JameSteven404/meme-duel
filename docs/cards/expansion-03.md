@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 03: mở lại các meme từng bị loại (bản nháp để duyệt)
+# Meme Duel — Mở rộng 03: mở lại các meme từng bị loại (đã được duyệt 2026-12-01; chỉ số còn chờ cân bằng)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **32 lá mới**, cộng **đổi tên 11 lá Brainrot** trong `expansion-01.md`
 
