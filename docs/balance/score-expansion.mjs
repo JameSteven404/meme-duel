@@ -67,7 +67,7 @@ m('MEO-6', 'Mèo Chuối Khóc', 2, 600, 800, [P.x('1 counter Mạng', 300)]);
 m('MEO-7', 'Mèo Trọc Bingus', 4, 1400, 1400, [P.x('nguyên liệu Synchro quay lại sân', 400)]);
 m('MEO-8', 'Mèo Đẩy Ly Khỏi Bàn', 4, 1500, 1000, [rep(P.x('gửi 1 Phép/Bẫy ngửa xuống mộ + tự né', 500), 1.5)]);
 m('MEO-9', 'Mèo Chất Lỏng', 3, 900, 1600, [P.ssSelf(0.5)]);
-m('MEO-10', 'Mèo Ngồi Lên Laptop', 2, 700, 700, [P.x('vô hiệu 1 lần bốc bài (khắc chế Phong Ấn)', 400)]);
+m('MEO-10', 'Mèo Ngồi Lên Laptop', 2, 700, 700, [P.x('vô hiệu 1 lần bốc bài (khắc chế Phong Ấn)', 400)], { text: 'Meta: hand trap không cần Mèo, mọi bộ đều chèn → **Giới hạn 2 bản**.' });
 m('MEO-11', 'Mèo Lắc Đầu Theo Nhạc', 4, 1500, 1500, [P.x('+200/Mèo khác tên cho cả hệ (~+400 × 2 quái)', 640)], { note: '+16%: tăng mạnh khi đông Mèo; theo dõi.' });
 m('MEO-12', 'Hoàng Thượng Ngủ Trưa', 5, 1600, 1800, [P.x('thế thủ không bị chọn tấn công', 300), rep(P.recover(1), 1.5)]);
 m('MEO-13', 'Gọi Mãi Không Thèm Quay Lại', 3, 1000, 1000, [rep(P.x('vô hiệu hiệu ứng chọn mục tiêu', 360), 1.5), P.x('tự né', 100)]);
@@ -105,7 +105,7 @@ s('SV-15', 'Phao Thi', 'spell', 'equip', [P.atkSelf(800), P.x('bị phá khi đ�
 s('SV-16', 'Cô Ơi Em Ốm', 'trap', 'normal', [P.negAttack(), TC(1)], { note: 'Hơi yếu (−18%); bẫy phòng thủ rẻ, giữ.' });
 s('SV-17', 'Qua Môn', 'trap', 'normal', [rep(P.negMon(), 0.6, 'chỉ hiệu ứng chọn mục tiêu quái Nghi lễ'), TC(2)]);
 s('SV-18', 'Tạch Môn', 'trap', 'normal', [rep(P.ssDeck(), 0.9)]);
-s('SV-19', 'Mã Đề Thách Đố', 'trap', 'continuous', [P.x('giới hạn tìm bài của đối thủ', 500)], { note: 'Lá tech (−23%), khắc chế bộ tìm bài; giữ.' });
+s('SV-19', 'Mã Đề Thách Đố', 'trap', 'continuous', [P.x('giới hạn tìm bài của đối thủ', 500)], { text: 'Meta: floodgate chung, cùng Tắt Bình Luận + Cấm Sủa Bậy khoá cứng bộ combo → **Giới hạn 1 bản**.' });
 s('SV-20', 'Kiểm Tra 15 Phút Đột Xuất', 'trap', 'normal', [P.x('đối thủ chọn: bỏ 1 lá / mất 1000', 450), TC(1)]);
 x('SV-R1', 'Thủ Khoa', 'Nghi lễ L8', B.ritual(8), 3000, 2500, [P.x('miễn hiệu ứng đối thủ lượt ra sân', 300), rep(P.x('phá 1 lá (trả 3 Tín chỉ)', 100), 1.5)]);
 x('SV-R2', 'Đồ Án 10 Điểm', 'Nghi lễ L6', B.ritual(6), 2400, 2000, [rep(TC(1), 1.5), P.x('bảo vệ quái Sinh Viên khác khỏi bị tấn công', 300)]);
@@ -131,7 +131,7 @@ s('TT-12', 'Hợp Đồng Hôn Nhân Một Năm', 'spell', 'equip', [P.x('cướ
   { note: 'Vẫn +40%: lá tuyệt chiêu của hệ, đã giới hạn 1 bản/bộ (giới hạn là bản sửa). Giữ.' });
 s('TT-13', 'Thẻ Đen Không Hạn Mức', 'spell', 'continuous', [rep(P.x('Tribute Summon không cần tế (trả 1000 LP)', 350), 2), P.x('không tấn công trực tiếp', -50)]);
 s('TT-14', 'Tập Đoàn Đa Quốc Gia', 'spell', 'field', [P.atkTeam(300), rep(P.search(1), 0.75, 'chỉ khi Tribute Summon bằng 2 vật tế')]);
-s('TT-15', 'Ký Séc', 'spell', 'quickplay', [P.pay(500), P.destroy(1)], { note: 'Đã áp: trả 500 LP, mỗi lượt 1 lá có tên này. −6%, ổn.' });
+s('TT-15', 'Ký Séc', 'spell', 'quickplay', [P.pay(500), P.destroy(1)], { text: 'Meta: Phép Nhanh phá 1 lá không cần quái Tổng Tài → staple cho mọi bộ. **Giới hạn 1 bản** (giữ nguyên hiệu ứng).' });
 s('TT-16', 'Thu Mua Công Ty', 'spell', 'normal', [P.x('trả ATK (~1800)', -450), P.x('xoá 1 quái đối thủ', 550), P.x('Tribute Summon miễn phí', 500)],
   { text: 'Vẫn +20%. Thêm: quái Tổng Tài gọi bằng cách này không thể tấn công lượt đó.', p: [P.x('trả ATK (~1800)', -450), P.x('xoá 1 quái đối thủ', 550), P.x('Tribute Summon miễn phí', 500), P.x('quái gọi ra không tấn công lượt đó', -100)] });
 s('TT-17', 'Đừng Khinh Thiếu Niên Nghèo', 'trap', 'normal', [rep(P.x('Tribute Summon ở lượt đối thủ', 1000), 0.6)]);
@@ -149,7 +149,7 @@ x('TT-E5', 'Truy Thê Hoả Táng Tràng', 'Synchro L9', B.synchro(9), 3200, 240
 sec('Bổ sung hệ cũ (expansion-01 §10)');
 s('N1', 'Thả Haha', 'trap', 'counter', [P.x('vô hiệu Bẫy', 400), P.x('phá', 50)]);
 s('N2', 'Tin Nhắn Đã Thu Hồi', 'spell', 'quickplay', [P.x('lấy lại 1 Phép/Bẫy + úp ngay', 400)]);
-s('N3', 'Tắt Bình Luận', 'spell', 'continuous', [P.x('đối thủ tối đa 2 hiệu ứng quái/lượt', 600)]);
+s('N3', 'Tắt Bình Luận', 'spell', 'continuous', [P.x('đối thủ tối đa 2 hiệu ứng quái/lượt', 600)], { text: 'Meta: floodgate chung → **Giới hạn 1 bản**.' });
 m('N4', 'Hỏi Câu Nào Khó Câu Đó', 4, 1500, 1300, [P.x('vô hiệu 1 quái khi lá này còn ngửa', 500)]);
 m('N5', 'Thắng Đời', 4, 1500, 1200, [P.pend(), rep(P.atkTeam(300), 0.5), rep(P.x('đánh 2 lần', 500), 0.3)]);
 m('N6', 'Thua Đời', 3, 800, 1200, [P.pend(), rep(P.burn(1100), 0.6, 'nửa ATK quái thắng')]);
@@ -187,7 +187,7 @@ s('PN2', 'Đỡ Đòn Đẩy Hướng', 'trap', 'counter', [rep(P.x('đổi mụ
 s('PN3', 'Tam Giác Biết Tuốt', 'spell', 'normal', [P.reveal(), rep(P.discardOpp(1), 0.7, 'nếu có Phép')]);
 s('PN4', 'Keo Dán Mắt', 'spell', 'quickplay', [P.x('1 quái không tấn công 2 lượt', 400)]);
 m('PN5', 'Điện Thoại Cục Gạch Bất Tử', 2, 500, 500, [P.x('không bao giờ chết do chiến đấu', 400)]);
-s('PN6', 'Cấm Sủa Bậy', 'trap', 'continuous', [P.x('khoá hiệu ứng quái trên tay', 500)], { note: 'Lá tech (−23%); giữ.' });
+s('PN6', 'Cấm Sủa Bậy', 'trap', 'continuous', [P.x('khoá hiệu ứng quái trên tay', 500)], { text: 'Meta: floodgate chung → **Giới hạn 1 bản**.' });
 s('PN7', 'Rơi Não', 'spell', 'normal', [P.recover(1)],
   { text: 'Yếu (−30%) sau khi cấm lấy lá giới hạn 1 bản và khoá tên lá đó lượt này. Thêm: "Nếu bạn điều khiển quái Toang, thêm tối đa 2 Phép khác tên".', p: [P.recover(1), rep(P.recover(1), 0.5)] });
 s('PN8', 'Né Cực Mạnh', 'spell', 'quickplay', [P.negAttack(), rep(P.draw(1), 0.5)]);
@@ -270,7 +270,8 @@ m('DO1', '"Doraemon Ơi!"', 2, 300, 300, [P.search(1), rep(P.search(1), 0.5, 'kh
 m('DO2', 'Doraemon Lục Túi', 4, 1500, 1500, [rep(P.x('lật 1: Bảo Bối lên tay (~40%), không thì xuống mộ', 210), 1.5)]);
 m('DO3', 'Nobita Ngủ Trong 0,93 Giây', 1, 0, 1000, [P.battleInd1(), rep(P.heal(300), 2)],
   { text: 'Vẫn +29% vì ngân sách 1 sao nhỏ. DEF 1000 → 600.', def: 600 });
-m('DO4', '"Của Mày Là Của Tao"', 5, 2100, 1500, [rep(P.x('cướp 1 Phép Duy trì/Trang bị', 600), 0.5)], { note: 'Gặp "Hợp Đồng Hôn Nhân" thì cướp luôn quái đang bị mượn; theo dõi.' });
+m('DO4', '"Của Mày Là Của Tao"', 5, 2100, 1500, [rep(P.x('cướp 1 Phép Duy trì/Trang bị', 600), 0.5)],
+  { text: 'Combo chéo: cướp "Hợp Đồng Hôn Nhân" = giữ luôn quái đang bị mượn. Thêm: "không chọn được lá đang chiếm quyền điều khiển một quái".' });
 s('DO5', 'Buổi Hoà Nhạc Của Chaien', 'spell', 'normal', [P.x('mọi quái về thế thủ, đối thủ không đổi thế lượt này', 500)]);
 m('DO6', 'Xeko Khoe Đồ Chơi Mới', 3, 1000, 1000, [rep(P.x('không bị chọn tấn công', 300), 0.4), rep(P.x('gọi "Của Mày Là Của Tao" (5 sao) từ tay miễn phí', 500), 0.4, 'nếu có trên tay')], { note: 'Phiên dedup đổi hiệu ứng (437cad9).' });
 s('DO7', 'Cánh Cửa Thần Kỳ', 'spell', 'normal', [P.ssDeck()],
@@ -478,9 +479,9 @@ s('NG7', "Còn Lặng Nghe Tôi Làm Gì", 'spell', 'quickplay', [P.x('1 quái k
 s('NG8', "Thắng Ngọt Sybau", 'trap', 'normal', [P.x('vô hiệu 1 hiệu ứng tìm bài', 450), it('chi phí: gửi 1 Token Kẹo Con xuống mộ', -250), P.draw(1)], { note: 'Đã áp: thêm bốc 1.' });
 s('NG9', "Full HD Không Che", 'spell', 'normal', [P.reveal(), rep(P.draw(1), 0.5, 'tay đối thủ có Bẫy')], { note: 'Yếu (−30%); lá thông tin, giữ.' });
 s('NG10', "Cuộc Sống Is Not Cuộc Đời Anymore", 'spell', 'quickplay', [P.x('đổi ATK/DEF gốc 1 quái', 300)], { note: '−33%, lá tình huống; giữ.' });
-s('NG11', "Album \"Ngọt\" (2016)", 'spell', 'continuous', [P.atkTeam(300), ALB_NG2], { note: '−32%; Album chủ yếu là để đếm. Giữ.' });
-s('NG12', "Album \"Ng'bthg\" (2017)", 'spell', 'continuous', [rep(P.heal(300), 2, '~2 lượt có Token'), ALB_NG2], { note: '−46%, Album yếu nhất; có thể hồi 500 thay 300 nếu muốn.' });
-s('NG13', "Album \"3\" (2019)", 'spell', 'continuous', [rep(KC_NG2, 1, '~2 Token, cần ≥3 Album (×0.5)'), ALB_NG2], { note: '−31%; điều kiện ≥3 Album. Giữ.' });
+s('NG11', "Album \"Ngọt\" (2016)", 'spell', 'continuous', [P.atkTeam(300), ALB_NG2], { text: 'Hệ Ngọt yếu nhất kho (TB −20%). +300 → **+500 ATK**.', p: [P.atkTeam(500), ALB_NG2] });
+s('NG12', "Album \"Ng'bthg\" (2017)", 'spell', 'continuous', [rep(P.heal(300), 2, '~2 lượt có Token'), ALB_NG2], { text: 'Hệ Ngọt yếu nhất kho. Thêm: "nếu bạn điều khiển từ 3 Album khác tên trở lên, bốc thêm 1 lá" (vẫn 1 lần/lượt).', p: [rep(P.heal(300), 2, '~2 lượt có Token'), rep(P.draw(1), 0.6, '≥3 Album'), ALB_NG2] });
+s('NG13', "Album \"3\" (2019)", 'spell', 'continuous', [rep(KC_NG2, 1, '~2 Token, cần ≥3 Album (×0.5)'), ALB_NG2], { text: 'Hệ Ngọt yếu nhất kho. Điều kiện 3 Album khác → **2 Album khác**.', p: [rep(KC_NG2, 1.5, '~2 Token, cần ≥2 Album (×0.75)'), ALB_NG2] });
 s('NG14', "Album \"Gieo\" (2022)", 'spell', 'continuous', [KC_NG2, P.x('mỗi Token: lần đầu mỗi lượt không bị phá trong chiến đấu', 250), ALB_NG2], { note: 'Đã áp.' });
 s('NG15', "Em Dạo Này", 'spell', 'normal', [P.recover(1)], { note: '−30%; giữ.' });
 s('NG16', "Cho Tôi Đi Theo", 'spell', 'quickplay', [P.atkTurn(1000)],
@@ -1054,7 +1055,8 @@ s('PK7', "It's Not Very Effective…", 'trap', 'normal', [P.x('giảm nửa / v�
 m('PK8', 'Snorlax Chặn Đường', 6, 1000, 3000, [P.ssSelf(0.6), P.taunt(), P.x('đối thủ không đánh trực tiếp khi lá này thủ', 300)]);
 s('PK9', "Gotta Catch 'Em All", 'spell', 'continuous', [rep(P.draw(1), 0.9, 'mỗi lần bắt bằng Poké Ball'), rep(P.atkSelf(300), 0.5)], { note: 'Hơi yếu (−28%); phụ thuộc Poké Ball, giữ.' });
 m('PK10', 'Sudowoodo Giả Làm Cây', 4, 1400, 1600, [P.x('úp: miễn phá bởi hiệu ứng', 200), P.x('bị đánh lúc úp: lật + chặn đòn', 300)]);
-s('PK11', 'Poké Ball', 'spell', 'normal', [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.5, 'ATK ≤ nửa gốc hoặc ≤1000')], { note: 'Đã áp: điều kiện "ATK từ nửa ATK gốc trở xuống, hoặc ≤1000". −35% trên giấy; đổi lấy hết combo bắt boss.' });
+s('PK11', 'Poké Ball', 'spell', 'normal', [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.5, 'ATK ≤ nửa gốc hoặc ≤1000')],
+  { text: 'Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link".', p: [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.45, 'ATK ≤ nửa gốc hoặc ≤1000, ≤7 sao, không Xyz/Link')] });
 s('PK12', 'Bóng Rung Ba Lần Rồi Vỡ', 'trap', 'normal', [rep(P.x('quái bị cướp quay về ở End Phase + đối thủ mất nửa ATK của nó (~1000)', 1100), 0.35, 'chỉ khi đối thủ cướp quái')], { note: 'Bản hiện tại là Bẫy Thường (không còn vô hiệu + phá). Lá tech (−30%) chống cướp quái; giữ.' });
 s('PK13', 'Tiến Hoá', 'spell', 'ritual', [P.x('Nghi lễ', 400), P.x('tế bất kể sao', 300)], { note: 'Đã áp: chỉ gọi từ tay.' });
 s('PK14', 'Bấm B Huỷ Tiến Hoá', 'trap', 'counter', [P.negSummon(), P.x('chỉ Extra/Nghi lễ', 100), P.pay(1000)], { note: 'Đã áp: trả 1000 LP.' });
@@ -1321,7 +1323,7 @@ m('MN7', 'Phantom Vì Không Chịu Ngủ', 4, 1800, 600, [rep(P.x('đánh thẳ
 s('MN8', 'Chết Vì Cát Rơi', 'trap', 'normal', [P.x('phá quái đang tấn công', 850), P.x('tế 1 quái Khối không phải Token', -350)], { note: 'Đã áp (4858188). −9%, ổn.' });
 s('MN9', 'Rơi Vào Lava Mất Hết Đồ', 'spell', 'quickplay', [rep(P.x('quái mang Trang bị: phá nó + loại bỏ Trang bị', 900), 0.25), rep(P.x('−1000 ATK tới hết lượt (đổi chiều chiến đấu)', 350), 0.75)], { note: 'Bản đã áp (95a8bf8). +8%, ổn.' });
 s('MN10', 'Giường Nổ Trong Nether', 'spell', 'normal', [P.x('phá mọi quái ATK ≤1500 hai bên (~1.5 của đối thủ, ~1 của bạn kể cả Token Khối Đất)', 425), P.pay(1000)],
-  { note: 'Không quá mạnh (−65%): bỏ sót mọi quái >1500, giết cả Token của hệ. Lá khắc bộ gọi đông/token; giới hạn 1 bản/bộ. Giữ.' });
+  { text: 'Meta: dọn sân bộ token/gọi đông, ghi chú cũ "1 bản" chưa có trên lá → **Giới hạn 1 bản**.' });
 s('MN11', 'Cảm Biến Sculk', 'trap', 'continuous', [KHOANG27(1), rep(KHOANG27(1), 3, 'đối thủ kích hoạt, 1 lần/lượt'), rep(KHOANG27(1), 0.5, 'có Warden: Đào 2')], { note: 'Đã áp (4858188): thêm Đào 1 khi kích hoạt. −17%, nguồn Khoáng chậm có chủ ý (khỏi đẩy nhanh Herobrine); giữ.' });
 s('MN12', 'Cổng Nether', 'spell', 'fusion', [P.x('Dung hợp Fusion Khối từ tay/sân (3 Khoáng thay 1 nguyên liệu)', 650), rep(KDAT27(1), 0.4, 'gọi Ghast')],
   { note: 'Phép Thường Dung hợp, chấm theo ngân sách Phép Dung hợp (700). +4%, ổn: bản "Bàn Chế Tạo" dùng 1 lần, không đá ô Phép Sân.' });

@@ -93,7 +93,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | MEO-7 | Mèo Trọc Bingus | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
 | MEO-8 | Mèo Đẩy Ly Khỏi Bàn | Q L4 | 2500 | 2750 | +10% | — | 2750 | +10% | ổn |
 | MEO-9 | Mèo Chất Lỏng | Q L3 | 1900 | 1950 | +3% | — | 1950 | +3% | ổn |
-| MEO-10 | Mèo Ngồi Lên Laptop | Q L2 | 1300 | 1450 | +12% | — | 1450 | +12% | ổn |
+| MEO-10 | Mèo Ngồi Lên Laptop | Q L2 | 1300 | 1450 | +12% | **Chờ áp:** Meta: hand trap không cần Mèo, mọi bộ đều chèn → **Giới hạn 2 bản**. → sau khi áp: 1450 (+12%) | 1450 | +12% | ổn |
 | MEO-11 | Mèo Lắc Đầu Theo Nhạc | Q L4 | 2500 | 2890 | +16% | +16%: tăng mạnh khi đông Mèo; theo dõi. | 2890 | +16% | mạnh |
 | MEO-12 | Hoàng Thượng Ngủ Trưa | Q L5 | 3000 | 3325 | +11% | — | 3325 | +11% | ổn |
 | MEO-13 | Gọi Mãi Không Thèm Quay Lại | Q L3 | 1900 | 2140 | +13% | — | 2140 | +13% | ổn |
@@ -162,7 +162,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | SV-16 | Cô Ơi Em Ốm | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); bẫy phòng thủ rẻ, giữ. | 450 | -18% | yếu |
 | SV-17 | Qua Môn | Bẫy normal | 550 | 660 | +20% | — | 660 | +20% | mạnh |
 | SV-18 | Tạch Môn | Bẫy normal | 550 | 540 | -2% | — | 540 | -2% | ổn |
-| SV-19 | Mã Đề Thách Đố | Bẫy continuous | 650 | 500 | -23% | Lá tech (−23%), khắc chế bộ tìm bài; giữ. | 500 | -23% | yếu |
+| SV-19 | Mã Đề Thách Đố | Bẫy continuous | 650 | 500 | -23% | **Chờ áp:** Meta: floodgate chung, cùng Tắt Bình Luận + Cấm Sủa Bậy khoá cứng bộ combo → **Giới hạn 1 bản**. → sau khi áp: 500 (-23%) | 500 | -23% | yếu |
 | SV-20 | Kiểm Tra 15 Phút Đột Xuất | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | SV-R1 | Thủ Khoa | Nghi lễ L8 | 4505 | 4700 | +4% | — | 4700 | +4% | ổn |
 | SV-R2 | Đồ Án 10 Điểm | Nghi lễ L6 | 3825 | 3925 | +3% | — | 3925 | +3% | ổn |
@@ -218,7 +218,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | TT-12 | Hợp Đồng Hôn Nhân Một Năm | Phép equip | 500 | 700 | +40% | Vẫn +40%: lá tuyệt chiêu của hệ, đã giới hạn 1 bản/bộ (giới hạn là bản sửa). Giữ. | 700 | +40% | RẤT MẠNH |
 | TT-13 | Thẻ Đen Không Hạn Mức | Phép continuous | 650 | 650 | 0% | — | 650 | 0% | ổn |
 | TT-14 | Tập Đoàn Đa Quốc Gia | Phép field | 650 | 578 | -11% | — | 578 | -11% | ổn |
-| TT-15 | Ký Séc | Phép quickplay | 450 | 425 | -6% | Đã áp: trả 500 LP, mỗi lượt 1 lá có tên này. −6%, ổn. | 425 | -6% | ổn |
+| TT-15 | Ký Séc | Phép quickplay | 450 | 425 | -6% | **Chờ áp:** Meta: Phép Nhanh phá 1 lá không cần quái Tổng Tài → staple cho mọi bộ. **Giới hạn 1 bản** (giữ nguyên hiệu ứng). → sau khi áp: 425 (-6%) | 425 | -6% | ổn |
 | TT-16 | Thu Mua Công Ty | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20%. Thêm: quái Tổng Tài gọi bằng cách này không thể tấn công lượt đó. → sau khi áp: 500 (0%) | 600 | +20% | mạnh |
 | TT-17 | Đừng Khinh Thiếu Niên Nghèo | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | TT-18 | Cái Tát Giữa Tiệc Đính Hôn | Bẫy normal | 550 | 595 | +8% | — | 595 | +8% | ổn |
@@ -266,7 +266,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 |---|---|---|---|---|---|---|---|---|---|
 | N1 | Thả Haha | Bẫy counter | 500 | 450 | -10% | — | 450 | -10% | ổn |
 | N2 | Tin Nhắn Đã Thu Hồi | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
-| N3 | Tắt Bình Luận | Phép continuous | 650 | 600 | -8% | — | 600 | -8% | ổn |
+| N3 | Tắt Bình Luận | Phép continuous | 650 | 600 | -8% | **Chờ áp:** Meta: floodgate chung → **Giới hạn 1 bản**. → sau khi áp: 600 (-8%) | 600 | -8% | ổn |
 | N4 | Hỏi Câu Nào Khó Câu Đó | Q L4 | 2500 | 2650 | +6% | — | 2650 | +6% | ổn |
 | N5 | Thắng Đời | Q L4 | 2500 | 2570 | +3% | — | 2570 | +3% | ổn |
 | N6 | Thua Đời | Q L3 | 1900 | 1996 | +5% | — | 1996 | +5% | ổn |
@@ -343,7 +343,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PN3 | Tam Giác Biết Tuốt | Phép normal | 500 | 465 | -7% | — | 465 | -7% | ổn |
 | PN4 | Keo Dán Mắt | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
 | PN5 | Điện Thoại Cục Gạch Bất Tử | Q L2 | 1300 | 1150 | -12% | — | 1150 | -12% | ổn |
-| PN6 | Cấm Sủa Bậy | Bẫy continuous | 650 | 500 | -23% | Lá tech (−23%); giữ. | 500 | -23% | yếu |
+| PN6 | Cấm Sủa Bậy | Bẫy continuous | 650 | 500 | -23% | **Chờ áp:** Meta: floodgate chung → **Giới hạn 1 bản**. → sau khi áp: 500 (-23%) | 500 | -23% | yếu |
 | PN7 | Rơi Não | Phép normal | 500 | 350 | -30% | **Chờ áp:** Yếu (−30%) sau khi cấm lấy lá giới hạn 1 bản và khoá tên lá đó lượt này. Thêm: "Nếu bạn điều khiển quái Toang, thêm tối đa 2 Phép khác tên". → sau khi áp: 525 (+5%) | 350 | -30% | yếu |
 | PN8 | Né Cực Mạnh | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
 | PN9 | Xoá Ký Ức | Phép quickplay | 450 | 250 | -44% | Lá tech (−44%), khắc chế Phong Ấn; giữ. | 250 | -44% | RẤT YẾU |
@@ -497,7 +497,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | DO1 | "Doraemon Ơi!" | Q L2 | 1300 | 1125 | -13% | — | 1125 | -13% | ổn |
 | DO2 | Doraemon Lục Túi | Q L4 | 2500 | 2565 | +3% | — | 2565 | +3% | ổn |
 | DO3 | Nobita Ngủ Trong 0,93 Giây | Q L1 | 700 | 900 | +29% | **Chờ áp:** Vẫn +29% vì ngân sách 1 sao nhỏ. DEF 1000 → 600. → sau khi áp: 700 (0%) | 900 | +29% | mạnh |
-| DO4 | "Của Mày Là Của Tao" | Q L5 | 3000 | 3150 | +5% | Gặp "Hợp Đồng Hôn Nhân" thì cướp luôn quái đang bị mượn; theo dõi. | 3150 | +5% | ổn |
+| DO4 | "Của Mày Là Của Tao" | Q L5 | 3000 | 3150 | +5% | **Chờ áp:** Combo chéo: cướp "Hợp Đồng Hôn Nhân" = giữ luôn quái đang bị mượn. Thêm: "không chọn được lá đang chiếm quyền điều khiển một quái". → sau khi áp: 3150 (+5%) | 3150 | +5% | ổn |
 | DO5 | Buổi Hoà Nhạc Của Chaien | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | DO6 | Xeko Khoe Đồ Chơi Mới | Q L3 | 1900 | 1820 | -4% | Phiên dedup đổi hiệu ứng (437cad9). | 1820 | -4% | ổn |
 | DO7 | Cánh Cửa Thần Kỳ | Phép normal | 500 | 600 | +20% | **Chờ áp:** Vẫn +20%. Thêm: "Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái tag `doraemon`". → sau khi áp: 500 (0%) | 600 | +20% | mạnh |
@@ -906,9 +906,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | NG8 | Thắng Ngọt Sybau | Bẫy normal | 550 | 600 | +9% | Đã áp: thêm bốc 1. | 600 | +9% | ổn |
 | NG9 | Full HD Không Che | Phép normal | 500 | 350 | -30% | Yếu (−30%); lá thông tin, giữ. | 350 | -30% | yếu |
 | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép quickplay | 450 | 300 | -33% | −33%, lá tình huống; giữ. | 300 | -33% | RẤT YẾU |
-| NG11 | Album "Ngọt" (2016) | Phép continuous | 650 | 440 | -32% | −32%; Album chủ yếu là để đếm. Giữ. | 440 | -32% | RẤT YẾU |
-| NG12 | Album "Ng'bthg" (2017) | Phép continuous | 650 | 350 | -46% | −46%, Album yếu nhất; có thể hồi 500 thay 300 nếu muốn. | 350 | -46% | RẤT YẾU |
-| NG13 | Album "3" (2019) | Phép continuous | 650 | 450 | -31% | −31%; điều kiện ≥3 Album. Giữ. | 450 | -31% | RẤT YẾU |
+| NG11 | Album "Ngọt" (2016) | Phép continuous | 650 | 440 | -32% | **Chờ áp:** Hệ Ngọt yếu nhất kho (TB −20%). +300 → **+500 ATK**. → sau khi áp: 600 (-8%) | 440 | -32% | RẤT YẾU |
+| NG12 | Album "Ng'bthg" (2017) | Phép continuous | 650 | 350 | -46% | **Chờ áp:** Hệ Ngọt yếu nhất kho. Thêm: "nếu bạn điều khiển từ 3 Album khác tên trở lên, bốc thêm 1 lá" (vẫn 1 lần/lượt). → sau khi áp: 590 (-9%) | 350 | -46% | RẤT YẾU |
+| NG13 | Album "3" (2019) | Phép continuous | 650 | 450 | -31% | **Chờ áp:** Hệ Ngọt yếu nhất kho. Điều kiện 3 Album khác → **2 Album khác**. → sau khi áp: 575 (-12%) | 450 | -31% | RẤT YẾU |
 | NG14 | Album "Gieo" (2022) | Phép continuous | 650 | 700 | +8% | Đã áp. | 700 | +8% | ổn |
 | NG15 | Em Dạo Này | Phép normal | 500 | 350 | -30% | −30%; giữ. | 350 | -30% | yếu |
 | NG16 | Cho Tôi Đi Theo | Phép quickplay | 450 | 300 | -33% | **Chờ áp:** Đã áp +500/Token; vẫn −33%. Thêm: "Nếu bạn điều khiển 3 Token Kẹo Con: bốc 1 lá". → sau khi áp: 420 (-7%) | 300 | -33% | RẤT YẾU |
@@ -1964,7 +1964,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PK8 | Snorlax Chặn Đường | Q L6 | 3400 | 3400 | 0% | — | 3400 | 0% | ổn |
 | PK9 | Gotta Catch 'Em All | Phép continuous | 650 | 465 | -28% | Hơi yếu (−28%); phụ thuộc Poké Ball, giữ. | 465 | -28% | yếu |
 | PK10 | Sudowoodo Giả Làm Cây | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
-| PK11 | Poké Ball | Phép normal | 500 | 325 | -35% | Đã áp: điều kiện "ATK từ nửa ATK gốc trở xuống, hoặc ≤1000". −35% trên giấy; đổi lấy hết combo bắt boss. | 325 | -35% | RẤT YẾU |
+| PK11 | Poké Ball | Phép normal | 500 | 325 | -35% | **Chờ áp:** Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link". → sau khi áp: 293 (-41%) | 325 | -35% | RẤT YẾU |
 | PK12 | Bóng Rung Ba Lần Rồi Vỡ | Bẫy normal | 550 | 385 | -30% | Bản hiện tại là Bẫy Thường (không còn vô hiệu + phá). Lá tech (−30%) chống cướp quái; giữ. | 385 | -30% | yếu |
 | PK13 | Tiến Hoá | Phép ritual | 700 | 700 | 0% | Đã áp: chỉ gọi từ tay. | 700 | 0% | ổn |
 | PK14 | Bấm B Huỷ Tiến Hoá | Bẫy counter | 500 | 550 | +10% | Đã áp: trả 1000 LP. | 550 | +10% | ổn |
@@ -2481,7 +2481,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | MN7 | Phantom Vì Không Chịu Ngủ | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
 | MN8 | Chết Vì Cát Rơi | Bẫy normal | 550 | 500 | -9% | Đã áp (4858188). −9%, ổn. | 500 | -9% | ổn |
 | MN9 | Rơi Vào Lava Mất Hết Đồ | Phép quickplay | 450 | 488 | +8% | Bản đã áp (95a8bf8). +8%, ổn. | 488 | +8% | ổn |
-| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | Không quá mạnh (−65%): bỏ sót mọi quái >1500, giết cả Token của hệ. Lá khắc bộ gọi đông/token; giới hạn 1 bản/bộ. Giữ. | 175 | -65% | RẤT YẾU |
+| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | **Chờ áp:** Meta: dọn sân bộ token/gọi đông, ghi chú cũ "1 bản" chưa có trên lá → **Giới hạn 1 bản**. → sau khi áp: 175 (-65%) | 175 | -65% | RẤT YẾU |
 | MN11 | Cảm Biến Sculk | Bẫy continuous | 650 | 540 | -17% | Đã áp (4858188): thêm Đào 1 khi kích hoạt. −17%, nguồn Khoáng chậm có chủ ý (khỏi đẩy nhanh Herobrine); giữ. | 540 | -17% | yếu |
 | MN12 | Cổng Nether | Phép fusion | 700 | 730 | +4% | Phép Thường Dung hợp, chấm theo ngân sách Phép Dung hợp (700). +4%, ổn: bản "Bàn Chế Tạo" dùng 1 lần, không đá ô Phép Sân. | 730 | +4% | ổn |
 | MN13 | Warden | Fusion L10 | 6460 | 5620 | -13% | Bản 736426a: cấm Token, "Noob Vàng" và Khoáng làm nguyên liệu → phải dùng đủ 3 quái Khối thật + Bàn Chế Tạo/Cổng Nether (~4 lá). −13%, không còn đường gọi rẻ. Gỡ được bằng chiến đấu ≥3500 hoặc lá không chọn mục tiêu. Giữ. | 5620 | -13% | ổn |
@@ -2901,15 +2901,15 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
 |---|---|---|---|---|
 | Brainrot | 32 | 0% | 6 → 6 | 1 |
-| Mèo Meme | 25 | +8% | 2 → 2 | 0 |
-| Sinh Viên | 25 | 0% | 5 → 5 | 1 |
-| Tổng Tài | 25 | +3% | 4 → 4 | 2 |
-| Bổ sung hệ cũ (expansion-01 §10) | 22 | -1% | 3 → 3 | 2 |
+| Mèo Meme | 25 | +8% | 2 → 2 | 1 |
+| Sinh Viên | 25 | 0% | 5 → 5 | 2 |
+| Tổng Tài | 25 | +3% | 4 → 4 | 3 |
+| Bổ sung hệ cũ (expansion-01 §10) | 22 | -1% | 3 → 3 | 3 |
 | Liên kết chéo mới (expansion-01 §10b) | 5 | +6% | 1 → 1 | 0 |
-| Mở rộng 02 (PN) | 31 | -7% | 9 → 9 | 3 |
+| Mở rộng 02 (PN) | 31 | -7% | 9 → 9 | 4 |
 | Mở rộng 03 — nhân vật có bản quyền (CP) | 21 | +6% | 6 → 6 | 2 |
 | Mở rộng 03 — người thật (RP) và concert (CQ) | 11 | -10% | 4 → 4 | 2 |
-| Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 3 → 3 | 2 |
+| Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 3 → 3 | 3 |
 | Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -8% | 8 → 8 | 1 |
 | Mở rộng 05 — trend cuối 11/2026 (TN) | 14 | -6% | 1 → 1 | 0 |
 | Mở rộng 06 — Pinterest (PT) | 27 | -5% | 6 → 6 | 3 |
@@ -2917,7 +2917,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -5% | 7 → 7 | 0 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
 | Mở rộng 09 — Vocaloid | 28 | +2% | 6 → 6 | 2 |
-| Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4) | 28 | -20% | 19 → 19 | 2 |
+| Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4) | 28 | -20% | 19 → 19 | 5 |
 | Mở rộng 08 — Hệ F1 | 26 | -3% | 11 → 11 | 2 |
 | Mở rộng 13 — Hệ JoJo | 28 | -4% | 6 → 6 | 1 |
 | Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 4 → 4 | 1 |
@@ -2935,7 +2935,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 21 — Hệ Bóng Đá Việt | 25 | -10% | 7 → 7 | 0 |
 | Mở rộng 15 — Hệ One Piece (đợt 2: OP24–OP30) | 7 | -3% | 2 → 2 | 0 |
 | Mở rộng 26 — Hệ Thỏ Bảy Màu | 27 | -4% | 6 → 6 | 0 |
-| Mở rộng 22 — Hệ Pokémon | 26 | -3% | 8 → 8 | 1 |
+| Mở rộng 22 — Hệ Pokémon | 26 | -3% | 8 → 8 | 2 |
 | Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32) | 9 | -8% | 2 → 2 | 1 |
 | Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26) | 6 | -9% | 3 → 3 | 1 |
 | Mở rộng 19 — HoYoverse (đợt 2: HY23–HY29) | 7 | -5% | 1 → 1 | 0 |
@@ -2946,7 +2946,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30) | 8 | -25% | 6 → 6 | 0 |
 | Mở rộng 25 — Hệ Giới Streamer Việt | 25 | -13% | 9 → 9 | 2 |
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -17% | 4 → 4 | 0 |
-| Mở rộng 32 — Hệ Khối (gộp từ MN) | 26 | -11% | 7 → 7 | 0 |
+| Mở rộng 32 — Hệ Khối (gộp từ MN) | 26 | -11% | 7 → 7 | 1 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 7 → 7 | 0 |
 | Mở rộng 23 — Hệ Hallyu | 25 | -3% | 9 → 9 | 2 |
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 1 |
