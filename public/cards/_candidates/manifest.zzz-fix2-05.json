@@ -1,0 +1,350 @@
+{
+ "cards": [
+  {
+   "id": "doraemon-luc-tui",
+   "code": "DO2",
+   "name": "Doraemon Lục Túi",
+   "meme": "Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "doraemon-luc-tui",
+    "name": "Doraemon Lục Túi",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "doraemon-luc-tui-b1.webp",
+     "url": "https://i.ytimg.com/vi/JRg3MKApnSs/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=JRg3MKApnSs",
+     "context": "YouTube auto-frame của video tạp học Doraemon 'なんかないか' (Doraemon cuống cuồng lôi đồ ra ném); cắt vuông vùng giữa, bỏ 2 nhân vật yukkuri ở góc và phụ đề.",
+     "note": "audit2: Doraemon (anime đời Ōyama) hoảng hốt ném cuộn giấy ra sau, xung quanh là đống đồ lôi ra từ túi; đúng cảnh lục túi",
+     "width": 530,
+     "height": 530,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "doraemon-luc-tui-b2.webp",
+     "url": "https://i.ytimg.com/vi/8hPl2gxcdPQ/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=8hPl2gxcdPQ",
+     "context": "YouTube auto-frame của short 'Tại Sao Doraemon Thường Lấy Nhầm Bảo Bối?'; cắt vuông phần khung hình anime ở giữa.",
+     "note": "audit2: Doraemon đứng giữa một đống bảo bối/đồ linh tinh vừa lôi ra rải đầy sàn; vết giấy xé nhỏ ở mép trên",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nobita-ngu-trong-0-93-giay",
+   "code": "DO3",
+   "name": "Nobita Ngủ Trong 0,93 Giây",
+   "meme": "\"Kỷ lục\" ngủ 0,93 giây của Nobita [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "nobita-ngu-trong-0-93-giay",
+    "name": "Nobita Ngủ Trong 0,93 Giây",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nobita-ngu-trong-0-93-giay-b1.webp",
+     "url": "https://i.ytimg.com/vi/hjK9MdSz_ic/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hjK9MdSz_ic",
+     "context": "Thumbnail video tạp học 'のび太の昼寝は世界一' (giấc ngủ trưa của Nobita là số 1 thế giới); cắt vuông bên trái, bỏ chữ tiêu đề dọc bên phải.",
+     "note": "audit2: tranh màu Nobita gối đầu lên đệm zabuton ngủ khò ('グゥ'), Doraemon bay chong chóng tre phía sau; còn khung chữ nhỏ tiếng Nhật trên cùng",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "nobita-ngu-trong-0-93-giay-b2.webp",
+     "url": "https://i.ytimg.com/vi/9hor28DPH4U/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=9hor28DPH4U",
+     "context": "YouTube auto-frame của short 'Nobita's Incredible 0.93-Second Sleep Record'; cắt vuông khung anime ở giữa.",
+     "note": "audit-reject: verify2 failed: only 355px, heavy lightning overlay added by the video editor, and the '0.93' sign is cut off at the left edge | audit2: bảng '0.93' và Nobita nằm ngủ trên chiếu, có tay một nhân vật chỉ vào; hiệu ứng tia sét do người dựng video thêm, độ phân giải thấp",
+     "width": 355,
+     "height": 355,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "buoi-hoa-nhac-cua-chaien",
+   "code": "DO5",
+   "name": "Buổi Hoà Nhạc Của Chaien",
+   "meme": "Chaien hát dở tới mức cả xóm ngất [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "buoi-hoa-nhac-cua-chaien",
+    "name": "Buổi Hoà Nhạc Của Chaien",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "buoi-hoa-nhac-cua-chaien-b1.webp",
+     "url": "https://i.ytimg.com/vi/TjJO1mOr_hA/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=TjJO1mOr_hA",
+     "context": "YouTube auto-frame của video Vietsub 'Jaian ni Boeboe - Bài Hát Kinh Khủng Của Jaian'; cắt vuông phía trên, bỏ dòng karaoke 'la la' ở dưới.",
+     "note": "audit2: Chaien trong bộ đồ biểu diễn (tóc giả xanh, vai gai, dây chuyền đầu lâu) cầm micro gào hát; không thấy khán giả ngất",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "co-may-thoi-gian",
+   "code": "DO10",
+   "name": "Cỗ Máy Thời Gian",
+   "meme": "Cỗ máy thời gian trong ngăn kéo bàn học [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "co-may-thoi-gian",
+    "name": "Cỗ Máy Thời Gian",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "co-may-thoi-gian-b1.webp",
+     "url": "https://i.ytimg.com/vi/mrR2YGjv0-0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mrR2YGjv0-0",
+     "context": "Thumbnail short 'ドラえもん タイムマシンの歴史【1979〜2023】'; cắt vuông khung anime dọc ở giữa.",
+     "note": "audit2: Doraemon lái cỗ máy thời gian (tấm ván có đèn cần cẩu và bảng điều khiển) chở Nobita lao trong đường hầm thời không; anime cũ, hơi mềm",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "den-pin-thu-nho",
+   "code": "DO11",
+   "name": "Đèn Pin Thu Nhỏ",
+   "meme": "Bảo bối \"Đèn pin thu nhỏ\" [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "den-pin-thu-nho",
+    "name": "Đèn Pin Thu Nhỏ",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "den-pin-thu-nho-b1.webp",
+     "url": "https://i.ytimg.com/vi/uKwVwd-YWpw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=uKwVwd-YWpw",
+     "context": "Thumbnail video 'ドラえもん 1/1 LEDスモールライト' (bản sao đồ chơi chính hãng tỉ lệ 1:1 của Đèn pin thu nhỏ); cắt vuông giữa.",
+     "note": "audit2: Đèn pin thu nhỏ (Small Light) bản đồ chơi 1:1 đang sáng, tay người bấm nút, bên trái là một phần tượng Doraemon; ảnh sản phẩm thật chứ không phải cảnh anime",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhom-ban-pho-nobita",
+   "code": "DO-E1",
+   "name": "Nhóm Bạn Phố Nobita",
+   "meme": "Nhóm bạn Nobita, Chaien, Xeko… [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "nhom-ban-pho-nobita",
+    "name": "Nhóm Bạn Phố Nobita",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhom-ban-pho-nobita-b1.webp",
+     "url": "https://i.ytimg.com/vi/mrR2YGjv0-0/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=mrR2YGjv0-0",
+     "context": "YouTube auto-frame của short 'ドラえもん タイムマシンの歴史'; cắt vuông khung anime dọc ở giữa.",
+     "note": "audit2: đủ 5 người Nobita, Chaien, Xuka, Xeko và Doraemon ngồi chen trên cỗ máy thời gian (anime đời Ōyama); mặt rõ nhưng ảnh nhỏ",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "than-chet-hoc-sinh-tieu-hoc",
+   "code": "CP23",
+   "name": "Thần Chết Học Sinh Tiểu Học",
+   "meme": "Meme \"Conan đi đâu cũng có án\" [KĐ]",
+   "origin": null,
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "than-chet-hoc-sinh-tieu-hoc",
+    "name": "Thần Chết Học Sinh Tiểu Học",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "than-chet-hoc-sinh-tieu-hoc-b1.webp",
+     "url": "https://i.ytimg.com/vi/pe8qvoRnc-k/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=pe8qvoRnc-k",
+     "context": "Thumbnail video 'Những Bằng Chứng Buộc Tội Conan CHÍNH LÀ TỬ THẦN'; cắt vuông phía trên trái, bỏ dòng chữ tiêu đề lớn.",
+     "note": "audit2: tranh crossover Conan cười đắc ý viết vào cuốn 'DEATH NOTE', bóng Ryuk thấp thoáng sau lưng; đúng ý Conan là thần chết",
+     "width": 412,
+     "height": 412,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thuat-thuyet-giao",
+   "code": "CP26",
+   "name": "Thuật Thuyết Giáo",
+   "meme": "Meme \"Talk no Jutsu\" (Naruto) [KĐ]",
+   "origin": null,
+   "system": "Cà Khịa",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "thuat-thuyet-giao",
+    "name": "Thuật Thuyết Giáo",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thuat-thuyet-giao-b1.webp",
+     "url": "https://i.ytimg.com/vi/18foq__Yut0/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=18foq__Yut0",
+     "context": "YouTube auto-frame của clip 'Pain's Cycle of Hatred (English Dub)' (Naruto đối thoại với Pain); cắt vuông giữa.",
+     "note": "audit2: cận mặt Naruto (áo choàng Sage) đang nói dồn dập với Pain, đúng cảnh 'Talk no Jutsu' kinh điển; không có chữ",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "kiem-si-lac-duong",
+   "code": "CP29",
+   "name": "Kiếm Sĩ Lạc Đường",
+   "meme": "Meme Zoro lạc đường (One Piece) [KĐ]",
+   "origin": null,
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "kiem-si-lac-duong",
+    "name": "Kiếm Sĩ Lạc Đường",
+    "kind": "monster",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "kiem-si-lac-duong-b1.webp",
+     "url": "https://i.ytimg.com/vi/2BTFhH3wR2w/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=2BTFhH3wR2w",
+     "context": "Thumbnail video 'Zoro gets lost on a straight path'; cắt vuông phía trên, bỏ phụ đề 'How did this happen?!'.",
+     "note": "audit2: cận mặt Zoro nhăn nhó đổ mồ hôi vì lại lạc đường, nền trời xanh; không chữ",
+     "width": 630,
+     "height": 630,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "kiem-si-lac-duong-b2.webp",
+     "url": "https://i.ytimg.com/vi/UdBcYI39zNM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UdBcYI39zNM",
+     "context": "Thumbnail video 'Zoro gets lost and Trafalgar mocks Zoro! One Piece 775'; cắt vuông Zoro, bỏ phụ đề 'It's the other way around.'.",
+     "note": "audit2: Zoro cãi là đi hướng ngược lại, Law đứng sau trong rừng (cảnh Zoro lạc đường ở Zou)",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "khoe-profile-trong-mot-buc-anh",
+   "code": "TN14",
+   "name": "Khoe Profile Trong Một Bức Ảnh",
+   "meme": "Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha 25/11/2026 [S13]",
+   "origin": "Trend giới trẻ khoe thông số trong một bức ảnh để tìm người yêu trước Tết (Soha, 25/11/2026).",
+   "system": "Trung lập",
+   "file": "expansion-05.md",
+   "view": {
+    "id": "khoe-profile-trong-mot-buc-anh",
+    "name": "Khoe Profile Trong Một Bức Ảnh",
+    "kind": "spell",
+    "tags": []
+   },
+   "skip": "Ảnh duy nhất đúng trend (bài Soha 25/11/2026) là ảnh profile của người thường không nổi tiếng; không có ảnh minh hoạ chấp nhận được",
+   "candidates": [
+    {
+     "file": "khoe-profile-trong-mot-buc-anh-a1.webp",
+     "url": "https://img.freepik.com/free-vector/dating-app-interface-concept_23-2148517462.jpg",
+     "page": "https://www.freepik.com/free-photos-vectors/tinder-profile-template",
+     "context": "Freepik (vector miễn phí): mẫu giao diện app hẹn hò 3 màn hình, màn giữa 'Dating profile' với ô ảnh trống và 'Name, Age'.",
+     "note": "audit-reject: verify failed: Generic stock dating-app UI mockup with placeholder text, only 626x418. Text is tiny, the centered crop cuts the side panels, and it does not show the trend's actual format. | audit: ảnh khái niệm không có người thật, bản 626px không watermark (bản 1380px có watermark mờ nên không dùng); cắt vuông giữa lấy trọn màn 'Dating profile'. Chỉ gần ý 'khoe profile', 626x417 (lowRes).",
+     "width": 626,
+     "height": 418,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

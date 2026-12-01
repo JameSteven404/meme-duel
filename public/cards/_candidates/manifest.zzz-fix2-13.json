@@ -1,0 +1,384 @@
+{
+ "cards": [
+  {
+   "id": "collab-van-mau",
+   "code": "GS-E4",
+   "name": "Collab Văn Mẫu",
+   "meme": "Hội streamer collab",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "collab-van-mau",
+    "name": "Collab Văn Mẫu",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 8,
+    "atk": 2800,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "collab-van-mau-b1.webp",
+     "url": "https://i.ytimg.com/vi/bLJma8qW65Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bLJma8qW65Q",
+     "context": "https://www.youtube.com/watch?v=bLJma8qW65Q",
+     "note": "audit2: PewPew video thumbnail, four Vietnamese streamers (Xemesis, Độ Mixi, PewPew and a friend) side by side under \"Hội bạn thân\"; 16:9 frame letterboxed on a blurred copy so all faces fit the square",
+     "width": 840,
+     "height": 840,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "collab-van-mau-b2.webp",
+     "url": "https://i.ytimg.com/vi/ObxQzi043mk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ObxQzi043mk",
+     "context": "https://www.youtube.com/watch?v=ObxQzi043mk",
+     "note": "audit2: Mobile Legends collab thumbnail, three streamers (PewPew, Độ Mixi, Xemesis) posing together, text \"Tổ đội này ồn!!!\"; letterboxed on a blurred copy",
+     "width": 840,
+     "height": 840,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "rap-god-fast-flow",
+   "code": "GS-E5",
+   "name": "Rap God Fast Flow",
+   "meme": "\"Fast flow\" của Hữu Trung",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "rap-god-fast-flow",
+    "name": "Rap God Fast Flow",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 7,
+    "atk": 2600,
+    "def": 1600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rap-god-fast-flow-b1.webp",
+     "url": "https://i.ytimg.com/vi/4r973OXX2OQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4r973OXX2OQ",
+     "context": "https://www.youtube.com/watch?v=4r973OXX2OQ",
+     "note": "audit2: XTV thumbnail \"BLV Hữu Trung hóa Rap God\", Hữu Trung cutout with caption \"BLV HỮU TRUNG RAP GOD\"; square crop of the left half",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "muon-bung-chay",
+   "code": "TB6",
+   "name": "Muốn Bùng Cháy",
+   "meme": "Dòng chữ \"Muốn bùng cháy\" bên bức vẽ thỏ trắng (caiwin)",
+   "origin": null,
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "muon-bung-chay",
+    "name": "Muốn Bùng Cháy",
+    "kind": "spell",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "skip": "Không tìm được bức vẽ thỏ trắng có chữ \"Muốn bùng cháy\" (caiwin)",
+   "candidates": []
+  },
+  {
+   "id": "ho-ten-tho-tho-ten-ho",
+   "code": "TB20",
+   "name": "Hổ Tên Thỏ, Thỏ Tên Hổ",
+   "meme": "Fanpage Đầm Lầy: hổ tên Thỏ và thỏ tên Hổ (Vietcetera, không tìm được pin)",
+   "origin": null,
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "ho-ten-tho-tho-ten-ho",
+    "name": "Hổ Tên Thỏ, Thỏ Tên Hổ",
+    "kind": "spell",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ho-ten-tho-tho-ten-ho-b1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/11-sep-2020/dam-lay-1.jpg",
+     "page": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "context": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "note": "audit2: Đầm Lầy 3-panel comic with the yellow tiger and the white rabbit on the sofa (Đầm Lầy watermark); centre crop keeps both",
+     "width": 840,
+     "height": 1040,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tho-bay-mau-va-en-xanh",
+   "code": "TB-E1",
+   "name": "Thỏ Bảy Màu Và Én Xanh",
+   "meme": "Bộ sticker Thỏ Bảy Màu & Én xanh ra mắt trên Facebook (Tuổi Trẻ 15/03/2025)",
+   "origin": null,
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "tho-bay-mau-va-en-xanh",
+    "name": "Thỏ Bảy Màu Và Én Xanh",
+    "kind": "monster",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tho-bay-mau-va-en-xanh-b1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/11-sep-2020/feature-opt.jpg",
+     "page": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "context": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "note": "audit-reject: verify2 failed: generic multi-fanpage Vietcetera group art, not the Thỏ Bảy Màu & Én sticker set; the blue bird cannot be confirmed as Én, the rabbit is only seen from behind, and the dog and a stray hand are cut off at the edges. | audit2: Vietcetera feature art crop: Thỏ Bảy Màu (bare-butt rabbit, back view) next to Én (blue bird with bowler hat); yellow dog partly behind Én, padded white to square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "chi-dau-do-va-anh-dau-xanh",
+   "code": "TB-E3",
+   "name": "Chị Đậu Đỏ Và Anh Đậu Xanh",
+   "meme": "Chị Đậu đỏ và chồng là Đậu xanh (BlogAnChoi)",
+   "origin": null,
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "chi-dau-do-va-anh-dau-xanh",
+    "name": "Chị Đậu Đỏ Và Anh Đậu Xanh",
+    "kind": "monster",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chi-dau-do-va-anh-dau-xanh-b1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/11-sep-2020/dau-do-1.jpg",
+     "page": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "context": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "note": "audit2: Đậu Đỏ comic strip: red bean and green bean couple talking (\"tại sao anh yêu em?\"); every panel shows both",
+     "width": 840,
+     "height": 1216,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hoi-fanpage-truyen-tranh-viet",
+   "code": "TB-E4",
+   "name": "Hội Fanpage Truyện Tranh Việt",
+   "meme": "Danh sách fanpage truyện tranh Việt (Vietcetera/BlogAnChoi)",
+   "origin": null,
+   "system": "Truyện Tranh Mạng",
+   "file": "expansion-26.md",
+   "view": {
+    "id": "hoi-fanpage-truyen-tranh-viet",
+    "name": "Hội Fanpage Truyện Tranh Việt",
+    "kind": "monster",
+    "tags": [
+     "truyen-tranh"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hoi-fanpage-truyen-tranh-viet-b1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/11-sep-2020/feature-opt.jpg",
+     "page": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "context": "https://vietcetera.com/vn/cuoi-la-ca-nguoi-voi-9-fanpage-giai-tri-hai-huoc-bac-nhat-tai-viet-nam",
+     "note": "audit2: Vietcetera group art of Vietnamese comic fanpage characters (skeleton girl, Thỏ Bảy Màu, Én, yellow dog) together; padded white to square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "dung-nhin-vao-mat-enderman",
+   "code": "MC8",
+   "name": "Đừng Nhìn Vào Mắt Enderman",
+   "meme": "Luật ngầm \"đừng nhìn vào mắt Enderman\" [KĐ] · ảnh: https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "dung-nhin-vao-mat-enderman",
+    "name": "Đừng Nhìn Vào Mắt Enderman",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dung-nhin-vao-mat-enderman-b1.webp",
+     "url": "https://i.ytimg.com/vi/-_T4_-z3rIk/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-_T4_-z3rIk",
+     "context": "https://www.youtube.com/watch?v=-_T4_-z3rIk",
+     "note": "audit2: \"Enderman Stare\" thumbnail: full-frame pixel Enderman face with glowing purple eyes staring at the viewer; small (480px) but crisp flat pixel art",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-b2.webp",
+     "url": "https://i.ytimg.com/vi/1ag53KBaGXk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1ag53KBaGXk",
+     "context": "https://www.youtube.com/watch?v=1ag53KBaGXk",
+     "note": "audit2: in-game Enderman in the dark next to a torch, purple eyes glowing toward the camera; dark, figure fills the right half",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-1.webp",
+     "url": "https://i.ytimg.com/vi/ZTNxGYSc_H4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+     "context": null,
+     "note": "audit-reject: far in-game shot, square cuts Enderman, no eye contact. Đã xem: Enderman trong game",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-a1.webp",
+     "url": "https://i.imgflip.com/7533qf.jpg",
+     "page": "https://imgflip.com/meme/431806119/Enderman-stare",
+     "context": "https://imgflip.com/meme/431806119/Enderman-stare",
+     "note": "audit-reject: verify failed: Visibly blurry amateur photo of an Enderman toy head; smeared and not a meme image. | audit: Enderman head close-up staring into camera with purple eyes",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 814,
+     "seen": true
+    },
+    {
+     "file": "dung-nhin-vao-mat-enderman-a2.webp",
+     "url": "https://i.imgflip.com/74qg2b.jpg",
+     "page": "https://imgflip.com/meme/431215571/Enderman-stare",
+     "context": "https://imgflip.com/meme/431215571/Enderman-stare",
+     "note": "audit-reject: verify failed: Amateur photo of an Enderman toy, soft focus; the eyes sit low and are not facing the viewer. Weak fit, low quality. | audit: Enderman head close-up, eyes at camera, slight angle",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 798,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "wither",
+   "code": "MC-E2",
+   "name": "Wither",
+   "meme": "Công thức Wither: 3 đầu lâu + 4 cát linh hồn; boss nổ lớn khi vừa sinh ra [KĐ] · ảnh: https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+   "origin": null,
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "wither",
+    "name": "Wither",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "wither-b1.webp",
+     "url": "https://i.ytimg.com/vi/NlCvJjOpIr0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NlCvJjOpIr0",
+     "context": "https://www.youtube.com/watch?v=NlCvJjOpIr0",
+     "note": "audit2: clean vanilla three-headed Wither render centred over desert; top edge shows part of the \"Wither Guide\" title",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "wither-1.webp",
+     "url": "https://i.ytimg.com/vi/lIKtP3Ux2M0/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+     "context": null,
+     "note": "audit-reject: blurry: 480x360, HUD clutter, soft. | Đã xem: Wither trong game. Thumbnail 4:3 có viền đen.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360
+    },
+    {
+     "file": "wither-a1.webp",
+     "url": "https://i.ytimg.com/vi/tACEQzDXVn0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tACEQzDXVn0",
+     "context": "https://www.youtube.com/watch?v=tACEQzDXVn0",
+     "note": "audit-reject: verify failed: Three-headed Wither shape is recognizable, but this is a cluttered YouTube thumbnail: a non-vanilla glowing cyan body, a big red arrow over the lower left, and a cut-off second panel strip on the left edge. Does not cleanly show the vanilla Wither or its soul-sand/skull summon from the card. | audit: Clean render of the three-headed Wither (right half of a 'soul sand T to Wither' thumbnail), with no HUD.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ai-khong-the-thay-the-nhung-meme",
+   "code": "AT5",
+   "name": "AI Không Thể Thay Thế Những Meme Này",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ai-khong-the-thay-the-nhung-meme",
+    "name": "AI Không Thể Thay Thế Những Meme Này",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": "Thumbnail/khung video ACN chỉ có mặt người không rõ danh tính; avatar kênh không liên quan",
+   "candidates": []
+  }
+ ]
+}

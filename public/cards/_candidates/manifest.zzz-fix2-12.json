@@ -1,0 +1,352 @@
+{
+ "cards": [
+  {
+   "id": "chao-em-anh-dung-day-tu-chieu",
+   "code": "GS6",
+   "name": "Chào Em, Anh Đứng Đây Từ Chiều",
+   "meme": "Câu bình luận đùa của Mimosa khi khen ảnh, thành trend",
+   "origin": "Câu đùa của Mimosa thành trend bình luận.",
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "chao-em-anh-dung-day-tu-chieu",
+    "name": "Chào Em, Anh Đứng Đây Từ Chiều",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "chao-em-anh-dung-day-tu-chieu-b1.webp",
+     "url": "https://i.ytimg.com/vi/Nlt0oTABV7Y/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Nlt0oTABV7Y",
+     "context": "YouTube \"Video gốc meme: Chào em anh đứng đây từ chiều (Mimosa)\"; cùng cảnh với GIF meme trong bài Kenh14 [K1]",
+     "note": "audit2: Mimosa tóc vàng đeo tai nghe đang nói vào cam, khung stream cam \"MIMOSA CHU – THANKS FOR FOLLOWING\". Đúng clip gốc của câu. Cắt vuông giữa từ thumbnail 1280x720.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "chao-em-anh-dung-day-tu-chieu-b2.webp",
+     "url": "https://i.ytimg.com/vi/34D3Jbso_GE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=34D3Jbso_GE",
+     "context": "YouTube \"Chào em! Anh đứng ở đây từ chiều | Mimosa Chu\"",
+     "note": "audit-reject: verify2 failed: blurry, face cut off at left edge; weaker than b1. audit2: Mimosa nhăn mặt cận cảnh trong cùng khung stream \"MIMOSA CHU\". Cắt vuông giữa.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thu-tuong-thach-trai-cay",
+   "code": "GS11",
+   "name": "Thú Tượng Thạch Trái Cây",
+   "meme": "Punchline của Hữu Trung",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "thu-tuong-thach-trai-cay",
+    "name": "Thú Tượng Thạch Trái Cây",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thu-tuong-thach-trai-cay-b1.webp",
+     "url": "https://i.ytimg.com/vi/N0YhE9avtxE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=N0YhE9avtxE",
+     "context": "YouTube \"BLV HỮU TRUNG - Bắn rap thần sầu khi đang bình luận\"",
+     "note": "audit-reject: verify2 failed: generic Hữu Trung portrait cluttered with cropped title text, video player UI and TTT ESPORT logo; nothing ties it to the punchline. audit2: Ảnh chân dung Hữu Trung (vest, sơ mi họa tiết) bên trái thumbnail, chữ \"BLV HỮU TRUNG...\" bị cắt một phần. Không phải cảnh riêng của punchline, chỉ là ảnh người nói câu đó. Cắt vuông lệch trái để giữ người.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "phan-chia-tieng-cuoi",
+   "code": "GS12",
+   "name": "Phân Chia Tiếng Cười",
+   "meme": "Punchline của Hữu Trung",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "phan-chia-tieng-cuoi",
+    "name": "Phân Chia Tiếng Cười",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "phan-chia-tieng-cuoi-b1.webp",
+     "url": "https://i.ytimg.com/vi/2fRGKh_nIMs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=2fRGKh_nIMs",
+     "context": "YouTube MGN eSports \"Hữu Trung Idol - Top Bình Luận VCS Hài VL\"",
+     "note": "audit2: Hữu Trung cười lớn, đeo tai nghe, giơ ngón cái; hợp nghĩa \"tiếng cười\". Ảnh người nói, không phải cảnh riêng của punchline. Còn mảnh chữ \"VL\" ở mép trái. Cắt vuông lệch phải để giữ người.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ban-nang-vo-dung",
+   "code": "GS13",
+   "name": "Bản Năng Vô Dụng",
+   "meme": "Punchline của Hữu Trung",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "ban-nang-vo-dung",
+    "name": "Bản Năng Vô Dụng",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ban-nang-vo-dung-b1.webp",
+     "url": "https://i.ytimg.com/vi/-G2gm5X72tc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-G2gm5X72tc",
+     "context": "YouTube \"LPL - Khoảnh Khắc Đáng Quan Ngại #1 | IDOL HỮU TRUNG: \\\"CÁI BẢN NĂNG VÔ DỤNG\\\"\"",
+     "note": "audit2: Hữu Trung (tóc nhuộm vàng, vest) gào lên vung tay ở bàn bình luận LPL, chữ \"KHOẢNH KHẮC ĐÁNG QUAN NGẠI\". Video đúng câu \"bản năng vô dụng\" theo tiêu đề. Cắt vuông lệch trái.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "da-len-song",
+   "code": "GS16",
+   "name": "Đã Lên Sóng!",
+   "meme": "Thông báo \"đang phát trực tiếp\" của mọi nền tảng stream",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "da-len-song",
+    "name": "Đã Lên Sóng!",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "da-len-song-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/On_air_sign-centered.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:On_air_sign-centered.jpg",
+     "context": "Wikimedia Commons",
+     "note": "audit2: Biển đèn đỏ \"ON AIR\" sáng trên tường tím. Ảnh khái niệm chung cho \"đang lên sóng\", không phải meme riêng. Ảnh nhỏ (612).",
+     "width": 612,
+     "height": 612,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tat-stream-di-ngu",
+   "code": "GS17",
+   "name": "Tắt Stream Đi Ngủ",
+   "meme": "\"Off stream\", hẹn mai live",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "tat-stream-di-ngu",
+    "name": "Tắt Stream Đi Ngủ",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": "Khái niệm chung (tắt stream); không tìm được ảnh meme hợp lệ (chỉ có ảnh streamer ít tên tuổi ngủ gật hoặc MV có trẻ em); nên vẽ.",
+   "candidates": []
+  },
+  {
+   "id": "van-mau-streamer",
+   "code": "GS18",
+   "name": "Văn Mẫu Streamer",
+   "meme": "Bài \"văn mẫu\" tổng hợp câu cửa miệng streamer Việt",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "van-mau-streamer",
+    "name": "Văn Mẫu Streamer",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "van-mau-streamer-b1.webp",
+     "url": "https://i.vietgiaitri.com/2020/12/5/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-1c6-5421995.jpg",
+     "page": "https://vietgiaitri.com/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-20201205i5421995/",
+     "context": "Ghép 4 thẻ trích dẫn của bài \"văn mẫu\" [V1]: các ảnh -1c6, -b9f, -996, -f73 của cùng bài",
+     "note": "audit2: Ảnh ghép 2x2 bốn thẻ \"văn mẫu\": Thầy Ba \"Tú ơi cứu anh Ba\", PewPew \"Vỗ tay, vỗ tay, vỗ tay!\", Độ Mixi \"Tôi vừa… các ông ạ\", Bomman \"Đây cũng là một trong số hàng tỷ highlight…\"; nền cam đệm trên/dưới cho vuông. Từng thẻ có thể đã dùng cho lá khác (GS1, GS4…), nhưng bản ghép là ảnh mới. Ảnh nguồn 620px.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "bo-ba-ao-lang",
+   "code": "GS-E1",
+   "name": "Bộ Ba Ao Làng",
+   "meme": "Mimosa, Bomman và Độ Mixi cùng bình luận giải PUBG \"Ao Làng\"",
+   "origin": "Mimosa, Bomman và Độ Mixi bình luận giải \"Ao Làng\".",
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "bo-ba-ao-lang",
+    "name": "Bộ Ba Ao Làng",
+    "tags": [
+     "streamer",
+     "500bro",
+     "mixi"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 8,
+    "atk": 2800,
+    "def": 2200
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bo-ba-ao-lang-b1.webp",
+     "url": "https://i.ytimg.com/vi/DiKMPuoqNrw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DiKMPuoqNrw",
+     "context": "YouTube \"AO LÀNG ALL STAR - Phần 2 | ĐỘ MIXI x MIMOSA x BOMMAN\"",
+     "note": "audit2: Ảnh ghép ba người đứng cạnh nhau trước nhà kho PUBG: Mimosa (tóc bạch kim), Độ Mixi, Bomman (kính); chữ \"TỔNG HỢP TẤU HÀI 3 SOME – PHẦN 2\". Đúng bộ ba caster Ao Làng. Cắt vuông giữa.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "bo-ba-ao-lang-b2.webp",
+     "url": "https://i.ytimg.com/vi/NL113gtR5h8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NL113gtR5h8",
+     "context": "YouTube \"ĐỘ MIXI x MIMOSA x BOMMAN | Tấu hài 3 some đỉnh cao tại AO LÀNG ALL STAR - Phần 1\"",
+     "note": "audit2: Cùng bố cục bản Phần 1, có nhãn tên MIMOSA / ĐỘ MIXI / BOMMAN trên tường. Cắt vuông giữa.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thay-ba-xin-pelu-dung-phan-nua",
+   "code": "GS-E2",
+   "name": "Thầy Ba Xin Pelu Đừng Phán Nữa",
+   "meme": "Thầy Ba vào bình luận xin Hoàng Luân đừng dự đoán nữa",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "thay-ba-xin-pelu-dung-phan-nua",
+    "name": "Thầy Ba Xin Pelu Đừng Phán Nữa",
+    "tags": [
+     "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "thay-ba-xin-pelu-dung-phan-nua-b1.webp",
+     "url": "https://img-cdn.xemgame.com/2020/03/BLV-Hoang-Luan-4.png",
+     "page": "https://www.xemgame.com/blv-hoang-luan-pelu-post329152.html",
+     "context": "Xemgame [X1], ảnh chụp bình luận Facebook sau vụ \"chỉ cần không bốc vào Damwon\"",
+     "note": "audit-reject: verify2 failed: text-only comment screenshot unreadable at card size, large XEMGAME.COM watermark in the middle. audit2: Ảnh chụp bình luận của Phan Tấn Trung (Thầy Giáo Ba, tick xanh): \"anh chuyển page anh sang bóng đá đi !! đừng lol esport nữa … e mệt thật sự\"; tên người trả lời đã bị làm mờ. Đúng khoảnh khắc của lá. Ảnh chữ, có logo XEMGAME.COM nhỏ ở giữa; đệm trắng trên/dưới cho vuông. Ảnh nhỏ (660). Bài báo chú thích nhầm là \"Abe\" nhưng tên trên ảnh là Phan Tấn Trung.",
+     "width": 660,
+     "height": 660,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hai-anh-em-com-tam",
+   "code": "GS-E3",
+   "name": "Hai Anh Em Cơm Tấm",
+   "meme": "Bạn thân PewPew và Độ Mixi, quán \"Sà Bì Chưởng\"",
+   "origin": null,
+   "system": "Giới Streamer",
+   "file": "expansion-25.md",
+   "view": {
+    "id": "hai-anh-em-com-tam",
+    "name": "Hai Anh Em Cơm Tấm",
+    "tags": [
+     "streamer",
+     "mixi"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 6,
+    "atk": 2300,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hai-anh-em-com-tam-b1.webp",
+     "url": "https://i.ytimg.com/vi/HCsqo2S84Sg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HCsqo2S84Sg",
+     "context": "YouTube \"(Độ đi date #8) Buổi nhậu đêm chan chứa cảm xúc giữa hai người bạn thân Độ Mixi và PewPew\"",
+     "note": "audit2: Độ Mixi và PewPew ngồi nhậu bên nồi lẩu ở quán, một người chắp tay cười; chữ \"CHAN CHỨA CẢM XÚC\". Không có Xemesis. Không phải ảnh ở quán Sà Bì Chưởng, nhưng đúng cặp bạn thân. Khung 16:9 đặt giữa nền mờ cho vuông.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

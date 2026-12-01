@@ -1,0 +1,433 @@
+{
+ "cards": [
+  {
+   "id": "superchat-do",
+   "code": "VT-E2",
+   "name": "Superchat Đỏ",
+   "meme": "Superchat mức cao nhất [KĐ]",
+   "origin": "Superchat đỏ mức cao nhất.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "superchat-do",
+    "name": "Superchat Đỏ",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "superchat-do-b1.webp",
+     "url": "https://i.ytimg.com/vi/P4RsrE3aSFw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=P4RsrE3aSFw",
+     "context": "Clip 'Calli can't handle the chad sending $500 superchat with no message' thumbnail",
+     "note": "audit2: red $500 Superchat box next to a blushing Mori Calliope (hololive); 720 square crop keeps '$500' and her face, superchat box edge trimmed",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "doi-3d-live",
+   "code": "VT-E3",
+   "name": "Đội 3D Live",
+   "meme": "Concert 3D [KĐ]",
+   "origin": "Concert 3D của VTuber.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "doi-3d-live",
+    "name": "Đội 3D Live",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "doi-3d-live-b2.webp",
+     "url": "https://i.ytimg.com/vi/qttXNWweGO8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qttXNWweGO8",
+     "context": "Official hololive 7th fes. 'Ridin' on Dreams' STAGE1 preview stream thumbnail",
+     "note": "audit2: official key art of hololive members performing on a concert stage with the fes logo; illustrated key art, not an in-engine 3D render",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "doi-3d-live-b1.webp",
+     "url": "https://i.ytimg.com/vi/qttXNWweGO8/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=qttXNWweGO8",
+     "context": "Frame from official hololive 7th fes. STAGE1 preview stream",
+     "note": "audit-reject: verify2 failed: faded teal transition frame, washed-out 2D art, not a 3D concert; b2 is clearly better | audit2: six hololive members shown on the concert screen during the fes; faded teal transition frame, 2D art not a 3D render, weaker than b2",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "clip-viral-1-trieu-view",
+   "code": "VT-E5",
+   "name": "Clip Viral 1 Triệu View",
+   "meme": "Clip dịch lan khắp mạng [V1]",
+   "origin": "Clip dịch lan khắp mạng.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "clip-viral-1-trieu-view",
+    "name": "Clip Viral 1 Triệu View",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "clip-viral-1-trieu-view-b2.webp",
+     "url": "https://i.ytimg.com/vi/-qtliOW_np8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-qtliOW_np8",
+     "context": "'The MOST VIEWED Hololive EN clips of 2021!' thumbnail",
+     "note": "audit2: Gawr Gura clip thumbnail captioned '2M VIEWS!'; letterboxed on a blurred copy",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "clip-viral-1-trieu-view-b1.webp",
+     "url": "https://i.ytimg.com/vi/RpfJXuzlD4o/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=RpfJXuzlD4o",
+     "context": "'The MOST VIEWED Hololive EN clips of 2022!' thumbnail",
+     "note": "audit-reject: verify2 failed: small Gura figure appears to raise a middle finger; crude gesture, b2 is a clean alternative | audit2: Gawr Gura clip thumbnail captioned '1.3M VIEWS!'; full frame letterboxed on a blurred copy so the caption survives the square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "zhongli-quen-mang-mora",
+   "code": "GI4",
+   "name": "Zhongli Quên Mang Mora",
+   "meme": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "origin": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "zhongli-quen-mang-mora",
+    "name": "Zhongli Quên Mang Mora",
+    "tags": [
+     "genshin",
+     "geo"
+    ],
+    "text": "Khi ở thế thủ, lá này không bị phá bởi chiến đấu (\"khiên ngọc\"). 1 lần/lượt: nếu bạn điều khiển \"Childe Bao Hết\", bốc 1 lá (\"ghi nợ cho Childe\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1500
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "zhongli-quen-mang-mora-b1.webp",
+     "url": "https://i.ytimg.com/vi/MwZ_5pDG2LM/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=MwZ_5pDG2LM",
+     "context": "In-game dialogue (Childe about Zhongli never paying)",
+     "note": "audit2: Childe subtitle 'when getting others to pay for him, he neither looks at the price tag nor his wallet'; 880x720 crop letterboxed on a blurred copy so the full subtitle survives the square (fixes the a2 crop problem); subtitle text is small",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "zhongli-quen-mang-mora-a1.webp",
+     "url": "https://i.ytimg.com/vi/m_qmEEmL4FI/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=m_qmEEmL4FI",
+     "context": "Fan animation 'Whenever Zhong Li has to pay'",
+     "note": "audit-reject: verify failed: A fan edit of Zhongli in sunglasses holding a Mora coin, with a noticeable NoEngrish watermark. It does not show the 'broke Zhongli' joke. | audit: Zhongli with a Mora coin; small NoEngrish watermark bottom-right",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "zhongli-quen-mang-mora-a2.webp",
+     "url": "https://i.ytimg.com/vi/MwZ_5pDG2LM/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=MwZ_5pDG2LM",
+     "context": "In-game dialogue",
+     "note": "audit-reject: verify failed: The right meme: Childe's line about Zhongli never looking at his wallet. But the image is 800x720 and the subtitle runs edge to edge, so a centered square crop cuts 'I see' and 'for'. Pad it to a square (letterbox) to pass. | audit: Childe: 'Mr. Zhongli ... neither looks at the price tag nor his wallet'; 800x720, a centered square trims subtitle edges",
+     "width": 800,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nahida-biet-het-lore",
+   "code": "GI10",
+   "name": "Nahida Biết Hết Lore",
+   "meme": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "origin": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-biet-het-lore",
+    "name": "Nahida Biết Hết Lore",
+    "tags": [
+     "genshin",
+     "dendro"
+    ],
+    "text": "Khi được triệu hồi: xem tay đối thủ (\"đọc suy nghĩ\"), rồi đặt Dấu Thảo lên 1 quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nahida-biet-het-lore-1.webp",
+     "url": "https://i.pinimg.com/originals/57/62/6a/57626a02b1b9a31e3e2363cbfce6e9a2.jpg",
+     "page": "https://www.pinterest.com/pin/681239881168609462/",
+     "context": "https://www.pinterest.com/pin/681239881168609462/",
+     "note": "audit-reject: shows Venti, not Nahida; tiny. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 288,
+     "height": 512
+    },
+    {
+     "file": "nahida-biet-het-lore-a1.webp",
+     "url": "https://i.ytimg.com/vi/dpZhGzZ3hNc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dpZhGzZ3hNc",
+     "context": "Official demo 'Nahida: Boundless Bliss' thumbnail",
+     "note": "audit-reject: verify failed: Nice, sharp Nahida wink, but it is generic character art. It does not show the 'knows all the lore' meme, as the audit note itself admits. | audit: Nahida winking (smug know-it-all); not the specific lore meme",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "nahida-biet-het-lore-b1.webp",
+     "url": "https://i.ytimg.com/vi/i__buMdtQrA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=i__buMdtQrA",
+     "context": "Gameplay 'Reading Kirara's mind with Nahida'",
+     "note": "audit-reject: verify2 failed: Nahida seen from behind and tiny after letterboxing; generic gameplay, not the knows-all-the-lore meme | audit2: Nahida using her mind-reading skill All Schemes to Know on Kirara (matches the card's 'read thoughts' effect); not the exact 'knows all the lore' meme image; letterboxed, so the characters are small",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "qua-du-reels-cho-ngay-hom-nay",
+   "code": "RL16",
+   "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+   "meme": "https://www.youtube.com/watch?v=A6ovB2ICw4Y",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "qua-du-reels-cho-ngay-hom-nay",
+    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": "Không tìm được bản 'That's enough internet for today' sắc nét; video tham khảo chỉ là streamer react",
+   "candidates": [
+    {
+     "file": "qua-du-reels-cho-ngay-hom-nay-a1.webp",
+     "url": "https://i.imgflip.com/b2b2as.png",
+     "page": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "context": "https://imgflip.com/meme/669003364/thats-enough-internet-for-today",
+     "note": "audit-reject: verify failed: The 60s Spider-Man 'That's enough internet for today' meme fits, but the source is soft and full of JPEG artifacts. A centered square crop (x122-548) cuts the top caption to 'TS ENOUGH INTERN', so the meme text is lost. | audit: 60s Spider-Man \"Thats enough internet for today\"; square crop trims text edges, Spider-Man kept",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 671,
+     "height": 426,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-meme-den-tu-nam-2030",
+   "code": "RL-E1",
+   "name": "Những Meme Đến Từ Năm 2030",
+   "meme": "https://www.youtube.com/watch?v=3GBF3nPPY2Q (991 nghìn)",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-meme-den-tu-nam-2030",
+    "name": "Những Meme Đến Từ Năm 2030",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-meme-den-tu-nam-2030-b2.webp",
+     "url": "https://i.ytimg.com/vi/5lZpKg1EdOc/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=5lZpKg1EdOc",
+     "context": "Malcolm in the Middle clip 'The future is now, old man!'",
+     "note": "audit2: Reese carrying Dewey on his shoulders with the ball for the dunk in the same scene; no caption",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "nhung-meme-den-tu-nam-2030-a1.webp",
+     "url": "https://i.imgflip.com/218sbp.jpg",
+     "page": "https://imgflip.com/meme/123021925/The-future-is-now-old-man",
+     "context": "https://imgflip.com/meme/123021925/The-future-is-now-old-man",
+     "note": "audit-reject: verify failed: 'The future is now, old man' fits the theme, but the image is only 480x360. A blank white bar fills the top ~25%, which would stay in the square art, and there is an imgflip watermark. Quality too poor. | audit: \"The future is now, old man\" (Malcolm in the Middle, famous actor); small imgflip watermark, white bar on top",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    },
+    {
+     "file": "nhung-meme-den-tu-nam-2030-a2.webp",
+     "url": "https://i.imgflip.com/3ojvs4.png",
+     "page": "https://imgflip.com/meme/222636964/Garfields-AI-Generated-comic-Book",
+     "context": "https://imgflip.com/meme/222636964/Garfields-AI-Generated-comic-Book",
+     "note": "audit-reject: verify failed: The AI-mangled Garfield cover is only loosely tied to '2030 memes', and it is smeared on purpose. A square crop of the 526x708 image cuts off the 'Garfield' title. | audit: surreal AI-generated Garfield comic cover as an absurd future meme",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 526,
+     "height": 708,
+     "seen": true
+    },
+    {
+     "file": "nhung-meme-den-tu-nam-2030-b1.webp",
+     "url": "https://i.ytimg.com/vi/ta41xU-tkFA/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=ta41xU-tkFA",
+     "context": "Malcolm in the Middle clip 'The future is now, old man'",
+     "note": "audit-reject: verify2 failed: very soft/smeared upscaled frame of Dewey; not reasonably sharp | audit2: Dewey grinning under the hoop, the moment he says 'The future is now, old man'; no caption text, small Star World logo cropped out",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+   "code": "RL29",
+   "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+   "meme": "https://www.youtube.com/watch?v=dvseILDiayw · \"Đồ Án Thất Nghiệp\": https://www.youtube.com/watch?v=F2vAO-xdYSU",
+   "origin": null,
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+    "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "meme-that-nghiep-danh-cho-nhung-nguoi-b1.webp",
+     "url": "https://i.ytimg.com/vi/dvseILDiayw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dvseILDiayw",
+     "context": "Card reference video thumbnail (unemployed meme)",
+     "note": "audit2: giant 'JOB APPLICATION' looming over a road (the giant job application meme); crop drops the Planet Memes watermark; a bit soft",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "meme-that-nghiep-danh-cho-nhung-nguoi-a1.webp",
+     "url": "https://i.imgflip.com/2tbdqj.jpg",
+     "page": "https://imgflip.com/meme/170172235/UNEMPLOYED",
+     "context": "https://imgflip.com/meme/170172235/UNEMPLOYED",
+     "note": "audit-reject: verify failed: Tiny 420x258 image (short side under 300). It is also a generic illustration of an unemployment queue, not a meme. | audit: cartoon queue at Employment Office, faceless; small",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 420,
+     "height": 258,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+   "code": "BD12",
+   "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+   "meme": "Trào lưu \"tấm ảnh may mắn\" của cổ động viên [B9]",
+   "origin": null,
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+    "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "skip": "Ảnh trong bài nguồn [B9] là CĐV bình thường chụp với cầu thủ (người riêng tư), CDN chặn tải",
+   "candidates": []
+  },
+  {
+   "id": "cau-thu-ghi-ban-an-mung-kieu-ronaldo-nhung-truot-chan",
+   "code": "BD20",
+   "name": "Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân",
+   "meme": "Kiểu meme \"ăn mừng quá đà\" trong bộ \"chúa hề\" [B10]",
+   "origin": null,
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "cau-thu-ghi-ban-an-mung-kieu-ronaldo-nhung-truot-chan",
+    "name": "Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân",
+    "kind": "monster",
+    "tags": [
+     "bong-da",
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "cau-thu-ghi-ban-an-mung-kieu-ronaldo-nhung-truot-chan-b1.webp",
+     "url": "https://i.ytimg.com/vi/9SPmPRzL8iI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9SPmPRzL8iI",
+     "context": "'Cristiano Ronaldo Siu Celebration goes Wrong after scoring Goal vs Al Fateh'",
+     "note": "audit2: Ronaldo himself tumbling backwards on the touchline after a botched celebration (left half of the split thumbnail); not a Vietnam player",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

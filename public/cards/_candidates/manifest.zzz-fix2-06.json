@@ -1,0 +1,418 @@
+{
+ "cards": [
+  {
+   "id": "nuoc-di-hay-day",
+   "code": "PT11",
+   "name": "Nước Đi Hay Đấy",
+   "meme": "Lá chế \"Nước đi hay đấy\": https://www.pinterest.com/pin/1146729123841959000/ (chỉ dùng câu nói, không dùng ảnh người trên lá chế)",
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "system": "Trung lập",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "nuoc-di-hay-day",
+    "name": "Nước Đi Hay Đấy",
+    "kind": "trap",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nuoc-di-hay-day-b1.webp",
+     "url": "https://i.ytimg.com/vi/IGqTGLFjFnk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=IGqTGLFjFnk",
+     "context": "YouTube thumbnail (wintrcat, 'Where is the most Brilliant Chess move?')",
+     "note": "audit2: biểu tượng nước đi Brilliant '!!' của Chess.com (quân hậu trắng, huy hiệu !!!) trên nền tối; ảnh phản ứng/khái niệm cho câu 'Nước đi hay đấy' (lá chỉ dùng câu nói, không dùng ảnh người trên lá chế)",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "nuoc-di-hay-day-b2.webp",
+     "url": "https://i.ytimg.com/vi/Q6P4R2hUalY/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Q6P4R2hUalY",
+     "context": "YouTube thumbnail (Chesstricks, 'The most common brilliant move in chess'), bỏ viền đen",
+     "note": "audit-reject: verify2 failed: chess.com coach text screenshot, mostly text, low-res 640x360; centered square cuts the caption. audit2: khung review Chess.com '!! xe5 is brilliant... A stunning move!'; minh hoạ đúng nghĩa câu nói, nhiều chữ, độ phân giải thấp",
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "donate-di-anh-em",
+   "code": "MX12",
+   "name": "Donate Đi Anh Em",
+   "meme": "Văn hoá donate khi xem live [KĐ]",
+   "origin": null,
+   "system": "1. Hệ BỘ TỘC MIXI — tag `mixi` (Link + Donate + \"Ban\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "donate-di-anh-em",
+    "name": "Donate Đi Anh Em",
+    "kind": "spell",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "donate-di-anh-em-b1.webp",
+     "url": "https://i.ytimg.com/vi/TME12IOxlek/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TME12IOxlek",
+     "context": "YouTube thumbnail ('Độ Mixi vỡ òa khi được fan donate 100 triệu...', ĐÀoo 247)",
+     "note": "audit2: Độ Mixi trên ghế stream, mặt bất ngờ khi nhận donate 100 triệu, chữ vàng dưới đáy; mặt nằm giữa khung",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "donate-di-anh-em-b2.webp",
+     "url": "https://i.ytimg.com/vi/6XzzNYmSpog/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=6XzzNYmSpog",
+     "context": "YouTube thumbnail ('Độ Mixi FROZE After Receiving a 100 MILLION VND Donation', TIN 3 PHÚT)",
+     "note": "audit-reject: verify2 failed: centered square crop cuts both the donate notification line and half of the face, leaving mostly caption text. audit2: dòng thông báo 'Mr.Lonely đã donate 100,000,000' khoanh vàng, Độ Mixi đứng hình bên phải, chữ 'ĐỘ MIXI ĐỨNG HÌNH KHI NHẬN DONATE 100TR'; crop vuông cắt nửa mặt, phần chữ donate còn rõ",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "mod-bo-toc",
+   "code": "MX-E1",
+   "name": "Mod Bộ Tộc",
+   "meme": "Đội mod kênh chat [KĐ]",
+   "origin": null,
+   "system": "1. Hệ BỘ TỘC MIXI — tag `mixi` (Link + Donate + \"Ban\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "mod-bo-toc",
+    "name": "Mod Bộ Tộc",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mod-bo-toc-b1.webp",
+     "url": "https://i.ytimg.com/vi/b_xLTJgWjeo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=b_xLTJgWjeo",
+     "context": "YouTube thumbnail MixiGaming ('Cốc hay Cook #1: ...bị ban trong group Bộ Tộc Mixigaming')",
+     "note": "audit2: Độ Mixi cầm dép nhăn mặt, chữ 'CỐC!' và 'BAN?' - cảnh xử lý/ban thành viên group Bộ Tộc (khái niệm mod, không có meme ảnh riêng về đội mod)",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "mod-bo-toc-b2.webp",
+     "url": "https://i.ytimg.com/vi/Qb7hyYH8CO4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Qb7hyYH8CO4",
+     "context": "YouTube thumbnail MixiGaming ('Đọc đơn xét duyệt Unban Group Bộ Tộc Mixigaming')",
+     "note": "audit2: Độ Mixi đọc các đơn xin unban, chữ 'DUYỆT ĐƠN UNBAN' - công việc kiểm duyệt cộng đồng",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "bo-toc-mixigaming",
+   "code": "MX-E2",
+   "name": "Bộ Tộc MixiGaming",
+   "meme": "Cộng đồng \"Bộ Tộc MixiGaming\" [S2]",
+   "origin": null,
+   "system": "1. Hệ BỘ TỘC MIXI — tag `mixi` (Link + Donate + \"Ban\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "bo-toc-mixigaming",
+    "name": "Bộ Tộc MixiGaming",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bo-toc-mixigaming-b1.webp",
+     "url": "https://i.ytimg.com/vi/eS1yIOT_Xfw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=eS1yIOT_Xfw",
+     "context": "YouTube thumbnail MixiGaming ('Full buổi Refund Meeting - Fansign Đà Nẵng cùng anh em Bộ Tộc 26/06/2024')",
+     "note": "audit2: đám đông fan Bộ Tộc chen kín trong buổi offline/fansign, giơ tay chữ V, cầm bảng cổ vũ; không có chữ đè",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "bo-toc-mixigaming-b2.webp",
+     "url": "https://i.ytimg.com/vi/sihZbMlLIRg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=sihZbMlLIRg",
+     "context": "YouTube thumbnail MixiGaming ('London 2025 #3 - Buổi gặp gỡ anh chị em trong Group Bộ Tộc Mixigaming tại Anh')",
+     "note": "audit2: selfie Độ Mixi cùng hàng chục fan Bộ Tộc tại London, chữ 'London DAY 3' góc trái",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "mixi-city",
+   "code": "MX-E3",
+   "name": "Mixi City",
+   "meme": "Server nhập vai Mixi City [KĐ]",
+   "origin": null,
+   "system": "1. Hệ BỘ TỘC MIXI — tag `mixi` (Link + Donate + \"Ban\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "mixi-city",
+    "name": "Mixi City",
+    "kind": "monster",
+    "tags": [
+     "mixi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "mixi-city-b1.webp",
+     "url": "https://i.ytimg.com/vi/N8IdPStv7gk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=N8IdPStv7gk",
+     "context": "YouTube thumbnail MixiGaming ('(GTA V MixiCity #60) Băng cướp OMO đi cướp tạp hóa...')",
+     "note": "audit2: thumbnail series GTA V MixiCity: Độ Mixi ghép vào nhân vật cảnh sát trưởng SHERIFF, phạm nhân áo cam sau song sắt, logo GTA V, chữ 'BĂNG CƯỚP OMO'",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "mixi-city-b2.webp",
+     "url": "https://i.ytimg.com/vi/EqKTTNy87f8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=EqKTTNy87f8",
+     "context": "YouTube thumbnail MixiGaming ('(GTA V MixiCity #19) ...cái kết bảo lãnh nghịch tử')",
+     "note": "audit2: thumbnail GTA V MixiCity: Độ Mixi vest đỏ trong biệt thự, logo GTA V, chữ 'BẢO LÃNH NGHỊCH TỬ'",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "keo-con-trong-gio-thi",
+   "code": "NG3",
+   "name": "Kẹo Con Trong Giờ Thi",
+   "meme": "Clip TikTok \"Kẹo con trong giờ thi\" [N2]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "keo-con-trong-gio-thi",
+    "name": "Kẹo Con Trong Giờ Thi",
+    "kind": "monster",
+    "tags": [
+     "banh-keo",
+     "sinh-vien",
+     "ngot"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "keo-con-trong-gio-thi-b2.webp",
+     "url": "https://i.ytimg.com/vi/uNl6Sh01ZIU/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=uNl6Sh01ZIU",
+     "context": "YouTube thumbnail ('Cirno Fumo vibing to Scarlet Police Ghetto Patrol'), bỏ viền đen",
+     "note": "audit2: thú bông fumo Cirno nền trắng, rõ nét, cùng nhân vật với clip 'Kẹo con trong giờ thi' (bản sạch không chữ), độ phân giải thấp",
+     "width": 480,
+     "height": 268,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "keo-con-trong-gio-thi-b1.webp",
+     "url": "tiktok-cover:7296870279467273474",
+     "page": "https://www.tiktok.com/@meotom258/video/7296870279467273474",
+     "context": "Ảnh bìa đúng clip TikTok nguồn [N2] 'Kẹo con trong giờ thi' (@meotom258), cắt vuông phần nhân vật (bỏ dòng chữ 'Tôi trong giờ thi')",
+     "note": "audit-reject: verify2 failed: heavy white watermark text across the middle of the subject, image dark and blurry. audit2: thú bông fumo Cirno (Touhou) nhảy trên nền đen, chính là nhân vật trong clip; có watermark chữ trắng 'buonghaitaybuonghaitay' vắt ngang, ảnh hơi tối/mờ. URL bìa TikTok là link ký hết hạn nên ghi id",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "sau-rang",
+   "code": "NG9",
+   "name": "Sâu Răng",
+   "meme": "Ăn kẹo nhiều thì sâu răng [KĐ]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "sau-rang",
+    "name": "Sâu Răng",
+    "kind": "trap",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "sau-rang-b1.webp",
+     "url": "https://i.ytimg.com/vi/H60sqrUximw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=H60sqrUximw",
+     "context": "YouTube thumbnail MeowMi ('Năm con sâu răng trong miệng | Vi khuẩn sâu răng | Nhạc thiếu nhi')",
+     "note": "audit2: hoạt hình mèo há miệng, con sâu răng đỏ và xanh trong miệng, mèo nhỏ cầm kính lúp; logo MeowMi góc trái dưới, không ghê",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "sau-rang-b2.webp",
+     "url": "https://i.ytimg.com/vi/TPQSjqEAaUM/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TPQSjqEAaUM",
+     "context": "YouTube thumbnail DauMo Kids ('Cậu Bé Lười Đánh Răng vs Quái Vật Sâu Răng'), bỏ viền đen",
+     "note": "audit2: hoạt hình 3D cậu bé ôm má đau răng, quái vật sâu răng tím, chữ 'QUÁI VẬT SÂU RĂNG'",
+     "width": 640,
+     "height": 356,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "sweet-delicious-divine",
+   "code": "NG14",
+   "name": "Sweet! Delicious! Divine!",
+   "meme": "Câu khen combo trong game xếp kẹo nổi tiếng [KĐ]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "sweet-delicious-divine",
+    "name": "Sweet! Delicious! Divine!",
+    "kind": "spell",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "sweet-delicious-divine-b1.webp",
+     "url": "https://i.ytimg.com/vi/kj5gIRzLvjI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kj5gIRzLvjI",
+     "context": "YouTube thumbnail ('Candy Crush Saga Level 1476 Divine!'), bỏ viền đen hai bên",
+     "note": "audit2: bàn chơi Candy Crush Saga với chữ khen 'Divine!' vàng ở giữa; độ phân giải thấp",
+     "width": 556,
+     "height": 480,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "sweet-delicious-divine-b2.webp",
+     "url": "https://i.ytimg.com/vi/lxW9zvECX8I/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lxW9zvECX8I",
+     "context": "YouTube thumbnail ('Candy Crush: CRAZY DIVINE SLOWMO !!'), bỏ viền rồi đặt lên nền mờ cùng ảnh cho thành vuông",
+     "note": "audit2: chữ 'Divine!' kiểu Candy Crush trên hàng kẹo cầu vồng/kẹo màu; đã độn nền mờ trên dưới cho crop vuông giữ đủ chữ, độ phân giải thấp",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "crush",
+   "code": "NG17",
+   "name": "Crush",
+   "meme": "\"Thả thính crush\" [N3]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "crush",
+    "name": "Crush",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "crush-b1.webp",
+     "url": "https://fonts.gstatic.com/s/e/notoemoji/latest/1f618/512.png",
+     "page": "https://googlefonts.github.io/noto-emoji-animation/",
+     "context": "Noto Emoji (Google, Apache 2.0) 1F618 'face blowing a kiss', đặt trên nền hồng",
+     "note": "audit2: emoji nháy mắt thổi nụ hôn tim đỏ - ảnh phản ứng phổ biến cho 'thả thính crush' (meme chỉ là cụm từ, không có ảnh gốc)",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Love_Heart_symbol.svg",
+     "error": "không phải file ảnh"
+    }
+   ]
+  },
+  {
+   "id": "crush-do-roi",
+   "code": "NG-E2",
+   "name": "Crush Đổ Rồi",
+   "meme": "\"Crush đổ\", thả thính thành công [N3]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "crush-do-roi",
+    "name": "Crush Đổ Rồi",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "crush-do-roi-b1.webp",
+     "url": "https://fonts.gstatic.com/s/e/notoemoji/latest/1f60d/512.png",
+     "page": "https://googlefonts.github.io/noto-emoji-animation/",
+     "context": "Noto Emoji (Google, Apache 2.0) 1F60D 'smiling face with heart-eyes', đặt trên nền hồng",
+     "note": "audit2: emoji mắt trái tim - ảnh phản ứng phổ biến cho 'crush đổ rồi' (meme chỉ là cụm từ, không có ảnh gốc)",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "seen": true
+    }
+   ],
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Love_Heart_symbol.svg",
+     "error": "không phải file ảnh"
+    }
+   ]
+  }
+ ]
+}

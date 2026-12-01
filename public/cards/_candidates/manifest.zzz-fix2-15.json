@@ -1,0 +1,273 @@
+{
+ "cards": [
+  {
+   "id": "report-jungle",
+   "code": "LL6",
+   "name": "Report Jungle",
+   "meme": "\"Report jungle??\": https://www.pinterest.com/pin/675047431633285650/",
+   "origin": "Report Jungle",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "report-jungle",
+    "name": "Report Jungle",
+    "tags": [
+     "lol"
+    ],
+    "text": "Khi bạn nhận sát thương chiến đấu: nếu bạn không điều khiển quái jungle, triệu hồi đặc biệt 1 quái jungle từ bộ ở thế úp (\"jungle đâu rồi?\"). Nếu bạn có quái jungle: hồi LP bằng sát thương vừa nhận (\"jungle diff\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "candidates": [
+    {
+     "file": "report-jungle-b1.webp",
+     "url": "https://i.ytimg.com/vi/9z3GgnxGpLc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9z3GgnxGpLc",
+     "context": "YouTube thumbnail: REPORT THIS YONE JUNGLE",
+     "note": "audit2: LoL thumbnail, chat \"YONE JGL?? REPORT HIM\" over Yone in the jungle; text survives center crop (left word clipped)",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "server-viet-nam",
+   "code": "LL14",
+   "name": "Server Việt Nam",
+   "meme": "\"Pin on LIEN MINH HUYEN THOAI\" (khớp lỏng): https://www.pinterest.com/pin/864409722202996863/",
+   "origin": "Server Việt Nam trong Liên Minh Huyền Thoại.",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "server-viet-nam",
+    "name": "Server Việt Nam",
+    "tags": [
+     "lol",
+     "streamer"
+    ],
+    "text": "Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng chọn mục tiêu: tung 1 đồng xu. Sấp: hiệu ứng đó không làm gì (\"lag 999ms\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "candidates": [],
+   "skip": "audit2: chỉ thấy thumbnail quảng cáo app giảm ping (LagoFast/VNG), không có ảnh meme lag server VN sạch"
+  },
+  {
+   "id": "lee-sin-da-nguoc",
+   "code": "LL18",
+   "name": "Lee Sin Đá Ngược",
+   "meme": "Lee Sin insec kick (khớp lỏng): https://www.pinterest.com/pin/724868502520104087/",
+   "origin": "Lee Sin Đá Ngược",
+   "system": "League of Legends",
+   "file": "expansion-30.md",
+   "view": {
+    "id": "lee-sin-da-nguoc",
+    "name": "Lee Sin Đá Ngược",
+    "tags": [
+     "lol",
+     "jungle"
+    ],
+    "text": "Nếu lượt này lá này đã tấn công nhờ Gank: 1 lần/lượt, trả 1 quái của đối thủ về tay chủ của nó (\"insec\").",
+    "kind": "monster",
+    "attribute": "bong-toi",
+    "race": "Tướng",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "candidates": [
+    {
+     "file": "lee-sin-da-nguoc-b1.webp",
+     "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
+     "page": "https://www.leagueoflegends.com/en-us/champions/lee-sin/",
+     "context": "Riot Data Dragon: Lee Sin classic splash",
+     "note": "audit2: official classic Lee Sin splash, mid flying kick (no watermark)",
+     "width": 840,
+     "height": 496,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "lee-sin-da-nguoc-b2.webp",
+     "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_1.jpg",
+     "page": "https://www.leagueoflegends.com/en-us/champions/lee-sin/",
+     "context": "Riot Data Dragon: Traditional Lee Sin splash",
+     "note": "audit2: official Traditional Lee Sin splash, kicking pose with fire",
+     "width": 840,
+     "height": 496,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "khoa-can-cu",
+   "code": "CE1-BR5",
+   "name": "Khoá Căn Cứ",
+   "meme": "Nút \"khoá căn cứ\" trong game Brainrot trên Roblox [KĐ] (MC20 \"Trộm Brainrot Về Căn Cứ\" ở expansion-27 đã lấy cảnh trộm)",
+   "origin": "Game Roblox 'Steal a Brainrot' (2025): trộm nhân vật Brainrot từ căn cứ người khác.",
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "khoa-can-cu",
+    "name": "Khoá Căn Cứ",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "candidates": [],
+   "skip": "audit2: không tìm được ảnh rõ nút Lock Base (fandom chặn Cloudflare, frame YouTube không thấy nút)"
+  },
+  {
+   "id": "brainrot-tien-hoa",
+   "code": "CE1-BR6",
+   "name": "Brainrot Tiến Hoá",
+   "meme": "Video \"tiến hoá\" nhân vật Brainrot [KĐ]",
+   "origin": null,
+   "system": "Brainrot (`brainrot`) — vá Fusion lớn",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "brainrot-tien-hoa",
+    "name": "Brainrot Tiến Hoá",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "brainrot-tien-hoa-b2.webp",
+     "url": "https://i.ytimg.com/vi/-2v4C2B4R5w/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-2v4C2B4R5w",
+     "context": "YouTube thumbnail: Unlocking WEAKEST To FINAL BRAINROTS In Brainrot Evolution Roblox!",
+     "note": "audit2: Roblox Brainrot Evolution index, 1st Brainrot row -> Final Brainrots row (Tung Tung Sahur, shark etc.)",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "brainrot-tien-hoa-b1.webp",
+     "url": "https://i.ytimg.com/vi/0h92Gjot2EE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=0h92Gjot2EE",
+     "context": "YouTube thumbnail: Italian Brainrot - Brainrot Evolution Part.3 (Official Music MIX)",
+     "note": "audit-reject: verify2 failed: center square crop leaves mostly one generic AI gumball character; evolution 2003->2025->? sequence and labels clipped, not a recognizable brainrot | audit2: evolution thumbnail 2003 -> 2025 -> ????? of brainrot characters; center crop keeps the 2025 gumball character",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "lop-truong",
+   "code": "CE1-SV-E2",
+   "name": "Lớp Trưởng",
+   "meme": "Vai trò lớp trưởng [KĐ]",
+   "origin": null,
+   "system": "Sinh Viên (`sinh-vien`) — thêm Extra",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "lop-truong",
+    "name": "Lớp Trưởng",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "lop-truong-b1.webp",
+     "url": "https://i.ytimg.com/vi/KRmCAEuCuow/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KRmCAEuCuow",
+     "context": "YouTube thumbnail: Lớp trưởng kiểu",
+     "note": "audit-reject: verify2 failed: meaning depends on the caption, which is cut to fragments in the centered square crop; two-Woody image alone does not convey lop truong, and image is soft | audit2: Vietnamese lớp trưởng meme: \"Nhắc cả lớp trật tự rồi quay ra nói chuyện\" over two-Woody chatting image; caption edges clipped in square crop",
+     "width": 840,
+     "height": 472,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thu-ky-moi-vao-lam",
+   "code": "CE1-TT1",
+   "name": "Thư Ký Mới Vào Làm",
+   "meme": "Trope nữ chính mới vào làm thư ký [KĐ]",
+   "origin": null,
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thu-ky-moi-vao-lam",
+    "name": "Thư Ký Mới Vào Làm",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "candidates": [],
+   "skip": "audit2: chỉ có thumbnail phim ngắn có diễn viên, không có ảnh meme"
+  },
+  {
+   "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+   "code": "CE1-TT2",
+   "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+   "meme": "Câu thoại tổng tài kinh điển [KĐ]",
+   "origin": null,
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+    "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "candidates": [],
+   "skip": "audit2: chỉ có cảnh phim có diễn viên (How dare you hurt my woman), không có ảnh meme"
+  },
+  {
+   "id": "co-da-thanh-cong-choc-gian-toi",
+   "code": "CE1-TT3",
+   "name": "Cô Đã Thành Công Chọc Giận Tôi",
+   "meme": "Biến thể câu \"Nữ nhân, cô đã thành công…\" [KĐ]",
+   "origin": null,
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "co-da-thanh-cong-choc-gian-toi",
+    "name": "Cô Đã Thành Công Chọc Giận Tôi",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "candidates": [],
+   "skip": "audit2: chỉ có thumbnail phim/diễn viên cho câu \"女人你成功引起了我的注意\""
+  },
+  {
+   "id": "mang-thai-bo-tron",
+   "code": "CE1-TT4",
+   "name": "Mang Thai Bỏ Trốn",
+   "meme": "Trope phim ngắn \"mang thai bỏ trốn\" [KĐ]",
+   "origin": null,
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "mang-thai-bo-tron",
+    "name": "Mang Thai Bỏ Trốn",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "candidates": [],
+   "skip": "audit2: chỉ có thumbnail phim ngắn có diễn viên/truyện audio, không có ảnh meme"
+  }
+ ]
+}

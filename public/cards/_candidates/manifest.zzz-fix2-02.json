@@ -1,0 +1,289 @@
+{
+  "cards": [
+    {
+      "id": "trung-tu",
+      "code": "5",
+      "name": "Trúng Tủ",
+      "meme": "\"Ôn tủ, trúng tủ\" [KĐ]",
+      "origin": "'Ôn tủ, trúng tủ' (khái niệm thi cử).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "trung-tu",
+        "name": "Trúng Tủ",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: chưa tìm được ảnh khái niệm 'trúng tủ' không có người thường",
+      "candidates": []
+    },
+    {
+      "id": "hoc-nhom-toan-buon-chuyen",
+      "code": "8",
+      "name": "Học Nhóm Toàn Buôn Chuyện",
+      "meme": "Học nhóm thành tụ tập [KĐ]",
+      "origin": "Học nhóm thành tụ tập buôn chuyện (khái niệm).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "hoc-nhom-toan-buon-chuyen",
+        "name": "Học Nhóm Toàn Buôn Chuyện",
+        "kind": "monster",
+        "tags": [
+          "hoi-ae"
+        ]
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "hoc-nhom-toan-buon-chuyen-b1.webp",
+          "url": "https://i.ytimg.com/vi/sDMq_JE-_DU/maxres1.jpg",
+          "page": "https://www.youtube.com/watch?v=sDMq_JE-_DU",
+          "context": "YouTube 'Jeff Arrives Late for Group Study' (Community S1, Scene City), crop bỏ logo",
+          "note": "audit-reject: verify2 failed: motion blur, blurred foreground heads (Pierce, person at left) clutter the frame; meme fit is only generic study-group goofing; audit2: nhóm học Community ở phòng học nhóm cười đùa thay vì học (Shirley cười, Jeff, Pierce); hơi nhoè chuyển động",
+          "width": 840,
+          "height": 672,
+          "lowRes": true,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 37432,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "bao-ve-do-an",
+      "code": "11",
+      "name": "Bảo Vệ Đồ Án",
+      "meme": "Bảo vệ đồ án tốt nghiệp [KĐ]",
+      "origin": "Bảo vệ đồ án tốt nghiệp (khái niệm).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "bao-ve-do-an",
+        "name": "Bảo Vệ Đồ Án",
+        "kind": "spell",
+        "tags": []
+      },
+      "skip": "audit2: chỉ có ảnh buổi bảo vệ với người thường lộ mặt",
+      "candidates": []
+    },
+    {
+      "id": "24-gio-truoc-khi-thi",
+      "code": "14",
+      "name": "24 Giờ Trước Khi Thi",
+      "meme": "\"Me 24 hours before the exam\" [S17]",
+      "origin": "'Me 24 hours before the exam': meme GIF đếm ngược, nhân vật vui chơi tới giây cuối rồi hoảng (Reddit 11/2020).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "24-gio-truoc-khi-thi",
+        "name": "24 Giờ Trước Khi Thi",
+        "kind": "spell",
+        "tags": []
+      },
+      "skip": "audit2: KYM 403, Reddit chặn; không lấy được frame GIF gốc (Uchiyamada/Bateman)",
+      "candidates": []
+    },
+    {
+      "id": "hoi-dong-cham-thi",
+      "code": "E1",
+      "name": "Hội Đồng Chấm Thi",
+      "meme": "—",
+      "origin": null,
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "hoi-dong-cham-thi",
+        "name": "Hội Đồng Chấm Thi",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: chưa có ảnh hội đồng giám khảo dùng được (thumbnail Strictly giám khảo quá nhỏ trong khung)",
+      "candidates": []
+    },
+    {
+      "id": "quan-gia-lau-roi-thieu-gia-khong-cuoi",
+      "code": "1",
+      "name": "Quản Gia \"Lâu Rồi Thiếu Gia Không Cười\"",
+      "meme": "Câu thoại \"Đã lâu lắm rồi thiếu gia không cười như vậy\" trong truyện tổng tài [KĐ][S19]",
+      "origin": "Câu thoại \"Đã lâu lắm rồi thiếu gia không cười như vậy\" trong truyện tổng tài",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "quan-gia-lau-roi-thieu-gia-khong-cuoi",
+        "name": "Quản Gia \"Lâu Rồi Thiếu Gia Không Cười\"",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "quan-gia-lau-roi-thieu-gia-khong-cuoi-b1.webp",
+          "url": "https://i.ytimg.com/vi/Pl23Sm9PeKQ/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=Pl23Sm9PeKQ",
+          "context": "YouTube 'Sebastian Michaelis - Yes, my lord' (Black Butler anime), crop bỏ phụ đề",
+          "note": "audit2: Sebastian (quản gia trong Hắc Quản Gia/Black Butler) mỉm cười nhắm mắt; quản gia nổi tiếng phục vụ 'thiếu gia', không phải cảnh truyện tổng tài gốc (câu thoại là meme chữ)",
+          "width": 640,
+          "height": 620,
+          "lowRes": true,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 22810,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "thu-ky-rieng",
+      "code": "2",
+      "name": "Thư Ký Riêng",
+      "meme": "Nhân vật thư ký trong phim tổng tài [S19]",
+      "origin": "Nhân vật thư ký trong phim tổng tài",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "thu-ky-rieng",
+        "name": "Thư Ký Riêng",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "thu-ky-rieng-b1.webp",
+          "url": "https://i.ytimg.com/vi/EDGfWN36q5o/maxres2.jpg",
+          "page": "https://www.youtube.com/watch?v=EDGfWN36q5o",
+          "context": "YouTube official trailer 'What's Wrong with Secretary Kim' (CJ ENM), crop bỏ phụ đề",
+          "note": "audit2: Park Min-young vai thư ký Kim Mi-so cười, phim thư ký-tổng tài nổi tiếng nhất (có watermark CJ ENM mờ nhỏ)",
+          "width": 760,
+          "height": 600,
+          "lowRes": true,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 16306,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "ve-si-ao-den",
+      "code": "4",
+      "name": "Vệ Sĩ Áo Đen",
+      "meme": "Vệ sĩ đứng sau tổng tài [S19]",
+      "origin": "Vệ sĩ đứng sau tổng tài",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "ve-si-ao-den",
+        "name": "Vệ Sĩ Áo Đen",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "ve-si-ao-den-b1.webp",
+          "url": "https://i.ytimg.com/vi/vrBUtNsgJrY/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=vrBUtNsgJrY",
+          "context": "YouTube clip Men in Black (1997), kênh Crime City (crop bỏ logo)",
+          "note": "audit2: Will Smith (Agent J) vest đen, kính đen, cà vạt đen — hình mẫu 'vệ sĩ áo đen'; không phải cảnh phim tổng tài",
+          "width": 800,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 55754,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "the-den-khong-han-muc",
+      "code": "13",
+      "name": "Thẻ Đen Không Hạn Mức",
+      "meme": "Thẻ đen của tổng tài [KĐ]",
+      "origin": "Thẻ đen của tổng tài",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "the-den-khong-han-muc",
+        "name": "Thẻ Đen Không Hạn Mức",
+        "kind": "spell",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "the-den-khong-han-muc-b1.webp",
+          "url": "https://i.ytimg.com/vi/a-tA3mlmwaY/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=a-tA3mlmwaY",
+          "context": "YouTube thumbnail 'Newly designed American Express Centurion black card' (crop bỏ chữ 'IT'S HERE!')",
+          "note": "audit2: tay cầm thẻ đen Amex Centurion mẫu mới, không in tên/số chủ thẻ",
+          "width": 720,
+          "height": 480,
+          "lowRes": true,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 61088,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "tat-binh-luan",
+      "code": "N3",
+      "name": "Tắt Bình Luận",
+      "meme": "Chủ bài đăng tắt bình luận [KĐ]",
+      "origin": "Chủ bài đăng tắt bình luận",
+      "system": "Ai Hỏi",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "tat-binh-luan",
+        "name": "Tắt Bình Luận",
+        "kind": "spell",
+        "tags": [
+          "ai-hoi"
+        ]
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "file": "tat-binh-luan-b1.webp",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Microsoft_Fluent_UI_%E2%80%93_ic_fluent_chat_off_20_filled.svg/960px-Microsoft_Fluent_UI_%E2%80%93_ic_fluent_chat_off_20_filled.svg.png",
+          "page": "https://commons.wikimedia.org/wiki/File:Microsoft_Fluent_UI_%E2%80%93_ic_fluent_chat_off_20_filled.svg",
+          "context": "Wikimedia Commons, Microsoft Fluent UI icon 'chat off' (MIT)",
+          "note": "audit2: icon bong bóng chat bị gạch chéo (tắt bình luận), nền trắng; icon khái niệm, không phải ảnh meme",
+          "width": 840,
+          "height": 840,
+          "lowRes": false,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 8752,
+          "dupOf": null
+        },
+        {
+          "file": "tat-binh-luan-b2.webp",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Carbon_Icons_%28IBM%29_32_chat--off.svg/960px-Carbon_Icons_%28IBM%29_32_chat--off.svg.png",
+          "page": "https://commons.wikimedia.org/wiki/File:Carbon_Icons_(IBM)_32_chat--off.svg",
+          "context": "Wikimedia Commons, IBM Carbon icon 'chat--off'",
+          "note": "audit2: icon khung chat viền bị gạch chéo, nét mảnh, nền trắng; icon khái niệm",
+          "width": 840,
+          "height": 840,
+          "lowRes": false,
+          "seen": true,
+          "license": null,
+          "quality": 88,
+          "bytes": 7148,
+          "dupOf": null
+        }
+      ]
+    }
+  ]
+}

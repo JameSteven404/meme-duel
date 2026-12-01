@@ -1,0 +1,473 @@
+{
+ "cards": [
+  {
+   "id": "hu-thinh-van-nang",
+   "code": "NG-E5",
+   "name": "Hũ Thính Vạn Năng",
+   "meme": "\"Thả thính\" [N3]",
+   "origin": null,
+   "system": "4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp \"ghép đôi\")",
+   "file": "expansion-07.md",
+   "view": {
+    "id": "hu-thinh-van-nang",
+    "name": "Hũ Thính Vạn Năng",
+    "kind": "monster",
+    "tags": [
+     "ngot",
+     "banh-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hu-thinh-van-nang-b1.webp",
+     "url": "https://i.ytimg.com/vi/LlYt_14i1Zw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LlYt_14i1Zw",
+     "context": "YouTube 'Thả Thính là gì? Những ý nghĩa của Thả Thính - Nghialagi.org'",
+     "note": "audit2: cartoon rabbit pouring thính from a box onto fish in a pond, bubble 'ăn thính nào các bạn :v' - the classic thả thính illustration; cropped 630px square on the right to drop the nghialagi.org logo and the THẢ THÍNH title; pond partly cut",
+     "width": 630,
+     "height": 630,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "lop-cung",
+   "code": "F1-4",
+   "name": "Lốp Cứng",
+   "meme": "Chiến thuật lốp cứng, chạy một lần dừng [KĐ]",
+   "origin": null,
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "lop-cung",
+    "name": "Lốp Cứng",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "lop-cung-b1.webp",
+     "url": "https://i.ytimg.com/vi/E1LQ5REb288/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=E1LQ5REb288",
+     "context": "F1 official YouTube '2019 Pirelli Tyres Revealed'",
+     "note": "audit2: Pirelli P Zero white-band (hard compound) tyre, edge of the yellow medium at right; cropped 510px square above the title text; small F1 logo top-left",
+     "width": 510,
+     "height": 510,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "bono-my-tyres-are-gone",
+   "code": "F1-29",
+   "name": "Bono, My Tyres Are Gone",
+   "meme": "Câu radio của Lewis Hamilton với kỹ sư Bono [KĐ]",
+   "origin": "Hamilton than với kỹ sư Bono 'my tyres are gone'.",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "bono-my-tyres-are-gone",
+    "name": "Bono, My Tyres Are Gone",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bono-my-tyres-are-gone-b1.webp",
+     "url": "https://i.ytimg.com/vi/1Y1mX_9UXWY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1Y1mX_9UXWY",
+     "context": "YouTube 'Lewis Hamilton complaining about the tyres radio COMPILATION! [BONO!]'",
+     "note": "audit2: Hamilton with both hands on his head in frustration, caption fragment '\"MY ... TYRES' and the W11 behind; undistorted photo; cropped 720px square on the left",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "drive-to-survive",
+   "code": "F1-E3",
+   "name": "Drive To Survive",
+   "meme": "Phim tài liệu Drive to Survive làm F1 nổi trên mạng [KĐ]",
+   "origin": null,
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "drive-to-survive",
+    "name": "Drive To Survive",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "drive-to-survive-b1.webp",
+     "url": "https://i.ytimg.com/vi/mXCXbWyLY48/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mXCXbWyLY48",
+     "context": "Netflix YouTube 'Formula 1: Drive to Survive | Official Trailer'",
+     "note": "audit2: official trailer frame: close-up of a driver's eyes through the helmet visor in the cockpit (Ricciardo, Red Bull); cropped 720px square that leaves out the NETFLIX logo",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "rolling-girl",
+   "code": "VC19",
+   "name": "Rolling Girl",
+   "meme": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "origin": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "rolling-girl",
+    "name": "Rolling Girl",
+    "tags": [
+     "vocaloid",
+     "toang"
+    ],
+    "text": "Quái: khi bị phá: đặt lá này vào Vùng Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ Vùng Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 4,
+    "atk": 1400,
+    "def": 1000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "rolling-girl-b1.webp",
+     "url": "https://safebooru.org/images/637/0935d10b4d989635153f7562b0e89d02cf3653d9.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=643130",
+     "context": "Safebooru post tagged rolling_girl_(vocaloid) (pixiv fan art by mosuya)",
+     "note": "audit2: fan art: Miku in the Rolling Girl school-uniform look (black vest, red skirt) with grey wowaka-style swirl pattern; sharp; top-cropped to a square",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rolling-girl-b2.webp",
+     "url": "https://safebooru.org/images/549/c282d39aa0f9ba8529f55c032f1f4ba1d085b386.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=551472",
+     "context": "Safebooru post tagged rolling_girl_(vocaloid) (pixiv fan art by tenkei)",
+     "note": "audit2: fan art: tearful bandaged Miku (the wounded Rolling Girl look), handwritten 'Rolling Girl' at bottom; 700px square crop",
+     "width": 700,
+     "height": 700,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "rolling-girl-1.webp",
+     "url": "https://i.pinimg.com/736x/42/4d/4f/424d4f3dc593ba25483c34c5217ec073.jpg",
+     "page": "https://www.pinterest.com/pin/472596554667377024/",
+     "context": "https://www.pinterest.com/pin/472596554667377024/",
+     "note": "audit-reject: blurry: Right meme but only 400x225 and smeared. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 400,
+     "height": 225
+    },
+    {
+     "file": "rolling-girl-a1.webp",
+     "url": "https://i.ytimg.com/vi/vPlFkyXY6L0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vPlFkyXY6L0",
+     "context": "https://www.youtube.com/watch?v=vPlFkyXY6L0",
+     "note": "audit-reject: verify failed: Correct meme (Project DIVA Rolling Girl PV, wowaka title), sharp, 840x472. But Miku's face sits at the far left (x~130-290), so a centered 472px square (x184-656) cuts her face in half and also drops the title text. Fails the crop rule. | audit: Project DIVA Future Tone PV thumbnail for Rolling Girl (Miku in the Rolling Girl module, ローリンガール title by wowaka). Not the original monochrome PV, which only exists at 480x360 or smaller.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "miku-39-cam-on-moi-nguoi",
+   "code": "VC-E1",
+   "name": "Miku 39 — Cảm Ơn Mọi Người",
+   "meme": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "origin": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-39-cam-on-moi-nguoi",
+    "name": "Miku 39 — Cảm Ơn Mọi Người",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "2 quái Vocaloid 4 sao. ATK bằng 400 × số lá Vocaloid trên sân và trong mộ của bạn, tối đa 4000 (\"diva mạnh dần theo khán giả\"). 1 lần/lượt: tách 1 nguyên liệu; đặt 2 Nhịp lên một lá của bạn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 0,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "miku-39-cam-on-moi-nguoi-b2.webp",
+     "url": "https://i.ytimg.com/vi/-0RUMcPivYU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-0RUMcPivYU",
+     "context": "YouTube Project DIVA Arcade '39 (Thank you)'",
+     "note": "audit2: Project DIVA title card of '39' with サンキュー reading and credits next to Miku and the mic; square crop keeps the 39 title but cuts Miku's face at the right edge",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "miku-39-cam-on-moi-nguoi-1.webp",
+     "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
+     "page": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "context": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "note": "audit-reject: wrong: Generic Miku hologram concert photo, no 39/thank-you element; DengekiOnline watermark. Copied to VC23 as miku-expo-bien-que-phat-sang-a1. | Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 480
+    },
+    {
+     "file": "miku-39-cam-on-moi-nguoi-a1.webp",
+     "url": "https://i.ytimg.com/vi/1lFtpMGL87s/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=1lFtpMGL87s",
+     "context": "https://www.youtube.com/watch?v=1lFtpMGL87s",
+     "note": "audit-reject: verify failed: Relevant (Miku no Hi Kanshasai, the '39 thank-you' concert title card). But the subject is a wide text logo spanning ~x110-730, and Miku is tiny and dim. A centered square cuts the title on both sides. | audit: Final 39's Giving Day (ミクの日感謝祭) concert title card over Miku on stage and a glow-stick crowd. Title text centered.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "miku-39-cam-on-moi-nguoi-b1.webp",
+     "url": "https://i.ytimg.com/vi/ecU_uJRzhfk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ecU_uJRzhfk",
+     "context": "YouTube 'sasakure.UK x DECO*27 - 39 feat. 初音ミク' (song '39' = san-kyu = thank you)",
+     "note": "audit-reject: verify2 failed: no 39 or thank-you cue in frame (only lyric 良かったよ), image soft and framed by a photo border; b2 shows the 39 サンキュー title clearly. | audit2: official '39' MV frame: Miku with eyes closed clutching the mic to her chest, lyric 良かったよ; centered 720px square",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "love-is-war",
+   "code": "VC25",
+   "name": "Love is War",
+   "meme": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "origin": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "love-is-war",
+    "name": "Love is War",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +300 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "love-is-war-b1.webp",
+     "url": "https://safebooru.org/images/1115/a2dee0629b6de6c8894a19e106ce7338db41b489.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7336145",
+     "context": "Safebooru post tagged koi_wa_sensou_(vocaloid) (pixiv fan art, 2020)",
+     "note": "audit2: fan art redrawing the Love is War PV: Miku in black/teal on the loudspeaker tower, megaphones and B-52 bombers in a grey sky; sharp",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "love-is-war-b2.webp",
+     "url": "https://safebooru.org/images/1104/17007ad85c505600928ec891d04cf049.jpeg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7161483",
+     "context": "Safebooru post tagged koi_wa_sensou_(vocaloid) (x.com fan art)",
+     "note": "audit2: fan art after Miwa Shirou's Love is War illustration: Miku leaning on a railing with a megaphone, plane silhouettes behind; sharp",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "love-is-war-a1.webp",
+     "url": "https://i.ytimg.com/vi/jDop41Bxq2A/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jDop41Bxq2A",
+     "context": "https://www.youtube.com/watch?v=jDop41Bxq2A",
+     "note": "audit-reject: verify failed: Correct iconic Love is War PV art (Miku on the megaphone tower), but it is a 480x360 video thumbnail with visible blur and compression blocks. A cleaner source very likely exists. | audit: Love is War PV frame, Miku with megaphones in the dark grey/teal art. Only 480x360, lyric text bottom left.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 480,
+     "height": 360,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "usagi-cuop-do-an",
+   "code": "CW5",
+   "name": "Usagi Cướp Đồ Ăn",
+   "meme": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "origin": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "usagi-cuop-do-an",
+    "name": "Usagi Cướp Đồ Ăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, tung 1 xúc xắc. Lẻ: đối thủ bỏ 1 lá ngẫu nhiên trên tay. Chẵn: bạn bỏ 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 1000,
+    "def": 300
+   },
+   "skip": "audit2: không tìm được ảnh Usagi giật đồ ăn rõ ràng (chỉ có cảnh ăn tổng hợp)",
+   "candidates": [
+    {
+     "file": "usagi-cuop-do-an-a1.webp",
+     "url": "https://i.ytimg.com/vi/gZTYpf1UhnI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "context": "https://www.youtube.com/watch?v=gZTYpf1UhnI",
+     "note": "audit-reject: verify failed: YouTube compilation thumbnail ('Usagi meal scenes') split into two panels with large title text. It does not clearly show Usagi snatching food, and a centered square cuts both panels' Usagi. | audit: Usagi eating-scene compilation thumbnail (Usagi wolfing down food next to Chiikawa). Shows Usagi eating greedily, not clearly snatching; heavy caption text.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "om-nhau-dong-du",
+   "code": "CW17",
+   "name": "Ôm Nhau Đông Đủ",
+   "meme": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "origin": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "om-nhau-dong-du",
+    "name": "Ôm Nhau Đông Đủ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi một quái Chiikawa của bạn bị phá: triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 3 sao trở xuống, từ mộ ở thế thủ.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "skip": "audit2: không tìm được ảnh cả nhóm Chiikawa ôm nhau (chỉ có ảnh đứng cạnh nhau)",
+   "candidates": [
+    {
+     "file": "om-nhau-dong-du-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/1118089045000086661/",
+     "context": "https://www.pinterest.com/pin/1118089045000086661/",
+     "note": "audit-reject: duplicate of doi-thao-phat-ba-nguoi; trio walking hand in hand, not hugging. Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1434,
+     "height": 1165
+    },
+    {
+     "file": "om-nhau-dong-du-a1.webp",
+     "url": "https://i.pinimg.com/originals/7a/02/ab/7a02ab5f3da9d13b5e43f3fcd4eb6760.jpg",
+     "page": "https://id.pinterest.com/pin/33003009764951438/",
+     "context": "Pinterest pin 'Usagi, Chiikawa and Hachiware'",
+     "note": "audit-reject: verify failed: Usagi, Chiikawa and Hachiware are close together but not hugging. It is letterboxed with large cream bars, so it wastes the square slot. Not clearly the group-hug meme. | audit: trio squeezed cheek to cheek in a framed panel (close to a group hug, not a full hug); letterboxed to square with matching cream.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "gacha-lech",
+   "code": "PJ20",
+   "name": "Gacha Lệch",
+   "meme": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "origin": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "gacha-lech",
+    "name": "Gacha Lệch",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Trả 1000 LP (\"đổ hết đá\"). Lật 3 lá trên cùng bộ: thêm mọi quái Sekai trong số đó lên tay, gửi phần còn lại xuống mộ. Nếu không có quái Sekai nào (\"lệch rate\"): bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "skip": "audit2: không tìm được ảnh gacha Project Sekai ra kết quả tệ, đủ nét và đọc được",
+   "candidates": [
+    {
+     "file": "gacha-lech-a1.webp",
+     "url": "https://i.ytimg.com/vi/hEnHLoYycvA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "context": "https://www.youtube.com/watch?v=hEnHLoYycvA",
+     "note": "audit-reject: verify failed: YouTube Shorts thumbnail with blurred side bars, so the real content is a strip only about 265px wide. It shows a Miku animation captioned 落ちた, which does not clearly show a gacha going badly. Low-res and ambiguous. | audit: marginal - PJSK gacha summon screen (Miku holding the crystal) from a short titled \"saddest moment in the world\" #bakushi; vertical clip with blurred side bars, center square holds it",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "gacha-lech-a2.webp",
+     "url": "https://i.ytimg.com/vi/8_GGR67B4MU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "context": "https://www.youtube.com/watch?v=8_GGR67B4MU",
+     "note": "audit-reject: verify failed: Shorts letterbox of three tiny stacked gacha result screens. Unreadable when shrunk, and too small and smeared. | audit: marginal - three PJSK 10-pull result screens from a \"400 pulls bakushi\" (salty gacha) short; small UI",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

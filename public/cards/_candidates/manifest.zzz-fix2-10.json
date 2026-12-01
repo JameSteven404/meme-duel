@@ -1,0 +1,358 @@
+{
+ "cards": [
+  {
+   "id": "dinh-luat-thu-tu-cua-newton-ma",
+   "code": "ACN-E4",
+   "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+   "meme": "Video \"Newton's fourth law, which I cannot explain:\": https://www.youtube.com/watch?v=vMy7yhfu2oI",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "dinh-luat-thu-tu-cua-newton-ma",
+    "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-a1.webp",
+     "url": "https://i.ytimg.com/vi/vMy7yhfu2oI/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+     "context": "Frame from the ACN video itself",
+     "note": "audit-reject: verify failed: Just a frame of ACN laughing on webcam. Nothing in it points to the 'Newton's fourth law' meme, and the frame is soft. | audit: crop to ACN's webcam laughing; the student is out of frame",
+     "width": 686,
+     "height": 686,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "dinh-luat-thu-tu-cua-newton-ma-b1.webp",
+     "url": "https://i.ytimg.com/vi/vMy7yhfu2oI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+     "context": "Video thumbnail (letterbox removed) of the Newton fourth law clip",
+     "note": "audit-reject: verify2 failed: features a private, non-famous schoolgirl (likely a minor); the 640x360 source is soft, and a centered square crop cuts off her face and some of the pens | audit2: the viral clip itself - schoolgirl with pens and coins stuck to the wall, the thing the meme cannot explain; soft source, 360px tall",
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-do-ngu-ngoc-cua",
+   "code": "ACN23",
+   "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+   "meme": "https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn)",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-do-ngu-ngoc-cua",
+    "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": "audit2: only frames/thumbnail are random TikTok clips of private people (pharaoh-costume guy with TikTok watermark); nothing shows the episode",
+   "candidates": [
+    {
+     "file": "toi-danh-gia-do-ngu-ngoc-cua-a1.webp",
+     "url": "https://i.ytimg.com/vi/V_JpGdpZlEY/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=V_JpGdpZlEY",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: A generic close-up of ACN reacting. It does not show this episode or its meme and could belong to any video. | audit: ACN reaction close-up; no TikTok person",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+   "code": "ACN25",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+   "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": "audit2: thumbnail is a blurry photo of Diddy with a stranger; other frames are random TikTok people; broken-number-key joke is title-only",
+   "candidates": [
+    {
+     "file": "toi-danh-gia-abcxyz-cua-ban-hai-a1.webp",
+     "url": "https://i.ytimg.com/vi/qRgkYXpw1Zw/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Messy layout with a small webcam box, empty dark panels and a cut-off Family Guy frame. It does not show the 'broken number key' joke from the title. | audit: ACN webcam + the Family Guy 'My English' meme he reacts to; no unidentified people",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ban-se-bi-tra-tan-boi-dong",
+   "code": "ACN26",
+   "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+   "meme": "Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "ban-se-bi-tra-tan-boi-dong",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": "audit2: thumbnail is crude (person sitting on IShowSpeed, butt crack); other frames are random TikTok people",
+   "candidates": [
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a1.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Blurry, smeared webcam frame of ACN laughing. It is generic and does not show the meme-torture episode. | audit: ACN laughing (webcam), ordinary person out of frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ban-se-bi-tra-tan-boi-dong-a2.webp",
+     "url": "https://i.ytimg.com/vi/anNWebZGFNo/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=anNWebZGFNo",
+     "context": "Frame from the ACN video",
+     "note": "audit-reject: verify failed: Same soft, low-detail webcam reaction as a1. Generic, with no meme content. | audit: ACN reacting, alternative frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ahoy",
+   "code": "VT5",
+   "name": "Ahoy!",
+   "meme": "Lời chào \"Ahoy!\" của thuyền trưởng Houshou Marine; meme \"ai muốn vào hololive phải giả giọng Marine\" [V2]",
+   "origin": "Houshou Marine chào \"Ahoy!\"; meme ai vào hololive cũng phải giả giọng Marine.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "ahoy",
+    "name": "Ahoy!",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ahoy-b1.webp",
+     "url": "https://hololive.hololivepro.com/wp-content/uploads/2020/06/Houshou-Marine_pr-img_01.webp",
+     "page": "https://hololive.hololivepro.com/en/talents/houshou-marine/",
+     "context": "Official hololive profile art of Houshou Marine, cropped to upper body on cream background",
+     "note": "audit2: official art of Captain Houshou Marine in pirate outfit, waving mid-greeting (Ahoy!)",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "elite",
+   "code": "VT6",
+   "name": "Elite",
+   "meme": "\"Elite\" và \"Elite English\" của Sakura Miko; Tứ Thiên Vương trên server Minecraft [V2]",
+   "origin": "Sakura Miko tự xưng \"elite miko\", tiếng Anh \"Elite English\" thành meme.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "elite",
+    "name": "Elite",
+    "kind": "monster",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "elite-b1.webp",
+     "url": "https://hololive.hololivepro.com/wp-content/uploads/2020/06/Sakura-Miko_pr-img_01.webp",
+     "page": "https://hololive.hololivepro.com/en/talents/sakuramiko/",
+     "context": "Official hololive profile art of Sakura Miko, cropped to upper body on pink background",
+     "note": "audit2: official art of Sakura Miko (the self-proclaimed elite miko) winking with her staff",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "clip-cat-dung-luc",
+   "code": "VT13",
+   "name": "Clip Cắt Đúng Lúc",
+   "meme": "Clipper cắt và dịch khoảnh khắc stream [V1]",
+   "origin": "Clipper cắt và dịch khoảnh khắc stream VTuber.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "clip-cat-dung-luc",
+    "name": "Clip Cắt Đúng Lúc",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "clip-cat-dung-luc-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:Video_clip_edit.svg",
+     "page": "https://commons.wikimedia.org/wiki/File:Video_clip_edit.svg",
+     "context": "Commons icon rendered on cream background",
+     "note": "audit2: concept icon - scissors cutting a film strip (clipper cutting a stream moment); not VTuber-specific",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "graduation",
+   "code": "VT16",
+   "name": "Graduation",
+   "meme": "Khái niệm \"tốt nghiệp\" (graduation) trong cộng đồng VTuber, không nhắc người cụ thể [V1]",
+   "origin": "\"Tốt nghiệp\" = VTuber giải nghệ.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "graduation",
+    "name": "Graduation",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "graduation-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:Grad_Cap_Toss_at_Concordia_High_School,_Edmonton,_Canada.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Grad_Cap_Toss_at_Concordia_High_School,_Edmonton,_Canada.jpg",
+     "context": "Commons photo, center crop",
+     "note": "audit2: concept - graduates tossing caps in the air, distant crowd with no identifiable faces; literal take on VTuber graduation",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "graduation-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:Square_academic_cap_(graduation_hats).JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Square_academic_cap_(graduation_hats).JPG",
+     "context": "Commons photo, center crop",
+     "note": "audit2: concept - mortarboards flying under a tent at a ceremony, crowd in shadow",
+     "width": 656,
+     "height": 656,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "livestream-bat-dau",
+   "code": "VT17",
+   "name": "Livestream Bắt Đầu!",
+   "meme": "Màn chờ \"stream starting soon\" [KĐ]",
+   "origin": "Màn chờ \"stream starting soon\".",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "livestream-bat-dau",
+    "name": "Livestream Bắt Đầu!",
+    "kind": "spell",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "livestream-bat-dau-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:On_air_sign-centered.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:On_air_sign-centered.jpg",
+     "context": "Commons photo, center crop",
+     "note": "audit2: concept - glowing red ON AIR light (stream going live); not the literal starting-soon screen",
+     "width": 612,
+     "height": 612,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "unicorn",
+   "code": "VT22",
+   "name": "Unicorn",
+   "meme": "Meme fan \"unicorn\" trong cộng đồng VTuber [KĐ]",
+   "origin": "\"Unicorn\" = fan chỉ muốn idol/VTuber nữ không dính dáng tới nam.",
+   "system": "Hệ VTUBER — tag `vtuber` (Pendulum \"model\" + Stream / Superchat / Clip / Graduat",
+   "file": "expansion-17.md",
+   "view": {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "kind": "trap",
+    "tags": [
+     "vtuber"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "unicorn-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:Vintage_unicorn_illustration_(46785851121).jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_unicorn_illustration_(46785851121).jpg",
+     "context": "Commons public-domain engraving (British Library via rawpixel), crop",
+     "note": "audit2: literal unicorn - rearing unicorn engraving breaking its chain; the meme is a fan-type label with no canonical image",
+     "width": 820,
+     "height": 820,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "unicorn-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/File:Unicorn-2001372_1920.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Unicorn-2001372_1920.png",
+     "context": "Commons render on lavender background, crop",
+     "note": "audit2: literal unicorn - soft 3D white unicorn with flowered mane",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

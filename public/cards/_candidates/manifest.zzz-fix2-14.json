@@ -1,0 +1,370 @@
+{
+ "cards": [
+  {
+   "id": "robot-gia-lap-vo-la-mot-con",
+   "code": "AT8",
+   "name": "Robot Giả Lập Vợ Là Một \"Con Ếch\" Phát Nổ",
+   "meme": "Video ACN: https://www.youtube.com/watch?v=JiwQmg1nahg",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "robot-gia-lap-vo-la-mot-con",
+    "name": "Robot Giả Lập Vợ Là Một \"Con Ếch\" Phát Nổ",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "robot-gia-lap-vo-la-mot-con-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sophia_(robot).jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Sophia_(robot).jpg",
+     "context": "Wikimedia Commons: Sophia (robot), Hanson Robotics",
+     "note": "audit2: robot hình người nữ Sophia (Hanson Robotics) đang nói; ảnh minh hoạ chủ đề 'robot giả lập vợ', không phải cảnh trong video ACN (thumbnail/frames chỉ có người thật hoặc facecam chung chung)",
+     "width": 840,
+     "height": 560,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "robot-gia-lap-vo-la-mot-con-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ameca_Generation_1.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg",
+     "context": "Wikimedia Commons: Ameca Generation 1 (Engineered Arts)",
+     "note": "audit-reject: verify2 failed: robot Ameca xám trung tính, không gợi \"vợ\"/robot nữ; chỉ là robot chung chung, kém b1 Sophia | audit2: robot hình người Ameca nền trắng, lộ khung máy; minh hoạ chủ đề robot giả lập người, không phải cảnh trong video",
+     "width": 840,
+     "height": 930,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ghibli-hoa-moi-thu",
+   "code": "AT11",
+   "name": "Ghibli Hoá Mọi Thứ",
+   "meme": "Trend ảnh kiểu Ghibli bằng ChatGPT (3/2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=fmmrmIzIZaw. *Chỉ dùng tên trend.*",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ghibli-hoa-moi-thu",
+    "name": "Ghibli Hoá Mọi Thứ",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ghibli-hoa-moi-thu-b1.webp",
+     "url": "https://i.ytimg.com/vi/fmmrmIzIZaw/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=fmmrmIzIZaw",
+     "context": "Frame tin TIMES NOW về trend Ghibli ChatGPT: ảnh Ghibli hoá cặp đôi + chó corgi trên bãi biển (bài đăng của Grant Slatton 25/3/2025 được ghi nhận là khởi đầu trend)",
+     "note": "audit2: ảnh Ghibli hoá 2 người + corgi trên bãi biển, ảnh mở màn trend; cắt vuông 480 vùng ảnh, bỏ logo TIMES NOW và băng chữ xanh; không có chính trị gia",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "vibe-coding",
+   "code": "AT12",
+   "name": "Vibe Coding",
+   "meme": "Trào lưu \"vibe coding\" (2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=hZxU4A3F9T4",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "vibe-coding",
+    "name": "Vibe Coding",
+    "kind": "spell",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "vibe-coding-b1.webp",
+     "url": "https://i.imgflip.com/9k8xwf.jpg",
+     "page": "https://imgflip.com/memesearch?q=rick+rubin",
+     "context": "Imgflip template 'Rick Rubin Wearing Headphones' (meme gắn với vibe coding từ 2/2025)",
+     "note": "audit2: Rick Rubin đeo tai nghe nhắm mắt cầm chuột trước máy tính, ảnh reaction 'vibe coding' quen thuộc; người nổi tiếng, không phải người thường",
+     "width": 840,
+     "height": 818,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "404-not-found",
+   "code": "AT15",
+   "name": "404 Not Found",
+   "meme": "Lỗi 404 [KĐ] · ảnh: https://www.youtube.com/watch?v=gM4tSbc9hc8",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "404-not-found",
+    "name": "404 Not Found",
+    "kind": "trap",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "404-not-found-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mars_HTTP_404.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Mars_HTTP_404.jpg",
+     "context": "Wikimedia Commons: trang 404 của mars.nasa.gov",
+     "note": "audit2: trang lỗi '404 | Page not found' của NASA Mars, chữ 404 ở giữa, vệ tinh và xe tự hành sao Hoả; giữ được khi cắt vuông",
+     "width": 840,
+     "height": 580,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "404-not-found-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimedia_error_404_(2).png?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_error_404_(2).png",
+     "context": "Wikimedia Commons: trang lỗi 404 của Wikimedia",
+     "note": "audit2: ảnh chụp trình duyệt trang 'Error 404 – File not found' với logo Wikimedia; chữ nhỏ, kém hơn b1",
+     "width": 840,
+     "height": 672,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ai-so-thi-di-ve",
+   "code": "AT21",
+   "name": "AI Sợ Thì Đi Về",
+   "meme": "Tiêu đề tập \"AI SỢ THÌ ĐI VỀ.. và xem tôi đánh giá abcxyz #6\" của ACN: https://www.youtube.com/watch?v=rdwod56E0aw",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ai-so-thi-di-ve",
+    "name": "AI Sợ Thì Đi Về",
+    "kind": "spell",
+    "tags": [
+     "ai-tech",
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ai-so-thi-di-ve-b1.webp",
+     "url": "https://image.voh.com.vn/voh/image/2024/08/10/voh-ai-so-thi-di-ve-thumb-2-213236.jpg",
+     "page": "https://voh.com.vn/song-dep/ai-so-thi-di-ve-544372.html",
+     "context": "VOH: 'Ai sợ thì đi về' là gì; câu gốc của rapper MCK trên sân khấu trước bài 'Phong cách'; tiêu đề ACN chơi chữ AI/Ai",
+     "note": "audit2: rapper MCK (nổi tiếng) áo ba lỗ, vòng cổ đinh, cười trên sân khấu, đúng khoảnh khắc câu 'Ai sợ thì đi về'; cắt vuông 775 phần ảnh, bỏ chữ VOH và nhãn 'Phong cách'",
+     "width": 775,
+     "height": 776,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "biet-tuot",
+   "code": "AT-E1",
+   "name": "Biết Tuốt",
+   "meme": "Chatbot \"biết tuốt nhưng hay bịa\" [KĐ]",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "biet-tuot",
+    "name": "Biết Tuốt",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "biet-tuot-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Smartphone_with_ChatGPT_app_(52917381673).jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Smartphone_with_ChatGPT_app_(52917381673).jpg",
+     "context": "Wikimedia Commons: smartphone mở ChatGPT",
+     "note": "audit2: tay cầm điện thoại mở ChatGPT trả lời 'Certainly! Here are some examples...' trước laptop; minh hoạ chatbot biết tuốt (ảnh chủ đề, không có meme riêng)",
+     "width": 840,
+     "height": 522,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "may-ve-sau-ngon",
+   "code": "AT-E2",
+   "name": "Máy Vẽ Sáu Ngón",
+   "meme": "Ảnh AI \"gần đúng mà sai\" [KĐ]",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "may-ve-sau-ngon",
+    "name": "Máy Vẽ Sáu Ngón",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "may-ve-sau-ngon-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/AI_generated_woman_with_extra_legs.jpg?width=1000",
+     "page": "https://commons.wikimedia.org/wiki/File:AI_generated_woman_with_extra_legs.jpg",
+     "context": "Wikimedia Commons: AI generated woman with extra legs (ví dụ lỗi ảnh AI)",
+     "note": "audit2: ảnh AI cô gái ngồi ghế có 4 chân, lỗi kinh điển của ảnh AI; không NSFW nhưng váy mỏng, tạo dáng; là chân thừa chứ không phải ngón thừa",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "may-ve-sau-ngon-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/AI_generated_hand.png",
+     "page": "https://commons.wikimedia.org/wiki/File:AI_generated_hand.png",
+     "context": "Wikimedia Commons: AI generated hand",
+     "note": "audit-reject: verify2 failed: bàn tay AI 512px mờ, lỗi ngón không rõ ràng nhìn qua (trông gần như bình thường), không thể hiện rõ \"sáu ngón\" | audit2: bàn tay do AI vẽ, ngón tay méo, sai giải phẫu (gần đúng mà sai); 512x704 nhỏ",
+     "width": 512,
+     "height": 704,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "ao-giac-tu-tin",
+   "code": "AT-E3",
+   "name": "Ảo Giác Tự Tin",
+   "meme": "Hiện tượng \"AI hallucination\" [KĐ]",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "ao-giac-tu-tin",
+    "name": "Ảo Giác Tự Tin",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ao-giac-tu-tin-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deep-dream-white-noise-0036.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Deep-dream-white-noise-0036.jpg",
+     "context": "Wikimedia Commons: DeepDream trên nhiễu trắng",
+     "note": "audit2: ảnh DeepDream đầy mắt chó, hoa văn ảo giác do mạng nơ-ron 'tưởng tượng' ra từ nhiễu; minh hoạ AI hallucination",
+     "width": 840,
+     "height": 630,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ao-giac-tu-tin-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%22Mona_Lisa%22_with_DeepDream_effect_using_VGG16_network_trained_on_ImageNet.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:%22Mona_Lisa%22_with_DeepDream_effect_using_VGG16_network_trained_on_ImageNet.jpg",
+     "context": "Wikimedia Commons: Mona Lisa qua DeepDream (VGG16)",
+     "note": "audit2: Mona Lisa biến thành đống mặt chó và hoa văn ảo giác DeepDream; vuông giữa chủ yếu là mặt chó, khó nhận ra Mona Lisa",
+     "width": 687,
+     "height": 1024,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "sieu-may-tinh-card-do-hoa",
+   "code": "AT-E4",
+   "name": "Siêu Máy Tính Card Đồ Hoạ",
+   "meme": "Cơn sốt GPU cho AI; giá RAM tăng \"vì reels\" (video ACN https://www.youtube.com/watch?v=WeXooNW7hCs)",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "sieu-may-tinh-card-do-hoa",
+    "name": "Siêu Máy Tính Card Đồ Hoạ",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "sieu-may-tinh-card-do-hoa-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Asus_Strix_RTX_4090.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090.jpg",
+     "context": "Wikimedia Commons: card đồ hoạ Asus ROG Strix RTX 4090",
+     "note": "audit2: card đồ hoạ RTX 4090 ba quạt cỡ lớn, cận cảnh; minh hoạ cơn sốt GPU",
+     "width": 840,
+     "height": 440,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "sieu-may-tinh-card-do-hoa-b2.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Asus_Strix_RTX_4090_operational.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Asus_Strix_RTX_4090_operational.jpg",
+     "context": "Wikimedia Commons: RTX 4090 đang chạy trong máy",
+     "note": "audit2: RTX 4090 lắp trong case, đèn RGB, chữ 'GeForce RTX' và cáp nguồn; tối hơn b1",
+     "width": 840,
+     "height": 630,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tro-ly-ao",
+   "code": "AT-E5",
+   "name": "Trợ Lý Ảo",
+   "meme": "Trợ lý ảo trên điện thoại [KĐ]",
+   "origin": null,
+   "system": "AI & Công Nghệ",
+   "file": "expansion-28.md",
+   "view": {
+    "id": "tro-ly-ao",
+    "name": "Trợ Lý Ảo",
+    "kind": "monster",
+    "tags": [
+     "ai-tech"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tro-ly-ao-b1.webp",
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Android_Assistant_on_the_Google_Pixel_XL_smartphone_(29526761674).jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Android_Assistant_on_the_Google_Pixel_XL_smartphone_(29526761674).jpg",
+     "context": "Wikimedia Commons: Google Assistant trên Google Pixel XL",
+     "note": "audit2: điện thoại Pixel mở Google Assistant 'Hi, how can I help?' với logo 4 chấm màu; đúng 'trợ lý ảo trên điện thoại'",
+     "width": 840,
+     "height": 1200,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

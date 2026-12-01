@@ -1,0 +1,286 @@
+{
+  "cards": [
+    {
+      "id": "lo-duc-brainrot-ai",
+      "code": "14",
+      "name": "Lò Đúc Brainrot AI",
+      "meme": "Nhân vật Brainrot được tạo bằng AI [S1][S3]",
+      "origin": "Khái niệm: nhân vật brainrot do AI tạo.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "lo-duc-brainrot-ai",
+        "name": "Lò Đúc Brainrot AI",
+        "kind": "spell",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frigo_Camelo.png",
+          "page": "https://commons.wikimedia.org/wiki/File:Frigo_Camelo.png",
+          "context": "Wikimedia Commons, Italian brainrot character Frigo Camelo",
+          "note": "audit2: AI-generated brainrot character Frigo Camelo (camel + fridge + boots), example of an AI-made brainrot creature",
+          "width": 573,
+          "height": 572,
+          "lowRes": true,
+          "seen": true,
+          "file": "lo-duc-brainrot-ai-b1.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 41420,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "thuat-toan-de-xuat",
+      "code": "18",
+      "name": "Thuật Toán Đề Xuất",
+      "meme": "Video Brainrot lan nhờ thuật toán TikTok [S1]",
+      "origin": "Video brainrot lan nhờ thuật toán TikTok.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "thuat-toan-de-xuat",
+        "name": "Thuật Toán Đề Xuất",
+        "kind": "spell",
+        "tags": []
+      },
+      "skip": "audit2: khai niem truu tuong (thuat toan TikTok), khong co anh meme phu hop; logo TikTok la nhan hieu",
+      "candidates": []
+    },
+    {
+      "id": "gen-alpha-gao-thet",
+      "code": "20",
+      "name": "Gen Alpha Gào Thét",
+      "meme": "Nỗi lo của phụ huynh về trend [S5][S6]",
+      "origin": "Nỗi lo của phụ huynh về trẻ hét tên nhân vật brainrot.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "gen-alpha-gao-thet",
+        "name": "Gen Alpha Gào Thét",
+        "kind": "trap",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Brain_rot_words_banned_by_school_in_Australia.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brain_rot_words_banned_by_school_in_Australia.jpg",
+          "context": "Wikimedia Commons, Australian school notice",
+          "note": "audit-reject: verify2 failed: text-only school poster, centered square crop cuts the BANNED WORDS title and Talk Properly line, word list unreadable at card size, not a screaming kid moment, list includes crude terms (Chode, CP) | audit2: school 'BANNED WORDS' poster listing Skibidi/Sigma/Rizz/Ohio etc. - concept image for adults' worry about brainrot slang; text-heavy, square crop keeps the word list; tiny vintage photo of a boy in dunce hat at corner",
+          "width": 840,
+          "height": 1114,
+          "lowRes": false,
+          "seen": true,
+          "file": "gen-alpha-gao-thet-b1.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 129470,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "ca-map-sau-bom-giay",
+      "code": "E1",
+      "name": "Cá Mập Sấu Bom Giày",
+      "meme": "Ghép Tralalero và Bombardiro",
+      "origin": "Lá ghép Tralalero Tralala + Bombardiro Crocodilo.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "ca-map-sau-bom-giay",
+        "name": "Cá Mập Sấu Bom Giày",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: khong tim thay fan art ban ghep Tralalero+Bombardiro; ve hop the tu 2 la goc",
+      "candidates": []
+    },
+    {
+      "id": "khuc-go-mua-ba-le",
+      "code": "E2",
+      "name": "Khúc Gỗ Múa Ba Lê",
+      "meme": "Ghép Tung Tung và Ballerina",
+      "origin": "Lá ghép Tung Tung Tung Sahur + Ballerina Cappuccina.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "khuc-go-mua-ba-le",
+        "name": "Khúc Gỗ Múa Ba Lê",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: khong tim thay fan art ban ghep Tung Tung+Ballerina; ve hop the tu 2 la goc",
+      "candidates": []
+    },
+    {
+      "id": "brainrot-hop-the",
+      "code": "E3",
+      "name": "Brainrot Hợp Thể",
+      "meme": "Video \"Brainrot tổng hợp\" [S2]",
+      "origin": "Video 'Brainrot tổng hợp' gom nhiều nhân vật.",
+      "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "brainrot-hop-the",
+        "name": "Brainrot Hợp Thể",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Italian_brainrot_characters.png",
+          "page": "https://commons.wikimedia.org/wiki/File:Italian_brainrot_characters.png",
+          "context": "Wikimedia Commons, used on en.wikipedia Italian brainrot article",
+          "note": "audit2: 2x2 collage of Tralalero Tralala, Tung Tung Tung Sahur, Brr Brr Patapim, Bombardiro Crocodilo - brainrot compilation; small caption text bottom-left tile",
+          "width": 840,
+          "height": 840,
+          "lowRes": false,
+          "seen": true,
+          "file": "brainrot-hop-the-b1.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 139810,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "goi-mai-khong-them-quay-lai",
+      "code": "13",
+      "name": "Gọi Mãi Không Thèm Quay Lại",
+      "meme": "Mèo không thèm đáp khi bị gọi tên [KĐ]",
+      "origin": "Mèo không đáp khi bị gọi tên (khái niệm).",
+      "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "goi-mai-khong-them-quay-lai",
+        "name": "Gọi Mãi Không Thèm Quay Lại",
+        "kind": "monster",
+        "tags": [
+          "ai-hoi"
+        ]
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Santorin_avec_chat_et_vue_sur_la_caldera_%282006%3B_cropped_2023%29.JPG",
+          "page": "https://commons.wikimedia.org/wiki/File:Santorin_avec_chat_et_vue_sur_la_caldera_(2006;_cropped_2023).JPG",
+          "context": "Wikimedia Commons",
+          "note": "audit2: tabby cat sitting with back turned, only half-glancing sideways - snubbing/ignoring pose, no people",
+          "width": 840,
+          "height": 840,
+          "lowRes": false,
+          "seen": true,
+          "file": "goi-mai-khong-them-quay-lai-b1.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 102252,
+          "dupOf": null
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Felis_silvestris_catus_-_Cat_02.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_-_Cat_02.jpg",
+          "context": "Wikimedia Commons",
+          "note": "audit2: fluffy grey-white cat with back turned glancing over its shoulder, ignoring pose",
+          "width": 840,
+          "height": 618,
+          "lowRes": true,
+          "seen": true,
+          "file": "goi-mai-khong-them-quay-lai-b2.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 101300,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "meo-den-ve-nha",
+      "code": "E5",
+      "name": "Mèo Đen Về Nhà",
+      "meme": "Mèo đi hoang về nhà [KĐ]",
+      "origin": "Mèo đi hoang về nhà (khái niệm).",
+      "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "meo-den-ve-nha",
+        "name": "Mèo Đen Về Nhà",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": null,
+      "candidates": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_Cat_%287983739954%29.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Black_Cat_(7983739954).jpg",
+          "context": "Wikimedia Commons",
+          "note": "audit2: black cat walking toward camera along a house wall (coming home); subject centered",
+          "width": 840,
+          "height": 560,
+          "lowRes": true,
+          "seen": true,
+          "file": "meo-den-ve-nha-b1.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 37306,
+          "dupOf": null
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Solid_black_cat_beside_a_red_clay-block_wall_on_Margarita_Island%2C_Venezuela.jpg",
+          "page": "https://commons.wikimedia.org/wiki/File:Solid_black_cat_beside_a_red_clay-block_wall_on_Margarita_Island,_Venezuela.jpg",
+          "context": "Wikimedia Commons",
+          "note": "audit-reject: verify2 failed: tail and right side clipped by centered square crop, cat just standing by a wall (weak coming-home fit), b1 is clearly better | audit2: black street cat beside red brick wall looking at camera; tail extends right, may clip in square crop",
+          "width": 840,
+          "height": 574,
+          "lowRes": true,
+          "seen": true,
+          "file": "meo-den-ve-nha-b2.webp",
+          "license": null,
+          "quality": 88,
+          "bytes": 132258,
+          "dupOf": null
+        }
+      ]
+    },
+    {
+      "id": "tan-sinh-vien",
+      "code": "1",
+      "name": "Tân Sinh Viên",
+      "meme": "Năm nhất ngơ ngác [KĐ]",
+      "origin": "Sinh viên năm nhất ngơ ngác (khái niệm).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "tan-sinh-vien",
+        "name": "Tân Sinh Viên",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: chi co anh stock/nguoi thuong khong noi tieng; khong co anh khai niem phu hop",
+      "candidates": []
+    },
+    {
+      "id": "di-hoc-ho",
+      "code": "4",
+      "name": "Đi Học Hộ",
+      "meme": "Nhờ bạn đi học hộ [KĐ] (tránh \"Điểm danh\", đang giữ chỗ)",
+      "origin": "Nhờ bạn đi học hộ/điểm danh hộ (khái niệm).",
+      "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "di-hoc-ho",
+        "name": "Đi Học Hộ",
+        "kind": "monster",
+        "tags": []
+      },
+      "skip": "audit2: khong tim duoc anh minh hoa khong co nguoi thuong",
+      "candidates": []
+    }
+  ]
+}

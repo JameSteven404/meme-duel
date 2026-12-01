@@ -1,0 +1,333 @@
+{
+ "cards": [
+  {
+   "id": "npc",
+   "code": "N17",
+   "name": "NPC",
+   "meme": "Trend \"NPC\" [KĐ]",
+   "origin": "Trend \"NPC\"",
+   "system": "Toang",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "npc",
+    "name": "NPC",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/A5iguxQk_pc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=A5iguxQk_pc",
+     "context": "YouTube thumbnail 'All Guard Reactions to Weapons, Armor and Artifacts - Skyrim'",
+     "note": "audit2: in-game Skyrim guard NPCs (helmeted guard centre) — classic video-game NPC for the 'NPC' trend; no real person",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "npc-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 78596,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "di-bao",
+   "code": "N21",
+   "name": "Đi Bão",
+   "meme": "Đi bão mừng chiến thắng bóng đá [KĐ]",
+   "origin": "Đi bão mừng chiến thắng bóng đá",
+   "system": "Hội Anh Em",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "di-bao",
+    "name": "Đi Bão",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/liFMjicDY8U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=liFMjicDY8U",
+     "context": "YouTube thumbnail 'CĐV Hà Nội đội mưa đi bão' (Hà Nội street celebration)",
+     "note": "audit2: night street crowd in Hà Nội waving flags after a Vietnam football win (đi bão); note one blue-red NLF-style flag is visible in frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "di-bao-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 88468,
+     "dupOf": null
+    },
+    {
+     "url": "https://image.sggp.org.vn/w1000/Uploaded/2026/ohpohuo/2025_01_05/6832e864-c62d-471a-9dd7-dd8f9adc82c6-7676-6709.jpg.webp",
+     "page": "https://www.sggp.org.vn/co-dong-vien-do-ra-duong-an-mung-chien-thang-cua-doi-tuyen-viet-nam-post776439.html",
+     "context": "SGGP news photo: fans pour into streets celebrating Vietnam team win (Jan 2025)",
+     "note": "audit-reject: verify2 failed: weak meme fit (looks like ordinary night traffic, flags barely visible) and readable private licence plates; audit2: convoy of motorbikes riding through HCMC at night after the win (đi bão), crowd seen mostly from behind",
+     "width": 750,
+     "height": 750,
+     "lowRes": true,
+     "seen": true,
+     "file": "di-bao-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 53796,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "ok",
+   "code": "PN1",
+   "name": "OK.",
+   "meme": "Lá chế \"OK. — kích hoạt khi bạn không còn gì để nói\" [P1]. Chỉ lấy chữ \"OK\", không vẽ nhân vật anime.",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Ai Hỏi",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "ok",
+    "name": "OK.",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Noto_Emoji_Pie_1f197.svg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Noto_Emoji_Pie_1f197.svg",
+     "context": "Wikimedia Commons, Noto Emoji 'OK button' (Apache 2.0)",
+     "note": "audit2: plain blue 'OK' button emoji — text-only card ('chỉ lấy chữ OK'), no character",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "file": "ok-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 20488,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "do-don-day-huong",
+   "code": "PN2",
+   "name": "Đỡ Đòn Đẩy Hướng",
+   "meme": "Lá chế \"Deflect\", hình mũi tên bật lại qua gương [P1]",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "do-don-day-huong",
+    "name": "Đỡ Đòn Đẩy Hướng",
+    "kind": "trap",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/OlStD1hEEa8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=OlStD1hEEa8",
+     "context": "YouTube thumbnail 'Reflection of a Laser Beam'",
+     "note": "audit2: green laser beam bouncing between small mirrors forming a star — beam deflected by mirrors, matches 'mũi tên bật lại qua gương'",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "do-don-day-huong-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 38490,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "keo-dan-mat",
+   "code": "PN4",
+   "name": "Keo Dán Mắt",
+   "meme": "Lá chế \"Keo 502 — làm sạch mắt\" [P1] (không dùng tên thương hiệu)",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "keo-dan-mat",
+    "name": "Keo Dán Mắt",
+    "kind": "spell",
+    "tags": []
+   },
+   "skip": "audit2: chỉ tìm được ảnh tuýp keo có tên thương hiệu (Krazy Glue, Duro, Alteco); không có ảnh keo trơn hay meme 'keo 502 làm sạch mắt' truy xuất được.",
+   "candidates": []
+  },
+  {
+   "id": "ne-cuc-manh",
+   "code": "PN8",
+   "name": "Né Cực Mạnh",
+   "meme": "Lá chế \"Né cực mạnh\" [P1]",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "ne-cuc-manh",
+    "name": "Né Cực Mạnh",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/ODmhPsgqGgQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ODmhPsgqGgQ",
+     "context": "YouTube thumbnail 'Neo Dodging Bullets | The Matrix'",
+     "note": "audit2: Neo's bullet-time backbend dodge from The Matrix — the iconic 'dodge hard' image; reaction image matching the phrase",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "ne-cuc-manh-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 23346,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "thi-ra-may-chon-cai-chet",
+   "code": "PN12",
+   "name": "Thì Ra Mày Chọn Cái Chết",
+   "meme": "Sticker gấu trắng cầm rìu \"Thì ra mày chọn cái chết\" [P1]",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Cà Khịa",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "thi-ra-may-chon-cai-chet",
+    "name": "Thì Ra Mày Chọn Cái Chết",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/4gNmkzMdYWY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4gNmkzMdYWY",
+     "context": "YouTube thumbnail 'We Bare Bears | Axeman | Cartoon Network UK'",
+     "note": "audit2: Ice Bear (white bear) holding an axe over his shoulder with a stern look — the white-bear-with-axe sticker character; small orange logo fragment bottom-left",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "thi-ra-may-chon-cai-chet-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 21910,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "chien-tranh-meme",
+   "code": "PN17",
+   "name": "Chiến Tranh Meme",
+   "meme": "Lá chế \"Meme War\", hình bom nguyên tử [P1]",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "chien-tranh-meme",
+    "name": "Chiến Tranh Meme",
+    "kind": "spell",
+    "tags": []
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Castle_Bravo_Blast.jpg?width=1200",
+     "page": "https://commons.wikimedia.org/wiki/File:Castle_Bravo_Blast.jpg",
+     "context": "Wikimedia Commons, Castle Bravo nuclear test 1954 (US gov, public domain)",
+     "note": "audit2: mushroom cloud of the Castle Bravo nuclear test — the atomic bomb image of the 'Meme War' card",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "file": "chien-tranh-meme-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 191736,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "phan-dame",
+   "code": "PN19",
+   "name": "Phản Dame",
+   "meme": "Lá chế \"Phản Dame\" [P1] (khác Uno Reverse: chia đôi, không trả hết)",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "phan-dame",
+    "name": "Phản Dame",
+    "kind": "trap",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": "audit2: không tìm được ảnh khớp 'Phản Dame' (chia đôi sát thương); Thornmail/khiên/nhím đều lệch nghĩa hoặc dính watermark.",
+   "candidates": []
+  },
+  {
+   "id": "iq-cang-cuc",
+   "code": "PN30",
+   "name": "IQ Căng Cực",
+   "meme": "Lá chế \"IQ căng cực\" [P1] (không dùng ảnh người thật)",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Sinh Viên",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "iq-cang-cuc",
+    "name": "IQ Căng Cực",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.imgflip.com/2e8syk.jpg",
+     "page": "https://imgflip.com/meme/144857756/Big-Brain",
+     "context": "Imgflip template 'Big Brain'",
+     "note": "audit2: Big Brain wojak drawing (huge brain over small glasses guy) — big-IQ meme, drawn, no real person",
+     "width": 790,
+     "height": 790,
+     "lowRes": true,
+     "seen": true,
+     "file": "iq-cang-cuc-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 35980,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

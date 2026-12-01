@@ -1,0 +1,501 @@
+{
+ "cards": [
+  {
+   "id": "all-perfect",
+   "code": "PJ22",
+   "name": "All Perfect!",
+   "meme": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "origin": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "all-perfect",
+    "name": "All Perfect!",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chỉ dùng khi đang Full Combo và lượt này chưa rớt combo. Bỏ hết Combo; cứ 3 Combo bỏ ra thì phá 1 lá đối thủ điều khiển, tối đa 2 lá.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "all-perfect-b1.webp",
+     "url": "https://i.ytimg.com/vi/fy57D7S3wBc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=fy57D7S3wBc",
+     "context": "YouTube thumbnail of a PJSK hand-cam ALL PERFECT video (パメラ MASTER 30)",
+     "note": "audit2: left 720x720 square of the thumbnail: song jacket (パメラ) above big 'パメラ / MASTER 30 / ALL PERFECT' text, gameplay lanes with a PERFECT judgement on the right. The text sits fully inside the square. The jacket is the song's cover art.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "all-perfect-a1.webp",
+     "url": "https://i.ytimg.com/vi/UN1gcMW-FJ0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UN1gcMW-FJ0",
+     "context": "https://www.youtube.com/watch?v=UN1gcMW-FJ0",
+     "note": "audit-reject: verify failed: Right meme (a Project Sekai ALL PERFECT video thumbnail), but it is 16:9 with wide text. A centered square crop cuts 'ALL PERFECT' and the ヤミナベ title, and drops the Miku face on the left. | audit: PJSK player video thumbnail with big \"ALL PERFECT\" text, MASTER 37 badge, fingers on tablet; center crop trims text edges",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "choi-ngon-cai-hay-ngon-tro",
+   "code": "PJ23",
+   "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+   "meme": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "origin": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "choi-ngon-cai-hay-ngon-tro",
+    "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chọn 1. Ngón cái: đặt 1 Combo, 1 quái Sekai +300 ATK tới hết lượt. Ngón trỏ (cần từ 3 Combo): 1 quái Sekai được tấn công thêm 1 lần lượt này.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-b1.webp",
+     "url": "https://i.ytimg.com/vi/bI4YojU4wGY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bI4YojU4wGY",
+     "context": "YouTube thumbnail 'THUMBS vs INDEX' (PJSK)",
+     "note": "audit2: split image: left 'THUMBS' with a phone held by thumbs, right 'INDEX' with fingers on a tablet, diagonal divider, hands only (no faces). A 1100x720 crop scaled to 840x550 and padded black top and bottom to a square, so it survives the square crop. Effective content is 840x550.",
+     "width": 840,
+     "height": 840,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-a1.webp",
+     "url": "https://i.ytimg.com/vi/4_S9gN7W07I/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4_S9gN7W07I",
+     "context": "https://www.youtube.com/watch?v=4_S9gN7W07I",
+     "note": "audit-reject: verify failed: Right topic (finger player vs thumb player), but it is a Shorts frame with blurred side bars. The real content is only about 265px wide and low-res. | audit: \"Finger Player\" vs \"Thumb Player\" PJSK short thumbnail, hands only (no faces); center square keeps both panels",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    },
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-a2.webp",
+     "url": "https://i.ytimg.com/vi/HEJhf_ndToQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HEJhf_ndToQ",
+     "context": "https://www.youtube.com/watch?v=HEJhf_ndToQ",
+     "note": "audit-reject: verify failed: Right topic, but it is a two-panel YouTube thumbnail. A centered square crop splits both panels down the divider and cuts the 'FEWCHER' and 'BEST EN THUMB PLAYER' text. | audit: \"Index player vs EN thumb player\" YouTuber thumbnail (Fewcher), hands only; channel name text at top",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 840,
+     "height": 472,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "bay-muoi-hai-phep-bien-hoa",
+   "code": "CN2",
+   "name": "Bảy Mươi Hai Phép Biến Hoá",
+   "meme": "Ngộ Không 72 phép biến hoá",
+   "origin": "Bảy mươi hai phép biến hoá của Tôn Ngộ Không, kèm loạt ảnh chế Ngộ Không biến thành đủ thứ.",
+   "system": "Brainrot",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "bay-muoi-hai-phep-bien-hoa",
+    "name": "Bảy Mươi Hai Phép Biến Hoá",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ],
+    "subtype": "quickplay"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-b1.webp",
+     "url": "https://cdn-i.vtcnews.vn/files/thugiang/2018/12/09/photo-1-15443199200461599137545-1118270.jpg",
+     "page": "https://vtcnews.vn/chuyen-it-biet-ve-nhung-dien-vien-dong-nhieu-vai-nhat-tay-du-ky-1986-ar444593.html",
+     "context": "VTC News article on Lục Tiểu Linh Đồng playing Wukong's transformed forms in Tây Du Ký 1986",
+     "note": "audit2: top square of a 2x4 photo grid from the 1986 series: Wukong's face top-left, then five of his disguised forms (official, monk, old man among women, warrior with gourd, wild-haired man), all played by the same actor. Directly shows the 72 transformations. 660px source, no watermark.",
+     "width": 660,
+     "height": 660,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/en/5/54/Journey_to_the_West_%281986_TV_series%29.jpg",
+     "page": "https://en.wikipedia.org/wiki/File:Journey_to_the_West_(1986_TV_series).jpg",
+     "context": "Poster phim trên en.wikipedia",
+     "note": "audit-reject: blurry - 256x350 poster, too small; duplicate of yeu-quai-2.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 256,
+     "height": 350
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-2.webp",
+     "url": "https://i.imgflip.com/7qkl6k.png",
+     "page": "https://imgflip.com/meme/467893820/Monkey-King",
+     "context": "Template \"Monkey King\" trên imgflip",
+     "note": "audit-reject: wrong - Cropped cover of a commercial illustrated book (Chaiko credit); not the 1986 show and not a meme.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 1078,
+     "height": 766
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-3.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/105_BlackMythWuKong_黑神话悟空🐒_BQB/0000000105.png",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "context": "ChineseBQB, bộ sticker Black Myth: Wukong (URL ghép theo mẫu raw)",
+     "note": "audit-reject: wrong - Tiger meme captioned 又来了一个齐天大圣; not about the 72 transformations.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 452,
+     "height": 458
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-a1.webp",
+     "url": "https://img.doutupk.com/production/uploads/image/2020/06/10/20200610798083_MGnusQ.jpg",
+     "page": "https://www.pkdoutu.com/search?keyword=孙悟空",
+     "context": "pkdoutu sticker \"趁老子还没有变孙悟空之前你最好别惹我\"",
+     "note": "audit-reject: verify failed: Low-quality grayscale chimp meme captioned 趁老子还没有变孙悟空之前你最好别惹我. It is a threat joke, not Wukong's 72 transformations, so the link to the card is weak and the image is degraded. | audit: popular transformation joke sticker: smoking monkey, 趁老子还没有变孙悟空之前你最好别惹我; 960x1120 padded white to square; loose fit for 72 transformations (no 1986 transformation still found)",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+   "code": "5B9",
+   "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+   "meme": "Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi",
+   "origin": "Clip kèo nhậu Độ Mixi thắng Bomman 1-0 (2019).",
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+    "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "ky-nang-1-tam-su-ky-nang-2-bia-ruou-b1.webp",
+     "url": "https://www.facebook.com/bommancsgo/videos/2485097498238703/",
+     "page": "https://www.facebook.com/bommancsgo/videos/2485097498238703/",
+     "context": "Bomman fanpage video 'Bomman vs Mixi' (the 2019 drinking clip linked from the GameHub article [N6]), frame at 0:17",
+     "note": "audit2: clean 720p frame of the original clip at 0:17 (no GameHub logo): the man in glasses laughing loudly next to the man holding the camera at the drinking table. It is a different moment from the 5B22 frame (where he smiles quietly), but it shows the same two people, so it may still look similar.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "ky-nang-1-tam-su-ky-nang-2-bia-ruou-1.webp",
+     "url": "http://static.gamehub.vn/img/files/2019/10/08/GameHubVN-Ch%E1%BA%BFt_c%C6%B0%E1%BB%9Di_khi_%C4%90%E1%BB%99_Mixi_h%E1%BA%A1_g%E1%BB%A5c_thanh_t%E1%BB%ADu_Bomman_ngay_tren_ban_nh%E1%BA%ADu-1.jpg",
+     "page": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "context": "https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/",
+     "note": "audit-reject: có watermark GameHub; cùng khung hình với tang-2-de-hom-sau-1.webp (bản sạch của 5B22) nên bị trùng ảnh | Đã xem: khung hình clip kèo nhậu, Bomman nói vào camera, Độ Mixi phía sau (logo GameHub ở góc). Cùng clip với ảnh của 5B22.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 700,
+     "height": 425
+    },
+    {
+     "file": "ky-nang-1-tam-su-ky-nang-2-bia-ruou-b2.webp",
+     "url": "https://www.facebook.com/bommancsgo/videos/2485097498238703/",
+     "page": "https://www.facebook.com/bommancsgo/videos/2485097498238703/",
+     "context": "same clip, frame at 0:17, left crop",
+     "note": "audit-reject: verify2 failed: weaker duplicate crop of the b1 frame; camera holder cut off at the right edge and a bystander fills the left half | audit2: weaker crop of the same frame: the laughing man in glasses, a woman at the table seen from behind, and the camera holder cut off at the right edge. Prefer b1.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "phan-tich-sau-tran",
+   "code": "5B19",
+   "name": "Phân Tích Sau Trận",
+   "meme": "Màn phân tích sau trận của nhà đài · reaction showmatch 500Bros vs CKG",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "phan-tich-sau-tran",
+    "name": "Phân Tích Sau Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "phan-tich-sau-tran-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Casters_Desk_%40_ESL_One_Frankfurt_2014.jpg/1920px-Casters_Desk_%40_ESL_One_Frankfurt_2014.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Casters_Desk_@_ESL_One_Frankfurt_2014.jpg",
+     "context": "Wikimedia Commons, CC BY 2.0: Dota 2 analyst desk at ESL One Frankfurt 2014",
+     "note": "audit-reject: verify2 failed: unrelated real people (ESL One 2014 analysts), not 500Bros; docs (expansion-14 Pinterest note) allow generic caster-desk art only without real-person photos, so this reads as a stock photo | audit2: generic esports post-match analysis desk (headsets, papers, studio desk) with professional commentators at a public event. It is not 500Bros: the docs allow a generic caster-desk illustration for these cards (expansion-14 line 40).",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "hai-caster-mot-tran",
+   "code": "5B-E3",
+   "name": "Hai Caster Một Trận",
+   "meme": "Cặp caster bình luận song song",
+   "origin": null,
+   "system": "500BRO",
+   "file": "expansion-14.md",
+   "view": {
+    "id": "hai-caster-mot-tran",
+    "name": "Hai Caster Một Trận",
+    "tags": [
+     "500bro"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "earth",
+    "race": "Caster",
+    "level": 5,
+    "atk": 2000,
+    "def": 2000
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "hai-caster-mot-tran-b2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg/1920px-Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "context": "Wikimedia Commons, CC BY 2.0: two casters at QuakeCon 2015",
+     "note": "audit-reject: verify2 failed: unrelated real people (QuakeCon 2015 casters), not 500Bros; docs allow generic caster-desk art only without real-person photos, so this reads as a stock photo | audit2: two casters side by side at one desk, with headsets and monitors and the QuakeCon 2015 trophy in front. Tight 980px square crop with both faces in frame. A generic caster pair (not 500Bros), which the docs allow.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "hai-caster-mot-tran-b1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg/1920px-Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Quake_Live_Tri-Master_-_QuakeCon_2015_-_02.jpg",
+     "context": "same photo, full-height square",
+     "note": "audit-reject: verify2 failed: same unrelated QuakeCon 2015 casters as b2, looser crop; docs allow generic caster-desk art only without real-person photos | audit2: the same two casters in a looser crop: they fill the top half and the lower half is the black desk and trophy. Prefer b2.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "99-anh-em-xem-video-nay-deu",
+   "code": "ACN2",
+   "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+   "meme": "Câu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "99-anh-em-xem-video-nay-deu",
+    "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "99-anh-em-xem-video-nay-deu-b1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=283s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 4:43, made from the a1 frame",
+     "note": "audit2: the a1 frame ('99% anh em đã biết rồi !! Khéo toàn fan cứng ý chứ' over the pre-blurred video) scaled to 760px and padded onto a dark square, so the whole line has about 40px of margin and survives the crop. It is still text on a blurred background, and the glow text is still soft.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "99-anh-em-xem-video-nay-deu-1.webp",
+     "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "https://www.youtube.com/@ACN2511",
+     "note": "audit-reject: dup: cùng thumbnail W ACN với ACN1/ACN-E1, không phải khoảnh khắc 99% fan cứng. Đã xem: như ACN1",
+     "lowRes": true,
+     "dupOf": "anh-cong-nhan",
+     "width": 1280,
+     "height": 720
+    },
+    {
+     "file": "99-anh-em-xem-video-nay-deu-a1.webp",
+     "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=283s",
+     "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+     "context": "[V-AC1] 4:37",
+     "note": "audit-reject: verify failed: The right line of text ('99% anh em... fan cứng'), but the image is 840x758 and the text runs to both edges. A centered square crop cuts about 41px per side and clips 'Khéo' and 'chứ'. The glow text is also soft. Needs a wider crop or padding. | audit: frame 1080p tại 4:43 [V-AC1]: chữ \"99% anh em đã biết rồi !! Khéo toàn fan cứng ý chứ\" trên nền video (mặt đã bị làm mờ sẵn trong video). Ảnh 840x758, hai đầu dòng chữ hơi sát mép.",
+     "width": 840,
+     "height": 758,
+     "lowRes": false,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+   "code": "ACN5",
+   "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+   "meme": "Series kể chuyện, #2 hơn 1 triệu lượt xem: https://www.youtube.com/watch?v=iDqrWpX7STg · \"Đừng nghe con chuột này kể chuyện\": https://www.youtube.com/watch?v=DGeEQcburw4",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "nhung-cau-chuyen-duoc-ke-boi-chuot",
+    "name": "Những Câu Chuyện Được Kể Bởi Chuột",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-a1.webp",
+     "url": "https://www.youtube.com/watch?v=iDqrWpX7STg&t=260s",
+     "page": "https://www.youtube.com/watch?v=iDqrWpX7STg",
+     "context": "Những câu chuyện được kể bởi chuột #2",
+     "note": "audit-reject: verify failed: Shows a Knuckles (Sonic) plush holding a paper. There is no mouse and no series title or badge, because the 'Chuột kể chuyện' badge was cropped out. A viewer would not recognise the 'stories told by a mouse' meme. Wrong subject for the card. | audit: frame 1080p tại 4:20 của tập #2 (clip có huy hiệu \"Chuột kể chuyện\"): Knuckles nhồi bông cầm tờ giấy, không có mặt người thật.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "nhung-cau-chuyen-duoc-ke-boi-chuot-b1.webp",
+     "url": "https://www.youtube.com/watch?v=iDqrWpX7STg&t=255s",
+     "page": "https://www.youtube.com/watch?v=iDqrWpX7STg",
+     "context": "Những câu chuyện được kể bởi chuột #2, 4:15",
+     "note": "audit-reject: verify2 failed: only 460px; the Chuot ke chuyen badge is a tiny unreadable strip and no mouse is visible, so the image reads as a generic facepalm next to an unrelated movie clip | audit2: ACN's facecam, facepalming, next to the 'Chuột kể chuyện' clip (the badge with the mouse avatar is at the top, caption 'khi nhận được'), padded to a square on black. Only 360p was available because YouTube blocked HD, so the image is 460px and the badge is tiny.",
+     "width": 460,
+     "height": 460,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "he-thong-phong-khong-cua-kenh",
+   "code": "ACN6",
+   "name": "Hệ Thống Phòng Không Của Kênh",
+   "meme": "Bài đăng cộng đồng về \"chỉ số phòng thủ\" và \"hệ thống phòng không của kênh\": https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "he-thong-phong-khong-cua-kenh",
+    "name": "Hệ Thống Phòng Không Của Kênh",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": "Chưa có ảnh: bài đăng cộng đồng chỉ có ảnh chụp màn hình gậy bản quyền toàn chữ; crop vuông thì không đọc được, và không tìm thấy hình nào khác cho câu 'hệ thống phòng không'.",
+   "candidates": [
+    {
+     "file": "he-thong-phong-khong-cua-kenh-a1.webp",
+     "url": "https://yt3.ggpht.com/ZASYlYu60WV_TygG_aoGQlpuPeXEFSlWJYRyi2r8h0yyiWddsfBQxeSL1FHvspMpW7-Y6ELuVYs4pQ=s0",
+     "page": "https://www.youtube.com/post/UgkxhOPfVA2_6k-IrbOxUtioNMrgrLUeVJhr",
+     "context": "Bài đăng cộng đồng về \"hệ thống phòng không của kênh\"",
+     "note": "audit-reject: verify failed: Correct source (the post's attached copyright-strike screenshot), but it is a text-heavy landscape image (840x586, lowRes). A centered square crop cuts about 127px per side and the small UI text is unreadable at card size. | audit: ảnh đính kèm gốc (995x694) của chính bài đăng: tin nhắn xin gỡ gậy và màn hình \"Cảnh cáo vi phạm bản quyền\", đúng chuyện kênh bị \"phòng không\" đánh gậy. Không có mặt người; ảnh ngang nên crop vuông giữa mất hai mép.",
+     "width": 840,
+     "height": 586,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "toi-danh-gia-kieu-luong-tam-cua",
+   "code": "ACN9",
+   "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+   "meme": "Series chơi chữ \"lương tâm\", tập #32: https://www.youtube.com/watch?v=zZgV52ydq3I · tên gốc [W1]",
+   "origin": null,
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-kieu-luong-tam-cua",
+    "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-a1.webp",
+     "url": "https://www.youtube.com/watch?v=zZgV52ydq3I&t=172s",
+     "page": "https://www.youtube.com/watch?v=zZgV52ydq3I",
+     "context": "Tôi đánh giá Kiều Lương Tâm của bạn #32",
+     "note": "audit-reject: verify failed: A generic ACN facecam (smiling, headset). Nothing ties it to the 'Kiều Lương Tâm' wordplay or episode #32. The same kind of facecam is reused for many cards. Does not clearly show the meme. | audit: frame 1080p tại 2:52 của tập #32: facecam ACN phóng to (cười, tai nghe, cầu thang phía sau), thay cho mặt người lạ ở thumbnail.",
+     "width": 840,
+     "height": 840,
+     "lowRes": false,
+     "seen": true
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-b1.webp",
+     "url": "https://i.ytimg.com/vi/x5cUpj7pjUw/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=x5cUpj7pjUw",
+     "context": "'Kiều lương tâm bị truy nã' clip from Vanh Leg's parody 'Tết Nhà Bà Hoan', where the name comes from",
+     "note": "audit-reject: verify2 failed: caption shows the escaped-convict plot (da Vuot Nguc tron thoat), which expansion-16 says not to reference; also ties to the Vanh Leg skit, not the ACN lương tâm wordplay or episode #32 | audit2: frame from Vanh Leg's 'Tết Nhà Bà Hoan' at the mock news line 'đã Vượt Ngục trốn thoát' (the escaped 'Kiều Lương Tâm'): Vanh Leg as the grandmother and two cast members staring at the TV. Vanh Leg is a well-known YouTuber and these are his cast. Centre 720px square, no watermark inside the crop.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "toi-danh-gia-kieu-luong-tam-cua-b2.webp",
+     "url": "https://i.ytimg.com/vi/nP61RZbIrtk/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=nP61RZbIrtk",
+     "context": "[YTP] Doraemon - Kiều Lương Tâm bị truy nã",
+     "note": "audit-reject: verify2 failed: WANTED poster leans on the crime plot expansion-16 excludes; face is likely a non-famous private person; translucent fan watermark across the face | audit2: Doraemon YTP 'WANTED' poster with the photo that became the 'Kiều Lương Tâm' meme face (a young man in glasses and a floral shirt). A faint translucent fan watermark crosses the photo. He seems to be a cast member from the parody and may not be a public figure, so check before using.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  }
+ ]
+}

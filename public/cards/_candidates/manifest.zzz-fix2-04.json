@@ -1,0 +1,389 @@
+{
+ "cards": [
+  {
+   "id": "luu-ve-may",
+   "code": "PN31",
+   "name": "Lưu Về Máy",
+   "meme": "Lá chế \"Save về điện thoại\" (thấy ảnh hay là lưu lại) [P1]",
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "system": "Sinh Viên",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "luu-ve-may",
+    "name": "Lưu Về Máy",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.imgflip.com/20kw3z.jpg",
+     "page": "https://imgflip.com/meme/121907087/This-will-make-a-fine-addition-to-my-collection",
+     "context": "Imgflip blank template 'This will make a fine addition to my collection' (General Grievous, Star Wars Ep. III)",
+     "note": "audit2: General Grievous 'a fine addition to my collection' reaction - widely shared reply when saving someone's image; reaction image matching the 'save it to my phone' meaning, not the original fan card (unrecoverable)",
+     "width": 816,
+     "height": 816,
+     "lowRes": true,
+     "seen": true,
+     "file": "luu-ve-may-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 49314,
+     "dupOf": null
+    },
+    {
+     "url": "https://i.imgflip.com/3btxsp.jpg",
+     "page": "https://imgflip.com/meme/201271129/This-will-make-a-fine-addition-to-my-collection",
+     "context": "Imgflip template, same Grievous scene with subtitle",
+     "note": "audit2: Grievous close-up with subtitle 'fine addition to my collection' (subtitle partly cut by square crop); reaction image for saving pictures",
+     "width": 466,
+     "height": 466,
+     "lowRes": true,
+     "seen": true,
+     "file": "luu-ve-may-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 20760,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "trulimero-trulicina",
+   "code": "BR-23",
+   "name": "Trulimero Trulicina",
+   "meme": "Cá đầu mèo có chân người [S2]",
+   "origin": "Nhân vật Italian brainrot AI 2025: cá thân vàng, đầu mèo, bốn chân người.",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "trulimero-trulicina",
+    "name": "Trulimero Trulicina",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "meo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/ZMkKDaXnD5M/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZMkKDaXnD5M",
+     "context": "YouTube thumbnail 'Trulimero Trulichina but in 4K - Original Italian Brainrot Meme'",
+     "note": "audit2: the cat-headed fish walking on four human legs on a beach (original AI design, upscaled); cropped left of a '360' logo, toes of one foot slightly cut",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "trulimero-trulicina-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 131304,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "glorbo-fruttodrillo",
+   "code": "BR-24",
+   "name": "Glorbo Fruttodrillo",
+   "meme": "Cá sấu thân quả dưa hấu [S2]",
+   "origin": "Nhân vật Italian brainrot: cá sấu có thân là quả dưa hấu.",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "glorbo-fruttodrillo",
+    "name": "Glorbo Fruttodrillo",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/AFKj2MG_J0g/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AFKj2MG_J0g",
+     "context": "YouTube thumbnail 'Glorbo Fruttodrillo'",
+     "note": "audit2: original AI image - crocodile with a watermelon body sitting in a swamp; subject fairly small in frame",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "glorbo-fruttodrillo-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 71688,
+     "dupOf": null
+    },
+    {
+     "url": "https://i.ytimg.com/vi/X_WCc2XTF2g/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=X_WCc2XTF2g",
+     "context": "YouTube thumbnail 'Glorbo Fruttodrillo'",
+     "note": "audit2: alternate AI art - crocodile head bursting out of a cut watermelon, mouth open, in water",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "glorbo-fruttodrillo-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 102734,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "burbaloni-luliloli",
+   "code": "BR-25",
+   "name": "Burbaloni Luliloli",
+   "meme": "Chuột lang nước ngồi trong quả dừa [S2]",
+   "origin": "Nhân vật Italian brainrot: chuột lang nước ngồi trong quả dừa.",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "burbaloni-luliloli",
+    "name": "Burbaloni Luliloli",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "vat",
+     "do"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/Klu-6Wy0yKk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Klu-6Wy0yKk",
+     "context": "YouTube thumbnail 'Burbaloni Luliloli'",
+     "note": "audit2: capybara inside a coconut shell with sunglasses and flower lei on a beach, no text",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "burbaloni-luliloli-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 114666,
+     "dupOf": null
+    },
+    {
+     "url": "https://i.ytimg.com/vi/UjI65mvQchw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UjI65mvQchw",
+     "context": "YouTube thumbnail 'BURBALONI LULILOLI'",
+     "note": "audit-reject: verify2 failed: large \"BRAZILIAN MASTER\" title text overlay across the top of the art; b1 is the clean version | audit2: capybara in Hawaiian shirt sitting in a half coconut on a beach; 'BRAZILIAN MASTER Burbaloni Luliloli' text at top",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "burbaloni-luliloli-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 107210,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "svinino-bombondino",
+   "code": "BR-26",
+   "name": "Svinino Bombondino",
+   "meme": "Lợn hình quả bom [S2]",
+   "origin": "Nhân vật Italian brainrot: con lợn hình quả bom.",
+   "system": "Lá Brainrot mới",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "svinino-bombondino",
+    "name": "Svinino Bombondino",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "do"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/U1UCuiZ_reI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=U1UCuiZ_reI",
+     "context": "YouTube thumbnail 'NEW SVININO BOMBONDINO VS ALL ITALIAN BRAINROT MEMES in Garry's Mod'",
+     "note": "audit2: 3D model of the bomb-bodied pig with fuse (Garry's Mod render), clean background",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true,
+     "file": "svinino-bombondino-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 45936,
+     "dupOf": null
+    },
+    {
+     "url": "https://i.ytimg.com/vi/CQcr3o4AkqM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=CQcr3o4AkqM",
+     "context": "YouTube thumbnail 'HOW TO DRAW SVININO BOMBONDINO' (reference image panel cropped)",
+     "note": "audit-reject: verify2 failed: soft/smeared upscale at 560px with artifacts; b2 is a sharper render of the same design | audit2: original AI image - pig whose body is a bomb with lit fuse, standing on a beach",
+     "width": 560,
+     "height": 560,
+     "lowRes": true,
+     "seen": true,
+     "file": "svinino-bombondino-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 26682,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "can-cu-thi-bu-sieng-nang",
+   "code": "RP1",
+   "name": "Cần Cù Thì Bù Siêng Năng",
+   "meme": "Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án.",
+   "origin": "Câu 'Có làm thì mới có ăn... cần cù thì bù siêng năng' của Huấn Hoa Hồng, viral từ livestream ~2018.",
+   "system": "Sinh Viên",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "can-cu-thi-bu-sieng-nang",
+    "name": "Cần Cù Thì Bù Siêng Năng",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "skip": "Không có ảnh meme riêng (lá dùng câu nói); ảnh người này trên báo hiện gắn với tin khởi tố/tạm giam -> không lấy. Nên làm lá dạng chữ.",
+   "candidates": []
+  },
+  {
+   "id": "banh-oi",
+   "code": "RP4",
+   "name": "Bảnh Ơi",
+   "meme": "Trend gọi nhau là \"bảnh\" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. Ảnh: ảnh đời thường đeo kính đen, cười tươi. Không dùng clip \"múa quạt\".",
+   "origin": "Ngô Bá Khá (Khá Bảnh) tự xưng 'Bảnh' trên livestream 2018, giới trẻ gọi nhau 'bảnh'.",
+   "system": "Hội Anh Em",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "banh-oi",
+    "name": "Bảnh Ơi",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "skip": "Không tìm được ảnh đời thường đeo kính đen đã xác minh; ảnh trên báo đều gắn với tin bắt giữ/xét xử -> skip.",
+   "candidates": []
+  },
+  {
+   "id": "chao-ga-nguyen-long",
+   "code": "RP5",
+   "name": "Cháo Gà Nguyên Lông",
+   "meme": "Video nồi cháo thả nguyên con gà chưa vặt lông (2020) [S19]. Ảnh: khoảnh khắc nồi cháo có con gà nguyên lông. Người làm video bị phạt hành chính (không phải án hình sự); lá chỉ cười món ăn thất bại.",
+   "origin": "Video 'Troll em gái, em trai ăn nồi cháo gà nguyên lông' của Hưng Vlog (9/2020), bị Sở TT&TT Bắc Giang phạt 7,5 triệu.",
+   "system": "Toang",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "chao-ga-nguyen-long",
+    "name": "Cháo Gà Nguyên Lông",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://cdn.baophapluat.vn/w1280/uploaded/nguyenhuonggiang/2020_09_09/screen-shot-2020-09-05-at-202405-1599312275933875973430-15995485628941008094694_ykgp.png",
+     "page": "https://baophapluat.vn/con-trai-ba-tan-vlog-nau-chao-ga-nguyen-long-gay-chi-trich-post362114.html",
+     "context": "Bao Phap Luat article screenshot of the 2020 video",
+     "note": "audit2: big pot of rice porridge with a whole unplucked chicken being stirred; only the cook's knees visible, no faces, no children; small source",
+     "width": 372,
+     "height": 372,
+     "lowRes": true,
+     "seen": true,
+     "file": "chao-ga-nguyen-long-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 17298,
+     "dupOf": null
+    },
+    {
+     "url": "https://cdn.baophapluat.vn/w1280/uploaded/nguyenhuonggiang/2020_09_09/screen-shot-2020-09-05-at-202347-15993122759291000542936-15995485628912013893007_spfl.png",
+     "page": "https://baophapluat.vn/con-trai-ba-tan-vlog-nau-chao-ga-nguyen-long-gay-chi-trich-post362114.html",
+     "context": "Bao Phap Luat article screenshot of the 2020 video",
+     "note": "audit-reject: verify2 failed: tiny (348px) and the chicken is a dark lump under the ladle; b1 shows the feathered chicken clearly | audit2: feathered chicken lifted in the porridge pot, chicken feet visible; adult torso in YouTube shirt at top, no face; small source",
+     "width": 348,
+     "height": 348,
+     "lowRes": true,
+     "seen": true,
+     "file": "chao-ga-nguyen-long-b2.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 16254,
+     "dupOf": null
+    }
+   ]
+  },
+  {
+   "id": "bugatti-mau-gi",
+   "code": "RP6",
+   "name": "Bugatti Màu Gì?",
+   "meme": "Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. Ảnh: ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này.",
+   "origin": "Tweet của Andrew Tate (27/12/2022) khoe 33 xe kèm ảnh đổ xăng Bugatti, Greta Thunberg đáp trả viral.",
+   "system": "Tổng Tài",
+   "file": "expansion-03.md",
+   "view": {
+    "id": "bugatti-mau-gi",
+    "name": "Bugatti Màu Gì?",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "skip": "Không tìm được bản ảnh gốc đổ xăng Bugatti từ nguồn truy cập được (bài báo chỉ có ảnh chân dung ghép Greta/Tate).",
+   "candidates": []
+  },
+  {
+   "id": "doraemon-oi",
+   "code": "DO1",
+   "name": "\"Doraemon Ơi!\"",
+   "meme": "Câu Nobita mếu máo gọi Doraemon mỗi khi gặp chuyện [KĐ]",
+   "origin": null,
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "doraemon-oi",
+    "name": "\"Doraemon Ơi!\"",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "url": "https://i.ytimg.com/vi/72NBDfC8VgA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=72NBDfC8VgA",
+     "context": "YouTube thumbnail 'Doraemon Nobita crying for Gadget'",
+     "note": "audit2: anime still of Nobita wailing with fists at his chin, eyes squeezed shut (the 'Doraemon~!' crying pose); soft video quality",
+     "width": 688,
+     "height": 688,
+     "lowRes": true,
+     "seen": true,
+     "file": "doraemon-oi-b1.webp",
+     "license": null,
+     "quality": 88,
+     "bytes": 18288,
+     "dupOf": null
+    }
+   ]
+  }
+ ]
+}

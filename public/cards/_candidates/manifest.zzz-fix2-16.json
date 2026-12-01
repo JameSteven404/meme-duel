@@ -1,0 +1,363 @@
+{
+ "cards": [
+  {
+   "id": "hon-tran",
+   "code": "CE1-TT5",
+   "name": "Hôn Trán",
+   "meme": "Cảnh tổng tài hôn trán nữ chính [KĐ]",
+   "origin": null,
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "hon-tran",
+    "name": "Hôn Trán",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "skip": "Cảnh hôn trán trong phim, không có ảnh meme gốc; ảnh phim có diễn viên.",
+   "candidates": []
+  },
+  {
+   "id": "boi-thuong-gap-muoi",
+   "code": "CE1-TT6",
+   "name": "Bồi Thường Gấp Mười",
+   "meme": "Trope tổng tài đòi bồi thường gấp mười lần [KĐ]",
+   "origin": "Tổng tài đưa séc khống (blank cheque) để ra giá.",
+   "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "boi-thuong-gap-muoi",
+    "name": "Bồi Thường Gấp Mười",
+    "kind": "trap",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "skip": "lá đã đổi meme sau khi tìm ảnh",
+   "candidates": []
+  },
+  {
+   "id": "socola-valentine-tu-mua",
+   "code": "CE1-NG3",
+   "name": "Socola Valentine Tự Mua",
+   "meme": "Meme người độc thân tự mua socola Valentine [KĐ]",
+   "origin": "Meme độc thân ngày Valentine tự ôm socola.",
+   "system": "Ngọt (`ngot`)",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "socola-valentine-tu-mua",
+    "name": "Socola Valentine Tự Mua",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "socola-valentine-tu-mua-b1.webp",
+     "url": "https://i.imgflip.com/15icp.jpg",
+     "page": "https://imgflip.com/meme/1936681/Forever-Alone",
+     "context": "https://imgflip.com/meme/1936681/Forever-Alone",
+     "note": "audit2: Reaction image: the classic 'Forever Alone' rage-comic face on a dark ray background, the standard meme for being single (on Valentine's). No chocolate in the image; no specific 'self-bought chocolate' meme image was found.",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "tat-thong-bao",
+   "code": "AH-14",
+   "name": "Tắt thông báo",
+   "meme": "\"Tắt thông báo nhóm\"",
+   "origin": null,
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tat-thong-bao",
+    "name": "Tắt thông báo",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "tat-thong-bao-1.webp",
+     "url": "https://i.imgflip.com/1nck6k.jpg",
+     "page": "https://imgflip.com/meme/Sleeping-Shaq",
+     "context": "https://imgflip.com/meme/Sleeping-Shaq",
+     "note": "audit-reject: badcrop: Half blank, with profanity and an X UI artifact. | Đã xem: Shaquille O'Neal ngủ \"i sleep\", khung dưới mắt phát sáng \"real shit?\" (chữ tục nhẹ), nửa trái trắng để điền. Thay thế: kệ thông báo, ngủ yên.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 631
+    },
+    {
+     "file": "tat-thong-bao-a1.webp",
+     "url": "https://i.ytimg.com/vi/Nea2AIbg9S8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "context": "https://www.youtube.com/watch?v=Nea2AIbg9S8",
+     "note": "audit-reject: verify failed: Grainy, smeared extreme close-up of a sleeping man's face. Not a recognizable meme, links only weakly to 'muting group notifications', and may be a private non-famous person. | audit: Clean Sleeping Shaq frame ('i sleep'), with no profanity panel or UI artifact.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    },
+    {
+     "file": "tat-thong-bao-b1.webp",
+     "url": "https://i.ytimg.com/vi/skAzp1TGENE/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=skAzp1TGENE",
+     "context": "https://www.youtube.com/watch?v=skAzp1TGENE",
+     "note": "audit-reject: verify2 failed: tiny 356px, smeared/blurry low-quality face with green-screen fringe | audit2: Sleeping Shaq ('i sleep') - Shaquille O'Neal's sleeping face from the meme's green-screen version, no text, no UI artifacts. Fits 'mute the group and sleep'. Small source (640x480 letterboxed), 356px square, soft.",
+     "width": 356,
+     "height": 356,
+     "lowRes": true,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "code": "AH-15",
+   "name": "Block",
+   "meme": "\"Block\"",
+   "origin": null,
+   "system": "Ai Hỏi",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "block",
+    "name": "Block",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "block-b1.webp",
+     "url": "https://i.ytimg.com/vi/ubaW874u_FY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ubaW874u_FY",
+     "context": "https://www.youtube.com/watch?v=ubaW874u_FY",
+     "note": "audit2: Reaction image, not a literal 'Block' meme: Dikembe Mutombo (NBA's famous shot-blocker) doing his signature 'no no no' finger wag from his GEICO ad. Matches the meaning 'denied / blocked'. Square crop on Mutombo; the actress at left is cropped out.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "block-1.webp",
+     "url": "https://i.imgflip.com/34eewo.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://imgflip.com/memetemplates",
+     "note": "audit-reject: badcrop: The tall 3-panel strip center-crops to the middle panel, where Moe is alone. | Đã xem: 3 khung Moe tống Barney ra khỏi quán, Barney lại xuất hiện. Thay thế hợp \"block\" (tống cổ). Bỏ \"Bro, Not Cool\" vì không hợp.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 640,
+     "height": 1091
+    },
+    {
+     "file": "block-a1.webp",
+     "url": "https://i.imgflip.com/34eewo.jpg",
+     "page": "https://imgflip.com/memetemplates",
+     "context": "https://imgflip.com/memetemplates",
+     "note": "audit-reject: verify failed: Simpsons Moe throwing Barney out is loosely about kicking someone out, not the 'Block' meme. Image is 580x360 landscape: a centered square crop (x 110-470) cuts off part of Moe's face and part of Barney's head. | audit: Top panel only of the same template, showing Moe throwing Barney out.",
+     "width": 580,
+     "height": 360,
+     "lowRes": true,
+     "dupOf": null,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "plot-twist",
+   "code": "LK-03",
+   "name": "Plot twist",
+   "meme": "\"Plot twist\"",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "plot-twist",
+    "name": "Plot twist",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 7,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+     "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 1
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "plot-twist-b1.webp",
+     "url": "https://i.ytimg.com/vi/rb6kWwWf0x4/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=rb6kWwWf0x4",
+     "context": "https://www.youtube.com/watch?v=rb6kWwWf0x4",
+     "note": "audit2: Luke Skywalker screaming 'Noooo' right after 'I am your father' (The Empire Strikes Back), the most famous plot-twist reaction in film. Letterbox removed, square crop on Luke; stage-makeup cut on his cheek, no gore.",
+     "width": 544,
+     "height": 544,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "plot-twist-b2.webp",
+     "url": "https://i.ytimg.com/vi/or41XCSgv0E/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=or41XCSgv0E",
+     "context": "https://www.youtube.com/watch?v=or41XCSgv0E",
+     "note": "audit2: Darth Vader in the 'I am your father' reveal shot (The Empire Strikes Back), the classic plot twist. Letterbox removed, square crop on Vader's helmet.",
+     "width": 536,
+     "height": 536,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "plot-twist-1.webp",
+     "url": "https://i.imgflip.com/28s2gu.jpg",
+     "page": "https://imgflip.com/meme/Who-Killed-Hannibal",
+     "context": "https://imgflip.com/meme/Who-Killed-Hannibal",
+     "note": "audit-reject: wrong: 'Who killed Hannibal' means feigning innocence, not a plot twist; also gun, staged gunshot wounds and adultswim watermark. | Thay thế, ứng viên vòng trước. Đã xem: Eric Andre bắn Hannibal rồi quay ra ngơ ngác như không phải mình (meme 'Who killed Hannibal'). Là tiểu phẩm hài dàn dựng, không phải bạo lực thật, nhưng có súng và vết bắn giả.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 1280,
+     "height": 1440
+    },
+    {
+     "file": "plot-twist-a1.webp",
+     "url": "https://i.imgflip.com/3tyay8.png",
+     "page": "https://imgflip.com/meme/231707888/What-A-Twist",
+     "context": "https://imgflip.com/meme/231707888/What-A-Twist",
+     "note": "audit-reject: verify failed: Blurry, smeared close-up of a puppet or doll head. It is not a recognizable 'plot twist' meme (not the Who Killed Hannibal frame the batch notes describe) and it is visibly low quality. | audit: Robot Chicken clay M. Night Shyamalan puppet grinning, the \"What a twist!\" meme (Imgflip template, 1280x720 frame, square crop on the face). Slightly soft video frame.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 720,
+     "height": 720,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "doi-trang-thay-den",
+   "code": "LK-11",
+   "name": "Đổi trắng thay đen",
+   "meme": "Lá \"Đổi Trắng Thay Đen\" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)*",
+   "origin": null,
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "doi-trang-thay-den",
+    "name": "Đổi trắng thay đen",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": "Theo registry: để trống ảnh cho chủ sở hữu tự gắn",
+   "candidates": []
+  },
+  {
+   "id": "plot-armor",
+   "code": "LK-15",
+   "name": "Plot armor",
+   "meme": "\"Hào quang nhân vật chính\"",
+   "origin": "Khái niệm 'plot armor' (hào quang nhân vật chính): nhân vật chính không chết vì kịch bản. Không có meme Việt riêng.",
+   "system": "Lật Kèo",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "plot-armor",
+    "name": "Plot armor",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "skip": null,
+   "candidates": [
+    {
+     "file": "plot-armor-b1.webp",
+     "url": "https://i.ytimg.com/vi/guVAeFs5XwE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=guVAeFs5XwE",
+     "context": "https://www.youtube.com/watch?v=guVAeFs5XwE",
+     "note": "audit2: Neo (The Matrix Reloaded) raising his hand while dozens of bullets hang frozen in the air around him, the bullets literally cannot touch the protagonist. Real film frame, square crop on Neo. Slightly soft 720p source.",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "seen": true
+    },
+    {
+     "file": "plot-armor-1.webp",
+     "url": "https://i.imgflip.com/z8qna.jpg",
+     "page": "https://imgflip.com/meme/59194342/neo-dodging-a-bullet-matrix",
+     "context": "https://imgflip.com/meme/59194342/neo-dodging-a-bullet-matrix",
+     "note": "audit-reject: blurry: Neo dodging bullets but only 355x228. | Thay thế. Đã xem: Neo ngả lưng né đạn trong The Matrix, minh họa kinh điển cho cảnh đạn né nhân vật chính. Ảnh nhỏ. Bỏ Roll Safe của vòng trước vì không hợp ý.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 355,
+     "height": 228
+    },
+    {
+     "file": "plot-armor-a1.webp",
+     "url": "https://i.imgflip.com/2s5isv.jpg",
+     "page": "https://imgflip.com/meme/168219247/Neo-Matrix-Dodging-Bullets",
+     "context": "https://imgflip.com/meme/168219247/Neo-Matrix-Dodging-Bullets",
+     "note": "audit-reject: verify failed: Staged cosplay or stock-style photo of an unknown man imitating Neo's bullet dodge, not a still from The Matrix. This falls under the 'unrelated stock photo / private non-famous person' rejection. | audit: Neo leaning back as bullets streak past (The Matrix), 1900x1268 Imgflip template, square crop keeping Neo.",
+     "lowRes": false,
+     "dupOf": null,
+     "width": 840,
+     "height": 840,
+     "seen": true
+    }
+   ]
+  },
+  {
+   "id": "thoi-xong",
+   "code": "TG-14",
+   "name": "Thôi xong",
+   "meme": "\"Thôi xong\"",
+   "origin": "Không tìm được nguồn gốc riêng; 'thôi xong' là câu cảm thán phổ biến, không gắn clip/người nào (đã tìm 4 lượt).",
+   "system": "Toang",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "thoi-xong",
+    "name": "Thôi xong",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+     "toang"
+    ]
+   },
+   "skip": "audit2: still only the 315x315 Ha Duc Chinh copy; no larger copy found via YouTube/Bing/news search.",
+   "candidates": [
+    {
+     "file": "thoi-xong-1.webp",
+     "url": "https://i.pinimg.com/originals/a9/f4/19/a9f419d299e0bc09d097e0e1407df740.jpg",
+     "page": "https://www.pinterest.com/pin/841821355356386596/",
+     "context": "https://www.pinterest.com/pin/841821355356386596/",
+     "note": "audit-reject: blurry: right meme (Hà Đức Chinh with phone, 'THÔI XONG') but only 315x315. | Pinterest, đã xem: cầu thủ Hà Đức Chinh áo đỏ sao vàng, cầm điện thoại, mặt hốt hoảng, chữ 'THÔI XONG'. Ảnh chế Việt đúng câu. Ảnh nhỏ 315x315.",
+     "lowRes": true,
+     "dupOf": null,
+     "width": 315,
+     "height": 315
+    }
+   ]
+  }
+ ]
+}
