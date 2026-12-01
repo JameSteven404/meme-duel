@@ -12,3 +12,4 @@ export * from './chain';
 export * from './triggers';
 export * from './continuous';
 export * from './battle';
+export * from './legal';

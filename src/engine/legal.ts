@@ -1,0 +1,97 @@
+import { canActivate } from './activate';
+import { attackTargets } from './battle';
+import { hasStatic } from './continuous';
+import { defOf } from './effects/filter';
+import { tributesNeeded } from './summon';
+import type { Action, GameState, PlayerId } from './types';
+
+const MAX_COMBOS = 50;
+
+/** Tổ hợp k phần tử (giữ thứ tự mảng vào), dừng khi đủ `limit`. */
+function combos(xs: number[], k: number, limit: number): number[][] {
+  const out: number[][] = [];
+  const go = (start: number, cur: number[]) => {
+    if (out.length >= limit) return;
+    if (cur.length === k) { out.push(cur); return; }
+    for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]]);
+  };
+  go(0, []);
+  return out;
+}
+
+const own = (s: GameState, p: PlayerId) => s.players[p].mmz.filter((u): u is number => u !== null);
+
+function activations(s: GameState, p: PlayerId): Action[] {
+  return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
+    defOf(s, c.uid).effects.flatMap((_, i) => (canActivate(s, p, c.uid, i) ? [{ type: 'activate' as const, uid: c.uid, effectIndex: i }] : [])));
+}
+
+/**
+ * Mọi action p làm được lúc này. Có prompt: chỉ người được hỏi có action (priority: pass + activate; còn lại: respond).
+ * Không có prompt: người có lượt có mọi hành động của pha hiện tại cùng nextPhase; đối thủ không có gì.
+ */
+export function legalActions(s: GameState, p: PlayerId): Action[] {
+  if (s.winner !== null) return [];
+  const pr = s.prompt;
+  if (pr) {
+    if (pr.player !== p) return [];
+    if (pr.kind === 'priority') return [{ type: 'pass' }, ...activations(s, p)];
+    // shortcut: cắt 50 tổ hợp, bot ở kế hoạch 5 cần duyệt đủ
+    const opts = [...pr.options].sort((a, b) => a - b);
+    const out: Action[] = [];
+    for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)
+      for (const choice of combos(opts, k, MAX_COMBOS - out.length)) out.push({ type: 'respond', promptId: pr.id, choice });
+    return out;
+  }
+  if (p !== s.turnPlayer || s.chain.length) return [];
+  const out: Action[] = [...activations(s, p)];
+  const pl = s.players[p];
+  if (s.phase === 'main1' || s.phase === 'main2') {
+    const field = own(s, p);
+    const free = pl.mmz.filter(x => x === null).length;
+    for (const u of pl.hand) {
+      const def = defOf(s, u);
+      if (def.kind !== 'monster') {
+        if (def.subtype === 'field' || pl.stz.includes(null)) out.push({ type: 'setSpellTrap', uid: u });
+        continue;
+      }
+      if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
+      const n = tributesNeeded(def.level ?? 0);
+      if (free + n === 0) continue;
+      for (const tributes of combos(field, n, Infinity))
+        out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
+    }
+    for (const u of field) {
+      const c = s.cards[u];
+      if (c.positionChangedTurn === s.turn) continue;
+      if (!c.faceUp) { if (c.setTurn !== null && c.setTurn < s.turn) out.push({ type: 'flipSummon', uid: u }); }
+      else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0) out.push({ type: 'changePosition', uid: u });
+    }
+  }
+  if (s.phase === 'battle' && s.turn !== 1 && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
+    const opp = (1 - p) as PlayerId;
+    const targets: (number | null)[] = own(s, opp).length ? attackTargets(s, p) : [null];
+    for (const u of own(s, p)) {
+      const c = s.cards[u];
+      if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn > 0 || hasStatic(s, u, 'cannotAttack')) continue;
+      for (const target of targets) out.push({ type: 'attack', attacker: u, target });
+    }
+  }
+  out.push({ type: 'nextPhase' });
+  return out;
+}
+
+const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every(x => b.includes(x));
+
+/** a có hợp lệ không. respond kiểm tra trực tiếp với prompt (legalActions chỉ liệt kê 50 tổ hợp, không liệt kê hoán vị). */
+export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
+  if (a.type === 'respond') {
+    const pr = s.prompt;
+    return !!pr && pr.kind !== 'priority' && pr.player === p && pr.id === a.promptId && a.choice.length >= pr.min
+      && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c));
+  }
+  return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {
+    const w = (b as Record<string, unknown>)[k];
+    return Array.isArray(v) ? Array.isArray(w) && sameSet(v, w) : v === w;
+  }));
+}

@@ -3,7 +3,8 @@ import { battleTick, declareAttack, respondReplay } from './battle';
 import { pass, requestNextPhase } from './chain';
 import { seqsOf } from './effects/actions';
 import { advancePhase } from './phases';
-import { changePosition, flipSummon, normalSummon } from './summon';
+import { isLegal } from './legal';
+import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
 import { buildTriggerChain, checkSpecialWin, collectTriggers, lastStepStart, respondTrigger } from './triggers';
 import { checkWin } from './win';
@@ -18,6 +19,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Prompt priority được trả lời bằng pass hoặc activate; prompt khác bằng respond.
   const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (a.type === 'pass' || a.type === 'activate');
   if (s.prompt && a.type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
+  if (!isLegal(s, p, a)) throw new IllegalActionError('Hành động không hợp lệ lúc này.');
   let events: GameEvent[];
   switch (a.type) {
     case 'nextPhase':
@@ -37,6 +39,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     case 'flipSummon':
       events = flipSummon(s, p, a.uid);
       break;
+    case 'setSpellTrap':
+      events = setSpellTrap(s, p, a.uid);
+      break;
     case 'changePosition':
       events = changePosition(s, p, a.uid);
       break;
@@ -47,7 +52,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = respond(s, p, a.promptId, a.choice);
       break;
     default:
-      throw new IllegalActionError(`Hành động "${a.type}" chưa được hỗ trợ.`);
+      throw new IllegalActionError(`Hành động "${(a as Action).type}" chưa được hỗ trợ.`);
   }
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.

@@ -71,3 +71,16 @@ export function changePosition(s: GameState, p: PlayerId, uid: number): GameEven
   s.log.push(`Người chơi ${p + 1} đổi ${name(s, uid)} sang thế ${c.position === 'atk' ? 'công' : 'thủ'}.`);
   return [];
 }
+
+/** Úp Phép/Bẫy từ tay: Phép Sân vào Field Zone, còn lại vào ô Phép/Bẫy trống. Bẫy/Phép Nhanh úp lượt này chưa kích hoạt được (setTurn). */
+export function setSpellTrap(s: GameState, p: PlayerId, uid: number): GameEvent[] {
+  mainPhaseOpen(s, p);
+  const c = s.cards[uid];
+  if (!c || c.zone !== 'hand' || c.owner !== p) fail('Lá này không nằm trên tay bạn.');
+  const def = s.db[c.defId];
+  if (def.kind === 'monster') fail('Chỉ úp được lá Phép/Bẫy.');
+  const field = def.subtype === 'field';
+  if (!field && !s.players[p].stz.includes(null)) fail('Không còn ô Phép/Bẫy trống.');
+  s.log.push(`Người chơi ${p + 1} úp một lá Phép/Bẫy.`);
+  return moveCard(s, uid, field ? 'field' : 'stz', { faceUp: false });
+}
