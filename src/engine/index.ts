@@ -7,3 +7,5 @@ export * from './view';
 export * from './phases';
 export * from './apply';
 export * from './summon';
+export * from './activate';
+export * from './chain';

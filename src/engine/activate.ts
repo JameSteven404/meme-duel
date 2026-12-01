@@ -1,0 +1,123 @@
+import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
+import { IllegalActionError } from './apply';
+import { givePriority } from './chain';
+import { runAction } from './effects/actions';
+import { evalCondition } from './effects/condition';
+import { candidates, defOf, isNegated, matches } from './effects/filter';
+import type { GameEvent, GameState, PlayerId } from './types';
+import { moveCard } from './zones';
+
+/** Phép thường/Sân/Duy trì/ignition: 1. Phép Nhanh, bẫy, quick của quái: 2. Bẫy Phản: 3. */
+export function speedOf(def: CardDef, eff: EffectDef): 1 | 2 | 3 {
+  if (def.kind === 'trap') return def.subtype === 'counter' ? 3 : 2;
+  if (def.kind === 'spell') return def.subtype === 'quickplay' ? 2 : 1;
+  return eff.type === 'quick' ? 2 : 1;
+}
+
+/** Event e có khớp mẫu `when` không, nhìn từ người điều khiển p của lá uid. */
+export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPattern, e: GameEvent): boolean {
+  if (e.type !== w.event) return false;
+  if (w.by === 'self' && e.player !== p) return false;
+  if (w.by === 'opponent' && e.player === p) return false;
+  if (w.card === 'self') return e.card === uid;
+  if (w.card) return e.card !== undefined && matches(s, p, e.card, w.card, uid);
+  return true;
+}
+
+/** Mục tiêu chọn lúc kích hoạt: target của hiệu ứng, hoặc action đầu tiên có target 'chosen' kèm filter (theo mode). */
+function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
+  const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
+  const t = eff.target ?? acts.find(a => a.target?.select === 'chosen' && a.target.filter)?.target;
+  return t?.select === 'chosen' ? t : undefined;
+}
+
+const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
+
+/** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
+function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
+  return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
+    const t = targetSpec(eff, m);
+    return !t || candidates(s, p, t.filter ?? {}, uid).length >= minTargets(t);
+  });
+}
+
+/**
+ * p có kích hoạt được hiệu ứng effectIndex của lá uid lúc này không.
+ * Không có priority: chỉ người đang có lượt, chain trống. Có priority: chỉ người giữ priority, speed ≥ max(2, speed link trên cùng).
+ */
+export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex: number): boolean {
+  const c = s.cards[uid];
+  if (!c || s.winner !== null || c.controller !== p) return false;
+  const def = defOf(s, uid);
+  const eff = def.effects[effectIndex];
+  if (!eff) return false;
+  const speed = speedOf(def, eff);
+
+  if (s.prompt && s.prompt.kind !== 'priority') return false;
+  if (s.priority !== null) {
+    if (s.priority !== p || speed < Math.max(2, s.chain[s.chain.length - 1]?.speed ?? 2)) return false;
+  } else if (p !== s.turnPlayer || s.chain.length) return false;
+  if (speed === 1 && s.phase !== 'main1' && s.phase !== 'main2') return false;
+
+  if (def.kind === 'monster') {
+    if (eff.type !== 'ignition' && eff.type !== 'quick') return false;
+    if (c.zone !== 'mmz' || !c.faceUp || isNegated(s, uid)) return false;
+  } else {
+    if (eff.type !== 'activate') return false;
+    if (c.zone === 'hand') {
+      if (def.kind === 'trap') return false;
+      if (def.subtype === 'quickplay' && p !== s.turnPlayer) return false;
+      if (def.subtype !== 'field' && !s.players[p].stz.includes(null)) return false;
+    } else if (c.zone === 'stz' || c.zone === 'field') {
+      if (c.faceUp) return false;
+      if ((def.kind === 'trap' || def.subtype === 'quickplay') && !(c.setTurn !== null && c.setTurn < s.turn)) return false;
+    } else return false;
+  }
+
+  if (eff.oncePerTurn && s.players[p].usedOnce.includes(`${def.id}:${effectIndex}`)) return false;
+  if (!evalCondition(s, p, eff.condition, uid)) return false;
+  if (eff.when && !s.eventsThisStep.some(e => eventMatches(s, p, uid, eff.when!, e))) return false;
+  // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
+  if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp)) return false;
+  return modeOptions(s, p, uid, eff).length > 0;
+}
+
+/** Kích hoạt: lật/đặt lá, trả cost, thêm link vào chain, rồi hỏi mode/mục tiêu hoặc chuyển priority. */
+export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: number): GameEvent[] {
+  if (!canActivate(s, p, uid, effectIndex)) throw new IllegalActionError('Không thể kích hoạt hiệu ứng này lúc này.');
+  const c = s.cards[uid];
+  const def = defOf(s, uid);
+  const eff = def.effects[effectIndex];
+  const eventCard = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e))?.card : undefined;
+  const from = c.zone;
+  s.prompt = null;
+  s.priority = null;
+
+  const events: GameEvent[] = [];
+  if (from === 'hand') events.push(...moveCard(s, uid, def.subtype === 'field' ? 'field' : 'stz', { faceUp: true }));
+  else if (def.kind !== 'monster') c.faceUp = true;
+  const pl = s.players[p];
+  pl.activationsThisTurn++;
+  if (eff.oncePerTurn) pl.usedOnce.push(`${def.id}:${effectIndex}`);
+  s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
+  for (const a of eff.cost ?? []) events.push(...runAction(s, { source: uid, controller: p, targets: [], isCost: true }, a));
+  const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
+  events.push({ type: 'activated', player: p, card: uid, from }, { type: kind, player: p, card: uid, from });
+  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false, eventCard });
+  continueActivation(s);
+  return events;
+}
+
+/** Link trên cùng còn thiếu mode/mục tiêu thì tạo prompt; đủ rồi thì chuyển priority cho đối thủ. */
+export function continueActivation(s: GameState): void {
+  const link = s.chain[s.chain.length - 1];
+  const p = link.controller;
+  const eff = defOf(s, link.uid).effects[link.effectIndex];
+  const ask = (kind: 'mode' | 'target', options: number[], min: number, max: number) => {
+    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
+  };
+  if (eff.modes && link.mode === undefined) return ask('mode', modeOptions(s, p, link.uid, eff), 1, 1);
+  const t = targetSpec(eff, link.mode);
+  if (t && link.targetSeqs === undefined) return ask('target', candidates(s, p, t.filter ?? {}, link.uid), minTargets(t), t.count ?? 1);
+  givePriority(s, (1 - p) as PlayerId);
+}

@@ -1,3 +1,6 @@
+import { activate, continueActivation } from './activate';
+import { pass, requestNextPhase } from './chain';
+import { seqsOf } from './effects/actions';
 import { advancePhase } from './phases';
 import { changePosition, flipSummon, normalSummon } from './summon';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
@@ -10,12 +13,20 @@ export class IllegalActionError extends Error { name = 'IllegalActionError'; }
 export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: GameState; events: GameEvent[] } {
   if (s0.winner !== null) throw new IllegalActionError('Ván đấu đã kết thúc.');
   const s = structuredClone(s0);
-  if (s.prompt && a.type !== 'respond') throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
+  // Prompt priority được trả lời bằng pass hoặc activate; prompt khác bằng respond.
+  const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (a.type === 'pass' || a.type === 'activate');
+  if (s.prompt && a.type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
   let events: GameEvent[];
   switch (a.type) {
     case 'nextPhase':
       if (p !== s.turnPlayer) throw new IllegalActionError('Chỉ người chơi lượt này mới được chuyển pha.');
-      events = advancePhase(s);
+      events = requestNextPhase(s);
+      break;
+    case 'activate':
+      events = activate(s, p, a.uid, a.effectIndex);
+      break;
+    case 'pass':
+      events = pass(s, p);
       break;
     case 'normalSummon':
     case 'set':
@@ -33,6 +44,8 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     default:
       throw new IllegalActionError(`Hành động "${a.type}" chưa được hỗ trợ.`);
   }
+  // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
+  if (a.type !== 'respond') s.eventsThisStep = events;
   // Trigger xử lý ở Task 8.
   checkWin(s);
   return { state: s, events };
@@ -49,6 +62,17 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       const events = choice.flatMap(u => moveCard(s, u, 'gy'));
       s.log.push(`Người chơi ${p + 1} bỏ ${choice.length} lá.`);
       return [...events, ...advancePhase(s)];
+    }
+    case 'mode':
+      s.chain[s.chain.length - 1].mode = choice[0];
+      continueActivation(s);
+      return [];
+    case 'target': {
+      const link = s.chain[s.chain.length - 1];
+      link.targets = choice;
+      link.targetSeqs = seqsOf(s, choice);
+      continueActivation(s);
+      return [];
     }
     default:
       throw new IllegalActionError(`Loại lựa chọn "${pr.kind}" chưa được hỗ trợ.`);
