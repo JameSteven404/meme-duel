@@ -1,4 +1,5 @@
-// Sinh public/cards/_candidates/index.json gọn cho UI: { "<id>": { file, meme, name } }.
+// Sinh public/cards/_candidates/index.json gọn cho UI: { "<id>": { file, meme, name } },
+// và review-index.json cho trang duyệt ảnh.
 // Quy tắc chọn giống design/data/card-images.ts: gộp manifest*.json theo thứ tự tên file (file sau ghi đè lá trùng id),
 // lấy ứng viên đầu tiên mà note không bắt đầu bằng "audit-reject". Lá không có ứng viên hợp lệ thì file = null.
 // Dùng: node scripts/images/build-index.mjs   (fetch.mjs tự gọi sau mỗi lần ghi manifest)
@@ -19,13 +20,28 @@ export function buildIndex(dir = DIR) {
   for (const f of readdirSync(dir).filter((f) => /^manifest.*\.json$/.test(f)).sort()) {
     let m;
     try { m = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { console.warn(`bỏ qua ${f}: JSON hỏng`); continue; }
-    for (const e of m.cards ?? []) byId.set(e.id, e);
+    for (const e of m.cards ?? []) byId.set(e.id, { ...e, _m: f });
   }
+  const sorted = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   const index = {};
-  for (const e of [...byId.values()].sort((a, b) => a.id.localeCompare(b.id))) {
-    index[e.id] = { file: pick(e.candidates), meme: e.meme ?? null, name: e.name ?? null };
-  }
+  for (const e of sorted) index[e.id] = { file: pick(e.candidates), meme: e.meme ?? null, name: e.name ?? null };
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
+
+  // review-index.json: dữ liệu gọn cho trang duyệt (lưới không cần tải 70+ manifest).
+  // c = [file, cờ] với cờ: l = low-res, u = chưa ai xem, r = audit-reject; d = id lá đầu tiên đã dùng cùng URL ảnh.
+  const firstByUrl = new Map();
+  const review = sorted.map((e) => ({
+    id: e.id, code: e.code ?? '', name: e.name ?? e.id, sys: e.system ?? '', src: e.file ?? '', m: e._m,
+    skip: (e.candidates ?? []).length ? undefined : (e.skip ?? 'chưa có ảnh'),
+    c: (e.candidates ?? []).map((c) => {
+      const owner = firstByUrl.get(c.url);
+      if (!owner && c.url) firstByUrl.set(c.url, e.id);
+      const flags = (c.lowRes ? 'l' : '') + (c.seen === false ? 'u' : '') + ((c.note ?? '').startsWith('audit-reject') ? 'r' : '');
+      const dup = owner && owner !== e.id ? owner : (c.dupOf ?? undefined);
+      return dup ? [c.file, flags, dup] : flags ? [c.file, flags] : [c.file];
+    }),
+  }));
+  writeFileSync(join(dir, 'review-index.json'), JSON.stringify(review));
   return index;
 }
 
