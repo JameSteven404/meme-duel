@@ -291,6 +291,16 @@ So với toàn kho, tổng 549 lá, 549 id khác nhau (hệ CKG vẫn ghi tạm 
 **Chấp nhận được (mức thấp):** VC1 và VC2 cùng meme Leekspin / Ievan Polkka (chủ đề của hệ, khác chức năng); VC18 và VC-E3 (Triple Baka, dạng Extra); VC22 với AH-15 (VC22 còn xoá tên, kéo dài hơn); VC5 với SV-07; VC23 với LK-16; VC23 "Miku Expo" với CQ1 (khác meme).
 **Cho expansion-10 và 11:** NG20 đã mang tag `chiikawa`; đồ ngọt dễ thương đã là chủ đề của Hệ Ngọt. Tra registry trước khi viết.
 
+## Lượt 12 — expansion-08.md, Hệ F1 (26 lá, 051149c)
+
+Registry đủ 575 lá. Script: tên mới không trùng y hệt (các tên chứa nhau, nếu có, đều trong hệ F1). Đọc tay: không meme gốc nào dùng lại cụm đã khoá. Commit này vào trong lúc quét lượt 11. `expansion-13.md` đang chưa commit nên chưa quét.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 66 | CP34 "Tôi Có Thể Làm Cả Ngày" | F1-20 Leclerc Khóc Rồi Đua Tiếp | c (quái Lật Kèo 4 sao; LP thấp hơn thì tự tăng tới +1000 ATK) | 1 lần/lượt: khi lá này bị phá lúc LP bạn thấp hơn đối thủ, ở Standby Phase kế tiếp triệu hồi đặc biệt nó từ mộ ("khóc rồi đua tiếp") | vừa | card-expansion |
+
+**Chấp nhận được (mức thấp):** F1-11 với RP9 và DO1 (bị chọn làm mục tiêu thì được bài; F1-11 không có giới hạn "1 lần/lượt", balance nên xem); F1-10 với TL-07 Liêm; F1-18 với PT16; F1-6 với Q4; F1-12 với CP40; F1-7 và câu "We are checking" được nhắc lại ở meme gốc F1-16.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

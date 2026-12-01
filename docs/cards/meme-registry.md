@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…) và `expansion-09.md` (28 lá: VC…), tổng 549 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…) và `expansion-09.md` (28 lá: VC…), tổng 575 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -588,3 +588,29 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Triple Baka Trio — Neru, Miku, and Teto": https://www.pinterest.com/pin/333125703658613136/ | VC-E3 | Bộ Ba Ngốc Nghếch | Vocaloid | expansion-09.md |
 | Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ *(ideas)* | VC-E4 | Magical Mirai: Cả Nhà Lên Sân Khấu | Vocaloid | expansion-09.md |
 | Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/ | VC-E5 | Senbonzakura Miku | Vocaloid | expansion-09.md |
+| Kỹ sư radio đội đua [KĐ] | F1-1 | Kỹ Sư Đường Đua | F1 | expansion-08.md |
+| Câu radio "box, box" gọi vào pit [KĐ][F3] | F1-2 | Box, Box | F1 | expansion-08.md |
+| Chiến thuật lốp mềm [KĐ] | F1-3 | Lốp Mềm | F1 | expansion-08.md |
+| Chiến thuật lốp cứng, chạy một lần dừng [KĐ] | F1-4 | Lốp Cứng | F1 | expansion-08.md |
+| Cánh gió mở DRS để vượt [KĐ] | F1-5 | DRS | F1 | expansion-08.md |
+| Xe an toàn ra đường đua [KĐ] | F1-6 | Safety Car | F1 | expansion-08.md |
+| Câu radio Ferrari "We are checking", gắn với meme "Ferrari clown pitwall" [F1][F3] | F1-7 | We Are Checking | F1 | expansion-08.md |
+| Meme "Plan B" về chiến thuật đổi phút chót của Ferrari [F3] | F1-8 | Plan B | F1 | expansion-08.md |
+| Ảnh pit wall Ferrari bị vẽ mặt hề [F1] | F1-9 | Ferrari Clown Pitwall | F1 | expansion-08.md |
+| Câu radio nổi tiếng của Kimi Räikkönen (Abu Dhabi 2012) [F3] | F1-10 | Leave Me Alone, I Know What I'm Doing | F1 | expansion-08.md |
+| Tiếng "bwoah" kiểu Kimi trước khi trả lời phỏng vấn [F3][KĐ] | F1-11 | Bwoah | F1 | expansion-08.md |
+| Kimi bỏ cuộc ở Monaco rồi đi thẳng lên du thuyền [F2] | F1-12 | Bỏ Đua Đi Du Thuyền | F1 | expansion-08.md |
+| Câu radio của Fernando Alonso (Suzuka 2015) [F3] | F1-13 | GP2 Engine, GP2! | F1 | expansion-08.md |
+| Alonso ngồi ghế phơi nắng khi xe hỏng ở Brazil 2015 [F2] | F1-14 | Ghế Phơi Nắng Bên Đường Đua | F1 | expansion-08.md |
+| Câu hát "Smooth operator" của Carlos Sainz [KĐ] | F1-15 | Smooth Operator | F1 | expansion-08.md |
+| Hamilton hỏi "Is it hammer time?", pit wall trả lời "We are checking" [F1] | F1-16 | Is It Hammer Time? | F1 | expansion-08.md |
+| Câu radio "Simply lovely" của Max Verstappen [KĐ] | F1-17 | Simply Lovely | F1 | expansion-08.md |
+| Toto Wolff đập bàn hoặc tai nghe trong gara [KĐ] | F1-18 | Toto Đập Bàn | F1 | expansion-08.md |
+| Câu bình luận vượt xe ở khúc cua cuối Brazil 2008 [KĐ] | F1-19 | Is That Glock? | F1 | expansion-08.md |
+| Meme Charles Leclerc buồn bã sau những lần chiến thuật hỏng [F3] | F1-20 | Leclerc Khóc Rồi Đua Tiếp | F1 | expansion-08.md |
+| Meme "F1" của mạng Trung Quốc (2024): video vòng phân hạng từ trên xe, dùng để chỉ "nhanh" [F4] | F1-21 | Vòng Phân Hạng | F1 | expansion-08.md |
+| — | F1-E1 | Xe Đua Công Thức 1 | F1 | expansion-08.md |
+| Pit stop dưới 2 giây [KĐ] | F1-E2 | Pit Crew Hai Giây | F1 | expansion-08.md |
+| Phim tài liệu *Drive to Survive* làm F1 nổi trên mạng [KĐ] | F1-E3 | Drive To Survive | F1 | expansion-08.md |
+| Chức vô địch thế giới [KĐ] | F1-E4 | Nhà Vô Địch Thế Giới | F1 | expansion-08.md |
+| Cờ ca-rô kết thúc chặng đua [KĐ] | F1-E5 | Cờ Ca-rô Về Đích | F1 | expansion-08.md |
