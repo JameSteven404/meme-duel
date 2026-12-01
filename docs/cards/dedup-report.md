@@ -123,7 +123,7 @@ So với 292 lá trước đó và trong nội bộ file. Script (323 lá, 323 i
 
 ## Quét lại card-list-v1 v1.1 (commit 76273bf)
 
-Đã đọc toàn bộ file. Script trên 323 lá: không có tên trùng y hệt.
+Đã đọc toàn bộ file. Script trên 323 lá: không có tên trùng y hệt; bỏ dấu câu thì chỉ CK-01 "Thì?" trùng TL-E1 "Thì? :)" (tiến hoá có chủ đích).
 
 **Đã đóng 12 cặp lượt 1:** 1–10, 13, 15.
 
