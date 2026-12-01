@@ -52,13 +52,14 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
 }
 
 /**
- * Cửa sổ "đang triệu hồi" (Triệu hồi thường/lật; Triệu hồi đặc biệt bằng hiệu ứng thì không vô hiệu được nên không có).
+ * Cửa sổ "đang triệu hồi" (Triệu hồi thường/lật, thủ tục gốc Synchro/Xyz; Triệu hồi đặc biệt bằng hiệu ứng thì không vô hiệu được nên không có).
  * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
  */
-function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[]): GameEvent[] {
+export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[],
+  extra: { before?: GameEvent[]; special?: true } = {}): GameEvent[] {
   const opp = (1 - p) as PlayerId;
   const summoning: GameEvent = { type: 'summoning', player: p, card: uid, stepStart: true };
-  s.pendingSummon = { uid, seq: s.cards[uid].moveSeq, events: done };
+  s.pendingSummon = { uid, seq: s.cards[uid].moveSeq, events: done, ...extra };
   s.eventsThisStep = [summoning];
   s.priority = opp; // canActivate chỉ cho người giữ priority
   if (hasResponse(s, opp)) {
@@ -66,19 +67,31 @@ function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[])
     return [summoning];
   }
   s.priority = null;
+  const ps = s.pendingSummon;
   s.pendingSummon = null;
-  return done;
+  return [...(ps.before ?? []), ...succeed(s, ps)];
 }
 
-/** Đóng cửa sổ "đang triệu hồi": bị vô hiệu hoặc quái đã rời chỗ thì không thành công, không phát event triệu hồi. */
+/** Triệu hồi thành công: thủ tục gốc từ Extra Deck thì đánh dấu luật Nomi và đếm Special Summon. */
+function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): GameEvent[] {
+  if (ps.special) {
+    s.cards[ps.uid].properlySummoned = true;
+    s.players[s.cards[ps.uid].controller].specialSummonsThisTurn++;
+  }
+  return ps.events;
+}
+
+/** Đóng cửa sổ "đang triệu hồi": bị vô hiệu hoặc quái đã rời chỗ thì không thành công, không phát event triệu hồi.
+ *  Event trước cửa sổ (nguyên liệu) vẫn phát để trigger của chúng chạy. */
 export function finishSummon(s: GameState): GameEvent[] {
   const ps = s.pendingSummon!;
   s.pendingSummon = null;
+  const before = ps.before ?? [];
   if (ps.negated || s.cards[ps.uid]?.moveSeq !== ps.seq) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
-    return [];
+    return before;
   }
-  return ps.events.map((e, i) => (i ? e : { ...e, stepStart: true as const }));
+  return [...before, ...succeed(s, ps).map((e, i) => (i ? e : { ...e, stepStart: true as const }))];
 }
 
 export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] {

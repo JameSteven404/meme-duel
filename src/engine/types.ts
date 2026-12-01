@@ -74,7 +74,11 @@ export interface GameState {
   attack: { attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
   /** Triệu hồi thường/lật đang chờ cửa sổ "summoning" (chỉ Tốc độ 3). events phát khi triệu hồi thành công; negated: bị vô hiệu. */
-  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean } | null;
+  /** before: event đã xảy ra trước cửa sổ (nguyên liệu vào mộ), phát khi cửa sổ đóng dù thành công hay bị vô hiệu.
+   *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn. */
+  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true } | null;
+  /** Triệu hồi Synchro/Xyz bằng thủ tục gốc đang hỏi prompt 'materials'/'zone' (không có chain). events: event nguyên liệu chờ phát. */
+  pendingExtra?: { uid: number; method: 'synchro' | 'xyz' | 'xyzAlt'; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; cleanup: { uid: number; seq: number }[] };

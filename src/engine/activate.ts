@@ -31,6 +31,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.card === 'self') return e.card === uid;
   if (w.card) return e.card !== undefined && matches(s, p, e.card, w.card, uid);
   return true;

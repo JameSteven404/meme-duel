@@ -4,6 +4,7 @@ import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import { combos } from './fusion';
 import { tributesNeeded } from './summon';
+import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
 import { monstersOf } from './zones';
 
@@ -55,6 +56,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       for (const tributes of combos(field, n, Infinity))
         if (free + tributes.filter(t => s.cards[t].zone === 'mmz').length > 0) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
     }
+    for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
     for (const u of field) {
       const c = s.cards[u];
       if (c.positionChangedTurn === s.turn) continue;

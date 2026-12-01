@@ -6,6 +6,7 @@ import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
 import { isLegal } from './legal';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
+import { startSynchro, synchroStep } from './synchro';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
 import { buildTriggerChain, checkSpecialWin, collectTriggers, lastStepStart, respondTrigger } from './triggers';
 import { checkWin } from './win';
@@ -49,6 +50,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     case 'attack':
       events = declareAttack(s, p, a.attacker, a.target);
       break;
+    case 'extraSummon':
+      events = startSynchro(s, p, a.uid); // isLegal chỉ cho method 'synchro' (Xyz ở Task 4)
+      break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
       break;
@@ -77,7 +81,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   }
   // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
   const opp = (1 - s.turnPlayer) as PlayerId;
-  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon;
+  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra;
   if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && s.eventsThisStep.length) {
     s.priority = opp; // canActivate chỉ cho người giữ priority
     if (hasResponse(s, opp)) {
@@ -133,6 +137,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'ritualMonster':
     case 'materials':
     case 'zone': {
+      if (s.pendingExtra) { // thủ tục gốc Synchro (không có chain)
+        if (pr.kind === 'materials') s.pendingExtra.materials = choice;
+        else s.pendingExtra.zone = choice[0];
+        return synchroStep(s);
+      }
       const pick = (s.resolving!.pick ??= {});
       if (pr.kind === 'fusionMonster' || pr.kind === 'ritualMonster') pick.monster = choice[0];
       else if (pr.kind === 'materials') pick.materials = choice; // isLegal đã kiểm tra là một tổ hợp hợp lệ
