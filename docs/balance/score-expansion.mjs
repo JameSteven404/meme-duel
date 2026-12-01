@@ -143,7 +143,7 @@ s('TT-12', 'Hợp Đồng Hôn Nhân Một Năm', 'spell', 'equip', [P.x('cướ
 s('TT-13', 'Thẻ Đen Không Hạn Mức', 'spell', 'continuous', [rep(P.x('Tribute Summon không cần tế (trả 1000 LP)', 350), 2), P.x('không tấn công trực tiếp', -50)]);
 s('TT-14', 'Tập Đoàn Đa Quốc Gia', 'spell', 'field', [P.atkTeam(500), rep(P.search(1), 1.5)],
   { text: '+500 → +300 ATK; chỉ tìm bài khi Tribute Summon bằng 2 vật tế (+65%).', p: [P.atkTeam(300), rep(P.search(1), 0.75)] });
-s('TT-15', 'Ký Séc', 'spell', 'quickplay', [P.pay(2000), P.destroy(1)], { text: 'Rất yếu (−89%). Trả 2000 → 800 LP.', p: [P.pay(800), P.destroy(1)] });
+s('TT-15', 'Ký Séc', 'spell', 'quickplay', [P.pay(800), P.destroy(1)], { text: 'Đã áp (trả 800) nhưng vẫn yếu (−22%), và lá vá CE1-TT6 không còn thay nó. Trả 800 → **500** LP; mỗi lượt 1 lá có tên này.', p: [P.pay(500), P.destroy(1)] });
 s('TT-16', 'Thu Mua Công Ty', 'spell', 'normal', [P.x('trả ½ ATK (~900)', -225), P.x('xoá 1 quái đối thủ', 550), P.x('Tribute Summon miễn phí', 500)],
   { text: 'Trả LP bằng **toàn bộ** ATK của quái đó; mỗi lượt 1 lá có tên này (+65%).', p: [P.x('trả ATK (~1800)', -450), P.x('xoá 1 quái đối thủ', 550), P.x('Tribute Summon miễn phí', 500)] });
 s('TT-17', 'Đừng Khinh Thiếu Niên Nghèo', 'trap', 'normal', [rep(P.x('Tribute Summon ở lượt đối thủ', 1000), 0.6)]);
@@ -1276,7 +1276,7 @@ s('CE1-MM5', 'Mèo Đen Đi Ngang Đường', 'trap', 'normal', [rep(P.x('huỷ 
 x('CE1-MM-E1', 'Mèo Chonky Ngồi Lên Ghế Sếp', 'Synchro L7 (3 ng.liệu)', B.synchro(7, 3), 2600, 2400, [rep(P.x('loại bỏ tạm thay cho bị phá', 500), 1.5), rep(P.atkTeam(300), 0.3, 'quái Tổng Tài')],
   { text: 'Synchro 7 sao gần như không chết (+21%). 2600/2400 → 2400/2000.', atk: 2400, def: 2000, note: 'Hệ Mèo trung bình +9% → ~+9% (lá này sau sửa +10%); không đẩy hệ lên.' });
 // Sinh Viên
-s('CE1-SV1', 'Thi Xong Quên Sạch', 'spell', 'quickplay', [TC(-1), P.draw(1), P.x('xáo 3 lá mộ vào bộ', 50)], { text: 'Yếu (−33%): cùng khuôn "Cỗ Máy Thời Gian" (DO10) mà thêm chi phí. Bỏ chi phí Tín chỉ.', p: [P.draw(1), P.x('xáo 3 lá mộ vào bộ', 50)] });
+s('CE1-SV1', 'Thi Xong Quên Sạch', 'spell', 'quickplay', [TC(-1), rep(P.x('xáo tối đa 3 lá mộ đối thủ vào bộ họ', 450), 0.7)], { note: 'Phiên dedup đổi (954f0c5): thành lá chống mộ (Toang, Chằm Zn, Hồi sinh…). Rất yếu (−63%) như mọi lá tech; giữ.' });
 s('CE1-SV2', 'Điểm F Đỏ Chót', 'trap', 'normal', [TC(2), P.burn(500)]);
 m('CE1-SV3', 'Đi Học Muộn Bị Ghi Tên', 3, 900, 1500, [rep(P.ssSelf(1), 0.8, 'ở End Phase đối thủ'), TC(1)], { text: 'Tự ra sân ở lượt đối thủ + Tín chỉ (+16%). DEF 1500 → 1200.', def: 1200 });
 s('CE1-SV4', 'Cô Ơi Cho Em Chép Kịp', 'spell', 'quickplay', [P.x('cho dùng Phép Nhanh Sinh Viên từ tay trong lượt đối thủ', 200)], { note: 'Lá combo hẹp (−56%): tốn 2 lá cho 1 hiệu ứng. Cân nhắc gộp vào CE1-SV1 hoặc bỏ; giữ.' });
@@ -1291,8 +1291,7 @@ m('CE1-TT3', 'Cô Đã Thành Công Chọc Giận Tôi', 5, 2000, 1500, [rep(P.d
 s('CE1-TT4', 'Mang Thai Bỏ Trốn', 'spell', 'quickplay', [P.x('né + đưa quái Tổng Tài về tay', 300), rep(P.x('gọi lại miễn tế sau 2 lượt, +1000', 800), 0.6)],
   { text: 'Né hiệu ứng rồi gọi lại quái 5–8 sao miễn tế kèm +1000 (+73%). Bỏ +1000 ATK; gọi lại ở thế thủ.', p: [P.x('né + đưa quái Tổng Tài về tay', 250), rep(P.x('gọi lại miễn tế sau 2 lượt', 500), 0.5)] });
 s('CE1-TT5', 'Hôn Trán', 'spell', 'equip', [P.atkSelf(500), rep(P.negMon(), 0.6, 'tự hy sinh chặn 1 hiệu ứng chọn mục tiêu')], { text: '+42%. +500 → +300 ATK.', p: [P.atkSelf(300), rep(P.negMon(), 0.6)] });
-s('CE1-TT6', 'Ký Séc Trắng', 'spell', 'quickplay', [P.pay(500), P.x('phá 1 Phép/Bẫy', 500), rep(P.x('miễn trả LP khi có Tổng Tài 7+ sao', 125), 0.3)],
-  { note: '−8%, ổn. Không thay được "Ký Séc" (TT-15, trả 800, phá mọi lá, −22%): hai lá cùng tồn tại, TT-15 vẫn là lá yếu nhưng phá được quái. Có thể bỏ TT-15 khỏi kho nếu muốn gọn.' });
+s('CE1-TT6', 'Bồi Thường Gấp Mười', 'trap', 'continuous', [rep(P.x('Phép/Bẫy bị đối thủ phá: hút 800', 680), 0.9, '1 lần/lượt, ~1.5 lần × 0.6')], { note: 'Phiên dedup đổi (954f0c5). −6%, ổn. Không còn thay Ký Séc TT-15 — xem đề xuất ở TT-15.' });
 // Mixi
 m('CE1-MX1', 'Tộc Trưởng Đội Mũ Bảo Hiểm Hồng', 3, 1000, 1200, [P.x('thế thủ không chết do chiến đấu', 400), rep(DN(1), 1.2, 'mỗi lần bị tấn công')], { note: '+15%: đúng ngưỡng (tường + Donate); giữ.' });
 s('CE1-MX2', 'Tộc Trưởng Nhảy Dù', 'spell', 'quickplay', [DN(-1), P.ssHand(), P.x('đánh thẳng nửa sát thương', 240)]);
@@ -1302,7 +1301,7 @@ m('CE1-MX5', 'Tộc Trưởng Tự Ti Với Hình Ảnh', 2, 400, 1400, [rep(DN(
 x('CE1-MX-E1', 'Buổi Live 24 Giờ', 'Link-3', B.link(3), 2400, 0, [rep(DN(1), 2), rep(P.x('bỏ 2 Donate: bốc 1', 100), 1.5)], { note: 'Hệ Mixi trung bình −6% → ~−6%; ổn.' });
 // CKG
 m('CE1-CKG1', 'Jett Trần Dance', 4, 1600, 1100, [P.token(1), rep(P.x('đánh 2 lần', 500), 0.5, 'có Xyz CKG')]);
-s('CE1-CKG2', 'Hẳn Là Tin', 'trap', 'normal', [P.draw(1), rep(P.burn(500), 0.6)], { note: '+5%. Gần trùng HY12 bản mới ("đối thủ tìm bài thì bạn bốc 1") → để phiên dedup xét.' });
+s('CE1-CKG2', 'Hẳn Là Tin', 'trap', 'normal', [rep(P.x('gắn 1 nguyên liệu Xyz CKG hoặc 1 Token Gà Chiên', 300), 0.7, 'đối thủ tìm bài')], { note: 'Phiên dedup đổi (954f0c5): hết trùng HY12. Yếu (−62%), là bẫy nạp nguyên liệu; giữ.' });
 s('CE1-CKG3', 'Bạn Đã Đoán Đúng', 'spell', 'quickplay', [P.x('xem 1 lá úp', 150), rep(P.x('phá + hồi 500', 675), 0.4, 'đoán đúng loại')], { note: '−7%. Cùng khuôn "Chân Lý Chỉ Có Một" (CP22); dedup xét.' });
 m('CE1-CKG4', 'Gánh Team Valorant', 4, 1800, 900, [rep(P.effInd(), 0.5, 'có 2 quái CKG khác'), P.x('cho kích hoạt CKG17/18 từ tay', 200)],
   { note: '+6%. Vá đúng chỗ: CKG17 (−30%), CKG18 (−27%) có thể dùng như hand trap khi lá này trên sân → ước còn ~−20%. Hệ CKG không bị đẩy lên.' });
@@ -1316,14 +1315,14 @@ s('CE1-NG2', 'Ăn Kẹo Không Anh?', 'spell', 'normal', [P.x('đối thủ ch�
 s('CE1-NG3', 'Socola Valentine Tự Mua', 'spell', 'normal', [rep(P.x('hồi 1000 + tìm Crush/Thả Thính', 700), 0.8, 'chỉ khi không có Fusion')]);
 s('CE1-NG4', 'Kẹo Mút Ngậm Mãi Không Hết', 'spell', 'equip', [P.atkSelf(300), rep(P.heal(200), 2)], { text: 'Yếu (−38%). +300 → +500 ATK.', p: [P.atkSelf(500), rep(P.heal(200), 2)] });
 s('CE1-NG5', 'Tim Đập Thình Thịch', 'trap', 'normal', [rep(P.x('quái có Thính về thủ + bốc 1', 700), 0.5)], { note: 'Hơi yếu (−36%). Cùng điều kiện với "Dính Thính Rồi" (NG5 cũ: quái có Thính tấn công) → dedup xét.' });
-x('CE1-NG-E1', 'Đám Cưới Kẹo Ngọt', 'Fusion L9', B.fusion([6, 4]), 3000, 2600, [P.x('nổ mọi Token Kẹo đối thủ, 500 mỗi cái (~1.5)', 350)], { note: '−17%: Fusion lấy Fusion làm nguyên liệu, ngân sách cao trên giấy; trần 3 Token Kẹo giữ lá khỏi đốt quá 1500. Giữ.' });
+x('CE1-NG-E1', 'Đám Cưới Kẹo Ngọt', 'Fusion L9', B.fusion([6, 4]), 3000, 2600, [P.x('bốc 1/Token Kẹo đối thủ, tối đa 2 (~1.5)', 600)], { note: 'Phiên dedup đổi (954f0c5): bốc thay vì nổ token. −13%, ổn.' });
 // F1
 s('CE1-F1-1', 'Get In There, Lewis!', 'spell', 'quickplay', [rep(P.x('đánh thêm 1 lần sau khi phá quái', 500), 0.6)], { note: 'Hơi yếu (−33%). Ghép DRS + "Xe Đua Công Thức 1" là 4 đòn; nhưng chỉ sau khi phá được quái → giữ, theo dõi.' });
 s('CE1-F1-2', 'Valtteri, It\'s James', 'spell', 'normal', [P.x('1 quái F1 miễn phá bởi hiệu ứng 2 lượt', 600), P.x('trần ATK theo đồng đội', -100)]);
 m('CE1-F1-3', 'Honey Badger', 4, 1500, 1300, [rep(P.atkSelf(1000), 0.5, 'chỉ khi bị tấn công')], { note: '0%. Cùng khuôn "Thì Ra Mày Chọn Cái Chết" (PN12); dedup xét.' });
 s('CE1-F1-4', 'Rain Master', 'spell', 'field', [P.atkTeam(200), rep(P.x('Lốp Cứng kiêm Lốp Mềm (+300, không mòn)', 210), 0.5)],
   { text: 'Rất yếu (−59%): vế lốp hẹp. Thêm: ở Standby của bạn, nếu bạn không có lá "Lốp…" trên sân, thêm 1 "Lốp…" từ mộ lên tay.', p: [P.atkTeam(200), rep(P.x('Lốp Cứng kiêm Lốp Mềm', 210), 0.5), rep(P.recover(1), 0.75)] });
-s('CE1-F1-5', 'Pit Stop 1.8 Giây', 'spell', 'quickplay', [P.x('trả + gọi lại quái F1, giữ Lốp', 350)], { note: 'Hơi yếu (−22%). Là lá "pit stop" thứ 3 (cùng Box, Box F1-2 và Pit Crew F1-E2) → dedup xét.' });
+s('CE1-F1-5', 'Pit Stop 1.8 Giây', 'spell', 'quickplay', [P.x('xoá counter Vòng (kéo dài Lốp)', 200), P.atkTurn(300)], { text: 'Phiên dedup đổi (954f0c5): hết là lá "pit stop" thứ 3, nhưng yếu (−36%). +300 → +600 ATK.', p: [P.x('xoá counter Vòng (kéo dài Lốp)', 200), P.atkTurn(600)] });
 x('CE1-F1-E1', 'Đội Đua Hai Tay Đua', 'Link-2', B.link(2), 1600, 0, [rep(P.recover(1), 0.7)], { text: 'Hơi yếu (−16%). ATK 1600 → 1700.', atk: 1700 });
 // VTuber
 s('CE1-VT1', 'Pekodam', 'spell', 'continuous', [rep(P.x('Stream + hồi 200 mỗi token bị phá (cả hai bên)', 200), 4)],

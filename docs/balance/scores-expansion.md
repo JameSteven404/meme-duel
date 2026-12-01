@@ -217,7 +217,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | TT-12 | Hợp Đồng Hôn Nhân Một Năm | Phép equip | 500 | 1100 | +120% | 1 bản/bộ; hết hạn ở Standby thứ **2**; nếu quái mượn bị tế hoặc làm nguyên liệu, bạn mất 1000 LP ("bồi thường hợp đồng"). Vẫn +40%: lá tuyệt chiêu của hệ, 1 bản. | 700 | +40% | RẤT MẠNH |
 | TT-13 | Thẻ Đen Không Hạn Mức | Phép continuous | 650 | 650 | 0% | — | 650 | 0% | ổn |
 | TT-14 | Tập Đoàn Đa Quốc Gia | Phép field | 650 | 1075 | +65% | +500 → +300 ATK; chỉ tìm bài khi Tribute Summon bằng 2 vật tế (+65%). | 578 | -11% | ổn |
-| TT-15 | Ký Séc | Phép quickplay | 450 | 50 | -89% | Rất yếu (−89%). Trả 2000 → 800 LP. | 350 | -22% | yếu |
+| TT-15 | Ký Séc | Phép quickplay | 450 | 350 | -22% | Đã áp (trả 800) nhưng vẫn yếu (−22%), và lá vá CE1-TT6 không còn thay nó. Trả 800 → **500** LP; mỗi lượt 1 lá có tên này. | 425 | -6% | ổn |
 | TT-16 | Thu Mua Công Ty | Phép normal | 500 | 825 | +65% | Trả LP bằng **toàn bộ** ATK của quái đó; mỗi lượt 1 lá có tên này (+65%). | 600 | +20% | mạnh |
 | TT-17 | Đừng Khinh Thiếu Niên Nghèo | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | TT-18 | Cái Tát Giữa Tiệc Đính Hôn | Bẫy normal | 550 | 1150 | +109% | Chỉ dùng khi bạn điều khiển quái Tổng Tài; bỏ vế 1000 sát thương (+109%). | 595 | +8% | ổn |
@@ -245,7 +245,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **TT-12** cướp quái 3 lượt (tế tiếp được) +1100
 - **TT-13** Tribute Summon không cần tế (trả 1000 LP) ×2 +700; không tấn công trực tiếp -50
 - **TT-14** +500 ATK cho cả hệ +400; tìm 1 lá từ bộ ×1.5 +675
-- **TT-15** trả 2000 LP -500; phá 1 lá +550
+- **TT-15** trả 800 LP -200; phá 1 lá +550
 - **TT-16** trả ½ ATK (~900) -225; xoá 1 quái đối thủ +550; Tribute Summon miễn phí +500
 - **TT-17** Tribute Summon ở lượt đối thủ ×0.6 +600
 - **TT-18** chặn + phá quái tấn công +850; đốt 1000 ×0.5 +300
@@ -2095,7 +2095,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | CE1-MM4 | Mèo Ổ Bánh Mì | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
 | CE1-MM5 | Mèo Đen Đi Ngang Đường | Bẫy normal | 550 | 325 | -41% | Yếu (−41%): mặt sấp mất trắng. Luôn huỷ đòn tấn công; đồng xu chỉ quyết vế −500 ATK vĩnh viễn. | 475 | -14% | ổn |
 | CE1-MM-E1 | Mèo Chonky Ngồi Lên Ghế Sếp | Synchro L7 (3 ng.liệu) | 3825 | 4622 | +21% | Synchro 7 sao gần như không chết (+21%). 2600/2400 → 2400/2000. Hệ Mèo trung bình +9% → ~+9% (lá này sau sửa +10%); không đẩy hệ lên. | 4222 | +10% | ổn |
-| CE1-SV1 | Thi Xong Quên Sạch | Phép quickplay | 450 | 300 | -33% | Yếu (−33%): cùng khuôn "Cỗ Máy Thời Gian" (DO10) mà thêm chi phí. Bỏ chi phí Tín chỉ. | 450 | 0% | ổn |
+| CE1-SV1 | Thi Xong Quên Sạch | Phép quickplay | 450 | 165 | -63% | Phiên dedup đổi (954f0c5): thành lá chống mộ (Toang, Chằm Zn, Hồi sinh…). Rất yếu (−63%) như mọi lá tech; giữ. | 165 | -63% | RẤT YẾU |
 | CE1-SV2 | Điểm F Đỏ Chót | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
 | CE1-SV3 | Đi Học Muộn Bị Ghi Tên | Q L3 | 1900 | 2200 | +16% | Tự ra sân ở lượt đối thủ + Tín chỉ (+16%). DEF 1500 → 1200. | 2050 | +8% | ổn |
 | CE1-SV4 | Cô Ơi Cho Em Chép Kịp | Phép quickplay | 450 | 200 | -56% | Lá combo hẹp (−56%): tốn 2 lá cho 1 hiệu ứng. Cân nhắc gộp vào CE1-SV1 hoặc bỏ; giữ. | 200 | -56% | RẤT YẾU |
@@ -2106,7 +2106,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | CE1-TT3 | Cô Đã Thành Công Chọc Giận Tôi | Q L5 | 3000 | 3025 | +1% | — | 3025 | +1% | ổn |
 | CE1-TT4 | Mang Thai Bỏ Trốn | Phép quickplay | 450 | 780 | +73% | Né hiệu ứng rồi gọi lại quái 5–8 sao miễn tế kèm +1000 (+73%). Bỏ +1000 ATK; gọi lại ở thế thủ. | 500 | +11% | ổn |
 | CE1-TT5 | Hôn Trán | Phép equip | 500 | 710 | +42% | +42%. +500 → +300 ATK. | 570 | +14% | ổn |
-| CE1-TT6 | Ký Séc Trắng | Phép quickplay | 450 | 413 | -8% | −8%, ổn. Không thay được "Ký Séc" (TT-15, trả 800, phá mọi lá, −22%): hai lá cùng tồn tại, TT-15 vẫn là lá yếu nhưng phá được quái. Có thể bỏ TT-15 khỏi kho nếu muốn gọn. | 413 | -8% | ổn |
+| CE1-TT6 | Bồi Thường Gấp Mười | Bẫy continuous | 650 | 612 | -6% | Phiên dedup đổi (954f0c5). −6%, ổn. Không còn thay Ký Séc TT-15 — xem đề xuất ở TT-15. | 612 | -6% | ổn |
 | CE1-MX1 | Tộc Trưởng Đội Mũ Bảo Hiểm Hồng | Q L3 | 1900 | 2180 | +15% | +15%: đúng ngưỡng (tường + Donate); giữ. | 2180 | +15% | ổn |
 | CE1-MX2 | Tộc Trưởng Nhảy Dù | Phép quickplay | 450 | 440 | -2% | — | 440 | -2% | ổn |
 | CE1-MX3 | Tộc Trưởng Kéo Violin | Phép continuous | 650 | 495 | -24% | Hơi yếu (−24%); mảnh của máy hồi máu Mixi, giữ. | 495 | -24% | yếu |
@@ -2114,7 +2114,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | CE1-MX5 | Tộc Trưởng Tự Ti Với Hình Ảnh | Q L2 | 1300 | 1220 | -6% | — | 1220 | -6% | ổn |
 | CE1-MX-E1 | Buổi Live 24 Giờ | Link-3 | 3300 | 2850 | -14% | Hệ Mixi trung bình −6% → ~−6%; ổn. | 2850 | -14% | ổn |
 | CE1-CKG1 | Jett Trần Dance | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
-| CE1-CKG2 | Hẳn Là Tin | Bẫy normal | 550 | 580 | +5% | +5%. Gần trùng HY12 bản mới ("đối thủ tìm bài thì bạn bốc 1") → để phiên dedup xét. | 580 | +5% | ổn |
+| CE1-CKG2 | Hẳn Là Tin | Bẫy normal | 550 | 210 | -62% | Phiên dedup đổi (954f0c5): hết trùng HY12. Yếu (−62%), là bẫy nạp nguyên liệu; giữ. | 210 | -62% | RẤT YẾU |
 | CE1-CKG3 | Bạn Đã Đoán Đúng | Phép quickplay | 450 | 420 | -7% | −7%. Cùng khuôn "Chân Lý Chỉ Có Một" (CP22); dedup xét. | 420 | -7% | ổn |
 | CE1-CKG4 | Gánh Team Valorant | Q L4 | 2500 | 2650 | +6% | +6%. Vá đúng chỗ: CKG17 (−30%), CKG18 (−27%) có thể dùng như hand trap khi lá này trên sân → ước còn ~−20%. Hệ CKG không bị đẩy lên. | 2650 | +6% | ổn |
 | CE1-CKG5 | Chuồng Gà | Phép continuous | 650 | 680 | +5% | — | 680 | +5% | ổn |
@@ -2124,12 +2124,12 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | CE1-NG3 | Socola Valentine Tự Mua | Phép normal | 500 | 560 | +12% | — | 560 | +12% | ổn |
 | CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Phép equip | 500 | 310 | -38% | Yếu (−38%). +300 → +500 ATK. | 450 | -10% | ổn |
 | CE1-NG5 | Tim Đập Thình Thịch | Bẫy normal | 550 | 350 | -36% | Hơi yếu (−36%). Cùng điều kiện với "Dính Thính Rồi" (NG5 cũ: quái có Thính tấn công) → dedup xét. | 350 | -36% | RẤT YẾU |
-| CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 5610 | 4650 | -17% | −17%: Fusion lấy Fusion làm nguyên liệu, ngân sách cao trên giấy; trần 3 Token Kẹo giữ lá khỏi đốt quá 1500. Giữ. | 4650 | -17% | yếu |
+| CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 5610 | 4900 | -13% | Phiên dedup đổi (954f0c5): bốc thay vì nổ token. −13%, ổn. | 4900 | -13% | ổn |
 | CE1-F1-1 | Get In There, Lewis! | Phép quickplay | 450 | 300 | -33% | Hơi yếu (−33%). Ghép DRS + "Xe Đua Công Thức 1" là 4 đòn; nhưng chỉ sau khi phá được quái → giữ, theo dõi. | 300 | -33% | RẤT YẾU |
 | CE1-F1-2 | Valtteri, It's James | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | CE1-F1-3 | Honey Badger | Q L4 | 2500 | 2500 | 0% | 0%. Cùng khuôn "Thì Ra Mày Chọn Cái Chết" (PN12); dedup xét. | 2500 | 0% | ổn |
 | CE1-F1-4 | Rain Master | Phép field | 650 | 265 | -59% | Rất yếu (−59%): vế lốp hẹp. Thêm: ở Standby của bạn, nếu bạn không có lá "Lốp…" trên sân, thêm 1 "Lốp…" từ mộ lên tay. | 528 | -19% | yếu |
-| CE1-F1-5 | Pit Stop 1.8 Giây | Phép quickplay | 450 | 350 | -22% | Hơi yếu (−22%). Là lá "pit stop" thứ 3 (cùng Box, Box F1-2 và Pit Crew F1-E2) → dedup xét. | 350 | -22% | yếu |
+| CE1-F1-5 | Pit Stop 1.8 Giây | Phép quickplay | 450 | 290 | -36% | Phiên dedup đổi (954f0c5): hết là lá "pit stop" thứ 3, nhưng yếu (−36%). +300 → +600 ATK. | 380 | -16% | yếu |
 | CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 2200 | 1845 | -16% | Hơi yếu (−16%). ATK 1600 → 1700. | 1945 | -12% | ổn |
 | CE1-VT1 | Pekodam | Phép continuous | 650 | 800 | +23% | Mọi token bị phá trên sân (cả Token Kẹo, Gà, Thằng bạn, Con Sen) đều cho Stream, tới 3 lần/lượt (+23%). Tối đa **1** lần mỗi lượt. | 600 | -8% | ổn |
 | CE1-VT2 | Peanuts Peanuts | Bẫy counter | 500 | 400 | -20% | Lá khắc đốt máu (−20%); cùng vai "Cú Tát Của Người Dơi" (CP36). Giữ. | 400 | -20% | yếu |
@@ -2152,7 +2152,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **CE1-MM4** 1000/2000 · thế thủ không chết do chiến đấu +400; 1 counter Mạng khi quay lại ×0.5 +150
 - **CE1-MM5** huỷ đòn + −500 ATK vĩnh viễn ×0.5 (đồng xu ngửa) +325
 - **CE1-MM-E1** 2600/2400 · loại bỏ tạm thay cho bị phá ×1.5 +750; +300 ATK cho cả hệ ×0.3 (quái Tổng Tài) +72
-- **CE1-SV1** -1 Tín chỉ -150; bốc 1 +400; xáo 3 lá mộ vào bộ +50
+- **CE1-SV1** -1 Tín chỉ -150; xáo tối đa 3 lá mộ đối thủ vào bộ họ ×0.7 +315
 - **CE1-SV2** 2 Tín chỉ +300; đốt 500 +300
 - **CE1-SV3** 900/1500 · tự triệu hồi đặc biệt (khả năng 1) ×0.8 (ở End Phase đối thủ) +400; 1 Tín chỉ +150
 - **CE1-SV4** cho dùng Phép Nhanh Sinh Viên từ tay trong lượt đối thủ +200
@@ -2163,7 +2163,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **CE1-TT3** 2000/1500 · phá 1 lá ×0.5 (quái đã tấn công lượt trước) +275
 - **CE1-TT4** né + đưa quái Tổng Tài về tay +300; gọi lại miễn tế sau 2 lượt, +1000 ×0.6 +480
 - **CE1-TT5** +500 ATK lâu dài +350; vô hiệu hiệu ứng quái ×0.6 (tự hy sinh chặn 1 hiệu ứng chọn mục tiêu) +360
-- **CE1-TT6** trả 500 LP -125; phá 1 Phép/Bẫy +500; miễn trả LP khi có Tổng Tài 7+ sao ×0.3 +38
+- **CE1-TT6** Phép/Bẫy bị đối thủ phá: hút 800 ×0.9 (1 lần/lượt, ~1.5 lần × 0.6) +612
 - **CE1-MX1** 1000/1200 · thế thủ không chết do chiến đấu +400; 1 Donate ×1.2 (mỗi lần bị tấn công) +180
 - **CE1-MX2** -1 Donate -150; gọi thêm 1 quái từ tay +350; đánh thẳng nửa sát thương +240
 - **CE1-MX3** hồi 500 LP ×1.8 (lượt không tấn công) +225; 1 Donate ×1.8 (kích Phòng Stream) +270
@@ -2171,7 +2171,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **CE1-MX5** 400/1400 · 2 Donate ×0.4 (khi bị nhắm) +120
 - **CE1-MX-E1** 2400/LINK · 1 Donate ×2 +300; bỏ 2 Donate: bốc 1 ×1.5 +150
 - **CE1-CKG1** 1600/1100 · 1 token +300; đánh 2 lần ×0.5 (có Xyz CKG) +250
-- **CE1-CKG2** bốc 1 +400; đốt 500 ×0.6 +180
+- **CE1-CKG2** gắn 1 nguyên liệu Xyz CKG hoặc 1 Token Gà Chiên ×0.7 (đối thủ tìm bài) +210
 - **CE1-CKG3** xem 1 lá úp +150; phá + hồi 500 ×0.4 (đoán đúng loại) +270
 - **CE1-CKG4** 1800/900 · không bị phá bởi hiệu ứng ×0.5 (có 2 quái CKG khác) +200; cho kích hoạt CKG17/18 từ tay +200
 - **CE1-CKG5** hút 200 mỗi Token Gà ×4 +680
@@ -2181,12 +2181,12 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **CE1-NG3** hồi 1000 + tìm Crush/Thả Thính ×0.8 (chỉ khi không có Fusion) +560
 - **CE1-NG4** +300 ATK lâu dài +210; hồi 200 LP ×2 +100
 - **CE1-NG5** quái có Thính về thủ + bốc 1 ×0.5 +350
-- **CE1-NG-E1** 3000/2600 · nổ mọi Token Kẹo đối thủ, 500 mỗi cái (~1.5) +350
+- **CE1-NG-E1** 3000/2600 · bốc 1/Token Kẹo đối thủ, tối đa 2 (~1.5) +600
 - **CE1-F1-1** đánh thêm 1 lần sau khi phá quái ×0.6 +300
 - **CE1-F1-2** 1 quái F1 miễn phá bởi hiệu ứng 2 lượt +600; trần ATK theo đồng đội -100
 - **CE1-F1-3** 1500/1300 · +1000 ATK lâu dài ×0.5 (chỉ khi bị tấn công) +350
 - **CE1-F1-4** +200 ATK cho cả hệ +160; Lốp Cứng kiêm Lốp Mềm (+300, không mòn) ×0.5 +105
-- **CE1-F1-5** trả + gọi lại quái F1, giữ Lốp +350
+- **CE1-F1-5** xoá counter Vòng (kéo dài Lốp) +200; +300 ATK tới hết lượt +90
 - **CE1-F1-E1** 1600/LINK · lấy 1 lá từ mộ/Extra ×0.7 +245
 - **CE1-VT1** Stream + hồi 200 mỗi token bị phá (cả hai bên) ×4 +800
 - **CE1-VT2** đổi 1 lần đốt thành hồi cho bạn ×0.5 +400
@@ -2204,7 +2204,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Brainrot | 32 | 0% | 10 → 6 | 6 |
 | Mèo Meme | 25 | +9% | 14 → 3 | 12 |
 | Sinh Viên | 25 | 0% | 7 → 5 | 3 |
-| Tổng Tài | 25 | +2% | 13 → 5 | 12 |
+| Tổng Tài | 25 | +2% | 13 → 4 | 12 |
 | Bổ sung hệ cũ (expansion-01 §10) | 22 | -1% | 6 → 3 | 7 |
 | Liên kết chéo mới (expansion-01 §10b) | 5 | +6% | 1 → 1 | 1 |
 | Mở rộng 02 (PN) | 31 | -7% | 19 → 10 | 13 |
@@ -2240,6 +2240,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32) | 9 | -8% | 5 → 2 | 4 |
 | Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26) | 6 | -9% | 5 → 3 | 3 |
 | Mở rộng 19 — HoYoverse (đợt 2: HY23–HY29) | 7 | -5% | 2 → 1 | 1 |
-| Mở rộng CE1 — lá vá cho các hệ | 54 | -5% | 23 → 11 | 16 |
+| Mở rộng CE1 — lá vá cho các hệ | 54 | -7% | 23 → 12 | 16 |
 
 Tổng: 896 lá.
