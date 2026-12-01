@@ -26,6 +26,9 @@ const EXTRA: CardDef[] = [
   { id: 'mat-trigger', name: 'Nguyên liệu có trigger', kind: 'monster', monsterType: 'effect', level: 4, atk: 1000, def: 1000, tags: [],
     effects: [{ type: 'trigger', timing: 'when', when: { event: 'usedAsMaterial', card: 'self' },
       actions: [{ type: 'draw', amount: 1, side: 'self' }] }] },
+  { id: 'mat-opt', name: 'Nguyên liệu có trigger tuỳ chọn', kind: 'monster', monsterType: 'effect', level: 3, atk: 1000, def: 1000, tags: [],
+    effects: [{ type: 'trigger', timing: 'when', optional: true, when: { event: 'usedAsMaterial', card: 'self' },
+      actions: [{ type: 'draw', amount: 1, side: 'self' }] }] },
   // Như on-ma nhưng không đòi tag ở quái không phải Tuner.
   { id: 'on-ma-any', name: 'Ổn mà (bất kỳ)', kind: 'monster', monsterType: 'synchro', level: 4, atk: 1800, def: 1500, tags: [],
     synchroMaterials: { nonTunerMax: 1 }, effects: [] },
@@ -124,6 +127,21 @@ test('(RF3) y-kien-hay vô hiệu triệu hồi Synchro: quái vào mộ, proper
   // mat-trigger bốc 1 lá dù việc triệu hồi bị vô hiệu.
   expect(s.players[0].hand).toHaveLength(1);
   expect(s.pendingSummon).toBeNull();
+});
+
+test.each([false, true])('trigger "when" tuỳ chọn của nguyên liệu không lỡ thời điểm (cửa sổ summoning: %s)', withTrap => {
+  let s = scenario({ db, p0: { mmz: [{ id: 'mat-cuoi' }, { id: 'mat-opt' }], extra: ['on-ma-any'], deck: ['vo-tri'] },
+    p1: withTrap ? { stz: [{ id: 'y-kien-hay', set: true, setTurn: 0 }] } : {} });
+  const [m] = byId(s, 'on-ma-any');
+  s = act(s, 0, { type: 'extraSummon', uid: m, method: 'synchro' });
+  if (s.prompt?.kind === 'materials') s = pick(s, ...s.prompt.options);
+  if (s.prompt?.kind === 'zone') s = pick(s, 0);
+  if (withTrap) { expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 }); s = act(s, 1, { type: 'pass' }); }
+  expect(s.cards[m].zone).toBe('mmz');
+  expect(s.log.some(l => l.includes('lỡ thời điểm'))).toBe(false);
+  expect(s.prompt).toMatchObject({ kind: 'optionalTrigger', player: 0 });
+  s = passAll(pick(s, 0));
+  expect(s.players[0].hand).toHaveLength(1);
 });
 
 test('extraSummon trong Battle Phase hoặc khi còn chain → IllegalActionError', () => {

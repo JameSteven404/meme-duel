@@ -69,8 +69,11 @@ export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameE
   s.priority = null;
   const ps = s.pendingSummon;
   s.pendingSummon = null;
-  return [...(ps.before ?? []), ...succeed(s, ps)];
+  return oneStep([...(ps.before ?? []), ...succeed(s, ps)]);
 }
+
+/** Nguyên liệu vào mộ cùng lúc với việc triệu hồi: một bước, để trigger "when" tuỳ chọn của nguyên liệu không lỡ thời điểm. */
+const oneStep = (ev: GameEvent[]): GameEvent[] => ev.map((e, i) => (i ? e : { ...e, stepStart: true as const }));
 
 /** Triệu hồi thành công: thủ tục gốc từ Extra Deck thì đánh dấu luật Nomi và đếm Special Summon. */
 function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): GameEvent[] {
@@ -89,9 +92,9 @@ export function finishSummon(s: GameState): GameEvent[] {
   const before = ps.before ?? [];
   if (ps.negated || s.cards[ps.uid]?.moveSeq !== ps.seq) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
-    return before;
+    return oneStep(before);
   }
-  return [...before, ...succeed(s, ps).map((e, i) => (i ? e : { ...e, stepStart: true as const }))];
+  return oneStep([...before, ...succeed(s, ps)]);
 }
 
 export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] {
