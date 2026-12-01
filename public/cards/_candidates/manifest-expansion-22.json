@@ -1,0 +1,1081 @@
+{
+ "cards": [
+  {
+   "id": "pikachu-khong-chiu-vao-bong",
+   "code": "PK1",
+   "name": "Pikachu Không Chịu Vào Bóng",
+   "meme": "\"I'm not going to my pokeball\": https://www.pinterest.com/pin/716353884456495673/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "pikachu-khong-chiu-vao-bong",
+    "name": "Pikachu Không Chịu Vào Bóng",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Hiệu ứng không thể chiếm quyền điều khiển lá này, kể cả Poké Ball. Mỗi khi bạn kích hoạt \"Poké Ball\": lá này +500 ATK tới hết lượt (\"đi bộ cạnh Ash\"). (Khác CP1 Pikachu Ngạc Nhiên.)",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "\"I'm not going to my pokeball\": https://www.pinterest.com/pin/716353884456495673/",
+   "candidates": [
+    {
+     "file": "pikachu-khong-chiu-vao-bong-1.webp",
+     "url": "https://i.pinimg.com/originals/cf/45/4d/cf454dd1973b12b760241b09ae8c169d.jpg",
+     "page": "https://www.pinterest.com/pin/716353884456495673/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/716353884456495673/",
+     "width": 499,
+     "height": 374,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44894,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "who-s-that-pokemon",
+   "code": "PK2",
+   "name": "Who's That Pokémon?",
+   "meme": "Trò đoán bóng đen \"Who's That Pokémon?\": https://www.pinterest.com/pin/whos-that-pokmon-game-using-silhouettes--45036065003773765/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "who-s-that-pokemon",
+    "name": "Who's That Pokémon?",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Úp 1 quái Pokémon từ tay lên sân ở thế thủ úp. Đối thủ đoán thuộc tính của nó (\"bóng đen này là ai?\"). Lật cho xem; nếu đối thủ đoán sai: bạn bốc 2 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Trò đoán bóng đen \"Who's That Pokémon?\": https://www.pinterest.com/pin/whos-that-pokmon-game-using-silhouettes--45036065003773765/",
+   "candidates": [
+    {
+     "file": "who-s-that-pokemon-1.webp",
+     "url": "https://i.pinimg.com/736x/88/63/81/88638199104ef77b8441b1239669c7b6.jpg",
+     "page": "https://www.pinterest.com/pin/whos-that-pokmon-game-using-silhouettes--45036065003773765/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/whos-that-pokmon-game-using-silhouettes--45036065003773765/",
+     "width": 736,
+     "height": 550,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57704,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ash-mai-mai-10-tuoi",
+   "code": "PK3",
+   "name": "Ash Mãi Mãi 10 Tuổi",
+   "meme": "\"Yes, Ash. You are forever 10.\": https://www.pinterest.com/pin/537195061778657554/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "ash-mai-mai-10-tuoi",
+    "name": "Ash Mãi Mãi 10 Tuổi",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Lá này không bị ảnh hưởng bởi hiệu ứng thay đổi số sao (\"mãi 10 tuổi\"). Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được triệu hồi, thêm 1 lá có tên đúng là \"Poké Ball\" hoặc \"Tiến Hoá\" từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "\"Yes, Ash. You are forever 10.\": https://www.pinterest.com/pin/537195061778657554/",
+   "candidates": [
+    {
+     "file": "ash-mai-mai-10-tuoi-1.webp",
+     "url": "https://i.pinimg.com/originals/a7/11/d2/a711d2484480805d86c2751ab8057c7b.jpg",
+     "page": "https://www.pinterest.com/pin/537195061778657554/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/537195061778657554/",
+     "width": 747,
+     "height": 515,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51276,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "magikarp-dung-splash",
+   "code": "PK4",
+   "name": "Magikarp Dùng Splash!",
+   "meme": "\"Look! Magikarp used Splash!!\": https://www.pinterest.com/pin/358176976591973872/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "magikarp-dung-splash",
+    "name": "Magikarp Dùng Splash!",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Lá này không thể tấn công. Không có gì xảy ra (\"But nothing happened!\"). Khi làm vật tế cho \"Gyarados Nổi Giận\": tính đủ sao.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "\"Look! Magikarp used Splash!!\": https://www.pinterest.com/pin/358176976591973872/",
+   "candidates": [
+    {
+     "file": "magikarp-dung-splash-1.webp",
+     "url": "https://i.pinimg.com/736x/e3/fd/bc/e3fdbc8982c771d2cb5f8689da0db93e.jpg",
+     "page": "https://www.pinterest.com/pin/358176976591973872/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/358176976591973872/",
+     "width": 455,
+     "height": 491,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40122,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gyarados-noi-gian",
+   "code": "PK5",
+   "name": "Gyarados Nổi Giận",
+   "meme": "Magikarp hóa Gyarados: https://www.pinterest.com/pin/499125571184384289/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "gyarados-noi-gian",
+    "name": "Gyarados Nổi Giận",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Tiến hoá từ: \"Magikarp Dùng Splash!\". Khi được Nghi lễ triệu hồi: phá 1 Phép/Bẫy của đối thủ (\"cá chép hóa rồng\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "ritual",
+    "level": 7,
+    "atk": 2200,
+    "def": 1800
+   },
+   "origin": "Magikarp hóa Gyarados: https://www.pinterest.com/pin/499125571184384289/",
+   "candidates": [
+    {
+     "file": "gyarados-noi-gian-1.webp",
+     "url": "https://i.pinimg.com/originals/60/3f/e3/603fe3eac9c6c82245b8d59d6baaa3dc.jpg",
+     "page": "https://www.pinterest.com/pin/499125571184384289/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/499125571184384289/",
+     "width": 750,
+     "height": 585,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47166,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "it-s-super-effective",
+   "code": "PK6",
+   "name": "It's Super Effective!",
+   "meme": "\"It's super effective\": https://www.pinterest.com/pin/767863805188514302/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "it-s-super-effective",
+    "name": "It's Super Effective!",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Chọn 1 quái Pokémon của bạn đang chiến đấu với quái mà nó khắc: ATK của nó nhân đôi trong lần tính sát thương này.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"It's super effective\": https://www.pinterest.com/pin/767863805188514302/",
+   "candidates": [
+    {
+     "file": "it-s-super-effective-1.webp",
+     "url": "https://i.pinimg.com/originals/c4/88/a7/c488a773c5db48dfb93a471cdc30b445.jpg",
+     "page": "https://www.pinterest.com/pin/767863805188514302/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/767863805188514302/",
+     "width": 236,
+     "height": 330,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26088,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "it-s-not-very-effective",
+   "code": "PK7",
+   "name": "It's Not Very Effective…",
+   "meme": "\"Snorlax used motivation. It's not very effective.\": https://www.pinterest.com/pin/475692779371207544/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "it-s-not-very-effective",
+    "name": "It's Not Very Effective…",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Khi quái của đối thủ tấn công: sát thương chiến đấu bạn nhận từ đòn đó giảm một nửa. Nếu quái bị tấn công khắc quái tấn công: giảm về 0.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"Snorlax used motivation. It's not very effective.\": https://www.pinterest.com/pin/475692779371207544/",
+   "candidates": [
+    {
+     "file": "it-s-not-very-effective-1.webp",
+     "url": "https://i.pinimg.com/originals/a4/b7/ba/a4b7ba86f80de09bafb32ea71603d962.jpg",
+     "page": "https://www.pinterest.com/pin/475692779371207544/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/475692779371207544/",
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33986,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "snorlax-chan-duong",
+   "code": "PK8",
+   "name": "Snorlax Chặn Đường",
+   "meme": "\"A wild Snorlax blocks your path\": https://www.pinterest.com/pin/a-wild-snorlax-blocks-your-path--407786941244612398/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "snorlax-chan-duong",
+    "name": "Snorlax Chặn Đường",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Nếu đối thủ điều khiển từ 2 quái: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này ở thế thủ: đối thủ không thể tấn công trực tiếp, và chỉ được tấn công lá này.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 1000,
+    "def": 3000
+   },
+   "origin": "\"A wild Snorlax blocks your path\": https://www.pinterest.com/pin/a-wild-snorlax-blocks-your-path--407786941244612398/",
+   "candidates": [
+    {
+     "file": "snorlax-chan-duong-1.webp",
+     "url": "https://i.pinimg.com/originals/37/50/14/375014e752800b7a1914aaa3b1b5e46b.jpg",
+     "page": "https://www.pinterest.com/pin/a-wild-snorlax-blocks-your-path--407786941244612398/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/a-wild-snorlax-blocks-your-path--407786941244612398/",
+     "width": 576,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25858,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gotta-catch-em-all",
+   "code": "PK9",
+   "name": "Gotta Catch 'Em All",
+   "meme": "\"One does not simply gotta catch 'em all\": https://www.pinterest.com/pin/71-funny-pokmon-memes-trainers-will-love--342836590385604798/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "gotta-catch-em-all",
+    "name": "Gotta Catch 'Em All",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Mỗi khi bạn bắt được quái bằng \"Poké Ball\": bốc 1 lá. Quái bạn đã bắt được +300 ATK.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"One does not simply gotta catch 'em all\": https://www.pinterest.com/pin/71-funny-pokmon-memes-trainers-will-love--342836590385604798/",
+   "candidates": [
+    {
+     "file": "gotta-catch-em-all-1.webp",
+     "url": "https://i.pinimg.com/originals/09/a2/7a/09a27a5de4811bbd6e52da45b2b40bb2.jpg",
+     "page": "https://www.pinterest.com/pin/71-funny-pokmon-memes-trainers-will-love--342836590385604798/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/71-funny-pokmon-memes-trainers-will-love--342836590385604798/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51600,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sudowoodo-gia-lam-cay",
+   "code": "PK10",
+   "name": "Sudowoodo Giả Làm Cây",
+   "meme": "\"Sudowoodo: The Fake Tree\": https://www.pinterest.com/pin/362821313748765988/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "sudowoodo-gia-lam-cay",
+    "name": "Sudowoodo Giả Làm Cây",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Khi ở thế úp, lá này không bị phá bởi hiệu ứng (\"chỉ là cái cây\"). Khi bị tấn công lúc đang úp: lật ngửa và vô hiệu đòn tấn công đó (\"cây biết chạy\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600
+   },
+   "origin": "\"Sudowoodo: The Fake Tree\": https://www.pinterest.com/pin/362821313748765988/",
+   "candidates": [
+    {
+     "file": "sudowoodo-gia-lam-cay-1.webp",
+     "url": "https://i.pinimg.com/originals/46/a2/61/46a2618ada5d490148493b2c9c0d5236.jpg",
+     "page": "https://www.pinterest.com/pin/362821313748765988/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/362821313748765988/",
+     "width": 1076,
+     "height": 673,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 111428,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "poke-ball",
+   "code": "PK11",
+   "name": "Poké Ball",
+   "meme": "\"I came in like a Pokéball\" (khớp lỏng): https://www.pinterest.com/pin/i-came-in-like-a-pokeball-lol--20055160814840141/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "poke-ball",
+    "name": "Poké Ball",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Chọn 1 quái của đối thủ có ATK hiện tại từ một nửa ATK gốc trở xuống, hoặc có ATK từ 1000 trở xuống. Đối thủ có thể gửi 1 lá trên tay xuống mộ để nó \"thoát bóng\". Nếu không: chiếm quyền điều khiển quái đó vĩnh viễn; nó được coi là quái Pokémon (\"Gotcha!\").",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"I came in like a Pokéball\" (khớp lỏng): https://www.pinterest.com/pin/i-came-in-like-a-pokeball-lol--20055160814840141/",
+   "candidates": [
+    {
+     "file": "poke-ball-1.webp",
+     "url": "https://i.pinimg.com/originals/a8/66/57/a8665745ecb03e546f9732bf0f133afd.jpg",
+     "page": "https://www.pinterest.com/pin/i-came-in-like-a-pokeball-lol--20055160814840141/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/i-came-in-like-a-pokeball-lol--20055160814840141/",
+     "width": 485,
+     "height": 621,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24924,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bong-rung-ba-lan-roi-vo",
+   "code": "PK12",
+   "name": "Bóng Rung Ba Lần Rồi Vỡ",
+   "meme": "\"No pokemon outside of pokeballs\" (khớp lỏng): https://www.pinterest.com/pin/45739752439985616/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "bong-rung-ba-lan-roi-vo",
+    "name": "Bóng Rung Ba Lần Rồi Vỡ",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Khi đối thủ chiếm quyền điều khiển quái của bạn: ở End Phase lượt đó, quái đó trở về sân của bạn (\"bóng vỡ, Pokémon chạy về\"), rồi đối thủ mất LP bằng một nửa ATK của nó.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"No pokemon outside of pokeballs\" (khớp lỏng): https://www.pinterest.com/pin/45739752439985616/",
+   "candidates": [
+    {
+     "file": "bong-rung-ba-lan-roi-vo-1.webp",
+     "url": "https://i.pinimg.com/originals/ed/37/a4/ed37a4f0fc5ae5e0607c7b3e8f5d530f.jpg",
+     "page": "https://www.pinterest.com/pin/45739752439985616/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/45739752439985616/",
+     "width": 368,
+     "height": 653,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37006,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tien-hoa",
+   "code": "PK13",
+   "name": "Tiến Hoá",
+   "meme": "Màn hình tiến hoá: https://www.pinterest.com/pin/782781978969165751/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "tien-hoa",
+    "name": "Tiến Hoá",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Nghi lễ triệu hồi 1 quái Nghi lễ Pokémon từ tay, bằng cách tế từ tay hoặc sân quái có tên ghi trong dòng \"Tiến hoá từ\" của nó, bất kể số sao (\"What? … is evolving!\").",
+    "kind": "spell",
+    "subtype": "ritual"
+   },
+   "origin": "Màn hình tiến hoá: https://www.pinterest.com/pin/782781978969165751/",
+   "candidates": [
+    {
+     "file": "tien-hoa-1.webp",
+     "url": "https://i.pinimg.com/originals/ea/5a/57/ea5a57ae6b3726639b607508d202743a.jpg",
+     "page": "https://www.pinterest.com/pin/782781978969165751/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/782781978969165751/",
+     "width": 466,
+     "height": 744,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64684,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bam-b-huy-tien-hoa",
+   "code": "PK14",
+   "name": "Bấm B Huỷ Tiến Hoá",
+   "meme": "\"What really happens when you cancel an evolution\": https://www.pinterest.com/pin/what-really-happens-when-you-cancel-an-evolution--499829258616474651/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "bam-b-huy-tien-hoa",
+    "name": "Bấm B Huỷ Tiến Hoá",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Trả 1000 LP (chi phí). Khi đối thủ sắp Triệu hồi Đặc biệt quái từ Extra Deck hoặc Nghi lễ triệu hồi: vô hiệu lần triệu hồi đó và phá quái đó.",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": "\"What really happens when you cancel an evolution\": https://www.pinterest.com/pin/what-really-happens-when-you-cancel-an-evolution--499829258616474651/",
+   "candidates": [
+    {
+     "file": "bam-b-huy-tien-hoa-1.webp",
+     "url": "https://i.pinimg.com/originals/86/04/04/8604040a88e02580581ed312e74723c0.jpg",
+     "page": "https://www.pinterest.com/pin/what-really-happens-when-you-cancel-an-evolution--499829258616474651/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/what-really-happens-when-you-cancel-an-evolution--499829258616474651/",
+     "width": 394,
+     "height": 700,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45512,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "keo-hiem",
+   "code": "PK15",
+   "name": "Kẹo Hiếm",
+   "meme": "\"Dope = rare candies?\": https://www.pinterest.com/pin/386183736770199683/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "keo-hiem",
+    "name": "Kẹo Hiếm",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Chọn 1: (a) 1 quái Pokémon của bạn +1 sao và +500 ATK; (b) thêm 1 lá có tên đúng là \"Tiến Hoá\" từ bộ lên tay.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Dope = rare candies?\": https://www.pinterest.com/pin/386183736770199683/",
+   "candidates": [
+    {
+     "file": "keo-hiem-1.webp",
+     "url": "https://i.pinimg.com/originals/9d/ab/67/9dab6747bf1032b05f3bcb384e0b2cb3.jpg",
+     "page": "https://www.pinterest.com/pin/386183736770199683/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/386183736770199683/",
+     "width": 720,
+     "height": 524,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 94160,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "charizard-khong-them-nghe-loi",
+   "code": "PK16",
+   "name": "Charizard Không Thèm Nghe Lời",
+   "meme": "Charizard phớt lờ Ash: https://www.pinterest.com/pin/203225001930792646/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "charizard-khong-them-nghe-loi",
+    "name": "Charizard Không Thèm Nghe Lời",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Tiến hoá từ: một quái Pokémon Lửa. Khi lá này tuyên bố tấn công: tung 1 đồng xu. Sấp: vô hiệu đòn tấn công và đổi lá này sang thế thủ (\"lăn ra ngủ\"). Trong Battle Phase, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ.",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Pokémon",
+    "monsterType": "ritual",
+    "level": 8,
+    "atk": 2600,
+    "def": 2000
+   },
+   "origin": "Charizard phớt lờ Ash: https://www.pinterest.com/pin/203225001930792646/",
+   "candidates": [
+    {
+     "file": "charizard-khong-them-nghe-loi-1.webp",
+     "url": "https://i.pinimg.com/originals/14/14/f8/1414f863de21d22c7b0268f226fa629d.jpg",
+     "page": "https://www.pinterest.com/pin/203225001930792646/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/203225001930792646/",
+     "width": 396,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42254,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "biet-doi-rua-kinh-ram",
+   "code": "PK17",
+   "name": "Biệt Đội Rùa Kính Râm",
+   "meme": "Squirtle Squad đeo kính râm: https://www.pinterest.com/pin/811422057868441098/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "biet-doi-rua-kinh-ram",
+    "name": "Biệt Đội Rùa Kính Râm",
+    "tags": [
+     "pokemon",
+     "hoi-ae"
+    ],
+    "text": "Lá này cũng là quái Hội Anh Em. Lá này +300 ATK cho mỗi quái Pokémon Nước hoặc quái Hội Anh Em khác bạn điều khiển. Liên kết Pokémon × Hội Anh Em.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 1000
+   },
+   "origin": "Squirtle Squad đeo kính râm: https://www.pinterest.com/pin/811422057868441098/",
+   "candidates": [
+    {
+     "file": "biet-doi-rua-kinh-ram-1.webp",
+     "url": "https://i.pinimg.com/originals/90/02/e0/9002e0df4421ab713a1eaeaa005303bb.jpg",
+     "page": "https://www.pinterest.com/pin/811422057868441098/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/811422057868441098/",
+     "width": 1000,
+     "height": 1500,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 80434,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ditto-bien-hinh",
+   "code": "PK18",
+   "name": "Ditto Biến Hình",
+   "meme": "\"Ditto. Transform into this. Points to A+ Test\": https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "ditto-bien-hinh",
+    "name": "Ditto Biến Hình",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "1 lần/lượt: chọn 1 quái mặt ngửa trên sân. Tới End Phase, lá này có tên, ATK/DEF và hiệu ứng của quái đó.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "\"Ditto. Transform into this. Points to A+ Test\": https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+   "candidates": [
+    {
+     "file": "ditto-bien-hinh-1.webp",
+     "url": "https://i.pinimg.com/originals/4f/cc/13/4fcc133e00b34477f31b790e1ecb80bd.jpg",
+     "page": "https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/ditto-transform-into-this-points-to-a-test--513128951277822970/",
+     "width": 245,
+     "height": 700,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28214,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "slowpoke-phan-ung-cham",
+   "code": "PK19",
+   "name": "Slowpoke Phản Ứng Chậm",
+   "meme": "\"Slowpoke meme\": https://www.pinterest.com/pin/510384570255245900/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "slowpoke-phan-ung-cham",
+    "name": "Slowpoke Phản Ứng Chậm",
+    "tags": [
+     "pokemon",
+     "toang"
+    ],
+    "text": "Khi lá này bị tấn công: ở Standby Phase kế tiếp của bạn, gây sát thương cho đối thủ bằng một nửa ATK của quái đã tấn công (\"giờ mới thấy đau\"). Lá này cũng là quái Toang. Liên kết Pokémon × Toang.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500
+   },
+   "origin": "\"Slowpoke meme\": https://www.pinterest.com/pin/510384570255245900/",
+   "candidates": [
+    {
+     "file": "slowpoke-phan-ung-cham-1.webp",
+     "url": "https://i.pinimg.com/736x/82/37/9d/82379d19309f19d3edacef6890d4e438.jpg",
+     "page": "https://www.pinterest.com/pin/510384570255245900/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/510384570255245900/",
+     "width": 222,
+     "height": 227,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 10864,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "metapod-dung-harden",
+   "code": "PK20",
+   "name": "Metapod Dùng Harden",
+   "meme": "\"Metapod Used Harden\": https://www.pinterest.com/pin/797066834034092511/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "metapod-dung-harden",
+    "name": "Metapod Dùng Harden",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Lá này không thể tấn công. 1 lần/lượt: lá này +500 DEF (\"Harden\"). Khi chiến đấu với một \"Metapod Dùng Harden\" khác: không ai nhận sát thương.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 2000
+   },
+   "origin": "\"Metapod Used Harden\": https://www.pinterest.com/pin/797066834034092511/",
+   "candidates": [
+    {
+     "file": "metapod-dung-harden-1.webp",
+     "url": "https://i.pinimg.com/originals/9c/1f/7e/9c1f7e62754bf8579f58ac7e6d10f026.jpg",
+     "page": "https://www.pinterest.com/pin/797066834034092511/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/797066834034092511/",
+     "width": 599,
+     "height": 575,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50886,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giao-su-oak-chau-la-trai-hay-gai",
+   "code": "PK21",
+   "name": "Giáo Sư Oak: Cháu Là Trai Hay Gái?",
+   "meme": "\"So are you a Boy or Girl?\": https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "giao-su-oak-chau-la-trai-hay-gai",
+    "name": "Giáo Sư Oak: Cháu Là Trai Hay Gái?",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Mỗi ván chỉ kích hoạt được 1 lá có tên này. Thêm 1 quái Pokémon 3 sao thuộc tính Lửa, Nước hoặc Đất từ bộ lên tay (\"chọn Pokémon khởi đầu\").",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"So are you a Boy or Girl?\": https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+   "candidates": [
+    {
+     "file": "giao-su-oak-chau-la-trai-hay-gai-1.webp",
+     "url": "https://i.pinimg.com/originals/6e/04/5a/6e045a2b5d5dc2e70d3715b7682b9fae.jpg",
+     "page": "https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/professor-oak-so-are-you-a-boy-or-girl-funny--104145810126840755/",
+     "width": 460,
+     "height": 251,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32404,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pikachu-gigantamax",
+   "code": "PK-E1",
+   "name": "Pikachu Gigantamax",
+   "meme": "\"GIGANTAMAX PIKACHU\": https://www.pinterest.com/pin/gigantamax-pikachu-by-alexalan-on-deviantart--481392647679066283/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "pikachu-gigantamax",
+    "name": "Pikachu Gigantamax",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "2 quái Pokémon 4 sao. 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái của đối thủ có ATK thấp hơn lá này. Ở End Phase lượt thứ 3 kể từ khi được triệu hồi: trả lá này về Extra Deck (\"hết 3 lượt khổng lồ\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 3000,
+    "def": 2000
+   },
+   "origin": "\"GIGANTAMAX PIKACHU\": https://www.pinterest.com/pin/gigantamax-pikachu-by-alexalan-on-deviantart--481392647679066283/",
+   "candidates": [
+    {
+     "file": "pikachu-gigantamax-1.webp",
+     "url": "https://i.pinimg.com/originals/2c/48/22/2c48221acbec4447446d72fe51a41033.jpg",
+     "page": "https://www.pinterest.com/pin/gigantamax-pikachu-by-alexalan-on-deviantart--481392647679066283/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/gigantamax-pikachu-by-alexalan-on-deviantart--481392647679066283/",
+     "width": 894,
+     "height": 894,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 55596,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "he-eevee",
+   "code": "PK-E2",
+   "name": "Hệ Eevee",
+   "meme": "\"Eevee memes\": https://www.pinterest.com/pin/215117319686927222/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "he-eevee",
+    "name": "Hệ Eevee",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "\"Eevee\" + 1 quái bất kỳ. Dung hợp tiếp xúc (không cần phép): gửi các nguyên liệu trên từ sân của bạn xuống mộ để triệu hồi đặc biệt lá này. Khi được triệu hồi: lá này mang thuộc tính của nguyên liệu thứ hai, và nhận hiệu ứng: Lửa: +500 ATK. Nước: hồi 1000 LP. Đất: không bị phá bởi chiến đấu. Ánh sáng: tấn công 2 lần.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000
+   },
+   "origin": "\"Eevee memes\": https://www.pinterest.com/pin/215117319686927222/",
+   "candidates": [
+    {
+     "file": "he-eevee-1.webp",
+     "url": "https://i.pinimg.com/736x/b0/d4/df/b0d4df3e57547251b2fbdb5cc491263c.jpg",
+     "page": "https://www.pinterest.com/pin/215117319686927222/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/215117319686927222/",
+     "width": 734,
+     "height": 235,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59672,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mewtwo",
+   "code": "PK-E3",
+   "name": "Mewtwo",
+   "meme": "\"Mew don't care about you Mewtwo\": https://www.pinterest.com/pin/602919468857815932/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "mewtwo",
+    "name": "Mewtwo",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "3 quái Pokémon. Lá này không thể bị chiếm quyền điều khiển. 1 lần/lượt: vô hiệu hiệu ứng của 1 quái đối thủ tới hết lượt (\"siêu năng lực\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2800,
+    "linkArrows": [
+     "bl",
+     "b",
+     "br"
+    ]
+   },
+   "origin": "\"Mew don't care about you Mewtwo\": https://www.pinterest.com/pin/602919468857815932/",
+   "candidates": [
+    {
+     "file": "mewtwo-1.webp",
+     "url": "https://i.pinimg.com/originals/0f/9d/06/0f9d06a1c08da692a986d6fc87ae742b.jpg",
+     "page": "https://www.pinterest.com/pin/602919468857815932/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/602919468857815932/",
+     "width": 723,
+     "height": 781,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59102,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dragonite-dua-thu",
+   "code": "PK-E4",
+   "name": "Dragonite Đưa Thư",
+   "meme": "\"Magical Dragonite Delivering Mail\": https://www.pinterest.com/pin/magical-dragonite-delivering-mail--150589181283049040/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "dragonite-dua-thu",
+    "name": "Dragonite Đưa Thư",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "2 quái Pokémon. 1 lần/lượt: cả hai người chơi bốc 1 lá (\"giao thư\"). Nếu bạn điều khiển quái đã bắt bằng Poké Ball: chỉ bạn bốc.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Pokémon",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1800,
+    "linkArrows": [
+     "b",
+     "tr"
+    ]
+   },
+   "origin": "\"Magical Dragonite Delivering Mail\": https://www.pinterest.com/pin/magical-dragonite-delivering-mail--150589181283049040/",
+   "candidates": [
+    {
+     "file": "dragonite-dua-thu-1.webp",
+     "url": "https://i.pinimg.com/originals/94/2b/25/942b251de910f0cd11a1b930107af956.jpg",
+     "page": "https://www.pinterest.com/pin/magical-dragonite-delivering-mail--150589181283049040/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/magical-dragonite-delivering-mail--150589181283049040/",
+     "width": 1440,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77808,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "eevee",
+   "code": "PK22",
+   "name": "Eevee",
+   "meme": "\"Eevee memes\": https://www.pinterest.com/pin/eevee-memes--140806230453696/",
+   "system": "Pokémon",
+   "file": "expansion-22.md",
+   "view": {
+    "id": "eevee",
+    "name": "Eevee",
+    "tags": [
+     "pokemon"
+    ],
+    "text": "Khi được Triệu hồi Thường: thêm 1 lá có tên đúng là \"Tiến Hoá\" hoặc \"Kẹo Hiếm\" từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Pokémon",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000
+   },
+   "origin": "\"Eevee memes\": https://www.pinterest.com/pin/eevee-memes--140806230453696/",
+   "candidates": [
+    {
+     "file": "eevee-1.webp",
+     "url": "https://i.pinimg.com/736x/66/9d/2c/669d2c88c16cd2ed94d03a2362dbc45b.jpg",
+     "page": "https://www.pinterest.com/pin/eevee-memes--140806230453696/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/eevee-memes--140806230453696/",
+     "width": 735,
+     "height": 1138,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 155516,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

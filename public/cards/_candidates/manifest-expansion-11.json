@@ -1,0 +1,1335 @@
+{
+ "cards": [
+  {
+   "id": "hoshino-ichika",
+   "code": "PJ1",
+   "name": "Hoshino Ichika",
+   "meme": "Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "hoshino-ichika",
+    "name": "Hoshino Ichika",
+    "tags": [
+     "sekai",
+     "leoneed"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Virtual Singer leoneed từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "origin": "Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "tenma-saki",
+   "code": "PJ2",
+   "name": "Tenma Saki",
+   "meme": "Meme Saki: https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "tenma-saki",
+    "name": "Tenma Saki",
+    "tags": [
+     "sekai",
+     "leoneed"
+    ],
+    "text": "1 lần/lượt: khi bạn Synchro Summon một quái leoneed: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000
+   },
+   "origin": "Meme Saki: https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/",
+   "candidates": [
+    {
+     "file": "tenma-saki-1.webp",
+     "url": "https://i.pinimg.com/736x/a7/3e/56/a73e5660c3fc32a5a6973b3c56d52d54.jpg",
+     "page": "https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/",
+     "width": 736,
+     "height": 746,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 90454,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shizuku-lac-duong",
+   "code": "PJ3",
+   "name": "Shizuku Lạc Đường",
+   "meme": "Meme Shizuku (chưa tìm được pin đúng cảnh lạc đường): https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "shizuku-lac-duong",
+    "name": "Shizuku Lạc Đường",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Ở End Phase, nếu lượt này lá này không tấn công: loại bỏ lá này (\"đi lạc mất\") tới Standby Phase kế tiếp của bạn thì trả về sân, rồi bốc 1 lá. Liên kết với CP29 \"Kiếm Sĩ Lạc Đường\" (cùng ý lạc đường, khác hiệu ứng).",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000
+   },
+   "origin": "Meme Shizuku (chưa tìm được pin đúng cảnh lạc đường): https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+   "candidates": [
+    {
+     "file": "shizuku-lac-duong-1.webp",
+     "url": "https://i.pinimg.com/originals/df/dd/af/dfddaffeb453690d796f9ed5d2c3845e.jpg",
+     "page": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+     "width": 1432,
+     "height": 1448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 78784,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "airi-khong-bo-cuoc",
+   "code": "PJ4",
+   "name": "Airi Không Bỏ Cuộc",
+   "meme": "Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "airi-khong-bo-cuoc",
+    "name": "Airi Không Bỏ Cuộc",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Khi bị phá: triệu hồi đặc biệt 1 quái mmj từ 4 sao trở xuống từ bộ, trừ \"Airi Không Bỏ Cuộc\".",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 900
+   },
+   "origin": "Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "akito-va-the-mot-sao",
+   "code": "PJ5",
+   "name": "Akito Và Thẻ Một Sao",
+   "meme": "\"If I don't see at least 5 Akito memes in one day…\": https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "akito-va-the-mot-sao",
+    "name": "Akito Và Thẻ Một Sao",
+    "tags": [
+     "sekai",
+     "vbs"
+    ],
+    "text": "Khi làm nguyên liệu Synchro, lá này được tính là 1 sao hoặc 4 sao (\"thẻ 1 sao vẫn dùng được\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "origin": "\"If I don't see at least 5 Akito memes in one day…\": https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/",
+   "candidates": [
+    {
+     "file": "akito-va-the-mot-sao-1.webp",
+     "url": "https://i.pinimg.com/originals/d7/68/f9/d768f9dd11213cf54da3b2adbc37a841.jpg",
+     "page": "https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/",
+     "width": 640,
+     "height": 920,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58940,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toya-mat-full-combo",
+   "code": "PJ6",
+   "name": "Toya Mất Full Combo",
+   "meme": "\"Toya lost his full combo\": https://in.pinterest.com/pin/178032991515561436/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "toya-mat-full-combo",
+    "name": "Toya Mất Full Combo",
+    "tags": [
+     "sekai",
+     "vbs"
+    ],
+    "text": "Khi Combo của bạn bị đặt về 0: triệu hồi đặc biệt lá này từ tay hoặc mộ, rồi đặt 2 Combo (\"chơi lại từ đầu\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "\"Toya lost his full combo\": https://in.pinterest.com/pin/178032991515561436/",
+   "candidates": [
+    {
+     "file": "toya-mat-full-combo-1.webp",
+     "url": "https://i.pinimg.com/originals/6e/f8/40/6ef84036f72e64fd359dbc8da3bd91ac.jpg",
+     "page": "https://in.pinterest.com/pin/178032991515561436/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/178032991515561436/",
+     "width": 562,
+     "height": 416,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13304,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
+   "code": "PJ7",
+   "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+   "meme": "Meme Tsukasa (chưa chắc đúng tư thế ngôi sao): https://www.pinterest.com/pin/903956956453310914/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
+    "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Quái của đối thủ phải tấn công lá này nếu có thể (\"ồn đến mức ai cũng nhìn\"). 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công, đặt 1 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800
+   },
+   "origin": "Meme Tsukasa (chưa chắc đúng tư thế ngôi sao): https://www.pinterest.com/pin/903956956453310914/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "wonderhoy",
+   "code": "PJ8",
+   "name": "Wonderhoy!",
+   "meme": "Emu \"Wonderhoy!\": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "wonderhoy",
+    "name": "Wonderhoy!",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Emu. Khi được triệu hồi: đặt 2 Combo. Nếu bạn điều khiển \"Tenma Tsukasa, Ngôi Sao Tương Lai!\": thêm 1 lá wxs từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000
+   },
+   "origin": "Emu \"Wonderhoy!\": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "rui-va-phat-minh-no-tung",
+   "code": "PJ9",
+   "name": "Rui Và Phát Minh Nổ Tung",
+   "meme": "\"rui explode\": https://www.pinterest.com/pin/rui-explode--603060206384612487/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "rui-va-phat-minh-no-tung",
+    "name": "Rui Và Phát Minh Nổ Tung",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "1 lần/lượt: gửi 1 lá từ tay hoặc sân của bạn xuống mộ (chi phí, không tính là bị phá); phá 1 lá đối thủ điều khiển (\"thử phát minh mới\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "\"rui explode\": https://www.pinterest.com/pin/rui-explode--603060206384612487/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "nene-robo",
+   "code": "PJ10",
+   "name": "Nene-Robo",
+   "meme": "Robo-Nene: https://se.pinterest.com/pin/412642384626078492/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "nene-robo",
+    "name": "Nene-Robo",
+    "tags": [
+     "sekai",
+     "wxs"
+    ],
+    "text": "Khi lá này ngửa trên sân: lần đầu mỗi lượt một quái wxs sắp bị phá bởi chiến đấu, nó không bị phá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 1800
+   },
+   "origin": "Robo-Nene: https://se.pinterest.com/pin/412642384626078492/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "kanade-khong-ngu",
+   "code": "PJ11",
+   "name": "Kanade Không Ngủ",
+   "meme": "\"Kanade is such a cup noodle eater\": https://www.pinterest.com/pin/884887026786199996/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "kanade-khong-ngu",
+    "name": "Kanade Không Ngủ",
+    "tags": [
+     "sekai",
+     "niigo",
+     "sinh-vien"
+    ],
+    "text": "Ở End Phase của bạn: đặt 1 Combo (\"thức trắng viết nhạc\"), và lá này -300 DEF. Nếu bạn điều khiển quái Sinh Viên: còn đặt 1 Tín chỉ lên một lá có thể nhận Tín chỉ. Liên kết Sekai × Sinh Viên.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1700
+   },
+   "origin": "\"Kanade is such a cup noodle eater\": https://www.pinterest.com/pin/884887026786199996/",
+   "candidates": [
+    {
+     "file": "kanade-khong-ngu-1.webp",
+     "url": "https://i.pinimg.com/736x/b2/36/b2/b236b2798b09be248ff59cb1be987791.jpg",
+     "page": "https://www.pinterest.com/pin/884887026786199996/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/884887026786199996/",
+     "width": 676,
+     "height": 708,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49994,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mafuyu-mat-vo-hon",
+   "code": "PJ12",
+   "name": "Mafuyu Mắt Vô Hồn",
+   "meme": "Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "mafuyu-mat-vo-hon",
+    "name": "Mafuyu Mắt Vô Hồn",
+    "tags": [
+     "sekai",
+     "niigo",
+     "toang"
+    ],
+    "text": "Lá này không bị phá bởi chiến đấu. Mỗi lần lẽ ra bị phá, đặt 1 counter Gánh Nặng lên lá này. Khi có 3 counter: phá lá này, rồi triệu hồi đặc biệt 1 quái Synchro niigo từ Extra Deck, bỏ qua điều kiện triệu hồi (quái này không tính là được triệu hồi đúng cách, nên không thể hồi sinh từ mộ). Lá này cũng là quái Toang. Liên kết Sekai × Toang: cùng ý \"Tôi ổn :)\" (TG-02) nhưng không dùng câu đó.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000
+   },
+   "origin": "Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "miku-sekai-lop-hoc",
+   "code": "PJ13",
+   "name": "Miku Sekai Lớp Học",
+   "meme": "School SEKAI Miku: https://www.pinterest.com/pin/school-sekai-miku--928586016900210272/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-lop-hoc",
+    "name": "Miku Sekai Lớp Học",
+    "tags": [
+     "sekai",
+     "leoneed",
+     "vocaloid"
+    ],
+    "text": "Khi được triệu hồi: đặt 1 Combo. Khi làm nguyên liệu Synchro cho quái leoneed: bốc 1 lá. (Khác VC1: không có Pendulum, chạy bằng Combo.)",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 2,
+    "atk": 500,
+    "def": 500
+   },
+   "origin": "School SEKAI Miku: https://www.pinterest.com/pin/school-sekai-miku--928586016900210272/",
+   "candidates": [
+    {
+     "file": "miku-sekai-lop-hoc-1.webp",
+     "url": "https://i.pinimg.com/736x/e9/15/b1/e915b1554c56853a7194d658b4422fd1.jpg",
+     "page": "https://www.pinterest.com/pin/school-sekai-miku--928586016900210272/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/school-sekai-miku--928586016900210272/",
+     "width": 600,
+     "height": 824,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 83370,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-sekai-san-khau",
+   "code": "PJ14",
+   "name": "Miku Sekai Sân Khấu",
+   "meme": "Mô hình Miku \"Stage no Sekai\" (khớp lỏng): https://www.pinterest.com/pin/627267054355852942/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-san-khau",
+    "name": "Miku Sekai Sân Khấu",
+    "tags": [
+     "sekai",
+     "mmj",
+     "vocaloid"
+    ],
+    "text": "Nhanh: khi một quái mmj của bạn bị chọn làm mục tiêu tấn công, triệu hồi đặc biệt lá này từ tay ở thế thủ, rồi chuyển đòn tấn công sang lá này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 3,
+    "atk": 1000,
+    "def": 600
+   },
+   "origin": "Mô hình Miku \"Stage no Sekai\" (khớp lỏng): https://www.pinterest.com/pin/627267054355852942/",
+   "candidates": [
+    {
+     "file": "miku-sekai-san-khau-1.webp",
+     "url": "https://i.pinimg.com/originals/88/0e/ec/880eec377e3491c477add28d9af7238f.jpg",
+     "page": "https://www.pinterest.com/pin/627267054355852942/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/627267054355852942/",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45968,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-sekai-duong-pho",
+   "code": "PJ15",
+   "name": "Miku Sekai Đường Phố",
+   "meme": "Street SEKAI Miku: https://www.pinterest.com/pin/street-sekai-miku--928586016900210385/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-duong-pho",
+    "name": "Miku Sekai Đường Phố",
+    "tags": [
+     "sekai",
+     "vbs",
+     "vocaloid"
+    ],
+    "text": "Khi được triệu hồi: 1 quái vbs của bạn +500 ATK tới hết lượt. Nếu đang Full Combo: +1000 thay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 3,
+    "atk": 1200,
+    "def": 800
+   },
+   "origin": "Street SEKAI Miku: https://www.pinterest.com/pin/street-sekai-miku--928586016900210385/",
+   "candidates": [
+    {
+     "file": "miku-sekai-duong-pho-1.webp",
+     "url": "https://i.pinimg.com/736x/f0/e5/e9/f0e5e9c51c0dd665eabfebc958970a5a.jpg",
+     "page": "https://www.pinterest.com/pin/street-sekai-miku--928586016900210385/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/street-sekai-miku--928586016900210385/",
+     "width": 600,
+     "height": 824,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87890,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kaito-sekai-xu-so-dieu-ky",
+   "code": "PJ16",
+   "name": "KAITO Sekai Xứ Sở Diệu Kỳ",
+   "meme": "Wonderland SEKAI KAITO: https://www.pinterest.com/pin/wonderland-sekai-kaito--928586016900514105/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "kaito-sekai-xu-so-dieu-ky",
+    "name": "KAITO Sekai Xứ Sở Diệu Kỳ",
+    "tags": [
+     "sekai",
+     "wxs",
+     "vocaloid"
+    ],
+    "text": "1 lần/lượt: hồi 500 LP. Khi làm nguyên liệu Synchro: thêm 1 quái wxs từ mộ lên tay. (Khác VC8 \"KAITO Và Que Kem\".)",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 2,
+    "atk": 500,
+    "def": 500
+   },
+   "origin": "Wonderland SEKAI KAITO: https://www.pinterest.com/pin/wonderland-sekai-kaito--928586016900514105/",
+   "candidates": [
+    {
+     "file": "kaito-sekai-xu-so-dieu-ky-1.webp",
+     "url": "https://i.pinimg.com/736x/d1/76/3b/d1763b23919b41cb5677b605b73902a1.jpg",
+     "page": "https://www.pinterest.com/pin/wonderland-sekai-kaito--928586016900514105/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/wonderland-sekai-kaito--928586016900514105/",
+     "width": 600,
+     "height": 824,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76762,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-sekai-trong-rong",
+   "code": "PJ17",
+   "name": "Miku Sekai Trống Rỗng",
+   "meme": "Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "miku-sekai-trong-rong",
+    "name": "Miku Sekai Trống Rỗng",
+    "tags": [
+     "sekai",
+     "niigo",
+     "vocaloid"
+    ],
+    "text": "Khi ở mộ: có thể loại bỏ lá này cùng 1 quái niigo trong mộ để thêm 1 Phép Sekai từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 1,
+    "atk": 200,
+    "def": 200
+   },
+   "origin": "Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/",
+   "candidates": [
+    {
+     "file": "miku-sekai-trong-rong-1.webp",
+     "url": "https://i.pinimg.com/originals/09/6b/47/096b47f0263062a53547444405e0d68f.jpg",
+     "page": "https://es.pinterest.com/pin/1063694005740852321/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://es.pinterest.com/pin/1063694005740852321/",
+     "width": 1152,
+     "height": 2048,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 249544,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "live-ca-unit-len-san-khau",
+   "code": "PJ18",
+   "name": "Live! Cả Unit Lên Sân Khấu",
+   "meme": "Key visual Connect Live, kỷ niệm 3 năm: https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "live-ca-unit-len-san-khau",
+    "name": "Live! Cả Unit Lên Sân Khấu",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 tag unit. Triệu hồi đặc biệt tối đa 2 quái khác tên mang tag đó từ tay và/hoặc mộ; trong số đó, 1 Virtual Singer có thể lấy từ bộ. Lượt này các quái đó chỉ dùng được làm nguyên liệu Synchro, và bạn chỉ được triệu hồi từ Extra Deck quái Synchro Sekai.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Key visual Connect Live, kỷ niệm 3 năm: https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/",
+   "candidates": [
+    {
+     "file": "live-ca-unit-len-san-khau-1.webp",
+     "url": "https://i.pinimg.com/originals/a4/35/43/a4354391f7ddd31a4446fbf94f179023.jpg",
+     "page": "https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/",
+     "width": 1200,
+     "height": 850,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 203366,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "event-cay-rank-xuyen-dem",
+   "code": "PJ19",
+   "name": "Event: Cày Rank Xuyên Đêm",
+   "meme": "\"Grind gigi when\" (cày event): https://www.pinterest.com/pin/989877193098662155/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "event-cay-rank-xuyen-dem",
+    "name": "Event: Cày Rank Xuyên Đêm",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Mỗi khi bạn kích hoạt lá hoặc hiệu ứng Sekai: đặt 1 Combo lên lá này. Khi quái Sekai của bạn bị phá bởi chiến đấu: bỏ hết Combo (\"rớt combo\"). Full Combo (từ 5 Combo): quái Sekai +500 ATK. 1 lần/lượt: bỏ 7 Combo; bốc 2 lá.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "\"Grind gigi when\" (cày event): https://www.pinterest.com/pin/989877193098662155/",
+   "candidates": [
+    {
+     "file": "event-cay-rank-xuyen-dem-1.webp",
+     "url": "https://i.pinimg.com/originals/83/53/60/8353607ae6baaa683abff857a62a0255.jpg",
+     "page": "https://www.pinterest.com/pin/989877193098662155/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/989877193098662155/",
+     "width": 1167,
+     "height": 1778,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 169538,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gacha-lech",
+   "code": "PJ20",
+   "name": "Gacha Lệch",
+   "meme": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "gacha-lech",
+    "name": "Gacha Lệch",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Trả 1000 LP (\"đổ hết đá\"). Lật 3 lá trên cùng bộ: thêm mọi quái Sekai trong số đó lên tay, gửi phần còn lại xuống mộ. Nếu không có quái Sekai nào (\"lệch rate\"): bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
+   "candidates": [],
+   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "failed": []
+  },
+  {
+   "id": "rot-combo-o-not-cuoi",
+   "code": "PJ21",
+   "name": "Rớt Combo Ở Nốt Cuối",
+   "meme": "\"pjsk but every combo break Emu comes on screen\": https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "rot-combo-o-not-cuoi",
+    "name": "Rớt Combo Ở Nốt Cuối",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Kích hoạt khi một chuỗi từ 2 mắt xích trở lên đã giải quyết xong: đối thủ mất 400 LP cho mỗi mắt xích họ đã thêm vào chuỗi đó (\"trượt nốt cuối\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"pjsk but every combo break Emu comes on screen\": https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/",
+   "candidates": [
+    {
+     "file": "rot-combo-o-not-cuoi-1.webp",
+     "url": "https://i.pinimg.com/originals/77/09/b2/7709b23cb6ef16fa23a5475b431210ad.jpg",
+     "page": "https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53282,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "all-perfect",
+   "code": "PJ22",
+   "name": "All Perfect!",
+   "meme": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "all-perfect",
+    "name": "All Perfect!",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chỉ dùng khi đang Full Combo và lượt này chưa rớt combo. Bỏ hết Combo; cứ 3 Combo bỏ ra thì phá 1 lá đối thủ điều khiển, tối đa 2 lá.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "choi-ngon-cai-hay-ngon-tro",
+   "code": "PJ23",
+   "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+   "meme": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "choi-ngon-cai-hay-ngon-tro",
+    "name": "Chơi Ngón Cái Hay Ngón Trỏ?",
+    "tags": [
+     "sekai"
+    ],
+    "text": "Chọn 1. Ngón cái: đặt 1 Combo, 1 quái Sekai +300 ATK tới hết lượt. Ngón trỏ (cần từ 3 Combo): 1 quái Sekai được tấn công thêm 1 lần lượt này.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "candidates": [],
+   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "failed": []
+  },
+  {
+   "id": "leo-need-ready-steady",
+   "code": "PJ-E1",
+   "name": "Leo/need: Ready Steady",
+   "meme": "\"Ready Steady\" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "leo-need-ready-steady",
+    "name": "Leo/need: Ready Steady",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Lớp Học\" + 1+ quái leoneed không phải Tuner. Khi được Synchro Summon: thêm 1 lá leoneed hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái leoneed khác không bị phá bởi hiệu ứng.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "origin": "\"Ready Steady\" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/",
+   "candidates": [
+    {
+     "file": "leo-need-ready-steady-1.webp",
+     "url": "https://i.pinimg.com/originals/77/d2/46/77d2468727e54ac37a60e0858b1f0349.jpg",
+     "page": "https://www.pinterest.com/pin/583145851745584234/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/583145851745584234/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33848,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "more-more-jump-than-tuong-dung-day",
+   "code": "PJ-E2",
+   "name": "MORE MORE JUMP!: Thần Tượng Đứng Dậy",
+   "meme": "MORE MORE JUMP!: https://www.pinterest.com/pin/more-more-jump--132715520263298991/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "more-more-jump-than-tuong-dung-day",
+    "name": "MORE MORE JUMP!: Thần Tượng Đứng Dậy",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Sân Khấu\" + 1+ quái mmj không phải Tuner. 1 lần/lượt: khi một quái mmj khác của bạn bị phá, hồi 1000 LP rồi bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2400,
+    "def": 2400
+   },
+   "origin": "MORE MORE JUMP!: https://www.pinterest.com/pin/more-more-jump--132715520263298991/",
+   "candidates": [
+    {
+     "file": "more-more-jump-than-tuong-dung-day-1.webp",
+     "url": "https://i.pinimg.com/originals/34/a3/b7/34a3b77f4c0174b2392c1048805aa752.jpg",
+     "page": "https://www.pinterest.com/pin/more-more-jump--132715520263298991/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/more-more-jump--132715520263298991/",
+     "width": 736,
+     "height": 981,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 203816,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vivid-bad-squad-vuot-qua-rad-weekend",
+   "code": "PJ-E3",
+   "name": "Vivid BAD SQUAD: Vượt Qua RAD WEEKEND",
+   "meme": "Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "vivid-bad-squad-vuot-qua-rad-weekend",
+    "name": "Vivid BAD SQUAD: Vượt Qua RAD WEEKEND",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Đường Phố\" + 1+ quái vbs không phải Tuner. Lá này +200 ATK cho mỗi Combo. Khi đang Full Combo: được tấn công 2 lần mỗi Battle Phase.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2600,
+    "def": 2000
+   },
+   "origin": "Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "wonderlands-showtime-show-phai-tiep-tuc",
+   "code": "PJ-E4",
+   "name": "Wonderlands×Showtime: Show Phải Tiếp Tục",
+   "meme": "Wonderlands×Showtime: https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "wonderlands-showtime-show-phai-tiep-tuc",
+    "name": "Wonderlands×Showtime: Show Phải Tiếp Tục",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"KAITO Sekai Xứ Sở Diệu Kỳ\" + 1+ quái wxs không phải Tuner. 1 lần/lượt: chọn 1 quái của đối thủ; tới hết lượt kế tiếp của đối thủ, nó không thể tấn công (\"ngồi xem show\"), rồi đặt 1 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2200
+   },
+   "origin": "Wonderlands×Showtime: https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+   "candidates": [
+    {
+     "file": "wonderlands-showtime-show-phai-tiep-tuc-1.webp",
+     "url": "https://i.pinimg.com/originals/c6/74/d7/c674d7c721c2873b83b52eeec98d3bf2.jpg",
+     "page": "https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/wonderland-x-showtime--58898707619430593/",
+     "width": 1102,
+     "height": 565,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87490,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "25-ji-nightcord-de-bai-hat-cuu-roi",
+   "code": "PJ-E5",
+   "name": "25-ji, Nightcord de.: Bài Hát Cứu Rỗi",
+   "meme": "25-ji, Nightcord de. (phát hành nhạc lúc \"25 giờ\"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "25-ji-nightcord-de-bai-hat-cuu-roi",
+    "name": "25-ji, Nightcord de.: Bài Hát Cứu Rỗi",
+    "tags": [
+     "sekai"
+    ],
+    "text": "\"Miku Sekai Trống Rỗng\" + 1+ quái niigo không phải Tuner. Nhanh (1 lần/lượt): vô hiệu hiệu ứng của 1 quái đối thủ. Nếu đang Full Combo: phá quái đó luôn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2400,
+    "def": 2000
+   },
+   "origin": "25-ji, Nightcord de. (phát hành nhạc lúc \"25 giờ\"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+   "candidates": [
+    {
+     "file": "25-ji-nightcord-de-bai-hat-cuu-roi-1.webp",
+     "url": "https://i.pinimg.com/736x/47/ac/77/47ac77f4ca8059302b0d02280d32ca76.jpg",
+     "page": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51326,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "honami-cham-ca-nhom",
+   "code": "PJ24",
+   "name": "Honami Chăm Cả Nhóm",
+   "meme": "\"silly BABY HONAMI\": https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "honami-cham-ca-nhom",
+    "name": "Honami Chăm Cả Nhóm",
+    "tags": [
+     "sekai",
+     "leoneed"
+    ],
+    "text": "Khi được triệu hồi: hồi 500 LP. Nếu bạn đang có từ 3 Combo: đặt thêm 1 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1400
+   },
+   "origin": "\"silly BABY HONAMI\": https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/",
+   "candidates": [
+    {
+     "file": "honami-cham-ca-nhom-1.webp",
+     "url": "https://i.pinimg.com/originals/6e/3b/54/6e3b54e9a5a18325bfa1002886b6c0c8.jpg",
+     "page": "https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 95124,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shiho-lanh-lung",
+   "code": "PJ25",
+   "name": "Shiho Lạnh Lùng",
+   "meme": "Hinomori Shiho: https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "shiho-lanh-lung",
+    "name": "Shiho Lạnh Lùng",
+    "tags": [
+     "sekai",
+     "leoneed"
+    ],
+    "text": "Hiệu ứng của đối thủ không thể đổi thế của lá này. Quái leoneed được Synchro Summon bằng lá này +500 ATK.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "Hinomori Shiho: https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/",
+   "candidates": [
+    {
+     "file": "shiho-lanh-lung-1.webp",
+     "url": "https://i.pinimg.com/originals/21/0b/13/210b133ce788ae22ed5be59e8561f0d7.jpg",
+     "page": "https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 171720,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "minori-khong-bao-gio-bo-cuoc",
+   "code": "PJ26",
+   "name": "Minori Không Bao Giờ Bỏ Cuộc",
+   "meme": "\"shizuku & minori project sekai meme\": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "minori-khong-bao-gio-bo-cuoc",
+    "name": "Minori Không Bao Giờ Bỏ Cuộc",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Khi lá này sắp bị phá: có thể bỏ 3 Combo thay thế (\"chưa bỏ cuộc đâu\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100
+   },
+   "origin": "\"shizuku & minori project sekai meme\": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "haruka-idol-hoan-hao",
+   "code": "PJ27",
+   "name": "Haruka, Idol Hoàn Hảo",
+   "meme": "Kiritani Haruka: https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "haruka-idol-hoan-hao",
+    "name": "Haruka, Idol Hoàn Hảo",
+    "tags": [
+     "sekai",
+     "mmj"
+    ],
+    "text": "Mỗi khi đối thủ kích hoạt hiệu ứng chọn quái mmj của bạn làm mục tiêu: đặt 1 Combo (\"fan theo dõi từng bước\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1400
+   },
+   "origin": "Kiritani Haruka: https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/",
+   "candidates": [
+    {
+     "file": "haruka-idol-hoan-hao-1.webp",
+     "url": "https://i.pinimg.com/736x/37/42/f0/3742f044a92315b90419217cd7878e5e.jpg",
+     "page": "https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87198,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kohane-buon-ngu",
+   "code": "PJ28",
+   "name": "Kohane Buồn Ngủ",
+   "meme": "\"kohane pjsk sleepy meme\": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "kohane-buon-ngu",
+    "name": "Kohane Buồn Ngủ",
+    "tags": [
+     "sekai",
+     "vbs"
+    ],
+    "text": "Ở End Phase: nếu lượt này lá này không tấn công, đặt 1 Combo (\"ngủ gật mà vẫn tập\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 800,
+    "def": 1400
+   },
+   "origin": "\"kohane pjsk sleepy meme\": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "an-shiraishi",
+   "code": "PJ29",
+   "name": "An Shiraishi",
+   "meme": "\"An Shiraishi meme\": https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "an-shiraishi",
+    "name": "An Shiraishi",
+    "tags": [
+     "sekai",
+     "vbs"
+    ],
+    "text": "Khi lá này gây sát thương chiến đấu: đặt 2 Combo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "origin": "\"An Shiraishi meme\": https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
+   "candidates": [
+    {
+     "file": "an-shiraishi-1.webp",
+     "url": "https://i.pinimg.com/736x/0f/9c/b7/0f9cb7cf565fec95effed3435b676b69.jpg",
+     "page": "https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
+     "width": 736,
+     "height": 981,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65480,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ena-chup-selfie",
+   "code": "PJ30",
+   "name": "Ena Chụp Selfie",
+   "meme": "Shinonome Ena (chưa chắc đúng cảnh selfie): https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "ena-chup-selfie",
+    "name": "Ena Chụp Selfie",
+    "tags": [
+     "sekai",
+     "niigo"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Phép Sekai từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Shinonome Ena (chưa chắc đúng cảnh selfie): https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+   "candidates": [
+    {
+     "file": "ena-chup-selfie-1.webp",
+     "url": "https://i.pinimg.com/originals/84/e3/dc/84e3dce1311172a3746984c59c646f1a.jpg",
+     "page": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+     "width": 960,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 62256,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mizuki-giu-bi-mat",
+   "code": "PJ31",
+   "name": "Mizuki Giữ Bí Mật",
+   "meme": "\"mizuki akiyama meme pjsk\": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/",
+   "system": "Project Sekai",
+   "file": "expansion-11.md",
+   "view": {
+    "id": "mizuki-giu-bi-mat",
+    "name": "Mizuki Giữ Bí Mật",
+    "tags": [
+     "sekai",
+     "niigo"
+    ],
+    "text": "Lá này có thể được Triệu hồi Thường ở thế úp. Khi được lật ngửa: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200
+   },
+   "origin": "\"mizuki akiyama meme pjsk\": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  }
+ ]
+}

@@ -1,0 +1,1296 @@
+{
+ "cards": [
+  {
+   "id": "ehe-te-nandayo",
+   "code": "GI1",
+   "name": "Ehe Te Nandayo?!",
+   "meme": "Câu cửa miệng \"Ehe te nandayo?\" của Paimon: https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "ehe-te-nandayo",
+    "name": "Ehe Te Nandayo?!",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "Paimon. Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được triệu hồi, thêm 1 quái Genshin 4 sao từ bộ lên tay. Khi bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công.",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "Câu cửa miệng \"Ehe te nandayo?\" của Paimon: https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+   "candidates": [
+    {
+     "file": "ehe-te-nandayo-1.webp",
+     "url": "https://i.pinimg.com/originals/d2/95/a2/d295a2ed1c85c469a13aa333141b52b0.jpg",
+     "page": "https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/ehe-te-nandayo--746330969532484830/",
+     "width": 977,
+     "height": 1006,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 65058,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "paimon-khong-phai-luong-thuc-khan-cap",
+   "code": "GI2",
+   "name": "Paimon Không Phải Lương Thực Khẩn Cấp!",
+   "meme": "\"Paimon is NOT emergency food\": https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "paimon-khong-phai-luong-thuc-khan-cap",
+    "name": "Paimon Không Phải Lương Thực Khẩn Cấp!",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Gửi \"Ehe Te Nandayo?!\" từ tay hoặc sân của bạn xuống mộ: hồi 2000 LP (\"ăn khẩn cấp\"). Khi lá này ở mộ: có thể loại bỏ nó để trả \"Ehe Te Nandayo?!\" từ mộ về tay (\"Paimon không phải đồ ăn!\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Paimon is NOT emergency food\": https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+   "candidates": [
+    {
+     "file": "paimon-khong-phai-luong-thuc-khan-cap-1.webp",
+     "url": "https://i.pinimg.com/originals/f5/de/cd/f5decda514aa084e1e8c689268bd865f.jpg",
+     "page": "https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/paimon-is-not-emergency-food--187743878207437523/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32488,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ehe-venti",
+   "code": "GI3",
+   "name": "Ehe~ (Venti)",
+   "meme": "Venti \"Ehe\": https://www.pinterest.com/pin/791296597067162501/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "ehe-venti",
+    "name": "Ehe~ (Venti)",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công: trả lá này về tay, rồi đặt Dấu Phong lên quái tấn công (\"ehe~\").",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "origin": "Venti \"Ehe\": https://www.pinterest.com/pin/791296597067162501/",
+   "candidates": [
+    {
+     "file": "ehe-venti-1.webp",
+     "url": "https://i.pinimg.com/originals/4d/aa/85/4daa85e65044066f7d94defaf77f61c1.jpg",
+     "page": "https://www.pinterest.com/pin/791296597067162501/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/791296597067162501/",
+     "width": 811,
+     "height": 547,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68540,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "zhongli-quen-mang-mora",
+   "code": "GI4",
+   "name": "Zhongli Quên Mang Mora",
+   "meme": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "zhongli-quen-mang-mora",
+    "name": "Zhongli Quên Mang Mora",
+    "tags": [
+     "genshin",
+     "geo"
+    ],
+    "text": "Khi ở thế thủ, lá này không bị phá bởi chiến đấu (\"khiên ngọc\"). 1 lần/lượt: nếu bạn điều khiển \"Childe Bao Hết\", bốc 1 lá (\"ghi nợ cho Childe\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1500
+   },
+   "origin": "\"I'm just as broke as Zhongli\": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "childe-bao-het",
+   "code": "GI5",
+   "name": "Childe Bao Hết",
+   "meme": "Childe \"hối lộ\" Zhongli bằng tiền: https://id.pinterest.com/pin/705024516670065593/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "childe-bao-het",
+    "name": "Childe Bao Hết",
+    "tags": [
+     "genshin",
+     "hydro"
+    ],
+    "text": "1 lần/lượt: trả 500 LP; bốc 1 lá (\"Childe trả tiền\"). Nếu bạn điều khiển \"Zhongli Quên Mang Mora\": không cần trả LP.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "origin": "Childe \"hối lộ\" Zhongli bằng tiền: https://id.pinterest.com/pin/705024516670065593/",
+   "candidates": [
+    {
+     "file": "childe-bao-het-1.webp",
+     "url": "https://i.pinimg.com/originals/df/6e/69/df6e694d1ba19b61741086b126584dba.jpg",
+     "page": "https://id.pinterest.com/pin/705024516670065593/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://id.pinterest.com/pin/705024516670065593/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 72854,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hop-dong-cua-morax",
+   "code": "GI6",
+   "name": "Hợp Đồng Của Morax",
+   "meme": "Meme \"việc làm thật\" của Zhongli (khớp lỏng): https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "hop-dong-cua-morax",
+    "name": "Hợp Đồng Của Morax",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Lần đầu mỗi lượt đối thủ kích hoạt lá thuộc loại đó lần thứ 2: họ mất 500 LP (\"phá khế ước thì chịu phạt\"; tối đa 1 lần mỗi lượt).",
+    "kind": "trap",
+    "subtype": "continuous"
+   },
+   "origin": "Meme \"việc làm thật\" của Zhongli (khớp lỏng): https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+   "candidates": [
+    {
+     "file": "hop-dong-cua-morax-1.webp",
+     "url": "https://i.pinimg.com/originals/79/19/85/7919851e623268a64cc29a9ae5992d7d.jpg",
+     "page": "https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/",
+     "width": 986,
+     "height": 1753,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 31684,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thien-tinh",
+   "code": "GI7",
+   "name": "Thiên Tinh!",
+   "meme": "Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "thien-tinh",
+    "name": "Thiên Tinh!",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái geo. Phá 1 quái của đối thủ (\"thiên thạch rơi\").",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+   "candidates": [
+    {
+     "file": "thien-tinh-1.webp",
+     "url": "https://i.pinimg.com/originals/06/91/c2/0691c2d7e8e25a336829b49329f22489.jpg",
+     "page": "https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/",
+     "width": 735,
+     "height": 258,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25940,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "boo-tao",
+   "code": "GI8",
+   "name": "Boo Tao",
+   "meme": "\"Boo Tao\": https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "boo-tao",
+    "name": "Boo Tao",
+    "tags": [
+     "genshin",
+     "pyro"
+    ],
+    "text": "Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Mỗi khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK (\"khách hàng mới\"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK.",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 600
+   },
+   "origin": "\"Boo Tao\": https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/",
+   "candidates": [
+    {
+     "file": "boo-tao-1.webp",
+     "url": "https://i.pinimg.com/originals/49/28/df/4928dfdba2065897394b6ce3ed5158e1.jpg",
+     "page": "https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 68870,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "musou-no-hitotachi",
+   "code": "GI9",
+   "name": "Musou No Hitotachi",
+   "meme": "\"Venti trộm chiêu Musou no Hitotachi của Raiden\": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "musou-no-hitotachi",
+    "name": "Musou No Hitotachi",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái electro. Phá 1 quái của đối thủ đang có Dấu nguyên tố. Nếu bạn điều khiển \"Raiden Shogun, Lôi Thần\": phá 1 lá bất kỳ thay vì quái có Dấu.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Venti trộm chiêu Musou no Hitotachi của Raiden\": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+   "candidates": [
+    {
+     "file": "musou-no-hitotachi-1.webp",
+     "url": "https://i.pinimg.com/originals/e6/c7/a8/e6c7a8ed3de917dae8dcfed299d6398c.jpg",
+     "page": "https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14318,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nahida-biet-het-lore",
+   "code": "GI10",
+   "name": "Nahida Biết Hết Lore",
+   "meme": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-biet-het-lore",
+    "name": "Nahida Biết Hết Lore",
+    "tags": [
+     "genshin",
+     "dendro"
+    ],
+    "text": "Khi được triệu hồi: xem tay đối thủ (\"đọc suy nghĩ\"), rồi đặt Dấu Thảo lên 1 quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "\"Nahida knows all the lore\": https://www.pinterest.com/pin/681239881168609462/",
+   "candidates": [
+    {
+     "file": "nahida-biet-het-lore-1.webp",
+     "url": "https://i.pinimg.com/originals/57/62/6a/57626a02b1b9a31e3e2363cbfce6e9a2.jpg",
+     "page": "https://www.pinterest.com/pin/681239881168609462/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/681239881168609462/",
+     "width": 288,
+     "height": 512,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20684,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "furina-khoc",
+   "code": "GI11",
+   "name": "Furina Khóc",
+   "meme": "Furina (khớp lỏng; card-images cần tìm cảnh khóc): https://www.pinterest.com/pin/furina--93168286035516413/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "furina-khoc",
+    "name": "Furina Khóc",
+    "tags": [
+     "genshin",
+     "hydro"
+    ],
+    "text": "1 lần/lượt: khi bạn nhận sát thương, đặt Dấu Thủy lên mọi quái của đối thủ chưa có Dấu (\"khóc như mưa\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "Furina (khớp lỏng; card-images cần tìm cảnh khóc): https://www.pinterest.com/pin/furina--93168286035516413/",
+   "candidates": [
+    {
+     "file": "furina-khoc-1.webp",
+     "url": "https://i.pinimg.com/736x/b6/a8/62/b6a8626e7c02f7381f9b19e9f620d50c.jpg",
+     "page": "https://www.pinterest.com/pin/furina--93168286035516413/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/furina--93168286035516413/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45460,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "neuvillette-buon-thi-troi-mua",
+   "code": "GI12",
+   "name": "Neuvillette Buồn Thì Trời Mưa",
+   "meme": "\"I am sorry Neuvillette, but we really need rain\": https://in.pinterest.com/pin/931963716647304207/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "neuvillette-buon-thi-troi-mua",
+    "name": "Neuvillette Buồn Thì Trời Mưa",
+    "tags": [
+     "genshin",
+     "hydro"
+    ],
+    "text": "Khi lá này ngửa trên sân: quái của đối thủ chưa có Dấu được coi như có Dấu Thủy (\"trời mưa\"). Quái hydro khác của bạn không gắn được Dấu lên quái đối thủ.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1300
+   },
+   "origin": "\"I am sorry Neuvillette, but we really need rain\": https://in.pinterest.com/pin/931963716647304207/",
+   "candidates": [
+    {
+     "file": "neuvillette-buon-thi-troi-mua-1.webp",
+     "url": "https://i.pinimg.com/originals/cb/e5/89/cbe58925027a657e04066275403b234d.jpg",
+     "page": "https://in.pinterest.com/pin/931963716647304207/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/931963716647304207/",
+     "width": 1317,
+     "height": 1069,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 60758,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kaeya-lai-treu-diluc",
+   "code": "GI13",
+   "name": "Kaeya Lại Trêu Diluc",
+   "meme": "\"Kaeya and Diluc meme\": https://www.pinterest.com/pin/838373286890501345/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "kaeya-lai-treu-diluc",
+    "name": "Kaeya Lại Trêu Diluc",
+    "tags": [
+     "genshin",
+     "cryo"
+    ],
+    "text": "Nếu bạn điều khiển \"Diluc Chủ Tửu Trang\": lá này +400 ATK. Khi lá này tấn công một quái có Dấu Thủy: gây Đóng Băng mà không cần bỏ Dấu.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "\"Kaeya and Diluc meme\": https://www.pinterest.com/pin/838373286890501345/",
+   "candidates": [
+    {
+     "file": "kaeya-lai-treu-diluc-1.webp",
+     "url": "https://i.pinimg.com/originals/ba/0e/83/ba0e830ccd89694f5be6a8bc470de8b0.jpg",
+     "page": "https://www.pinterest.com/pin/838373286890501345/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/838373286890501345/",
+     "width": 1200,
+     "height": 1198,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 87860,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "diluc-chu-tuu-trang",
+   "code": "GI14",
+   "name": "Diluc Chủ Tửu Trang",
+   "meme": "Diluc, chủ tửu trang Dawn Winery: https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "diluc-chu-tuu-trang",
+    "name": "Diluc Chủ Tửu Trang",
+    "tags": [
+     "genshin",
+     "pyro"
+    ],
+    "text": "Có thể Triệu hồi Thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1400
+   },
+   "origin": "Diluc, chủ tửu trang Dawn Winery: https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+   "candidates": [
+    {
+     "file": "diluc-chu-tuu-trang-1.webp",
+     "url": "https://i.pinimg.com/736x/9c/9c/c0/9c9cc05bfb181565677e502a3b2da37b.jpg",
+     "page": "https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/dawn-winery--825566175464370198/",
+     "width": 736,
+     "height": 368,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73196,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "klee-nem-bom-nay-nay",
+   "code": "GI15",
+   "name": "Klee Ném Bom Nảy Nảy",
+   "meme": "\"Klee Bomb (Jumpy Dumpty)\": https://www.pinterest.com/pin/1098596902821735325/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "klee-nem-bom-nay-nay",
+    "name": "Klee Ném Bom Nảy Nảy",
+    "tags": [
+     "genshin",
+     "pyro"
+    ],
+    "text": "Khi được triệu hồi: gây 300 sát thương cho đối thủ, rồi đặt Dấu Hỏa lên 1 quái của đối thủ. (Không dùng counter Bom.)",
+    "kind": "monster",
+    "attribute": "lua",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 800
+   },
+   "origin": "\"Klee Bomb (Jumpy Dumpty)\": https://www.pinterest.com/pin/1098596902821735325/",
+   "candidates": [
+    {
+     "file": "klee-nem-bom-nay-nay-1.webp",
+     "url": "https://i.pinimg.com/originals/1c/ea/83/1cea83b27c3b3ca52d71e3965b8b03d8.jpg",
+     "page": "https://www.pinterest.com/pin/1098596902821735325/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1098596902821735325/",
+     "width": 2457,
+     "height": 2456,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 60550,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "long-qiqi-den-pha-50-50-cua-ban",
+   "code": "GI16",
+   "name": "Long Qiqi Đến Phá 50/50 Của Bạn",
+   "meme": "\"long qiqi is here to ruin your 50/50\": https://www.pinterest.com/pin/long-qiqi-is-here-to-ruin-your-5050-in-2024--437834395042133322/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "long-qiqi-den-pha-50-50-cua-ban",
+    "name": "Long Qiqi Đến Phá 50/50 Của Bạn",
+    "tags": [
+     "genshin",
+     "cryo"
+    ],
+    "text": "Khi \"Cầu Nguyện\" của bạn lật ra một lá không phải lá Genshin: triệu hồi đặc biệt lá này từ bộ (\"lệch 50/50\"). Khi lá này rời sân: đối thủ chọn 1 lá ngẫu nhiên trên tay bạn, bạn gửi lá đó xuống mộ (\"Qiqi… quên rồi\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1800
+   },
+   "origin": "\"long qiqi is here to ruin your 50/50\": https://www.pinterest.com/pin/long-qiqi-is-here-to-ruin-your-5050-in-2024--437834395042133322/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "hilichurl",
+   "code": "GI17",
+   "name": "Hilichurl",
+   "meme": "\"Genshin Impact Hilichurl Meme\": https://de.pinterest.com/pin/genshin-impact-hilichurl-meme--838373286887056236/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "hilichurl",
+    "name": "Hilichurl",
+    "tags": [
+     "genshin",
+     "geo",
+     "hoi-ae"
+    ],
+    "text": "Lá này cũng là quái Hội Anh Em. Nếu bạn điều khiển \"Hilichurl\" khác: triệu hồi đặc biệt 1 \"Hilichurl\" từ tay (\"Ya! Mita!\"). Khi làm nguyên liệu Xyz cho quái Genshin hoặc quái Hội Anh Em, lá này được tính là 4 sao. Liên kết Genshin × Hội Anh Em.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 800,
+    "def": 600
+   },
+   "origin": "\"Genshin Impact Hilichurl Meme\": https://de.pinterest.com/pin/genshin-impact-hilichurl-meme--838373286887056236/",
+   "candidates": [
+    {
+     "file": "hilichurl-1.webp",
+     "url": "https://i.pinimg.com/originals/e6/20/7c/e6207c50eb1dce0df897814d2c59537b.jpg",
+     "page": "https://de.pinterest.com/pin/genshin-impact-hilichurl-meme--838373286887056236/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://de.pinterest.com/pin/genshin-impact-hilichurl-meme--838373286887056236/",
+     "width": 1386,
+     "height": 1732,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 153656,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cau-nguyen",
+   "code": "GI18",
+   "name": "Cầu Nguyện",
+   "meme": "\"primogem supremacy\": https://www.pinterest.com/pin/primogem-supremacy--579275570849567386/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "cau-nguyen",
+    "name": "Cầu Nguyện",
+    "tags": [
+     "genshin"
+    ],
+    "text": "1 lần/lượt: trả 500 LP (\"tiêu Nguyên Thạch\"), rồi lật lá trên cùng bộ. Quái Genshin: thêm lên tay; nếu bạn có quái Xyz Genshin đang chứa lá cùng tên, gắn lá vừa lật vào quái đó làm nguyên liệu thay vì thêm lên tay (\"ra bản trùng → lên cung mệnh\"). Lá khác: gửi xuống mộ, đặt 1 Pity lên lá này. Đủ 9 Pity: bỏ hết Pity; thêm 1 quái Genshin bất kỳ từ bộ lên tay (\"bảo hiểm\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"primogem supremacy\": https://www.pinterest.com/pin/primogem-supremacy--579275570849567386/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep",
+   "code": "GI19",
+   "name": "Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp",
+   "meme": "\"i lost the 50/50 to diluc (my archnemesis)…\": https://uk.pinterest.com/pin/i-lost-the-5050-to-diluc-my-archnemisis-and-then-did-a-single-pull-and-neuvi-came-home-in-2024--580823683225222980/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep",
+    "name": "Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Tung 1 đồng xu. Ngửa: thêm 1 quái Genshin bất kỳ từ bộ lên tay. Sấp: thêm \"Diluc Chủ Tửu Trang\" hoặc \"Long Qiqi Đến Phá 50/50 Của Bạn\" từ bộ lên tay, rồi đặt 2 Pity lên \"Cầu Nguyện\".",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"i lost the 50/50 to diluc (my archnemesis)…\": https://uk.pinterest.com/pin/i-lost-the-5050-to-diluc-my-archnemisis-and-then-did-a-single-pull-and-neuvi-came-home-in-2024--580823683225222980/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "genshin-khong-phai-ban-sao-zelda",
+   "code": "GI20",
+   "name": "Genshin Không Phải Bản Sao Zelda",
+   "meme": "\"Man breaks PS4 to protest Genshin Impact for copying Breath of the Wild\": https://www.pinterest.com/pin/837247386960569357/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "genshin-khong-phai-ban-sao-zelda",
+    "name": "Genshin Không Phải Bản Sao Zelda",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi đối thủ triệu hồi một quái có cùng số sao với một quái Genshin của bạn (\"bản sao\"): quái Genshin đó +ATK bằng ATK của quái kia, tới hết lượt (\"bản gốc vẫn hơn\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"Man breaks PS4 to protest Genshin Impact for copying Breath of the Wild\": https://www.pinterest.com/pin/837247386960569357/",
+   "candidates": [
+    {
+     "file": "genshin-khong-phai-ban-sao-zelda-1.webp",
+     "url": "https://i.pinimg.com/originals/04/fb/87/04fb872fabfc38d74e7d48fc4ef442c0.jpg",
+     "page": "https://www.pinterest.com/pin/837247386960569357/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/837247386960569357/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88986,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cocogoat-tang-ca",
+   "code": "GI21",
+   "name": "Cocogoat Tăng Ca",
+   "meme": "Ganyu, biệt danh Cocogoat: https://in.pinterest.com/pin/784400460108067257/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "cocogoat-tang-ca",
+    "name": "Cocogoat Tăng Ca",
+    "tags": [
+     "genshin",
+     "cryo",
+     "tong-tai"
+    ],
+    "text": "Ganyu, thư ký của Thất Tinh. Lá này cũng là quái Tổng Tài (\"thư ký\"). Khi lá này bị tế để Tribute Summon: thêm 1 Phép/Bẫy từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ (\"bàn giao việc trước khi tan ca\"). Khi bị chọn làm mục tiêu tấn công: đặt Dấu Băng lên quái tấn công. Liên kết Genshin × Tổng Tài.",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "Ganyu, biệt danh Cocogoat: https://in.pinterest.com/pin/784400460108067257/",
+   "candidates": [
+    {
+     "file": "cocogoat-tang-ca-1.webp",
+     "url": "https://i.pinimg.com/originals/2d/67/76/2d6776bcb4fef10fa1867efc9122f479.jpg",
+     "page": "https://in.pinterest.com/pin/784400460108067257/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/784400460108067257/",
+     "width": 1325,
+     "height": 2001,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 236446,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rex-lapis-nham-than",
+   "code": "GI-E1",
+   "name": "Rex Lapis, Nham Thần",
+   "meme": "\"Zhongli is Rex Lapis\": https://www.pinterest.com/pin/123637952260294452/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "rex-lapis-nham-than",
+    "name": "Rex Lapis, Nham Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] Quái Genshin khác của bạn không bị phá lần đầu mỗi lượt. [C4] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ, các quái còn lại của họ không thể tấn công tới hết lượt kế tiếp. [C6] Mỗi phản ứng của bạn cũng gây Kết Tinh.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2400,
+    "def": 3000
+   },
+   "origin": "\"Zhongli is Rex Lapis\": https://www.pinterest.com/pin/123637952260294452/",
+   "candidates": [
+    {
+     "file": "rex-lapis-nham-than-1.webp",
+     "url": "https://i.pinimg.com/originals/5c/d7/fe/5cd7fe5e9d24246a4d711f4a9941a4fc.jpg",
+     "page": "https://www.pinterest.com/pin/123637952260294452/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/123637952260294452/",
+     "width": 1000,
+     "height": 3734,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 82104,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "raiden-shogun-loi-than",
+   "code": "GI-E2",
+   "name": "Raiden Shogun, Lôi Thần",
+   "meme": "\"Raiden Shogun Musou no Hitotachi\": https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "raiden-shogun-loi-than",
+    "name": "Raiden Shogun, Lôi Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ đang có Dấu. [C4] Lá này được tấn công 2 lần mỗi Battle Phase. [C6] Hiệu ứng của đối thủ không thể chọn lá này làm mục tiêu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2600,
+    "def": 2000
+   },
+   "origin": "\"Raiden Shogun Musou no Hitotachi\": https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+   "candidates": [
+    {
+     "file": "raiden-shogun-loi-than-1.webp",
+     "url": "https://i.pinimg.com/originals/b0/56/93/b05693651b86d7627a2bbfa6fb5e6527.jpg",
+     "page": "https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/raiden-shogun-musou-no-hitotachi--962785226571106314/",
+     "width": 736,
+     "height": 460,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39704,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "barbatos-phong-than",
+   "code": "GI-E3",
+   "name": "Barbatos, Phong Thần",
+   "meme": "Bộ Bảy Archon: https://www.pinterest.com/pin/768637861452346550/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "barbatos-phong-than",
+    "name": "Barbatos, Phong Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: gây Khuếch Tán lên 1 quái đối thủ đang có Dấu, không cần tấn công. [C4] 1 lần/lượt: tách 1 nguyên liệu; trả 1 quái của đối thủ về tay. [C6] Quái anemo của bạn không bị phá bởi chiến đấu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2300,
+    "def": 2100
+   },
+   "origin": "Bộ Bảy Archon: https://www.pinterest.com/pin/768637861452346550/",
+   "candidates": [
+    {
+     "file": "barbatos-phong-than-1.webp",
+     "url": "https://i.pinimg.com/originals/2f/ce/8a/2fce8a82408cfd82ccbd32d5d3fef851.jpg",
+     "page": "https://www.pinterest.com/pin/768637861452346550/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/768637861452346550/",
+     "width": 1800,
+     "height": 2070,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 208928,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nahida-thao-than",
+   "code": "GI-E4",
+   "name": "Nahida, Thảo Thần",
+   "meme": "\"Nahida Memes\": https://mx.pinterest.com/pin/645703665345555087/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nahida-thao-than",
+    "name": "Nahida, Thảo Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] Quái của đối thủ đang có Dấu Thảo không thể kích hoạt hiệu ứng. [C4] Mỗi khi bạn gây phản ứng Thảo (Thiêu Đốt, Nở Rộ, Sinh Trưởng): bốc 1 lá, 1 lần/lượt. [C6] 1 lần/lượt: đặt Dấu Thảo lên mọi quái của đối thủ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2100,
+    "def": 2600
+   },
+   "origin": "\"Nahida Memes\": https://mx.pinterest.com/pin/645703665345555087/",
+   "candidates": [
+    {
+     "file": "nahida-thao-than-1.webp",
+     "url": "https://i.pinimg.com/originals/f0/8b/63/f08b638a913a2210ed0eb6f7dcb1e08e.jpg",
+     "page": "https://mx.pinterest.com/pin/645703665345555087/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://mx.pinterest.com/pin/645703665345555087/",
+     "width": 724,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 120692,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "furina-thuy-than",
+   "code": "GI-E5",
+   "name": "Furina, Thủy Thần",
+   "meme": "Bộ Bảy Archon (edit): https://www.pinterest.com/pin/615726580333766441/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "furina-thuy-than",
+    "name": "Furina, Thủy Thần",
+    "tags": [
+     "genshin"
+    ],
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: khi bạn nhận sát thương, hồi lại một nửa số đó. [C4] Quái hydro của bạn +500 ATK. [C6] 1 lần/lượt: tách 1 nguyên liệu; gây Bốc Hơi lên đòn tấn công kế tiếp của bạn trong lượt này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2200
+   },
+   "origin": "Bộ Bảy Archon (edit): https://www.pinterest.com/pin/615726580333766441/",
+   "candidates": [
+    {
+     "file": "furina-thuy-than-1.webp",
+     "url": "https://i.pinimg.com/originals/41/bf/d1/41bfd1ecbed9f2061c5433ca5dd92996.jpg",
+     "page": "https://www.pinterest.com/pin/615726580333766441/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/615726580333766441/",
+     "width": 256,
+     "height": 512,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 1408,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mona-khong-co-mora",
+   "code": "GI22",
+   "name": "Mona Không Có Mora",
+   "meme": "\"this broke astrologist\": https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "mona-khong-co-mora",
+    "name": "Mona Không Có Mora",
+    "tags": [
+     "genshin",
+     "hydro"
+    ],
+    "text": "Bạn không thể trả LP để làm chi phí (\"không có Mora\"). 1 lần/lượt: xem 3 lá trên cùng bộ của bạn, rồi xếp lại theo thứ tự tùy ý (\"chiêm tinh\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1300
+   },
+   "origin": "\"this broke astrologist\": https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/",
+   "candidates": [
+    {
+     "file": "mona-khong-co-mora-1.webp",
+     "url": "https://i.pinimg.com/originals/f1/03/4b/f1034b8ed248888910a9216c50204337.jpg",
+     "page": "https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/",
+     "width": 1170,
+     "height": 1123,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 50140,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "qiqi-quen-mat-roi",
+   "code": "GI23",
+   "name": "Qiqi Quên Mất Rồi",
+   "meme": "Đoạn giới thiệu Qiqi \"Icy Resurrection\": https://www.pinterest.com/pin/582371795561956648/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "qiqi-quen-mat-roi",
+    "name": "Qiqi Quên Mất Rồi",
+    "tags": [
+     "genshin",
+     "cryo"
+    ],
+    "text": "Mỗi ván 1 lần: khi lá này bị phá, triệu hồi đặc biệt nó lại ở thế thủ (\"quên là mình đã chết\").",
+    "kind": "monster",
+    "attribute": "nuoc",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500
+   },
+   "origin": "Đoạn giới thiệu Qiqi \"Icy Resurrection\": https://www.pinterest.com/pin/582371795561956648/",
+   "candidates": [
+    {
+     "file": "qiqi-quen-mat-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/18/dc/ef/18dcef9d053dd7dd4eebc36c80348fee.jpg",
+     "page": "https://www.pinterest.com/pin/582371795561956648/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/582371795561956648/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 85560,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wanderer-va-cai-mu-to",
+   "code": "GI24",
+   "name": "Wanderer Và Cái Mũ To",
+   "meme": "\"I would like his hat\": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "wanderer-va-cai-mu-to",
+    "name": "Wanderer Và Cái Mũ To",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "Lá này không bị ảnh hưởng bởi Phép Trang bị của đối thủ. Nếu mọi quái của đối thủ đều đang có Dấu nguyên tố, lá này được tấn công trực tiếp (\"bay qua đầu\").",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "\"I would like his hat\": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+   "candidates": [
+    {
+     "file": "wanderer-va-cai-mu-to-1.webp",
+     "url": "https://i.pinimg.com/originals/96/82/75/968275e1ec2ca58e1647bbb4562b761b.jpg",
+     "page": "https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/",
+     "width": 576,
+     "height": 576,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19796,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "uoc-gi-minh-la-slime",
+   "code": "GI25",
+   "name": "Ước Gì Mình Là Slime",
+   "meme": "\"I wish I was that slime\": https://www.pinterest.com/pin/655836764483604180/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "uoc-gi-minh-la-slime",
+    "name": "Ước Gì Mình Là Slime",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Khi được triệu hồi: chọn 1 nguyên tố; lá này mang tag nguyên tố đó. Khi làm nguyên liệu Xyz cho quái Genshin, lá này được tính là 4 sao.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "\"I wish I was that slime\": https://www.pinterest.com/pin/655836764483604180/",
+   "candidates": [
+    {
+     "file": "uoc-gi-minh-la-slime-1.webp",
+     "url": "https://i.pinimg.com/736x/c6/2b/41/c62b4198a4f17255838653a8420f3bab.jpg",
+     "page": "https://www.pinterest.com/pin/655836764483604180/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/655836764483604180/",
+     "width": 700,
+     "height": 437,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 96130,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nha-lu-hanh-doi-nguyen-to",
+   "code": "GI26",
+   "name": "Nhà Lữ Hành Đổi Nguyên Tố",
+   "meme": "Lữ Khách, Paimon và Kaeya chibi: https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "nha-lu-hanh-doi-nguyen-to",
+    "name": "Nhà Lữ Hành Đổi Nguyên Tố",
+    "tags": [
+     "genshin",
+     "anemo"
+    ],
+    "text": "1 lần/lượt: đổi tag nguyên tố của lá này sang một nguyên tố khác tới hết lượt (\"chạm Tượng Thất Thiên\").",
+    "kind": "monster",
+    "attribute": "gio",
+    "race": "Lữ Khách Teyvat",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1400
+   },
+   "origin": "Lữ Khách, Paimon và Kaeya chibi: https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/",
+   "candidates": [
+    {
+     "file": "nha-lu-hanh-doi-nguyen-to-1.webp",
+     "url": "https://i.pinimg.com/originals/35/9d/cf/359dcfba469e32d6ae924e67181d99f2.jpg",
+     "page": "https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/",
+     "width": 1365,
+     "height": 1520,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57268,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "quan-ngoc-cac",
+   "code": "GI27",
+   "name": "Quần Ngọc Các",
+   "meme": "Quần Ngọc Các (Jade Chamber): https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/",
+   "system": "Genshin",
+   "file": "expansion-18.md",
+   "view": {
+    "id": "quan-ngoc-cac",
+    "name": "Quần Ngọc Các",
+    "tags": [
+     "genshin"
+    ],
+    "text": "Quái Genshin +200 ATK. 1 lần/lượt: trả 1000 LP; thêm 1 quái Genshin 4 sao từ bộ lên tay (\"Ningguang giàu nhất Liyue\").",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "Quần Ngọc Các (Jade Chamber): https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/",
+   "candidates": [
+    {
+     "file": "quan-ngoc-cac-1.webp",
+     "url": "https://i.pinimg.com/originals/8f/cc/7e/8fcc7ec33cf4bd8802045f4bd103ada0.jpg",
+     "page": "https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/",
+     "width": 1600,
+     "height": 1269,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 114988,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

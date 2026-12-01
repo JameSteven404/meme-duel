@@ -1,0 +1,1232 @@
+{
+ "cards": [
+  {
+   "id": "chiikawa-khoc",
+   "code": "CW1",
+   "name": "Chiikawa Khóc",
+   "meme": "Chiikawa khóc: https://mx.pinterest.com/pin/726275877450428234/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chiikawa-khoc",
+    "name": "Chiikawa Khóc",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Có thể Khóc. Khi được dùng làm nguyên liệu Link mà đang có Dũng Cảm: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 800
+   },
+   "origin": "Chiikawa khóc: https://mx.pinterest.com/pin/726275877450428234/",
+   "candidates": [
+    {
+     "file": "chiikawa-khoc-1.webp",
+     "url": "https://i.pinimg.com/originals/85/ad/20/85ad2095edcfc389c46daca8216e5e03.jpg",
+     "page": "https://mx.pinterest.com/pin/726275877450428234/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://mx.pinterest.com/pin/726275877450428234/",
+     "width": 1350,
+     "height": 1536,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 27852,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nantoka-nare-roi-se-on-thoi",
+   "code": "CW2",
+   "name": "Nantoka Nare! (Rồi Sẽ Ổn Thôi!)",
+   "meme": "Hachiware cạnh Chiikawa, câu cửa miệng \"Nantoka nare!\": https://mx.pinterest.com/pin/934637728921023293/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "nantoka-nare-roi-se-on-thoi",
+    "name": "Nantoka Nare! (Rồi Sẽ Ổn Thôi!)",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Hachiware. Khi được triệu hồi: nếu bạn điều khiển \"Chiikawa Khóc\", triệu hồi đặc biệt 1 quái Chiikawa từ 2 sao trở xuống từ bộ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000
+   },
+   "origin": "Hachiware cạnh Chiikawa, câu cửa miệng \"Nantoka nare!\": https://mx.pinterest.com/pin/934637728921023293/",
+   "candidates": [
+    {
+     "file": "nantoka-nare-roi-se-on-thoi-1.webp",
+     "url": "https://i.pinimg.com/originals/1a/6b/9b/1a6b9b984efd0a509987ffe47d3fb7de.jpg",
+     "page": "https://mx.pinterest.com/pin/934637728921023293/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://mx.pinterest.com/pin/934637728921023293/",
+     "width": 968,
+     "height": 968,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 38154,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hachiware-om-dan-hat",
+   "code": "CW3",
+   "name": "Hachiware Ôm Đàn Hát",
+   "meme": "Hachiware chơi guitar: https://www.pinterest.com/pin/833799318560195496/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "hachiware-om-dan-hat",
+    "name": "Hachiware Ôm Đàn Hát",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200
+   },
+   "origin": "Hachiware chơi guitar: https://www.pinterest.com/pin/833799318560195496/",
+   "candidates": [
+    {
+     "file": "hachiware-om-dan-hat-1.webp",
+     "url": "https://i.pinimg.com/originals/ef/19/69/ef1969b77b0ada51e36ead74e2c99424.jpg",
+     "page": "https://www.pinterest.com/pin/833799318560195496/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/833799318560195496/",
+     "width": 498,
+     "height": 281,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16448,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ura-yaha",
+   "code": "CW4",
+   "name": "Ura! Yaha!",
+   "meme": "Usagi với tiếng hét \"Ura!\", \"Yaha!\": https://www.pinterest.com/pin/792070653250200047/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "ura-yaha",
+    "name": "Ura! Yaha!",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Usagi. Khi được triệu hồi: tung 1 xúc xắc. 1–2: phá 1 quái đối thủ. 3–4: bốc 1 lá. 5: phá 1 Phép/Bẫy. 6 (\"Pyaa!\"): phá lá này.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1400,
+    "def": 600
+   },
+   "origin": "Usagi với tiếng hét \"Ura!\", \"Yaha!\": https://www.pinterest.com/pin/792070653250200047/",
+   "candidates": [
+    {
+     "file": "ura-yaha-1.webp",
+     "url": "https://i.pinimg.com/736x/d7/06/18/d706184426b54a34f4565befb4c37255.jpg",
+     "page": "https://www.pinterest.com/pin/792070653250200047/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/792070653250200047/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32660,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "usagi-cuop-do-an",
+   "code": "CW5",
+   "name": "Usagi Cướp Đồ Ăn",
+   "meme": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "usagi-cuop-do-an",
+    "name": "Usagi Cướp Đồ Ăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, tung 1 xúc xắc. Lẻ: đối thủ bỏ 1 lá ngẫu nhiên trên tay. Chẵn: bạn bỏ 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 1000,
+    "def": 300
+   },
+   "origin": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "momonga-doi-duoc-khen",
+   "code": "CW6",
+   "name": "Momonga Đòi Được Khen",
+   "meme": "Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "momonga-doi-duoc-khen",
+    "name": "Momonga Đòi Được Khen",
+    "tags": [
+     "chiikawa",
+     "ca-khia"
+    ],
+    "text": "Có thể Khóc (\"khóc giả\"). Mỗi lần lá này Khóc: gây 300 sát thương cho đối thủ. Lá này không thể làm nguyên liệu Link nếu bạn không điều khiển quái Chiikawa khác (\"không chịu làm việc nhóm\"). Liên kết Chiikawa × Cà Khịa.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 500
+   },
+   "origin": "Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "rakko-an-parfait",
+   "code": "CW7",
+   "name": "Rakko Ăn Parfait",
+   "meme": "Rakko, kiếm sĩ thảo phạt hạng nhất, mê đồ ngọt: https://id.pinterest.com/pin/477522366762176887/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "rakko-an-parfait",
+    "name": "Rakko Ăn Parfait",
+    "tags": [
+     "chiikawa",
+     "ngot"
+    ],
+    "text": "Nếu bạn điều khiển quái Link Chiikawa: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này phá quái bằng chiến đấu: thêm 1 lá ngot hoặc 1 Phép Chiikawa từ bộ lên tay (\"thưởng parfait sau thảo phạt\"). Liên kết Chiikawa × Hệ Ngọt.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2200,
+    "def": 1600
+   },
+   "origin": "Rakko, kiếm sĩ thảo phạt hạng nhất, mê đồ ngọt: https://id.pinterest.com/pin/477522366762176887/",
+   "candidates": [
+    {
+     "file": "rakko-an-parfait-1.webp",
+     "url": "https://i.pinimg.com/originals/a8/7b/70/a87b70b65942ae00b3b42986d1bd04f2.jpg",
+     "page": "https://id.pinterest.com/pin/477522366762176887/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://id.pinterest.com/pin/477522366762176887/",
+     "width": 1350,
+     "height": 1795,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 179506,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kurimanju-puhaa",
+   "code": "CW8",
+   "name": "Kurimanju \"Puhaa!\"",
+   "meme": "Kurimanju (bánh hạt dẻ), uống xong thở \"puhaa\": https://www.pinterest.com/pin/1133147956251635070/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kurimanju-puhaa",
+    "name": "Kurimanju \"Puhaa!\"",
+    "tags": [
+     "chiikawa",
+     "ngot",
+     "banh-keo"
+    ],
+    "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá ngot, hồi 1000 thay. Liên kết Chiikawa × Hệ Ngọt.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "Kurimanju (bánh hạt dẻ), uống xong thở \"puhaa\": https://www.pinterest.com/pin/1133147956251635070/",
+   "candidates": [
+    {
+     "file": "kurimanju-puhaa-1.webp",
+     "url": "https://i.pinimg.com/originals/07/6b/3d/076b3d68dd690f424a2ae09504b56416.jpg",
+     "page": "https://www.pinterest.com/pin/1133147956251635070/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1133147956251635070/",
+     "width": 736,
+     "height": 974,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36670,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shisa-lam-them-o-tiem-ramen",
+   "code": "CW9",
+   "name": "Shisa Làm Thêm Ở Tiệm Ramen",
+   "meme": "Shisa: https://ca.pinterest.com/pin/728738783497964121/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "shisa-lam-them-o-tiem-ramen",
+    "name": "Shisa Làm Thêm Ở Tiệm Ramen",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "1 lần/lượt: bỏ 2 Cỏ; thêm 1 Phép Chiikawa từ bộ lên tay (\"đi làm thêm kiếm tiền\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1400
+   },
+   "origin": "Shisa: https://ca.pinterest.com/pin/728738783497964121/",
+   "candidates": [
+    {
+     "file": "shisa-lam-them-o-tiem-ramen-1.webp",
+     "url": "https://i.pinimg.com/736x/f9/28/91/f92891a00dc08c7fbe437aae52ce4e79.jpg",
+     "page": "https://ca.pinterest.com/pin/728738783497964121/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://ca.pinterest.com/pin/728738783497964121/",
+     "width": 630,
+     "height": 532,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32116,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kani",
+   "code": "CW10",
+   "name": "Kani",
+   "meme": "Kani (cua): https://www.pinterest.com/pin/962363014152484397/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kani",
+    "name": "Kani",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Lá này tính là 2 nguyên liệu khi làm nguyên liệu Link cho quái Link Chiikawa.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 300
+   },
+   "origin": "Kani (cua): https://www.pinterest.com/pin/962363014152484397/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "ao-giap-lao-dong",
+   "code": "CW11",
+   "name": "Áo Giáp Lao Động",
+   "meme": "Yoroi-san (労働の鎧さん): https://jp.pinterest.com/pin/974184963149403243/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "ao-giap-lao-dong",
+    "name": "Áo Giáp Lao Động",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Ở End Phase: nếu lượt này bạn đã đặt Cỏ, bốc 1 lá (\"trả lương\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1400
+   },
+   "origin": "Yoroi-san (労働の鎧さん): https://jp.pinterest.com/pin/974184963149403243/",
+   "candidates": [
+    {
+     "file": "ao-giap-lao-dong-1.webp",
+     "url": "https://i.pinimg.com/736x/5f/a5/dc/5fa5dc9f8524d6456c50e429faa8d39c.jpg",
+     "page": "https://jp.pinterest.com/pin/974184963149403243/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://jp.pinterest.com/pin/974184963149403243/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41716,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kimera",
+   "code": "CW12",
+   "name": "Kimera",
+   "meme": "Hachiware hoá Kimera (trang thêm 1070): https://www.pinterest.com/pin/739505201358453583/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kimera",
+    "name": "Kimera",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế tấn công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa: chủ quái Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 0
+   },
+   "origin": "Hachiware hoá Kimera (trang thêm 1070): https://www.pinterest.com/pin/739505201358453583/",
+   "candidates": [
+    {
+     "file": "kimera-1.webp",
+     "url": "https://i.pinimg.com/736x/65/00/99/65009932bb0b076a8b19db8fac1feba0.jpg",
+     "page": "https://www.pinterest.com/pin/739505201358453583/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/739505201358453583/",
+     "width": 736,
+     "height": 544,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22964,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nho-co",
+   "code": "CW13",
+   "name": "Nhổ Cỏ",
+   "meme": "Thẻ chứng chỉ nhổ cỏ (merch): https://www.pinterest.com/pin/1091419290943729329/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "nho-co",
+    "name": "Nhổ Cỏ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "1 lần/lượt (Main Phase): gửi lá trên cùng bộ xuống mộ, rồi đặt 1 Cỏ lên lá này; đặt 2 nếu lá vừa gửi là lá Chiikawa. Bỏ 3 Cỏ: thêm 1 quái Chiikawa từ bộ lên tay.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Thẻ chứng chỉ nhổ cỏ (merch): https://www.pinterest.com/pin/1091419290943729329/",
+   "candidates": [
+    {
+     "file": "nho-co-1.webp",
+     "url": "https://i.pinimg.com/originals/69/0d/07/690d0757d3c85c103c24b7c6a79cbdc3.jpg",
+     "page": "https://www.pinterest.com/pin/1091419290943729329/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1091419290943729329/",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 131194,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ky-thi-thao-phat-cap-5",
+   "code": "CW14",
+   "name": "Kỳ Thi Thảo Phạt Cấp 5",
+   "meme": "Các cảnh chiến đấu của Chiikawa (merch): https://www.pinterest.com/pin/products--495325659033948512/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "ky-thi-thao-phat-cap-5",
+    "name": "Kỳ Thi Thảo Phạt Cấp 5",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Quái Link Chiikawa +300 ATK. 1 lần/lượt: khi quái Chiikawa phá bằng chiến đấu một quái có ATK gốc cao hơn ATK gốc của mình (\"đậu kỳ thi\"): đặt 2 Cỏ lên lá này hoặc bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "Các cảnh chiến đấu của Chiikawa (merch): https://www.pinterest.com/pin/products--495325659033948512/",
+   "candidates": [
+    {
+     "file": "ky-thi-thao-phat-cap-5-1.webp",
+     "url": "https://i.pinimg.com/originals/18/d9/17/18d91788f88ac7a6981c11ccaf2709af.jpg",
+     "page": "https://www.pinterest.com/pin/products--495325659033948512/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/products--495325659033948512/",
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25378,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cay-chia-sasumata",
+   "code": "CW15",
+   "name": "Cây Chĩa Sasumata",
+   "meme": "Chiikawa cầm sasumata (mẫu móc len): https://jp.pinterest.com/pin/49469295902268264/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "cay-chia-sasumata",
+    "name": "Cây Chĩa Sasumata",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chỉ trang bị cho quái Chiikawa: +500 ATK. Nếu quái đó từ 2 sao trở xuống: +900 thay.",
+    "kind": "spell",
+    "subtype": "equip"
+   },
+   "origin": "Chiikawa cầm sasumata (mẫu móc len): https://jp.pinterest.com/pin/49469295902268264/",
+   "candidates": [
+    {
+     "file": "cay-chia-sasumata-1.webp",
+     "url": "https://i.pinimg.com/originals/67/05/ee/6705eec76846842c18fbd36eb0e98024.jpg",
+     "page": "https://jp.pinterest.com/pin/49469295902268264/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://jp.pinterest.com/pin/49469295902268264/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59244,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nanka-chiisakute-kawaii-yatsu",
+   "code": "CW16",
+   "name": "Nanka Chiisakute Kawaii Yatsu",
+   "meme": "Tên đầy đủ của truyện (\"Thứ gì đó nho nhỏ dễ thương\"): https://www.pinterest.com/pin/910571619415467305/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "nanka-chiisakute-kawaii-yatsu",
+    "name": "Nanka Chiisakute Kawaii Yatsu",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Thêm 1 quái Chiikawa từ 3 sao trở xuống từ bộ lên tay. Nếu bạn không điều khiển quái nào: thêm 2 quái khác tên thay vì 1.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Tên đầy đủ của truyện (\"Thứ gì đó nho nhỏ dễ thương\"): https://www.pinterest.com/pin/910571619415467305/",
+   "candidates": [
+    {
+     "file": "nanka-chiisakute-kawaii-yatsu-1.webp",
+     "url": "https://i.pinimg.com/originals/08/08/3b/08083b31802e03b87597908d107784ae.jpg",
+     "page": "https://www.pinterest.com/pin/910571619415467305/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/910571619415467305/",
+     "width": 900,
+     "height": 900,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 25954,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "om-nhau-dong-du",
+   "code": "CW17",
+   "name": "Ôm Nhau Đông Đủ",
+   "meme": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "om-nhau-dong-du",
+    "name": "Ôm Nhau Đông Đủ",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi một quái Chiikawa của bạn bị phá: triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 3 sao trở xuống, từ mộ ở thế thủ.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "candidates": [
+    {
+     "file": "om-nhau-dong-du-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/1118089045000086661/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1118089045000086661/",
+     "width": 1434,
+     "height": 1165,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 88196,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mat-rung-rung",
+   "code": "CW18",
+   "name": "Mắt Rưng Rưng",
+   "meme": "Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "mat-rung-rung",
+    "name": "Mắt Rưng Rưng",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá quái Chiikawa: vô hiệu nó. Mỗi quái Chiikawa của bạn được đặt 1 Dũng Cảm.",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": "Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/",
+   "candidates": [
+    {
+     "file": "mat-rung-rung-1.webp",
+     "url": "https://i.pinimg.com/originals/6b/a6/74/6ba674fab3b86907d173fe286b43b42e.jpg",
+     "page": "https://es.pinterest.com/pin/746612444521775235/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://es.pinterest.com/pin/746612444521775235/",
+     "width": 380,
+     "height": 452,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8158,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ramen-rou-lay-roi",
+   "code": "CW19",
+   "name": "Ramen Rou Lấy Rồi!!",
+   "meme": "\"Ramen acquired!!\": https://in.pinterest.com/pin/588423507612281837/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "ramen-rou-lay-roi",
+    "name": "Ramen Rou Lấy Rồi!!",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Hồi 1000 LP. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": bốc thêm 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Ramen acquired!!\": https://in.pinterest.com/pin/588423507612281837/",
+   "candidates": [
+    {
+     "file": "ramen-rou-lay-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/d2/5d/1e/d25d1eb0dc74a245203a91512f8c21d5.jpg",
+     "page": "https://in.pinterest.com/pin/588423507612281837/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/588423507612281837/",
+     "width": 1620,
+     "height": 2160,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 201680,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chui-vao-chan",
+   "code": "CW20",
+   "name": "Chui Vào Chăn",
+   "meme": "Bộ chăn ga Chiikawa ngủ (merch): https://www.pinterest.com/pin/915497430507706588/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chui-vao-chan",
+    "name": "Chui Vào Chăn",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chọn tối đa 2 quái Chiikawa của bạn: đổi chúng sang thế thủ; tới hết lượt, chúng không bị phá bởi chiến đấu.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Bộ chăn ga Chiikawa ngủ (merch): https://www.pinterest.com/pin/915497430507706588/",
+   "candidates": [
+    {
+     "file": "chui-vao-chan-1.webp",
+     "url": "https://i.pinimg.com/originals/bf/42/ff/bf42ff6acb143fd650555661cd9509b5.jpg",
+     "page": "https://www.pinterest.com/pin/915497430507706588/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/915497430507706588/",
+     "width": 450,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51968,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doi-thao-phat-ba-nguoi",
+   "code": "CW-E1",
+   "name": "Đội Thảo Phạt Ba Người",
+   "meme": "Chiikawa, Hachiware và Usagi: https://www.pinterest.com/pin/773634042278502223/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "doi-thao-phat-ba-nguoi",
+    "name": "Đội Thảo Phạt Ba Người",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "3 quái Chiikawa khác tên. Quái lá này trỏ tới được Khóc thêm 1 lần mỗi lượt. Khi lá này phá quái bằng chiến đấu: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2400,
+    "linkArrows": [
+     "bl",
+     "b",
+     "br"
+    ]
+   },
+   "origin": "Chiikawa, Hachiware và Usagi: https://www.pinterest.com/pin/773634042278502223/",
+   "candidates": [
+    {
+     "file": "doi-thao-phat-ba-nguoi-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
+     "page": "https://www.pinterest.com/pin/773634042278502223/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/773634042278502223/",
+     "width": 1434,
+     "height": 1165,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 88196,
+     "dupOf": "om-nhau-dong-du"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chiikawa-noi-gian",
+   "code": "CW-E2",
+   "name": "Chiikawa Nổi Giận",
+   "meme": "\"Angry chiikawa\": https://www.pinterest.com/pin/897201557048698881/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chiikawa-noi-gian",
+    "name": "Chiikawa Nổi Giận",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "2 quái Chiikawa, trong đó có \"Chiikawa Khóc\". Lá này +400 ATK cho mỗi Dũng Cảm từng nằm trên các nguyên liệu (ghi lại khi triệu hồi).",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1400,
+    "linkArrows": [
+     "b",
+     "br"
+    ]
+   },
+   "origin": "\"Angry chiikawa\": https://www.pinterest.com/pin/897201557048698881/",
+   "candidates": [
+    {
+     "file": "chiikawa-noi-gian-1.webp",
+     "url": "https://i.pinimg.com/originals/79/0a/5c/790a5c78c7a27d91b9ff6d9122e24e53.jpg",
+     "page": "https://www.pinterest.com/pin/897201557048698881/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/897201557048698881/",
+     "width": 308,
+     "height": 382,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11250,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chiikawa-va-hachiware",
+   "code": "CW-E3",
+   "name": "Chiikawa Và Hachiware",
+   "meme": "Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "chiikawa-va-hachiware",
+    "name": "Chiikawa Và Hachiware",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "\"Chiikawa Khóc\" + \"Nantoka Nare! (Rồi Sẽ Ổn Thôi!)\" hoặc \"Hachiware Ôm Đàn Hát\". Quái Chiikawa lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: đặt 1 Cỏ lên lá này.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1600,
+    "linkArrows": [
+     "bl",
+     "br"
+    ]
+   },
+   "origin": "Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/",
+   "candidates": [
+    {
+     "file": "chiikawa-va-hachiware-1.webp",
+     "url": "https://i.pinimg.com/736x/74/e6/3b/74e63bc1be7af3f45996afa32a10b32f.jpg",
+     "page": "https://www.pinterest.com/pin/1033998395696372429/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1033998395696372429/",
+     "width": 651,
+     "height": 326,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20604,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rakko-hang-nhat-bang-thao-phat",
+   "code": "CW-E4",
+   "name": "Rakko Hạng Nhất Bảng Thảo Phạt",
+   "meme": "Rakko: https://www.pinterest.com/pin/969329519825553762/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "rakko-hang-nhat-bang-thao-phat",
+    "name": "Rakko Hạng Nhất Bảng Thảo Phạt",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "3+ quái Chiikawa, gồm ít nhất 1 quái Link. Lá này được tấn công mọi quái mà đối thủ điều khiển, mỗi quái 1 lần. Khi lá này phá Kimera (CW12) hoặc quái trên 2000 ATK: đặt 2 Cỏ.",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "l",
+     "bl",
+     "br",
+     "r"
+    ]
+   },
+   "origin": "Rakko: https://www.pinterest.com/pin/969329519825553762/",
+   "candidates": [
+    {
+     "file": "rakko-hang-nhat-bang-thao-phat-1.webp",
+     "url": "https://i.pinimg.com/736x/c3/cc/8c/c3cc8c37b45edbd4dddc52ea1fefbca6.jpg",
+     "page": "https://www.pinterest.com/pin/969329519825553762/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/969329519825553762/",
+     "width": 736,
+     "height": 713,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37804,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hachiware-hoa-kimera",
+   "code": "CW-E5",
+   "name": "Hachiware Hóa Kimera",
+   "meme": "Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "hachiware-hoa-kimera",
+    "name": "Hachiware Hóa Kimera",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "2 quái, trong đó có ít nhất 1 lá tên đúng là \"Kimera\" (CW12; so cả tên, nên lá này không tính). Được dùng \"Kimera\" trên sân đối thủ làm nguyên liệu. Khi được triệu hồi: đối thủ bốc 1 lá, bạn bốc 2 lá (\"vẫn là bạn bè\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1800,
+    "linkArrows": [
+     "b",
+     "t"
+    ]
+   },
+   "origin": "Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/",
+   "candidates": [
+    {
+     "file": "hachiware-hoa-kimera-1.webp",
+     "url": "https://i.pinimg.com/originals/ca/0d/9c/ca0d9c5c701c847dceee3ae5b2bcbf5d.jpg",
+     "page": "https://kr.pinterest.com/pin/330381322688769147/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://kr.pinterest.com/pin/330381322688769147/",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 111980,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hang-nha-hachiware",
+   "code": "CW21",
+   "name": "Hang Nhà Hachiware",
+   "meme": "Hachiware ăn kem đêm trong hang: https://www.pinterest.com/pin/953074339887995943/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "hang-nha-hachiware",
+    "name": "Hang Nhà Hachiware",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Quái Chiikawa ở thế thủ +500 DEF. 1 lần/lượt: hồi 500 LP (\"ăn kem đêm trong hang\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Hachiware ăn kem đêm trong hang: https://www.pinterest.com/pin/953074339887995943/",
+   "candidates": [
+    {
+     "file": "hang-nha-hachiware-1.webp",
+     "url": "https://i.pinimg.com/originals/6e/ad/35/6ead35cf97506fb12834b028992d3dbf.jpg",
+     "page": "https://www.pinterest.com/pin/953074339887995943/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/953074339887995943/",
+     "width": 1440,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 48788,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pyaa",
+   "code": "CW22",
+   "name": "Pyaa!",
+   "meme": "Meme Usagi (khớp lỏng): https://www.pinterest.com/pin/977633031633835467/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "pyaa",
+    "name": "Pyaa!",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Tung 1 xúc xắc. Chẵn: phá 1 Phép/Bẫy. Lẻ: đổi thế 1 quái trên sân.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Meme Usagi (khớp lỏng): https://www.pinterest.com/pin/977633031633835467/",
+   "candidates": [
+    {
+     "file": "pyaa-1.webp",
+     "url": "https://i.pinimg.com/originals/e3/f1/39/e3f1394563ea83cd18ecc94a8eb585f3.jpg",
+     "page": "https://www.pinterest.com/pin/977633031633835467/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/977633031633835467/",
+     "width": 706,
+     "height": 576,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8102,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "furuhonya",
+   "code": "CW23",
+   "name": "Furuhonya",
+   "meme": "Furuhonya: https://www.pinterest.com/pin/247627679505393360/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "furuhonya",
+    "name": "Furuhonya",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chủ hiệu sách cũ. 1 lần/lượt: xáo 1 lá từ mộ của bạn vào bộ; bốc 1 lá (\"đổi sách cũ\").",
+    "kind": "monster",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500
+   },
+   "origin": "Furuhonya: https://www.pinterest.com/pin/247627679505393360/",
+   "candidates": [
+    {
+     "file": "furuhonya-1.webp",
+     "url": "https://i.pinimg.com/originals/33/c8/ad/33c8ad4bfc64269b3830cf9cfd6d609d.jpg",
+     "page": "https://www.pinterest.com/pin/247627679505393360/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/247627679505393360/",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 55754,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tiem-banh-chiikawa",
+   "code": "CW24",
+   "name": "Tiệm Bánh Chiikawa",
+   "meme": "\"Adorable Chiikawa bakery in Tokyo\": https://www.pinterest.com/pin/859976491382258272/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "tiem-banh-chiikawa",
+    "name": "Tiệm Bánh Chiikawa",
+    "tags": [
+     "chiikawa",
+     "ngot",
+     "banh-keo"
+    ],
+    "text": "Thêm 1 lá banh-keo hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Hệ Ngọt.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Adorable Chiikawa bakery in Tokyo\": https://www.pinterest.com/pin/859976491382258272/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "tiec-ngu-pyjama",
+   "code": "CW25",
+   "name": "Tiệc Ngủ Pyjama",
+   "meme": "Bùa Chiikawa Pajama Party (merch): https://www.pinterest.com/pin/907686499904538633/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "tiec-ngu-pyjama",
+    "name": "Tiệc Ngủ Pyjama",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 2 sao trở xuống, từ mộ ở thế thủ. Lượt này chúng không thể tấn công, và bạn chỉ được triệu hồi đặc biệt từ Extra Deck quái Link Chiikawa.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Bùa Chiikawa Pajama Party (merch): https://www.pinterest.com/pin/907686499904538633/",
+   "candidates": [
+    {
+     "file": "tiec-ngu-pyjama-1.webp",
+     "url": "https://i.pinimg.com/736x/e2/5b/98/e25b98bca5ce31c301aa04308a8d90e4.jpg",
+     "page": "https://www.pinterest.com/pin/907686499904538633/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/907686499904538633/",
+     "width": 735,
+     "height": 551,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 132764,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kurimanju-va-coc-bia",
+   "code": "CW26",
+   "name": "Kurimanju Và Cốc Bia",
+   "meme": "Kurimanju: https://www.pinterest.com/pin/1022739396646270724/",
+   "system": "Chiikawa",
+   "file": "expansion-10.md",
+   "view": {
+    "id": "kurimanju-va-coc-bia",
+    "name": "Kurimanju Và Cốc Bia",
+    "tags": [
+     "chiikawa"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển \"Kurimanju 'Puhaa!'\". Hồi 1000 LP. Nếu sau đó LP bạn cao hơn đối thủ: bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Kurimanju: https://www.pinterest.com/pin/1022739396646270724/",
+   "candidates": [
+    {
+     "file": "kurimanju-va-coc-bia-1.webp",
+     "url": "https://i.pinimg.com/originals/89/a2/51/89a2514fadd7b4bff150f5a8db2ccc93.jpg",
+     "page": "https://www.pinterest.com/pin/1022739396646270724/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1022739396646270724/",
+     "width": 1440,
+     "height": 1441,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 160200,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

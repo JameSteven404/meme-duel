@@ -1,0 +1,1390 @@
+{
+ "cards": [
+  {
+   "id": "khai-pha-gia-luc-thung-rac",
+   "code": "HY1",
+   "name": "Khai Phá Giả Lục Thùng Rác",
+   "meme": "Thùng rác Belobog mà Khai Phá Giả hay lục (merch): https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "khai-pha-gia-luc-thung-rac",
+    "name": "Khai Phá Giả Lục Thùng Rác",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "1 lần/lượt: thêm 1 Phép từ mộ của bạn lên tay, trừ lá có giới hạn 1 bản/bộ (\"lục thùng rác ở Belobog\"). Lượt đó bạn không thể kích hoạt Phép cùng tên.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000
+   },
+   "origin": "Thùng rác Belobog mà Khai Phá Giả hay lục (merch): https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "kuru-kuru-kururin",
+   "code": "HY2",
+   "name": "Kuru Kuru Kururin!",
+   "meme": "Herta \"kuru kuru kururin\": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "kuru-kuru-kururin",
+    "name": "Kuru Kuru Kururin!",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Herta. Nhanh (1 lần/lượt): chọn 1 quái mặt ngửa trên sân, đổi thế của nó (\"xoay vòng vòng\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Herta \"kuru kuru kururin\": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+   "candidates": [
+    {
+     "file": "kuru-kuru-kururin-1.webp",
+     "url": "https://i.pinimg.com/originals/58/9f/3d/589f3db6306a0e2cbd30a3a1df9101d8.jpg",
+     "page": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 234442,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mommy-kafka",
+   "code": "HY3",
+   "name": "Mommy Kafka",
+   "meme": "\"Mommy Kafka\": https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "mommy-kafka",
+    "name": "Mommy Kafka",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: đổi 1 quái của đối thủ từ 4 sao trở xuống sang thế thủ (\"ngoan, nghe lời\"); lượt này bạn được dùng nó làm nguyên liệu Synchro cho quái HoYo.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500
+   },
+   "origin": "\"Mommy Kafka\": https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+   "candidates": [
+    {
+     "file": "mommy-kafka-1.webp",
+     "url": "https://i.pinimg.com/originals/73/c7/13/73c713874a559f59c3ca118ef2b829b3.jpg",
+     "page": "https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/mommy-kafka-video--31806741111480832/",
+     "width": 576,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44432,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "silver-wolf-hack-game",
+   "code": "HY4",
+   "name": "Silver Wolf Hack Game",
+   "meme": "\"Silver Wolf has gaming in her blood\": https://www.pinterest.com/pin/honkai-star-rail--562457440976844891/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "silver-wolf-hack-game",
+    "name": "Silver Wolf Hack Game",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "1 lần/lượt: chọn 1 quái của đối thủ; tới hết lượt, ATK gốc của nó thành 1000 (\"sửa file save\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200
+   },
+   "origin": "\"Silver Wolf has gaming in her blood\": https://www.pinterest.com/pin/honkai-star-rail--562457440976844891/",
+   "candidates": [
+    {
+     "file": "silver-wolf-hack-game-1.webp",
+     "url": "https://i.pinimg.com/736x/2e/fd/01/2efd01d180602dec3c3ccdfcfe34993f.jpg",
+     "page": "https://www.pinterest.com/pin/honkai-star-rail--562457440976844891/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/honkai-star-rail--562457440976844891/",
+     "width": 736,
+     "height": 726,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 89584,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "march-7th-xin-chup-mot-tam",
+   "code": "HY5",
+   "name": "March 7th Xin Chụp Một Tấm",
+   "meme": "March 7th (chung): https://www.pinterest.com/pin/honkai-star-rail--376050637655863810/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "march-7th-xin-chup-mot-tam",
+    "name": "March 7th Xin Chụp Một Tấm",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ triệu hồi quái, lượt này quái đó không thể kích hoạt hiệu ứng (\"đứng yên để chụp\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500
+   },
+   "origin": "March 7th (chung): https://www.pinterest.com/pin/honkai-star-rail--376050637655863810/",
+   "candidates": [
+    {
+     "file": "march-7th-xin-chup-mot-tam-1.webp",
+     "url": "https://i.pinimg.com/originals/32/89/0b/32890b16111a577c09c9c8a4d63fab25.jpg",
+     "page": "https://www.pinterest.com/pin/honkai-star-rail--376050637655863810/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/honkai-star-rail--376050637655863810/",
+     "width": 972,
+     "height": 972,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 76040,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pom-pom-truong-tau",
+   "code": "HY6",
+   "name": "Pom-Pom Trưởng Tàu",
+   "meme": "Pom-Pom, trưởng tàu thỏ (chung): https://www.pinterest.com/pin/pompom-from-honkai-star-rail-a-cute-conductor-bunny-honkaistarrail-pompom--48765608458378773/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "pom-pom-truong-tau",
+    "name": "Pom-Pom Trưởng Tàu",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: đặt 1 Sức Bền. Khi làm nguyên liệu Synchro cho quái HoYo: đặt thêm 1 Sức Bền.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 2,
+    "atk": 600,
+    "def": 800
+   },
+   "origin": "Pom-Pom, trưởng tàu thỏ (chung): https://www.pinterest.com/pin/pompom-from-honkai-star-rail-a-cute-conductor-bunny-honkaistarrail-pompom--48765608458378773/",
+   "candidates": [
+    {
+     "file": "pom-pom-truong-tau-1.webp",
+     "url": "https://i.pinimg.com/originals/6c/c1/6c/6cc16cab855a3730a10fffc4fd4c3816.jpg",
+     "page": "https://www.pinterest.com/pin/pompom-from-honkai-star-rail-a-cute-conductor-bunny-honkaistarrail-pompom--48765608458378773/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/pompom-from-honkai-star-rail-a-cute-conductor-bunny-honkaistarrail-pompom--48765608458378773/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 112422,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ong-noi-welt",
+   "code": "HY7",
+   "name": "Ông Nội Welt",
+   "meme": "\"grandpa Welt Yang\": https://www.pinterest.com/pin/grandpa-welt-yang--8233211826058176/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "ong-noi-welt",
+    "name": "Ông Nội Welt",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Nếu bạn điều khiển từ 2 quái HoYo: có thể Triệu hồi Thường lá này mà không cần tế. Khi được triệu hồi: mọi quái của đối thủ -500 ATK tới hết lượt (\"hố đen nhân tạo\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2300,
+    "def": 2000
+   },
+   "origin": "\"grandpa Welt Yang\": https://www.pinterest.com/pin/grandpa-welt-yang--8233211826058176/",
+   "candidates": [
+    {
+     "file": "ong-noi-welt-1.webp",
+     "url": "https://i.pinimg.com/originals/cc/ca/7a/ccca7ab1e3f43fcc4aeb35b4894aea33.jpg",
+     "page": "https://www.pinterest.com/pin/grandpa-welt-yang--8233211826058176/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/grandpa-welt-yang--8233211826058176/",
+     "width": 1080,
+     "height": 802,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 95674,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sparkle-la-goat",
+   "code": "HY8",
+   "name": "Sparkle Là Goat",
+   "meme": "\"Sparkle is the goat\": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "sparkle-la-goat",
+    "name": "Sparkle Là Goat",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi làm nguyên liệu Synchro cho quái HoYo, lá này được coi là Tuner (\"diễn viên đóng thế\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "\"Sparkle is the goat\": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+   "candidates": [
+    {
+     "file": "sparkle-la-goat-1.webp",
+     "url": "https://i.pinimg.com/originals/56/8c/14/568c149bb7abd7400bfd018d05d93f96.jpg",
+     "page": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+     "width": 865,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 98854,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-danh-bac-thoi",
+   "code": "HY9",
+   "name": "Đi Đánh Bạc Thôi",
+   "meme": "\"love is in the air? wrong, let's go gambling\" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ (ideas)",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "di-danh-bac-thoi",
+    "name": "Đi Đánh Bạc Thôi",
+    "tags": [
+     "hoyo",
+     "hsr",
+     "brainrot"
+    ],
+    "text": "Aventurine. 1 lần/lượt: tung 1 đồng xu. Ngửa: bốc 2 lá, rồi gửi 1 lá trên tay xuống mộ. Sấp: gửi 1 lá trên tay xuống mộ. Lá này cũng tính là lá Brainrot cho các hiệu ứng liên quan đến tung đồng xu (ví dụ \"Thuật Toán Đề Xuất\"). Liên kết HoYoverse × Brainrot.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500
+   },
+   "origin": "\"love is in the air? wrong, let's go gambling\" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ (ideas)",
+   "candidates": [],
+   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "failed": []
+  },
+  {
+   "id": "doan-tau-astral-express",
+   "code": "HY10",
+   "name": "Đoàn Tàu Astral Express",
+   "meme": "Meme mèo Himeko trên tàu Astral Express: https://www.pinterest.com/pin/himeko4--634937247490420314/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "doan-tau-astral-express",
+    "name": "Đoàn Tàu Astral Express",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Sức Bền lên lá này, tối đa 6; có thêm thì mất (\"tràn nhựa\"). Quái HoYo +200 ATK.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "Meme mèo Himeko trên tàu Astral Express: https://www.pinterest.com/pin/himeko4--634937247490420314/",
+   "candidates": [
+    {
+     "file": "doan-tau-astral-express-1.webp",
+     "url": "https://i.pinimg.com/736x/13/fb/d7/13fbd7bfbfbfa4e41ae8cf04fa9f382b.jpg",
+     "page": "https://www.pinterest.com/pin/himeko4--634937247490420314/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/himeko4--634937247490420314/",
+     "width": 402,
+     "height": 542,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34674,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-quay-ngoc-sao",
+   "code": "HY11",
+   "name": "Đi Quay Ngọc Sao",
+   "meme": "\"Pulling for Jade\" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "di-quay-ngoc-sao",
+    "name": "Đi Quay Ngọc Sao",
+    "tags": [
+     "hoyo",
+     "genshin"
+    ],
+    "text": "Thêm 1 quái HoYo hoặc Genshin từ bộ lên tay. Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 2 Pity lên lá đó. Liên kết HoYoverse × Genshin.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Pulling for Jade\" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+   "candidates": [
+    {
+     "file": "di-quay-ngoc-sao-1.webp",
+     "url": "https://i.pinimg.com/originals/1b/e7/5c/1be75cb5007a162253f7fe1daeef2b9f.jpg",
+     "page": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+     "width": 920,
+     "height": 1632,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 73018,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thua-50-50-cho-bailu-roi",
+   "code": "HY12",
+   "name": "Thua 50/50 Cho Bailu Rồi",
+   "meme": "\"i lost my 50/50 to bailu bro\": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "thua-50-50-cho-bailu-roi",
+    "name": "Thua 50/50 Cho Bailu Rồi",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "Khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng: bạn bốc 1 lá (\"thấy người ta trúng nên quay theo\"). Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 3 Pity lên lá đó.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"i lost my 50/50 to bailu bro\": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+   "candidates": [
+    {
+     "file": "thua-50-50-cho-bailu-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/7f/a2/ea/7fa2eaa8c5ee239690972d7ec3ae08f9.jpg",
+     "page": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 111050,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhiem-vu-hang-ngay",
+   "code": "HY13",
+   "name": "Nhiệm Vụ Hằng Ngày",
+   "meme": "Meme Stellaron Hunters: \"MY DAILY LOGIN BONUS!\": https://www.pinterest.com/pin/hsr--21673641950230724/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "nhiem-vu-hang-ngay",
+    "name": "Nhiệm Vụ Hằng Ngày",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "Ở End Phase của bạn: nếu lượt này bạn đã bỏ từ 2 Sức Bền trở lên, bốc 1 lá (\"điểm danh xong\"). Nếu chưa bỏ: bạn mất 500 LP (\"quên làm daily\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Meme Stellaron Hunters: \"MY DAILY LOGIN BONUS!\": https://www.pinterest.com/pin/hsr--21673641950230724/",
+   "candidates": [
+    {
+     "file": "nhiem-vu-hang-ngay-1.webp",
+     "url": "https://i.pinimg.com/736x/fd/87/28/fd8728cbff5dd08e824756fcd5a6f665.jpg",
+     "page": "https://www.pinterest.com/pin/hsr--21673641950230724/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/hsr--21673641950230724/",
+     "width": 735,
+     "height": 705,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 85678,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bangboo-en-nah-ah",
+   "code": "HY14",
+   "name": "Bangboo \"En Nah! Ah!\"",
+   "meme": "Bangboo: https://www.pinterest.com/pin/bangboo-zenless-zone-zero--301389400082357541/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "bangboo-en-nah-ah",
+    "name": "Bangboo \"En Nah! Ah!\"",
+    "tags": [
+     "hoyo",
+     "zzz"
+    ],
+    "text": "Nếu bạn điều khiển quái HoYo: có thể triệu hồi đặc biệt lá này từ tay. Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "tuner": true,
+    "level": 1,
+    "atk": 300,
+    "def": 300
+   },
+   "origin": "Bangboo: https://www.pinterest.com/pin/bangboo-zenless-zone-zero--301389400082357541/",
+   "candidates": [
+    {
+     "file": "bangboo-en-nah-ah-1.webp",
+     "url": "https://i.pinimg.com/736x/af/e0/d3/afe0d356915b0c7b93b8f0fbe0fc3b49.jpg",
+     "page": "https://www.pinterest.com/pin/bangboo-zenless-zone-zero--301389400082357541/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/bangboo-zenless-zone-zero--301389400082357541/",
+     "width": 480,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20114,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nicole-chay-tui",
+   "code": "HY15",
+   "name": "Nicole Cháy Túi",
+   "meme": "Nicole Demara mắt tiền: https://www.pinterest.com/pin/1115696507684124315/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "nicole-chay-tui",
+    "name": "Nicole Cháy Túi",
+    "tags": [
+     "hoyo",
+     "zzz"
+    ],
+    "text": "1 lần/lượt: trả 1000 LP; thêm 1 lá HoYo từ bộ lên tay (\"tiêu sạch tiền Dennies\"). Nếu LP bạn đang thấp hơn đối thủ: không cần trả.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 900
+   },
+   "origin": "Nicole Demara mắt tiền: https://www.pinterest.com/pin/1115696507684124315/",
+   "candidates": [
+    {
+     "file": "nicole-chay-tui-1.webp",
+     "url": "https://i.pinimg.com/originals/4d/70/d4/4d70d4d1ade4802203d4e776f5ce9597.jpg",
+     "page": "https://www.pinterest.com/pin/1115696507684124315/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1115696507684124315/",
+     "width": 960,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 152162,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tiem-bang-dia-random-play",
+   "code": "HY16",
+   "name": "Tiệm Băng Đĩa Random Play",
+   "meme": "\"Just Another Day At The Video Store\": https://www.pinterest.com/pin/4602045590254615040/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "tiem-bang-dia-random-play",
+    "name": "Tiệm Băng Đĩa Random Play",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 lần/lượt: bỏ 1 Sức Bền; cho xem 1 quái HoYo trên tay; thêm 1 quái HoYo khác tên, cùng số sao, từ bộ lên tay, rồi xáo lá vừa cho xem vào bộ (\"cho thuê băng\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"Just Another Day At The Video Store\": https://www.pinterest.com/pin/4602045590254615040/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "ellen-joe-muon-tan-ca",
+   "code": "HY17",
+   "name": "Ellen Joe Muốn Tan Ca",
+   "meme": "Ellen Joe, cô hầu gái cá mập: https://www.pinterest.com/pin/ellen-joe--118078821473894801/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "ellen-joe-muon-tan-ca",
+    "name": "Ellen Joe Muốn Tan Ca",
+    "tags": [
+     "hoyo",
+     "zzz"
+    ],
+    "text": "Khi lá này tấn công quái thế thủ: +800 ATK chỉ trong lần tính sát thương đó. Ở End Phase: nếu lá này đã tấn công lượt này, đổi nó sang thế thủ (\"hết giờ làm\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "Ellen Joe, cô hầu gái cá mập: https://www.pinterest.com/pin/ellen-joe--118078821473894801/",
+   "candidates": [
+    {
+     "file": "ellen-joe-muon-tan-ca-1.webp",
+     "url": "https://i.pinimg.com/originals/a6/c8/c0/a6c8c06530523a5df7a14a679b72cfab.jpg",
+     "page": "https://www.pinterest.com/pin/ellen-joe--118078821473894801/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/ellen-joe--118078821473894801/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 106002,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-la-billy-the-kid",
+   "code": "HY18",
+   "name": "Đúng Là Billy The Kid",
+   "meme": "\"Literally Billy the kid\": https://www.pinterest.com/pin/1094163671987915313/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "dung-la-billy-the-kid",
+    "name": "Đúng Là Billy The Kid",
+    "tags": [
+     "hoyo",
+     "zzz"
+    ],
+    "text": "Nhanh (1 lần/lượt): gây 200 sát thương cho đối thủ cho mỗi quái HoYo bạn điều khiển (\"xả đạn\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1100
+   },
+   "origin": "\"Literally Billy the kid\": https://www.pinterest.com/pin/1094163671987915313/",
+   "candidates": [
+    {
+     "file": "dung-la-billy-the-kid-1.webp",
+     "url": "https://i.pinimg.com/originals/e8/b1/d8/e8b1d842bf24a1c7a490c8ee91e08582.jpg",
+     "page": "https://www.pinterest.com/pin/1094163671987915313/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1094163671987915313/",
+     "width": 1080,
+     "height": 1211,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 84130,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kiana-vung-gay-bong-chay",
+   "code": "HY19",
+   "name": "Kiana Vung Gậy Bóng Chày",
+   "meme": "\"Kiana meme\": https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "kiana-vung-gay-bong-chay",
+    "name": "Kiana Vung Gậy Bóng Chày",
+    "tags": [
+     "hoyo",
+     "hi3"
+    ],
+    "text": "Khi lá này tuyên bố tấn công: phá 1 Phép/Bẫy úp của đối thủ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800
+   },
+   "origin": "\"Kiana meme\": https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
+   "candidates": [
+    {
+     "file": "kiana-vung-gay-bong-chay-1.webp",
+     "url": "https://i.pinimg.com/originals/eb/4b/aa/eb4baa3a5d65058aeee4a7521ff1c239.jpg",
+     "page": "https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69436,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "elysia-tieu-tien-hong",
+   "code": "HY20",
+   "name": "Elysia, Tiểu Tiên Hồng",
+   "meme": "\"Elysia meme\": https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "elysia-tieu-tien-hong",
+    "name": "Elysia, Tiểu Tiên Hồng",
+    "tags": [
+     "hoyo",
+     "hi3"
+    ],
+    "text": "Khi lá này bị chọn làm mục tiêu tấn công: hồi LP bằng một nửa ATK của quái tấn công (\"ai mà nỡ đánh\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "\"Elysia meme\": https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+   "candidates": [
+    {
+     "file": "elysia-tieu-tien-hong-1.webp",
+     "url": "https://i.pinimg.com/originals/0a/73/4d/0a734d40b3499c8171b27e27ff541692.jpg",
+     "page": "https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/elysia-meme--225602262577600614/",
+     "width": 540,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51160,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kien-thuc-ki-quai-da-duoc-them-vao",
+   "code": "HY21",
+   "name": "Kiến Thức Kì Quái Đã Được Thêm Vào",
+   "meme": "\"Bronya Zaychik: Weird Knowledge Added\": https://www.pinterest.com/pin/921126930040314230/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "kien-thuc-ki-quai-da-duoc-them-vao",
+    "name": "Kiến Thức Kì Quái Đã Được Thêm Vào",
+    "tags": [
+     "hoyo",
+     "sinh-vien"
+    ],
+    "text": "Bronya. Loại bỏ tối đa 2 lá trong mộ đối thủ. Nếu trong đó có Phép: đặt 1 Tín chỉ lên một lá có thể nhận, hoặc 1 Sức Bền. Liên kết với PT20 \"Kiến Thức Kì Quái Này Đã Được Tiếp Thu\" (cùng meme \"weird knowledge added\", bản Bronya).",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Bronya Zaychik: Weird Knowledge Added\": https://www.pinterest.com/pin/921126930040314230/",
+   "candidates": [
+    {
+     "file": "kien-thuc-ki-quai-da-duoc-them-vao-1.webp",
+     "url": "https://i.pinimg.com/originals/b9/43/5c/b9435c21b251e4d3a81573affbecbe54.jpg",
+     "page": "https://www.pinterest.com/pin/921126930040314230/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/921126930040314230/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76008,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-choi-genshin-vs-nguoi-choi-hsr",
+   "code": "HY22",
+   "name": "Người Chơi Genshin Vs Người Chơi HSR",
+   "meme": "\"Genshin vs HSR players\": https://www.pinterest.com/pin/genshin-vs-hsr-players--46936021111786039/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "nguoi-choi-genshin-vs-nguoi-choi-hsr",
+    "name": "Người Chơi Genshin Vs Người Chơi HSR",
+    "tags": [
+     "hoyo",
+     "genshin"
+    ],
+    "text": "Nếu bạn điều khiển cả quái Genshin lẫn quái HoYo: bốc 2 lá. Nếu không: bốc 1 lá. Liên kết HoYoverse × Genshin.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Genshin vs HSR players\": https://www.pinterest.com/pin/genshin-vs-hsr-players--46936021111786039/",
+   "candidates": [
+    {
+     "file": "nguoi-choi-genshin-vs-nguoi-choi-hsr-1.webp",
+     "url": "https://i.pinimg.com/originals/db/6a/36/db6a36c9491e252980f8b40dae259a36.jpg",
+     "page": "https://www.pinterest.com/pin/genshin-vs-hsr-players--46936021111786039/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/genshin-vs-hsr-players--46936021111786039/",
+     "width": 800,
+     "height": 468,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76658,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kafka-tho-san-stellaron",
+   "code": "HY-E1",
+   "name": "Kafka, Thợ Săn Stellaron",
+   "meme": "Kafka (HSR) (chung): https://www.pinterest.com/pin/honkai-star-rail-kafka--284782376429971348/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "kafka-tho-san-stellaron",
+    "name": "Kafka, Thợ Săn Stellaron",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. 1 lần/lượt: bỏ 2 Sức Bền; chọn 1 quái của đối thủ. Tới hết lượt kế tiếp của đối thủ, hiệu ứng của nó bị vô hiệu và nó phải tấn công nếu có thể (\"nghe lời Kafka\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2700,
+    "def": 2200
+   },
+   "origin": "Kafka (HSR) (chung): https://www.pinterest.com/pin/honkai-star-rail-kafka--284782376429971348/",
+   "candidates": [
+    {
+     "file": "kafka-tho-san-stellaron-1.webp",
+     "url": "https://i.pinimg.com/originals/db/53/20/db53204bf88da1bf7022c26b9d8caae2.jpg",
+     "page": "https://www.pinterest.com/pin/honkai-star-rail-kafka--284782376429971348/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/honkai-star-rail-kafka--284782376429971348/",
+     "width": 597,
+     "height": 812,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59062,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "herta-that-khong-phai-con-roi",
+   "code": "HY-E2",
+   "name": "Herta Thật, Không Phải Con Rối",
+   "meme": "\"Kuru kuru\": https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "herta-that-khong-phai-con-roi",
+    "name": "Herta Thật, Không Phải Con Rối",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. 1 lần/lượt: bỏ 1 Sức Bền; đổi thế mọi quái của đối thủ (\"kuru kuru cả sân\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000
+   },
+   "origin": "\"Kuru kuru\": https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+   "candidates": [
+    {
+     "file": "herta-that-khong-phai-con-roi-1.webp",
+     "url": "https://i.pinimg.com/originals/5c/3f/17/5c3f1766ddabb9ed50e0a7a5655c061c.jpg",
+     "page": "https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/kuru-kuru--693132198922330663/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 31346,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "firefly-sam",
+   "code": "HY-E3",
+   "name": "Firefly, SAM",
+   "meme": "Firefly (chung): https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "firefly-sam",
+    "name": "Firefly, SAM",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. Bỏ 3 Sức Bền: tới hết lượt, lá này +1000 ATK và không bị ảnh hưởng bởi hiệu ứng của đối thủ (\"bật giáp SAM\"). Ở End Phase lượt đó: bạn mất 1000 LP.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2800,
+    "def": 1800
+   },
+   "origin": "Firefly (chung): https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/",
+   "candidates": [
+    {
+     "file": "firefly-sam-1.webp",
+     "url": "https://i.pinimg.com/originals/84/d6/ad/84d6ada364f203e1bfb748a3a0abe1fb.jpg",
+     "page": "https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/",
+     "width": 1466,
+     "height": 1414,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56114,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "am-nguyet",
+   "code": "HY-E4",
+   "name": "Ẩm Nguyệt",
+   "meme": "Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "am-nguyet",
+    "name": "Ẩm Nguyệt",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "1 Tuner + 2+ quái HoYo không phải Tuner. Bỏ 4 Sức Bền: lá này được tấn công mọi quái của đối thủ, mỗi quái 1 lần, trong lượt này.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 9,
+    "atk": 3000,
+    "def": 2400
+   },
+   "origin": "Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/",
+   "candidates": [
+    {
+     "file": "am-nguyet-1.webp",
+     "url": "https://i.pinimg.com/736x/14/b7/72/14b772daed546fabb36ddb960e1a68de.jpg",
+     "page": "https://www.pinterest.com/pin/670473463300358367/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/670473463300358367/",
+     "width": 498,
+     "height": 281,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28730,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "proxy-belle-va-wise",
+   "code": "HY-E5",
+   "name": "Proxy Belle Và Wise",
+   "meme": "\"#zzz #meme #belle #wise\": https://www.pinterest.com/pin/575897871125356159/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "proxy-belle-va-wise",
+    "name": "Proxy Belle Và Wise",
+    "tags": [
+     "hoyo"
+    ],
+    "text": "\"Bangboo 'En Nah! Ah!'\" + 1+ quái zzz không phải Tuner. Khi được Synchro Summon: đặt 2 Sức Bền. 1 lần/lượt: bỏ 1 Sức Bền; thêm 1 Tuner HoYo từ mộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "synchro",
+    "level": 6,
+    "atk": 2200,
+    "def": 2200
+   },
+   "origin": "\"#zzz #meme #belle #wise\": https://www.pinterest.com/pin/575897871125356159/",
+   "candidates": [
+    {
+     "file": "proxy-belle-va-wise-1.webp",
+     "url": "https://i.pinimg.com/736x/42/51/8b/42518bf56567c91a3166495ea44d7df7.jpg",
+     "page": "https://www.pinterest.com/pin/575897871125356159/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/575897871125356159/",
+     "width": 735,
+     "height": 824,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 63912,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "canh-nguyen-ngu-gat",
+   "code": "HY23",
+   "name": "Cảnh Nguyên Ngủ Gật",
+   "meme": "\"Sleeping Jing Yuan\": https://www.pinterest.com/pin/828873506459185775/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "canh-nguyen-ngu-gat",
+    "name": "Cảnh Nguyên Ngủ Gật",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Lá này không thể tấn công ở lượt nó được triệu hồi (\"đang ngủ\"). Lá này +200 ATK cho mỗi Sức Bền trên sân của bạn, tối đa +1200.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000
+   },
+   "origin": "\"Sleeping Jing Yuan\": https://www.pinterest.com/pin/828873506459185775/",
+   "candidates": [
+    {
+     "file": "canh-nguyen-ngu-gat-1.webp",
+     "url": "https://i.pinimg.com/originals/ca/95/b6/ca95b6dcd17f0e0ba8e0eb5af92b4e18.jpg",
+     "page": "https://www.pinterest.com/pin/828873506459185775/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/828873506459185775/",
+     "width": 1934,
+     "height": 2160,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52938,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "blade",
+   "code": "HY24",
+   "name": "Blade",
+   "meme": "\"GMFU MEME HSR Blade\": https://www.pinterest.com/pin/1013309984891465472/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "blade",
+    "name": "Blade",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "1 lần/lượt: trả 1000 LP; lá này +1000 ATK tới hết lượt. Khi LP bạn từ 2000 trở xuống, lá này không bị phá bởi chiến đấu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1000
+   },
+   "origin": "\"GMFU MEME HSR Blade\": https://www.pinterest.com/pin/1013309984891465472/",
+   "candidates": [
+    {
+     "file": "blade-1.webp",
+     "url": "https://i.pinimg.com/originals/8a/5a/2c/8a5a2ca9a7bf3b26e3cfb9d147448f4f.jpg",
+     "page": "https://www.pinterest.com/pin/1013309984891465472/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1013309984891465472/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29012,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "topaz-va-numby",
+   "code": "HY25",
+   "name": "Topaz Và Numby",
+   "meme": "\"Topaz and Numby Art\": https://www.pinterest.com/pin/683421312231536802/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "topaz-va-numby",
+    "name": "Topaz Và Numby",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi 1 \"Token Numby\" (Tuner, L1 500/500, heo vàng) lên sân của bạn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200
+   },
+   "origin": "\"Topaz and Numby Art\": https://www.pinterest.com/pin/683421312231536802/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "ruan-mei",
+   "code": "HY26",
+   "name": "Ruan Mei",
+   "meme": "\"RUAN MEI\": https://www.pinterest.com/pin/688558230563820462/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "ruan-mei",
+    "name": "Ruan Mei",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Quái Synchro HoYo được Synchro Summon khi lá này đang trên sân, hoặc bằng lá này làm nguyên liệu: +500 ATK.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600
+   },
+   "origin": "\"RUAN MEI\": https://www.pinterest.com/pin/688558230563820462/",
+   "candidates": [
+    {
+     "file": "ruan-mei-1.webp",
+     "url": "https://i.pinimg.com/736x/56/5a/e2/565ae2b29c8f5f25851a180ad1248713.jpg",
+     "page": "https://www.pinterest.com/pin/688558230563820462/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/688558230563820462/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76432,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "argenti-tang-hoa-hong",
+   "code": "HY27",
+   "name": "Argenti Tặng Hoa Hồng",
+   "meme": "\"New Rose Variety Named After Argenti\": https://www.pinterest.com/pin/839639924305872428/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "argenti-tang-hoa-hong",
+    "name": "Argenti Tặng Hoa Hồng",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "Khi được triệu hồi: đối thủ hồi 500 LP (\"tặng hoa cho mỹ nhân\"), rồi bạn bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000
+   },
+   "origin": "\"New Rose Variety Named After Argenti\": https://www.pinterest.com/pin/839639924305872428/",
+   "candidates": [
+    {
+     "file": "argenti-tang-hoa-hong-1.webp",
+     "url": "https://i.pinimg.com/originals/66/aa/44/66aa44477b807657d509bb2d788d7531.jpg",
+     "page": "https://www.pinterest.com/pin/839639924305872428/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/839639924305872428/",
+     "width": 510,
+     "height": 680,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77144,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "robin-hat",
+   "code": "HY28",
+   "name": "Robin Hát",
+   "meme": "\"Robin HSR\": https://www.pinterest.com/pin/223983781463056504/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "robin-hat",
+    "name": "Robin Hát",
+    "tags": [
+     "hoyo",
+     "hsr"
+    ],
+    "text": "1 lần/lượt: bỏ 1 Sức Bền; mọi quái HoYo của bạn +400 ATK tới hết lượt (\"buổi hòa nhạc\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "\"Robin HSR\": https://www.pinterest.com/pin/223983781463056504/",
+   "candidates": [
+    {
+     "file": "robin-hat-1.webp",
+     "url": "https://i.pinimg.com/originals/28/23/58/2823586a76601221aa9ba4912ec92c6f.jpg",
+     "page": "https://www.pinterest.com/pin/223983781463056504/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/223983781463056504/",
+     "width": 1440,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 165948,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dr-ratio-do-ngoc",
+   "code": "HY29",
+   "name": "Dr. Ratio: Đồ Ngốc",
+   "meme": "\"Dr Ratio Meme\": https://www.pinterest.com/pin/137852438587708063/",
+   "system": "HoYoverse",
+   "file": "expansion-19.md",
+   "view": {
+    "id": "dr-ratio-do-ngoc",
+    "name": "Dr. Ratio: Đồ Ngốc",
+    "tags": [
+     "hoyo",
+     "sinh-vien"
+    ],
+    "text": "Chọn 1 quái của đối thủ có ATK thấp hơn một quái HoYo của bạn: đổi nó sang thế thủ, -500 DEF tới hết lượt. Nếu bạn điều khiển quái Sinh Viên: đặt 1 Tín chỉ lên một lá có thể nhận. Liên kết HoYoverse × Sinh Viên.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Dr Ratio Meme\": https://www.pinterest.com/pin/137852438587708063/",
+   "candidates": [
+    {
+     "file": "dr-ratio-do-ngoc-1.webp",
+     "url": "https://i.pinimg.com/originals/f5/6c/ef/f56cef86c23c05b1f5a76ea2fec39d90.jpg",
+     "page": "https://www.pinterest.com/pin/137852438587708063/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/137852438587708063/",
+     "width": 735,
+     "height": 588,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42458,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

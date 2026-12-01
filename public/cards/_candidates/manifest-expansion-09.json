@@ -1,0 +1,1493 @@
+{
+ "cards": [
+  {
+   "id": "miku-xoay-hanh-la",
+   "code": "VC1",
+   "name": "Miku Xoay Hành Lá",
+   "meme": "Miku chibi cầm cọng hành, gốc của trò xoay hành (Leekspin): https://www.pinterest.com/pin/779545016721720696/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-xoay-hanh-la",
+    "name": "Miku Xoay Hành Lá",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: ở Standby Phase của bạn, đặt 1 Nhịp lên lá này. Quái: khi được Pendulum Summon: thêm 1 Phép bai-hat từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 1,
+    "level": 4,
+    "atk": 1400,
+    "def": 1200
+   },
+   "origin": "Miku chibi cầm cọng hành, gốc của trò xoay hành (Leekspin): https://www.pinterest.com/pin/779545016721720696/",
+   "candidates": [
+    {
+     "file": "miku-xoay-hanh-la-1.webp",
+     "url": "https://i.pinimg.com/originals/29/4f/eb/294febcdd02a2e67a4af098427035a3b.jpg",
+     "page": "https://www.pinterest.com/pin/779545016721720696/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/779545016721720696/",
+     "width": 800,
+     "height": 954,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76170,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ievan-polkka",
+   "code": "VC2",
+   "name": "Ievan Polkka",
+   "meme": "Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "ievan-polkka",
+    "name": "Ievan Polkka",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp lên lá này. 1 lần/lượt, khi bạn hết một ô nhịp (bỏ 4 Nhịp): triệu hồi đặc biệt 1 quái Vocaloid từ tay hoặc từ Extra Deck ngửa.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/",
+   "candidates": [],
+   "skip": "pin không có og:image",
+   "failed": []
+  },
+  {
+   "id": "1-2-3-miku-miku-beam",
+   "code": "VC3",
+   "name": "1, 2, 3, Miku Miku Beam!!!",
+   "meme": "Câu hô \"1 2 3 Miku Miku Beam!!!\" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "1-2-3-miku-miku-beam",
+    "name": "1, 2, 3, Miku Miku Beam!!!",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển một lá Miku. Phá 1 quái của đối thủ có ATK không cao hơn quái Vocaloid mạnh nhất của bạn. Nếu bỏ thêm 3 Nhịp: phá tối đa 2 quái như vậy.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Câu hô \"1 2 3 Miku Miku Beam!!!\" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/",
+   "candidates": [
+    {
+     "file": "1-2-3-miku-miku-beam-1.webp",
+     "url": "https://i.pinimg.com/originals/86/33/15/8633150b9a249d1a1783ff9d6ecb6da1.jpg",
+     "page": "https://www.pinterest.com/pin/960463058042172756/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/960463058042172756/",
+     "width": 599,
+     "height": 1064,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20186,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kagamine-rin",
+   "code": "VC4",
+   "name": "Kagamine Rin",
+   "meme": "Rin cùng chiếc xe lu \"Road roller\": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "kagamine-rin",
+    "name": "Kagamine Rin",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: quái Vocaloid từ 4 sao trở xuống của bạn +200 ATK. Quái: khi được triệu hồi thường hoặc Pendulum Summon: thêm \"Kagamine Len\" từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 8,
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "origin": "Rin cùng chiếc xe lu \"Road roller\": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+   "candidates": [
+    {
+     "file": "kagamine-rin-1.webp",
+     "url": "https://i.pinimg.com/originals/b1/6b/58/b16b58caecafac1eaf828e8c995ef1f8.jpg",
+     "page": "https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
+     "width": 535,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69052,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kagamine-len",
+   "code": "VC5",
+   "name": "Kagamine Len",
+   "meme": "Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "kagamine-len",
+    "name": "Kagamine Len",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt, khi bạn Pendulum Summon: đặt 1 Nhịp lên lá này. Quái: khi bạn điều khiển \"Kagamine Rin\", cả hai lá không bị phá bởi chiến đấu.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 8,
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "origin": "Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+   "candidates": [
+    {
+     "file": "kagamine-len-1.webp",
+     "url": "https://i.pinimg.com/originals/8b/1c/fd/8b1cfd1297dd1cc20c3d6b1fabc0ed3e.jpg",
+     "page": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+     "width": 900,
+     "height": 675,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 166214,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xe-lu-song-sinh",
+   "code": "VC6",
+   "name": "Xe Lu Song Sinh",
+   "meme": "Rin và Len lái xe lu (\"Rodarora\"): https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "xe-lu-song-sinh",
+    "name": "Xe Lu Song Sinh",
+    "tags": [
+     "vocaloid",
+     "jojo"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển cả \"Kagamine Rin\" lẫn \"Kagamine Len\". Phá mọi quái thế thủ của đối thủ (\"cán bằng xe lu\"). Lượt này Rin và Len không thể tấn công. Liên kết với JJ \"ROAD ROLLER DA!\" của Hệ JoJo (expansion-13): câu gốc là của Dio, lá này chỉ dùng hình xe lu của Rin/Len.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Rin và Len lái xe lu (\"Rodarora\"): https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/",
+   "candidates": [
+    {
+     "file": "xe-lu-song-sinh-1.webp",
+     "url": "https://i.pinimg.com/originals/ed/42/08/ed420896b7446a6839a84d72f0871705.jpg",
+     "page": "https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/rin-and-lens-road-roller--433260426627892324/",
+     "width": 1333,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 71186,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "luka-vac-ca-ngu",
+   "code": "VC7",
+   "name": "Luka Vác Cá Ngừ",
+   "meme": "Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "luka-vac-ca-ngu",
+    "name": "Luka Vác Cá Ngừ",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt: bạn có thể Pendulum Summon thêm 1 quái Vocaloid từ 4 sao trở xuống từ mộ trong lần Pendulum Summon này. Quái: khi lá này tấn công quái thế thủ, gây sát thương xuyên giáp (\"quật cá ngừ\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 2,
+    "level": 5,
+    "atk": 1800,
+    "def": 1500
+   },
+   "origin": "Megurine Luka ôm con cá ngừ to: https://www.pinterest.com/pin/469500329922078627/",
+   "candidates": [
+    {
+     "file": "luka-vac-ca-ngu-1.webp",
+     "url": "https://i.pinimg.com/originals/7e/84/85/7e8485010a39fcd66fd8791cde5ac957.jpg",
+     "page": "https://www.pinterest.com/pin/469500329922078627/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/469500329922078627/",
+     "width": 1024,
+     "height": 1536,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 228586,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kaito-va-que-kem",
+   "code": "VC8",
+   "name": "KAITO Và Que Kem",
+   "meme": "KAITO mê kem: https://in.pinterest.com/pin/875668721296410169/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "kaito-va-que-kem",
+    "name": "KAITO Và Que Kem",
+    "tags": [
+     "vocaloid",
+     "ngot"
+    ],
+    "text": "Pendulum: 1 lần/lượt, khi bạn kích hoạt một lá ngot: hồi 300 LP. Quái: khi được triệu hồi: thêm 1 Phép ngot hoặc 1 Phép bai-hat từ bộ lên tay. Liên kết Vocaloid × Hệ Ngọt.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 7,
+    "level": 4,
+    "atk": 1400,
+    "def": 1200
+   },
+   "origin": "KAITO mê kem: https://in.pinterest.com/pin/875668721296410169/",
+   "candidates": [
+    {
+     "file": "kaito-va-que-kem-1.webp",
+     "url": "https://i.pinimg.com/originals/8a/80/e4/8a80e44bb3b85bebecfc30ebc74c5f28.jpg",
+     "page": "https://in.pinterest.com/pin/875668721296410169/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/875668721296410169/",
+     "width": 1168,
+     "height": 1752,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56430,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meiko-chi-ca",
+   "code": "VC9",
+   "name": "MEIKO Chị Cả",
+   "meme": "MEIKO, \"đàn chị\" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "meiko-chi-ca",
+    "name": "MEIKO Chị Cả",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: nếu bạn điều khiển từ 3 quái Vocaloid, chúng +300 ATK. Quái: nếu bạn điều khiển từ 2 quái Vocaloid, có thể triệu hồi thường lá này mà không cần tế.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 1,
+    "level": 6,
+    "atk": 2200,
+    "def": 1800
+   },
+   "origin": "MEIKO, \"đàn chị\" lớn tuổi nhất nhà Crypton: https://www.pinterest.com/pin/724024077585273865/",
+   "candidates": [
+    {
+     "file": "meiko-chi-ca-1.webp",
+     "url": "https://i.pinimg.com/originals/c7/a9/96/c7a9969333b8e2970ad0f0a6796300d8.jpg",
+     "page": "https://www.pinterest.com/pin/724024077585273865/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/724024077585273865/",
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66674,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gumi-cuoi-ca-rot",
+   "code": "VC10",
+   "name": "GUMI Cưỡi Cà Rốt",
+   "meme": "GUMI và củ cà rốt: https://www.pinterest.com/pin/gumi-zanahoria--352406739612118260/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "gumi-cuoi-ca-rot",
+    "name": "GUMI Cưỡi Cà Rốt",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt: bỏ 2 Nhịp; bốc 1 lá. Quái: khi được Pendulum Summon cùng từ 2 quái khác: bốc 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 5,
+    "level": 4,
+    "atk": 1400,
+    "def": 1600
+   },
+   "origin": "GUMI và củ cà rốt: https://www.pinterest.com/pin/gumi-zanahoria--352406739612118260/",
+   "candidates": [
+    {
+     "file": "gumi-cuoi-ca-rot-1.webp",
+     "url": "https://i.pinimg.com/736x/b2/13/df/b213df780c6c53c06fcb885f969d4aa4.jpg",
+     "page": "https://www.pinterest.com/pin/gumi-zanahoria--352406739612118260/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/gumi-zanahoria--352406739612118260/",
+     "width": 736,
+     "height": 707,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31434,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mon-an-yeu-thich-cua-toi-la-banh-mi-phap-an-voi",
+   "code": "VC11",
+   "name": "Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật",
+   "meme": "Kasane Teto ôm bánh mì Pháp, câu \"My favorite food is baguette which goes best with margarine!\": https://www.pinterest.com/pin/790663278318663784/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "mon-an-yeu-thich-cua-toi-la-banh-mi-phap-an-voi",
+    "name": "Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Lá này cũng được coi là quái Vocaloid dù Teto vốn là UTAU, ra đời từ một trò đùa Cá tháng Tư. Pendulum: 1 lần/lượt: nếu bạn điều khiển quái Vocaloid, đặt 1 Nhịp lên lá này. Quái: khi bị phá: thêm 1 lá có tên chứa \"Teto\" từ bộ lên tay.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 3,
+    "level": 4,
+    "atk": 1500,
+    "def": 1100
+   },
+   "origin": "Kasane Teto ôm bánh mì Pháp, câu \"My favorite food is baguette which goes best with margarine!\": https://www.pinterest.com/pin/790663278318663784/",
+   "candidates": [
+    {
+     "file": "mon-an-yeu-thich-cua-toi-la-banh-mi-phap-an-voi-1.webp",
+     "url": "https://i.pinimg.com/originals/5f/34/d7/5f34d78334f783d00d1e2b16ce3b32c9.jpg",
+     "page": "https://www.pinterest.com/pin/790663278318663784/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/790663278318663784/",
+     "width": 800,
+     "height": 597,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47680,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "akita-neru-bam-dien-thoai",
+   "code": "VC12",
+   "name": "Akita Neru Bấm Điện Thoại",
+   "meme": "Neru luôn cầm điện thoại nắp gập: https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "akita-neru-bam-dien-thoai",
+    "name": "Akita Neru Bấm Điện Thoại",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Nhanh (1 lần/lượt): nhìn 1 lá ngẫu nhiên trên tay đối thủ (\"lướt điện thoại hóng chuyện\"). Nếu đó là Bẫy: lượt này đối thủ không thể Úp lá đó.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200
+   },
+   "origin": "Neru luôn cầm điện thoại nắp gập: https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+   "candidates": [
+    {
+     "file": "akita-neru-bam-dien-thoai-1.webp",
+     "url": "https://i.pinimg.com/originals/ba/8a/7e/ba8a7eb70dd1703581565b919815b66f.jpg",
+     "page": "https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/akita-neru-in-2023--595108538284145589/",
+     "width": 723,
+     "height": 1080,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59800,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hachune-miku",
+   "code": "VC13",
+   "name": "Hachune Miku",
+   "meme": "Miku chibi kiểu \"Hachune\" cầm hành: https://br.pinterest.com/pin/869335534302565517/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "hachune-miku",
+    "name": "Hachune Miku",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Pendulum: 1 lần/lượt: đặt 1 Nhịp lên một Phép bai-hat của bạn. Quái: mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được gửi xuống mộ, thêm 1 lá Miku từ bộ lên tay, trừ \"Hachune Miku\".",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 1,
+    "level": 1,
+    "atk": 0,
+    "def": 0
+   },
+   "origin": "Miku chibi kiểu \"Hachune\" cầm hành: https://br.pinterest.com/pin/869335534302565517/",
+   "candidates": [
+    {
+     "file": "hachune-miku-1.webp",
+     "url": "https://i.pinimg.com/originals/ca/3c/a3/ca3ca3083fc7e6b88039a0e990a345f7.jpg",
+     "page": "https://br.pinterest.com/pin/869335534302565517/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://br.pinterest.com/pin/869335534302565517/",
+     "width": 563,
+     "height": 489,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36916,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mikudayo",
+   "code": "VC14",
+   "name": "Mikudayo",
+   "meme": "Linh vật Mikudayo \"đáng sợ\": https://www.pinterest.com/pin/720646377915446100/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "mikudayo",
+    "name": "Mikudayo",
+    "tags": [
+     "vocaloid",
+     "brainrot",
+     "do"
+    ],
+    "text": "Lật (Flip): đổi mọi quái của đối thủ sang thế thủ úp (\"nhìn thấy linh vật đáng sợ\"). Lá này cũng là quái Brainrot do: dùng được làm nguyên liệu Dung hợp tiếp xúc. Liên kết Vocaloid × Brainrot.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 0,
+    "def": 2500
+   },
+   "origin": "Linh vật Mikudayo \"đáng sợ\": https://www.pinterest.com/pin/720646377915446100/",
+   "candidates": [
+    {
+     "file": "mikudayo-1.webp",
+     "url": "https://i.pinimg.com/originals/0d/da/82/0dda82eb3d4cea9202ee4cf6473a5ebd.jpg",
+     "page": "https://www.pinterest.com/pin/720646377915446100/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/720646377915446100/",
+     "width": 2480,
+     "height": 3508,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134646,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-cam-binh-xit-muoi",
+   "code": "VC15",
+   "name": "Miku Cầm Bình Xịt Muỗi",
+   "meme": "Miku giơ bình xịt côn trùng hét vào camera: https://www.pinterest.com/pin/70509550408983666/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-cam-binh-xit-muoi",
+    "name": "Miku Cầm Bình Xịt Muỗi",
+    "tags": [
+     "vocaloid",
+     "ca-khia"
+    ],
+    "text": "Khi đối thủ triệu hồi từ 2 quái trở lên cùng lúc (\"cả bầy muỗi\"): mỗi quái đó -800 ATK tới hết lượt, rồi gây 500 sát thương cho đối thủ. Liên kết Vocaloid × Cà Khịa.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Miku giơ bình xịt côn trùng hét vào camera: https://www.pinterest.com/pin/70509550408983666/",
+   "candidates": [
+    {
+     "file": "miku-cam-binh-xit-muoi-1.webp",
+     "url": "https://i.pinimg.com/originals/b3/13/ff/b313ff8a2ace90041d7c88f4019d7dc2.jpg",
+     "page": "https://www.pinterest.com/pin/70509550408983666/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/70509550408983666/",
+     "width": 246,
+     "height": 205,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14684,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "world-is-mine",
+   "code": "VC16",
+   "name": "World is Mine",
+   "meme": "Miku đội vương miện trong \"World is Mine\": https://in.pinterest.com/pin/597641813088015694/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "world-is-mine",
+    "name": "World is Mine",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. Quái Vocaloid có ATK cao nhất của bạn (\"công chúa số một\") không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Miku đội vương miện trong \"World is Mine\": https://in.pinterest.com/pin/597641813088015694/",
+   "candidates": [
+    {
+     "file": "world-is-mine-1.webp",
+     "url": "https://i.pinimg.com/originals/c8/5a/97/c85a972e6a7acf8cea237639c1f96319.jpg",
+     "page": "https://in.pinterest.com/pin/597641813088015694/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://in.pinterest.com/pin/597641813088015694/",
+     "width": 533,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87592,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "senbonzakura",
+   "code": "VC17",
+   "name": "Senbonzakura",
+   "meme": "Miku trang phục Senbonzakura: https://www.pinterest.com/pin/senbonzakura-miku--647814727625295435/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "senbonzakura",
+    "name": "Senbonzakura",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. 1 lần/lượt: bỏ 3 Nhịp; phá 1 Phép/Bẫy của đối thủ (\"ngàn cánh hoa anh đào\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Miku trang phục Senbonzakura: https://www.pinterest.com/pin/senbonzakura-miku--647814727625295435/",
+   "candidates": [
+    {
+     "file": "senbonzakura-1.webp",
+     "url": "https://i.pinimg.com/originals/2e/c8/0e/2ec80ee9c2ceb9f46edd974eefe36656.jpg",
+     "page": "https://www.pinterest.com/pin/senbonzakura-miku--647814727625295435/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/senbonzakura-miku--647814727625295435/",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 103058,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "triple-baka",
+   "code": "VC18",
+   "name": "Triple Baka",
+   "meme": "Bộ ba \"Triple Baka\" Miku, Teto, Neru: https://www.pinterest.com/pin/teto-neru-and-miku-in-triple-baka--313211349055545026/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "triple-baka",
+    "name": "Triple Baka",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Đếm số tên khác nhau trong ba nhóm \"Miku\", \"Teto\", \"Neru\" có trên sân và trong mộ của bạn. Bốc số lá bằng con số đó trừ 1; nếu đủ cả 3, bốc thêm 1 rồi bỏ 1.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Bộ ba \"Triple Baka\" Miku, Teto, Neru: https://www.pinterest.com/pin/teto-neru-and-miku-in-triple-baka--313211349055545026/",
+   "candidates": [
+    {
+     "file": "triple-baka-1.webp",
+     "url": "https://i.pinimg.com/originals/78/52/00/785200e29e1213f2e6ae75a3feb05ff2.jpg",
+     "page": "https://www.pinterest.com/pin/teto-neru-and-miku-in-triple-baka--313211349055545026/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/teto-neru-and-miku-in-triple-baka--313211349055545026/",
+     "width": 640,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29928,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rolling-girl",
+   "code": "VC19",
+   "name": "Rolling Girl",
+   "meme": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "rolling-girl",
+    "name": "Rolling Girl",
+    "tags": [
+     "vocaloid",
+     "toang"
+    ],
+    "text": "Quái: khi bị phá: đặt lá này vào Vùng Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ Vùng Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 4,
+    "atk": 1400,
+    "def": 1000
+   },
+   "origin": "Bài \"Rolling Girl\" (cô gái lăn mãi không dừng): https://www.pinterest.com/pin/472596554667377024/",
+   "candidates": [
+    {
+     "file": "rolling-girl-1.webp",
+     "url": "https://i.pinimg.com/736x/42/4d/4f/424d4f3dc593ba25483c34c5217ec073.jpg",
+     "page": "https://www.pinterest.com/pin/472596554667377024/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/472596554667377024/",
+     "width": 400,
+     "height": 225,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15572,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mesmerizer",
+   "code": "VC20",
+   "name": "Mesmerizer",
+   "meme": "Miku và Teto trong \"Mesmerizer\": https://www.pinterest.com/pin/969610994793369348/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "mesmerizer",
+    "name": "Mesmerizer",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái Vocaloid. Chọn 1 quái của đối thủ: tới hết lượt, mỗi khi nó tấn công, bạn chọn lại mục tiêu, kể cả một quái khác của đối thủ (\"bị thôi miên đánh nhầm phe\"). Nếu bạn điều khiển cả một lá Miku lẫn một lá Teto: thay vào đó chiếm quyền điều khiển nó tới End Phase.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Miku và Teto trong \"Mesmerizer\": https://www.pinterest.com/pin/969610994793369348/",
+   "candidates": [
+    {
+     "file": "mesmerizer-1.webp",
+     "url": "https://i.pinimg.com/originals/58/f0/d9/58f0d9904b19a05a2397c5e5bb04a858.jpg",
+     "page": "https://www.pinterest.com/pin/969610994793369348/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/969610994793369348/",
+     "width": 720,
+     "height": 1018,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88468,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tetoris",
+   "code": "VC21",
+   "name": "Tetoris",
+   "meme": "Bài \"Tetoris\" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ (bảng ghim)",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "tetoris",
+    "name": "Tetoris",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "1 lần/lượt: khi bạn Pendulum Summon từ 3 quái trở lên cùng lúc, phá 1 lá đối thủ điều khiển (\"xóa một hàng\"). Nếu đúng 4 quái: bốc thêm 1 lá (\"Tetris!\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Bài \"Tetoris\" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ (bảng ghim)",
+   "candidates": [],
+   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "failed": []
+  },
+  {
+   "id": "bad-apple",
+   "code": "VC22",
+   "name": "Bad Apple!!",
+   "meme": "Video hoạt hình bóng đen \"Bad Apple!!\" (bài của Touhou, không phải Vocaloid; giữ trong hệ vì fan hay ghép chung): https://www.pinterest.com/pin/touhou-bad-apple-hq--441845413416363749/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "bad-apple",
+    "name": "Bad Apple!!",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chọn 1 quái của đối thủ: tới hết lượt kế tiếp của đối thủ, nó thành quái Thường màu đen không tên, không hiệu ứng (\"chỉ còn cái bóng\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Video hoạt hình bóng đen \"Bad Apple!!\" (bài của Touhou, không phải Vocaloid; giữ trong hệ vì fan hay ghép chung): https://www.pinterest.com/pin/touhou-bad-apple-hq--441845413416363749/",
+   "candidates": [
+    {
+     "file": "bad-apple-1.webp",
+     "url": "https://i.pinimg.com/originals/fe/17/77/fe1777dfd4ebb17fbec382079305b677.jpg",
+     "page": "https://www.pinterest.com/pin/touhou-bad-apple-hq--441845413416363749/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/touhou-bad-apple-hq--441845413416363749/",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5838,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-expo-bien-que-phat-sang",
+   "code": "VC23",
+   "name": "Miku Expo: Biển Que Phát Sáng",
+   "meme": "Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-expo-bien-que-phat-sang",
+    "name": "Miku Expo: Biển Que Phát Sáng",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Quái Vocaloid được Pendulum Summon +300 ATK (\"khán giả giơ que cổ vũ\"). 1 lần/lượt: bỏ 1 Nhịp; thêm 1 quái Pendulum Vocaloid ngửa từ Extra Deck lên tay.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+   "candidates": [
+    {
+     "file": "miku-expo-bien-que-phat-sang-1.webp",
+     "url": "https://i.pinimg.com/originals/a2/c9/09/a2c909dbc01d6c41f616f4d26e5d0e9e.jpg",
+     "page": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+     "width": 274,
+     "height": 320,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 9088,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-39-cam-on-moi-nguoi",
+   "code": "VC-E1",
+   "name": "Miku 39 — Cảm Ơn Mọi Người",
+   "meme": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-39-cam-on-moi-nguoi",
+    "name": "Miku 39 — Cảm Ơn Mọi Người",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "2 quái Vocaloid 4 sao. ATK bằng 400 × số lá Vocaloid trên sân và trong mộ của bạn, tối đa 4000 (\"diva mạnh dần theo khán giả\"). 1 lần/lượt: tách 1 nguyên liệu; đặt 2 Nhịp lên một lá của bạn.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 0,
+    "def": 2000
+   },
+   "origin": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "candidates": [
+    {
+     "file": "miku-39-cam-on-moi-nguoi-1.webp",
+     "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
+     "page": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 63200,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "song-ca-kagamine",
+   "code": "VC-E2",
+   "name": "Song Ca Kagamine",
+   "meme": "Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "song-ca-kagamine",
+    "name": "Song Ca Kagamine",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "\"Kagamine Rin\" + \"Kagamine Len\". Lá này được tấn công 2 lần mỗi Battle Phase. Khi bị phá: triệu hồi đặc biệt 1 trong 2 nguyên liệu từ mộ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000
+   },
+   "origin": "Rin và Len song ca: https://fr.pinterest.com/pin/286893438742365936/",
+   "candidates": [
+    {
+     "file": "song-ca-kagamine-1.webp",
+     "url": "https://i.pinimg.com/originals/f5/cb/9e/f5cb9ecaf6e0bc7676c92f51f0803b01.jpg",
+     "page": "https://fr.pinterest.com/pin/286893438742365936/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://fr.pinterest.com/pin/286893438742365936/",
+     "width": 400,
+     "height": 300,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29712,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bo-ba-ngoc-nghech",
+   "code": "VC-E3",
+   "name": "Bộ Ba Ngốc Nghếch",
+   "meme": "\"Triple Baka Trio — Neru, Miku, and Teto\": https://www.pinterest.com/pin/333125703658613136/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "bo-ba-ngoc-nghech",
+    "name": "Bộ Ba Ngốc Nghếch",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Một lá Miku + một lá Teto + \"Akita Neru Bấm Điện Thoại\". Dung hợp tiếp xúc (không cần phép): 1 lần/lượt, đưa các nguyên liệu trên từ sân hoặc Vùng Pendulum của bạn về Extra Deck ngửa (quái Pendulum) hoặc xuống mộ (quái khác) để triệu hồi đặc biệt lá này. Khi được triệu hồi: bốc 1 lá cho mỗi tên Vocaloid khác nhau trong mộ của bạn, tối đa 3. Không bị phá bởi hiệu ứng của Bẫy.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2600,
+    "def": 2200
+   },
+   "origin": "\"Triple Baka Trio — Neru, Miku, and Teto\": https://www.pinterest.com/pin/333125703658613136/",
+   "candidates": [
+    {
+     "file": "bo-ba-ngoc-nghech-1.webp",
+     "url": "https://i.pinimg.com/originals/f3/02/60/f30260888996f4462e7642e5c049627c.jpg",
+     "page": "https://www.pinterest.com/pin/333125703658613136/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/333125703658613136/",
+     "width": 410,
+     "height": 307,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29132,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "magical-mirai-ca-nha-len-san-khau",
+   "code": "VC-E4",
+   "name": "Magical Mirai: Cả Nhà Lên Sân Khấu",
+   "meme": "Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ (ideas)",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "magical-mirai-ca-nha-len-san-khau",
+    "name": "Magical Mirai: Cả Nhà Lên Sân Khấu",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "4 quái Vocaloid khác tên. 1 lần/lượt: bạn được Pendulum Summon thêm 1 lần vào các ô lá này trỏ tới. Liên khúc: quái Vocaloid lá này trỏ tới không bị phá bởi hiệu ứng của đối thủ.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "bl",
+     "b",
+     "br",
+     "t"
+    ]
+   },
+   "origin": "Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ (ideas)",
+   "candidates": [],
+   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "failed": []
+  },
+  {
+   "id": "ngan-canh-hoa-miku",
+   "code": "VC-E5",
+   "name": "Ngàn Cánh Hoa Miku",
+   "meme": "Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "ngan-canh-hoa-miku",
+    "name": "Ngàn Cánh Hoa Miku",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "2 quái Vocaloid 4 sao. 1 lần/lượt: tách 1 nguyên liệu; phá 1 Phép/Bẫy. Nếu bạn điều khiển \"Senbonzakura\": phá thêm 1 lá.",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2000
+   },
+   "origin": "Miku Senbonzakura (Nendoroid số 480): https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/",
+   "candidates": [
+    {
+     "file": "ngan-canh-hoa-miku-1.webp",
+     "url": "https://i.pinimg.com/originals/2c/c9/e4/2cc9e478ab2c853ce26afe3e08305b84.jpg",
+     "page": "https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/senbonzakura-miku--45247171251053104/",
+     "width": 698,
+     "height": 708,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47920,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "melt",
+   "code": "VC24",
+   "name": "Melt",
+   "meme": "\"Hatsune miku - Melt [AMV]\": https://www.pinterest.com/pin/588704982514968528/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "melt",
+    "name": "Melt",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. Khi quái của đối thủ tấn công một lá Miku: quái tấn công -500 ATK tới hết lượt (\"tan chảy\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"Hatsune miku - Melt [AMV]\": https://www.pinterest.com/pin/588704982514968528/",
+   "candidates": [
+    {
+     "file": "melt-1.webp",
+     "url": "https://i.pinimg.com/originals/9f/a5/83/9fa583f8672b17754b64a4136f6848fe.jpg",
+     "page": "https://www.pinterest.com/pin/588704982514968528/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/588704982514968528/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13104,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "love-is-war",
+   "code": "VC25",
+   "name": "Love is War",
+   "meme": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "love-is-war",
+    "name": "Love is War",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +500 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
+   "candidates": [
+    {
+     "file": "love-is-war-1.webp",
+     "url": "https://i.pinimg.com/originals/13/f0/e7/13f0e7cce575c1d8cedc33aac49ba1c2.jpg",
+     "page": "https://www.pinterest.com/pin/493566440391205578/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/493566440391205578/",
+     "width": 491,
+     "height": 1624,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 115406,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "matryoshka",
+   "code": "VC26",
+   "name": "Matryoshka",
+   "meme": "\"Gumi - Matryoshka\": https://www.pinterest.com/pin/2885187248004224/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "matryoshka",
+    "name": "Matryoshka",
+    "tags": [
+     "vocaloid",
+     "bai-hat"
+    ],
+    "text": "Gửi 1 quái Vocaloid từ tay xuống mộ: thêm 1 quái Vocaloid có ít sao hơn từ bộ lên tay (\"búp bê lồng nhau\"). Nếu lá vừa gửi là \"GUMI Cưỡi Cà Rốt\": được lặp lại 1 lần với lá vừa thêm.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Gumi - Matryoshka\": https://www.pinterest.com/pin/2885187248004224/",
+   "candidates": [
+    {
+     "file": "matryoshka-1.webp",
+     "url": "https://i.pinimg.com/originals/c1/87/ec/c187ec9766ba895043b5b4b97b054316.jpg",
+     "page": "https://www.pinterest.com/pin/2885187248004224/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/2885187248004224/",
+     "width": 700,
+     "height": 1050,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 155850,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meltdown",
+   "code": "VC27",
+   "name": "Meltdown",
+   "meme": "\"Meltdown - Kagamine Rin\": https://www.pinterest.com/pin/564146290797671645/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "meltdown",
+    "name": "Meltdown",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\". Gửi \"Kagamine Rin\" xuống mộ (chi phí): phá tối đa 2 quái của đối thủ. Lượt này bạn không thể Pendulum Summon.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"Meltdown - Kagamine Rin\": https://www.pinterest.com/pin/564146290797671645/",
+   "candidates": [
+    {
+     "file": "meltdown-1.webp",
+     "url": "https://i.pinimg.com/originals/f2/4c/cb/f24ccb4ae8ec81c8bdf7ce83205e2829.jpg",
+     "page": "https://www.pinterest.com/pin/564146290797671645/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/564146290797671645/",
+     "width": 538,
+     "height": 701,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 97218,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ghost-rule",
+   "code": "VC28",
+   "name": "Ghost Rule",
+   "meme": "\"Ghost Rule - Miku\": https://www.pinterest.com/pin/41376890325633346/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "ghost-rule",
+    "name": "Ghost Rule",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn quái Vocaloid của bạn làm mục tiêu: vô hiệu hiệu ứng đó. Nếu quái đó là lá Miku: đặt 2 Nhịp.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "\"Ghost Rule - Miku\": https://www.pinterest.com/pin/41376890325633346/",
+   "candidates": [
+    {
+     "file": "ghost-rule-1.webp",
+     "url": "https://i.pinimg.com/originals/98/78/94/987894a7ab0049bcdad1d9e4a076fa5a.jpg",
+     "page": "https://www.pinterest.com/pin/41376890325633346/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/41376890325633346/",
+     "width": 800,
+     "height": 1189,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 174018,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "popipo",
+   "code": "VC29",
+   "name": "PoPiPo",
+   "meme": "\"Po pi po Miku Hatsune\": https://www.pinterest.com/pin/12525705188397905/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "popipo",
+    "name": "PoPiPo",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Hồi 500 LP cho mỗi Phép bai-hat trên sân của bạn (\"nước ép rau\"). Nếu có từ 2 lá như vậy: bốc thêm 1 lá.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "\"Po pi po Miku Hatsune\": https://www.pinterest.com/pin/12525705188397905/",
+   "candidates": [
+    {
+     "file": "popipo-1.webp",
+     "url": "https://i.pinimg.com/originals/12/e8/f3/12e8f3a05cca986e46593082bbe12a7e.jpg",
+     "page": "https://www.pinterest.com/pin/12525705188397905/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/12525705188397905/",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25352,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "miku-trong-fortnite",
+   "code": "VC30",
+   "name": "Miku Trong Fortnite",
+   "meme": "\"Fortnite players react to Miku's 'off' face\": https://www.pinterest.com/pin/1104859721082833565/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "miku-trong-fortnite",
+    "name": "Miku Trong Fortnite",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Lá này được coi là lá Miku. Pendulum: 1 lần/lượt: hồi 200 LP. Quái: khi được triệu hồi: đặt 1 Nhịp lên một lá của bạn (\"nhảy emote\").",
+    "kind": "monster",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 6,
+    "level": 4,
+    "atk": 1500,
+    "def": 1200
+   },
+   "origin": "\"Fortnite players react to Miku's 'off' face\": https://www.pinterest.com/pin/1104859721082833565/",
+   "candidates": [
+    {
+     "file": "miku-trong-fortnite-1.webp",
+     "url": "https://i.pinimg.com/736x/7e/c1/cb/7ec1cbed2eeadb88ea751b09d612bfc7.jpg",
+     "page": "https://www.pinterest.com/pin/1104859721082833565/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/1104859721082833565/",
+     "width": 736,
+     "height": 1104,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 83012,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "just-be-friends",
+   "code": "VC31",
+   "name": "Just Be Friends",
+   "meme": "\"Just be friends luka megurine\": https://www.pinterest.com/pin/484840716119280283/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "just-be-friends",
+    "name": "Just Be Friends",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Chọn 1 quái của bạn và 1 quái của đối thủ: tới hết lượt kế tiếp của đối thủ, hai quái đó không thể tấn công nhau. Nếu quái của đối thủ có ATK cao hơn quái của bạn: bạn bốc 1 lá (\"chỉ làm bạn thôi\").",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "\"Just be friends luka megurine\": https://www.pinterest.com/pin/484840716119280283/",
+   "candidates": [
+    {
+     "file": "just-be-friends-1.webp",
+     "url": "https://i.pinimg.com/originals/c9/34/9f/c9349fc5c75f10ccf91cc51bbad853d1.jpg",
+     "page": "https://www.pinterest.com/pin/484840716119280283/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/484840716119280283/",
+     "width": 600,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27398,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "servant-of-evil",
+   "code": "VC32",
+   "name": "Servant of Evil",
+   "meme": "Len trong \"Servant of Evil\" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/",
+   "system": "Vocaloid",
+   "file": "expansion-09.md",
+   "view": {
+    "id": "servant-of-evil",
+    "name": "Servant of Evil",
+    "tags": [
+     "vocaloid"
+    ],
+    "text": "Khi \"Kagamine Rin\" của bạn sắp bị phá: gửi \"Kagamine Len\" từ tay hoặc sân xuống mộ (hoặc về Extra Deck ngửa nếu Len đang là quái Pendulum trên sân) thay cho Rin (\"thế thân cho chị\"), rồi bốc 1 lá.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Len trong \"Servant of Evil\" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/",
+   "candidates": [
+    {
+     "file": "servant-of-evil-1.webp",
+     "url": "https://i.pinimg.com/originals/20/89/08/208908a471db6d6225248afdc4d3ffb9.jpg",
+     "page": "https://www.pinterest.com/pin/375065475194070843/",
+     "license": "ảnh của người đăng pin, không rõ",
+     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
+     "seen": false,
+     "context": "https://www.pinterest.com/pin/375065475194070843/",
+     "width": 400,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54018,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
