@@ -1,0 +1,3359 @@
+{
+ "cards": [
+  {
+   "id": "tralalero-tralala",
+   "code": "1",
+   "name": "Tralalero Tralala",
+   "meme": "Tralalero Tralala [S1][S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tralalero-tralala",
+    "name": "Tralalero Tralala",
+    "kind": "monster",
+    "tags": [
+     "vat"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "bombardiro-crocodilo",
+   "code": "2",
+   "name": "Bombardiro Crocodilo",
+   "meme": "Bombardiro Crocodilo [S1][S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bombardiro-crocodilo",
+    "name": "Bombardiro Crocodilo",
+    "kind": "monster",
+    "tags": [
+     "vat",
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "tung-tung-tung-sahur",
+   "code": "3",
+   "name": "Tung Tung Tung Sahur",
+   "meme": "Tung Tung Tung Sahur [S1][S3]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tung-tung-tung-sahur",
+    "name": "Tung Tung Tung Sahur",
+    "kind": "monster",
+    "tags": [
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "ballerina-cappuccina",
+   "code": "4",
+   "name": "Ballerina Cappuccina",
+   "meme": "Ballerina Cappuccina [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ballerina-cappuccina",
+    "name": "Ballerina Cappuccina",
+    "kind": "monster",
+    "tags": [
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "cappuccino-assassino",
+   "code": "5",
+   "name": "Cappuccino Assassino",
+   "meme": "Cappuccino Assassino [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "cappuccino-assassino",
+    "name": "Cappuccino Assassino",
+    "kind": "monster",
+    "tags": [
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "chimpanzini-bananini",
+   "code": "6",
+   "name": "Chimpanzini Bananini",
+   "meme": "Chimpanzini Bananini [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "chimpanzini-bananini",
+    "name": "Chimpanzini Bananini",
+    "kind": "monster",
+    "tags": [
+     "vat",
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "lirili-larila",
+   "code": "7",
+   "name": "Lirilì Larilà",
+   "meme": "Lirilì Larilà [S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "lirili-larila",
+    "name": "Lirilì Larilà",
+    "kind": "monster",
+    "tags": [
+     "vat",
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "brr-brr-patapim",
+   "code": "8",
+   "name": "Brr Brr Patapim",
+   "meme": "Brr Brr Patapim [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "brr-brr-patapim",
+    "name": "Brr Brr Patapim",
+    "kind": "monster",
+    "tags": [
+     "vat"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "boneca-ambalabu",
+   "code": "9",
+   "name": "Boneca Ambalabu",
+   "meme": "Boneca Ambalabu [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "boneca-ambalabu",
+    "name": "Boneca Ambalabu",
+    "kind": "monster",
+    "tags": [
+     "vat",
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "frigo-camelo",
+   "code": "10",
+   "name": "Frigo Camelo",
+   "meme": "Frigo Camelo [S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "frigo-camelo",
+    "name": "Frigo Camelo",
+    "kind": "monster",
+    "tags": [
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "trippi-troppi",
+   "code": "11",
+   "name": "Trippi Troppi",
+   "meme": "Trippi Troppi (tôm đầu mèo) [S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "trippi-troppi",
+    "name": "Trippi Troppi",
+    "kind": "monster",
+    "tags": [
+     "vat",
+     "meo"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "banh-mi-ten-lua",
+   "code": "12",
+   "name": "Bánh Mì Tên Lửa",
+   "meme": "Kiểu \"brainrot Việt\" do người dùng tự chế: đồ ăn Việt lai vũ khí (lá sáng tác, không có meme gốc cụ thể)",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "banh-mi-ten-lua",
+    "name": "Bánh Mì Tên Lửa",
+    "kind": "monster",
+    "tags": [
+     "do"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "ca-ro-cam-dep-lao",
+   "code": "13",
+   "name": "Cá Rô Cầm Dép Lào",
+   "meme": "Brainrot Việt tự chế (lá sáng tác)",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ca-ro-cam-dep-lao",
+    "name": "Cá Rô Cầm Dép Lào",
+    "kind": "monster",
+    "tags": [
+     "vat"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "lo-duc-brainrot-ai",
+   "code": "14",
+   "name": "Lò Đúc Brainrot AI",
+   "meme": "Nhân vật Brainrot được tạo bằng AI [S1][S3]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "lo-duc-brainrot-ai",
+    "name": "Lò Đúc Brainrot AI",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "bay-cau-prompt",
+   "code": "15",
+   "name": "Bảy Câu Prompt",
+   "meme": "Tác giả Tung Tung Sahur làm nhân vật bằng 7 câu prompt trong 15 phút [S3]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bay-cau-prompt",
+    "name": "Bảy Câu Prompt",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "doc-ten-ba-lan",
+   "code": "16",
+   "name": "Đọc Tên Ba Lần",
+   "meme": "Trend gọi tên nhân vật lặp đi lặp lại [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "doc-ten-ba-lan",
+    "name": "Đọc Tên Ba Lần",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "tay-chum-kieu-y",
+   "code": "17",
+   "name": "Tay Chụm Kiểu Ý",
+   "meme": "Cử chỉ chụm tay \"ma che vuoi?\" gắn với meme Ý [KĐ]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tay-chum-kieu-y",
+    "name": "Tay Chụm Kiểu Ý",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "thuat-toan-de-xuat",
+   "code": "18",
+   "name": "Thuật Toán Đề Xuất",
+   "meme": "Video Brainrot lan nhờ thuật toán TikTok [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thuat-toan-de-xuat",
+    "name": "Thuật Toán Đề Xuất",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "brainrot-lay-lan",
+   "code": "19",
+   "name": "Brainrot Lây Lan",
+   "meme": "Gen Alpha \"nhiễm\" brainrot [S5][S6]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "brainrot-lay-lan",
+    "name": "Brainrot Lây Lan",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "gen-alpha-gao-thet",
+   "code": "20",
+   "name": "Gen Alpha Gào Thét",
+   "meme": "Nỗi lo của phụ huynh về trend [S5][S6]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "gen-alpha-gao-thet",
+    "name": "Gen Alpha Gào Thét",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "ca-map-sau-bom-giay",
+   "code": "E1",
+   "name": "Cá Mập Sấu Bom Giày",
+   "meme": "Ghép Tralalero và Bombardiro",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ca-map-sau-bom-giay",
+    "name": "Cá Mập Sấu Bom Giày",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "khuc-go-mua-ba-le",
+   "code": "E2",
+   "name": "Khúc Gỗ Múa Ba Lê",
+   "meme": "Ghép Tung Tung và Ballerina",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "khuc-go-mua-ba-le",
+    "name": "Khúc Gỗ Múa Ba Lê",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "brainrot-hop-the",
+   "code": "E3",
+   "name": "Brainrot Hợp Thể",
+   "meme": "Video \"Brainrot tổng hợp\" [S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "brainrot-hop-the",
+    "name": "Brainrot Hợp Thể",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoi-dong-brainrot",
+   "code": "E4",
+   "name": "Hội Đồng Brainrot",
+   "meme": "Danh sách 39 nhân vật [S2]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoi-dong-brainrot",
+    "name": "Hội Đồng Brainrot",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "khi-chuoi-sieu-cap",
+   "code": "E5",
+   "name": "Khỉ Chuối Siêu Cấp",
+   "meme": "Chimpanzini Bananini [S1]",
+   "system": "6. Hệ BRAINROT — Hỗn loạn, lai tạp (Dung hợp tiếp xúc)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "khi-chuoi-sieu-cap",
+    "name": "Khỉ Chuối Siêu Cấp",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-ha",
+   "code": "1",
+   "name": "Mèo \"Hả?\"",
+   "meme": "Huh Cat [S7]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-ha",
+    "name": "Mèo \"Hả?\"",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-xoay-u-i-a",
+   "code": "2",
+   "name": "Mèo Xoay Ú Ì Á",
+   "meme": "OIIA cat / \"Oo ee a e a\" [S8]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-xoay-u-i-a",
+    "name": "Mèo Xoay Ú Ì Á",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-xoay-vong-vong",
+   "code": "3",
+   "name": "Mèo Xoay Vòng Vòng",
+   "meme": "Maxwell the Cat [S9]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-xoay-vong-vong",
+    "name": "Mèo Xoay Vòng Vòng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-bi-quat",
+   "code": "4",
+   "name": "Mèo Bị Quát",
+   "meme": "\"Woman yelling at a cat\" (chỉ lấy con mèo, vẽ lại) [S10]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-bi-quat",
+    "name": "Mèo Bị Quát",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-lich-su",
+   "code": "5",
+   "name": "Mèo Lịch Sự",
+   "meme": "Polite Cat [S11]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-lich-su",
+    "name": "Mèo Lịch Sự",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-chuoi-khoc",
+   "code": "6",
+   "name": "Mèo Chuối Khóc",
+   "meme": "Banana cat [S12]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-chuoi-khoc",
+    "name": "Mèo Chuối Khóc",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-troc-bingus",
+   "code": "7",
+   "name": "Mèo Trọc Bingus",
+   "meme": "Bingus [S13]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-troc-bingus",
+    "name": "Mèo Trọc Bingus",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-day-ly-khoi-ban",
+   "code": "8",
+   "name": "Mèo Đẩy Ly Khỏi Bàn",
+   "meme": "Mèo gạt đồ khỏi bàn [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-day-ly-khoi-ban",
+    "name": "Mèo Đẩy Ly Khỏi Bàn",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-chat-long",
+   "code": "9",
+   "name": "Mèo Chất Lỏng",
+   "meme": "\"Mèo là chất lỏng\" (mèo nhét vừa mọi vật chứa) [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-chat-long",
+    "name": "Mèo Chất Lỏng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-ngoi-len-laptop",
+   "code": "10",
+   "name": "Mèo Ngồi Lên Laptop",
+   "meme": "Mèo nằm lên bàn phím khi chủ làm việc [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-ngoi-len-laptop",
+    "name": "Mèo Ngồi Lên Laptop",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-lac-dau-theo-nhac",
+   "code": "11",
+   "name": "Mèo Lắc Đầu Theo Nhạc",
+   "meme": "Vibing Cat [S11]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-lac-dau-theo-nhac",
+    "name": "Mèo Lắc Đầu Theo Nhạc",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoang-thuong-ngu-trua",
+   "code": "12",
+   "name": "Hoàng Thượng Ngủ Trưa",
+   "meme": "Mèo ngủ 16 tiếng/ngày [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoang-thuong-ngu-trua",
+    "name": "Hoàng Thượng Ngủ Trưa",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "goi-mai-khong-them-quay-lai",
+   "code": "13",
+   "name": "Gọi Mãi Không Thèm Quay Lại",
+   "meme": "Mèo không thèm đáp khi bị gọi tên [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "goi-mai-khong-them-quay-lai",
+    "name": "Gọi Mãi Không Thèm Quay Lại",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "pate-thuong",
+   "code": "14",
+   "name": "Pate Thưởng",
+   "meme": "Thưởng pate cho mèo [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "pate-thuong",
+    "name": "Pate Thưởng",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hop-cac-tong",
+   "code": "15",
+   "name": "Hộp Các-tông",
+   "meme": "Mèo mê hộp giấy [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hop-cac-tong",
+    "name": "Hộp Các-tông",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "con-dien-3-gio-sang",
+   "code": "16",
+   "name": "Cơn Điên 3 Giờ Sáng",
+   "meme": "\"Zoomies\" ban đêm [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "con-dien-3-gio-sang",
+    "name": "Cơn Điên 3 Giờ Sáng",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "bac-ha-meo",
+   "code": "17",
+   "name": "Bạc Hà Mèo",
+   "meme": "Catnip [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bac-ha-meo",
+    "name": "Bạc Hà Mèo",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "goi-sen",
+   "code": "18",
+   "name": "Gọi Sen",
+   "meme": "\"Con sen\" (người nuôi mèo) [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "goi-sen",
+    "name": "Gọi Sen",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-nhin-cham-cham",
+   "code": "19",
+   "name": "Mèo Nhìn Chằm Chằm",
+   "meme": "Mèo nhìn vô hồn vào khoảng không [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-nhin-cham-cham",
+    "name": "Mèo Nhìn Chằm Chằm",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "sen-hau-ha",
+   "code": "20",
+   "name": "Sen Hầu Hạ",
+   "meme": "\"Con sen\" [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "sen-hau-ha",
+    "name": "Sen Hầu Hạ",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoang-thuong",
+   "code": "E1",
+   "name": "Hoàng Thượng",
+   "meme": "\"Hoàng thượng\" [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoang-thuong",
+    "name": "Hoàng Thượng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-chin-mang",
+   "code": "E2",
+   "name": "Mèo Chín Mạng",
+   "meme": "Thành ngữ",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-chin-mang",
+    "name": "Mèo Chín Mạng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-xoay-vo-cuc",
+   "code": "E3",
+   "name": "Mèo Xoay Vô Cực",
+   "meme": "OIIA cat remix [S8]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-xoay-vo-cuc",
+    "name": "Mèo Xoay Vô Cực",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-to-dung",
+   "code": "E4",
+   "name": "Mèo To Đùng",
+   "meme": "\"Absolute unit\" [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-to-dung",
+    "name": "Mèo To Đùng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "meo-den-ve-nha",
+   "code": "E5",
+   "name": "Mèo Đen Về Nhà",
+   "meme": "Mèo đi hoang về nhà [KĐ]",
+   "system": "7. Hệ MÈO MEME — \"Hoàng Thượng\" chín mạng (Synchro + loại bỏ tạm)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-den-ve-nha",
+    "name": "Mèo Đen Về Nhà",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "tan-sinh-vien",
+   "code": "1",
+   "name": "Tân Sinh Viên",
+   "meme": "Năm nhất ngơ ngác [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tan-sinh-vien",
+    "name": "Tân Sinh Viên",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "sinh-vien-cay-dem",
+   "code": "2",
+   "name": "Sinh Viên Cày Đêm",
+   "meme": "Thức trắng trước kỳ thi [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "sinh-vien-cay-dem",
+    "name": "Sinh Viên Cày Đêm",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoc-den-khi-tan-da",
+   "code": "3",
+   "name": "Học Đến Khi Tan Đá",
+   "meme": "Trend \"học đến khi tan đá\" [S14]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoc-den-khi-tan-da",
+    "name": "Học Đến Khi Tan Đá",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "di-hoc-ho",
+   "code": "4",
+   "name": "Đi Học Hộ",
+   "meme": "Nhờ bạn đi học hộ [KĐ] (tránh \"Điểm danh\", đang giữ chỗ)",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "di-hoc-ho",
+    "name": "Đi Học Hộ",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "trung-tu",
+   "code": "5",
+   "name": "Trúng Tủ",
+   "meme": "\"Ôn tủ, trúng tủ\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "trung-tu",
+    "name": "Trúng Tủ",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoc-lech-tu",
+   "code": "6",
+   "name": "Học Lệch Tủ",
+   "meme": "\"Lệch tủ\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoc-lech-tu",
+    "name": "Học Lệch Tủ",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "ban-cung-phong-cung-chin-roi",
+   "code": "7",
+   "name": "Bạn Cùng Phòng Cũng Chín Rồi",
+   "meme": "\"Me and bro during exams knowing we are both cooked\" [S15]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ban-cung-phong-cung-chin-roi",
+    "name": "Bạn Cùng Phòng Cũng Chín Rồi",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoc-nhom-toan-buon-chuyen",
+   "code": "8",
+   "name": "Học Nhóm Toàn Buôn Chuyện",
+   "meme": "Học nhóm thành tụ tập [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoc-nhom-toan-buon-chuyen",
+    "name": "Học Nhóm Toàn Buôn Chuyện",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "thi-online-treo-thoi-khoa-bieu",
+   "code": "9",
+   "name": "Thi Online Treo Thời Khoá Biểu",
+   "meme": "Nam sinh treo thời khoá biểu trước nhà khi thi online [S16]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thi-online-treo-thoi-khoa-bieu",
+    "name": "Thi Online Treo Thời Khoá Biểu",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "giang-duong",
+   "code": "10",
+   "name": "Giảng Đường",
+   "meme": "—",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "giang-duong",
+    "name": "Giảng Đường",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "bao-ve-do-an",
+   "code": "11",
+   "name": "Bảo Vệ Đồ Án",
+   "meme": "Bảo vệ đồ án tốt nghiệp [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bao-ve-do-an",
+    "name": "Bảo Vệ Đồ Án",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "nop-bai-luc-23-59",
+   "code": "12",
+   "name": "Nộp Bài Lúc 23:59",
+   "meme": "Nộp bài sát giờ hạn [KĐ] (tránh chữ \"deadline\" vì đã khoá)",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "nop-bai-luc-23-59",
+    "name": "Nộp Bài Lúc 23:59",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "hoc-lai",
+   "code": "13",
+   "name": "Học Lại",
+   "meme": "\"Học lại\", \"trả nợ môn\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoc-lai",
+    "name": "Học Lại",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "24-gio-truoc-khi-thi",
+   "code": "14",
+   "name": "24 Giờ Trước Khi Thi",
+   "meme": "\"Me 24 hours before the exam\" [S17]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "24-gio-truoc-khi-thi",
+    "name": "24 Giờ Trước Khi Thi",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "phao-thi",
+   "code": "15",
+   "name": "Phao Thi",
+   "meme": "Phao thi [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "phao-thi",
+    "name": "Phao Thi",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "co-oi-em-om",
+   "code": "16",
+   "name": "Cô Ơi Em Ốm",
+   "meme": "Xin nghỉ học [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "co-oi-em-om",
+    "name": "Cô Ơi Em Ốm",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "qua-mon",
+   "code": "17",
+   "name": "Qua Môn",
+   "meme": "\"Qua môn\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "qua-mon",
+    "name": "Qua Môn",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "tach-mon",
+   "code": "18",
+   "name": "Tạch Môn",
+   "meme": "\"Tạch môn\" [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tach-mon",
+    "name": "Tạch Môn",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "ma-de-thach-do",
+   "code": "19",
+   "name": "Mã Đề Thách Đố",
+   "meme": "Mã đề \"thách đố\" học sinh quay cóp [S18]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ma-de-thach-do",
+    "name": "Mã Đề Thách Đố",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "kiem-tra-15-phut-dot-xuat",
+   "code": "20",
+   "name": "Kiểm Tra 15 Phút Đột Xuất",
+   "meme": "Kiểm tra 15 phút không báo trước [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "kiem-tra-15-phut-dot-xuat",
+    "name": "Kiểm Tra 15 Phút Đột Xuất",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "thu-khoa",
+   "code": "R1",
+   "name": "Thủ Khoa",
+   "meme": "Thủ khoa đầu ra [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thu-khoa",
+    "name": "Thủ Khoa",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Thủ khoa đầu ra",
+   "candidates": [
+    {
+     "file": "thu-khoa-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Unacademic_graduate_HEC_Paris.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Unacademic_graduate_HEC_Paris.jpg",
+     "license": "CC0",
+     "note": "Tân khoa đội mũ cử nhân nhìn từ sau lưng (không lộ mặt), minh hoạ \"thủ khoa\".",
+     "seen": true,
+     "context": null,
+     "width": 3388,
+     "height": 4592,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77274,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "do-an-10-diem",
+   "code": "R2",
+   "name": "Đồ Án 10 Điểm",
+   "meme": "—",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "do-an-10-diem",
+    "name": "Đồ Án 10 Điểm",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "do-an-10-diem-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Model_of_Administration_Building_at_Jeju_Natioanl_University%2C_Jeju.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Model_of_Administration_Building_at_Jeju_Natioanl_University,_Jeju.jpg",
+     "license": "CC BY 4.0",
+     "note": "Mô hình kiến trúc toà nhà hành chính ĐH Quốc gia Jeju trong tủ kính, minh hoạ đồ án đạt điểm cao.",
+     "seen": true,
+     "context": null,
+     "width": 9248,
+     "height": 6936,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 94960,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thac-si-chay-bai-bao",
+   "code": "R3",
+   "name": "Thạc Sĩ Chạy Bài Báo",
+   "meme": "Học cao học [KĐ]",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thac-si-chay-bai-bao",
+    "name": "Thạc Sĩ Chạy Bài Báo",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Học cao học",
+   "candidates": [
+    {
+     "file": "thac-si-chay-bai-bao-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/ZLUF_volumes.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:ZLUF_volumes.jpg",
+     "license": "CC BY 4.0",
+     "note": "Kệ tạp chí khoa học đóng tập (ZLUF volumes), minh hoạ chạy bài báo.",
+     "seen": true,
+     "context": null,
+     "width": 2412,
+     "height": 3235,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 144912,
+     "dupOf": null
+    },
+    {
+     "file": "thac-si-chay-bai-bao-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Silesia_Antiqua.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Silesia_Antiqua.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Chồng tạp chí khoa học Silesia Antiqua nhiều tập.",
+     "seen": true,
+     "context": null,
+     "width": 6662,
+     "height": 4446,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 70054,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sinh-vien-nam-cuoi",
+   "code": "R4",
+   "name": "Sinh Viên Năm Cuối",
+   "meme": "—",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "sinh-vien-nam-cuoi",
+    "name": "Sinh Viên Năm Cuối",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "sinh-vien-nam-cuoi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/British_University_Vietnam%27s_Graduation_Ceremony_for_the_Class_of_2024.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:British_University_Vietnam%27s_Graduation_Ceremony_for_the_Class_of_2024.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Lễ tốt nghiệp khoá 2024 của British University Vietnam, ảnh toàn cảnh hội trường.",
+     "seen": true,
+     "context": null,
+     "width": 3464,
+     "height": 4618,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 133486,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hoi-dong-cham-thi",
+   "code": "E1",
+   "name": "Hội Đồng Chấm Thi",
+   "meme": "—",
+   "system": "8. Hệ SINH VIÊN — Tích tín chỉ, bảo vệ đồ án (Nghi lễ + counter)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoi-dong-cham-thi",
+    "name": "Hội Đồng Chấm Thi",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "chưa tìm",
+   "failed": []
+  },
+  {
+   "id": "quan-gia-lau-roi-thieu-gia-khong-cuoi",
+   "code": "1",
+   "name": "Quản Gia \"Lâu Rồi Thiếu Gia Không Cười\"",
+   "meme": "Câu thoại \"Đã lâu lắm rồi thiếu gia không cười như vậy\" trong truyện tổng tài [KĐ][S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "quan-gia-lau-roi-thieu-gia-khong-cuoi",
+    "name": "Quản Gia \"Lâu Rồi Thiếu Gia Không Cười\"",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá mập đi giày Nike xanh.",
+   "candidates": [
+    {
+     "file": "quan-gia-lau-roi-thieu-gia-khong-cuoi-1.webp",
+     "url": "https://i.imgflip.com/9p82jm.jpg",
+     "page": "https://imgflip.com/meme/586562530",
+     "license": null,
+     "note": "Cá mập 3 chân mang giày Nike xanh trên bãi biển, đúng ảnh gốc Tralalero Tralala.",
+     "seen": true,
+     "context": null,
+     "width": 516,
+     "height": 516,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31826,
+     "dupOf": null
+    },
+    {
+     "file": "quan-gia-lau-roi-thieu-gia-khong-cuoi-2.webp",
+     "url": "https://i.imgflip.com/9ootbq.jpg",
+     "page": "https://imgflip.com/meme/585664118",
+     "license": null,
+     "note": "Cùng ảnh, bản ngang nhỏ hơn.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11216,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thu-ky-rieng",
+   "code": "2",
+   "name": "Thư Ký Riêng",
+   "meme": "Nhân vật thư ký trong phim tổng tài [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thu-ky-rieng",
+    "name": "Thư Ký Riêng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá sấu lai máy bay ném bom.",
+   "candidates": [
+    {
+     "file": "thu-ky-rieng-1.webp",
+     "url": "https://i.imgflip.com/9pzc1i.png",
+     "page": "https://imgflip.com/meme/587834550",
+     "license": null,
+     "note": "Đầu cá sấu gắn thân máy bay ném bom cánh quạt, ảnh gốc, bản .png lớn.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1032,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 48254,
+     "dupOf": null
+    },
+    {
+     "file": "thu-ky-rieng-2.webp",
+     "url": "https://i.imgflip.com/9q3kcu.jpg",
+     "page": "https://imgflip.com/meme/588031950",
+     "license": null,
+     "note": "Cùng ảnh, bản jpg 1000px.",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 563,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64954,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tai-xe-rieng",
+   "code": "3",
+   "name": "Tài Xế Riêng",
+   "meme": "\"Chú Lâm, lái xe\" (công thức phim ngắn) [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tai-xe-rieng",
+    "name": "Tài Xế Riêng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khúc gỗ cầm gậy bóng chày, gốc tiếng gọi sahur Indonesia.",
+   "candidates": [
+    {
+     "file": "tai-xe-rieng-1.webp",
+     "url": "https://i.imgflip.com/9nkdxa.jpg",
+     "page": "https://imgflip.com/meme/583777918",
+     "license": null,
+     "note": "Khúc gỗ có mặt cầm gậy đứng trước chòi gác 'Pentungan Pos Ronda', ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 511,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32246,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ve-si-ao-den",
+   "code": "4",
+   "name": "Vệ Sĩ Áo Đen",
+   "meme": "Vệ sĩ đứng sau tổng tài [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ve-si-ao-den",
+    "name": "Vệ Sĩ Áo Đen",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Nữ vũ công ba lê đầu tách cappuccino.",
+   "candidates": [
+    {
+     "file": "ve-si-ao-den-1.webp",
+     "url": "https://i.imgflip.com/a0011p.png",
+     "page": "https://imgflip.com/meme/604663117",
+     "license": null,
+     "note": "Ba lê đầu tách cappuccino, nền đen, toàn thân.",
+     "seen": true,
+     "context": null,
+     "width": 617,
+     "height": 962,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53202,
+     "dupOf": null
+    },
+    {
+     "file": "ve-si-ao-den-2.webp",
+     "url": "https://i.imgflip.com/9skmc2.jpg",
+     "page": "https://imgflip.com/meme/592186898",
+     "license": null,
+     "note": "Bản ảnh gốc có nền, nhỏ 225px.",
+     "seen": true,
+     "context": null,
+     "width": 225,
+     "height": 225,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13872,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi",
+   "code": "5",
+   "name": "\"Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi\"",
+   "meme": "Câu thoại kinh điển của tổng tài ngôn tình [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi",
+    "name": "\"Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi\"",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ly cappuccino ninja cầm hai katana.",
+   "candidates": [
+    {
+     "file": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi-1.webp",
+     "url": "https://i.imgflip.com/a005nu.png",
+     "page": "https://imgflip.com/meme/604669098",
+     "license": null,
+     "note": "Ly cà phê đeo băng ninja Konoha cầm hai kiếm, nền đen, đúng nhân vật.",
+     "seen": true,
+     "context": null,
+     "width": 974,
+     "height": 943,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 117194,
+     "dupOf": null
+    },
+    {
+     "file": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi-2.webp",
+     "url": "https://i.imgflip.com/9vlt8x.jpg",
+     "page": "https://imgflip.com/meme/597281361",
+     "license": null,
+     "note": "Bản có nền phố Nhật đêm trăng.",
+     "seen": true,
+     "context": null,
+     "width": 540,
+     "height": 529,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di",
+   "code": "6",
+   "name": "\"Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi\"",
+   "meme": "Meme 天凉了，让王氏破产吧 [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di",
+    "name": "\"Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi\"",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tinh tinh trong vỏ chuối.",
+   "candidates": [
+    {
+     "file": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di-1.webp",
+     "url": "https://i.imgflip.com/9r9mu1.jpg",
+     "page": "https://imgflip.com/meme/589994713",
+     "license": null,
+     "note": "Tinh tinh lông xanh trong vỏ chuối bóc, nền rừng, ảnh gốc 1000px.",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 936,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57090,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tong-tai-giau-than-phan",
+   "code": "7",
+   "name": "Tổng Tài Giấu Thân Phận",
+   "meme": "Trope \"tổng tài giấu thân phận\" [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tong-tai-giau-than-phan",
+    "name": "Tổng Tài Giấu Thân Phận",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Voi thân xương rồng đi dép sandal.",
+   "candidates": [
+    {
+     "file": "tong-tai-giau-than-phan-1.webp",
+     "url": "https://i.imgflip.com/9r9md1.jpg",
+     "page": "https://imgflip.com/meme/589994101",
+     "license": null,
+     "note": "Voi xương rồng mang dép trên sa mạc, có đồng hồ bay — ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42712,
+     "dupOf": null
+    },
+    {
+     "file": "tong-tai-giau-than-phan-2.webp",
+     "url": "https://i.imgflip.com/a2m0k1.png",
+     "page": "https://imgflip.com/meme/609048145",
+     "license": null,
+     "note": "Bản tách nền đen, lớn hơn.",
+     "seen": true,
+     "context": null,
+     "width": 846,
+     "height": 1042,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77154,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "me-chong-cam-nam-ty-roi-xa-con-trai-toi",
+   "code": "8",
+   "name": "Mẹ Chồng \"Cầm Năm Tỷ Rời Xa Con Trai Tôi\"",
+   "meme": "Cảnh mẹ chồng đưa séc trong phim Hoa ngữ [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "me-chong-cam-nam-ty-roi-xa-con-trai-toi",
+    "name": "Mẹ Chồng \"Cầm Năm Tỷ Rời Xa Con Trai Tôi\"",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khỉ vòi mũi thân cây với bàn chân người to.",
+   "candidates": [
+    {
+     "file": "me-chong-cam-nam-ty-roi-xa-con-trai-toi-1.webp",
+     "url": "https://i.imgflip.com/9r9mr5.jpg",
+     "page": "https://imgflip.com/meme/589994609",
+     "license": null,
+     "note": "Sinh vật cây rêu mặt khỉ vòi, bàn chân người to, giữa rừng, ảnh gốc 1080px.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1074,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 144696,
+     "dupOf": null
+    },
+    {
+     "file": "me-chong-cam-nam-ty-roi-xa-con-trai-toi-2.webp",
+     "url": "https://i.imgflip.com/a2m15f.png",
+     "page": "https://imgflip.com/meme/609048915",
+     "license": null,
+     "note": "Bản tách nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 1219,
+     "height": 1601,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 129546,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bach-nguyet-quang",
+   "code": "9",
+   "name": "Bạch Nguyệt Quang",
+   "meme": "Trope \"bạch nguyệt quang\" (mối tình đầu không quên) [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bach-nguyet-quang",
+    "name": "Bạch Nguyệt Quang",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ếch mình lốp xe chân người.",
+   "candidates": [
+    {
+     "file": "bach-nguyet-quang-1.webp",
+     "url": "https://i.imgflip.com/9r9mlg.jpg",
+     "page": "https://imgflip.com/meme/589994404",
+     "license": null,
+     "note": "Ếch thân lốp xe với chân người đi trên phố, ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 1078,
+     "height": 1074,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101614,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nu-chinh-trung-sinh",
+   "code": "10",
+   "name": "Nữ Chính Trùng Sinh",
+   "meme": "Phim ngắn \"trùng sinh\" [S20]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "nu-chinh-trung-sinh",
+    "name": "Nữ Chính Trùng Sinh",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Lạc đà thân tủ lạnh đi giày.",
+   "candidates": [
+    {
+     "file": "nu-chinh-trung-sinh-1.webp",
+     "url": "https://i.imgflip.com/a2lve8.png",
+     "page": "https://imgflip.com/meme/609041456",
+     "license": null,
+     "note": "Lạc đà có thân là tủ lạnh, đi giày da, nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 519,
+     "height": 691,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40324,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "co-dau-the-than",
+   "code": "11",
+   "name": "Cô Dâu Thế Thân",
+   "meme": "Trope \"cô dâu thế thân\" [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "co-dau-the-than",
+    "name": "Cô Dâu Thế Thân",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tôm thân mèo (Trippi Troppi).",
+   "candidates": [
+    {
+     "file": "co-dau-the-than-1.webp",
+     "url": "https://i.imgflip.com/9vcll5.png",
+     "page": "https://imgflip.com/meme/596851529",
+     "license": null,
+     "note": "Tôm có đầu mèo dưới nước — đúng 'tôm đầu mèo' của lá. Lưu ý template 589342970 tên 'trippi troppi' lại là cá-gấu (nhân vật khác).",
+     "seen": true,
+     "context": null,
+     "width": 360,
+     "height": 349,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19702,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hop-dong-hon-nhan-mot-nam",
+   "code": "12",
+   "name": "Hợp Đồng Hôn Nhân Một Năm",
+   "meme": "Trope \"cưới hợp đồng\" [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hop-dong-hon-nhan-mot-nam",
+    "name": "Hợp Đồng Hôn Nhân Một Năm",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; dùng ảnh minh hoạ bánh mì.",
+   "candidates": [
+    {
+     "file": "hop-dong-hon-nhan-mot-nam-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/B%C3%A1nh_m%C3%AC.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bánh_mì.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Ổ bánh mì Việt Nam — ảnh khái niệm để vẽ lại thành bánh mì tên lửa.",
+     "seen": true,
+     "context": null,
+     "width": 2560,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 113288,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "the-den-khong-han-muc",
+   "code": "13",
+   "name": "Thẻ Đen Không Hạn Mức",
+   "meme": "Thẻ đen của tổng tài [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "the-den-khong-han-muc",
+    "name": "Thẻ Đen Không Hạn Mức",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; ảnh minh hoạ cá rô đồng.",
+   "candidates": [
+    {
+     "file": "the-den-khong-han-muc-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/A_testudineus.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:A_testudineus.jpg",
+     "license": "CC BY 3.0",
+     "note": "Cá rô đồng (Anabas testudineus) — ảnh khái niệm.",
+     "seen": true,
+     "context": null,
+     "width": 1500,
+     "height": 679,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73578,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tap-doan-da-quoc-gia",
+   "code": "14",
+   "name": "Tập Đoàn Đa Quốc Gia",
+   "meme": "—",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tap-doan-da-quoc-gia",
+    "name": "Tập Đoàn Đa Quốc Gia",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Khái niệm: nhân vật brainrot do AI tạo.",
+   "candidates": [],
+   "skip": "Khái niệm chung, không có ảnh meme riêng; nên dùng lại ảnh các nhân vật brainrot (vd Tung Tung Sahur) hoặc vẽ.",
+   "failed": []
+  },
+  {
+   "id": "ky-sec",
+   "code": "15",
+   "name": "Ký Séc",
+   "meme": "\"Muốn bao nhiêu, cứ điền vào\" [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ky-sec",
+    "name": "Ký Séc",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Tác giả Tung Tung Tung Sahur nói đã tạo nhân vật bằng 7 câu prompt trong 15 phút (NPR 08/2026).",
+   "candidates": [
+    {
+     "file": "ky-sec-1.webp",
+     "url": "https://i.imgflip.com/9nkemr.jpg",
+     "page": "https://imgflip.com/meme/583778835",
+     "license": null,
+     "note": "Ảnh gốc Tung Tung Tung Sahur — nhân vật được nói đến trong câu chuyện 7 câu prompt.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 511,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32246,
+     "dupOf": "tai-xe-rieng"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thu-mua-cong-ty",
+   "code": "16",
+   "name": "Thu Mua Công Ty",
+   "meme": "Tổng tài thu mua công ty đối thủ [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thu-mua-cong-ty",
+    "name": "Thu Mua Công Ty",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Trend gọi tên nhân vật lặp lại (vd 'Tung tung tung… sahur').",
+   "candidates": [
+    {
+     "file": "thu-mua-cong-ty-1.webp",
+     "url": "https://i.imgflip.com/9p82jm.jpg",
+     "page": "https://imgflip.com/meme/586562530",
+     "license": null,
+     "note": "Tralalero Tralala — tên lặp âm điển hình của trend đọc tên; ảnh minh hoạ (không có ảnh riêng cho trend).",
+     "seen": true,
+     "context": null,
+     "width": 516,
+     "height": 516,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31826,
+     "dupOf": "quan-gia-lau-roi-thieu-gia-khong-cuoi"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-khinh-thieu-nien-ngheo",
+   "code": "17",
+   "name": "Đừng Khinh Thiếu Niên Nghèo",
+   "meme": "Câu 莫欺少年穷 trong truyện \"nghèo lật kèo\" [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "dung-khinh-thieu-nien-ngheo",
+    "name": "Đừng Khinh Thiếu Niên Nghèo",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Cử chỉ chụm tay 'ma che vuoi?' của người Ý, gắn với meme Ý.",
+   "candidates": [
+    {
+     "file": "dung-khinh-thieu-nien-ngheo-1.webp",
+     "url": "https://i.imgflip.com/20mbw9.jpg",
+     "page": "https://imgflip.com/meme/121974201",
+     "license": null,
+     "note": "Bàn tay chụm ngón kiểu Ý, ảnh đen trắng nền trắng, không lộ mặt.",
+     "seen": true,
+     "context": null,
+     "width": 510,
+     "height": 543,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22944,
+     "dupOf": null
+    },
+    {
+     "file": "dung-khinh-thieu-nien-ngheo-2.webp",
+     "url": "https://i.imgflip.com/2hwz5v.jpg",
+     "page": "https://imgflip.com/meme/151024387",
+     "license": null,
+     "note": "Kronk (Emperor's New Groove) làm cử chỉ 'chef's kiss' — biến thể, ít khớp hơn.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19834,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cai-tat-giua-tiec-dinh-hon",
+   "code": "18",
+   "name": "Cái Tát Giữa Tiệc Đính Hôn",
+   "meme": "Cảnh tát giữa tiệc trong phim ngắn [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "cai-tat-giua-tiec-dinh-hon",
+    "name": "Cái Tát Giữa Tiệc Đính Hôn",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Video brainrot lan nhờ thuật toán TikTok.",
+   "candidates": [],
+   "skip": "Khái niệm trừu tượng (thuật toán TikTok), không có ảnh meme; logo TikTok là nhãn hiệu, không nên dùng.",
+   "failed": []
+  },
+  {
+   "id": "phong-sat",
+   "code": "19",
+   "name": "Phong Sát",
+   "meme": "Trope \"phong sát\" (tổng tài cấm cửa đối thủ khỏi ngành) [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "phong-sat",
+    "name": "Phong Sát",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Gen Alpha 'nhiễm' từ lóng brainrot.",
+   "candidates": [
+    {
+     "file": "phong-sat-1.webp",
+     "url": "https://i.imgflip.com/98a1eq.jpg",
+     "page": "https://imgflip.com/meme/558100898",
+     "license": null,
+     "note": "Nam châm tủ lạnh ghép chữ 'Fanum tax, Ohio, Rizz, Skibidi, Sigma, Brain rot…' — minh hoạ từ lóng brainrot lan vào nhà; ảnh nhỏ 299px, không có người.",
+     "seen": true,
+     "context": null,
+     "width": 299,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12408,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hon-uoc-tu-nho",
+   "code": "20",
+   "name": "Hôn Ước Từ Nhỏ",
+   "meme": "Trope \"hôn ước từ nhỏ\" [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hon-uoc-tu-nho",
+    "name": "Hôn Ước Từ Nhỏ",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Nỗi lo của phụ huynh về trẻ hét tên nhân vật brainrot.",
+   "candidates": [],
+   "skip": "Các ảnh meme tìm được ('Gen alpha kid going berserk', 'Aggressive iPad kid') đều là trẻ em thật không nổi tiếng — bỏ theo quy tắc.",
+   "failed": []
+  },
+  {
+   "id": "hoi-dong-quan-tri",
+   "code": "E1",
+   "name": "Hội Đồng Quản Trị",
+   "meme": "—",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoi-dong-quan-tri",
+    "name": "Hội Đồng Quản Trị",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Lá ghép Tralalero Tralala + Bombardiro Crocodilo.",
+   "candidates": [],
+   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc (tralalero-tralala, bombardiro-crocodilo) để vẽ hợp thể.",
+   "failed": []
+  },
+  {
+   "id": "ba-dao-tong-tai",
+   "code": "E2",
+   "name": "Bá Đạo Tổng Tài",
+   "meme": "\"Bá đạo tổng tài\" [S19]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ba-dao-tong-tai",
+    "name": "Bá Đạo Tổng Tài",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Lá ghép Tung Tung Tung Sahur + Ballerina Cappuccina.",
+   "candidates": [],
+   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc để vẽ hợp thể.",
+   "failed": []
+  },
+  {
+   "id": "cap-doi-ngon-tinh",
+   "code": "E3",
+   "name": "Cặp Đôi Ngôn Tình",
+   "meme": "Kết phim ngôn tình [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "cap-doi-ngon-tinh",
+    "name": "Cặp Đôi Ngôn Tình",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Video 'Brainrot tổng hợp' gom nhiều nhân vật.",
+   "candidates": [],
+   "skip": "Không tìm được ảnh tổng hợp sạch (chỉ có ảnh dải dọc của Hội Đồng); dùng ghép từ ảnh các lá gốc.",
+   "failed": []
+  },
+  {
+   "id": "tro-ly-dac-biet",
+   "code": "E4",
+   "name": "Trợ Lý Đặc Biệt",
+   "meme": "—",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tro-ly-dac-biet",
+    "name": "Trợ Lý Đặc Biệt",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Danh sách ~39 nhân vật Italian brainrot (The Tab 04/2025).",
+   "candidates": [
+    {
+     "file": "tro-ly-dac-biet-1.webp",
+     "url": "https://i.imgflip.com/a7e5co.jpg",
+     "page": "https://imgflip.com/meme/617079192",
+     "license": null,
+     "note": "Template 'steal a brainrot commons': dải dọc ghép nhiều nhân vật brainrot (Noobini, Tung Tung, Boneca…). Dải 500x5285, cần cắt/ghép lại.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 5285,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54364,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "truy-the-hoa-tang-trang",
+   "code": "E5",
+   "name": "Truy Thê Hoả Táng Tràng",
+   "meme": "Trope \"truy thê hoả táng tràng\" (theo đuổi lại vợ cũ sau khi hối hận) [KĐ]",
+   "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "truy-the-hoa-tang-trang",
+    "name": "Truy Thê Hoả Táng Tràng",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Chimpanzini Bananini (bản 'siêu cấp').",
+   "candidates": [
+    {
+     "file": "truy-the-hoa-tang-trang-1.webp",
+     "url": "https://i.imgflip.com/a2m0b0.png",
+     "page": "https://imgflip.com/meme/609047820",
+     "license": null,
+     "note": "Chimpanzini Bananini bản tách nền đen (khác ảnh lá chimpanzini-bananini).",
+     "seen": true,
+     "context": null,
+     "width": 306,
+     "height": 376,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27794,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tha-haha",
+   "code": "N1",
+   "name": "Thả Haha",
+   "meme": "Nút \"Haha\" trên Facebook dùng để mỉa mai [S21]",
+   "system": "Ai Hỏi",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tha-haha",
+    "name": "Thả Haha",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Nút \"Haha\" trên Facebook dùng để mỉa mai",
+   "candidates": [
+    {
+     "file": "tha-haha-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Baby_Globe_Laugh.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Baby_Globe_Laugh.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Quả địa cầu Wikipedia cười chảy nước mắt (kiểu emoji 😂), minh hoạ nút Haha.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33908,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tin-nhan-da-thu-hoi",
+   "code": "N2",
+   "name": "Tin Nhắn Đã Thu Hồi",
+   "meme": "\"Tin nhắn đã được thu hồi\" [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tin-nhan-da-thu-hoi",
+    "name": "Tin Nhắn Đã Thu Hồi",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "\"Tin nhắn đã được thu hồi\"",
+   "candidates": [
+    {
+     "file": "tin-nhan-da-thu-hoi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Chat-bubble-dynamic-gradient.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Chat-bubble-dynamic-gradient.png",
+     "license": "CC0",
+     "note": "Hai bong bóng chat 3D (CC0), minh hoạ tin nhắn trong ứng dụng chat.",
+     "seen": true,
+     "context": null,
+     "width": 2400,
+     "height": 2400,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 24396,
+     "dupOf": null
+    },
+    {
+     "file": "tin-nhan-da-thu-hoi-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/SMS-Message-On-Phone.png",
+     "page": "https://commons.wikimedia.org/wiki/File:SMS-Message-On-Phone.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Màn hình điện thoại hiển thị tin nhắn SMS.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 1280,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30556,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tat-binh-luan",
+   "code": "N3",
+   "name": "Tắt Bình Luận",
+   "meme": "Chủ bài đăng tắt bình luận [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "tat-binh-luan",
+    "name": "Tắt Bình Luận",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Chủ bài đăng tắt bình luận",
+   "candidates": [],
+   "skip": "Không tìm được ảnh/biểu tượng 'tắt bình luận' phù hợp trên Commons.",
+   "failed": []
+  },
+  {
+   "id": "hoi-cau-nao-kho-cau-do",
+   "code": "N4",
+   "name": "Hỏi Câu Nào Khó Câu Đó",
+   "meme": "— (lá sáng tác)",
+   "system": "Ai Hỏi",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "hoi-cau-nao-kho-cau-do",
+    "name": "Hỏi Câu Nào Khó Câu Đó",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hoi-cau-nao-kho-cau-do-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Question_mark_trio.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Question_mark_trio.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Ba dấu hỏi đen trên nền trắng, minh hoạ câu hỏi hóc búa.",
+     "seen": true,
+     "context": null,
+     "width": 838,
+     "height": 701,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12164,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thang-doi",
+   "code": "N5",
+   "name": "Thắng Đời",
+   "meme": "Trend \"Thắng đời / Thua đời\" [S22]",
+   "system": "Lật Kèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thang-doi",
+    "name": "Thắng Đời",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Trend \"Thắng đời / Thua đời\"",
+   "candidates": [
+    {
+     "file": "thang-doi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Cyclone_Cup_trophy.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Cyclone_Cup_trophy.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Cúp vàng \"1st Place\", minh hoạ thắng đời.",
+     "seen": true,
+     "context": null,
+     "width": 726,
+     "height": 943,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45978,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thua-doi",
+   "code": "N6",
+   "name": "Thua Đời",
+   "meme": "Trend \"Thắng đời / Thua đời\" [S22]",
+   "system": "Lật Kèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thua-doi",
+    "name": "Thua Đời",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Trend \"Thắng đời / Thua đời\"",
+   "candidates": [
+    {
+     "file": "thua-doi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Sad_%26_Lonely_Lion_-_Leeds_Lost_-_Leeds_v_Brentford_-_Feb_2015_%2816519053035%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sad_%26_Lonely_Lion_-_Leeds_Lost_-_Leeds_v_Brentford_-_Feb_2015_(16519053035).jpg",
+     "license": "CC BY 2.0",
+     "note": "Linh vật sư tử ngồi buồn bên sân sau trận Leeds thua Brentford (2015), minh hoạ thua đời.",
+     "seen": true,
+     "context": null,
+     "width": 2684,
+     "height": 1729,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 93300,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "aura-farming",
+   "code": "N7",
+   "name": "Aura Farming",
+   "meme": "\"Aura farming\" (meme 2025; chỉ dùng cụm từ, không vẽ người thật) [S23]",
+   "system": "Lật Kèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "aura-farming",
+    "name": "Aura Farming",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "\"Aura farming\" (meme 2025; chỉ dùng cụm từ, không vẽ người thật)",
+   "candidates": [
+    {
+     "file": "aura-farming-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Ned_Point_Lighthouse_Sunset_Backlit_-_panoramio.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Ned_Point_Lighthouse_Sunset_Backlit_-_panoramio.jpg",
+     "license": "CC BY 3.0",
+     "note": "Ngọn hải đăng ngược sáng trong hoàng hôn rực cam, minh hoạ \"aura\" ngầu (không dùng người thật).",
+     "seen": true,
+     "context": null,
+     "width": 4110,
+     "height": 2740,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 63202,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "boc-trung-sit-rit",
+   "code": "N8",
+   "name": "Bốc Trúng Sít Rịt",
+   "meme": "Từ lóng Gen Z 2025 [S24]",
+   "system": "Lật Kèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "boc-trung-sit-rit",
+    "name": "Bốc Trúng Sít Rịt",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Từ lóng Gen Z 2025",
+   "candidates": [
+    {
+     "file": "boc-trung-sit-rit-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Wall_of_Gachapon%2C_Akihabara.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Wall_of_Gachapon,_Akihabara.jpg",
+     "license": "CC BY 2.0",
+     "note": "Bức tường máy gachapon ở Akihabara, minh hoạ bốc trúng phần thưởng.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 119152,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "plus-ultra",
+   "code": "N9",
+   "name": "Plus Ultra",
+   "meme": "Câu khẩu hiệu \"Plus Ultra\" (chỉ lấy câu nói) [S25]",
+   "system": "Lật Kèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "plus-ultra",
+    "name": "Plus Ultra",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Câu khẩu hiệu \"Plus Ultra\" (chỉ lấy câu nói)",
+   "candidates": [
+    {
+     "file": "plus-ultra-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Columna_de_H%C3%A9rcules%2C_Alhambra_de_Granada.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Columna_de_H%C3%A9rcules,_Alhambra_de_Granada.jpg",
+     "license": "CC BY 4.0",
+     "note": "Tranh gạch men ở Alhambra (Granada) vẽ cột Hercules quấn dải băng chữ \"PLVS VLTRA\", đúng câu khẩu hiệu gốc.",
+     "seen": true,
+     "context": null,
+     "width": 2302,
+     "height": 3854,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 229260,
+     "dupOf": null
+    },
+    {
+     "file": "plus-ultra-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Columnas_de_H%C3%A9rcules_%28siglo_XVI%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Columnas_de_H%C3%A9rcules_(siglo_XVI).jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Phù điêu đá thế kỷ 16 hai cột Hercules với dải băng khẩu hiệu Plus Ultra.",
+     "seen": true,
+     "context": null,
+     "width": 4000,
+     "height": 3000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 124044,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "com-nuoc-gi-chua-nguoi-dep",
+   "code": "N10",
+   "name": "Cơm Nước Gì Chưa Người Đẹp?",
+   "meme": "Trend có hơn 116 thương hiệu tham gia [S26]",
+   "system": "Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "com-nuoc-gi-chua-nguoi-dep",
+    "name": "Cơm Nước Gì Chưa Người Đẹp?",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Trend có hơn 116 thương hiệu tham gia",
+   "candidates": [
+    {
+     "file": "com-nuoc-gi-chua-nguoi-dep-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Vietnamese_family_daily_meal.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vietnamese_family_daily_meal.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Mâm cơm gia đình Việt (rau, thịt, canh) chụp từ trên xuống.",
+     "seen": true,
+     "context": null,
+     "width": 3264,
+     "height": 2448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 109430,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "fen-oi",
+   "code": "N11",
+   "name": "Fen Ơi",
+   "meme": "\"Fen ơi\" (fen = friend) [S27]",
+   "system": "Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "fen-oi",
+    "name": "Fen Ơi",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "\"Fen ơi\" (fen = friend)",
+   "candidates": [
+    {
+     "file": "fen-oi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Fist_Bump_for_Equality.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Fist_Bump_for_Equality.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Hai nắm tay cụng nhau (fist bump), chỉ thấy tay, minh hoạ \"fen ơi\".",
+     "seen": true,
+     "context": null,
+     "width": 1806,
+     "height": 1356,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 45958,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "clanker",
+   "code": "N12",
+   "name": "Clanker",
+   "meme": "Từ lóng \"clanker\" chê robot/AI, năm 2025 [S28]",
+   "system": "Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "clanker",
+    "name": "Clanker",
+    "kind": "trap",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Từ lóng \"clanker\" chê robot/AI, năm 2025",
+   "candidates": [
+    {
+     "file": "clanker-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Osaka_Tin_Toy_Institute_%E2%80%93_The_Tin_Age_Collection_%E2%80%93_Mechanized_Robot_%E2%80%93_Robby_the_Robot_%E2%80%93_Front.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Osaka_Tin_Toy_Institute_%E2%80%93_The_Tin_Age_Collection_%E2%80%93_Mechanized_Robot_%E2%80%93_Robby_the_Robot_%E2%80%93_Front.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Robot đồ chơi thiếc Robby the Robot (Osaka Tin Toy Institute), minh hoạ \"clanker\".",
+     "seen": true,
+     "context": null,
+     "width": 3000,
+     "height": 4001,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 84494,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-da-chet-roi",
+   "code": "N13",
+   "name": "Ngươi Đã Chết Rồi",
+   "meme": "\"Omae wa mou shindeiru\" (chỉ lấy câu nói) [S29]",
+   "system": "Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "nguoi-da-chet-roi",
+    "name": "Ngươi Đã Chết Rồi",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "\"Omae wa mou shindeiru\" (chỉ lấy câu nói)",
+   "candidates": [
+    {
+     "file": "nguoi-da-chet-roi-1.webp",
+     "url": "https://i.imgflip.com/2bpo4s.jpg",
+     "page": "https://imgflip.com/meme/140605804/omae-wa-mou-shindeiru",
+     "license": null,
+     "note": "Template imgflip 2 khung: Kenshiro (Hokuto no Ken) chỉ tay nói 'Omae wa mou shindeiru', khung dưới là phản ứng 'Nani?!'. Đúng meme gốc.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 767,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38704,
+     "dupOf": null
+    },
+    {
+     "file": "nguoi-da-chet-roi-2.webp",
+     "url": "https://i.imgflip.com/1vw10c.jpg",
+     "page": "https://imgflip.com/meme/114028572/Omae-wa-mou-shindeiru",
+     "license": null,
+     "note": "Template imgflip 1 khung: Kenshiro giơ tay chỉ, cảnh 'Omae wa mou shindeiru'.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20686,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nani",
+   "code": "N14",
+   "name": "Nani?!",
+   "meme": "\"Nani?!\", đi cặp với câu trên [S29]",
+   "system": "Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "nani",
+    "name": "Nani?!",
+    "kind": "trap",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "\"Nani?!\", đi cặp với câu trên",
+   "candidates": [
+    {
+     "file": "nani-1.webp",
+     "url": "https://i.imgflip.com/2bpo4s.jpg",
+     "page": "https://imgflip.com/meme/140605804/omae-wa-mou-shindeiru",
+     "license": null,
+     "note": "Cùng template 2 khung với lá 'Ngươi Đã Chết Rồi': khung dưới là gã đầu trọc trợn mắt kêu 'Nani?!' (Hokuto no Ken). Nên crop nửa dưới cho lá này.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 767,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38704,
+     "dupOf": "nguoi-da-chet-roi"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xiu-ngang",
+   "code": "N15",
+   "name": "Xỉu Ngang",
+   "meme": "\"Xỉu ngang\" [KĐ]",
+   "system": "Toang",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "xiu-ngang",
+    "name": "Xỉu Ngang",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "\"Xỉu ngang\"",
+   "candidates": [
+    {
+     "file": "xiu-ngang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Fainted.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Fainted.jpg",
+     "license": "Public domain",
+     "note": "Con dê ngất (myotonic goat) nằm đơ ra đất, minh hoạ \"xỉu ngang\".",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 404,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87756,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "canh-bao-hoc-vu",
+   "code": "N16",
+   "name": "Cảnh Báo Học Vụ",
+   "meme": "Bị cảnh báo học vụ [KĐ]",
+   "system": "Toang · Tag: `sinh-vien`",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "canh-bao-hoc-vu",
+    "name": "Cảnh Báo Học Vụ",
+    "kind": "monster",
+    "tags": [
+     "toang",
+     "sinh-vien"
+    ]
+   },
+   "origin": "Bị cảnh báo học vụ",
+   "candidates": [
+    {
+     "file": "canh-bao-hoc-vu-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/New_Zealand_traffic_warning_sign_-_Exclamation_Mark_%2C_2004.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:New_Zealand_traffic_warning_sign_-_Exclamation_Mark_,_2004.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Biển cảnh báo dấu chấm than vàng (New Zealand), minh hoạ \"cảnh báo\".",
+     "seen": true,
+     "context": null,
+     "width": 700,
+     "height": 474,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 172374,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "npc",
+   "code": "N17",
+   "name": "NPC",
+   "meme": "Trend \"NPC\" [KĐ]",
+   "system": "Toang",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "npc",
+    "name": "NPC",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Trend \"NPC\"",
+   "candidates": [],
+   "skip": "Không có ảnh phù hợp: template imgflip 'NPC' là NPC Wojak có nguồn gốc chế chính trị (2018) nên bỏ; Commons không có ảnh NPC game phù hợp.",
+   "failed": []
+  },
+  {
+   "id": "bay-mau",
+   "code": "N18",
+   "name": "Bay Màu",
+   "meme": "\"Bay màu\" [KĐ]",
+   "system": "Toang",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "bay-mau",
+    "name": "Bay Màu",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "\"Bay màu\"",
+   "candidates": [
+    {
+     "file": "bay-mau-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Pink_Pearl_eraser.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pink_Pearl_eraser.jpg",
+     "license": "Public domain",
+     "note": "Cục tẩy Pink Pearl, minh hoạ \"bay màu\" (bị xoá sạch).",
+     "seen": true,
+     "context": null,
+     "width": 3000,
+     "height": 2250,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 32184,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "100-nguoi-dau-1-khi-dot",
+   "code": "N19",
+   "name": "100 Người Đấu 1 Khỉ Đột",
+   "meme": "Tranh luận \"100 men vs 1 gorilla\", được coi là meme lớn nhất 2025 [S30]",
+   "system": "Hội Anh Em",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "100-nguoi-dau-1-khi-dot",
+    "name": "100 Người Đấu 1 Khỉ Đột",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Tranh luận \"100 men vs 1 gorilla\", được coi là meme lớn nhất 2025",
+   "candidates": [
+    {
+     "file": "100-nguoi-dau-1-khi-dot-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Mountain_gorilla_%28Gorilla_beringei_beringei%29_yawn.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_yawn.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Khỉ đột núi há miệng nhe nanh.",
+     "seen": true,
+     "context": null,
+     "width": 2952,
+     "height": 2952,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 233036,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/066_Silverback_mountain_gorilla_eating_at_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg",
+     "error": "quá lớn"
+    }
+   ]
+  },
+  {
+   "id": "mot-con-khi-dot",
+   "code": "N20",
+   "name": "Một Con Khỉ Đột",
+   "meme": "Cùng meme với N19 [S30]",
+   "system": "Hội AE (lá đối)",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "mot-con-khi-dot",
+    "name": "Một Con Khỉ Đột",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Cùng meme với N19",
+   "candidates": [
+    {
+     "file": "mot-con-khi-dot-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Stamp_of_Rwanda_-_1970_-_Colnect_315826_-_Gorilla_beating_chest_Gorilla_beringei.jpeg",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Rwanda_-_1970_-_Colnect_315826_-_Gorilla_beating_chest_Gorilla_beringei.jpeg",
+     "license": "Public domain",
+     "note": "Tem Rwanda 1970 vẽ khỉ đột núi đấm ngực, đúng hình tượng \"một con khỉ đột\".",
+     "seen": true,
+     "context": null,
+     "width": 408,
+     "height": 590,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 80416,
+     "dupOf": null
+    },
+    {
+     "file": "mot-con-khi-dot-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Gorilla_gorilla_gorilla_%28Gorille_des_plaines_de_l%27Ouest%29_-_458.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Gorilla_gorilla_gorilla_(Gorille_des_plaines_de_l%27Ouest)_-_458.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Khỉ đột đồng bằng phía Tây ngồi trên bãi cỏ.",
+     "seen": true,
+     "context": null,
+     "width": 2106,
+     "height": 1404,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 194276,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-bao",
+   "code": "N21",
+   "name": "Đi Bão",
+   "meme": "Đi bão mừng chiến thắng bóng đá [KĐ]",
+   "system": "Hội Anh Em",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "di-bao",
+    "name": "Đi Bão",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Đi bão mừng chiến thắng bóng đá",
+   "candidates": [],
+   "skip": "Không tìm được ảnh đi bão mừng bóng đá Việt Nam trên Commons (kết quả toàn ảnh bão thời tiết); chưa thử báo VN do tìm kiếm vnexpress không trả kết quả.",
+   "failed": []
+  },
+  {
+   "id": "ban-nhau-thieu-mot-nguoi",
+   "code": "N22",
+   "name": "Bàn Nhậu Thiếu Một Người",
+   "meme": "— (lá sáng tác, không dùng lại \"Kèo nhậu\")",
+   "system": "Hội Anh Em",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "ban-nhau-thieu-mot-nguoi",
+    "name": "Bàn Nhậu Thiếu Một Người",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-nhau-thieu-mot-nguoi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Bia_Hoi_%28fresh_beer%29_in_Hanoi_%281345342880%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bia_Hoi_(fresh_beer)_in_Hanoi_(1345342880).jpg",
+     "license": "CC BY 2.0",
+     "note": "Ba cốc bia hơi Hà Nội trên ghế nhựa đỏ, đúng không khí bàn nhậu vỉa hè.",
+     "seen": true,
+     "context": null,
+     "width": 2592,
+     "height": 1944,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 78196,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-brainrot-lai",
+   "code": "LC1",
+   "name": "Mèo Brainrot Lai",
+   "meme": "Ghép brainrot và mèo meme [S1][S8]",
+   "system": "Mèo × Brainrot",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-brainrot-lai",
+    "name": "Mèo Brainrot Lai",
+    "kind": "monster",
+    "tags": [
+     "brainrot",
+     "meo"
+    ]
+   },
+   "origin": "Ghép brainrot và mèo meme",
+   "candidates": [
+    {
+     "file": "meo-brainrot-lai-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Grumpy_Cat_meme_example.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Grumpy_Cat_meme_example.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Grumpy Cat, con mèo meme nổi tiếng, kèm chữ meme \"I had fun once. It was awful.\"",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 610,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37136,
+     "dupOf": null
+    },
+    {
+     "file": "meo-brainrot-lai-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Grumpy_Cat_%2814351394877%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Grumpy_Cat_(14351394877).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Grumpy Cat nằm trên gối đỏ tại sự kiện Friskies 2014.",
+     "seen": true,
+     "context": null,
+     "width": 5616,
+     "height": 3744,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47552,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-cua-tong-tai",
+   "code": "LC2",
+   "name": "Mèo Của Tổng Tài",
+   "meme": "Trope \"tổng tài chỉ cười với mèo\" [KĐ]",
+   "system": "Mèo × Tổng Tài",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "meo-cua-tong-tai",
+    "name": "Mèo Của Tổng Tài",
+    "kind": "monster",
+    "tags": [
+     "meo",
+     "tong-tai"
+    ]
+   },
+   "origin": "Trope \"tổng tài chỉ cười với mèo\"",
+   "candidates": [
+    {
+     "file": "meo-cua-tong-tai-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/PER_Fluffy_Fancy_Antony_%285468896948%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:PER_Fluffy_Fancy_Antony_(5468896948).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Mèo Ba Tư lông xù màu kem, dáng quý tộc, hợp \"mèo của tổng tài\".",
+     "seen": true,
+     "context": null,
+     "width": 4268,
+     "height": 2700,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 103868,
+     "dupOf": null
+    },
+    {
+     "file": "meo-cua-tong-tai-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/20170604_kot_na_wystawie_w_Krakowie_7971.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:20170604_kot_na_wystawie_w_Krakowie_7971.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Mèo Anh lông ngắn trắng mắt xanh tại triển lãm mèo Kraków.",
+     "seen": true,
+     "context": null,
+     "width": 4928,
+     "height": 3264,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 48328,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thuc-tap-sinh-tap-doan",
+   "code": "LC3",
+   "name": "Thực Tập Sinh Tập Đoàn",
+   "meme": "Sinh viên thực tập [KĐ]",
+   "system": "Sinh Viên × Tổng Tài",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "thuc-tap-sinh-tap-doan",
+    "name": "Thực Tập Sinh Tập Đoàn",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien",
+     "tong-tai"
+    ]
+   },
+   "origin": "Sinh viên thực tập",
+   "candidates": [
+    {
+     "file": "thuc-tap-sinh-tap-doan-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Lanyard_%283379981636%29_%284%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Lanyard_(3379981636)_(4).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Dây đeo thẻ nhân viên màu cam kèm bao thẻ, minh hoạ thực tập sinh.",
+     "seen": true,
+     "context": null,
+     "width": 1600,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51522,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "brainrot-ban-phim",
+   "code": "LC4",
+   "name": "Brainrot Bàn Phím",
+   "meme": "Bình luận dạo kiểu Brainrot [KĐ]",
+   "system": "Brainrot × Cà Khịa",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "brainrot-ban-phim",
+    "name": "Brainrot Bàn Phím",
+    "kind": "monster",
+    "tags": [
+     "ca-khia",
+     "brainrot",
+     "do"
+    ]
+   },
+   "origin": "Bình luận dạo kiểu Brainrot",
+   "candidates": [
+    {
+     "file": "brainrot-ban-phim-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Backlit_keyboard.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Bàn phím đèn nền trong bóng tối với bàn tay đang gõ, minh hoạ anh hùng bàn phím.",
+     "seen": true,
+     "context": null,
+     "width": 4357,
+     "height": 2451,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49532,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sinh-vien-nuoi-meo",
+   "code": "LC5",
+   "name": "Sinh Viên Nuôi Mèo",
+   "meme": "Sinh viên ở trọ nuôi mèo [KĐ]",
+   "system": "Sinh Viên × Mèo",
+   "file": "expansion-01.md",
+   "view": {
+    "id": "sinh-vien-nuoi-meo",
+    "name": "Sinh Viên Nuôi Mèo",
+    "kind": "monster",
+    "tags": [
+     "meo",
+     "sinh-vien"
+    ]
+   },
+   "origin": "Sinh viên ở trọ nuôi mèo",
+   "candidates": [
+    {
+     "file": "sinh-vien-nuoi-meo-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Persian_cat_Matahari_sleeping_over_%27Wild-Life_Conservation%27.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Persian_cat_Matahari_sleeping_over_%27Wild-Life_Conservation%27.jpg",
+     "license": "Public domain",
+     "note": "Mèo Ba Tư trắng ngủ say cạnh cuốn sách, hợp cảnh sinh viên ở trọ nuôi mèo.",
+     "seen": true,
+     "context": null,
+     "width": 3264,
+     "height": 2448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 111756,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
