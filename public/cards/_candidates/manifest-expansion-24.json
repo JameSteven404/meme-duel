@@ -691,7 +691,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Bỏ 1 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
+    "text": "Bỏ 1 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó +500 ATK, gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
     "kind": "spell",
     "subtype": "quickplay"
    },
@@ -1319,7 +1319,7 @@
     "kind": "monster",
     "monsterType": "fusion",
     "level": 7,
-    "atk": 2500,
+    "atk": 2700,
     "def": 3000
    },
    "origin": "Nhất Vĩ Shukaku, quái thú cát bị phong ấn trong Gaara.",
