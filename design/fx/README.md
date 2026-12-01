@@ -49,6 +49,9 @@ UI vẽ state **mới** trước, tức lá đã nằm ở ô đích. Sau đó g
 |---|---|
 | `materials: HTMLElement[]` | nguyên liệu / lá hiến tế. Synchro: phần tử đầu là Tuner |
 | `card: CardView` | vẽ cut-in cỡ `lg` cho nét; đọc `level`, `monsterType`, `linkArrows` |
+
+> Dữ liệu engine (`CardDef`, `docs/balance/effects-v1.json`) ghi mũi tên Link dạng dài (`'bottomLeft'`…) và thuộc tính dạng slug. Luôn truyền `card: fromCardDef(def)` (từ `src/ui/card`) để đổi sang `CardView`, đừng truyền `CardDef` thẳng vào.
+
 | `name`, `level`, `extraDeck` | thay cho `card` nếu không có |
 | `cutIn: boolean` | ép bật/tắt splash ace. Mặc định: **cấp ≥ 7 hoặc quái Extra Deck** (đọc từ `card`, không có thì đếm sao và xem class khung của `cardEl`) |
 | `tunerLevel` | Synchro: số vòng xanh (mặc định 3) |
