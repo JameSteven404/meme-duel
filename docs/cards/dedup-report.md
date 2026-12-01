@@ -454,7 +454,9 @@ Registry đủ 887 lá. Script: không tên mới nào trùng y hệt; "Rickroll
 |---|---|---|---|---|---|---|
 | 90 | N3 Tắt Bình Luận | GI6 Hợp Đồng Của Morax (bản mới) | c (giới hạn số lần đối thủ kích hoạt mỗi lượt; tuyên bố Quái thì GI6 chỉ cho 1 lần còn N3 cho 2, nên hơn hẳn). **Lỗi từ đề xuất của chính báo cáo này ở cặp 80** | Không giới hạn: từ lần thứ 2 trở đi trong cùng lượt đối thủ kích hoạt lá thuộc loại đã tuyên bố, mỗi lần họ mất 1000 LP ("phá khế ước") | vừa | vocaloid-chiikawa-sekai |
 
-**Còn mở 5 cặp: 86–89 (Lướt Reels) và 90 (Genshin).**
+**Đã đóng cặp 86–89** (commit 7cbae41): đã so bằng script, cả 4 khớp đề xuất, RL22 đã thêm chi phí; không đổi tên hay meme gốc, không tạo trùng mới.
+
+**Còn mở 1 cặp: 90 (Genshin).**
 
 ## Đã gửi đề xuất
 
