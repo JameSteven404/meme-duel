@@ -129,21 +129,21 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| CQ1 | Đông Như Concert Quốc Gia | Hội AE | Phép Thường | — | Chỉ dùng khi bạn điều khiển từ 3 quái Hội AE trở lên: triệu hồi Token "Khán Giả" (L3 0/0, Đất, không thể tấn công) vào mọi ô quái còn trống của bạn. Không thể tế Token này để Tribute Summon, và không thể dùng nó làm nguyên liệu Link. Lượt này, bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz. | Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] |
+| CQ1 | Concert quốc gia | Hội AE | Phép Thường | — | Chỉ dùng khi bạn điều khiển từ 3 quái Hội AE trở lên: triệu hồi Token "Khán Giả" (L3 0/0, Đất, không thể tấn công) vào mọi ô quái còn trống của bạn. Không thể tế Token này để Tribute Summon, và không thể dùng nó làm nguyên liệu Link. Lượt này, bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz. | Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] |
 
 **Cách làm để tránh hiểu lệch:**
 - Lá chỉ dùng nghĩa slang "đông nghẹt như concert quốc gia", tức là cảnh biển người.
 - Ảnh gợi ý: đám đông cầm đèn cổ vũ nhìn từ trên cao. Không dùng quốc kỳ, nghi lễ, lãnh đạo hay khẩu hiệu.
 - Flavor text tích cực ("Vé hết sau 9 phút"), không mỉa mai.
 
-**Rủi ro còn lại:** cụm từ gắn với các chương trình dịp Quốc khánh. Nếu người dùng thấy vẫn nhạy cảm, đổi tên thành **"Đông Như Đi Concert"** mà không cần sửa hiệu ứng.
+**Tên lá:** người dùng chọn tên đúng là **"Concert quốc gia"** (2026-12-01). Hiệu ứng giữ nguyên.
 
 ---
 
 ## Lá mình lo bị quá mạnh
 - **CP8 Búng Tay:** xoá nửa sân của cả hai bên. Bộ swarm (Hội AE) và Toang (có lợi khi bị phá) hưởng lợi nhiều hơn. Đã giới hạn 1 bản.
 - **CP2 BọT bIểN cHế NhẠo:** dội lại hiệu ứng đốt máu của đối thủ lên chính họ. Cần giới hạn lượng sát thương được dội lại.
-- **CQ1 Đông Như Concert Quốc Gia:** có thể lấp đầy sân bằng token rồi chồng Xyz ngay. Token 3 sao, chồng được Xyz hạng 3 của Hội AE; không làm nguyên liệu Link.
+- **CQ1 Concert quốc gia:** có thể lấp đầy sân bằng token rồi chồng Xyz ngay. Token 3 sao, chồng được Xyz hạng 3 của Hội AE; không làm nguyên liệu Link.
 - **CP21 Người Nhện Chỉ Tay Nhau:** tự gọi thêm bản của mình, rất giống lá Rescue Cat.
 
 ## Action engine cần thêm (ngoài expansion-01 và expansion-02)
