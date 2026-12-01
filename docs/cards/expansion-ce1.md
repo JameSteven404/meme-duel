@@ -85,7 +85,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-NG1 | Thắng Ngọt Meme P.3 | Q | L2 800/600 | Khi được Triệu hồi Thường: triệu hồi đặc biệt 1 "Kẹo Con" từ bộ. | Pin chibi "Thắng Ngọt meme p.3" [expansion-07 N5] |
+| CE1-NG1 | Thắng Ngọt Meme P.3 | Q | L2 600/400 | Khi được Triệu hồi Thường: triệu hồi đặc biệt 1 "Kẹo Con" từ bộ. | Pin chibi "Thắng Ngọt meme p.3" [expansion-07 N5] |
 | CE1-NG2 | Thắng Ngọt Tóc Vàng | Q | L4 1600/1400 | 1 lần/lượt: tới hết lượt, lá này được coi là "Thắng Ngọt" (làm nguyên liệu và cho hiệu ứng nhắc tên). | Pin ảnh chế Thắng Ngọt tóc vàng [N5] |
 | CE1-NG3 | Thắng Ngọt Lè Lưỡi | Phép Nhanh | — | Khi một quái Ngọt của bạn bị tấn công: quái tấn công -500 ATK tới hết lượt. | Pin Thắng Ngọt lè lưỡi [N5] |
 | CE1-NG4 | Mấy Khi | Phép Thường | — | Thêm 1 Album từ mộ lên tay. | Single "Mấy khi" (2022) [N1] |

@@ -122,7 +122,7 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 **Luật nội dung của hệ:** Thắng và các thành viên là người nổi tiếng. Chỉ dùng ảnh và câu caption đã thành meme, cùng tên bài và album có thật. Không bịa chuyện, không dùng tin đồn, không đùa chuyện huỷ show hay tan rã.
 
 **Lối chơi:**
-- **Token Kẹo Con** (L1 0/0, Ánh sáng, tộc Fan, tag `ngot`) được triệu hồi **lên sân bạn**. **Luật hệ:** bạn điều khiển tối đa 3 Token Kẹo Con; token vượt quá thì không được triệu hồi.
+- **Token Kẹo Con** (L1 0/0, Ánh sáng, tộc Fan, tag `ngot`) được triệu hồi **lên sân bạn**. **Luật hệ:** bạn điều khiển tối đa 3 Token Kẹo Con; token vượt quá thì không được triệu hồi. Token Kẹo Con không thể làm nguyên liệu Link.
 - **Album** là Phép Duy trì có tag `album`, mỗi lá mang tên một album thật. Hệ đếm **"discography"**, tức số Album **khác tên** bạn điều khiển. Discography càng dày, quái Ngọt càng mạnh.
 - **Concert** triệu hồi hàng loạt, giới hạn theo số Token Kẹo Con (fan) đang có.
 - **Dung hợp "feat."**: Token Kẹo Con được dùng làm nguyên liệu, và có Fusion dùng 1 quái hệ khác ("feat.").
@@ -134,8 +134,8 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 |---|---|---|---|---|---|
 | NG1 | Thắng Ngọt | Q | L4 1700/1200 | Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này +200 ATK cho mỗi Album khác tên bạn điều khiển. | Ảnh chế Thắng Ngọt đeo kính tròn [N5] |
 | NG2 | Kẹo Con | Q · tộc Fan | L1 300/300 | Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này được coi là "Token Kẹo Con" khi làm nguyên liệu. | Tên gọi fan Ngọt "Kẹo" [N1] |
-| NG3 | Đúng Là Con Nhỏ Kẹo Con | Q · tộc Fan | L3 1000/1000 | Khi được triệu hồi: thêm 1 Album từ bộ lên tay. Lá này +300 ATK cho mỗi Album bạn điều khiển ("khóc khi thấy bìa album"). | Meme manga "Đúng là con nhỏ kẹo con", cô gái khóc giữa các bìa album Ngọt [N6] |
-| NG4 | Kha Khen Ông Trời | Phép Thường | — | Nếu bạn điều khiển "Thắng Ngọt": bốc 2 lá. Nếu không: thêm 1 "Thắng Ngọt" từ bộ lên tay. | Pin "kha khen ong troi" [N5] |
+| NG3 | Đúng Là Con Nhỏ Kẹo Con | Q · tộc Fan | L3 800/800 | Khi được triệu hồi: thêm 1 Album từ bộ lên tay. Lá này +300 ATK cho mỗi Album bạn điều khiển ("khóc khi thấy bìa album"). | Meme manga "Đúng là con nhỏ kẹo con", cô gái khóc giữa các bìa album Ngọt [N6] |
+| NG4 | Kha Khen Ông Trời | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Nếu bạn điều khiển "Thắng Ngọt": bốc 1 lá. Nếu không: thêm 1 "Thắng Ngọt" từ bộ lên tay. | Pin "kha khen ong troi" [N5] |
 | NG5 | Khum Bít Nói J | Bẫy Thường | — | Khi đối thủ kích hoạt Phép hoặc Bẫy chọn mục tiêu một quái Ngọt của bạn: vô hiệu lần kích hoạt đó ("cạn lời"). | Pin "khum bit noi j" [N5] |
 | NG6 | Muốn Điểm Cao Thì… | Q · **Tag:** `sinh-vien` | L2 600/800 | Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo Con. Lá này cũng là quái Sinh Viên. **Liên kết Ngọt × Sinh Viên.** | Pin Thắng Ngọt đặt ngón tay lên môi, caption "Muốn điểm cao thì…" [N5] |
 | NG7 | Còn Lặng Nghe Tôi Làm Gì | Phép Nhanh | — | Chọn 1 quái mặt ngửa của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển Token Kẹo Con: bốc 1 lá. | Pin Thắng Ngọt suỵt, caption "Còn lặng nghe tôi làm gì" [N5] |
@@ -145,17 +145,17 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 | NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +300 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
 | NG12 | Album "Ng'bthg" (2017) | Phép Duy trì `album` | — | 1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP. | Album *Ng'bthg* (09/09/2017) [N1] |
 | NG13 | Album "3" (2019) | Phép Duy trì `album` | — | Nếu bạn điều khiển từ 3 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con. | Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] |
-| NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Token Kẹo Con của bạn không bị phá trong chiến đấu. | Album *Gieo* (2022) [N1][N2] |
+| NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Lần đầu mỗi lượt mỗi Token Kẹo Con của bạn lẽ ra bị phá trong chiến đấu: nó không bị phá. | Album *Gieo* (2022) [N1][N2] |
 | NG15 | Em Dạo Này | Phép Thường | — | Thêm 1 quái Ngọt từ mộ lên tay ("dạo này ra sao rồi"). | "Em dạo này", Bài hát của năm, Giải Cống hiến 2018 [N1][N2] |
-| NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +300 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
+| NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +500 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
 | NG17 | Lần Cuối | Bẫy Thường | — | Khi một quái Ngọt của bạn bị phá: triệu hồi đặc biệt nó lại từ mộ. Ở End Phase, loại bỏ nó ("lần cuối"). | "Lần cuối", album *3* [N1] |
 | NG18 | Thấy Chưa | Bẫy Thường | — | Khi đối thủ tuyên bố tấn công: nếu bạn điều khiển 3 Token Kẹo Con, vô hiệu đòn tấn công và kết thúc Battle Phase. | Single "Thấy chưa" (2022) [N1] |
-| NG19 | Không Làm Gì | Phép Thường | — | Chỉ dùng ở Main Phase 1. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
+| NG19 | Không Làm Gì | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chỉ dùng ở Main Phase 1. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
 | NG20 | Concert Ngọt | Phép Thường | — | Triệu hồi đặc biệt quái Ngọt từ 4 sao trở xuống từ tay ở thế thủ. Số quái tối đa bằng số Token Kẹo Con bạn điều khiển (tối đa 3). | Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2] |
 | NG21 | Feat. | Phép Dung hợp | — | Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu. | Kiểu ghi "feat." trên bài hợp tác [KĐ] |
 | **NG-E1** | Ban Nhạc Ngọt | Fusion L8 | 2800/2400 | "Thắng Ngọt" + 2 quái Ngọt. Lá này +300 ATK cho mỗi Album khác tên bạn điều khiển. | Ban nhạc Ngọt (2013–2024) [N1] |
 | **NG-E2** | Cho Tôi Lang Thang | Fusion L6 | 2300/1800 | 1 quái Ngọt + 1 quái không phải Ngọt ("feat."). Khi được Fusion Summon: thêm 1 Album từ bộ lên tay. | Single hợp tác "Cho tôi lang thang" (2017) [N1] |
-| **NG-E3** | Fandom Kẹo | Fusion L5 | 2000/2000 | 3 Token Kẹo Con. Đối thủ không thể chọn quái Ngọt khác của bạn làm mục tiêu tấn công. | Cộng đồng fan "Kẹo" [N1] |
+| **NG-E3** | Fandom Kẹo | Fusion L5 | 1600/1600 | 3 Token Kẹo Con. Đối thủ không thể chọn quái Ngọt khác của bạn làm mục tiêu tấn công. | Cộng đồng fan "Kẹo" [N1] |
 | **NG-E4** | Ở Đài Truyền Hình | Fusion L7 | 2500/2000 | "Thắng Ngọt" + 1 quái Ngọt. Khi được Fusion Summon: đối thủ không thể kích hoạt Bẫy tới hết lượt ("đang lên sóng"). | EP *Ở đài truyền hình* (2021) [N1] |
 | **NG-E5** | Mười Năm Ngọt | Fusion L10 | 3000/2500 | 4 quái Ngọt, gồm "Thắng Ngọt". Chỉ Fusion Summon được nếu bạn điều khiển từ 4 Album khác tên. Khi được Fusion Summon: bốc 1 lá cho mỗi Album khác tên bạn điều khiển (tối đa 3). | Show kỷ niệm 10 năm ở Monsoon 2023 [N2] |
 
