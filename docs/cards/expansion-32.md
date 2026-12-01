@@ -55,7 +55,7 @@ Phần 32 dùng chung Khoáng, Bàn Chế Tạo và Token "Khối Đất" Đất
 | **MN-E2** | Raid Cướp Làng | Xyz R4 | 2400/1800 | 2+ quái `undead` 4 sao. Tháo 1 nguyên liệu: phá 1 Token trên sân (bất kỳ bên nào), và đối thủ mất 500 LP. | Sự kiện Raid cướp làng [KĐ] |
 | **MN-E3** | Pháo Đài Nether | Link-3 | 2600 ←↓→ | 2+ quái Minecraft. Quái Fusion Khối ở ô mũi tên chỉ tới +500 ATK và không bị phá bởi hiệu ứng. | Nether Fortress [KĐ] |
 | **MN-E4** | Server Lâu Đời Nhất | Link-4 | 3000 ↖↗↙↘ | 3+ quái Minecraft. Không bị ảnh hưởng bởi hiệu ứng của Phép Duy trì (kể cả "2b2t"). 1 lần/lượt, trong Main Phase của bạn: tế 2 Token "Khối Đất" để phá 1 lá đối thủ. | Danh tiếng server lâu đời nhất 2b2t [KĐ] |
-| **MN-E5** | Speedrunner | Xyz R4 | 2500/1500 | 2+ quái Minecraft 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Trào lưu speedrun [M3] |
+| **MN-E5** | Speedrunner | Xyz R4 | 2500/1500 | 2+ quái Minecraft 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp. Ở End Phase của lượt đó, trả lá này về Extra Deck. | Trào lưu speedrun [M3] |
 
 ## Lá mình lo bị quá mạnh
 - **MN10 Giường Nổ:** phá sạch quái nhỏ hai bên. Đã giới hạn 1 bản/bộ.
