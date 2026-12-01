@@ -255,3 +255,28 @@ const fxSnap = (label: string, sel: string, ms = 0) => new Promise<number | stri
   chk();
 });
 Object.assign(window, { fxSnap, fxStep, fxThaw });
+
+// ---- đo tải luồng chính mỗi khung: từ đầu requestAnimationFrame tới khi trình duyệt vẽ xong khung đó
+// (MessageChannel chạy ngay sau bước render). Không phụ thuộc tab bị ẩn / bị bóp nhịp rAF.
+// fxBench(['Synchro', 'Tấn công']) → { Synchro: { frames, p95, worst, over16 }, … }
+const fxBench = async (labels: string[]) => {
+  const out: Record<string, { frames: number; p95: number; worst: number; over16: number }> = {};
+  for (const label of labels) {
+    const costs: number[] = [];
+    let on = true;
+    const ch = new MessageChannel();
+    let t0 = 0;
+    ch.port1.onmessage = () => { costs.push(performance.now() - t0); };
+    const loop = () => { if (!on) return; t0 = performance.now(); ch.port2.postMessage(0); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    await press(label);
+    await pause(150);
+    const btn = () => Array.from(document.querySelectorAll<HTMLButtonElement>('.ctrl button')).find((b) => b.textContent === label);
+    while (btn()?.disabled) await pause(100);
+    on = false;
+    const s = [...costs].sort((a, b) => a - b);
+    out[label] = { frames: s.length, p95: +(s[Math.floor(s.length * 0.95)] ?? 0).toFixed(1), worst: +(s[s.length - 1] ?? 0).toFixed(1), over16: s.filter((x) => x > 16).length };
+  }
+  return out;
+};
+Object.assign(window, { fxBench });

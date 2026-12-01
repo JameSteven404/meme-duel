@@ -31,12 +31,12 @@
 
 /* ---- hình cơ bản ---- */
 .fx-ring { width: var(--s); height: var(--s); border-radius: 50%; border: calc(var(--s) * 0.04) solid var(--c, #fff); box-shadow: 0 0 calc(var(--s) * 0.1) var(--c, #fff), inset 0 0 calc(var(--s) * 0.08) var(--c, #fff); }
-.fx-flash { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, var(--c, #fff) 35%, transparent 70%); mix-blend-mode: screen; }
-.fx-pillar { width: var(--w); height: var(--h); transform: translate(-50%, -100%) !important; background: linear-gradient(to top, #fff, var(--c, #fff) 30%, transparent); filter: blur(1px); mix-blend-mode: screen; border-radius: 50% 50% 0 0 / 10% 10% 0 0; }
+.fx-flash { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, var(--c, #fff) 35%, transparent 70%); }
+.fx-pillar { width: var(--w); height: var(--h); transform: translate(-50%, -100%) !important; background: linear-gradient(to top, #fff, var(--c, #fff) 30%, transparent); border-radius: 50% 50% 0 0 / 10% 10% 0 0; }
 .fx-orb { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, var(--c) 45%, transparent 72%); box-shadow: 0 0 calc(var(--s) * 0.8) var(--c); }
 .fx-star { font-size: var(--s); line-height: 1; color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px var(--fx-synchro); font-family: system-ui, sans-serif; }
 .fx-dim { position: fixed; inset: 0; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.8)); }
-.fx-whiteout { position: fixed; inset: 0; background: #fff; mix-blend-mode: screen; }
+.fx-whiteout { position: fixed; inset: 0; background: #fff; }
 
 /* Ritual: vòng phép */
 .fx-circle { width: var(--s); height: var(--s); border-radius: 50%; color: var(--fx-ritual);
@@ -110,7 +110,7 @@
 .fx-band::before, .fx-band::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--fx-gold) 20%, #fff8d8 50%, var(--fx-gold) 80%, transparent); }
 .fx-band::before { top: 5px; } .fx-band::after { bottom: 5px; }
 .fx-band-shine { position: absolute; top: 0; bottom: 0; left: 50%; width: 30vw; margin-left: -15vw; transform: skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); mix-blend-mode: screen; }
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); }
 .fx-band-txt { position: relative; display: grid; justify-items: center; line-height: 1.12; text-align: center; }
 .fx-band-txt small { font: 400 clamp(12px, 1.5vw, 18px) var(--font-meme, Anton, sans-serif); letter-spacing: 0.35em; color: #fff4c2; text-shadow: 0 1px 0 #000; margin-bottom: 0.15em; }
 .fx-band-txt .fx-text { text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 255, 255, 0.35); }
@@ -132,17 +132,17 @@
 /* sân tối lại + vạch tốc độ toả từ tâm */
 .fx-cinema { position: fixed; inset: 0; }
 .fx-cinema .fx-dim { background: radial-gradient(ellipse at var(--cx) var(--cy), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.82) 70%); }
-.fx-speed { position: absolute; left: var(--cx); top: var(--cy); width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax;
+.fx-speed { position: absolute; left: var(--cx); top: var(--cy); width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
   background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.3) 0 0.3deg, transparent 0.3deg 2.6deg, rgba(255, 255, 255, 0.12) 2.6deg 2.85deg, transparent 2.9deg 6.5deg);
   -webkit-mask: radial-gradient(circle, transparent 0 9%, rgba(0, 0, 0, 0.9) 30%); mask: radial-gradient(circle, transparent 0 9%, rgba(0, 0, 0, 0.9) 30%);
-  mix-blend-mode: screen; }
+  }
 
 /* tia sáng xoay sau lá khi lộ diện */
 .fx-rays-s { width: var(--s); height: var(--s); border-radius: 50%;
   background: repeating-conic-gradient(from 0deg, var(--c) 0 5deg, transparent 5deg 14deg);
   -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); mask: radial-gradient(circle, #000 8%, transparent 62%);
-  mix-blend-mode: screen; opacity: 0.85; }
-.fx-halo { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9), var(--c) 30%, transparent 65%); mix-blend-mode: screen; }
+  opacity: 0.85; }
+.fx-halo { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9), var(--c) 30%, transparent 65%); }
 .fx-hero-card { --w: var(--hw) !important; }
 .fx-hero-cap { top: calc(var(--hh) * 0.64) !important; font-size: var(--fs); padding: 0.12em 0.6em; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.6) 82%, transparent); }
 
@@ -154,11 +154,11 @@
 
 /* cầu lửa quanh vòng Ritual */
 .fx-flame { width: var(--s); height: calc(var(--s) * 1.5); border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
-  background: radial-gradient(ellipse at 50% 70%, #fff 0 12%, #ff8fb0 30%, #ff2d6a 55%, transparent 72%); filter: blur(0.5px); mix-blend-mode: screen; }
+  background: radial-gradient(ellipse at 50% 70%, #fff 0 12%, #ff8fb0 30%, #ff2d6a 55%, transparent 72%); }
 
 /* chùm sáng phun lên (Xyz) */
 .fx-erupt { width: var(--w); height: var(--h); transform: translate(-50%, -100%) !important;
-  background: radial-gradient(ellipse at 50% 100%, #fff 0 10%, var(--c) 35%, transparent 70%); filter: blur(2px); mix-blend-mode: screen; }
+  background: radial-gradient(ellipse at 50% 100%, #fff 0 10%, var(--c) 35%, transparent 70%); }
 
 /* lá Scale Pendulum đứng to hai bên */
 .fx-scale-big { display: grid; justify-items: center; gap: 6px; }
@@ -178,7 +178,7 @@
 .fx-splash-plate .k { display: block; font: 400 clamp(12px, 1.6vw, 18px) var(--font-meme, Anton, sans-serif); letter-spacing: 0.3em; color: var(--c); text-shadow: 0 0 8px var(--c); }
 .fx-splash-plate .n { display: block; font: 400 clamp(26px, 5.4vw, 70px)/1.05 var(--font-meme, Anton, sans-serif); color: #fff; text-transform: uppercase; letter-spacing: 0.02em; text-shadow: 0 3px 0 #000; }
 .fx-splash-plate .s { display: block; margin-top: 4px; font: 600 clamp(12px, 1.5vw, 17px) var(--font-body, sans-serif); color: #ffe08a; letter-spacing: 0.08em; }
-.fx-swirl { width: var(--s); height: var(--s); overflow: visible; filter: drop-shadow(0 0 8px rgba(255, 160, 90, 0.7)) blur(0.4px);
+.fx-swirl { width: var(--s); height: var(--s); overflow: visible; 
   -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%); }
 
 /* ---- đánh bóng chiến đấu (bản 4) ---- */
@@ -203,7 +203,7 @@
 .fx-reticle { width: var(--s); height: var(--s); border-radius: 50%; border: 3px solid var(--c); box-shadow: 0 0 14px var(--c), inset 0 0 10px var(--c);
   background: conic-gradient(from -8deg, var(--c) 0 16deg, transparent 16deg 90deg, var(--c) 90deg 106deg, transparent 106deg 180deg, var(--c) 180deg 196deg, transparent 196deg 270deg, var(--c) 270deg 286deg, transparent 286deg);
   -webkit-mask: radial-gradient(circle, transparent 0 52%, #000 53%); mask: radial-gradient(circle, transparent 0 52%, #000 53%); }
-.fx-impact { width: var(--s); height: var(--s); mix-blend-mode: screen;
+.fx-impact { width: var(--s); height: var(--s);
   background: radial-gradient(circle, #fff 0 10%, var(--c) 24%, transparent 46%),
     repeating-conic-gradient(from 0deg, #fff 0 3deg, transparent 3deg 14deg, var(--c) 14deg 16deg, transparent 16deg 30deg);
   -webkit-mask: radial-gradient(circle, #000 0 18%, rgba(0, 0, 0, 0.6) 34%, transparent 62%); mask: radial-gradient(circle, #000 0 18%, rgba(0, 0, 0, 0.6) 34%, transparent 62%); }
@@ -212,8 +212,14 @@
 .fx-crack { width: var(--w); height: var(--h); overflow: visible; }
 .fx-crack path { fill: none; stroke: #fff; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: bevel; filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 4px #ffb347); }
 .fx-smoke { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(20, 12, 10, 0.75), rgba(40, 24, 18, 0.4) 45%, transparent 70%); }
-.fx-rift { width: var(--s); height: var(--s); border-radius: 50%; mix-blend-mode: screen;
+.fx-rift { width: var(--s); height: var(--s); border-radius: 50%;
   background: radial-gradient(circle, #000 0 22%, #2a0f5c 34%, transparent 40%), conic-gradient(from 0deg, #7a4dff, #c79bff, #ff6ad5, #7a4dff, #3d9bff, #7a4dff);
   -webkit-mask: radial-gradient(circle, #000 0 40%, rgba(0, 0, 0, 0.7) 52%, transparent 70%); mask: radial-gradient(circle, #000 0 40%, rgba(0, 0, 0, 0.7) 52%, transparent 70%); }
 .fx-back { width: var(--w); height: var(--h); border-radius: 6%; border: 2px solid var(--fx-gold); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 220, 140, 0.4);
   background: radial-gradient(circle, rgba(217, 178, 95, 0.5) 0 14%, transparent 15%), repeating-linear-gradient(45deg, #2a1b48 0 6px, #1b1033 6px 12px); }
+
+/* ---- bản 5: mượt trước hết ---- */
+/* Lớp bắt chạm để bỏ qua hoạt ảnh dài (cut-in, triệu hồi Extra). */
+.fx-skip { position: fixed; inset: 0; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* Phần tử hiệu ứng: mỗi anchor là một lớp compositor ngắn hạn, bị xoá khi diễn xong. */
+.fx-a { will-change: transform, opacity; contain: layout style; }

@@ -18,14 +18,14 @@ Lưu ý: nếu máy bật "giảm chuyển động" thì trang chạy bản rút
 import { setFxConfig, playSummonFx, playChainFx /* … */ } from '../src/ui/fx';
 ```
 
-Mọi hàm `play*Fx` trả `Promise` xong khi phần chính diễn xong. Hạt và chữ meme có thể còn bay thêm một chút sau đó, nhưng không chặn. UI nên `await` rồi mới xử lý event kế tiếp của engine. Lớp hiệu ứng (`.fx-layer`, `position: fixed`, `pointer-events: none`) tự tạo và gắn vào `<html>`.
+Mọi hàm `play*Fx` trả `Promise` xong khi phần chính diễn xong. **Bỏ qua:** triệu hồi Extra, Nghi lễ, Pendulum và cut-in tự đặt lớp bắt chạm: chạm, bấm, `Esc`, `Space` hoặc `Enter` là tua tới trạng thái cuối và Promise trả ngay. UI gọi `skipFx()` để làm việc này theo ý mình, ví dụ khi người chơi thao tác hoặc khi hàng đợi event bị dồn. Hạt và chữ meme có thể còn bay thêm một chút sau đó, nhưng không chặn. UI nên `await` rồi mới xử lý event kế tiếp của engine. Lớp hiệu ứng (`.fx-layer`, `position: fixed`, `pointer-events: none`) tự tạo và gắn vào `<html>`.
 
 ### Cấu hình
 
 ```ts
 setFxConfig({
   enabled: true,          // false: bỏ hết, Promise trả ngay (vẫn đặt trạng thái cuối, ví dụ số LP)
-  speed: 1,               // 2 = nhanh gấp đôi
+  speed: 1,               // cài đặt người chơi: 1× = 1, 2× = 2; "tắt" = enabled: false
   meme: false,            // rung mạnh, chữ to bay ra, deep-fry, kính râm 😎, "EMOTIONAL DAMAGE"
   reducedMotion: 'auto',  // 'auto' theo prefers-reduced-motion | 'always' | 'never'
   shakeTarget: null,      // phần tử bị rung + "camera đẩy"; mặc định <body>. Nên trỏ vào khung sân.
@@ -70,7 +70,7 @@ Cấu trúc mọi kiểu Extra (Fusion, Ritual, Synchro, Xyz, Link), theo khung 
 
 Pendulum: hai cột sáng, hai lá Scale to hai bên kèm số Scale, vạch đỏ nối, con lắc, cổng, rồi từng lá rơi xuống ô. Normal / Tribute / Special diễn tại ô (không làm tối sân).
 
-Thời lượng ở 1×: Normal 0,6 s · Tribute 1,1 s · Special 0,9 s · Fusion ~3,2 s · Ritual ~3,4 s · Synchro ~3,6 s · Xyz ~3,4 s · Link ~3 s (3 nguyên liệu) · Pendulum ~3 s · splash thêm ~1,7 s.
+Thời lượng ở 1× (nhịp Master Duel, bản 5): Thường ~0,5 s · Hiến tế ~0,55 s · Đặc biệt ~0,55 s (cấp ≥ 7: thêm cut-in, tổng ~1,5 s) · Fusion / Nghi lễ / Synchro / Xyz / Link / Pendulum ~1,4–1,7 s, đã gồm khoảnh khắc lá to giữa màn (đóng vai cut-in, không chèn splash riêng trừ khi truyền `cutIn: true`) · tấn công ~0,9 s · kích hoạt ~0,8 s. Mọi thứ chia đôi ở 2×.
 
 `playCutIn(cardEl, { card?, name? }, kind)`: splash toàn màn (nền màu cơ chế, lá lớn, thanh tên + sao/hạng/LINK + ATK/DEF). Gọi riêng được, ví dụ khi ace tấn công.
 
@@ -112,7 +112,8 @@ Tên event lấy theo `GameEventType` (`src/cards/schema.ts`).
 | `destroyed` / `destroyedByBattle` | `playDestroyFx(el)` | diễn → vẽ |
 | `banished` | `playBanishFx(el)` | diễn → vẽ |
 | `detached` | `playDetachFx(hostEl)` (`host` = quái Xyz) | diễn → vẽ |
-| `battleDamage` / `effectDamage` / `lpGained` | `playDamageFx(lpPlateEl, ±amount, { valueEl, from, to })` | |
+| `battleDamage` / `effectDamage` | `playDamageFx(lpPlateEl, -e.amount, …)`: engine ghi `amount` **dương**, fx cần số âm cho mất LP | |
+| `lpGained` | `playDamageFx(lpPlateEl, +e.amount, { valueEl, from, to })` | |
 | `drew` | `playDrawFx(deckEl, newHandEls, { faceDown: đối thủ })` | vẽ (thêm lá vào tay) → diễn |
 | đổi lượt / pha (dò state) | `playTurnFx` / `playPhaseFx` | |
 | bắt đầu / kết thúc trận | `playDuelStartFx` / `playResultFx` | |
@@ -120,6 +121,11 @@ Tên event lấy theo `GameEventType` (`src/cards/schema.ts`).
 Cách chạy: một hàng đợi event. Với mỗi event: vẽ hoặc diễn trước theo cột "Thứ tự" → `await` → event kế tiếp. Event không có hoạt ảnh thì vẽ luôn.
 
 ## Hiệu năng
+
+Bản 5 (sau phản hồi "khựng, giật"):
+- `play()` lọc bỏ `filter` và `z-index` khỏi mọi keyframe: chỉ còn `transform` / `opacity` chạy trên compositor. z-index đặt tĩnh cho cả lần diễn; phần tử của trang được bật `will-change` trong lúc diễn rồi gỡ.
+- Bỏ "camera đẩy" (phóng to cả sân 3D) và deep-fry (filter trên `<html>`); bỏ mọi `mix-blend-mode` và `blur`; vạch tốc độ 150vmax, không xoay vô hạn; canvas hạt luôn 1× DPR.
+- Đo trong `play.html`, 1440×900, cùng kịch bản (thường, Synchro, Xyz, kích hoạt, tấn công trực tiếp, sát thương, phá huỷ), tính thời gian luồng chính từ đầu khung tới khi vẽ xong khung: trước **khung chậm nhất 17,7 ms, 1 khung > 16 ms**; sau **9,8 ms, 0 khung > 16 ms**, p95 6,9 ms. Cả kịch bản ngắn còn khoảng một nửa.
 
 - Chỉ animate `translate` / `scale` / `rotate` / `opacity` (chạy trên compositor). `filter` (loé sáng trên lá) bị bỏ khi `quality: 'low'`.
 - Hạt: một canvas duy nhất, chỉ chạy `requestAnimationFrame` khi còn hạt, trần 700 hạt sống cùng lúc, canvas tối đa 2× DPR (1× khi low). Màn cảm ứng dùng 60% số hạt, low dùng 40%.
