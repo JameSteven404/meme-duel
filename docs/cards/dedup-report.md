@@ -119,7 +119,33 @@ So với 292 lá trước đó và trong nội bộ file. Script (323 lá, 323 i
 
 ## Tình trạng lượt 1
 
-`docs/balance/changelog.md` (file chưa commit của phiên balance) ghi đã đổi nhiều lá theo các cặp lượt 1. `card-list-v1.md` chưa đổi, nên chưa đóng cặp nào; sẽ quét lại khi file này được cập nhật.
+`docs/balance/changelog.md` (file chưa commit của phiên balance) ghi đã đổi nhiều lá theo các cặp lượt 1. Lúc quét lượt 3, `card-list-v1.md` chưa đổi; kết quả quét lại nằm ở mục dưới.
+
+## Quét lại card-list-v1 v1.1 (commit 76273bf)
+
+Đã đọc toàn bộ file. Script trên 323 lá: không có tên trùng y hệt.
+
+**Đã đóng 12 cặp lượt 1:** 1–10, 13, 15.
+
+**Còn mở 7 cặp (đều mức vừa, phiên balance).** `changelog.md` không ghi lý do giữ nguyên.
+
+| Cặp | Lá cần sửa | Hiện trạng ở v1.1 |
+|---|---|---|
+| 11 | AH-03 Bộ trưởng trả lời? | Vế Nhanh vẫn giống AH-E3 (chỉ đổi chỉ số) |
+| 12 | LK-13 Quay xe gấp | Hiệu ứng đã đổi (cả hai bên), tên và meme vẫn trùng LK-01 |
+| 14 | CK-14 Livestream bóc phốt | Chưa đổi |
+| 16 | TG-15 Cười trong đau khổ | Chỉ đổi số hồi LP |
+| 17 | TL-E4 Hội người ổn | Chỉ đổi chỉ số; chưa khai báo liên kết với TG-E3 |
+| 18 | Q19 Not stonks | Đổi thành Bẫy Duy trì; tên giữ nguyên, chưa khai báo liên kết với Q18. Nếu cố ý giữ thì ghi một dòng là đóng được |
+| 19 | Q2 Ratio | Chưa đổi |
+
+**Cặp mới do v1.1:**
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 35 | AE-E3 Đại ca khu phố | AE-E4 Ae mình cứ thế thôi | c (cùng hệ, Xyz R4, tháo 1 nguyên liệu: quái Hội AE không bị phá bởi hiệu ứng; AE-E3 được thêm đúng vế này nên bao trùm AE-E4). Một phần do đề xuất cũ ở cặp 10 của báo cáo này | Đổi AE-E4: Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này, khi một quái Hội AE sắp bị phá, bạn có thể phá 1 token "Thằng bạn" thay thế | cao | balance |
+
+`expansion-02.md` ở 056769d chỉ đổi tiêu đề và ngưỡng PN23: không có trùng mới.
 
 ## Đã gửi đề xuất
 

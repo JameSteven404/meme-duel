@@ -10,16 +10,16 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 
 | Cụm meme (đã khoá) | Các cách viết tính là trùng | Lá đang dùng |
 |---|---|---|
-| Ai hỏi | Nobody asked, Who asked, Ai mượn, "ai hỏi mà Bộ trưởng trả lời" | AH-01, AH-03, AH-11, AH-12, AH-13, AH-E3, AH-E4, AH-E5, Q1, TL-01 |
-| Đã xem / đã đọc | Seen, Seen không rep, Đọc mà không rep, Left on read | AH-02, AH-07, AH-16, AH-E1 |
-| Block | Chặn, Chặn luôn, Blocked | AH-09, AH-15 |
-| Uno Reverse | Uno Reverse Card, lá đảo chiều | LK-02, LK-12, LK-E4 |
+| Ai hỏi | Nobody asked, Who asked, Ai mượn, "ai hỏi mà Bộ trưởng trả lời" | AH-01, AH-03, AH-12, AH-13, AH-E3, AH-E4, AH-E5, TL-01 |
+| Đã xem / đã đọc | Seen, Seen không rep, Đọc mà không rep, Left on read | AH-02, AH-E1 |
+| Block | Chặn, Chặn luôn, Blocked | AH-15 |
+| Uno Reverse | Uno Reverse Card, lá đảo chiều | LK-02, LK-E4 |
 | Quay xe | Quay xe gấp, Quay xe 180°, U-turn | LK-01, LK-13, LK-E2 |
-| Toang / Thôi xong | Toang rồi, Gòi xong, Rồi xong | TG-01, TG-07, TG-14, TG-E1 |
-| Tôi ổn :) | This is fine, I'm fine, Ổn mà, cười gượng, Hide the Pain | TG-02, TG-15, TG-E3, TL-E4, Q11 |
+| Toang / Thôi xong | Toang rồi, Gòi xong, Rồi xong | TG-01, TG-14, TG-E1 |
+| Tôi ổn :) | This is fine, I'm fine, Ổn mà, cười gượng, Hide the Pain | TG-02, TG-15, TG-E3, TL-E4 |
 | Thì? | Thì sao?, So? | CK-01, CK-E1, TL-E1 |
 | Bóc phốt | Phốt, Expose | CK-10, CK-14 |
-| Cuối tháng | Hết tiền, ăn mì gói, ví mỏng | TG-06, TG-17 |
+| Cuối tháng | Hết tiền, ăn mì gói, ví mỏng | TG-06 |
 | Deadline | Deadline dí, chạy deadline | TG-04, TG-12, TG-13, TG-E5 |
 | Ae mình cứ thế thôi | "…hẹ hẹ hẹ" | AE-03, AE-E4 |
 | Stonks | Not stonks, Stinks | Q18, Q19 |
@@ -45,16 +45,16 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Dấu "?" / "hỏi chấm" | AH-04 | Hỏi chấm | Ai Hỏi | card-list-v1.md |
 | "Ủa alo?" | AH-05 | Ủa alo? | Ai Hỏi | card-list-v1.md |
 | "Khum quan tâm" | AH-06 | Khum quan tâm | Ai Hỏi | card-list-v1.md |
-| "Đã đọc 23:59" | AH-07 | Đã đọc | Ai Hỏi | card-list-v1.md |
+| Dấu "đang soạn tin…" rồi im | AH-07 | Đang soạn tin… | Ai Hỏi | card-list-v1.md |
 | "Cạn lời" | AH-08 | Cạn lời | Ai Hỏi | card-list-v1.md |
-| "Block luôn cho lành" | AH-09 | Chặn luôn | Ai Hỏi | card-list-v1.md |
+| "Thuê bao quý khách vừa gọi tạm thời không liên lạc được" | AH-09 | Thuê bao quý khách… | Ai Hỏi | card-list-v1.md |
 | Kiểu "thánh trả lời" | AH-10 | Hỏi gì nói nấy | Ai Hỏi | card-list-v1.md |
-| Lá gốc "Ai hỏi" | AH-11 | Ai hỏi (bẫy) | Ai Hỏi | card-list-v1.md |
+| "Cho ăn bơ" | AH-11 | Bơ đẹp | Ai Hỏi | card-list-v1.md |
 | "Ý kiến hay đấy nhưng có vấn đề là ai hỏi" | AH-12 | Ý kiến hay đấy nhưng… | Ai Hỏi | card-list-v1.md |
 | "Ai mượn mà nói?" | AH-13 | Ai mượn? | Ai Hỏi | card-list-v1.md |
 | "Tắt thông báo nhóm" | AH-14 | Tắt thông báo | Ai Hỏi | card-list-v1.md |
 | "Block" | AH-15 | Block | Ai Hỏi | card-list-v1.md |
-| "Đọc mà không rep" | AH-16 | Đọc mà không rep | Ai Hỏi | card-list-v1.md |
+| "Hóng biến" | AH-16 | Hóng biến | Ai Hỏi | card-list-v1.md |
 | Chế độ DND trên điện thoại | AH-17 | Chế độ không làm phiền | Ai Hỏi | card-list-v1.md |
 | "Nhóm đã bị khoá chat" | AH-18 | Phòng chat bị khoá | Ai Hỏi | card-list-v1.md |
 | "Hỏi lắm thế" | AH-19 | Hỏi lắm thế | Ai Hỏi | card-list-v1.md |
@@ -75,7 +75,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Tưởng thế nào, hoá ra…" | LK-09 | Tưởng thế nào | Lật Kèo | card-list-v1.md |
 | "Ăn hành ngập mặt" | LK-10 | Ăn hành | Lật Kèo | card-list-v1.md |
 | Lá "Đổi Trắng Thay Đen" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)* | LK-11 | Đổi trắng thay đen | Lật Kèo | card-list-v1.md |
-| Lá Uno Reverse | LK-12 | Uno Reverse Card | Lật Kèo | card-list-v1.md |
+| "Gáy sớm" | LK-12 | Gáy sớm | Lật Kèo | card-list-v1.md |
 | "Quay xe gấp" | LK-13 | Quay xe gấp | Lật Kèo | card-list-v1.md |
 | "Tưởng ngon ăn" | LK-14 | Tưởng ngon | Lật Kèo | card-list-v1.md |
 | "Hào quang nhân vật chính" | LK-15 | Plot armor | Lật Kèo | card-list-v1.md |
@@ -120,7 +120,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Deadline dí" | TG-04 | Deadline | Toang | card-list-v1.md |
 | "Ghét thứ Hai" | TG-05 | Thứ Hai | Toang | card-list-v1.md |
 | "Cuối tháng ăn mì gói" | TG-06 | Cuối tháng hết tiền | Toang | card-list-v1.md |
-| "Gòi xong" | TG-07 | Gòi xong | Toang | card-list-v1.md |
+| "Chết chùm" | TG-07 | Chết chùm | Toang | card-list-v1.md |
 | "Cứu tui" | TG-08 | Cứu | Toang | card-list-v1.md |
 | "Vô tri" | TG-09 | Vô tri | Toang | card-list-v1.md |
 | "Ra đê mà ở" | TG-10 | Ra đê mà ở | Toang | card-list-v1.md |
@@ -130,7 +130,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Thôi xong" | TG-14 | Thôi xong | Toang | card-list-v1.md |
 | Kiểu meme "ông cụ cười gượng" | TG-15 | Cười trong đau khổ | Toang | card-list-v1.md |
 | "Lương về" | TG-16 | Lương về | Toang | card-list-v1.md |
-| — (không ghi meme gốc; khái niệm theo tên lá) | TG-17 | Phòng trọ cuối tháng | Toang | card-list-v1.md |
+| — (không ghi meme gốc; khái niệm theo tên lá) | TG-17 | Phòng trọ 8 mét vuông | Toang | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-18 | Hồi sinh | Toang | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-19 | Mất ngủ | Toang | card-list-v1.md |
 | "Nghỉ việc đi" | TG-20 | Nghỉ việc | Toang | card-list-v1.md |
@@ -179,7 +179,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | — (không ghi meme gốc; khái niệm theo tên lá) | TL-E2 | Bạn bè xã giao | Trung lập | card-list-v1.md |
 | Trend "tổng tài" | TL-E3 | Tổng tài | Trung lập | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TL-E4 | Hội người ổn | Trung lập | card-list-v1.md |
-| "Nobody asked" / "Who asked?" | Q1 | Nobody asked | Ai Hỏi | card-list-v1.md |
+| "Skill issue" | Q1 | Skill issue | Ai Hỏi | card-list-v1.md |
 | "Ratio" trên Twitter/X | Q2 | Ratio | Ai Hỏi | card-list-v1.md |
 | "Ight imma head out" | Q3 | Ight imma head out | Ai Hỏi | card-list-v1.md |
 | Mũi tên "To be continued" | Q4 | To be continued | Lật Kèo | card-list-v1.md |
@@ -189,7 +189,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Bruh" | Q8 | Bruh | Cà Khịa | card-list-v1.md |
 | Trollface (vẽ lại kiểu riêng) | Q9 | Trollface | Cà Khịa | card-list-v1.md |
 | "It's over 9000!" | Q10 | It's over 9000 | Cà Khịa | card-list-v1.md |
-| Chú chó ngồi giữa đám cháy "This is fine" (vẽ lại) | Q11 | This is fine | Toang | card-list-v1.md |
+| "Task failed successfully" | Q11 | Task failed successfully | Toang | card-list-v1.md |
 | Đội khiêng quan tài nhảy múa | Q12 | Coffin dance | Toang | card-list-v1.md |
 | "Press F to pay respects" | Q13 | Press F | Toang | card-list-v1.md |
 | Wojak Doomer (vẽ lại) | Q14 | Doomer | Toang | card-list-v1.md |
