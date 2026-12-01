@@ -1,0 +1,1253 @@
+{
+ "cards": [
+  {
+   "id": "ky-su-duong-dua",
+   "code": "F1-1",
+   "name": "Kỹ Sư Đường Đua",
+   "meme": "Kỹ sư radio đội đua [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "ky-su-duong-dua",
+    "name": "Kỹ Sư Đường Đua",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ky-su-duong-dua-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Schumacher_wall_cheste_2006-02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Schumacher_wall_cheste_2006-02.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Pit wall Ferrari với kỹ sư áo đỏ (test Cheste 2006) — minh hoạ kỹ sư đường đua",
+     "seen": true,
+     "context": null,
+     "width": 3072,
+     "height": 2304,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 146592,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "box-box",
+   "code": "F1-2",
+   "name": "Box, Box",
+   "meme": "Câu radio \"box, box\" gọi vào pit [KĐ][F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "box-box",
+    "name": "Box, Box",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Lệnh radio 'Box, box' gọi tay đua vào pit.",
+   "candidates": [
+    {
+     "file": "box-box-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Pitstop_Practice_%284948946798%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pitstop_Practice_(4948946798).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Đội Red Bull tập pit stop trong pit lane — minh hoạ vào pit",
+     "seen": true,
+     "context": null,
+     "width": 1364,
+     "height": 925,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 155848,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lop-mem",
+   "code": "F1-3",
+   "name": "Lốp Mềm",
+   "meme": "Chiến thuật lốp mềm [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "lop-mem",
+    "name": "Lốp Mềm",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "lop-mem-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Pirelli_Tyre_Sets_at_Formula_1_Exhibition%2C_London_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pirelli_Tyre_Sets_at_Formula_1_Exhibition,_London_01.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Dãy lốp Pirelli, lốp đầu tiên viền đỏ = lốp mềm (soft)",
+     "seen": true,
+     "context": null,
+     "width": 4176,
+     "height": 2784,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57464,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lop-cung",
+   "code": "F1-4",
+   "name": "Lốp Cứng",
+   "meme": "Chiến thuật lốp cứng, chạy một lần dừng [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "lop-cung",
+    "name": "Lốp Cứng",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/F1_tire_Pirelli_PZero_White_18.svg",
+     "error": "không phải file ảnh"
+    }
+   ]
+  },
+  {
+   "id": "drs",
+   "code": "F1-5",
+   "name": "DRS",
+   "meme": "Cánh gió mở DRS để vượt [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "drs",
+    "name": "DRS",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "drs-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Mercedes_AMG_F1_W09_EQ_Power%2B_DRS_Rear_Wing_at_Formula_1_Exhibition%2C_London.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mercedes_AMG_F1_W09_EQ_Power+_DRS_Rear_Wing_at_Formula_1_Exhibition,_London.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Cánh gió sau có DRS của Mercedes W09 trưng bày",
+     "seen": true,
+     "context": null,
+     "width": 4176,
+     "height": 2784,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 39600,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "safety-car",
+   "code": "F1-6",
+   "name": "Safety Car",
+   "meme": "Xe an toàn ra đường đua [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "safety-car",
+    "name": "Safety Car",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "safety-car-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Formula_1_Safety_Car_Mercedes-AMG_GT_R.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Formula_1_Safety_Car_Mercedes-AMG_GT_R.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Safety Car F1 Mercedes-AMG GT R trên đường đua",
+     "seen": true,
+     "context": null,
+     "width": 4878,
+     "height": 3252,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 149208,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "we-are-checking",
+   "code": "F1-7",
+   "name": "We Are Checking",
+   "meme": "Câu radio Ferrari \"We are checking\", gắn với meme \"Ferrari clown pitwall\" [F1][F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "we-are-checking",
+    "name": "We Are Checking",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Câu radio kinh điển của pit wall Ferrari khi tay đua hỏi chiến thuật, gắn với meme Ferrari hề.",
+   "candidates": [
+    {
+     "file": "we-are-checking-1.webp",
+     "url": "https://i.imgflip.com/6ol0ld.jpg",
+     "page": "https://imgflip.com/meme/404088385/Ferrari-Strategy",
+     "license": null,
+     "note": "Template imgflip 'Ferrari Strategy': cả pit wall Ferrari đội mưa dưới ô, nhìn màn hình — ảnh nền chuẩn cho meme chiến thuật Ferrari",
+     "seen": true,
+     "context": null,
+     "width": 1620,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 98110,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "plan-b",
+   "code": "F1-8",
+   "name": "Plan B",
+   "meme": "Meme \"Plan B\" về chiến thuật đổi phút chót của Ferrari [F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "plan-b",
+    "name": "Plan B",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Meme 'Plan B' chế chiến thuật đổi phút chót của Ferrari.",
+   "candidates": [
+    {
+     "file": "plan-b-1.webp",
+     "url": "https://i.imgflip.com/6ol0ld.jpg",
+     "page": "https://imgflip.com/meme/404088385/Ferrari-Strategy",
+     "license": null,
+     "note": "Dùng chung ảnh template 'Ferrari Strategy' (pit wall Ferrari) với lá We Are Checking; không tìm thấy ảnh riêng cho 'Plan B'",
+     "seen": true,
+     "context": null,
+     "width": 1620,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 98110,
+     "dupOf": "we-are-checking"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ferrari-clown-pitwall",
+   "code": "F1-9",
+   "name": "Ferrari Clown Pitwall",
+   "meme": "Ảnh pit wall Ferrari bị vẽ mặt hề [F1]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "ferrari-clown-pitwall",
+    "name": "Ferrari Clown Pitwall",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Ảnh pit wall Ferrari bị vẽ tóc/mũi hề, chế các quyết định chiến thuật.",
+   "candidates": [
+    {
+     "file": "ferrari-clown-pitwall-1.webp",
+     "url": "https://i.imgflip.com/6p88e5.jpg",
+     "page": "https://imgflip.com/meme/405171581/Ferrari-pitwall-clowns",
+     "license": null,
+     "note": "Đúng meme: pit wall Ferrari bị vẽ mặt hề (Pepe/wojak hề). Có watermark LAT Images mờ",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 533,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 85914,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "leave-me-alone-i-know-what-i-m-doing",
+   "code": "F1-10",
+   "name": "Leave Me Alone, I Know What I'm Doing",
+   "meme": "Câu radio nổi tiếng của Kimi Räikkönen (Abu Dhabi 2012) [F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "leave-me-alone-i-know-what-i-m-doing",
+    "name": "Leave Me Alone, I Know What I'm Doing",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Kimi Räikkönen gắt với kỹ sư radio khi đang dẫn đầu GP Abu Dhabi 2012 rồi thắng.",
+   "candidates": [
+    {
+     "file": "leave-me-alone-i-know-what-i-m-doing-1.webp",
+     "url": "https://i.imgflip.com/730eqe.png",
+     "page": "https://imgflip.com/meme/428321174/Just-leave-me-alone-I-know-what-to-do-Kimi-Raikkonen",
+     "license": null,
+     "note": "Onboard xe Lotus của Kimi kèm chữ 'Just leave me alone, I know what to do!'",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 60056,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bwoah",
+   "code": "F1-11",
+   "name": "Bwoah",
+   "meme": "Tiếng \"bwoah\" kiểu Kimi trước khi trả lời phỏng vấn [F3][KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "bwoah",
+    "name": "Bwoah",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Tiếng 'bwoah' đặc trưng của Kimi trước khi trả lời phỏng vấn.",
+   "candidates": [
+    {
+     "file": "bwoah-1.webp",
+     "url": "https://i.imgflip.com/1oc6il.jpg",
+     "page": "https://imgflip.com/meme/101345277/bwoah-kimi",
+     "license": null,
+     "note": "Template 'bwoah kimi': Kimi đeo kính đen bĩu môi khi phỏng vấn (khung Sky Sports)",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30074,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bo-dua-di-du-thuyen",
+   "code": "F1-12",
+   "name": "Bỏ Đua Đi Du Thuyền",
+   "meme": "Kimi bỏ cuộc ở Monaco rồi đi thẳng lên du thuyền [F2]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "bo-dua-di-du-thuyen",
+    "name": "Bỏ Đua Đi Du Thuyền",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Kimi bỏ cuộc ở Monaco 2006 và đi thẳng lên du thuyền.",
+   "candidates": [
+    {
+     "file": "bo-dua-di-du-thuyen-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/2007_Monaco_Grand_Prix_-_Kimi_Raikkonen_at_Anthony_Nogh%C3%A8s_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:2007_Monaco_Grand_Prix_-_Kimi_Raikkonen_at_Anthony_Noghès_(cropped).jpg",
+     "license": "CC BY 2.0",
+     "note": "Xe Ferrari của Kimi ở Monaco 2007 chụp qua lưới rào — chỉ minh hoạ Kimi + Monaco, không có ảnh du thuyền có license; chất lượng trung bình",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88526,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gp2-engine-gp2",
+   "code": "F1-13",
+   "name": "GP2 Engine, GP2!",
+   "meme": "Câu radio của Fernando Alonso (Suzuka 2015) [F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "gp2-engine-gp2",
+    "name": "GP2 Engine, GP2!",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Alonso than 'GP2 engine' qua radio khi bị vượt ở Suzuka 2015.",
+   "candidates": [
+    {
+     "file": "gp2-engine-gp2-1.webp",
+     "url": "https://i.imgflip.com/9cbn7k.png",
+     "page": "https://imgflip.com/meme/564894272/GP2-engine",
+     "license": null,
+     "note": "Đúng cảnh Suzuka 2015: McLaren-Honda của Alonso bị Toro Rosso vượt, chữ 'GP2 engine!'",
+     "seen": true,
+     "context": null,
+     "width": 1260,
+     "height": 588,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22006,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ghe-phoi-nang-ben-duong-dua",
+   "code": "F1-14",
+   "name": "Ghế Phơi Nắng Bên Đường Đua",
+   "meme": "Alonso ngồi ghế phơi nắng khi xe hỏng ở Brazil 2015 [F2]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "ghe-phoi-nang-ben-duong-dua",
+    "name": "Ghế Phơi Nắng Bên Đường Đua",
+    "kind": "monster",
+    "tags": [
+     "f1",
+     "toang"
+    ]
+   },
+   "origin": "Alonso ngồi ghế xếp phơi nắng sau khi xe hỏng ở Brazil 2015.",
+   "candidates": [
+    {
+     "file": "ghe-phoi-nang-ben-duong-dua-1.webp",
+     "url": "https://i.imgflip.com/u61t3.jpg",
+     "page": "https://imgflip.com/meme/50670759/Alonso-Sunbathing",
+     "license": null,
+     "note": "Đúng meme: Alonso ngồi ghế xếp phơi nắng bên đường đua Interlagos",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84572,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "smooth-operator",
+   "code": "F1-15",
+   "name": "Smooth Operator",
+   "meme": "Câu hát \"Smooth operator\" của Carlos Sainz [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "smooth-operator",
+    "name": "Smooth Operator",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Carlos Sainz hát 'Smooth operator' qua radio sau chặng đua.",
+   "candidates": [
+    {
+     "file": "smooth-operator-1.webp",
+     "url": "https://i.imgflip.com/4xwou4.png",
+     "page": "https://imgflip.com/meme/298817212/Smooth-operator",
+     "license": null,
+     "note": "Onboard McLaren của Sainz kèm chữ 'Smoooth operatoooor' (đồ hoạ F1 post-race)",
+     "seen": true,
+     "context": null,
+     "width": 704,
+     "height": 396,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34770,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "is-it-hammer-time",
+   "code": "F1-16",
+   "name": "Is It Hammer Time?",
+   "meme": "Hamilton hỏi \"Is it hammer time?\", pit wall trả lời \"We are checking\" [F1]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "is-it-hammer-time",
+    "name": "Is It Hammer Time?",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Hamilton hỏi 'Is it hammer time?' và pit wall trả lời 'We are checking'.",
+   "candidates": [
+    {
+     "file": "is-it-hammer-time-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/2019_Japanese_Grand_Prix_Lewis_Hamilton_%2849059436436%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:2019_Japanese_Grand_Prix_Lewis_Hamilton_(49059436436).jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Xe Mercedes của Hamilton ở GP Nhật 2019, ngược sáng khá tối; chỉ minh hoạ, không có ảnh meme gốc",
+     "seen": true,
+     "context": null,
+     "width": 3000,
+     "height": 2000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51126,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "simply-lovely",
+   "code": "F1-17",
+   "name": "Simply Lovely",
+   "meme": "Câu radio \"Simply lovely\" của Max Verstappen [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "simply-lovely",
+    "name": "Simply Lovely",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Max Verstappen nói 'Simply lovely' qua radio sau khi thắng.",
+   "candidates": [
+    {
+     "file": "simply-lovely-1.webp",
+     "url": "https://i.imgflip.com/b5x74l.png",
+     "page": "https://imgflip.com/meme/675074901/Simply-Lovely",
+     "license": null,
+     "note": "Template 'Simply Lovely': mặt Max trên màn hình + tay giơ ngón cái trong bộ đồ Red Bull",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 29234,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toto-dap-ban",
+   "code": "F1-18",
+   "name": "Toto Đập Bàn",
+   "meme": "Toto Wolff đập bàn hoặc tai nghe trong gara [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "toto-dap-ban",
+    "name": "Toto Đập Bàn",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Toto Wolff đập bàn/tai nghe trong gara Mercedes.",
+   "candidates": [
+    {
+     "file": "toto-dap-ban-1.webp",
+     "url": "https://i.imgflip.com/5z76se.jpg",
+     "page": "https://imgflip.com/meme/361452830/Toto-Wolff-Punching-The-Table-Template-Edition",
+     "license": null,
+     "note": "Toto đeo tai nghe đập tay xuống bàn trong gara — đúng meme nhưng ảnh nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 310,
+     "height": 163,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16390,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "is-that-glock",
+   "code": "F1-19",
+   "name": "Is That Glock?",
+   "meme": "Câu bình luận vượt xe ở khúc cua cuối Brazil 2008 [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "is-that-glock",
+    "name": "Is That Glock?",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Bình luận 'Is that Glock?' khi Hamilton vượt Glock ở khúc cua cuối Brazil 2008 để giành chức vô địch.",
+   "candidates": [
+    {
+     "file": "is-that-glock-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Toyota-Timo_Glock-2008.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Toyota-Timo_Glock-2008.jpg",
+     "license": "CC BY 3.0",
+     "note": "Xe Toyota của Timo Glock mùa 2008 — minh hoạ",
+     "seen": true,
+     "context": null,
+     "width": 1952,
+     "height": 1464,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57786,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "leclerc-khoc-roi-dua-tiep",
+   "code": "F1-20",
+   "name": "Leclerc Khóc Rồi Đua Tiếp",
+   "meme": "Meme Charles Leclerc buồn bã sau những lần chiến thuật hỏng [F3]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "leclerc-khoc-roi-dua-tiep",
+    "name": "Leclerc Khóc Rồi Đua Tiếp",
+    "kind": "monster",
+    "tags": [
+     "f1",
+     "lat-keo"
+    ]
+   },
+   "origin": "Meme Leclerc thất vọng sau các lần Ferrari làm hỏng chiến thuật.",
+   "candidates": [
+    {
+     "file": "leclerc-khoc-roi-dua-tiep-1.webp",
+     "url": "https://i.imgflip.com/5ifrpc.png",
+     "page": "https://imgflip.com/meme/333299712/Sad-Charles-Leclerc",
+     "license": null,
+     "note": "Leclerc ôm mũ bảo hiểm thất vọng khi bước ra khỏi xe Ferrari (F1 TV replay)",
+     "seen": true,
+     "context": null,
+     "width": 1360,
+     "height": 744,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 89850,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vong-phan-hang",
+   "code": "F1-21",
+   "name": "Vòng Phân Hạng",
+   "meme": "Meme \"F1\" của mạng Trung Quốc (2024): video vòng phân hạng từ trên xe, dùng để chỉ \"nhanh\" [F4]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "vong-phan-hang",
+    "name": "Vòng Phân Hạng",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "vong-phan-hang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/2026_Chinese_GP_-_Ferrari_-_Charles_Leclerc_-_Qualifying.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:2026_Chinese_GP_-_Ferrari_-_Charles_Leclerc_-_Qualifying.jpg",
+     "license": "CC BY 4.0",
+     "note": "Xe Ferrari số 16 trong phiên phân hạng — minh hoạ khái niệm 'vòng phân hạng', không phải video meme Trung Quốc gốc",
+     "seen": true,
+     "context": null,
+     "width": 3778,
+     "height": 2125,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52978,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "we-look-like-a-bunch-of-wnkers",
+   "code": "F1-22",
+   "name": "We Look Like A Bunch Of Wnkers",
+   "meme": "Câu nổi giận của Guenther Steiner trong Drive to Survive (tên lá che một chữ) [F3][KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "we-look-like-a-bunch-of-wnkers",
+    "name": "We Look Like A Bunch Of Wnkers",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Guenther Steiner nổi giận trong Drive to Survive.",
+   "candidates": [
+    {
+     "file": "we-look-like-a-bunch-of-wnkers-1.webp",
+     "url": "https://i.imgflip.com/40lxzz.jpg",
+     "page": "https://imgflip.com/meme/242888543/angry-guenther-steiner",
+     "license": null,
+     "note": "Template 'angry guenther steiner': Steiner nhíu mày cau có, ảnh lớn sạch",
+     "seen": true,
+     "context": null,
+     "width": 2352,
+     "height": 1567,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52074,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "no-michael-no-that-was-so-not-right",
+   "code": "F1-23",
+   "name": "No Michael, No! That Was So Not Right!",
+   "meme": "Câu radio của Toto Wolff ở Abu Dhabi 2021 [F3]. Lá chỉ dùng câu nói, không nhắm vào quan chức nào.",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "no-michael-no-that-was-so-not-right",
+    "name": "No Michael, No! That Was So Not Right!",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Toto Wolff hét vào radio với giám đốc đua ở Abu Dhabi 2021.",
+   "candidates": [
+    {
+     "file": "no-michael-no-that-was-so-not-right-1.webp",
+     "url": "https://i.imgflip.com/6tp2tc.jpg",
+     "page": "https://imgflip.com/meme/412675968/No-mikey-no",
+     "license": null,
+     "note": "Template 'No mikey no': 2 khung Toto đeo tai nghe rồi giật mạnh (Abu Dhabi 2021)",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27986,
+     "dupOf": null
+    },
+    {
+     "file": "no-michael-no-that-was-so-not-right-2.webp",
+     "url": "https://i.imgflip.com/5u7nqp.jpg",
+     "page": "https://imgflip.com/meme/353076721/Toto-Wolff-shouts",
+     "license": null,
+     "note": "Toto đeo tai nghe chỉ tay quát trong gara (Canal+ replay)",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 540,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54442,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mazespin",
+   "code": "F1-24",
+   "name": "Mazespin",
+   "meme": "Biệt danh \"Mazespin\" (xe liên tục xoay vòng), mùa 2021 [F5]. Chỉ đùa chuyện xoay xe, không đụng gia đình hay chính trị.",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "mazespin",
+    "name": "Mazespin",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Biệt danh 'Mazespin' vì Nikita Mazepin liên tục xoay xe.",
+   "candidates": [
+    {
+     "file": "mazespin-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Nikita_Mazepin_-_Force_India_%2832979465721%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Nikita_Mazepin_-_Force_India_(32979465721).jpg",
+     "license": "CC BY 2.0",
+     "note": "Mazepin lái Force India (buổi test) — không logo chính trị; không có ảnh xoay xe có license",
+     "seen": true,
+     "context": null,
+     "width": 3689,
+     "height": 2178,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 45396,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "multi-21",
+   "code": "F1-25",
+   "name": "Multi 21",
+   "meme": "Lệnh đội \"Multi 21\" ở Malaysia 2013 [F3][KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "multi-21",
+    "name": "Multi 21",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Lệnh đội 'Multi 21' ở Malaysia 2013 bị Vettel phớt lờ để vượt Webber.",
+   "candidates": [
+    {
+     "file": "multi-21-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Sebastian_Vettel_overtaking_Mark_Webber_2013_Malaysia_1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sebastian_Vettel_overtaking_Mark_Webber_2013_Malaysia_1.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Đúng khoảnh khắc: hai Red Bull, Vettel vượt Webber ở Malaysia 2013",
+     "seen": true,
+     "context": null,
+     "width": 2560,
+     "height": 1281,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 72604,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "steiner-truot-bang",
+   "code": "F1-26",
+   "name": "Steiner Trượt Băng",
+   "meme": "Guenther Steiner trượt băng ở GP Canada [F2]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "steiner-truot-bang",
+    "name": "Steiner Trượt Băng",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Guenther Steiner trượt băng ở GP Canada.",
+   "candidates": [
+    {
+     "file": "steiner-truot-bang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/45/Guenther_Steiner_2017_United_States_GP.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Guenther_Steiner_2017_United_States_GP.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Chân dung Steiner (Haas, 2017) — không tìm được ảnh trượt băng; chỉ minh hoạ nhân vật",
+     "seen": true,
+     "context": null,
+     "width": 2083,
+     "height": 3125,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 76722,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shoey",
+   "code": "F1-27",
+   "name": "Shoey",
+   "meme": "Màn ăn mừng \"shoey\" của Daniel Ricciardo trên bục [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "shoey",
+    "name": "Shoey",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Màn uống từ giày 'shoey' của Daniel Ricciardo trên bục.",
+   "candidates": [
+    {
+     "file": "shoey-1.webp",
+     "url": "https://i.imgflip.com/3exhsu.png",
+     "page": "https://imgflip.com/meme/206475870/Ricciardo-shoextou",
+     "license": null,
+     "note": "Ricciardo (Red Bull) uống từ giày trên bục podium",
+     "seen": true,
+     "context": null,
+     "width": 979,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 113668,
+     "dupOf": null
+    },
+    {
+     "file": "shoey-2.webp",
+     "url": "https://i.imgflip.com/7t2v32.png",
+     "page": "https://imgflip.com/meme/472105694/F1-Shoey",
+     "license": null,
+     "note": "Ricciardo (Renault) và Hamilton cùng làm shoey trên bục Imola 2020",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57824,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "el-plan",
+   "code": "F1-28",
+   "name": "El Plan",
+   "meme": "Meme \"El Plan\" của Fernando Alonso (2023) [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "el-plan",
+    "name": "El Plan",
+    "kind": "spell",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Meme 'El Plan' về kế hoạch bí ẩn của Alonso mùa 2023.",
+   "candidates": [
+    {
+     "file": "el-plan-1.webp",
+     "url": "https://i.imgflip.com/7dhbhm.jpg",
+     "page": "https://imgflip.com/meme/445906282/El-Plan-Alonso",
+     "license": null,
+     "note": "Template 'El Plan Alonso': Alonso đen trắng phong cách gigachad (ảnh ghép); ảnh nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 361,
+     "height": 493,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17484,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bono-my-tyres-are-gone",
+   "code": "F1-29",
+   "name": "Bono, My Tyres Are Gone",
+   "meme": "Câu radio của Lewis Hamilton với kỹ sư Bono [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "bono-my-tyres-are-gone",
+    "name": "Bono, My Tyres Are Gone",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": "Hamilton than với kỹ sư Bono 'my tyres are gone'.",
+   "candidates": [],
+   "skip": "ảnh meme bóp méo mặt người thật; cần ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "blue-flags",
+   "code": "F1-30",
+   "name": "Blue Flags!",
+   "meme": "Tiếng than \"Blue flags!\" khi xe chậm không nhường đường [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "blue-flags",
+    "name": "Blue Flags!",
+    "kind": "trap",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "blue-flags-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/FIA_Digiflag_Blue_Flag.png",
+     "page": "https://commons.wikimedia.org/wiki/File:FIA_Digiflag_Blue_Flag.png",
+     "license": "CC BY-SA 4.0",
+     "note": "Bảng đèn digiflag FIA hiển thị cờ xanh (viền LED xanh, số 99) — minh hoạ, hơi khó nhận ra",
+     "seen": true,
+     "context": null,
+     "width": 870,
+     "height": 711,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50212,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xe-dua-cong-thuc-1",
+   "code": "F1-E1",
+   "name": "Xe Đua Công Thức 1",
+   "meme": "—",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "xe-dua-cong-thuc-1",
+    "name": "Xe Đua Công Thức 1",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "xe-dua-cong-thuc-1-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/2023_Aston_Martin_AMR23.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:2023_Aston_Martin_AMR23.jpg",
+     "license": "CC0",
+     "note": "Xe F1 Aston Martin AMR23 trưng bày, rõ toàn xe",
+     "seen": true,
+     "context": null,
+     "width": 3823,
+     "height": 2437,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 143812,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pit-crew-hai-giay",
+   "code": "F1-E2",
+   "name": "Pit Crew Hai Giây",
+   "meme": "Pit stop dưới 2 giây [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "pit-crew-hai-giay",
+    "name": "Pit Crew Hai Giây",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "pit-crew-hai-giay-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Catalunya_test_2011_-_34.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Catalunya_test_2011_-_34.jpg",
+     "license": "CC BY 2.0",
+     "note": "Đội pit Red Bull vây quanh xe thay lốp — minh hoạ pit stop",
+     "seen": true,
+     "context": null,
+     "width": 3888,
+     "height": 2592,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 120066,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "drive-to-survive",
+   "code": "F1-E3",
+   "name": "Drive To Survive",
+   "meme": "Phim tài liệu Drive to Survive làm F1 nổi trên mạng [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "drive-to-survive",
+    "name": "Drive To Survive",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh Drive to Survive có license/đúng chủ đề (poster Netflix có bản quyền; template imgflip là người không xác minh được)",
+   "failed": []
+  },
+  {
+   "id": "nha-vo-dich-the-gioi",
+   "code": "F1-E4",
+   "name": "Nhà Vô Địch Thế Giới",
+   "meme": "Chức vô địch thế giới [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "nha-vo-dich-the-gioi",
+    "name": "Nhà Vô Địch Thế Giới",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nha-vo-dich-the-gioi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/F1_Drivers%27_World_Championship_trophy_%28cropped%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:F1_Drivers'_World_Championship_trophy_(cropped).jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Cúp vô địch thế giới tay đua F1 được giơ lên",
+     "seen": true,
+     "context": null,
+     "width": 1550,
+     "height": 2370,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 228098,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "co-ca-ro-ve-dich",
+   "code": "F1-E5",
+   "name": "Cờ Ca-rô Về Đích",
+   "meme": "Cờ ca-rô kết thúc chặng đua [KĐ]",
+   "system": "Hệ F1 — tag `f1` (Synchro + \"lốp / pit stop / DRS\")",
+   "file": "expansion-08.md",
+   "view": {
+    "id": "co-ca-ro-ve-dich",
+    "name": "Cờ Ca-rô Về Đích",
+    "kind": "monster",
+    "tags": [
+     "f1"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "co-ca-ro-ve-dich-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Chequered_Flag_Formula_3_Latin-America_1.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chequered_Flag_Formula_3_Latin-America_1.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Trọng tài vẫy cờ ca-rô khi xe đua về đích (F3 Mỹ Latin)",
+     "seen": true,
+     "context": null,
+     "width": 1903,
+     "height": 1280,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 138546,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
