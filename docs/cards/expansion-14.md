@@ -38,51 +38,51 @@ Xem mục "Đã cân nhắc nhưng loại".
 
 ---
 
-## 1. Hệ 500BRO — tag `500bro` (Úp/Lật + counter Bom + Dung hợp "vào đội hình")
+## 1. Hệ 500BRO — tag `500bro` (Úp/Lật + counter C4 + Dung hợp "vào đội hình")
 
 **Lối chơi:** một trận CS do Người Mìn cầm đội.
 - Quái 500BRO được **úp** xuống sân. Hiệu ứng mạnh nằm ở **Lật (Flip)**, tức là "nấp góc rồi bật ra".
-- Hiệu ứng Lật **cài Bom**: đặt counter **Bom** lên lá của đối thủ. Lá có đủ Bom thì nổ, và các lá "kích nổ" phá lá có Bom.
+- Hiệu ứng Lật **cài C4**: đặt counter **C4** lên lá của đối thủ. Lá có đủ C4 thì nổ, và các lá "kích nổ" phá lá có C4.
 - Quái Extra Deck là quái **Dung hợp**, nhưng nguyên liệu phải là **quái úp** ("cả đội vào đội hình"). Boss cần đủ 5 người, đúng "500 anh em" một đội CS 5 người.
 
 **Trục chính:** Úp/Lật chưa hệ nào dùng làm trục. Mỗi hệ hiện có đều chiếm một kiểu triệu hồi: Ai Hỏi, Mixi, Chiikawa và JoJo dùng Link; Lật Kèo và Vocaloid dùng Pendulum; Cà Khịa, Brainrot và Ngọt dùng Dung hợp; Toang, Mèo và F1 dùng Synchro; Hội AE và CKG dùng Xyz; Tổng Tài dùng Hiến tế. Dung hợp ở hệ này chỉ là phần phụ, và khác các hệ Dung hợp khác ở chỗ nguyên liệu phải đang úp.
 
 **Thuộc tính:** Đất · **Tộc:** Caster
 
-**Luật counter Bom (áp dụng cho mọi lá trong hệ):**
-- Bom chỉ được đặt lên lá **đối thủ** điều khiển, gồm quái, Phép/Bẫy và cả Token.
-- Ngay khi một lá có từ **3 Bom** trở lên, lá đó bị phá ("nổ"). Việc này không bắt đầu chuỗi.
-- **Gỡ bom:** 1 lần/lượt, trong Main Phase của mình, người điều khiển lá có Bom có thể trả **500 LP** để bỏ hết Bom trên 1 lá. Đây là "bộ gỡ bom" của mọi đối thủ. Nhờ luật này, hệ nào cũng có cách đáp trả, kể cả CKG vốn hồi LP nhiều.
+**Luật counter C4 (áp dụng cho mọi lá trong hệ):** *(đặt tên C4 thay vì "Bom" để không trùng counter Bom của Killer Queen, JJ12, vốn có luật khác)*
+- C4 chỉ được đặt lên lá **đối thủ** điều khiển, gồm quái, Phép/Bẫy và cả Token.
+- Ngay khi một lá có từ **3 C4** trở lên, lá đó bị phá ("nổ"). Việc này không bắt đầu chuỗi.
+- **Gỡ bom:** 1 lần/lượt, trong Main Phase của mình, người điều khiển lá có C4 có thể trả **500 LP** để bỏ hết C4 trên 1 lá. Đây là "bộ gỡ bom" của mọi đối thủ. Nhờ luật này, hệ nào cũng có cách đáp trả, kể cả CKG vốn hồi LP nhiều.
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 5B1 | Bomman — Người Mìn | Q | L4 1600/1200 | **Lật:** đặt 1 Bom lên 1 lá đối thủ điều khiển; nếu lá đó đã có Bom, đặt 2 thay vì 1. | Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) |
-| 5B2 | Kíp Nổ | Q | L2 300/1800 | **Lật:** phá 1 lá có Bom. | Chơi chữ "Bom-man / Người Mìn" [N1] |
-| 5B3 | Mìn Úp Đường | Q | L3 0/2000 | Khi lá úp này bị tấn công: trước khi tính sát thương, đặt 2 Bom lên quái tấn công. **Lật:** nếu lật trong chiến đấu, quái tấn công -500 ATK tới hết lượt. | "Người Mìn" [N1] + mìn trong game bắn súng [KĐ] |
-| 5B4 | Một Viên AWP | Q | L4 1900/600 | **Lật:** phá 1 quái của đối thủ có Bom. Nếu không có quái nào có Bom: 1 quái của đối thủ -800 ATK tới hết lượt. | Súng ngắm AWP "một phát một mạng" trong CS:GO, game Bomman bình luận [KĐ][N2] |
+| 5B1 | Bomman — Người Mìn | Q | L4 1600/1200 | **Lật:** đặt 1 C4 lên 1 lá đối thủ điều khiển; nếu lá đó đã có C4, đặt 2 thay vì 1. | Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) |
+| 5B2 | Kíp Nổ | Q | L2 300/1800 | **Lật:** phá 1 lá có C4. | Chơi chữ "Bom-man / Người Mìn" [N1] |
+| 5B3 | Mìn Úp Đường | Q | L3 0/2000 | Khi lá úp này bị tấn công: trước khi tính sát thương, đặt 2 C4 lên quái tấn công. **Lật:** nếu lật trong chiến đấu, quái tấn công -500 ATK tới hết lượt. | "Người Mìn" [N1] + mìn trong game bắn súng [KĐ] |
+| 5B4 | Một Viên AWP | Q | L4 1900/600 | **Lật:** phá 1 quái của đối thủ có C4. Nếu không có quái nào có C4: 1 quái của đối thủ -800 ATK tới hết lượt. | Súng ngắm AWP "một phát một mạng" trong CS:GO, game Bomman bình luận [KĐ][N2] |
 | 5B5 | Rush B Không Dừng | Q | L4 1700/1000 | Khi được Triệu hồi Lật: lá này +500 ATK tới hết lượt; lượt này lá này không bị ảnh hưởng bởi Phép/Bẫy của đối thủ. | Meme "Rush B" của cộng đồng CS (chỉ lấy hai chữ "Rush B", bỏ phần chửi tục đi kèm) [KĐ] |
-| 5B6 | Cắm Góc | Q | L3 800/2100 | Khi đang úp, lá này không bị phá bởi hiệu ứng. **Lật:** đổi 1 quái của đối thủ sang thế thủ úp. | Kiểu chơi "cắm góc" (camp) trong CS [KĐ] |
-| 5B7 | Clutch 1 Đánh 5 | Q | L4 1800/1000 | **Lật:** nếu đây là quái duy nhất bạn điều khiển, phá tối đa 2 lá có Bom. Nếu không, đặt 1 Bom lên 1 lá. | Khoảnh khắc "clutch 1v5" mà caster gào trên sóng [KĐ] |
+| 5B6 | Cắm Góc | Q | L3 800/1500 | Khi đang úp, lá này không bị phá bởi hiệu ứng. **Lật:** đổi 1 quái của đối thủ sang thế thủ úp. | Kiểu chơi "cắm góc" (camp) trong CS [KĐ] |
+| 5B7 | Clutch 1 Đánh 5 | Q | L4 1800/1000 | **Lật:** nếu đây là quái duy nhất bạn điều khiển, phá tối đa 2 lá có C4. Nếu không, đặt 1 C4 lên 1 lá. | Khoảnh khắc "clutch 1v5" mà caster gào trên sóng [KĐ] |
 | 5B8 | Caster Giải Ao Làng | Q · **Tag:** `500bro` `mixi` | L4 1500/1500 | **Lật:** thêm 1 lá `500bro` hoặc `mixi` từ 4 sao trở xuống từ bộ lên tay. Lá này cũng được tính là quái Mixi khi làm nguyên liệu Link. **Liên kết 500BRO × Mixi.** | Bomman cùng Độ Mixi và Mimosa bình luận giải PUBG "Ao Làng" [N1] |
 | 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | Q | L4 1400/1400 | **Lật:** chọn 1. **Tâm sự:** mỗi người bốc 1 lá, rồi bạn bốc thêm 1. **Bia rượu:** quái của đối thủ -400 ATK tới hết lượt kế tiếp. | Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi [N6] |
-| 5B10 | Cài Bom | Phép Thường | — | Chỉ dùng được nếu bạn điều khiển quái úp. Đặt 2 Bom lên 1 lá đối thủ điều khiển, hoặc 1 Bom lên 2 lá khác nhau. | Hành động "cài bom" của phe tấn công CS [KĐ] |
-| 5B11 | Bom Đã Được Cài Đặt | Phép Duy trì | — | Ở Standby Phase của bạn: đặt 1 Bom lên mỗi lá đối thủ điều khiển đang có Bom ("đồng hồ đếm"). Lá này tự phá ở End Phase thứ 3 kể từ khi kích hoạt. | Câu thông báo "The bomb has been planted" trong CS [KĐ] |
-| 5B12 | Flash Mù Mắt | Phép Nhanh | — | Chọn 1 quái của đối thủ: lượt này nó không thể tấn công. Nếu nó có Bom, vô hiệu thêm hiệu ứng của nó tới hết lượt. | Lựu đạn choáng (flashbang) trong CS [KĐ] |
+| 5B10 | Cài Bom | Phép Thường | — | Chỉ dùng được nếu bạn điều khiển quái úp. Đặt 2 C4 lên 1 lá đối thủ điều khiển (lượt này đối thủ không thể gỡ C4 trên lá đó), hoặc 1 C4 lên 2 lá khác nhau. | Hành động "cài bom" của phe tấn công CS [KĐ] |
+| 5B11 | Bom Đã Được Cài Đặt | Phép Duy trì | — | Ở Standby Phase của bạn: đặt 1 C4 lên tối đa 2 lá đối thủ điều khiển đang có C4 ("đồng hồ đếm"). Lá này tự phá ở End Phase thứ 3 kể từ khi kích hoạt. | Câu thông báo "The bomb has been planted" trong CS [KĐ] |
+| 5B12 | Flash Mù Mắt | Phép Nhanh | — | Chọn 1 quái của đối thủ: lượt này nó không thể tấn công. Nếu nó có C4, vô hiệu thêm hiệu ứng của nó tới hết lượt. | Lựu đạn choáng (flashbang) trong CS [KĐ] |
 | 5B13 | Bom Khói | Phép Nhanh | — | Đổi 1 quái 500BRO ngửa của bạn sang thế thủ úp. Lượt này quái úp của bạn không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. | Lựu khói (smoke) che tầm nhìn trong CS [KĐ] |
-| 5B14 | Lựu Nổ Diện Rộng | Phép Thường | — | Mọi quái ngửa của đối thủ -500 ATK tới hết lượt; quái có Bom bị -1000 thay vì -500. | Lựu nổ (HE grenade) trong CS [KĐ] |
-| 5B15 | Studio 500Bros | Phép Sân | — | 1 lần/lượt: bạn có thể đổi 1 quái 500BRO ngửa sang thế thủ úp ("về studio chuẩn bị"). Mỗi lượt, lần đầu một lá của đối thủ bị phá khi đang có Bom: bạn bốc 1 lá. | 500Bros Studio do Bomman lập [N1][N2] |
+| 5B14 | Lựu Nổ Diện Rộng | Phép Thường | — | Mọi quái ngửa của đối thủ -500 ATK tới hết lượt; quái có C4 bị -1000 thay vì -500. | Lựu nổ (HE grenade) trong CS [KĐ] |
+| 5B15 | Studio 500Bros | Phép Sân | — | 1 lần/lượt: bạn có thể đổi 1 quái 500BRO ngửa sang thế thủ úp ("về studio chuẩn bị"). 1 lần/lượt, chỉ trong lượt của bạn: khi một lá của đối thủ bị phá khi đang có C4, bạn bốc 1 lá. | 500Bros Studio do Bomman lập [N1][N2] |
 | 5B16 | Vào Đội Hình! | Phép Thường | — | Dung hợp 1 quái Dung hợp 500BRO, chỉ dùng **quái úp** bạn điều khiển làm nguyên liệu. Nguyên liệu được lật lên rồi gửi xuống mộ; hiệu ứng Lật của chúng không kích hoạt. | Đội hình 5 người của một đội CS [KĐ] |
-| 5B17 | Molotov Vào Chuồng Gà | Phép Nhanh | — | Chỉ dùng được nếu bạn điều khiển quái úp. Phá tối đa 2 Token trên sân; bạn mất 300 LP cho mỗi Token bị phá. Nếu một Token bị phá là "Gà Chiên", đặt 1 Bom lên 1 quái Xyz của đối thủ. **Khắc CKG.** | Lựu lửa (molotov) trong CS đối đầu "Chicken Gang" trong showmatch [KĐ][N7] |
+| 5B17 | Molotov Vào Chuồng Gà | Phép Nhanh | — | Chỉ dùng được nếu bạn điều khiển quái úp. Phá tối đa 2 Token trên sân; bạn mất 300 LP cho mỗi Token bị phá. Nếu một Token bị phá là "Gà Chiên", đặt 1 C4 lên 1 quái Xyz của đối thủ. **Khắc CKG.** | Lựu lửa (molotov) trong CS đối đầu "Chicken Gang" trong showmatch [KĐ][N7] |
 | 5B18 | Caster Đọc Trận | Bẫy Thường | — | Trả 800 LP (chi phí). Khi đối thủ kích hoạt hiệu ứng có chi phí tháo nguyên liệu Xyz: vô hiệu hiệu ứng đó (nguyên liệu đã tháo không được trả lại). **Khắc CKG.** | Bomman làm caster PUBG/Valorant, "đọc" trận trước khi đội kịp ra chiêu [N1][N5] |
-| 5B19 | Phân Tích Sau Trận | Bẫy Phản | — | Gửi 1 quái úp của bạn xuống mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng vừa làm bạn mất LP vừa giúp họ hồi LP: vô hiệu phần hồi LP; thay vào đó **bạn** hồi đúng lượng đó. Phần mất LP vẫn giữ nguyên. **Khắc CKG.** | Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] |
+| 5B19 | Phân Tích Sau Trận | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng vừa làm bạn mất LP vừa giúp họ hồi LP: vô hiệu phần hồi LP; thay vào đó **bạn** hồi đúng lượng đó. Phần mất LP vẫn giữ nguyên. Rồi bạn bốc 1 lá. **Khắc CKG.** | Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] |
 | 5B20 | Giữ Site | Bẫy Thường | — | Khi quái của đối thủ tuyên bố tấn công trực tiếp: triệu hồi đặc biệt 1 quái 500BRO từ 4 sao trở xuống từ tay ở thế thủ úp; quái tấn công phải tấn công quái đó. **Khắc CKG.** | Phe thủ CS "giữ site" không cho đặt bom [KĐ] |
 | 5B21 | Showmatch 500Bros vs CKG | Phép Thường | — | Chỉ dùng được nếu đối thủ điều khiển quái `ckg`. Mỗi người chọn 1 quái ngửa mình điều khiển. Nếu quái của đối thủ là Xyz, tháo 1 nguyên liệu của nó trước. Rồi hai quái chiến đấu với nhau như thể quái của bạn tấn công; không bên nào nhận sát thương chiến đấu. 1 lần/lượt. **Khắc CKG.** | Showmatch 500Bros vs CKG (Valorant, 2022) và trailer "Đại chiến 2 thế giới" [N7][N8] |
-| 5B22 | Tăng 2 Để Hôm Sau | Phép Nhanh · **Tag:** `500bro` `mixi` | — | Nếu lượt này một quái của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc "Phòng Stream Của Tộc Trưởng", đặt thêm 1 Donate. **Liên kết 500BRO × Mixi.** | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] |
-| **5B-E1** | 500 Anh Em | Dung hợp L10 | 3000/2500 | 5 quái 500BRO (úp, qua "Vào Đội Hình!"). Khi được triệu hồi: đặt 1 Bom lên mỗi lá đối thủ điều khiển. 1 lần/lượt: phá mọi lá có từ 2 Bom. | Tên 500Bros ("500 Brothers"), đội 5 người [N2] |
-| **5B-E2** | Người Mìn Phát Nổ | Dung hợp L6 | 2400/1800 | "Bomman — Người Mìn" + 1 quái úp. Mỗi khi một lá có Bom bị phá: gây 300 sát thương cho đối thủ (tối đa 900 mỗi lượt). | "Người Mìn" [N1][N6] |
-| **5B-E3** | Hai Caster Một Trận | Dung hợp L5 | 2000/2000 | 2 quái 500BRO. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn có thể bỏ 2 Bom trên các lá của đối thủ để vô hiệu hiệu ứng đó. | Cặp caster bình luận song song [N1] |
-| **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO. Lá này được tấn công quái thêm số lần bằng số quái có Bom đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
-| **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO. +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 Bom lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
+| 5B22 | Tăng 2 Để Hôm Sau | Phép Nhanh · **Tag:** `500bro` `mixi` | — | 1 lần/lượt. Nếu lượt này một quái 500BRO của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc "Phòng Stream Của Tộc Trưởng", đặt thêm 1 Donate. **Liên kết 500BRO × Mixi.** | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] |
+| **5B-E1** | 500 Anh Em | Dung hợp L10 | 3000/2500 | 5 quái 500BRO (úp, qua "Vào Đội Hình!"). Khi được triệu hồi: đặt 1 C4 lên mỗi lá đối thủ điều khiển. 1 lần/lượt: phá tối đa 2 lá có từ 2 C4. | Tên 500Bros ("500 Brothers"), đội 5 người [N2] |
+| **5B-E2** | Người Mìn Phát Nổ | Dung hợp L6 | 2400/1800 | "Bomman — Người Mìn" + 1 quái úp. Mỗi khi một lá có C4 bị phá: gây 300 sát thương cho đối thủ (tối đa 900 mỗi lượt). | "Người Mìn" [N1][N6] |
+| **5B-E3** | Hai Caster Một Trận | Dung hợp L5 | 2000/2000 | 2 quái 500BRO. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn có thể bỏ 2 C4 trên các lá của đối thủ để vô hiệu hiệu ứng đó. | Cặp caster bình luận song song [N1] |
+| **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO. Lá này được tấn công quái thêm số lần bằng số quái có C4 đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
+| **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO. +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 C4 lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
 
 ---
 
@@ -92,23 +92,29 @@ Xem mục "Đã cân nhắc nhưng loại".
 |---|---|---|---|
 | Token **Gà Chiên** làm nguyên liệu Xyz (CKG20) | 5B17 **Molotov Vào Chuồng Gà** | Lựu lửa CS đốt "chuồng gà" Chicken Gang | Cần có quái úp; mất 300 LP cho mỗi Token; tối đa 2 Token; CKG vẫn Xyz được bằng quái thật. |
 | **Tháo nguyên liệu** làm chi phí (CKG-E1, E2, E3, E5, CKG12) | 5B18 **Caster Đọc Trận** | Caster đọc trước bài của đội | Bẫy dùng một lần, trả 800 LP; chỉ vô hiệu 1 hiệu ứng, quái Xyz vẫn còn trên sân. |
-| **Hút LP** "Đưa tiền đây" (CKG1, CKG-E1, CKG6) | 5B19 **Phân Tích Sau Trận** | Nhà đài mổ xẻ sau trận, lật lại kết quả | Phải gửi 1 quái úp xuống mộ; sát thương vẫn trúng, chỉ cướp phần hồi LP; không chặn được sát thương đơn thuần như "Giận Dữ" (CKG7). |
+| **Hút LP** "Đưa tiền đây" (CKG1, CKG-E1, CKG6) | 5B19 **Phân Tích Sau Trận** | Nhà đài mổ xẻ sau trận, lật lại kết quả | Bẫy Phản dùng một lần, chỉ kích hoạt được khi gặp hiệu ứng hút LP; sát thương vẫn trúng, chỉ cướp phần hồi LP; không chặn được sát thương đơn thuần như "Giận Dữ" (CKG7). |
 | Kết liễu bằng **đánh trực tiếp** (CKG-E5 "Chiến Thắng Bữa Tối Gà") | 5B20 **Giữ Site** | Phe thủ CS giữ site | Cần có quái 500BRO 4 sao trở xuống trên tay; quái chặn có thể bị phá; không chặn sát thương hiệu ứng. |
 | Xyz chồng nhiều nguyên liệu (CKG-E3 +300/nguyên liệu) | 5B21 **Showmatch**, 5B-E5 **Đại Chiến Hai Thế Giới** | Hai nhóm đối đầu thật trong showmatch 2022 | Showmatch chỉ tháo 1 nguyên liệu, kết quả chiến đấu do ATK quyết định (CKG-E3 có thể vẫn thắng); E5 chỉ mạnh lên khi CKG chồng nhiều. |
 
 **CKG vẫn có cửa:**
-- **Gỡ bom:** CKG hồi LP nhiều nên trả 500 LP để gỡ Bom rất nhẹ.
+- **Gỡ bom:** CKG hồi LP nhiều nên trả 500 LP để gỡ C4 rất nhẹ.
 - **Đốt thẳng:** "Lửa" (CKG6) và "Giận Dữ" (CKG7) gây sát thương thẳng, không qua cơ chế nào mà 500BRO chặn được.
-- **Phá quái úp:** "Sangtraan Phán Xét Bạn" (CKG2) xem lá úp; "Absolute Freaky" (CKG8) đổi thế quái úp, buộc chúng lật sớm. Hệ úp/lật vốn yếu trước hiệu ứng phá hàng loạt.
+- **Phá quái úp:** hệ úp/lật vốn yếu trước hiệu ứng phá hàng loạt. Riêng "Absolute Freaky" (CKG8) đổi thế quái úp sang ngửa, tức là lật, nên hiệu ứng Lật của 500BRO vẫn chạy; lá này không phải cách đáp trả.
 - **Một bản mỗi lá:** mỗi lá khắc chỉ chặn được một lần hoặc một cơ chế. Muốn chặn hết, 500BRO phải bốc đủ 5 lá khắc và chịu chi phí của từng lá.
 
-Mình ước 500BRO thắng CKG khoảng 55–60%: có lợi thế, nhưng không áp đảo. Phiên balance sẽ chấm lại.
+Phiên balance chấm thế trận 500BRO vs CKG ≈ 55% cho 500BRO: có lợi thế nhưng không phải hard counter. Đường thắng chính của CKG là hút LP bằng Phép, không phải đụng tới quái úp (docs/balance/scores-expansion.md).
 
 ---
 
 ## Lá mình lo bị quá mạnh
-- **5B-E1 500 Anh Em:** đặt Bom lên cả sân, rồi phá mọi lá có từ 2 Bom. Kết hợp với 5B11 có thể quét sạch sân sau 1 lượt. Bù lại, lá này cần đủ 5 quái úp, rất khó gọi.
-- **5B11 Bom Đã Được Cài Đặt + 5B1:** Bom nhân lên mỗi lượt. Đã giới hạn: lá tự phá sau 3 lượt, và đối thủ luôn gỡ được bom.
+- **Đã áp đề xuất balance (commit c0b48d1):**
+  - 5B-E1 giờ chỉ phá tối đa 2 lá có từ 2 C4. Nếu mô phỏng cho thấy không ai gọi nổi đủ 5 quái úp, có thể trả về bản gốc.
+  - 5B11 chỉ đặt thêm C4 lên tối đa 2 lá mỗi Standby.
+  - 5B6 hạ DEF từ 2100 xuống 1500.
+  - 5B15 chỉ bốc lá trong lượt của bạn.
+  - 5B22 chỉ hồi sinh quái 500BRO, 1 lần/lượt.
+  - Buff 5B10: lượt đó đối thủ không gỡ được C4 trên lá vừa đặt.
+  - Buff 5B19: bỏ chi phí, thêm bốc 1 lá. Lá vẫn là Bẫy Phản dùng một lần.
 - **5B6 Cắm Góc:** đổi quái đối thủ sang úp có thể khoá quái Extra. Có thể cần thêm 1 lần/lượt.
 - **5B18 Caster Đọc Trận:** nếu engine coi mọi hiệu ứng "tháo nguyên liệu" là mục tiêu, lá này đánh trúng cả Hội AE và JoJo. Đó là chủ ý (khắc Xyz nói chung), nhưng cần kiểm tra.
 
@@ -116,8 +122,8 @@ Mình ước 500BRO thắng CKG khoảng 55–60%: có lợi thế, nhưng khôn
 
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
-| counter `bom` + luật nổ ở 3 Bom | counter/static | cả hệ | Bom chỉ đặt lên lá đối thủ; khi có từ 3 Bom, lá đó bị phá ngay, không bắt đầu chuỗi. |
-| `defuse` (luật chung) | action người chơi | cả hệ | 1 lần/lượt, trả 500 LP để bỏ hết Bom trên 1 lá của mình. |
+| counter `c4` + luật nổ ở 3 C4 | counter/static | cả hệ | C4 chỉ đặt lên lá đối thủ; khi có từ 3 C4, lá đó bị phá ngay, không bắt đầu chuỗi. |
+| `defuse` (luật chung) | action người chơi | cả hệ | 1 lần/lượt, trả 500 LP để bỏ hết C4 trên 1 lá của mình. |
 | event `flipSummoned` / `flippedInBattle` | event | 5B3, 5B5 | Tách Triệu hồi Lật với bị lật khi bị tấn công. |
 | `setFaceDown` (đổi sang thế thủ úp) | action | 5B6, 5B13, 5B15 | Có thể đã nằm trong `changePosition`; cần hỗ trợ cả thế thủ úp. |
 | `fusionFromFaceDown` | action | 5B16 | Dung hợp chỉ dùng quái úp; nguyên liệu không kích hoạt hiệu ứng Lật. |
