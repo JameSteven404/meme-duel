@@ -1,0 +1,1692 @@
+{
+ "cards": [
+  {
+   "id": "yare-yare-daze",
+   "code": "JJ1",
+   "name": "Yare Yare Daze",
+   "meme": "Câu thở dài \"Yare yare daze\" (やれやれだぜ) của Jotaro [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "yare-yare-daze",
+    "name": "Yare Yare Daze",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Khi được triệu hồi thường: thêm 1 quái `stand` từ bộ lên tay.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Câu cửa miệng 'yare yare daze' (chán thật đấy) của Jotaro Kujo trong Stardust Crusaders, mô phỏng giọng Clint Eastwood.",
+   "candidates": [
+    {
+     "file": "yare-yare-daze-1.webp",
+     "url": "https://i.ytimg.com/vi/yWDAw2nsIjw/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=yWDAw2nsIjw",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Jotaro (Part 3) nhắm mắt kéo vành mũ đúng tư thế 'yare yare daze' kinh điển; chỉ 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25370,
+     "dupOf": null
+    },
+    {
+     "file": "yare-yare-daze-2.webp",
+     "url": "https://i.ytimg.com/vi/d4vG5lUB1ks/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=d4vG5lUB1ks",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Jotaro (Part 6, Stone Ocean) chỉnh cổ áo, phụ đề 'Good grief.' — đúng câu thoại; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36382,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kono-dio-da",
+   "code": "JJ2",
+   "name": "Kono Dio Da!",
+   "meme": "Meme \"Kono Dio da!\" (Dio lộ mặt ngay khi người ta tưởng là ai khác) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "kono-dio-da",
+    "name": "Kono Dio Da!",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "**Lật:** triệu hồi đặc biệt 1 quái `stand` từ bộ, rồi trang bị nó cho lá này (\"bất ngờ chưa, là ta, Dio đây!\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1500,
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Part 1: Dio cướp nụ hôn đầu của Erina rồi hét 'Kono Dio da!' (chính ta, Dio đây!), sau thành meme Dio lộ mặt bất ngờ.",
+   "candidates": [
+    {
+     "file": "kono-dio-da-1.webp",
+     "url": "https://i.ytimg.com/vi/wLoRiTk-awo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=wLoRiTk-awo",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio trẻ (Phantom Blood) cười đắc thắng, chỉ tay vào mình, phụ đề 'It was with me, Dio!' — đúng khoảnh khắc 'Kono Dio da'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47952,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oh-you-re-approaching-me",
+   "code": "JJ3",
+   "name": "Oh? You're Approaching Me?",
+   "meme": "Đoạn hai người đi lại gần nhau \"Oh? You're approaching me?\" / \"I can't beat the shit out of you without getting closer\" [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "oh-you-re-approaching-me",
+    "name": "Oh? You're Approaching Me?",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Khi quái của đối thủ tuyên bố tấn công lá này: có thể trang bị 1 quái `stand` từ tay cho lá này (bỏ qua giới hạn 1 lần/lượt của Luật Union). Sau đó quái tấn công -500 ATK tới hết Damage Step.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Tập 46 Stardust Crusaders: Dio hỏi 'Oh? Ngươi đang tiến lại gần ta à?' và Jotaro đáp không lại gần thì sao đấm được.",
+   "candidates": [
+    {
+     "file": "oh-you-re-approaching-me-1.webp",
+     "url": "https://static.jojowiki.com/images/f/fd/latest/20210813151210/Oh_you%27re_approaching_me.png",
+     "page": "https://jojowiki.com/File:Oh_you%27re_approaching_me.png",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio dang hai tay cười khẩy đúng cảnh 'Oh? You're approaching me?', ảnh sạch không phụ đề 1920x1234.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1234,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54222,
+     "dupOf": null
+    },
+    {
+     "file": "oh-you-re-approaching-me-2.webp",
+     "url": "https://i.ytimg.com/vi/i5BVgZlhzbQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=i5BVgZlhzbQ",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Khung chia đôi Dio và Jotaro đối mặt trong trận cuối (Dio có vết xước nhỏ); 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41948,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nigerundayo",
+   "code": "JJ4",
+   "name": "NIGERUNDAYO!",
+   "meme": "Câu \"Nigerundayo, Smokey!\" của Joseph [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "nigerundayo",
+    "name": "NIGERUNDAYO!",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "1 lần/lượt, Quick: khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công, rồi trả lá này (cùng Stand đang gắn) về tay (\"chạy thôi!\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Joseph Joestar (Part 2) hét 'Nigerundayo, Smokey!' (chạy thôi Smokey!) rồi bỏ chạy khỏi Straizo/ma cà rồng.",
+   "candidates": [
+    {
+     "file": "nigerundayo-1.webp",
+     "url": "https://i.ytimg.com/vi/dn8TWrrhDEM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dn8TWrrhDEM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Joseph khum tay hét, Smokey phía sau, phụ đề 'To hotfoot it out of here, Smokey!' — đúng meme; 1280x720, có watermark nhỏ góc phải.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24998,
+     "dupOf": null
+    },
+    {
+     "file": "nigerundayo-2.webp",
+     "url": "https://i.ytimg.com/vi/W4rG1bYJnUM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=W4rG1bYJnUM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Smokey hoảng hỏi Joseph có cách thắng không — khoảnh khắc ngay trước câu 'Nigerundayo'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44192,
+     "dupOf": null
+    },
+    {
+     "file": "nigerundayo-3.webp",
+     "url": "https://static.jojowiki.com/images/4/4b/latest/20210901041817/First_Nigerundayo.jpg",
+     "page": "https://jojowiki.com/File:First_Nigerundayo.jpg",
+     "license": "ảnh manga, bản quyền Araki/Shueisha",
+     "note": "Khung manga màu: Joseph hét 逃げるんだよォ！スモーキー; nhỏ 728x571.",
+     "seen": true,
+     "context": null,
+     "width": 728,
+     "height": 571,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 155968,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cau-tiep-theo-cua-nguoi-la",
+   "code": "JJ5",
+   "name": "Câu Tiếp Theo Của Ngươi Là…",
+   "meme": "Meme đoán trước câu thoại \"Your next line is…\" của Joseph [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "cau-tiep-theo-cua-nguoi-la",
+    "name": "Câu Tiếp Theo Của Ngươi Là…",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "1 lần/lượt: tuyên bố Quái, Phép hoặc Bẫy. Lá đầu tiên đối thủ kích hoạt tới hết lượt kế tiếp, nếu đúng loại đã đoán, thì bạn bốc 1 lá.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Joseph (Part 2) liên tục đoán trước 'Câu tiếp theo của ngươi là...' và đối thủ nói y hệt.",
+   "candidates": [
+    {
+     "file": "cau-tiep-theo-cua-nguoi-la-1.webp",
+     "url": "https://i.ytimg.com/vi/9jnVadPvjro/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9jnVadPvjro",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Joseph chỉ tay lên trán đoán trước câu thoại, phụ đề trích lời đối thủ — đúng meme 'your next line is'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43086,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "i-giorno-giovanna-have-a-dream",
+   "code": "JJ6",
+   "name": "I, Giorno Giovanna, Have a Dream",
+   "meme": "Câu \"Io, Giorno Giovanna, ha un sogno\" [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "i-giorno-giovanna-have-a-dream",
+    "name": "I, Giorno Giovanna, Have a Dream",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái `stand` từ mộ, rồi trang bị nó cho lá này. Lá này +300 ATK khi đang ở ô mũi tên của một Link `jojo` chỉ tới.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Giorno Giovanna (Part 5) tuyên bố 'Tôi, Giorno Giovanna, có một giấc mơ' kèm nhạc Il vento d'oro.",
+   "candidates": [
+    {
+     "file": "i-giorno-giovanna-have-a-dream-1.webp",
+     "url": "https://static.jojowiki.com/images/0/0d/latest/20200130100149/GiornoDreamPose.png",
+     "page": "https://jojowiki.com/File:GiornoDreamPose.png",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Giorno nhìn xuống từ dưới lên, trời xanh tia nắng — đúng khung hình 'I have a dream'; 2551x2635, rất nét.",
+     "seen": true,
+     "context": null,
+     "width": 2551,
+     "height": 2635,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 95462,
+     "dupOf": null
+    },
+    {
+     "file": "i-giorno-giovanna-have-a-dream-2.webp",
+     "url": "https://i.ytimg.com/vi/YFOhH_3Zfs8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=YFOhH_3Zfs8",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Giorno cùng bối cảnh trời xanh, phụ đề 'I want that ten billion lire' (cùng cảnh, câu khác); 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59676,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rerorerorero",
+   "code": "JJ7",
+   "name": "Rerorerorero",
+   "meme": "Cảnh liếm quả cherry \"rerorerorero\" của Kakyoin [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "rerorerorero",
+    "name": "Rerorerorero",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "1 lần/lượt: lật lá trên cùng của bộ bài. Nếu là lá `jojo` thì thêm lên tay; nếu không thì đặt xuống đáy bộ.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Kakyoin (và kẻ giả mạo Rubber Soul) liếm quả cherry 'rerorerorero' một cách kỳ quặc trong Stardust Crusaders.",
+   "candidates": [
+    {
+     "file": "rerorerorero-1.webp",
+     "url": "https://i.ytimg.com/vi/UQ-g0BdpbDM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UQ-g0BdpbDM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cận mặt Kakyoin thè lưỡi cuộn quả cherry — đúng khoảnh khắc 'rero rero'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57774,
+     "dupOf": null
+    },
+    {
+     "file": "rerorerorero-2.webp",
+     "url": "https://i.ytimg.com/vi/E2yb0mzbiqA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=E2yb0mzbiqA",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Kakyoin hỏi Jotaro 'Are you going to eat that cherry?' trên tàu — cảnh dẫn tới meme; 1280x720, có thanh player ở đáy.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53064,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wryyyyy",
+   "code": "JJ8",
+   "name": "WRYYYYY",
+   "meme": "Tiếng hét \"WRYYYYY\" của Dio [S2]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "wryyyyy",
+    "name": "WRYYYYY",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Khi lá này đang mang Stand: nó không bị phá bởi hiệu ứng của đối thủ, và ở mỗi Standby Phase của bạn, đặt thêm 1 ゴ.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2000,
+    "def": 1000,
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Tiếng gào 'WRYYYYY' đặc trưng của Dio Brando khi hưng phấn.",
+   "candidates": [
+    {
+     "file": "wryyyyy-1.webp",
+     "url": "https://i.ytimg.com/vi/BSqJpocCHFs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=BSqJpocCHFs",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio (Part 1) cười nhe nanh, phụ đề 'Wrrryyyyyyy!' — đúng meme; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51444,
+     "dupOf": null
+    },
+    {
+     "file": "wryyyyy-2.webp",
+     "url": "https://i.ytimg.com/vi/O8lx3iZUfTs/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=O8lx3iZUfTs",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio gào há miệng nanh, phụ đề 'Wrrryyyyyy!'; chỉ 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13484,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ora-ora-ora",
+   "code": "JJ9",
+   "name": "ORA ORA ORA",
+   "meme": "Rush \"ORA ORA ORA\" của Star Platinum [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "ora-ora-ora",
+    "name": "ORA ORA ORA",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** người dùng +500 ATK, và được tấn công quái tối đa 2 lần mỗi Battle Phase. Lần tấn công thứ hai người dùng -500 ATK.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "race": "Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Tràng đấm 'ORA ORA ORA' của Star Platinum (Stand của Jotaro).",
+   "candidates": [
+    {
+     "file": "ora-ora-ora-1.webp",
+     "url": "https://i.ytimg.com/vi/GhmFF4nGKSg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GhmFF4nGKSg",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Star Platinum siết nắm đấm trước Jotaro giữa hào quang lửa, trận cuối với Dio; 1280x720, không chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 70282,
+     "dupOf": null
+    },
+    {
+     "file": "ora-ora-ora-2.webp",
+     "url": "https://i.ytimg.com/vi/o5lj1Pgjruo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=o5lj1Pgjruo",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Thumbnail ghép Star Platinum há miệng đấm + Jotaro, chèn chữ 'ORA ORA ORA!' tím; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 86052,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "muda-muda-muda",
+   "code": "JJ10",
+   "name": "MUDA MUDA MUDA",
+   "meme": "Rush \"MUDA MUDA MUDA\" của Dio và Giorno [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "muda-muda-muda",
+    "name": "MUDA MUDA MUDA",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** người dùng +400 ATK. Khi người dùng tấn công: đối thủ không thể kích hoạt lá hay hiệu ứng tới hết Damage Step (\"vô ích, vô ích!\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1100,
+    "race": "Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Tràng đấm 'MUDA MUDA MUDA' (vô ích) của Dio/The World và Giorno.",
+   "candidates": [
+    {
+     "file": "muda-muda-muda-1.webp",
+     "url": "https://i.ytimg.com/vi/zf8WsGSx8aU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=zf8WsGSx8aU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "The World đá dồn Jotaro, phụ đề 'Muda Muda Muda Muda!'; 1280x720, có watermark nhỏ góc trái.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 82644,
+     "dupOf": null
+    },
+    {
+     "file": "muda-muda-muda-2.webp",
+     "url": "https://i.ytimg.com/vi/FYuQkR0J0iM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=FYuQkR0J0iM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cận mắt Dio (Part 1), phụ đề 'Useless useless useless...' (bản dịch của muda); 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 56214,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "za-hando",
+   "code": "JJ11",
+   "name": "ZA HANDO!",
+   "meme": "Tiếng hô \"ZA HANDO!\" của Okuyasu [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "za-hando",
+    "name": "ZA HANDO!",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** 1 lần/lượt, chọn 1 lá đối thủ điều khiển: trả về tay (\"xoá khoảng cách\"). Lượt dùng hiệu ứng này, người dùng không thể tấn công trực tiếp.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "race": "Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Okuyasu Nijimura (Part 4) gọi tên Stand 'Za Hando!' (The Hand), bàn tay xoá mọi thứ.",
+   "candidates": [
+    {
+     "file": "za-hando-1.webp",
+     "url": "https://static.jojowiki.com/images/5/59/latest/20201229074308/Za_hando.jpg",
+     "page": "https://jojowiki.com/File:Za_hando.jpg",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Okuyasu cười nhếch, The Hand đứng sau giơ bàn tay phải — cảnh Okuyasu khoe 'Za Hando'; 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101200,
+     "dupOf": null
+    },
+    {
+     "file": "za-hando-2.webp",
+     "url": "https://static.jojowiki.com/images/4/4f/latest/20191015215455/Okuyasu_and_The_Hand.png",
+     "page": "https://jojowiki.com/File:Okuyasu_and_The_Hand.png",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cùng cảnh, bản có hiệu ứng tay đang xoá phát sáng; 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89034,
+     "dupOf": null
+    },
+    {
+     "file": "za-hando-3.webp",
+     "url": "https://i.ytimg.com/vi/UgfYYOyhZY4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=UgfYYOyhZY4",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "The Hand vung tay xoá không gian, vệt xanh; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84394,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "killer-queen-da-cham-vao-la-do",
+   "code": "JJ12",
+   "name": "Killer Queen Đã Chạm Vào Lá Đó",
+   "meme": "Câu \"Killer Queen has already touched that\" của Kira [S3]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "killer-queen-da-cham-vao-la-do",
+    "name": "Killer Queen Đã Chạm Vào Lá Đó",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** 1 lần/lượt, đặt 1 counter Bom lên 1 lá đối thủ điều khiển. Quick, 1 lần/lượt: phá mọi lá có counter Bom.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1100,
+    "race": "Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Kira Yoshikage (Part 4) tuyên bố 'Killer Queen đã chạm vào nắm cửa đó rồi' trước khi kích nổ.",
+   "candidates": [
+    {
+     "file": "killer-queen-da-cham-vao-la-do-1.webp",
+     "url": "https://static.jojowiki.com/images/8/89/latest/20191015213059/Kira_activates_the_doorknob.png",
+     "page": "https://jojowiki.com/File:Kira_activates_the_doorknob.png",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Kira và Killer Queen chồng mặt, ngón cái chuẩn bị bấm kích nổ — đúng cảnh nắm cửa; 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 58454,
+     "dupOf": null
+    },
+    {
+     "file": "killer-queen-da-cham-vao-la-do-2.webp",
+     "url": "https://i.ytimg.com/vi/iPCecxYfqVQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=iPCecxYfqVQ",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Mặt Kira lồng mờ (crossfade) nhìn chằm chằm — khung hình meme 'has already touched that doorknob'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46588,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "arrivederci",
+   "code": "JJ13",
+   "name": "Arrivederci",
+   "meme": "Câu chào \"Arrivederci\" của Bruno Bucciarati [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "arrivederci",
+    "name": "Arrivederci",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** người dùng +300 ATK; khi người dùng phá một quái trong chiến đấu, loại bỏ quái đó thay vì gửi xuống mộ (\"tạm biệt\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "race": "Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Bruno Bucciarati (Part 5) chào 'Arrivederci' (tạm biệt) sau khi hạ gục đối thủ bằng Sticky Fingers.",
+   "candidates": [
+    {
+     "file": "arrivederci-1.webp",
+     "url": "https://static.jojowiki.com/images/c/c5/latest/20191015213619/Bruno_arrivederci.png",
+     "page": "https://jojowiki.com/File:Bruno_arrivederci.png",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Bucciarati nghiêng đầu chạm thái dương trên nền hoàng hôn — đúng tư thế 'Arrivederci'; 1920x1080, sạch.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49028,
+     "dupOf": null
+    },
+    {
+     "file": "arrivederci-2.webp",
+     "url": "https://i.ytimg.com/vi/WKGs20VchQs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=WKGs20VchQs",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cùng khung hình kèm chữ 'Arrivederci.' và phụ đề 'Goodbye'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53868,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gogogogo",
+   "code": "JJ14",
+   "name": "ゴゴゴゴ",
+   "meme": "Chữ hiệu ứng \"ゴゴゴゴ\" (menacing) quanh nhân vật [S2]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "gogogogo",
+    "name": "ゴゴゴゴ",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Ở mỗi Standby Phase của bạn: đặt 1 ゴ lên lá này (tối đa 5). Quái đối thủ -100 ATK cho mỗi ゴ trên sân của bạn. Mỗi lần bạn Link Summon một Link `jojo`: có thể bỏ 3 ゴ để bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "field"
+   },
+   "origin": "Chữ hiệu ứng ゴゴゴゴ (menacing) màu tím bao quanh nhân vật, đặc trưng manga/anime JoJo.",
+   "candidates": [
+    {
+     "file": "gogogogo-1.webp",
+     "url": "https://i.ytimg.com/vi/eGQLZbEStsk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=eGQLZbEStsk",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Enyaba đứng cuối hành lang, cái thìa trên sàn, chữ ゴゴゴ tím bên phải — 'menacing spoon' nổi tiếng; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52774,
+     "dupOf": null
+    },
+    {
+     "file": "gogogogo-2.webp",
+     "url": "https://i.ytimg.com/vi/Zgl4F9ThaNs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Zgl4F9ThaNs",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Ghép 4 khung Stardust Crusaders đầy chữ ゴゴゴ tím (Dio, Hol Horse...); 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68972,
+     "dupOf": null
+    },
+    {
+     "file": "gogogogo-3.webp",
+     "url": "https://i.ytimg.com/vi/KCErqUOK4FU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KCErqUOK4FU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Chữ ゴゴゴ tím trên nền green screen — tiện tách lớp phủ; 1280x720, hơi mờ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13330,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toki-wo-tomare",
+   "code": "JJ15",
+   "name": "Toki wo Tomare",
+   "meme": "Câu \"Toki wo tomare\" (時よ止まれ) của Dio [S2]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "toki-wo-tomare",
+    "name": "Toki wo Tomare",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Chỉ kích hoạt được trong Main Phase 1, khi bạn điều khiển JJ-E3 \"ZA WARUDO\". Tới hết Battle Phase lượt này, đối thủ không thể kích hoạt lá hay hiệu ứng (\"thời gian, hãy dừng lại\"). Lượt này đối thủ nhận tối đa 4000 sát thương chiến đấu. Bạn bỏ qua Battle Phase của lượt kế tiếp. **Mỗi trận 1 lần.**",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Câu Dio hô khi kích hoạt The World dừng thời gian trong trận cuối Stardust Crusaders (Part 3).",
+   "candidates": [
+    {
+     "file": "toki-wo-tomare-1.webp",
+     "url": "https://i.ytimg.com/vi/QPXeXCgVshU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QPXeXCgVshU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio dang tay giữa luồng sáng đỏ đúng lúc hô dừng thời gian (phụ đề Pháp 'arrête le temps !' ở đáy); khoảnh khắc 'Toki wo tomare' chuẩn, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40546,
+     "dupOf": null
+    },
+    {
+     "file": "toki-wo-tomare-2.webp",
+     "url": "https://i.ytimg.com/vi/n3ErAyy3pRc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=n3ErAyy3pRc",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "The World lao tới Jotaro, phụ đề 'The World! Stop time!'; hơi nhoè chuyển động, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40326,
+     "dupOf": null
+    },
+    {
+     "file": "toki-wo-tomare-3.webp",
+     "url": "https://i.ytimg.com/vi/I2zBeVtDCPU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=I2zBeVtDCPU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "The World đấm, nửa phải là Jotaro chảy máu miệng (nhẹ); cảnh cùng trận dừng thời gian, chỉ dự phòng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43594,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "road-roller-da",
+   "code": "JJ16",
+   "name": "ROAD ROLLER DA!",
+   "meme": "Dio thả xe lu \"ROAD ROLLER DA!\" [S4]. Lá liên kết bên Vocaloid: VC6 \"Xe Lu Song Sinh\" (tag thêm `jojo`)",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "road-roller-da",
+    "name": "ROAD ROLLER DA!",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Chỉ kích hoạt khi bạn điều khiển quái `nguoi-dung` đang mang Stand. Chọn 1 quái của đối thủ: phá nó. Nếu kích hoạt ở lượt bạn đã dùng \"Toki wo Tomare\", lá này không thể bị vô hiệu.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Dio dùng thời gian dừng thả chiếc xe lu xuống Jotaro và hét 'ROAD ROLLER DA!' ở tập cuối Stardust Crusaders.",
+   "candidates": [
+    {
+     "file": "road-roller-da-1.webp",
+     "url": "https://i.ytimg.com/vi/kIaqZh_gGz4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kIaqZh_gGz4",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cận cảnh chiếc xe lu vàng rơi, Dio phía trên, chữ katakana cam (một phần ロードローラー); đúng khoảnh khắc meme, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57874,
+     "dupOf": null
+    },
+    {
+     "file": "road-roller-da-2.webp",
+     "url": "https://i.ytimg.com/vi/OZLs7v-9M6g/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=OZLs7v-9M6g",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio dang tay đứng trên xe bồn trong thời gian dừng, phụ đề 'ability to stop time has reached ten seconds'; cảnh ngay trước màn xe lu, chỉ dự phòng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37856,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "jojo-pose",
+   "code": "JJ17",
+   "name": "JoJo Pose",
+   "meme": "Dáng đứng JoJo (\"JoJo pose\") [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "jojo-pose",
+    "name": "JoJo Pose",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Chọn 1 quái `jojo` của bạn: tới hết lượt, nó không bị chọn làm mục tiêu; đặt 1 ゴ. Nếu bạn điều khiển JJ20 \"Pillar Men Thức Giấc\", nó còn +500 ATK.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Các dáng đứng uốn éo kiểu tạp chí thời trang mà Araki vẽ cho nhân vật, thành meme 'JoJo pose' ai cũng bắt chước.",
+   "candidates": [
+    {
+     "file": "jojo-pose-1.webp",
+     "url": "https://i.ytimg.com/vi/AsUaZXeeQOU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AsUaZXeeQOU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Joseph và Caesar tạo dáng JoJo trên nền hồng tím, chữ to 'JOJO POSE' đè giữa; đúng chủ đề nhưng có chữ thumbnail, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 105282,
+     "dupOf": null
+    },
+    {
+     "file": "jojo-pose-2.webp",
+     "url": "https://i.ytimg.com/vi/whd8VcW2ViM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=whd8VcW2ViM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Caesar che mặt bằng bàn tay xòe, dáng kinh điển Part 2; có phụ đề 'If I don't make them pay...', 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64378,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giorno-s-theme",
+   "code": "JJ18",
+   "name": "Giorno's Theme",
+   "meme": "Đoạn piano \"Giorno's Theme\" báo hiệu đối thủ sắp thua [S5]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "giorno-s-theme",
+    "name": "Giorno's Theme",
+    "tags": [
+     "jojo"
+    ],
+    "text": "1 lần/lượt: khi một quái chiến đấu với quái `nguoi-dung` đang mang Stand của bạn: phá quái đó ở cuối Damage Step, dù nó có bị phá trong chiến đấu hay không (\"nhạc piano vang lên là xong\").",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Đoạn piano của 'il vento d'oro' (nhạc Giorno, Golden Wind) được ghép vào clip làm tín hiệu 'sắp thắng chắc'.",
+   "candidates": [
+    {
+     "file": "giorno-s-theme-1.webp",
+     "url": "https://i.ytimg.com/vi/U0TXIXTzJEY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=U0TXIXTzJEY",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Bìa OST chính thức Golden Wind vol.1 'Overture': chân dung Giorno; art chính thức nằm giữa nền xanh 1280x720 (vùng art vuông ~720).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53022,
+     "dupOf": null
+    },
+    {
+     "file": "giorno-s-theme-2.webp",
+     "url": "https://i.ytimg.com/vi/Wg9C6oj-KDo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Wg9C6oj-KDo",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Giorno chống cằm cạnh bàn phím piano phát sáng, chữ 'Giorno's Theme' và 'THE BEST PART!'; minh hoạ đúng 'đoạn piano' nhưng là thumbnail cover có chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 79126,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong",
+   "code": "JJ19",
+   "name": "Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không?",
+   "meme": "Câu hỏi ngược của Dio: \"Ngươi có nhớ mình đã ăn bao nhiêu ổ bánh mì không?\" [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong",
+    "name": "Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không?",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Khi quái của đối thủ tuyên bố tấn công quái `nguoi-dung` của bạn: quái tấn công -100 ATK cho mỗi lá trong mộ của đối thủ (tối đa -1500), tới hết lượt.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Dio đáp Zeppeli 'Ngươi có nhớ mình đã ăn bao nhiêu ổ bánh mì không?' khi bị hỏi đã hút bao nhiêu mạng người (Phantom Blood).",
+   "candidates": [
+    {
+     "file": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong-1.webp",
+     "url": "https://i.ytimg.com/vi/c5jb9rw2eW8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=c5jb9rw2eW8",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio cười, ngón tay chạm cằm, nền trời xanh, KHÔNG phụ đề; đúng khung hình meme, 1280x720 (hơi mềm).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31316,
+     "dupOf": null
+    },
+    {
+     "file": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong-2.webp",
+     "url": "https://i.ytimg.com/vi/SlA3GjQx0k4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=SlA3GjQx0k4",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cùng khung Dio, có phụ đề 'How many breads have you eaten in your life?'; bản meme có chữ, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20994,
+     "dupOf": null
+    },
+    {
+     "file": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong-3.webp",
+     "url": "https://i.ytimg.com/vi/_dM_BBiizrY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=_dM_BBiizrY",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Trang manga tô màu: Zeppeli, Dio với thoại 'Do you remember how many breads you have eaten in your life?'; nguồn gốc manga, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 103942,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "pillar-men-thuc-giac",
+   "code": "JJ20",
+   "name": "Pillar Men Thức Giấc",
+   "meme": "Nhạc \"Awaken\" (Pillar Men theme) và màn tạo dáng của nhóm Pillar Men [S5]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "pillar-men-thuc-giac",
+    "name": "Pillar Men Thức Giấc",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Có thể triệu hồi đặc biệt từ tay bằng cách hiến tế 1 quái và bỏ 3 ゴ. Khi được triệu hồi theo cách này: mọi quái `jojo` của bạn +300 ATK tới hết lượt.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 8,
+    "atk": 2700,
+    "def": 2000,
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Cảnh ba Pillar Men (Wamuu, Esidisi, Kars) thức giấc và tạo dáng với nhạc 'Awaken' trong Battle Tendency.",
+   "candidates": [
+    {
+     "file": "pillar-men-thuc-giac-1.webp",
+     "url": "https://i.ytimg.com/vi/lRrOLTHu-ew/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lRrOLTHu-ew",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Ba Pillar Men Esidisi, Kars, Wamuu tạo dáng trong đền, tông nâu vàng; đúng cảnh 'Awaken', 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84966,
+     "dupOf": null
+    },
+    {
+     "file": "pillar-men-thuc-giac-2.webp",
+     "url": "https://i.ytimg.com/vi/LwsIHG-vLOQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LwsIHG-vLOQ",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Esidisi cận mặt với chữ ゴゴゴ xanh và 'Ruuumbllle', cảnh thức giấc; có chữ fansub hiệu ứng, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84046,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "roundabout",
+   "code": "JJ21",
+   "name": "Roundabout",
+   "meme": "Bài \"Roundabout\" (Yes) phát ở outro, kèm mũi tên \"To be continued\" (đã có Q4) [S6]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "roundabout",
+    "name": "Roundabout",
+    "tags": [
+     "jojo",
+     "lat-keo"
+    ],
+    "text": "Chỉ kích hoạt khi LP bạn thấp hơn đối thủ: thêm 1 Q4 \"To be continued\" từ bộ hoặc mộ lên tay. Nếu trận này bạn đã kích hoạt Q4, thay vào đó đặt 2 ゴ và bốc 1 lá. **Liên kết JoJo × Lật Kèo.**",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Bài 'Roundabout' (Yes) là nhạc ending Part 1-2; meme ghép đoạn intro guitar với mũi tên 'To Be Continued' khi clip dừng hình.",
+   "candidates": [
+    {
+     "file": "roundabout-1.webp",
+     "url": "https://i.ytimg.com/vi/bLGHyr4U11c/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bLGHyr4U11c",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Mũi tên 'To Be Continued' đen trên nền green screen; KHÔNG phải ảnh anime, chỉ là mũi tên meme (dùng được theo yêu cầu), 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7634,
+     "dupOf": null
+    },
+    {
+     "file": "roundabout-2.webp",
+     "url": "https://i.ytimg.com/vi/lPFzBjJp40A/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lPFzBjJp40A",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Ảnh ending Roundabout có credit: Stroheim cười với hai ống kính phát sáng; đúng đoạn outro phát Roundabout, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88850,
+     "dupOf": null
+    },
+    {
+     "file": "roundabout-3.webp",
+     "url": "https://i.ytimg.com/vi/8oC5KUPTOw8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8oC5KUPTOw8",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio cận mặt tông sepia kèm mũi tên 'To Be Continued' góc dưới; đúng meme nhưng nhỏ 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8626,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "is-this-a-jojo-reference",
+   "code": "JJ22",
+   "name": "Is This a JoJo Reference?",
+   "meme": "Câu hỏi \"Is this a JoJo reference?\" [S3]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "is-this-a-jojo-reference",
+    "name": "Is This a JoJo Reference?",
+    "tags": [
+     "jojo",
+     "ai-hoi"
+    ],
+    "text": "Khi đối thủ kích hoạt một lá trùng tên với một lá đang ở mộ của họ (\"lại reference à?\"): vô hiệu việc kích hoạt đó, rồi loại bỏ lá đó. **Liên kết JoJo × Ai Hỏi.**",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": "Câu hỏi đùa của fan khi thấy chi tiết giống JoJo, hay dùng với bản vẽ lại meme 'Is this a pigeon?' theo nét Araki.",
+   "candidates": [
+    {
+     "file": "is-this-a-jojo-reference-1.webp",
+     "url": "https://i.imgflip.com/46hguz.jpg",
+     "page": "https://imgflip.com/meme/252757403/Is-this-a-JoJos-reference",
+     "license": "fanart vẽ lại meme 'Is this a pigeon?' theo phong cách JoJo, tác giả không rõ; template Imgflip",
+     "note": "Nam đeo kính chỉ tay vào con bướm hồng, nét kiểu Araki; đây chính là template 'Is this a JoJo's reference' trên Imgflip, ảnh trống chữ 1366x1366. Lưu ý: fanart, không phải ảnh anime chính thức.",
+     "seen": true,
+     "context": null,
+     "width": 1366,
+     "height": 1366,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 85292,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "daga-kotowaru",
+   "code": "JJ23",
+   "name": "Daga Kotowaru",
+   "meme": "Câu \"Daga kotowaru\" (だが断る) của Rohan [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "daga-kotowaru",
+    "name": "Daga Kotowaru",
+    "tags": [
+     "jojo",
+     "ai-hoi"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng buộc bạn bỏ bài, gửi lá xuống mộ, hoặc chiếm quyền điều khiển quái của bạn: vô hiệu hiệu ứng đó, rồi bốc 1 lá (\"nhưng ta từ chối\"). **Liên kết JoJo × Ai Hỏi.**",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": "Rohan Kishibe từ chối thẳng thừng 'Daga kotowaru' (nhưng ta từ chối) trong Diamond is Unbreakable.",
+   "candidates": [
+    {
+     "file": "daga-kotowaru-1.webp",
+     "url": "https://i.ytimg.com/vi/Cc7oi_D4WtI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Cc7oi_D4WtI",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cận mặt Rohan nghiêng đầu khinh khỉnh, nền đen, KHÔNG chữ; đúng khung 'daga kotowaru', nét sắc 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64026,
+     "dupOf": null
+    },
+    {
+     "file": "daga-kotowaru-2.webp",
+     "url": "https://i.ytimg.com/vi/QQ80PbfYwtU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QQ80PbfYwtU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cùng khung, có phụ đề 'I refuse.'; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68694,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mui-ten-stand",
+   "code": "JJ-E1",
+   "name": "Mũi Tên Stand",
+   "meme": "Mũi tên khai mở Stand (khái niệm chung của truyện) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "mui-ten-stand",
+    "name": "Mũi Tên Stand",
+    "tags": [
+     "jojo"
+    ],
+    "text": "1 quái `nguoi-dung`. Khi được Link Summon: thêm 1 quái `stand` từ bộ lên tay. Lá này chỉ tấn công được khi có quái `nguoi-dung` ở ô mũi tên của nó chỉ tới.",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 1,
+    "atk": 700,
+    "linkArrows": [
+     "b"
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Mũi tên làm từ thiên thạch, bắn trúng ai có tố chất thì người đó thức tỉnh Stand; xuyên suốt Part 3-5.",
+   "candidates": [
+    {
+     "file": "mui-ten-stand-1.webp",
+     "url": "https://i.ytimg.com/vi/VBxQR7AikvU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=VBxQR7AikvU",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Đầu Mũi tên Stand vàng hình bọ hung, mắt đỏ, nền xanh; phụ đề 'This arrow is made from the same material as the meteorite...', 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 96760,
+     "dupOf": null
+    },
+    {
+     "file": "mui-ten-stand-2.webp",
+     "url": "https://i.ytimg.com/vi/v0KPUHPiodw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=v0KPUHPiodw",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Mũi tên Stand cận cảnh với bóng Jotaro và Dio phía sau, phụ đề 'the virus gives them a new life ability.', 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 70612,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yare-yare-star-platinum",
+   "code": "JJ-E2",
+   "name": "Yare Yare… Star Platinum",
+   "meme": "Star Platinum cùng rush ORA [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "yare-yare-star-platinum",
+    "name": "Yare Yare… Star Platinum",
+    "tags": [
+     "jojo"
+    ],
+    "text": "1 người dùng + Stand gắn trên nó. Chỉ tấn công được khi có quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. Được tấn công quái tối đa 2 lần mỗi Battle Phase; lần thứ hai -500 ATK (\"ORA ORA ORA!\").",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 2000,
+    "linkArrows": [
+     "bl",
+     "br"
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Star Platinum của Jotaro đấm liên hoàn kèm tiếng hô 'ORA ORA ORA!' (Part 3).",
+   "candidates": [
+    {
+     "file": "yare-yare-star-platinum-1.webp",
+     "url": "https://i.ytimg.com/vi/GhmFF4nGKSg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GhmFF4nGKSg",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Star Platinum siết nắm đấm, Jotaro chỉnh mũ phía sau trong hào quang vàng; không chữ, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 70282,
+     "dupOf": "ora-ora-ora"
+    },
+    {
+     "file": "yare-yare-star-platinum-2.webp",
+     "url": "https://i.ytimg.com/vi/o5lj1Pgjruo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=o5lj1Pgjruo",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Star Platinum hét đấm, Jotaro phía trước, chữ to 'ORA ORA ORA!'; có chữ thumbnail, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 86052,
+     "dupOf": "ora-ora-ora"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "za-warudo",
+   "code": "JJ-E3",
+   "name": "ZA WARUDO",
+   "meme": "Tiếng hô \"ZA WARUDO\" (The World) [S2]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "za-warudo",
+    "name": "ZA WARUDO",
+    "tags": [
+     "jojo"
+    ],
+    "text": "1 người dùng + Stand gắn trên nó + 1 quái `jojo`. Chỉ tấn công được khi có quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. **Mỗi trận 1 lần**, Quick: khi đối thủ vào Battle Phase, bỏ qua Battle Phase đó (\"ZA WARUDO!\").",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2500,
+    "linkArrows": [
+     "l",
+     "b",
+     "r"
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Tiếng Dio hô 'ZA WARUDO!' (The World) khi dừng thời gian, phát âm kiểu Nhật thành meme.",
+   "candidates": [
+    {
+     "file": "za-warudo-1.webp",
+     "url": "https://i.ytimg.com/vi/0G8h3MNDYRM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=0G8h3MNDYRM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio dang tay hét giữa lửa vàng, không phụ đề; chính khung hô 'ZA WARUDO', 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64240,
+     "dupOf": null
+    },
+    {
+     "file": "za-warudo-2.webp",
+     "url": "https://i.ytimg.com/vi/DefXS17jZwE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DefXS17jZwE",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Dio giơ dấu V giữa vòng dao lơ lửng trong thời gian dừng; cảnh The World, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50964,
+     "dupOf": null
+    },
+    {
+     "file": "za-warudo-3.webp",
+     "url": "https://i.ytimg.com/vi/NRBqnKjJ8AE/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NRBqnKjJ8AE",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cùng khung Dio hét, phụ đề 'The World!'; nhỏ 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27144,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "killer-queen-daisan-no-bakudan-bites-the-dust",
+   "code": "JJ-E4",
+   "name": "Killer Queen Daisan no Bakudan: Bites the Dust",
+   "meme": "\"Killer Queen Daisan no Bakudan: Bites the Dust\" của Kira [S3]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "killer-queen-daisan-no-bakudan-bites-the-dust",
+    "name": "Killer Queen Daisan no Bakudan: Bites the Dust",
+    "tags": [
+     "jojo"
+    ],
+    "text": "1 người dùng + Stand gắn trên nó + 1 quái `jojo`. **Mỗi trận 1 lần**, ở End Phase của lượt đối thủ, nếu lá này đã ở trên sân từ đầu lượt đó: hiến tế 1 quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. Sau đó **\"tua lại\"**: triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này từ mộ; các quái đối thủ triệu hồi trong lượt này về tay, hoặc về Extra Deck.",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2300,
+    "linkArrows": [
+     "tl",
+     "tr",
+     "b"
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "bong-toi"
+   },
+   "origin": "Kira (Kawajiri) kích hoạt quả bom thứ ba Bites the Dust để tua ngược thời gian; câu 'Killer Queen daisan no bakudan' thành meme.",
+   "candidates": [
+    {
+     "file": "killer-queen-daisan-no-bakudan-bites-the-dust-1.webp",
+     "url": "https://i.ytimg.com/vi/AaMbeStGwig/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AaMbeStGwig",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Killer Queen tí hon trong mắt Hayato, phát quang tím, cạnh chữ viết trên mặt nạ; đúng khoảnh khắc BTD kích hoạt, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66112,
+     "dupOf": null
+    },
+    {
+     "file": "killer-queen-daisan-no-bakudan-bites-the-dust-2.webp",
+     "url": "https://i.ytimg.com/vi/9lTNfix3Ub8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9lTNfix3Ub8",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Cận Killer Queen mắt đỏ phát quang tím; cùng cảnh, hơi nhoè, 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47442,
+     "dupOf": null
+    },
+    {
+     "file": "killer-queen-daisan-no-bakudan-bites-the-dust-3.webp",
+     "url": "https://i.ytimg.com/vi/fiwcZ0pg3xM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=fiwcZ0pg3xM",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Kawajiri (Kira) ngửa đầu, mắt trợn, nền vũ trụ xanh vàng khi tua ngược; 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65298,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gold-experience-requiem",
+   "code": "JJ-E5",
+   "name": "Gold Experience Requiem",
+   "meme": "Câu kết của Gold Experience Requiem: \"You will never arrive at the truth\" [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "gold-experience-requiem",
+    "name": "Gold Experience Requiem",
+    "tags": [
+     "jojo"
+    ],
+    "text": "2+ quái, có ít nhất 1 Link `jojo`. 1 lần/lượt, Quick: khi đối thủ kích hoạt lá hay hiệu ứng chọn lá này, hoặc chọn quái ở ô mũi tên của nó chỉ tới, làm mục tiêu: vô hiệu việc đó, rồi xáo lá đó vào bộ (\"ngươi sẽ không bao giờ chạm tới sự thật\").",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+     "tl",
+     "tr",
+     "bl",
+     "br"
+    ],
+    "race": "Người Dùng Stand",
+    "attribute": "anh-sang"
+   },
+   "origin": "Giorno dùng Gold Experience Requiem đẩy Diavolo vào vòng chết vô tận: 'ngươi sẽ không bao giờ chạm tới sự thật'.",
+   "candidates": [
+    {
+     "file": "gold-experience-requiem-1.webp",
+     "url": "https://i.ytimg.com/vi/bXanGuy0aGc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bXanGuy0aGc",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Giorno, Gold Experience Requiem và King Crimson đỏ trên nền vũ trụ; phụ đề không liên quan câu meme ('I can perfectly see...'), 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 91360,
+     "dupOf": null
+    },
+    {
+     "file": "gold-experience-requiem-2.webp",
+     "url": "https://i.ytimg.com/vi/Dwkm9FvYpwI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Dwkm9FvYpwI",
+     "license": "ảnh chụp anime, bản quyền David Production/Araki",
+     "note": "Diavolo cận mặt hoảng sợ trong cảnh GER; có logo InShot/adult swim, 1280x720, chỉ dự phòng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45488,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
