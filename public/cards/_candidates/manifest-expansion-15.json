@@ -1,0 +1,1371 @@
+{
+ "cards": [
+  {
+   "id": "toi-se-tro-thanh-vua-hai-tac",
+   "code": "OP1",
+   "name": "Tôi Sẽ Trở Thành Vua Hải Tặc!",
+   "meme": "Câu \"I'M GONNA BE KING OF THE PIRATES\" của Luffy",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "toi-se-tro-thanh-vua-hai-tac",
+    "name": "Tôi Sẽ Trở Thành Vua Hải Tặc!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-se-tro-thanh-vua-hai-tac-1.webp",
+     "url": "https://i.pinimg.com/originals/d6/27/01/d62701188293f387b6586369c0380119.jpg",
+     "page": "https://www.pinterest.com/pin/510525307740028929/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/510525307740028929/",
+     "width": 389,
+     "height": 550,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38384,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thit",
+   "code": "OP2",
+   "name": "Thịt!!!",
+   "meme": "Luffy ngấu nghiến thịt",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "thit",
+    "name": "Thịt!!!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "thit-1.webp",
+     "url": "https://i.pinimg.com/originals/13/56/3a/13563a2ddd07ab38a0bcc5131aea4df7.gif",
+     "page": "https://www.pinterest.com/pin/648659152590236942/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/648659152590236942/",
+     "width": 498,
+     "height": 263,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nothing-happened",
+   "code": "OP3",
+   "name": "Nothing Happened",
+   "meme": "Zoro đứng đẫm máu ở Thriller Bark, trả lời \"Nothing happened\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "nothing-happened",
+    "name": "Nothing Happened",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nothing-happened-1.webp",
+     "url": "https://i.pinimg.com/originals/7e/59/5c/7e595ca056408c6bdac9133357d03bea.jpg",
+     "page": "https://www.pinterest.com/pin/909656824715523815/",
+     "license": null,
+     "note": "Ảnh chữ \"nothing happened\" + Zoro nhỏ",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/909656824715523815/",
+     "width": 736,
+     "height": 1553,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 75344,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nami-mat-beri",
+   "code": "OP4",
+   "name": "Nami Mắt Beri",
+   "meme": "Nami mắt hình tiền Beri",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "nami-mat-beri",
+    "name": "Nami Mắt Beri",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nami-mat-beri-1.webp",
+     "url": "https://i.pinimg.com/originals/b2/04/0f/b2040f39ea748978a4a25608382d65cd.gif",
+     "page": "https://www.pinterest.com/pin/348184614942828306/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/348184614942828306/",
+     "width": 500,
+     "height": 281,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31876,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "usopp-thuyen-truong-cua-8000-quan",
+   "code": "OP5",
+   "name": "Usopp, Thuyền Trưởng Của 8000 Quân",
+   "meme": "Usopp khoe chỉ huy \"đội quân 8000 người\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "usopp-thuyen-truong-cua-8000-quan",
+    "name": "Usopp, Thuyền Trưởng Của 8000 Quân",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom",
+     "hoi-ae"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "usopp-thuyen-truong-cua-8000-quan-1.webp",
+     "url": "https://i.pinimg.com/originals/12/a8/bf/12a8bf93b24ef3f220575b9cc82dbc04.jpg",
+     "page": "https://www.pinterest.com/pin/382454193349532155/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/382454193349532155/",
+     "width": 552,
+     "height": 710,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 110526,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chopper-khen-toi-cung-chang-vui-dau-do-ngoc",
+   "code": "OP6",
+   "name": "Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc!",
+   "meme": "Chopper vừa vui vừa chối \"Your compliment doesn't make me happy, baka\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "chopper-khen-toi-cung-chang-vui-dau-do-ngoc",
+    "name": "Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "chopper-khen-toi-cung-chang-vui-dau-do-ngoc-1.webp",
+     "url": "https://i.pinimg.com/originals/f0/13/03/f01303c4a16b819716815eaa808161cd.jpg",
+     "page": "https://www.pinterest.com/pin/341992165451769962/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/341992165451769962/",
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43466,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "let-sanji-cook",
+   "code": "OP7",
+   "name": "Let Sanji Cook",
+   "meme": "\"Let Sanji cook\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "let-sanji-cook",
+    "name": "Let Sanji Cook",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom",
+     "ngot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "let-sanji-cook-1.webp",
+     "url": "https://i.pinimg.com/originals/76/ce/0e/76ce0e5598f9a0b5183f842f4646f7db.jpg",
+     "page": "https://www.pinterest.com/pin/717268678172594688/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/717268678172594688/",
+     "width": 1200,
+     "height": 897,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77134,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "super",
+   "code": "OP8",
+   "name": "SUPER!",
+   "meme": "Franky tạo dáng \"SUPER!\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "super",
+    "name": "SUPER!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "super-1.webp",
+     "url": "https://i.pinimg.com/originals/c6/e0/07/c6e0070680dd9de4fa03be7d719c3cc5.jpg",
+     "page": "https://www.pinterest.com/pin/17944098507161382/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/17944098507161382/",
+     "width": 648,
+     "height": 719,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 101156,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yohohoho-skull-joke",
+   "code": "OP9",
+   "name": "Yohohoho — Skull Joke!",
+   "meme": "Brook và \"skull joke\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "yohohoho-skull-joke",
+    "name": "Yohohoho — Skull Joke!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "yohohoho-skull-joke-1.webp",
+     "url": "https://i.pinimg.com/originals/8c/2a/f7/8c2af7a9481e6f49295a33b205fe5ca0.jpg",
+     "page": "https://www.pinterest.com/pin/229261437255109305/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/229261437255109305/",
+     "width": 836,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42836,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-muon-song",
+   "code": "OP10",
+   "name": "Tôi Muốn Sống!",
+   "meme": "Robin hét \"I want to live!\" ở Enies Lobby",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "toi-muon-song",
+    "name": "Tôi Muốn Sống!",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-muon-song-1.webp",
+     "url": "https://i.pinimg.com/originals/55/66/43/5566438ca80c083ca99d5817eb4ad118.jpg",
+     "page": "https://www.pinterest.com/pin/785807834980057318/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/785807834980057318/",
+     "width": 1075,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 88580,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cam-on-vi-da-yeu-thuong-em",
+   "code": "OP11",
+   "name": "Cảm Ơn Vì Đã Yêu Thương Em",
+   "meme": "Lời cuối của Ace, \"Thank you… for loving me\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "cam-on-vi-da-yeu-thuong-em",
+    "name": "Cảm Ơn Vì Đã Yêu Thương Em",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "toang"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cam-on-vi-da-yeu-thuong-em-1.webp",
+     "url": "https://i.pinimg.com/originals/a6/65/15/a665153ff8451ea82480b4bf882610e3.gif",
+     "page": "https://www.pinterest.com/pin/643029653037941995/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/643029653037941995/",
+     "width": 500,
+     "height": 262,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30478,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "buggy-song-sot-truoc-ba-do-doc",
+   "code": "OP12",
+   "name": "Buggy Sống Sót Trước Ba Đô Đốc",
+   "meme": "Buggy may mắn thoát ba đô đốc ở Marineford",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "buggy-song-sot-truoc-ba-do-doc",
+    "name": "Buggy Sống Sót Trước Ba Đô Đốc",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "brainrot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "buggy-song-sot-truoc-ba-do-doc-1.webp",
+     "url": "https://i.pinimg.com/originals/a5/a9/05/a5a9056afd0d74d7f25e276945df62f4.jpg",
+     "page": "https://www.pinterest.com/pin/59672763791387599/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/59672763791387599/",
+     "width": 599,
+     "height": 1012,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 90702,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rau-den-viet-luan",
+   "code": "OP13",
+   "name": "Râu Đen Viết Luận",
+   "meme": "Format meme \"Blackbeard writing\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "rau-den-viet-luan",
+    "name": "Râu Đen Viết Luận",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "rau-den-viet-luan-1.webp",
+     "url": "https://i.pinimg.com/originals/65/a3/22/65a32215415252f7aee6794ff7a74467.jpg",
+     "page": "https://www.pinterest.com/pin/1092334084628514091/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1092334084628514091/",
+     "width": 1332,
+     "height": 1556,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89262,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "the-one-piece-is-real",
+   "code": "OP14",
+   "name": "The One Piece Is Real!",
+   "meme": "Râu Trắng hét \"THE ONE PIECE IS REAL!\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "the-one-piece-is-real",
+    "name": "The One Piece Is Real!",
+    "kind": "spell",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "the-one-piece-is-real-1.webp",
+     "url": "https://i.pinimg.com/originals/74/c9/39/74c939ad876b2f043073d3474e242797.jpg",
+     "page": "https://www.pinterest.com/pin/23362491812019438/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/23362491812019438/",
+     "width": 608,
+     "height": 510,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49466,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gomu-gomu-no-mi",
+   "code": "OP15",
+   "name": "Gomu Gomu no Mi",
+   "meme": "Trái Ác Quỷ, quiz \"What Devil Fruit suits you\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "gomu-gomu-no-mi",
+    "name": "Gomu Gomu no Mi",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "trai-ac-quy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "gomu-gomu-no-mi-1.webp",
+     "url": "https://i.pinimg.com/originals/e1/b5/20/e1b520cd7406dec41e46b949eb12c0e6.jpg",
+     "page": "https://www.pinterest.com/pin/746964288176736523/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/746964288176736523/",
+     "width": 250,
+     "height": 250,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 3872,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "an-trai-ac-quy-la-mat-kha-nang-boi",
+   "code": "OP16",
+   "name": "Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi",
+   "meme": "Meme Trái Ác Quỷ đổi sức mạnh lấy khả năng bơi",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "an-trai-ac-quy-la-mat-kha-nang-boi",
+    "name": "Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "trai-ac-quy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "an-trai-ac-quy-la-mat-kha-nang-boi-1.webp",
+     "url": "https://i.pinimg.com/originals/f3/f5/04/f3f5040849051fb89530acfa8a414b8f.jpg",
+     "page": "https://www.pinterest.com/pin/778137641851025141/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/778137641851025141/",
+     "width": 1080,
+     "height": 867,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 45014,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sao-khong-tha-noi-ma-chill",
+   "code": "OP17",
+   "name": "Sao Không Thả Nổi Mà Chill?",
+   "meme": "Câu hỏi \"sao người ăn trái không thả nổi mà chill?\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "sao-khong-tha-noi-ma-chill",
+    "name": "Sao Không Thả Nổi Mà Chill?",
+    "kind": "spell",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "sao-khong-tha-noi-ma-chill-1.webp",
+     "url": "https://i.pinimg.com/originals/ad/6f/2d/ad6f2d1bf7a13a5c36bba56933a865fe.jpg",
+     "page": "https://www.pinterest.com/pin/660551470329305751/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/660551470329305751/",
+     "width": 1080,
+     "height": 1034,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 75328,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "god-usopp",
+   "code": "OP18",
+   "name": "God Usopp",
+   "meme": "\"God Usopp\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "god-usopp",
+    "name": "God Usopp",
+    "kind": "trap",
+    "tags": [
+     "one-piece",
+     "haki"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "god-usopp-1.webp",
+     "url": "https://i.pinimg.com/originals/fa/bf/6a/fabf6a64f6d846937b0ca80d68a9a004.jpg",
+     "page": "https://www.pinterest.com/pin/783907878884102691/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/783907878884102691/",
+     "width": 1080,
+     "height": 1022,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 94688,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "galaxy-impact",
+   "code": "OP19",
+   "name": "Galaxy Impact",
+   "meme": "Cú đấm Galaxy Impact của Garp",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "galaxy-impact",
+    "name": "Galaxy Impact",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "haki"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "galaxy-impact-1.webp",
+     "url": "https://i.pinimg.com/originals/12/37/a5/1237a5cff08ef6af84709f46442c034c.jpg",
+     "page": "https://www.pinterest.com/pin/595460382022276073/",
+     "license": null,
+     "note": "Ảnh bìa video, chỉ thấy tia lửa cam",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/595460382022276073/",
+     "width": 736,
+     "height": 1308,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 83576,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shanks-haki",
+   "code": "OP20",
+   "name": "Shanks Haki 🥶",
+   "meme": "Shanks toả Haki Bá Vương",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "shanks-haki",
+    "name": "Shanks Haki 🥶",
+    "kind": "trap",
+    "tags": [
+     "one-piece",
+     "haki"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "shanks-haki-1.webp",
+     "url": "https://i.pinimg.com/originals/9d/ad/f6/9dadf676b2438da511be47d2d5a35915.jpg",
+     "page": "https://www.pinterest.com/pin/873979871417173611/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/873979871417173611/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 66750,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "truy-na-dead-or-alive",
+   "code": "OP21",
+   "name": "Truy Nã: Dead or Alive",
+   "meme": "Lệnh truy nã Luffy Gear 5",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "truy-na-dead-or-alive",
+    "name": "Truy Nã: Dead or Alive",
+    "kind": "spell",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "truy-na-dead-or-alive-1.webp",
+     "url": "https://i.pinimg.com/originals/ac/9e/8a/ac9e8a12c49e02b55b821f88799313ae.jpg",
+     "page": "https://www.pinterest.com/pin/702843085610212858/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/702843085610212858/",
+     "width": 1080,
+     "height": 1527,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 141426,
+     "dupOf": null
+    },
+    {
+     "file": "truy-na-dead-or-alive-2.webp",
+     "url": "https://i.pinimg.com/originals/c6/5f/ec/c65fecd505385c2c43b7fa5781548787.jpg",
+     "page": "https://www.pinterest.com/pin/741616263630681743/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/741616263630681743/",
+     "width": 635,
+     "height": 935,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 126786,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "going-merry-ve-voi-bien",
+   "code": "OP22",
+   "name": "Going Merry Về Với Biển",
+   "meme": "Luffy khóc tiễn Going Merry",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "going-merry-ve-voi-bien",
+    "name": "Going Merry Về Với Biển",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "toang"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "going-merry-ve-voi-bien-1.webp",
+     "url": "https://i.pinimg.com/originals/51/ef/56/51ef5669519290ae4a5fd4dc85fa9e27.jpg",
+     "page": "https://www.pinterest.com/pin/135952482482165760/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/135952482482165760/",
+     "width": 771,
+     "height": 437,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30696,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oda-nghi-tuan",
+   "code": "OP23",
+   "name": "Oda Nghỉ Tuần",
+   "meme": "Fan than vì One Piece nghỉ tuần",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "oda-nghi-tuan",
+    "name": "Oda Nghỉ Tuần",
+    "kind": "trap",
+    "tags": [
+     "one-piece",
+     "ai-hoi"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "oda-nghi-tuan-1.webp",
+     "url": "https://i.pinimg.com/originals/ed/b7/88/edb788bfe750c55697b47f8411b4a539.jpg",
+     "page": "https://www.pinterest.com/pin/847028642422064167/",
+     "license": null,
+     "note": "Ảnh ghép meme fan, không thấy rõ chữ \"nghỉ tuần\"; người duyệt xem lại",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/847028642422064167/",
+     "width": 1069,
+     "height": 1069,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 134388,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "benh-khong-the-vao-hon-dao-nay",
+   "code": "OP24",
+   "name": "Bệnh \"Không Thể Vào Hòn Đảo Này\"",
+   "meme": "Usopp mắc \"bệnh không thể vào hòn đảo này\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "benh-khong-the-vao-hon-dao-nay",
+    "name": "Bệnh \"Không Thể Vào Hòn Đảo Này\"",
+    "kind": "trap",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "benh-khong-the-vao-hon-dao-nay-1.webp",
+     "url": "https://i.pinimg.com/originals/ea/4b/7e/ea4b7ec9b70d26af65ead112ce47b532.jpg",
+     "page": "https://www.pinterest.com/pin/12103492734774074/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/12103492734774074/",
+     "width": 718,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68574,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "binks-sake",
+   "code": "OP25",
+   "name": "Binks' Sake",
+   "meme": "Brook kéo đàn bài \"Binks' Sake\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "binks-sake",
+    "name": "Binks' Sake",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "vocaloid",
+     "bai-hat"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "binks-sake-1.webp",
+     "url": "https://i.pinimg.com/originals/b0/5d/5a/b05d5a714ad26f5470fdf990692abd32.jpg",
+     "page": "https://www.pinterest.com/pin/816066395007544890/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/816066395007544890/",
+     "width": 902,
+     "height": 1604,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 39232,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "zoro-ngu-trua",
+   "code": "OP26",
+   "name": "Zoro Ngủ Trưa",
+   "meme": "Zoro ngủ, \"Keep Calm and Take a Nap\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "zoro-ngu-trua",
+    "name": "Zoro Ngủ Trưa",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "mu-rom"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "zoro-ngu-trua-1.webp",
+     "url": "https://i.pinimg.com/originals/9e/e4/cb/9ee4cb2c3d73871a3f33f90e466b83f1.jpg",
+     "page": "https://www.pinterest.com/pin/178103360242658200/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/178103360242658200/",
+     "width": 600,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55004,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kizaru-oi-dang-so-qua",
+   "code": "OP27",
+   "name": "Kizaru \"Ôi, Đáng Sợ Quá~\"",
+   "meme": "Kizaru troll, nói chậm mà đánh nhanh",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "kizaru-oi-dang-so-qua",
+    "name": "Kizaru \"Ôi, Đáng Sợ Quá~\"",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "hai-quan"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "kizaru-oi-dang-so-qua-1.webp",
+     "url": "https://i.pinimg.com/originals/e8/d7/9c/e8d79c26a141bee508b7c8dcccf15d42.jpg",
+     "page": "https://www.pinterest.com/pin/417779302927282820/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/417779302927282820/",
+     "width": 480,
+     "height": 469,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42752,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ruou-ket-nghia-ba-anh-em",
+   "code": "OP28",
+   "name": "Rượu Kết Nghĩa Ba Anh Em",
+   "meme": "Ace, Sabo và Luffy uống rượu kết nghĩa",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "ruou-ket-nghia-ba-anh-em",
+    "name": "Rượu Kết Nghĩa Ba Anh Em",
+    "kind": "spell",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ruou-ket-nghia-ba-anh-em-1.webp",
+     "url": "https://i.pinimg.com/originals/4c/5b/48/4c5b4839c924aa51bac5d67b3e28d543.jpg",
+     "page": "https://www.pinterest.com/pin/958914945637206406/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/958914945637206406/",
+     "width": 736,
+     "height": 414,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24868,
+     "dupOf": null
+    },
+    {
+     "file": "ruou-ket-nghia-ba-anh-em-2.webp",
+     "url": "https://i.pinimg.com/originals/0a/ec/69/0aec6953260377fd9fb90bcc92f6c0dd.jpg",
+     "page": "https://www.pinterest.com/pin/783696772666591728/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/783696772666591728/",
+     "width": 1200,
+     "height": 697,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 60988,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "robin-say-you-want-to-live",
+   "code": "OP29",
+   "name": "Robin, SAY YOU WANT TO LIVE!!!",
+   "meme": "Luffy hét \"Robin, SAY YOU WANT TO LIVE!!!\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "robin-say-you-want-to-live",
+    "name": "Robin, SAY YOU WANT TO LIVE!!!",
+    "kind": "spell",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "robin-say-you-want-to-live-1.webp",
+     "url": "https://i.pinimg.com/originals/f8/13/23/f8132304ac29cd2bee5e238a2201a21b.jpg",
+     "page": "https://www.pinterest.com/pin/222998619028008200/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/222998619028008200/",
+     "width": 1280,
+     "height": 1280,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 73976,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gear-5-mat-loi",
+   "code": "OP30",
+   "name": "Gear 5 Mắt Lồi",
+   "meme": "Luffy Gear 5 mặt hài, mắt lồi",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "gear-5-mat-loi",
+    "name": "Gear 5 Mắt Lồi",
+    "kind": "spell",
+    "tags": [
+     "one-piece",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "gear-5-mat-loi-1.webp",
+     "url": "https://i.pinimg.com/originals/1a/79/5d/1a795de398ef8343e1a99eac406883e7.jpg",
+     "page": "https://www.pinterest.com/pin/983684743611454559/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/983684743611454559/",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 87050,
+     "dupOf": null
+    },
+    {
+     "file": "gear-5-mat-loi-2.webp",
+     "url": "https://i.pinimg.com/originals/2e/b7/86/2eb7867a3168505cbc188a1109cc996c.jpg",
+     "page": "https://www.pinterest.com/pin/983684743611454559/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/983684743611454559/",
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 86262,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gear-second",
+   "code": "OP-E1",
+   "name": "Gear Second",
+   "meme": "Gear 5 laugh và các Gear của Luffy (dùng chung trang chủ đề)",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "gear-second",
+    "name": "Gear Second",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "gear-second-1.webp",
+     "url": "https://i.pinimg.com/originals/c3/1b/93/c31b9363235a4f2f365621c8af5f1f97.jpg",
+     "page": "https://www.pinterest.com/pin/920071398901383887/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/920071398901383887/",
+     "width": 1200,
+     "height": 1500,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 68194,
+     "dupOf": null
+    },
+    {
+     "file": "gear-second-2.webp",
+     "url": "https://i.pinimg.com/originals/49/9f/56/499f56a0c7f022b7cfff689f0f14b859.jpg",
+     "page": "https://www.pinterest.com/pin/628955904254231740/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/628955904254231740/",
+     "width": 554,
+     "height": 1200,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49632,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gear-fourth-boundman",
+   "code": "OP-E2",
+   "name": "Gear Fourth: Boundman",
+   "meme": "Như trên, trang meme Gear",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "gear-fourth-boundman",
+    "name": "Gear Fourth: Boundman",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "gear-fourth-boundman-1.webp",
+     "url": "https://i.pinimg.com/originals/98/d5/24/98d524c8325b668f3cb591b3ab669ef6.jpg",
+     "page": "https://www.pinterest.com/pin/1063342161992777815/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1063342161992777815/",
+     "width": 800,
+     "height": 1200,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 94102,
+     "dupOf": null
+    },
+    {
+     "file": "gear-fourth-boundman-2.webp",
+     "url": "https://i.pinimg.com/originals/35/6e/55/356e550e234022f739500f06e05ed489.jpg",
+     "page": "https://www.pinterest.com/pin/1078612179479412317/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1078612179479412317/",
+     "width": 828,
+     "height": 820,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 101710,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gear-5-nika-cuoi-ha-ha-ha",
+   "code": "OP-E3",
+   "name": "Gear 5: Nika Cười Ha Ha Ha",
+   "meme": "Luffy Gear 5 cười",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "gear-5-nika-cuoi-ha-ha-ha",
+    "name": "Gear 5: Nika Cười Ha Ha Ha",
+    "kind": "monster",
+    "tags": [
+     "one-piece",
+     "luffy"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "gear-5-nika-cuoi-ha-ha-ha-1.webp",
+     "url": "https://i.pinimg.com/736x/52/2c/44/522c44c4ec8399a9bad3a56e75a2878b.jpg",
+     "page": "https://www.pinterest.com/pin/602637993922283335/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/602637993922283335/",
+     "width": 735,
+     "height": 565,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 84532,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bow-down-to-shanks",
+   "code": "OP-E4",
+   "name": "Bow Down to Shanks",
+   "meme": "\"Bow Down to Shanks\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "bow-down-to-shanks",
+    "name": "Bow Down to Shanks",
+    "kind": "monster",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "bow-down-to-shanks-1.webp",
+     "url": "https://i.pinimg.com/originals/ef/7e/16/ef7e1686532e51dc56b191bd74d48975.jpg",
+     "page": "https://www.pinterest.com/pin/761812093195115114/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/761812093195115114/",
+     "width": 480,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 71866,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sabo-con-song",
+   "code": "OP-E5",
+   "name": "Sabo Còn Sống!",
+   "meme": "Fan khẳng định \"Sabo is alive\"",
+   "system": "One Piece",
+   "file": "expansion-15.md",
+   "view": {
+    "id": "sabo-con-song",
+    "name": "Sabo Còn Sống!",
+    "kind": "monster",
+    "tags": [
+     "one-piece"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "sabo-con-song-1.webp",
+     "url": "https://i.pinimg.com/originals/9e/f7/de/9ef7deccabf0aa362f8b23f9312331fb.jpg",
+     "page": "https://www.pinterest.com/pin/307722587010643802/",
+     "license": null,
+     "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/307722587010643802/",
+     "width": 675,
+     "height": 960,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 173702,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}

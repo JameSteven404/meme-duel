@@ -1,0 +1,1091 @@
+{
+  "cards": [
+    {
+      "id": "tho-bay-mau",
+      "code": "TB1",
+      "name": "Thỏ Bảy Màu",
+      "meme": "Nhân vật của hoạ sĩ Huỳnh Thái Ngọc (từ 2014)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau",
+        "name": "Thỏ Bảy Màu",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tho-bay-mau-1.webp",
+          "url": "https://i.pinimg.com/originals/a9/64/4c/a9644cb678be431e84c27659aafb9cc9.jpg",
+          "page": "https://www.pinterest.com/pin/1135470124823682866/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1135470124823682866/",
+          "width": 724,
+          "height": 725,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 25074,
+          "dupOf": null
+        },
+        {
+          "file": "tho-bay-mau-2.webp",
+          "url": "https://i.pinimg.com/originals/ff/f3/b2/fff3b27dd57f817098f75019c6d4fd13.jpg",
+          "page": "https://www.pinterest.com/pin/956663145823231943/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/956663145823231943/",
+          "width": 1200,
+          "height": 1200,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 38710,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "nghe-loi-tho-kiep-nay-coi-nhu-bo",
+      "code": "TB2",
+      "name": "Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ",
+      "meme": "Khẩu hiệu của Thỏ Bảy Màu (Tuổi Trẻ ghi \"nghe lời thỏ, coi như bỏ\")",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "nghe-loi-tho-kiep-nay-coi-nhu-bo",
+        "name": "Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ",
+        "kind": "trap",
+        "tags": [
+          "truyen-tranh",
+          "cau-che"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "nghe-loi-tho-kiep-nay-coi-nhu-bo-1.webp",
+          "url": "https://i.pinimg.com/736x/80/d7/cb/80d7cb45d025d8b6436b0d32da291d2e.jpg",
+          "page": "https://www.pinterest.com/pin/1123788913239170218/",
+          "license": null,
+          "note": "Comic Thỏ dụ dỗ, không chắc đúng câu khẩu hiệu",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1123788913239170218/",
+          "width": 736,
+          "height": 1123,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 81844,
+          "dupOf": null
+        },
+        {
+          "file": "nghe-loi-tho-kiep-nay-coi-nhu-bo-2.webp",
+          "url": "https://i.pinimg.com/originals/f4/15/12/f41512d3a9e9e2f370668c1fdd09d472.jpg",
+          "page": "https://www.pinterest.com/pin/799107527663766901/",
+          "license": null,
+          "note": "Comic Thỏ dụ dỗ, không chắc đúng câu khẩu hiệu",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/799107527663766901/",
+          "width": 672,
+          "height": 1195,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 81600,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "noi-lai-xem-nao",
+      "code": "TB3",
+      "name": "Nói Lại Xem Nào",
+      "meme": "Ảnh comment \"Nói lại xem nào — Thỏ bảy màu\" (bản tóm tắt nguồn gốc gọi là \"Bạn thử nói lại xem\")",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "noi-lai-xem-nao",
+        "name": "Nói Lại Xem Nào",
+        "kind": "trap",
+        "tags": [
+          "truyen-tranh",
+          "cau-che"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "noi-lai-xem-nao-1.webp",
+          "url": "https://i.pinimg.com/originals/b7/14/9a/b7149a9e8ff19c246027361b17cc72bd.jpg",
+          "page": "https://www.pinterest.com/pin/956663145823423357/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/956663145823423357/",
+          "width": 750,
+          "height": 750,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 24918,
+          "dupOf": null
+        },
+        {
+          "file": "noi-lai-xem-nao-2.webp",
+          "url": "https://i.pinimg.com/originals/b4/99/4a/b4994ab2dc7ce4c443793e7ecde6e25a.jpg",
+          "page": "https://www.pinterest.com/pin/898960775592078479/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/898960775592078479/",
+          "width": 261,
+          "height": 236,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 9322,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "dang-an-don",
+      "code": "TB4",
+      "name": "Đáng Ăn Đòn",
+      "meme": "Câu meme Thỏ Bảy Màu \"Đáng ăn đòn\" [KĐ]",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "dang-an-don",
+        "name": "Đáng Ăn Đòn",
+        "kind": "trap",
+        "tags": [
+          "truyen-tranh",
+          "cau-che"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "dang-an-don-1.webp",
+          "url": "https://i.pinimg.com/originals/0f/a2/a6/0fa2a6846731a5c2492f9c991559c365.jpg",
+          "page": "https://www.pinterest.com/pin/946459677917639480/",
+          "license": null,
+          "note": "Thỏ cau mày; không có ảnh đúng câu \"Đáng ăn đòn\"",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/946459677917639480/",
+          "width": 534,
+          "height": 534,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 23964,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "toi-ghi-nhan-su-no-luc-cua-em",
+      "code": "TB5",
+      "name": "Tôi Ghi Nhận Sự Nỗ Lực Của Em",
+      "meme": "Câu meme Thỏ Bảy Màu \"Tôi ghi nhận sự nỗ lực của em\" [KĐ]",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "toi-ghi-nhan-su-no-luc-cua-em",
+        "name": "Tôi Ghi Nhận Sự Nỗ Lực Của Em",
+        "kind": "trap",
+        "tags": [
+          "truyen-tranh",
+          "cau-che"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "toi-ghi-nhan-su-no-luc-cua-em-1.webp",
+          "url": "https://i.pinimg.com/originals/68/9a/4a/689a4aa8c102e8dc85cfc4614371789e.jpg",
+          "page": "https://www.pinterest.com/pin/1131318368888405975/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1131318368888405975/",
+          "width": 816,
+          "height": 816,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 22448,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "muon-bung-chay",
+      "code": "TB6",
+      "name": "Muốn Bùng Cháy",
+      "meme": "Dòng chữ \"Muốn bùng cháy\" bên bức vẽ thỏ trắng (caiwin)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "muon-bung-chay",
+        "name": "Muốn Bùng Cháy",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [],
+      "skip": "Không tìm được ảnh đúng câu \"Muốn bùng cháy\"",
+      "failed": []
+    },
+    {
+      "id": "chi-xo",
+      "code": "TB7",
+      "name": "Chị Xô",
+      "meme": "Xô, chị gái của Thỏ",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "chi-xo",
+        "name": "Chị Xô",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "chi-xo-1.webp",
+          "url": "https://i.pinimg.com/originals/eb/f7/e5/ebf7e54d7bb04668dbb5ef93ebd2e983.jpg",
+          "page": "https://www.pinterest.com/pin/956663145822870042/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/956663145822870042/",
+          "width": 417,
+          "height": 417,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 30342,
+          "dupOf": null
+        },
+        {
+          "file": "chi-xo-2.webp",
+          "url": "https://i.pinimg.com/originals/45/ee/88/45ee88c3c7b7a289c4bd9ad2503100ea.jpg",
+          "page": "https://www.pinterest.com/pin/956663145831215363/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/956663145831215363/",
+          "width": 1440,
+          "height": 1440,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 48756,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "tho-bay-mau-than-bai-mien-tay",
+      "code": "TB8",
+      "name": "Thỏ Bảy Màu Thần Bài Miền Tây",
+      "meme": "Phim ngắn \"Thỏ Bảy Màu — Thần Bài Miền Tây\"",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau-than-bai-mien-tay",
+        "name": "Thỏ Bảy Màu Thần Bài Miền Tây",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau",
+          "brainrot"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tho-bay-mau-than-bai-mien-tay-1.webp",
+          "url": "https://i.pinimg.com/originals/0b/34/1e/0b341e70a16db32cb2e7792c3dd79eea.jpg",
+          "page": "https://www.pinterest.com/pin/1106970783387003828/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1106970783387003828/",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 56192,
+          "dupOf": null
+        },
+        {
+          "file": "tho-bay-mau-than-bai-mien-tay-2.webp",
+          "url": "https://i.pinimg.com/originals/dc/3e/70/dc3e70f259fbaf4757cd9d5f5d775dd5.jpg",
+          "page": "https://www.pinterest.com/pin/1025624515119394125/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1025624515119394125/",
+          "width": 736,
+          "height": 736,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 34578,
+          "dupOf": null
+        },
+        {
+          "file": "tho-bay-mau-than-bai-mien-tay-3.webp",
+          "url": "https://i.pinimg.com/originals/ee/74/4f/ee744f50d131e04b88362a8fff86bd67.jpg",
+          "page": "https://www.pinterest.com/pin/883620389392592973/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/883620389392592973/",
+          "width": 720,
+          "height": 720,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 42338,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "tho-bay-mau-lam-giang-ho",
+      "code": "TB9",
+      "name": "Thỏ Bảy Màu Làm Giang Hồ",
+      "meme": "Ảnh chế \"Thỏ Bảy Màu làm giang hồ\"",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau-lam-giang-ho",
+        "name": "Thỏ Bảy Màu Làm Giang Hồ",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau",
+          "ca-khia"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tho-bay-mau-lam-giang-ho-1.webp",
+          "url": "https://i.pinimg.com/originals/44/c1/f4/44c1f4eeba11e34c657f64ab7c25417e.jpg",
+          "page": "https://www.pinterest.com/pin/956663145823236269/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/956663145823236269/",
+          "width": 750,
+          "height": 750,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 49054,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "tho-bay-mau-timeline-cua-toi-co-gi",
+      "code": "TB10",
+      "name": "Thỏ Bảy Màu — Timeline Của Tôi Có Gì?",
+      "meme": "Cuốn sách đầu tiên (2015), theo Tuổi Trẻ",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau-timeline-cua-toi-co-gi",
+        "name": "Thỏ Bảy Màu — Timeline Của Tôi Có Gì?",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tho-bay-mau-timeline-cua-toi-co-gi-1.webp",
+          "url": "https://i.pinimg.com/originals/68/57/0b/68570b7fb914a7c4e2922f237fdbf897.jpg",
+          "page": "https://www.pinterest.com/pin/965459238845684644/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/965459238845684644/",
+          "width": 680,
+          "height": 1047,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 87134,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "tho-bay-mau-va-nhung-nguoi-nghi-no-la-ban",
+      "code": "TB11",
+      "name": "Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn",
+      "meme": "Cuốn sách thứ hai, ra 7 năm sau tập 1, theo Tuổi Trẻ",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau-va-nhung-nguoi-nghi-no-la-ban",
+        "name": "Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "tho-bay-mau"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tho-bay-mau-va-nhung-nguoi-nghi-no-la-ban-1.webp",
+          "url": "https://i.pinimg.com/originals/76/a4/41/76a441069b3c3b45476a829ca73c76e5.jpg",
+          "page": "https://www.pinterest.com/pin/1066579124229788752/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1066579124229788752/",
+          "width": 683,
+          "height": 1024,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 58246,
+          "dupOf": null
+        },
+        {
+          "file": "tho-bay-mau-va-nhung-nguoi-nghi-no-la-ban-2.webp",
+          "url": "https://i.pinimg.com/originals/5a/a4/21/5aa4218db2c23ae28fb4a9f556cd8205.jpg",
+          "page": "https://www.pinterest.com/pin/830914200027972645/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/830914200027972645/",
+          "width": 988,
+          "height": 1435,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 62056,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "goi-von-lam-phim-hoat-hinh",
+      "code": "TB12",
+      "name": "Gọi Vốn Làm Phim Hoạt Hình",
+      "meme": "Dự án hoạt hình Thỏ Bảy Màu gọi vốn cộng đồng hơn 1,3 tỷ đồng (Tuổi Trẻ)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "goi-von-lam-phim-hoat-hinh",
+        "name": "Gọi Vốn Làm Phim Hoạt Hình",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh",
+          "fanpage"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "goi-von-lam-phim-hoat-hinh-1.webp",
+          "url": "https://i.pinimg.com/originals/45/d4/45/45d445d6cb1bcc939978979aef620c9c.jpg",
+          "page": "https://www.pinterest.com/pin/753508581388735322/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/753508581388735322/",
+          "width": 540,
+          "height": 540,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 21828,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "xuat-ban-sach",
+      "code": "TB13",
+      "name": "Xuất Bản Sách",
+      "meme": "Hai cuốn sách in của Thỏ Bảy Màu",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "xuat-ban-sach",
+        "name": "Xuất Bản Sách",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "xuat-ban-sach-1.webp",
+          "url": "https://i.pinimg.com/originals/7e/07/78/7e077850a6b3f666de3e63f8a5fd4beb.jpg",
+          "page": "https://www.pinterest.com/pin/693132198932545866/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/693132198932545866/",
+          "width": 3072,
+          "height": 4080,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 72996,
+          "dupOf": null
+        },
+        {
+          "file": "xuat-ban-sach-2.webp",
+          "url": "https://i.pinimg.com/originals/74/5c/9a/745c9a8f3c299f509a389ecbf6838669.jpg",
+          "page": "https://www.pinterest.com/pin/693132198932545908/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/693132198932545908/",
+          "width": 3072,
+          "height": 4080,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 112352,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "chien-tranh-cau-ca",
+      "code": "TB14",
+      "name": "Chiến Tranh Cầu Cá",
+      "meme": "Phần phim \"Chiến tranh cầu cá\" của Thỏ Bảy Màu trên YouTube (Tuổi Trẻ)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "chien-tranh-cau-ca",
+        "name": "Chiến Tranh Cầu Cá",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "chien-tranh-cau-ca-1.webp",
+          "url": "https://i.pinimg.com/736x/3f/61/a6/3f61a6c3f27236b0e414a9de9f0f5316.jpg",
+          "page": "https://www.pinterest.com/pin/966444401279724656/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/966444401279724656/",
+          "width": 320,
+          "height": 289,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 19050,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "quynh-aka",
+      "code": "TB15",
+      "name": "Quỳnh Aka",
+      "meme": "Nhân vật Quỳnh Aka (vợ là Quỳnh, chồng là Cải), tác giả Lưu Thuý Quỳnh",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "quynh-aka",
+        "name": "Quỳnh Aka",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "quynh-aka-1.webp",
+          "url": "https://i.pinimg.com/originals/d3/87/c8/d387c8e98193e563bb0f40cf36d87847.jpg",
+          "page": "https://www.pinterest.com/pin/1144406955283539319/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/1144406955283539319/",
+          "width": 736,
+          "height": 765,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 39320,
+          "dupOf": null
+        },
+        {
+          "file": "quynh-aka-2.webp",
+          "url": "https://i.pinimg.com/originals/4d/a7/ef/4da7ef27ab384f77007b3d9f8b9f92fd.jpg",
+          "page": "https://www.pinterest.com/pin/663929170065678423/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/663929170065678423/",
+          "width": 720,
+          "height": 900,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 99598,
+          "dupOf": null
+        },
+        {
+          "file": "quynh-aka-3.webp",
+          "url": "https://i.pinimg.com/originals/ce/f4/92/cef492e579db29643bf84dac310a9fcc.jpg",
+          "page": "https://www.pinterest.com/pin/825777281655362996/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/825777281655362996/",
+          "width": 1500,
+          "height": 1547,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 41534,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi",
+      "code": "TB16",
+      "name": "Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới",
+      "meme": "Câu giới thiệu của fanpage Đậu Đỏ Tung Tăng (Vietcetera)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi",
+        "name": "Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi-1.webp",
+          "url": "https://i.pinimg.com/originals/9f/c0/41/9fc041b8f058aacfd86b8248be5176fa.jpg",
+          "page": "https://www.pinterest.com/pin/761812093195157469/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/761812093195157469/",
+          "width": 440,
+          "height": 440,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 22434,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "nhat-ki-meo-moc",
+      "code": "TB17",
+      "name": "Nhật Kí Mèo Mốc",
+      "meme": "Truyện tranh mèo đen Mốc, mỗi khung là một dòng nhật kí",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "nhat-ki-meo-moc",
+        "name": "Nhật Kí Mèo Mốc",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "meo"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "nhat-ki-meo-moc-1.webp",
+          "url": "https://i.pinimg.com/originals/6a/c6/72/6ac672cd4137722d96892fcee7dfab99.jpg",
+          "page": "https://www.pinterest.com/pin/468022586286111844/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/468022586286111844/",
+          "width": 480,
+          "height": 681,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 65836,
+          "dupOf": null
+        },
+        {
+          "file": "nhat-ki-meo-moc-2.webp",
+          "url": "https://i.pinimg.com/originals/86/91/03/869103dfe7966909d2bf21a65f105797.jpg",
+          "page": "https://www.pinterest.com/pin/635429828664968684/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/635429828664968684/",
+          "width": 256,
+          "height": 400,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 20612,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "vang-va-xam",
+      "code": "TB18",
+      "name": "Vàng Và Xám",
+      "meme": "Comic Vàng Xám",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "vang-va-xam",
+        "name": "Vàng Và Xám",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "vang-va-xam-1.webp",
+          "url": "https://i.pinimg.com/originals/8c/7e/99/8c7e99f8d65e533d91c0ccb5f6782860.jpg",
+          "page": "https://www.pinterest.com/pin/160018593003964892/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/160018593003964892/",
+          "width": 791,
+          "height": 330,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 27796,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "en-quen-nao",
+      "code": "TB19",
+      "name": "Én Quên Não",
+      "meme": "Chim Én \"quên não\" (Vietcetera); Én xanh của tác giả Trần Tuấn Dũng",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "en-quen-nao",
+        "name": "Én Quên Não",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "en-quen-nao-1.webp",
+          "url": "https://i.pinimg.com/originals/28/f7/2f/28f72fbce66ad670bf30a6780015595f.jpg",
+          "page": "https://www.pinterest.com/pin/820218150868270470/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/820218150868270470/",
+          "width": 1000,
+          "height": 1000,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 43718,
+          "dupOf": null
+        },
+        {
+          "file": "en-quen-nao-2.webp",
+          "url": "https://i.pinimg.com/originals/f8/25/93/f82593d50d09f2d3bb43ed1a12e031ac.jpg",
+          "page": "https://www.pinterest.com/pin/597430706849410266/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/597430706849410266/",
+          "width": 1727,
+          "height": 1700,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 58298,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "ho-ten-tho-tho-ten-ho",
+      "code": "TB20",
+      "name": "Hổ Tên Thỏ, Thỏ Tên Hổ",
+      "meme": "Fanpage Đầm Lầy: hổ tên Thỏ và thỏ tên Hổ (Vietcetera, không tìm được pin)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "ho-ten-tho-tho-ten-ho",
+        "name": "Hổ Tên Thỏ, Thỏ Tên Hổ",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [],
+      "skip": "Kết quả tìm ra hổ béo của hoạ sĩ khác, không phải Đầm Lầy",
+      "failed": []
+    },
+    {
+      "id": "ai-roi-cung-khac",
+      "code": "TB21",
+      "name": "Ai Rồi Cũng Khác",
+      "meme": "Câu \"Ai rồi cũng khác\" phổ biến làm tiểu sử Facebook; không gắn riêng với fanpage nào [KĐ]",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "ai-roi-cung-khac",
+        "name": "Ai Rồi Cũng Khác",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "ai-roi-cung-khac-1.webp",
+          "url": "https://i.pinimg.com/originals/d8/11/92/d81192f8ec3e8ae8e5f72dd887be5469.jpg",
+          "page": "https://www.pinterest.com/pin/659707045448304342/",
+          "license": null,
+          "note": "Banner bài tổng hợp tiểu sử Facebook; ảnh yếu",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/659707045448304342/",
+          "width": 1929,
+          "height": 1009,
+          "lowRes": false,
+          "quality": 90,
+          "bytes": 19754,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "crossover-hai-fanpage",
+      "code": "TB22",
+      "name": "Crossover Hai Fanpage",
+      "meme": "Thỏ và Én từng đối thoại, rồi ra chung bộ sticker trên Facebook (Tuổi Trẻ)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "crossover-hai-fanpage",
+        "name": "Crossover Hai Fanpage",
+        "kind": "spell",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "crossover-hai-fanpage-1.webp",
+          "url": "https://i.pinimg.com/originals/10/61/d4/1061d4deb3a5d3c19c0b86a5a3ff43f2.jpg",
+          "page": "https://www.pinterest.com/pin/620793129870205213/",
+          "license": null,
+          "note": "Comic Thỏ, không phải ảnh crossover",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/620793129870205213/",
+          "width": 640,
+          "height": 960,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 77444,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "tho-bay-mau-va-en-xanh",
+      "code": "TB-E1",
+      "name": "Thỏ Bảy Màu Và Én Xanh",
+      "meme": "Bộ sticker Thỏ Bảy Màu & Én xanh ra mắt trên Facebook (Tuổi Trẻ 15/03/2025)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "tho-bay-mau-va-en-xanh",
+        "name": "Thỏ Bảy Màu Và Én Xanh",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [],
+      "skip": "Không tìm được ảnh Thỏ và Én cùng khung",
+      "failed": []
+    },
+    {
+      "id": "quynh-aka-va-cu-cai",
+      "code": "TB-E2",
+      "name": "Quỳnh Aka Và Củ Cải",
+      "meme": "QAKA Studio, \"Quỳnh Aka & Củ Cải Trắng\"",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "quynh-aka-va-cu-cai",
+        "name": "Quỳnh Aka Và Củ Cải",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "quynh-aka-va-cu-cai-1.webp",
+          "url": "https://i.pinimg.com/originals/ff/81/cc/ff81cc130e81f02270fc9fa7201d7903.jpg",
+          "page": "https://www.pinterest.com/pin/755619643715725683/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/755619643715725683/",
+          "width": 480,
+          "height": 480,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 21656,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    },
+    {
+      "id": "chi-dau-do-va-anh-dau-xanh",
+      "code": "TB-E3",
+      "name": "Chị Đậu Đỏ Và Anh Đậu Xanh",
+      "meme": "Chị Đậu đỏ và chồng là Đậu xanh (BlogAnChoi)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "chi-dau-do-va-anh-dau-xanh",
+        "name": "Chị Đậu Đỏ Và Anh Đậu Xanh",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [],
+      "skip": "Không tìm được ảnh Đậu đỏ cùng Đậu xanh",
+      "failed": []
+    },
+    {
+      "id": "hoi-fanpage-truyen-tranh-viet",
+      "code": "TB-E4",
+      "name": "Hội Fanpage Truyện Tranh Việt",
+      "meme": "Danh sách fanpage truyện tranh Việt (Vietcetera/BlogAnChoi)",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "hoi-fanpage-truyen-tranh-viet",
+        "name": "Hội Fanpage Truyện Tranh Việt",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh"
+        ]
+      },
+      "origin": null,
+      "candidates": [],
+      "skip": "Lá tổng hợp, không có ảnh meme riêng",
+      "failed": []
+    },
+    {
+      "id": "meo-moc-va-dong-bon",
+      "code": "TB-E5",
+      "name": "Mèo Mốc Và Đồng Bọn",
+      "meme": "\"Những câu chuyện ngắn của con mèo đen tên Mốc và đồng bọn của nó\"",
+      "system": "Truyện Tranh Mạng",
+      "file": "expansion-26.md",
+      "view": {
+        "id": "meo-moc-va-dong-bon",
+        "name": "Mèo Mốc Và Đồng Bọn",
+        "kind": "monster",
+        "tags": [
+          "truyen-tranh",
+          "meo"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "meo-moc-va-dong-bon-1.webp",
+          "url": "https://i.pinimg.com/736x/ea/a5/01/eaa5010d5b9cb2e9df781efbf881254c.jpg",
+          "page": "https://www.pinterest.com/pin/622904192186442239/",
+          "license": null,
+          "note": "Ảnh chính của pin; đã xem thumbnail, đúng nhân vật/meme",
+          "seen": true,
+          "context": "https://www.pinterest.com/pin/622904192186442239/",
+          "width": 250,
+          "height": 250,
+          "lowRes": true,
+          "quality": 90,
+          "bytes": 4796,
+          "dupOf": null
+        }
+      ],
+      "skip": null,
+      "failed": []
+    }
+  ]
+}
