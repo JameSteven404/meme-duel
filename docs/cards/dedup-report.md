@@ -699,6 +699,8 @@ Registry đã gỡ toàn bộ dòng Ngọt cũ, thêm NG1–NG21, NG-E1–E5, PT
 
 **Không còn cặp trùng mở.** Còn ngoài phạm vi cặp: tên NG8 ("sybau") chờ người dùng quyết (phiên chủ giữ tạm, sẽ hỏi; phương án thay: "Thắng Ngọt Im Đi"); OP7 còn tag `ngot`; dòng liên kết CW8, CW24 còn ghi "× Hệ Ngọt".
 
+**Tag đã nhất quán** (60e592d, 22ac357): OP7 chuyển sang `do-ngot`; CW8, CW24 đã sửa dòng liên kết. Đã tìm trong card-list và các file mở rộng: ngoài expansion-07 và ce1, chỉ còn một câu ghi chú trong expansion-10 nhắc tag `ngot`. Hiệu ứng khác không đổi, không có cặp mới. Còn chờ người dùng quyết: tên NG8.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
