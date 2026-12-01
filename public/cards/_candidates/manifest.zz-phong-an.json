@@ -1,0 +1,418 @@
+{
+ "cards": [
+  {
+   "id": "ke-nhay-mua-bi-phong-an",
+   "code": "X1",
+   "name": "Kẻ Nhảy Múa Bị Phong Ấn",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "ke-nhay-mua-bi-phong-an",
+    "name": "Kẻ Nhảy Múa Bị Phong Ấn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "ke-nhay-mua-bi-phong-an-0.webp",
+     "url": "https://i.ytimg.com/vi/74jIDw5aL5g/maxres3.jpg",
+     "page": "https://www.youtube.com/watch?v=74jIDw5aL5g",
+     "context": "Khung hình gốc 1280x720 (remaster) của video Ricardo Milos; cùng tư thế với bộ thẻ người dùng gửi",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ khung hình 720p, nét; đầu (khăn đỏ, cười). Đúng ngữ cảnh 100%.",
+     "width": 560,
+     "height": 560,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "ke-nhay-mua-bi-phong-an-1.webp",
+     "url": "https://i.ytimg.com/vi/NUYvbT6vTPs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NUYvbT6vTPs",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Mặt mèo trắng cận cảnh bên trái (đang gật đầu), Bilal Göregen đánh trống bên phải. Hợp mảnh ĐẦU vì meme chỉ là cái đầu lắc lư.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/cat-vibing-to-street-musicians-ievan-polkka",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31814,
+     "dupOf": null
+    },
+    {
+     "file": "ke-nhay-mua-bi-phong-an-2.webp",
+     "url": "https://i.ytimg.com/vi/mI4Wu0Hx3Vc/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mI4Wu0Hx3Vc",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Clip 'Cat Vibing Original', đầu mèo trắng chiếm gần hết khung, có viền đen letterbox. Độ phân giải thấp.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/catjam-vibing-cat",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 10482,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tay-phai-cua-ke-nhay-mua",
+   "code": "X2",
+   "name": "Tay Phải của Kẻ Nhảy Múa",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tay-phai-cua-ke-nhay-mua",
+    "name": "Tay Phải của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "tay-phai-cua-ke-nhay-mua-0.webp",
+     "url": "https://i.ytimg.com/vi/74jIDw5aL5g/maxres1.jpg",
+     "page": "https://www.youtube.com/watch?v=74jIDw5aL5g",
+     "context": "Khung hình gốc 1280x720 (remaster) của video Ricardo Milos; cùng tư thế với bộ thẻ người dùng gửi",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ khung hình 720p, nét; tay phải giơ nắm đấm. Đúng ngữ cảnh 100%.",
+     "width": 560,
+     "height": 560,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "tay-phai-cua-ke-nhay-mua-1.webp",
+     "url": "https://i.ytimg.com/vi/k_-D0itAKkM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=k_-D0itAKkM",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Orihime nhắm mắt cười, cánh tay cầm cọng hành đang vung (vệt chuyển động). Bản 'HD' nhưng là phóng to, hơi mờ.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/leekspin-loituma-girl",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25370,
+     "dupOf": null
+    },
+    {
+     "file": "tay-phai-cua-ke-nhay-mua-2.webp",
+     "url": "https://i.ytimg.com/vi/GCO62VNm67k/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GCO62VNm67k",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Khung Leekspin gốc rõ hơn: Orihime cầm hành bằng tay phải giơ lên, vệt xoay. Độ phân giải thấp.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Loituma_Girl",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21312,
+     "dupOf": null
+    },
+    {
+     "file": "tay-phai-cua-ke-nhay-mua-3.webp",
+     "url": "https://i.ytimg.com/vi/wTkLLQjgoEU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=wTkLLQjgoEU",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Coffin Dance đang khiêng quan tài, người giữa vung cánh tay lên cao.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/coffin-dance-dancing-pallbearers",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39778,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "tay-trai-cua-ke-nhay-mua",
+   "code": "X3",
+   "name": "Tay Trái của Kẻ Nhảy Múa",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "tay-trai-cua-ke-nhay-mua",
+    "name": "Tay Trái của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "tay-trai-cua-ke-nhay-mua-0.webp",
+     "url": "https://i.ytimg.com/vi/74jIDw5aL5g/maxres2.jpg",
+     "page": "https://www.youtube.com/watch?v=74jIDw5aL5g",
+     "context": "Khung hình gốc 1280x720 (remaster) của video Ricardo Milos; cùng tư thế với bộ thẻ người dùng gửi",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ khung hình 720p, nét; tay trái gồng. Đúng ngữ cảnh 100%.",
+     "width": 520,
+     "height": 520,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "tay-trai-cua-ke-nhay-mua-1.webp",
+     "url": "https://i.ytimg.com/vi/SIBmOnwmeXY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=SIBmOnwmeXY",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Em bé đóng bỉm trên nền đen, giơ tay TRÁI vẫy, tay phải ôm ngực. Lưu ý: bản dựng lại HD (mặt thật hơn bản 1996).",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Dancing_baby",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 9892,
+     "dupOf": null
+    },
+    {
+     "file": "tay-trai-cua-ke-nhay-mua-2.webp",
+     "url": "https://i.ytimg.com/vi/LlG9yYW6Bi8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=LlG9yYW6Bi8",
+     "license": "thumbnail YouTube (không rõ)",
+     "note": "Đã xem: thay thế. Dancing Baby bản gốc 1996, nhún chân, giơ tay trái. Hình nhỏ trên nền đen, độ phân giải thấp.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Dancing_baby",
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 2792,
+     "dupOf": null
+    },
+    {
+     "file": "tay-trai-cua-ke-nhay-mua-3.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/en/c/ce/DancingBaby.jpg",
+     "page": "https://en.wikipedia.org/wiki/Dancing_baby",
+     "license": "non-free (fair use trên Wikipedia)",
+     "note": "Đã xem: Dancing Baby gốc dang hai tay. Rất nhỏ. Vòng trước gán cho X2, chuyển sang X3.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Dancing_baby",
+     "width": 200,
+     "height": 235,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 3652,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "chan-phai-cua-ke-nhay-mua",
+   "code": "X4",
+   "name": "Chân Phải của Kẻ Nhảy Múa",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "chan-phai-cua-ke-nhay-mua",
+    "name": "Chân Phải của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "chan-phai-cua-ke-nhay-mua-0.webp",
+     "url": null,
+     "page": null,
+     "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ chính ảnh người dùng gửi: chân phải. Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chan-phai-cua-ke-nhay-mua-1.webp",
+     "url": "https://i.ytimg.com/vi/9bZkp7q19f0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+     "license": "thumbnail YouTube (YG Entertainment)",
+     "note": "Đã xem: thay thế. Thumbnail MV chính thức, PSY hoạt hình đứng dạng chân tư thế cưỡi ngựa trong chuồng ngựa, chữ GANGNAM STYLE.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Gangnam_Style",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 100828,
+     "dupOf": null
+    },
+    {
+     "file": "chan-phai-cua-ke-nhay-mua-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Gangnam_Style_South_Korea.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Gangnam_Style_South_Korea.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: thay thế. Hai người mặc hanbok nhảy điệu ngựa ở lễ hội, chân dạng bước, tay giơ cao. Ảnh thật, độ phân giải cao.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Gangnam_Style",
+     "width": 2487,
+     "height": 1831,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 145148,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "chan-trai-cua-ke-nhay-mua",
+   "code": "X5",
+   "name": "Chân Trái của Kẻ Nhảy Múa",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "chan-trai-cua-ke-nhay-mua",
+    "name": "Chân Trái của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "chan-trai-cua-ke-nhay-mua-0.webp",
+     "url": null,
+     "page": null,
+     "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ chính ảnh người dùng gửi: chân trái. Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    },
+    {
+     "file": "chan-trai-cua-ke-nhay-mua-1.webp",
+     "url": "https://i.ytimg.com/vi/QDCPKBF7a1Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QDCPKBF7a1Q",
+     "license": "thumbnail YouTube (không rõ; nhân vật Valve)",
+     "note": "Đã xem: thay thế. Spy (TF2) ngồi xổm khoanh tay, hai chân dang ra đá, trên bục Capture Zone. Nhấn rõ vào chân.",
+     "seen": true,
+     "context": "https://wiki.teamfortress.com/wiki/Kazotsky_Kick",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 97290,
+     "dupOf": null
+    },
+    {
+     "file": "chan-trai-cua-ke-nhay-mua-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Harlem_Shake_meme_B-Town_ASU.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Harlem_Shake_meme_B-Town_ASU.jpg",
+     "license": "Public domain",
+     "note": "Đã xem: thay thế. Harlem Shake đúng format hai khung: trên một người đội đầu chim nhảy một mình, dưới cả phòng hoá trang nhảy loạn. Không nhấn riêng vào chân.",
+     "seen": true,
+     "context": "https://en.wikipedia.org/wiki/Harlem_Shake_(meme)",
+     "width": 1276,
+     "height": 1434,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101942,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "phan-giua-cua-ke-nhay-mua",
+   "code": "X6",
+   "name": "Phần Giữa của Kẻ Nhảy Múa",
+   "meme": "Ricardo the Forbidden One (Exodia chế, Ricardo Milos)",
+   "origin": "Bộ thẻ chế Exodia với Ricardo Milos (2018–2019), người dùng gửi ảnh gốc.",
+   "system": "Phong Ấn",
+   "file": "card-list-v1.md",
+   "view": {
+    "id": "phan-giua-cua-ke-nhay-mua",
+    "name": "Phần Giữa của Kẻ Nhảy Múa",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "dark",
+    "race": "Cư Dân Mạng",
+    "level": 1,
+    "atk": 200,
+    "def": 300,
+    "tags": [
+     "phong-an"
+    ]
+   },
+   "candidates": [
+    {
+     "file": "phan-giua-cua-ke-nhay-mua-0.webp",
+     "url": null,
+     "page": null,
+     "context": "Ảnh meme người dùng gửi trong chat: bộ 6 lá \"Ricardo the Forbidden One\" (Ricardo Milos), cắt đúng ô ảnh của lá tương ứng",
+     "license": "meme chế (Ricardo Milos)",
+     "note": "Cắt từ chính ảnh người dùng gửi: phần giữa (quần cờ Mỹ). Đúng ngữ cảnh 100%. Chưa có khung hình gốc độ phân giải cao cho phần dưới (video gốc bị giới hạn tuổi, KnowYourMeme chặn truy cập tự động), nên tạm dùng bản cắt từ ảnh người dùng, đã phóng 2x lanczos.",
+     "width": 512,
+     "height": 512,
+     "lowRes": true,
+     "seen": true,
+     "dupOf": null
+    }
+   ],
+   "skip": null
+  }
+ ]
+}
