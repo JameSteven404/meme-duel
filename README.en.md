@@ -48,4 +48,4 @@ See [CONTRIBUTING.en.md](CONTRIBUTING.en.md). The quickest way to suggest a card
 
 ## License
 
-Code and text in this repo are released under the [MIT](LICENSE) license.
+Code and text in this repo are released under the [GNU AGPL-3.0](LICENSE) license (changed from MIT on 2026-12-01 so the game can use the open-source YGOPro/EDOPro rules core). If you modify the game and run it online, you must publish your source.

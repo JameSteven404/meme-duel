@@ -48,4 +48,4 @@ npx vite build --config vite.pages.config.ts    # build bản chơi thử
 
 ## Giấy phép
 
-Mã nguồn và nội dung chữ trong repo dùng [MIT](LICENSE).
+Mã nguồn và nội dung chữ trong repo dùng [GNU AGPL-3.0](LICENSE) (đổi từ MIT ngày 2026-12-01 để dùng được lõi luật mã nguồn mở YGOPro/EDOPro). Ai sửa và đưa game lên mạng cũng phải công khai mã nguồn.
