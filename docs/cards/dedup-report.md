@@ -301,6 +301,17 @@ Registry đủ 575 lá. Script: tên mới không trùng y hệt (các tên ch�
 
 **Chấp nhận được (mức thấp):** F1-11 với RP9 và DO1 (bị chọn làm mục tiêu thì được bài; F1-11 không có giới hạn "1 lần/lượt", balance nên xem); F1-10 với TL-07 Liêm; F1-18 với PT16; F1-6 với Q4; F1-12 với CP40; F1-7 và câu "We are checking" được nhắc lại ở meme gốc F1-16.
 
+## Lượt 13 — expansion-13.md, Hệ JoJo (28 lá, c1b0812)
+
+Registry đủ 603 lá. Script: có 1 tên trùng y hệt (cặp 67). Đọc tay: không meme gốc nào khác dùng lại cụm đã khoá; "To be continued" không bị làm lại (JJ21 chỉ gọi Q4); N13 là meme khác.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 67 | JJ16 ROAD ROLLER DA! | VC6 Road Roller Da! | a, b (cùng câu, tên trùng y hệt); VC4 cũng dùng meme xe lu | Giữ JJ16 vì câu gốc là của JoJo. Đổi VC6 thành **"Xe Lu Song Sinh"**, ghi rõ là lá liên kết nhại meme JoJo; giữ hiệu ứng | cao | vocaloid-chiikawa-sekai |
+
+**Chấp nhận được (mức thấp):** JJ7 với DO2 (lật lá trên cùng, đúng hệ thì lấy); JJ13 với MX5 (loại bỏ thay vì gửi xuống mộ); JJ22 với PT10 (đều dựa vào tên lá trong mộ đối thủ); JJ-E5 thêm một lá chống bị chọn làm mục tiêu; JJ-E1 với AH-E1.
+**Ghi chú cân bằng:** JJ16 phá 1 quái và gây 500 sát thương mà không đòi điều khiển lá JoJo nào: balance nên xem, cùng các lá file này đã đánh dấu ⚠.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

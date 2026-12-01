@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…) và `expansion-09.md` (28 lá: VC…), tổng 575 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…) và `expansion-13.md` (28 lá: JJ…), tổng 603 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -614,3 +614,31 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Phim tài liệu *Drive to Survive* làm F1 nổi trên mạng [KĐ] | F1-E3 | Drive To Survive | F1 | expansion-08.md |
 | Chức vô địch thế giới [KĐ] | F1-E4 | Nhà Vô Địch Thế Giới | F1 | expansion-08.md |
 | Cờ ca-rô kết thúc chặng đua [KĐ] | F1-E5 | Cờ Ca-rô Về Đích | F1 | expansion-08.md |
+| Câu thở dài "Yare yare daze" (やれやれだぜ) của Jotaro [S1] | JJ1 | Yare Yare Daze | JoJo | expansion-13.md |
+| Meme "Kono Dio da!" (Dio lộ mặt ngay khi người ta tưởng là ai khác) [S1] | JJ2 | Kono Dio Da! | JoJo | expansion-13.md |
+| Đoạn hai người đi lại gần nhau "Oh? You're approaching me?" / "I can't beat the shit out of you without getting closer" [S1] | JJ3 | Oh? You're Approaching Me? | JoJo | expansion-13.md |
+| Câu "Nigerundayo, Smokey!" của Joseph [S1] | JJ4 | NIGERUNDAYO! | JoJo | expansion-13.md |
+| Meme đoán trước câu thoại "Your next line is…" của Joseph [S1] | JJ5 | Câu Tiếp Theo Của Ngươi Là… | JoJo | expansion-13.md |
+| Câu "Io, Giorno Giovanna, ha un sogno" [S1] | JJ6 | I, Giorno Giovanna, Have a Dream | JoJo | expansion-13.md |
+| Cảnh liếm quả cherry "rerorerorero" của Kakyoin [S1] | JJ7 | Rerorerorero | JoJo | expansion-13.md |
+| Tiếng hét "WRYYYYY" của Dio [S2] | JJ8 | WRYYYYY | JoJo | expansion-13.md |
+| Rush "ORA ORA ORA" của Star Platinum [S1] | JJ9 | ORA ORA ORA | JoJo | expansion-13.md |
+| Rush "MUDA MUDA MUDA" của Dio và Giorno [S1] | JJ10 | MUDA MUDA MUDA | JoJo | expansion-13.md |
+| Tiếng hô "ZA HANDO!" của Okuyasu [S1] | JJ11 | ZA HANDO! | JoJo | expansion-13.md |
+| Câu "Killer Queen has already touched that" của Kira [S3] | JJ12 | Killer Queen Đã Chạm Vào Lá Đó | JoJo | expansion-13.md |
+| Câu chào "Arrivederci" của Bruno Bucciarati [S1] | JJ13 | Arrivederci | JoJo | expansion-13.md |
+| Chữ hiệu ứng "ゴゴゴゴ" (menacing) quanh nhân vật [S2] | JJ14 | ゴゴゴゴ | JoJo | expansion-13.md |
+| Câu "Toki wo tomare" (時よ止まれ) của Dio [S2] | JJ15 | Toki wo Tomare | JoJo | expansion-13.md |
+| Dio thả xe lu "ROAD ROLLER DA!" [S4]. Vocaloid (card-expansion-2) có meme xe lu của Rin; đã nhắn để bên đó, nếu làm, thì làm lá liên kết tên khác | JJ16 | ROAD ROLLER DA! | JoJo | expansion-13.md |
+| Dáng đứng JoJo ("JoJo pose") [S1] | JJ17 | JoJo Pose | JoJo | expansion-13.md |
+| Đoạn piano "Giorno's Theme" báo hiệu đối thủ sắp thua [S5] | JJ18 | Giorno's Theme | JoJo | expansion-13.md |
+| Câu hỏi ngược của Dio: "Ngươi có nhớ mình đã ăn bao nhiêu ổ bánh mì không?" [S1] | JJ19 | Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không? | JoJo | expansion-13.md |
+| Nhạc "Awaken" (Pillar Men theme) và màn tạo dáng của nhóm Pillar Men [S5] | JJ20 | Pillar Men Thức Giấc | JoJo | expansion-13.md |
+| Bài "Roundabout" (Yes) phát ở outro, kèm mũi tên "To be continued" (đã có Q4) [S6] | JJ21 | Roundabout | JoJo | expansion-13.md |
+| Câu hỏi "Is this a JoJo reference?" [S3] | JJ22 | Is This a JoJo Reference? | JoJo | expansion-13.md |
+| Câu "Daga kotowaru" (だが断る) của Rohan [S1] | JJ23 | Daga Kotowaru | JoJo | expansion-13.md |
+| Mũi tên khai mở Stand (khái niệm chung của truyện) [S1] | JJ-E1 | Mũi Tên Stand | JoJo | expansion-13.md |
+| Star Platinum cùng rush ORA [S1] | JJ-E2 | Yare Yare… Star Platinum | JoJo | expansion-13.md |
+| Tiếng hô "ZA WARUDO" (The World) [S2] | JJ-E3 | ZA WARUDO | JoJo | expansion-13.md |
+| "Killer Queen Daisan no Bakudan: Bites the Dust" của Kira [S3] | JJ-E4 | Killer Queen Daisan no Bakudan: Bites the Dust | JoJo | expansion-13.md |
+| Câu kết của Gold Experience Requiem: "You will never arrive at the truth" [S1] | JJ-E5 | Gold Experience Requiem | JoJo | expansion-13.md |
