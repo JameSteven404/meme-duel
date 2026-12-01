@@ -42,6 +42,7 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
   - Khi nối: đổi `CardView` thành `CardDef & { ... }` hoặc import thẳng từ `src/cards/schema.ts`.
 - **`RenderOpts`** = trạng thái trên sân từ góc nhìn đã lọc của engine: `size` (`sm` trên sân, `md` tay bài / kho, `lg` xem chi tiết), `faceDown`, `position` (`'def'` = xoay ngang), `atk`/`def` hiện tại (khác gốc thì tô xanh/đỏ), `materials` (nguyên liệu Xyz), `counters`, `selected`, `targetable` (nhấp nháy xanh, dùng cho prompt chọn mục tiêu), `negated` (dấu "VÔ HIỆU").
 - `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
+- Tự co chữ theo độ dài: tên (> 14 / > 20 ký tự), hiệu ứng (> 150 / > 210), hiệu ứng Pendulum (> 90 / > 130). Hàng sao tự thu nhỏ khi 11–12 sao. Chip hệ dán như sticker ở góc dưới trái ảnh. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
 - Lá đối thủ trên sân được xoay 180° bằng CSS của trang (`.half--opp .mc`), không phải việc của component.
 
 ## Token

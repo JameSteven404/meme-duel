@@ -12,6 +12,10 @@ function hue(id: string): number {
   return h;
 }
 
+/** Bậc độ dài chữ → class co chữ. Lá thật cũng ép chữ khi tên/hiệu ứng dài. */
+const lenClass = (s: string, long: number, xlong: number) =>
+  s.length > xlong ? ' is-xlong' : s.length > long ? ' is-long' : '';
+
 function head(c: CardView): string {
   let badge: string;
   if (c.kind === 'monster') {
@@ -20,21 +24,26 @@ function head(c: CardView): string {
   } else {
     badge = `<span class="mc-attr mc-attr--${c.kind}">${c.kind === 'spell' ? 'Phép' : 'Bẫy'}</span>`;
   }
-  return `<div class="mc-head"><span class="mc-name" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
+  return `<div class="mc-head"><span class="mc-name${lenClass(c.name, 14, 20)}" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
 }
+
+const stars = (n: number) => '<i class="mc-star"></i>'.repeat(n);
 
 function line(c: CardView): string {
   if (c.kind !== 'monster') {
     const sub = (c.kind === 'spell' ? SPELL_SUB : TRAP_SUB)[c.subtype ?? 'normal'] ?? '';
-    return `<div class="mc-line mc-line--st">[${c.kind === 'spell' ? 'Phép' : 'Bẫy'} ${sub}]</div>`;
+    // "Nhanh ⚡" → chữ + biểu tượng tách riêng để vẽ biểu tượng trong đĩa tròn
+    const m = /^(.*?)\s*([^\p{L}\s]*)$/u.exec(sub)!;
+    const ico = m[2] ? `<b class="mc-st-ico">${m[2]}</b>` : '';
+    return `<div class="mc-line mc-line--st"><span>[${c.kind === 'spell' ? 'Phép' : 'Bẫy'} ${m[1]}${ico}]</span></div>`;
   }
   if (c.monsterType === 'link') return `<div class="mc-line"></div>`;
   if (c.monsterType === 'xyz') {
     const r = c.rank ?? c.level ?? 0;
-    return `<div class="mc-line mc-line--rank" title="Hạng ${r}">${'<i class="mc-star"></i>'.repeat(r)}</div>`;
+    return `<div class="mc-line mc-line--rank" style="--n:${r}" title="Hạng ${r}">${stars(r)}</div>`;
   }
   const l = c.level ?? 0;
-  return `<div class="mc-line" title="${l} sao">${'<i class="mc-star"></i>'.repeat(l)}</div>`;
+  return `<div class="mc-line" style="--n:${l}" title="${l} sao">${stars(l)}</div>`;
 }
 
 const ARROWS = ['tl', 't', 'tr', 'l', 'r', 'bl', 'b', 'br'] as const;
@@ -47,12 +56,17 @@ function art(c: CardView): string {
     c.monsterType === 'link'
       ? ARROWS.map((p) => `<i class="mc-arr${c.linkArrows?.includes(p) ? ' is-on' : ''}" data-pos="${p}"></i>`).join('')
       : '';
-  return `<div class="mc-art">${img}${arrows}</div>`;
+  const tags = c.tags
+    .filter((t) => TAGS[t])
+    .map((t) => `<span class="mc-tag" style="--tag:${TAGS[t]!.color}">${TAGS[t]!.label}</span>`)
+    .join('');
+  return `<div class="mc-art">${img}${tags ? `<div class="mc-tags">${tags}</div>` : ''}${arrows}</div>`;
 }
 
 function pend(c: CardView): string {
   const s = c.pendulumScale ?? 0;
-  return `<div class="mc-pend"><b class="mc-scale mc-scale--l" title="Scale trái">◀${s}</b><p>${esc(c.pendulumText ?? '')}</p><b class="mc-scale mc-scale--r" title="Scale phải">${s}▶</b></div>`;
+  const t = c.pendulumText ?? '';
+  return `<div class="mc-pend"><b class="mc-scale mc-scale--l" title="Scale trái"><i>◀</i>${s}</b><p class="${lenClass(t, 90, 130).trim()}">${esc(t)}</p><b class="mc-scale mc-scale--r" title="Scale phải"><i>▶</i>${s}</b></div>`;
 }
 
 function stat(base: number | undefined, cur: number | undefined): string {
@@ -71,25 +85,16 @@ function typeLine(c: CardView): string {
   return parts.join(' / ');
 }
 
-function tagChips(c: CardView): string {
-  return c.tags
-    .filter((t) => TAGS[t])
-    .map((t) => `<span class="mc-tag" style="--tag:${TAGS[t]!.color}">${TAGS[t]!.label}</span>`)
-    .join('');
-}
-
 function textBox(c: CardView, o: RenderOpts): string {
   const body = c.text
-    ? `<p class="mc-eff">${esc(c.text)}</p>`
+    ? `<p class="mc-eff${lenClass(c.text, 150, 210)}">${esc(c.text)}</p>`
     : `<p class="mc-eff is-flavor">${esc(c.flavor ?? '')}</p>`;
-  if (c.kind !== 'monster') {
-    return `<div class="mc-text"><div class="mc-type"><span></span><span class="mc-tags">${tagChips(c)}</span></div>${body}</div>`;
-  }
+  if (c.kind !== 'monster') return `<div class="mc-text">${body}</div>`;
   const stats =
     c.monsterType === 'link'
-      ? `<span>ATK/${stat(c.atk, o.atk)}</span><span>LINK-${c.linkRating ?? 0}</span>`
-      : `<span>ATK/${stat(c.atk, o.atk)}</span><span>DEF/${stat(c.def, o.def)}</span>`;
-  return `<div class="mc-text"><div class="mc-type"><span>[${esc(typeLine(c))}]</span><span class="mc-tags">${tagChips(c)}</span></div>${body}<div class="mc-stats">${stats}</div></div>`;
+      ? `<span><small>ATK/</small>${stat(c.atk, o.atk)}</span><span><small>LINK–</small>${c.linkRating ?? 0}</span>`
+      : `<span><small>ATK/</small>${stat(c.atk, o.atk)}</span><span><small>DEF/</small>${stat(c.def, o.def)}</span>`;
+  return `<div class="mc-text"><div class="mc-type">[${esc(typeLine(c))}]</div>${body}<div class="mc-stats">${stats}</div></div>`;
 }
 
 function mini(c: CardView, o: RenderOpts): string {
@@ -130,7 +135,8 @@ export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   if (c.pendulum) cls.push('mc--pend');
   el.className = cls.join(' ');
   el.innerHTML =
-    `<div class="mc-body">${head(c)}${line(c)}${art(c)}${c.pendulum ? pend(c) : ''}${textBox(c, o)}${mini(c, o)}</div>` +
+    `<div class="mc-body">${head(c)}${line(c)}${art(c)}${c.pendulum ? pend(c) : ''}${textBox(c, o)}${mini(c, o)}` +
+    `<span class="mc-foot"><span>${esc(c.id.toUpperCase())}</span><span>Meme Duel</span></span></div>` +
     badges(o);
   return el;
 }
