@@ -36,7 +36,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **25 lá** (20 Main + 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Q | L4 1200/1000 | Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Hallyu từ 4 sao trở xuống từ tay. | Trope thực tập sinh luyện nhiều năm mới được ra mắt [KĐ] |
+| HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Q | L4 1400/1000 | Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Hallyu từ 4 sao trở xuống từ tay. | Trope thực tập sinh luyện nhiều năm mới được ra mắt [KĐ] |
 | HL2 | Visual Của Nhóm | Q | L4 1800/800 | Khi lá này ở thế công, đối thủ không thể chọn quái Hallyu khác làm mục tiêu tấn công ("ai cũng nhìn visual"). | Thuật ngữ fandom "visual": thành viên được xem là gương mặt của nhóm [K3] |
 | HL3 | Maknae On Top | Q | L4 1500/1200 | Khi lá này bị tháo khỏi một quái Xyz Hallyu để làm chi phí: thêm lá này từ mộ lên tay ("em út luôn quay lại"). | "Maknae": thành viên nhỏ tuổi nhất; câu đùa "em út mới là trùm" [K2][K3] |
 | HL4 | Main Vocal Lên Nốt Cao | Q | L4 1600/1000 | 1 lần/lượt: tháo 1 nguyên liệu từ một Xyz Hallyu của bạn; gây 500 sát thương cho đối thủ ("nốt cao vỡ kính"). | Vai trò "main vocal" trong nhóm [K3] |
@@ -47,15 +47,15 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **25 lá** (20 Main + 
 | HL9 | Nam Phụ Tốt Bụng Luôn Thua | Q · **Tag:** `toang` | L4 1700/1500 | Khi bị phá bởi chiến đấu: bốc 1 lá ("hội chứng nam phụ"). Lá này cũng là quái Toang. **Liên kết Hallyu × Toang.** | "Second lead syndrome": khán giả mê nam phụ dù biết anh ấy sẽ thua [K1] |
 | HL10 | Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Q · **Tag:** `tong-tai` | L6 2300/1800 | Có thể Tribute Summon lá này bằng 1 vật tế là quái Xyz. Khi được Tribute Summon: thêm 1 quái Hallyu hoặc Tổng Tài từ bộ lên tay ("lộ thân phận"). **Liên kết Hallyu × Tổng Tài.** | Trope tài phiệt (chaebol) giấu thân phận vào công ty làm nhân viên [K1][KĐ]. *Khác TT-08.* |
 | HL11 | Lightstick | Phép Trang bị | — | Chỉ trang bị cho quái Hallyu: +500 ATK. Nếu quái được trang bị là Xyz: nó không thể bị chọn làm mục tiêu bởi Bẫy của đối thủ. | Lightstick của fandom [KĐ] |
-| HL12 | Comeback! | Phép Nhanh | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 quái Xyz Hallyu bạn điều khiển: triệu hồi đặc biệt từ Extra Deck 1 quái Xyz Hallyu có hạng cao hơn đúng 1, chồng lên quái đó (chuyển cả nguyên liệu sang quái mới). Việc này coi như Xyz Summon. | "Comeback": nhóm ra sản phẩm mới [K3] |
+| HL12 | Comeback! | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 quái Xyz Hallyu bạn điều khiển: triệu hồi đặc biệt từ Extra Deck 1 quái Xyz Hallyu có hạng cao hơn đúng 1, chồng lên quái đó (chuyển cả nguyên liệu sang quái mới). Việc này coi như Xyz Summon. Lượt này quái mới không thể tấn công. | "Comeback": nhóm ra sản phẩm mới [K3] |
 | HL13 | Showcase Debut | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Xyz Summon 1 quái Xyz Hallyu hạng 4, dùng làm nguyên liệu 2 quái Hallyu 4 sao trên tay bạn. | Buổi showcase ra mắt của nhóm tân binh [KĐ] |
 | HL14 | Đăng Fancam Dưới Mọi Bài Viết | Phép Duy trì | — | 1 lần/lượt: khi đối thủ kích hoạt Phép: gắn lá trên cùng bộ của bạn vào một quái Xyz Hallyu làm nguyên liệu ("spam fancam"). | Fan K-pop đăng fancam dưới các bài viết không liên quan [K4][KĐ] |
 | HL15 | Fan Cứng Đi Vote Đến 3 Giờ Sáng | Phép Thường | — | Gắn tối đa 2 quái Hallyu từ mộ của bạn vào một quái Xyz Hallyu làm nguyên liệu. | Fandom thức khuya cày vote cho show âm nhạc [KĐ] |
-| HL16 | Oppa Gangnam Style | Phép Thường | — | Quái Hallyu của bạn +300 ATK tới hết lượt. Lượt này 1 quái Xyz Hallyu của bạn được tấn công mỗi quái của đối thủ 1 lần, nhưng không thể tấn công trực tiếp ("điệu nhảy cưỡi ngựa"). | MV "Gangnam Style" (2012), video đầu tiên vượt 1 tỷ lượt xem trên YouTube [K5] |
-| HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt một quái có từ 2000 ATK trở lên: phá quái đó, rồi bạn mất 1000 LP ("đúng lúc hạnh phúc nhất"). | Trope "Truck of Doom": xe tải trắng xuất hiện đúng lúc cao trào [K1] |
+| HL16 | Oppa Gangnam Style | Phép Thường | — | Chọn 1 quái Xyz Hallyu của bạn: tới hết lượt, nó +300 ATK và được tấn công mỗi quái của đối thủ 1 lần, nhưng không thể tấn công trực tiếp ("điệu nhảy cưỡi ngựa"). | MV "Gangnam Style" (2012), video đầu tiên vượt 1 tỷ lượt xem trên YouTube [K5] |
+| HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt một quái có từ 2000 ATK trở lên: phá quái đó ("đúng lúc hạnh phúc nhất"). | Trope "Truck of Doom": xe tải trắng xuất hiện đúng lúc cao trào [K1] |
 | HL18 | Mất Trí Nhớ Tập Cuối | Bẫy Thường | — | Chọn 1 quái Xyz của đối thủ: tháo toàn bộ nguyên liệu của nó ("quên hết mọi thứ"). | Trope mất trí nhớ khi hai nhân vật chính vừa đến với nhau [K1] |
-| HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Phép Thường | — | Cho đối thủ xem 1 quái Hallyu trên tay bạn ("lời mời"). Ở End Phase của lượt kế tiếp của đối thủ: nếu lượt đó họ không tấn công, bạn bốc 2 lá ("đồng ý ở lại"). | Câu mời "ăn mì gói rồi hãy về" thành câu tán tỉnh kinh điển trong phim Hàn [KĐ] |
-| HL20 | Nắm Cổ Tay Kéo Đi | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: chuyển mục tiêu tấn công sang 1 quái Hallyu khác của bạn đang ở thế thủ. | Trope "wrist grab": nam chính nắm cổ tay nữ chính kéo đi [K1] |
+| HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Phép Thường | — | Cho đối thủ xem 1 quái Hallyu trên tay bạn ("lời mời"). Ở End Phase của lượt kế tiếp của đối thủ: nếu lượt đó họ không tấn công, bạn bốc 2 lá ("đồng ý ở lại"); nếu họ có tấn công, bạn bốc 1 lá. | Câu mời "ăn mì gói rồi hãy về" thành câu tán tỉnh kinh điển trong phim Hàn [KĐ] |
+| HL20 | Nắm Cổ Tay Kéo Đi | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: chuyển mục tiêu tấn công sang 1 quái Hallyu khác của bạn đang ở thế thủ; quái tấn công -500 ATK tới hết lượt. | Trope "wrist grab": nam chính nắm cổ tay nữ chính kéo đi [K1] |
 | **HL-E1** | Nhóm Tân Binh Debut | Xyz R4 | 2200/1800 | 2 quái Hallyu 4 sao. Tháo 1 nguyên liệu: thêm 1 quái Hallyu từ bộ lên tay. | Nhóm tân binh [KĐ] |
 | **HL-E2** | Lên Top 1 Show Âm Nhạc | Xyz R5 | 2500/2000 | 2 quái 5 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy đối thủ điều khiển. | Lên hạng 1 show âm nhạc sau comeback [KĐ] |
 | **HL-E3** | All-Kill Bảng Xếp Hạng | Xyz R6 | 2800/2200 | 2 quái 6 sao. 1 lần/lượt: tháo 1 nguyên liệu; mọi quái của đối thủ -500 ATK tới hết lượt. Nếu lá này có từ 4 nguyên liệu: nó không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. | "All-kill": bài hát đứng đầu mọi bảng xếp hạng nhạc số cùng lúc [KĐ] |
@@ -70,6 +70,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **25 lá** (20 Main + 
 
 ## Lá mình lo bị quá mạnh
 
+- *Đã áp đề xuất balance (`docs/balance/scores-expansion.md`):* HL1 ATK 1400; HL12 thành Phép Thường, quái mới không tấn công lượt đó; HL16 chỉ cho quái Xyz được chọn; HL17 bỏ vế mất LP; HL19 bốc 1 nếu đối thủ có tấn công; HL20 quái tấn công -500. HL13 giữ, theo dõi.
 - *Đã sửa theo dedup-report 94–96:* HL3, HL6, HL19. Đổi tên HL-E2 và HL8 để tên không chứa "Comeback!" hay "Lightstick".
 
 - **HL13 Showcase Debut:** đưa Xyz lên từ tay mà không cần quái trên sân.

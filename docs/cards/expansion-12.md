@@ -120,9 +120,9 @@ Thêm 8 lá cho hệ Đấu Đồ, lấy từ các câu hot trên mạng Trung g
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| DD21 | Người Làm Công 打工人 | Q P[S3] | L4 1500/1300 | **Pendulum:** ở End Phase của bạn, nếu lượt này bạn không tấn công: bốc 1 lá ("tan ca"). **Quái** (1 lần/lượt): ở Main Phase 2: hồi 500 LP ("lương về"). | Cách tự gọi "打工人" của dân văn phòng, cực hot năm 2020 [KĐ] |
+| DD21 | Người Làm Công 打工人 | Q P[S3] | L4 1500/1300 | **Pendulum:** ở End Phase của bạn, nếu lượt này bạn không tấn công: bốc 1 lá, rồi bỏ 1 lá ("tan ca"). **Quái** (1 lần/lượt): ở Main Phase 2: hồi 500 LP ("lương về"). | Cách tự gọi "打工人" của dân văn phòng, cực hot năm 2020 [KĐ] |
 | DD22 | Văn Học Versailles 凡尔赛文学 | Q P[S5] | L4 1200/1600 | **Pendulum** (1 lần/lượt): cho đối thủ xem 1 quái trên tay ("khoe khéo"); nếu nó từ 7 sao trở lên, bốc 1 lá. **Quái:** khi được triệu hồi: nếu tay bạn có từ 4 lá, lá này +800 ATK. | Kiểu viết "than mà thật ra là khoe" (凡尔赛), hot năm 2020 [KĐ] |
-| DD23 | Buông Xuôi 摆烂 | Q P[S1] | L3 600/600 | **Pendulum:** nếu LP bạn thấp hơn đối thủ, quái Đấu Đồ thế thủ của bạn không bị phá bởi hiệu ứng. **Quái:** khi bị phá: mỗi người chơi bỏ 1 lá ("đã nát thì cho nát luôn"). | "摆烂": biết không cứu được nữa nên buông luôn, đi cặp với 躺平 [KĐ] |
+| DD23 | Buông Xuôi 摆烂 | Q P[S1] | L3 800/800 | **Pendulum:** nếu LP bạn thấp hơn đối thủ, quái Đấu Đồ thế thủ của bạn không bị phá bởi hiệu ứng. **Quái:** khi bị phá: mỗi người chơi bỏ 1 lá ("đã nát thì cho nát luôn"). | "摆烂": biết không cứu được nữa nên buông luôn, đi cặp với 躺平 [KĐ] |
 | DD24 | Sát Thủ Kem Que 雪糕刺客 | Q P[S7] | L4 1700/500 | **Pendulum** (1 lần/lượt): khi đối thủ hồi LP: họ mất 300 LP. **Quái:** khi lá này bị phá bởi chiến đấu: đối thủ mất 1000 LP ("ra quầy tính tiền mới biết giá"). | Kem que trông bình thường mà giá cắt cổ, meme hè 2022 [KĐ]. Đi cặp với CN8 Bing Chilling |
 | DD25 | Tuyệt Tuyệt Tử 绝绝子 | Phép Nhanh | — | 1 quái Đấu Đồ +800 ATK tới hết lượt. Nếu đây là rep cuối: lượt này nó cũng không bị phá bởi chiến đấu. | Câu khen "绝绝子" (đỉnh của chóp), hot năm 2021 [KĐ] |
 | DD26 | Phá Phòng Rồi 破防了 | Bẫy Thường | — | Chọn 1 quái thế thủ của đối thủ: DEF của nó thành 0 tới hết lượt, rồi đổi nó sang thế công ("phòng tuyến cảm xúc vỡ rồi"). | "破防了": bị chạm đúng chỗ đau nên vỡ oà, gốc từ game [KĐ] |
