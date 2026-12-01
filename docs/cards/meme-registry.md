@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), tổng 1208 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), tổng 1233 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -517,7 +517,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ | CKG6 | Lửa | CKG | expansion-07.md |
 | Ảnh mặt đỏ giữa lửa "Giận dữ": https://www.pinterest.com/pin/709598485058605502/ | CKG7 | Giận Dữ | CKG | expansion-07.md |
 | Ảnh HK15 thè lưỡi "absolute FREAKY": https://www.pinterest.com/pin/984036587330370764/ | CKG8 | Absolute Freaky | CKG | expansion-07.md |
-| https://www.pinterest.com/pin/925349054713499231/ | CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054713499231/ | CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đòi Intro | CKG | expansion-07.md |
 | Ảnh hai khung "welp, real": https://www.pinterest.com/pin/935341416386134724/ *(khác PT22 "Giờ vô dụng": meme khác)* | CKG10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | CKG | expansion-07.md |
 | Ảnh ghép hai mặt "I have two sides": https://www.pinterest.com/pin/984036587336973891/ | CKG11 | I Have Two Sides | CKG | expansion-07.md |
 | https://www.pinterest.com/pin/829788300133437483/ | CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | CKG | expansion-07.md |
@@ -1248,3 +1248,28 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Hiện tượng "AI hallucination" [KĐ] | AT-E3 | Ảo Giác Tự Tin | AI & Công Nghệ | expansion-28.md |
 | Cơn sốt GPU cho AI; giá RAM tăng "vì reels" (video ACN https://www.youtube.com/watch?v=WeXooNW7hCs) | AT-E4 | Siêu Máy Tính Card Đồ Hoạ | AI & Công Nghệ | expansion-28.md |
 | Trợ lý ảo trên điện thoại [KĐ] | AT-E5 | Trợ Lý Ảo | AI & Công Nghệ | expansion-28.md |
+| Câu cà khịa của PewPew trên stream [V1] | GS1 | Vỗ Tay, Vỗ Tay, Vỗ Tay! | Giới Streamer Việt | expansion-25.md |
+| Pha PewPew cầm Lee Sin solo thắng Tryndamere rồi gào lên trên stream [K1] | GS2 | Lee Sin Solo Tryndamere | Giới Streamer Việt | expansion-25.md |
+| Thầy Giáo Ba cầm Nasus ra KDA 0/17/5; "Susan" là Nasus viết ngược [K1] | GS3 | Susan 0175 | Giới Streamer Việt | expansion-25.md |
+| Câu kêu cứu của Thầy Giáo Ba mỗi lần bị gank đường giữa [V1] | GS4 | Tú Ơi Cứu Anh Ba | Giới Streamer Việt | expansion-25.md |
+| Câu mở đầu của Mimosa, theo sau là một cú bẻ lái [V1] | GS5 | Tôi Nói Thật Với Các Bạn | Giới Streamer Việt | expansion-25.md |
+| Câu bình luận đùa của Mimosa khi khen ảnh, thành trend [K1] | GS6 | Chào Em, Anh Đứng Đây Từ Chiều | Giới Streamer Việt | expansion-25.md |
+| Biệt danh "Pelu" của BLV Hoàng Luân [K2] | GS7 | Pelu — Nhà Tiên Tri | Giới Streamer Việt | expansion-25.md |
+| Hoàng Luân viết "chỉ cần không bốc vào Damwon" trước lễ bốc thăm CKTG 2019, rồi bốc trúng Damwon [X1] | GS8 | Chỉ Cần Không Bốc Vào Damwon | Giới Streamer Việt | expansion-25.md |
+| Tấm lót chuột in "PELU – Biết chọn ai đây?" [K2][V2] | GS9 | Lót Chuột Pelu — Biết Chọn Ai Đây? | Giới Streamer Việt | expansion-25.md |
+| Biệt danh "rap god" của BLV Hữu Trung, do những màn bình luận "fast flow" [V2] | GS10 | Rap God | Giới Streamer Việt | expansion-25.md |
+| Punchline của Hữu Trung [V2] | GS11 | Thú Tượng Thạch Trái Cây | Giới Streamer Việt | expansion-25.md |
+| Punchline của Hữu Trung [V2] | GS12 | Phân Chia Tiếng Cười | Giới Streamer Việt | expansion-25.md |
+| Punchline của Hữu Trung [V2] | GS13 | Bản Năng Vô Dụng | Giới Streamer Việt | expansion-25.md |
+| Hữu Trung bật khóc trên bàn bình luận khi Phong Vũ Buffalo thắng ở MSI 2019 [V2] | GS14 | Nước Mắt MSI 2019 | Giới Streamer Việt | expansion-25.md |
+| Câu mở đầu khi kể chuyện của MisThy [V1] | GS15 | Để Tôi Kể Cho Các Ông Nghe | Giới Streamer Việt | expansion-25.md |
+| Thông báo "đang phát trực tiếp" của mọi nền tảng stream [KĐ] | GS16 | Đã Lên Sóng! | Giới Streamer Việt | expansion-25.md |
+| "Off stream", hẹn mai live [KĐ] | GS17 | Tắt Stream Đi Ngủ | Giới Streamer Việt | expansion-25.md |
+| Bài "văn mẫu" tổng hợp câu cửa miệng streamer Việt [V1] | GS18 | Văn Mẫu Streamer | Giới Streamer Việt | expansion-25.md |
+| Quán cơm tấm PewPew và Độ Mixi mở năm 2021, đóng sau 2 ngày vì dịch [V3] | GS19 | Sà Bì Chưởng | Giới Streamer Việt | expansion-25.md |
+| Refund Gaming giành top 1 PGI 2018 [V4] | GS20 | Refund Top 1 PGI 2018 | Giới Streamer Việt | expansion-25.md |
+| Mimosa, Bomman và Độ Mixi cùng bình luận giải PUBG "Ao Làng" [V2] | GS-E1 | Bộ Ba Ao Làng | Giới Streamer Việt | expansion-25.md |
+| Thầy Ba vào bình luận xin Hoàng Luân đừng dự đoán nữa [X1] | GS-E2 | Thầy Ba Xin Pelu Đừng Phán Nữa | Giới Streamer Việt | expansion-25.md |
+| Bạn thân PewPew và Độ Mixi, quán "Sà Bì Chưởng" [V3][K1] | GS-E3 | Hai Anh Em Cơm Tấm | Giới Streamer Việt | expansion-25.md |
+| Hội streamer collab [V1] | GS-E4 | Collab Văn Mẫu | Giới Streamer Việt | expansion-25.md |
+| "Fast flow" của Hữu Trung [V2] | GS-E5 | Rap God Fast Flow | Giới Streamer Việt | expansion-25.md |

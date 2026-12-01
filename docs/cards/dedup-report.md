@@ -584,6 +584,31 @@ Registry đủ 1208 lá, 1208 id khác nhau. Script: không tên mới nào trù
 
 **Còn mở 8 cặp: 100–103 (Truyện Tranh), 109 (500BRO), 110–112 (ACN, Lướt Reels, AI).**
 
+## Lượt 28 — expansion-25.md Giới Streamer Việt (25 lá, bf5a69d), đợt cân bằng CE1 (277c326, 4d4ebea)
+
+Registry đủ 1233 lá, 1233 id khác nhau. Chưa quét: `expansion-29.md` và phần đang sửa của `expansion-28.md` (cả hai chưa commit).
+
+**Đã đóng cặp 109–112** (f27dac2, e1303ae, 0a8ee17): đã so bằng script, khớp đề xuất.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 113 | CKG13 Đâu, Thằng Nào Chọc Đàn Em Của Tao? | GS4 Tú Ơi Cứu Anh Ba | c (Bẫy Thường: quái hệ mình bị chọn tấn công → triệu hồi đặc biệt quái cùng hệ từ tay → chuyển mục tiêu; chỉ khác tên hệ) | Giữ meme: "Khi quái Streamer của bạn bị chọn làm mục tiêu tấn công: đòn này không phá được nó; rồi bật live 1 quái Streamer khác của bạn (đồng đội tới cứu)" | cao | 500bro / streamer |
+| 114 | CP33 Kẹo Đường Dalgona | GS5 Tôi Nói Thật Với Các Bạn | c (tuyên bố Quái/Phép/Bẫy, lật lá đầu bộ mình, đúng thì thêm lên tay) | Giữ meme "bẻ lái": "Đang live: 1 lần/lượt, gửi 1 lá từ tay xuống mộ, thêm 1 lá khác loại từ mộ lên tay". GS5 là nguyên liệu đích danh của GS-E1, giữ nguyên tên | vừa | 500bro / streamer |
+| 115 | Q1 Skill issue | GS13 Bản Năng Vô Dụng | c (vô hiệu hiệu ứng quái; Q1 trả 1000 LP, GS13 không trả gì và còn biến quái thành quái Thường) | Thêm chi phí riêng của hệ: "1 quái Streamer đang live của bạn trở lại offline" | vừa | 500bro / streamer |
+
+**Đã xét theo yêu cầu của phiên chủ, giữ nguyên:**
+- GS3 Susan 0175 và NR-E4 Susanoo: chỉ giống âm, khác meme.
+- GS1 "Vỗ Tay…" và meme "Vỗ tay" bị loại ở expansion-02: khác gốc theo cột "Meme gốc" (câu cà khịa của PewPew, không phải chính khách). Chưa kiểm chứng nguồn bên ngoài.
+- GS16 "Đã Lên Sóng!": không lá nào trùng tên hay hiệu ứng.
+- GS-E1 và 5B8: cùng sự kiện giải "Ao Làng", chấp nhận là liên kết có chủ ý; nên đổi ảnh GS-E1 để không dùng chung ảnh với 5B8 (phiên chủ báo trùng ảnh, tôi chưa xem ảnh).
+- 5B23 mang tag `mixi`: đã ghi liên kết 500BRO × Mixi.
+
+**Mức thấp:** GS7 và GS8 cùng cơ chế đoán loại lá với CP33 (GS7 lật bộ đối thủ, GS8 đoán ngược); GS3 với #8 Brr Brr Patapim (lần đầu bị phá mỗi lượt được thay thế, bốc 1); CE1-MM5 nay huỷ tấn công không tốn gì, còn khác nhờ vế tung xu. Đợt cân bằng CE1 không tạo cặp mới.
+
+**Nhắn cân bằng (không phải trùng):** GS-E2 khoá cả một loại lá của đối thủ mỗi lượt, rất mạnh.
+
+**Còn mở 7 cặp: 100–103 (Truyện Tranh), 113–115 (Streamer).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
