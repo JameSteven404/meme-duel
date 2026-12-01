@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { runAction } from './effects/actions';
+import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { candidates, defOf, isNegated, matches } from './effects/filter';
 import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
@@ -132,13 +132,13 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: kind, player: p, card: uid, from });
-  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false, eventCard, costPending });
+  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
   continueActivation(s);
   return events;
 }
 
 export function payCost(s: GameState, uid: number, p: PlayerId, eff: EffectDef, targets: number[]): GameEvent[] {
-  return (eff.cost ?? []).flatMap(a => runAction(s, { source: uid, controller: p, targets, isCost: true }, a));
+  return (eff.cost ?? []).flatMap(a => runAction(s, { source: uid, controller: p, targets, targetSeqs: seqsOf(s, targets), isCost: true }, a));
 }
 
 /** Link không còn đủ lá để chọn (cost vừa trả / lá vừa rời tay lấy mất mục tiêu): bỏ link, Phép/Bẫy vào mộ, trả lại priority. */
@@ -170,7 +170,7 @@ export function continueActivation(s: GameState): void {
     return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);
   }
   const t = targetSpec(eff, link.mode);
-  if (t && link.targetSeqs === undefined) return choose('target', t);
+  if (t && !link.targetsChosen) return choose('target', t);
   if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);
 }

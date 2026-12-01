@@ -13,17 +13,18 @@ const EVENTS: Record<GameEventType, 1> = {
   summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
+  fusionSummoned: 1, ritualSummoned: 1, banished: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
-  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1,
+  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
   cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
-  oppCannotActivateFromGY: 1, cannotAttack: 1,
+  oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
 };
 const SELECTS = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1 };
 const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, targetAtk: 1 };
@@ -58,11 +59,26 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     if (!isLink && !(isStat(c.level) && (c.level as number) >= 1 && (c.level as number) <= 12)) err('level', 'quái phải có level 1–12');
     if (!isStat(c.atk)) err('atk', 'quái phải có atk là số nguyên ≥ 0');
     if (!isLink && !isStat(c.def)) err('def', 'quái phải có def là số nguyên ≥ 0');
+    if (c.monsterType === 'fusion' && c.fusionMaterials === undefined) err('fusionMaterials', 'quái Fusion cần fusionMaterials');
+    if (c.monsterType === 'ritual' && (typeof c.ritualSpell !== 'string' || !c.ritualSpell)) err('ritualSpell', 'quái Ritual cần ritualSpell');
   } else if (c.kind === 'spell' || c.kind === 'trap') {
     if (!inSet(c.kind === 'spell' ? SPELL_SUBS : TRAP_SUBS, c.subtype)) err('subtype', `không hợp lệ cho ${c.kind}: ${String(c.subtype)}`);
     for (const k of ['monsterType', 'tuner', 'pendulum', 'level', 'atk', 'def'] as const)
       if (c[k] !== undefined) err(k, `lá ${c.kind === 'spell' ? 'phép' : 'bẫy'} không có trường này`);
   }
+
+  if (c.fusionMaterials !== undefined) {
+    if (c.monsterType !== 'fusion') err('fusionMaterials', 'chỉ quái Fusion mới có');
+    else if (!Array.isArray(c.fusionMaterials) || !c.fusionMaterials.length) err('fusionMaterials', 'phải là mảng không rỗng');
+    else c.fusionMaterials.forEach((m, i) => {
+      const q = `fusionMaterials[${i}]`;
+      if (!isObj(m) || (m.id === undefined) === (m.filter === undefined)) return err(q, 'cần đúng một trong id hoặc filter');
+      if (m.id !== undefined && typeof m.id !== 'string') err(`${q}.id`, 'phải là chuỗi');
+      if (m.filter !== undefined) checkFilter(m.filter, `${q}.filter`, err);
+      if (m.count !== undefined && !(isStat(m.count) && (m.count as number) >= 1)) err(`${q}.count`, 'phải là số nguyên ≥ 1');
+    });
+  }
+  if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
 
   if (!Array.isArray(c.effects)) err('effects', 'phải là mảng');
   else {
@@ -138,6 +154,28 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.static !== undefined && !inSet(STATICS, x.static)) err(`${q}.static`, `static lạ: ${String(x.static)}`);
     if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
+    const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
+    if (x.fusion !== undefined) {
+      const f = x.fusion;
+      if (!isObj(f)) err(`${q}.fusion`, 'phải là object');
+      else {
+        if (f.filter !== undefined) checkFilter(f.filter, `${q}.fusion.filter`, err);
+        if (!zonesOk(f.materialZones)) err(`${q}.fusion.materialZones`, 'vùng lạ');
+        if (f.afterDamagePerMaterial !== undefined && !isStat(f.afterDamagePerMaterial))
+          err(`${q}.fusion.afterDamagePerMaterial`, 'phải là số nguyên ≥ 0');
+      }
+    }
+    if (x.type === 'ritualSummon' && x.ritual === undefined) err(`${q}.ritual`, 'ritualSummon cần ritual');
+    if (x.ritual !== undefined) {
+      const r = x.ritual;
+      if (!isObj(r)) err(`${q}.ritual`, 'phải là object');
+      else {
+        if (r.levelMode !== 'atLeast' && r.levelMode !== 'exact') err(`${q}.ritual.levelMode`, 'phải là atLeast hoặc exact');
+        if (r.filter !== undefined) checkFilter(r.filter, `${q}.ritual.filter`, err);
+        if (!zonesOk(r.tributeZones)) err(`${q}.ritual.tributeZones`, 'vùng lạ');
+        if (r.banishFromGy !== undefined && typeof r.banishFromGy !== 'boolean') err(`${q}.ritual.banishFromGy`, 'phải là boolean');
+      }
+    }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.token !== undefined) {
       const t = x.token;

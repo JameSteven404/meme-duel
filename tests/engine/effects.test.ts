@@ -154,48 +154,56 @@ test('damage/heal 0 không phát event, không đổi LP', () => {
   expect([s.players[0].lp, s.players[1].lp, s.log]).toEqual([8000, 8000, []]);
 });
 
-test('EffectCtx/ChainLink theo đúng hình dạng brief Task 7 (không targetSeqs) vẫn compile', () => {
-  const link: ChainLink = { uid: 0, effectIndex: 0, controller: 0, speed: 1, targets: [], negated: false };
-  const cost: EffectCtx = { source: 0, controller: 0, targets: [], isCost: true };
-  expect(link.targetSeqs).toBeUndefined();
-  expect(cost.targetSeqs).toBeUndefined();
+test('ChainLink/EffectCtx bắt buộc có targetSeqs', () => {
+  const link: ChainLink = { uid: 0, effectIndex: 0, controller: 0, speed: 1, targets: [], targetSeqs: [], negated: false };
+  const cost: EffectCtx = { source: 0, controller: 0, targets: [], targetSeqs: [], isCost: true };
+  // @ts-expect-error thiếu targetSeqs
+  const bad: EffectCtx = { source: 0, controller: 0, targets: [] };
+  expect([link.targetSeqs, cost.targetSeqs, bad.targets]).toEqual([[], [], []]);
 });
 
-test('thiếu targetSeqs: mục tiêu đã bị bounce về tay bị bỏ qua (Review Focus 1)', () => {
+test('Lương về: mục tiêu trong mộ, action {select:"chosen"} thêm đúng lá từ mộ lên tay', () => {
+  const s = scenario({ p0: { gy: ['vo-tri', 'toang-roi'] } });
+  const t = s.players[0].gy[1];
+  const eff = s.db['luong-ve'].effects[0];
+  for (const a of eff.actions ?? []) runAction(s, ctx(pick(s, t)), a);
+  expect(s.players[0].hand).toEqual([t]);
+  expect(s.players[0].gy).toHaveLength(1);
+});
+
+test('mục tiêu đã bị bounce về tay bị bỏ qua (Review Focus 1)', () => {
   const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
   const t = uid(s, 1, 'mmz');
-  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+  const c = ctx(pick(s, t));
   moveCard(s, t, 'hand');
   expect(runAction(s, c, { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
   expect(s.cards[t].zone).toBe('hand');
 });
 
-test('thiếu targetSeqs: mục tiêu còn trên sân vẫn bị tác động', () => {
+test('bounce mục tiêu đã bị phá vào mộ → không làm gì, lá ở lại mộ', () => {
   const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
   const t = uid(s, 1, 'mmz');
-  runAction(s, { source: 0, controller: 0, targets: [t] }, { type: 'destroy', target: { select: 'chosen' } });
-  expect(s.cards[t].zone).toBe('gy');
-});
-
-test('thiếu targetSeqs: bounce mục tiêu đã bị phá vào mộ → không làm gì, lá ở lại mộ', () => {
-  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
-  const t = uid(s, 1, 'mmz');
-  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+  const c = ctx(pick(s, t));
   moveCard(s, t, 'gy');
   for (const type of ['bounce', 'banish', 'sendToGrave', 'returnToDeck'] as const)
     expect(runAction(s, c, { type, target: { select: 'chosen' } })).toEqual([]);
   expect(s.cards[t].zone).toBe('gy');
 });
 
-test('thiếu targetSeqs: hồi sinh mục tiêu trong mộ đã bị loại bỏ → không triệu hồi', () => {
-  const s = scenario({ p0: { mmz: [{ id: 'vo-tri' }] } });
-  const t = uid(s, 0, 'mmz');
-  moveCard(s, t, 'gy');
-  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+test('hồi sinh mục tiêu trong mộ đã bị loại bỏ rồi quay lại mộ → lá mới, không triệu hồi', () => {
+  const s = scenario({ p0: { gy: ['vo-tri'] } });
+  const t = s.players[0].gy[0];
+  const c = ctx(pick(s, t));
   moveCard(s, t, 'banished');
-  expect(runAction(s, c, { type: 'specialSummon', target: { select: 'chosen', filter: { zone: 'gy' } } })).toEqual([]);
-  expect(s.cards[t].zone).toBe('banished');
+  expect(runAction(s, c, { type: 'specialSummon', target: { select: 'chosen' } })).toEqual([]);
   moveCard(s, t, 'gy');
-  runAction(s, c, { type: 'specialSummon', target: { select: 'chosen', filter: { zone: 'gy' } } });
+  expect(runAction(s, c, { type: 'specialSummon', target: { select: 'chosen' } })).toEqual([]);
+  expect(s.cards[t].zone).toBe('gy');
+});
+
+test('cannotBeDestroyedByEffect: destroy bằng hiệu ứng không phá được', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'thi-mat-cuoi' }] } });
+  const t = uid(s, 1, 'mmz');
+  expect(runAction(s, ctx(pick(s, t)), { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
   expect(s.cards[t].zone).toBe('mmz');
 });

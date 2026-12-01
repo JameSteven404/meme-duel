@@ -63,7 +63,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: kind, player: p, card: t.uid, from: c.zone });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
-  s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false,
+  s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
     eventCard: t.eventCard, trigger: true, costPending });
   continueActivation(s);
 }
@@ -122,7 +122,7 @@ export function checkSpecialWin(s: GameState): void {
       if (s.winner !== null) return;
       for (const eff of defOf(s, u).effects)
         if (eff.type === 'continuous' && eff.checkAlways && evalCondition(s, p, eff.condition, u))
-          for (const a of eff.actions ?? []) runAction(s, { source: u, controller: p, targets: [] }, a);
+          for (const a of eff.actions ?? []) runAction(s, { source: u, controller: p, targets: [], targetSeqs: [] }, a);
     }
 }
 

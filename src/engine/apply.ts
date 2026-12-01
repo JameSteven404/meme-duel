@@ -113,6 +113,7 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       const link = s.chain[s.chain.length - 1];
       link.targets = choice;
       link.targetSeqs = seqsOf(s, choice);
+      link.targetsChosen = true;
       continueActivation(s);
       return [];
     }

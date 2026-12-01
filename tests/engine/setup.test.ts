@@ -45,3 +45,12 @@ test('drawCards lấy từ đầu bộ bài', () => {
   expect(s.players[0].hand).toEqual([top]);
   expect(ev.map(e => e.type)).toEqual(['drew']);
 });
+
+test('createGame: lá Extra Deck trong main, hoặc lá Main Deck trong extra, ném DeckError', () => {
+  const inMain = deck(); inMain.main[0] = 'thi-max';
+  expect(() => createGame({ decks: [inMain, deck()], seed: 1, db })).toThrow(DeckError);
+  expect(() => createGame({ decks: [deck(), { ...deck(), extra: ['vo-tri'] }], seed: 1, db })).toThrow(DeckError);
+  // Ritual nằm trong Main Deck; Fusion trong Extra là hợp lệ.
+  const ok = deck(); ok.main[0] = 'cot-song';
+  expect(() => createGame({ decks: [ok, { ...deck(), extra: ['thi-max', 'bao-thu-vo-doi'] }], seed: 1, db })).not.toThrow();
+});

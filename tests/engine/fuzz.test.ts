@@ -1,4 +1,4 @@
-import { createGame } from '../../src/engine/setup';
+import { createGame, EXTRA_TYPES } from '../../src/engine/setup';
 import { applyAction } from '../../src/engine/apply';
 import { legalActions } from '../../src/engine/legal';
 import { nextRandom, shuffle } from '../../src/engine/rng';
@@ -6,7 +6,7 @@ import type { DeckList, GameState } from '../../src/engine/types';
 import { CARDS } from '../fixtures/cards';
 
 const db = Object.fromEntries(CARDS.map(c => [c.id, c]));
-const pool = CARDS.filter(c => !c.limit).flatMap(c => [c.id, c.id, c.id]);
+const pool = CARDS.filter(c => !c.limit && !EXTRA_TYPES.includes(c.monsterType ?? '')).flatMap(c => [c.id, c.id, c.id]);
 /** Bộ 40 lá ngẫu nhiên (tối đa 3 bản mỗi lá) từ bộ lá test. */
 function deck(rng: number): [DeckList, number] {
   const [ids, r] = shuffle(pool, rng);

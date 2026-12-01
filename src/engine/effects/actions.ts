@@ -1,7 +1,7 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
-import { isUnaffected, setStatValue } from '../continuous';
+import { hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
-import { newCard } from '../setup';
+import { EXTRA_TYPES, newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { drawCards, moveCard } from '../zones';
 import { evalAmount } from './amount';
@@ -17,15 +17,13 @@ import { defOf, matches } from './filter';
  */
 export interface EffectCtx {
   source: number; controller: PlayerId; targets: number[]; eventCard?: number; chainIndex?: number; isCost?: boolean;
-  /** Tuỳ chọn để khớp hình dạng trong brief Task 7; thiếu thì chỉ giữ lá còn ở vùng khai báo (filter.zone, mặc định sân). */
-  targetSeqs?: number[]; roll?: number;
+  targetSeqs: number[]; roll?: number;
 }
 
 /** Chụp moveSeq của các mục tiêu lúc chọn; lưu vào ChainLink.targetSeqs. */
 export const seqsOf = (s: GameState, uids: number[]): number[] => uids.map(u => s.cards[u]?.moveSeq ?? -1);
 
 const who = (p: PlayerId) => `Người chơi ${p + 1}`;
-const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
 const FIELD: Zone[] = ['mmz', 'stz', 'field', 'emz'];
 
 function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent'): PlayerId[] {
@@ -36,12 +34,7 @@ function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent
 
 function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   const spec = a.target;
-  // Thiếu targetSeqs: lá phải còn ở vùng khai báo (filter.zone, mặc định là sân).
-  // shortcut: không phát hiện lá rời đi rồi quay lại cùng vùng; Task 7 phải truyền seqsOf lúc chọn.
-  const fz = spec?.filter?.zone;
-  const zones: Zone[] = fz === undefined ? FIELD : Array.isArray(fz) ? fz : [fz];
-  const chosen = () => ctx.targets.filter((u, i) => s.cards[u] !== undefined &&
-    (ctx.targetSeqs ? s.cards[u].moveSeq === ctx.targetSeqs[i] : zones.includes(s.cards[u].zone)));
+  const chosen = () => ctx.targets.filter((u, i) => s.cards[u] !== undefined && s.cards[u].moveSeq === ctx.targetSeqs[i]);
   if (!spec || spec.select === 'chosen') return chosen();
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
@@ -130,6 +123,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'destroy':
       for (const u of onField) {
+        if (!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) continue; // cost không phải hiệu ứng
         const c = s.cards[u];
         events.push({ type: 'destroyed', player: c.controller, card: u, from: c.zone });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);

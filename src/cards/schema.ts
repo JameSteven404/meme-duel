@@ -26,7 +26,14 @@ export interface CardDef {
   image?: string;
   flavor?: string;
   effects: EffectDef[];
+  /** Quái Fusion: nguyên liệu Dung hợp. */
+  fusionMaterials?: MaterialSpec[];
+  /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
+  ritualSpell?: string;
 }
+
+/** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
+export interface MaterialSpec { id?: string; filter?: Filter; count?: number }
 
 export type EffectType = 'activate' | 'ignition' | 'trigger' | 'quick' | 'continuous' | 'flip';
 
@@ -53,7 +60,7 @@ export type GameEventType =
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
   | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
-  | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField';
+  | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished';
 
 export interface EventPattern {
   event: GameEventType;
@@ -101,7 +108,7 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame' | 'grantStatic';
+  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon';
 
 export type ActionDef = {
   type: ActionType;
@@ -118,6 +125,10 @@ export type ActionDef = {
   static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
   condition?: Condition;
+  /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
+  fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number };
+  /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
+  ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean };
 };
 
 export interface Condition {
@@ -136,7 +147,9 @@ export interface Condition {
 export type StaticDef =
   | 'taunt' | 'cannotBeTargetedByOpponent' | 'unaffectedByTraps' | 'unaffectedByOpponent'
   | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'
-  | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack';
+  | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack' | 'cannotBeDestroyedByEffect'
+  /** Thay được 1 nguyên liệu Dung hợp có `id` cụ thể; không thay nguyên liệu dạng `filter`. */
+  | 'fusionSubstitute';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

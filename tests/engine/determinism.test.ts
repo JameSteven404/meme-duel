@@ -2,9 +2,10 @@ import * as engine from '../../src/engine/index';
 import { createGame, applyAction, legalActions, viewFor, currentAtk, currentDef, nextRandom, shuffle } from '../../src/engine/index';
 import type { DeckList, GameState, PlayerId } from '../../src/engine/index';
 import { CARDS } from '../fixtures/cards';
+import { EXTRA_TYPES } from '../../src/engine/setup';
 
 const db = Object.fromEntries(CARDS.map(c => [c.id, c]));
-const pool = CARDS.filter(c => !c.limit).flatMap(c => [c.id, c.id, c.id]);
+const pool = CARDS.filter(c => !c.limit && !EXTRA_TYPES.includes(c.monsterType ?? '')).flatMap(c => [c.id, c.id, c.id]);
 
 /** Một ván nước đi ngẫu nhiên, chỉ dùng API công khai của engine. */
 function play(seed: number, maxMoves = 3000): GameState {

@@ -19,6 +19,8 @@ export interface CardInst {
   controlUntil: { turn: number; to: PlayerId } | null;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null }[];
+  /** Luật Nomi: Fusion/Ritual đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
+  properlySummoned: boolean;
 }
 
 export interface PlayerState {
@@ -29,6 +31,7 @@ export interface PlayerState {
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
+  reason?: 'material' | 'cost' | 'effect' | 'battle';
   /** Phép/Bẫy vào mộ sau khi cả chain resolve: không tính là event cuối nên không làm trigger "khi" lỡ thời điểm. */
   cleanup?: true;
   /** Event đầu của một bước (một lần runAction, hoặc việc kích hoạt): các event tới mốc kế tiếp xảy ra cùng lúc. */
@@ -36,8 +39,11 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
 
 // Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
 export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
-  /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. Tuỳ chọn để khớp brief Task 7. */
-  targetSeqs?: number[]; negated: boolean; eventCard?: number; mode?: number;
+  /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. */
+  targetSeqs: number[];
+  /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
+  targetsChosen?: true;
+  negated: boolean; eventCard?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */

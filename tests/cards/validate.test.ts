@@ -68,4 +68,15 @@ describe('validateCard', () => {
     const yKien = CARDS.find((c) => c.id === 'y-kien-hay')!;
     expect(yKien.effects[0].when?.event).toBe('summoning');
   });
+
+  it('Dung hợp/Nghi lễ: fusion cần fusionMaterials, ritual cần ritualSpell, fusionMaterials chỉ cho fusion', () => {
+    expect(errorsOf({ ...monster, monsterType: 'fusion' }).some((e) => e.startsWith('fusionMaterials'))).toBe(true);
+    expect(errorsOf({ ...monster, monsterType: 'ritual' }).some((e) => e.startsWith('ritualSpell'))).toBe(true);
+    expect(errorsOf({ ...monster, fusionMaterials: [{ id: 'thi' }] }).some((e) => e.startsWith('fusionMaterials'))).toBe(true);
+    expect(errorsOf({ ...monster, monsterType: 'fusion', fusionMaterials: [{}] }).some((e) => e.startsWith('fusionMaterials[0]'))).toBe(true);
+    expect(validateCard({ ...monster, monsterType: 'fusion', fusionMaterials: [{ id: 'thi' }, { filter: { tag: 'ca-khia' }, count: 2 }] }).ok).toBe(true);
+    expect(validateCard({ ...monster, monsterType: 'ritual', ritualSpell: 'le-cung-deadline' }).ok).toBe(true);
+    const ritualSpell = { ...spell, subtype: 'ritual', effects: [{ type: 'activate', actions: [{ type: 'ritualSummon', ritual: {} }] }] };
+    expect(errorsOf(ritualSpell).some((e) => e.includes('ritual.levelMode'))).toBe(true);
+  });
 });

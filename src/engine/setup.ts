@@ -3,6 +3,9 @@ import { shuffle } from './rng';
 import type { DeckList, GameState, PlayerId, PlayerState, Zone } from './types';
 import { drawCards } from './zones';
 
+/** monsterType chỉ được nằm trong Extra Deck. */
+export const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
+
 export class DeckError extends Error { name = 'DeckError'; }
 
 const emptyPlayer = (): PlayerState => ({
@@ -26,7 +29,7 @@ export function newCard(s: GameState, defId: string, owner: PlayerId, zone: Zone
   s.cards[uid] = {
     uid, defId, owner, controller: owner, zone, faceUp, position: 'atk', setTurn: null, summonedTurn: null,
     positionChangedTurn: null, counters: 0, mods: [], equippedTo: null, token: false, negatedUntilTurn: null,
-    attacksThisTurn: 0, battleIndestructibleUsedTurn: null, moveSeq: 0, controlUntil: null,
+    attacksThisTurn: 0, battleIndestructibleUsedTurn: null, moveSeq: 0, controlUntil: null, properlySummoned: false,
   };
   return uid;
 }
@@ -35,6 +38,9 @@ function checkDeck(d: DeckList, db: Record<string, CardDef>, p: PlayerId): void 
   const who = `Người chơi ${p + 1}`;
   if (d.main.length < 40 || d.main.length > 60) throw new DeckError(`${who}: Main Deck phải có 40–60 lá (đang có ${d.main.length}).`);
   if (d.extra.length > 15) throw new DeckError(`${who}: Extra Deck tối đa 15 lá (đang có ${d.extra.length}).`);
+  const isExtra = (id: string) => EXTRA_TYPES.includes(db[id]?.monsterType ?? '');
+  for (const id of d.main) if (isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" là lá Extra Deck, không được nằm trong Main Deck.`);
+  for (const id of d.extra) if (db[id] && !isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" không phải lá Extra Deck.`);
   const count = new Map<string, number>();
   for (const id of [...d.main, ...d.extra]) {
     if (!db[id]) throw new DeckError(`${who}: không có lá "${id}".`);
