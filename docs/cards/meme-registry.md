@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1) và `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), tổng 402 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48) và `expansion-05.md` (15 lá: TN1–TN15), tổng 417 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -441,3 +441,18 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Meme "Tuxedo Winnie the Pooh" [KĐ]. *Chỉ dùng bản "bình thường vs sang chảnh"; không dùng các biến thể chính trị.* | CP46 | Gấu Mặc Vest | Tổng Tài | expansion-04.md |
 | Thẻ chuyển cảnh "A few hours later…" (SpongeBob) [KĐ] | CP47 | Vài Tiếng Sau… | Trung lập | expansion-04.md |
 | Creeper "Aw man" (Minecraft) [KĐ] | CP48 | Ôi Không… | Trung lập | expansion-04.md |
+| Clip Roblox nhân vật dắt bóng than "in this town everybody goes out partying except me", đăng TikTok **13/11/2026**, khoảng 36 triệu view sau 6 ngày [S1] | TN1 | Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi | Ai Hỏi · **Tag:** `hoi-ae` | expansion-05.md |
+| Tiếng thở "huss, huss, huss" trong cùng clip, cùng bản remix funk/Jersey club ngày **15/11/2026** [S1] | TN2 | Huss Huss Huss | Hội AE | expansion-05.md |
+| Hộp nhiệm vụ phụ trong GTA 6 (mua đồ, mua hoa cho Lucia), bị chế thành meme từ khoảng **18/11/2026**. Game ra mắt 19/11 [S2] | TN3 | Lucia Will Appreciate This | Tổng Tài | expansion-05.md |
+| Một chuỗi gà rán ở Úc lên kế hoạch "đám tang giả" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng **17/11/2026** [S3] *(không ghi tên thương hiệu)* | TN4 | Đám Tang Giả Để Nghỉ Làm Chơi GTA 6 | Toang · **Tag:** `lat-keo` | expansion-05.md |
+| Cảnh phim *Diary of a Wimpy Kid: Rodrick Rules* (2011): người bố tra hỏi ai đặt tượng tướng Grant lên máy điều nhiệt. Thành trend đặt đồ chơi lên máy điều nhiệt rồi khoanh đỏ, **giữa tháng 11/2026** [S4] | TN5 | What Was General Grant Doing On The Thermostat? | Trung lập | expansion-05.md |
+| Trend kể những việc "tức quá nên đã…" phi lý. Bắt đầu 31/10, đỉnh điểm **đầu–giữa tháng 11/2026**, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5] | TN6 | I Got So Mad | Cà Khịa | expansion-05.md |
+| Video AI "O Algo" nói "keys" rồi bị chìa khoá rơi trúng, trend **tháng 11/2026**, sau đó nhập với "Jupiter Incident 2011" [S6] | TN7 | O Algo Keys | Brainrot `do` · **Tag:** `ai-hoi` | expansion-05.md |
+| Meme gấu Bắc Cực AI "Remember November 2026" (gốc 2023), hồi sinh mạnh trong chính tháng **11/2026** [S7] | TN8 | Remember November 2026 Is Coming | Trung lập | expansion-05.md |
+| Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] | TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | expansion-05.md |
+| Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. | TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | expansion-05.md |
+| Câu rap trong bản hợp tác *Siren* với tlinh, gây sốt mạng xã hội khoảng **28/11/2026** [S11] | TN11 | Được Rồi Đi Thôi | Hội AE | expansion-05.md |
+| Trend chụp ảnh cưới lan rộng từ đầu tháng 11, Tuổi Trẻ đưa vào loạt trend tuần **13/11/2026** [S12] *(nổi trước 16/11 nhưng vẫn đang nóng)* | TN12 | Một Ngày Trăm Họ, Một Đời Đôi Ta | Tổng Tài | expansion-05.md |
+| Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận **13/11/2026** [S12] | TN13 | Thả Tim Bằng Cơ Bắp | Trung lập | expansion-05.md |
+| Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha **25/11/2026** [S13] | TN14 | Khoe Profile Trong Một Bức Ảnh | Trung lập | expansion-05.md |
+| Trend ghép hình nhân vật hài Philomena Cunk với câu hỏi chơi chữ ngô nghê, 24h **29/11/2026** [S14] | TN15 | Philomena Cunk Hỏi | Ai Hỏi | expansion-05.md |

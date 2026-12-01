@@ -224,6 +224,20 @@ So từng dòng bằng script: không lá nào đổi tên, meme gốc hay hệ 
 - DO3 gần AE-07 Chill guy (1 lần/lượt không bị phá bởi chiến đấu), khác ở điều kiện thế thủ và vế hồi LP.
 - CP48 gần TT-18 (phá quái đang tấn công), khác điều kiện và cái giá.
 
+## Lượt 8 — expansion-05.md (15 lá TN1–TN15, commit c3816fa)
+
+So với toàn kho, tổng 417 lá, 417 id khác nhau. Script: không tên mới nào trùng hoặc chứa tên cũ. Đọc tay: không meme gốc nào dùng lại cụm đã khoá. Có 4 cặp hiệu ứng (2 cao, 2 vừa), đều thuộc phiên card-expansion. Đề xuất chưa được chấm sức mạnh. 023c812 chỉ đổi tiêu đề.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 49 | TN2 Huss Huss Huss | TN11 Được Rồi Đi Thôi | c (cùng Phép Nhanh, mọi quái Hội AE +300 ATK tới hết lượt; N21 Đi Bão cũng +300). Vế "vào Battle Phase ngay" ở Main Phase 1 gần như không thêm gì vì bạn vốn vào được | Bỏ +300. Chỉ dùng ở Main Phase 2 của bạn: quay lại Battle Phase, chỉ quái Hội AE chưa tấn công được đánh | cao | card-expansion |
+| 50 | CP38 Ta Chọn Ngươi! | TN10 Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | c (triệu hồi đặc biệt 1 quái từ tay, không được tấn công; TN10 không giới hạn sao nên hơn hẳn CP38) | Cho đối thủ xem tay bạn; chọn 1 quái trong bộ, công khai nó rồi đặt lên trên cùng bộ ("nhá hàng") | cao | card-expansion |
+| 51 | DO3 Nobita Ngủ Trong 0,93 Giây | TN9 Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | c (cùng ý ngủ; End Phase ở thế thủ thì hồi LP) | Khi lá này ở thế thủ bị tấn công: quái tấn công không thể tấn công ở lượt kế tiếp của chủ nó ("buồn ngủ lây") | vừa | card-expansion |
+| 52 | CP5 Mực Ngồi Cửa Sổ | TN1 Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi | c (cùng hệ Ai Hỏi, đối thủ đông quái thì tự tăng ATK; cùng ý đứng ngoài nhìn người ta vui) | Giữ điều kiện, bỏ +1500; 1 lần/lượt thêm 1 quái Hội AE 3 sao từ bộ lên tay ("rủ mãi cũng có người đi"). TN2 vẫn cộng ATK và cho TN1 đánh 2 lần | vừa | card-expansion |
+
+**Chấp nhận được (mức thấp):** TN14 với RP6 (cùng kiểu "khoe", khác hiệu ứng: đồng ý với card-expansion); TN15 với RP10, SV-20, N10 (đối thủ chọn 1 trong 2); TN3 với Q18 và PN28 (gom counter); TN7 với BR-17 và PN27; TN1 với RP3 (điều kiện "một mình").
+**Ghi chú cân bằng, ngoài phạm vi trùng lặp:** TN14 tìm được mọi quái cùng sao, không giới hạn số bản: cho xem một mảnh phong ấn 1 sao (X2–X5) là lấy được mảnh khác. Nên để balance xem.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
