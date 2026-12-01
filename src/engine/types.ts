@@ -1,4 +1,4 @@
-import type { CardDef, GameEventType, StaticDef, Zone } from '../cards/schema';
+import type { CardDef, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -21,6 +21,8 @@ export interface CardInst {
   grants?: { k: StaticDef; untilTurn: number | null }[];
   /** Luật Nomi: Fusion/Ritual đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
   properlySummoned: boolean;
+  /** Nguyên liệu Xyz nằm dưới lá này (các lá ở zone 'overlay'), theo thứ tự gắn. */
+  overlay: number[];
 }
 
 export interface PlayerState {
@@ -32,6 +34,8 @@ export interface PlayerState {
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   reason?: 'material' | 'cost' | 'effect' | 'battle';
+  /** usedAsMaterial: kiểu triệu hồi lá này làm nguyên liệu; host = quái được triệu hồi (detached: quái Xyz bị tháo). */
+  materialFor?: MaterialFor; host?: number;
   /** Phép/Bẫy vào mộ sau khi cả chain resolve: không tính là event cuối nên không làm trigger "khi" lỡ thời điểm. */
   cleanup?: true;
   /** Event đầu của một bước (một lần runAction, hoặc việc kích hoạt): các event tới mốc kế tiếp xảy ra cùng lúc. */
@@ -86,6 +90,8 @@ export type Action =
   | { type: 'attack'; attacker: number; target: number | null }
   | { type: 'nextPhase' }
   | { type: 'pass' }
-  | { type: 'respond'; promptId: number; choice: number[] };
+  | { type: 'respond'; promptId: number; choice: number[] }
+  /** Triệu hồi Synchro/Xyz bằng thủ tục gốc từ Extra Deck (uid lá trong Extra Deck); hỏi tiếp prompt 'materials' rồi 'zone'. */
+  | { type: 'extraSummon'; uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' };
 
 export interface DeckList { main: string[]; extra: string[] }

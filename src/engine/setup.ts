@@ -29,6 +29,7 @@ export function newCard(s: GameState, defId: string, owner: PlayerId, zone: Zone
     uid, defId, owner, controller: owner, zone, faceUp, position: 'atk', setTurn: null, summonedTurn: null,
     positionChangedTurn: null, counters: 0, mods: [], equippedTo: null, token: false, negatedUntilTurn: null,
     attacksThisTurn: 0, battleIndestructibleUsedTurn: null, moveSeq: 0, controlUntil: null, properlySummoned: false,
+    overlay: [],
   };
   return uid;
 }

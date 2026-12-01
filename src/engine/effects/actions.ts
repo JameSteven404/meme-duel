@@ -41,6 +41,8 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
     case 'eventCard': return ctx.eventCard !== undefined && s.cards[ctx.eventCard] ? [ctx.eventCard] : [];
+    // shortcut: chưa nối với quái nhận nguyên liệu; trigger usedAsMaterial (kế hoạch 3) điền ctx rồi trả về quái đó.
+    case 'summonedWithMaterial': return [];
     case 'chainLink': {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
       return link && s.cards[link.uid] ? [link.uid] : [];

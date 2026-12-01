@@ -3,9 +3,14 @@ import { emptyGame, newCard } from '../../src/engine/setup';
 import type { GameState, Phase, PlayerId, Zone } from '../../src/engine/types';
 import { CARDS } from '../fixtures/cards';
 
+/** overlay: id các nguyên liệu Xyz nằm dưới quái này. */
+export interface MonsterSpec { id: string; pos?: 'atk' | 'def'; faceDown?: boolean; summonedTurn?: number; overlay?: string[] }
+
 export interface SideSpec {
   lp?: number; deck?: string[]; hand?: string[];
-  mmz?: ({ id: string; pos?: 'atk' | 'def'; faceDown?: boolean; summonedTurn?: number } | null)[];
+  mmz?: (MonsterSpec | null)[];
+  /** emz[i] là Extra Monster Zone i (dùng chung hai bên); null để trống. */
+  emz?: (MonsterSpec | null)[];
   stz?: ({ id: string; set?: boolean; setTurn?: number } | null)[];
   field?: string; gy?: string[]; extra?: string[];
 }
@@ -26,12 +31,14 @@ export function scenario(spec: { db?: CardDef[]; turn?: number; turnPlayer?: Pla
     pl.lp = side.lp ?? 8000;
     for (const z of ['deck', 'hand', 'gy', 'extra'] as const)
       pl[z] = (side[z] ?? []).map(id => mk(id, z, z !== 'deck' && z !== 'extra'));
-    (side.mmz ?? []).forEach((m, i) => {
-      if (!m) return;
-      const u = mk(m.id, 'mmz', !m.faceDown);
+    const monster = (m: MonsterSpec, zone: 'mmz' | 'emz') => {
+      const u = mk(m.id, zone, !m.faceDown);
       Object.assign(s.cards[u], { position: m.pos ?? (m.faceDown ? 'def' : 'atk'), summonedTurn: m.summonedTurn ?? null });
-      pl.mmz[i] = u;
-    });
+      s.cards[u].overlay = (m.overlay ?? []).map(id => mk(id, 'overlay', true));
+      return u;
+    };
+    (side.mmz ?? []).forEach((m, i) => { if (m) pl.mmz[i] = monster(m, 'mmz'); });
+    (side.emz ?? []).forEach((m, i) => { if (m) s.emz[i] = monster(m, 'emz'); });
     (side.stz ?? []).forEach((t, i) => {
       if (!t) return;
       const u = mk(t.id, 'stz', !t.set);
@@ -43,7 +50,7 @@ export function scenario(spec: { db?: CardDef[]; turn?: number; turnPlayer?: Pla
   return s;
 }
 
-export function uid(s: GameState, p: PlayerId, zone: Zone, index = 0): number {
+export function uid(s: GameState, p: PlayerId, zone: Exclude<Zone, 'overlay'>, index = 0): number {
   const v = zone === 'field' ? s.players[p].field : zone === 'emz' ? s.emz[index] : s.players[p][zone][index];
   if (v == null) throw new Error(`uid: ${zone}[${index}] của người chơi ${p} trống`);
   return v;

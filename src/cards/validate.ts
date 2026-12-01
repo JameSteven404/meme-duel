@@ -1,5 +1,5 @@
 import type {
-  ActionDef, ActionType, CardDef, CardKind, EffectType, GameEventType, MonsterType, SpellSub, StaticDef, TrapSub, Zone,
+  ActionDef, ActionType, CardDef, CardKind, EffectType, GameEventType, MaterialFor, MonsterType, SpellSub, StaticDef, TargetSpec, TrapSub, Zone,
 } from './schema';
 
 // Record<Union, 1> bắt tsc báo lỗi nếu danh sách runtime lệch khỏi type trong schema.ts.
@@ -8,26 +8,28 @@ const SPELL_SUBS: Record<SpellSub, 1> = { normal: 1, continuous: 1, equip: 1, fi
 const TRAP_SUBS: Record<TrapSub, 1> = { normal: 1, continuous: 1, counter: 1 };
 const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
-const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1 };
+const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
   summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
-  fusionSummoned: 1, ritualSummoned: 1, banished: 1,
+  fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
   revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
+  attachMaterial: 1, detachMaterial: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
   cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
   oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
 };
-const SELECTS = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, targetAtk: 1 };
+const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1, summonedWithMaterial: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, targetAtk: 1, overlayCount: 1 };
+const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1 };
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -56,10 +58,16 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     if (c.subtype !== undefined) err('subtype', 'quái không có subtype');
     // shortcut: quái Link không có level/def; schema chưa có linkRating, thêm khi làm Link.
     const isLink = c.monsterType === 'link';
-    if (!isLink && !(isStat(c.level) && (c.level as number) >= 1 && (c.level as number) <= 12)) err('level', 'quái phải có level 1–12');
+    const isXyz = c.monsterType === 'xyz';
+    if (isXyz) {
+      if (c.level !== undefined) err('level', 'quái Xyz không có level (dùng rank)');
+      if (!(isStat(c.rank) && (c.rank as number) >= 1 && (c.rank as number) <= 13)) err('rank', 'quái Xyz phải có rank 1–13');
+      if (c.xyzMaterials === undefined) err('xyzMaterials', 'quái Xyz cần xyzMaterials');
+    } else if (!isLink && !(isStat(c.level) && (c.level as number) >= 1 && (c.level as number) <= 12)) err('level', 'quái phải có level 1–12');
     if (!isStat(c.atk)) err('atk', 'quái phải có atk là số nguyên ≥ 0');
     if (!isLink && !isStat(c.def)) err('def', 'quái phải có def là số nguyên ≥ 0');
     if (c.monsterType === 'fusion' && c.fusionMaterials === undefined) err('fusionMaterials', 'quái Fusion cần fusionMaterials');
+    if (c.monsterType === 'synchro' && c.synchroMaterials === undefined) err('synchroMaterials', 'quái Synchro cần synchroMaterials');
     if (c.monsterType === 'ritual' && (typeof c.ritualSpell !== 'string' || !c.ritualSpell)) err('ritualSpell', 'quái Ritual cần ritualSpell');
   } else if (c.kind === 'spell' || c.kind === 'trap') {
     if (!inSet(c.kind === 'spell' ? SPELL_SUBS : TRAP_SUBS, c.subtype)) err('subtype', `không hợp lệ cho ${c.kind}: ${String(c.subtype)}`);
@@ -79,6 +87,35 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     });
   }
   if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
+  if (c.rank !== undefined && c.monsterType !== 'xyz') err('rank', 'chỉ quái Xyz mới có');
+  if (c.materialCountAs !== undefined && !(isStat(c.materialCountAs) && (c.materialCountAs as number) >= 1))
+    err('materialCountAs', 'phải là số nguyên ≥ 1');
+  if (c.synchroMaterials !== undefined) {
+    const m = c.synchroMaterials;
+    if (c.monsterType !== 'synchro') err('synchroMaterials', 'chỉ quái Synchro mới có');
+    else if (!isObj(m)) err('synchroMaterials', 'phải là object');
+    else {
+      for (const k of ['tuner', 'nonTuner'] as const) if (m[k] !== undefined) checkFilter(m[k], `synchroMaterials.${k}`, err);
+      for (const k of ['nonTunerMin', 'nonTunerMax'] as const)
+        if (m[k] !== undefined && !(isStat(m[k]) && (m[k] as number) >= 1)) err(`synchroMaterials.${k}`, 'phải là số nguyên ≥ 1');
+    }
+  }
+  if (c.xyzMaterials !== undefined) {
+    const m = c.xyzMaterials;
+    if (c.monsterType !== 'xyz') err('xyzMaterials', 'chỉ quái Xyz mới có');
+    else if (!isObj(m)) err('xyzMaterials', 'phải là object');
+    else {
+      if (!(isStat(m.count) && (m.count as number) >= 1)) err('xyzMaterials.count', 'phải là số nguyên ≥ 1');
+      if (m.filter !== undefined) checkFilter(m.filter, 'xyzMaterials.filter', err);
+      if (m.alt !== undefined) {
+        if (!isObj(m.alt)) err('xyzMaterials.alt', 'phải là object');
+        else {
+          checkFilter(m.alt.onTopOf, 'xyzMaterials.alt.onTopOf', err);
+          if (m.alt.condition !== undefined) checkCondition(m.alt.condition, 'xyzMaterials.alt.condition', err);
+        }
+      }
+    }
+  }
 
   if (!Array.isArray(c.effects)) err('effects', 'phải là mảng');
   else {
@@ -108,6 +145,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
+      if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
     }
   }
   if (e.condition !== undefined) checkCondition(e.condition, `${p}.condition`, err);

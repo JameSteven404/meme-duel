@@ -80,3 +80,55 @@ describe('validateCard', () => {
     expect(errorsOf(ritualSpell).some((e) => e.includes('ritual.levelMode'))).toBe(true);
   });
 });
+
+describe('validateCard: Synchro/Xyz', () => {
+  const synchro = { ...monster, monsterType: 'synchro', level: 6, synchroMaterials: {} };
+  const xyz = { id: 'z', name: 'Z', kind: 'monster', monsterType: 'xyz', rank: 4, atk: 2000, def: 2000, tags: [], effects: [],
+    xyzMaterials: { count: 2 } };
+
+  it('chấp nhận Synchro/Xyz tối thiểu hợp lệ', () => {
+    expect(errorsOf(synchro)).toEqual([]);
+    expect(errorsOf(xyz)).toEqual([]);
+  });
+
+  it('từ chối Synchro thiếu synchroMaterials hoặc level', () => {
+    const { synchroMaterials: _m, ...noMats } = synchro;
+    expect(errorsOf(noMats).some((e) => e.startsWith('synchroMaterials'))).toBe(true);
+    const { level: _l, ...noLevel } = synchro;
+    expect(errorsOf(noLevel).some((e) => e.startsWith('level'))).toBe(true);
+  });
+
+  it('từ chối Xyz có level, thiếu rank hoặc thiếu xyzMaterials', () => {
+    expect(errorsOf({ ...xyz, level: 4 }).some((e) => e.startsWith('level'))).toBe(true);
+    const { rank: _r, ...noRank } = xyz;
+    expect(errorsOf(noRank).some((e) => e.startsWith('rank'))).toBe(true);
+    const { xyzMaterials: _m, ...noMats } = xyz;
+    expect(errorsOf(noMats).some((e) => e.startsWith('xyzMaterials'))).toBe(true);
+    expect(errorsOf({ ...xyz, xyzMaterials: { count: 0 } }).some((e) => e.startsWith('xyzMaterials.count'))).toBe(true);
+  });
+
+  it('từ chối rank ở lá không phải Xyz, và nguyên liệu sai loại quái', () => {
+    expect(errorsOf({ ...monster, rank: 4 }).some((e) => e.startsWith('rank'))).toBe(true);
+    expect(errorsOf({ ...monster, synchroMaterials: {} }).some((e) => e.startsWith('synchroMaterials'))).toBe(true);
+    expect(errorsOf({ ...monster, xyzMaterials: { count: 2 } }).some((e) => e.startsWith('xyzMaterials'))).toBe(true);
+    expect(errorsOf({ ...monster, materialCountAs: 0 }).some((e) => e.startsWith('materialCountAs'))).toBe(true);
+  });
+
+  it('chấp nhận vùng overlay, action/event mới và amount overlayCount', () => {
+    const fx = [
+      { type: 'ignition', cost: [{ type: 'detachMaterial', count: 1 }], actions: [{ type: 'attachMaterial', target: { select: 'chosen', filter: { zone: 'overlay' } } }] },
+      { type: 'trigger', when: { event: 'usedAsMaterial', card: 'self', materialFor: 'xyz' }, actions: [{ type: 'changeStat', stat: 'atk', amount: 500, target: { select: 'summonedWithMaterial' } }] },
+      { type: 'continuous', modifiers: [{ stat: 'atk', amount: { per: 'overlayCount', value: 300 }, filter: { self: true } }] },
+    ];
+    expect(errorsOf({ ...xyz, effects: fx })).toEqual([]);
+    const bad = { ...xyz, effects: [{ type: 'trigger', when: { event: 'usedAsMaterial', materialFor: 'link' } }] };
+    expect(errorsOf(bad).some((e) => e.startsWith('effects[0].when.materialFor'))).toBe(true);
+  });
+
+  it('fixture có đủ các lá Synchro/Xyz của kế hoạch 3', () => {
+    const ids = CARDS.map((c) => c.id);
+    for (const id of ['toang-toan-tap', 'on-ma', 'dong-nhu-kien', 'hoi-ae-cot-cheo', 'tong-tai', 'dai-dai-di', 'thang-ban-than', 'ck10',
+      'bd-e5', 'toang-roi', 'chan-zn', 'mat-cuoi', 'vo-tri', 'thu-hai', 'y-kien-hay'])
+      expect(ids).toContain(id);
+  });
+});

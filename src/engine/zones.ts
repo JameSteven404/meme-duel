@@ -28,6 +28,7 @@ const isField = (z: Zone): z is FieldZone => z === 'mmz' || z === 'emz' || z ===
 function detach(s: GameState, uid: number): void {
   const c = s.cards[uid];
   if (c.zone === 'emz') { s.emz = s.emz.map(x => (x === uid ? null : x)) as GameState['emz']; return; }
+  if (c.zone === 'overlay') { for (const h of Object.values(s.cards)) h.overlay = h.overlay.filter(x => x !== uid); return; }
   const pl = s.players[c.controller];
   if (c.zone === 'field') { if (pl.field === uid) pl.field = null; return; }
   if (c.zone === 'mmz' || c.zone === 'stz') { pl[c.zone] = pl[c.zone].map(x => (x === uid ? null : x)); return; }
@@ -80,6 +81,8 @@ export function moveCard(
     c.faceUp = opts.faceUp ?? true;
     c.position = opts.position ?? c.position;
     if (!c.faceUp && !isField(from)) c.setTurn = s.turn;
+  } else if (to === 'overlay') {
+    c.faceUp = true; // người gọi tự thêm uid vào overlay của quái Xyz
   } else {
     const arr = s.players[c.owner][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ

@@ -15,6 +15,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'monstersOnMyField': n = monstersOf(s, side).length; break;
     case 'cardsInMyGY': n = pl.gy.length; break;
     case 'counters': n = s.cards[ctx.source]?.counters ?? 0; break;
+    case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
     case 'targetAtk': {
       const t = ctx.targets[0] ?? ctx.eventCard;
       n = t !== undefined && s.cards[t] ? currentAtk(s, t) : 0;

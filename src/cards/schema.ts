@@ -1,7 +1,8 @@
 // Lá bài là dữ liệu: chỉ có type ở đây, kiểm tra nằm ở validate.ts.
 
 /** Vùng chứa lá. Khai báo ở đây vì Filter cần; engine (Task 3) dùng lại type này. */
-export type Zone = 'deck' | 'hand' | 'mmz' | 'emz' | 'stz' | 'field' | 'gy' | 'banished' | 'extra';
+/** overlay: nguyên liệu nằm dưới quái Xyz, không phải lá trên sân. */
+export type Zone = 'deck' | 'hand' | 'mmz' | 'emz' | 'stz' | 'field' | 'gy' | 'banished' | 'extra' | 'overlay';
 
 export type CardKind = 'monster' | 'spell' | 'trap';
 export type SpellSub = 'normal' | 'continuous' | 'equip' | 'field' | 'quickplay' | 'ritual';
@@ -30,6 +31,15 @@ export interface CardDef {
   fusionMaterials?: MaterialSpec[];
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
+  /** Quái Xyz: hạng. Quái Xyz không có level. */
+  rank?: number;
+  /** Quái Synchro: 1 Tuner (khớp tuner) + nonTunerMin..nonTunerMax quái không phải Tuner (khớp nonTuner). Mặc định min 1, max không giới hạn. */
+  synchroMaterials?: { tuner?: Filter; nonTuner?: Filter; nonTunerMin?: number; nonTunerMax?: number };
+  /** Quái Xyz: count quái cùng sao bằng rank (khớp filter). alt: triệu hồi chồng lên 1 quái Xyz khớp onTopOf khi condition đúng;
+   *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. */
+  xyzMaterials?: { count: number; filter?: Filter; alt?: { onTopOf: Filter; condition?: Condition } };
+  /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
+  materialCountAs?: number;
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -60,12 +70,18 @@ export type GameEventType =
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
   | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
-  | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished';
+  | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
+  /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
+  | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached';
+
+export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz';
 
 export interface EventPattern {
   event: GameEventType;
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
+  /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
+  materialFor?: MaterialFor;
 }
 
 export interface Filter {
@@ -88,7 +104,8 @@ export interface Filter {
 }
 
 export interface TargetSpec {
-  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random';
+  /** summonedWithMaterial: quái được triệu hồi bằng lá này làm nguyên liệu (trigger usedAsMaterial). */
+  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random' | 'summonedWithMaterial';
   filter?: Filter;
   count?: number;
   min?: number;
@@ -97,7 +114,8 @@ export interface TargetSpec {
 export type Amount =
   | number
   | {
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'targetAtk';
+      /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'targetAtk' | 'overlayCount';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -108,7 +126,9 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon';
+  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
+  /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
+  | 'attachMaterial' | 'detachMaterial';
 
 export type ActionDef = {
   type: ActionType;
