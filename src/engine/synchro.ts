@@ -7,12 +7,14 @@ import { freeSummonZones, monstersOf, moveCard, zoneCode } from './zones';
 // shortcut: cắt 50 tổ hợp mỗi quái (sân đầy quái sao thấp làm số tổ hợp bùng nổ); nâng khi bot (kế hoạch 5) cần duyệt đủ.
 const MAX_SETS = 50;
 
-/** Còn ô cho quái từ Extra Deck sau khi các lá `gone` rời sân không (freeSummonZones(s, p, true) trên trạng thái giả định). */
-function zoneAfter(s: GameState, p: PlayerId, gone: number[]): boolean {
+/** Mã ô (zoneCode) cho quái từ Extra Deck sau khi các lá `gone` rời sân: freeSummonZones(s, p, true) trên trạng thái giả định. */
+export function zonesAfter(s: GameState, p: PlayerId, gone: number[]): number[] {
   const free = (u: number | null) => u === null || gone.includes(u);
-  if (s.players[p].mmz.some(free)) return true;
-  return !s.emz.some(u => !free(u) && s.cards[u!].controller === p) && s.emz.some(free);
+  const out = s.players[p].mmz.flatMap((u, i) => (free(u) ? [i] : []));
+  if (!s.emz.some(u => !free(u) && s.cards[u!].controller === p)) s.emz.forEach((u, i) => { if (free(u)) out.push(5 + i); });
+  return out;
 }
+const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p, gone).length > 0;
 
 /**
  * Mỗi quái Synchro trong Extra Deck của p cùng các tổ hợp nguyên liệu: đúng 1 Tuner ngửa khớp `tuner` và

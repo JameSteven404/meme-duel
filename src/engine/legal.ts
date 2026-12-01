@@ -6,6 +6,7 @@ import { combos } from './fusion';
 import { tributesNeeded } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
+import { xyzOptions } from './xyz';
 import { monstersOf } from './zones';
 
 const MAX_COMBOS = 50;
@@ -57,6 +58,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
         if (free + tributes.filter(t => s.cards[t].zone === 'mmz').length > 0) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
     }
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
+    for (const o of xyzOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: o.method });
     for (const u of field) {
       const c = s.cards[u];
       if (c.positionChangedTurn === s.turn) continue;

@@ -4,7 +4,7 @@ import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
-import { attach, detach } from '../overlay';
+import { attach, detach, hostOf } from '../overlay';
 import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
@@ -42,8 +42,8 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
     case 'eventCard': return ctx.eventCard !== undefined && s.cards[ctx.eventCard] ? [ctx.eventCard] : [];
-    // shortcut: chưa nối với quái nhận nguyên liệu; trigger usedAsMaterial (kế hoạch 3) điền ctx rồi trả về quái đó.
-    case 'summonedWithMaterial': return [];
+    // shortcut: chỉ tìm được quái Xyz đang giữ nguyên liệu (eventCard); nguyên liệu Synchro đã vào mộ nên trả rỗng. Nâng khi có lá Synchro cần.
+    case 'summonedWithMaterial': { const h = ctx.eventCard === undefined ? undefined : hostOf(s, ctx.eventCard); return h === undefined ? [] : [h]; }
     case 'chainLink': {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
       return link && s.cards[link.uid] ? [link.uid] : [];
@@ -297,8 +297,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'detachMaterial': {
       const host = s.cards[ctx.source];
       if (!host) break;
-      // shortcut: không có target thì tháo các nguyên liệu gắn sớm nhất; cần prompt chọn nguyên liệu khi lá có hiệu ứng "khi bị tháo" khác nhau.
-      const list = a.target ? targets.filter(u => host.overlay.includes(u)) : host.overlay.slice(0, amount());
+      // Cost: người chơi đã chọn nguyên liệu ở prompt 'cost' (activate.ts). Không chọn thì tháo các nguyên liệu gắn sớm nhất.
+      const picked = targets.filter(u => host.overlay.includes(u));
+      const list = a.target ? picked : ctx.isCost && picked.length ? picked.slice(0, amount()) : host.overlay.slice(0, amount());
       events.push(...detach(s, ctx.source, list));
       break;
     }

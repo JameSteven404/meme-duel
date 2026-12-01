@@ -1,4 +1,4 @@
-import { continueActivation, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
+import { continueActivation, costNeedsPrompt, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
@@ -58,7 +58,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(key);
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
-  const costPending = !!eff.cost?.some(a => a.target?.select === 'chosen'); // hỏi prompt 'cost' trong continueActivation
+  const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
   const events: GameEvent[] = costPending ? [] : payCost(s, t.uid, p, eff, []);
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: kind, player: p, card: t.uid, from: c.zone });

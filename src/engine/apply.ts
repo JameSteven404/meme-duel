@@ -8,6 +8,7 @@ import { isLegal } from './legal';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
 import { startSynchro, synchroStep } from './synchro';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
+import { startXyz, xyzStep } from './xyz';
 import { buildTriggerChain, checkSpecialWin, collectTriggers, lastStepStart, respondTrigger } from './triggers';
 import { checkWin } from './win';
 import { moveCard } from './zones';
@@ -51,7 +52,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = declareAttack(s, p, a.attacker, a.target);
       break;
     case 'extraSummon':
-      events = startSynchro(s, p, a.uid); // isLegal chỉ cho method 'synchro' (Xyz ở Task 4)
+      events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
       break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
@@ -137,10 +138,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'ritualMonster':
     case 'materials':
     case 'zone': {
-      if (s.pendingExtra) { // thủ tục gốc Synchro (không có chain)
+      if (s.pendingExtra) { // thủ tục gốc Synchro/Xyz (không có chain)
         if (pr.kind === 'materials') s.pendingExtra.materials = choice;
         else s.pendingExtra.zone = choice[0];
-        return synchroStep(s);
+        return s.pendingExtra.method === 'synchro' ? synchroStep(s) : xyzStep(s);
       }
       const pick = (s.resolving!.pick ??= {});
       if (pr.kind === 'fusionMonster' || pr.kind === 'ritualMonster') pick.monster = choice[0];

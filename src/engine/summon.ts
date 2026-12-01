@@ -1,5 +1,6 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
+import { defOf } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
 
@@ -8,7 +9,7 @@ export function tributesNeeded(level: number): 0 | 1 | 2 {
 }
 
 const fail = (msg: string): never => { throw new IllegalActionError(msg); };
-const name = (s: GameState, uid: number) => s.db[s.cards[uid].defId].name;
+const name = (s: GameState, uid: number) => defOf(s, uid).name; // token không có trong db
 
 function ownFieldMonster(s: GameState, p: PlayerId, uid: number): CardInst {
   const c = s.cards[uid];

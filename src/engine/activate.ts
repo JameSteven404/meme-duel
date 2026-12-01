@@ -53,6 +53,17 @@ const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
 const costSpec = (eff: EffectDef): TargetSpec | undefined => eff.cost?.find(a => a.target?.select === 'chosen')?.target;
 
+/** Số nguyên liệu cost detachMaterial cần tháo khi phải hỏi chọn (lá có nhiều hơn số đó), không thì undefined. */
+function detachChoice(s: GameState, uid: number, eff: EffectDef): number | undefined {
+  const a = eff.cost?.find(c => c.type === 'detachMaterial' && !c.target);
+  const n = a ? (a.count ?? 1) : 0;
+  return a && s.cards[uid].overlay.length > n ? n : undefined;
+}
+
+/** Cost cần hỏi người chơi chọn lá (prompt 'cost') trước khi trả. */
+export const costNeedsPrompt = (s: GameState, uid: number, eff: EffectDef): boolean =>
+  !!costSpec(eff) || detachChoice(s, uid, eff) !== undefined;
+
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
 function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false): number[] {
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
@@ -141,7 +152,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(`${def.id}:${effectIndex}`);
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
-  const costPending = !!costSpec(eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
+  const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: kind, player: p, card: uid, from });
@@ -176,8 +187,12 @@ export function continueActivation(s: GameState): void {
     const options = candidates(s, p, t.filter ?? {}, link.uid, kind === 'target' && summons(eff, link.mode));
     return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
   };
-  const cost = costSpec(eff);
-  if (cost && link.costPending) return choose('cost', cost);
+  if (link.costPending) {
+    const cost = costSpec(eff);
+    if (cost) return choose('cost', cost);
+    const n = detachChoice(s, link.uid, eff)!;
+    return ask('cost', [...s.cards[link.uid].overlay], n, n); // chọn nguyên liệu cần tháo
+  }
   if (eff.modes && link.mode === undefined) {
     const modes = modeOptions(s, p, link.uid, eff);
     return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);
