@@ -1,22 +1,18 @@
 // Mô phỏng cân đối kinh tế (DESIGN.md mục 5): người chơi ~1 giờ/ngày, dùng mã thật của ví và gacha.
 import { describe, expect, it } from 'vitest';
-import { buildCatalog, type GachaCard } from '../../src/ui/gacha/catalog';
+import { buildCatalog, systemNames, type GachaCard } from '../../src/ui/gacha/catalog';
 import * as G from '../../src/ui/gacha/gacha';
 import * as W from '../../src/economy/wallet';
 import { withGachaSave } from '../../src/economy/gacha-bridge';
-// Toàn kho (~1340 lá, 38 hệ) đọc giống design/catalog.ts. Gacha hiện mới bày pack cho 5 set + 9 hệ đầu;
-// ở đây dựng pack hệ cho mọi hệ đủ lớn để đo trước khi gacha mở thêm.
+// Toàn kho (~1340 lá) đọc giống design/gacha/main.ts; pack hệ lấy đúng từ G.packsFor (mọi hệ ≥12 lá).
 const MD = import.meta.glob<string>(['../../docs/card-list-v1.md', '../../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
 const SC = import.meta.glob<string>('../../docs/balance/scores-*.md', { query: '?raw', import: 'default', eager: true });
-const catalog = buildCatalog(
-  Object.entries(MD).map(([p, md]) => ({ set: p.includes('card-list-v1') ? 'v1' : 'exp-' + p.match(/expansion-(\w+)\.md/)![1], md })),
-  Object.values(SC),
-);
-const tagCount: Record<string, number> = {};
-for (const c of catalog) for (const t of c.tags) tagCount[t] = (tagCount[t] ?? 0) + 1;
-/** Hệ có ít nhất 20 lá (bỏ nhóm phụ như Bị Phong Ấn, Doraemon). */
-const HE = Object.keys(tagCount).filter((t) => tagCount[t] >= 20).sort((a, b) => tagCount[b] - tagCount[a]);
-const packOf = (tag: string): G.PackDef => G.PACKS.find((p) => p.id === 'he:' + tag) ?? { id: 'he:' + tag, name: tag, blurb: '', hue: 0, filter: (c) => c.tags.includes(tag) };
+const files = Object.entries(MD).map(([p, md]) => ({ set: p.includes('card-list-v1') ? 'v1' : 'exp-' + p.match(/expansion-(\w+)\.md/)![1], md }));
+const catalog = buildCatalog(files, Object.values(SC));
+const PACKS = G.packsFor(catalog, systemNames(files.map((f) => f.md)));
+/** Hệ có pack riêng và ít nhất 20 lá (bỏ mini-hệ). */
+const HE = PACKS.filter((p) => p.id.startsWith('he:')).map((p) => p.id.slice(3)).filter((t) => catalog.filter(PACKS.find((p) => p.id === 'he:' + t)!.filter).length >= 20);
+const packOf = (tag: string): G.PackDef => PACKS.find((p) => p.id === 'he:' + tag)!;
 const isExtra = (c: GachaCard) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');
 
 /** Rng tất định (mulberry32). */

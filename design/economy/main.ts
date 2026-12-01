@@ -1,7 +1,7 @@
 // Demo kinh tế: Ví / Nhiệm vụ / Duel Pass / Cửa hàng. Ví thật ở src/economy, mở pack dùng thẳng mã của phiên gacha.
 import '../base.css';
 import './economy.css';
-import { buildCatalog, type GachaCard } from '../../src/ui/gacha/catalog';
+import { buildCatalog, systemNames, type GachaCard } from '../../src/ui/gacha/catalog';
 import * as G from '../../src/ui/gacha/gacha';
 import { playOpening, renderPack } from '../../src/ui/gacha/open';
 import * as W from '../../src/economy/wallet';
@@ -13,17 +13,14 @@ import {
   type CosmeticDef, type Currency, type Reward,
 } from '../../src/economy/content';
 import v1 from '../../docs/card-list-v1.md?raw';
-import e1 from '../../docs/cards/expansion-01.md?raw';
-import e2 from '../../docs/cards/expansion-02.md?raw';
-import e3 from '../../docs/cards/expansion-03.md?raw';
-import e4 from '../../docs/cards/expansion-04.md?raw';
 import s1 from '../../docs/balance/scores-v1.md?raw';
 import s2 from '../../docs/balance/scores-expansion.md?raw';
 
-const catalog = buildCatalog(
-  [{ set: 'v1', md: v1 }, { set: 'exp-01', md: e1 }, { set: 'exp-02', md: e2 }, { set: 'exp-03', md: e3 }, { set: 'exp-04', md: e4 }],
-  [s1, s2],
-);
+// Cả kho, đọc giống design/gacha/main.ts; pack lấy từ G.packsFor (Gói Tổng Hợp + mọi hệ ≥12 lá).
+const exp = import.meta.glob<string>('../../docs/cards/expansion-*.md', { query: '?raw', import: 'default', eager: true });
+const files = [{ set: 'v1', md: v1 }, ...Object.keys(exp).sort().map((p) => ({ set: p.replace(/.*expansion-(.+)\.md$/, 'exp-$1'), md: exp[p]! }))];
+const catalog = buildCatalog(files, [s1, s2]);
+const PACKS = G.packsFor(catalog, systemNames(files.map((f) => f.md)));
 
 const store = (() => { try { return localStorage; } catch { return null; } })();
 // Đồng hồ giả để thử reset ngày/tuần: "Qua ngày mới" cộng thêm 1 ngày.
@@ -144,7 +141,7 @@ const packMount = new Map<string, GachaCard | undefined>();
 
 function shopView() {
   const pity = gsave.pity;
-  const packs = G.PACKS.map((p) => `<div class="panel ec-pack" data-packslot="${p.id}"><b>${esc(p.name)}</b><p>${esc(p.blurb)}</p>
+  const packs = PACKS.map((p) => `<div class="panel ec-pack" data-packslot="${p.id}"><b>${esc(p.name)}</b><p>${esc(p.blurb)}</p>
     <button class="btn btn--primary btn--sm" data-buy="${p.id}" ${s.bal.like < G.PACK_PRICE ? 'disabled' : ''}>Mở · ${G.PACK_PRICE} 👍</button></div>`).join('');
   const cos = COSMETICS.map((c) => {
     const own = s.owned.includes(c.id), on = s.equipped[c.kind] === c.id;
@@ -156,7 +153,7 @@ function shopView() {
       <div class="info"><b>${esc(c.name)}</b><span class="ec-note" style="margin:0">${COSMETIC_KIND[c.kind]}</span>${action}</div></div>`;
   }).join('');
   queueMicrotask(() => {
-    for (const p of G.PACKS) {
+    for (const p of PACKS) {
       if (!packMount.has(p.id)) packMount.set(p.id, featured(p));
       body.querySelector(`[data-packslot="${p.id}"]`)?.prepend(renderPack(p, packMount.get(p.id)));
     }
@@ -209,7 +206,7 @@ root.addEventListener('click', async (e) => {
   } else if (d.cos) toast(W.buyCosmetic(s, d.cos, t) ? 'Đã mua, đi flex thôi!' : 'Không đủ Điểm Flex.');
   else if (d.equip) W.equip(s, d.equip);
   else if (d.buy) {
-    const p = G.PACKS.find((x) => x.id === d.buy)!;
+    const p = PACKS.find((x) => x.id === d.buy)!;
     const pulls = withGachaSave(s, gsave, 'Mở ' + p.name, t, () => G.openPack(gsave, p, catalog), 'pack');
     if (!pulls) { toast('Không đủ Like. Đấu thêm vài trận nhé!'); return; }
     persist(); render();

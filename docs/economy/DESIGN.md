@@ -109,7 +109,7 @@ Mức trần một ngày (chạm trần trận + mọi nhiệm vụ): khoảng 4
 
 Mô phỏng ở `tests/economy/balance.test.ts`, dùng đúng mã ví và mã gacha (openPack, pity, finish, phá lá dư, chế): mỗi ngày chơi như mục 4, tiêu hết Like vào pack của hệ mình, phá lá dư, rồi dùng Bụi chế lá còn thiếu (UR trước). Mỗi hệ chạy 5 seed, lấy trung vị.
 
-Rà lại theo **kho hiện tại: 1341 lá** (86 UR / 331 SR / 429 R / 495 N), đọc toàn bộ `docs/card-list-v1.md` + `docs/cards/expansion-*.md` như trang catalog. Có **36 hệ đủ 20 lá trở lên**. Gacha hiện mới bày pack cho 9 hệ đầu, nên test tự dựng pack hệ (lọc theo tag) cho 27 hệ còn lại.
+Rà lại theo **kho hiện tại: 1341 lá** (86 UR / 331 SR / 429 R / 495 N), đọc toàn bộ `docs/card-list-v1.md` + `docs/cards/expansion-*.md` như trang catalog. Có **36 hệ đủ 20 lá trở lên**. Pack lấy đúng từ `G.packsFor` của gacha (Gói Tổng Hợp + pack mọi hệ ≥12 lá, commit f5b16d9); bộ khởi đầu theo luật mới tặng tối đa 2 lá Extra SR (d6e895c).
 
 **Hệ lớn (≥45 lá):**
 
@@ -117,23 +117,23 @@ Rà lại theo **kho hiện tại: 1341 lá** (86 UR / 331 SR / 429 R / 495 N), 
 |---|---|---|---|---|
 | Ai Hỏi | 12 | 67 | 55 | 20 / 4 |
 | Sinh Viên | 10 | 61 | 49 | 18 / 3 |
-| Lật Kèo | 8 | 51 | 47 | 16 / 3 |
+| Lật Kèo | 9 | 57 | 47 | 16 / 3 |
 | Cà Khịa | 6 | 43 | 55 | 8 / 5 |
 | Tổng Tài | 6 | 43 | 47 | 12 / 3 |
 | Brainrot | 6 | 43 | 46 | 9 / 4 |
 | Hội Anh Em | 5 | 36 | 55 | 14 / 1 |
 | Mèo Meme | 5 | 36 | 48 | 12 / 3 |
-| Toang | 3 | 28 | 64 | 10 / 2 |
-| Khối | 2 | 25 | 51 | 10 / 4 |
+| Toang | 4 | 33 | 64 | 10 / 2 |
+| Khối | 3 | 28 | 51 | 10 / 4 |
 | **Trung vị** | **6** | | | |
 
-**Hệ nhỏ (23–39 lá, 26 hệ: F1, 500 Bros, Ngọt, VTuber, Mixi, One Piece, Naruto, JoJo, Pokémon, Chiikawa…):** trung vị **0 ngày**, chậm nhất 4 ngày (F1, Pokémon). Hệ nhỏ chỉ có 3–13 SR và 1–5 UR. Bộ khởi đầu của gacha lại tặng mọi lá Extra không UR, nên phần lớn SR của hệ đã có sẵn. Hệ nhỏ không đủ 40 lá Main, người chơi vẫn phải ghép lá ngoài hệ, nên xong sớm chấp nhận được. Đã báo phiên gacha (xem mục 9).
+**Hệ nhỏ (23–39 lá, 26 hệ: F1, 500 Bros, Ngọt, VTuber, Mixi, One Piece, Naruto, JoJo, Pokémon, Chiikawa…):** trung vị **0 ngày**, chậm nhất 4 ngày (F1). Hệ nhỏ chỉ có 3–13 SR và 1–5 UR. Giới hạn Extra SR trong bộ khởi đầu không đổi kết quả: nguyên nhân là ngày 0 đã mở ~16 pack (1000 Like quà người mới + thưởng ngày đầu) vào một pool chỉ ~25 lá, lá trùng phá ra đủ Bụi chế phần còn thiếu. Hệ nhỏ không đủ 40 lá Main, người chơi vẫn phải ghép lá ngoài hệ, nên xong sớm chấp nhận được.
 
 Ngày 0 là ngày tải game.
 
 - **UR đầu tiên:** ngay ngày 0 ở mọi hệ: 10 pack đầu đã chạm pity UR (20 pack) hoặc trúng tỉ lệ 2,5%. Chế riêng 1 UR (800 Bụi) bằng Bụi từ phá lá dư mất khoảng 3–5 ngày.
 - Hệ lớn hoàn chỉnh trong **2–12 ngày**, trung vị 6: vẫn đúng mức "nhẹ ~1 tuần". Ai Hỏi lâu nhất vì có tới 20 SR. Không đổi mức thưởng.
-- **Cả kho** (1341 lá, Main 3 bản, Extra 1 bản) khi mở pack toàn kho: **32% sau 30 ngày, 67% sau 90 ngày, 91% sau 180 ngày, đủ hết ở ngày ~315**. Đó là mục tiêu dài hạn cho người thích sưu tầm. Đủ rồi thì Bụi dư đổi sang Điểm Flex (mục 3).
+- **Cả kho** (1341 lá, Main 3 bản, Extra 1 bản) khi mở pack toàn kho: **32% sau 30 ngày, 68% sau 90 ngày, 91% sau 180 ngày, đủ hết ở ngày ~311**. Đó là mục tiêu dài hạn cho người thích sưu tầm. Đủ rồi thì Bụi dư đổi sang Điểm Flex (mục 3).
 - Test sẽ đỏ nếu sau này ai chỉnh số làm trung vị hệ lớn ra ngoài 4–10 ngày, có hệ nào quá 14 ngày, UR đầu tiên chậm hơn 2 ngày, tháng đầu sưu tầm được ≥50% kho, hoặc đủ kho trước 4 tháng.
 
 ## 6. Chống lạm phát
@@ -209,7 +209,7 @@ toast(settlementText(r)); // "+20 👍 Like · +40 XP Pass" hoặc lý do không
 
 Phiên gacha đã theo mức thưởng của economy (commit 7c4a94a), nên hai dòng đầu bảng giờ đã khớp.
 
-**Việc của gacha khi kho lên 1341 lá (đã nhắn):** pack mới có cho 5 đợt đầu và 9 hệ đầu; 27 hệ mới (Khối, F1, 500 Bros, Ngọt…) chưa có pack hệ. Bộ khởi đầu tặng mọi lá Extra không UR, nên với hệ nhỏ người chơi có gần đủ SR ngay ngày 0 (mục 5).
+**Kho 1341 lá:** gacha đã có pack cho mọi hệ ≥12 lá (f5b16d9) và giới hạn Extra SR trong bộ khởi đầu (d6e895c). Màn Cửa hàng của economy dùng `G.packsFor` nên hiện đủ 38 pack.
 
 Màn gacha riêng (`design/gacha/`) vẫn đọc `likes` trong save của nó. Sau khi mở pack ở màn Ví, save gacha đã được chép số dư mới, nhưng thưởng trận cộng ở màn Ví thì màn gacha chỉ thấy sau lần mở pack tiếp theo. Khi phiên gacha đổi sang đọc ví thì hết lệch.
 
