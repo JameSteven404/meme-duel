@@ -29,7 +29,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 | TN7 | O Algo Keys | Brainrot `do` · **Tag:** `ai-hoi` | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tung 3 đồng xu. Mỗi mặt ngửa làm quái tấn công -500 ATK tới hết lượt ("chìa khoá rơi trúng đầu"). Lá này cũng là lá Ai Hỏi. **Liên kết Brainrot × Ai Hỏi.** | Video AI "O Algo" nói "keys" rồi bị chìa khoá rơi trúng, trend **tháng 11/2026**, sau đó nhập với "Jupiter Incident 2011" [S6] |
 | TN8 | Remember November 2026 Is Coming | Trung lập | Phép Duy trì | — | Khi kích hoạt: chọn tối đa 2 lá trong mộ của bạn. Ở Standby Phase thứ 2 của bạn kể từ khi kích hoạt: thêm các lá đó lên tay, rồi gửi lá này xuống mộ ("lời tiên tri đã thành sự thật"). | Meme gấu Bắc Cực AI "Remember November 2026" (gốc 2023), hồi sinh mạnh trong chính tháng **11/2026** [S7] |
 | TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | Q | L4 1200/2000 | Lá này không thể tấn công ở lượt được triệu hồi. Khi lá này ở thế thủ và bị tấn công: quái đã tấn công nó không thể tấn công ở lượt kế tiếp của đối thủ ("ăn no quá lây cơn buồn ngủ"). | Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] |
-| TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | Phép Thường | — | Cho đối thủ xem tay bạn ("ra phố gặp fan"). Chọn 1 quái trong bộ, cho đối thủ xem ("nghe trước bài mới"), rồi xáo bộ và đặt lá đó lên đầu bộ. | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. |
+| TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | Phép Thường | — | Chọn 1 quái trong bộ, cho đối thủ xem ("ra phố cho fan nghe trước bài mới"), rồi xáo bộ, đặt lá đó lên đầu bộ và bốc 1 lá. | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. |
 | TN11 | Được Rồi Đi Thôi | Hội AE | Phép Nhanh | — | Chỉ dùng ở Main Phase 2 của bạn: quay lại Battle Phase; trong lần này chỉ các quái Hội AE chưa tấn công ở lượt này mới được tấn công. | Câu rap trong bản hợp tác *Siren* với tlinh, gây sốt mạng xã hội khoảng **28/11/2026** [S11] |
 | TN12 | Một Ngày Trăm Họ, Một Đời Đôi Ta | Tổng Tài | Phép Nhanh | — | Chọn 2 quái của bạn. Tới hết lượt kế tiếp của đối thủ: nếu một trong hai bị phá, quái còn lại +1000 ATK và không bị phá trong thời gian còn lại của hiệu ứng. | Trend chụp ảnh cưới lan rộng từ đầu tháng 11, Tuổi Trẻ đưa vào loạt trend tuần **13/11/2026** [S12] *(nổi trước 16/11 nhưng vẫn đang nóng)* |
 | TN13 | Thả Tim Bằng Cơ Bắp | Trung lập | Q | L4 1700/900 | 1 lần/lượt: trả 500 LP; lá này +1000 ATK tới hết lượt ("gồng"). | Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận **13/11/2026** [S12] |
@@ -39,7 +39,6 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 ## Lá mình lo bị quá mạnh
 - **TN5:** đã giới hạn: chỉ không bị phá bởi hiệu ứng, vẫn chết khi chiến đấu.
 - **TN15:** lá Bẫy Phản luôn được lợi: đối thủ chọn vế nào cũng có lợi cho bạn.
-- **TN2 + TN1:** TN1 tự tìm thêm quái Hội AE; TN2 cho nó +300 ATK và đánh 2 lần.
 
 ## Action engine cần thêm (ngoài các file trước)
 
