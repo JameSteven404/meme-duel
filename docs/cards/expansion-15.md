@@ -93,7 +93,6 @@ Ngày: 2026-12-01 · Phiên: card-expansion-one-piece · Tổng: **35 lá** (30 
 | counter `bounty` (+100 ATK mỗi counter) | toàn hệ | Counter có hiệu ứng chỉ số tĩnh. |
 | `upgradeLinkSummon` (1 nguyên liệu có đủ counter, chuyển counter) | OP-E2, OP-E3 | Giống Rank-Up nhưng cho Link. |
 | `materials.distinctNames` | mọi Link `one-piece` | Nguyên liệu phải khác tên. |
-| `countsAsMaterials: 2` | OP15 | Một quái được tính bằng 2 nguyên liệu khác tên. |
 | static `afraidOfWater` (Sợ nước) | OP15, OP16 | Khi chiến đấu với quái Nước, tắt hiệu ứng trang bị và -500 ATK. |
 | `oneEquipPerTag` (`trai-ac-quy`) | OP15, OP16 | Gắn trái thứ hai thì phá quái. |
 | condition `distinctNames` theo tag `mu-rom` | OP7, OP21, Link | Đã có ở expansion-09; mở rộng sang filter theo tag. |
