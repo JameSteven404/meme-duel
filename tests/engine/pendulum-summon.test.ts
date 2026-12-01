@@ -149,8 +149,21 @@ test('P1 úp y-kien-hay vô hiệu lần triệu hồi Pendulum 2 quái → cả
   expect(s.cards[mf]).toMatchObject({ zone: 'extra', faceUp: true });
   expect(all.filter(e => e.type === 'destroyed').map(e => e.card)).toEqual(expect.arrayContaining([vt, mf]));
   expect(all.some(e => e.type === 'pendulumSummoned')).toBe(false);
-  expect(s.players[0].pendulumSummonsThisTurn).toBe(1);
+  expect(s.players[0]).toMatchObject({ pendulumSummonsThisTurn: 1, specialSummonsThisTurn: 0 }); // bị vô hiệu: lượt Pendulum đã dùng, nhưng không tính Special Summon
   expect(canPS(s)).toBe(false);
+});
+
+test('P1 có y-kien-hay nhưng bỏ qua → triệu hồi Pendulum 2 quái thành công, tính đúng một Special Summon', () => {
+  let s = scenario({ turn: 3, p0: { stz: [{ id: 'quay-xe' }, null, null, null, { id: 'toi-cong-chuyen' }],
+    hand: ['vo-tri', 'mission-failed'] },
+  p1: { stz: [null, { id: 'y-kien-hay', set: true, setTurn: 2 }] } });
+  const [vt, mf] = [uid(s, 0, 'hand', 0), uid(s, 0, 'hand', 1)];
+  s = pick(pick(pick(pick(act(s, 0, summon), vt), 0), mf), 1);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
+  expect(s.players[0].specialSummonsThisTurn).toBe(0); // chưa thành công thì chưa tính
+  s = passAll(s);
+  expect(s.cards[vt].zone).toBe('mmz');
+  expect(s.players[0]).toMatchObject({ pendulumSummonsThisTurn: 1, specialSummonsThisTurn: 1 });
 });
 
 test('lựa chọn không có trong options, pendulumSummon ở Battle Phase hoặc khi chain chưa xong → IllegalActionError', () => {

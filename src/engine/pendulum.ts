@@ -122,10 +122,9 @@ export function pendulumStep(s: GameState, done = false): GameEvent[] {
       { type: 'pendulumSummoned', player: p, card: uid, from });
   }
   s.players[p].pendulumSummonsThisTurn++;
-  s.players[p].specialSummonsThisTurn++; // một lần triệu hồi cho cả nhóm
   s.log.push(`Người chơi ${p + 1} Triệu hồi Pendulum ${x.picks.map(m => defOf(s, m.uid).name).join(', ')}.`);
   const [first, ...rest] = x.picks;
-  const events = summonWindow(s, p, first.uid, ev, { group: rest.map(m => ({ uid: m.uid, seq: s.cards[m.uid].moveSeq })) });
+  const events = summonWindow(s, p, first.uid, ev, { countSpecial: true, group: rest.map(m => ({ uid: m.uid, seq: s.cards[m.uid].moveSeq })) });
   if (!s.pendingSummon) s.eventsThisStep = events; // như synchroStep: đối thủ phản hồi được việc triệu hồi
   return events;
 }

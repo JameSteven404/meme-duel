@@ -86,6 +86,8 @@ export interface GameState {
    *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn.
    *  group: các quái khác được triệu hồi cùng lúc (Pendulum); vô hiệu thì phá cả nhóm. */
   pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true;
+    /** Đếm một Special Summon khi thành công nhưng không đánh dấu luật Nomi (Pendulum: cả nhóm là một lần). */
+    countSpecial?: true;
     group?: { uid: number; seq: number }[] } | null;
   /** Triệu hồi Pendulum đang chọn quái: picks đã chọn (uid + ô), current: quái đang chờ chọn ô. */
   pendingPendulum?: { player: PlayerId; picks: { uid: number; zone: number }[]; current?: number };

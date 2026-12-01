@@ -57,7 +57,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
  * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
  */
 export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[],
-  extra: { before?: GameEvent[]; special?: true; group?: { uid: number; seq: number }[] } = {}): GameEvent[] {
+  extra: { before?: GameEvent[]; special?: true; countSpecial?: true; group?: { uid: number; seq: number }[] } = {}): GameEvent[] {
   const opp = (1 - p) as PlayerId;
   // Nhóm (Pendulum) được triệu hồi cùng lúc: mỗi quái một event summoning, chung một bước.
   const summoning: GameEvent[] = [uid, ...(extra.group ?? []).map(m => m.uid)]
@@ -80,10 +80,9 @@ const oneStep = (ev: GameEvent[]): GameEvent[] => ev.map((e, i) => (i ? e : { ..
 
 /** Triệu hồi thành công: thủ tục gốc từ Extra Deck thì đánh dấu luật Nomi và đếm Special Summon. */
 function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): GameEvent[] {
-  if (ps.special) {
-    s.cards[ps.uid].properlySummoned = true;
-    s.players[s.cards[ps.uid].controller].specialSummonsThisTurn++;
-  }
+  if (ps.special) s.cards[ps.uid].properlySummoned = true;
+  // Người triệu hồi lấy từ event: quái đầu nhóm có thể đã rời chỗ trong lúc chờ.
+  if (ps.special || ps.countSpecial) s.players[ps.events[0]?.player ?? s.cards[ps.uid].controller].specialSummonsThisTurn++;
   return ps.events;
 }
 
