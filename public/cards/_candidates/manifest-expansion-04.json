@@ -1,0 +1,1352 @@
+{
+ "cards": [
+  {
+   "id": "doraemon-oi",
+   "code": "DO1",
+   "name": "\"Doraemon Ơi!\"",
+   "meme": "Câu Nobita mếu máo gọi Doraemon mỗi khi gặp chuyện [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "doraemon-oi",
+    "name": "\"Doraemon Ơi!\"",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh Nobita mếu máo gọi Doraemon (bản imgflip duy nhất là Doraemon khóc, ngược cảnh); fandom bị chặn, Wikipedia 429",
+   "failed": []
+  },
+  {
+   "id": "doraemon-luc-tui",
+   "code": "DO2",
+   "name": "Doraemon Lục Túi",
+   "meme": "Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "doraemon-luc-tui",
+    "name": "Doraemon Lục Túi",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được cảnh Doraemon lục túi lôi đồ (imgflip 'Doraemon pocket' chỉ là Doraemon cười, không thấy túi)",
+   "failed": []
+  },
+  {
+   "id": "nobita-ngu-trong-0-93-giay",
+   "code": "DO3",
+   "name": "Nobita Ngủ Trong 0,93 Giây",
+   "meme": "\"Kỷ lục\" ngủ 0,93 giây của Nobita [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "nobita-ngu-trong-0-93-giay",
+    "name": "Nobita Ngủ Trong 0,93 Giây",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh cảnh Nobita ngủ 0,93 giây",
+   "failed": []
+  },
+  {
+   "id": "cua-may-la-cua-tao",
+   "code": "DO4",
+   "name": "\"Của Mày Là Của Tao\"",
+   "meme": "Câu cửa miệng của Chaien: \"Của mày là của tao, của tao vẫn là của tao\" [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "cua-may-la-cua-tao",
+    "name": "\"Của Mày Là Của Tao\"",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Chaien (Jaian) bắt nạt bạn bè, câu cửa miệng trong Doraemon.",
+   "candidates": [
+    {
+     "file": "cua-may-la-cua-tao-1.webp",
+     "url": "https://i.imgflip.com/a1co1t.png",
+     "page": "https://imgflip.com/memetemplate/Angry-Takeshi-Goda",
+     "license": null,
+     "note": "Chaien nắm đấm quát tháo (anime 2005); có watermark BANDICAM/RTL, không có chữ câu nói",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42754,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "buoi-hoa-nhac-cua-chaien",
+   "code": "DO5",
+   "name": "Buổi Hoà Nhạc Của Chaien",
+   "meme": "Chaien hát dở tới mức cả xóm ngất [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "buoi-hoa-nhac-cua-chaien",
+    "name": "Buổi Hoà Nhạc Của Chaien",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh buổi hoà nhạc của Chaien",
+   "failed": []
+  },
+  {
+   "id": "xeko-khoe-do-choi-moi",
+   "code": "DO6",
+   "name": "Xeko Khoe Đồ Chơi Mới",
+   "meme": "Xeko khoe đồ, núp sau Chaien [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "xeko-khoe-do-choi-moi",
+    "name": "Xeko Khoe Đồ Chơi Mới",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Xeko (Suneo) hay khoe đồ trong Doraemon.",
+   "candidates": [
+    {
+     "file": "xeko-khoe-do-choi-moi-1.webp",
+     "url": "https://i.imgflip.com/8pound.jpg",
+     "page": "https://imgflip.com/memetemplate/Suneo-bragging",
+     "license": null,
+     "note": "Xeko nhắm mắt cười vênh váo kiểu khoe khoang (anime 1979, hơi mờ)",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15874,
+     "dupOf": null
+    },
+    {
+     "file": "xeko-khoe-do-choi-moi-2.webp",
+     "url": "https://i.imgflip.com/9llkjz.png",
+     "page": "https://imgflip.com/memetemplate/Suneo-san-youre-a-great-artist",
+     "license": null,
+     "note": "Xeko cười tự mãn cạnh Xuka; logo TV Asahi góc phải",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 562,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50196,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "canh-cua-than-ky",
+   "code": "DO7",
+   "name": "Cánh Cửa Thần Kỳ",
+   "meme": "Bảo bối \"Cánh cửa thần kỳ\" [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "canh-cua-than-ky",
+    "name": "Cánh Cửa Thần Kỳ",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Bảo bối Dokodemo Door trong Doraemon.",
+   "candidates": [
+    {
+     "file": "canh-cua-than-ky-1.webp",
+     "url": "https://filipiknow.net/wp-content/uploads/2013/06/anywhere-or-dokodemo-door-doraemon-gadget.jpg",
+     "page": "https://filipiknow.net/doraemon-gadgets/",
+     "license": null,
+     "note": "Doraemon mở Cánh cửa thần kỳ màu hồng, kèm 3 góc nhìn cửa; ảnh nhỏ dạng banner",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 182,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12882,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chong-chong-tre",
+   "code": "DO8",
+   "name": "Chong Chóng Tre",
+   "meme": "Bảo bối \"Chong chóng tre\" [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "chong-chong-tre",
+    "name": "Chong Chóng Tre",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Bảo bối Take-copter trong Doraemon.",
+   "candidates": [
+    {
+     "file": "chong-chong-tre-1.webp",
+     "url": "https://filipiknow.net/wp-content/uploads/2013/06/take-copter-doraemon-gadgets.jpg",
+     "page": "https://filipiknow.net/doraemon-gadgets/",
+     "license": null,
+     "note": "Nobita và Doraemon bay bằng chong chóng tre; ảnh nhỏ dạng banner",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 166,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11644,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "banh-mi-tri-nho",
+   "code": "DO9",
+   "name": "Bánh Mì Trí Nhớ",
+   "meme": "Bảo bối \"Bánh mì trí nhớ\", dùng để học bài [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "banh-mi-tri-nho",
+    "name": "Bánh Mì Trí Nhớ",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Bảo bối Anki-pan (bánh mì trí nhớ) trong Doraemon.",
+   "candidates": [
+    {
+     "file": "banh-mi-tri-nho-1.webp",
+     "url": "https://filipiknow.net/wp-content/uploads/2013/06/anki-pan-memory-bread-doraemon-gadget.jpg",
+     "page": "https://filipiknow.net/doraemon-gadgets/",
+     "license": null,
+     "note": "Tay Doraemon giơ lát bánh mì trí nhớ, nền hào quang",
+     "seen": true,
+     "context": null,
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11894,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "co-may-thoi-gian",
+   "code": "DO10",
+   "name": "Cỗ Máy Thời Gian",
+   "meme": "Cỗ máy thời gian trong ngăn kéo bàn học [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "co-may-thoi-gian",
+    "name": "Cỗ Máy Thời Gian",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh Cỗ máy thời gian (fandom 402/403, Wikipedia 429)",
+   "failed": []
+  },
+  {
+   "id": "den-pin-thu-nho",
+   "code": "DO11",
+   "name": "Đèn Pin Thu Nhỏ",
+   "meme": "Bảo bối \"Đèn pin thu nhỏ\" [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "den-pin-thu-nho",
+    "name": "Đèn Pin Thu Nhỏ",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh Đèn pin thu nhỏ",
+   "failed": []
+  },
+  {
+   "id": "banh-ran",
+   "code": "DO12",
+   "name": "Bánh Rán",
+   "meme": "Doraemon mê bánh rán (dorayaki) [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "banh-ran",
+    "name": "Bánh Rán",
+    "kind": "spell",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": "Doraemon mê dorayaki (bánh rán).",
+   "candidates": [
+    {
+     "file": "banh-ran-1.webp",
+     "url": "https://i.imgflip.com/8pu2gn.png",
+     "page": "https://imgflip.com/memetemplate/Dorayaki-Eater",
+     "license": null,
+     "note": "Doraemon há miệng đầy bánh rán, Nobita cầm bánh bên cạnh; watermark imgflip nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 500,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32716,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhom-ban-pho-nobita",
+   "code": "DO-E1",
+   "name": "Nhóm Bạn Phố Nobita",
+   "meme": "Nhóm bạn Nobita, Chaien, Xeko… [KĐ]",
+   "system": "1. Mini-hệ TÚI THẦN KỲ (Doraemon) — tag `doraemon`, Phép tag `bao-boi`",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "nhom-ban-pho-nobita",
+    "name": "Nhóm Bạn Phố Nobita",
+    "kind": "monster",
+    "tags": [
+     "doraemon",
+     "bao-boi"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh nhóm bạn đủ rõ (Wikipedia chỉ có ảnh lẻ Chaien 184x300; API 429)",
+   "failed": []
+  },
+  {
+   "id": "chan-ly-chi-co-mot",
+   "code": "CP22",
+   "name": "Chân Lý Chỉ Có Một",
+   "meme": "Câu \"Chân lý chỉ có một!\" (Thám tử lừng danh Conan) [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "chan-ly-chi-co-mot",
+    "name": "Chân Lý Chỉ Có Một",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Câu cửa miệng của Conan Edogawa trong Thám tử lừng danh Conan.",
+   "candidates": [
+    {
+     "file": "chan-ly-chi-co-mot-1.webp",
+     "url": "https://i.imgflip.com/1q7igv.jpg",
+     "page": "https://imgflip.com/memetemplate/detective-conan",
+     "license": null,
+     "note": "Conan chỉ tay về phía trước, tư thế kinh điển 'Chân lý chỉ có một', nền trắng",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 703,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32658,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "than-chet-hoc-sinh-tieu-hoc",
+   "code": "CP23",
+   "name": "Thần Chết Học Sinh Tiểu Học",
+   "meme": "Meme \"Conan đi đâu cũng có án\" [KĐ]",
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "than-chet-hoc-sinh-tieu-hoc",
+    "name": "Thần Chết Học Sinh Tiểu Học",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh meme 'Conan đi đâu cũng có án' đúng ý",
+   "failed": []
+  },
+  {
+   "id": "anh-phan-than",
+   "code": "CP24",
+   "name": "Ảnh Phân Thân",
+   "meme": "\"Kage Bunshin\" (Naruto) [KĐ]",
+   "system": "Hội Anh Em",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "anh-phan-than",
+    "name": "Ảnh Phân Thân",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Kage Bunshin no Jutsu của Naruto.",
+   "candidates": [
+    {
+     "file": "anh-phan-than-1.webp",
+     "url": "https://i.imgflip.com/4sic9o.png",
+     "page": "https://imgflip.com/memetemplate/naruto-kage-bunshin-no-jutsu-shadow-clone",
+     "license": null,
+     "note": "Hàng chục phân thân Naruto cùng tung Rasengan trên trời",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 575,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 119548,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chay-kieu-naruto",
+   "code": "CP25",
+   "name": "Chạy Kiểu Naruto",
+   "meme": "\"Naruto run\" [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "chay-kieu-naruto",
+    "name": "Chạy Kiểu Naruto",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Kiểu chạy tay duỗi ra sau của ninja trong Naruto.",
+   "candidates": [
+    {
+     "file": "chay-kieu-naruto-1.webp",
+     "url": "https://i.imgflip.com/36i7nk.jpg",
+     "page": "https://imgflip.com/memetemplate/Naruto-Run",
+     "license": null,
+     "note": "Naruto chạy nghiêng người, hai tay duỗi ra sau; chữ credit tiếng Nhật mờ ở góc dưới",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53936,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thuat-thuyet-giao",
+   "code": "CP26",
+   "name": "Thuật Thuyết Giáo",
+   "meme": "Meme \"Talk no Jutsu\" (Naruto) [KĐ]",
+   "system": "Cà Khịa",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "thuat-thuyet-giao",
+    "name": "Thuật Thuyết Giáo",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không có template 'Talk no Jutsu' trên imgflip; KYM bị chặn",
+   "failed": []
+  },
+  {
+   "id": "dieu-nhay-hop-the",
+   "code": "CP27",
+   "name": "Điệu Nhảy Hợp Thể",
+   "meme": "\"Fusion dance\" (Dragon Ball) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "dieu-nhay-hop-the",
+    "name": "Điệu Nhảy Hợp Thể",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Fusion Dance của Goten và Trunks trong Dragon Ball Z.",
+   "candidates": [
+    {
+     "file": "dieu-nhay-hop-the-1.webp",
+     "url": "https://i.imgflip.com/4intai.png",
+     "page": "https://imgflip.com/memetemplate/Fusion",
+     "license": null,
+     "note": "Goten và Trunks chạm ngón tay hợp thể, bên dưới là Gotenks",
+     "seen": true,
+     "context": null,
+     "width": 872,
+     "height": 852,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 76648,
+     "dupOf": null
+    },
+    {
+     "file": "dieu-nhay-hop-the-2.webp",
+     "url": "https://i.imgflip.com/51168k.jpg",
+     "page": "https://imgflip.com/memetemplate/Fusion-Dance",
+     "license": null,
+     "note": "3 khung hợp thể (bản lỗi ra Gotenks béo); watermark @ItsSamStone",
+     "seen": true,
+     "context": null,
+     "width": 1420,
+     "height": 1420,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 64896,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dau-than",
+   "code": "CP28",
+   "name": "Đậu Thần",
+   "meme": "\"Senzu bean\" (Dragon Ball) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "dau-than",
+    "name": "Đậu Thần",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Đậu thần Senzu hồi phục sức lực trong Dragon Ball.",
+   "candidates": [
+    {
+     "file": "dau-than-1.webp",
+     "url": "https://i.imgflip.com/anj8ak.jpg",
+     "page": "https://imgflip.com/memetemplate/Goku-Senzu-Bean",
+     "license": null,
+     "note": "Goku bị thương được đưa hạt đậu thần màu xanh",
+     "seen": true,
+     "context": null,
+     "width": 1242,
+     "height": 657,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47324,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kiem-si-lac-duong",
+   "code": "CP29",
+   "name": "Kiếm Sĩ Lạc Đường",
+   "meme": "Meme Zoro lạc đường (One Piece) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "kiem-si-lac-duong",
+    "name": "Kiếm Sĩ Lạc Đường",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh Zoro lạc đường (kết quả imgflip là Roblox / cảnh Zoro đẫm máu, sai meme)",
+   "failed": []
+  },
+  {
+   "id": "mr-bean-chep-bai",
+   "code": "CP30",
+   "name": "Mr. Bean Chép Bài",
+   "meme": "Cảnh Mr. Bean liếc bài thi của bạn [KĐ]",
+   "system": "Sinh Viên",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "mr-bean-chep-bai",
+    "name": "Mr. Bean Chép Bài",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Tập Mr. Bean 'The Exam' (1990), Mr. Bean liếc bài bạn.",
+   "candidates": [
+    {
+     "file": "mr-bean-chep-bai-1.webp",
+     "url": "https://i.imgflip.com/2mz24h.jpg",
+     "page": "https://imgflip.com/memetemplate/mr-bean-cheats-on-exam",
+     "license": null,
+     "note": "Mr. Bean (Rowan Atkinson) liếc sang bài thi người ngồi cạnh trong phòng thi",
+     "seen": true,
+     "context": null,
+     "width": 1020,
+     "height": 756,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45106,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "banana",
+   "code": "CP31",
+   "name": "Banana!",
+   "meme": "Minions la \"Banana!\" [KĐ]",
+   "system": "Hội Anh Em",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "banana",
+    "name": "Banana!",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Minions trong Despicable Me hay la 'Banana!'.",
+   "candidates": [
+    {
+     "file": "banana-1.webp",
+     "url": "https://i.imgflip.com/3p91z.jpg",
+     "page": "https://imgflip.com/memetemplate/Minion-Bananas",
+     "license": null,
+     "note": "Minion ôm nải chuối cười; ảnh quảng cáo có nhãn Chiquita trên chuối",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 363,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "den-do-den-xanh",
+   "code": "CP32",
+   "name": "Đèn Đỏ Đèn Xanh",
+   "meme": "Trò \"Đèn đỏ đèn xanh\" (Squid Game) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "den-do-den-xanh",
+    "name": "Đèn Đỏ Đèn Xanh",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Trò Đèn đỏ đèn xanh trong Squid Game (Netflix, 2021).",
+   "candidates": [
+    {
+     "file": "den-do-den-xanh-1.webp",
+     "url": "https://i.imgflip.com/5p7xag.jpg",
+     "page": "https://imgflip.com/memetemplate/Squid-Game",
+     "license": null,
+     "note": "Trên: người chơi áo xanh chạy; dưới: búp bê Young-hee và 2 lính hồng; logo Netflix",
+     "seen": true,
+     "context": null,
+     "width": 1368,
+     "height": 1338,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 115182,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "keo-duong-dalgona",
+   "code": "CP33",
+   "name": "Kẹo Đường Dalgona",
+   "meme": "Trò tách kẹo đường (Squid Game) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "keo-duong-dalgona",
+    "name": "Kẹo Đường Dalgona",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Trò tách kẹo đường dalgona trong Squid Game.",
+   "candidates": [
+    {
+     "file": "keo-duong-dalgona-1.webp",
+     "url": "https://i.imgflip.com/9fn4p3.png",
+     "page": "https://imgflip.com/memetemplate/dalgona",
+     "license": null,
+     "note": "Template 3 ô kẹo dalgona (tam giác, ô, hình khó), cột phải trống",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 20250,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-co-the-lam-ca-ngay",
+   "code": "CP34",
+   "name": "\"Tôi Có Thể Làm Cả Ngày\"",
+   "meme": "\"I can do this all day\" (Captain America) [KĐ]",
+   "system": "Lật Kèo",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "toi-co-the-lam-ca-ngay",
+    "name": "\"Tôi Có Thể Làm Cả Ngày\"",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Câu của Captain America (Captain America: Civil War).",
+   "candidates": [
+    {
+     "file": "toi-co-the-lam-ca-ngay-1.webp",
+     "url": "https://i.imgflip.com/328n9a.jpg",
+     "page": "https://imgflip.com/memetemplate/I-can-do-this-all-day",
+     "license": null,
+     "note": "Captain America đeo mặt nạ, phụ đề 'I can do this all day.'",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 432,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33764,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "avengers-tap-ket",
+   "code": "CP35",
+   "name": "Avengers, Tập Kết!",
+   "meme": "\"Avengers, assemble!\" [KĐ]",
+   "system": "Hội Anh Em",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "avengers-tap-ket",
+    "name": "Avengers, Tập Kết!",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Cảnh 'Avengers, assemble' trong Avengers: Endgame (2019).",
+   "candidates": [
+    {
+     "file": "avengers-tap-ket-1.webp",
+     "url": "https://i.imgflip.com/32o2ct.jpg",
+     "page": "https://imgflip.com/memetemplate/Avengers-Assemble",
+     "license": null,
+     "note": "Captain America đứng trước đội quân Avengers; ảnh nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 309,
+     "height": 163,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6834,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cu-tat-cua-nguoi-doi",
+   "code": "CP36",
+   "name": "Cú Tát Của Người Dơi",
+   "meme": "Meme \"Batman slapping Robin\" [KĐ]",
+   "system": "Cà Khịa",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "cu-tat-cua-nguoi-doi",
+    "name": "Cú Tát Của Người Dơi",
+    "kind": "trap",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Meme Batman tát Robin từ truyện tranh DC 1965.",
+   "candidates": [
+    {
+     "file": "cu-tat-cua-nguoi-doi-1.webp",
+     "url": "https://i.imgflip.com/9ehk.jpg",
+     "page": "https://imgflip.com/memetemplate/Batman-Slapping-Robin",
+     "license": null,
+     "note": "Template gốc Batman tát Robin, 2 bong bóng thoại trống",
+     "seen": true,
+     "context": null,
+     "width": 400,
+     "height": 387,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41264,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chung-ta-song-trong-mot-xa-hoi",
+   "code": "CP37",
+   "name": "Chúng Ta Sống Trong Một Xã Hội",
+   "meme": "\"We live in a society\" (meme Joker) [KĐ]",
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "chung-ta-song-trong-mot-xa-hoi",
+    "name": "Chúng Ta Sống Trong Một Xã Hội",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Meme Joker 'We live in a society'.",
+   "candidates": [
+    {
+     "file": "chung-ta-song-trong-mot-xa-hoi-1.webp",
+     "url": "https://i.imgflip.com/3ehduw.jpg",
+     "page": "https://imgflip.com/memetemplate/We-live-in-a-society",
+     "license": null,
+     "note": "Joker (Joaquin Phoenix) trên cầu thang, chữ 'WE LIVE IN A SOCIETY...'",
+     "seen": true,
+     "context": null,
+     "width": 888,
+     "height": 499,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87394,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ta-chon-nguoi",
+   "code": "CP38",
+   "name": "Ta Chọn Ngươi!",
+   "meme": "\"I choose you!\" (Pokémon) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "ta-chon-nguoi",
+    "name": "Ta Chọn Ngươi!",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Câu Ash ném Poké Ball trong anime Pokémon.",
+   "candidates": [
+    {
+     "file": "ta-chon-nguoi-1.webp",
+     "url": "https://i.imgflip.com/tzlyj.jpg",
+     "page": "https://imgflip.com/memetemplate/I-choose-you",
+     "license": null,
+     "note": "Ash ném Poké Ball, nền xanh tốc độ",
+     "seen": true,
+     "context": null,
+     "width": 599,
+     "height": 448,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21654,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vit-dau-dau",
+   "code": "CP39",
+   "name": "Vịt Đau Đầu",
+   "meme": "Psyduck ôm đầu (Pokémon) [KĐ]",
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "vit-dau-dau",
+    "name": "Vịt Đau Đầu",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Psyduck ôm đầu trong anime Pokémon.",
+   "candidates": [
+    {
+     "file": "vit-dau-dau-1.webp",
+     "url": "https://i.imgflip.com/1b9jvd.jpg",
+     "page": "https://imgflip.com/memetemplate/Psyduck",
+     "license": null,
+     "note": "Psyduck ôm đầu mắt ngơ ngác ở sân vận động; logo kênh nhỏ góc phải",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42634,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lai-that-bai-roi",
+   "code": "CP40",
+   "name": "Lại Thất Bại Rồi!",
+   "meme": "Team Rocket \"blasting off again\" (Pokémon) [KĐ]",
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "lai-that-bai-roi",
+    "name": "Lại Thất Bại Rồi!",
+    "kind": "trap",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Team Rocket bị đánh bay 'blasting off again' trong Pokémon.",
+   "candidates": [
+    {
+     "file": "lai-that-bai-roi-1.webp",
+     "url": "https://i.imgflip.com/6fnl66.png",
+     "page": "https://imgflip.com/memetemplate/Team-Rocket-Blasting-Off-Again",
+     "license": null,
+     "note": "Jessie, James, Meowth mắt xoắn ốc bị đánh bay",
+     "seen": true,
+     "context": null,
+     "width": 2048,
+     "height": 1536,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 46800,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "anh-mat-tu-than-cua-em-trai-tho-ong-nuoc",
+   "code": "CP41",
+   "name": "Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước",
+   "meme": "\"Luigi death stare\" [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "anh-mat-tu-than-cua-em-trai-tho-ong-nuoc",
+    "name": "Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Meme Luigi lườm khi vượt mặt trong Mario Kart 8 (2014).",
+   "candidates": [
+    {
+     "file": "anh-mat-tu-than-cua-em-trai-tho-ong-nuoc-1.webp",
+     "url": "https://i.imgflip.com/9d9yj.jpg",
+     "page": "https://imgflip.com/memetemplate/Luigi-Death-Stare",
+     "license": null,
+     "note": "Luigi lái kart, khung chụp màn hình TV, chất lượng thấp",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 343,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29900,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nah-i-d-win",
+   "code": "CP42",
+   "name": "\"Nah, I'd Win\"",
+   "meme": "\"Nah, I'd win\", Jujutsu Kaisen chương 221 [S1]",
+   "system": "Lật Kèo",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "nah-i-d-win",
+    "name": "\"Nah, I'd Win\"",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Gojo Satoru nói 'Nah, I'd win', Jujutsu Kaisen chương 221.",
+   "candidates": [
+    {
+     "file": "nah-i-d-win-1.webp",
+     "url": "https://i.imgflip.com/86ilgb.png",
+     "page": "https://imgflip.com/memetemplate/nah-id-win",
+     "license": null,
+     "note": "Khung manga Gojo cười, bong bóng 'NAH, I'D WIN.'",
+     "seen": true,
+     "context": null,
+     "width": 408,
+     "height": 498,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41164,
+     "dupOf": null
+    },
+    {
+     "file": "nah-i-d-win-2.webp",
+     "url": "https://i.imgflip.com/91hn6c.jpg",
+     "page": "https://imgflip.com/memetemplate/Nah-id-win-blank",
+     "license": null,
+     "note": "Bản lớn cùng trang manga, bong bóng thoại trống",
+     "seen": true,
+     "context": null,
+     "width": 1589,
+     "height": 2321,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 122916,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "banh-truong-lanh-dia",
+   "code": "CP43",
+   "name": "Bành Trướng Lãnh Địa",
+   "meme": "\"Domain Expansion\" (Jujutsu Kaisen) [S1]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "banh-truong-lanh-dia",
+    "name": "Bành Trướng Lãnh Địa",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Domain Expansion trong Jujutsu Kaisen.",
+   "candidates": [
+    {
+     "file": "banh-truong-lanh-dia-1.webp",
+     "url": "https://i.imgflip.com/8bibs3.jpg",
+     "page": "https://imgflip.com/memetemplate/Domain-expansion-infinite",
+     "license": null,
+     "note": "Gojo mở lãnh địa, Itadori bên cạnh, nền vũ trụ tím",
+     "seen": true,
+     "context": null,
+     "width": 724,
+     "height": 542,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38778,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lui-vao-bui-cay",
+   "code": "CP44",
+   "name": "Lùi Vào Bụi Cây",
+   "meme": "Homer lùi vào bụi cây (The Simpsons) [KĐ]",
+   "system": "Ai Hỏi",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "lui-vao-bui-cay",
+    "name": "Lùi Vào Bụi Cây",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Homer Simpson lùi vào bụi cây (The Simpsons).",
+   "candidates": [
+    {
+     "file": "lui-vao-bui-cay-1.webp",
+     "url": "https://i.imgflip.com/9yed5.jpg",
+     "page": "https://imgflip.com/memetemplate/Homer-Simpson-in-Bush---Large",
+     "license": null,
+     "note": "4 khung Homer lùi dần vào bụi cây",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 543,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30930,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wubba-lubba-dub-dub",
+   "code": "CP45",
+   "name": "Wubba Lubba Dub Dub",
+   "meme": "Câu cửa miệng của Rick (Rick and Morty), nghĩa là \"tôi đang rất đau khổ\" [KĐ]",
+   "system": "Toang",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "wubba-lubba-dub-dub",
+    "name": "Wubba Lubba Dub Dub",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Câu cửa miệng của Rick Sanchez trong Rick and Morty.",
+   "candidates": [
+    {
+     "file": "wubba-lubba-dub-dub-1.webp",
+     "url": "https://i.imgflip.com/5kki1k.jpg",
+     "page": "https://imgflip.com/memetemplate/Wubba-Lubba-Dub-Dub",
+     "license": null,
+     "note": "Rick giơ hai tay cười điên; ảnh nhỏ, không có chữ câu nói",
+     "seen": true,
+     "context": null,
+     "width": 298,
+     "height": 169,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15028,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gau-mac-vest",
+   "code": "CP46",
+   "name": "Gấu Mặc Vest",
+   "meme": "Meme \"Tuxedo Winnie the Pooh\" [KĐ]. Chỉ dùng bản \"bình thường vs sang chảnh\"; không dùng các biến thể chính trị.",
+   "system": "Tổng Tài",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "gau-mac-vest",
+    "name": "Gấu Mặc Vest",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Meme Tuxedo Winnie the Pooh (bình thường vs sang chảnh).",
+   "candidates": [
+    {
+     "file": "gau-mac-vest-1.webp",
+     "url": "https://i.imgflip.com/2ybua0.png",
+     "page": "https://imgflip.com/memetemplate/Tuxedo-Winnie-The-Pooh",
+     "license": null,
+     "note": "Template 2 khung: Pooh áo đỏ / Pooh mặc tuxedo, cột phải trống; bản không chính trị",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 582,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19830,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vai-tieng-sau",
+   "code": "CP47",
+   "name": "Vài Tiếng Sau…",
+   "meme": "Thẻ chuyển cảnh \"A few hours later…\" (SpongeBob) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "vai-tieng-sau",
+    "name": "Vài Tiếng Sau…",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Thẻ chuyển cảnh của narrator trong SpongeBob.",
+   "candidates": [
+    {
+     "file": "vai-tieng-sau-1.webp",
+     "url": "https://i.imgflip.com/7qi8t7.jpg",
+     "page": "https://imgflip.com/memetemplate/A-few-hours-later",
+     "license": null,
+     "note": "Thẻ 'A FEW HOURS LATER...' chữ đỏ nền tiki; ảnh nhỏ",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12568,
+     "dupOf": null
+    },
+    {
+     "file": "vai-tieng-sau-2.webp",
+     "url": "https://i.imgflip.com/9r01nh.png",
+     "page": "https://imgflip.com/memetemplate/three-hours-later",
+     "license": null,
+     "note": "Biến thể thẻ '3 HOURS LATER' nền tiki xanh",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 357,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66318,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oi-khong",
+   "code": "CP48",
+   "name": "Ôi Không…",
+   "meme": "Creeper \"Aw man\" (Minecraft) [KĐ]",
+   "system": "Trung lập",
+   "file": "expansion-04.md",
+   "view": {
+    "id": "oi-khong",
+    "name": "Ôi Không…",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Bài nhạc chế Minecraft 'Revenge' với câu 'Creeper… aw man'.",
+   "candidates": [
+    {
+     "file": "oi-khong-1.webp",
+     "url": "https://i.imgflip.com/15f1vn.jpg",
+     "page": "https://imgflip.com/memetemplate/Minecraft-Creeper",
+     "license": null,
+     "note": "Mặt Creeper phá tường chui ra, không có chữ",
+     "seen": true,
+     "context": null,
+     "width": 690,
+     "height": 613,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43820,
+     "dupOf": null
+    },
+    {
+     "file": "oi-khong-2.webp",
+     "url": "https://i.imgflip.com/3dso69.jpg",
+     "page": "https://imgflip.com/memetemplate/CREEPER-AW-MAN",
+     "license": null,
+     "note": "Creeper 3D nền trắng, không có chữ",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 25296,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
