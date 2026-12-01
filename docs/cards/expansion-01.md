@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 01 (bản nháp để duyệt)
+# Meme Duel — Mở rộng 01 (4 hệ đã được duyệt 2026-12-01; chỉ số còn chờ cân bằng)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 - **4 hệ mới** × 25 lá = 100 lá:
