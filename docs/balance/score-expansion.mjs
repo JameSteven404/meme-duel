@@ -1256,6 +1256,85 @@ m('HY27', 'Argenti Tặng Hoa Hồng', 4, 1700, 1000, [P.draw(1), P.x('đối th
 m('HY28', 'Robin Hát', 4, 1400, 1400, [rep(P.x('bỏ 1 Sức Bền: cả hệ +400 ATK 1 lượt', 180), 1.5)]);
 s('HY29', 'Dr. Ratio: Đồ Ngốc', 'spell', 'quickplay', [P.pos(), P.x('−500 DEF', 50), rep(TC(1), 0.3), P.x('tag chéo', 50)], { note: 'Hơi yếu (−23%); lá nối hệ, giữ.' });
 
+// ═════════ expansion-ce1 (lá vá cho 9 hệ, 6 lá mỗi hệ) — đề xuất chưa áp ═════════
+sec('Mở rộng CE1 — lá vá cho các hệ');
+// Brainrot
+m('CE1-BR1', 'Bobrito Bandito', 4, 1600, 1000, [P.x('1 quái Brainrot trong mộ tính là nguyên liệu tiếp xúc trên sân', 300)]);
+m('CE1-BR2', 'Orangutini Ananassini', 5, 1900, 1700, [P.ssSelf(0.5), coin('bốc 1 / không', 400, 0)]);
+m('CE1-BR3', 'Tric Trac Baraboom', 3, 1100, 900, [rep(P.burn(450), 0.8, '300 × ~1.5 nguyên liệu khác')]);
+m('CE1-BR4', 'Udin Din Din Din Dun', 2, 700, 700, [P.search(1), P.x('2 tag con', 50)], { text: 'Tuner 2 sao tìm Phép (+19%), cùng khuôn F1-1 đã hạ. 700/700 → 500/500.', atk: 500, def: 500 });
+s('CE1-BR5', 'Trộm Brainrot', 'spell', 'quickplay', [P.x('Dung hợp tiếp xúc dùng thêm nguyên liệu bị loại bỏ', 250)], { note: 'Lá combo hẹp (−44%); giữ.' });
+s('CE1-BR6', 'Brainrot Tiến Hoá', 'spell', 'continuous', [rep(P.atkTeam(500), 0.5, 'chỉ Fusion ≥8 sao: Hợp Thể, Hội Đồng, Anh Em Ném Bom'), P.x('không bị trả về Extra Deck', 100)],
+  { text: 'Vá quá hẹp (−54%): chỉ 3 Fusion ≥8 sao hưởng. Áp cho **mọi** quái Fusion Brainrot.', note: 'Vẫn −23%; Hệ Brainrot trung bình chỉ nhích ~+1%, không bị đẩy lên quá mạnh.', p: [P.atkTeam(500), P.x('không bị trả về Extra Deck', 100)] });
+// Mèo
+m('CE1-MM1', 'Chipi Chipi Chapa Chapa', 2, 700, 600, [P.x('đổi thế + kích lại hiệu ứng triệu hồi của 1 Mèo', 350)]);
+m('CE1-MM2', 'Happy Happy Happy', 3, 1100, 1000, [P.heal(600)]);
+s('CE1-MM3', 'Mèo Lườm', 'trap', 'normal', [P.x('né hiệu ứng chọn mục tiêu (loại bỏ tạm)', 400), P.burn(500)], { text: 'Né + đốt 500 (+27%). Đốt 500 → 300.', p: [P.x('né hiệu ứng chọn mục tiêu (loại bỏ tạm)', 400), P.burn(300)] });
+m('CE1-MM4', 'Mèo Ổ Bánh Mì', 4, 1000, 2000, [P.x('thế thủ không chết do chiến đấu', 400), rep(P.x('1 counter Mạng khi quay lại', 300), 0.5)]);
+s('CE1-MM5', 'Mèo Đen Đi Ngang Đường', 'trap', 'normal', [rep(P.x('huỷ đòn + −500 ATK vĩnh viễn', 650), 0.5, 'đồng xu ngửa')],
+  { text: 'Yếu (−41%): mặt sấp mất trắng. Luôn huỷ đòn tấn công; đồng xu chỉ quyết vế −500 ATK vĩnh viễn.', p: [P.negAttack(), rep(P.atkSelf(500), 0.5)] });
+x('CE1-MM-E1', 'Mèo Chonky Ngồi Lên Ghế Sếp', 'Synchro L7 (3 ng.liệu)', B.synchro(7, 3), 2600, 2400, [rep(P.x('loại bỏ tạm thay cho bị phá', 500), 1.5), rep(P.atkTeam(300), 0.3, 'quái Tổng Tài')],
+  { text: 'Synchro 7 sao gần như không chết (+21%). 2600/2400 → 2400/2000.', atk: 2400, def: 2000, note: 'Hệ Mèo trung bình +9% → ~+9% (lá này sau sửa +10%); không đẩy hệ lên.' });
+// Sinh Viên
+s('CE1-SV1', 'Thi Xong Quên Sạch', 'spell', 'quickplay', [TC(-1), P.draw(1), P.x('xáo 3 lá mộ vào bộ', 50)], { text: 'Yếu (−33%): cùng khuôn "Cỗ Máy Thời Gian" (DO10) mà thêm chi phí. Bỏ chi phí Tín chỉ.', p: [P.draw(1), P.x('xáo 3 lá mộ vào bộ', 50)] });
+s('CE1-SV2', 'Điểm F Đỏ Chót', 'trap', 'normal', [TC(2), P.burn(500)]);
+m('CE1-SV3', 'Đi Học Muộn Bị Ghi Tên', 3, 900, 1500, [rep(P.ssSelf(1), 0.8, 'ở End Phase đối thủ'), TC(1)], { text: 'Tự ra sân ở lượt đối thủ + Tín chỉ (+16%). DEF 1500 → 1200.', def: 1200 });
+s('CE1-SV4', 'Cô Ơi Cho Em Chép Kịp', 'spell', 'quickplay', [P.x('cho dùng Phép Nhanh Sinh Viên từ tay trong lượt đối thủ', 200)], { note: 'Lá combo hẹp (−56%): tốn 2 lá cho 1 hiệu ứng. Cân nhắc gộp vào CE1-SV1 hoặc bỏ; giữ.' });
+x('CE1-SV-E1', 'Đồ Án Nhóm Một Người Gánh', 'Xyz R3', B.xyz(3), 2200, 1800, [rep(P.x('tháo 1: Tín chỉ = số nguyên liệu còn lại', 150), 1.5), rep(P.atkSelf(1500), 0.5, 'còn đúng 1 nguyên liệu')],
+  { text: 'Gọi được (Sinh Viên có nhiều quái 3 sao). +1500 ATK khi còn 1 nguyên liệu là quá dễ đạt (+19%) → +1000.', p: [rep(P.x('tháo 1: Tín chỉ = số nguyên liệu còn lại', 150), 1.5), rep(P.atkSelf(1000), 0.5)] });
+x('CE1-SV-E2', 'Lớp Trưởng', 'Link-2', B.link(2), 1600, 0, [TC(2), rep(P.untargetable(), 0.6, 'quái Nghi lễ Sinh Viên được chỉ tới')], { note: 'Gọi được (2 quái Sinh Viên). Hệ Sinh Viên trung bình 0% → ~+1%.' });
+// Tổng Tài
+m('CE1-TT1', 'Thư Ký Mới Vào Làm', 3, 1000, 1000, [rep(P.search(1), 0.8, 'khi bị tế cho Tổng Tài'), P.x('Tuner cho Truy Thê (3 + quái Tổng Tài 6 sao = 9)', 100)],
+  { note: 'Mở "Truy Thê Hoả Táng Tràng" (Synchro 9): Tuner 3 sao + "Nữ Nhân…" 6 sao, hoặc + Tổng Tài 5 sao + 1 sao. +3%, ổn.' });
+s('CE1-TT2', 'Người Phụ Nữ Của Tôi, Ai Dám Động?', 'trap', 'normal', [P.x('đổi mục tiêu tấn công sang quái Tổng Tài', 300), P.atkTurn(800)]);
+m('CE1-TT3', 'Cô Đã Thành Công Chọc Giận Tôi', 5, 2000, 1500, [rep(P.destroy(1), 0.5, 'quái đã tấn công lượt trước')]);
+s('CE1-TT4', 'Mang Thai Bỏ Trốn', 'spell', 'quickplay', [P.x('né + đưa quái Tổng Tài về tay', 300), rep(P.x('gọi lại miễn tế sau 2 lượt, +1000', 800), 0.6)],
+  { text: 'Né hiệu ứng rồi gọi lại quái 5–8 sao miễn tế kèm +1000 (+73%). Bỏ +1000 ATK; gọi lại ở thế thủ.', p: [P.x('né + đưa quái Tổng Tài về tay', 250), rep(P.x('gọi lại miễn tế sau 2 lượt', 500), 0.5)] });
+s('CE1-TT5', 'Hôn Trán', 'spell', 'equip', [P.atkSelf(500), rep(P.negMon(), 0.6, 'tự hy sinh chặn 1 hiệu ứng chọn mục tiêu')], { text: '+42%. +500 → +300 ATK.', p: [P.atkSelf(300), rep(P.negMon(), 0.6)] });
+s('CE1-TT6', 'Ký Séc Trắng', 'spell', 'quickplay', [P.pay(500), P.x('phá 1 Phép/Bẫy', 500), rep(P.x('miễn trả LP khi có Tổng Tài 7+ sao', 125), 0.3)],
+  { note: '−8%, ổn. Không thay được "Ký Séc" (TT-15, trả 800, phá mọi lá, −22%): hai lá cùng tồn tại, TT-15 vẫn là lá yếu nhưng phá được quái. Có thể bỏ TT-15 khỏi kho nếu muốn gọn.' });
+// Mixi
+m('CE1-MX1', 'Tộc Trưởng Đội Mũ Bảo Hiểm Hồng', 3, 1000, 1200, [P.x('thế thủ không chết do chiến đấu', 400), rep(DN(1), 1.2, 'mỗi lần bị tấn công')], { note: '+15%: đúng ngưỡng (tường + Donate); giữ.' });
+s('CE1-MX2', 'Tộc Trưởng Nhảy Dù', 'spell', 'quickplay', [DN(-1), P.ssHand(), P.x('đánh thẳng nửa sát thương', 240)]);
+s('CE1-MX3', 'Tộc Trưởng Kéo Violin', 'spell', 'continuous', [rep(P.heal(500), 1.8, 'lượt không tấn công'), rep(DN(1), 1.8, 'kích Phòng Stream')], { note: 'Hơi yếu (−24%); mảnh của máy hồi máu Mixi, giữ.' });
+m('CE1-MX4', 'Tộc Trưởng Cosplay Đô Đốc', 6, 2200, 1800, [P.x('bỏ 3 Donate thay vật tế', 50), P.x('loại bỏ 1 Phép/Bẫy úp', 500), P.x('nguyên liệu Xyz hạng 6 CKG', 100)]);
+m('CE1-MX5', 'Tộc Trưởng Tự Ti Với Hình Ảnh', 2, 400, 1400, [rep(DN(2), 0.4, 'khi bị nhắm')]);
+x('CE1-MX-E1', 'Buổi Live 24 Giờ', 'Link-3', B.link(3), 2400, 0, [rep(DN(1), 2), rep(P.x('bỏ 2 Donate: bốc 1', 100), 1.5)], { note: 'Hệ Mixi trung bình −6% → ~−6%; ổn.' });
+// CKG
+m('CE1-CKG1', 'Jett Trần Dance', 4, 1600, 1100, [P.token(1), rep(P.x('đánh 2 lần', 500), 0.5, 'có Xyz CKG')]);
+s('CE1-CKG2', 'Hẳn Là Tin', 'trap', 'normal', [P.draw(1), rep(P.burn(500), 0.6)], { note: '+5%. Gần trùng HY12 bản mới ("đối thủ tìm bài thì bạn bốc 1") → để phiên dedup xét.' });
+s('CE1-CKG3', 'Bạn Đã Đoán Đúng', 'spell', 'quickplay', [P.x('xem 1 lá úp', 150), rep(P.x('phá + hồi 500', 675), 0.4, 'đoán đúng loại')], { note: '−7%. Cùng khuôn "Chân Lý Chỉ Có Một" (CP22); dedup xét.' });
+m('CE1-CKG4', 'Gánh Team Valorant', 4, 1800, 900, [rep(P.effInd(), 0.5, 'có 2 quái CKG khác'), P.x('cho kích hoạt CKG17/18 từ tay', 200)],
+  { note: '+6%. Vá đúng chỗ: CKG17 (−30%), CKG18 (−27%) có thể dùng như hand trap khi lá này trên sân → ước còn ~−20%. Hệ CKG không bị đẩy lên.' });
+s('CE1-CKG5', 'Chuồng Gà', 'spell', 'continuous', [rep(P.x('hút 200 mỗi Token Gà', 170), 4)]);
+x('CE1-CKG-E1', 'Gà Chiên Vàng', 'Xyz R6', B.xyz(6), 2700, 2000, [rep(P.x('tháo 1: hút 800', 680), 2)],
+  { text: '**Gần như không gọi được:** kho không có quái CKG 6 sao nào, nên chỉ ra bằng 2 bản "Tộc Trưởng Cosplay Đô Đốc" (Mixi). Thêm 1 quái CKG 6 sao, hoặc cho nguyên liệu là "2 quái 4 sao CKG + Token Gà" (Xyz hạng 4 khác thì trùng Chicken Gang).', note: '−12% trên giấy.' });
+// Ngọt
+m('CE1-NG1', "I'm A Gummy Bear", 2, 600, 600, [TK, rep(P.search(1), 0.8)]);
+s('CE1-NG2', 'Ăn Kẹo Không Anh?', 'spell', 'normal', [P.x('đối thủ chọn: nhận 1 Token Kẹo / bạn bốc 1 → luôn chọn token', 200)],
+  { text: 'Đối thủ luôn chọn vế nhẹ hơn (nhận 1 token), nên lá gần như chỉ gài 1 token (−60%). Đổi vế đầu thành **2** Token Kẹo.', p: [P.x('đối thủ chọn: 2 Token Kẹo / bạn bốc 1', 400)] });
+s('CE1-NG3', 'Socola Valentine Tự Mua', 'spell', 'normal', [rep(P.x('hồi 1000 + tìm Crush/Thả Thính', 700), 0.8, 'chỉ khi không có Fusion')]);
+s('CE1-NG4', 'Kẹo Mút Ngậm Mãi Không Hết', 'spell', 'equip', [P.atkSelf(300), rep(P.heal(200), 2)], { text: 'Yếu (−38%). +300 → +500 ATK.', p: [P.atkSelf(500), rep(P.heal(200), 2)] });
+s('CE1-NG5', 'Tim Đập Thình Thịch', 'trap', 'normal', [rep(P.x('quái có Thính về thủ + bốc 1', 700), 0.5)], { note: 'Hơi yếu (−36%). Cùng điều kiện với "Dính Thính Rồi" (NG5 cũ: quái có Thính tấn công) → dedup xét.' });
+x('CE1-NG-E1', 'Đám Cưới Kẹo Ngọt', 'Fusion L9', B.fusion([6, 4]), 3000, 2600, [P.x('nổ mọi Token Kẹo đối thủ, 500 mỗi cái (~1.5)', 350)], { note: '−17%: Fusion lấy Fusion làm nguyên liệu, ngân sách cao trên giấy; trần 3 Token Kẹo giữ lá khỏi đốt quá 1500. Giữ.' });
+// F1
+s('CE1-F1-1', 'Get In There, Lewis!', 'spell', 'quickplay', [rep(P.x('đánh thêm 1 lần sau khi phá quái', 500), 0.6)], { note: 'Hơi yếu (−33%). Ghép DRS + "Xe Đua Công Thức 1" là 4 đòn; nhưng chỉ sau khi phá được quái → giữ, theo dõi.' });
+s('CE1-F1-2', 'Valtteri, It\'s James', 'spell', 'normal', [P.x('1 quái F1 miễn phá bởi hiệu ứng 2 lượt', 600), P.x('trần ATK theo đồng đội', -100)]);
+m('CE1-F1-3', 'Honey Badger', 4, 1500, 1300, [rep(P.atkSelf(1000), 0.5, 'chỉ khi bị tấn công')], { note: '0%. Cùng khuôn "Thì Ra Mày Chọn Cái Chết" (PN12); dedup xét.' });
+s('CE1-F1-4', 'Rain Master', 'spell', 'field', [P.atkTeam(200), rep(P.x('Lốp Cứng kiêm Lốp Mềm (+300, không mòn)', 210), 0.5)],
+  { text: 'Rất yếu (−59%): vế lốp hẹp. Thêm: ở Standby của bạn, nếu bạn không có lá "Lốp…" trên sân, thêm 1 "Lốp…" từ mộ lên tay.', p: [P.atkTeam(200), rep(P.x('Lốp Cứng kiêm Lốp Mềm', 210), 0.5), rep(P.recover(1), 0.75)] });
+s('CE1-F1-5', 'Pit Stop 1.8 Giây', 'spell', 'quickplay', [P.x('trả + gọi lại quái F1, giữ Lốp', 350)], { note: 'Hơi yếu (−22%). Là lá "pit stop" thứ 3 (cùng Box, Box F1-2 và Pit Crew F1-E2) → dedup xét.' });
+x('CE1-F1-E1', 'Đội Đua Hai Tay Đua', 'Link-2', B.link(2), 1600, 0, [rep(P.recover(1), 0.7)], { text: 'Hơi yếu (−16%). ATK 1600 → 1700.', atk: 1700 });
+// VTuber
+s('CE1-VT1', 'Pekodam', 'spell', 'continuous', [rep(P.x('Stream + hồi 200 mỗi token bị phá (cả hai bên)', 200), 4)],
+  { text: 'Mọi token bị phá trên sân (cả Token Kẹo, Gà, Thằng bạn, Con Sen) đều cho Stream, tới 3 lần/lượt (+23%). Tối đa **1** lần mỗi lượt.', p: [rep(P.x('Stream + hồi 200 khi token bị phá', 200), 3)] });
+s('CE1-VT2', 'Peanuts Peanuts', 'trap', 'counter', [rep(P.x('đổi 1 lần đốt thành hồi cho bạn', 800), 0.5)], { note: 'Lá khắc đốt máu (−20%); cùng vai "Cú Tát Của Người Dơi" (CP36). Giữ.' });
+m('CE1-VT3', 'Mogu Mogu', 3, 1000, 1100, [P.pend(), P.heal(500)]);
+m('CE1-VT4', 'WAH!', 4, 1400, 1400, [P.pend(), rep(STR17(1), 1.2), P.pos()]);
+m('CE1-VT5', 'Kikkeriki', 4, 1600, 1000, [P.pend(), rep(STR17(1), 2)]);
+x('CE1-VT-E1', 'Evil Neuro', 'Link-2', B.link(2), 1700, 0, [P.x('tag Brainrot', 50), rep(P.x('"Filtered." của Neuro-sama chạy 2 lần/lượt', 400), 0.5)],
+  { note: '−11%. Cần "Neuro-sama" (VT18) làm nguyên liệu, có trong kho. Lưu ý: mang tag Brainrot nên "Thuật Toán Đề Xuất" áp được — nhưng lá không tung xu, vô hại.' });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -1263,7 +1342,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-22.md\` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-22.md\` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm \`docs/cards/expansion-ce1.md\` (54 lá vá CE1-…; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
