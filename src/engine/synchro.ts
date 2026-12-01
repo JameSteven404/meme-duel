@@ -76,7 +76,7 @@ export function synchroStep(s: GameState): GameEvent[] {
   const z = x.zone!;
   delete s.pendingExtra;
   moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
-  s.cards[m].summonedTurn = s.turn;
+  Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
   s.log.push(`Người chơi ${p + 1} Triệu hồi Synchro ${defOf(s, m).name}.`);
   const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },
     { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'synchroSummoned', player: p, card: m, from: 'extra' }],

@@ -1,0 +1,100 @@
+import { defOf, matches } from './effects/filter';
+import { extraZones } from './link';
+import { summonWindow } from './summon';
+import type { GameEvent, GameState, PlayerId } from './types';
+import { monstersOf, moveCard } from './zones';
+
+// shortcut: cắt 50 tổ hợp mỗi quái như synchroOptions; nâng khi bot (kế hoạch 5) cần duyệt đủ.
+const MAX_SETS = 50;
+
+/** Tổng nguyên liệu có thể bằng đúng n không: quái Link tính 1 hoặc bằng Link Rating của nó, lá khác tính 1. */
+function sumsTo(s: GameState, set: number[], n: number): boolean {
+  let reach = new Set([0]);
+  for (const u of set) {
+    const r = defOf(s, u).monsterType === 'link' ? defOf(s, u).linkRating ?? 1 : 1;
+    reach = new Set([...reach].flatMap(x => (r > 1 ? [x + 1, x + r] : [x + 1])));
+  }
+  return reach.has(n);
+}
+
+const tagsDistinct = (s: GameState, set: number[]): boolean => {
+  const tags = set.flatMap(u => defOf(s, u).tags);
+  return new Set(tags).size === tags.length;
+};
+
+/**
+ * Mỗi quái Link trong Extra Deck của p cùng các tổ hợp nguyên liệu: min..max quái ngửa của p khớp filter (token được),
+ * ít nhất một lá khớp include, thoả distinctTags, tổng bằng đúng Link Rating, và còn ô sau khi nguyên liệu rời sân.
+ */
+export function linkOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
+  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp);
+  return s.players[p].extra.flatMap(monster => {
+    const def = defOf(s, monster);
+    const lm = def.linkMaterials;
+    if (def.monsterType !== 'link' || !def.linkRating || !lm) return [];
+    const rating = def.linkRating;
+    const max = Math.min(lm.max ?? rating, rating); // mỗi lá tính ít nhất 1
+    const pool = field.filter(u => matches(s, p, u, lm.filter ?? {}, monster));
+    const materialSets: number[][] = [];
+    const go = (start: number, cur: number[]) => {
+      if (materialSets.length >= MAX_SETS) return;
+      if (cur.length >= lm.min && sumsTo(s, cur, rating)
+        && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
+        && (!lm.distinctTags || tagsDistinct(s, cur))
+        && extraZones(s, p, { gone: cur, arrowsOnly: true }).length) materialSets.push(cur);
+      if (cur.length >= max) return;
+      for (let i = start; i < pool.length; i++) go(i + 1, [...cur, pool[i]]);
+    };
+    go(0, []);
+    return materialSets.length ? [{ monster, materialSets }] : [];
+  });
+}
+
+/**
+ * Thủ tục gốc Link, chạy lại sau mỗi prompt (s.pendingExtra giữ lựa chọn), cùng khuôn synchroStep: chọn tổ hợp → nguyên liệu rời sân
+ * → chọn ô được trỏ tới / EMZ (nếu > 1) → quái lên sân ngửa thế công → cửa sổ summoning.
+ */
+export function linkStep(s: GameState): GameEvent[] {
+  const x = s.pendingExtra!;
+  const { player: p, uid: m } = x;
+  if (!x.materials) {
+    // Giữa extraSummon và prompt không có gì xảy ra, nên quái vẫn còn tổ hợp (legalActions đã kiểm).
+    const sets = linkOptions(s, p).find(o => o.monster === m)!.materialSets;
+    const lens = sets.map(a => a.length);
+    s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: [...new Set(sets.flat())].sort((a, b) => a - b),
+      min: Math.min(...lens), max: Math.max(...lens), context: { sets } };
+    return [];
+  }
+  if (!x.events) {
+    x.events = [];
+    for (const u of x.materials) {
+      const owner = s.cards[u].owner;
+      // Pendulum ngửa vào Extra Deck (moveCard tự đổi), không phát sentToGrave.
+      x.events.push(...moveCard(s, u, 'gy').map(e => (e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e)),
+        { type: 'usedAsMaterial', player: owner, card: u, materialFor: 'link', host: m });
+    }
+    s.log.push(`Người chơi ${p + 1} dùng ${x.materials.length} nguyên liệu Link.`);
+    const zones = extraZones(s, p, { arrowsOnly: true });
+    if (zones.length > 1) {
+      s.prompt = { id: s.nextUid++, player: p, kind: 'zone', options: zones, min: 1, max: 1 };
+      return [];
+    }
+    x.zone = zones[0];
+  }
+  const z = x.zone!;
+  delete s.pendingExtra;
+  moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
+  Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
+  s.log.push(`Người chơi ${p + 1} Triệu hồi Link ${defOf(s, m).name}.`);
+  const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },
+    { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'linkSummoned', player: p, card: m, from: 'extra' }],
+  { before: x.events, special: true });
+  if (!s.pendingSummon) s.eventsThisStep = events; // như synchroStep: đối thủ phản hồi được việc triệu hồi
+  return events;
+}
+
+/** Action extraSummon (link): legalActions đã kiểm người có lượt, Pha Chính, trạng thái mở và có tổ hợp. */
+export function startLink(s: GameState, p: PlayerId, uid: number): GameEvent[] {
+  s.pendingExtra = { uid, method: 'link', player: p };
+  return linkStep(s);
+}

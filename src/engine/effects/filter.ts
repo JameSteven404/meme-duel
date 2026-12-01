@@ -33,6 +33,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
+  if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
+  if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect' ? d.effects.length > 0 : d.monsterType === f.monsterType)))
+    return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.self && uid !== sourceUid) return false;
@@ -46,9 +49,9 @@ export const isNegated = (s: GameState, uid: number): boolean => {
   return n !== null && n >= s.turn;
 };
 
-/** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
+/** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz/Link chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
 export const nomiLocked = (s: GameState, uid: number): boolean =>
-  ['fusion', 'ritual', 'synchro', 'xyz'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
+  ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */

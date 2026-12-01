@@ -80,7 +80,7 @@ export function xyzStep(s: GameState): GameEvent[] {
     { type: 'usedAsMaterial' as const, player: s.cards[u].owner, card: u, materialFor: 'xyz' as const, host: m }]);
   s.log.push(`Người chơi ${p + 1} gắn ${x.materials.length} nguyên liệu Xyz.`);
   moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
-  s.cards[m].summonedTurn = s.turn;
+  Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
   s.log.push(`Người chơi ${p + 1} Triệu hồi Xyz ${defOf(s, m).name}.`);
   const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },
     { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'xyzSummoned', player: p, card: m, from: 'extra' }],

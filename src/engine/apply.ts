@@ -6,6 +6,7 @@ import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
 import { effectAt, placePendulum } from './pendulum';
 import { isLegal } from './legal';
+import { linkStep, startLink } from './linkSummon';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
 import { startSynchro, synchroStep } from './synchro';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
@@ -56,8 +57,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = declareAttack(s, p, a.attacker, a.target);
       break;
     case 'extraSummon':
-      if (a.method === 'link') throw new IllegalActionError('Triệu hồi Link chưa được hỗ trợ.'); // Task sau thay bằng thủ tục Link
-      events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
+      events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : a.method === 'link' ? startLink(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
       break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
@@ -143,10 +143,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'ritualMonster':
     case 'materials':
     case 'zone': {
-      if (s.pendingExtra) { // thủ tục gốc Synchro/Xyz (không có chain)
+      if (s.pendingExtra) { // thủ tục gốc Synchro/Xyz/Link (không có chain)
         if (pr.kind === 'materials') s.pendingExtra.materials = choice;
         else s.pendingExtra.zone = choice[0];
-        return s.pendingExtra.method === 'synchro' ? synchroStep(s) : xyzStep(s);
+        const m = s.pendingExtra.method;
+        return m === 'synchro' ? synchroStep(s) : m === 'link' ? linkStep(s) : xyzStep(s);
       }
       const pick = (s.resolving!.pick ??= {});
       if (pr.kind === 'fusionMonster' || pr.kind === 'ritualMonster') pick.monster = choice[0];

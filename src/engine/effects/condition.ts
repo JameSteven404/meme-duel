@@ -21,5 +21,8 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if ((side === 'self' ? me : opp).specialSummonsThisTurn < n) return false;
   }
   if (c.roll && (roll === undefined || !c.roll.includes(roll))) return false;
+  // Nguyên liệu đã rời sân (mộ, Extra Deck, overlay): xét tại vùng hiện tại của nó nếu filter không chỉ định vùng.
+  if (c.materialsInclude && !(s.cards[sourceUid]?.summonMaterials ?? []).some(u => s.cards[u] && matches(s, p, u, { zone: s.cards[u].zone, ...c.materialsInclude })))
+    return false;
   return true;
 }
