@@ -516,41 +516,49 @@ x('VC-E4', 'Magical Mirai: Cả Nhà Lên Sân Khấu', 'Link-4', B.link(4), 300
   { note: '−5%: ổn khi "Tetoris" có giới hạn 1 lần/lượt (đề xuất ở VC21).' });
 x('VC-E5', 'Senbonzakura Miku', 'Xyz R4', B.xyz(4), 2500, 2000, [rep(P.destroy(1), 1.5, 'Phép/Bẫy'), rep(P.destroy(1), 0.5 * 1.5, 'thêm 1 nếu có "Senbonzakura"')]);
 
-// ═════════ expansion-07 §4 (commit beb5c7c): Hệ Ngọt — đề xuất chưa áp ═════════
-const TK = it('1 Token Kẹo gài sang sân đối thủ (chiếm ô)', 150);
-sec('Mở rộng 07 — Hệ Ngọt (NG)');
-m('NG1', 'Kẹo Con', 1, 300, 300, [TK]);
-m('NG2', 'Quái Vật Kẹo Con', 4, 1500, 1200, [P.x('+200/Token Kẹo (~1.5)', 210)]);
-m('NG3', 'Kẹo Con Trong Giờ Thi', 2, 600, 800, [P.x('1 Tín chỉ hoặc 1 Token Kẹo', 150), P.x('tag chéo', 100)]);
-s('NG4', 'Thả Thính', 'spell', 'quickplay', [rep(P.x('biến 1 quái đối thủ thành nguyên liệu Dung hợp của bạn', 550), 0.6, 'cần "Hẹn Hò"')], { note: 'Lá mở combo (−27%); giá trị thật nằm ở "Hẹn Hò".' });
-s('NG5', 'Dính Thính Rồi', 'trap', 'normal', [rep(P.x('chặn đòn + cướp quái tới End Phase', 800), 0.5, 'quái phải có Thính')], { note: 'Hơi yếu (−27%); giữ.' });
-s('NG6', 'Rải Cẩu Lương', 'spell', 'continuous', [rep(P.burn(500), 1.8, '200 × ~2.5 quái, cần quái Fusion Ngọt')], { note: 'Hơi yếu (−17%); đốt chậm, giữ.' });
-m('NG7', 'Cẩu Độc Thân', 3, 1200, 1000, [rep(P.atkSelf(1000), 0.3), P.x('tag chéo', 100)]);
-s('NG8', 'Ăn Cơm Chó', 'spell', 'normal', [P.burn(500), P.draw(1), P.x('giúp đối thủ gỡ 1 token', -100)], { note: '+20%: cần Token Kẹo sẵn; chấp nhận.' });
-s('NG9', 'Sâu Răng', 'trap', 'continuous', [rep(P.burn(500), 2, '~2 token rời sân')],
-  { note: 'Một mình không mạnh (−8%). Nguy hiểm là combo với "Kẹo Này Không Rút Ra Được Đâu" (NG10) và "Quà Tặng Ngọt Ngào" (NG18): xem NG10.' });
-s('NG10', 'Kẹo Này Không Rút Ra Được Đâu', 'spell', 'continuous', [P.x('token không gỡ được: mỗi token = 1 ô quái đối thủ mất vĩnh viễn (~2)', 600)],
-  { text: '**Khoá sân:** token đối thủ không tế, không làm nguyên liệu, không bị phá bởi hiệu ứng của họ được → gài đủ token (NG16 ra 2, NG-E4 ra 3) là đối thủ hết ô quái, không triệu hồi được gì. Bỏ vế "không bị phá bởi hiệu ứng" (đối thủ vẫn gỡ được, nhưng mất LP nếu có Sâu Răng), và thêm luật hệ: **đối thủ điều khiển tối đa 3 Token Kẹo**.', p: [P.x('token không tế / không làm nguyên liệu được (~2)', 450)] });
-s('NG11', 'Gấu Mèo Rửa Kẹo Bông', 'spell', 'quickplay', [rep(P.x('loại bỏ 1 quái có Thính (hoặc 1 token)', 600), 0.65)]);
-s('NG12', 'Dễ Như Lấy Kẹo Của Trẻ Con', 'trap', 'normal', [rep(P.x('cướp vĩnh viễn quái vừa triệu hồi', 700), 0.4, 'chỉ quái ≤2 sao')],
-  { text: 'Rất yếu (−49%): ít quái ≤2 sao đáng cướp. Ngưỡng 2 → 4 sao.', p: [rep(P.x('cướp vĩnh viễn quái vừa triệu hồi', 700), 0.7)] });
-s('NG13', 'Trà Sữa Full Topping', 'spell', 'equip', [P.atkSelf(500), P.heal(500)]);
-s('NG14', 'Sweet! Delicious! Divine!', 'spell', 'normal', [rep(P.draw(2), 0.5, 'cần 2 lá banh-keo trước đó')], { note: 'Hơi yếu (−20%), điều kiện combo; giữ.' });
-s('NG15', 'Sugar Rush', 'spell', 'quickplay', [rep(P.atkTurn(700), 2), P.x('về thủ ở End Phase', -50)], { note: 'Hơi yếu (−18%); giữ.' });
-s('NG16', 'Ồ, Kể Tôi Nghe Thêm Đi', 'trap', 'normal', [TK, TK], { note: 'Lá tech (−45%) chống tìm bài; mạnh hơn nhiều khi có Sâu Răng / Vua Kẹo.' });
-m('NG17', 'Crush', 4, 1700, 1000, [rep(P.draw(1), 0.8)]);
-m('NG18', 'Quà Tặng Ngọt Ngào', 2, 0, 1000, [P.x('tự gọi sang sân đối thủ (chiếm ô, thân 0 ATK)', 400), rep(P.burn(1000), 0.5, 'nếu bị phá trên sân đối thủ')],
-  { note: '−8%. Đối thủ vẫn gỡ được bằng cách tế hoặc làm nguyên liệu (không mất LP, trừ khi có Sâu Răng). Chỉ thành khoá khi có NG10; đề xuất ở NG10.' });
-s('NG19', 'Hẹn Hò', 'spell', 'fusion', [P.x('Dung hợp', 400), P.x('dùng quái của đối thủ làm nguyên liệu = xoá 1 quái', 550)],
-  { text: 'Dung hợp dùng được quái đối thủ (kiểu "Super Polymerization") = Fusion + xoá 1 quái đối thủ từ 1 lá (+36%). Thêm chi phí: bỏ 1 lá.', p: [P.x('Dung hợp', 400), P.x('dùng quái của đối thủ làm nguyên liệu = xoá 1 quái', 550), P.discardSelf(1)] });
-s('NG20', 'Chia Bánh Cho Bạn Nhỏ', 'spell', 'normal', [P.search(1)]);
-x('NG-E1', 'Cặp Đôi Rải Cẩu Lương', 'Fusion L6', B.fusion([4, 4]), 2300, 2000, [P.burn(600)], { note: 'Yếu trên giấy (−24%); nhưng nguyên liệu thứ 2 là quái đối thủ (đã tính ở "Hẹn Hò"). Giữ.' });
-x('NG-E2', 'Crush Đổ Rồi', 'Fusion L5', B.fusion([4, 3], true), 2100, 1700, [rep(P.x('không bị chọn tấn công khi có Token Kẹo', 300), 0.6)],
-  { text: 'Yếu (−37%). 2100/1700 → 2400/1800.', atk: 2400, def: 1800, note: 'Vẫn −30% (nguyên liệu chỉ định đích danh làm ngân sách cao).' });
-x('NG-E3', 'Vua Kẹo', 'Fusion L8', B.fusion([4, 4]), 2600, 2200, [P.x('+300/Token Kẹo (~1.5)', 315), rep(P.x('nổ mọi Token Kẹo: 400 mỗi cái (~1.5)', 260), 1.5)]);
-x('NG-E4', 'Kẹo Bông Khổng Lồ', 'Fusion L7', B.fusion([2, 1]), 2500, 2500, [P.x('không chết do chiến đấu', 400), P.x('bị phá bởi hiệu ứng: 3 Token Kẹo sang sân đối thủ', 450)],
-  { text: 'Nguyên liệu chỉ 1 quái 1–2 sao + 1 Token Kẹo mà ra quái 2500/2500 bất tử trong chiến đấu (+100%). 1500/1500; bỏ vế không bị phá bởi chiến đấu.', atk: 1500, def: 1500, note: 'Vẫn +18%.', p: [P.x('bị phá bởi hiệu ứng: 3 Token Kẹo sang sân đối thủ', 450)] });
-x('NG-E5', 'Hũ Thính Vạn Năng', 'Fusion L4', B.fusion([1, 3], true), 1600, 1600, [P.x('Thính lên mọi quái ngửa đối thủ (~2)', 660)]);
+// ═════════ expansion-07 §4 (làm lại 87207a4): Hệ Ngọt — đề xuất chưa áp ═════════
+// ═════════ expansion-07 §4 (làm lại 87207a4): Hệ Ngọt — đề xuất chưa áp ═════════
+const KC_NG2 = it('1 Token Kẹo Con (lên sân bạn, L1 0/0)', 250);
+const ALB_NG2 = it('là 1 Album (đếm cho NG1/NG3/NG-E1/NG-E5)', 200);
+sec('Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4)');
+m('NG1', 'Thắng Ngọt', 4, 1700, 1200, [KC_NG2, rep(P.atkSelf(200), 1.5, '~1.5 Album')]);
+m('NG2', 'Kẹo Con', 1, 300, 300, [KC_NG2, P.x('tính là Token khi làm nguyên liệu', 50)],
+  { text: 'Luật hệ: Token Kẹo Con **không làm nguyên liệu Link** (như Token các hệ khác). Không có dòng này, NG20 (gọi tới 3 quái) + token miễn phí = Link-4/5 ngay lượt 1.' });
+m('NG3', "Đúng Là Con Nhỏ Kẹo Con", 3, 1000, 1000, [P.search(1), rep(P.atkSelf(300), 1.5, '~1.5 Album')],
+  { text: '+19%: tìm Album + tự cộng ATK. 1000/1000 → 800/800.', atk: 800, def: 800 });
+s('NG4', "Kha Khen Ông Trời", 'spell', 'normal', [rep(P.draw(2), 0.5, 'có Thắng Ngọt'), rep(P.search(1), 0.5, 'không có: tìm Thắng Ngọt')],
+  { text: '+25%, và bốc 2 giúp đào bài cho bộ Phong Ấn. Vế có Thắng Ngọt bốc **1**; thêm "1 lá có tên này mỗi lượt".', p: [rep(P.draw(1), 0.5, 'có Thắng Ngọt'), rep(P.search(1), 0.5, 'không có: tìm Thắng Ngọt')] });
+s('NG5', "Khum Bít Nói J", 'trap', 'normal', [rep(P.negSpell(), 0.6, 'chỉ Phép/Bẫy chọn quái Ngọt')], { note: 'Lá tech (−51%); giữ.' });
+m('NG6', "Muốn Điểm Cao Thì…", 2, 600, 800, [P.x('1 Tín chỉ hoặc 1 Token Kẹo Con', 250), P.x('tag chéo sinh-vien', 100)]);
+s('NG7', "Còn Lặng Nghe Tôi Làm Gì", 'spell', 'quickplay', [P.x('1 quái không tấn công được', 300), rep(P.draw(1), 0.6, 'có Token')], { note: '+20%, nhỉnh nhưng điều kiện có Token gần như luôn đúng trong hệ; chấp nhận.' });
+s('NG8', "Thắng Ngọt Sybau", 'trap', 'normal', [P.x('vô hiệu 1 hiệu ứng tìm bài', 450), it('chi phí: gửi 1 Token Kẹo Con xuống mộ', -250)],
+  { text: 'Rất yếu (−64%): chi phí 1 Token cho một lần chặn tìm bài. Bỏ chi phí (−18%), hoặc giữ chi phí và cho bốc 1 lá.', p: [P.x('vô hiệu 1 hiệu ứng tìm bài', 450)] });
+s('NG9', "Full HD Không Che", 'spell', 'normal', [P.reveal(), rep(P.draw(1), 0.5, 'tay đối thủ có Bẫy')], { note: 'Yếu (−30%); lá thông tin, giữ.' });
+s('NG10', "Cuộc Sống Is Not Cuộc Đời Anymore", 'spell', 'quickplay', [P.x('đổi ATK/DEF gốc 1 quái', 300)], { note: '−33%, lá tình huống; giữ.' });
+s('NG11', "Album \"Ngọt\" (2016)", 'spell', 'continuous', [P.atkTeam(300), ALB_NG2], { note: '−32%; Album chủ yếu là để đếm. Giữ.' });
+s('NG12', "Album \"Ng'bthg\" (2017)", 'spell', 'continuous', [rep(P.heal(300), 2, '~2 lượt có Token'), ALB_NG2], { note: '−46%, Album yếu nhất; có thể hồi 500 thay 300 nếu muốn.' });
+s('NG13', "Album \"3\" (2019)", 'spell', 'continuous', [rep(KC_NG2, 1, '~2 Token, cần ≥3 Album (×0.5)'), ALB_NG2], { note: '−31%; điều kiện ≥3 Album. Giữ.' });
+s('NG14', "Album \"Gieo\" (2022)", 'spell', 'continuous', [KC_NG2, P.x('mọi Token không bị phá trong chiến đấu', 400), ALB_NG2],
+  { text: '+31%, và là nửa của khoá chiến đấu: Token bất tử + NG-E3 (đối thủ chỉ đánh được NG-E3) + NG18 (đủ 3 Token thì kết thúc Battle Phase) → đối thủ gần như không đánh được. Đổi thành "lần đầu mỗi lượt, mỗi Token không bị phá trong chiến đấu".', p: [KC_NG2, P.x('mỗi Token: lần đầu mỗi lượt không bị phá trong chiến đấu', 250), ALB_NG2] });
+s('NG15', "Em Dạo Này", 'spell', 'normal', [P.recover(1)], { note: '−30%; giữ.' });
+s('NG16', "Cho Tôi Đi Theo", 'spell', 'quickplay', [P.atkTurn(600)],
+  { text: 'Rất yếu (−60%): +300 × ~2 Token tới hết Battle Phase. +300 → +500 mỗi Token.', p: [P.atkTurn(1000)] });
+s('NG17', "Lần Cuối", 'trap', 'normal', [rep(P.ssGY(1), 0.6, 'quái Ngọt vừa bị phá, loại bỏ ở End Phase')], { note: 'Yếu (−51%); giữ.' });
+s('NG18', 'Thấy Chưa', 'trap', 'normal', [rep(P.x('vô hiệu đòn + kết thúc Battle Phase', 550), 0.5, 'cần 3 Token')],
+  { note: '−50% trên giấy. Combo với NG14 Gieo đã xử lý ở NG14; sau sửa Gieo thì đối thủ vẫn phá được Token ở lượt sau.' });
+s('NG19', "Không Làm Gì", 'spell', 'normal', [P.draw(2), P.x('bỏ Battle Phase, chỉ dùng ở MP1', -200)],
+  { text: '+20%. Bốc 2 đào bài cho Phong Ấn: thêm "1 lá có tên này mỗi lượt".' });
+s('NG20', "Concert Ngọt", 'spell', 'normal', [rep(P.ssHand(), 1.5, 'tối đa = số Token (≤3), thế thủ')], { note: '+5%. Ổn khi Token không làm nguyên liệu Link (xem NG2).' });
+s('NG21', 'Feat.', 'spell', 'fusion', [P.x('Dung hợp', 400), P.x('dùng Token làm nguyên liệu', 100)], { note: '−29%, lá trụ của hệ; giữ.' });
+x('NG-E1', "Ban Nhạc Ngọt", 'Fusion L8', B.fusion([4, 4, 4], true), 2800, 2400, [rep(P.atkSelf(300), 2.5, '~2.5 Album')],
+  { note: '−44% trên giấy (3 nguyên liệu chỉ định đích danh nên ngân sách cao). Album tối đa 4 tên → trần 4000 ATK, không vượt; ổn.' });
+x('NG-E2', "Cho Tôi Lang Thang", 'Fusion L6', B.fusion([4, 3]), 2300, 1800, [P.search(1)]);
+x('NG-E3', "Fandom Kẹo", 'Fusion L5', B.fusion([1, 1, 1]), 2000, 2000, [P.x('đối thủ không chọn tấn công quái Ngọt khác', 300)],
+  { text: '+39%: 3 Token (gần như miễn phí) ra quái 2000/2000 che cả hệ. 1600/1600.', atk: 1600, def: 1600 });
+x('NG-E4', "Ở Đài Truyền Hình", 'Fusion L7', B.fusion([4, 4], true), 2500, 2000, [P.x('đối thủ không dùng Bẫy lượt này', 300)], { note: '−32% trên giấy (nguyên liệu chỉ định); giữ.' });
+x('NG-E5', "Mười Năm Ngọt", 'Fusion L10', B.fusion([4, 4, 4, 4], true), 3000, 2500, [P.draw(3)], { note: '−48% trên giấy; cần 4 nguyên liệu và đủ 4 Album, lá "trùm" khó gọi. Giữ.' });
+s('PT30', "Gấu Mèo Rửa Kẹo Bông", 'spell', 'quickplay', [P.x('loại bỏ 1 Token trên sân', 250)], { note: 'Lá tech chống Token (−44%); giữ.' });
+s('PT31', "Ồ, Kể Tôi Nghe Thêm Đi", 'trap', 'normal', [rep(P.draw(1), 0.6, 'đối thủ tìm bài')], { note: '−56%. Gần trùng HY12 (bản mới): dedup xét.' });
 
 // ═════════ expansion-08 (commit 051149c): Hệ F1 — đề xuất chưa áp ═════════
 sec('Mở rộng 08 — Hệ F1');
@@ -1305,13 +1313,13 @@ m('CE1-CKG4', 'Gánh Team Valorant', 4, 1800, 900, [rep(P.effInd(), 0.5, 'có 2 
 s('CE1-CKG5', 'Chuồng Gà', 'spell', 'continuous', [rep(P.x('hút 200 mỗi Token Gà', 170), 4)]);
 x('CE1-CKG-E1', 'Gà Chiên Vàng', 'Xyz R4', B.xyz(4), 2500, 2000, [rep(P.x('tháo 1: hút 800', 680), 2)], { note: 'Đã áp (277c326): đổi sang Xyz hạng 4 (2+ quái 4 sao, có CKG và Mixi) nên gọi được. +14%, ổn.' });
 // Ngọt
-m('CE1-NG1', "I'm A Gummy Bear", 2, 600, 600, [TK, rep(P.search(1), 0.8)]);
-s('CE1-NG2', 'Ăn Kẹo Không Anh?', 'spell', 'normal', [P.x('đối thủ chọn: nhận 1 Token Kẹo / bạn bốc 1 → luôn chọn token', 200)],
-  { text: 'Đối thủ luôn chọn vế nhẹ hơn (nhận 1 token), nên lá gần như chỉ gài 1 token (−60%). Đổi vế đầu thành **2** Token Kẹo.', p: [P.x('đối thủ chọn: 2 Token Kẹo / bạn bốc 1', 400)] });
-s('CE1-NG3', 'Socola Valentine Tự Mua', 'spell', 'normal', [rep(P.x('hồi 1000 + tìm Crush/Thả Thính', 700), 0.8, 'chỉ khi không có Fusion')]);
-s('CE1-NG4', 'Kẹo Mút Ngậm Mãi Không Hết', 'spell', 'equip', [P.atkSelf(300), rep(P.heal(200), 2)], { text: 'Yếu (−38%). +300 → +500 ATK.', p: [P.atkSelf(500), rep(P.heal(200), 2)] });
-s('CE1-NG5', 'Tim Đập Thình Thịch', 'trap', 'normal', [rep(P.x('quái có Thính về thủ + bốc 1', 700), 0.5)], { note: 'Hơi yếu (−36%). Cùng điều kiện với "Dính Thính Rồi" (NG5 cũ: quái có Thính tấn công) → dedup xét.' });
-x('CE1-NG-E1', 'Đám Cưới Kẹo Ngọt', 'Fusion L9', B.fusion([6, 4]), 3000, 2600, [P.x('bốc 1/Token Kẹo đối thủ, tối đa 2 (~1.5)', 600)], { note: 'Phiên dedup đổi (954f0c5): bốc thay vì nổ token. −13%, ổn.' });
+m('CE1-NG1', "Thắng Ngọt Meme P.3", 2, 800, 600, [P.ssDeck()],
+  { text: '+31%: quái 2 sao gọi Kẹo Con từ bộ (= 2 thân + 2 Token). 800/600 → 600/400.', atk: 600, def: 400 });
+m('CE1-NG2', "Thắng Ngọt Tóc Vàng", 4, 1600, 1400, [P.x('1/lượt tính là Thắng Ngọt', 200)]);
+s('CE1-NG3', "Thắng Ngọt Lè Lưỡi", 'spell', 'quickplay', [P.x('quái tấn công quái Ngọt −500 tới hết lượt', 300)], { note: '−33%; giữ.' });
+s('CE1-NG4', "Mấy Khi", 'spell', 'normal', [P.recover(1)], { note: '−30%; cùng khuôn NG15 (lấy Album thay quái).' });
+s('CE1-NG5', "Đốt", 'trap', 'normal', [P.destroy(1), it('chi phí: gửi 1 Token xuống mộ', -250)], { note: 'Lá tech (−45%); giữ.' });
+x('CE1-NG-E1', "Tìm Người Nhà", 'Fusion L6', B.fusion([4, 1]), 2200, 2200, [P.recover(1)]);
 // F1
 s('CE1-F1-1', 'Get In There, Lewis!', 'spell', 'quickplay', [rep(P.x('đánh thêm 1 lần sau khi phá quái', 500), 0.6)], { note: 'Hơi yếu (−33%). Ghép DRS + "Xe Đua Công Thức 1" là 4 đòn; nhưng chỉ sau khi phá được quái → giữ, theo dõi.' });
 s('CE1-F1-2', 'Valtteri, It\'s James', 'spell', 'normal', [P.x('1 quái F1 miễn phá bởi hiệu ứng 2 lượt', 600), P.x('trần ATK theo đồng đội', -100)]);
@@ -1778,7 +1786,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (One Piece cả hai đợt; đề xuất đã áp ở 30b1543, gồm sửa OP5 token 3 sao và OP22 tự gửi xuống mộ). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; One Piece + Thỏ Bảy Màu đã áp ở 30b1543; TB2, TB3, TB11, TB19 chấm theo bản dedup). Thêm \`docs/cards/expansion-22.md\` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm \`docs/cards/expansion-ce1.md\` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm \`docs/cards/expansion-27.md\` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm \`docs/cards/expansion-28.md\` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm \`docs/cards/expansion-25.md\` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm \`docs/cards/expansion-32.md\` (26 lá Minecraft MN; đề xuất đã áp ở 95a8bf8). Thêm \`docs/cards/expansion-31.md\` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm \`docs/cards/expansion-23.md\` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm \`docs/cards/expansion-24.md\` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-30.md\` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Thêm \`docs/cards/expansion-29.md\` (27 lá Murica; đề xuất đã áp ở 2fdb42c, US20 chờ đề xuất mới). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (Hệ Ngọt làm lại ở 87207a4: 26 lá NG + 6 CE1-NG + PT30/PT31; đề xuất **chưa áp**), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (One Piece cả hai đợt; đề xuất đã áp ở 30b1543, gồm sửa OP5 token 3 sao và OP22 tự gửi xuống mộ). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm \`docs/cards/expansion-21.md\` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và \`docs/cards/expansion-26.md\` (27 lá Thỏ Bảy Màu; One Piece + Thỏ Bảy Màu đã áp ở 30b1543; TB2, TB3, TB11, TB19 chấm theo bản dedup). Thêm \`docs/cards/expansion-22.md\` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm \`docs/cards/expansion-ce1.md\` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm \`docs/cards/expansion-27.md\` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm \`docs/cards/expansion-28.md\` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm \`docs/cards/expansion-25.md\` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm \`docs/cards/expansion-32.md\` (26 lá Minecraft MN; đề xuất đã áp ở 95a8bf8). Thêm \`docs/cards/expansion-31.md\` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm \`docs/cards/expansion-23.md\` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm \`docs/cards/expansion-24.md\` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-30.md\` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Thêm \`docs/cards/expansion-29.md\` (27 lá Murica; đề xuất đã áp ở 2fdb42c, US20 chờ đề xuất mới). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
