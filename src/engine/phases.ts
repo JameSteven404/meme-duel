@@ -1,0 +1,50 @@
+import type { GameEvent, GameState, Phase } from './types';
+import { drawCards } from './zones';
+
+const ORDER: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
+const NAMES: Record<Phase, string> = {
+  draw: 'Rút bài', standby: 'Chuẩn bị', main1: 'Chính 1', battle: 'Chiến đấu', main2: 'Chính 2', end: 'Kết thúc',
+};
+
+/** Đi sang pha kế tiếp. Rời End Phase khi tay > 6 thì tạo prompt discard và đứng yên; respond xong gọi lại hàm này. */
+export function advancePhase(s: GameState): GameEvent[] {
+  const tp = s.turnPlayer;
+  if (s.phase === 'end') {
+    const hand = s.players[tp].hand;
+    if (hand.length > 6) {
+      const n = hand.length - 6;
+      // shortcut: id prompt lấy từ bộ đếm nextUid (đơn điệu, không trùng); thêm bộ đếm riêng nếu cần tách.
+      s.prompt = { id: s.nextUid++, player: tp, kind: 'discard', options: [...hand], min: n, max: n };
+      s.log.push(`Người chơi ${tp + 1} có ${hand.length} lá trên tay, phải bỏ ${n} lá.`);
+      return [];
+    }
+    return startTurn(s);
+  }
+  let next = ORDER[ORDER.indexOf(s.phase) + 1];
+  if (next === 'battle' && s.turn === 1) next = 'main2'; // lượt 1 không có Battle Phase
+  return enter(s, next);
+}
+
+function enter(s: GameState, phase: Phase): GameEvent[] {
+  s.phase = phase;
+  s.battleStep = phase === 'battle' ? 'start' : null;
+  s.damageStep = null;
+  s.log.push(`Pha ${NAMES[phase]}.`);
+  const tp = s.turnPlayer;
+  if (phase === 'draw') return drawCards(s, tp, 1);
+  if (phase === 'standby') return [{ type: 'standby', player: tp }];
+  if (phase === 'end') return [{ type: 'endPhase', player: tp }];
+  return [];
+}
+
+function startTurn(s: GameState): GameEvent[] {
+  s.turn++;
+  s.turnPlayer = s.turnPlayer === 0 ? 1 : 0;
+  for (const pl of s.players) Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [] });
+  for (const c of Object.values(s.cards)) {
+    c.attacksThisTurn = 0;
+    c.mods = c.mods.filter(m => m.untilTurn === null || m.untilTurn >= s.turn);
+  }
+  s.log.push(`Lượt ${s.turn}: Người chơi ${s.turnPlayer + 1}.`);
+  return enter(s, 'draw');
+}
