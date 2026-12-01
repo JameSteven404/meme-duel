@@ -59,6 +59,9 @@ export function moveCard(
   }
   detach(s, uid);
   if (isField(from) && !isField(to)) {
+    // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
+    for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
+    c.overlay = [];
     events.push({ type: 'leftField', player: c.controller, card: uid, from });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,

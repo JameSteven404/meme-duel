@@ -4,6 +4,7 @@ import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
+import { attach, detach } from '../overlay';
 import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
@@ -288,6 +289,17 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const afterZonePrompt = !!s.resolving?.pick?.sent; // như fusionSummon
       events.push(...runRitual(s, ctx, a.ritual ?? { levelMode: 'atLeast' }));
       if (afterZonePrompt) return events;
+      break;
+    }
+    case 'attachMaterial':
+      if (s.cards[ctx.source]?.zone === 'mmz' || s.cards[ctx.source]?.zone === 'emz') events.push(...attach(s, ctx.source, targets));
+      break;
+    case 'detachMaterial': {
+      const host = s.cards[ctx.source];
+      if (!host) break;
+      // shortcut: không có target thì tháo các nguyên liệu gắn sớm nhất; cần prompt chọn nguyên liệu khi lá có hiệu ứng "khi bị tháo" khác nhau.
+      const list = a.target ? targets.filter(u => host.overlay.includes(u)) : host.overlay.slice(0, amount());
+      events.push(...detach(s, ctx.source, list));
       break;
     }
     case 'winGame':

@@ -117,6 +117,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp)) return false;
+  if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
   return modeOptions(s, p, uid, eff).length > 0;
 }
 

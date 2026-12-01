@@ -1,5 +1,6 @@
 import type { CardDef, Filter } from '../../cards/schema';
 import { currentAtk, hasStatic } from '../continuous';
+import { levelOf } from '../overlay';
 import type { GameState, PlayerId } from '../types';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
@@ -11,8 +12,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   const d = defOf(s, uid);
   if (f.side === 'self' && c.controller !== viewer) return false;
   if (f.side === 'opponent' && c.controller === viewer) return false;
+  const zs: string[] = f.zone === undefined ? [] : Array.isArray(f.zone) ? f.zone : [f.zone];
+  if (c.zone === 'overlay' && !zs.includes('overlay')) return false; // nguyên liệu Xyz không phải lá trên sân
   if (f.zone !== undefined) {
-    const zs: string[] = Array.isArray(f.zone) ? f.zone : [f.zone];
     // Dữ liệu lá dùng zone 'mmz' cho "quái trên sân"; quái trong EMZ cũng đang trên sân (Master Rule 2020).
     if (!zs.includes(c.zone) && !(c.zone === 'emz' && zs.includes('mmz'))) return false;
   }
@@ -21,8 +23,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.id !== undefined && d.id !== f.id) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.race !== undefined && d.race !== f.race) return false;
-  if (f.levelMin !== undefined && !(d.level !== undefined && d.level >= f.levelMin)) return false;
-  if (f.levelMax !== undefined && !(d.level !== undefined && d.level <= f.levelMax)) return false;
+  const lv = levelOf(d); // quái Xyz/Link không có sao: không khớp điều kiện theo sao
+  if (f.levelMin !== undefined && !(lv !== null && lv >= f.levelMin)) return false;
+  if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
