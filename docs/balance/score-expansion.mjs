@@ -1002,7 +1002,7 @@ m('HY9', 'Đi Đánh Bạc Thôi', 4, 1500, 1500, [rep(P.x('đồng xu: bốc 2 
 s('HY10', 'Đoàn Tàu Astral Express', 'spell', 'field', [rep(SB19(1), 3), P.atkTeam(200)], { note: 'Hơi yếu (−20%) riêng lẻ; giá trị Sức Bền nằm ở lá tiêu (Synchro HoYo). Giữ.' });
 s('HY11', 'Đi Quay Ngọc Sao', 'spell', 'normal', [P.search(1), rep(P.x('2 Pity lên "Cầu Nguyện"', 100), 0.5)]);
 s('HY12', 'Thua 50/50 Cho Bailu Rồi', 'trap', 'normal', [rep(P.x('đối thủ mất lá vừa tìm, bốc 1 thay', 400), 0.5, 'đồng xu sấp')],
-  { text: 'Rất yếu (−64%). Bỏ đồng xu: đối thủ luôn gửi lá đó xuống mộ rồi bốc 1 (giống "Rickroll" bản rẻ).', p: [P.x('đối thủ mất lá vừa tìm, bốc 1 thay', 400)], note: 'Vẫn −27%: lá tech.' });
+  { text: 'Rất yếu (−64%). Bỏ đồng xu: đối thủ luôn gửi lá đó xuống mộ rồi bốc 1 (giống "Rickroll" bản rẻ).', p: [P.x('đối thủ mất lá vừa tìm, bốc 1 thay', 400)], note: 'Vẫn −27%: lá tech. Đã áp (575c4fd), nhưng bỏ đồng xu làm lá gần y hệt Q6 "Rickroll" (dedup cặp 91): khi sửa trùng, giữ một vế phân biệt — giá trị tương đương, ví dụ giữ đồng xu nhưng thêm "ngửa: bạn bốc 1".' });
 s('HY13', 'Nhiệm Vụ Hằng Ngày', 'spell', 'continuous', [rep(P.x('bốc 1 nếu đã tiêu Sức Bền / mất 500 nếu quên', 295), 3)],
   { text: 'Bốc 1 lá mỗi lượt gần như chắc chắn, vì hệ luôn tiêu Sức Bền (+36%). Chỉ bốc nếu lượt đó bạn đã bỏ **từ 2** Sức Bền.', p: [rep(P.x('bốc 1 nếu tiêu ≥2 Sức Bền / mất 500 nếu không', 243), 3)] });
 m('HY14', 'Bangboo "En Nah! Ah!"', 1, 300, 300, [P.ssSelf(0.8)], { note: '+21% vì lá 1 sao ngân sách nhỏ; Tuner tự gọi, giữ.' });

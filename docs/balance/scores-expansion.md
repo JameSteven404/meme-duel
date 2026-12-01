@@ -1656,7 +1656,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | HY9 | Đi Đánh Bạc Thôi | Q L4 | 2500 | 2500 | 0% | Một mình ổn (0%), nhưng tính là Brainrot cho "Thuật Toán Đề Xuất" (chọn kết quả lần tung 1 xu) → mặt ngửa chắc chắn = bốc 2 mỗi lượt, máy đào cho bộ Phong Ấn. Ngửa: bốc 2 **rồi bỏ 1**; sấp: gửi **1** lá trên tay xuống mộ. | 2500 | 0% | ổn |
 | HY10 | Đoàn Tàu Astral Express | Phép field | 650 | 520 | -20% | Hơi yếu (−20%) riêng lẻ; giá trị Sức Bền nằm ở lá tiêu (Synchro HoYo). Giữ. | 520 | -20% | yếu |
 | HY11 | Đi Quay Ngọc Sao | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
-| HY12 | Thua 50/50 Cho Bailu Rồi | Bẫy normal | 550 | 200 | -64% | Rất yếu (−64%). Bỏ đồng xu: đối thủ luôn gửi lá đó xuống mộ rồi bốc 1 (giống "Rickroll" bản rẻ). Vẫn −27%: lá tech. | 400 | -27% | yếu |
+| HY12 | Thua 50/50 Cho Bailu Rồi | Bẫy normal | 550 | 200 | -64% | Rất yếu (−64%). Bỏ đồng xu: đối thủ luôn gửi lá đó xuống mộ rồi bốc 1 (giống "Rickroll" bản rẻ). Vẫn −27%: lá tech. Đã áp (575c4fd), nhưng bỏ đồng xu làm lá gần y hệt Q6 "Rickroll" (dedup cặp 91): khi sửa trùng, giữ một vế phân biệt — giá trị tương đương, ví dụ giữ đồng xu nhưng thêm "ngửa: bạn bốc 1". | 400 | -27% | yếu |
 | HY13 | Nhiệm Vụ Hằng Ngày | Phép continuous | 650 | 885 | +36% | Bốc 1 lá mỗi lượt gần như chắc chắn, vì hệ luôn tiêu Sức Bền (+36%). Chỉ bốc nếu lượt đó bạn đã bỏ **từ 2** Sức Bền. | 729 | +12% | ổn |
 | HY14 | Bangboo "En Nah! Ah!" | Q L1 | 700 | 850 | +21% | +21% vì lá 1 sao ngân sách nhỏ; Tuner tự gọi, giữ. | 850 | +21% | mạnh |
 | HY15 | Nicole Cháy Túi | Q L3 | 1900 | 2138 | +13% | +13%: ổn. Tìm bài miễn phí mỗi lượt khi đang thua, nhưng chỉ tìm lá HoYo (không đào Phong Ấn). Theo dõi trong mô phỏng. | 2138 | +13% | ổn |
