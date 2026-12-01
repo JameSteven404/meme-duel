@@ -112,3 +112,37 @@ test('quái Link không đổi thế: không có action changePosition, hiệu �
   expect(s.cards[l].position).toBe('atk');
   expect(s.cards[m].position).toBe('def');
 });
+
+// Hồi quy review cuối nhánh: Link không có DEF, luôn thế công; Triệu hồi đặc biệt từ Extra Deck đi qua extraZones.
+test('swapStats bỏ qua quái Link (không có DEF)', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'khong-ai-hoi' }, { id: 'quay-xe' }] } });
+  const [l, m] = [uid(s, 1, 'mmz', 0), uid(s, 1, 'mmz', 1)];
+  runAction(s, ctx(s, 999, 0, l, m), { type: 'swapStats', duration: 'turn', target: { select: 'chosen' } });
+  expect(s.cards[l].mods).toEqual([]);
+  expect(s.cards[m].mods.length).toBe(2);
+});
+
+test('specialSummon thế thủ hồi sinh quái Link: vẫn vào thế công', () => {
+  const s = scenario({ p0: { gy: ['rep-tin-nhan'] } });
+  const u = uid(s, 0, 'gy');
+  s.cards[u].properlySummoned = true;
+  runAction(s, ctx(s, 999, 0, u), { type: 'specialSummon', position: 'def', target: { select: 'chosen' } });
+  expect(s.cards[u]).toMatchObject({ zone: 'mmz', position: 'atk' });
+});
+
+test('specialSummon Pendulum ngửa từ Extra Deck: vào EMZ hoặc ô được trỏ tới, không vào MMZ tuỳ ý', () => {
+  let s = scenario({ p0: { extraFaceUp: ['quay-xe'] } });
+  let u = uid(s, 0, 'extra');
+  runAction(s, ctx(s, 999, 0, u), { type: 'specialSummon', target: { select: 'chosen' } });
+  expect(s.cards[u].zone).toBe('emz');
+  // Đã giữ EMZ (seen-9-gio ở EMZ 0 trỏ MMZ 1): chỉ vào MMZ 1, không vào MMZ 0.
+  s = scenario({ p0: { emz: [{ id: 'seen-9-gio' }], extraFaceUp: ['quay-xe'] } });
+  u = uid(s, 0, 'extra');
+  runAction(s, ctx(s, 999, 0, u), { type: 'specialSummon', target: { select: 'chosen' } });
+  expect(s.players[0].mmz.indexOf(u)).toBe(1);
+  // MMZ 1 đã có quái: không còn ô hợp lệ, lá ở lại Extra Deck.
+  s = scenario({ p0: { emz: [{ id: 'seen-9-gio' }], mmz: [null, { id: 'quay-xe' }], extraFaceUp: ['quay-xe'] } });
+  u = uid(s, 0, 'extra');
+  runAction(s, ctx(s, 999, 0, u), { type: 'specialSummon', target: { select: 'chosen' } });
+  expect(s.cards[u].zone).toBe('extra');
+});

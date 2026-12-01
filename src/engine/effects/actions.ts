@@ -5,6 +5,7 @@ import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
 import { attach, detach, hostOf } from '../overlay';
+import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard, openMmz } from '../zones';
@@ -166,9 +167,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'specialSummon':
       for (const u of targets) {
         const pl = s.players[ctx.controller];
-        if (FIELD.includes(s.cards[u].zone) || !openMmz(s, ctx.controller).length || nomiLocked(s, u)) continue;
+        const d = defOf(s, u);
         const from = s.cards[u].zone;
-        events.push(...moveCard(s, u, 'mmz', { faceUp: true, position: a.position ?? 'atk', controller: ctx.controller }));
+        // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
+        const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
+        if (FIELD.includes(from) || z === undefined || nomiLocked(s, u)) continue;
+        const position = d.monsterType === 'link' ? 'atk' : a.position ?? 'atk'; // quái Link luôn ở thế công
+        events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
         pl.specialSummonsThisTurn++;
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
@@ -217,6 +222,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'swapStats':
       // Đổi giá trị gốc+set; phần add và hiệu ứng duy trì vẫn áp lên stat của nó sau khi đổi (không tính hai lần).
       for (const u of onField) {
+        if (defOf(s, u).monsterType === 'link') continue; // quái Link không có DEF, không hoán đổi được
         const [atk, def] = [setStatValue(s, u, 'atk'), setStatValue(s, u, 'def')];
         const untilTurn = a.duration === 'turn' ? s.turn : null;
         s.cards[u].mods.push({ stat: 'atk', value: def, mode: 'set', untilTurn, source: ctx.source },
