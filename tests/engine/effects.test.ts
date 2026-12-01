@@ -176,3 +176,26 @@ test('thiếu targetSeqs: mục tiêu còn trên sân vẫn bị tác động', 
   runAction(s, { source: 0, controller: 0, targets: [t] }, { type: 'destroy', target: { select: 'chosen' } });
   expect(s.cards[t].zone).toBe('gy');
 });
+
+test('thiếu targetSeqs: bounce mục tiêu đã bị phá vào mộ → không làm gì, lá ở lại mộ', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 1, 'mmz');
+  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+  moveCard(s, t, 'gy');
+  for (const type of ['bounce', 'banish', 'sendToGrave', 'returnToDeck'] as const)
+    expect(runAction(s, c, { type, target: { select: 'chosen' } })).toEqual([]);
+  expect(s.cards[t].zone).toBe('gy');
+});
+
+test('thiếu targetSeqs: hồi sinh mục tiêu trong mộ đã bị loại bỏ → không triệu hồi', () => {
+  const s = scenario({ p0: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 0, 'mmz');
+  moveCard(s, t, 'gy');
+  const c: EffectCtx = { source: 0, controller: 0, targets: [t] };
+  moveCard(s, t, 'banished');
+  expect(runAction(s, c, { type: 'specialSummon', target: { select: 'chosen', filter: { zone: 'gy' } } })).toEqual([]);
+  expect(s.cards[t].zone).toBe('banished');
+  moveCard(s, t, 'gy');
+  runAction(s, c, { type: 'specialSummon', target: { select: 'chosen', filter: { zone: 'gy' } } });
+  expect(s.cards[t].zone).toBe('mmz');
+});
