@@ -7,6 +7,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 - Sinh Viên chỉ có 1 lá Extra.
 - Hội Đồng Brainrot và Khúc Gỗ Múa Ba Lê đang yếu.
 - Hai lá bẫy CKG17 và CKG18 đang yếu.
+- Ký Séc (TT-15) đang yếu: để phiên balance chỉnh chính lá đó. Lá thay thế CE1-TT6 đổi thành lá khác meme (dedup 105).
 
 **Ảnh:** ảnh ứng viên sẽ làm theo quy ước (`scripts/images/fetch.mjs` → `manifest-expansion-ce1.json`). Lá nào dùng ảnh Pinterest đã thấy ở các lượt trước thì ghi link pin.
 
@@ -40,7 +41,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-SV1 | Thi Xong Quên Sạch | Phép Nhanh | — | Bỏ 1 Tín chỉ: xáo tối đa 3 lá từ mộ của bạn vào bộ, rồi bốc 1 lá. | "Thi xong là quên sạch" [KĐ] |
+| CE1-SV1 | Thi Xong Quên Sạch | Phép Nhanh | — | Bỏ 1 Tín chỉ: xáo tối đa 3 lá trong mộ đối thủ vào bộ của họ ("quên sạch"). | "Thi xong là quên sạch" [KĐ] |
 | CE1-SV2 | Điểm F Đỏ Chót | Bẫy Thường | — | Khi quái Sinh Viên của bạn bị phá: đặt 2 Tín chỉ, rồi đối thủ mất 500 LP ("chấm sai rồi cô ơi"). | Nỗi sợ điểm F [KĐ] |
 | CE1-SV3 | Đi Học Muộn Bị Ghi Tên | Q | L3 900/1500 | Có thể triệu hồi đặc biệt từ tay ở End Phase của đối thủ ("tới muộn"). Khi được triệu hồi bằng cách này: đặt 1 Tín chỉ. | Đi học muộn bị lớp trưởng ghi tên [KĐ] |
 | CE1-SV4 | Cô Ơi Cho Em Chép Kịp | Phép Nhanh | — | Khi đối thủ kích hoạt Phép: bạn được kích hoạt ngay 1 Phép Nhanh Sinh Viên từ tay trong cùng chuỗi ("chép theo"). | Xin cô chậm lại cho chép kịp [KĐ] |
@@ -56,7 +57,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-TT3 | Cô Đã Thành Công Chọc Giận Tôi | Q | L5 2000/1500 | Khi được Tribute Summon: chọn 1 quái của đối thủ đã tấn công ở lượt trước; phá nó. | Biến thể câu "Nữ nhân, cô đã thành công…" [KĐ] |
 | CE1-TT4 | Mang Thai Bỏ Trốn | Phép Nhanh | — | Trả 1 quái Tổng Tài của bạn về tay. Ở Standby Phase thứ 2 của bạn: triệu hồi đặc biệt nó từ tay, +1000 ATK tới hết lượt ("5 năm sau quay về"). | Trope phim ngắn "mang thai bỏ trốn" [KĐ] |
 | CE1-TT5 | Hôn Trán | Phép Trang bị | — | Chỉ trang bị cho quái Tổng Tài: +500 ATK. Khi quái được trang bị bị chọn làm mục tiêu bởi hiệu ứng: gửi lá này xuống mộ thay vào đó, vô hiệu hiệu ứng. | Cảnh tổng tài hôn trán nữ chính [KĐ] |
-| CE1-TT6 | Ký Séc Trắng | Phép Nhanh | — | Trả 500 LP: phá 1 Phép/Bẫy. Nếu bạn điều khiển quái Tổng Tài 7 sao trở lên, không phải trả LP. (Vá "Ký Séc" đang yếu.) | Tổng tài đưa séc khống [KĐ] |
+| CE1-TT6 | Bồi Thường Gấp Mười | Bẫy Duy trì | — | Khi Phép/Bẫy của bạn bị đối thủ phá: đối thủ mất 800 LP, và bạn hồi 800 LP (1 lần/lượt). | Trope tổng tài đòi bồi thường gấp mười lần [KĐ] |
 
 ## Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy
 
@@ -74,7 +75,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | CE1-CKG1 | Jett Trần Dance | Q | L4 1600/1100 | Khi được triệu hồi: triệu hồi 1 Token Gà Chiên. Lá này có thể tấn công 2 lần nếu bạn điều khiển Xyz CKG. | Clip nhảy kiểu nhân vật Jett: https://www.pinterest.com/pin/984036587336823154/ |
-| CE1-CKG2 | Hẳn Là Tin | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng thêm lá lên tay: bạn cũng bốc 1 lá. Nếu bạn điều khiển Xyz CKG, đối thủ mất 500 LP. | Ảnh "Hẳn là tin": https://www.pinterest.com/pin/1031113277171306622/ |
+| CE1-CKG2 | Hẳn Là Tin | Bẫy Thường | — | Khi đối thủ thêm lá lên tay bằng hiệu ứng: gắn lá trên cùng bộ của bạn vào một quái Xyz CKG làm nguyên liệu; nếu bạn không có Xyz CKG, triệu hồi 1 Token Gà Chiên. | Ảnh "Hẳn là tin": https://www.pinterest.com/pin/1031113277171306622/ |
 | CE1-CKG3 | Bạn Đã Đoán Đúng | Phép Nhanh | — | Tuyên bố 1 loại lá (Quái/Phép/Bẫy), rồi xem 1 lá úp của đối thủ. Nếu đúng loại, phá nó và bạn hồi 500 LP. | Ảnh "Bạn đã đoán đúng": https://www.pinterest.com/pin/1031113277171306629/ |
 | CE1-CKG4 | Gánh Team Valorant | Q | L4 1800/900 | Nếu bạn điều khiển từ 2 quái CKG khác, lá này không bị phá bởi hiệu ứng. Bẫy CKG của bạn ("Remind Sau Lưng Anh Kìa..", "Bạn Có Thấy Sangtraan…") được kích hoạt từ tay khi lá này ở trên sân. (Vá hai bẫy đang yếu.) | Stream Valorant của nhóm [KĐ] |
 | CE1-CKG5 | Chuồng Gà | Phép Duy trì | — | Mỗi lần bạn triệu hồi Token Gà Chiên: hồi 200 LP, và đối thủ mất 200 LP. | Tên nhóm "Chicken Gang" [KĐ] |
@@ -89,7 +90,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-NG3 | Socola Valentine Tự Mua | Phép Thường | — | Chỉ dùng khi bạn không điều khiển quái Fusion: hồi 1000 LP, rồi thêm 1 "Crush" hoặc "Thả Thính" từ bộ lên tay ("tự thưởng"). | Meme người độc thân tự mua socola Valentine [KĐ] |
 | CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Phép Trang bị `banh-keo` | — | Quái được trang bị +300 ATK. Mỗi Standby của bạn: hồi 200 LP. | Kẹo mút to [KĐ] |
 | CE1-NG5 | Tim Đập Thình Thịch | Bẫy Thường | — | Khi một quái có counter Thính tuyên bố tấn công: đổi quái đó sang thế thủ, và bạn bốc 1 lá. | Biểu tượng tim đập trong meme thả thính [KĐ] |
-| CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 3000/2600 | 1 Fusion Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: phá mọi Token Kẹo trên sân đối thủ; mỗi token gây 500 sát thương. | Cái kết ngọt ngào sau "cẩu lương" [KĐ] |
+| CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 3000/2600 | 1 Fusion Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: bạn bốc 1 lá cho mỗi Token Kẹo trên sân đối thủ (tối đa 2). | Cái kết ngọt ngào sau "cẩu lương" [KĐ] |
 
 ## F1 (`f1`)
 
@@ -99,7 +100,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-F1-2 | Valtteri, It's James | Phép Thường | — | Chọn 1 quái F1 của bạn: tới hết lượt kế tiếp của đối thủ, nó không bị phá bởi hiệu ứng, nhưng ATK của nó không thể cao hơn quái F1 có ATK cao nhất khác của bạn ("lệnh đội"). | Câu radio "Valtteri, it's James" [KĐ] |
 | CE1-F1-3 | Honey Badger | Q | L4 1500/1300 | Khi lá này bị tấn công: lá này +1000 ATK tới hết Damage Step. | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] |
 | CE1-F1-4 | Rain Master | Phép Sân | — | Quái F1 +200 ATK. Lốp Cứng trên sân bạn được tính là cả Lốp Mềm (nhận thêm +300 ATK, không bị mòn). | Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] |
-| CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Trả 1 quái F1 về tay, rồi triệu hồi đặc biệt nó trở lại ở thế công ngay; nó giữ các Phép Trang bị "Lốp…" đang có (chuyển sang). | Kỷ lục pit stop dưới 2 giây [KĐ] |
+| CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Chọn 1 quái F1 của bạn: bỏ hết counter Vòng trên các Phép "Lốp…" nó đang mang ("thay lốp mới"); lượt này nó +300 ATK. | Kỷ lục pit stop dưới 2 giây [KĐ] |
 | CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 1600 ←→ | 2 quái F1. Khi một quái F1 ở ô mũi tên chỉ tới bị phá: thêm 1 quái F1 từ mộ lên tay ("đồng đội"). | Mỗi đội có hai tay đua [KĐ] |
 
 ## VTuber (`vtuber`)
@@ -121,7 +122,6 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | `graveAsContactMaterial` | static | CE1-BR1 | Coi một quái trong mộ như đang ở trên sân để làm nguyên liệu Dung hợp tiếp xúc. |
 | `retriggerOnSummon` | action | CE1-MM1 | Kích hoạt lại hiệu ứng "khi được triệu hồi" của một quái. |
 | `convertDamageToHeal` | action | CE1-VT2 | Đã có từ expansion-07 (MX13). |
-| `transferEquips` | action | CE1-F1-5 | Giữ Phép Trang bị khi quái rời sân rồi quay lại ngay. |
 
 ## Ghi chú
 - Ảnh của các lá dùng pin Mixi/CKG sẽ lấy từ đúng pin đã ghi.
