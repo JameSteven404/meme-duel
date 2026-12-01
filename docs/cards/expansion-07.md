@@ -139,7 +139,7 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 | NG5 | Khum Bít Nói J | Bẫy Thường | — | Khi đối thủ kích hoạt Phép hoặc Bẫy chọn mục tiêu một quái Ngọt của bạn: vô hiệu lần kích hoạt đó ("cạn lời"). | Pin "khum bit noi j" [N5] |
 | NG6 | Muốn Điểm Cao Thì… | Q · **Tag:** `sinh-vien` | L2 600/800 | Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo Con. Lá này cũng là quái Sinh Viên. **Liên kết Ngọt × Sinh Viên.** | Pin Thắng Ngọt đặt ngón tay lên môi, caption "Muốn điểm cao thì…" [N5] |
 | NG7 | Còn Lặng Nghe Tôi Làm Gì | Phép Nhanh | — | Chọn 1 quái mặt ngửa của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển Token Kẹo Con: bốc 1 lá. | Pin Thắng Ngọt suỵt, caption "Còn lặng nghe tôi làm gì" [N5] |
-| NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó, rồi triệu hồi 1 Token Kẹo Con ("im đi"). | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
+| NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Gửi 1 Token Kẹo Con của bạn vào mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó ("im đi"). | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
 | NG9 | Full HD Không Che | Phép Thường | — | Đối thủ lật cho bạn xem bài trên tay họ. Nếu trong đó có Bẫy: bạn bốc 1 lá. | Pin "full hd k che" [N5] |
 | NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép Nhanh | — | Chọn 1 quái mặt ngửa: đổi ATK và DEF gốc của nó với nhau tới hết lượt. | Pin Thắng Ngọt "'Cuộc sống' is not 'cuộc đời' anymore" [N5] |
 | NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +300 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
@@ -176,7 +176,7 @@ Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
 | PT30 | Gấu Mèo Rửa Kẹo Bông | Trung lập | Phép Nhanh | — | Loại bỏ 1 Token trên sân ("rửa một cái là tan mất"). | Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] (trước là NG11) |
-| PT31 | Ồ, Kể Tôi Nghe Thêm Đi | Trung lập | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: bạn bốc 1 lá. | Meme "Condescending Wonka" [KĐ] (trước là NG16) |
+| PT31 | Ồ, Kể Tôi Nghe Thêm Đi | Trung lập | Bẫy Thường | — | Khi đối thủ kích hoạt một Phép: để nó giải quyết, rồi đối thủ chọn 1 lá trên tay đặt xuống đáy bộ ("ồ, kể tiếp đi"). | Meme "Condescending Wonka" [KĐ] (trước là NG16) |
 
 ---
 
