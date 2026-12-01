@@ -5,6 +5,7 @@ const PAGES = [
   ['home.html', 'Trang chủ'],
   ['catalog.html', 'Kho bài'],
   ['qa.html', 'Kiểm tra'],
+  ['frames.html', 'Khung lá'],
   ['duel.html', 'Trận đấu'],
   ['deck.html', 'Xây bộ'],
   ['creator.html', 'Tạo bài'],

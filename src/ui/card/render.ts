@@ -5,26 +5,29 @@ import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TRAP_SUB, TAGS, frameOf } from '.
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
 
-/** Màu ô ảnh tạm, cố định theo id để lá không đổi màu mỗi lần vẽ. */
-function hue(id: string): number {
+/** Màu cố định theo chuỗi (id/tag), để hệ chưa khai báo màu vẫn có màu riêng, ổn định giữa các lần vẽ. */
+function hue(s: string): number {
   let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360;
   return h;
 }
+const sysColor = (c: CardView) => {
+  const t = c.tags[0];
+  return (t && TAGS[t]?.color) || `hsl(${hue(t ?? c.id)} 45% 42%)`;
+};
 
-/** Bậc độ dài chữ → class co chữ. Lá thật cũng ép chữ khi tên/hiệu ứng dài. */
-const lenClass = (s: string, long: number, xlong: number, xxlong = Infinity) =>
-  s.length > xxlong ? ' is-xxlong' : s.length > xlong ? ' is-xlong' : s.length > long ? ' is-long' : '';
+/** Bậc độ dài → class co chữ sẵn bằng CSS (fitCard tinh chỉnh thêm khi lá đã gắn vào trang). */
+const lenClass = (s: string, ...steps: number[]) => {
+  const names = ['is-long', 'is-xlong', 'is-xxlong'];
+  let cls = '';
+  steps.forEach((n, i) => { if (s.length > n) cls = names[i]!; });
+  return cls ? ` ${cls}` : '';
+};
 
-function head(c: CardView): string {
-  let badge: string;
-  if (c.kind === 'monster') {
-    const a = ATTRIBUTES[c.attribute ?? ''] ?? { label: '?', color: '#666' };
-    badge = `<span class="mc-attr" style="--attr:${a.color}" title="Thuộc tính ${a.label}">${a.label}</span>`;
-  } else {
-    badge = `<span class="mc-attr mc-attr--${c.kind}">${c.kind === 'spell' ? 'Phép' : 'Bẫy'}</span>`;
-  }
-  return `<div class="mc-head"><span class="mc-name${lenClass(c.name, 14, 20, 26)}" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
+function attrBadge(c: CardView): string {
+  if (c.kind !== 'monster') return `<span class="mc-attr mc-attr--${c.kind}"><b>${c.kind === 'spell' ? 'Phép' : 'Bẫy'}</b></span>`;
+  const a = ATTRIBUTES[c.attribute ?? ''] ?? { label: '?', color: '#666' };
+  return `<span class="mc-attr" style="--attr:${a.color}" title="Thuộc tính ${a.label}"><b>${a.label}</b></span>`;
 }
 
 const stars = (n: number) => '<i class="mc-star"></i>'.repeat(n);
@@ -32,12 +35,12 @@ const stars = (n: number) => '<i class="mc-star"></i>'.repeat(n);
 function line(c: CardView): string {
   if (c.kind !== 'monster') {
     const sub = (c.kind === 'spell' ? SPELL_SUB : TRAP_SUB)[c.subtype ?? 'normal'] ?? '';
-    // "Nhanh ⚡" → chữ + biểu tượng tách riêng để vẽ biểu tượng trong đĩa tròn
+    // "Nhanh ⚡" → chữ + biểu tượng trong đĩa tròn
     const m = /^(.*?)\s*([^\p{L}\s]*)$/u.exec(sub)!;
     const ico = m[2] ? `<b class="mc-st-ico">${m[2]}</b>` : '';
     return `<div class="mc-line mc-line--st"><span>[${c.kind === 'spell' ? 'Phép' : 'Bẫy'} ${m[1]}${ico}]</span></div>`;
   }
-  if (c.monsterType === 'link') return `<div class="mc-line"></div>`;
+  if (c.monsterType === 'link') return '';
   if (c.monsterType === 'xyz') {
     const r = c.rank ?? c.level ?? 0;
     return `<div class="mc-line mc-line--rank" style="--n:${r}" title="Hạng ${r}">${stars(r)}</div>`;
@@ -49,25 +52,25 @@ function line(c: CardView): string {
 const ARROWS = ['tl', 't', 'tr', 'l', 'r', 'bl', 'b', 'br'] as const;
 
 function art(c: CardView): string {
+  // nền chờ luôn có; ảnh nằm đè lên, ảnh lỗi thì tự gỡ để lộ nền chờ.
+  // "Meme gốc" kiểu "—" / "— (không ghi…)" thì dùng tên lá; bỏ ngoặc kép bao ngoài.
+  const meme = c.meme && !/^\s*[—–-]/.test(c.meme) && /\p{L}/u.test(c.meme) ? c.meme.replace(/^["“]+|["”]+$/g, '') : c.name;
+  const ph = `<div class="mc-ph"><b>${esc(meme)}</b><small>${c.image ? 'đang tải ảnh' : 'chưa có ảnh'}</small></div>`;
   const img = c.image
-    ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" draggable="false">`
-    : `<div class="mc-ph" style="--hue:${hue(c.id)}"><b>${esc(c.name)}</b><small>ảnh meme</small></div>`;
+    ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">`
+    : '';
   const lit = new Set<string>(c.linkArrows ?? []);
   const arrows =
     c.monsterType === 'link'
       ? ARROWS.map((p) => `<i class="mc-arr${lit.has(p) ? ' is-on' : ''}" data-pos="${p}"></i>`).join('')
       : '';
-  const tags = c.tags
-    .filter((t) => TAGS[t])
-    .map((t) => `<span class="mc-tag" style="--tag:${TAGS[t]!.color}">${TAGS[t]!.label}</span>`)
-    .join('');
-  return `<div class="mc-art">${img}${tags ? `<div class="mc-tags">${tags}</div>` : ''}${arrows}</div>`;
+  return `<div class="mc-art" style="--sys:${sysColor(c)}">${ph}${img}${arrows}</div>`;
 }
 
 function pend(c: CardView): string {
   const s = c.pendulumScale ?? 0;
   const t = c.pendulumText ?? '';
-  return `<div class="mc-pend"><b class="mc-scale mc-scale--l" title="Scale trái"><i>◀</i>${s}</b><p class="${lenClass(t, 90, 130).trim()}">${esc(t)}</p><b class="mc-scale mc-scale--r" title="Scale phải"><i>▶</i>${s}</b></div>`;
+  return `<div class="mc-pend"><span class="mc-scale mc-scale--l" title="Scale trái"><i>◀</i><b>${s}</b></span><p class="${lenClass(t, 90, 140).trim()}">${esc(t)}</p><span class="mc-scale mc-scale--r" title="Scale phải"><i>▶</i><b>${s}</b></span></div>`;
 }
 
 function stat(base: number | undefined, cur: number | undefined): string {
@@ -88,7 +91,7 @@ function typeLine(c: CardView): string {
 
 function textBox(c: CardView, o: RenderOpts): string {
   const body = c.text
-    ? `<p class="mc-eff${lenClass(c.text, 150, 210)}">${esc(c.text)}</p>`
+    ? `<p class="mc-eff${lenClass(c.text, 130, 200, 280)}">${esc(c.text)}</p>`
     : `<p class="mc-eff is-flavor">${esc(c.flavor ?? '')}</p>`;
   if (c.kind !== 'monster') return `<div class="mc-text">${body}</div>`;
   const stats =
@@ -101,7 +104,13 @@ function textBox(c: CardView, o: RenderOpts): string {
 function mini(c: CardView, o: RenderOpts): string {
   if (c.kind !== 'monster') return '';
   const right = c.monsterType === 'link' ? `L${c.linkRating ?? 0}` : stat(c.def, o.def);
-  return `<div class="mc-mini">${stat(c.atk, o.atk)}<i>/</i>${right}</div>`;
+  return `<div class="mc-mini"><span>${stat(c.atk, o.atk)}<i>/</i>${right}</span></div>`;
+}
+
+function setNo(c: CardView): string {
+  const t = c.tags[0];
+  const sys = t ? TAGS[t]?.label ?? t.replace(/-/g, ' ') : '';
+  return `<span class="mc-setno"><span>${esc([sys, c.code ?? ''].filter(Boolean).join(' · '))}</span></span>`;
 }
 
 function badges(o: RenderOpts): string {
@@ -113,11 +122,12 @@ function badges(o: RenderOpts): string {
 
 /**
  * Vẽ 1 lá thành phần tử DOM. Không giữ state: dữ liệu đổi thì gọi lại.
- * Phần tử có `data-id` = id lá; trang gọi tự gắn sự kiện click/hover.
+ * Phần tử có `data-id` = id lá. Sau khi gắn vào trang, tên và chữ hiệu ứng tự co cho vừa.
  */
 export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   const el = document.createElement('div');
-  const cls = ['mc', `mc--${o.size ?? 'md'}`];
+  const size = o.size ?? 'md';
+  const cls = ['mc', `mc--${size}`];
   if (o.position === 'def') cls.push('mc--def');
   if (o.selected) cls.push('is-selected');
   if (o.targetable) cls.push('is-targetable');
@@ -136,8 +146,86 @@ export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   if (c.pendulum) cls.push('mc--pend');
   el.className = cls.join(' ');
   el.innerHTML =
-    `<div class="mc-body">${head(c)}${line(c)}${art(c)}${c.pendulum ? pend(c) : ''}${textBox(c, o)}${mini(c, o)}` +
-    `<span class="mc-foot"><span>${esc(c.id.toUpperCase())}</span><span>Meme Duel</span></span></div>` +
+    `<div class="mc-face">` +
+    `<div class="mc-name${lenClass(c.name, 18, 28)}"><span title="${esc(c.name)}">${esc(c.name)}</span></div>` +
+    attrBadge(c) +
+    line(c) +
+    art(c) +
+    (c.pendulum ? pend(c) : '') +
+    setNo(c) +
+    textBox(c, o) +
+    mini(c, o) +
+    `<span class="mc-foot"><span>${esc(c.id.toUpperCase())}</span><span>Meme Duel</span></span>` +
+    `</div>` +
     badges(o);
+  scheduleFit(el);
   return el;
+}
+
+// ─────────────────────────── tự co chữ ───────────────────────────
+// Gom mọi lá vừa vẽ, đợi 1 khung hình (lúc đó trang gọi đã gắn lá vào DOM), đọc kích thước hết rồi mới ghi.
+// Lá chưa gắn / chưa có kích thước (vd. trong dialog chưa mở) thì thử lại tối đa 30 khung hình rồi bỏ:
+// vẫn còn bậc co bằng CSS làm phương án dự phòng.
+
+const pending = new Map<HTMLElement, number>();
+let frame = 0;
+
+function scheduleFit(el: HTMLElement): void {
+  pending.set(el, 0);
+  frame ||= requestAnimationFrame(flushFit);
+}
+
+function flushFit(): void {
+  frame = 0;
+  const ready: HTMLElement[] = [];
+  for (const [el, tries] of [...pending]) {
+    pending.delete(el);
+    if (el.isConnected && el.offsetWidth > 0) ready.push(el);
+    else if (tries < 30) pending.set(el, tries + 1);
+  }
+  // đọc tên
+  const names = ready.map((el) => {
+    const box = el.querySelector<HTMLElement>('.mc-name');
+    const span = box?.firstElementChild as HTMLElement | null;
+    if (!box || !span) return null;
+    const cs = getComputedStyle(box);
+    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // tính từ cỡ chữ gốc (lưu ở data-base) để co lại lần nữa không bị thu nhỏ chồng lên
+    const cur = parseFloat(getComputedStyle(span).fontSize);
+    const base = Number(span.dataset.base) || cur;
+    span.dataset.base = String(base);
+    const fit = avail / Math.max(1, span.offsetWidth * (base / cur));
+    // ép ngang quá 30% thì chữ méo khó đọc: thu nhỏ cỡ chữ trước (tối đa còn 70%), phần còn thiếu mới ép ngang
+    const k = fit < 0.7 ? Math.max(0.7, fit / 0.7) : 1;
+    return { span, k, px: base, sx: Math.min(1, fit / k) };
+  });
+  // ghi tên
+  for (const n of names) {
+    if (!n) continue;
+    n.span.style.fontSize = n.k < 1 ? `${(n.px * n.k).toFixed(2)}px` : '';
+    n.span.style.setProperty('--sx', n.sx.toFixed(3));
+  }
+  // chữ hiệu ứng: chỉ cỡ lg cần đọc được; co từng bậc 6% tới khi vừa (tối thiểu 1,3 mm)
+  for (const el of ready) {
+    if (!el.classList.contains('mc--lg')) continue;
+    const mm = el.offsetWidth / 59;
+    for (const p of el.querySelectorAll<HTMLElement>('.mc-eff, .mc-pend p')) shrinkToFit(p, mm * 1.3);
+  }
+  if (pending.size) frame = requestAnimationFrame(flushFit);
+}
+
+function shrinkToFit(p: HTMLElement, minPx: number): void {
+  let size = parseFloat(getComputedStyle(p).fontSize);
+  for (let i = 0; i < 12 && p.scrollHeight > p.clientHeight + 1 && size > minPx; i++) {
+    size = Math.max(minPx, size * 0.94);
+    p.style.fontSize = `${size}px`;
+  }
+}
+
+// phông tải xong (hoặc đổi) thì đo lại: đo bằng phông dự phòng hẹp hơn sẽ tưởng tên đã vừa
+document.fonts?.addEventListener('loadingdone', () => fitCards());
+
+/** Co lại tên/chữ cho các lá trong `root` (gọi khi lá được hiện ra sau: đổi kích thước, mở dialog…). */
+export function fitCards(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('.mc:not(.mc--back)').forEach((el) => scheduleFit(el));
 }

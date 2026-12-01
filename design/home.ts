@@ -2,19 +2,25 @@ import { mountNav, mountAmbience } from './shared';
 import './screens.css';
 import { renderCard } from '../src/ui/card';
 import { byId } from './data/sample-cards';
+import { attachImages } from './data/card-images';
 
 mountNav();
 mountAmbience(document.querySelector('.home')!, 12, true); // cột trái là menu, chỉ trang trí bên phải
 
 const fan = document.getElementById('fan')!;
 const ids = ['ai-hoi-trap', 'thi', 'quay-xe', 'khong-ai-hoi', 'thi-cuoi'];
-ids.forEach((id, i) => {
-  const el = renderCard(byId(id), { size: 'lg' });
-  const a = (i - (ids.length - 1) / 2) * 11;
-  el.style.transform = `translateX(-50%) rotate(${a}deg)`;
-  el.style.zIndex = String(i);
-  fan.append(el);
-});
+function drawFan(): void {
+  fan.replaceChildren();
+  ids.forEach((id, i) => {
+    const el = renderCard(byId(id), { size: 'lg' });
+    const a = (i - (ids.length - 1) / 2) * 11;
+    el.style.transform = `translateX(-50%) rotate(${a}deg)`;
+    el.style.zIndex = String(i);
+    fan.append(el);
+  });
+}
+drawFan();
+attachImages(ids.map(byId), drawFan);
 
 const $ = (id: string) => document.getElementById(id)!;
 $('create').onclick = () => {

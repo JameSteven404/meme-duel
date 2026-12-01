@@ -35,6 +35,10 @@ export interface CardView {
   /** Đường dẫn ảnh meme (public/cards/...) hoặc URL. Trống = ô ảnh tạm. */
   image?: string;
   flavor?: string;
+  /** Mã lá theo registry (AH-01, BR-E2…): in nhỏ dưới ảnh. Không có thì dùng id. */
+  code?: string;
+  /** Tên meme gốc: hiện trong ô ảnh tạm khi lá chưa có ảnh. */
+  meme?: string;
   /** Chữ hiệu ứng hiển thị. Engine sinh từ `effects` hoặc lấy từ card-list. Trống thì hiện `flavor`. */
   text?: string;
 }

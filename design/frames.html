@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Bảng khung lá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1500px; margin: 0 auto; }
+    .frame-row { display: grid; grid-template-columns: 120px auto auto 1fr; align-items: end; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .frame-row h3 { font: 700 14px var(--font-body); color: var(--gold-hi); margin: 0; align-self: center; }
+    .frame-row h3 small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+    .sm { --card-sm: 64px; }
+    .md { --card-md: 130px; }
+    .lg { --card-lg: 320px; }
+    @media (max-width: 760px) {
+      .frame-row { grid-template-columns: auto auto; }
+      .frame-row h3 { grid-column: 1 / -1; }
+      .lg { --card-lg: 260px; grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:36px">Bảng khung lá</h1>
+    <p style="color:var(--muted)">Mỗi loại khung một lá thật có ảnh, ở cỡ trên sân (sm), tay bài (md) và phóng to (lg). Dùng để soát khung sau mỗi lần sửa <code>src/ui/card</code>.</p>
+    <div id="rows"></div>
+  </main>
+  <script type="module" src="./frames.ts"></script>
+</body>
+</html>

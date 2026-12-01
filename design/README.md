@@ -22,7 +22,18 @@ Mở `http://localhost:5173/design/`. Khi repo đã có `package.json` với Vit
 
 ## Hướng phong cách
 
-Khung lá theo kiểu "lá Yu-Gi-Oh chế meme" phổ biến trên Pinterest: tên chữ có chân trong thanh nổi, hàng sao tròn cam to chạy ngang, ảnh lớn ~55% chiều cao, ô chữ màu kem (Phép/Bẫy: màu nhạt theo khung), viền có vân giấy. Tất cả vẽ bằng CSS: không dùng ảnh khung, logo, phông hay chữ của Konami. Thuộc tính ghi bằng chữ Việt ("Lửa", "Nước"…), không dùng chữ Hán như lá gốc.
+Khung lá vẽ lại bằng CSS theo **bố cục quen thuộc của lá Yu-Gi-Oh**, đúng tỉ lệ lá chuẩn 59 × 86 mm (`src/ui/card/card.css` dùng **1em = 1 mm**, mọi phần đặt tuyệt đối theo mm). Thứ tự từ trên xuống:
+- thanh tên có viền nổi, tên tự ép ngang cho vừa;
+- vòng thuộc tính ở góc phải;
+- hàng sao căn phải (hạng Xyz căn trái);
+- ô ảnh vuông khoảng 76% bề ngang, viền vát;
+- số hiệu (hệ · mã) dưới ảnh;
+- ô chữ nền giấy, gồm dòng [Tộc / Loại] in đậm, chữ hiệu ứng tự co theo độ dài, vạch kẻ và ATK/DEF (hoặc LINK) căn phải;
+- mã lá và chữ "Meme Duel" in nhỏ ở mép dưới.
+
+Màu khung theo quy ước của thể loại: thường vàng, hiệu ứng cam nâu, Fusion tím, Ritual xanh dương, Synchro trắng bạc, Xyz đen sao vàng, Link xanh có mũi tên quanh ảnh, Pendulum nửa trên màu quái / nửa dưới xanh ngọc với Scale hai bên, Phép xanh ngọc, Bẫy hồng tím. Chất liệu gồm gradient, nhiễu nhẹ và viền vát sáng/tối. Phông Noto Serif có trục độ rộng (`wdth`): tên dùng 62,5–80%, chữ hiệu ứng dùng 90%.
+
+**Ranh giới bản quyền:** chỉ lấy bố cục và quy ước màu. Không nhúng ảnh khung, texture, logo hay biểu tượng thuộc tính gốc của Konami, không ghi chữ "Yu-Gi-Oh!"/"KONAMI". Thuộc tính ghi bằng chữ Việt ("Sáng", "Lửa"…) trong vòng tự vẽ.
 
 Giao diện ngoài lá dùng bảng màu **xanh đêm + vàng kim**: nền xanh navy/xanh rêu đậm, viền và nút chính vàng kim ánh kim loại, bên mình xanh ngọc, đối thủ đỏ cam. Tiêu đề lớn là chữ trắng viền đen kiểu caption meme, đổ bóng vàng.
 
@@ -46,6 +57,26 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
 - `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
 - Tự co chữ theo độ dài: tên (> 14 / > 20 ký tự), hiệu ứng (> 150 / > 210), hiệu ứng Pendulum (> 90 / > 130). Hàng sao tự thu nhỏ khi 11–12 sao. Chip hệ dán như sticker ở góc dưới trái ảnh. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
 - Lá đối thủ trên sân được xoay 180° bằng CSS của trang (`.half--opp .mc`), không phải việc của component.
+
+### Tự co chữ: `fitCards()`
+
+`renderCard()` hẹn một lần đo ở khung hình kế tiếp. Lúc đó lá đã được gắn vào trang, và việc đo gom cho mọi lá: đọc hết rồi mới ghi.
+- **Tên quá dài:** thu nhỏ cỡ chữ trước (tối đa còn 70%), phần còn thiếu thì ép ngang (`scaleX`).
+- **Chữ hiệu ứng / Pendulum tràn ô** (chỉ cỡ lg): giảm 6% mỗi bậc, tối thiểu 1,3 mm.
+- Trước khi đo được thì dùng các bậc co sẵn bằng CSS (`is-long`, `is-xlong`, `is-xxlong` theo số ký tự).
+- Phông tải xong sẽ đo lại tự động.
+- Nếu lá hiện ra sau (mở dialog, đổi cỡ) thì gọi `fitCards(root)`.
+
+Đo trên toàn kho 1286 lá: không lá nào tràn tên hay mất chữ. Có 25 lá tên dài 60–75 ký tự (có tên kèm nguyên câu tiếng Trung) vẫn phải ép dưới 60%; nên rút gọn những tên đó trong dữ liệu.
+
+### Ảnh lá: `design/data/card-images.ts`
+
+- **Thứ tự chọn ảnh:** `public/cards/<id>.webp` (đã gắn chính thức). Nếu chưa có thì lấy ứng viên đầu tiên có note không bắt đầu bằng `audit-reject`, trong các `public/cards/_candidates/manifest*.json` gộp theo tên file (file sau đè file trước), giống `design/images-review.ts`.
+- **Cách nạp:** các manifest nặng khoảng 2,7 MB nên không nhúng vào bundle. Lúc build chỉ lấy danh sách tên file; lúc chạy mới tải rồi rút thành bảng id → ảnh. Trang vẽ ngay bằng nền chờ (chuyển màu theo hệ, kèm tên meme), ảnh tải xong thì thay vào (`attachImages(cards, redraw)` / `loadCardImages()` + `withImage()`).
+- **Hiển thị:** ảnh dùng `object-fit: cover` căn giữa trong ô vuông. Ảnh lỗi thì tự gỡ để lộ nền chờ.
+- **Còn cải thiện được:** nếu phiên ảnh sinh thêm một file chỉ mục gọn (id → file) thì trang không phải tải cả 2,7 MB manifest.
+
+Trang `design/frames.html` (**Khung lá**): mỗi loại khung một lá thật có ảnh, ở 3 cỡ, kèm lá tên dài nhất / chữ dài nhất / chưa có ảnh. Dùng để soát mỗi khi sửa khung.
 
 ## Token
 

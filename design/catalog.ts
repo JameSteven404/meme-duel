@@ -5,6 +5,7 @@ import './catalog.css';
 import { renderCard, kindLabel, isExtraDeck } from '../src/ui/card';
 import { buildCatalog, RARITIES, type Rarity } from '../src/ui/gacha/catalog';
 import { parseCatalog, slug, type CatCard, type CatSystem } from './data/catalog-md';
+import { loadCardImages, withImage } from './data/card-images';
 
 mountNav();
 
@@ -24,10 +25,6 @@ const { systems, cards, problems, overridden } = parseCatalog(files);
 const rarityByName = new Map<string, Rarity>();
 for (const g of buildCatalog(files.map((f) => ({ set: f.file, md: f.md })))) rarityByName.set(slug(g.name), g.rarity);
 
-// ảnh: chỉ biết danh sách file có sẵn lúc build; ảnh phục vụ từ public/ (không nhân bản vào bundle)
-// shortcut: glob không eager vẫn sinh vài chunk nhỏ khi có ảnh; nếu ảnh nhiều, thay bằng manifest do phiên ảnh sinh.
-const imageIds = new Set(Object.keys(import.meta.glob('../public/cards/*.webp')).map((p) => p.split('/').pop()!.replace(/\.webp$/, '')));
-for (const c of cards) if (imageIds.has(c.id)) c.image = `${import.meta.env.BASE_URL}cards/${c.id}.webp`;
 
 const sysByKey = new Map(systems.map((s) => [s.key, s]));
 const rarity = (c: CatCard) => rarityByName.get(c.id);
@@ -207,4 +204,15 @@ if (problems.length) {
 }
 
 sync();
+
+// ảnh: vẽ ngay bằng nền chờ, bảng ảnh tải xong thì vẽ lại riêng các lá vừa có ảnh
+void loadCardImages().then((map) => {
+  for (const [c, el] of cardEls) {
+    const n = withImage(c, map);
+    if (n.image === c.image && n.meme === c.meme) continue;
+    c.image = n.image;
+    c.meme = n.meme;
+    el.querySelector('.mc')!.replaceWith(renderCard(c, { size: 'md' }));
+  }
+});
 Object.assign(window, { __catalog: { cards: cards.length, systems: systems.length, problems, overridden } });

@@ -5,7 +5,8 @@
 import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
 import { renderCard, kindLabel, type CardView, type RenderOpts } from '../src/ui/card';
-import { byId } from './data/sample-cards';
+import { byId, CARDS } from './data/sample-cards';
+import { attachImages } from './data/card-images';
 import {
   setFxConfig, playSummonFx, playActivateFx, playChainFx, playChainResolveFx, clearChainFx,
   playAttackFx, playTurnFx, playPhaseFx, playDuelStartFx,
@@ -718,3 +719,4 @@ document.addEventListener('focusin', (e) => {
 fx(() => playDuelStartFx({ me: state.me.name, opp: state.opp.name }));
 banner('me');
 render();
+attachImages(CARDS, render); // ảnh ứng viên tải xong thì vẽ lại sân và tay bài

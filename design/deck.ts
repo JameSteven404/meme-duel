@@ -2,6 +2,7 @@ import { mountNav, h } from './shared';
 import './screens.css';
 import { renderCard, TAGS, isExtraDeck, frameOf, kindLabel, type CardView } from '../src/ui/card';
 import { CARDS } from './data/sample-cards';
+import { attachImages } from './data/card-images';
 
 mountNav();
 
@@ -184,3 +185,4 @@ $('save').onclick = () =>
   total(false) >= MAIN.min ? note('Đã lưu bộ (mockup).') : note(`Chưa lưu được: bộ chính chưa đủ ${MAIN.min} lá.`, true);
 
 render();
+attachImages(CARDS, render);

@@ -49,12 +49,25 @@ function check(c: CardView, lg: HTMLElement): Issue[] {
     if (/\[(Phép|Bẫy) \]/u.test(st)) fail(`dòng loại trống (subtype "${c.subtype}")`);
   }
 
+  // tên: đo bề rộng thật sau khi fitCard ép ngang; ép quá hẹp thì khó đọc
   const name = q('.mc-name');
-  if (name && name.scrollWidth > name.clientWidth + 1) fail(`tên bị cắt (${c.name.length} ký tự)`);
-  const eff = q('.mc-eff');
-  if (eff && eff.scrollHeight > eff.clientHeight + 2) warn('chữ hiệu ứng dài hơn ô, phải cuộn');
-  const pend = q('.mc-pend p');
-  if (pend && pend.scrollHeight > pend.clientHeight + 2) warn('chữ Pendulum dài hơn ô, phải cuộn');
+  const span = name?.firstElementChild as HTMLElement | null;
+  if (name && span) {
+    const cs = getComputedStyle(name);
+    const avail = name.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (span.getBoundingClientRect().width > avail + 1) fail(`tên tràn thanh tên (${c.name.length} ký tự)`);
+    const sx = parseFloat(span.style.getPropertyValue('--sx') || '1');
+    if (sx < 0.55) warn(`tên bị ép còn ${Math.round(sx * 100)}% bề ngang`);
+  }
+  // chữ: khung không cuộn, nên còn tràn sau khi co = bị cắt mất chữ
+  const mm = lg.getBoundingClientRect().width / 59;
+  for (const [sel, label] of [['.mc-eff', 'chữ hiệu ứng'], ['.mc-pend p', 'chữ Pendulum']] as const) {
+    const p = q(sel);
+    if (!p) continue;
+    if (p.scrollHeight > p.clientHeight + 2) fail(`${label} tràn ô (bị cắt)`);
+    const size = parseFloat(getComputedStyle(p).fontSize) / mm;
+    if (size < 1.45) warn(`${label} nhỏ ${size.toFixed(2)} mm`);
+  }
   // chỉ cảnh báo khi dữ liệu có hiệu ứng Pendulum mà không tìm ra chữ (lá Pendulum không có hiệu ứng ô thì bỏ qua)
   if (hasPendEffect.has(c.id) && !c.pendulumText) warn('thiếu chữ hiệu ứng Pendulum');
   if (!c.text && !c.flavor && !c.pendulumText) warn('thiếu chữ hiệu ứng (không tìm thấy trong card-list)');
@@ -68,17 +81,22 @@ const grid = document.getElementById('grid')!;
 const cases: Case[] = [];
 
 await document.fonts.ready; // đo sau khi phông đã nạp, nếu không chiều rộng chữ sai
+// vẽ hết trước, đợi fitCard (chạy ở khung hình kế tiếp) xong rồi mới đo
+const built: { c: CardView; box: HTMLElement; lg: HTMLElement | null; err?: string }[] = [];
 for (const c of cards) {
   const box = h(`<div class="case panel"><small>${c.id}</small><div class="sizes"></div><ul></ul></div>`);
   grid.append(box);
-  let issues: Issue[];
   try {
     const lg = renderCard(c, { size: 'lg' });
     box.querySelector('.sizes')!.append(lg, renderCard(c, { size: 'md' }), renderCard(c, { size: 'sm' }));
-    issues = check(c, lg);
+    built.push({ c, box, lg });
   } catch (e) {
-    issues = [{ level: 'fail', msg: `lỗi khi vẽ: ${(e as Error).message}` }];
+    built.push({ c, box, lg: null, err: (e as Error).message });
   }
+}
+for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+for (const { c, box, lg, err } of built) {
+  const issues: Issue[] = lg ? check(c, lg) : [{ level: 'fail', msg: `lỗi khi vẽ: ${err}` }];
   cases.push({ id: c.id, name: c.name, issues });
   const worst = issues.some((i) => i.level === 'fail') ? 'fail' : issues.length ? 'warn' : '';
   if (worst) box.classList.add(`is-${worst}`);
