@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (Hệ Ngọt làm lại ở 87207a4: 26 lá NG + 6 CE1-NG + PT30/PT31; đề xuất đã áp, trừ NG8 chờ đề xuất mới), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (One Piece cả hai đợt; đề xuất đã áp ở 30b1543, gồm sửa OP5 token 3 sao và OP22 tự gửi xuống mộ). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; One Piece + Thỏ Bảy Màu đã áp ở 30b1543; TB2, TB3, TB11, TB19 chấm theo bản dedup). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất đã áp ở 95a8bf8). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm `docs/cards/expansion-24.md` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-30.md` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Thêm `docs/cards/expansion-29.md` (27 lá Murica; đề xuất đã áp ở 2fdb42c, US20 chờ đề xuất mới). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (Hệ Ngọt làm lại ở 87207a4: 26 lá NG + 6 CE1-NG + PT30/PT31; đề xuất đã áp, trừ NG8 chờ đề xuất mới), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (One Piece cả hai đợt; đề xuất đã áp ở 30b1543, gồm sửa OP5 token 3 sao và OP22 tự gửi xuống mộ). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; One Piece + Thỏ Bảy Màu đã áp ở 30b1543; TB2, TB3, TB11, TB19 chấm theo bản dedup). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá, gộp vào Hệ Khối ở 736426a, dùng chung Khoáng/Token Khối Đất của expansion-27; đề xuất **chưa áp**). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất đã áp ở d029aa0). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất đã áp ở 780f575). Thêm `docs/cards/expansion-24.md` (27 lá Naruto) và JJ24–JJ31, JJ-E6 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-30.md` (27 lá League of Legends; đề xuất đã áp ở 23c66a5). Thêm `docs/cards/expansion-29.md` (27 lá Murica; đề xuất đã áp ở 2fdb42c, US20 chờ đề xuất mới). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -2467,65 +2467,65 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
-## Mở rộng 32 — Hệ Minecraft (MN)
+## Mở rộng 32 — Hệ Khối (gộp từ MN)
 
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
-| MN1 | Đấm Cây | Q L1 | 700 | 700 | 0% | — | 700 | 0% | ổn |
-| MN2 | Đêm Đầu Tiên | Phép normal | 500 | 540 | +8% | — | 540 | +8% | ổn |
-| MN3 | Ban Ngày | Phép continuous | 650 | 150 | -77% | Rất yếu (−77%) một mình: vế −500 đánh cả quái undead của chính bạn. Thêm "quái không phải undead của bạn +300 ATK" ("người chơi an toàn ban ngày"), đúng lối chơi đã mô tả. Vẫn −40%: là cặp lá động cơ với "Ban Đêm"; chấm theo cặp (~1000 cho 2 lá) thì ổn. | 390 | -40% | RẤT YẾU |
-| MN4 | Ban Đêm | Phép continuous | 650 | 390 | -40% | Yếu (−40%) một mình; là cặp động cơ với "Ban Ngày". Lưu ý: đổi ở End Phase của bạn nên "Ban Đêm" có hiệu lực xen kẽ mỗi 2 lượt của bạn. | 390 | -40% | RẤT YẾU |
+| MN1 | Đấm Cây | Q L1 | 700 | 650 | -7% | — | 650 | -7% | ổn |
+| MN2 | Đêm Đầu Tiên | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| MN3 | Ban Ngày | Phép continuous | 650 | 294 | -55% | Một mình −55%, nhưng 1 lá = cả chu kỳ (tự đổi với "Ban Đêm" từ bộ, lại mỏng bộ): chấm theo cặp ≈ −18%. Giữ. | 294 | -55% | RẤT YẾU |
+| MN4 | Ban Đêm | Phép continuous | 650 | 390 | -40% | Một mình −40%; chấm theo cặp với "Ban Ngày" ≈ −18%. Giữ. | 390 | -40% | RẤT YẾU |
 | MN5 | Zombie Gõ Cửa | Q L3 | 1900 | 2038 | +7% | — | 2038 | +7% | ổn |
 | MN6 | Skeleton Bắn Như Aimbot | Q L4 | 2500 | 2266 | -9% | — | 2266 | -9% | ổn |
 | MN7 | Phantom Vì Không Chịu Ngủ | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
-| MN8 | Chết Vì Cát Rơi | Bẫy normal | 550 | 600 | +9% | — | 600 | +9% | ổn |
-| MN9 | Rơi Vào Lava Mất Hết Đồ | Phép quickplay | 450 | 900 | +100% | Phép Nhanh phá quái tấn công không chi phí (+100%), mạnh hơn cả "Chết Vì Cát Rơi" (MN8) phải tế Token. Đổi đúng meme "mất hết đồ": nếu quái đó đang mang Phép Trang bị thì phá nó và loại bỏ các Phép đó; nếu không, nó −1000 ATK tới hết lượt. | 480 | +7% | ổn |
-| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | Không quá mạnh (−65%): khác "Chiến Tranh Meme" (PN17, phá MỌI quái, +80%) và "Búng Tay" (CP8, nửa số quái, +20%), lá này bỏ sót mọi quái >1500 và giết luôn Token Khối của chính hệ. Là lá khắc bộ gọi đông / token (Hội AE, Ngọt, Con Sen, Concert). Giữ 1 bản/bộ. | 175 | -65% | RẤT YẾU |
-| MN11 | Cảm Biến Sculk | Phép ritual | 700 | 700 | 0% | Token Khối tính 2 sao làm Nghi lễ gần như miễn phí: Warden 10 sao = 5 Token. Thống nhất với luật Like/Điểm (2 counter = 1 sao, **thay tối đa nửa số sao**): Token Khối chỉ được thay tối đa nửa số sao cần tế. | 600 | -14% | ổn |
-| MN12 | Cổng Nether | Phép ritual | 700 | 650 | -7% | **Vế chết:** không lá MN/MC nào đặt Token Khối sang sân đối thủ. Đổi thành "tế được Token **bất kỳ** do bạn tạo ra đang ở sân đối thủ" (liên kết Hệ Ngọt: Token Kẹo); cùng giới hạn nửa số sao như MN11. Hơi yếu (−7%) sau khi sửa; giữ. | 710 | +1% | ổn |
-| MN13 | Warden | Nghi lễ L10 | 5015 | 5620 | +12% | +12% trên giấy. Rủi ro thật là giá gọi: 5 Token Khối là đủ 10 sao (xem đề xuất MN11 — Token chỉ thay tối đa nửa số sao). Không bị chọn mục tiêu nên chỉ gỡ bằng chiến đấu ≥3500 hoặc lá không chọn mục tiêu (Chiến Tranh Meme, Búng Tay, Cân Bằng Hoàn Hảo); chấp nhận cho boss 10 sao. | 5620 | +12% | ổn |
-| MN14 | Ghast Khóc | Nghi lễ L7 | 4165 | 4130 | -1% | — | 4130 | -1% | ổn |
-| MN15 | Speedrun Any% | Phép quickplay | 450 | 720 | +60% | Phép Nhanh bốc 2 (+60%), đào bài cho bộ Phong Ấn. Bốc 1; mỗi lượt 1 lá có tên này. | 480 | +7% | ổn |
-| MN16 | 2b2t — Server Không Luật Lệ | Phép continuous | 650 | 600 | -8% | −8%. Trên giấy "đối xứng" nhưng lệch về phía MN: hệ trả mỗi lượt bằng 1 Token Khối 0/0, đối thủ trả bằng lá thật hoặc 500 LP; "Server Lâu Đời Nhất" (MN-E4) còn miễn nhiễm. Theo dõi; nếu khoá quá thì thêm "không được chọn Token". | 600 | -8% | ổn |
-| MN17 | Mạch Redstone | Phép continuous | 650 | 440 | -32% | Hơi yếu (−32%). Cần ghi rõ việc "Ban Ngày"/"Ban Đêm" tự đổi chỗ (đặt ngửa) có tính là "kích hoạt Phép Duy trì" không; nếu không thì lá gần như không có counter. | 440 | -32% | RẤT YẾU |
+| MN8 | Chết Vì Cát Rơi | Bẫy normal | 550 | 800 | +45% | Token Khối Đất gần như miễn phí mỗi lượt nên đây là bẫy phá quái tấn công không chi phí (+45%). Đổi chi phí thành tế 1 **quái Khối không phải Token** (−9%). | 500 | -9% | ổn |
+| MN9 | Rơi Vào Lava Mất Hết Đồ | Phép quickplay | 450 | 488 | +8% | Bản đã áp (95a8bf8). +8%, ổn. | 488 | +8% | ổn |
+| MN10 | Giường Nổ Trong Nether | Phép normal | 500 | 175 | -65% | Không quá mạnh (−65%): bỏ sót mọi quái >1500, giết cả Token của hệ. Lá khắc bộ gọi đông/token; giới hạn 1 bản/bộ. Giữ. | 175 | -65% | RẤT YẾU |
+| MN11 | Cảm Biến Sculk | Bẫy continuous | 650 | 420 | -35% | Yếu (−35%): Đào 1 mỗi lượt đối thủ là nguồn Khoáng chậm. Thêm "khi lá này được kích hoạt: Đào 1" (−17%); không bỏ "1 lần/lượt" để khỏi đẩy nhanh Herobrine. | 540 | -17% | yếu |
+| MN12 | Cổng Nether | Phép fusion | 700 | 730 | +4% | Phép Thường Dung hợp, chấm theo ngân sách Phép Dung hợp (700). +4%, ổn: bản "Bàn Chế Tạo" dùng 1 lần, không đá ô Phép Sân. | 730 | +4% | ổn |
+| MN13 | Warden | Fusion L10 | 6460 | 5620 | -13% | Bản 736426a: cấm Token, "Noob Vàng" và Khoáng làm nguyên liệu → phải dùng đủ 3 quái Khối thật + Bàn Chế Tạo/Cổng Nether (~4 lá). −13%, không còn đường gọi rẻ. Gỡ được bằng chiến đấu ≥3500 hoặc lá không chọn mục tiêu. Giữ. | 5620 | -13% | ổn |
+| MN14 | Ghast Khóc | Fusion L7 | 4335 | 4130 | -5% | −5%. 3 Khoáng thay được 1 nguyên liệu → 1 quái undead + 3 Khoáng là đủ; 2500/2000 + 800 sát thương là hợp giá. Giữ. | 4130 | -5% | ổn |
+| MN15 | Speedrun Any% | Phép quickplay | 450 | 480 | +7% | Bản đã áp (bốc 1, 1 lá/lượt). +7%. | 480 | +7% | ổn |
+| MN16 | 2b2t — Server Không Luật Lệ | Phép continuous | 650 | 750 | +15% | +15%, sát ngưỡng: hệ trả mỗi lượt bằng Token gần như miễn phí, đối thủ trả lá thật hoặc 500 LP; MN-E4 còn miễn nhiễm. Theo dõi; nếu khoá quá thì "không được chọn phá Token". | 750 | +15% | ổn |
+| MN17 | Mạch Redstone | Phép continuous | 650 | 392 | -40% | Yếu (−40%) nhưng giữ: là nguồn Khoáng phụ (~0,8/lượt). Không nên tính Ngày/Đêm tự đổi (sẽ thành +1 Khoáng mỗi lượt cố định, đẩy nhanh Herobrine). | 392 | -40% | RẤT YẾU |
 | MN18 | Alex | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
-| MN19 | Sniffer Đánh Hơi | Q L2 | 1300 | 1500 | +15% | +15%, đúng ngưỡng. Tag `minecraft` chung nên tìm được cả lá MC (expansion-27); chấp nhận. | 1500 | +15% | ổn |
-| MN20 | Lò Nung | Phép continuous | 650 | 390 | -40% | Yếu (−40%), cần "Bàn Chế Tạo" của expansion-27 trên sân; lá nối hệ, giữ. | 390 | -40% | RẤT YẾU |
-| MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Phép quickplay | 450 | 350 | -22% | Đã áp (95a8bf8): đổi tên, lấy 1 Phép Minecraft từ mộ. Hơi yếu (−22%) nhưng là Phép Nhanh; giữ. Nên chặn lá giới hạn 1 bản như "Rơi Não". | 350 | -22% | yếu |
-| MN-E1 | Ngôi Làng | Link-2 | 2200 | 1900 | -14% | — | 1900 | -14% | ổn |
-| MN-E2 | Raid Cướp Làng | Xyz R4 | 4250 | 4100 | -4% | Nguyên liệu: chỉ có 2 quái undead 4 sao (MN6, MN7); gọi được nhưng hẹp. | 4100 | -4% | ổn |
-| MN-E3 | Pháo Đài Nether | Link-3 | 3300 | 2675 | -19% | Yếu (−19%). ATK 2300 → 2600. | 2975 | -10% | ổn |
-| MN-E4 | Server Lâu Đời Nhất | Link-4 | 4400 | 3400 | -23% | Yếu (−23%) cho Link-4. ATK 2800 → 3000. Vẫn −18%. | 3600 | -18% | yếu |
-| MN-E5 | Speedrunner | Xyz R4 | 4250 | 4450 | +5% | +5%. Cùng khuôn "Chiến Thắng Bữa Tối Gà" (CKG-E5, đã sửa thành đánh thẳng 1 lần/lượt, quái khác không tấn công) — nên áp cùng giới hạn cho nhất quán. Trùng meme speedrun với MN15 trong cùng hệ (dedup). | 4450 | +5% | ổn |
+| MN19 | Sniffer Đánh Hơi | Q L2 | 1300 | 1500 | +15% | +15%, đúng ngưỡng. Tìm được cả lá MC, "Bàn Chế Tạo", "Cổng Nether"; chấp nhận. | 1500 | +15% | ổn |
+| MN20 | Lò Nung | Phép continuous | 650 | 240 | -63% | Rất yếu (−63%) và trùng vế "bỏ 1 Khoáng: 1 Token" có sẵn trên "Bàn Chế Tạo" (MC12). Bỏ chi phí Khoáng: "Ở End Phase của bạn, nếu bạn điều khiển Bàn Chế Tạo: triệu hồi 1 Token Khối Đất" (−8%). Gần giống MC14 "Nhà Đất Của Noob" (bản đã bỏ khoá tấn công); chấp nhận vì Token không làm nguyên liệu Link/Warden. Nếu áp thì MN8/MN-E4 càng cần sửa. | 600 | -8% | ổn |
+| MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Phép quickplay | 450 | 350 | -22% | Bản đã áp: lấy 1 Phép Minecraft từ mộ, trừ lá giới hạn 1 bản. −22% nhưng là Phép Nhanh; giữ. | 350 | -22% | yếu |
+| MN-E1 | Ngôi Làng | Link-2 | 2200 | 1800 | -18% | Yếu (−18%). ATK 1400 → 1600. | 2000 | -9% | ổn |
+| MN-E2 | Raid Cướp Làng | Xyz R4 | 4250 | 4100 | -4% | −4%. Nguyên liệu: chỉ có 2 quái undead 4 sao (MN6, MN7); hẹp. | 4100 | -4% | ổn |
+| MN-E3 | Pháo Đài Nether | Link-3 | 3300 | 2975 | -10% | Bản đã áp (ATK 2600). −10%. | 2975 | -10% | ổn |
+| MN-E4 | Server Lâu Đời Nhất | Link-4 | 4400 | 4400 | 0% | Token gần như miễn phí nên đây là "phá 1 lá mỗi lượt" không chi phí trên Link-4 (0% trên giấy, nhưng gỡ bài liên tục). Đổi thành tế **2** Token và chỉ dùng trong Main Phase của bạn (−8%). | 4050 | -8% | ổn |
+| MN-E5 | Speedrunner | Xyz R4 | 4250 | 3925 | -8% | Bản đã áp (cùng khuôn CKG-E5). −8%. | 3925 | -8% | ổn |
 
-<details><summary>Chi tiết giá Mở rộng 32 — Hệ Minecraft (MN)</summary>
+<details><summary>Chi tiết giá Mở rộng 32 — Hệ Khối (gộp từ MN)</summary>
 
-- **MN1** 300/300 · 1 Token Khối (0/0, = 2 sao vật tế Nghi lễ) +250
-- **MN2** 2 Token Khối + quái Minecraft không chết do chiến đấu 2 lượt ×0.6 (cần "Ban Đêm") +540
-- **MN3** undead cả hai bên −500 (hại cả undead của mình) +0; nửa động cơ chu kỳ ngày/đêm +150
-- **MN4** +500 ATK cho cả hệ ×0.6 (undead, ~nửa thời gian vì tự đổi) +240; nửa động cơ chu kỳ ngày/đêm +150
+- **MN1** 300/300 · 1 Token Khối Đất (0/800, nguyên liệu) +200
+- **MN2** 2 Token Khối Đất + quái Minecraft không bị phá bởi chiến đấu tới hết lượt kế đối thủ ×0.6 (cần "Ban Đêm") +450
+- **MN3** undead cả hai bên −500 (hại cả undead của mình) +0; +300 ATK cho cả hệ ×0.6 (quái Minecraft không phải undead, ~nửa thời gian) +144; nửa động cơ chu kỳ ngày/đêm (tự lấy lá kia từ bộ) +150
+- **MN4** +500 ATK cho cả hệ ×0.6 (undead, ~nửa thời gian vì tự đổi) +240; nửa động cơ chu kỳ ngày/đêm (tự lấy lá kia từ bộ) +150
 - **MN5** 1300/800 · hồi sinh 1 ×0.75 (1 lần/lượt, chỉ ban đêm) +338
 - **MN6** 1700/700 · đốt 400 ×0.9 (1 lần/lượt, không dùng ban ngày) +216
 - **MN7** 1800/600 · đánh thẳng ban đêm ×0.4 +400
-- **MN8** chặn + phá quái tấn công +850; tế 1 Token Khối -250
-- **MN9** phá 1 quái đang tấn công, không chi phí +850; loại bỏ Phép Trang bị của nó +50
-- **MN10** phá mọi quái ATK ≤1500 hai bên (~1.5 của đối thủ, ~1 của bạn kể cả Token Khối 0/0) +425; trả 1000 LP -250
-- **MN11** Nghi lễ +400; Token Khối = 2 sao vật tế +300
-- **MN12** Nghi lễ +400; tế Token Khối trên sân đối thủ — không lá nào đặt Token Khối sang đó +0; 1 Token Khối (0/0, = 2 sao vật tế Nghi lễ) +250
+- **MN8** phá quái đang tấn công +850; tế 1 Token Khối Đất (nguồn dồi dào) -50
+- **MN9** quái mang Trang bị: phá nó + loại bỏ Trang bị ×0.25 +225; −1000 ATK tới hết lượt (đổi chiều chiến đấu) ×0.75 +263
+- **MN10** phá mọi quái ATK ≤1500 hai bên (~1.5 của đối thủ, ~1 của bạn kể cả Token Khối Đất) +425; trả 1000 LP -250
+- **MN11** 1 Khoáng ×3 (đối thủ kích hoạt, 1 lần/lượt) +360; 1 Khoáng ×0.5 (có Warden: Đào 2) +60
+- **MN12** Dung hợp Fusion Khối từ tay/sân (3 Khoáng thay 1 nguyên liệu) +650; 1 Token Khối Đất (0/800, nguyên liệu) ×0.4 (gọi Ghast) +80
 - **MN13** 3500/3000 · không bị chọn mục tiêu bởi hiệu ứng +350; +300 ATK tới hết lượt ×3 (mỗi lần đối thủ kích hoạt) +270
 - **MN14** 2500/2000 · đốt 800 +480; hồi 300 LP ×2 +150
-- **MN15** bốc 2 + 1 quái Minecraft đánh thẳng ×0.6 (cần ≥3 lá Minecraft trong mộ) +720
-- **MN16** mỗi Standby đối thủ mất 1 lá hoặc 500 LP (~3 lượt) +900; bạn trả bằng Token Khối 0/0 (rẻ) -300
-- **MN17** phá 1 lá ×0.8 (3 counter, ~1 counter/lượt) +440
+- **MN15** bốc 1 + 1 quái Minecraft đánh thẳng ×0.6 (cần ≥3 lá Minecraft trong mộ) +480
+- **MN16** mỗi Standby đối thủ mất 1 lá hoặc 500 LP (~3 lượt) +900; bạn trả bằng Token Khối Đất (~miễn phí) -150
+- **MN17** 1 Khoáng ×2 (mỗi lần kích hoạt Phép Duy trì khác, không tính Ngày/Đêm tự đổi) +240; gửi lá này vào mộ + 3 Khoáng: phá 1 lá ×0.8 +152
 - **MN18** 1600/1000 · tìm 1 lá từ bộ +450
 - **MN19** 600/900 · tìm 1 lá từ bộ +450
-- **MN20** đổi 1 Khoáng lấy 1 Token Khối ×3 +390
+- **MN20** đổi 1 Khoáng lấy 1 Token Khối Đất ×3 +240
 - **MN21** lấy 1 lá từ mộ/Extra +350
-- **MN-E1** 1400/LINK · 2 Token Khối (0/0, = 2 sao vật tế Nghi lễ) +500
+- **MN-E1** 1400/LINK · 2 Token Khối Đất (0/800, nguyên liệu) +400
 - **MN-E2** 2400/1800 · tháo 1: phá 1 Token + đối thủ mất 500 ×2 +800
-- **MN-E3** 2300/LINK · Nghi lễ được chỉ tới +500 ATK, miễn phá bởi hiệu ứng ×0.5 +375
-- **MN-E4** 2800/LINK · miễn Phép Duy trì +150; tế 1 Token Khối: phá 1 lá đối thủ ×1.5 +450
-- **MN-E5** 2500/1500 · tháo 1: đánh thẳng ×1.5 +900; +1000 khi đối thủ ≤2000 LP (kết liễu) +300
+- **MN-E3** 2600/LINK · Fusion Khối được chỉ tới +500 ATK, miễn phá bởi hiệu ứng ×0.5 +375
+- **MN-E4** 3000/LINK · miễn Phép Duy trì +150; 1 lần/lượt: phá 1 lá đối thủ ×2.5 +1375; tế 1 Token Khối Đất (nguồn dồi dào) ×2.5 -125
+- **MN-E5** 2500/1500 · tháo 1: đánh thẳng (quái khác không tấn công) ×1.5 +675
 
 </details>
 
@@ -2945,7 +2945,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30) | 8 | -25% | 7 → 6 | 1 |
 | Mở rộng 25 — Hệ Giới Streamer Việt | 25 | -14% | 12 → 10 | 11 |
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -16% | 5 → 4 | 3 |
-| Mở rộng 32 — Hệ Minecraft (MN) | 26 | -9% | 10 → 7 | 7 |
+| Mở rộng 32 — Hệ Khối (gộp từ MN) | 26 | -11% | 9 → 6 | 5 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 12 → 7 | 8 |
 | Mở rộng 23 — Hệ Hallyu | 25 | -3% | 12 → 9 | 5 |
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 2 |
