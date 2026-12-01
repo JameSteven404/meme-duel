@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất **chưa áp**), `docs/cards/expansion-06.md` (27 lá PT; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -629,6 +629,70 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 06 — Pinterest (PT)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| PT1 | Thần Ngu Dốt | Q L2 | 1300 | 1450 | +12% | — | 1450 | +12% | ổn |
+| PT2 | Tạ Ơn Hoàng Thượng | Phép quickplay | 450 | 455 | +1% | — | 455 | +1% | ổn |
+| PT3 | Thần Lĩnh Chỉ | Q L3 | 1900 | 2050 | +8% | — | 2050 | +8% | ổn |
+| PT4 | Mèo Thỉnh Kinh | Q L3 | 1900 | 1525 | -20% | Hơi yếu (−20%): Tuner của mini-bộ 4 lá; giữ. | 1525 | -20% | yếu |
+| PT5 | Thí Chủ Né Ra | Bẫy normal | 550 | 340 | -38% | Yếu (−38%): ít quái đáng sợ có ATK ≤1500. Ngưỡng 1500 → 1900. | 510 | -7% | ổn |
+| PT6 | Siêu Bá Khí | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| PT7 | Cảnh Tượng Thực Tế Khi Đi Học | Phép continuous | 650 | 225 | -65% | Rất yếu (−65%). Mỗi Standby đặt 1 Tín chỉ; nếu đối thủ điều khiển nhiều quái hơn thì đặt 2. | 675 | +4% | ổn |
+| PT8 | Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì | Q L3 | 1900 | 1100 | -42% | Lá tech (−42%): tường + khắc chế bỏ bài (Còn cái nịt, Tam Giác Biết Tuốt); giữ. | 1100 | -42% | RẤT YẾU |
+| PT9 | Làm Ơn Đừng Làm Vậy | Bẫy counter | 500 | 50 | -90% | Rất yếu (−90%): trả 1000 LP cho lá rất hẹp. Bỏ chi phí, và phá luôn lá đó. Vẫn yếu: lá tech chống phá hàng loạt. | 320 | -36% | RẤT YẾU |
+| PT10 | Hiểu Rồi! Đừng Nói Nữa | Bẫy continuous | 650 | 800 | +23% | +23%: chấp nhận, vì là bẫy khoá 1 quái kiểu chuẩn (quái đó vẫn tấn công và làm nguyên liệu được). Cần ghi rõ: khi quái đó rời sân, phá lá này. | 800 | +23% | mạnh |
+| PT11 | Nước Đi Hay Đấy | Bẫy normal | 550 | 270 | -51% | Rất yếu (−51%). Đổi thành Bẫy Duy trì, 1 lần/lượt. | 540 | -17% | yếu |
+| PT12 | Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe | Phép normal | 500 | 675 | +35% | Gần như "bốc 2" miễn phí (+35%), lại là máy đào bài cho bộ Phong Ấn. Tự nhận 500 → 1000 sát thương; mỗi lượt 1 lá có tên này. | 550 | +10% | ổn |
+| PT13 | Uống Miếng Nước Đi Rồi Sủa Tiếp | Bẫy normal | 550 | 225 | -59% | Rất yếu (−59%). "Lần thứ 2" → "lần đầu" trong lượt. | 405 | -26% | yếu |
+| PT14 | Đùa Tí, Làm Gì Căng | Phép quickplay | 450 | 500 | +11% | Không quá mạnh (+11%): quái vẫn bị phá trong chiến đấu, chỉ chặn sát thương, và áp cho cả hai bên. Giữ. | 500 | +11% | ổn |
+| PT15 | Người Đẳng Cấp Không Chấp Kẻ Tầm Thường | Q L6 | 3400 | 3600 | +6% | — | 3600 | +6% | ổn |
+| PT16 | Đấm Làm Đau Con Hả? Cho Chừa Luôn | Phép quickplay | 450 | 275 | -39% | Lá tech (−39%); giữ. | 275 | -39% | RẤT YẾU |
+| PT17 | Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| PT18 | Mày Nói J Cơ?? | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| PT19 | Nói Thế Thì Chịu | Phép quickplay | 450 | 600 | +33% | Thêm 1 "mạng" bên cạnh "To be continued" (+33%); bộ nào cũng chơi cả hai. Chỉ 1 bản/bộ. Giữ hiệu ứng; +33% chấp nhận khi chỉ 1 bản. | 600 | +33% | RẤT MẠNH |
+| PT20 | Kiến Thức Kì Quái Này Đã Được Tiếp Thu | Q L3 | 1900 | 2050 | +8% | — | 2050 | +8% | ổn |
+| PT21 | Ọe Ọe Ọe Tao Ói Nè | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| PT22 | Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng | Q L4 | 2500 | 2920 | +17% | ATK 2000 → 1800 (+17%). | 2720 | +9% | ổn |
+| PT23 | Ái Chà Chà | Q L2 | 1300 | 1320 | +2% | — | 1320 | +2% | ổn |
+| PT24 | Im Lặng Không Phải Tôi Hiền Mà Là Bạn Chưa Đủ Tư Cách Để Làm Phiền Đến Tôi | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| PT25 | Tôi Bị Xay Mê Vẻ Đẹp Của Em | Phép equip | 500 | 300 | -40% | Yếu (−40%). Thêm: quái đó cũng không thể kích hoạt hiệu ứng chọn mục tiêu quái Tổng Tài. | 500 | 0% | ổn |
+| PT26 | Sì Trét | Q L3 | 1900 | 1800 | -5% | — | 1800 | -5% | ổn |
+| PT27 | Mèo VN | Q L3 | 1900 | 1960 | +3% | — | 1960 | +3% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 06 — Pinterest (PT)</summary>
+
+- **PT1** 600/800 · chặn đòn đánh vào nó + về thủ ×1.5 +450
+- **PT2** hồi 1000 + bốc 1 ×0.7 (cần Hoàng Thượng / Synchro Mèo) +455
+- **PT3** 1000/1200 · tìm 1 lá từ bộ +450
+- **PT4** 900/900 · gọi thêm 1 quái từ tay ×0.5 +175
+- **PT5** phá quái tấn công ×0.4 (chỉ quái ATK ≤1500) +340
+- **PT6** 1800/1000 · đổi thế 1 quái +200
+- **PT7** 1 Tín chỉ ×1.5 (chỉ khi đối thủ đông hơn) +225
+- **PT8** chống bỏ bài từ tay +200
+- **PT9** trả 1000 LP -250; vô hiệu 1 hiệu ứng bất kỳ ×0.4 (chỉ lá phá ≥2 lá) +300
+- **PT10** khoá hiệu ứng 1 quái đối thủ lâu dài +800
+- **PT11** tìm 1 lá từ bộ ×0.6 (phải cùng loại, đối thủ phải tìm bài) +270
+- **PT12** đốt -208.33333333333334 -125; bốc 2 +800
+- **PT13** vô hiệu 1 lần đốt ×0.5 (lần thứ 2 trong lượt) +300; đối thủ hồi 300 -75
+- **PT14** cả lượt không ai nhận sát thương chiến đấu +500
+- **PT15** 2400/1800 · miễn hiệu ứng quái ≤4 sao của đối thủ +300
+- **PT16** phá 1 lá ×0.5 (chỉ Phép Sân / Duy trì) +275
+- **PT17** 1600/1000 · hồi 800 LP ×1.5 +300
+- **PT18** 1700/800 · phá Phép nhắm vào nó +300
+- **PT19** sống sót 1 đòn chết chắc ×0.8 (1 lần/ván) +600
+- **PT20** 1000/1200 · loại bỏ 1 lá trong mộ +150; 2 Tín chỉ +300
+- **PT21** bốc 2 +800; bỏ 2 lá (chi phí) -600; 2 lá vào mộ (nhiên liệu Toang) +300
+- **PT22** 2000/1000 · −500 ATK mỗi lượt -300; bốc 2 ×0.9 +720
+- **PT23** 700/700 · đốt 500 ×0.9 +270
+- **PT24** 1500/1500 · không bị chọn tấn công khi có quái khác +300
+- **PT25** 1 quái đối thủ không đánh được quái Tổng Tài +300
+- **PT26** 800/1400 · hồi 300/Tín chỉ bỏ ra (~4) +300
+- **PT27** 1100/1100 · gọi thêm 1 quái từ tay ×0.6 +210; tag chéo +100
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -645,5 +709,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 5 → 3 | 4 |
 | Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -8% | 17 → 8 | 11 |
 | Mở rộng 05 — trend cuối 11/2026 (TN) | 15 | -4% | 11 → 4 | 10 |
+| Mở rộng 06 — Pinterest (PT) | 27 | -3% | 13 → 8 | 9 |
 
-Tổng: 252 lá.
+Tổng: 279 lá.
