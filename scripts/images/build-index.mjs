@@ -1,4 +1,4 @@
-// Sinh public/cards/_candidates/index.json gọn cho UI: { "<id>": { file, meme, name } },
+// Sinh public/cards/_candidates/index.json gọn cho UI: { "<id>": { file, meme, name, code } },
 // và review-index.json cho trang duyệt ảnh.
 // Quy tắc chọn giống design/data/card-images.ts: gộp manifest*.json theo thứ tự tên file (file sau ghi đè lá trùng id),
 // lấy ứng viên đầu tiên mà note không bắt đầu bằng "audit-reject". Lá không có ứng viên hợp lệ thì file = null.
@@ -23,8 +23,13 @@ export function buildIndex(dir = DIR) {
     for (const e of m.cards ?? []) byId.set(e.id, { ...e, _m: f });
   }
   const sorted = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+  // code (mã lá) chỉ ghi khi duy nhất: mã trùng mà vẫn ghi thì bộ tra theo mã sẽ ra nhầm lá.
+  const codeCount = new Map();
+  for (const e of sorted) if (e.code) codeCount.set(e.code, (codeCount.get(e.code) ?? 0) + 1);
+  const dupCodes = [...codeCount].filter(([, n]) => n > 1).map(([c]) => c);
+  if (dupCodes.length) console.warn(`Mã lá trùng (không ghi code vào index): ${dupCodes.join(', ')}`);
   const index = {};
-  for (const e of sorted) index[e.id] = { file: pick(e.candidates), meme: e.meme ?? null, name: e.name ?? null };
+  for (const e of sorted) index[e.id] = { file: pick(e.candidates), meme: e.meme ?? null, name: e.name ?? null, code: codeCount.get(e.code) === 1 ? e.code : null };
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
 
   // review-index.json: dữ liệu gọn cho trang duyệt (lưới không cần tải 70+ manifest).
