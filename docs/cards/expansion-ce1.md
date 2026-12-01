@@ -81,16 +81,16 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-CKG5 | Chuồng Gà | Phép Duy trì | — | Mỗi lần bạn triệu hồi Token Gà Chiên: hồi 200 LP, và đối thủ mất 200 LP. | Tên nhóm "Chicken Gang" [KĐ] |
 | CE1-CKG-E1 | Gà Chiên Vàng | Xyz R4 | 2500/2000 | 2+ quái 4 sao, có ít nhất 1 quái CKG và 1 quái Mixi. Tháo 1 nguyên liệu: đối thủ mất 800 LP, bạn hồi 800 LP. **Liên kết CKG × Mixi.** | Chơi chữ "gà chiên" của Chicken Gang [KĐ] |
 
-## Ngọt (`ngot`)
+## Ngọt (`ngot`) — ban nhạc Ngọt
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-NG1 | I'm A Gummy Bear | Q `banh-keo` | L2 600/600 | Khi được triệu hồi: triệu hồi 1 Token Kẹo sang sân đối thủ. Khi lá này bị phá: thêm 1 quái `banh-keo` từ bộ lên tay. | Bài hát "Gummy Bear" lan khắp mạng [KĐ] |
-| CE1-NG2 | Ăn Kẹo Không Anh? | Phép Thường | — | Đối thủ chọn: nhận 2 Token Kẹo trên sân họ, hoặc để bạn bốc 1 lá. | Câu mời mọc "ăn kẹo không anh?" [KĐ] |
-| CE1-NG3 | Socola Valentine Tự Mua | Phép Thường | — | Chỉ dùng khi bạn không điều khiển quái Fusion: hồi 1000 LP, rồi thêm 1 "Crush" hoặc "Thả Thính" từ bộ lên tay ("tự thưởng"). | Meme người độc thân tự mua socola Valentine [KĐ] |
-| CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Phép Trang bị `banh-keo` | — | Quái được trang bị +500 ATK. Mỗi Standby của bạn: hồi 200 LP. | Kẹo mút to [KĐ] |
-| CE1-NG5 | Tim Đập Thình Thịch | Bẫy Thường | — | Khi một quái có counter Thính tuyên bố tấn công: đổi quái đó sang thế thủ, và bạn bốc 1 lá. | Biểu tượng tim đập trong meme thả thính [KĐ] |
-| CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 3000/2600 | 1 Fusion Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: bạn bốc 1 lá cho mỗi Token Kẹo trên sân đối thủ (tối đa 2). | Cái kết ngọt ngào sau "cẩu lương" [KĐ] |
+| CE1-NG1 | Thắng Ngọt Meme P.3 | Q | L2 800/600 | Khi được Triệu hồi Thường: triệu hồi đặc biệt 1 "Kẹo Con" từ bộ. | Pin chibi "Thắng Ngọt meme p.3" [expansion-07 N5] |
+| CE1-NG2 | Thắng Ngọt Tóc Vàng | Q | L4 1600/1400 | 1 lần/lượt: tới hết lượt, lá này được coi là "Thắng Ngọt" (làm nguyên liệu và cho hiệu ứng nhắc tên). | Pin ảnh chế Thắng Ngọt tóc vàng [N5] |
+| CE1-NG3 | Thắng Ngọt Lè Lưỡi | Phép Nhanh | — | Khi một quái Ngọt của bạn bị tấn công: quái tấn công -500 ATK tới hết lượt. | Pin Thắng Ngọt lè lưỡi [N5] |
+| CE1-NG4 | Mấy Khi | Phép Thường | — | Thêm 1 Album từ mộ lên tay. | Single "Mấy khi" (2022) [N1] |
+| CE1-NG5 | Đốt | Bẫy Thường | — | Gửi 1 Token Kẹo Con của bạn vào mộ (chi phí): phá 1 Phép hoặc Bẫy trên sân đối thủ. | Single "Đốt" (2021) [N1] |
+| CE1-NG-E1 | Tìm Người Nhà | Fusion L6 | 2200/2200 | 1 quái Ngọt + 1 Token Kẹo Con. Khi được Fusion Summon: thêm 1 quái Ngọt từ mộ lên tay. | Single "Tìm người nhà" (2020) [N1] |
 
 ## F1 (`f1`)
 

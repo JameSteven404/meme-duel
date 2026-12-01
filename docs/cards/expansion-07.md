@@ -108,63 +108,75 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 
 ---
 
-## 4. Hệ NGỌT (KẸO CON) — tag `ngot`, tag con `banh-keo` (Dung hợp "ghép đôi")
+## 4. Hệ NGỌT — ban nhạc Ngọt & meme Thắng Ngọt *(bản làm lại 2026-12-01, chờ duyệt lại)* — tag `ngot`, tag con `album` (Album Duy trì + Token Kẹo Con + Dung hợp "feat")
 
-**Cách hiểu "ngọt / kẹo con":** tra cứu cho thấy cụm này có hai nghĩa song song, nên hệ này dùng cả hai:
-1. **Kẹo, đồ ngọt dễ thương.** Trên TikTok có meme "kẹo con", "quái vật kẹo con", "kẹo con trong giờ thi", gắn với hình ảnh kẹo dễ thương [N1][N2].
-2. **Tình cảm "ngọt" kiểu sến.** Gồm thả thính, crush, và "cẩu lương / ăn cơm chó" (cặp đôi tình tứ trước mặt người độc thân) [N3][N4][N5].
+**Hệ này nói về gì:** **Ngọt** là ban nhạc indie Hà Nội, hoạt động 2013–2024. Frontman kiêm tác giả chính là **Vũ Đinh Trọng Thắng ("Thắng Ngọt")** [N1][N2]. Ảnh chế Thắng Ngọt (đeo kính tròn, mặt ngơ) lan rất mạnh trên Pinterest và TikTok với các caption như "kha khen ong troi", "khum bit noi j", "thắng ngọt sybau" [N5]. Fan của ban được gọi là **"Kẹo"** [N1]. Meme "Đúng là con nhỏ kẹo con" dùng để chỉ fan Ngọt [N6].
 
-Lối chơi gộp hai nghĩa: **tặng kẹo cho đối thủ rồi cho kẹo "phát nổ"**, và **thả thính để ghép đôi**.
+**Mốc chính (đã kiểm chứng):**
+- **Album phòng thu:** *Ngọt* (2016), *Ng'bthg* (2017), *3* (2019), *Gieo* (2022).
+- **EP:** *Cñgđc* (2019), *Ở đài truyền hình* (2021), *Suýt 1* (02/2024).
+- **Bài nổi tiếng:** "Cho tôi đi theo", "Không làm gì" (single đầu tay 2016), "Em dạo này" (Bài hát của năm, Giải Cống hiến 2018), "Lần cuối", "Chuyển kênh", "Thấy chưa".
+- **Show:** diễn 10 năm tại Monsoon 2023.
+- **Dừng hoạt động:** 19/03/2024 ban thông báo ngừng biểu diễn và nói album đang làm sẽ là album cuối [N1][N3][N4]. Không có lý do chính thức, nên hệ **không** đùa về chuyện này.
+
+**Luật nội dung của hệ:** Thắng và các thành viên là người nổi tiếng. Chỉ dùng ảnh và câu caption đã thành meme, cùng tên bài và album có thật. Không bịa chuyện, không dùng tin đồn, không đùa chuyện huỷ show hay tan rã.
 
 **Lối chơi:**
-- **Token Kẹo** (L1 0/0, Ánh sáng, tag `banh-keo`) được triệu hồi **sang sân đối thủ**. **Luật hệ:** đối thủ điều khiển tối đa 3 Token Kẹo; token vượt quá thì không được triệu hồi. Token chiếm ô của họ. Khi token rời sân, đối thủ bị "sâu răng" (mất LP).
-- **Counter Thính** đặt lên quái đối thủ ("thả thính"). Quái đã "dính thính" được dùng làm **nguyên liệu Dung hợp của bạn**. Đó là cách ghép đôi bằng phép "Hẹn Hò".
-- Khi bạn có quái Fusion Ngọt ("cặp đôi"), đối thủ "ăn cẩu lương": mất LP theo số quái họ có.
+- **Token Kẹo Con** (L1 0/0, Ánh sáng, tộc Fan, tag `ngot`) được triệu hồi **lên sân bạn**. **Luật hệ:** bạn điều khiển tối đa 3 Token Kẹo Con; token vượt quá thì không được triệu hồi.
+- **Album** là Phép Duy trì có tag `album`, mỗi lá mang tên một album thật. Hệ đếm **"discography"**, tức số Album **khác tên** bạn điều khiển. Discography càng dày, quái Ngọt càng mạnh.
+- **Concert** triệu hồi hàng loạt, giới hạn theo số Token Kẹo Con (fan) đang có.
+- **Dung hợp "feat."**: Token Kẹo Con được dùng làm nguyên liệu, và có Fusion dùng 1 quái hệ khác ("feat.").
 
-Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và Brainrot (Dung hợp tiếp xúc): Ngọt **dùng quái của đối thủ làm nguyên liệu**, và **gài token bất lợi** lên sân đối thủ.
-**Thuộc tính:** Ánh sáng · **Tộc:** Đồ Ngọt
-
-**Về link pin:** lượt này trình duyệt không hiển thị được lưới ảnh Pinterest; cửa sổ Chrome có thể đang bị thu nhỏ. Vì vậy link pin chỉ có ở các lá mà web search tìm được pin tương ứng. Lá không có link thì ghi nguồn khác; card-images nên tìm ảnh theo mô tả.
+Khác Mixi (Link + Donate) và CKG (Xyz + hút LP): Ngọt xây **bàn Phép Duy trì** rồi đánh bằng quái được buff theo số album.
+**Thuộc tính:** Ánh sáng · **Tộc:** Nghệ Sĩ (Token: Fan)
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| NG1 | Kẹo Con | Q `banh-keo` | L1 300/300 | Khi được triệu hồi: triệu hồi 1 Token Kẹo sang sân đối thủ ở thế thủ. | Hashtag và meme "kẹo con" trên TikTok [N1] |
-| NG2 | Quái Vật Kẹo Con | Q | L4 1500/1200 | Lá này +200 ATK cho mỗi Token Kẹo trên sân đối thủ. | "Quái vật kẹo con", meme ngọt ngào hài hước trên TikTok [N1] |
-| NG3 | Kẹo Con Trong Giờ Thi | Q `banh-keo` · **Tag:** `sinh-vien` | L2 600/800 | Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo sang sân đối thủ. Lá này cũng là quái Sinh Viên. **Liên kết Ngọt × Sinh Viên.** | Clip TikTok "Kẹo con trong giờ thi" [N2] |
-| NG4 | Thả Thính | Phép Nhanh | — | Đặt 1 counter Thính lên 1 quái mặt ngửa của đối thủ. Quái có counter Thính có thể dùng làm nguyên liệu Dung hợp của bạn ("dính thính"). | Trend "thả thính", pin tổng hợp câu thả thính: https://www.pinterest.com/pin/574138652498820789/ |
-| NG5 | Dính Thính Rồi | Bẫy Thường | — | Khi một quái có counter Thính tuyên bố tấn công: vô hiệu đòn tấn công, rồi chiếm quyền điều khiển quái đó tới End Phase. | "Dính thính" [N3] · pin: https://www.pinterest.com/pin/1006765691670470338/ |
-| NG6 | Rải Cẩu Lương | Phép Duy trì | — | Ở End Phase của bạn, nếu bạn điều khiển quái Fusion Ngọt: đối thủ mất 200 LP cho mỗi quái họ điều khiển ("cẩu độc thân ăn cơm chó"). | "Rải / phát cẩu lương" [N4][N5] · pin giải thích: https://www.pinterest.com/pin/932948879032866844/ |
-| NG7 | Cẩu Độc Thân | Q · **Tag:** `ca-khia` | L3 1200/1000 | Nếu đối thủ điều khiển quái Fusion mà bạn thì không: lá này +1000 ATK. Lá này cũng là quái Cà Khịa. **Liên kết Ngọt × Cà Khịa** (vừa là lá khắc chế chính hệ Ngọt). | Cách tự gọi vui "cẩu độc thân" [N4] · board meme cẩu lương: https://www.pinterest.com/chamhoihiuman/c%E1%BA%A9u-l%C6%B0%C6%A1ng-/ |
-| NG8 | Ăn Cơm Chó | Phép Thường | — | Phá 1 Token Kẹo trên sân đối thủ: đối thủ mất 500 LP, rồi bạn bốc 1 lá. | Thành ngữ mạng "ăn cơm chó" [N4] |
-| NG9 | Sâu Răng | Bẫy Duy trì | — | Mỗi khi một Token Kẹo rời sân đối thủ (bị tế, làm nguyên liệu, bị phá hay bị trả về): đối thủ mất 500 LP. | Ăn kẹo nhiều thì sâu răng [KĐ] |
-| NG10 | Kẹo Này Không Rút Ra Được Đâu | Phép Duy trì | — | Token Kẹo trên sân đối thủ không thể bị tế và không thể làm nguyên liệu ("kẹo dính chặt"). | Câu đùa "Kẹo này không rút ra được đâu" [N6] |
-| NG11 | Gấu Mèo Rửa Kẹo Bông | Phép Nhanh | — | Loại bỏ 1 Token Kẹo hoặc 1 quái có counter Thính trên sân đối thủ ("rửa một cái là tan mất"). | Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] |
-| NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Bẫy Thường | — | Khi đối thủ triệu hồi một quái từ 4 sao trở xuống: chiếm quyền điều khiển quái đó. | Thành ngữ "dễ như lấy kẹo của trẻ con" [KĐ] |
-| NG13 | Trà Sữa Full Topping | Phép Trang bị `banh-keo` | — | Quái được trang bị +500 ATK. Khi lá này rời sân: hồi 500 LP. | Văn hoá trà sữa của giới trẻ [KĐ] |
-| NG14 | Sweet! Delicious! Divine! | Phép Thường | — | Chỉ dùng nếu bạn đã kích hoạt từ 2 lá `banh-keo` trở lên ở lượt này ("combo"): bốc 2 lá. | Câu khen combo trong game xếp kẹo nổi tiếng [KĐ] |
-| NG15 | Sugar Rush | Phép Nhanh | — | Tới hết lượt, mọi quái Ngọt +700 ATK. Ở End Phase, chúng đổi sang thế thủ ("tụt đường"). | "Sugar rush" sau khi ăn đồ ngọt [KĐ] |
-| NG16 | Ồ, Kể Tôi Nghe Thêm Đi | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng tìm bài: triệu hồi 2 Token Kẹo sang sân đối thủ ("cười mỉa trao kẹo"). | Meme "Condescending Wonka" (ông chủ xưởng kẹo cười mỉa) [KĐ] |
-| NG17 | Crush | Q | L4 1700/1000 | Khi lá này được dùng làm nguyên liệu Dung hợp: bốc 1 lá. | "Thả thính crush" [N3] |
-| NG18 | Quà Tặng Ngọt Ngào | Q `banh-keo` | L2 0/1000 | Có thể triệu hồi đặc biệt lá này từ tay **sang sân đối thủ** ở thế thủ. Khi lá này bị phá khi đang trên sân đối thủ: đối thủ mất 1000 LP ("kẹo bọc đường"). | Kiểu tặng quà "ngọt" mà có bẫy [KĐ] |
-| NG19 | Hẹn Hò | Phép Dung hợp | — | Bỏ 1 lá (chi phí). Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn, và/hoặc quái có counter Thính, hoặc Token Kẹo, trên sân đối thủ. | Ghép đôi sau khi "dính thính" [N3] |
-| NG20 | Chia Bánh Cho Bạn Nhỏ | Phép Thường · **Tag:** `chiikawa` | — | Thêm 1 quái `ngot` hoặc `chiikawa` từ 2 sao trở xuống từ bộ lên tay. **Liên kết Ngọt × Chiikawa** (hệ của phiên card-expansion-2). | Chủ đề "đồ ngọt dễ thương" chung với Chiikawa [KĐ] |
-| **NG-E1** | Cặp Đôi Rải Cẩu Lương | Fusion L6 | 2300/2000 | 1 quái Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: đối thủ mất 300 LP cho mỗi quái họ điều khiển. | "Cặp đôi rải cẩu lương" [N4] |
-| **NG-E2** | Crush Đổ Rồi | Fusion L5 | 2400/1800 | "Crush" + 1 quái. Khi trên sân đối thủ có Token Kẹo, đối thủ không thể chọn lá này làm mục tiêu tấn công. | "Crush đổ", thả thính thành công [N3] |
-| **NG-E3** | Vua Kẹo | Fusion L8 | 2600/2200 | 2+ quái Ngọt. Lá này +300 ATK cho mỗi Token Kẹo trên sân đối thủ. 1 lần/lượt: phá mọi Token Kẹo trên sân đối thủ; mỗi token gây 400 sát thương. | Xưởng kẹo, vua kẹo [KĐ] |
-| **NG-E4** | Kẹo Bông Khổng Lồ | Fusion L7 | 1500/1500 | 1 quái `banh-keo` + 1 Token Kẹo. Khi bị phá bởi hiệu ứng: triệu hồi 3 Token Kẹo sang sân đối thủ. | Kẹo bông gòn [KĐ] |
-| **NG-E5** | Hũ Thính Vạn Năng | Fusion L4 | 1600/1600 | "Kẹo Con" + 1 quái. Khi được Fusion Summon: đặt 1 counter Thính lên mỗi quái mặt ngửa của đối thủ. | "Thả thính" [N3] |
+| NG1 | Thắng Ngọt | Q | L4 1700/1200 | Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này +200 ATK cho mỗi Album khác tên bạn điều khiển. | Ảnh chế Thắng Ngọt đeo kính tròn [N5] |
+| NG2 | Kẹo Con | Q · tộc Fan | L1 300/300 | Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này được coi là "Token Kẹo Con" khi làm nguyên liệu. | Tên gọi fan Ngọt "Kẹo" [N1] |
+| NG3 | Đúng Là Con Nhỏ Kẹo Con | Q · tộc Fan | L3 1000/1000 | Khi được triệu hồi: thêm 1 Album từ bộ lên tay. Lá này +300 ATK cho mỗi Album bạn điều khiển ("khóc khi thấy bìa album"). | Meme manga "Đúng là con nhỏ kẹo con", cô gái khóc giữa các bìa album Ngọt [N6] |
+| NG4 | Kha Khen Ông Trời | Phép Thường | — | Nếu bạn điều khiển "Thắng Ngọt": bốc 2 lá. Nếu không: thêm 1 "Thắng Ngọt" từ bộ lên tay. | Pin "kha khen ong troi" [N5] |
+| NG5 | Khum Bít Nói J | Bẫy Thường | — | Khi đối thủ kích hoạt Phép hoặc Bẫy chọn mục tiêu một quái Ngọt của bạn: vô hiệu lần kích hoạt đó ("cạn lời"). | Pin "khum bit noi j" [N5] |
+| NG6 | Muốn Điểm Cao Thì… | Q · **Tag:** `sinh-vien` | L2 600/800 | Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo Con. Lá này cũng là quái Sinh Viên. **Liên kết Ngọt × Sinh Viên.** | Pin Thắng Ngọt đặt ngón tay lên môi, caption "Muốn điểm cao thì…" [N5] |
+| NG7 | Còn Lặng Nghe Tôi Làm Gì | Phép Nhanh | — | Chọn 1 quái mặt ngửa của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển Token Kẹo Con: bốc 1 lá. | Pin Thắng Ngọt suỵt, caption "Còn lặng nghe tôi làm gì" [N5] |
+| NG8 | Thắng Ngọt Sybau | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó, rồi triệu hồi 1 Token Kẹo Con ("im đi"). | Pin ảnh đen trắng "thắng ngọt sybau" [N5] |
+| NG9 | Full HD Không Che | Phép Thường | — | Đối thủ lật cho bạn xem bài trên tay họ. Nếu trong đó có Bẫy: bạn bốc 1 lá. | Pin "full hd k che" [N5] |
+| NG10 | Cuộc Sống Is Not Cuộc Đời Anymore | Phép Nhanh | — | Chọn 1 quái mặt ngửa: đổi ATK và DEF gốc của nó với nhau tới hết lượt. | Pin Thắng Ngọt "'Cuộc sống' is not 'cuộc đời' anymore" [N5] |
+| NG11 | Album "Ngọt" (2016) | Phép Duy trì `album` | — | Quái Ngọt của bạn +300 ATK. | Album đầu tay *Ngọt* (13/05/2016) [N1] |
+| NG12 | Album "Ng'bthg" (2017) | Phép Duy trì `album` | — | 1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP. | Album *Ng'bthg* (09/09/2017) [N1] |
+| NG13 | Album "3" (2019) | Phép Duy trì `album` | — | Nếu bạn điều khiển từ 3 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con. | Album *3 (tuyển tập nhạc Ngọt mới trẻ sôi động 2019)* [N1] |
+| NG14 | Album "Gieo" (2022) | Phép Duy trì `album` | — | Khi kích hoạt: triệu hồi 1 Token Kẹo Con ("gieo"). Token Kẹo Con của bạn không bị phá trong chiến đấu. | Album *Gieo* (2022) [N1][N2] |
+| NG15 | Em Dạo Này | Phép Thường | — | Thêm 1 quái Ngọt từ mộ lên tay ("dạo này ra sao rồi"). | "Em dạo này", Bài hát của năm, Giải Cống hiến 2018 [N1][N2] |
+| NG16 | Cho Tôi Đi Theo | Phép Nhanh | — | Khi một quái Ngọt của bạn tuyên bố tấn công: nó +300 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase ("fan đi theo"). | "Cho tôi đi theo", bài giới thiệu album *Ngọt* [N1][N2] |
+| NG17 | Lần Cuối | Bẫy Thường | — | Khi một quái Ngọt của bạn bị phá: triệu hồi đặc biệt nó lại từ mộ. Ở End Phase, loại bỏ nó ("lần cuối"). | "Lần cuối", album *3* [N1] |
+| NG18 | Thấy Chưa | Bẫy Thường | — | Khi đối thủ tuyên bố tấn công: nếu bạn điều khiển 3 Token Kẹo Con, vô hiệu đòn tấn công và kết thúc Battle Phase. | Single "Thấy chưa" (2022) [N1] |
+| NG19 | Không Làm Gì | Phép Thường | — | Chỉ dùng ở Main Phase 1. Lượt này bạn bỏ qua Battle Phase. Bốc 2 lá. | Single đầu tay "Không làm gì" (09/09/2016) [N1][N2] |
+| NG20 | Concert Ngọt | Phép Thường | — | Triệu hồi đặc biệt quái Ngọt từ 4 sao trở xuống từ tay ở thế thủ. Số quái tối đa bằng số Token Kẹo Con bạn điều khiển (tối đa 3). | Các đêm diễn của Ngọt, gồm show 10 năm ở Monsoon 2023 [N2] |
+| NG21 | Feat. | Phép Dung hợp | — | Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu. | Kiểu ghi "feat." trên bài hợp tác [KĐ] |
+| **NG-E1** | Ban Nhạc Ngọt | Fusion L8 | 2800/2400 | "Thắng Ngọt" + 2 quái Ngọt. Lá này +300 ATK cho mỗi Album khác tên bạn điều khiển. | Ban nhạc Ngọt (2013–2024) [N1] |
+| **NG-E2** | Cho Tôi Lang Thang | Fusion L6 | 2300/1800 | 1 quái Ngọt + 1 quái không phải Ngọt ("feat."). Khi được Fusion Summon: thêm 1 Album từ bộ lên tay. | Single hợp tác "Cho tôi lang thang" (2017) [N1] |
+| **NG-E3** | Fandom Kẹo | Fusion L5 | 2000/2000 | 3 Token Kẹo Con. Đối thủ không thể chọn quái Ngọt khác của bạn làm mục tiêu tấn công. | Cộng đồng fan "Kẹo" [N1] |
+| **NG-E4** | Ở Đài Truyền Hình | Fusion L7 | 2500/2000 | "Thắng Ngọt" + 1 quái Ngọt. Khi được Fusion Summon: đối thủ không thể kích hoạt Bẫy tới hết lượt ("đang lên sóng"). | EP *Ở đài truyền hình* (2021) [N1] |
+| **NG-E5** | Mười Năm Ngọt | Fusion L10 | 3000/2500 | 4 quái Ngọt, gồm "Thắng Ngọt". Chỉ Fusion Summon được nếu bạn điều khiển từ 4 Album khác tên. Khi được Fusion Summon: bốc 1 lá cho mỗi Album khác tên bạn điều khiển (tối đa 3). | Show kỷ niệm 10 năm ở Monsoon 2023 [N2] |
 
 **Nguồn hệ Ngọt:**
-- [N1] TikTok, trang khám phá "Kẹo con là ai" / "Quái vật kẹo con": https://www.tiktok.com/discover/k%E1%BA%B9o-con-l%C3%A0-ai
-- [N2] TikTok, clip "Kẹo con trong giờ thi": https://www.tiktok.com/@meotom258/video/7296870279467273474
-- [N3] Pinterest, các pin tổng hợp câu thả thính: https://www.pinterest.com/pin/574138652498820789/ · https://www.pinterest.com/pin/1006765691670470338/
-- [N4] Vietcetera, "Cẩu lương là gì mà mỹ vị?": https://vietcetera.com/vn/cau-luong-la-gi-ma-my-vi
-- [N5] VTC News, "Tra từ cẩu lương là gì mà giới trẻ thay nhau phát và ăn trên mạng xã hội" (24/04/2021): https://www.vtcnews.vn/tra-tu-cau-luong-la-gi-ma-gioi-tre-thay-nhau-phat-va-an-tren-mang-xa-hoi-ar608233.html
-- [N6] Lemon8, câu đùa "Kẹo này không rút ra được đâu": https://www.lemon8-app.com/@lydbugg13/7408726136181719557?region=us
+- [N1] Wikipedia, "Ngọt": https://en.wikipedia.org/wiki/Ng%E1%BB%8Dt
+- [N2] Viet Nam News, "End of an era: Ngọt's 10-year indie legacy" (14/04/2024): https://vietnamnews.vn/sunday/features/1653739/end-of-an-era-ngot-s-10-year-indie-legacy.html
+- [N3] Vietcetera, "Năm trước Cá Hồi Hoang tan rã, năm nay Ngọt chia tay chúng ta" (20/03/2024): https://vietcetera.com/vn/nam-truoc-ca-hoi-hoang-tan-ra-nam-nay-ngot-chia-tay-chung-ta
+- [N4] Tuổi Trẻ, tin Ngọt ngừng biểu diễn (23/03/2024): https://tuoitre.vn/tu-tuyen-bo-huy-show-khan-gia-noi-ban-nhac-ngot-vo-trach-nhiem-20240323075717764.htm
+- [N5] Pinterest, tìm "ngọt meme" (ảnh chế Thắng Ngọt; người dùng gửi ảnh chụp màn hình): https://www.pinterest.com/search/pins/?q=ng%E1%BB%8Dt%20meme
+- [N6] Meme "Đúng là con nhỏ kẹo con" (người dùng gửi ảnh, 2026-12-01)
 
 **Ghi chú:**
-- Lá "Kẹo Đường Dalgona" (CP33, expansion-04) giữ nguyên và không thuộc hệ này. Hệ Ngọt không làm lại meme đó.
-- Hệ Ngọt và hệ Mixi đều có hồi LP nhỏ. Payoff của hai hệ khác nhau: Ngọt thắng bằng làm đối thủ mất LP qua Token Kẹo, Mixi thắng bằng counter Donate.
+- Hệ Ngọt cũ (kẹo, thả thính, cẩu lương) đã gỡ, vì "Ngọt / kẹo con" là ban nhạc Ngọt và fan, không phải đồ ngọt. Hai lá có meme quốc tế rõ ràng được giữ thành lá trung lập (PT30, PT31 bên dưới). Các lá còn lại bị bỏ.
+- Tag con `banh-keo` không còn dùng trong hệ này. Lá "Kẹo Đường Dalgona" (CP33, expansion-04) giữ nguyên.
+
+### Lá trung lập chuyển từ hệ Ngọt cũ
+
+| # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|---|
+| PT30 | Gấu Mèo Rửa Kẹo Bông | Trung lập | Phép Nhanh | — | Loại bỏ 1 Token trên sân ("rửa một cái là tan mất"). | Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] (trước là NG11) |
+| PT31 | Ồ, Kể Tôi Nghe Thêm Đi | Trung lập | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: bạn bốc 1 lá. | Meme "Condescending Wonka" [KĐ] (trước là NG16) |
 
 ---
 
@@ -172,8 +184,8 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 - **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 2 Donate.
 - **CKG12:** vô hiệu và phá mọi lần triệu hồi Extra Deck.
 - **CKG-E5 + CKG1/CKG6:** hút LP liên tục, rồi mỗi lượt tháo 1 nguyên liệu để đánh thẳng.
-- **NG9 Sâu Răng + NG1/NG18/NG16:** token rời sân là đối thủ mất LP; đối thủ khó gỡ token mà không bị phạt.
-- **NG19 Hẹn Hò:** dùng quái đối thủ làm nguyên liệu, tương đương xoá quái của họ.
+- **NG1 + NG-E1 + 4 Album:** discography đầy thì "Thắng Ngọt" có thể lên +800 ATK, Ban Nhạc Ngọt lên +1200 ATK.
+- **NG18 Thấy Chưa + NG14 Gieo:** 3 Token Kẹo Con không bị phá trong chiến đấu thì Thấy Chưa gần như luôn kích hoạt được.
 - **PT28 Thôi, Cho Bần Tăng Xin:** "cướp" lá đối thủ vừa tìm. Có thể cần giới hạn 1 bản/bộ.
 
 ## Action engine cần thêm (ngoài các file trước)
@@ -187,9 +199,10 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 | `attachSelfAsMaterial` | action | CKG15 | Phép tự gắn vào quái Xyz làm nguyên liệu. |
 | `quickXyzSummon` | action | CKG9 | Triệu hồi Xyz trong Battle Phase. |
 | `stealSearch` | action | PT28 | Chuyển lá đối thủ vừa tìm sang tay bạn. |
-| event `tokenLeftField` theo tên token | event | NG9 | Trigger khi Token Kẹo rời sân đối thủ. |
-| `summonToOpponentField` (quái từ tay) | action | NG18 | Triệu hồi đặc biệt quái của mình sang sân đối thủ. |
-| `fusionMaterialFromOpponent` (có counter) | action | NG19 | Dung hợp dùng quái đối thủ có counter Thính hoặc Token Kẹo làm nguyên liệu. |
+| `countDistinctNames` (lọc theo tag) | condition | NG1, NG13, NG-E1, NG-E5 | Đếm số Phép `album` khác tên bạn điều khiển ("discography"). |
+| `revealHand` | action | NG9 | Đối thủ lật bài trên tay cho bạn xem. |
+| `swapBaseAtkDef` | action | NG10 | Đổi ATK và DEF gốc của một quái tới hết lượt. |
+| `treatAsToken` (làm nguyên liệu) | static | NG2 | Quái được coi là token có tên nhất định khi làm nguyên liệu. |
 
 ## Đã cân nhắc nhưng loại
 
@@ -207,6 +220,12 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 | "Absolute Sangtraan (cinema)" làm lá riêng | Nhại "Tuyệt đối điện ảnh" (đã có ở v1). Chỉ dùng ảnh làm minh hoạ cho CKG-E3. |
 | "Nà Ní??????" (lá chế mèo) | Trùng "Nani?!" (N14). |
 | "Thật là vãi cứt", "Alo… cứu", "Sét đánh quá bất ngờ" (ảnh chính khách), ảnh chế lãnh đạo nước ngoài | Tục, trùng cụm khoá "Cứu", hoặc chính trị. |
+| Pin Thắng Ngọt ghép ria mép kiểu Hitler | Gợi hình ảnh phát xít. |
+| Pin Thắng Ngọt giơ ngón giữa | Thô tục, cùng lý do với "phắc you". |
+| Pin "cac Keo xam loz qua" | Caption tục, chửi fan. |
+| "Hết Cứu but it Thắng Ngọt" | Gần cụm đã khoá "Cứu" (TG-08), giống lý do với "Hết cứu" ở trên. |
+| Chuyện Ngọt huỷ show / tan rã 2024 | Không có lý do chính thức; đùa về chuyện này dễ thành bịa hoặc dùng tin đồn. |
+| Ảnh fan đội mũ thỏ, cậu bé tóc xanh "Huh!?" trong cùng trang tìm kiếm | Có thể là người thường, không rõ có nổi tiếng hay không. |
 | "Cà Rì Mai này", "Anh nhắc em", "Bạn đã đoán đúng", "Hẳn là tin" (pin CKG) | Chưa rõ ngữ cảnh meme. Tránh hiểu sai. |
 
 ## Từ khoá Pinterest chưa duyệt xong
