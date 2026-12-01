@@ -1,0 +1,153 @@
+# Meme Duel — Mở rộng 14: Hệ 500BRO (Bomman) (bản nháp để duyệt)
+
+Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **27 lá** (22 Main + 5 Extra)
+
+**Cách đọc:** giống expansion-07. Mã id: `5B…` cho Main, `5B-E…` cho Extra. Đã tra `meme-registry.md`: không có lá nào trùng "Rush B", "AWP", "Clutch", "Flash", "Molotov", "cài bom", "caster", "Ao Làng", "showmatch". Chỉ số chỉ là ước lượng; phiên balance sẽ chỉnh.
+
+---
+
+## 0. Tìm hiểu trước khi làm
+
+### 500Bros và Bomman là ai
+- **Bomman** (tên thật Mai Nam Hải, sinh năm 1991, Hà Nội) là streamer, caster và cựu tuyển thủ CS:GO. Anh từng cùng đội lọt top 8 châu Á bộ môn CS:GO. Năm 2016 anh bắt đầu làm bình luận viên CS:GO vì "chưa ai bình luận CS:GO ở Việt Nam", sau đó lập **500Bros Studio**. [N1][N2][N3]
+- **500Bros (500 Brothers)** là công ty esports thành lập năm 2015. Công ty làm sản xuất, phát sóng và tổ chức giải, chủ yếu cho game bắn súng (CS, PUBG, Valorant). Ví dụ: giải PUBG Clash Of Stars năm 2021. Bomman bình luận cả PUBG và Valorant, kể cả các giải quốc tế như PGC 2023. [N2][N4][N5]
+- Biệt danh **"Người Mìn"**, cũng là tên fanpage của anh. Báo chí mô tả nét riêng của anh là "những câu chửi hay như hát" và nhiều khoảnh khắc toxic trên sóng. [N1][N6]
+
+### Quan hệ với Độ Mixi
+- Bomman hay bình luận các giải PUBG **"Ao Làng"** do Độ Mixi tổ chức, cùng Độ Mixi và Mimosa. [N1]
+- Có một clip "kèo nhậu" nổi tiếng: Độ Mixi thắng Bomman "1-0", Bomman xin thua và hẹn: *"Tăng 2 để hôm sau anh ạ"*. Mimosa trêu anh có hai kỹ năng: "tâm sự" và "bia rượu". [N6]
+
+### Quan hệ với CKG
+- Hai nhóm từng đấu **Showmatch 500Bros vs CKG** (Valorant, khoảng tháng 7/2022). Video trailer có tên "ĐẠI CHIẾN 2 THẾ GIỚI". Video reaction của Bomman trên Facebook có khoảng 131 nghìn lượt xem và 9,3 nghìn bình luận. [N7][N8]
+- Năm 2023, 12 streamer của hai nhóm 500Bros và CKG cùng tham gia Predator Fest. [N9]
+- **Điều chưa xác minh được:** mình không tìm thấy nguồn nào ghi kết quả trận showmatch, cũng không thấy bài viết nào gọi 500Bros là "khắc tinh" của CKG. Cách gọi này dựa theo lời người dùng và cộng đồng. Vì vậy các lá khắc chế dưới đây dựa trên những điều đã xác minh:
+  - (1) Hai nhóm có thật sự đối đầu trong một showmatch.
+  - (2) 500Bros là "nhà đài": họ bình luận, đọc trận, phân tích sau trận.
+  - (3) Chất CS:GO của Bomman, tức bom, lựu đạn và giữ site, đối lại chất PUBG "bữa tối gà" của CKG.
+
+### Về người thật
+Áp dụng đúng quy tắc của CKG trong expansion-07: chỉ đùa vào câu nói và khoảnh khắc đã thành meme trên sóng.
+- Không làm lá về đời tư hay chuyện tình cảm (ví dụ chuyện "thích Nghi").
+- Không làm lá về tranh cãi (ví dụ phát ngôn về điểm số học sinh năm 2021).
+- Không làm lá về án phạt gian lận của tuyển thủ khác trong hệ thống 500Bros.
+- Không dùng biệt danh về cơ thể.
+Xem mục "Đã cân nhắc nhưng loại".
+
+### Pinterest
+Đã tìm "bomman", "bomman meme" và "500bros" trên Pinterest (trình duyệt của người dùng). Gần như không có pin nào về Bomman, các kết quả trả về đều là meme khác như "mi bombo". Vì vậy cột "Meme gốc" dẫn link video hoặc bài báo thay cho link pin. Các lá dựa trên meme CS:GO kinh điển được ghi [KĐ]. card-images có thể dùng ảnh minh hoạ chung (bom, lựu đạn, bàn caster) mà không dùng ảnh người thật.
+
+---
+
+## 1. Hệ 500BRO — tag `500bro` (Úp/Lật + counter Bom + Dung hợp "vào đội hình")
+
+**Lối chơi:** một trận CS do Người Mìn cầm đội.
+- Quái 500BRO được **úp** xuống sân. Hiệu ứng mạnh nằm ở **Lật (Flip)**, tức là "nấp góc rồi bật ra".
+- Hiệu ứng Lật **cài Bom**: đặt counter **Bom** lên lá của đối thủ. Lá có đủ Bom thì nổ, và các lá "kích nổ" phá lá có Bom.
+- Quái Extra Deck là quái **Dung hợp**, nhưng nguyên liệu phải là **quái úp** ("cả đội vào đội hình"). Boss cần đủ 5 người, đúng "500 anh em" một đội CS 5 người.
+
+**Trục chính:** Úp/Lật chưa hệ nào dùng làm trục. Mỗi hệ hiện có đều chiếm một kiểu triệu hồi: Ai Hỏi, Mixi, Chiikawa và JoJo dùng Link; Lật Kèo và Vocaloid dùng Pendulum; Cà Khịa, Brainrot và Ngọt dùng Dung hợp; Toang, Mèo và F1 dùng Synchro; Hội AE và CKG dùng Xyz; Tổng Tài dùng Hiến tế. Dung hợp ở hệ này chỉ là phần phụ, và khác các hệ Dung hợp khác ở chỗ nguyên liệu phải đang úp.
+
+**Thuộc tính:** Đất · **Tộc:** Caster
+
+**Luật counter Bom (áp dụng cho mọi lá trong hệ):**
+- Bom chỉ được đặt lên lá **đối thủ** điều khiển, gồm quái, Phép/Bẫy và cả Token.
+- Ngay khi một lá có từ **3 Bom** trở lên, lá đó bị phá ("nổ"). Việc này không bắt đầu chuỗi.
+- **Gỡ bom:** 1 lần/lượt, trong Main Phase của mình, người điều khiển lá có Bom có thể trả **500 LP** để bỏ hết Bom trên 1 lá. Đây là "bộ gỡ bom" của mọi đối thủ. Nhờ luật này, hệ nào cũng có cách đáp trả, kể cả CKG vốn hồi LP nhiều.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| 5B1 | Bomman — Người Mìn | Q | L4 1600/1200 | **Lật:** đặt 1 Bom lên 1 lá đối thủ điều khiển; nếu lá đó đã có Bom, đặt 2 thay vì 1. | Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) |
+| 5B2 | Kíp Nổ | Q | L2 300/1800 | **Lật:** phá 1 lá có Bom. | Chơi chữ "Bom-man / Người Mìn" [N1] |
+| 5B3 | Mìn Úp Đường | Q | L3 0/2000 | Khi lá úp này bị tấn công: trước khi tính sát thương, đặt 2 Bom lên quái tấn công. **Lật:** nếu lật trong chiến đấu, quái tấn công -500 ATK tới hết lượt. | "Người Mìn" [N1] + mìn trong game bắn súng [KĐ] |
+| 5B4 | Một Viên AWP | Q | L4 1900/600 | **Lật:** phá 1 quái của đối thủ có Bom. Nếu không có quái nào có Bom: 1 quái của đối thủ -800 ATK tới hết lượt. | Súng ngắm AWP "một phát một mạng" trong CS:GO, game Bomman bình luận [KĐ][N2] |
+| 5B5 | Rush B Không Dừng | Q | L4 1700/1000 | Khi được Triệu hồi Lật: lá này +500 ATK tới hết lượt; lượt này lá này không bị ảnh hưởng bởi Phép/Bẫy của đối thủ. | Meme "Rush B" của cộng đồng CS (chỉ lấy hai chữ "Rush B", bỏ phần chửi tục đi kèm) [KĐ] |
+| 5B6 | Cắm Góc | Q | L3 800/2100 | Khi đang úp, lá này không bị phá bởi hiệu ứng. **Lật:** đổi 1 quái của đối thủ sang thế thủ úp. | Kiểu chơi "cắm góc" (camp) trong CS [KĐ] |
+| 5B7 | Clutch 1 Đánh 5 | Q | L4 1800/1000 | **Lật:** nếu đây là quái duy nhất bạn điều khiển, phá tối đa 2 lá có Bom. Nếu không, đặt 1 Bom lên 1 lá. | Khoảnh khắc "clutch 1v5" mà caster gào trên sóng [KĐ] |
+| 5B8 | Caster Giải Ao Làng | Q · **Tag:** `500bro` `mixi` | L4 1500/1500 | **Lật:** thêm 1 lá `500bro` hoặc `mixi` từ 4 sao trở xuống từ bộ lên tay. Lá này cũng được tính là quái Mixi khi làm nguyên liệu Link. **Liên kết 500BRO × Mixi.** | Bomman cùng Độ Mixi và Mimosa bình luận giải PUBG "Ao Làng" [N1] |
+| 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | Q | L4 1400/1400 | **Lật:** chọn 1. **Tâm sự:** mỗi người bốc 1 lá, rồi bạn bốc thêm 1. **Bia rượu:** quái của đối thủ -400 ATK tới hết lượt kế tiếp. | Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi [N6] |
+| 5B10 | Cài Bom | Phép Thường | — | Chỉ dùng được nếu bạn điều khiển quái úp. Đặt 2 Bom lên 1 lá đối thủ điều khiển, hoặc 1 Bom lên 2 lá khác nhau. | Hành động "cài bom" của phe tấn công CS [KĐ] |
+| 5B11 | Bom Đã Được Cài Đặt | Phép Duy trì | — | Ở Standby Phase của bạn: đặt 1 Bom lên mỗi lá đối thủ điều khiển đang có Bom ("đồng hồ đếm"). Lá này tự phá ở End Phase thứ 3 kể từ khi kích hoạt. | Câu thông báo "The bomb has been planted" trong CS [KĐ] |
+| 5B12 | Flash Mù Mắt | Phép Nhanh | — | Chọn 1 quái của đối thủ: lượt này nó không thể tấn công. Nếu nó có Bom, vô hiệu thêm hiệu ứng của nó tới hết lượt. | Lựu đạn choáng (flashbang) trong CS [KĐ] |
+| 5B13 | Bom Khói | Phép Nhanh | — | Đổi 1 quái 500BRO ngửa của bạn sang thế thủ úp. Lượt này quái úp của bạn không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. | Lựu khói (smoke) che tầm nhìn trong CS [KĐ] |
+| 5B14 | Lựu Nổ Diện Rộng | Phép Thường | — | Mọi quái ngửa của đối thủ -500 ATK tới hết lượt; quái có Bom bị -1000 thay vì -500. | Lựu nổ (HE grenade) trong CS [KĐ] |
+| 5B15 | Studio 500Bros | Phép Sân | — | 1 lần/lượt: bạn có thể đổi 1 quái 500BRO ngửa sang thế thủ úp ("về studio chuẩn bị"). Mỗi lượt, lần đầu một lá của đối thủ bị phá khi đang có Bom: bạn bốc 1 lá. | 500Bros Studio do Bomman lập [N1][N2] |
+| 5B16 | Vào Đội Hình! | Phép Thường | — | Dung hợp 1 quái Dung hợp 500BRO, chỉ dùng **quái úp** bạn điều khiển làm nguyên liệu. Nguyên liệu được lật lên rồi gửi xuống mộ; hiệu ứng Lật của chúng không kích hoạt. | Đội hình 5 người của một đội CS [KĐ] |
+| 5B17 | Molotov Vào Chuồng Gà | Phép Nhanh | — | Chỉ dùng được nếu bạn điều khiển quái úp. Phá tối đa 2 Token trên sân; bạn mất 300 LP cho mỗi Token bị phá. Nếu một Token bị phá là "Gà Chiên", đặt 1 Bom lên 1 quái Xyz của đối thủ. **Khắc CKG.** | Lựu lửa (molotov) trong CS đối đầu "Chicken Gang" trong showmatch [KĐ][N7] |
+| 5B18 | Caster Đọc Trận | Bẫy Thường | — | Trả 800 LP (chi phí). Khi đối thủ kích hoạt hiệu ứng có chi phí tháo nguyên liệu Xyz: vô hiệu hiệu ứng đó (nguyên liệu đã tháo không được trả lại). **Khắc CKG.** | Bomman làm caster PUBG/Valorant, "đọc" trận trước khi đội kịp ra chiêu [N1][N5] |
+| 5B19 | Phân Tích Sau Trận | Bẫy Phản | — | Gửi 1 quái úp của bạn xuống mộ (chi phí). Khi đối thủ kích hoạt hiệu ứng vừa làm bạn mất LP vừa giúp họ hồi LP: vô hiệu phần hồi LP; thay vào đó **bạn** hồi đúng lượng đó. Phần mất LP vẫn giữ nguyên. **Khắc CKG.** | Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] |
+| 5B20 | Giữ Site | Bẫy Thường | — | Khi quái của đối thủ tuyên bố tấn công trực tiếp: triệu hồi đặc biệt 1 quái 500BRO từ 4 sao trở xuống từ tay ở thế thủ úp; quái tấn công phải tấn công quái đó. **Khắc CKG.** | Phe thủ CS "giữ site" không cho đặt bom [KĐ] |
+| 5B21 | Showmatch 500Bros vs CKG | Phép Thường | — | Chỉ dùng được nếu đối thủ điều khiển quái `ckg`. Mỗi người chọn 1 quái ngửa mình điều khiển. Nếu quái của đối thủ là Xyz, tháo 1 nguyên liệu của nó trước. Rồi hai quái chiến đấu với nhau như thể quái của bạn tấn công; không bên nào nhận sát thương chiến đấu. 1 lần/lượt. **Khắc CKG.** | Showmatch 500Bros vs CKG (Valorant, 2022) và trailer "Đại chiến 2 thế giới" [N7][N8] |
+| 5B22 | Tăng 2 Để Hôm Sau | Phép Nhanh · **Tag:** `500bro` `mixi` | — | Nếu lượt này một quái của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc "Phòng Stream Của Tộc Trưởng", đặt thêm 1 Donate. **Liên kết 500BRO × Mixi.** | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] |
+| **5B-E1** | 500 Anh Em | Dung hợp L10 | 3000/2500 | 5 quái 500BRO (úp, qua "Vào Đội Hình!"). Khi được triệu hồi: đặt 1 Bom lên mỗi lá đối thủ điều khiển. 1 lần/lượt: phá mọi lá có từ 2 Bom. | Tên 500Bros ("500 Brothers"), đội 5 người [N2] |
+| **5B-E2** | Người Mìn Phát Nổ | Dung hợp L6 | 2400/1800 | "Bomman — Người Mìn" + 1 quái úp. Mỗi khi một lá có Bom bị phá: gây 300 sát thương cho đối thủ (tối đa 900 mỗi lượt). | "Người Mìn" [N1][N6] |
+| **5B-E3** | Hai Caster Một Trận | Dung hợp L5 | 2000/2000 | 2 quái 500BRO. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn có thể bỏ 2 Bom trên các lá của đối thủ để vô hiệu hiệu ứng đó. | Cặp caster bình luận song song [N1] |
+| **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO. Lá này được tấn công quái thêm số lần bằng số quái có Bom đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
+| **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO. +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 Bom lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
+
+---
+
+## 2. Vì sao 500BRO khắc CKG
+
+| CKG mạnh nhờ | 500BRO đáp bằng | Lý do theo meme | Giới hạn (để không thành hard counter) |
+|---|---|---|---|
+| Token **Gà Chiên** làm nguyên liệu Xyz (CKG20) | 5B17 **Molotov Vào Chuồng Gà** | Lựu lửa CS đốt "chuồng gà" Chicken Gang | Cần có quái úp; mất 300 LP cho mỗi Token; tối đa 2 Token; CKG vẫn Xyz được bằng quái thật. |
+| **Tháo nguyên liệu** làm chi phí (CKG-E1, E2, E3, E5, CKG12) | 5B18 **Caster Đọc Trận** | Caster đọc trước bài của đội | Bẫy dùng một lần, trả 800 LP; chỉ vô hiệu 1 hiệu ứng, quái Xyz vẫn còn trên sân. |
+| **Hút LP** "Đưa tiền đây" (CKG1, CKG-E1, CKG6) | 5B19 **Phân Tích Sau Trận** | Nhà đài mổ xẻ sau trận, lật lại kết quả | Phải gửi 1 quái úp xuống mộ; sát thương vẫn trúng, chỉ cướp phần hồi LP; không chặn được sát thương đơn thuần như "Giận Dữ" (CKG7). |
+| Kết liễu bằng **đánh trực tiếp** (CKG-E5 "Chiến Thắng Bữa Tối Gà") | 5B20 **Giữ Site** | Phe thủ CS giữ site | Cần có quái 500BRO 4 sao trở xuống trên tay; quái chặn có thể bị phá; không chặn sát thương hiệu ứng. |
+| Xyz chồng nhiều nguyên liệu (CKG-E3 +300/nguyên liệu) | 5B21 **Showmatch**, 5B-E5 **Đại Chiến Hai Thế Giới** | Hai nhóm đối đầu thật trong showmatch 2022 | Showmatch chỉ tháo 1 nguyên liệu, kết quả chiến đấu do ATK quyết định (CKG-E3 có thể vẫn thắng); E5 chỉ mạnh lên khi CKG chồng nhiều. |
+
+**CKG vẫn có cửa:**
+- **Gỡ bom:** CKG hồi LP nhiều nên trả 500 LP để gỡ Bom rất nhẹ.
+- **Đốt thẳng:** "Lửa" (CKG6) và "Giận Dữ" (CKG7) gây sát thương thẳng, không qua cơ chế nào mà 500BRO chặn được.
+- **Phá quái úp:** "Sangtraan Phán Xét Bạn" (CKG2) xem lá úp; "Absolute Freaky" (CKG8) đổi thế quái úp, buộc chúng lật sớm. Hệ úp/lật vốn yếu trước hiệu ứng phá hàng loạt.
+- **Một bản mỗi lá:** mỗi lá khắc chỉ chặn được một lần hoặc một cơ chế. Muốn chặn hết, 500BRO phải bốc đủ 5 lá khắc và chịu chi phí của từng lá.
+
+Mình ước 500BRO thắng CKG khoảng 55–60%: có lợi thế, nhưng không áp đảo. Phiên balance sẽ chấm lại.
+
+---
+
+## Lá mình lo bị quá mạnh
+- **5B-E1 500 Anh Em:** đặt Bom lên cả sân, rồi phá mọi lá có từ 2 Bom. Kết hợp với 5B11 có thể quét sạch sân sau 1 lượt. Bù lại, lá này cần đủ 5 quái úp, rất khó gọi.
+- **5B11 Bom Đã Được Cài Đặt + 5B1:** Bom nhân lên mỗi lượt. Đã giới hạn: lá tự phá sau 3 lượt, và đối thủ luôn gỡ được bom.
+- **5B6 Cắm Góc:** đổi quái đối thủ sang úp có thể khoá quái Extra. Có thể cần thêm 1 lần/lượt.
+- **5B18 Caster Đọc Trận:** nếu engine coi mọi hiệu ứng "tháo nguyên liệu" là mục tiêu, lá này đánh trúng cả Hội AE và JoJo. Đó là chủ ý (khắc Xyz nói chung), nhưng cần kiểm tra.
+
+## Action engine cần thêm (ngoài các file trước)
+
+| Tên | Kiểu | Dùng ở | Mô tả |
+|---|---|---|---|
+| counter `bom` + luật nổ ở 3 Bom | counter/static | cả hệ | Bom chỉ đặt lên lá đối thủ; khi có từ 3 Bom, lá đó bị phá ngay, không bắt đầu chuỗi. |
+| `defuse` (luật chung) | action người chơi | cả hệ | 1 lần/lượt, trả 500 LP để bỏ hết Bom trên 1 lá của mình. |
+| event `flipSummoned` / `flippedInBattle` | event | 5B3, 5B5 | Tách Triệu hồi Lật với bị lật khi bị tấn công. |
+| `setFaceDown` (đổi sang thế thủ úp) | action | 5B6, 5B13, 5B15 | Có thể đã nằm trong `changePosition`; cần hỗ trợ cả thế thủ úp. |
+| `fusionFromFaceDown` | action | 5B16 | Dung hợp chỉ dùng quái úp; nguyên liệu không kích hoạt hiệu ứng Lật. |
+| filter `costIncludes: detachMaterial` | filter | 5B18 | Nhận biết hiệu ứng có chi phí tháo nguyên liệu. |
+| `stealHeal` | action | 5B19 | Vô hiệu phần hồi LP của một hiệu ứng hút LP, chuyển lượng đó sang bạn. |
+| `forcedBattle` (không sát thương) | action | 5B21 | Cho hai quái chiến đấu ngoài Battle Phase. |
+| `selfDestructAfterTurns` | static | 5B11 | Tự phá ở End Phase thứ N. |
+
+## Đã cân nhắc nhưng loại
+
+| Meme / chủ đề | Lý do |
+|---|---|
+| "Tao là bố chúng mày" (âm thanh meme gắn với Bomman) | Câu chửi xúc phạm người khác; CONTRIBUTING không cho dùng câu tục hay xúc phạm. |
+| "Những câu chửi hay như hát" làm lá riêng | Không có câu cụ thể đủ sạch để in lên lá. |
+| Chuyện "thích Nghi" (fanpage đẩy thuyền với MC Minh Nghi) | Chuyện tình cảm và đời tư của người thật. |
+| Phát ngôn về điểm số học sinh (2021) | Lùm xùm gây tranh cãi, không phải meme vui. |
+| Án khoá tài khoản của tuyển thủ trong hệ thống 500Bros, giải PVS bị gạch | Chuyện vi phạm của người khác; không lan truyền. |
+| "Thú tượng thạch trái cây", "phân chia tiếng cười", "bản năng vô dụng" | Là punchline của Hữu Trung, không phải của Bomman [N1]. |
+| Tên Steam cá nhân | Gắn với chuyện gia đình riêng; không cần. |
+| "Rush B" kèm câu chửi tiếng Nga | Tục; chỉ giữ "Rush B". |
+| Kết quả showmatch 500Bros vs CKG | Không tìm được nguồn ghi kết quả, nên không làm lá kiểu "500Bros thắng CKG". |
+
+## Nguồn
+- [N1] Việt Giải Trí, "Hoàng Luân, Bomman và những cái tên hot đang thổi lửa cho Esports Việt Nam" (19/07/2022): https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/ · bản Sport5: https://sport5.vn/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719094406218.htm
+- [N2] Hồ sơ Bomman trên trang 500Bros: https://www.500bros.com/en/gosu/bomman1 · danh sách talent: https://www.500bros.com/en/talents
+- [N3] Liquipedia PUBG, Bomman: https://liquipedia.net/pubg/Bomman · escharts: https://escharts.com/players/bomman
+- [N4] Liquipedia, PUBG Clash Of Stars (500Bros tổ chức, 2021): https://liquipedia.net/pubg/PUBG_Clash_Of_Stars
+- [N5] Liquipedia VALORANT, 500Bros Media: https://liquipedia.net/valorant/500Bros_Media
+- [N6] GameHub, "Chết cười khi Độ Mixi hạ gục thánh tửu Bomman ngay trên bàn nhậu": https://gamehub.vn/hub/chet-cuoi-khi-do-mixi-ha-guc-thanh-tuu-bomman-ngay-tren-ban-nhau.138270/ · Kenh14 về fanpage Bomman: https://kenh14.vn/fanpage-bomman-tu-nhan-thich-nghi-chinh-chu-thi-bao-tai-thang-admin-cong-dong-cuoi-o-anh-dung-van-vo-20200406122926986.chn *(chỉ dùng để xác nhận tên fanpage "Người Mìn", không dùng nội dung đời tư)*
+- [N7] Reaction Showmatch 500BROS vs CKG, Facebook Bomman: https://www.facebook.com/bommancsgo/videos/reaction-showmatch-500bros-vs-ckg/5225082047528007/ · YouTube: https://www.youtube.com/watch?v=AYkixNlq7Lg · Bilibili (7/2022): https://www.bilibili.tv/video/2040836225
+- [N8] Trailer "SHOWMATCH VALORANT - ĐẠI CHIẾN 2 THẾ GIỚI": https://www.youtube.com/watch?v=s4VBdzfTevo
+- [N9] Predator Fest 2023 (12 streamer 500Bros và CKG): https://nghenhinvietnam.vn/predator-fest-2023-reborn-of-the-king-dai-tiec-cong-nghe
+- [KĐ] Meme hoặc thuật ngữ CS:GO kinh điển (Rush B, AWP, clutch, ace, flash, smoke, molotov, "The bomb has been planted"); không có bài nguồn riêng.
