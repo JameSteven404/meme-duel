@@ -61,8 +61,13 @@ function put(p: Pt, html: string, vars = ''): HTMLElement {
   return a;
 }
 
-function play(el: Element, kf: Keyframe[], ms: number, o: { delay?: number; easing?: string; fill?: FillMode; iterations?: number } = {}): Promise<void> {
-  const a = el.animate(kf, { duration: T(ms), delay: T(o.delay ?? 0), easing: o.easing ?? 'cubic-bezier(.2,.8,.2,1)', fill: o.fill ?? 'both', iterations: o.iterations ?? 1 });
+function play(el: Element, kf: Keyframe[], ms: number, o: { delay?: number; easing?: string; fill?: FillMode; iterations?: number; whole?: boolean } = {}): Promise<void> {
+  // whole: easing cho cả dòng thời gian (quỹ đạo nhiều điểm cần tăng tốc liền mạch)
+  // easing áp cho TỪNG đoạn giữa hai keyframe (không phải cả dòng thời gian), để các nhịp "giữ" đứng yên đúng offset
+  const ez = o.easing ?? 'cubic-bezier(.2,.8,.2,1)';
+  const per = kf.length > 2 && !o.whole;
+  const frames = per ? kf.map((k) => (k.easing ? k : { ...k, easing: ez })) : kf;
+  const a = el.animate(frames, { duration: T(ms), delay: T(o.delay ?? 0), easing: per ? 'linear' : ez, fill: o.fill ?? 'both', iterations: o.iterations ?? 1 });
   return a.finished.then(() => undefined, () => undefined);
 }
 /** Diễn rồi xoá phần tử. */
@@ -99,7 +104,7 @@ function whiteout(ms = 260): void {
   const el = document.createElement('div');
   el.className = 'fx-whiteout';
   layer().append(el);
-  void fling(el, [{ opacity: 0 }, { opacity: 0.85, offset: 0.25 }, { opacity: 0 }], ms);
+  void fling(el, [{ opacity: 0 }, { opacity: 0.6, offset: 0.25 }, { opacity: 0 }], ms);
 }
 
 export function shake(power = 1): void {
@@ -364,7 +369,6 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
   const cut = wantsCutIn(kind, cardEl, opts);
   const S = stagePt(opts.stage);
   const B = BIG();
-  const [col] = KIND_COLOR[kind];
 
   switch (kind) {
     case 'normal':
@@ -398,7 +402,7 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
       await Promise.all(mats.map((m, i) => {
         const a = center(m), g = ghost(m);
         m.style.opacity = '0';
-        return fling(g, [...spiral(a, S, 1.2 + i * 0.2).map((k, j, arr) => ({ ...k, scale: 2.2 - (j / arr.length) * 2, rotate: `${j * 35}deg`, filter: `brightness(${1 + j / 5})` })), { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0, opacity: 0 }], 1100, { delay: 200 + i * 110, easing: 'cubic-bezier(.4,0,.8,.6)' });
+        return fling(g, [...spiral(a, S, 1.2 + i * 0.2).map((k, j, arr) => ({ ...k, scale: 2.2 - (j / arr.length) * 2, rotate: `${j * 35}deg`, filter: `brightness(${1 + j / 5})` })), { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0, opacity: 0 }], 1100, { delay: 200 + i * 110, easing: 'cubic-bezier(.4,0,.8,.6)', whole: true });
       }));
       if (!mats.length) await wait(900);
       await play(vortex, [{ scale: 1 }, { scale: 0.3 }], 300, { fill: 'forwards', easing: 'ease-in' });
@@ -474,7 +478,9 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
         if (m) dissolve([m], 'fade', 260);
         const lv = m ? levelOf(m) || 2 : 2;
         const dx = (i - (arr.length - 1) / 2) * B * 0.08;
-        const st = put(a, `<div class="fx-star">${'★'.repeat(Math.min(lv, 4))}</div>`, `--s:${B * 0.05}px`);
+        const st = put(a, `<div class="fx-star">${'★'.repeat(Math.min(lv, 4))}</div>`, `--s:${B * 0.07}px`);
+        const trail = setInterval(() => { const q = center(st); particles(q, { n: 3, colors: ['#fff', '#b8ffd0'], speed: 40, life: 0.4, size: 2.5, shape: 'star' }); }, 40);
+        setTimeout(() => clearInterval(trail), T(820 + i * 120));
         return fling(st, [
           { translate: '0 0', opacity: 0, scale: 0.5 },
           { translate: `${S.x + dx - a.x}px ${top - a.y}px`, opacity: 1, scale: 1, offset: 0.45 },
@@ -520,7 +526,7 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
           kf.push({ translate: `${S.x + Math.cos(ang) * rr - a.x}px ${S.y + Math.sin(ang) * rr * 0.5 - a.y}px` });
         }
         kf.push({ translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0.3 });
-        return fling(o, kf, 1300, { delay: 150 + i * 90, easing: 'cubic-bezier(.3,0,.8,.7)' });
+        return fling(o, kf, 1300, { delay: 150 + i * 90, easing: 'cubic-bezier(.3,0,.8,.7)', whole: true });
       });
       await Promise.all(orbs);
       clearInterval(emit);
@@ -550,7 +556,7 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
       const hw = Math.round(Math.min(170, Math.max(80, B * 0.2)));
       const pils = sx.map((x, i) => {
         const el = put({ x, y: innerHeight }, '<div class="fx-pillar"></div>', `--w:${hw * 1.5}px;--h:${innerHeight * 1.05}px;--c:${pcols[i]}`);
-        void play(el, [{ scale: '1 0', opacity: 0 }, { scale: '1 1', opacity: 0.9 }], 380, { delay: i * 120, fill: 'forwards' });
+        void play(el, [{ scale: '1 0', opacity: 0 }, { scale: '1 1', opacity: 0.6 }], 380, { delay: i * 120, fill: 'forwards' });
         return el;
       });
       // hai lá Scale đứng to trong cột sáng, số Scale lớn bên dưới
@@ -578,7 +584,7 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
       whiteout(260); deepFry();
       if (cut) await playCutIn(cardEl, opts, kind);
       void end();
-      for (const el of [...pils, ...bigs, beam]) void fling(el, [{ opacity: 1 }, { opacity: 0 }], 300);
+      for (const el of [...pils, ...bigs, beam]) void fling(el, [{ opacity: 0 }], 300);
       opts.scales?.forEach((s) => (s.style.opacity = ''));
       await Promise.all(targets.map(async (t, i) => {
         await orbTo(src, center(t), i % 2 ? '#ff5c8a' : '#4ff0d0', B * 0.06, 320, i * 100);
@@ -622,7 +628,6 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
     }
   }
   memeText(p, MEME.summon, cut ? 60 : 44);
-  void col;
 }
 
 // ---------------------------------------------------------------- splash quái ace
@@ -687,21 +692,29 @@ export async function playFlipFx(cardEl: HTMLElement, opts: { reveal?: () => HTM
 export type ActivateType = 'spell' | 'quickplay' | 'trap' | 'counter' | 'monster';
 const ACT_COLOR: Record<ActivateType, string> = { spell: '#2fe0c0', quickplay: '#2fe0c0', trap: '#ff5cb8', counter: '#ff4d4d', monster: '#ffb347' };
 
-/** Kích hoạt Phép/Bẫy (hoặc hiệu ứng quái: type 'monster'): lá nhô lên, sáng quét, vầng màu theo loại. */
+/** Kích hoạt Phép/Bẫy (hoặc hiệu ứng quái: type 'monster'): lá nhô lên to, tia sáng màu loại sau lưng, sáng quét qua mặt lá. */
 export async function playActivateFx(cardEl: HTMLElement, opts: { type?: ActivateType } = {}): Promise<void> {
   if (!cfg.enabled) return;
-  const c = ACT_COLOR[opts.type ?? (/\bmc--trap\b/.test(cardEl.className) ? 'trap' : /\bmc--spell\b/.test(cardEl.className) ? 'spell' : 'monster')];
+  const c = ACT_COLOR[opts.type ?? (/mc--trap/.test(cardEl.className) ? 'trap' : /mc--spell/.test(cardEl.className) ? 'spell' : 'monster')];
   const r = cardEl.getBoundingClientRect(), p = center(cardEl), u = unit(cardEl);
   if (reduced()) { await play(cardEl, [{ outline: `3px solid ${c}` }, { outline: `3px solid ${c}` }], 400, { fill: 'none', easing: 'linear' }); return; }
-  const lift = play(cardEl, [{ scale: 1, translate: '0 0', zIndex: 5 }, { scale: 1.4, translate: `0 ${-u * 0.25}px`, zIndex: 5, offset: 0.25 }, { scale: 1.4, translate: `0 ${-u * 0.25}px`, zIndex: 5, offset: 0.75 }, { scale: 1, translate: '0 0', zIndex: 5 }], 900, { fill: 'none' });
-  await wait(220);
-  const vars = `--w:${r.width * 1.4}px;--h:${r.height * 1.4}px;--c:${c};--t:${T(420)}ms`;
-  const lp = { x: p.x, y: p.y - u * 0.25 };
-  void fling(put(lp, '<div class="fx-glow"></div>', vars), [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 600);
-  void fling(put(lp, '<div class="fx-shine"></div>', vars), [{ opacity: 1 }, { opacity: 1 }], 480);
-  ring(lp, u * 3, c, 600);
-  ring(lp, u * 2, '#fff', 480, 120);
-  particles(lp, { n: 22, colors: [c, '#fff'], speed: 240, shape: 'spark', life: 0.55 });
+  const K = 1.9, up = -u * 0.45;
+  const lp = { x: p.x, y: p.y + up };
+  const lift = play(cardEl, [
+    { scale: 1, translate: '0 0', zIndex: 5, filter: 'brightness(1)' },
+    { scale: K * 1.06, translate: `0 ${up}px`, zIndex: 5, filter: 'brightness(1.5)', offset: 0.2 },
+    { scale: K, translate: `0 ${up}px`, zIndex: 5, filter: 'brightness(1)', offset: 0.3 },
+    { scale: K, translate: `0 ${up}px`, zIndex: 5, offset: 0.78 },
+    { scale: 1, translate: '0 0', zIndex: 5 }], 1000, { fill: 'none', easing: 'cubic-bezier(.3,.8,.3,1)' });
+  const rays = put(lp, '<div class="fx-rays-s"></div>', `--s:${u * 6}px;--c:${c}`);
+  void fling(rays, [{ scale: 0.2, opacity: 0, rotate: '0deg' }, { scale: 1, opacity: 1, rotate: '30deg', offset: 0.3 }, { scale: 1.1, opacity: 0, rotate: '70deg' }], 950);
+  await wait(200);
+  const vars = `--w:${r.width * K}px;--h:${r.height * K}px;--c:${c};--t:${T(460)}ms`;
+  void fling(put(lp, '<div class="fx-glow"></div>', vars), [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 620);
+  void fling(put(lp, '<div class="fx-shine"></div>', vars), [{ opacity: 1 }, { opacity: 1 }], 500);
+  ring(lp, u * 4.2, c, 640);
+  ring(lp, u * 2.6, '#fff', 480, 120);
+  particles(lp, { n: 36, colors: [c, '#fff'], speed: 360, shape: 'spark', life: 0.6, size: 3 });
   memeText(lp, MEME.activate);
   await lift;
 }
@@ -876,32 +889,40 @@ export async function playDrawFx(deckEl: HTMLElement, cards: HTMLElement | HTMLE
 
 // ---------------------------------------------------------------- lượt, pha, mở đầu, kết quả
 
-function band(text: string, sub: string, color: string, h: number, fs: number): HTMLElement {
+function band(text: string, sub: string, c: string, c2: string, h: number, fs: number): HTMLElement {
   const el = document.createElement('div');
   el.className = 'fx-band';
-  el.style.cssText = `--c:${color};--h:${h}px`;
-  el.innerHTML = `<div class="fx-text" style="--fs:${fs}px;text-align:center;line-height:1">${sub ? `<small style="display:block;font-size:.38em;letter-spacing:.2em">${sub}</small>` : ''}${text}</div>`;
+  el.style.cssText = `--c:${c};--c2:${c2};--h:${h}px`;
+  el.innerHTML = `<i class="fx-band-shine"></i><div class="fx-band-txt">${sub ? `<small>${sub}</small>` : ''}<b class="fx-text" style="--fs:${fs}px;--c:#000">${text}</b></div>`;
   layer().append(el);
   return el;
 }
 
-/** Bắt đầu lượt: dải ngang màu phe. */
+/** Bắt đầu lượt: dải ngang màu phe quét vào từ phía của phe đó, chữ lớn, tia sáng chạy qua. */
 export async function playTurnFx(side: 'me' | 'opp', opts: { turn?: number; text?: string } = {}): Promise<void> {
   if (!cfg.enabled) return;
-  const col = side === 'me' ? 'rgba(20,110,120,.92)' : 'rgba(150,40,30,.92)';
-  const el = band(opts.text ?? (side === 'me' ? 'Lượt của bạn' : 'Lượt đối thủ'), opts.turn ? `Lượt ${opts.turn}` : '', col, Math.min(140, innerHeight * 0.18), Math.min(72, innerWidth * 0.11));
-  const txt = el.firstElementChild!;
+  const [c, c2] = side === 'me' ? ['rgba(14,96,108,.94)', 'rgba(40,190,190,.94)'] : ['rgba(110,22,18,.94)', 'rgba(220,70,46,.94)'];
+  const el = band(opts.text ?? (side === 'me' ? 'Lượt của bạn' : 'Lượt đối thủ'), opts.turn ? `LƯỢT ${opts.turn}` : '', c, c2, Math.min(150, innerHeight * 0.19), Math.min(76, innerWidth * 0.1));
+  const [shine, txt] = Array.from(el.children) as HTMLElement[];
   if (reduced()) { await fling(el, [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], 900, { easing: 'linear' }); return; }
-  void play(el, [{ clipPath: 'inset(50% 0)' }, { clipPath: 'inset(0 0)', offset: 0.18 }, { clipPath: 'inset(0 0)', offset: 0.82 }, { clipPath: 'inset(50% 0)' }], 1100, { easing: 'linear' });
-  await fling(txt, [{ translate: '50vw 0', opacity: 0 }, { translate: '0 0', opacity: 1, offset: 0.22, easing: 'linear' }, { translate: '-20px 0', opacity: 1, offset: 0.8 }, { translate: '-50vw 0', opacity: 0 }], 1100, { easing: 'cubic-bezier(.2,.9,.3,1)' });
+  const dir = side === 'me' ? -1 : 1;
+  void play(el, [{ clipPath: 'inset(50% 0)', opacity: 1 }, { clipPath: 'inset(0 0)', offset: 0.14 }, { clipPath: 'inset(0 0)', offset: 0.84 }, { clipPath: 'inset(50% 0)', opacity: 0.6 }], 1200, { easing: 'linear' });
+  void play(shine!, [{ translate: `${dir * 60}vw 0` }, { translate: `${-dir * 60}vw 0` }], 700, { delay: 180, easing: 'cubic-bezier(.4,0,.2,1)' });
+  await play(txt!, [
+    { translate: `${dir * 45}vw 0`, opacity: 0, filter: 'blur(6px)' },
+    { translate: '0 0', opacity: 1, filter: 'blur(0)', offset: 0.2 },
+    { translate: `${-dir * 18}px 0`, opacity: 1, filter: 'blur(0)', offset: 0.8 },
+    { translate: `${-dir * 45}vw 0`, opacity: 0, filter: 'blur(6px)' }], 1200, { easing: 'cubic-bezier(.2,.9,.3,1)' });
   el.remove();
 }
 
-/** Đổi pha: dải nhỏ. */
+/** Đổi pha: dải mảnh viền vàng. */
 export async function playPhaseFx(label: string): Promise<void> {
   if (!cfg.enabled) return;
-  const el = band(label, '', 'rgba(16,38,49,.9)', 56, 32);
-  await fling(el, reduced() ? [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }] : [{ clipPath: 'inset(0 50%)', opacity: 1 }, { clipPath: 'inset(0 0)', offset: 0.25 }, { clipPath: 'inset(0 0)', offset: 0.8 }, { clipPath: 'inset(0 0)', opacity: 0 }], 700, { easing: 'ease-out' });
+  const el = band(label, '', 'rgba(10,28,36,.94)', 'rgba(34,70,84,.96)', 74, Math.min(42, innerWidth * 0.08));
+  el.classList.add('is-phase');
+  if (!reduced()) void play(el.firstElementChild!, [{ translate: '-60vw 0' }, { translate: '60vw 0' }], 600, { delay: 100 });
+  await fling(el, reduced() ? [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }] : [{ clipPath: 'inset(0 50%)', opacity: 1 }, { clipPath: 'inset(0 0)', offset: 0.22 }, { clipPath: 'inset(0 0)', offset: 0.8 }, { clipPath: 'inset(0 0)', opacity: 0 }], 800, { easing: 'ease-out' });
 }
 
 /** Màn "DUEL!" mở đầu. */

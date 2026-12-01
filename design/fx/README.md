@@ -8,7 +8,7 @@ Prototype hoạt ảnh trận đấu: đủ 9 kiểu triệu hồi, cut-in cho q
 npm run dev
 ```
 
-Mở `/design/fx/`. Mỗi nút diễn một hoạt ảnh trên sân giả. Tuỳ chọn: Meme hoá, Bật hoạt ảnh, Splash quái ace (tắt để xem nhanh), Tốc độ (0,25× để soi từng pha), Giảm chuyển động. URL `?meme` bật sẵn meme, `?play=Fusion` tự bấm nút "Fusion".
+Mở `/design/fx/`. Mỗi nút diễn một hoạt ảnh trên sân giả. Tuỳ chọn: Meme hoá, Bật hoạt ảnh, Splash quái ace (tắt để xem nhanh), Tốc độ (0,25× để soi từng pha), Giảm chuyển động. URL: `?meme` bật sẵn meme, `?speed=0.5&rm=never&nocut` giữ tuỳ chọn qua lần tải lại, `?play=Fusion` tự bấm nút "Fusion". Trong console có `fxPress('Tên nút')` (đợi nút rảnh rồi bấm).
 
 Lưu ý: nếu máy bật "giảm chuyển động" thì trang chạy bản rút gọn (chỉ mờ dần). Chọn "Giảm chuyển động: không" để xem bản đầy đủ.
 

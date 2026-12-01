@@ -192,8 +192,19 @@ const sync = () => setFxConfig({
 for (const id of ['opt-meme', 'opt-on', 'opt-speed', 'opt-rm']) $(id).addEventListener('change', sync);
 const q = new URLSearchParams(location.search);
 if (q.has('meme')) opt('opt-meme').checked = true;
+// ?speed=0.5&rm=never&nocut: giữ tuỳ chọn qua lần tải lại (tiện chụp ảnh / thử)
+if (q.get('speed')) opt('opt-speed').value = q.get('speed')!;
+if (q.get('rm')) opt('opt-rm').value = q.get('rm')!;
+if (q.has('nocut')) opt('opt-cut').checked = false;
 sync();
 build();
 // ?play=Tên-nút: tự bấm (để chụp ảnh / thử)
+/** Bấm nút theo tên, đợi nút rảnh nếu đang diễn. */
+const press = async (label: string): Promise<void> => {
+  const btn = () => Array.from(document.querySelectorAll<HTMLButtonElement>('.ctrl button')).find((b) => b.textContent === label);
+  while (btn()?.disabled) await pause(100);
+  btn()?.click();
+};
+(window as unknown as { fxPress: typeof press }).fxPress = press;
 const auto = q.get('play');
-if (auto) setTimeout(() => Array.from(document.querySelectorAll<HTMLButtonElement>('.ctrl button')).find((b) => b.textContent === auto)?.click(), 600);
+if (auto) setTimeout(() => void press(auto), 600);

@@ -38,15 +38,6 @@
 .fx-dim { position: fixed; inset: 0; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.8)); }
 .fx-whiteout { position: fixed; inset: 0; background: #fff; mix-blend-mode: screen; }
 
-/* Fusion: xoáy */
-.fx-vortex { width: var(--s); height: var(--s); border-radius: 50%;
-  background:
-    radial-gradient(circle, #fff 0 6%, transparent 30%),
-    repeating-conic-gradient(from 0deg, var(--fx-fusion) 0 18deg, transparent 18deg 40deg, var(--fx-fusion2) 40deg 52deg, transparent 52deg 72deg);
-  -webkit-mask: radial-gradient(circle, #000 25%, rgba(0, 0, 0, 0.6) 50%, transparent 70%);
-          mask: radial-gradient(circle, #000 25%, rgba(0, 0, 0, 0.6) 50%, transparent 70%);
-  filter: blur(1px) saturate(1.4); }
-
 /* Ritual: vòng phép */
 .fx-circle { width: var(--s); height: var(--s); border-radius: 50%; color: var(--fx-ritual);
   border: calc(var(--s) * 0.015) solid currentColor;
@@ -113,21 +104,18 @@
 .fx-heal { --c: #0b5a3a; color: #6dffb0; }
 
 /* Dải ngang (lượt / pha) */
-.fx-band { position: fixed; left: 0; right: 0; top: 50%; height: var(--h, 110px); margin-top: calc(var(--h, 110px) / -2); display: grid; place-items: center;
-  background: linear-gradient(90deg, transparent, var(--c) 12%, var(--c) 88%, transparent); }
-.fx-band::before, .fx-band::after { content: ''; position: absolute; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, #fff, transparent); }
-.fx-band::before { top: 6px; } .fx-band::after { bottom: 6px; }
-
-/* Cut-in */
+.fx-band { position: fixed; left: 0; right: 0; top: 50%; height: var(--h, 120px); margin-top: calc(var(--h, 120px) / -2); display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(90deg, transparent, var(--c) 8%, var(--c2) 50%, var(--c) 92%, transparent);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.55); }
+.fx-band::before, .fx-band::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--fx-gold) 20%, #fff8d8 50%, var(--fx-gold) 80%, transparent); }
+.fx-band::before { top: 5px; } .fx-band::after { bottom: 5px; }
+.fx-band-shine { position: absolute; top: 0; bottom: 0; left: 50%; width: 30vw; margin-left: -15vw; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); mix-blend-mode: screen; }
+.fx-band-txt { position: relative; display: grid; justify-items: center; line-height: 1.12; text-align: center; }
+.fx-band-txt small { font: 400 clamp(12px, 1.5vw, 18px) var(--font-meme, Anton, sans-serif); letter-spacing: 0.35em; color: #fff4c2; text-shadow: 0 1px 0 #000; margin-bottom: 0.15em; }
+.fx-band-txt .fx-text { text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 255, 255, 0.35); }
+.fx-band.is-phase .fx-text { color: #ffe08a; }
 .fx-cutin { position: fixed; inset: 0; overflow: hidden; }
-.fx-cutin-band { position: absolute; left: -20%; right: -20%; top: 50%; height: min(58vh, 420px); margin-top: calc(min(58vh, 420px) / -2);
-  transform: rotate(-8deg); background: linear-gradient(90deg, var(--c2), var(--c) 40%, var(--c2)); box-shadow: 0 0 0 6px #fff, 0 0 0 12px #061016, 0 20px 60px rgba(0, 0, 0, 0.6); overflow: hidden; }
-.fx-cutin-lines { position: absolute; inset: -50% -10%; background: repeating-linear-gradient(0deg, transparent 0 18px, rgba(255, 255, 255, 0.35) 18px 20px, transparent 20px 46px, rgba(255, 255, 255, 0.18) 46px 47px); }
-.fx-cutin-card { position: absolute; top: 50%; right: 12%; --w: min(42vh, 40vw, 300px) !important; transform: translateY(-50%) rotate(-8deg); filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6)); }
-.fx-cutin-card.mc--def { transform: translateY(-50%) rotate(-8deg); }
-.fx-cutin-name { position: absolute; left: 6%; top: 50%; max-width: 52%; transform: translateY(-50%) rotate(-8deg); white-space: normal; line-height: 1;
-  font-size: clamp(30px, 7vw, 92px); --fs: clamp(30px, 7vw, 92px); }
-.fx-cutin-name small { display: block; font-size: 0.32em; -webkit-text-stroke-width: 0.12em; color: var(--c-ink, #fff); letter-spacing: 0.2em; margin-bottom: 0.2em; }
 
 /* Kết quả trận */
 .fx-result { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5, 10, 14, 0.6); }
@@ -156,7 +144,7 @@
   mix-blend-mode: screen; opacity: 0.85; }
 .fx-halo { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9), var(--c) 30%, transparent 65%); mix-blend-mode: screen; }
 .fx-hero-card { --w: var(--hw) !important; }
-.fx-hero-cap { top: calc(var(--hh) * 0.62) !important; font-size: var(--fs); }
+.fx-hero-cap { top: calc(var(--hh) * 0.64) !important; font-size: var(--fs); padding: 0.12em 0.6em; background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.6) 18%, rgba(0, 0, 0, 0.6) 82%, transparent); }
 
 /* vòng HUD lớn (Synchro / Link) */
 .fx-hud { width: var(--s); height: var(--s); border-radius: 50%; color: var(--c);
@@ -174,7 +162,7 @@
 
 /* lá Scale Pendulum đứng to hai bên */
 .fx-scale-big { display: grid; justify-items: center; gap: 6px; }
-.fx-scale-big .mc { --w: var(--hw) !important; box-shadow: 0 0 30px var(--c); }
+.fx-scale-big .mc { --w: var(--hw) !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 34px var(--c), 0 18px 40px rgba(0, 0, 0, 0.6); }
 .fx-scale-big b { font: 400 var(--fs) var(--font-meme, Anton, sans-serif); color: #fff; -webkit-text-stroke: 3px var(--c); paint-order: stroke fill; line-height: 1; }
 
 /* splash quái ace: toàn màn hình, ảnh lớn + thanh tên */
