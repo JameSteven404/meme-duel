@@ -38,6 +38,10 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop(
   const groups = new Map();
   for (const [id, v] of Object.entries(index)) { const k = slug(v.name); groups.set(k, [...(groups.get(k) ?? []), id]); }
   const collide = [...groups].filter(([, ids]) => ids.length > 1);
+  const collideSet = new Set(collide.map(([k]) => k));
+  const exact = (n) => String(n ?? '').normalize('NFC').toLowerCase().replace(/\s+/g, '');
+  /** So tên: theo slug; riêng slug bị trùng nhiều lá thì phải giống nguyên văn (slug("Thì? :)") === slug("Thì?")). */
+  const sameName = (a, b) => slug(a) === slug(b) && (!collideSet.has(slug(a)) || exact(a) === exact(b));
   // Lá có id khác index (id kho bài = slug tên hiện tại, index giữ id cũ) mà khớp đúng MỘT lá cùng tên rút gọn: đúng, chỉ ghi chú.
   const wrong = [], viaName = [], noImage = [];
   for (const c of catalog) {
@@ -45,7 +49,7 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop(
     if (index[c.id]) {
       if (hit?.id !== c.id) wrong.push(`${c.id} → ${hit?.id ?? 'không ảnh'}`);
       // id có trong index nhưng là của lá tên khác: bộ đọc đặt sai id (lỗi "Thì? :)" mang id "thi").
-      else if (slug(index[c.id].name) !== slug(c.name)) wrong.push(`${c.id} ("${c.name}") trỏ tới lá "${index[c.id].name}"`);
+      else if (sameName(index[c.id].name, c.name) === false) wrong.push(`${c.id} ("${c.name}") trỏ tới lá "${index[c.id].name}"`);
       continue;
     }
     if (!hit) noImage.push(`${c.id} ("${c.name}")`);
