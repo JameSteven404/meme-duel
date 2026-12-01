@@ -687,7 +687,7 @@ Registry đã gỡ toàn bộ dòng Ngọt cũ, thêm NG1–NG21, NG-E1–E5, PT
 | 120 | HY12 Thua 50/50 Cho Bailu Rồi | PT31 Ồ, Kể Tôi Nghe Thêm Đi | c (Bẫy Thường: đối thủ thêm lá từ bộ lên tay thì bạn bốc 1: y hệt) | Giữ meme: "Khi đối thủ kích hoạt một Phép: để nó giải quyết, rồi đối thủ chọn 1 lá trên tay đặt xuống đáy bộ (kể nữa đi, kể hết ra)" | cao | card-expansion (07) |
 | 121 | Q6 Rickroll; RL22 | NG8 Thắng Ngọt Sybau | c (phạt tìm bài, mẫu đã quá nhiều trong kho; NG8 vô hiệu mà không tốn gì) | Thêm chi phí của hệ: "gửi 1 Token Kẹo Con vào mộ", và bỏ vế triệu hồi Token | vừa | card-expansion (07) |
 
-**Lỗi nhất quán do đổi nghĩa tag (không phải cặp trùng, cần sửa):** tag `ngot` nay là ban nhạc, nhưng VC8, CW7, CW8, CW24 và OP7 vẫn dùng `ngot` theo nghĩa đồ ăn ngọt (kem, parfait, tiệm bánh, nấu ăn). Hiện chúng thành quái hoặc phép của ban nhạc, và VC8 hay CW7 có thể tìm bài của ban nhạc. CW8 và CW24 còn dùng tag con `banh-keo` đã bỏ khỏi hệ Ngọt. Đề xuất: bỏ liên kết và tag `ngot` ở 5 lá, hoặc đổi sang tag riêng (ví dụ `do-an`). Phiên sở hữu: card-expansion cùng chủ của expansion-09, 10, 15.
+**Nhất quán tag (không phải cặp trùng):** tag `ngot` nay là ban nhạc. fe20d57 đã chuyển VC8, CW7, CW8, CW24 sang `do-ngot` (đã kiểm). Còn sót: **OP7** vẫn mang `ngot` và ghi "Liên kết One Piece × Hệ Ngọt" (nên đổi sang `do-ngot`, phiên one-piece); dòng liên kết của CW8, CW24 vẫn ghi "× Hệ Ngọt" (phiên chiikawa).
 
 **Mức thấp, giữ được:** NG10 cùng hiệu ứng đổi ATK/DEF với TB15, TB-E2 (khác loại lá); NG9 cùng kiểu xem tay đối thủ với DD28, PN3; NG19 là kiểu bỏ Battle Phase để bốc, gần một vế của MX1. Tên trùng một phần do script báo: tên cùng hệ chứa "Thắng Ngọt" hoặc "Kẹo Con", và NG19 với MX14 (cụm từ thường).
 
