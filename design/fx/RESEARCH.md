@@ -10,7 +10,28 @@ Mục đích: hiểu **nhịp** và **thứ tự pha** của từng hoạt ảnh
 - YGOrganization ("Master Duel: More Summon and Ace Monster Animations", "Summoning animation examples"): có clip Xyz (Number 39), Pendulum (1 lá Extra + 5 lá tay), Link (Accesscode Talker), Ritual, Fusion, Synchro (Stardust Dragon).
 - Yugipedia (Signature card): nhiều quái ace có hoạt ảnh 2D khi được triệu hồi, một số có hoạt ảnh tấn công riêng.
 
-Mình **không xem được video** bằng công cụ hiện có. Thời lượng dưới đây là **ước lượng** từ mô tả và trí nhớ chung về game, làm tròn tới 100 ms. Trước khi chốt, nên mở vài clip và đo lại bằng mắt (ghi ở cuối).
+Bản đầu ước lượng từ mô tả. **Bản 2** đã soi khung hình thật: mở video trong trình duyệt, chụp lưới khung hình theo từng mốc giây (xem mục "Đo từ video" ngay dưới). Phần ước lượng phía sau giữ lại để tham khảo.
+
+## Đo từ video (bản 2)
+
+Nguồn: video YouTube "Yugioh Master Duel Animation – All special summon treated as Ritual, Fusion, Synchro, Xyz Summon" (QI FU, v1.3.0) và short "master duel VS duel links | pendulum summoning". Chụp lưới 12 khung / 7–10 giây. Chỉ ghi nhận bố cục và nhịp, không lấy hình.
+
+| Kiểu | Diễn biến thấy được (giây trong video) | Tổng |
+|---|---|---|
+| Ritual | 7.1 vòng phép xanh **to giữa sân** (≈⅓ chiều cao màn), 7.7 vòng lớn thêm + lửa đỏ, 8.3 tám **cầu lửa hồng** quanh vòng, 8.9 **lá hiện to giữa vòng**, 9.5–10.6 **splash toàn màn**: ảnh quái lớn trên nền hoa văn, thanh tên dưới cùng có sao và ATK/DEF, 11.8 lá về ô, vòng sáng xanh ở ô | ~4,5 s |
+| Fusion | 17.9 **xoáy xoắn ốc cam–lam phủ cả màn**, 18.5 xoáy co lại, tâm tối, 19.2 **nổ sáng trắng–cam** giữa màn, 19.8–20.5 **lá to giữa màn**, 21.1 lá bay về ô, 21.7 đáp | ~4 s |
+| Synchro | 30.5 sân **tối lại + vạch tốc độ toả từ tâm**, các **vòng trắng nằm nghiêng xếp chồng** giữa màn, 31.2 tia điện, 31.9 **vòng HUD xanh ngọc khổng lồ** + lõi trắng, 32.6 loé trắng, 33.3–34.0 **lá to giữa màn** có tia sáng sau lưng, 34.6 bay về ô, 35.3 vòng xanh ở ô | ~5 s |
+| Xyz | 47.6 **thiên hà xoắn bằng hạt vàng** trải khắp sân, 48.5 tâm xoáy tối có sao, 49.5 **cột sáng xanh lá phun lên**, 50.4 **splash toàn màn** (ảnh + tên + hạng + ATK), 51.3 lá to giữa màn kèm tên, 52.2 về ô, 53.1 vệt chém vàng khi đáp | ~6 s |
+| Pendulum | 48.2 cột sáng lam/đỏ dựng đứng, 48.9 **hai lá Scale đứng to hai bên** trong cột sáng, **số Scale lớn** (lam trái, đỏ phải), vạch đỏ ngang nối hai bên, 49.6 ánh cầu vồng từ dưới, 51–54 các lá về ô, loé ở ô | ~5 s |
+
+Rút ra (bản 1 làm sai cả bốn điểm này):
+
+1. **Mọi hiệu ứng Extra đều cỡ màn hình**, đặt ở **giữa sân**, không phải ở ô đích. Bản 1 tính theo cỡ lá trên sân (~60 px) nên trông bé xíu.
+2. **Sân tối + vạch tốc độ** suốt pha dồn: đây là "camera đẩy vào" của game.
+3. **Lá luôn hiện to giữa màn rồi mới bay về ô.** Đây là khoảnh khắc lộ diện, quan trọng hơn mọi hạt bụi.
+4. **Splash ace** không phải dải chéo kiểu anime mà là **màn toàn ảnh + thanh tên ở dưới** (tên lớn, sao, ATK/DEF), kéo khoảng 1–1,5 s.
+
+Bản 2 của mình làm theo đúng khung đó: `cinema()` (tối + vạch tốc độ), hiệu ứng tính theo cạnh ngắn màn hình, `heroReveal()` (lá to giữa màn, tia sáng xoay, tên bên dưới, rồi bay về ô), `playCutIn()` là splash toàn màn. Nhịp của mình ngắn hơn game khoảng 30% (Extra ~3–3,5 s, splash +1,7 s).
 
 ## Nguyên tắc chung rút ra
 
@@ -133,3 +154,5 @@ Không có trong Master Duel; đây là phần riêng của Meme Duel:
   - [YGOrganization — Summoning animation examples](https://ygorganization.com/master-duel-summoning-animation-examples-part-1)
   - [Dotesports — animation setting](https://dotesports.com/?p=649832)
   - [Yugipedia — Signature card](https://yugipedia.com/wiki/Signature_card)
+  - [YouTube — Master Duel: Ritual, Fusion, Synchro, Xyz summon animations](https://www.youtube.com/watch?v=gCDDEJAC-7g)
+  - [YouTube — Master Duel vs Duel Links: Pendulum summoning](https://www.youtube.com/shorts/iZxSBhfEi9Y)

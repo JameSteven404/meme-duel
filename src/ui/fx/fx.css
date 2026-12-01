@@ -60,7 +60,7 @@
 .fx-runes span { position: absolute; transform: rotate(var(--r)) translateY(calc(var(--s) * -0.36)); }
 
 /* Synchro: vòng xanh lá (ellipse nằm) */
-.fx-sring { width: var(--s); height: calc(var(--s) * 0.32); border-radius: 50%; border: 3px solid var(--fx-synchro); box-shadow: 0 0 10px var(--fx-synchro), inset 0 0 8px var(--fx-synchro); }
+.fx-sring { width: var(--s); height: calc(var(--s) * 0.3); border-radius: 50%; border: max(3px, calc(var(--s) * 0.014)) solid var(--fx-synchro); box-shadow: 0 0 10px var(--fx-synchro), inset 0 0 8px var(--fx-synchro); }
 
 /* Xyz: thiên hà */
 .fx-galaxy { width: var(--s); height: var(--s); border-radius: 50%;
@@ -138,3 +138,57 @@
 
 /* Meme */
 .fx-shades { font-size: var(--s); line-height: 1; font-family: system-ui, 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; filter: drop-shadow(0 3px 0 #000); }
+
+/* ===== bản 2: chất điện ảnh (theo khung hình Master Duel đã soi) ===== */
+
+/* sân tối lại + vạch tốc độ toả từ tâm */
+.fx-cinema { position: fixed; inset: 0; }
+.fx-cinema .fx-dim { background: radial-gradient(ellipse at var(--cx) var(--cy), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.82) 70%); }
+.fx-speed { position: absolute; left: var(--cx); top: var(--cy); width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.3) 0 0.3deg, transparent 0.3deg 2.6deg, rgba(255, 255, 255, 0.12) 2.6deg 2.85deg, transparent 2.9deg 6.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 9%, rgba(0, 0, 0, 0.9) 30%); mask: radial-gradient(circle, transparent 0 9%, rgba(0, 0, 0, 0.9) 30%);
+  mix-blend-mode: screen; }
+
+/* tia sáng xoay sau lá khi lộ diện */
+.fx-rays-s { width: var(--s); height: var(--s); border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, var(--c) 0 5deg, transparent 5deg 14deg);
+  -webkit-mask: radial-gradient(circle, #000 8%, transparent 62%); mask: radial-gradient(circle, #000 8%, transparent 62%);
+  mix-blend-mode: screen; opacity: 0.85; }
+.fx-halo { width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.9), var(--c) 30%, transparent 65%); mix-blend-mode: screen; }
+.fx-hero-card { --w: var(--hw) !important; }
+.fx-hero-cap { top: calc(var(--hh) * 0.62) !important; font-size: var(--fs); }
+
+/* vòng HUD lớn (Synchro / Link) */
+.fx-hud { width: var(--s); height: var(--s); border-radius: 50%; color: var(--c);
+  border: calc(var(--s) * 0.012) dashed currentColor;
+  box-shadow: 0 0 calc(var(--s) * 0.04) currentColor, inset 0 0 calc(var(--s) * 0.06) currentColor;
+  background: radial-gradient(circle, transparent 54%, currentColor 54.5% 55.5%, transparent 56% 70%, color-mix(in srgb, currentColor 40%, transparent) 70.5% 72%, transparent 72.5%); }
+
+/* cầu lửa quanh vòng Ritual */
+.fx-flame { width: var(--s); height: calc(var(--s) * 1.5); border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 70%, #fff 0 12%, #ff8fb0 30%, #ff2d6a 55%, transparent 72%); filter: blur(0.5px); mix-blend-mode: screen; }
+
+/* chùm sáng phun lên (Xyz) */
+.fx-erupt { width: var(--w); height: var(--h); transform: translate(-50%, -100%) !important;
+  background: radial-gradient(ellipse at 50% 100%, #fff 0 10%, var(--c) 35%, transparent 70%); filter: blur(2px); mix-blend-mode: screen; }
+
+/* lá Scale Pendulum đứng to hai bên */
+.fx-scale-big { display: grid; justify-items: center; gap: 6px; }
+.fx-scale-big .mc { --w: var(--hw) !important; box-shadow: 0 0 30px var(--c); }
+.fx-scale-big b { font: 400 var(--fs) var(--font-meme, Anton, sans-serif); color: #fff; -webkit-text-stroke: 3px var(--c); paint-order: stroke fill; line-height: 1; }
+
+/* splash quái ace: toàn màn hình, ảnh lớn + thanh tên */
+.fx-splash { position: fixed; inset: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, var(--c) 0, var(--c2) 55%, #05070c); }
+.fx-splash-pat { position: absolute; inset: -10%;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 22px), repeating-conic-gradient(from 0deg at 50% 42%, rgba(255, 255, 255, 0.1) 0 4deg, transparent 4deg 12deg); }
+.fx-splash-art { position: absolute; left: 50%; top: 42%; }
+.fx-splash-art .mc { --w: var(--hw) !important; transform: translate(-50%, -50%) rotate(-4deg); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 0 60px var(--c), 0 30px 60px rgba(0, 0, 0, 0.7); }
+.fx-splash-plate { position: absolute; left: 0; right: 0; bottom: 6%; padding: 10px 6vw 12px; text-align: center;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.78) 15%, rgba(0, 0, 0, 0.78) 85%, transparent);
+  border-top: 2px solid rgba(255, 255, 255, 0.55); border-bottom: 2px solid rgba(255, 255, 255, 0.55); }
+.fx-splash-plate .k { display: block; font: 400 clamp(12px, 1.6vw, 18px) var(--font-meme, Anton, sans-serif); letter-spacing: 0.3em; color: var(--c); text-shadow: 0 0 8px var(--c); }
+.fx-splash-plate .n { display: block; font: 400 clamp(26px, 5.4vw, 70px)/1.05 var(--font-meme, Anton, sans-serif); color: #fff; text-transform: uppercase; letter-spacing: 0.02em; text-shadow: 0 3px 0 #000; }
+.fx-splash-plate .s { display: block; margin-top: 4px; font: 600 clamp(12px, 1.5vw, 17px) var(--font-body, sans-serif); color: #ffe08a; letter-spacing: 0.08em; }
+.fx-swirl { width: var(--s); height: var(--s); overflow: visible; filter: drop-shadow(0 0 8px rgba(255, 160, 90, 0.7)) blur(0.4px);
+  -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%); }

@@ -8,7 +8,7 @@ Prototype hoạt ảnh trận đấu: đủ 9 kiểu triệu hồi, cut-in cho q
 npm run dev
 ```
 
-Mở `/design/fx/`. Mỗi nút diễn một hoạt ảnh trên sân giả. Tuỳ chọn: Meme hoá, Bật hoạt ảnh, Tốc độ (0,25× để soi từng pha), Giảm chuyển động. URL `?meme` bật sẵn meme, `?play=Fusion` tự bấm nút "Fusion".
+Mở `/design/fx/`. Mỗi nút diễn một hoạt ảnh trên sân giả. Tuỳ chọn: Meme hoá, Bật hoạt ảnh, Splash quái ace (tắt để xem nhanh), Tốc độ (0,25× để soi từng pha), Giảm chuyển động. URL `?meme` bật sẵn meme, `?play=Fusion` tự bấm nút "Fusion".
 
 Lưu ý: nếu máy bật "giảm chuyển động" thì trang chạy bản rút gọn (chỉ mờ dần). Chọn "Giảm chuyển động: không" để xem bản đầy đủ.
 
@@ -28,7 +28,8 @@ setFxConfig({
   speed: 1,               // 2 = nhanh gấp đôi
   meme: false,            // rung mạnh, chữ to bay ra, deep-fry, kính râm 😎, "EMOTIONAL DAMAGE"
   reducedMotion: 'auto',  // 'auto' theo prefers-reduced-motion | 'always' | 'never'
-  shakeTarget: null,      // phần tử bị rung; mặc định <body>. Nên trỏ vào khung sân.
+  shakeTarget: null,      // phần tử bị rung + "camera đẩy"; mặc định <body>. Nên trỏ vào khung sân.
+  stage: null,            // tâm sân khấu cho hiệu ứng Extra; mặc định giữa màn. Nên trỏ vào khung sân.
 });
 getFxConfig();
 ```
@@ -49,16 +50,25 @@ UI vẽ state **mới** trước, tức lá đã nằm ở ô đích. Sau đó g
 | `materials: HTMLElement[]` | nguyên liệu / lá hiến tế. Synchro: phần tử đầu là Tuner |
 | `card: CardView` | vẽ cut-in cỡ `lg` cho nét; đọc `level`, `monsterType`, `linkArrows` |
 | `name`, `level`, `extraDeck` | thay cho `card` nếu không có |
-| `cutIn: boolean` | ép bật/tắt cut-in. Mặc định: **cấp ≥ 7 hoặc quái Extra Deck** (đọc từ `card`, không có thì đếm sao và xem class khung của `cardEl`) |
+| `cutIn: boolean` | ép bật/tắt splash ace. Mặc định: **cấp ≥ 7 hoặc quái Extra Deck** (đọc từ `card`, không có thì đếm sao và xem class khung của `cardEl`) |
 | `tunerLevel` | Synchro: số vòng xanh (mặc định 3) |
 | `scales: [el, el]` | Pendulum: hai ô Scale; thiếu thì cột sáng ở hai mép màn hình |
 | `targets: HTMLElement[]` | Pendulum: các lá khác được triệu hồi cùng lúc |
 | `linkArrows` | Link: mũi tên sáng lên; mặc định lấy từ `card` |
-| `stage: HTMLElement` | tâm diễn cho Fusion / Xyz / Link; mặc định giữa màn |
+| `stage: HTMLElement` | tâm diễn riêng cho lần này (mặc định `cfg.stage`) |
 
-Thời lượng ở 1×: Normal 0,6 s · Tribute 1,1 s · Special 0,8 s · Fusion ~2,2 s · Ritual ~1,8 s · Synchro ~2,2 s · Xyz ~2,3 s · Pendulum ~2,2 s · Link ~1,6 s (với 3 nguyên liệu) · cut-in thêm ~1,4 s.
+Cấu trúc mọi kiểu Extra (Fusion, Ritual, Synchro, Xyz, Link), theo khung hình Master Duel đã soi (`RESEARCH.md`):
+1. **Sân tối + vạch tốc độ** toả từ tâm sân khấu.
+2. **Biểu tượng cơ chế cỡ màn hình** ở giữa sân: xoáy xoắn ốc, vòng phép + 8 cầu lửa, vòng Synchro + sao, thiên hà hạt vàng + cột sáng, mạch Link + mũi tên. Nguyên liệu bay vào.
+3. **Bùng nổ**: flash lớn, hạt, loé trắng, rung.
+4. **Splash ace** nếu đủ điều kiện (`playCutIn`).
+5. **Lá to giữa màn**: tia sáng xoay sau lưng, tên bên dưới, giữ một nhịp, rồi bay về ô và đáp (vòng sóng + "camera đẩy").
 
-`playCutIn(cardEl, { card?, name? }, kind)`: gọi riêng cut-in, ví dụ khi ace tấn công.
+Pendulum: hai cột sáng, hai lá Scale to hai bên kèm số Scale, vạch đỏ nối, con lắc, cổng, rồi từng lá rơi xuống ô. Normal / Tribute / Special diễn tại ô (không làm tối sân).
+
+Thời lượng ở 1×: Normal 0,6 s · Tribute 1,1 s · Special 0,9 s · Fusion ~3,2 s · Ritual ~3,4 s · Synchro ~3,6 s · Xyz ~3,4 s · Link ~3 s (3 nguyên liệu) · Pendulum ~3 s · splash thêm ~1,7 s.
+
+`playCutIn(cardEl, { card?, name? }, kind)`: splash toàn màn (nền màu cơ chế, lá lớn, thanh tên + sao/hạng/LINK + ATK/DEF). Gọi riêng được, ví dụ khi ace tấn công.
 
 ### Các hoạt ảnh khác
 

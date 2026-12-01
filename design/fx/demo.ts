@@ -7,6 +7,8 @@ import {
 } from '../../src/ui/fx';
 
 const $ = (id: string) => document.getElementById(id)!;
+// tắt splash ace để xem nhanh (checkbox "Splash quái ace")
+const summon: typeof playSummonFx = (k, el, o = {}) => playSummonFx(k, el, ($('opt-cut') as HTMLInputElement).checked ? o : { ...o, cutIn: false });
 
 // lá giả thêm cho cut-in quái Main Deck ≥ 7 sao (Tribute)
 const SEP: CardView = { id: 'sep-tong', name: 'Sếp Gọi Lúc 11 Giờ Đêm', kind: 'monster', monsterType: 'effect', level: 8, atk: 3000, def: 2500, attribute: 'dark', race: 'Dân Văn Phòng', tags: ['toang'], text: 'Khi được triệu hồi: mọi lá trên sân phải "xem tin nhắn ngay".' };
@@ -41,46 +43,46 @@ async function damage(side: 'me' | 'opp', amount: number): Promise<void> {
 // ---- kịch bản
 type Demo = [group: string, label: string, run: () => Promise<unknown>, main?: boolean];
 const DEMOS: Demo[] = [
-  ['g-summon', 'Thường', () => playSummonFx('normal', place(rows.meMz, 2, 'vo-tri'))],
+  ['g-summon', 'Thường', () => summon('normal', place(rows.meMz, 2, 'vo-tri'))],
   ['g-summon', 'Hiến tế', async () => {
     const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'thi')];
-    await pause(); await playSummonFx('tribute', place(rows.meMz, 2, 'chan-luon'), { materials: m });
+    await pause(); await summon('tribute', place(rows.meMz, 2, 'chan-luon'), { materials: m });
   }],
-  ['g-summon', 'Đặc biệt', () => playSummonFx('special', place(rows.meMz, 4, 'ai-hoi-q'))],
+  ['g-summon', 'Đặc biệt', () => summon('special', place(rows.meMz, 4, 'ai-hoi-q'))],
   ['g-summon', 'Fusion', async () => {
     const m = [place(rows.meMz, 1, 'thi'), place(rows.meMz, 3, 'ai-hoi-q')];
-    await pause(); await playSummonFx('fusion', place(rows.mid, 1, 'thi-max-cap'), { materials: m, card: card('thi-max-cap'), stage: rows.mid });
+    await pause(); await summon('fusion', place(rows.mid, 1, 'thi-max-cap'), { materials: m, card: card('thi-max-cap') });
   }],
   ['g-summon', 'Ritual', async () => {
     const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'phong-an-dau'), place(rows.meSt, 2, 'le-cung-deadline')];
     await pause(); await playActivateFx(m[2]!);
-    await playSummonFx('ritual', place(rows.meMz, 2, 'cot-song'), { materials: m, card: card('cot-song') });
+    await summon('ritual', place(rows.meMz, 2, 'cot-song'), { materials: m, card: card('cot-song') });
   }],
   ['g-summon', 'Synchro', async () => {
     const m = [place(rows.meMz, 0, 'toang-roi'), place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'phong-an-dau')];
-    await pause(); await playSummonFx('synchro', place(rows.mid, 1, 'toang-toan-tap'), { materials: m, tunerLevel: 2, card: card('toang-toan-tap') });
+    await pause(); await summon('synchro', place(rows.mid, 1, 'toang-toan-tap'), { materials: m, tunerLevel: 2, card: card('toang-toan-tap') });
   }],
   ['g-summon', 'Xyz', async () => {
     const m = [place(rows.meMz, 1, 'hoi-gi-noi-nay'), place(rows.meMz, 3, 'vo-tri')];
-    await pause(); await playSummonFx('xyz', place(rows.mid, 3, 'gigachad', { materials: 2 }), { materials: m, card: card('gigachad'), stage: rows.mid });
+    await pause(); await summon('xyz', place(rows.mid, 3, 'gigachad', { materials: 2 }), { materials: m, card: card('gigachad') });
   }],
   ['g-summon', 'Pendulum', async () => {
     const sL = place(rows.mid, 0, 'quay-xe'), sR = place(rows.mid, 4, 'uno-reverse');
     await pause();
     const t = [place(rows.meMz, 0, 'thi'), place(rows.meMz, 2, 'ai-hoi-q'), place(rows.meMz, 4, 'chan-luon')];
-    await playSummonFx('pendulum', t[0]!, { targets: t.slice(1), scales: [sL, sR], cutIn: false });
+    await summon('pendulum', t[0]!, { targets: t.slice(1), scales: [sL, sR], cutIn: false });
   }],
   ['g-summon', 'Link', async () => {
     const m = [place(rows.meMz, 0, 'thi'), place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'vo-tri')];
-    await pause(); await playSummonFx('link', place(rows.mid, 1, 'hoi-dong-kah'), { materials: m, card: card('hoi-dong-kah'), stage: rows.mid });
+    await pause(); await summon('link', place(rows.mid, 1, 'hoi-dong-kah'), { materials: m, card: card('hoi-dong-kah') });
   }],
   ['g-cut', 'Hiến tế 8 sao + cut-in', async () => {
     const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'thi')];
-    await pause(); await playSummonFx('tribute', place(rows.meMz, 2, SEP.id), { materials: m, card: SEP });
+    await pause(); await summon('tribute', place(rows.meMz, 2, SEP.id), { materials: m, card: SEP });
   }],
   ['g-cut', 'Synchro 10 sao', async () => {
     const m = [place(rows.meMz, 0, 'toang-roi'), place(rows.meMz, 1, 'chan-luon'), place(rows.meMz, 3, 'cheems')];
-    await pause(); await playSummonFx('synchro', place(rows.mid, 3, 'deadline-vo-tan'), { materials: m, tunerLevel: 2, card: card('deadline-vo-tan') });
+    await pause(); await summon('synchro', place(rows.mid, 3, 'deadline-vo-tan'), { materials: m, tunerLevel: 2, card: card('deadline-vo-tan') });
   }],
   ['g-cut', 'Chỉ cut-in', () => playCutIn(place(rows.meMz, 2, 'thi-cuoi'), { card: card('thi-cuoi') }, 'fusion')],
   ['g-play', 'Lật lá', async () => {
@@ -185,6 +187,7 @@ const sync = () => setFxConfig({
   speed: Number(opt('opt-speed').value),
   reducedMotion: opt('opt-rm').value as 'auto' | 'always' | 'never',
   shakeTarget: $('arena'),
+  stage: $('arena'),
 });
 for (const id of ['opt-meme', 'opt-on', 'opt-speed', 'opt-rm']) $(id).addEventListener('change', sync);
 const q = new URLSearchParams(location.search);

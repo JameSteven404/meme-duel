@@ -18,9 +18,11 @@ export interface FxConfig {
   reducedMotion: 'auto' | 'always' | 'never';
   /** phần tử bị rung khi va chạm; mặc định <body> */
   shakeTarget: HTMLElement | null;
+  /** tâm sân khấu mặc định cho Fusion/Synchro/Xyz/Link/Ritual/Pendulum (thường là khung sân); mặc định giữa màn */
+  stage: HTMLElement | null;
 }
 
-const cfg: FxConfig = { enabled: true, speed: 1, meme: false, reducedMotion: 'auto', shakeTarget: null };
+const cfg: FxConfig = { enabled: true, speed: 1, meme: false, reducedMotion: 'auto', shakeTarget: null, stage: null };
 
 export function setFxConfig(p: Partial<FxConfig>): void { Object.assign(cfg, p); }
 export function getFxConfig(): Readonly<FxConfig> { return { ...cfg }; }
@@ -47,7 +49,7 @@ function layer(): HTMLElement {
 type Pt = { x: number; y: number };
 const center = (el: Element): Pt => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 const unit = (el: Element) => { const r = el.getBoundingClientRect(); return Math.max(40, Math.min(r.width, r.height)); };
-const stagePt = (stage?: HTMLElement): Pt => stage ? center(stage) : { x: innerWidth / 2, y: innerHeight * 0.45 };
+const stagePt = (stage?: HTMLElement): Pt => { const s = stage ?? cfg.stage; return s ? center(s) : { x: innerWidth / 2, y: innerHeight * 0.45 }; };
 
 /** Anchor 0×0 tại điểm p; con đầu tiên căn giữa. Luôn animate anchor (translate/scale/rotate/opacity). */
 function put(p: Pt, html: string, vars = ''): HTMLElement {
@@ -149,21 +151,21 @@ export type SummonKind = 'normal' | 'tribute' | 'special' | 'fusion' | 'ritual' 
 export interface SummonFxOpts {
   /** Lá nguyên liệu / hiến tế còn trên sân (sẽ bị làm mờ; UI vẽ lại sau). Synchro: phần tử đầu là Tuner. */
   materials?: HTMLElement[];
-  /** Dữ liệu lá để vẽ cut-in đẹp (cỡ lg) và đọc cấp / mũi tên Link. */
+  /** Dữ liệu lá để vẽ lá lớn / splash cho nét và đọc cấp, ATK/DEF, mũi tên Link. */
   card?: CardView;
   name?: string;
   level?: number;
   extraDeck?: boolean;
-  /** Ép bật/tắt cut-in. Mặc định: cấp ≥ 7 hoặc quái Extra Deck. */
+  /** Ép bật/tắt splash quái ace. Mặc định: cấp ≥ 7 hoặc quái Extra Deck. */
   cutIn?: boolean;
   /** Synchro: số vòng = cấp Tuner (mặc định 3) */
   tunerLevel?: number;
-  /** Pendulum: hai ô Scale; thiếu thì dùng hai mép màn hình */
+  /** Pendulum: hai lá ở ô Scale */
   scales?: [HTMLElement, HTMLElement];
   /** Pendulum: các lá khác được triệu hồi cùng lúc */
   targets?: HTMLElement[];
   linkArrows?: LinkArrow[];
-  /** Phần tử lấy tâm làm sân khấu cho Fusion/Xyz/Link; mặc định giữa màn */
+  /** Phần tử lấy tâm làm sân khấu (thường là khung sân); mặc định giữa màn */
   stage?: HTMLElement;
 }
 
@@ -178,30 +180,81 @@ function wantsCutIn(kind: SummonKind, el: HTMLElement, o: SummonFxOpts): boolean
   return lv >= 7 || extra;
 }
 
-/** Lá đáp xuống ô. power ~ độ mạnh sóng / rung. */
-async function land(card: HTMLElement, power = 1, from: 'drop' | 'white' | 'rise' = 'drop'): Promise<void> {
+const KIND_COLOR: Record<SummonKind, [string, string]> = {
+  normal: ['#e8b84a', '#3a2206'], tribute: ['#ff8a3d', '#3d1406'], special: ['#9fd8ff', '#0e2a44'],
+  fusion: ['#b06cff', '#1e0a3c'], ritual: ['#5fb4ff', '#0a1f44'], synchro: ['#c8f4ff', '#14364a'],
+  xyz: ['#ffd24a', '#160b26'], pendulum: ['#4ff0d0', '#0b2f33'], link: ['#3d9bff', '#061a3a'],
+};
+const KIND_LABEL: Record<SummonKind, string> = {
+  normal: 'THƯỜNG', tribute: 'HIẾN TẾ', special: 'ĐẶC BIỆT', fusion: 'FUSION', ritual: 'RITUAL',
+  synchro: 'SYNCHRO', xyz: 'XYZ', pendulum: 'PENDULUM', link: 'LINK',
+};
+/** Cạnh ngắn màn hình: hiệu ứng lớn tính theo số này, không theo cỡ lá trên sân. */
+const BIG = () => Math.min(innerWidth, innerHeight);
+
+/** Sân tối lại + vạch tốc độ toả từ S (như camera Master Duel đẩy vào). Trả hàm tắt. */
+function cinema(S: Pt): () => Promise<void> {
+  const el = document.createElement('div');
+  el.className = 'fx-cinema';
+  el.style.cssText = `--cx:${S.x}px;--cy:${S.y}px`;
+  el.innerHTML = '<div class="fx-dim"></div><div class="fx-speed"></div>';
+  layer().prepend(el); // dưới canvas hạt và mọi hiệu ứng khác
+  void play(el, [{ opacity: 0 }, { opacity: 1 }], 280, { fill: 'forwards' });
+  const sp = el.lastElementChild!.animate([{ rotate: '0deg', opacity: 0.6 }, { rotate: '5deg', opacity: 1 }, { rotate: '10deg', opacity: 0.6 }], { duration: T(600), iterations: Infinity });
+  let done: Promise<void> | null = null;
+  return () => (done ??= fling(el, [{ opacity: 1 }, { opacity: 0 }], 340).then(() => sp.cancel()));
+}
+
+/** Camera "đẩy" nhẹ vào điểm p (phóng to phần tử sân). */
+function bump(p: Pt, k = 0.035): void {
+  if (reduced() || !cfg.enabled) return;
+  const t = cfg.shakeTarget ?? document.body;
+  const r = t.getBoundingClientRect();
+  const o = `${p.x - r.left}px ${p.y - r.top}px`;
+  void play(t, [{ scale: 1, transformOrigin: o }, { scale: 1 + k, transformOrigin: o, offset: 0.25 }, { scale: 1, transformOrigin: o }], 460, { fill: 'none', easing: 'ease-out' });
+}
+
+function bigCard(cardEl: HTMLElement, card?: CardView): HTMLElement {
+  const el = card ? renderCard(card, { size: 'lg' }) : (cardEl.cloneNode(true) as HTMLElement);
+  el.classList.remove('mc--def', 'mc--sm', 'mc--md', 'is-selected', 'is-new');
+  el.classList.add('mc--lg');
+  el.style.opacity = '';
+  el.style.transition = 'none';
+  return el;
+}
+const nameOf = (cardEl: HTMLElement, o: Pick<SummonFxOpts, 'card' | 'name'>) => o.name ?? o.card?.name ?? cardEl.querySelector('.mc-name')?.textContent ?? '';
+
+/** Lá đáp xuống ô. power ~ độ mạnh sóng / rung. 'arrive' = lá lớn vừa bay về tới ô. */
+async function land(card: HTMLElement, power = 1, from: 'drop' | 'white' | 'rise' | 'arrive' = 'drop'): Promise<void> {
   const p = center(card), u = unit(card);
   card.style.opacity = '';
   const kf: Keyframe[] =
     from === 'drop' ? [
-      { translate: `0 ${-u * 0.9}px`, scale: 1.7, opacity: 0, filter: 'brightness(2)' },
-      { translate: '0 0', scale: 0.92, opacity: 1, filter: 'brightness(1.5)', offset: 0.7 },
+      { translate: `0 ${-u * 1.2}px`, scale: 2, opacity: 0, filter: 'brightness(2)' },
+      { translate: '0 0', scale: 0.9, opacity: 1, filter: 'brightness(1.6)', offset: 0.7 },
       { translate: '0 0', scale: 1, filter: 'brightness(1)' }]
     : from === 'rise' ? [
       { translate: `0 ${u * 0.5}px`, scale: 0.7, opacity: 0, filter: 'brightness(3) saturate(0)' },
       { translate: `0 ${-u * 0.12}px`, scale: 1.12, opacity: 1, filter: 'brightness(2)', offset: 0.7 },
       { translate: '0 0', scale: 1, filter: 'brightness(1)' }]
+    : from === 'arrive' ? [
+      { scale: 1.25, opacity: 1, filter: 'brightness(3)' },
+      { scale: 0.94, filter: 'brightness(1.6)', offset: 0.4 },
+      { scale: 1, filter: 'brightness(1)' }]
     : [
       { opacity: 0, scale: 1.35, filter: 'brightness(6) saturate(0)' },
       { opacity: 1, scale: 0.95, filter: 'brightness(3) saturate(0)', offset: 0.45 },
       { opacity: 1, scale: 1, filter: 'brightness(1) saturate(1)' }];
-  const ms = 440;
+  const ms = from === 'arrive' ? 300 : 440;
   const done = play(card, kf, ms, { fill: 'backwards', easing: from === 'drop' ? 'cubic-bezier(.55,0,.75,1)' : 'ease-out' });
-  await wait(ms * 0.7);
-  ring(p, u * 2.4 * power, '#ffe9a8', 560);
-  ring(p, u * 1.5 * power, '#fff', 420, 60);
-  particles(p, { n: Math.round(14 * power), colors: ['#ffe9a8', '#d9b25f', '#fff'], speed: 220 * power, life: 0.6, size: 3, gravity: 300 });
-  if (power >= 1.3) shake(power - 0.6);
+  await wait(from === 'arrive' ? 0 : ms * 0.7);
+  ring(p, u * 3.2 * power, '#ffe9a8', 620);
+  ring(p, u * 2 * power, '#fff', 460, 70);
+  void flash(p, u * 2.6 * power, '#fff3c4', 320);
+  particles(p, { n: Math.round(26 * power), colors: ['#ffe9a8', '#d9b25f', '#fff'], speed: 320 * power, life: 0.7, size: 3.5, gravity: 420 });
+  particles(p, { n: 14, colors: ['#fff'], speed: 520 * power, life: 0.35, shape: 'spark', size: 2.5 });
+  bump(p, 0.02 * power);
+  if (power >= 1.2) shake(power - 0.5);
   await done;
 }
 
@@ -212,21 +265,18 @@ function dissolve(mats: HTMLElement[], how: 'rise' | 'fade' = 'rise', ms = 480):
     const g = ghost(m);
     m.style.opacity = '0';
     void fling(g, [{ filter: 'brightness(1)', opacity: 1 }, { filter: 'brightness(3)', opacity: 1, offset: 0.4 },
-      { filter: 'brightness(4) blur(2px)', opacity: 0, translate: how === 'rise' ? `0 ${-unit(m) * 0.6}px` : '0 0', scale: 0.85 }], ms);
+      { filter: 'brightness(4) blur(2px)', opacity: 0, translate: how === 'rise' ? `0 ${-unit(m) * 0.8}px` : '0 0', scale: 0.85 }], ms);
     return p;
   });
 }
 
-/** Quỹ đạo xoắn ốc từ a vào tâm c (dùng cho Fusion, Xyz). */
-function spiral(a: Pt, c: Pt, turns: number, steps = 14, hold = 0): Keyframe[] {
+/** Quỹ đạo xoắn ốc từ a vào tâm c. */
+function spiral(a: Pt, c: Pt, turns: number, steps = 16): Keyframe[] {
   const r0 = Math.hypot(a.x - c.x, a.y - c.y), a0 = Math.atan2(a.y - c.y, a.x - c.x);
   const kf: Keyframe[] = [];
   for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const r = r0 * (t < hold ? 1 - (t / hold) * (1 - 0.35) : 0.35 * (1 - (t - hold) / (1 - hold)));
-    const rr = hold ? r : r0 * (1 - t);
-    const ang = a0 + t * turns * Math.PI * 2;
-    kf.push({ translate: `${c.x + Math.cos(ang) * rr - a.x}px ${c.y + Math.sin(ang) * rr - a.y}px` });
+    const t = i / steps, rr = r0 * (1 - t), ang = a0 + t * turns * Math.PI * 2;
+    kf.push({ translate: `${c.x + Math.cos(ang) * rr - a.x}px ${c.y + Math.sin(ang) * rr * 0.75 - a.y}px` });
   }
   return kf;
 }
@@ -234,6 +284,66 @@ function spiral(a: Pt, c: Pt, turns: number, steps = 14, hold = 0): Keyframe[] {
 /** Quả cầu sáng bay từ a tới b. */
 function orbTo(a: Pt, b: Pt, c: string, s: number, ms = 280, delay = 0): Promise<void> {
   return fling(put(a, '<div class="fx-orb"></div>', `--s:${s}px;--c:${c}`), [{ translate: '0 0', scale: 1.4 }, { translate: `${b.x - a.x}px ${b.y - a.y}px`, scale: 0.6 }], ms, { delay, easing: 'cubic-bezier(.6,0,.9,.5)' });
+}
+
+/** Bùng nổ ở tâm: flash lớn + hạt + loé trắng + rung. */
+function climax(S: Pt, colors: string[], power = 1): void {
+  const B = BIG();
+  void flash(S, B * 0.95 * power, colors[0], 520);
+  particles(S, { n: 90, colors: [...colors, '#fff'], speed: B * 1.3, shape: 'spark', life: 0.7, size: 4 });
+  particles(S, { n: 40, colors, speed: B * 0.5, life: 1, size: 5, gravity: 200 });
+  whiteout(340); shake(1.1 * power); deepFry();
+}
+
+/**
+ * Lá hiện to giữa màn (tia sáng xoay sau lưng, tên ở dưới), giữ một nhịp rồi bay về ô và đáp.
+ * Đây là khoảnh khắc "lộ diện" của mọi kiểu triệu hồi Extra trong Master Duel.
+ */
+async function heroReveal(cardEl: HTMLElement, S: Pt, kind: SummonKind, o: SummonFxOpts, onLeave?: () => void): Promise<void> {
+  const [c] = KIND_COLOR[kind];
+  const B = BIG(), hw = Math.round(Math.min(300, Math.max(120, B * 0.28))), hh = (hw * 86) / 59;
+  const rays = put(S, '<div class="fx-rays-s"></div>', `--s:${B * 1.3}px;--c:${c}`);
+  const halo = put(S, '<div class="fx-halo"></div>', `--s:${hw * 2.6}px;--c:${c}`);
+  const spin = rays.animate([{ rotate: '0deg' }, { rotate: '90deg' }], { duration: T(3200), iterations: Infinity });
+  const a = put(S, '', `--hw:${hw}px;--hh:${hh}px`);
+  const big = bigCard(cardEl, o.card);
+  big.classList.add('fx-hero-card');
+  const cap = document.createElement('div');
+  cap.className = 'fx-text fx-hero-cap';
+  cap.style.cssText = `--fs:${Math.round(Math.max(20, hw * 0.15))}px;--c:#000`;
+  cap.textContent = nameOf(cardEl, o);
+  a.append(big, cap);
+  void play(rays, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 420, { fill: 'forwards' });
+  void play(halo, [{ scale: 0, opacity: 0 }, { scale: 1.25, opacity: 1, offset: 0.4 }, { scale: 1, opacity: 0.85 }], 520, { fill: 'forwards' });
+  void play(cap, [{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], 300, { delay: 200 });
+  await play(a, [{ scale: 0.15, opacity: 0, filter: 'brightness(6)' }, { scale: 1.12, opacity: 1, filter: 'brightness(1.8)', offset: 0.6 }, { scale: 1, opacity: 1, filter: 'brightness(1)' }], 380, { fill: 'forwards', easing: 'cubic-bezier(.2,.9,.3,1.2)' });
+  particles(S, { n: 40, colors: [c, '#fff'], speed: B * 0.8, shape: 'star', life: 0.8, size: 4 });
+  await play(a, [{ scale: 1, translate: '0 0' }, { scale: 1.05, translate: '0 -6px' }], 700, { fill: 'forwards', easing: 'ease-in-out' });
+  // bay về ô
+  onLeave?.();
+  const p = center(cardEl), k = (cardEl.offsetWidth || unit(cardEl)) / hw;
+  const rot = cardEl.classList.contains('mc--def') ? -90 : 0;
+  void fling(rays, [{ opacity: 1 }, { opacity: 0, scale: 0.5 }], 280).then(() => spin.cancel());
+  void fling(halo, [{ opacity: 0.85 }, { opacity: 0 }], 220);
+  void fling(cap, [{ opacity: 1 }, { opacity: 0 }], 140);
+  await fling(a, [{ translate: '0 -6px', scale: 1.05, rotate: '0deg' }, { translate: `${p.x - S.x}px ${p.y - S.y}px`, scale: k, rotate: `${rot}deg` }], 340, { easing: 'cubic-bezier(.6,0,.85,.6)' });
+  await land(cardEl, 1.5, 'arrive');
+}
+
+/** Xoáy Fusion: các cánh xoắn ốc SVG (conic-gradient chỉ ra nan quạt, không ra xoắn). */
+function swirlSvg(colors: string[], arms = 6): string {
+  const paths: string[] = [];
+  for (let k = 0; k < arms; k++) {
+    const pts: string[] = [];
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40, r = 6 + t * 44, ang = (k / arms) * Math.PI * 2 + t * Math.PI * 1.6;
+      pts.push(`${(50 + Math.cos(ang) * r).toFixed(1)},${(50 + Math.sin(ang) * r).toFixed(1)}`);
+    }
+    const c = colors[k % colors.length];
+    paths.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="${k % 2 ? 5 : 2.6}" stroke-linecap="round" opacity="${k % 2 ? 0.55 : 0.9}"/>`,
+      `<polyline points="${pts.join(' ')}" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>`);
+  }
+  return `<svg class="fx-swirl" viewBox="0 0 100 100"><defs><radialGradient id="fxsw"><stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#05010c"/><stop offset=".5" stop-color="${colors[0]}" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#fxsw)"/>${paths.join('')}</svg>`;
 }
 
 /**
@@ -253,195 +363,239 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
   const p = center(cardEl), u = unit(cardEl);
   const cut = wantsCutIn(kind, cardEl, opts);
   const S = stagePt(opts.stage);
+  const B = BIG();
+  const [col] = KIND_COLOR[kind];
 
   switch (kind) {
     case 'normal':
       if (cut) await playCutIn(cardEl, opts, kind);
-      await land(cardEl, cut ? 1.5 : 1, 'drop');
+      await land(cardEl, cut ? 1.6 : 1.1, 'drop');
       break;
 
     case 'tribute': {
       const from = dissolve(mats, 'rise');
-      from.forEach((f) => particles(f, { n: 18, colors: ['#fff', '#ffe9a8'], to: p, life: 0.55, size: 2.5 }));
+      from.forEach((f) => particles(f, { n: 26, colors: ['#fff', '#ffe9a8', '#ff8a3d'], to: p, life: 0.55, size: 3 }));
       await wait(560);
       if (cut) await playCutIn(cardEl, opts, kind);
-      await land(cardEl, 1.6, 'drop');
+      await land(cardEl, 1.7, 'drop');
       break;
     }
 
     case 'special':
       if (mats.length) { dissolve(mats); await wait(300); }
       if (cut) await playCutIn(cardEl, opts, kind);
-      void pillar(p, u * 0.9, u * 4, '#bfe6ff', 640);
-      await wait(180);
-      await land(cardEl, 1.2, 'white');
+      void pillar(p, u * 1.3, Math.max(u * 6, B * 0.6), '#bfe6ff', 700);
+      particles(p, { n: 24, colors: ['#bfe6ff', '#fff'], speed: 200, angle: -Math.PI / 2, spread: 0.7, life: 0.7 });
+      await wait(200);
+      await land(cardEl, 1.3, 'white');
       break;
 
     case 'fusion': {
-      const vortex = put(S, '<div class="fx-vortex"></div>', `--s:${u * 3.6}px`);
-      const spin = vortex.animate([{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: T(900), iterations: Infinity });
-      void play(vortex, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 320, { fill: 'forwards' });
+      const end = cinema(S);
+      const vortex = put(S, swirlSvg(['#ff8a3d', '#4f7dff', '#b06cff', '#ffd0a0']), `--s:${B * 1.25}px`);
+      const spin = vortex.animate([{ rotate: '0deg' }, { rotate: '-360deg' }], { duration: T(1100), iterations: Infinity });
+      void play(vortex, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 420, { fill: 'forwards' });
       await Promise.all(mats.map((m, i) => {
         const a = center(m), g = ghost(m);
         m.style.opacity = '0';
-        return fling(g, [...spiral(a, S, 1.25 + i * 0.15).map((k, j, arr) => ({ ...k, scale: 1 - (j / arr.length) * 0.75, rotate: `${j * 40}deg`, filter: `brightness(${1 + j / 6})` })), { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0, opacity: 0 }], 1000, { delay: 120 + i * 90, easing: 'cubic-bezier(.4,0,.8,.6)' });
+        return fling(g, [...spiral(a, S, 1.2 + i * 0.2).map((k, j, arr) => ({ ...k, scale: 2.2 - (j / arr.length) * 2, rotate: `${j * 35}deg`, filter: `brightness(${1 + j / 5})` })), { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0, opacity: 0 }], 1100, { delay: 200 + i * 110, easing: 'cubic-bezier(.4,0,.8,.6)' });
       }));
-      if (!mats.length) await wait(700);
-      particles(S, { n: 40, colors: ['#b06cff', '#4f7dff', '#fff'], speed: 380, life: 0.7, shape: 'spark' });
-      void flash(S, u * 4, '#c79bff', 420);
-      whiteout(); deepFry();
-      await play(vortex, [{ scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0 }], 260);
-      spin.cancel(); vortex.remove();
+      if (!mats.length) await wait(900);
+      await play(vortex, [{ scale: 1 }, { scale: 0.3 }], 300, { fill: 'forwards', easing: 'ease-in' });
+      climax(S, ['#ffb36b', '#b06cff', '#4f7dff']);
+      await fling(vortex, [{ scale: 0.3, opacity: 1 }, { scale: 2.2, opacity: 0 }], 280);
+      spin.cancel();
       if (cut) await playCutIn(cardEl, opts, kind);
-      await orbTo(S, p, '#b06cff', u * 0.7);
-      await land(cardEl, 1.4, 'white');
+      await heroReveal(cardEl, S, kind, opts, end);
+      await end();
       break;
     }
 
     case 'ritual': {
-      const circle = put(p, `<div class="fx-circle"></div>`, `--s:${u * 3.4}px`);
-      const runes = put(p, `<div class="fx-runes">${'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾ'.split('').map((r, i) => `<span style="--r:${i * 36}deg">${r}</span>`).join('')}</div>`, `--s:${u * 3.4}px`);
-      // vòng phép nằm trên mặt sân: anchor bị ép dẹt, con xoay trong mặt phẳng của nó
-      circle.style.transform = runes.style.transform = 'scale(1, 0.55)';
+      const end = cinema(S);
+      const R = B * 0.66;
+      const circle = put(S, `<div class="fx-circle"></div>`, `--s:${R}px`);
+      const runes = put(S, `<div class="fx-runes">${'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛃᛇ'.split('').map((r, i) => `<span style="--r:${i * 30}deg">${r}</span>`).join('')}</div>`, `--s:${R}px`);
+      circle.style.transform = runes.style.transform = 'scale(1, 0.82)'; // hơi nghiêng như nhìn xuống sân
       const spinKf = (deg: number) => [{ transform: 'translate(-50%,-50%) rotate(0deg)' }, { transform: `translate(-50%,-50%) rotate(${deg}deg)` }];
-      const spinA = circle.firstElementChild!.animate(spinKf(360), { duration: T(2400), iterations: Infinity });
-      const spinB = runes.firstElementChild!.animate(spinKf(-360), { duration: T(3200), iterations: Infinity });
-      void play(circle, [{ opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }], 420, { fill: 'forwards' });
-      void play(runes, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], 520, { fill: 'forwards', delay: 120 });
-      await wait(380);
+      const spinA = circle.firstElementChild!.animate(spinKf(360), { duration: T(3000), iterations: Infinity });
+      const spinB = runes.firstElementChild!.animate(spinKf(-360), { duration: T(4200), iterations: Infinity });
+      void play(circle, [{ opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1 }], 480, { fill: 'forwards', easing: 'cubic-bezier(.2,.9,.3,1.1)' });
+      void play(runes, [{ opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1 }], 560, { fill: 'forwards', delay: 140 });
+      await wait(420);
+      const flames = Array.from({ length: 8 }, (_, i) => {
+        const ang = (i / 8) * Math.PI * 2 - Math.PI / 2;
+        const f = put({ x: S.x + Math.cos(ang) * R * 0.5, y: S.y + Math.sin(ang) * R * 0.41 }, '<div class="fx-flame"></div>', `--s:${R * 0.075}px`);
+        void play(f, [{ scale: 0, opacity: 0 }, { scale: 1.3, opacity: 1, offset: 0.6 }, { scale: 1, opacity: 1 }], 260, { delay: i * 70, fill: 'forwards' });
+        f.firstElementChild!.animate([{ transform: 'translate(-50%,-50%) scale(1,1)' }, { transform: 'translate(-50%,-55%) scale(0.9,1.2)' }], { duration: T(180), iterations: Infinity, direction: 'alternate' });
+        return f;
+      });
       for (const m of mats) {
         const a = center(m), g = ghost(m);
         m.style.opacity = '0';
-        void fling(g, [{ translate: '0 0' }, { translate: `${p.x - a.x}px ${p.y - a.y}px`, scale: 0.8, offset: 0.6, filter: 'brightness(2)' }, { translate: `${p.x - a.x}px ${p.y - a.y + u * 0.5}px`, scale: 0.3, opacity: 0, filter: 'brightness(4) hue-rotate(180deg)' }], 640);
+        void fling(g, [{ translate: '0 0' }, { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 1.4, offset: 0.6, filter: 'brightness(2)' }, { translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0.2, opacity: 0, filter: 'brightness(4) hue-rotate(180deg)' }], 760);
       }
-      await wait(mats.length ? 560 : 200);
-      void pillar(p, u * 1.4, u * 5, '#5fb4ff', 900);
-      particles(p, { n: 30, colors: ['#5fb4ff', '#bfe6ff', '#fff'], speed: 160, angle: -Math.PI / 2, spread: 0.9, life: 0.9, gravity: -120 });
-      await wait(260);
+      await wait(mats.length ? 760 : 560);
+      void pillar({ x: S.x, y: S.y + R * 0.35 }, R * 0.4, B * 1.1, '#5fb4ff', 900);
+      particles(S, { n: 50, colors: ['#5fb4ff', '#bfe6ff', '#ff6a9a', '#fff'], speed: B * 0.4, angle: -Math.PI / 2, spread: 1.2, life: 1, gravity: -200, size: 4 });
+      await wait(280);
+      climax(S, ['#5fb4ff', '#ff6a9a']);
       if (cut) await playCutIn(cardEl, opts, kind);
-      await land(cardEl, 1.4, 'rise');
-      void Promise.all([fling(circle, [{ opacity: 1 }, { opacity: 0, scale: 1.3 }], 380), fling(runes, [{ opacity: 1 }, { opacity: 0, scale: 1.3 }], 380)]).then(() => { spinA.cancel(); spinB.cancel(); });
+      const out = () => {
+        void end();
+        for (const el of [circle, runes, ...flames]) void fling(el, [{ opacity: 1 }, { opacity: 0, scale: 1.2 }], 360);
+        setTimeout(() => { spinA.cancel(); spinB.cancel(); }, T(380));
+      };
+      await heroReveal(cardEl, S, kind, opts, out);
       break;
     }
 
     case 'synchro': {
+      const end = cinema(S);
       const n = Math.max(1, Math.min(8, opts.tunerLevel ?? 3));
-      const top = { x: p.x, y: Math.max(u, p.y - u * 1.4) };
-      const gap = u * 0.5;
-      const rings: HTMLElement[] = [];
+      const rw = B * 0.46, gap = B * 0.06;
+      const ringY = (i: number) => S.y - ((n - 1) * gap) / 2 + i * gap;
       const [tuner, ...rest] = mats;
       if (tuner) {
         const a = center(tuner), g = ghost(tuner);
         tuner.style.opacity = '0';
-        void fling(g, [{ translate: '0 0', filter: 'brightness(1)' }, { translate: `${top.x - a.x}px ${top.y - a.y}px`, scale: 0.4, opacity: 0, filter: 'brightness(4) hue-rotate(80deg)' }], 420);
-        await wait(260);
+        void fling(g, [{ translate: '0 0', filter: 'brightness(1)' }, { translate: `${S.x - a.x}px ${ringY(0) - a.y}px`, scale: 1.6, opacity: 0, filter: 'brightness(4) hue-rotate(80deg)' }], 460);
+        await wait(300);
       }
-      for (let i = 0; i < n; i++) {
-        const r = put({ x: top.x, y: top.y - (n - 1) * gap / 2 + i * gap }, '<div class="fx-sring"></div>', `--s:${u * 2.3}px`);
-        rings.push(r);
-        void play(r, [{ scale: 0, opacity: 0 }, { scale: 1.15, opacity: 1, offset: 0.7 }, { scale: 1, opacity: 1 }], 260, { delay: i * 70, fill: 'forwards' });
-      }
-      await wait(260 + n * 70);
-      const stars = (rest.length ? rest : [null]).map((m, i) => {
-        const a = m ? center(m) : { x: p.x + (i - 0.5) * u, y: p.y };
+      const rings = Array.from({ length: n }, (_, i) => {
+        const r = put({ x: S.x, y: ringY(i) }, '<div class="fx-sring"></div>', `--s:${rw}px`);
+        void play(r, [{ scale: 0, opacity: 0 }, { scale: 1.15, opacity: 1, offset: 0.7 }, { scale: 1, opacity: 1 }], 300, { delay: i * 80, fill: 'forwards' });
+        return r;
+      });
+      await wait(300 + n * 80);
+      const top = ringY(0) - B * 0.22, bottom = ringY(n - 1) + B * 0.06;
+      const stars = (rest.length ? rest : [null, null]).map((m, i, arr) => {
+        const a = m ? center(m) : { x: S.x + (i - 0.5) * B * 0.3, y: S.y + B * 0.3 };
         if (m) dissolve([m], 'fade', 260);
-        const above = { x: top.x, y: top.y - (n * gap) / 2 - u * 0.9 };
-        const below = { x: top.x, y: top.y + (n * gap) / 2 + u * 0.3 };
         const lv = m ? levelOf(m) || 2 : 2;
-        const st = put(a, `<div class="fx-star">${'★'.repeat(Math.min(lv, 4))}</div>`, `--s:${u * 0.45}px`);
+        const dx = (i - (arr.length - 1) / 2) * B * 0.08;
+        const st = put(a, `<div class="fx-star">${'★'.repeat(Math.min(lv, 4))}</div>`, `--s:${B * 0.05}px`);
         return fling(st, [
           { translate: '0 0', opacity: 0, scale: 0.5 },
-          { translate: `${above.x - a.x + (i - (rest.length - 1) / 2) * u * 0.3}px ${above.y - a.y}px`, opacity: 1, scale: 1, offset: 0.45 },
-          { translate: `${below.x - a.x}px ${below.y - a.y}px`, opacity: 1, scale: 0.6, offset: 0.9, easing: 'ease-in' },
-          { translate: `${below.x - a.x}px ${below.y - a.y}px`, opacity: 0, scale: 0.2 },
-        ], 760, { delay: i * 110 });
+          { translate: `${S.x + dx - a.x}px ${top - a.y}px`, opacity: 1, scale: 1, offset: 0.45 },
+          { translate: `${S.x - a.x}px ${bottom - a.y}px`, opacity: 1, scale: 0.7, offset: 0.9, easing: 'ease-in' },
+          { translate: `${S.x - a.x}px ${bottom - a.y}px`, opacity: 0, scale: 0.2 },
+        ], 820, { delay: i * 120 });
       });
-      await wait(520);
-      rings.forEach((r, i) => void play(r, [{ filter: 'brightness(1)' }, { filter: 'brightness(3)' }], 120, { delay: i * 25, fill: 'forwards' }));
+      await wait(560);
+      rings.forEach((r, i) => void play(r, [{ filter: 'brightness(1)' }, { filter: 'brightness(3)' }], 140, { delay: i * 30, fill: 'forwards' }));
       await Promise.all(stars);
-      void pillar({ x: p.x, y: p.y + u * 0.5 }, u * 0.8, u * 4.2, '#d8ffe4', 700);
-      particles(top, { n: 36, colors: ['#6dff9a', '#fff'], speed: 320, shape: 'spark', life: 0.6 });
-      whiteout(); deepFry();
-      rings.forEach((r) => void fling(r, [{ scale: 1, opacity: 1 }, { scale: '2.4 0.2', opacity: 0 }], 300));
+      void pillar({ x: S.x, y: bottom + B * 0.1 }, B * 0.14, B * 1.1, '#e8fff2', 800);
+      const hud = put(S, '<div class="fx-hud"></div>', `--s:${B * 1.15}px;--c:#3ff0ff`);
+      void fling(hud, [{ scale: 0.3, opacity: 0, rotate: '-30deg' }, { scale: 1, opacity: 1, rotate: '0deg', offset: 0.45 }, { scale: 1.15, opacity: 0, rotate: '20deg' }], 700);
+      climax(S, ['#3ff0ff', '#6dff9a']);
+      rings.forEach((r) => void fling(r, [{ scale: 1, opacity: 1 }, { scale: '2.6 0.2', opacity: 0 }], 320));
+      await wait(380);
       if (cut) await playCutIn(cardEl, opts, kind);
-      await land(cardEl, 1.5, 'white');
+      await heroReveal(cardEl, S, kind, opts, end);
       break;
     }
 
     case 'xyz': {
-      const gal = put(S, '<div class="fx-galaxy"></div>', `--s:${u * 4.6}px`);
-      const spin = gal.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: T(1600), iterations: Infinity });
-      void play(gal, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 380, { fill: 'forwards' });
-      const R = u * 1.3;
+      const end = cinema(S);
+      const gal = put(S, '<div class="fx-galaxy"></div>', `--s:${B * 1.3}px`);
+      const spin = gal.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: T(1800), iterations: Infinity });
+      void play(gal, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 420, { fill: 'forwards' });
+      // cánh tay xoắn bằng hạt vàng hút vào tâm
+      const emit = setInterval(() => {
+        const ang = (performance.now() / T(500)) % (Math.PI * 2);
+        for (const k of [0, Math.PI]) {
+          particles({ x: S.x + Math.cos(ang + k) * B * 0.55, y: S.y + Math.sin(ang + k) * B * 0.32 }, { n: 6, colors: ['#ffd24a', '#fff2b0', '#c79bff'], to: S, life: 0.7, size: 2.6, shape: 'star' });
+        }
+      }, 45);
+      const R = B * 0.3;
       const orbs = (mats.length ? mats : [null, null]).map((m, i, arr) => {
         const a = m ? center(m) : { x: S.x + (i ? R * 2 : -R * 2), y: S.y + R };
         if (m) dissolve([m], 'fade', 300);
-        const o = put(a, '<div class="fx-orb"></div>', `--s:${u * 0.42}px;--c:${i % 2 ? '#c79bff' : '#ffd24a'}`);
-        // bay vào quỹ đạo, quay 1 vòng rưỡi, rồi lao vào tâm
+        const o = put(a, '<div class="fx-orb"></div>', `--s:${B * 0.07}px;--c:${i % 2 ? '#c79bff' : '#ffd24a'}`);
         const phase = (i / arr.length) * Math.PI * 2;
         const kf: Keyframe[] = [{ translate: '0 0' }];
-        for (let k = 0; k <= 12; k++) {
-          const ang = phase + (k / 12) * Math.PI * 3;
-          kf.push({ translate: `${S.x + Math.cos(ang) * R - a.x}px ${S.y + Math.sin(ang) * R * 0.55 - a.y}px` });
+        for (let k = 0; k <= 14; k++) {
+          const ang = phase + (k / 14) * Math.PI * 3, rr = R * (1 - (k / 14) * 0.35);
+          kf.push({ translate: `${S.x + Math.cos(ang) * rr - a.x}px ${S.y + Math.sin(ang) * rr * 0.5 - a.y}px` });
         }
         kf.push({ translate: `${S.x - a.x}px ${S.y - a.y}px`, scale: 0.3 });
-        return fling(o, kf, 1150, { delay: 150 + i * 80, easing: 'cubic-bezier(.3,0,.8,.7)' });
+        return fling(o, kf, 1300, { delay: 150 + i * 90, easing: 'cubic-bezier(.3,0,.8,.7)' });
       });
       await Promise.all(orbs);
-      void flash(S, u * 5, '#ffd24a', 460);
-      particles(S, { n: 50, colors: ['#ffd24a', '#fff', '#a05aff'], speed: 420, life: 0.8, shape: 'star', size: 4 });
-      whiteout(); deepFry(); shake(1.2);
-      await play(gal, [{ scale: 1, opacity: 1 }, { scale: 0.2, opacity: 0 }], 260);
-      spin.cancel(); gal.remove();
+      clearInterval(emit);
+      await play(gal, [{ scale: 1 }, { scale: 0.25 }], 260, { fill: 'forwards', easing: 'ease-in' });
+      void fling(put({ x: S.x, y: S.y + B * 0.08 }, '<div class="fx-erupt"></div>', `--w:${B * 0.4}px;--h:${B * 1}px;--c:#7dffb0`),
+        [{ scale: '0.3 0', opacity: 1, transformOrigin: '0 0' }, { scale: '1 1', opacity: 1, offset: 0.4 }, { scale: '0.4 1.1', opacity: 0 }], 700);
+      climax(S, ['#ffd24a', '#7dffb0', '#a05aff']);
+      await fling(gal, [{ scale: 0.25, opacity: 1 }, { scale: 1.6, opacity: 0 }], 260);
+      spin.cancel();
       if (cut) await playCutIn(cardEl, opts, kind);
-      await orbTo(S, p, '#ffd24a', u * 0.7);
-      await land(cardEl, 1.4, 'white');
+      await heroReveal(cardEl, S, kind, opts, end);
       // nguyên liệu Xyz quay quanh lá rồi chui vào (trang trí, không chờ)
       const count = Math.max(1, mats.length);
       for (let i = 0; i < count; i++) {
-        const o = put(p, '<div class="fx-orb"></div>', `--s:${u * 0.28}px;--c:#ffd24a`);
+        const o = put(p, '<div class="fx-orb"></div>', `--s:${u * 0.3}px;--c:#ffd24a`);
         const kf: Keyframe[] = [];
-        for (let k = 0; k <= 10; k++) { const ang = (i / count) * Math.PI * 2 + (k / 10) * Math.PI * 2; const rr = u * 0.75 * (1 - k / 14); kf.push({ translate: `${Math.cos(ang) * rr}px ${Math.sin(ang) * rr * 0.5}px`, opacity: k === 10 ? 0 : 1 }); }
+        for (let k = 0; k <= 10; k++) { const ang = (i / count) * Math.PI * 2 + (k / 10) * Math.PI * 2; const rr = u * 0.8 * (1 - k / 14); kf.push({ translate: `${Math.cos(ang) * rr}px ${Math.sin(ang) * rr * 0.5}px`, opacity: k === 10 ? 0 : 1 }); }
         void fling(o, kf, 800, { easing: 'linear' });
       }
       break;
     }
 
     case 'pendulum': {
-      const L = opts.scales ? center(opts.scales[0]) : { x: innerWidth * 0.1, y: innerHeight * 0.75 };
-      const Rr = opts.scales ? center(opts.scales[1]) : { x: innerWidth * 0.9, y: innerHeight * 0.75 };
-      const ph = innerHeight * 0.75;
-      const pils = [L, Rr].map((q, i) => {
-        const el = put(q, '<div class="fx-pillar"></div>', `--w:${u * 0.9}px;--h:${ph}px;--c:${i ? '#ff6ad5' : '#4ff0d0'}`);
-        void play(el, [{ scale: '1 0', opacity: 0 }, { scale: '1 1', opacity: 0.95 }], 360, { delay: i * 120, fill: 'forwards' });
+      const end = cinema(S);
+      const sx = [innerWidth * 0.2, innerWidth * 0.8];
+      const pcols = ['#4ff0d0', '#ff5c8a'];
+      const hw = Math.round(Math.min(170, Math.max(80, B * 0.2)));
+      const pils = sx.map((x, i) => {
+        const el = put({ x, y: innerHeight }, '<div class="fx-pillar"></div>', `--w:${hw * 1.5}px;--h:${innerHeight * 1.05}px;--c:${pcols[i]}`);
+        void play(el, [{ scale: '1 0', opacity: 0 }, { scale: '1 1', opacity: 0.9 }], 380, { delay: i * 120, fill: 'forwards' });
         return el;
       });
-      const pivot = { x: (L.x + Rr.x) / 2, y: innerHeight * 0.04 };
-      const len = innerHeight * 0.22;
+      // hai lá Scale đứng to trong cột sáng, số Scale lớn bên dưới
+      const bigs = sx.map((x, i) => {
+        const src = opts.scales?.[i];
+        const val = src?.querySelector('.mc-scale')?.textContent?.replace(/\D/g, '') ?? '';
+        const el = put({ x, y: S.y }, `<div class="fx-scale-big"><b>${val}</b></div>`, `--hw:${hw}px;--c:${pcols[i]};--fs:${Math.round(hw * 0.55)}px`);
+        if (src) { const c = bigCard(src); el.firstElementChild!.prepend(c); src.style.opacity = '0'; }
+        void play(el, [{ translate: `${i ? 40 : -40}vw 0`, opacity: 0 }, { translate: '0 0', opacity: 1 }], 380, { delay: 140 + i * 120, fill: 'forwards', easing: 'cubic-bezier(.2,.9,.3,1)' });
+        return el;
+      });
+      await wait(640);
+      // vạch đỏ nối hai Scale + con lắc đung đưa
+      const beam = put({ x: S.x, y: S.y }, '<div class="fx-slash"></div>', `--w:${sx[1]! - sx[0]!}px;--c:#ff3b5c`);
+      void play(beam, [{ scale: '0 1' }, { scale: '1 1' }], 260, { fill: 'forwards' });
+      const pivot = { x: S.x, y: Math.max(20, S.y - B * 0.5) };
+      const len = B * 0.34;
       const pend = put(pivot, '<div class="fx-arm"></div><div class="fx-bob"></div>', `--len:${len}px`);
       await play(pend, [{ rotate: '-55deg', opacity: 0 }, { rotate: '45deg', opacity: 1, offset: 0.3 }, { rotate: '-32deg', offset: 0.6 }, { rotate: '18deg', offset: 0.85 }, { rotate: '0deg' }], 1000, { easing: 'ease-in-out' });
-      const portal = put({ x: pivot.x, y: pivot.y + len }, '<div class="fx-portal"></div>', `--s:${Math.min(innerWidth * 0.5, u * 6)}px`);
-      void fling(pend, [{ opacity: 1 }, { opacity: 0 }], 200);
-      await play(portal, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 320, { fill: 'forwards', easing: 'cubic-bezier(.3,1.6,.6,1)' });
-      particles({ x: pivot.x, y: pivot.y + len }, { n: 30, colors: ['#4ff0d0', '#ff6ad5', '#fff'], speed: 260, life: 0.6 });
       const src = { x: pivot.x, y: pivot.y + len };
+      const portal = put(src, '<div class="fx-portal"></div>', `--s:${Math.min(innerWidth * 0.6, B * 0.7)}px`);
+      void fling(pend, [{ opacity: 1 }, { opacity: 0 }], 200);
+      await play(portal, [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], 340, { fill: 'forwards', easing: 'cubic-bezier(.3,1.6,.6,1)' });
+      particles({ x: S.x, y: innerHeight }, { n: 80, colors: ['#ff5c5c', '#ffd24a', '#6dff9a', '#4fd6ff', '#b06cff', '#fff'], speed: B * 1.1, angle: -Math.PI / 2, spread: 1.1, life: 0.9, shape: 'spark', size: 4 });
+      whiteout(260); deepFry();
       if (cut) await playCutIn(cardEl, opts, kind);
+      void end();
+      for (const el of [...pils, ...bigs, beam]) void fling(el, [{ opacity: 1 }, { opacity: 0 }], 300);
+      opts.scales?.forEach((s) => (s.style.opacity = ''));
       await Promise.all(targets.map(async (t, i) => {
-        await orbTo(src, center(t), i % 2 ? '#ff6ad5' : '#4ff0d0', u * 0.5, 300, i * 90);
-        await land(t, 1.2, 'drop');
+        await orbTo(src, center(t), i % 2 ? '#ff5c8a' : '#4ff0d0', B * 0.06, 320, i * 100);
+        await land(t, 1.3, 'arrive');
       }));
       void fling(portal, [{ opacity: 1 }, { scale: '1.4 0', opacity: 0 }], 300);
-      pils.forEach((el) => void fling(el, [{ opacity: 0.95 }, { scale: '0 1', opacity: 0 }], 300));
       break;
     }
 
     case 'link': {
+      const end = cinema(S);
       const ORDER: LinkArrow[] = ['t', 'tr', 'r', 'br', 'b', 'bl', 'l', 'tl'];
       const ANG: Record<LinkArrow, number> = { t: 0, tr: 45, r: 90, br: 135, b: 180, bl: 225, l: 270, tl: 315 };
-      const s = u * 2.8;
+      const s = B * 0.55;
       const arrows = opts.linkArrows ?? opts.card?.linkArrows ?? ORDER.filter((_, i) => i % 2 === 0).slice(0, Math.max(1, mats.length));
       const gate = put(S, `<div class="fx-gate"><i></i>${ORDER.map((d) => `<b data-d="${d}" style="--r:${ANG[d]}deg"></b>`).join('')}</div>`, `--s:${s}px`);
-      await play(gate, [{ scale: 0, rotate: '-90deg', opacity: 0 }, { scale: 1, rotate: '0deg', opacity: 1 }], 380, { fill: 'forwards', easing: 'cubic-bezier(.3,1.4,.6,1)' });
+      await play(gate, [{ scale: 0, rotate: '-90deg', opacity: 0 }, { scale: 1, rotate: '0deg', opacity: 1 }], 420, { fill: 'forwards', easing: 'cubic-bezier(.3,1.4,.6,1)' });
       const steps = Math.max(arrows.length, mats.length);
       for (let i = 0; i < steps; i++) {
         const d = arrows[i % arrows.length]!;
@@ -451,63 +605,62 @@ export async function playSummonFx(kind: SummonKind, cardEl: HTMLElement, opts: 
         if (m) {
           const a = center(m), g = ghost(m);
           m.style.opacity = '0';
-          await fling(g, [{ translate: '0 0', filter: 'brightness(1)' }, { translate: `${tip.x - a.x}px ${tip.y - a.y}px`, scale: 0.25, opacity: 0.2, filter: 'brightness(3) hue-rotate(160deg)' }], 300, { easing: 'cubic-bezier(.6,0,.9,.5)' });
-        } else await wait(140);
+          await fling(g, [{ translate: '0 0', filter: 'brightness(1)' }, { translate: `${tip.x - a.x}px ${tip.y - a.y}px`, scale: 0.5, opacity: 0.3, filter: 'brightness(3) hue-rotate(160deg)' }], 320, { easing: 'cubic-bezier(.6,0,.9,.5)' });
+        } else await wait(160);
         gate.querySelector(`b[data-d="${d}"]`)?.classList.add('is-on');
-        particles(tip, { n: 10, colors: ['#ff3b3b', '#fff'], speed: 160, shape: 'spark', life: 0.4 });
+        void flash(tip, s * 0.4, '#ff3b3b', 260);
+        particles(tip, { n: 18, colors: ['#ff3b3b', '#fff'], speed: 260, shape: 'spark', life: 0.45, size: 3 });
       }
-      await wait(160);
-      void flash(S, s * 1.6, '#3d9bff', 420);
-      particles(S, { n: 40, colors: ['#3d9bff', '#bfe6ff', '#fff'], speed: 380, shape: 'spark', life: 0.6 });
-      whiteout(); deepFry();
-      await fling(gate, [{ scale: 1, opacity: 1 }, { scale: 1.5, opacity: 0 }], 240);
+      await wait(200);
+      const hud = put(S, '<div class="fx-hud"></div>', `--s:${B * 1.1}px;--c:#3d9bff`);
+      void fling(hud, [{ scale: 0.4, opacity: 0, rotate: '45deg' }, { scale: 1, opacity: 1, rotate: '0deg', offset: 0.45 }, { scale: 1.15, opacity: 0 }], 650);
+      climax(S, ['#3d9bff', '#bfe6ff']);
+      await fling(gate, [{ scale: 1, opacity: 1 }, { scale: 1.6, opacity: 0 }], 260);
       if (cut) await playCutIn(cardEl, opts, kind);
-      await orbTo(S, p, '#3d9bff', u * 0.6);
-      await land(cardEl, 1.4, 'white');
+      await heroReveal(cardEl, S, kind, opts, end);
       break;
     }
   }
-  memeText(p, MEME.summon, cut ? 56 : 40);
+  memeText(p, MEME.summon, cut ? 60 : 44);
+  void col;
 }
 
-// ---------------------------------------------------------------- cut-in
+// ---------------------------------------------------------------- splash quái ace
 
-const CUT_COLORS: Record<string, [string, string]> = {
-  normal: ['#d9a64a', '#5a3a0e'], tribute: ['#cf6f2e', '#4a1d06'], special: ['#cf6f2e', '#4a1d06'],
-  fusion: ['#9563b4', '#2a1050'], ritual: ['#5d86cc', '#14254a'], synchro: ['#c9d4de', '#3a4a5a'],
-  xyz: ['#3a3a46', '#0a0a10'], pendulum: ['#1f9a86', '#0b3b33'], link: ['#2d63ad', '#081a38'],
-};
-
-/** Cut-in toàn màn hình cho quái mạnh. Tự gọi trong playSummonFx; gọi riêng được (ví dụ khi ace tấn công). */
+/**
+ * Splash toàn màn hình cho quái mạnh (cấp ≥ 7 / Extra Deck): nền màu cơ chế, lá lớn giữa màn,
+ * thanh tên + sao + ATK/DEF ở dưới. Tự gọi trong playSummonFx; gọi riêng được (ví dụ khi ace tấn công).
+ */
 export async function playCutIn(cardEl: HTMLElement, opts: Pick<SummonFxOpts, 'card' | 'name'> = {}, kind: SummonKind | string = 'special'): Promise<void> {
   if (!cfg.enabled || reduced()) return;
-  const [c, c2] = CUT_COLORS[kind] ?? CUT_COLORS.special!;
-  const name = opts.name ?? opts.card?.name ?? cardEl.querySelector('.mc-name')?.textContent ?? '';
+  const k = (kind in KIND_COLOR ? kind : 'special') as SummonKind;
+  const [c, c2] = KIND_COLOR[k];
+  const cd = opts.card;
+  const lv = cd?.level ?? cd?.rank ?? levelOf(cardEl);
+  const stars = cd?.monsterType === 'link' ? `LINK-${cd.linkRating ?? '?'}` : cd?.monsterType === 'xyz' ? `HẠNG ${cd.rank ?? lv}` : lv ? '★'.repeat(Math.min(12, lv)) : '';
+  const stats = cd?.atk != null ? `ATK ${cd.atk}${cd.monsterType === 'link' ? '' : ` / DEF ${cd.def ?? '?'}`}` : '';
+  const hw = Math.round(Math.min(innerWidth * 0.62, innerHeight * 0.56 * (59 / 86), 360));
   const wrap = document.createElement('div');
-  wrap.className = 'fx-cutin';
-  wrap.innerHTML = `<div class="fx-dim"></div><div class="fx-cutin-band" style="--c:${c};--c2:${c2}"><div class="fx-cutin-lines"></div></div>
-    <div class="fx-text fx-cutin-name" style="--c:${c2}"><small>${String(kind).toUpperCase()} SUMMON</small></div>`;
-  wrap.querySelector('.fx-cutin-name')!.append(name);
-  const big = opts.card ? renderCard(opts.card, { size: 'lg' }) : (cardEl.cloneNode(true) as HTMLElement);
-  big.classList.remove('mc--def', 'mc--sm', 'mc--md', 'is-selected');
-  big.classList.add('fx-cutin-card', 'mc--lg');
-  big.style.opacity = '';
-  wrap.append(big);
+  wrap.className = 'fx-splash';
+  wrap.style.cssText = `--c:${c};--c2:${c2}`;
+  wrap.innerHTML = `<div class="fx-splash-pat"></div><div class="fx-splash-art" style="--hw:${hw}px;width:0;height:0"></div>
+    <div class="fx-splash-plate"><span class="k">TRIỆU HỒI ${KIND_LABEL[k]}</span><span class="n"></span><span class="s">${stars}</span><span class="s">${stats}</span></div>`;
+  wrap.querySelector('.n')!.textContent = nameOf(cardEl, opts);
+  const art = wrap.querySelector<HTMLElement>('.fx-splash-art')!;
+  art.append(bigCard(cardEl, cd));
   layer().append(wrap);
-  const [dim, band, nameEl] = [wrap.children[0]!, wrap.children[1]!, wrap.children[2]!];
-  const lines = band.firstElementChild!;
-  const lineAnim = lines.animate([{ translate: '0 0' }, { translate: '-200px 0' }], { duration: T(220), iterations: Infinity });
-  void play(dim, [{ opacity: 0 }, { opacity: 1 }], 160);
-  void play(band, [{ clipPath: 'inset(50% 0)' }, { clipPath: 'inset(0 0)' }], 200);
-  void play(big, [{ translate: '70vw 0', rotate: '12deg' }, { translate: '-2vw 0', rotate: '0deg', offset: 0.8 }, { translate: '0 0' }], 340, { delay: 80, easing: 'cubic-bezier(.2,.9,.3,1)' });
-  await play(nameEl, [{ translate: '-80vw 0', opacity: 0 }, { translate: '0 0', opacity: 1 }], 300, { delay: 160, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
-  shake(0.8); deepFry();
-  if (cfg.meme) { const r = big.getBoundingClientRect(); shades({ x: r.left + r.width / 2, y: r.top + r.height * 0.3 }, r.width * 0.45); }
-  // giữ: chữ và lá trôi nhẹ
-  void play(big, [{ translate: '0 0' }, { translate: '-12px 0' }], 560, { easing: 'linear', fill: 'forwards' });
-  await play(nameEl, [{ translate: '0 0' }, { translate: '14px 0' }], 560, { easing: 'linear', fill: 'forwards' });
-  await play(wrap, [{ translate: '0 0', opacity: 1 }, { translate: '-30vw 0', opacity: 0 }], 260, { easing: 'cubic-bezier(.6,0,.9,.4)' });
-  lineAnim.cancel();
+  const [pat, , plate] = Array.from(wrap.children) as HTMLElement[];
+  const drift = pat!.animate([{ translate: '0 0' }, { translate: '-80px 0' }], { duration: T(1800), iterations: Infinity });
+  whiteout(240);
+  void play(wrap, [{ opacity: 0 }, { opacity: 1 }], 140);
+  void play(art, [{ scale: 1.4, filter: 'brightness(3)' }, { scale: 1, filter: 'brightness(1)', offset: 0.22 }, { scale: 1.07, filter: 'brightness(1)' }], 1600, { easing: 'cubic-bezier(.2,.8,.3,1)' });
+  void play(plate!, [{ clipPath: 'inset(0 50%)', opacity: 0 }, { clipPath: 'inset(0 0)', opacity: 1 }], 320, { delay: 260 });
+  particles({ x: innerWidth / 2, y: innerHeight * 0.42 }, { n: 60, colors: [c, '#fff'], speed: BIG() * 0.9, shape: 'star', life: 1, size: 4 });
+  shake(0.7); deepFry();
+  if (cfg.meme) { const r = art.getBoundingClientRect(); shades({ x: r.left, y: r.top - hw * 0.35 }, hw * 0.5); }
+  await wait(1450);
+  await play(wrap, [{ opacity: 1, filter: 'brightness(1)' }, { opacity: 0, filter: 'brightness(2.5)' }], 260);
+  drift.cancel();
   wrap.remove();
 }
 
@@ -629,10 +782,11 @@ export async function playAttackFx(attacker: HTMLElement, target: HTMLElement | 
   ], ms, { fill: 'none' });
   await wait(ms * 0.55);
   const ang = Math.atan2(dy, dx) * (180 / Math.PI) + 60;
-  void fling(put(b, '<div class="fx-slash"></div>', `--w:${u * 2.6}px;--c:${opts.direct ? '#ff4d5e' : '#ffb347'};rotate:${ang}deg`),
+  void fling(put(b, '<div class="fx-slash"></div>', `--w:${Math.max(u * 4, BIG() * 0.4)}px;--c:${opts.direct ? '#ff4d5e' : '#ffb347'};rotate:${ang}deg`),
     [{ scale: '0 1', opacity: 1 }, { scale: '1 1', opacity: 1, offset: 0.4 }, { scale: '1.2 0.2', opacity: 0 }], 300);
-  void flash(b, u * 2.4, '#ffb347', 320);
-  particles(b, { n: 30, colors: ['#fff', '#ffb347', '#ff4d5e'], speed: 380, shape: 'spark', life: 0.5, angle: Math.atan2(dy, dx), spread: 1.6 });
+  void flash(b, Math.max(u * 3, BIG() * 0.35), '#ffb347', 340);
+  bump(b, 0.03);
+  particles(b, { n: 60, colors: ['#fff', '#ffb347', '#ff4d5e'], speed: 620, shape: 'spark', life: 0.5, angle: Math.atan2(dy, dx), spread: 1.6 });
   if (target) void play(target, [{ translate: '0 0', filter: 'brightness(2.5)' }, { translate: `${Math.sign(dx) * 6}px ${Math.sign(dy) * 6}px`, filter: 'brightness(1)' }, { translate: '0 0' }], 260, { fill: 'none' });
   shake(opts.direct ? 1.6 : 1.1);
   memeText(b, MEME.attack);
@@ -649,7 +803,7 @@ export async function playDamageFx(lpEl: HTMLElement, amount: number, opts: { va
   const p = center(lpEl);
   const label = `${heal ? '+' : '−'}${Math.abs(amount)}`;
   const big = !heal && amount <= -2000 && cfg.meme;
-  const txt = put({ x: p.x, y: p.y - 30 }, `<div class="fx-text ${heal ? 'fx-heal' : 'fx-dmg'}">${big ? `${label}<br><small style="font-size:.5em">EMOTIONAL DAMAGE</small>` : label}</div>`, `--fs:${big ? 56 : 42}px;text-align:center`);
+  const txt = put({ x: p.x, y: p.y - 30 }, `<div class="fx-text ${heal ? 'fx-heal' : 'fx-dmg'}">${big ? `${label}<br><small style="font-size:.5em">EMOTIONAL DAMAGE</small>` : label}</div>`, `--fs:${big ? 72 : 60}px;text-align:center`);
   if (reduced()) { setFinal(); await fling(txt, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900, { easing: 'linear' }); return; }
   void fling(txt, [{ scale: 0.3, opacity: 0, translate: '0 10px' }, { scale: 1.3, opacity: 1, translate: '0 -10px', offset: 0.18 }, { scale: 1, offset: 0.3 }, { opacity: 1, translate: '0 -40px', offset: 0.8 }, { opacity: 0, translate: '0 -60px' }], 1200);
   const col = heal ? '#6dffb0' : '#ff4d5e';

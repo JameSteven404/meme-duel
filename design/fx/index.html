@@ -21,10 +21,17 @@
     .ctrl select { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
     .ctrl button:disabled { opacity: .5; cursor: wait; }
 
-    .arena { position: relative; display: grid; justify-items: center; gap: 10px; padding: 16px 8px 20px; border-radius: 16px; border: 1px solid var(--line);
-      background: radial-gradient(ellipse at center, rgba(79, 214, 208, .1), transparent 70%), linear-gradient(#0e2430, #0a1a22); overflow: hidden; }
+    .arena { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 16px 8px 20px; border-radius: 18px; border: 2px solid var(--gold-lo);
+      box-shadow: inset 0 0 0 1px rgba(246, 220, 148, .25), inset 0 0 80px rgba(0, 0, 0, .7), 0 20px 50px rgba(0, 0, 0, .5);
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0 13%, rgba(217, 178, 95, .22) 13.3% 13.8%, transparent 14% 19%, rgba(217, 178, 95, .12) 19.2% 19.5%, transparent 20%),
+        radial-gradient(ellipse at 50% 50%, rgba(79, 214, 208, .16), transparent 60%),
+        repeating-linear-gradient(60deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 26px), repeating-linear-gradient(-60deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 26px),
+        linear-gradient(180deg, #2a1416 0%, #142a33 46%, #142a33 54%, #0e2a36 100%);
+      overflow: hidden; min-height: min(92vh, 860px); }
+    .arena::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, rgba(246, 220, 148, .35), transparent); }
     .row { display: grid; grid-template-columns: repeat(5, var(--slot)); gap: 6px; }
-    .slot { width: var(--slot); height: var(--slot); display: grid; place-items: center; border: 1.5px dashed rgba(217, 178, 95, .25); border-radius: 8px; }
+    .slot { width: var(--slot); height: var(--slot); display: grid; place-items: center; border: 1.5px solid rgba(217, 178, 95, .28); border-radius: 10px; background: radial-gradient(circle, rgba(255, 255, 255, .05), rgba(0, 0, 0, .25)); box-shadow: inset 0 0 12px rgba(0, 0, 0, .5); }
     .slot.st { border-color: rgba(47, 224, 192, .22); }
     .slot.emz { border-color: rgba(61, 155, 255, .35); }
     .slot.scale { border-color: rgba(79, 240, 208, .5); }
@@ -44,7 +51,7 @@
 
     @media (max-width: 860px) {
       .wrap { grid-template-columns: 1fr; padding: 8px; }
-      .arena { position: sticky; top: 0; z-index: 2; order: -1; padding: 10px 4px 12px; gap: 6px; }
+      .arena { position: sticky; top: 0; z-index: 2; order: -1; padding: 10px 4px 12px; gap: 6px; min-height: 0; }
       .row { gap: 3px; } .bar { width: calc(var(--slot) * 5 + 12px); }
       .plate b { font-size: 20px; }
       body { --card-sm: clamp(30px, 8.6vw, 44px); }
@@ -62,6 +69,7 @@
         <legend>Tuỳ chọn</legend>
         <label><input type="checkbox" id="opt-meme"> Meme hoá</label>
         <label><input type="checkbox" id="opt-on" checked> Bật hoạt ảnh</label>
+        <label><input type="checkbox" id="opt-cut" checked> Splash quái ace</label>
         <label>Tốc độ <select id="opt-speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option><option>3</option></select></label>
         <label>Giảm chuyển động <select id="opt-rm"><option value="auto">theo máy</option><option value="always">luôn</option><option value="never">không</option></select></label>
       </fieldset>
