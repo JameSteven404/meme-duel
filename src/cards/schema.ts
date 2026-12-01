@@ -62,6 +62,8 @@ export interface EffectDef {
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
+  /** Vùng lá phải đang ở để kích hoạt hiệu ứng (ví dụ 'hand' cho hand trap). Bỏ trống: quái dùng trên sân như cũ. */
+  from?: Zone | Zone[];
 }
 
 // summoning: cửa sổ "đang triệu hồi" trước khi triệu hồi thành công; chỉ Tốc độ 3 được phản ứng,

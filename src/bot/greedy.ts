@@ -73,6 +73,7 @@ function scoreAction(s: GameState, p: PlayerId, a: Action): number {
       return atk > v ? 20 + v / 100 - risk : -1;
     }
     case 'respond': return respondScore(s, p, a.choice);
+    default: return 15; // action engine mới thêm (vd. Pendulum): dùng được thì dùng, xếp sau triệu hồi thường
   }
 }
 

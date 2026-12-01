@@ -384,7 +384,7 @@ function actionsFor(uid: number): Item[] {
     if (a.type === 'setSpellTrap' && a.uid === uid) items.push(['Úp', () => send(a)]);
     if (a.type === 'flipSummon' && a.uid === uid) items.push(['Lật lên', () => send(a)]);
     if (a.type === 'changePosition' && a.uid === uid) items.push([`Đổi sang thế ${inst(uid)?.position === 'atk' ? 'thủ' : 'công'}`, () => send(a)]);
-    if (a.type === 'extraSummon' && a.uid === uid) items.push([`Triệu hồi ${a.method === 'synchro' ? 'Synchro' : 'Xyz'}`, () => send(a)]);
+    if (a.type === 'extraSummon' && a.uid === uid) items.push([`Triệu hồi ${({ synchro: 'Synchro', xyz: 'Xyz', xyzAlt: 'Xyz', link: 'Link' } as Record<string, string>)[a.method] ?? ''}`, () => send(a)]);
   }
   const atks = acts.filter((a): a is Extract<Action, { type: 'attack' }> => a.type === 'attack' && a.attacker === uid);
   if (atks.length === 1 && atks[0]!.target === null) items.push(['Tấn công trực tiếp', () => send(atks[0]!)]);

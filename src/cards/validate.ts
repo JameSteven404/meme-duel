@@ -137,6 +137,10 @@ function checkEffect(e: unknown, p: string, err: Err) {
   if (e.timing !== undefined && e.timing !== 'when' && e.timing !== 'if') err(`${p}.timing`, 'phải là when hoặc if');
   for (const k of ['optional', 'oncePerTurn', 'checkAlways'] as const)
     if (e[k] !== undefined && typeof e[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
+  if (e.from !== undefined) {
+    const zones = Array.isArray(e.from) ? e.from : [e.from];
+    if (!zones.length || !zones.every(z => inSet(ZONES, z))) err(`${p}.from`, `vùng lạ: ${String(e.from)}`);
+  }
   if (e.when !== undefined) {
     const w = e.when;
     if (!isObj(w)) err(`${p}.when`, 'phải là object');

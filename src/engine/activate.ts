@@ -6,7 +6,7 @@ import { evalCondition } from './effects/condition';
 import { candidates, defOf, isNegated, matches } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { ritualOptions } from './ritual';
-import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
+import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
 import { moveCard } from './zones';
 
 const DAMAGE_STEP_OK = ['changeStat', 'setStat', 'negate', 'negateEffect'];
@@ -110,7 +110,10 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
 
   if (def.kind === 'monster') {
     if (eff.type !== 'ignition' && eff.type !== 'quick') return false;
-    if ((c.zone !== 'mmz' && c.zone !== 'emz') || !c.faceUp || isNegated(s, uid)) return false;
+    // from: vùng lá phải đang ở (vd hand trap); không khai báo thì chỉ dùng trên sân.
+    const from: Zone[] = eff.from === undefined ? ['mmz', 'emz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
+    if (!from.includes(c.zone)) return false;
+    if ((c.zone === 'mmz' || c.zone === 'emz') && (!c.faceUp || isNegated(s, uid))) return false;
   } else {
     if (eff.type !== 'activate') return false;
     if (c.zone === 'hand') {
