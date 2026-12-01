@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (25 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1076 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (25 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1075 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -34,6 +34,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Con sen | Gọi Sen, Sen hầu hạ | MM-18, MM-20, MM-E1 |
 | OIIA cat | Oo ee a e a, mèo xoay | MM-02, MM-E3 |
 | Gọi tên Brainrot | Tralala, đọc tên ba lần | BR-01, BR-16 |
+| CẤM DÙNG: "O Algo" / Meximutt | O Algo Keys, Soyjak biếm hoạ người Mexico (biếm hoạ sắc tộc, gỡ ở 5dfcf58) | không lá nào |
 
 ## Toàn bộ lá
 
@@ -447,7 +448,6 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Một chuỗi gà rán ở Úc lên kế hoạch "đám tang giả" để game thủ có lý do nghỉ làm khi GTA 6 ra mắt, đăng **17/11/2026** [S3] *(không ghi tên thương hiệu)* | TN4 | Đám Tang Giả Để Nghỉ Làm Chơi GTA 6 | Toang · **Tag:** `lat-keo` | expansion-05.md |
 | Cảnh phim *Diary of a Wimpy Kid: Rodrick Rules* (2011): người bố tra hỏi ai đặt tượng tướng Grant lên máy điều nhiệt. Thành trend đặt đồ chơi lên máy điều nhiệt rồi khoanh đỏ, **giữa tháng 11/2026** [S4] | TN5 | What Was General Grant Doing On The Thermostat? | Trung lập | expansion-05.md |
 | Trend kể những việc "tức quá nên đã…" phi lý. Bắt đầu 31/10, đỉnh điểm **đầu–giữa tháng 11/2026**, KYM xếp vào danh sách bình chọn meme của tháng 11 [S5] | TN6 | I Got So Mad | Cà Khịa | expansion-05.md |
-| Video AI "O Algo" nói "keys" rồi bị chìa khoá rơi trúng, trend **tháng 11/2026**, sau đó nhập với "Jupiter Incident 2011" [S6] | TN7 | O Algo Keys | Brainrot `do` · **Tag:** `ai-hoi` | expansion-05.md |
 | Meme gấu Bắc Cực AI "Remember November 2026" (gốc 2023), hồi sinh mạnh trong chính tháng **11/2026** [S7] | TN8 | Remember November 2026 Is Coming | Trung lập | expansion-05.md |
 | Meme "food coma" sau Lễ Tạ Ơn **26/11/2026**, tổng hợp ngày 25–30/11 [S8] | TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Toang | expansion-05.md |
 | Cụm từ cư dân mạng bàn tán sau khi nam ca sĩ bất ngờ xuất hiện ở phố đi bộ Nguyễn Huệ ngày **29/11/2026** để quảng bá *SUPERCAR* [S9][S10]. Lá chỉ dùng câu nói, không chê bai. | TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Trung lập | expansion-05.md |

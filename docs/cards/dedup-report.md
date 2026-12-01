@@ -529,6 +529,10 @@ Registry đủ 1076 lá, 1076 id khác nhau. Script: không tên mới nào trù
 
 **Còn mở 7 cặp: 97–99 (Pokémon) và 100–103 (Truyện Tranh).**
 
+5dfcf58: TN7 "O Algo Keys" đã bị gỡ khỏi expansion-05 (biếm hoạ sắc tộc); registry đã xoá lá này và khoá cụm "O Algo". Kho đã quét còn 1075 lá.
+
+**Chưa quét:** `expansion-27.md` Minecraft & Roblox (f3d4b52, commit vào trong lúc quét lượt này).
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
