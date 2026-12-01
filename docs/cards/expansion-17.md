@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 17: Hệ VTuber (bản nháp để duyệt)
+# Meme Duel — Mở rộng 17: Hệ VTuber (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **27 lá** (22 Main + 5 Extra)
 

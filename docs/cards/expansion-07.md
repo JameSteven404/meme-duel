@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 07: Hệ Bộ Tộc Mixi, Hệ CKG, Hệ Ngọt và thêm meme Pinterest (bản nháp để duyệt)
+# Meme Duel — Mở rộng 07: Hệ Bộ Tộc Mixi, Hệ CKG, Hệ Ngọt và thêm meme Pinterest (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **77 lá**
 - Hệ **Bộ Tộc Mixi**: 20 Main + 5 Extra.

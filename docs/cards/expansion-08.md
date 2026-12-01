@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 08: Hệ F1 (bản nháp để duyệt)
+# Meme Duel — Mở rộng 08: Hệ F1 (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **35 lá** (30 Main + 5 Extra)
 

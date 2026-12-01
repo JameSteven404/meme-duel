@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng CE1: thêm lá cho 9 hệ của phiên card-expansion (bản nháp để duyệt)
+# Meme Duel — Mở rộng CE1: thêm lá cho 9 hệ của phiên card-expansion (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **54 lá** (9 hệ × 6 lá)
 
