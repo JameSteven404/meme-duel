@@ -341,10 +341,10 @@ s('CP47', 'Vài Tiếng Sau…', 'spell', 'quickplay', [P.x('+2 counter hoặc c
 s('CP48', 'Ôi Không…', 'trap', 'normal', [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850)],
   { text: 'Khi bị đánh trực tiếp bạn thường không có quái, nên vế "phá 1 quái của bạn" không tốn gì (+55%). Đổi: phá quái đó, rồi **bạn** nhận 1000 sát thương (đối thủ không nhận).', p: [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850), P.pay(1000)] });
 
-// ═════════ expansion-05 (commit c3816fa): trend cuối 11/2026 — đề xuất chưa áp ═════════
+// ═════════ expansion-05 (commit c3816fa): trend cuối 11/2026 — đề xuất đã áp ở 896c5c1 ═════════
 sec('Mở rộng 05 — trend cuối 11/2026 (TN)');
-m('TN1', 'Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi', 3, 1000, 1200, [rep(P.atkSelf(1500), 0.25, 'chỉ khi là quái duy nhất và đối thủ ≥3 quái'), P.x('tag chéo', 100)],
-  { note: 'Cùng "Huss Huss Huss" lên 2800 ATK và đánh 2 lần, nhưng chỉ khi bạn có đúng 1 quái còn đối thủ ≥3: đó là lá lật kèo, không phải combo mở màn. Giữ.' });
+m('TN1', 'Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi', 3, 1000, 1200, [rep(P.search(1), 0.5 * 1.5, 'chỉ khi là quái duy nhất, 1 lần/lượt'), P.x('tag chéo', 100)],
+  { note: 'Phiên dedup đổi (28e7536): bỏ +1500 ATK, thành lá tìm Hội AE 3 sao. Combo cũ với "Huss Huss Huss" (2800 ATK, đánh 2 lần) không còn.' });
 s('TN2', 'Huss Huss Huss', 'spell', 'quickplay', [rep(P.atkTurn(300), 3), rep(P.x('TN1 đánh 2 lần', 600), 0.2)]);
 s('TN3', 'Lucia Will Appreciate This', 'spell', 'continuous', [rep(P.draw(2), 0.6, 'cần 3 lượt dùng Phép Thường')],
   { text: 'Yếu (−26%), chậm. Cần 2 counter thay vì 3.', p: [rep(P.draw(2), 0.8)] });
@@ -356,10 +356,10 @@ s('TN6', 'I Got So Mad', 'spell', 'quickplay', [P.x('đồng xu: phá 1 lá / đ
 s('TN7', 'O Algo Keys', 'trap', 'normal', [P.x('3 xu, mỗi ngửa quái tấn công −500 (~−750)', 400), P.x('tag chéo', 50)], { note: 'Hơi yếu (−18%); giữ.' });
 s('TN8', 'Remember November 2026 Is Coming', 'spell', 'continuous', [rep(P.recover(1), 0.7, 'chậm 3 lượt')],
   { text: 'Rất yếu (−62%). Lấy lại ở Standby thứ **2**, được chọn tối đa **2** lá trong mộ.', p: [rep(P.recover(2), 0.8)] });
-m('TN9', 'Hôn Mê Sau Bữa Tối Lễ Tạ Ơn', 4, 1200, 2000, [P.x('không đánh lượt ra sân', -50), rep(P.heal(500), 2)]);
-s('TN10', 'Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc', 'spell', 'normal', [P.x('công khai tay', -100), P.x('gọi 1 quái **mọi sao** từ tay (bỏ qua tế)', 700)],
-  { text: 'Gọi quái 7–8 sao từ tay không cần tế (+20%), gần trùng "Ta Chọn Ngươi!" (CP38). Thêm: lượt này hiệu ứng của quái đó bị vô hiệu.', p: [P.x('công khai tay', -100), P.x('gọi 1 quái mọi sao từ tay, hiệu ứng bị vô hiệu lượt này', 500)] });
-s('TN11', 'Được Rồi Đi Thôi', 'spell', 'quickplay', [P.x('vào Battle Phase ngay', 30), rep(P.atkTurn(300), 3)], { text: 'Yếu (−33%). +300 → +500 ATK.', p: [P.x('vào Battle Phase ngay', 30), rep(P.atkTurn(500), 3)] });
+m('TN9', 'Hôn Mê Sau Bữa Tối Lễ Tạ Ơn', 4, 1200, 2000, [P.x('không đánh lượt ra sân', -50), rep(P.x('quái đánh vào nó bị cấm đánh lượt sau', 300), 0.5 * 1.5)], { note: 'Phiên dedup đổi hiệu ứng (28e7536).' });
+s('TN10', 'Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc', 'spell', 'normal', [P.x('công khai tay', -100), P.x('đặt 1 quái chọn từ bộ lên đầu bộ (= bốc nó lượt sau)', 350)],
+  { text: 'Phiên dedup đổi (28e7536): không còn gọi quái, nên đề xuất cũ bỏ. Bản mới rất yếu (−50%): mất 1 lá, công khai tay, chỉ để "bốc trước" 1 quái. Bỏ vế cho xem tay; đặt lá đó lên đầu bộ rồi bốc 1 lá.', p: [P.search(1)] });
+s('TN11', 'Được Rồi Đi Thôi', 'spell', 'quickplay', [P.x('Battle Phase thứ hai cho quái Hội AE chưa đánh (vd. vừa Xyz ở Main 2)', 400)], { note: 'Phiên dedup đổi hiệu ứng (28e7536); đề xuất +500 ATK cũ bỏ.' });
 s('TN12', 'Một Ngày Trăm Họ, Một Đời Đôi Ta', 'spell', 'quickplay', [rep(P.x('+1000 ATK cho quái còn lại', 450), 0.5)],
   { text: 'Rất yếu (−50%). Quái còn lại cũng không bị phá cho tới hết lượt đó.', p: [rep(P.x('+1000 ATK và không bị phá cho quái còn lại', 850), 0.5)] });
 m('TN13', 'Thả Tim Bằng Cơ Bắp', 4, 1700, 900, [rep(P.x('trả 500: +1000 ATK tới hết lượt', 175), 1.5)]);
@@ -415,7 +415,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất **chưa áp**), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1, trừ TN10 (đề xuất mới); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
