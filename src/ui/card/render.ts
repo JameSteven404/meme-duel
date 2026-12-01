@@ -58,7 +58,9 @@ const ARROWS = ['tl', 't', 'tr', 'l', 'r', 'bl', 'b', 'br'] as const;
 function art(c: CardView): string {
   // nền chờ luôn có; ảnh nằm đè lên, ảnh lỗi thì tự gỡ để lộ nền chờ.
   // "Meme gốc" kiểu "—" / "— (không ghi…)" thì dùng tên lá; bỏ ngoặc kép bao ngoài.
-  const meme = c.meme && !/^\s*[—–-]/.test(c.meme) && /\p{L}/u.test(c.meme) ? c.meme.replace(/^["“]+|["”]+$/g, '') : c.name;
+  // bỏ link nguồn trong "Meme gốc" (vd. "Luffy Gear 5 cười: https://…"); chỉ còn link thì dùng tên lá
+  const memeText = (c.meme ?? '').replace(/\(?https?:\/\/\S+\)?/g, '').replace(/[\s:–—-]+$/u, '').trim();
+  const meme = memeText && !/^\s*[—–-]/.test(memeText) && /\p{L}/u.test(memeText) ? memeText.replace(/^["“]+|["”]+$/g, '') : c.name;
   const ph = `<div class="mc-ph"><b>${esc(meme)}</b><small>${c.image ? 'đang tải ảnh' : 'chưa có ảnh'}</small></div>`;
   const img = c.image
     ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" decoding="async" draggable="false" onerror="this.remove()">`
@@ -187,30 +189,20 @@ function flushFit(): void {
     if (el.isConnected && el.offsetWidth > 0) ready.push(el);
     else if (tries < 30) pending.set(el, tries + 1);
   }
-  // đọc tên
-  const names = ready.map((el) => {
-    const box = el.querySelector<HTMLElement>('.mc-name');
-    const span = box?.firstElementChild as HTMLElement | null;
-    if (!box || !span) return null;
-    // chỗ cho tên: từ mép trái chữ tới trước vòng thuộc tính (spec nameText); cỡ sm chiếm gần hết thanh
+  // đọc tên + dòng [Tộc / Loại]: một dòng, ép ngang trước (tối thiểu 0,55), thiếu nữa mới giảm cỡ chữ. Không cắt chữ ở md/lg.
+  const lines = ready.flatMap((el) => {
     const mm = el.offsetWidth / 59;
-    const avail = el.classList.contains('mc--sm') ? box.clientWidth - 4 * mm : (SPEC.nameText.right - SPEC.nameText.left) * mm;
-    // tính từ cỡ chữ gốc (lưu ở data-base) để co lại lần nữa không bị thu nhỏ chồng lên
-    const cur = parseFloat(getComputedStyle(span).fontSize);
-    const base = Number(span.dataset.base) || cur;
-    span.dataset.base = String(base);
-    const fit = avail / Math.max(1, span.offsetWidth * (base / cur));
-    // ép ngang quá 30% thì chữ méo khó đọc: thu nhỏ cỡ chữ trước (tối đa còn 70%), phần còn thiếu mới ép ngang
-    const k = fit < 0.7 ? Math.max(0.7, fit / 0.7) : 1;
-    return { span, k, px: base, sx: Math.min(1, fit / k) };
+    const sm = el.classList.contains('mc--sm');
+    const out: LineFit[] = [];
+    const name = el.querySelector<HTMLElement>('.mc-name > span');
+    // chỗ cho tên: từ mép trái chữ tới trước vòng thuộc tính (spec nameText); cỡ sm chiếm gần hết thanh (55 − 2 − 2 mm)
+    if (name) out.push(measureLine(name, sm ? 51 * mm : (SPEC.nameText.right - SPEC.nameText.left) * mm, sm));
+    const type = el.querySelector<HTMLElement>('.mc-type');
+    if (type && !sm) out.push(measureLine(type, (SPEC.textIn.right - SPEC.textIn.left) * mm, false));
+    return out;
   });
-  // ghi tên
-  for (const n of names) {
-    if (!n) continue;
-    n.span.style.fontSize = n.k < 1 ? `${(n.px * n.k).toFixed(2)}px` : '';
-    n.span.style.setProperty('--sx', n.sx.toFixed(3));
-  }
-  // chữ hiệu ứng: co theo bậc cố định EFF_STEPS tới khi vừa (bậc cuối là nhỏ nhất)
+  for (const l of lines) writeLine(l);
+  // chữ hiệu ứng: co theo bậc cố định EFF_STEPS tới khi vừa, rồi tới các bậc chặt (xem stepToFit)
   for (const el of ready) {
     if (el.classList.contains('mc--sm')) continue;
     for (const p of el.querySelectorAll<HTMLElement>('.mc-eff, .mc-pend p')) stepToFit(p);
@@ -225,9 +217,56 @@ export function textOverflows(p: HTMLElement): boolean {
   return range.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom + 0.5;
 }
 
+/** Tỉ lệ ép ngang thấp nhất trước khi phải giảm cỡ chữ (tên, dòng loại). */
+export const MIN_SCALE_X = 0.55;
+
+interface LineFit { el: HTMLElement; px: number; k: number; sx: number; clip: boolean; avail: number }
+
+function measureLine(el: HTMLElement, avail: number, allowClip: boolean): LineFit {
+  // tính từ cỡ chữ gốc (lưu ở data-base) để đo lại lần nữa không bị thu nhỏ chồng lên
+  const cur = parseFloat(getComputedStyle(el).fontSize);
+  const base = Number(el.dataset.base) || cur;
+  el.dataset.base = String(base);
+  const fit = avail / Math.max(1, el.offsetWidth * (base / cur));
+  const sx = Math.min(1, Math.max(MIN_SCALE_X, fit));
+  // cỡ sm: hết mức ép thì cắt "…" (tên đủ nằm ở title, xem lá phóng to); md/lg: giảm cỡ chữ cho vừa, không cắt
+  const k = allowClip || fit >= MIN_SCALE_X ? 1 : fit / MIN_SCALE_X;
+  return { el, px: base, k, sx, clip: allowClip && fit < MIN_SCALE_X, avail };
+}
+
+function writeLine(l: LineFit): void {
+  l.el.style.fontSize = l.k < 1 ? `${(l.px * l.k).toFixed(2)}px` : '';
+  l.el.style.setProperty('--sx', l.sx.toFixed(3));
+  l.el.style.maxWidth = l.clip ? `${(l.avail / l.sx).toFixed(1)}px` : '';
+  l.el.classList.toggle('is-clip', l.clip);
+}
+
+/** Các bậc chặt khi đã ở cỡ nhỏ nhất của EFF_STEPS: dòng sát hơn, rồi chữ hẹp hơn (trục wdth của Noto Serif). */
+const TIGHT = [
+  { lh: '1', st: '90%' },
+  { lh: '0.97', st: '75%' },
+  { lh: '0.95', st: '62.5%' },
+] as const;
+
+/**
+ * Co chữ hiệu ứng tới khi dòng cuối nằm trong ô: bậc EFF_STEPS → bậc chặt TIGHT → giảm tiếp cỡ chữ 0,06 mm/bậc.
+ * Không bao giờ để chữ bị che; `data-fit` ghi lại đã phải dùng tới đâu ("tight-1..3", "below-min") để trang kiểm tra liệt kê.
+ */
 function stepToFit(p: HTMLElement): void {
   let i = Math.max(0, EFF_STEPS.indexOf(Number(p.style.getPropertyValue('--fs')) as (typeof EFF_STEPS)[number]));
   while (textOverflows(p) && i < EFF_STEPS.length - 1) p.style.setProperty('--fs', String(EFF_STEPS[++i]));
+  delete p.dataset.fit;
+  for (let t = 0; t < TIGHT.length && textOverflows(p); t++) {
+    p.style.setProperty('--lh', TIGHT[t]!.lh);
+    p.style.setProperty('--st', TIGHT[t]!.st);
+    p.dataset.fit = `tight-${t + 1}`;
+  }
+  let fs = EFF_STEPS.at(-1)!;
+  while (textOverflows(p) && fs > 0.7) {
+    fs = Math.round((fs - 0.06) * 100) / 100;
+    p.style.setProperty('--fs', String(fs));
+    p.dataset.fit = 'below-min';
+  }
 }
 
 // phông tải xong (hoặc đổi) thì đo lại: đo bằng phông dự phòng hẹp hơn sẽ tưởng tên đã vừa

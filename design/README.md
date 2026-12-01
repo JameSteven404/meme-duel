@@ -61,9 +61,11 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
 ### Tự co chữ: `fitCards()`
 
 `renderCard()` hẹn một lần đo ở khung hình kế tiếp. Lúc đó lá đã được gắn vào trang, và việc đo gom cho mọi lá: đọc hết rồi mới ghi.
-- **Tên quá dài:** thu nhỏ cỡ chữ trước (tối đa còn 70%), phần còn thiếu thì ép ngang (`scaleX`).
+- **Tên / dòng [Tộc / Loại] quá dài:** luôn một dòng; ép ngang (`scaleX`) tới `MIN_SCALE_X` = 0,55, chưa vừa mới giảm cỡ chữ. Không cắt ở md/lg; cỡ sm hết mức ép thì cắt "…" (tên đủ ở `title` và ở lá phóng to).
 - **Chữ hiệu ứng / Pendulum tràn ô** (cỡ md, lg): nhảy theo bậc cố định `EFF_STEPS` = 1,83 → 1,66 → 1,50 → 1,38 → 1,28 mm (cách dòng = cỡ × 1,07) tới khi dòng cuối nằm trong ô. Bậc khởi đầu đoán theo số ký tự.
+- Hết bậc mà vẫn tràn: bậc chặt (dòng sát 1,0 → 0,95, chữ hẹp 75 → 62,5 %), rồi giảm tiếp cỡ chữ. Không bao giờ để chữ bị che; `data-fit` ghi lại bậc đã dùng.
 - Đo tràn bằng đáy dòng chữ cuối (`textOverflows()`), không dùng `scrollHeight` vì `text-box` cắt phần trên dòng đầu.
+- **Kiểm toàn kho:** `design/text-audit.html` vẽ mọi lá trong docs/ ở cỡ lg và sinh `design/text-overflow-report.md` (lần chạy 2026-12-01: 1340 lá, 0 chữ bị che, 0 hiệu ứng dưới cỡ tối thiểu, 32 tên phải giảm cỡ).
 - Phông tải xong sẽ đo lại tự động.
 - Nếu lá hiện ra sau (mở dialog, đổi cỡ) thì gọi `fitCards(root)`.
 

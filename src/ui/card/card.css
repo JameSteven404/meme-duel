@@ -111,7 +111,9 @@
   text-shadow: 0 0.04em 0 rgba(255, 255, 255, 0.4);
 }
 .mc--xyz .mc-name span, .mc--spell .mc-name span, .mc--trap .mc-name span { text-shadow: 0 0.06em 0.05em rgba(0, 0, 0, 0.85); }
-/* bậc co sẵn bằng CSS (khi chưa đo được); fitCards() co tiếp bằng cỡ chữ rồi scaleX */
+/* cỡ sm: hết mức ép ngang thì cắt "…" (tên đủ ở title và ở lá phóng to); clip-margin giữ dấu trên chữ hoa */
+.mc-name span.is-clip { overflow: clip; overflow-clip-margin: 0.6em; text-overflow: ellipsis; }
+/* bậc co sẵn bằng CSS (khi chưa đo được); fitCards() ép ngang (≥ 0,55) rồi mới giảm cỡ chữ */
 .mc-name.is-long span { font-stretch: 70%; }
 .mc-name.is-xlong span { font-stretch: 62.5%; }
 
@@ -327,9 +329,9 @@
   overflow: clip;
   overflow-clip-margin: calc(0.6 * var(--u));
   font-size: calc(var(--fs, 1.5) * var(--u));
-  line-height: calc(var(--fs, 1.5) * 1.07 * var(--u));
+  line-height: calc(var(--fs, 1.5) * var(--lh, 1.07) * var(--u));
   text-box: trim-start cap alphabetic;
-  font-stretch: 90%;
+  font-stretch: var(--st, 90%);
 }
 .mc-scale {
   position: absolute;
@@ -371,6 +373,10 @@
   line-height: 1;
   text-box: trim-both cap alphabetic;
   white-space: nowrap; /* không overflow:hidden: hộp đã cắt sát chữ hoa, cắt nữa sẽ mất dấu tiếng Việt */
+  right: auto;
+  width: max-content;
+  transform-origin: 0 100%;
+  transform: scaleX(var(--sx, 1)); /* fitCards: ép ngang ≥ 0,55 rồi mới giảm cỡ, không bao giờ tràn */
 }
 /* chữ hiệu ứng: đỉnh chữ hoa dòng đầu 67,42, đáy 78,0 (trên vạch 78,19). Cỡ theo bậc EFF_STEPS (--fs, mm), cách dòng = cỡ × 1,07 */
 .mc-eff {
@@ -380,9 +386,9 @@
   overflow: clip;
   overflow-clip-margin: calc(0.6 * var(--u));
   font-size: calc(var(--fs, 1.83) * var(--u));
-  line-height: calc(var(--fs, 1.83) * 1.07 * var(--u));
+  line-height: calc(var(--fs, 1.83) * var(--lh, 1.07) * var(--u));
   text-box: trim-start cap alphabetic;
-  font-stretch: 90%;
+  font-stretch: var(--st, 90%);
   text-align: justify;
   hyphens: auto;
 }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Kiểm chữ toàn kho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1600px; margin: 0 auto; }
+    #sum { font: 800 16px var(--font-body); color: var(--gold-hi); }
+    #md { white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; background: rgba(0,0,0,.3); padding: 12px; border-radius: 8px; max-height: 60vh; overflow: auto; }
+    #board { display: flex; flex-wrap: wrap; gap: 10px; --card-lg: 300px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:32px">Kiểm chữ toàn kho</h1>
+    <p id="sum">Đang vẽ và đo…</p>
+    <pre id="md"></pre>
+    <div id="board"></div>
+  </main>
+  <script type="module" src="./text-audit.ts"></script>
+</body>
+</html>
