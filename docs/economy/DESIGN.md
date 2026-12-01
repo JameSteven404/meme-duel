@@ -196,7 +196,7 @@ toast(settlementText(r)); // "+20 👍 Like · +40 XP Pass" hoặc lý do không
 
 - `matchId` phải giống nhau mỗi lần báo cùng một ván và khác giữa các ván: bot dùng `bot-${seed}-${Date.now()}`, mạng dùng mã phòng + seed.
 - Hook áp mọi giới hạn ở mục 2.1. Bản thuần `settleMatch(state, end, now)` dùng cho test.
-- Đã nhắn phiên demo-bot và phiên netplay cách gọi (2026-12-01). Nhiệm vụ theo sự kiện engine (triệu hồi Link, kích hoạt bẫy…) vẫn để sau: khi engine phát thì gọi `track`.
+- Đã gắn: ván bot ở `design/play.ts` (136888a, matchId `bot-${seed}`, seed = Date.now()), ván mạng ở `design/net-lobby.ts` (a565e50, matchId do host sinh và gửi cho khách). Nhiệm vụ theo sự kiện engine (triệu hồi Link, kích hoạt bẫy…) vẫn để sau: khi engine phát thì gọi `track`.
 
 ## 9. Chỗ khác với `docs/gacha/DESIGN.md`
 
@@ -217,6 +217,6 @@ Màn gacha riêng (`design/gacha/`) vẫn đọc `likes` trong save của nó. S
 
 - Hiển thị cosmetic trong trận / trang chủ (`state.equipped`).
 - Nhiệm vụ cần sự kiện engine.
-- Gọi hook kết thúc trận trong `play.html` (phiên demo-bot, đã nhắn). Netplay đã gắn ở a565e50 (`design/net-lobby.ts`, matchId do host sinh và gửi cho khách).
+- Nút đầu hàng ở ván bot (`play.html` chưa có, nên chưa truyền `resignedBy`).
 - So hash nhật ký trận giữa hai máy PeerJS.
 - Hoàn Bụi khi cân bằng lại lá (bài học từ banlist của Master Duel): khi nerf lá nào thì cho phá bản đã có với giá chế đầy đủ trong 2 tuần.
