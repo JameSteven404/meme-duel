@@ -102,6 +102,23 @@ Mọi dòng dưới đây thuộc phiên **card-expansion**. **Trạng thái: đ
 - **Sót 1 chỗ** (không phải trùng lặp): bảng action engine, dòng `coinFlip`, câu "để trigger nghe (X4)" phải là LC4. X4 hiện là "Chân Phải của Kẻ Nhảy Múa".
 - 19 cặp của lượt 1 vẫn mở: `card-list-v1.md` chưa đổi.
 
+## Lượt 3 — expansion-02.md (31 lá PN1–PN31, commit cb52984)
+
+So với 292 lá trước đó và trong nội bộ file. Script (323 lá, 323 id khác nhau): không có tên trùng y hệt; chỉ có "Rickroll" nằm trong "Chống Rickroll". **Không thấy meme gốc nào trùng cụm đã khoá.** Còn 3 cặp hiệu ứng, đều thuộc phiên card-expansion.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 32 | AH-01 Ai hỏi? | PN21 À Ra Thế | c (cùng hệ: khi triệu hồi, chọn lá úp của đối thủ và khoá không cho kích hoạt; AH-01 khoá lâu hơn) | Đổi PN21: khi được triệu hồi, xem mọi lá úp của đối thủ; không khoá | vừa | card-expansion |
+| 33 | AH-05 Ủa alo? | PN18 Ta Đã Tới | c (tự triệu hồi từ tay khi bạn không có quái; PN18 trung lập, điều kiện rộng hơn và thêm khoá Bẫy nên hơn hẳn AH-05). So theo chữ trong card-list-v1; balance đang chỉnh | Đổi PN18: khi được triệu hồi thường, lượt này đối thủ không thể kích hoạt Bẫy khi quái của bạn tấn công; bỏ vế tự triệu hồi | vừa | card-expansion |
+| 34 | PN3 Tam Giác Biết Tuốt | PN16 Mở Cửa, FBI Đây! | c (xem tay, gửi 1 lá xuống mộ); PN16 còn cùng điều kiện với AH-19 | Đổi PN16: khi đối thủ thêm lá từ bộ lên tay lần thứ 2 trong lượt, loại bỏ úp lá vừa thêm tới End Phase ("niêm phong tang vật") | vừa | card-expansion |
+
+**Chấp nhận được:** PN25 với Q6 (khắc chế có chủ đích); PN13 "dép lào" với BR-13 (khác meme); PN19 với LK-02 và LK-07 (chia đôi sát thương, không phản hết); PN2 với LK-12 (đổi mục tiêu, không vô hiệu); PN4 với BR-07 và BR-10 (khoá tấn công, mức thấp); PN13 với N13 (phá và gây nửa ATK, mức thấp); PN29 với TT-18 (cùng là cái tát, khác meme); PN5 / PN15 / PN28 cùng chữ "gạch".
+**Gợi ý nhỏ:** bỏ "Tiếng chó" khỏi cột meme gốc của PN23 vì PN6 đã dùng ý chó sủa.
+
+## Tình trạng lượt 1
+
+`docs/balance/changelog.md` (file chưa commit của phiên balance) ghi đã đổi nhiều lá theo các cặp lượt 1. `card-list-v1.md` chưa đổi, nên chưa đóng cặp nào; sẽ quét lại khi file này được cập nhật.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) và `expansion-01.md` (127 lá), tổng 292 lá.
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá) và `expansion-02.md` (31 lá, PN1–PN31), tổng 323 lá.
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -331,3 +331,34 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Sinh viên thực tập [KĐ] | LC3 | Thực Tập Sinh Tập Đoàn | Sinh Viên × Tổng Tài | expansion-01.md |
 | Bình luận dạo kiểu Brainrot [KĐ] | LC4 | Brainrot Bàn Phím | Brainrot × Cà Khịa | expansion-01.md |
 | Sinh viên ở trọ nuôi mèo [KĐ] | LC5 | Sinh Viên Nuôi Mèo | Sinh Viên × Mèo | expansion-01.md |
+| Lá chế "OK. — kích hoạt khi bạn không còn gì để nói" [P1]. *Chỉ lấy chữ "OK", không vẽ nhân vật anime.* | PN1 | OK. | Ai Hỏi | expansion-02.md |
+| Lá chế "Deflect", hình mũi tên bật lại qua gương [P1] | PN2 | Đỡ Đòn Đẩy Hướng | Lật Kèo | expansion-02.md |
+| Lá chế "Card Killer", hình con mắt trên kim tự tháp [P1] | PN3 | Tam Giác Biết Tuốt | Trung lập | expansion-02.md |
+| Lá chế "Keo 502 — làm sạch mắt" [P1] *(không dùng tên thương hiệu)* | PN4 | Keo Dán Mắt | Trung lập | expansion-02.md |
+| Lá chế "Indestructible Nokia" [P1]. Vẽ máy cục gạch chung chung, không logo. | PN5 | Điện Thoại Cục Gạch Bất Tử | Hội AE | expansion-02.md |
+| Lá chế "Cấm sủa bậy — khu vực không dành cho chó" [P1] | PN6 | Cấm Sủa Bậy | Ai Hỏi | expansion-02.md |
+| Lá chế "Rơi não — bạn làm rớt não nè" [P1] | PN7 | Rơi Não | Toang | expansion-02.md |
+| Lá chế "Né cực mạnh" [P1] | PN8 | Né Cực Mạnh | Lật Kèo | expansion-02.md |
+| Lá chế "Forget", hình chiếc bút xoá trí nhớ trong phim [P1] *(chỉ lấy ý "xoá ký ức", không dùng hình phim)* | PN9 | Xoá Ký Ức | Trung lập | expansion-02.md |
+| "Take this L" [P1] | PN10 | Cầm Chữ L Về | Cà Khịa | expansion-02.md |
+| Lá chế "Vua Lì Đòn" [P1] | PN11 | Vua Lì Đòn | Lật Kèo | expansion-02.md |
+| Sticker gấu trắng cầm rìu "Thì ra mày chọn cái chết" [P1] | PN12 | Thì Ra Mày Chọn Cái Chết | Cà Khịa | expansion-02.md |
+| Lá chế fusion "Thắt lưng dép lào", tuyệt chiêu của phụ huynh Việt [P1] | PN13 | Thắt Lưng Và Dép Lào | Cà Khịa × Toang | expansion-02.md |
+| Lá chế "Thượng phương bảo kiếm" [P1] | PN14 | Thượng Phương Bảo Kiếm | Trung lập | expansion-02.md |
+| Lá chế "Gạch VN siêu cấp", "Hàng Việt Nam chất lượng cao" [P1] | PN15 | Gạch Việt Nam Chất Lượng Cao | Hội AE | expansion-02.md |
+| Lá chế "Super FBI Card", "Đội cứu viện FBI" (meme "FBI open up!") [P1] | PN16 | Mở Cửa, FBI Đây! | Trung lập | expansion-02.md |
+| Lá chế "Meme War", hình bom nguyên tử [P1] | PN17 | Chiến Tranh Meme | Trung lập | expansion-02.md |
+| Lá chế "I have arrived — enter da chat like a boss" [P1] | PN18 | Ta Đã Tới | Trung lập | expansion-02.md |
+| Lá chế "Phản Dame" [P1] *(khác Uno Reverse: chia đôi, không trả hết)* | PN19 | Phản Dame | Lật Kèo | expansion-02.md |
+| Lá chế "Thức tỉnh đê" [P1] | PN20 | Thức Tỉnh Đê | Toang | expansion-02.md |
+| Lá chế "I See — dùng khi bạn hiểu ra điều gì đó" [P1] | PN21 | À Ra Thế | Ai Hỏi | expansion-02.md |
+| Câu "You've activated my trap card!" (meme từ một series chế nhại hoạt hình Yu-Gi-Oh) [P1]. *Chỉ dùng câu nói.* | PN22 | Mày Đã Kích Hoạt Bài Bẫy Của Tao! | Trung lập | expansion-02.md |
+| Lá chế "Bảo vệ chính tả", "Tiếng chó" (dùng khi ai viết sai chính tả) [P1] | PN23 | Bảo Vệ Chính Tả | Ai Hỏi | expansion-02.md |
+| Lá chế "Giải trừ CẤM BÀI" [P1] *(lá khắc chế hệ Ai Hỏi)* | PN24 | Giải Trừ Cấm Bài | Trung lập | expansion-02.md |
+| Lá chế "Rick Roll Protection", "Un-Rick Roll" [P1] | PN25 | Chống Rickroll | Trung lập | expansion-02.md |
+| Câu "You shall not pass!" [P1] *(chỉ dùng câu nói, không vẽ nhân vật)* | PN26 | Ngươi Không Được Qua! | Trung lập | expansion-02.md |
+| Câu "I have the high ground" [P1] *(chỉ dùng câu nói)* | PN27 | Lợi Thế Địa Hình | Trung lập | expansion-02.md |
+| Lá chế "Im mồm đi, tao đang xây lâu đài tình ái" [P1] | PN28 | Lâu Đài Tình Ái | Tổng Tài | expansion-02.md |
+| Lá chế "Bạt tai thập bát chưởng" [P1] *(không dùng ảnh người thật trên lá gốc)* | PN29 | Bạt Tai Thập Bát Chưởng | Cà Khịa | expansion-02.md |
+| Lá chế "IQ căng cực" [P1] *(không dùng ảnh người thật)* | PN30 | IQ Căng Cực | Sinh Viên | expansion-02.md |
+| Lá chế "Save về điện thoại" (thấy ảnh hay là lưu lại) [P1] | PN31 | Lưu Về Máy | Sinh Viên | expansion-02.md |
