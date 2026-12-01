@@ -547,6 +547,29 @@ Commit f1da230 (thêm 54 lá `X22-…` cho 9 hệ) ghi đè `expansion-22.md`, v
 
 **Chưa quét:** `expansion-27.md` Minecraft & Roblox (f3d4b52, commit vào trong lúc quét lượt này).
 
+## Lượt 26 — 105 lá mới
+
+Gồm `expansion-ce1.md` (54), 500BRO mở rộng 5B23–5B29 và 5B-E6 (8), ACN23–ACN30 (8), RL23–RL30 (8), `expansion-27.md` Minecraft & Roblox (27). Registry đủ 1182 lá, 1182 id khác nhau. Script: không tên mới nào trùng y hệt tên cũ. Đọc tay trên tên, loại và hiệu ứng. MC6 dùng meme Creeper như CP48 và có ghi liên kết. Các cặp "SỰ CỐ", "chưa quét" ở trên là lịch sử: 54 lá CE1 và các phần mở rộng đã quét ở lượt này.
+
+**Đối chiếu `NUMBERS.md` (992082b):** số và nội dung của mọi file đều khớp bảng. Số 25 và 29 mới giữ chỗ, chưa có file; `expansion-28.md` đang viết, chưa có lá.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 104 | DO10 Cỗ Máy Thời Gian | CE1-SV1 Thi Xong Quên Sạch | c (xáo tối đa 3 lá từ mộ mình vào bộ, bốc 1) | Bỏ 1 Tín chỉ: xáo tối đa 3 lá trong mộ đối thủ vào bộ của họ ("quên sạch") | vừa | card-expansion |
+| 105 | TT-15 Ký Séc | CE1-TT6 Ký Séc Trắng | a, b, c (cùng meme séc, tên chứa nhau, trả LP phá 1 lá) | Nếu TT-15 yếu thì để balance chỉnh TT-15. Đổi CE1-TT6 thành "Bồi Thường Gấp Mười": khi Phép/Bẫy của bạn bị đối thủ phá, họ mất 800 LP và bạn hồi 800 | cao | card-expansion |
+| 106 | HY12 Thua 50/50 Cho Bailu Rồi | CE1-CKG2 Hẳn Là Tin | c (đối thủ tìm bài thì bạn bốc 1, thêm phần thưởng theo hệ) | Khi đối thủ thêm lá lên tay bằng hiệu ứng: gắn lá trên cùng bộ của bạn vào một quái Xyz CKG; nếu không có thì triệu hồi 1 Token Gà Chiên | cao | card-expansion |
+| 107 | NG-E3 Vua Kẹo | CE1-NG-E1 Đám Cưới Kẹo Ngọt | c (cùng hệ, dạng Fusion: phá mọi Token Kẹo, mỗi token gây sát thương) | Khi được Fusion Summon: không phá token; bạn bốc 1 lá cho mỗi Token Kẹo trên sân đối thủ, tối đa 2 | vừa | card-expansion |
+| 108 | F1-E2 Pit Crew Hai Giây | CE1-F1-5 Pit Stop 1.8 Giây | a, c (cùng meme pit stop kỷ lục; trả quái F1 về tay rồi gọi lại ngay) | Chọn 1 quái F1: bỏ hết counter Vòng trên Lốp nó đang mang ("lốp mới"), lượt này nó +300 ATK | cao | card-expansion |
+| 109 | AH-01 Ai hỏi? | 5B27 Bác Sĩ TheAnh96 Bắt Bệnh | c (chọn lá úp của đối thủ, Bẫy thì khoá kích hoạt; lỗi đã sửa ở cặp 32 và 77) | Bỏ vế khoá: nếu là Bẫy của đối thủ, đặt 1 C4 lên nó. Giữ vế quái úp của bạn | vừa | 500bro |
+| 110 | PT12 Ghi Âm Thử Giọng Hát… | ACN30 Tại Sao Tôi Bán Kênh ACN? | c (mất 1000 LP, bốc 2; ACN30 không giới hạn 1 lần/lượt; lỗi đã sửa ở cặp 70) | Gửi 1 quái ACN từ tay hoặc sân xuống mộ ("bán kênh"): bốc 2. 1 lần/lượt | cao | acn |
+| 111 | LK-20 Đừng tưởng bở | RL25 Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu… | c (đối thủ triệu hồi đặc biệt từ 2 lần thì loại 1 quái trong đó) | Tới hết lượt kế tiếp, các quái đó không thể dùng làm nguyên liệu ("bay màu khỏi đề xuất") | vừa | acn |
+
+**Điểm không nhất quán (không phải trùng lặp):** MC20 dùng tên "Steal a Brainrot", trong khi `expansion-01.md` đã loại tên này vì là một game Roblox đang dính kiện. Phiên acn nên xác nhận lại với người dùng.
+**Mức thấp:** 5B26 với ACN5 (xem và xếp lại 3 lá đầu bộ đối thủ); CE1-TT2 với TT-04; CE1-MM5 và MC5 thêm lá chặn đòn hoặc sát thương (cùng CP32, BR-17, PT14: không nên thêm); CE1-CKG3 thêm lá soi lá úp; CE1-MX1 với DD5 và PN5; CE1-VT2 với MX13; MC19 với Q18; ACN27 với JJ23 và PK12.
+**So tên:** "Ký Séc" nằm trong "Ký Séc Trắng"; "Tộc Trưởng" (MX-E4) nằm trong tên 5 lá CE1-MX; "Chuồng Gà" (CE1-CKG5) nằm trong tên 5B17; "KIM CƯƠNG" (MC11) nằm trong tên RL27.
+
+**Còn mở 12 cặp: 100–103 (Truyện Tranh) và 104–111.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

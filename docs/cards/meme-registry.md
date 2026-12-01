@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), tổng 1077 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-ce1.md` (54 lá: CE1-…), tổng 1182 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1117,3 +1117,108 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Danh sách fanpage truyện tranh Việt (Vietcetera/BlogAnChoi): https://www.pinterest.com/quynhhoa010606/comic/ *(bảng ghim)* | TB-E4 | Hội Fanpage Truyện Tranh Việt | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
 | "Những câu chuyện ngắn của con mèo đen tên Mốc và đồng bọn của nó": https://www.pinterest.com/pin/659777414153017277/ | TB-E5 | Mèo Mốc Và Đồng Bọn | Thỏ Bảy Màu & Truyện Tranh | expansion-26.md |
 | "Eevee memes": https://www.pinterest.com/pin/eevee-memes--140806230453696/ | PK22 | Eevee | Pokémon | expansion-22.md |
+| Video "VALORANT CÙNG TAM THÁI TỬ REFUND RAMBO DEV NHISM" và series "Tam Thái Tử" trên kênh Bomman [N10] | 5B23 | Tam Thái Tử | 500BRO | expansion-14.md |
+| Video "35 TUỔI NHƯNG CÁC THÁI TỬ KHÔNG CHO NGHỈ HƯU..." [N10] | 5B24 | 35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu | 500BRO | expansion-14.md |
+| Video "IGL BOMMAN CALL TEAM NHƯ VCT ĐƯA TỨ ĐẠI ÁC NHÂN ĐẾN VỚI CHIẾN THẮNG" [N10]; Bomman làm IGL đội CS [N2] | 5B25 | IGL Bomman Call Team | 500BRO | expansion-14.md |
+| Series "PHÂN TÍCH DEMO" (Vitality, NaVi…) trên kênh Bomman [N10] | 5B26 | Phân Tích Demo | 500BRO | expansion-14.md |
+| Video "Bác Sĩ TheAnh96 Bắt Bệnh Bomman Không Trượt Phát nào!!!" [N10] | 5B27 | Bác Sĩ TheAnh96 Bắt Bệnh | 500BRO | expansion-14.md |
+| Video "BUỔI HỌC TIẾNG ANH THỨ 2: LOẠN LẠC CÙNG TAM THÁI TỬ" [N10] | 5B28 | Buổi Học Tiếng Anh Loạn Lạc | 500BRO | expansion-14.md |
+| Video "MỆT NÃO VỚI EM BẮP 0/11/1 VÀ MÀN COMEBACK KHÔNG TƯỞNG" (chỉ số lấy theo KDA 0/11/1) [N10] | 5B29 | 0/11/1 Rồi Comeback | 500BRO | expansion-14.md |
+| Video "BOMMAN SUÝT HÓA ĐIÊN KHI CHƠI CÙNG TỨ ĐẠI ÁC NHÂN" và "IGL BOMMAN CALL TEAM… TỨ ĐẠI ÁC NHÂN" [N10] | 5B-E6 | Tứ Đại Ác Nhân | 500BRO | expansion-14.md |
+| https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn) | ACN23 | Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25 | ACN | expansion-16.md |
+| https://www.youtube.com/watch?v=N6gZWu9uIvU (585 nghìn) | ACN24 | Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12 | ACN | expansion-16.md |
+| Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn) | ACN25 | Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt) | ACN | expansion-16.md |
+| Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo | ACN26 | Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này | ACN | expansion-16.md |
+| https://www.youtube.com/watch?v=06wVnpK24UQ (1,05 triệu). *Không nêu tên người hack.* | ACN27 | Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi | ACN | expansion-16.md |
+| Video collab vẽ trốn tìm với các hoạ sĩ: https://www.youtube.com/watch?v=oOcPsIcF8q4 | ACN28 | Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ | ACN | expansion-16.md |
+| https://www.youtube.com/watch?v=5J28yQ99Qns | ACN29 | Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã | ACN | expansion-16.md |
+| https://www.youtube.com/watch?v=S5P9wUQaWzI (895 nghìn) | ACN30 | Tại Sao Tôi Bán Kênh ACN? | ACN | expansion-16.md |
+| https://www.youtube.com/watch?v=iI36wE6tBcQ (533 nghìn) | RL23 | Tiktok Lại Chứng Nào Tật Nấy… | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=c1SkFu5cgKE (798 nghìn) | RL24 | Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=gERhffKusEY (725 nghìn) | RL25 | Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen) | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=dwB72ctyCCw (553 nghìn) | RL26 | Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=u2Ko48vXn0Q (440 nghìn) | RL27 | Những Khoảnh Khắc Cũ Nhưng Kim Cương | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=j3LyjX8yZRE | RL28 | Chúng Tôi Đơn Giản Là Phân Giải 144p | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=dvseILDiayw · "Đồ Án Thất Nghiệp": https://www.youtube.com/watch?v=F2vAO-xdYSU | RL29 | Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=NJG2Yv3PWrc (645 nghìn) | RL30 | Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên) | Lướt Reels | expansion-20.md |
+| Câu "I… am Steve" của Jack Black trong teaser *A Minecraft Movie* (9/2024) [K1] · ảnh: teaser chính thức https://www.youtube.com/watch?v=PE2YZhcC4NY | MC1 | Tôi… Là Steve | Minecraft & Roblox | expansion-27.md |
+| Câu "Chicken jockey!" trong *A Minecraft Movie* (2025), khán giả hò hét trong rạp [K2] · ảnh: clip chính thức Warner Bros. https://www.youtube.com/watch?v=EY4h38NaXwU | MC2 | Chicken Jockey! | Minecraft & Roblox | expansion-27.md |
+| Câu "Flint and steel!" trong *A Minecraft Movie* [K3] · ảnh: https://www.youtube.com/watch?v=lVFPxFvg2x4 | MC3 | Đá Lửa Và Thép! | Minecraft & Roblox | expansion-27.md |
+| Câu "The Nether" của Steve trong phim [K3] · ảnh: https://www.youtube.com/watch?v=xkmp-oslL08 | MC4 | Đây Là… Nether | Minecraft & Roblox | expansion-27.md |
+| Câu "Water bucket… release!" trong phim [K3], và kỹ thuật "MLG water bucket" đáp đất bằng xô nước [KĐ] · ảnh: https://www.youtube.com/watch?v=xOtO3IvjpW0 | MC5 | Xô Nước… THẢ! | Minecraft & Roblox | expansion-27.md |
+| Tiếng xì của Creeper trước khi nổ [KĐ]. Câu "Aw man" đã là CP48, nên lá này chỉ là liên kết · ảnh: https://www.youtube.com/watch?v=nBsc4doOsBw | MC6 | Xìiiii… | Minecraft & Roblox | expansion-27.md |
+| Dòng "Removed Herobrine" lặp lại trong changelog Minecraft nhiều năm [KĐ] · ảnh: https://www.youtube.com/watch?v=AC8gPbqJtwI | MC7 | Đã Xoá Herobrine | Minecraft & Roblox | expansion-27.md |
+| Luật ngầm "đừng nhìn vào mắt Enderman" [KĐ] · ảnh: https://www.youtube.com/watch?v=ZTNxGYSc_H4 | MC8 | Đừng Nhìn Vào Mắt Enderman | Minecraft & Roblox | expansion-27.md |
+| Tiếng "hmm" của dân làng Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=fiwRZ_j61Dc | MC9 | Hừm. (Dân Làng) | Minecraft & Roblox | expansion-27.md |
+| Luật vàng "never dig straight down" của người chơi Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=t7k_5oQvfdQ | MC10 | Đừng Bao Giờ Đào Thẳng Xuống | Minecraft & Roblox | expansion-27.md |
+| Khoảnh khắc hét "Diamonds!" khi đào trúng kim cương [KĐ] · ảnh: https://www.youtube.com/watch?v=XaVDspBuEmM | MC11 | KIM CƯƠNG!! | Minecraft & Roblox | expansion-27.md |
+| Bàn chế tạo 3×3 của Minecraft, có cảnh riêng trong phim [KĐ] · ảnh: https://www.youtube.com/watch?v=9gjKiQUaeFs | MC12 | Bàn Chế Tạo | Minecraft & Roblox | expansion-27.md |
+| Bài hát "Steve's Lava Chicken" của Jack Black trong phim, viral 2025 [K3] (không dùng lời bài hát) · ảnh: MV chính thức https://www.youtube.com/watch?v=41O_MydqxTU | MC13 | Gà Dung Nham | Minecraft & Roblox | expansion-27.md |
+| Trope "nhà đất của noob" (noob vs pro) [KĐ] · ảnh: https://www.youtube.com/watch?v=GhZn5-eJp0Q | MC14 | Nhà Đất Của Noob | Minecraft & Roblox | expansion-27.md |
+| Vật Tổ Bất Tử của Minecraft, kèm meme "totem pop" [KĐ] · ảnh: https://www.youtube.com/watch?v=VHrxX5fwMxA | MC15 | Vật Tổ Bất Tử | Minecraft & Roblox | expansion-27.md |
+| Tiếng chết "oof" của Roblox, bị gỡ 26/7/2022 vì bản quyền rồi quay lại [K4] · ảnh: https://www.youtube.com/watch?v=3w-2gUSus34 | MC16 | Oof | Minecraft & Roblox | expansion-27.md |
+| Avatar mặc định đầu vàng áo xanh của Roblox, biểu tượng "noob" [KĐ] · ảnh: https://www.youtube.com/watch?v=8K2XQ-iwsF0 | MC17 | Noob Vàng | Minecraft & Roblox | expansion-27.md |
+| Kiểu tóc mặc định "bacon hair" của avatar Roblox mới [KĐ] · ảnh: https://www.youtube.com/watch?v=4WaHYriJNmU | MC18 | Tóc Thịt Xông Khói | Minecraft & Roblox | expansion-27.md |
+| Game Roblox *Grow a Garden* (2025), từng vượt 21 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=kaq_2zAMKUw | MC19 | Grow a Garden | Minecraft & Roblox | expansion-27.md |
+| Game Roblox *Steal a Brainrot* (2025), đỉnh 25,4 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=6jEPhI4ZpTg | MC20 | Steal a Brainrot | Minecraft & Roblox | expansion-27.md |
+| Sự kiện "Admin Abuse" ngày 23/8/2025 giữa Grow a Garden và Steal a Brainrot [R1] · ảnh: https://www.youtube.com/watch?v=M-ctcUV6nSw | MC21 | Admin Abuse | Minecraft & Roblox | expansion-27.md |
+| Thể loại *obby* (vượt chướng ngại vật) của Roblox [KĐ] · ảnh: https://www.youtube.com/watch?v=_KZc9OmYVGw | MC22 | Obby | Minecraft & Roblox | expansion-27.md |
+| Công thức Golem Sắt: 4 khối sắt + bí ngô [KĐ] · ảnh: https://www.youtube.com/watch?v=gTpKcXUHpUE | MC-E1 | Golem Sắt | Minecraft & Roblox | expansion-27.md |
+| Công thức Wither: 3 đầu lâu + 4 cát linh hồn; boss nổ lớn khi vừa sinh ra [KĐ] · ảnh: https://www.youtube.com/watch?v=lIKtP3Ux2M0 | MC-E2 | Wither | Minecraft & Roblox | expansion-27.md |
+| Công thức Người Tuyết: 2 khối tuyết + bí ngô [KĐ] · ảnh: https://www.youtube.com/watch?v=EwfkD9NHbe4 | MC-E3 | Người Tuyết | Minecraft & Roblox | expansion-27.md |
+| Boss cuối Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=pMCDQ6YXo6U | MC-E4 | Rồng Ender | Minecraft & Roblox | expansion-27.md |
+| Roblox đạt 47,3 triệu người chơi cùng lúc, hơn cả Steam (23/8/2025) [R1] · ảnh: https://www.youtube.com/watch?v=Io0pzcZiVqI | MC-E5 | Server 47 Triệu Người | Minecraft & Roblox | expansion-27.md |
+| Hải ly đội mũ cầm súng nước, nhân vật Brainrot [KĐ] | CE1-BR1 | Bobrito Bandito | Mở rộng CE1 | expansion-ce1.md |
+| Đười ươi thân quả dứa [KĐ] | CE1-BR2 | Orangutini Ananassini | Mở rộng CE1 | expansion-ce1.md |
+| Nhân vật Brainrot tiếng nổ "baraboom" [KĐ] | CE1-BR3 | Tric Trac Baraboom | Mở rộng CE1 | expansion-ce1.md |
+| Nhân vật Brainrot lặp âm "din din" [KĐ] | CE1-BR4 | Udin Din Din Din Dun | Mở rộng CE1 | expansion-ce1.md |
+| Trò chơi "Steal a Brainrot" trên Roblox [KĐ] | CE1-BR5 | Trộm Brainrot | Mở rộng CE1 | expansion-ce1.md |
+| Video "tiến hoá" nhân vật Brainrot [KĐ] | CE1-BR6 | Brainrot Tiến Hoá | Mở rộng CE1 | expansion-ce1.md |
+| Mèo nhảy theo nhạc "Chipi chipi chapa chapa" [KĐ] | CE1-MM1 | Chipi Chipi Chapa Chapa | Mở rộng CE1 | expansion-ce1.md |
+| Mèo nhảy cẫng "happy happy happy" [KĐ] | CE1-MM2 | Happy Happy Happy | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh mèo lườm nguýt (side-eye cat) [KĐ] | CE1-MM3 | Mèo Lườm | Mở rộng CE1 | expansion-ce1.md |
+| Mèo ngồi thu mình như ổ bánh mì (cat loaf) [KĐ] | CE1-MM4 | Mèo Ổ Bánh Mì | Mở rộng CE1 | expansion-ce1.md |
+| Mê tín mèo đen đi ngang đường [KĐ] | CE1-MM5 | Mèo Đen Đi Ngang Đường | Mở rộng CE1 | expansion-ce1.md |
+| Mèo béo chiếm ghế văn phòng [KĐ] | CE1-MM-E1 | Mèo Chonky Ngồi Lên Ghế Sếp | Mở rộng CE1 | expansion-ce1.md |
+| "Thi xong là quên sạch" [KĐ] | CE1-SV1 | Thi Xong Quên Sạch | Mở rộng CE1 | expansion-ce1.md |
+| Nỗi sợ điểm F [KĐ] | CE1-SV2 | Điểm F Đỏ Chót | Mở rộng CE1 | expansion-ce1.md |
+| Đi học muộn bị lớp trưởng ghi tên [KĐ] | CE1-SV3 | Đi Học Muộn Bị Ghi Tên | Mở rộng CE1 | expansion-ce1.md |
+| Xin cô chậm lại cho chép kịp [KĐ] | CE1-SV4 | Cô Ơi Cho Em Chép Kịp | Mở rộng CE1 | expansion-ce1.md |
+| Meme làm đồ án nhóm chỉ một người làm [KĐ] | CE1-SV-E1 | Đồ Án Nhóm Một Người Gánh | Mở rộng CE1 | expansion-ce1.md |
+| Vai trò lớp trưởng [KĐ] | CE1-SV-E2 | Lớp Trưởng | Mở rộng CE1 | expansion-ce1.md |
+| Trope nữ chính mới vào làm thư ký [KĐ] | CE1-TT1 | Thư Ký Mới Vào Làm | Mở rộng CE1 | expansion-ce1.md |
+| Câu thoại tổng tài kinh điển [KĐ] | CE1-TT2 | Người Phụ Nữ Của Tôi, Ai Dám Động? | Mở rộng CE1 | expansion-ce1.md |
+| Biến thể câu "Nữ nhân, cô đã thành công…" [KĐ] | CE1-TT3 | Cô Đã Thành Công Chọc Giận Tôi | Mở rộng CE1 | expansion-ce1.md |
+| Trope phim ngắn "mang thai bỏ trốn" [KĐ] | CE1-TT4 | Mang Thai Bỏ Trốn | Mở rộng CE1 | expansion-ce1.md |
+| Cảnh tổng tài hôn trán nữ chính [KĐ] | CE1-TT5 | Hôn Trán | Mở rộng CE1 | expansion-ce1.md |
+| Tổng tài đưa séc khống [KĐ] | CE1-TT6 | Ký Séc Trắng | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh đội mũ bảo hiểm hồng: https://www.pinterest.com/pin/1101693127589647297/ | CE1-MX1 | Tộc Trưởng Đội Mũ Bảo Hiểm Hồng | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh nhảy dù có chữ LOVE: https://www.pinterest.com/pin/1049479519414796126/ | CE1-MX2 | Tộc Trưởng Nhảy Dù | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh kéo violin bên tai: https://www.pinterest.com/pin/1073897473662198725/ | CE1-MX3 | Tộc Trưởng Kéo Violin | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh cosplay đô đốc tóc trắng: https://www.pinterest.com/pin/1003036148277499922/ | CE1-MX4 | Tộc Trưởng Cosplay Đô Đốc | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh đứng ngại ngùng: https://www.pinterest.com/pin/798403840195631490/ | CE1-MX5 | Tộc Trưởng Tự Ti Với Hình Ảnh | Mở rộng CE1 | expansion-ce1.md |
+| Các buổi live xuyên đêm [KĐ] | CE1-MX-E1 | Buổi Live 24 Giờ | Mở rộng CE1 | expansion-ce1.md |
+| Clip nhảy kiểu nhân vật Jett: https://www.pinterest.com/pin/984036587336823154/ | CE1-CKG1 | Jett Trần Dance | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh "Hẳn là tin": https://www.pinterest.com/pin/1031113277171306622/ | CE1-CKG2 | Hẳn Là Tin | Mở rộng CE1 | expansion-ce1.md |
+| Ảnh "Bạn đã đoán đúng": https://www.pinterest.com/pin/1031113277171306629/ | CE1-CKG3 | Bạn Đã Đoán Đúng | Mở rộng CE1 | expansion-ce1.md |
+| Stream Valorant của nhóm [KĐ] | CE1-CKG4 | Gánh Team Valorant | Mở rộng CE1 | expansion-ce1.md |
+| Tên nhóm "Chicken Gang" [KĐ] | CE1-CKG5 | Chuồng Gà | Mở rộng CE1 | expansion-ce1.md |
+| Chơi chữ "gà chiên" của Chicken Gang [KĐ] | CE1-CKG-E1 | Gà Chiên Vàng | Mở rộng CE1 | expansion-ce1.md |
+| Bài hát "Gummy Bear" lan khắp mạng [KĐ] | CE1-NG1 | I'm A Gummy Bear | Mở rộng CE1 | expansion-ce1.md |
+| Câu mời mọc "ăn kẹo không anh?" [KĐ] | CE1-NG2 | Ăn Kẹo Không Anh? | Mở rộng CE1 | expansion-ce1.md |
+| Meme người độc thân tự mua socola Valentine [KĐ] | CE1-NG3 | Socola Valentine Tự Mua | Mở rộng CE1 | expansion-ce1.md |
+| Kẹo mút to [KĐ] | CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Mở rộng CE1 | expansion-ce1.md |
+| Biểu tượng tim đập trong meme thả thính [KĐ] | CE1-NG5 | Tim Đập Thình Thịch | Mở rộng CE1 | expansion-ce1.md |
+| Cái kết ngọt ngào sau "cẩu lương" [KĐ] | CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Mở rộng CE1 | expansion-ce1.md |
+| Câu radio mừng chiến thắng của kỹ sư Mercedes [KĐ] | CE1-F1-1 | Get In There, Lewis! | Mở rộng CE1 | expansion-ce1.md |
+| Câu radio "Valtteri, it's James" [KĐ] | CE1-F1-2 | Valtteri, It's James | Mở rộng CE1 | expansion-ce1.md |
+| Biệt danh "honey badger" của Daniel Ricciardo [KĐ] | CE1-F1-3 | Honey Badger | Mở rộng CE1 | expansion-ce1.md |
+| Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] | CE1-F1-4 | Rain Master | Mở rộng CE1 | expansion-ce1.md |
+| Kỷ lục pit stop dưới 2 giây [KĐ] | CE1-F1-5 | Pit Stop 1.8 Giây | Mở rộng CE1 | expansion-ce1.md |
+| Mỗi đội có hai tay đua [KĐ] | CE1-F1-E1 | Đội Đua Hai Tay Đua | Mở rộng CE1 | expansion-ce1.md |
+| Công trình Minecraft của Pekora, "mộ" cho golem bị bẫy [V2 – TV Tropes Running Gag Hololive] | CE1-VT1 | Pekodam | Mở rộng CE1 | expansion-ce1.md |
+| Korone đổi "DIE DIE DIE" thành "peanuts peanuts" [V2] | CE1-VT2 | Peanuts Peanuts | Mở rộng CE1 | expansion-ce1.md |
+| Okayu "mogu mogu" [KĐ] | CE1-VT3 | Mogu Mogu | Mở rộng CE1 | expansion-ce1.md |
+| Tiếng "WAH" của Ninomae Ina'nis [KĐ] | CE1-VT4 | WAH! | Mở rộng CE1 | expansion-ce1.md |
+| Câu chào "Kikkeriki" của Takanashi Kiara [KĐ] | CE1-VT5 | Kikkeriki | Mở rộng CE1 | expansion-ce1.md |
+| Evil Neuro, "chị em" AI của Neuro-sama [V4] | CE1-VT-E1 | Evil Neuro | Mở rộng CE1 | expansion-ce1.md |
