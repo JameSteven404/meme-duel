@@ -217,6 +217,6 @@ Màn gacha riêng (`design/gacha/`) vẫn đọc `likes` trong save của nó. S
 
 - Hiển thị cosmetic trong trận / trang chủ (`state.equipped`).
 - Nhiệm vụ cần sự kiện engine.
-- Gọi hook kết thúc trận trong `play.html` và netplay (việc của hai phiên đó, đã nhắn).
+- Gọi hook kết thúc trận trong `play.html` (phiên demo-bot, đã nhắn). Netplay đã gắn ở a565e50 (`design/net-lobby.ts`, matchId do host sinh và gửi cho khách).
 - So hash nhật ký trận giữa hai máy PeerJS.
 - Hoàn Bụi khi cân bằng lại lá (bài học từ banlist của Master Duel): khi nerf lá nào thì cho phá bản đã có với giá chế đầy đủ trong 2 tuần.
