@@ -58,7 +58,7 @@ Ngày: 2026-12-01 · Số liệu: `scores-v1.md` · Lý do từng thay đổi: `
 - **Độ bền:** rất cao: Tôi ổn :) bị phá gọi lại quái khác, Chằm Zn hồi sinh từ mộ, Cột sống hồi sinh mỗi lượt, Cứu/Press F.
 - **Vấn đề tìm thấy:** vòng bốc bài. "Toang rồi" bốc mỗi khi vào mộ (kể cả bị gửi từ bộ), "Thôi xong" gửi 3 + bốc 1 vô điều kiện, "Nghỉ việc" gửi 1 quái bốc 2 → bốc 3–5 lá/lượt, đồng thời là bộ máy đào bài cho bộ Phong Ấn. → Toang rồi 1 lần/lượt; Thôi xong chỉ bốc khi có lá Toang; Nghỉ việc 1 lá/lượt.
 - Chằm Zn Cuối Tuần vô hiệu *mọi* hiệu ứng mỗi lượt, chi phí là mộ (thừa) → chỉ hiệu ứng quái, hạ chỉ số. Deadline Vô Tận không có trần ATK → tối đa +1500. Ổn mà :) và Đi làm như đi đày hạ chỉ số.
-- **Buff:** Vô tri, Cuối tháng hết tiền, Cười trong đau khổ, Phòng trọ 8 mét vuông, Mất ngủ.
+- **Buff:** Vô tri, Cuối tháng hết tiền, Quá là mệt mỏi (trước: Cười trong đau khổ), Phòng trọ 8 mét vuông, Mất ngủ.
 - **Khắc chế:** bị Ai Hỏi (Tắt thông báo, Thuê bao quý khách…) và loại bỏ khắc chế; mạnh với Hội AE (trao đổi 1-1 lâu dài).
 
 ## 5. Hội Anh Em — gọi đông, Xyz
