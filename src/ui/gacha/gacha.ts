@@ -56,6 +56,21 @@ export const PACKS: PackDef[] = [
   ...ARCHS.map(([tag, name, hue]) => ({ id: `he:${tag}`, name: `Hệ ${name}`, blurb: `Chỉ lá mang tag ${name}`, hue, filter: (c: GachaCard) => c.tags.includes(tag) })),
 ];
 
+/** Pack cho toàn kho: 1 gói Tổng Hợp + 1 gói cho mỗi hệ đủ lớn (≥ 12 lá), hệ đông lá đứng trước. `PACKS` ở trên giữ cho mã cũ (economy). */
+export function packsFor(catalog: GachaCard[], names: Map<string, string>): PackDef[] {
+  const count = new Map<string, number>();
+  for (const c of catalog) if (c.tags[0]) count.set(c.tags[0], (count.get(c.tags[0]) ?? 0) + 1);
+  const hue = (t: string) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
+  const he = [...count].filter(([t, n]) => n >= 12 && t !== 'phong-an').sort((a, b) => b[1] - a[1]);
+  return [
+    { id: 'all', name: 'Gói Tổng Hợp', blurb: `Cả kho ${catalog.length} lá, mọi hệ`, hue: 42, filter: () => true },
+    ...he.map(([t]) => {
+      const name = names.get(t) ?? t;
+      return { id: `he:${t}`, name: `Hệ ${name}`, blurb: `Chỉ lá hệ ${name}`, hue: hue(t), filter: (c: GachaCard) => c.tags.includes(t) };
+    }),
+  ];
+}
+
 export interface Pull { card: GachaCard; finish: Finish; isNew: boolean }
 
 type Rng = () => number;

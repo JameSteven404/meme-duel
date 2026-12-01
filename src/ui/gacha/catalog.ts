@@ -17,6 +17,8 @@ export interface GachaCard extends CardView {
   rarity: Rarity;
   /** Lý do chọn độ hiếm (hiện trong DESIGN.md và màn bộ sưu tập). */
   why: string;
+  /** Điểm nổi bật đã tính (để chọn lá nâng lên UR cho hệ chưa có UR). */
+  pts?: number;
 }
 
 /** Hệ → tag + thuộc tính + tộc, khớp `ARCH` trong docs/balance/build.mjs (thuộc tính đổi sang tên của labels.ts). */
@@ -49,6 +51,10 @@ const HE: [RegExp, string][] = [
   [/doraemon|túi thần kỳ/i, 'doraemon'],
   [/phong ấn/i, 'phong-an'],
   [/trung lập/i, 'trung-lap'],
+];
+
+const ATTR_VI: [RegExp, string][] = [
+  [/ánh sáng/i, 'light'], [/bóng tối/i, 'dark'], [/lửa/i, 'fire'], [/nước/i, 'water'], [/đất/i, 'earth'], [/gió/i, 'wind'], [/thần/i, 'divine'],
 ];
 
 const clean = (s: string) =>
@@ -109,9 +115,22 @@ type Raw = Omit<GachaCard, 'rarity' | 'why'>;
 export function parseCardMarkdown(md: string, set: string): Raw[] {
   const out: Raw[] = [];
   let section = '';
+  let secTag = '';
+  let secAttr: { attribute: string; race: string } | null = null;
   let cols: string[] | null = null;
   for (const line of md.split(/\r?\n/)) {
-    if (line.startsWith('## ') || line.startsWith('### ')) { if (line.startsWith('## ')) section = line; cols = null; continue; }
+    if (line.startsWith('## ') || line.startsWith('### ')) {
+      if (line.startsWith('## ')) {
+        section = line;
+        // hệ mới (đợt 05+) ghi tag trong tiêu đề: "## 1. Hệ BỘ TỘC MIXI — tag `mixi` (…)" hoặc "## Mèo Meme (`meo`)"
+        secTag = /`([a-z0-9-]+)`/.exec(line)?.[1] ?? '';
+        secAttr = null;
+      }
+      cols = null;
+      continue;
+    }
+    const at = /^\*\*Thuộc tính:\*\*\s*([^·(]+).*?\*\*Tộc:\*\*\s*([^(·]+)/u.exec(line);
+    if (at) { const a = ATTR_VI.find(([re]) => re.test(at[1]!))?.[1]; if (a) secAttr = { attribute: a, race: clean(at[2]!) }; }
     if (!line.startsWith('|')) { cols = null; continue; }
     const cells = line.split('|').slice(1, -1).map((c) => c.trim());
     if (/^-+$/.test(cells[0] ?? '')) continue;
@@ -123,12 +142,12 @@ export function parseCardMarkdown(md: string, set: string): Raw[] {
     const name = clean(get('Tên'));
     const tags = tagsIn(get('Hệ') + ' ' + get('Nối') + ' ' + get('Loại'));
     if (!tags.length || tags[0] === 'trung-lap') {
-      const fromSection = tagsIn(section)[0];
+      const fromSection = secTag || tagsIn(section)[0];
       if (fromSection && !tags.includes(fromSection)) tags.unshift(fromSection);
     }
     if (!tags.length) tags.push('trung-lap');
     const main = tags.find((x) => x !== 'trung-lap') ?? tags[0]!;
-    const a = ARCH[main] ?? ARCH['trung-lap']!;
+    const a = ARCH[main] ?? secAttr ?? ARCH['trung-lap']!;
     let code = clean(cells[0]!);
     if (/^[ER]?\d+$/.test(code)) {
       const pre = (ARCH[tagsIn(section)[0] ?? ''] ?? ARCH['trung-lap']!).code;
@@ -235,8 +254,27 @@ export function rate(c: Raw, scores: Map<string, ScoreInfo>): GachaCard {
   const s = c.id;
   if (ICONIC.some((k) => ('-' + s + '-').includes('-' + k + '-'))) { p += 2; why.push('meme rất nổi'); }
   const rarity: Rarity = p >= 4 ? 'UR' : p >= 2 ? 'SR' : p >= 1 ? 'R' : 'N';
-  return { ...c, rarity, why: why.join(', ') || 'lá phổ thông' };
+  return { ...c, rarity, why: why.join(', ') || 'lá phổ thông', pts: p };
 }
+
+/** Tag hệ → tên hiển thị, lấy từ tiêu đề mục ("## 1. Hệ BỘ TỘC MIXI — tag `mixi` (…)" → "Bộ Tộc Mixi"). Hệ cũ dùng tên trong ARCH. */
+export function systemNames(mds: string[]): Map<string, string> {
+  const out = new Map<string, string>(Object.entries(OLD_NAMES));
+  for (const md of mds) for (const line of md.split(/\r?\n/)) {
+    const m = /^##\s+(?:\d+\.\s+)?(?:Mini-)?Hệ\s+(.+?)\s+—.*?tag\s+`([a-z0-9-]+)`/iu.exec(line);
+    if (!m || out.has(m[2]!)) continue;
+    const raw = clean(m[1]!).split(' — ')[0]!;
+    // "BỘ TỘC MIXI" → "Bộ Tộc Mixi"; giữ nguyên từ có số hoặc viết tắt ngắn (CKG, F1, 500BRO)
+    const name = raw.split(/\s+/).map((w) => (/\d/.test(w) || /^[A-Z]{2,3}$/.test(w) ? w : w.toLowerCase().replace(/^\p{L}/u, (c) => c.toUpperCase()))).join(' ');
+    out.set(m[2]!, name);
+  }
+  return out;
+}
+const OLD_NAMES: Record<string, string> = {
+  jojo: 'JoJo', vtuber: 'VTuber', 'one-piece': 'One Piece',
+  'ai-hoi': 'Ai Hỏi', 'lat-keo': 'Lật Kèo', 'ca-khia': 'Cà Khịa', toang: 'Toang', 'hoi-ae': 'Hội Anh Em', brainrot: 'Brainrot',
+  meo: 'Mèo Meme', 'sinh-vien': 'Sinh Viên', 'tong-tai': 'Tổng Tài', doraemon: 'Túi Thần Kỳ', 'phong-an': 'Bị Phong Ấn',
+};
 
 /** Gộp mọi file: trùng id thì giữ bản sau (expansion sửa tên đè lên). */
 export function buildCatalog(files: { set: string; md: string }[], scoresMd: string[] = []): GachaCard[] {
@@ -248,5 +286,15 @@ export function buildCatalog(files: { set: string; md: string }[], scoresMd: str
     for (let n = 2; byId.has(id) && byId.get(id)!.code !== raw.code; n++) id = `${raw.id}-${n}`;
     byId.set(id, rate({ ...raw, id }, scores));
   }
-  return [...byId.values()];
+  const cards = [...byId.values()];
+  // Mỗi hệ có ít nhất 1 UR, để pack hệ và bảo hiểm UR luôn có lá UR thật: nâng lá điểm cao nhất (hoà thì lá Extra, ATK cao).
+  const tags = new Set(cards.map((c) => c.tags[0]).filter((t): t is string => !!t && t !== 'phong-an'));
+  for (const t of tags) {
+    const pool = cards.filter((c) => c.tags[0] === t);
+    if (pool.length < 12 || pool.some((c) => c.rarity === 'UR')) continue;
+    const top = pool.reduce((a, b) => ((b.pts ?? 0) * 10000 + (EXTRA.has(b.monsterType ?? '') ? 5000 : 0) + (b.atk ?? 0) > (a.pts ?? 0) * 10000 + (EXTRA.has(a.monsterType ?? '') ? 5000 : 0) + (a.atk ?? 0) ? b : a));
+    top.rarity = 'UR';
+    top.why += ', lá chủ lực của hệ (mỗi hệ ít nhất 1 UR)';
+  }
+  return cards;
 }

@@ -1,17 +1,17 @@
-// Trang demo gacha: nạp kho bài thật từ docs/ (Markdown, qua `?raw` của Vite) rồi gắn ứng dụng.
+// Trang demo gacha: nạp toàn bộ kho bài thật từ docs/ (Markdown, qua `?raw` của Vite), gắn ảnh lá rồi gắn ứng dụng.
 import '../base.css';
-import { buildCatalog } from '../../src/ui/gacha/catalog';
+import { buildCatalog, systemNames } from '../../src/ui/gacha/catalog';
 import { mountGachaApp } from '../../src/ui/gacha/app';
+import { attachCardImages } from '../../src/ui/gacha/images';
 import v1 from '../../docs/card-list-v1.md?raw';
-import e1 from '../../docs/cards/expansion-01.md?raw';
-import e2 from '../../docs/cards/expansion-02.md?raw';
-import e3 from '../../docs/cards/expansion-03.md?raw';
-import e4 from '../../docs/cards/expansion-04.md?raw';
 import s1 from '../../docs/balance/scores-v1.md?raw';
 import s2 from '../../docs/balance/scores-expansion.md?raw';
 
-const catalog = buildCatalog(
-  [{ set: 'v1', md: v1 }, { set: 'exp-01', md: e1 }, { set: 'exp-02', md: e2 }, { set: 'exp-03', md: e3 }, { set: 'exp-04', md: e4 }],
-  [s1, s2],
-);
-mountGachaApp(document.getElementById('app')!, catalog);
+const exp = import.meta.glob<string>('../../docs/cards/expansion-*.md', { query: '?raw', import: 'default', eager: true });
+const files = [
+  { set: 'v1', md: v1 },
+  ...Object.keys(exp).sort().map((p) => ({ set: p.replace(/.*expansion-(.+)\.md$/, 'exp-$1'), md: exp[p]! })),
+];
+const catalog = buildCatalog(files, [s1, s2]);
+const app = mountGachaApp(document.getElementById('app')!, catalog, systemNames(files.map((f) => f.md)));
+void attachCardImages(catalog, import.meta.env.BASE_URL).then((n) => n && app.refresh());

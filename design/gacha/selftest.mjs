@@ -1,16 +1,24 @@
 // Tự kiểm logic gacha (không đụng tests/ của engine). Chạy: node design/gacha/selftest.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { buildCatalog } from '../../src/ui/gacha/catalog.ts';
+import { readFileSync, readdirSync } from 'node:fs';
+import { buildCatalog, systemNames } from '../../src/ui/gacha/catalog.ts';
 import * as G from '../../src/ui/gacha/gacha.ts';
 
 const r = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
-const cat = buildCatalog([
-  ['v1', 'docs/card-list-v1.md'], ['exp-01', 'docs/cards/expansion-01.md'], ['exp-02', 'docs/cards/expansion-02.md'],
-  ['exp-03', 'docs/cards/expansion-03.md'], ['exp-04', 'docs/cards/expansion-04.md'],
-].map(([set, f]) => ({ set, md: r(f) })));
-assert.equal(cat.length, 402, 'đọc đủ 402 lá');
-assert.equal(new Set(cat.map((c) => c.id)).size, 402, 'id không trùng');
+const FILES = [['v1', 'docs/card-list-v1.md'], ...readdirSync(new URL('../../docs/cards/', import.meta.url))
+  .filter((f) => /^expansion-.+\.md$/.test(f)).sort().map((f) => [f.replace(/^expansion-(.+)\.md$/, 'exp-$1'), 'docs/cards/' + f])];
+const cat = buildCatalog(FILES.map(([set, f]) => ({ set, md: r(f) })));
+// kho đã đóng băng ~1340 lá; cho xê dịch vài lá khi phiên bài gộp/tách
+assert.ok(cat.length > 1300, 'đọc đủ toàn kho: ' + cat.length);
+assert.equal(new Set(cat.map((c) => c.id)).size, cat.length, 'id không trùng');
+const names = systemNames(FILES.map(([, f]) => r(f)));
+const packs = G.packsFor(cat, names);
+for (const p of packs) {
+  const pool = cat.filter(p.filter);
+  assert.ok(pool.some((c) => c.rarity === 'UR'), 'pack có UR: ' + p.id);
+  assert.ok(!p.id.startsWith('he:') || names.has(p.id.slice(3)), 'hệ có tên: ' + p.id);
+}
+for (const c of cat) if (c.kind === 'monster') assert.ok(c.attribute, 'quái có thuộc tính: ' + c.code);
 
 let seed = 42;
 const rng = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);

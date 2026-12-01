@@ -66,6 +66,14 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 0 62%, rgba(0,0,0,.25) 70% 100%);
           mask-image: linear-gradient(to bottom, #000 0 62%, rgba(0,0,0,.25) 70% 100%);
 }
+.gc--royal .gc-glare {
+  background:
+    radial-gradient(circle at calc(var(--px) * 1%) calc(var(--py) * 1%), rgba(255,255,255,.7), transparent 30%),
+    radial-gradient(circle at 18% 22%, #fff 0 1px, transparent 2px) 0 0 / 23% 17%,
+    radial-gradient(circle at 62% 70%, #fff 0 1px, transparent 2px) 0 0 / 31% 23%;
+  mix-blend-mode: overlay;
+  opacity: calc(.25 + var(--hyp) * .5);
+}
 .gc--royal .mc { background: linear-gradient(135deg, #e8eef5, #8d99a8 40%, #f7fbff 55%, #6d7988); }
 
 /* ── Vàng Kim (Gold): khung dát vàng, ánh kim chạy theo góc nghiêng ── */
@@ -81,6 +89,12 @@
   box-shadow: inset 0 0 0 1px rgba(255,240,190,.6);
 }
 .gc--gold .mc { filter: sepia(.18) saturate(1.15); }
+.gc--gold .gc-glare {
+  background: linear-gradient(calc(var(--rx) * 3deg + 110deg), transparent 35%, rgba(255,230,150,.55) 48%, rgba(255,255,255,.7) 50%, rgba(255,230,150,.55) 52%, transparent 65%) 0 0 / 250% 250%;
+  background-position: calc(var(--px) * 1%) calc(var(--py) * 1%);
+  mix-blend-mode: overlay;
+  opacity: .8;
+}
 
 /* ── Khung Meme (khung đặc biệt, chỉ UR): viền cầu vồng quay + kim tuyến + holo nhẹ toàn lá ── */
 .gc--meme .gc-in::before {
@@ -107,6 +121,15 @@
   mix-blend-mode: color-dodge;
   opacity: calc(.45 + var(--hyp) * .4);
 }
+/* Lá có finish tự lấp lánh nhẹ khi đứng yên (không cần rê chuột); rê chuột thì JS điều khiển. */
+@property --px { syntax: '<number>'; inherits: true; initial-value: 50; }
+@property --py { syntax: '<number>'; inherits: true; initial-value: 50; }
+@property --hyp { syntax: '<number>'; inherits: true; initial-value: 0; }
+.gc:not(.gc--base):not(.is-active) { animation: gc-idle 7s ease-in-out infinite; }
+@keyframes gc-idle {
+  0%, 100% { --px: 22; --py: 30; --hyp: .35; }
+  50% { --px: 78; --py: 70; --hyp: .6; }
+}
 @property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes gc-spin { to { --spin: 360deg; } }
 
@@ -132,5 +155,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gc-in { transition: none; transform: none !important; }
-  .gc--meme .gc-in::before { animation: none; }
+  .gc--meme .gc-in::before, .gc { animation: none !important; }
 }

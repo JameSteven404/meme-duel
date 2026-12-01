@@ -101,3 +101,5 @@
   .ga-filters input { width: 100%; }
 }
 .ga .btn:disabled, .ga-detail .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
+.ga-more { display: block; margin: 18px auto 0; }
+.ga-starter select { min-width: 200px; }

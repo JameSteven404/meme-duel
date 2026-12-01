@@ -182,11 +182,70 @@
   opacity: 0; z-index: -1;
 }
 
+/* Bìa gói bằng ảnh meme: khung nghiêng, viền vàng, vệt foil chạy qua */
+.gp-art {
+  position: relative;
+  width: calc(var(--pw) * .66);
+  aspect-ratio: 1;
+  transform: rotate(-5deg);
+  border-radius: .5em;
+  overflow: hidden;
+  box-shadow: 0 0 0 .2em #fff3c4, 0 0 0 .32em rgba(0,0,0,.5), 0 .7em 1.3em rgba(0,0,0,.6);
+}
+.gp-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gp-art i {
+  position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 48%, transparent 60%) 0 0 / 300% 100%;
+  mix-blend-mode: overlay;
+  animation: gp-sheen-1 3.2s ease-in-out infinite;
+}
+/* Gói lơ lửng chờ xé */
+.go-stage .gp:not(.is-torn) { animation: gp-float 3s ease-in-out infinite; }
+@keyframes gp-float { 50% { translate: 0 -10px; rotate: 1.2deg; } }
+
+/* Hạt kim tuyến */
+.go-spark { position: absolute; z-index: 60; border-radius: 2px; pointer-events: none; box-shadow: 0 0 6px currentColor; }
+
+/* Lá chưa lật nhấc lên khi rê chuột */
+.gf:not(.is-flipped):hover .gf-in { transform: translateY(-6px); }
+.gf--SR:not(.is-flipped) .gf-back { animation: gf-glow 1.6s ease-in-out infinite; }
+@keyframes gf-glow { 50% { filter: brightness(1.18) drop-shadow(0 0 10px #ffd36a); } }
+
+/* UR: lá phóng to ra giữa màn */
+.go-spot {
+  position: absolute; inset: 0; z-index: 55;
+  display: grid; place-items: center; align-content: center; gap: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(60,30,120,.75), rgba(2,4,8,.94) 70%);
+  cursor: pointer;
+  animation: go-in .35s ease-out;
+  --card-lg: min(330px, 70vw, 52vh);
+  overflow: hidden;
+}
+.go-rays {
+  position: absolute; left: 50%; top: 45%; width: 180vmax; aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, rgba(200,170,255,.22) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 10%, transparent 70%);
+          mask: radial-gradient(closest-side, #000 10%, transparent 70%);
+  animation: go-rays 14s linear infinite;
+  pointer-events: none;
+}
+.go-spot-card { position: relative; animation: go-pop .7s cubic-bezier(.2,1.5,.4,1); filter: drop-shadow(0 0 24px rgba(165,139,255,.8)); }
+.go-spot-card .gc-badge { display: none; }
+.go-spot-cap { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 0 16px; text-align: center; font-size: 15px; }
+.go-spot-cap .meme-title { font-size: clamp(20px, 4vw, 28px); }
+.go-spot-cap .gc-badge { position: static; font-size: 13px; }
+.go-spot-new { background: var(--me, #4fd6d0); color: #04211f; border-radius: 999px; padding: 0 8px; font-weight: 800; font-size: 12px; }
+.go-spot .go-hint { position: relative; margin: 0; }
+@keyframes go-in { from { opacity: 0; } }
+@keyframes go-pop { from { transform: scale(.3) rotate(-12deg); opacity: 0; } 60% { opacity: 1; } }
+@keyframes go-rays { to { rotate: 360deg; } }
+
 @media (max-width: 600px) {
   .go { --card-md: clamp(64px, min(27vw, 17vh), 120px); }
   .go-grid { gap: 14px 10px; grid-template-columns: repeat(3, auto); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gp-body, .gp-top, .gp::before, .cb--UR::before { animation: none !important; }
+  .gp-body, .gp-top, .gp::before, .cb--UR::before, .gp-art i, .go-stage .gp, .go-rays, .gf-back, .go-spot, .go-spot-card { animation: none !important; }
   .gf-in { transition-duration: .01s !important; }
 }

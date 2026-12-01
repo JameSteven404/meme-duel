@@ -19,13 +19,17 @@ function storage(): Storage | null {
   try { return localStorage; } catch { return null; }
 }
 
-export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
+/** `names`: tag hệ → tên (systemNames). Có thì cửa hàng có pack cho mọi hệ; không thì dùng danh sách PACKS cũ. */
+export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: Map<string, string>): { refresh: () => void } {
   const byId = new Map(catalog.map((c) => [c.id, c]));
+  const PACKS = names ? G.packsFor(catalog, names) : G.PACKS;
+  const tagName = (t: string) => names?.get(t) ?? TAG_NAMES[t] ?? t;
+  const sets = [...new Set(catalog.map((c) => c.set))];
   let s = G.load(storage());
   const persist = () => G.save(storage(), s);
   // lá nổi bật trên mặt gói: UR có ATK cao nhất của pool
   const featured = (p: G.PackDef) =>
-    catalog.filter(p.filter).sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || (b.atk ?? 0) - (a.atk ?? 0))[0];
+    catalog.filter(p.filter).sort((a, b) => RANK[b.rarity] - RANK[a.rarity] || Number(!!b.image) - Number(!!a.image) || (b.atk ?? 0) - (a.atk ?? 0))[0];
   const bestFinish = (id: string): G.Finish =>
     (Object.keys(s.cards[id] ?? {}) as G.Finish[]).sort((a, b) => FRANK[b] - FRANK[a])[0] ?? 'base';
 
@@ -86,7 +90,8 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
       <div class="ga-starter panel">
         <b class="meme-title" style="font-size:20px">Chọn bộ khởi đầu</b>
         <p class="ga-note">Người mới nhận miễn phí 1 bộ 40 lá của 1 hệ (lá N, R, SR; không có UR) để xây bộ và vào trận ngay. Chỉ chọn được 1 lần.</p>
-        <div class="btns">${G.PACKS.filter((p) => p.id.startsWith('he:')).map((p) => `<button class="btn btn--sm" data-starter="${p.id.slice(3)}">${esc(p.name.replace(/^Hệ /, ''))}</button>`).join('')}</div>
+        <div class="btns"><select aria-label="Hệ khởi đầu">${PACKS.filter((p) => p.id.startsWith('he:')).map((p) => `<option value="${p.id.slice(3)}">${esc(p.name.replace(/^Hệ /, ''))}</option>`).join('')}</select>
+        <button class="btn btn--primary btn--sm" data-starter>Nhận bộ này</button></div>
       </div>`;
     el.innerHTML = `${starter}
       <div class="ga-earn panel">
@@ -97,9 +102,12 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
         <span>Hôm nay từ trận: ${s.day.duelLikes}/${G.EARN.duelCapPerDay}${s.day.firstWin ? '' : ` · thắng đầu ngày +${G.EARN.firstWin}`}</span>
       </div>
       <p class="ga-note">Mỗi pack ${G.PACK_PRICE} Like, ${G.PACK_SIZE} lá. Lá 8 chắc chắn từ R. Bảo hiểm: SR+ chắc chắn sau <b>${Math.max(1, sinceSR)}</b> pack nữa, UR chắc chắn sau <b>${Math.max(1, sinceUR)}</b> pack nữa (đếm chung mọi pack). <a href="#" data-act="rates">Xem tỉ lệ</a></p>
-      <h2>Theo đợt</h2><div class="ga-packs" data-g="set"></div>
-      <h2>Theo hệ</h2><div class="ga-packs" data-g="he"></div>`;
-    for (const p of G.PACKS) {
+      <div class="ga-packs" data-g="all"></div>
+      <div class="ga-filters" style="margin-top:22px"><h2 style="margin:0">Theo hệ</h2>
+        <input type="search" data-k="packq" placeholder="Tìm hệ…" aria-label="Tìm pack theo hệ" value="${esc(packQ)}"></div>
+      <div class="ga-packs" data-g="he"></div>`;
+    const q = packQ.trim().toLowerCase();
+    for (const p of PACKS.filter((x) => !q || x.id === 'all' || x.name.toLowerCase().includes(q))) {
       const pool = catalog.filter(p.filter);
       const own = pool.filter((c) => G.copies(s, c.id) > 0).length;
       const tile = document.createElement('div');
@@ -110,9 +118,12 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
         <div class="ga-own" style="--p:${(own / pool.length) * 100}%">Đã có ${own}/${pool.length}<i></i></div>
         <div class="btns"><button class="btn btn--primary btn--sm" data-open="${p.id}" ${s.likes < G.PACK_PRICE ? 'disabled' : ''}>Mở 1 · ${G.PACK_PRICE}</button>
         <button class="btn btn--sm" data-ten="${p.id}" ${s.likes < G.PACK_PRICE * 10 ? 'disabled' : ''}>Mở 10</button></div>`);
-      el.querySelector(`[data-g="${p.id.split(':')[0]}"]`)!.append(tile);
+      el.querySelector(`[data-g="${p.id === 'all' ? 'all' : 'he'}"]`)!.append(tile);
     }
+    const pq = el.querySelector<HTMLInputElement>('[data-k="packq"]')!;
+    pq.addEventListener('input', () => { packQ = pq.value; renderShop(); const n = sec('shop').querySelector<HTMLInputElement>('[data-k="packq"]')!; n.focus(); n.setSelectionRange(n.value.length, n.value.length); });
   }
+  let packQ = '';
 
   async function openOne(p: G.PackDef) {
     const pulls = G.openPack(s, p, catalog);
@@ -170,12 +181,12 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
     const open = t.closest<HTMLElement>('[data-open]')?.dataset.open;
     const ten = t.closest<HTMLElement>('[data-ten]')?.dataset.ten;
     const earn = t.closest<HTMLElement>('[data-earn]')?.dataset.earn;
-    if (open) openOne(G.PACKS.find((p) => p.id === open)!);
-    if (ten) openTen(G.PACKS.find((p) => p.id === ten)!);
+    if (open) openOne(PACKS.find((p) => p.id === open)!);
+    if (ten) openTen(PACKS.find((p) => p.id === ten)!);
     if (t.closest('[data-act="rates"]')) { e.preventDefault(); showRates(); }
-    const tag = t.closest<HTMLElement>('[data-starter]')?.dataset.starter;
+    const tag = t.closest('[data-starter]') ? sec('shop').querySelector<HTMLSelectElement>('.ga-starter select')!.value : '';
     if (tag) {
-      const name = G.PACKS.find((p) => p.id === 'he:' + tag)!.name;
+      const name = PACKS.find((p) => p.id === 'he:' + tag)!.name;
       const deck = G.starterDeck(catalog, tag);
       const n = [...deck.values()].reduce((a, b) => a + b, 0);
       if (confirm(`Nhận bộ khởi đầu ${name}: ${n} lá (${deck.size} lá khác nhau)? Chỉ chọn được 1 lần.`) && G.claimStarter(s, catalog, tag)) {
@@ -232,8 +243,8 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
       <div class="ga-filters">
         <input type="search" placeholder="Tìm tên / mã…" aria-label="Tìm lá" value="${esc(f.q)}">
         ${RARITIES.slice().reverse().map((r) => `<button class="chip ${f.rar.has(r) ? 'is-on' : ''}" data-r="${r}">${r}</button>`).join('')}
-        <select data-k="tag" aria-label="Hệ"><option value="">Mọi hệ</option>${tags.map((t) => `<option value="${t}" ${f.tag === t ? 'selected' : ''}>${TAG_NAMES[t] ?? t}</option>`).join('')}<option value="-" ${f.tag === '-' ? 'selected' : ''}>Trung lập</option></select>
-        <select data-k="set" aria-label="Đợt"><option value="">Mọi đợt</option>${['v1', 'exp-01', 'exp-02', 'exp-03', 'exp-04'].map((x) => `<option ${f.set === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        <select data-k="tag" aria-label="Hệ"><option value="">Mọi hệ</option>${tags.map((t) => `<option value="${t}" ${f.tag === t ? 'selected' : ''}>${esc(tagName(t))}</option>`).join('')}<option value="-" ${f.tag === '-' ? 'selected' : ''}>Trung lập</option></select>
+        <select data-k="set" aria-label="Đợt"><option value="">Mọi đợt</option>${sets.map((x) => `<option ${f.set === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
         <select data-k="own" aria-label="Sở hữu"><option value="">Tất cả</option><option value="have" ${f.own === 'have' ? 'selected' : ''}>Đã có</option><option value="miss" ${f.own === 'miss' ? 'selected' : ''}>Chưa có</option><option value="extra" ${f.own === 'extra' ? 'selected' : ''}>Dư (>3)</option></select>
         <span style="margin-left:auto;display:flex;gap:6px">
           <button class="btn btn--sm" data-act="export">Xuất bộ sưu tập</button>
@@ -242,12 +253,28 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
         </span>
       </div>
       <p class="ga-note">Bộ sưu tập lưu trong trình duyệt này (localStorage). Đổi máy thì xuất ra file rồi nhập ở máy kia. Lá xám là chưa có; bấm lá để xem chi tiết, phá hoặc tạo.</p>`;
-    const list = filtered();
-    el.insertAdjacentHTML('beforeend', `<p class="ga-note">${list.length} lá</p>`);
-    el.append(cardGrid(list));
+    el.insertAdjacentHTML('beforeend', `<p class="ga-note" data-count></p><div data-grid></div>`);
+    const draw = () => {
+      const list = filtered();
+      el.querySelector('[data-count]')!.textContent = `${list.length} lá`;
+      const box = el.querySelector<HTMLElement>('[data-grid]')!;
+      // shortcut: vẽ theo trang 120 lá (kho 1300+ lá, mỗi lá là cả khung DOM); đổi sang lưới ảo nếu sau này chậm
+      box.replaceChildren(cardGrid(list.slice(0, page * PAGE)));
+      if (list.length > page * PAGE) {
+        const more = document.createElement('button');
+        more.className = 'btn ga-more';
+        more.textContent = `Xem thêm (${list.length - page * PAGE} lá)`;
+        more.onclick = () => { page++; draw(); };
+        box.append(more);
+      }
+    };
+    page = 1;
+    draw();
     const q = el.querySelector<HTMLInputElement>('input[type=search]')!;
-    q.addEventListener('input', () => { f.q = q.value; const g = el.querySelector('.ga-grid')!; g.replaceWith(cardGrid(filtered())); });
+    q.addEventListener('input', () => { f.q = q.value; page = 1; draw(); });
   }
+  const PAGE = 120;
+  let page = 1;
 
   sec('coll').addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
@@ -362,4 +389,5 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
   }
 
   render();
+  return { refresh: render };
 }
