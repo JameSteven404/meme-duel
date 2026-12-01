@@ -86,3 +86,19 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **27 lá** (22 M
 
 - Acheron, Himeko pha cà phê, Raiden Mei: không có pin, nên không làm lá.
 - Pin chung (fan art, không phải meme): HY5, HY6, HY-E1, HY-E3. Thùng rác (HY1) là ảnh hàng lưu niệm. HY9 trỏ tới trang /ideas/.
+
+---
+
+## Bổ sung đợt 2 (2026-12-01): 7 lá
+
+Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| HY23 | Cảnh Nguyên Ngủ Gật | Q `hsr` | L6 2400/2000 | Lá này không thể tấn công ở lượt nó được triệu hồi ("đang ngủ"). Lá này +300 ATK cho mỗi Sức Bền trên sân của bạn, tối đa +1800. | "Sleeping Jing Yuan": https://www.pinterest.com/pin/828873506459185775/ |
+| HY24 | Blade | Q `hsr` | L5 2200/1000 | 1 lần/lượt: trả 1000 LP; lá này +1000 ATK tới hết lượt. Khi LP bạn từ 2000 trở xuống, lá này không bị phá bởi chiến đấu. | "GMFU MEME HSR Blade": https://www.pinterest.com/pin/1013309984891465472/ |
+| HY25 | Topaz Và Numby | Q `hsr` | L4 1500/1200 | Khi được triệu hồi: triệu hồi 1 "Token Numby" (Tuner, L1 500/500, heo vàng) lên sân của bạn. | "Topaz and Numby Art": https://www.pinterest.com/pin/683421312231536802/ |
+| HY26 | Ruan Mei | Q `hsr` | L4 1200/1600 | Quái Synchro HoYo được Synchro Summon khi lá này đang trên sân, hoặc bằng lá này làm nguyên liệu: +500 ATK. | "RUAN MEI": https://www.pinterest.com/pin/688558230563820462/ |
+| HY27 | Argenti Tặng Hoa Hồng | Q `hsr` | L4 1700/1000 | Khi được triệu hồi: đối thủ hồi 500 LP ("tặng hoa cho mỹ nhân"), rồi bạn bốc 1 lá. | "New Rose Variety Named After Argenti": https://www.pinterest.com/pin/839639924305872428/ |
+| HY28 | Robin Hát | Q `hsr` | L4 1400/1400 | 1 lần/lượt: bỏ 1 Sức Bền; mọi quái HoYo của bạn +400 ATK tới hết lượt ("buổi hòa nhạc"). | "Robin HSR": https://www.pinterest.com/pin/223983781463056504/ |
+| HY29 | Dr. Ratio: Đồ Ngốc | Phép Nhanh · **Tag:** `sinh-vien` | — | Chọn 1 quái của đối thủ có ATK thấp hơn một quái HoYo của bạn: đổi nó sang thế thủ, -500 DEF tới hết lượt. Nếu bạn điều khiển quái Sinh Viên: đặt 1 Tín chỉ lên một lá có thể nhận. **Liên kết HoYoverse × Sinh Viên.** | "Dr Ratio Meme": https://www.pinterest.com/pin/137852438587708063/ |

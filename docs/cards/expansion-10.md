@@ -79,3 +79,18 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **25 lá** (20 M
 ## Chưa tìm được pin
 
 - Kỳ thi thảo phạt, việc làm thêm và Momonga ăn ramen: không có pin cảnh truyện. CW14 dùng ảnh hàng lưu niệm.
+
+---
+
+## Bổ sung đợt 2 (2026-12-01): 6 lá
+
+Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| CW21 | Hang Nhà Hachiware | Phép Duy trì | — | Quái Chiikawa ở thế thủ +500 DEF. 1 lần/lượt: hồi 300 LP ("ăn kem đêm trong hang"). | Hachiware ăn kem đêm trong hang: https://www.pinterest.com/pin/953074339887995943/ |
+| CW22 | Pyaa! | Phép Nhanh | — | Chỉ dùng khi bạn điều khiển một Usagi ("Ura! Yaha!" hoặc "Usagi Cướp Đồ Ăn"). Tung 1 xúc xắc. **Chẵn:** phá 1 Phép/Bẫy. **Lẻ:** đổi thế 1 quái trên sân. | Meme Usagi *(khớp lỏng)*: https://www.pinterest.com/pin/977633031633835467/ |
+| CW23 | Furuhonya | Q | L4 1300/1500 | Chủ hiệu sách cũ. 1 lần/lượt: xáo 1 lá từ mộ của bạn vào bộ; bốc 1 lá ("đổi sách cũ"). | Furuhonya: https://www.pinterest.com/pin/247627679505393360/ |
+| CW24 | Tiệm Bánh Chiikawa | Phép Thường · **Tag:** `ngot` `banh-keo` | — | Thêm 1 lá `banh-keo` hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển "Shisa Làm Thêm Ở Tiệm Ramen": hồi 500 LP. **Liên kết Chiikawa × Hệ Ngọt.** | "Adorable Chiikawa bakery in Tokyo": https://www.pinterest.com/pin/859976491382258272/ |
+| CW25 | Tiệc Ngủ Pyjama | Phép Thường | — | Triệu hồi đặc biệt tối đa 3 quái Chiikawa khác tên, từ 2 sao trở xuống, từ mộ ở thế thủ. Lượt này chúng không thể tấn công. | Bùa Chiikawa Pajama Party *(merch)*: https://www.pinterest.com/pin/907686499904538633/ |
+| CW26 | Kurimanju Và Cốc Bia | Phép Nhanh | — | Chỉ dùng khi bạn điều khiển "Kurimanju 'Puhaa!'". Hồi 1000 LP. Nếu sau đó LP bạn cao hơn đối thủ: bốc 1 lá. | Kurimanju: https://www.pinterest.com/pin/1022739396646270724/ |
