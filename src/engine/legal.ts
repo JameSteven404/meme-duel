@@ -52,9 +52,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
       const n = tributesNeeded(def.level ?? 0);
-      if (free + n === 0) continue;
       for (const tributes of combos(field, n, Infinity))
-        out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
+        if (free + tributes.filter(t => s.cards[t].zone === 'mmz').length > 0) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
     }
     for (const u of field) {
       const c = s.cards[u];

@@ -272,9 +272,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.log.push(a.type === 'coinFlip' ? `Tung đồng xu: ${ctx.roll ? 'ngửa' : 'sấp'}.` : `Gieo xúc xắc: ${ctx.roll}.`);
       break;
     }
-    case 'fusionSummon':
+    case 'fusionSummon': {
+      const afterZonePrompt = !!s.resolving?.pick?.sent; // nguyên liệu đã gửi trước prompt zone: triệu hồi vẫn cùng bước đó
       events.push(...runFusion(s, ctx, a.fusion ?? {}));
+      if (afterZonePrompt) return events;
       break;
+    }
     case 'winGame':
       s.winner = ctx.controller;
       s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);

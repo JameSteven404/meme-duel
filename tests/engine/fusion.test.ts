@@ -22,6 +22,12 @@ const EXTRA: CardDef[] = [
   { id: 'test-bounce-opp', name: 'Về nhà đi', kind: 'spell', subtype: 'quickplay', tags: [],
     effects: [{ type: 'activate', target: { select: 'chosen', count: 1, filter: { side: 'opponent', zone: 'mmz', kind: 'monster' } },
       actions: [{ type: 'bounce', to: 'hand', target: { select: 'chosen' } }] }] },
+  { id: 'test-send-own', name: 'Tự xử', kind: 'spell', subtype: 'quickplay', tags: [],
+    effects: [{ type: 'activate', target: { select: 'chosen', count: 1, filter: { side: 'self', zone: 'mmz', kind: 'monster' } },
+      actions: [{ type: 'sendToGrave', target: { select: 'chosen' } }] }] },
+  { id: 'test-when-gy', name: 'Vào mộ thì nói', kind: 'monster', monsterType: 'effect', level: 3, atk: 1000, def: 1000, tags: ['ca-khia'],
+    effects: [{ type: 'trigger', timing: 'when', optional: true, when: { event: 'sentToGrave', card: 'self' },
+      actions: [{ type: 'damage', amount: 100, side: 'opponent' }] }] },
 ];
 
 /** Kích hoạt lá Dung hợp của P0, P1 bỏ qua, chain resolve tới prompt đầu tiên. */
@@ -131,4 +137,49 @@ test('thi-mat-cuoi được Dung hợp có taunt: đối thủ chỉ được t�
   s = pick(s, 5);
   expect(s.emz[0]).toBe(tm);
   expect(attackTargets(s, 1)).toEqual([tm]);
+});
+
+test('Chain bị dừng ở prompt Dung hợp: trigger `when` của CL2 vẫn lỡ thời điểm vì CL1 còn resolve sau đó', () => {
+  let s = scenario({ db: [...CARDS, ...EXTRA], turn: 3, p0: { hand: ['thi', 'oi-doi-oi', 'ca-khia-fusion'], extra: ['thi-max'] },
+    p1: { mmz: [{ id: 'test-when-gy' }], stz: [{ id: 'test-send-own', set: true, setTurn: 2 }] } });
+  const victim = uid(s, 1, 'mmz');
+  s = act(s, 0, { type: 'activate', uid: s.players[0].hand[2], effectIndex: 0 });
+  s = act(s, 1, { type: 'activate', uid: uid(s, 1, 'stz'), effectIndex: 0 });
+  s = pick(s, victim);
+  s = act(s, 0, { type: 'pass' });
+  expect(s.cards[victim].zone).toBe('gy');
+  expect(s.prompt?.kind).toBe('fusionMonster');
+  expect(s.pendingTriggers).toEqual([]);
+  s = pick(s, byId(s, 'thi-max')[0]);
+  s = pick(s, ...s.prompt!.options);
+  s = pick(s, 0);
+  expect(s.pendingTriggers).toEqual([]);
+  expect(s.prompt?.kind).not.toBe('optionalTrigger');
+  expect(s.log).toContain('Vào mộ thì nói lỡ thời điểm.');
+});
+
+test('Nguyên liệu có trigger `when` vào mộ: prompt zone xen giữa vẫn tính gửi nguyên liệu và triệu hồi là cùng một bước', () => {
+  let s = scenario({ db: [...CARDS, ...EXTRA], p0: { hand: ['thi', 'test-when-gy', 'ca-khia-fusion'], extra: ['thi-max'] } });
+  s = activateFusion(s, s.players[0].hand[2]);
+  s = pick(s, byId(s, 'thi-max')[0]);
+  s = pick(s, ...s.prompt!.options);
+  expect(s.prompt?.kind).toBe('zone');
+  s = pick(s, 5);
+  expect(s.prompt?.kind).toBe('optionalTrigger');
+});
+
+test('Quái ở EMZ: đổi thế và làm vật tế được; vật tế ở EMZ không làm trống ô MMZ', () => {
+  let s = scenario({ turn: 3, p0: { hand: ['chan-luon'], mmz: Array(5).fill({ id: 'vo-tri' }) } });
+  const max = putEmz(s, 0, 'thi-max', 0);
+  expect(legalActions(s, 0)).toContainEqual({ type: 'changePosition', uid: max });
+  expect(act(s, 0, { type: 'changePosition', uid: max }).cards[max].position).toBe('def');
+  const hand = s.players[0].hand[0];
+  expect(legalActions(s, 0)).not.toContainEqual({ type: 'normalSummon', uid: hand, tributes: [max] });
+  expect(() => act(s, 0, { type: 'normalSummon', uid: hand, tributes: [max] })).toThrow();
+  s = scenario({ turn: 3, p0: { hand: ['chan-luon'], mmz: Array(4).fill({ id: 'vo-tri' }) } });
+  const max2 = putEmz(s, 0, 'thi-max', 0);
+  const hand2 = s.players[0].hand[0];
+  expect(legalActions(s, 0)).toContainEqual({ type: 'normalSummon', uid: hand2, tributes: [max2] });
+  s = act(s, 0, { type: 'normalSummon', uid: hand2, tributes: [max2] });
+  expect([s.cards[max2].zone, s.emz[0], s.cards[hand2].zone]).toEqual(['gy', null, 'mmz']);
 });

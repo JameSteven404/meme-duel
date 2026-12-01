@@ -63,7 +63,10 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
     s.eventsThisStep = events;
   checkSpecialWin(s); // thắng đặc biệt chạy ngay, không qua chain
-  settle(s, events);
+  // Chain dừng giữa chừng (prompt Dung hợp/Nghi lễ): chưa xếp trigger. Chain xong sau khi tiếp tục: xét cả resolution như một lần,
+  // để trigger `when` của link trên vẫn lỡ thời điểm khi link dưới còn resolve sau đó.
+  if (s.resolving) checkWin(s);
+  else settle(s, s0.resolving ? [...s0.resolving.events, ...events] : events);
   // Đòn tấn công đang diễn ra và không còn gì chờ: mở cửa sổ của bước hiện tại, không ai dùng gì thì đi tiếp.
   while (s.attack && s.winner === null && !s.prompt && !s.chain.length && !s.pendingTriggers.length) {
     const ev = battleTick(s);

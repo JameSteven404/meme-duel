@@ -12,7 +12,7 @@ const name = (s: GameState, uid: number) => s.db[s.cards[uid].defId].name;
 
 function ownFieldMonster(s: GameState, p: PlayerId, uid: number): CardInst {
   const c = s.cards[uid];
-  if (!c || c.zone !== 'mmz' || c.controller !== p) fail('Phải chọn quái trên sân của bạn.');
+  if (!c || (c.zone !== 'mmz' && c.zone !== 'emz') || c.controller !== p) fail('Phải chọn quái trên sân của bạn.');
   return c;
 }
 
@@ -34,7 +34,8 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   if (new Set(tributes).size !== tributes.length) fail('Lá tế bị trùng.');
   if (tributes.length !== tributesNeeded(def.level ?? 0)) fail(`${def.name} cần tế ${tributesNeeded(def.level ?? 0)} quái.`);
   tributes.forEach(t => ownFieldMonster(s, p, t));
-  if (pl.mmz.filter(x => x === null).length + tributes.length === 0) fail('Không còn ô quái trống.');
+  // Normal Summon chỉ vào MMZ: vật tế ở EMZ không làm trống ô MMZ nào.
+  if (pl.mmz.filter(x => x === null).length + tributes.filter(t => s.cards[t].zone === 'mmz').length === 0) fail('Không còn ô quái trống.');
 
   const events = tributes.flatMap(t => moveCard(s, t, 'gy'));
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
@@ -88,7 +89,7 @@ export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
   Object.assign(c, { faceUp: true, position: 'atk', positionChangedTurn: s.turn, summonedTurn: s.turn });
   s.log.push(`Người chơi ${p + 1} Triệu hồi lật ${name(s, uid)}.`);
-  return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: 'mmz' }, { type: 'summoned', player: p, card: uid, from: 'mmz' }]);
+  return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: c.zone }, { type: 'summoned', player: p, card: uid, from: c.zone }]);
 }
 
 export function changePosition(s: GameState, p: PlayerId, uid: number): GameEvent[] {
