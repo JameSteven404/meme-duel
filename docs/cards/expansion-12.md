@@ -1,11 +1,11 @@
 # Meme Duel — Mở rộng 12: Meme Trung Quốc (người dùng đã duyệt 2026-12-01)
 
-Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
+Ngày: 2026-12-01 · Phiên: card-expansion-3 · Tổng: **41 lá** (33 lá đợt đầu + 8 lá DD21–DD28 ở mục 6)
 - Hệ mới **Đấu Đồ 斗图**: 20 Main + 5 Extra.
 - 8 lá lẻ (Tây Du Ký 1986, phim cung đấu, Bing Chilling…), xếp vào hệ sẵn có hoặc làm lá trung lập.
 
 **Nguồn:** web search và các trang tổng hợp [S1]–[S12] ở cuối file. Mỗi lá ghi nguồn trong cột "Meme gốc".
-- **Pinterest:** đã thử trên Chrome của người dùng, nhưng trang kết quả không hiện lưới pin (trình duyệt treo khi render). Vì vậy file này **chưa có link pin**. Lá nào chưa có ảnh tham khảo thì ghi "cần pin" để phiên card-images tìm.
+- **Pinterest:** đã thử trên Chrome của người dùng, nhưng trang kết quả không hiện lưới pin (trình duyệt treo khi render). Ảnh ứng viên tìm sau đó, đã xem từng ảnh, nằm trong `public/cards/_candidates/manifest-expansion-12.json`. Ghi chú "cần pin" trong bảng là từ bản nháp đầu. Còn thiếu ảnh: DD-E2, CN6, CN7.
 - [KĐ] = kiến thức chung, chưa có link đối chiếu.
 
 **Ranh giới nội dung** (theo CONTRIBUTING):
@@ -85,7 +85,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 
 ## 3. Lá mình lo bị quá mạnh
 
-- **DD12 Thơm Thật!:** dùng lại Phép Thường của đối thủ (ví dụ PN17 Chiến Tranh Meme). Có thể cần cấm các lá "chỉ được 1 bản/bộ".
+- **DD12 Thơm Thật!:** dùng lại Phép Thường của đối thủ; đã chặn lá giới hạn 1 bản/bộ, nhưng vẫn mạnh khi đối thủ dùng nhiều Phép.
 - **DD-E4:** vô hiệu mỗi lượt chỉ với giá bỏ 1 lá.
 - *Đã sửa theo dedup-report 68–72 (lá cũ: PN29, Q4, PT12, JJ23, PN4):* DD14, DD15, DD19, CN5, CN8.
 - *Đã áp đề xuất balance (`docs/balance/scores-expansion.md`):* DD1, DD2, DD3, DD9 hạ chỉ số; DD11 chỉ bốc khi rep cuối; DD12 không chép lá 1 bản/bộ; DD13 bỏ +500 ATK; DD14 chỉ quái Main Deck; CN6 -500/lượt; CN8 ghi rõ phạm vi; DD20 bỏ câu thừa.

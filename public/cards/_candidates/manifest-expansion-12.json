@@ -1369,17 +1369,21 @@
     "race": "Biểu Cảm",
     "def": 2000
    },
-   "origin": "\"斗图王\" (Vua Đấu Đồ) là danh xưng cho người có kho ảnh chế nhiều nhất nhóm chat.",
+   "origin": "Danh xưng 斗图王 cho người thắng mọi trận đấu ảnh chế.",
    "candidates": [],
-   "skip": "ứng viên bị loại khi xem",
+   "skip": "Thư mục 斗图之王 của ChineseBQB chỉ có ảnh trẻ em, chữ tục hoặc ảnh không liên quan; cần người dùng chọn ảnh hoặc vẽ riêng.",
    "failed": [
     {
-     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/斗图之王BQB/000000doutuzhiwang.jpg",
-     "error": "loại khi xem: súng chĩa vào mèo"
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8BBQB/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8B00004.jpg",
+     "error": "loại khi xem: ảnh trẻ em / chữ tục / không liên quan"
     },
     {
-     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/斗图之王BQB/斗图之王00006.jpg",
-     "error": "loại khi xem: câu chửi tục"
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8BBQB/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8B00017.jpg",
+     "error": "loại khi xem: ảnh trẻ em / chữ tục / không liên quan"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8BBQB/%E6%96%97%E5%9B%BE%E4%B9%8B%E7%8E%8B00024.jpg",
+     "error": "loại khi xem: ảnh trẻ em / chữ tục / không liên quan"
     }
    ]
   },

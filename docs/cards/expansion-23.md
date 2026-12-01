@@ -1,6 +1,6 @@
 # Meme Duel — Mở rộng 23: Hệ HALLYU (K-pop & phim Hàn) (đã được duyệt 2026-12-01)
 
-Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **25 lá** (20 Main + 5 Extra)
+Ngày: 2026-12-01 · Phiên: card-expansion-3 · Tổng: **25 lá** (20 Main + 5 Extra)
 
 **Nguồn:** web search [K1]–[K6] ở cuối file. [KĐ] = kiến thức chung, chưa có link đối chiếu. Ảnh tham khảo ghi trong `public/cards/_candidates/manifest-expansion-23.json`.
 
