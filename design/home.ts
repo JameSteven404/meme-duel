@@ -4,7 +4,7 @@ import { renderCard } from '../src/ui/card';
 import { byId } from './data/sample-cards';
 
 mountNav();
-mountAmbience(document.querySelector('.home')!);
+mountAmbience(document.querySelector('.home')!, 12, true); // cột trái là menu, chỉ trang trí bên phải
 
 const fan = document.getElementById('fan')!;
 const ids = ['ai-hoi-trap', 'thi', 'quay-xe', 'khong-ai-hoi', 'thi-cuoi'];
@@ -17,10 +17,39 @@ ids.forEach((id, i) => {
 });
 
 const $ = (id: string) => document.getElementById(id)!;
-$('create').onclick = () => ($('room').hidden = false);
-$('copy').onclick = () => navigator.clipboard?.writeText($('code').textContent ?? '');
-$('join').onclick = () => {
-  const v = ($('join-code') as HTMLInputElement).value.trim();
-  alert(v.length === 6 ? `(mockup) Đang vào phòng ${v.toUpperCase()}…` : 'Mã phòng có 6 ký tự.');
+$('create').onclick = () => {
+  $('room').hidden = false;
+  $('create').setAttribute('aria-expanded', 'true');
+};
+$('copy').onclick = async () => {
+  const b = $('copy');
+  try {
+    await navigator.clipboard.writeText($('code').textContent ?? '');
+    b.textContent = 'Đã chép ✓';
+  } catch {
+    b.textContent = 'Không chép được, hãy chép tay';
+  }
+  setTimeout(() => (b.textContent = 'Chép mã'), 1800);
+};
+
+// mã phòng: 6 ký tự chữ/số, tự viết hoa, báo lỗi ngay dưới ô thay vì hộp thoại
+const input = $('join-code') as HTMLInputElement;
+const msg = $('join-msg');
+input.oninput = () => {
+  input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  msg.textContent = '';
+  input.removeAttribute('aria-invalid');
+};
+($('join-form') as HTMLFormElement).onsubmit = (e) => {
+  e.preventDefault();
+  if (input.value.length !== 6) {
+    msg.textContent = `Mã phòng có 6 ký tự (mới nhập ${input.value.length}).`;
+    msg.className = 'join-msg is-bad';
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    return;
+  }
+  msg.textContent = `Đang vào phòng ${input.value}… (mockup)`;
+  msg.className = 'join-msg is-ok';
 };
 $('rules').onclick = () => ($('rules-dlg') as HTMLDialogElement).showModal();

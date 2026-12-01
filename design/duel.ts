@@ -4,7 +4,7 @@
 // và mở prompt theo `state.prompt` thay vì nút "Mockup".
 import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
-import { renderCard, type CardView, type RenderOpts } from '../src/ui/card';
+import { renderCard, kindLabel, type CardView, type RenderOpts } from '../src/ui/card';
 import { byId } from './data/sample-cards';
 
 mountNav();
@@ -70,6 +70,7 @@ function initialState() {
 let state = initialState();
 let selected: string | null = null; // loc của lá đang chọn
 let targeting: { locs: string[]; pick: string | null; onOk: (loc: string) => void } | null = null;
+let justPlaced: string | null = null; // loc vừa đặt lá, để chạy hiệu ứng xuất hiện 1 lần
 
 const PHASES = ['Rút bài', 'Chờ', 'Chính 1', 'Chiến đấu', 'Chính 2', 'Kết thúc'];
 const $ = (id: string) => document.getElementById(id)!;
@@ -88,7 +89,13 @@ function card(loc: string, s: Slot, size: RenderOpts['size'], extra: RenderOpts 
     ...extra,
   });
   if (targeting?.pick === loc) el.classList.add('is-selected');
+  if (justPlaced === loc) el.classList.add('is-new');
+  // gợi ý lá dùng được ngay (kiểu viền xanh của Master Duel): chỉ lá của mình, đúng lượt, không đang chọn mục tiêu
+  if (!targeting && loc.startsWith('me:') && state.turnOwner === 'me' && actionsFor(loc).length) el.classList.add('is-playable');
   el.dataset.loc = loc;
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', s.faceDown && loc.startsWith('opp') ? 'Lá úp của đối thủ' : `${byId(s.id).name}${s.faceDown ? ' (úp)' : ''}`);
   return el;
 }
 
@@ -103,6 +110,9 @@ function pile(who: Who, kind: 'gy' | 'banished' | 'deck' | 'extra', label: strin
   const n = kind === 'deck' ? side.deck : side[kind].length;
   const z = zone(`z--pile z--${kind}`, label);
   z.dataset.pile = `${who}:${kind}`;
+  z.tabIndex = 0;
+  z.setAttribute('role', 'button');
+  z.setAttribute('aria-label', `${label} ${who === 'me' ? 'của bạn' : 'đối thủ'}: ${n} lá`);
   z.append(h(`<span class="z-count">${n}</span>`));
   if (n === 0) return z;
   const top = kind === 'gy' || kind === 'banished' ? side[kind][n - 1] : null;
@@ -221,14 +231,35 @@ function render(): void {
   renderPhase();
   renderChain();
   renderLog();
+  justPlaced = null;
 }
 
 // ---------- chi tiết lá (bên trái) ----------
+let hideTimer = 0;
 function showDetail(c: CardView | null, s?: Slot): void {
+  clearTimeout(hideTimer);
   const d = $('detail');
-  d.hidden = !c;
-  d.replaceChildren();
-  if (c) d.append(renderCard(c, { size: 'lg', atk: s?.atk, materials: s?.materials }));
+  if (!c) {
+    // trễ một nhịp để rê qua khe giữa hai lá không làm bảng nháy
+    hideTimer = window.setTimeout(() => (d.hidden = true), 160);
+    return;
+  }
+  d.hidden = false;
+  if (d.dataset.id === c.id && d.dataset.atk === String(s?.atk)) return;
+  d.dataset.id = c.id;
+  d.dataset.atk = String(s?.atk);
+  const stats =
+    c.kind !== 'monster' ? '' : c.monsterType === 'link' ? `ATK ${s?.atk ?? c.atk} · LINK-${c.linkRating}` : `ATK ${s?.atk ?? c.atk} · DEF ${c.def}`;
+  const info = h(`<div class="detail-info">
+      <h4></h4>
+      <div class="detail-meta">${kindLabel(c)}${stats ? ` · <b>${stats}</b>` : ''}</div>
+      ${c.pendulumText ? `<p class="detail-pend"><b>Pendulum · Scale ${c.pendulumScale}:</b> <span></span></p>` : ''}
+      <p class="detail-text"></p>
+    </div>`);
+  info.querySelector('h4')!.textContent = c.name;
+  info.querySelector('.detail-text')!.textContent = c.text ?? c.flavor ?? '';
+  if (c.pendulumText) info.querySelector('.detail-pend span')!.textContent = c.pendulumText;
+  d.replaceChildren(renderCard(c, { size: 'lg', atk: s?.atk, materials: s?.materials }), info);
 }
 
 function slotAt(loc: string): Slot | null {
@@ -261,11 +292,17 @@ function actionsFor(loc: string): Item[] {
   const c = byId(s.id);
   const [who, area] = loc.split(':');
   if (who === 'opp') return [];
+  // lượt đối thủ: chỉ còn kích hoạt được Bẫy/Phép Nhanh đang úp
+  if (state.turnOwner === 'opp' && !(area === 'st' && s.faceDown)) return [];
   if (area === 'hand') {
     if (c.kind === 'monster') {
+      // quái Nghi lễ chỉ ra sân bằng phép Nghi lễ; 5–6 sao tế 1, từ 7 sao tế 2 (khi nối engine: lấy từ legalActions)
+      if (c.monsterType === 'ritual') return c.pendulum ? [['Đặt Scale', () => log(`Bạn đặt "${c.name}" vào ô Pendulum.`)]] : [];
+      const lv = c.level ?? 0;
+      const tribute = lv >= 7 ? ' (tế 2)' : lv >= 5 ? ' (tế 1)' : '';
       const items: Item[] = [
-        ['Triệu hồi', () => summon(loc, false)],
-        ['Úp', () => summon(loc, true)],
+        [`Triệu hồi${tribute}`, () => summon(loc, false)],
+        [`Úp${tribute}`, () => summon(loc, true)],
       ];
       if (c.pendulum) items.push(['Đặt Scale', () => log(`Bạn đặt "${c.name}" vào ô Pendulum.`)]);
       return items;
@@ -301,6 +338,7 @@ function openMenu(loc: string, anchor: HTMLElement): void {
   const m = menu.getBoundingClientRect();
   menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
   menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
+  menu.querySelector('button')?.focus({ preventScroll: true });
 }
 function closeMenu(): void {
   $('menu').hidden = true;
@@ -316,6 +354,7 @@ document.addEventListener('click', (e) => {
   const el = t.closest<HTMLElement>('.mc[data-loc]');
   if (targeting) {
     if (el && targeting.locs.includes(el.dataset.loc!)) pick(el.dataset.loc!);
+    else if (el) toast('Chọn một trong các lá đang sáng viền xanh.');
     return;
   }
   if (!el) {
@@ -333,6 +372,19 @@ document.addEventListener('click', (e) => {
 // ---------- thao tác giả ----------
 function log(s: string): void {
   state.log.push(s);
+  toast(s);
+}
+
+let toastTimer = 0;
+/** Thông báo ngắn sau mỗi thao tác, để người chơi biết việc vừa xảy ra mà không phải mở nhật ký. */
+function toast(msg: string): void {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.remove('is-on');
+  void t.offsetWidth;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => t.classList.remove('is-on'), 2400);
 }
 
 function takeFromHand(loc: string): string {
@@ -344,6 +396,7 @@ function summon(loc: string, set: boolean): void {
   if (free < 0) return log('Hết ô quái.');
   const id = takeFromHand(loc);
   state.me.mmz[free] = set ? { id, faceDown: true, position: 'def' } : { id };
+  justPlaced = `me:mmz:${free}`;
   log(set ? 'Bạn úp 1 quái.' : `Bạn triệu hồi thường "${byId(id).name}".`);
 }
 
@@ -351,6 +404,7 @@ function setST(loc: string): void {
   const free = [1, 2, 3, 0, 4].find((i) => !state.me.st[i]);
   if (free === undefined) return log('Hết ô Phép/Bẫy.');
   state.me.st[free] = { id: takeFromHand(loc), faceDown: true };
+  justPlaced = `me:st:${free}`;
   log('Bạn úp 1 lá Phép/Bẫy.');
 }
 
@@ -487,6 +541,7 @@ function banner(text: string): void {
 
 // ---------- nút pha + đồng hồ ----------
 $('phase-btn').onclick = () => {
+  if (state.turnOwner === 'opp') return toast('Đang là lượt đối thủ, chờ họ kết thúc.');
   const m = $('phase-menu');
   m.hidden = !m.hidden;
   if (m.hidden) return;
@@ -501,6 +556,8 @@ $('phase-btn').onclick = () => {
           state.phase = 0;
           log(`Lượt ${state.turn} bắt đầu.`);
           banner(state.turnOwner === 'me' ? 'Lượt của bạn' : 'Lượt đối thủ');
+          // mockup: đối thủ "suy nghĩ" 3 giây rồi trả lượt
+          if (state.turnOwner === 'opp') setTimeout(() => endOppTurn(), 3000);
         } else {
           state.phase = i;
           log(`Chuyển sang pha ${p}.`);
@@ -512,6 +569,17 @@ $('phase-btn').onclick = () => {
     }),
   );
 };
+
+function endOppTurn(): void {
+  if (state.turnOwner !== 'opp') return;
+  state.turnOwner = 'me';
+  state.turn += 1;
+  state.phase = 2;
+  log(`Lượt ${state.turn}: tới lượt bạn.`);
+  banner('Lượt của bạn');
+  sec = 120;
+  render();
+}
 
 let sec = 120;
 setInterval(() => {
@@ -535,6 +603,31 @@ document.querySelector('.design-bar')!.addEventListener('click', (e) => {
     state = initialState();
     render();
   }
+});
+
+// ---------- bàn phím ----------
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    // Esc: đóng lớp trên cùng trước (menu → menu pha → nhật ký → bỏ chọn)
+    if (!$('menu').hidden) closeMenu();
+    else if (!$('phase-menu').hidden) $('phase-menu').hidden = true;
+    else if (!$('log').hidden) $('log').hidden = true;
+    else if (targeting) {
+      targeting = null;
+      ($('prompt-target') as HTMLDialogElement).close();
+    } else showDetail(null);
+    render();
+    return;
+  }
+  const t = e.target as HTMLElement;
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-loc], [data-pile]')) {
+    e.preventDefault();
+    t.click();
+  }
+});
+document.addEventListener('focusin', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-loc]');
+  if (el) detailFor(el.dataset.loc!);
 });
 
 render();

@@ -16,13 +16,14 @@
         <button class="btn btn--primary" id="create">🃏 Tạo phòng <small>bạn làm chủ phòng</small></button>
         <div class="room-box panel" id="room" hidden>
           <span>Mã phòng</span><span class="room-code" id="code">K7Q2XM</span>
-          <button class="btn btn--sm" id="copy">Chép mã</button>
+          <button class="btn btn--sm" id="copy" aria-live="polite">Chép mã</button>
           <small style="color:var(--muted);flex-basis:100%">Đang chờ bạn bè vào… gửi mã này cho họ.</small>
         </div>
-        <div class="join">
-          <input id="join-code" maxlength="6" placeholder="Nhập mã 6 ký tự" aria-label="Mã phòng">
+        <form class="join" id="join-form" novalidate>
+          <input id="join-code" maxlength="6" placeholder="Nhập mã 6 ký tự" aria-label="Mã phòng" aria-describedby="join-msg" autocomplete="off" spellcheck="false" inputmode="text">
           <button class="btn" id="join">Vào phòng</button>
-        </div>
+        </form>
+        <p class="join-msg" id="join-msg" aria-live="polite"></p>
         <a class="btn" href="./duel.html">🤖 Đánh với bot <small>luyện tập</small></a>
         <a class="btn" href="./deck.html">📚 Xây bộ</a>
         <a class="btn" href="./creator.html">✏️ Tạo bài</a>

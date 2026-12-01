@@ -89,6 +89,31 @@ Mặt sau lá cũng theo bảng này (xanh đêm, chữ "MEME DUEL" vàng kim).
 
 Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên lá, `--font-card`), **Be Vietnam Pro** (giao diện, `--font-body`), **Anton** (tiêu đề, mặt sau lá, chữ trong ô ảnh tạm, `--font-meme`). Trang dùng component phải tự nạp ba phông này (xem thẻ `<link>` trong các file HTML ở `design/`).
 
+## UX đã có (giữ khi làm bản thật)
+
+- **Trận đấu:**
+  - Lá dùng được ngay sáng viền xanh ngọc (`.is-playable`).
+  - Menu nổi chỉ hiện thao tác hợp lệ: quái Nghi lễ không có "Triệu hồi"; 5–6 sao ghi "(tế 1)", từ 7 sao ghi "(tế 2)". Lượt đối thủ chỉ còn kích hoạt được lá úp.
+  - Bảng chi tiết có khối chữ to dễ đọc dưới lá, trễ 160 ms khi rời để không nhấp nháy.
+  - Toast báo kết quả mỗi thao tác; lá vừa đặt có hiệu ứng xuất hiện.
+  - Bấm vào lá không phải mục tiêu khi đang chọn mục tiêu thì được nhắc.
+- **Bàn phím** (Trận đấu):
+  - Mọi lá và chồng bài đều Tab tới được; Enter/Space mở menu và focus sẵn nút đầu.
+  - Esc đóng lớp trên cùng (menu → menu pha → nhật ký → chọn mục tiêu).
+  - Lá trên tay đang focus thì nhô lên; màn dùng `overflow: clip` để focus không làm cuộn.
+- **Giảm chuyển động:** `prefers-reduced-motion` tắt banner, hiệu ứng đặt lá, bong bóng nền.
+- **Trang chủ:** mã phòng tự viết hoa và lọc ký tự lạ, báo lỗi ngay dưới ô (không dùng `alert`), Enter để vào; "Chép mã" báo "Đã chép ✓".
+- **Xây bộ:**
+  - Rê chuột hoặc Tab tới lá thì hiện xem trước to kèm chữ.
+  - Nút −/+ trên từng lá và từng dòng; bàn phím: Enter/+ thêm, Delete/− bớt.
+  - Dòng trạng thái báo thiếu/thừa bao nhiêu lá, và lý do khi không thêm được (đủ 3 bản, Extra đủ 15…).
+  - "Xoá hết" hỏi lại; khi bộ lọc không ra lá nào có nút "Bỏ lọc".
+- **Tạo bài:**
+  - Bấm Lưu thì kiểm tra tên, mũi tên Link, nguyên liệu Extra Deck, ATK bội số 50, và focus vào trường lỗi.
+  - Ghi chú độ mạnh tô màu theo mức.
+  - Nút mũi tên Link có nhãn đọc ("Mũi tên trên trái"…).
+- **Màn 390px:** cả bốn trang không cuộn ngang.
+
 ## Nối vào engine (cho kế hoạch UI)
 
 - **Trận đấu** (`design/duel.ts`): object `state` giả có hình dạng gần với góc nhìn đã lọc mà engine trả về (mỗi bên: `lp`, `mmz[5]`, `st[5]`, `field`, `gy`, `banished`, `deck` (số lá), `extra`, `hand`; chung: `emz[2]` có `owner`, `chain`). Khi nối:

@@ -121,8 +121,10 @@ function update(): void {
   // thang 0–200%, vùng cân bằng 85–115% nằm giữa
   pin.style.left = `${Math.max(0, Math.min(100, p / 2))}%`;
   document.getElementById('power-val')!.textContent = `${p}%`;
-  document.getElementById('power-note')!.textContent =
+  const pn = document.getElementById('power-note')!;
+  pn.textContent =
     p > 115 ? 'Quá mạnh: đối thủ sẽ thấy nhãn "quá mạnh" trước trận và có thể từ chối.' : p < 85 ? 'Hơi yếu: có thể tăng chỉ số hoặc thêm hiệu ứng.' : 'Nằm trong ngân sách.';
+  pn.className = p > 115 ? 'is-bad' : p < 85 ? '' : 'is-ok';
 }
 
 const tagBox = document.getElementById('tags')!;
@@ -140,6 +142,49 @@ document.getElementById('add-eff')!.onclick = () => {
   renderEffects();
   update();
 };
-form.addEventListener('input', update);
+form.addEventListener('input', () => {
+  update();
+  setMsg('');
+});
+
+// nhãn đọc cho nút mũi tên Link (ký tự ↖ ↑ … không tự nói được hướng)
+const ARROW_NAMES: Record<string, string> = { tl: 'trên trái', t: 'trên', tr: 'trên phải', l: 'trái', r: 'phải', bl: 'dưới trái', b: 'dưới', br: 'dưới phải' };
+form.querySelectorAll<HTMLInputElement>('input[name=arrow]').forEach((x) => x.setAttribute('aria-label', `Mũi tên ${ARROW_NAMES[x.value]}`));
+
+function setMsg(text: string, ok = false): void {
+  const m = document.getElementById('form-msg')!;
+  m.textContent = text;
+  m.className = `form-msg ${ok ? 'is-ok' : 'is-bad'}`;
+}
+
+/** Kiểm tra trước khi lưu; trả về lỗi đầu tiên và trường cần sửa. */
+function validate(): [string, string] | null {
+  const c = readCard();
+  if (!c.name.trim() || c.name === 'Lá chưa đặt tên') return ['Lá cần có tên.', 'name'];
+  if (c.kind === 'monster') {
+    if (c.monsterType === 'link' && !c.linkArrows?.length) return ['Quái Link cần ít nhất 1 mũi tên.', 'arrow'];
+    if (['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '') && !val('materials').trim()) return ['Quái Extra Deck cần ghi nguyên liệu.', 'materials'];
+    if ((c.atk ?? 0) % 50 !== 0) return ['ATK nên là bội số của 50.', 'atk'];
+  }
+  if (!effects.length && !val('flavor').trim()) return ['Thêm hiệu ứng hoặc câu đùa cho lá.', 'flavor'];
+  return null;
+}
+
+document.getElementById('save')!.onclick = () => {
+  const err = validate();
+  if (err) {
+    setMsg(err[0]);
+    form.querySelector<HTMLElement>(`[name=${err[1]}]`)?.focus();
+    return;
+  }
+  setMsg(`Đã lưu "${val('name')}" (mockup).`, true);
+};
+document.getElementById('reset')!.onclick = () => {
+  form.reset();
+  effects.splice(0, effects.length, { when: 'summoned', what: 'damage', n: 500 });
+  renderEffects();
+  update();
+  setMsg('');
+};
 renderEffects();
 update();

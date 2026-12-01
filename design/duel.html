@@ -21,11 +21,11 @@
     <div class="plate plate--me" id="p-me"></div>
 
     <!-- chi tiết lá đang chọn (trái) -->
-    <aside class="detail" id="detail" hidden></aside>
+    <aside class="detail" id="detail" hidden aria-live="polite"></aside>
 
     <!-- nút lượt / pha (phải) -->
     <div class="phase-dial">
-      <button class="phase-btn" id="phase-btn" aria-haspopup="true">
+      <button class="phase-btn" id="phase-btn" aria-haspopup="true" title="Bấm để chuyển pha hoặc kết thúc lượt">
         <span class="phase-turn" id="phase-turn">Lượt 5</span>
         <b id="phase-name">Chính 1</b>
         <span class="phase-sec" id="phase-sec">120</span>
@@ -53,6 +53,7 @@
       <ol id="log-list"></ol>
     </aside>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <div class="banner" id="banner"><span id="banner-text">Lượt của bạn</span></div>
     <div class="action-menu" id="menu" hidden></div>
   </main>

@@ -29,7 +29,7 @@ export function h<T extends HTMLElement = HTMLElement>(html: string): T {
 const PHRASES = ['Ai hỏi?', 'Thì?', 'Toang rồi', 'Ối dồi ôi', 'Còn cái nịt', 'Quay xe', 'Đã xem', 'Gét gô', ':)', 'Tôi ổn :)', 'Ủa alo?', 'Cạn lời', 'Khum quan tâm', 'Hóng drama', 'Anh em ơi'];
 
 /** Bong bóng chat meme trôi mờ làm nền (môi trường sân). Vị trí cố định theo chỉ số để lần nào vẽ cũng giống nhau. */
-export function mountAmbience(host: HTMLElement, count = 18): void {
+export function mountAmbience(host: HTMLElement, count = 18, rightOnly = false): void {
   const amb = document.createElement('div');
   amb.className = 'amb';
   for (let i = 0; i < count; i++) {
@@ -38,7 +38,7 @@ export function mountAmbience(host: HTMLElement, count = 18): void {
     b.className = `bub${i % 3 === 0 ? ' is-gold' : ''}`;
     b.textContent = PHRASES[i % PHRASES.length]!;
     // tránh vùng giữa (sân): dồn bong bóng ra hai bên
-    const x = r(1) < 0.5 ? 2 + r(2) * 20 : 72 + r(2) * 22;
+    const x = !rightOnly && r(1) < 0.5 ? 2 + r(2) * 20 : 72 + r(2) * 22;
     b.style.cssText = `--x:${x}%;--y:${5 + r(3) * 85}%;--fs:${12 + r(4) * 12}px;--o:${0.3 + r(5) * 0.35};--b:${r(6) < 0.4 ? 1.5 : 0}px;--t:${18 + r(7) * 24}s;--d:${-r(8) * 20}s;--dx:${(r(9) - 0.5) * 60}px;--dy:${-20 - r(10) * 50}px`;
     amb.append(b);
   }

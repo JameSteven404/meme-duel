@@ -13,7 +13,7 @@
       <fieldset>
         <legend>Cơ bản</legend>
         <div class="grid2">
-          <div class="field"><label for="name">Tên lá</label><input id="name" name="name" value="Ối dồi ôi" maxlength="40"></div>
+          <div class="field"><label for="name">Tên lá</label><input id="name" name="name" value="Ối dồi ôi" maxlength="40" required aria-describedby="form-msg"></div>
           <div class="field"><label for="kind">Loại lá</label>
             <select id="kind" name="kind"><option value="monster">Quái</option><option value="spell">Phép</option><option value="trap">Bẫy</option></select>
           </div>
@@ -73,9 +73,10 @@
         <div class="field"><label for="flavor">Câu đùa (flavor, hiện khi không có hiệu ứng)</label><textarea id="flavor" name="flavor" rows="2">Ối dồi ôi, trình là phải biết.</textarea></div>
       </fieldset>
 
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="btn btn--ghost">Huỷ</button>
-        <button type="button" class="btn btn--primary">Lưu lá</button>
+      <div class="form-foot">
+        <p class="form-msg" id="form-msg" role="alert"></p>
+        <button type="button" class="btn btn--ghost" id="reset">Làm lại</button>
+        <button type="button" class="btn btn--primary" id="save">Lưu lá</button>
       </div>
     </form>
 
