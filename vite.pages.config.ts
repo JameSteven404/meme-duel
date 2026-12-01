@@ -19,6 +19,8 @@ function htmlPages(dir: string): Record<string, string> {
 export default defineConfig({
   root,
   base: process.env.PAGES_BASE ?? '/meme-duel/',
+  // Ảnh lá bài nằm ở public/cards/ (gốc repo), dùng chung cho mọi trang.
+  publicDir: resolve(import.meta.dirname, 'public'),
   build: {
     outDir: resolve(import.meta.dirname, 'dist-pages'),
     emptyOutDir: true,
