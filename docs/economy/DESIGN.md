@@ -39,6 +39,10 @@ Không có đường đổi qua lại giữa các loại tiền, trừ một chi
 | Thắng trận đầu tiên trong ngày | +50 | — | 1 lần/ngày, không tính vào trần |
 | Đầu hàng (người bỏ cuộc) | 0 | 0 | — |
 | Thắng bạn (PeerJS) quá 5 trận/ngày | tính như thua | tính như thua | chặn hai người "đổi thắng" cho nhau |
+| Ván dưới 3 lượt (kể cả đối thủ đầu hàng sớm) | 0 | 0 | chặn hai máy đầu hàng qua lại để cày |
+| Cùng một ván báo hai lần (tải lại trang…) | 0 | 0 | ví nhớ 50 mã ván gần nhất |
+| Hoà | như thua | như thua | — |
+| Rớt mạng giữa trận | 0 | 0 | không ai gọi hook |
 
 Thắng chỉ hơn thua 10 Like, để người mới thua nhiều vẫn tiến bộ, và để thắng giả qua PeerJS không đáng công (mục 7).
 
@@ -78,6 +82,7 @@ Thắng chỉ hơn thua 10 Like, để người mới thua nhiều vẫn tiến 
 | Sleeve | 120–250 💅 | Xanh Đêm Huyền Thoại, Stonks Đi Lên |
 | Khung avatar | 150–300 💅 | Dát Vàng Fake, RGB Gaming |
 | Sân đấu | 400–450 💅 | Quán Trà Đá, Phòng Trọ Deadline |
+| Đổi Bụi → Điểm Flex | 25 ✨ = 1 💅, lô 10 💅 | chỉ một chiều; chỗ tiêu Bụi khi đã đủ lá |
 
 - Cửa hàng cosmetic có 8 món bán, tổng **1.790 Flex**; Pass có thêm 6 món không bán. Cosmetic không ảnh hưởng sức mạnh.
 - Mua rồi thì "Dùng" (trang bị theo từng loại). Chưa có chỗ hiển thị trong trận; khi nối vào màn Trận đấu thì đọc `state.equipped`.
@@ -102,27 +107,34 @@ Mức trần một ngày (chạm trần trận + mọi nhiệm vụ): khoảng 4
 
 **Bộ hoàn chỉnh:** bộ khởi đầu của hệ, cộng mọi lá **SR và UR** mang tag hệ đó, lá Main đủ 3 bản, lá Extra 1 bản.
 
-Mô phỏng ở `tests/economy/balance.test.ts`, dùng đúng mã ví và mã gacha (openPack, pity, finish, phá lá dư, chế): mỗi ngày chơi như mục 4, tiêu hết Like vào pack của hệ mình, phá lá dư, rồi dùng Bụi chế lá còn thiếu (UR trước). Mỗi hệ chạy 5 seed, lấy trung vị:
+Mô phỏng ở `tests/economy/balance.test.ts`, dùng đúng mã ví và mã gacha (openPack, pity, finish, phá lá dư, chế): mỗi ngày chơi như mục 4, tiêu hết Like vào pack của hệ mình, phá lá dư, rồi dùng Bụi chế lá còn thiếu (UR trước). Mỗi hệ chạy 5 seed, lấy trung vị.
 
-| Hệ | Số ngày | Pack đã mở | Lá trong pool |
-|---|---|---|---|
-| Ai Hỏi | 9 | 57 | 47 |
-| Sinh Viên | 7 | 46 | 30 |
-| Lật Kèo | 6 | 43 | 42 |
-| Cà Khịa | 5 | 36 | 46 |
-| Tổng Tài | 5 | 36 | 31 |
-| Brainrot | 4 | 33 | 32 |
-| Mèo Meme | 4 | 33 | 31 |
-| Toang | 3 | 28 | 46 |
-| Hội Anh Em | 3 | 28 | 45 |
-| **Trung vị** | **5** | 36 | |
+Rà lại theo **kho hiện tại: 1341 lá** (86 UR / 331 SR / 429 R / 495 N), đọc toàn bộ `docs/card-list-v1.md` + `docs/cards/expansion-*.md` như trang catalog. Có **36 hệ đủ 20 lá trở lên**. Gacha hiện mới bày pack cho 9 hệ đầu, nên test tự dựng pack hệ (lọc theo tag) cho 27 hệ còn lại.
+
+**Hệ lớn (≥45 lá):**
+
+| Hệ | Số ngày | Pack đã mở | Lá trong hệ | SR / UR |
+|---|---|---|---|---|
+| Ai Hỏi | 12 | 67 | 55 | 20 / 4 |
+| Sinh Viên | 10 | 61 | 49 | 18 / 3 |
+| Lật Kèo | 8 | 51 | 47 | 16 / 3 |
+| Cà Khịa | 6 | 43 | 55 | 8 / 5 |
+| Tổng Tài | 6 | 43 | 47 | 12 / 3 |
+| Brainrot | 6 | 43 | 46 | 9 / 4 |
+| Hội Anh Em | 5 | 36 | 55 | 14 / 1 |
+| Mèo Meme | 5 | 36 | 48 | 12 / 3 |
+| Toang | 3 | 28 | 64 | 10 / 2 |
+| Khối | 2 | 25 | 51 | 10 / 4 |
+| **Trung vị** | **6** | | | |
+
+**Hệ nhỏ (23–39 lá, 26 hệ: F1, 500 Bros, Ngọt, VTuber, Mixi, One Piece, Naruto, JoJo, Pokémon, Chiikawa…):** trung vị **0 ngày**, chậm nhất 4 ngày (F1, Pokémon). Hệ nhỏ chỉ có 3–13 SR và 1–5 UR. Bộ khởi đầu của gacha lại tặng mọi lá Extra không UR, nên phần lớn SR của hệ đã có sẵn. Hệ nhỏ không đủ 40 lá Main, người chơi vẫn phải ghép lá ngoài hệ, nên xong sớm chấp nhận được. Đã báo phiên gacha (xem mục 9).
 
 Ngày 0 là ngày tải game.
 
 - **UR đầu tiên:** ngay ngày 0 ở mọi hệ: 10 pack đầu đã chạm pity UR (20 pack) hoặc trúng tỉ lệ 2,5%. Chế riêng 1 UR (800 Bụi) bằng Bụi từ phá lá dư mất khoảng 3–5 ngày.
-- Mọi hệ hoàn chỉnh trong **3–9 ngày**, đúng mức "nhẹ ~1 tuần". Chạy lại sau khi gacha cân lại Mèo Meme và Tổng Tài (commit 2133a1d, mỗi hệ 10 SR + 3 UR); trước đó hai hệ này xong ngay ngày 0–1.
-- Test sẽ đỏ nếu sau này ai chỉnh số làm trung vị ra ngoài 4–10 ngày, hoặc UR đầu tiên chậm hơn 2 ngày.
-- Sưu tầm trọn 402 lá × 3 bản thì lâu hơn nhiều (vài tháng). Đó là mục tiêu dài hạn cho người thích sưu tầm, không phải để chơi.
+- Hệ lớn hoàn chỉnh trong **2–12 ngày**, trung vị 6: vẫn đúng mức "nhẹ ~1 tuần". Ai Hỏi lâu nhất vì có tới 20 SR. Không đổi mức thưởng.
+- **Cả kho** (1341 lá, Main 3 bản, Extra 1 bản) khi mở pack toàn kho: **32% sau 30 ngày, 67% sau 90 ngày, 91% sau 180 ngày, đủ hết ở ngày ~315**. Đó là mục tiêu dài hạn cho người thích sưu tầm. Đủ rồi thì Bụi dư đổi sang Điểm Flex (mục 3).
+- Test sẽ đỏ nếu sau này ai chỉnh số làm trung vị hệ lớn ra ngoài 4–10 ngày, có hệ nào quá 14 ngày, UR đầu tiên chậm hơn 2 ngày, tháng đầu sưu tầm được ≥50% kho, hoặc đủ kho trước 4 tháng.
 
 ## 6. Chống lạm phát
 
@@ -134,7 +146,7 @@ Ngày 0 là ngày tải game.
 6. **Trần số dư 99.999** mỗi loại, để dữ liệu không phình và lỗi cộng nhầm không thành vô hạn.
 7. **Pass reset mỗi mùa** (28 ngày): XP không tích lũy qua mùa.
 8. **Sổ cái chỉ giữ 300 dòng gần nhất**: lịch sử không phình localStorage. Số dư vẫn đúng vì nằm riêng.
-9. **Để sau (khi có người sưu tầm đủ):** Bụi thừa sẽ vô dụng khi đã có đủ lá. Có thể mở "Bụi → Flex" tỉ lệ 10:1 chỉ khi bộ sưu tập ≥ 90%, làm chỗ tiêu cuối game. Chưa làm vì chưa cần.
+9. **Bụi → Flex (đã làm, `exchangeDust`):** mô phỏng toàn kho cho thấy người chơi đều đặn đủ cả kho ở ngày ~315, sau đó Bụi dư chất đống (hơn 26.000 sau 1 năm). Đổi 25 Bụi lấy 1 Flex, theo lô 10 Flex, không có chiều ngược lại. Tỉ lệ đắt để không ai phá lá lấy cosmetic: 1 UR phá ra 200 Bụi = 8 Flex, chưa đủ một avatar. Không chặn theo % bộ sưu tập vì ví không biết bộ sưu tập (nằm ở save gacha).
 
 ## 7. Giới hạn: không có server, không có trọng tài
 
@@ -165,6 +177,7 @@ Ngày 0 là ngày tải game.
 | `track(s, event, now, n?)` | Ghi sự kiện: tiến độ nhiệm vụ + tự phát thành tựu |
 | `claimMission(s, id, now)`, `claimPass(s, level, now)` | Nhận thưởng |
 | `buyCosmetic(s, id, now)`, `equip(s, id)` | Cửa hàng Flex |
+| `exchangeDust(s, flex, now)` | Đổi Bụi → Flex theo lô |
 | `exportSave(s)`, `importSave(text)` | Xuất/nhập file JSON có checksum, báo lỗi tiếng Việt |
 
 **Nối với gacha** (`gacha-bridge.ts`): `withGachaSave(s, gachaSave, reason, now, fn, event?)` chép số dư ví vào `gachaSave.likes/dust`, gọi hàm của gacha (`openPack`, `craft`, `dismantle`, `dismantleExtras`), rồi ghi phần chênh lệch vào sổ cái. Nhờ vậy không phải sửa mã gacha:
@@ -174,9 +187,18 @@ const pulls = withGachaSave(wallet, gsave, 'Mở ' + pack.name, now, () => G.ope
 if (pulls) await playOpening(pack, featured, pulls, () => wallet.bal.like >= G.PACK_PRICE);
 ```
 
-**Nối với engine** (để sau): khi trận kết thúc gọi `recordDuel`; khi có sự kiện đáng tính (triệu hồi Link, kích hoạt bẫy…) gọi `track`.
+**Hook kết thúc trận** (`match-hook.ts`): demo đấu bot (`play.html`) và chơi qua mạng (`src/net`) gọi đúng một hàm khi ván xong, mỗi máy tự cộng ví của mình:
 
-## 9. Chỗ khác với `docs/gacha/DESIGN.md` (đã nhắn phiên gacha, chờ họ quyết)
+```ts
+const r = reportMatchEnd({ matchId, me, winner /* 0 | 1 | 'draw' */, vs: 'bot' | 'friend', turns: state.turn, resignedBy });
+toast(settlementText(r)); // "+20 👍 Like · +40 XP Pass" hoặc lý do không có thưởng
+```
+
+- `matchId` phải giống nhau mỗi lần báo cùng một ván và khác giữa các ván: bot dùng `bot-${seed}-${Date.now()}`, mạng dùng mã phòng + seed.
+- Hook áp mọi giới hạn ở mục 2.1. Bản thuần `settleMatch(state, end, now)` dùng cho test.
+- Đã nhắn phiên demo-bot và phiên netplay cách gọi (2026-12-01). Nhiệm vụ theo sự kiện engine (triệu hồi Link, kích hoạt bẫy…) vẫn để sau: khi engine phát thì gọi `track`.
+
+## 9. Chỗ khác với `docs/gacha/DESIGN.md`
 
 | Mục | Gacha (mục 4) | Economy | Lý do |
 |---|---|---|---|
@@ -185,12 +207,16 @@ if (pulls) await playOpening(pack, featured, pulls, () => wallet.bal.like >= G.P
 | Nhiệm vụ ngày | 3 × 40 | **3 × 30** + nhiệm vụ tuần | như trên |
 | Nơi giữ số dư | `SaveData.likes/dust` | ví economy là nguồn thật, gacha save chỉ là bản sao khi gọi qua cầu | để có sổ cái chung cho mọi nguồn |
 
+Phiên gacha đã theo mức thưởng của economy (commit 7c4a94a), nên hai dòng đầu bảng giờ đã khớp.
+
+**Việc của gacha khi kho lên 1341 lá (đã nhắn):** pack mới có cho 5 đợt đầu và 9 hệ đầu; 27 hệ mới (Khối, F1, 500 Bros, Ngọt…) chưa có pack hệ. Bộ khởi đầu tặng mọi lá Extra không UR, nên với hệ nhỏ người chơi có gần đủ SR ngay ngày 0 (mục 5).
+
 Màn gacha riêng (`design/gacha/`) vẫn đọc `likes` trong save của nó. Sau khi mở pack ở màn Ví, save gacha đã được chép số dư mới, nhưng thưởng trận cộng ở màn Ví thì màn gacha chỉ thấy sau lần mở pack tiếp theo. Khi phiên gacha đổi sang đọc ví thì hết lệch.
 
 ## 10. Chưa làm
 
 - Hiển thị cosmetic trong trận / trang chủ (`state.equipped`).
 - Nhiệm vụ cần sự kiện engine.
+- Gọi hook kết thúc trận trong `play.html` và netplay (việc của hai phiên đó, đã nhắn).
 - So hash nhật ký trận giữa hai máy PeerJS.
-- "Bụi → Flex" cuối game (mục 6.9).
 - Hoàn Bụi khi cân bằng lại lá (bài học từ banlist của Master Duel): khi nerf lá nào thì cho phá bản đã có với giá chế đầy đủ trong 2 tuần.

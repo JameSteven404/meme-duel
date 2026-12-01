@@ -58,3 +58,16 @@ describe('settleMatch', () => {
     expect(load(storage, now).settled).toEqual(['m1']);
   });
 });
+
+describe('exchangeDust', () => {
+  it('đổi Bụi sang Flex theo lô, thiếu Bụi hoặc sai lô thì từ chối', async () => {
+    const { exchangeDust, earn } = await import('../../src/economy/wallet');
+    const { DUST_TO_FLEX } = await import('../../src/economy/content');
+    const s = fresh(now);
+    earn(s, 'dust', DUST_TO_FLEX.rate * DUST_TO_FLEX.step, 'test', now);
+    expect(exchangeDust(s, 7, now)).toBe(false);
+    expect(exchangeDust(s, DUST_TO_FLEX.step * 2, now)).toBe(false);
+    expect(exchangeDust(s, DUST_TO_FLEX.step, now)).toBe(true);
+    expect(s.bal).toMatchObject({ dust: 0, flex: DUST_TO_FLEX.step });
+  });
+});

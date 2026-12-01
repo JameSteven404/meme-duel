@@ -1,7 +1,7 @@
 // Ví + sổ cái Meme Duel. TypeScript thuần, không đụng DOM; mọi hàm nhận `now` để test tất định.
 // Dữ liệu nằm ở localStorage nên người chơi sửa được: đây là luật danh dự, xem docs/economy/DESIGN.md mục 7.
 import {
-  ACHIEVEMENTS, BALANCE_CAP, COSMETICS, DAILY_COUNT, DAILY_POOL, DUEL, LEDGER_MAX, LOGIN, NEW_PLAYER, PASS,
+  ACHIEVEMENTS, BALANCE_CAP, COSMETICS, DUST_TO_FLEX, DAILY_COUNT, DAILY_POOL, DUEL, LEDGER_MAX, LOGIN, NEW_PLAYER, PASS,
   WEEKLY_COUNT, WEEKLY_POOL, passReward,
   type CosmeticKind, type Currency, type EventKind, type MissionDef, type Reward,
 } from './content';
@@ -175,6 +175,16 @@ export function claimPass(s: EconomyState, level: number, now: Date): Reward | n
   const r = passReward(level);
   grant(s, r, `Duel Pass cấp ${level}`, now);
   return r;
+}
+
+// ─────────── Đổi Bụi → Flex ───────────
+/** Đổi `flex` Điểm Flex (bội số của DUST_TO_FLEX.step) bằng Bụi. Trả false nếu sai lô hoặc thiếu Bụi. Không có chiều ngược lại. */
+export function exchangeDust(s: EconomyState, flex: number, now: Date): boolean {
+  roll(s, now);
+  if (!Number.isInteger(flex) || flex <= 0 || flex % DUST_TO_FLEX.step) return false;
+  if (!spend(s, 'dust', flex * DUST_TO_FLEX.rate, `Đổi ${flex} Điểm Flex`, now)) return false;
+  earn(s, 'flex', flex, 'Đổi từ Bụi Meme', now);
+  return true;
 }
 
 // ─────────── Cosmetic ───────────

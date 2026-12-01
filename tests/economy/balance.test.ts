@@ -4,19 +4,19 @@ import { buildCatalog, type GachaCard } from '../../src/ui/gacha/catalog';
 import * as G from '../../src/ui/gacha/gacha';
 import * as W from '../../src/economy/wallet';
 import { withGachaSave } from '../../src/economy/gacha-bridge';
-import v1 from '../../docs/card-list-v1.md?raw';
-import e1 from '../../docs/cards/expansion-01.md?raw';
-import e2 from '../../docs/cards/expansion-02.md?raw';
-import e3 from '../../docs/cards/expansion-03.md?raw';
-import e4 from '../../docs/cards/expansion-04.md?raw';
-import s1 from '../../docs/balance/scores-v1.md?raw';
-import s2 from '../../docs/balance/scores-expansion.md?raw';
-
+// Toàn kho (~1340 lá, 38 hệ) đọc giống design/catalog.ts. Gacha hiện mới bày pack cho 5 set + 9 hệ đầu;
+// ở đây dựng pack hệ cho mọi hệ đủ lớn để đo trước khi gacha mở thêm.
+const MD = import.meta.glob<string>(['../../docs/card-list-v1.md', '../../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
+const SC = import.meta.glob<string>('../../docs/balance/scores-*.md', { query: '?raw', import: 'default', eager: true });
 const catalog = buildCatalog(
-  [{ set: 'v1', md: v1 }, { set: 'exp-01', md: e1 }, { set: 'exp-02', md: e2 }, { set: 'exp-03', md: e3 }, { set: 'exp-04', md: e4 }],
-  [s1, s2],
+  Object.entries(MD).map(([p, md]) => ({ set: p.includes('card-list-v1') ? 'v1' : 'exp-' + p.match(/expansion-(\w+)\.md/)![1], md })),
+  Object.values(SC),
 );
-const HE = ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot', 'meo', 'sinh-vien', 'tong-tai'];
+const tagCount: Record<string, number> = {};
+for (const c of catalog) for (const t of c.tags) tagCount[t] = (tagCount[t] ?? 0) + 1;
+/** Hệ có ít nhất 20 lá (bỏ nhóm phụ như Bị Phong Ấn, Doraemon). */
+const HE = Object.keys(tagCount).filter((t) => tagCount[t] >= 20).sort((a, b) => tagCount[b] - tagCount[a]);
+const packOf = (tag: string): G.PackDef => G.PACKS.find((p) => p.id === 'he:' + tag) ?? { id: 'he:' + tag, name: tag, blurb: '', hue: 0, filter: (c) => c.tags.includes(tag) };
 const isExtra = (c: GachaCard) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');
 
 /** Rng tất định (mulberry32). */
@@ -40,7 +40,7 @@ function daysToFullDeck(tag: string, seed: number) {
   const s = W.fresh(start);
   const g = G.fresh();
   G.claimStarter(g, catalog, tag);
-  const pack = G.PACKS.find((p) => p.id === 'he:' + tag)!;
+  const pack = packOf(tag);
   const want = catalog.filter((c) => c.tags.includes(tag) && (c.rarity === 'UR' || c.rarity === 'SR')).map((c) => [c, isExtra(c) ? 1 : 3] as const);
   const missing = () => want.filter(([c, n]) => G.copies(g, c.id) < n);
   let firstUR = -1;
@@ -67,9 +67,39 @@ describe('cân đối: chơi ~1 giờ/ngày', () => {
       return { tag, full: med(runs.map((x) => x.full)), firstUR: med(runs.map((x) => x.firstUR)), packs: med(runs.map((x: any) => x.packs)), pool: (runs[0] as any).pool };
     });
     console.table(rows);
-    const fulls = rows.map((r) => r.full).sort((a, b) => a - b);
-    expect(fulls[4]).toBeGreaterThanOrEqual(4);
-    expect(fulls[4]).toBeLessThanOrEqual(10);
+    const big = rows.filter((r) => r.pool >= 45);
+    const small = rows.filter((r) => r.pool < 45);
+    const medOf = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+    console.log(`${catalog.length} lá, ${HE.length} hệ. Hệ lớn (≥45 lá, ${big.length} hệ): trung vị ${medOf(big.map((r) => r.full))} ngày. Hệ nhỏ (${small.length} hệ): trung vị ${medOf(small.map((r) => r.full))} ngày.`);
+    // Mục tiêu "cày nhẹ ~1 tuần" áp cho hệ lớn; hệ nhỏ chỉ 23–39 lá nên bộ phải ghép lá ngoài hệ, xong sớm là bình thường.
+    expect(medOf(big.map((r) => r.full))).toBeGreaterThanOrEqual(4);
+    expect(medOf(big.map((r) => r.full))).toBeLessThanOrEqual(10);
+    for (const r of rows) expect(r.full).toBeLessThanOrEqual(14);
     for (const r of rows) expect(r.firstUR).toBeLessThanOrEqual(2);
+  });
+
+  it('cả kho là mục tiêu dài hạn: tháng đầu dưới 50%, đủ hết sau hơn 4 tháng', () => {
+    const r = rng(42);
+    const s = W.fresh(new Date(2026, 11, 1, 20));
+    const g = G.fresh();
+    const all: G.PackDef = { id: 'all', name: 'all', blurb: '', hue: 0, filter: () => true };
+    const need = (c: GachaCard) => (isExtra(c) ? 1 : 3);
+    const totalNeed = catalog.reduce((a, c) => a + need(c), 0);
+    const have = () => catalog.reduce((a, c) => a + Math.min(need(c), G.copies(g, c.id)), 0);
+    const marks: Record<number, string> = {};
+    let doneDay = -1;
+    for (let d = 0; d < 365; d++) {
+      const day = new Date(2026, 11, 1 + d, 20);
+      const claimAll = playDay(s, day);
+      while (s.bal.like >= G.PACK_PRICE) { withGachaSave(s, g, 'pack', day, () => G.openPack(g, all, catalog, r), 'pack'); claimAll(); }
+      withGachaSave(s, g, 'phá dư', day, () => G.dismantleExtras(g, catalog));
+      for (const c of catalog) while (G.copies(g, c.id) < need(c) && withGachaSave(s, g, 'chế', day, () => G.craft(g, c, r), 'craft'));
+      if ([29, 89, 179].includes(d)) marks[d + 1] = `${Math.round((100 * have()) / totalNeed)}%`;
+      if (doneDay < 0 && have() === totalNeed) { doneDay = d; break; }
+    }
+    console.log('Bộ sưu tập toàn kho theo ngày:', marks, 'đủ hết ở ngày', doneDay);
+    expect(parseInt(marks[30])).toBeLessThan(50);
+    // Đủ cả kho mất hơn 4 tháng; sau đó Bụi dư đổi sang Điểm Flex (W.exchangeDust).
+    expect(doneDay < 0 || doneDay > 120).toBe(true);
   });
 });

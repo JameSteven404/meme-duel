@@ -24,6 +24,8 @@ export const DUEL = {
 export const LOGIN = { daily: 20, streakEvery: 7, streakBonus: { like: 100, flex: 30 } as Reward };
 export const NEW_PLAYER: Reward = { like: 1000 };
 export const BALANCE_CAP = 99_999;
+/** Đổi Bụi dư sang Điểm Flex (chỉ một chiều): chỗ tiêu Bụi khi đã đủ lá. Mua theo lô `step` Flex. */
+export const DUST_TO_FLEX = { rate: 25, step: 10 };
 export const LEDGER_MAX = 300;
 
 /** Sự kiện có thể theo dõi. Các sự kiện `summon:*`, `chain:*` cần engine phát; chưa có thì nhiệm vụ đó không xuất hiện. */
