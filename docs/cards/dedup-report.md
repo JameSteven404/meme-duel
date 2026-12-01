@@ -393,7 +393,9 @@ So từng dòng bằng script: không lá nào đổi tên hay meme gốc, regis
 |---|---|---|---|---|---|---|
 | 76 | Q4 To be continued | F1-6 Safety Car | c (sau cân bằng chỉ còn "trả 1000 LP: kết thúc Battle Phase"; không đòi đòn kết liễu, không giới hạn 1 lần/trận, không đòi quái F1. Trùng gần như nguyên văn CP47 bản cũ, đã đổi ở cặp 46 vì lý do này) | Chỉ dùng trong Battle Phase: tới hết lượt, không quái nào được tấn công trực tiếp và mỗi quái chỉ được tấn công 1 lần ("xe an toàn, cấm vượt") | vừa | card-expansion |
 
-**Còn mở 1 cặp: 76.**
+**Đã đóng cặp 76** (commit f3d632e): F1-6 khớp đề xuất, đã bỏ vế kết thúc Battle Phase và chi phí LP; không tạo trùng mới. c445078 (sửa lỗi OP5, OP22): không đổi tên hay meme gốc, không tạo cặp mới; token của OP5 giờ 3 sao 0/0 giống token "Thằng bạn" nhưng khác ràng buộc, chấp nhận được.
+
+**Không còn cặp nào mở trong kho 780 lá.**
 
 ## Đã gửi đề xuất
 
