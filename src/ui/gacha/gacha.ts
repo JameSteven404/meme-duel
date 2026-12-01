@@ -111,6 +111,8 @@ export interface SaveData {
 
 // ─────────── Bộ khởi đầu (DESIGN.md mục 4a) ───────────
 export const STARTER_MAIN = 40;
+export const STARTER_EXTRA_SR = 2;
+const RANK_OF: Record<Rarity, number> = { N: 0, R: 1, SR: 2, UR: 3 };
 const STARTER_COPIES: Record<Rarity, number> = { N: 3, R: 2, SR: 1, UR: 0 };
 const isExtra = (c: GachaCard) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');
 
@@ -126,7 +128,12 @@ export function starterDeck(catalog: GachaCard[], tag: string): Map<string, numb
     deck.set(c.id, n);
     main += n;
   }
-  for (const c of pool.filter(isExtra)) deck.set(c.id, 1);
+  // Extra: mọi lá N/R, tối đa STARTER_EXTRA_SR lá SR (hệ nhỏ có nhiều SR Extra, tặng hết thì đủ bộ ngay ngày 0 — mô phỏng của economy)
+  let sr = 0;
+  for (const c of pool.filter(isExtra).sort((a, b) => RANK_OF[a.rarity] - RANK_OF[b.rarity])) {
+    if (c.rarity === 'SR' && sr++ >= STARTER_EXTRA_SR) continue;
+    deck.set(c.id, 1);
+  }
   return deck;
 }
 

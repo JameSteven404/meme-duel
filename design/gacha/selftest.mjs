@@ -72,6 +72,7 @@ for (const tag of ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot'
   const main = [...d].filter(([id]) => !ex(byId.get(id))).reduce((a, [, n]) => a + n, 0);
   assert.equal(main, G.STARTER_MAIN, 'bộ khởi đầu đủ 40: ' + tag);
   assert.ok([...d.keys()].every((id) => byId.get(id).rarity !== 'UR'), 'không UR: ' + tag);
+  assert.ok([...d.keys()].filter((id) => ex(byId.get(id)) && byId.get(id).rarity === 'SR').length <= G.STARTER_EXTRA_SR, 'Extra SR tối đa 2: ' + tag);
 }
 const st = G.fresh();
 assert.ok(G.claimStarter(st, cat, 'toang'));

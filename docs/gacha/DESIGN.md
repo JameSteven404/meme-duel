@@ -155,7 +155,8 @@ Hằng số `EARN` trong `src/ui/gacha/gacha.ts` chỉ dùng cho các nút "gi�
 ### 4a. Bộ khởi đầu (người dùng duyệt 2026-12-01)
 
 - Lần đầu vào cửa hàng, người chơi chọn 1 hệ trong danh sách (mọi hệ có pack). Chỉ chọn 1 lần, nhận cùng 1000 Like ban đầu. Hệ nhỏ (~23 lá) có thể không đủ 40 lá Main theo công thức N×3/R×2/SR×1; khi đó bộ khởi đầu ít hơn 40 lá, cần thêm lá trung lập (xem ý dưới).
-- Nội dung (`starterDeck()` trong `src/ui/gacha/gacha.ts`): lá Main của hệ, lấy bậc thấp trước, N ×3, R ×2, SR ×1, tới khi đủ đúng 40 lá; cộng 1 bản mỗi lá Extra Deck không phải UR. **Không có UR**, để mở pack vẫn có ý nghĩa.
+- Nội dung (`starterDeck()` trong `src/ui/gacha/gacha.ts`): lá Main của hệ, lấy bậc thấp trước, N ×3, R ×2, SR ×1, tới khi đủ đúng 40 lá; cộng 1 bản mỗi lá Extra Deck N/R và **tối đa 2 lá Extra SR** (bậc thấp trước). **Không có UR**, để mở pack vẫn có ý nghĩa.
+- Giới hạn 2 Extra SR thêm sau mô phỏng toàn kho của phiên economy: hệ nhỏ (23–39 lá) có nhiều SR ở Extra, tặng hết thì 26 hệ nhỏ đủ SR/UR ngay ngày 0.
 - Bộ khởi đầu chơi được ngay, nhưng chưa tối ưu: người chơi mở pack hệ đó để có UR và thêm bản SR.
 - Lá trung lập chưa được tính vào bộ khởi đầu. Nếu bộ của hệ nào thiếu lá nối (Tuner, nguyên liệu Link…), có thể thêm vài lá trung lập sau khi chạy thử với engine.
 
