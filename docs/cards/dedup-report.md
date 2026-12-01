@@ -401,7 +401,7 @@ So từng dòng bằng script: không lá nào đổi tên hay meme gốc, regis
 
 ## Lượt 19 — expansion-16.md Hệ ACN (27 lá, d06a99e); chỉnh cân bằng 803c091, b730359
 
-Registry đủ 807 lá. Script: không tên mới nào trùng y hệt; "Hóng drama" (CK-08) nằm trong "Hóng Drama #4" (ACN13). Đọc tay: không dùng lại meme đã khoá ngoài liên kết có ghi rõ. 803c091 (expansion-10, 11) và b730359 (expansion-08, 17): so từng dòng bằng script, không đổi tên, không tạo cặp mới; VT22 vẫn có chi phí nên cặp 75 vẫn đóng. `expansion-14.md` đang có sửa chưa commit nên chưa quét lại.
+Registry đủ 807 lá. Script: không tên mới nào trùng y hệt; "Hóng drama" (CK-08) nằm trong "Hóng Drama #4" (ACN13). Đọc tay: không dùng lại meme đã khoá ngoài liên kết có ghi rõ. 803c091 (expansion-10, 11) và b730359 (expansion-08, 17): so từng dòng bằng script, không đổi tên, không tạo cặp mới; VT22 vẫn có chi phí nên cặp 75 vẫn đóng. 5d2e89d (expansion-14, vào ngay trước khi ghi lượt này) cũng đã quét theo mã lá: counter "Bom" đổi thành "C4" (tránh trùng counter Bom của JJ12), không lá nào đổi tên hay meme gốc, không tạo cặp mới.
 
 | # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
 |---|---|---|---|---|---|---|
