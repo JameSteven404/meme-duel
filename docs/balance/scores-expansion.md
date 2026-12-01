@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất **chưa áp**). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất **chưa áp**). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất **chưa áp**). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -2375,6 +2375,92 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 25 — Hệ Giới Streamer Việt
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| GS1 | Vỗ Tay, Vỗ Tay, Vỗ Tay! | Q L4 | 2500 | 2335 | -7% | — | 2335 | -7% | ổn |
+| GS2 | Lee Sin Solo Tryndamere | Q L4 | 2500 | 2350 | -6% | — | 2350 | -6% | ổn |
+| GS3 | Susan 0175 | Q L4 | 2500 | 1363 | -45% | Rất yếu (−45%): chỉ số KDA 0/1750 cố ý, nên bù bằng hiệu ứng. Vế "không chết + bốc 1" chạy cả khi offline, nếu lá đang ở thế thủ. Vẫn −34%: lá meme chỉ số cố định; giữ. | 1655 | -34% | RẤT YẾU |
+| GS4 | Tú Ơi Cứu Anh Ba | Bẫy normal | 550 | 525 | -5% | — | 525 | -5% | ổn |
+| GS5 | Tôi Nói Thật Với Các Bạn | Q L4 | 2500 | 2419 | -3% | — | 2419 | -3% | ổn |
+| GS6 | Chào Em, Anh Đứng Đây Từ Chiều | Phép continuous | 650 | 160 | -75% | Rất yếu (−75%). Bỏ điều kiện "đã ở trên sân từ lượt trước"; +400 → +500 cho mọi quái Streamer. Vẫn −38%: Phép Duy trì chỉ tăng ATK luôn rẻ trong bảng giá; giữ. | 400 | -38% | RẤT YẾU |
+| GS7 | Pelu — Nhà Tiên Tri | Q L4 | 2500 | 2330 | -7% | — | 2330 | -7% | ổn |
+| GS8 | Chỉ Cần Không Bốc Vào Damwon | Phép quickplay | 450 | 600 | +33% | Không bao giờ lỗ (+33%): sai vẫn lấy lá, đúng thì bốc 2 — "bốc 2" có điều kiện trên Phép Nhanh, lại đào bài cho bộ Phong Ấn. Đúng: bốc **1** (thay vì 2); mỗi lượt 1 lá có tên này. | 425 | -6% | ổn |
+| GS9 | Lót Chuột Pelu — Biết Chọn Ai Đây? | Phép equip | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| GS10 | Rap God | Q L4 | 2500 | 2290 | -8% | — | 2290 | -8% | ổn |
+| GS11 | Thú Tượng Thạch Trái Cây | Phép quickplay | 450 | 450 | 0% | — | 450 | 0% | ổn |
+| GS12 | Phân Chia Tiếng Cười | Phép normal | 500 | 200 | -60% | Rất yếu (−60%): hồi đối xứng không có lợi. Luôn bốc 1 lá (bỏ điều kiện đang live). Lưu ý: hồi LP cho đối thủ kích "Cà khịa đến cùng" của họ; hồi cho mình kích Mixi (Donate, Like Mạnh). | 400 | -20% | yếu |
+| GS13 | Bản Năng Vô Dụng | Bẫy normal | 550 | 675 | +23% | Vô hiệu hiệu ứng quái không chi phí (+23%); các bẫy cùng việc trong kho đều có chi phí (Skill issue trả 1000). Thêm chi phí trả 500 LP. | 550 | 0% | ổn |
+| GS14 | Nước Mắt MSI 2019 | Bẫy normal | 550 | 320 | -42% | Yếu (−42%), lá tình huống; giữ. | 320 | -42% | RẤT YẾU |
+| GS15 | Để Tôi Kể Cho Các Ông Nghe | Q L3 | 1900 | 2036 | +7% | — | 2036 | +7% | ổn |
+| GS16 | Đã Lên Sóng! | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| GS17 | Tắt Stream Đi Ngủ | Phép normal | 500 | 370 | -26% | Gần như "bốc 2" với chi phí rẻ (tắt live rồi bật lại bằng GS16 lượt sau), đào bài cho bộ Phong Ấn. Mỗi lượt 1 lá có tên này. −26% với điều kiện cần quái đang live; ổn khi có giới hạn. | 370 | -26% | yếu |
+| GS18 | Văn Mẫu Streamer | Phép normal | 500 | 450 | -10% | −10%: lá tìm bài chuẩn của hệ (như "Kèo nhậu"). Chỉ tìm lá `streamer`, không đào được mảnh Phong Ấn hay lá giới hạn 1 bản; không cần chỉnh. | 450 | -10% | ổn |
+| GS19 | Sà Bì Chưởng | Phép continuous | 650 | 700 | +8% | +7% riêng lẻ; trong bộ có Mixi thì mỗi lần hồi máu còn cho Donate/Like Mạnh (≈ +38%). Theo dõi khi ghép Mixi. | 700 | +8% | ổn |
+| GS20 | Refund Top 1 PGI 2018 | Phép quickplay | 450 | 660 | +47% | +47%: ba lợi trên một Phép Nhanh. Bỏ vế bốc 1. | 500 | +11% | ổn |
+| GS-E1 | Bộ Ba Ao Làng | Fusion L8 (3 ng.liệu) | 8015 | 4375 | -45% | **Không gọi được:** hệ không có phép Dung hợp, và "Điệu Nhảy Hợp Thể" (CP27) chỉ nhận 2 nguyên liệu. Đề xuất cho cả 5 quái "Collab" dùng **Dung hợp tiếp xúc**: gửi các nguyên liệu trên sân xuống mộ (như Lật Kèo Vương, VC-E3, PK-E2). Điểm thấp vì công thức 3 nguyên liệu đích danh; chỉ chơi được trong bộ trộn 3 hệ, giữ. | 4375 | -40% | RẤT YẾU |
+| GS-E2 | Thầy Ba Xin Pelu Đừng Phán Nữa | Fusion L7 | 5572 | 4850 | -13% | Dùng mỗi lượt và kéo dài tới hết lượt kế của đối thủ → khoá liên tục 1 loại lá (tuyên bố "Bẫy" mỗi lượt là đối thủ không bao giờ dùng được Bẫy), nặng hơn GI6 (1 lá/loại/lượt) và N3 (tối đa 2 hiệu ứng quái). Theo gợi ý của phiên viết: chỉ **tới hết lượt này**. Gọi được bằng CP27 (Susan 4 sao + Pelu 4 sao) hoặc Dung hợp tiếp xúc nếu áp đề xuất GS-E1. Điểm sau đề xuất thấp (−21%) phần lớn do ngân sách nguyên liệu đích danh. | 4400 | -21% | yếu |
+| GS-E3 | Hai Anh Em Cơm Tấm | Fusion L6 | 5572 | 3830 | -31% | Yếu trên giấy (−31%) vì nguyên liệu đích danh; giữ. | 3830 | -31% | RẤT YẾU |
+| GS-E4 | Collab Văn Mẫu | Fusion L8 (3 ng.liệu) | 6970 | 4670 | -33% | Không gọi được (3 nguyên liệu, không có phép Dung hợp) — xem GS-E1. Điểm thấp vì công thức 3 nguyên liệu; giữ chỉ số. | 4670 | -27% | yếu |
+| GS-E5 | Rap God Fast Flow | Fusion L7 | 5572 | 3550 | -36% | Yếu (−36%). ATK 2600 → 2800, và điều kiện 2 → 1 Phép Nhanh. Vẫn yếu trên giấy vì nguyên liệu đích danh. | 3900 | -30% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 25 — Hệ Giới Streamer Việt</summary>
+
+- **GS1** 1600/1200 · đốt 300 ×0.75 (đang live, khi quái đối thủ bị phá) +135
+- **GS2** 1700/1000 · +700 khi đánh quái mạnh hơn ×0.5 +150
+- **GS3** không chết do chiến đấu 1 lần/lượt + bốc 1 ×0.75 +488
+- **GS4** gọi Streamer từ tay (đang live) + đổi mục tiêu ×0.7 +525
+- **GS5** 1500/1500 · đoán loại lá đầu bộ: đúng thì lấy ×0.75 +169
+- **GS6** +400 ATK cho cả hệ ×0.5 (chỉ quái đã ở sân từ lượt trước) +160
+- **GS7** 1300/1700 · bốc 1 ×0.44999999999999996 (đoán sai thì bốc) +180
+- **GS8** đúng (~½): gửi mộ + bốc 2; sai: thêm lá đó lên tay → luôn ≥ +1 lá +600
+- **GS9** đối thủ chọn: +600 ATK / bạn bốc 1 → ≈ thắng 1 trận đấu ×1.5 +450
+- **GS10** 1800/800 · +600 ATK tới hết lượt ×0.5 +90
+- **GS11** ATK 1 quái đối thủ thành 0 + khoá đổi thế 1 lượt +450
+- **GS12** mỗi bên hồi 800 +0; bốc 1 ×0.5 (chỉ khi có quái đang live) +200
+- **GS13** vô hiệu hiệu ứng quái + quái đó thành quái Thường 2 lượt ×0.9 (cần quái Streamer) +675
+- **GS14** bốc 2 ×0.4 (Streamer phá quái có ATK gốc cao hơn) +320
+- **GS15** 1200/1200 · tìm 1 lá từ bộ ×0.5249999999999999 +236
+- **GS16** bật live 1 quái (tiết kiệm 1 lượt Triệu hồi Thường) +400
+- **GS17** tắt live 1 quái để bốc 2 ×0.7 (cần quái đang live) +420; lượt này không bật live được -50
+- **GS18** tìm 1 lá từ bộ +450
+- **GS19** hồi 500 LP ×2 +250; lấy 1 lá từ mộ/Extra +350; tag chéo +100
+- **GS20** +1000 ATK tới hết lượt +300; xuyên thủ +200; bốc 1 ×0.4 (có cả streamer lẫn mixi) +160
+- **GS-E1** 2800/2200 · chọn 1: C4 / Donate / bật live ×1.5 +375; 3 tag +100
+- **GS-E2** 2500/2000 · khoá hiệu ứng 1 loại lá của đối thủ tới hết lượt kế ×1.5 +1350
+- **GS-E3** 2300/2000 · +300 ATK tới hết lượt ×2 (mỗi lần hồi LP) +180; hồi 1000 LP +250; tag chéo +100
+- **GS-E4** 2800/2000 · +200/Streamer khác tên trong mộ (~3) +420; bật live 1 quái ×1.5 +450
+- **GS-E5** 2600/1600 · đánh thêm 1 lần khi đã dùng 2 Phép Nhanh ×0.3 +150
+
+</details>
+
+## Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| 5B23 | Tam Thái Tử | Phép normal | 500 | 650 | +30% | 3 thân úp từ 1 lá (+30%): cộng 1 quái 500BRO là đủ 4 nguyên liệu úp cho "Tứ Đại Ác Nhân" (5B-E6) ngay lượt đó. Còn 2 Token. | 450 | -10% | ổn |
+| 5B24 | 35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu | Q L4 | 2500 | 2610 | +4% | — | 2610 | +4% | ổn |
+| 5B25 | IGL Bomman Call Team | Q L4 | 2500 | 2790 | +12% | +12%: ổn nhờ "1 lần/lượt" và các quái được lật không tấn công. Mạnh nhất khi 2 quái úp là lá Lật đắt (Bomman Người Mìn); theo dõi cùng 5B27. | 2790 | +12% | ổn |
+| 5B26 | Phân Tích Demo | Phép quickplay | 450 | 320 | -29% | Hơi yếu (−29%), lá tech; giữ. | 320 | -29% | yếu |
+| 5B27 | Bác Sĩ TheAnh96 Bắt Bệnh | Phép quickplay | 450 | 385 | -14% | — | 385 | -14% | ổn |
+| 5B28 | Buổi Học Tiếng Anh Loạn Lạc | Phép normal | 500 | 200 | -60% | Rất yếu (−60%). Bạn luôn bốc thêm 1 (bỏ điều kiện Token Thái Tử). Vẫn −20%; là lá đổi bài, giữ. | 400 | -20% | yếu |
+| 5B29 | 0/11/1 Rồi Comeback | Q L3 | 1900 | 1048 | -45% | Rất yếu (−45%): chỉ số KDA cố ý. Ngưỡng 3000 → 2000 LP. Vẫn −31%: lá meme; giữ. | 1310 | -31% | RẤT YẾU |
+| 5B-E6 | Tứ Đại Ác Nhân | Fusion L8 (4 ng.liệu úp) | 9095 | 5150 | -43% | Không quá mạnh: mỗi lựa chọn chỉ 1 lần/ván, tổng ~4 lần dùng cả trận. Điểm thấp (−43%) do ngân sách 4 nguyên liệu bị thổi lên. Đường gọi nhanh là "Tam Thái Tử" (3 Token úp) + 1 quái: đã đề xuất hạ Tam Thái Tử còn 2 Token. Thế trận 500BRO vs CKG sau 8 lá mới: vẫn ≈ 55% (thêm nguồn C4 và 1 lần phá, nhưng không chạm đường thắng hút LP bằng Phép của CKG); không phải hard counter. | 5150 | -43% | RẤT YẾU |
+
+<details><summary>Chi tiết giá Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6)</summary>
+
+- **5B23** 3 token +600; tag chéo +50
+- **5B24** 1500/1500 · xuống mộ thì tự úp lại ×0.8 +360
+- **5B25** 1400/1600 · Lật: lật tới 2 quái 500BRO úp (chạy hiệu ứng Lật) ×0.8 +640; chúng không tấn công lượt này -50
+- **5B26** xếp lại 3 lá đầu bộ đối thủ +200; 1 C4 ×0.8 (nếu có quái úp) +120
+- **5B27** xem 1 lá úp +150; 1 C4 ×0.4 (nếu là Bẫy đối thủ) +60; lật quái úp của mình (chạy hiệu ứng Lật) ×0.5 +175
+- **5B28** mỗi bên bỏ 1 bốc 1 (đối xứng) +0; bốc 1 ×0.5 (có Token Thái Tử) +200
+- **5B29** +2500 ATK lâu dài ×0.25 (LP thấp hơn ≥3000) +438; 1 C4 ×0.4 +60
+- **5B-E6** 2700/2000 · 4 lựa chọn, mỗi lựa chọn 1 lần/ván (2 C4, phá 1 lá có C4, +800, úp lại 1 quái) +1450
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -2423,5 +2509,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 28 — Hệ AI & Công Nghệ | 26 | -6% | 11 → 7 | 8 |
 | Mở rộng 16 — Hệ ACN (đợt 2: ACN23–30) | 8 | -6% | 2 → 3 | 1 |
 | Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30) | 8 | -25% | 7 → 6 | 1 |
+| Mở rộng 25 — Hệ Giới Streamer Việt | 25 | -14% | 12 → 10 | 11 |
+| Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -16% | 5 → 4 | 3 |
 
-Tổng: 965 lá.
+Tổng: 998 lá.
