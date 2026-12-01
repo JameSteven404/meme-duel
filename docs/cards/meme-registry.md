@@ -4,7 +4,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
-**Mã id:** `card-list-v1.md` đánh số theo từng hệ nên registry thêm tiền tố: AH (Ai Hỏi), LK (Lật Kèo), CK (Cà Khịa), TG (Toang), AE (Hội Anh Em), TL (Trung lập). Q1–Q20, N1–N22 và X1–X5 (v1) giữ nguyên. `expansion-01.md` cũng đánh X1–X5 cho lá liên kết chéo, nên ở đây ghi tạm là E01-X1…E01-X5. Hệ mới: BR (Brainrot), MM (Mèo Meme), SV (Sinh Viên), TT (Tổng Tài).
+**Mã id:** `card-list-v1.md` đánh số theo từng hệ nên registry thêm tiền tố: AH (Ai Hỏi), LK (Lật Kèo), CK (Cà Khịa), TG (Toang), AE (Hội Anh Em), TL (Trung lập). Q1–Q20, N1–N22, X1–X5 (Bị Phong Ấn) và LC1–LC5 (liên kết chéo) giữ nguyên. Hệ mới: BR (Brainrot), MM (Mèo Meme), SV (Sinh Viên), TT (Tổng Tài).
 
 ## Bí danh: cùng một meme, viết khác
 
@@ -19,22 +19,21 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Tôi ổn :) | This is fine, I'm fine, Ổn mà, cười gượng, Hide the Pain | TG-02, TG-15, TG-E3, TL-E4, Q11 |
 | Thì? | Thì sao?, So? | CK-01, CK-E1, TL-E1 |
 | Bóc phốt | Phốt, Expose | CK-10, CK-14 |
-| Cuối tháng | Hết tiền, ăn mì gói | TG-06, TG-17 |
+| Cuối tháng | Hết tiền, ăn mì gói, ví mỏng | TG-06, TG-17 |
 | Deadline | Deadline dí, chạy deadline | TG-04, TG-12, TG-13, TG-E5 |
 | Ae mình cứ thế thôi | "…hẹ hẹ hẹ" | AE-03, AE-E4 |
 | Stonks | Not stonks, Stinks | Q18, Q19 |
 | Doge | Swole Doge, Cheems, Bonk | Q15, Q16 |
-| Cuối tháng (bổ sung) | than hết tiền, ví mỏng | N18 |
-| We're cooked | Chín rồi | N15, SV-07 |
-| Học lại | trả nợ môn | SV-13, N16 |
-| Chín mạng | mèo có chín mạng | MM-14, MM-E2 |
-| Phá sản | 天凉王破, cho nhà họ Vương phá sản | TT-06, TT-19 |
-| Trùng sinh | trùng sinh báo thù | TT-10, TT-E5 |
-| Mèo mê hộp | If I fits I sits | MM-09, MM-15 |
-| Tổng tài | bá đạo tổng tài | TL-E3, hệ TT, E01-X2 |
+| We're cooked | Chín rồi | SV-07 |
+| Học lại | trả nợ môn | SV-13 |
+| Chín mạng | mèo có chín mạng | MM-E2 |
+| Phá sản | 天凉王破, cho nhà họ Vương phá sản | TT-06 |
+| Trùng sinh | trùng sinh báo thù | TT-10 |
+| Mèo mê hộp | If I fits I sits | MM-15 |
+| Tổng tài | bá đạo tổng tài | TL-E3, hệ TT, LC2 |
 | Con sen | Gọi Sen, Sen hầu hạ | MM-18, MM-20, MM-E1 |
 | OIIA cat | Oo ee a e a, mèo xoay | MM-02, MM-E3 |
-| Gọi tên Brainrot | Tralala, đọc tên ba lần | BR-01, BR-16, BR-17 |
+| Gọi tên Brainrot | Tralala, đọc tên ba lần | BR-01, BR-16 |
 
 ## Toàn bộ lá
 
@@ -221,7 +220,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Nhân vật Brainrot được tạo bằng AI [S1][S3] | BR-14 | Lò Đúc Brainrot AI | Brainrot | expansion-01.md |
 | Tác giả Tung Tung Sahur làm nhân vật bằng 7 câu prompt trong 15 phút [S3] | BR-15 | Bảy Câu Prompt | Brainrot | expansion-01.md |
 | Trend gọi tên nhân vật lặp đi lặp lại [S1] | BR-16 | Đọc Tên Ba Lần | Brainrot | expansion-01.md |
-| Trẻ em hét "Tralalero Tralala" [S5] | BR-17 | Hét Tralala | Brainrot | expansion-01.md |
+| Cử chỉ chụm tay "ma che vuoi?" gắn với meme Ý [KĐ] | BR-17 | Tay Chụm Kiểu Ý | Brainrot | expansion-01.md |
 | Video Brainrot lan nhờ thuật toán TikTok [S1] | BR-18 | Thuật Toán Đề Xuất | Brainrot | expansion-01.md |
 | Gen Alpha "nhiễm" brainrot [S5][S6] | BR-19 | Brainrot Lây Lan | Brainrot | expansion-01.md |
 | Nỗi lo của phụ huynh về trend [S5][S6] | BR-20 | Gen Alpha Gào Thét | Brainrot | expansion-01.md |
@@ -238,12 +237,12 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Banana cat [S12] | MM-06 | Mèo Chuối Khóc | Mèo Meme | expansion-01.md |
 | Bingus [S13] | MM-07 | Mèo Trọc Bingus | Mèo Meme | expansion-01.md |
 | Mèo gạt đồ khỏi bàn [KĐ] | MM-08 | Mèo Đẩy Ly Khỏi Bàn | Mèo Meme | expansion-01.md |
-| "If I fits, I sits" [KĐ] | MM-09 | Mèo Chui Vào Hộp | Mèo Meme | expansion-01.md |
+| "Mèo là chất lỏng" (mèo nhét vừa mọi vật chứa) [KĐ] | MM-09 | Mèo Chất Lỏng | Mèo Meme | expansion-01.md |
 | Mèo nằm lên bàn phím khi chủ làm việc [KĐ] | MM-10 | Mèo Ngồi Lên Laptop | Mèo Meme | expansion-01.md |
 | Vibing Cat [S11] | MM-11 | Mèo Lắc Đầu Theo Nhạc | Mèo Meme | expansion-01.md |
 | Mèo ngủ 16 tiếng/ngày [KĐ] | MM-12 | Hoàng Thượng Ngủ Trưa | Mèo Meme | expansion-01.md |
 | Mèo không thèm đáp khi bị gọi tên [KĐ] | MM-13 | Gọi Mãi Không Thèm Quay Lại | Mèo Meme | expansion-01.md |
-| Thành ngữ "mèo có chín mạng" | MM-14 | Chín Mạng | Mèo Meme | expansion-01.md |
+| Thưởng pate cho mèo [KĐ] | MM-14 | Pate Thưởng | Mèo Meme | expansion-01.md |
 | Mèo mê hộp giấy [KĐ] | MM-15 | Hộp Các-tông | Mèo Meme | expansion-01.md |
 | "Zoomies" ban đêm [KĐ] | MM-16 | Cơn Điên 3 Giờ Sáng | Mèo Meme | expansion-01.md |
 | Catnip [KĐ] | MM-17 | Bạc Hà Mèo | Mèo Meme | expansion-01.md |
@@ -298,13 +297,13 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Tổng tài thu mua công ty đối thủ [S19] | TT-16 | Thu Mua Công Ty | Tổng Tài | expansion-01.md |
 | Câu 莫欺少年穷 trong truyện "nghèo lật kèo" [KĐ] | TT-17 | Đừng Khinh Thiếu Niên Nghèo | Tổng Tài | expansion-01.md |
 | Cảnh tát giữa tiệc trong phim ngắn [S19] | TT-18 | Cái Tát Giữa Tiệc Đính Hôn | Tổng Tài | expansion-01.md |
-| Tổng tài làm đối thủ phá sản [KĐ] | TT-19 | Phá Sản | Tổng Tài | expansion-01.md |
+| Trope "phong sát" (tổng tài cấm cửa đối thủ khỏi ngành) [KĐ] | TT-19 | Phong Sát | Tổng Tài | expansion-01.md |
 | Trope "hôn ước từ nhỏ" [KĐ] | TT-20 | Hôn Ước Từ Nhỏ | Tổng Tài | expansion-01.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TT-E1 | Hội Đồng Quản Trị | Tổng Tài | expansion-01.md |
 | "Bá đạo tổng tài" [S19] | TT-E2 | Bá Đạo Tổng Tài | Tổng Tài | expansion-01.md |
 | Kết phim ngôn tình [KĐ] | TT-E3 | Cặp Đôi Ngôn Tình | Tổng Tài | expansion-01.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TT-E4 | Trợ Lý Đặc Biệt | Tổng Tài | expansion-01.md |
-| Phim ngắn "trùng sinh" [S20] | TT-E5 | Tổng Tài Trùng Sinh | Tổng Tài | expansion-01.md |
+| Trope "truy thê hoả táng tràng" (theo đuổi lại vợ cũ sau khi hối hận) [KĐ] | TT-E5 | Truy Thê Hoả Táng Tràng | Tổng Tài | expansion-01.md |
 | Nút "Haha" trên Facebook dùng để mỉa mai [S21] | N1 | Thả Haha | Ai Hỏi | expansion-01.md |
 | "Tin nhắn đã được thu hồi" [KĐ] | N2 | Tin Nhắn Đã Thu Hồi | Ai Hỏi | expansion-01.md |
 | Chủ bài đăng tắt bình luận [KĐ] | N3 | Tắt Bình Luận | Ai Hỏi | expansion-01.md |
@@ -319,16 +318,16 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Từ lóng "clanker" chê robot/AI, năm 2025 [S28] | N12 | Clanker | Cà Khịa | expansion-01.md |
 | "Omae wa mou shindeiru" (chỉ lấy câu nói) [S29] | N13 | Ngươi Đã Chết Rồi | Cà Khịa | expansion-01.md |
 | "Nani?!", đi cặp với câu trên [S29] | N14 | Nani?! | Cà Khịa | expansion-01.md |
-| "We're cooked" [S15] | N15 | Chín Rồi | Toang | expansion-01.md |
-| Học lại nhiều lần [KĐ] | N16 | Học Lại Lần Ba | Toang · **Tag:** `sinh-vien` | expansion-01.md |
+| "Xỉu ngang" [KĐ] | N15 | Xỉu Ngang | Toang | expansion-01.md |
+| Bị cảnh báo học vụ [KĐ] | N16 | Cảnh Báo Học Vụ | Toang · **Tag:** `sinh-vien` | expansion-01.md |
 | Trend "NPC" [KĐ] | N17 | NPC | Toang | expansion-01.md |
-| Than hết tiền [KĐ] *(tránh "Lương về" vì đã có)* | N18 | Ví Mỏng Như Lá Lúa | Toang | expansion-01.md |
+| "Bay màu" [KĐ] | N18 | Bay Màu | Toang | expansion-01.md |
 | Tranh luận "100 men vs 1 gorilla", được coi là meme lớn nhất 2025 [S30] | N19 | 100 Người Đấu 1 Khỉ Đột | Hội AE | expansion-01.md |
 | Cùng meme với N19 [S30] | N20 | Một Con Khỉ Đột | Hội AE (lá đối) | expansion-01.md |
 | Đi bão mừng chiến thắng bóng đá [KĐ] | N21 | Đi Bão | Hội AE | expansion-01.md |
 | — *(lá sáng tác, không dùng lại "Kèo nhậu")* | N22 | Bàn Nhậu Thiếu Một Người | Hội AE | expansion-01.md |
-| Ghép brainrot và mèo meme [S1][S8] | E01-X1 | Mèo Brainrot Lai | Mèo × Brainrot | expansion-01.md |
-| Trope "tổng tài chỉ cười với mèo" [KĐ] | E01-X2 | Mèo Của Tổng Tài | Mèo × Tổng Tài | expansion-01.md |
-| Sinh viên thực tập [KĐ] | E01-X3 | Thực Tập Sinh Tập Đoàn | Sinh Viên × Tổng Tài | expansion-01.md |
-| Bình luận dạo kiểu Brainrot [KĐ] | E01-X4 | Brainrot Bàn Phím | Brainrot × Cà Khịa | expansion-01.md |
-| Sinh viên ở trọ nuôi mèo [KĐ] | E01-X5 | Sinh Viên Nuôi Mèo | Sinh Viên × Mèo | expansion-01.md |
+| Ghép brainrot và mèo meme [S1][S8] | LC1 | Mèo Brainrot Lai | Mèo × Brainrot | expansion-01.md |
+| Trope "tổng tài chỉ cười với mèo" [KĐ] | LC2 | Mèo Của Tổng Tài | Mèo × Tổng Tài | expansion-01.md |
+| Sinh viên thực tập [KĐ] | LC3 | Thực Tập Sinh Tập Đoàn | Sinh Viên × Tổng Tài | expansion-01.md |
+| Bình luận dạo kiểu Brainrot [KĐ] | LC4 | Brainrot Bàn Phím | Brainrot × Cà Khịa | expansion-01.md |
+| Sinh viên ở trọ nuôi mèo [KĐ] | LC5 | Sinh Viên Nuôi Mèo | Sinh Viên × Mèo | expansion-01.md |

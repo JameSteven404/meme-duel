@@ -57,7 +57,7 @@ Chưa lá nào trong `card-list-v1.md` dùng các meme này. Phiên card-expansi
 
 Đã so với 165 lá v1 và so trong nội bộ file. Không có tên trùng y hệt (kiểm bằng script, bỏ qua dấu câu); script cũng liệt kê các tên chứa nhau. Trùng meme và hiệu ứng là đọc tay. `card-list-v1.md` chưa đổi so với lượt 1 nên 19 cặp ở trên vẫn mở.
 
-Mọi dòng dưới đây thuộc phiên **card-expansion**.
+Mọi dòng dưới đây thuộc phiên **card-expansion**. **Trạng thái: đã sửa đủ 12 cặp (commit 9a5e7a5), xem "Quét lại" bên dưới.** Bảng giữ nguyên làm lịch sử.
 
 ### Mức cao
 
@@ -93,6 +93,14 @@ Mọi dòng dưới đây thuộc phiên **card-expansion**.
 - Cùng chủ đề, khác chức năng: SV-05/SV-06 (tủ), SV-17/SV-18 (môn), TT-08/TT-15 (séc), N3/AH-14 (Tắt…), N22/AE-03 (tự triệu hồi khi có đồng đội).
 - Hiệu ứng cùng khuôn, mức thấp: MM-13 với các lá vô hiệu hiệu ứng chọn mục tiêu (LK-12, AH-E3) có thêm vế loại bỏ tạm; N8 với TL-09 (tung đồng xu bốc bài); SV-20 với N10 (đối thủ chọn hình phạt). Kho đã có nhiều lá vô hiệu mục tiêu, không nên thêm nữa.
 - Meme giữ chỗ ở lượt 1: card-expansion đã gỡ "Điểm danh". Tên thay thế đề xuất ở lượt 2 (Pate Thưởng, Phong Sát, Bay Màu, Cảnh Báo Học Vụ, Xỉu Ngang, Mèo Chất Lỏng, Tay Chụm Kiểu Ý, Truy Thê Hoả Táng Tràng) chưa có trong hai file bài.
+
+## Quét lại expansion-01 (commit 9a5e7a5)
+
+- **Cặp 20–31: đã đóng cả 12.** Đã đọc diff; 8 tên mới và LC1–LC5 khớp đề xuất; hiệu ứng mới của MM-14, TT-E2, TT-16, N2, N18 không còn trùng như đã nêu.
+- Kiểm bằng script trên 292 lá: không có tên trùng y hệt. Còn lại các tên chứa nhau đã chấp nhận: "Tổng tài" (liên kết) và "Hoàng Thượng" / "Hoàng Thượng Ngủ Trưa".
+- Không phát hiện cặp trùng mới do lần sửa này.
+- **Sót 1 chỗ** (không phải trùng lặp): bảng action engine, dòng `coinFlip`, câu "để trigger nghe (X4)" phải là LC4. X4 hiện là "Chân Phải của Kẻ Nhảy Múa".
+- 19 cặp của lượt 1 vẫn mở: `card-list-v1.md` chưa đổi.
 
 ## Đã gửi đề xuất
 
