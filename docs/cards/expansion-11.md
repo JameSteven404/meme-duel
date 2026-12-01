@@ -8,7 +8,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **28 lá** (23 M
 - Câu "I'm fine" của Mafuyu trùng cụm đã khoá **"Tôi ổn :)"** (TG-02). Vì vậy PJ12 được làm thành **lá liên kết** với hệ Toang, không dùng câu đó làm tên.
 - Kanade ăn mì ly: tránh chữ "mì gói", vì "ăn mì gói" là bí danh của cụm "Cuối tháng".
 
-Chỉ số chỉ là ước lượng.
+Chỉ số chỉ là ước lượng. Đã áp 2 cặp dedup 73, 74 (`dedup-report.md`).
 
 ---
 
@@ -33,7 +33,7 @@ Chỉ số chỉ là ước lượng.
 |---|---|---|---|---|---|
 | PJ1 | Hoshino Ichika | Q `leoneed` | L4 1600/1200 | Khi được triệu hồi: thêm 1 Virtual Singer `leoneed` từ bộ lên tay. | Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/ |
 | PJ2 | Tenma Saki | Q `leoneed` | L3 1200/1000 | 1 lần/lượt: khi bạn Synchro Summon một quái `leoneed`: bốc 1 lá. | Meme Saki: https://www.pinterest.com/pin/project-sekai-meme-saki-tenma--638103840979370569/ |
-| PJ3 | Shizuku Lạc Đường | Q `mmj` | L4 1800/1000 | Khi lá này tuyên bố tấn công, **đối thủ** chọn mục tiêu cho nó ("đi lạc"). Nếu bạn điều khiển quái `mmj` khác thì bạn chọn như bình thường. | Meme Shizuku *(chưa tìm được pin đúng cảnh lạc đường)*: https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/ |
+| PJ3 | Shizuku Lạc Đường | Q `mmj` | L4 1800/1000 | Ở End Phase, nếu lượt này lá này không tấn công: loại bỏ lá này ("đi lạc mất") tới Standby Phase kế tiếp của bạn thì trả về sân, rồi bốc 1 lá. **Liên kết với CP29 "Kiếm Sĩ Lạc Đường"** (cùng ý lạc đường, khác hiệu ứng). | Meme Shizuku *(chưa tìm được pin đúng cảnh lạc đường)*: https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/ |
 | PJ4 | Airi Không Bỏ Cuộc | Q `mmj` | L3 1300/1100 | Khi bị phá: triệu hồi đặc biệt 1 quái `mmj` từ 4 sao trở xuống từ bộ, trừ "Airi Không Bỏ Cuộc". | Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/ |
 | PJ5 | Akito Và Thẻ Một Sao | Q `vbs` | L4 1700/1000 | Khi làm nguyên liệu Synchro, lá này được tính là 1 sao hoặc 4 sao ("thẻ 1 sao vẫn dùng được"). | "If I don't see at least 5 Akito memes in one day…": https://www.pinterest.com/pin/if-i-dont-see-at-least-5-akito-memes-in-one-day-i-have-lost-faith-in-humanity--279575089361041019/ |
 | PJ6 | Toya Mất Full Combo | Q `vbs` | L4 1500/1500 | Khi Combo của bạn bị đặt về 0: triệu hồi đặc biệt lá này từ tay hoặc mộ, rồi đặt 2 Combo ("chơi lại từ đầu"). | "Toya lost his full combo": https://in.pinterest.com/pin/178032991515561436/ |
@@ -51,7 +51,7 @@ Chỉ số chỉ là ước lượng.
 | PJ18 | Live! Cả Unit Lên Sân Khấu | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 tag unit. Triệu hồi đặc biệt tối đa 3 quái khác tên mang tag đó từ tay và/hoặc mộ; trong số đó, 1 Virtual Singer có thể lấy từ bộ. Lượt này các quái đó chỉ dùng được làm nguyên liệu Synchro. | Key visual Connect Live, kỷ niệm 3 năm: https://www.pinterest.com/pin/project-sekai-connect-live-3rd-anniversary-memorial-stage-key-visual--891220213748287845/ |
 | PJ19 | Event: Cày Rank Xuyên Đêm | Phép Sân | — | Mỗi khi bạn kích hoạt lá hoặc hiệu ứng Sekai: đặt 1 Combo lên lá này. Khi quái Sekai của bạn bị phá bởi chiến đấu: bỏ hết Combo ("rớt combo"). **Full Combo** (từ 5 Combo): quái Sekai +500 ATK. 1 lần/lượt: bỏ 7 Combo; bốc 2 lá. | "Grind gigi when" (cày event): https://www.pinterest.com/pin/989877193098662155/ |
 | PJ20 | Gacha Lệch | Phép Thường | — | Trả 1000 LP ("đổ hết đá"). Lật 3 lá trên cùng bộ: thêm mọi quái Sekai trong số đó lên tay, gửi phần còn lại xuống mộ. Nếu không có quái Sekai nào ("lệch rate"): bốc 1 lá. | Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ *(ideas)* |
-| PJ21 | Rớt Combo Ở Nốt Cuối | Bẫy Phản | — | Khi đối thủ kích hoạt lá hoặc hiệu ứng làm Chain Link 3 trở lên: vô hiệu nó và phá lá đó ("trượt nốt cuối"). | "pjsk but every combo break Emu comes on screen": https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/ |
+| PJ21 | Rớt Combo Ở Nốt Cuối | Bẫy Thường | — | Kích hoạt khi một chuỗi từ 3 mắt xích trở lên đã giải quyết xong: đối thủ mất 400 LP cho mỗi mắt xích họ đã thêm vào chuỗi đó ("trượt nốt cuối"). | "pjsk but every combo break Emu comes on screen": https://www.pinterest.com/pin/pjsk-but-every-combo-break-emu-otori-comes-on-screen-part-1-in-2025--1118370519966726935/ |
 | PJ22 | All Perfect! | Phép Nhanh | — | Chỉ dùng khi đang Full Combo và lượt này chưa rớt combo. Bỏ hết Combo; cứ 2 Combo bỏ ra thì phá 1 lá đối thủ điều khiển. | "I FULL COMBOED A SONG THAT I NEVER DID BEFORE": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/ |
 | PJ23 | Chơi Ngón Cái Hay Ngón Trỏ? | Phép Nhanh | — | Chọn 1. **Ngón cái:** đặt 1 Combo, 1 quái Sekai +300 ATK tới hết lượt. **Ngón trỏ** (cần từ 3 Combo): 1 quái Sekai được tấn công thêm 1 lần lượt này. | Tranh cãi quen thuộc của người chơi rhythm game *(chưa tìm được pin; card-images cần tìm ảnh)* |
 | **PJ-E1** | Leo/need: Ready Steady | Synchro L7 | 2500/2000 | "Miku Sekai Lớp Học" + 1+ quái `leoneed` không phải Tuner. Khi được Synchro Summon: thêm 1 lá `leoneed` hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái `leoneed` khác không bị phá bởi hiệu ứng. | "Ready Steady" 3DMV của Leo/need: https://www.pinterest.com/pin/583145851745584234/ |
@@ -84,8 +84,8 @@ Chỉ số chỉ là ước lượng.
 |---|---|---|
 | event `activateByTag` → `addCounter` | PJ19 | Mỗi lần bạn kích hoạt lá có tag `sekai`. |
 | `resetCounter` + event `counterReset` | PJ19, PJ6 | Rớt combo. |
-| condition `chainLinkMin` | PJ21 | Chain Link thứ N trở lên. |
-| `opponentChoosesAttackTarget` | PJ3 | Đối thủ chọn mục tiêu tấn công. |
+| event `chainResolved` + `chainLength` | PJ21 | Đếm mắt xích của từng người. |
+| `banishTemporary` khi không tấn công | PJ3 | Dùng lại action của hệ Mèo. |
 | `levelAsEither` | PJ5 | Nguyên liệu Synchro tính 1 trong 2 cấp. |
 | `redirectAttack` | PJ14 | Chuyển mục tiêu đòn tấn công. |
 | `materialsOnly` (chỉ dùng làm nguyên liệu) | PJ18 | Hạn chế cho quái được gọi. |
