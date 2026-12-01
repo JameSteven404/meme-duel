@@ -111,3 +111,15 @@ test('swapStats với add có sẵn: add ở lại stat của nó, không cộng
   runAction(s, ctx(s, u, 0, u), { type: 'swapStats', target: { select: 'chosen' } });
   expect([currentAtk(s, u), currentDef(s, u)]).toEqual([1300, 1200]);
 });
+
+const SIGMA: CardDef = { id: 'sigma-t', name: 'Sigma', kind: 'monster', monsterType: 'effect', level: 4, atk: 1800, def: 1000,
+  tags: [], effects: [{ type: 'continuous', static: ['unaffectedByOtherMonsters'] }] };
+const BUFF: CardDef = { id: 'buff-t', name: 'Buff', kind: 'monster', monsterType: 'effect', level: 4, atk: 1000, def: 1000,
+  tags: [], effects: [{ type: 'continuous', modifiers: [{ stat: 'atk', amount: 200, filter: { side: 'self', zone: 'mmz', kind: 'monster' } }] }] };
+
+test('lá miễn nhiễm không nhận modifier duy trì từ nguồn nó miễn nhiễm', () => {
+  const s = scenario({ db: [...CARDS, SIGMA, BUFF], p0: { mmz: [{ id: 'sigma-t' }, { id: 'buff-t' }, { id: 'vo-tri' }] } });
+  expect(currentAtk(s, uid(s, 0, 'mmz', 0))).toBe(1800);
+  expect(currentAtk(s, uid(s, 0, 'mmz', 1))).toBe(1200); // lá luôn chịu hiệu ứng của chính nó
+  expect(currentAtk(s, uid(s, 0, 'mmz', 2))).toBe(2100); // 1900 + 200
+});

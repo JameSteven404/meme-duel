@@ -45,7 +45,7 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
       for (const { src, eff } of liveContinuous(s)) {
         const p = s.cards[src].controller;
         for (const m of eff.modifiers ?? [])
-          if (m.stat === k && matches(s, p, uid, m.filter, src) && evalCondition(s, p, m.condition, src))
+          if (m.stat === k && matches(s, p, uid, m.filter, src) && evalCondition(s, p, m.condition, src) && !isUnaffected(s, uid, src))
             v += evalAmount(s, p, m.amount, { source: src, controller: p, targets: [] });
       }
     } finally {
