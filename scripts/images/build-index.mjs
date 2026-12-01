@@ -8,6 +8,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DIR = resolve(import.meta.dirname, '../../public/cards/_candidates');
+/** Manifest ghi đè (audit, fix, fill, phong-an...): manifest.<x>.json. Gốc: manifest.json, manifest-expansion-XX.json. */
+const isOverride = (f) => /^manifest\./.test(f) && f !== 'manifest.json';
 
 export function pick(candidates = []) {
   return candidates.find((c) => !(c.note ?? '').startsWith('audit-reject'))?.file ?? null;
@@ -20,8 +22,14 @@ export function buildIndex(dir = DIR) {
   for (const f of readdirSync(dir).filter((f) => /^manifest.*\.json$/.test(f)).sort()) {
     let m;
     try { m = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { console.warn(`bỏ qua ${f}: JSON hỏng`); continue; }
-    for (const e of m.cards ?? []) byId.set(e.id, { ...e, _m: f });
+    // Mã lá lấy từ manifest đầu tiên khai báo id (manifest gốc của file bài); manifest ghi đè hay chép mã cũ.
+    for (const e of m.cards ?? []) byId.set(e.id, { ...e, _m: f, code: byId.get(e.id)?.code || e.code, _base: byId.get(e.id)?._base ?? !isOverride(f) });
   }
+  // Lá chỉ có trong manifest ghi đè mà mã đã thuộc về lá khác trong manifest gốc = lá đã bị xoá/đổi khỏi file bài.
+  const baseCodes = new Set([...byId.values()].filter((e) => e._base && e.code).map((e) => e.code));
+  const orphans = [...byId.values()].filter((e) => !e._base && e.code && baseCodes.has(e.code));
+  for (const e of orphans) byId.delete(e.id);
+  if (orphans.length) console.warn(`Bỏ ${orphans.length} lá đã xoá (chỉ còn trong manifest ghi đè): ${orphans.map((e) => `${e.id}(${e.code})`).join(', ')}`);
   const sorted = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   // code (mã lá) chỉ ghi khi duy nhất: mã trùng mà vẫn ghi thì bộ tra theo mã sẽ ra nhầm lá.
   const codeCount = new Map();
