@@ -354,6 +354,8 @@ Registry đủ 717 lá. Script: không tên mới nào trùng y hệt. Đọc ta
 | 73 | CP29 Kiếm Sĩ Lạc Đường | PJ3 Shizuku Lạc Đường | a, b, c (cùng meme lạc đường; khi tấn công thì đối thủ chọn mục tiêu thay bạn: y hệt) | Ở End Phase của bạn, nếu lá này không tấn công: loại bỏ tạm nó tới Standby Phase kế tiếp của bạn, rồi bốc 1 lá ("đi lạc rồi tự về"). Giữ tên được nếu ghi rõ là liên kết với CP29 | cao | vocaloid-chiikawa-sekai |
 | 74 | CP20 Phản Đối! | PJ21 Rớt Combo Ở Nốt Cuối | c (Bẫy Phản, vô hiệu lá hoặc hiệu ứng khi chuỗi đã dài) | Khi một chuỗi từ 3 mắt xích trở lên giải quyết xong: đối thủ mất 400 LP cho mỗi mắt xích của họ | vừa | vocaloid-chiikawa-sekai |
 
+**Đã đóng cặp 68–72** (commit 386f2e3): đã đọc diff, cả 5 khớp đề xuất, không tạo trùng mới; expansion-12 cũng đã ghi "Emotional Damage" là không làm thêm. ee7d383 chỉ xác nhận tag `ngot` và thêm `banh-keo` cho CW8. Hiện mở tổng cộng 6 cặp, đều của phiên vocaloid-chiikawa-sekai: 63, 64, 65, 67, 73, 74.
+
 **Mức thấp khác (Sekai):** PJ14 với CKG13 (gọi từ tay rồi chuyển đòn đánh); PJ7 với CK-01 (ép đối thủ tấn công); PJ5 với CKG11; PJ12 với TG-02 (liên kết có ghi rõ, không dùng câu "I'm fine": đồng ý); PJ11 tránh chữ "mì gói": đồng ý.
 **expansion-12, hai chỗ phiên viết hỏi:** DD12 với LK-01 chấp nhận (đã ghi ở lượt 15); CN4 đi cặp với PT5 và PT28 là liên kết có chủ đích.
 
