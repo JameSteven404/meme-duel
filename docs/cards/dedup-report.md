@@ -175,6 +175,19 @@ Hiện không còn cặp trùng lá nào mở trong kho 355 lá. Hai việc khô
 
 **Chấp nhận được (mức thấp):** CP16 với MM-13 (hai lá nối Mèo × Ai Hỏi cùng khuôn, khác điều kiện); CP2 với LK-07 (dội sát thương; câu chữ "hiệu ứng ... của đối thủ" nên viết rõ ai là người kích hoạt); CQ1 với N19 (Hội AE tạo nhiều token, khác điều kiện); RP2 với TG-14; CP5 / CP6 (cùng nhân vật, khác meme); CP13 / CP14 (Pepe, khác meme); CP4 với AE-13; RP1 với TG-10 (cùng người gốc, khác câu).
 
+## Lượt 5 — 71 chỉnh sửa cân bằng ở expansion-01/02/03 (commit d056f37, 5f8bfbc)
+
+So từng dòng bằng script: không lá nào đổi tên, meme gốc hay hệ nên registry giữ nguyên. Các hiệu ứng đã đổi được đọc tay. Còn 1 cặp, thuộc phiên card-expansion.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 40 | TG-14 Thôi xong | RP2 Bánh Mì Kẹp Phô Mai Lễ Hội VIP | c (cùng hệ: gửi bài trên cùng bộ xuống mộ, có lá Toang thì bốc 1; sau chỉnh sửa RP2 chỉ còn khác số lá và vế hồi LP). Trước đây xếp mức thấp | Đổi RP2: gửi lá trên cùng bộ xuống mộ; nếu là quái Toang, thêm chính lá đó từ mộ lên tay; nếu không, hồi 500 LP. Giữ giới hạn 1 lần/lượt | vừa | card-expansion |
+
+**Bốn chỗ card-expansion nêu:** Big Chungus, Cặp Đôi Ngôn Tình, Thắt Lưng Và Dép Lào và Đông Như Concert Quốc Gia **không tạo cặp trùng mới**. Token "Khán Giả" của CQ1 giờ cùng 3 sao, 0/0 như token "Thằng bạn" nhưng nhiều ràng buộc hơn: chấp nhận được.
+**Mức thấp khác:** PN5 giờ chỉ còn "không bị phá bởi chiến đấu", gần AE-07 Chill guy nhưng khác sao và chỉ số; TT-18 gần AE-15 (phá quái tấn công), khác điều kiện hệ.
+
+**Hai chỗ lệch báo balance ở lượt 4:** đã sửa ở ff5e61c (card-list-v1.md trỏ đúng expansion-03; docs/balance không còn thấy tên cũ khi tìm 3 tên mẫu).
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
