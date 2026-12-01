@@ -30,6 +30,7 @@ setFxConfig({
   reducedMotion: 'auto',  // 'auto' theo prefers-reduced-motion | 'always' | 'never'
   shakeTarget: null,      // phần tử bị rung + "camera đẩy"; mặc định <body>. Nên trỏ vào khung sân.
   stage: null,            // tâm sân khấu cho hiệu ứng Extra; mặc định giữa màn. Nên trỏ vào khung sân.
+  quality: 'auto',        // 'low': 40% số hạt, bỏ filter trên lá, canvas 1×, vạch tốc độ đứng yên | 'high' | 'auto' (low khi ≤ 4 nhân CPU hoặc ≤ 4 GB RAM)
 });
 getFxConfig();
 ```
@@ -79,43 +80,57 @@ Thời lượng ở 1×: Normal 0,6 s · Tribute 1,1 s · Special 0,9 s · Fusio
 |---|---|
 | `playFlipFx(cardEl, { reveal? }) → Promise<HTMLElement>` | `reveal()` chạy giữa chừng (lá nghiêng 90°): UI đổi lá úp sang ngửa, trả phần tử mới nếu đã thay. Trả về phần tử cuối. |
 | `playActivateFx(cardEl, { type? })` | `type`: `spell` / `quickplay` / `trap` / `counter` / `monster`. Không truyền thì đoán theo class khung. Lá úp thì lật trước bằng `playFlipFx`. |
-| `playChainFx(cardEl, link, { waiting? })` | Badge số link + xích nối link trước. `waiting` cho badge nhấp nháy (chờ phản hồi). Badge sống tới khi giải. |
-| `playChainResolveFx(link)` | Giải từ link cao nhất xuống: badge loé rồi vỡ. |
+| `playChainFx(cardEl, link, { waiting? })` | Huy hiệu số link (vòng răng xoay) đập xuống lá, nhãn "CHAIN n", xích chạy nối link trước. `waiting` cho huy hiệu nhấp nháy (chờ phản hồi). Huy hiệu sống tới khi giải. |
+| `playChainResolveFx(link)` | Giải từ link cao nhất xuống: huy hiệu nén lại, đập sáng, lá của link loé, huy hiệu vỡ. |
 | `clearChainFx()` | Xoá mọi badge (ví dụ khi chain bị huỷ hay vẽ lại toàn bộ). |
-| `playAttackFx(attacker, target \| null, { direct? })` | Tấn công trực tiếp: `target` là khung LP / avatar đối thủ, hoặc `null` (lao về mép màn). |
-| `playDamageFx(lpEl, amount, { valueEl?, from?, to? })` | `amount < 0` mất LP, `> 0` hồi. Có `valueEl` + `from` + `to` thì đếm số chạy và đặt số cuối. |
-| `playDestroyFx(cardEl)` | Vỡ thành 12 mảnh. Lá gốc để `opacity: 0`; UI vẽ lại (đưa xuống Mộ) sau khi xong. |
-| `playDrawFx(deckEl, cardEls)` | Thêm lá vào tay trước rồi gọi hàm này. Lá bay từ Deck về chỗ, nhiều lá lệch nhau 120 ms. |
+| `playAttackFx(attacker, target \| null, { direct? })` | ~1,15 s. Vạch ngắm + tâm ngắm trên mục tiêu → quái nhấc lên, quay mặt về mục tiêu (tối đa 35°), lùi lấy đà → lao, dừng ở mép mục tiêu, khựng → nổ va chạm, chém chữ X, sóng, mục tiêu bật lùi và đỏ lên → quay về. Thời điểm va chạm bám theo chính hoạt ảnh (không dùng hẹn giờ) nên không lệch khi máy chậm. Tấn công trực tiếp: `target` là khung LP / avatar đối thủ, hoặc `null` (lao về mép màn); thêm loé trắng + viền màn hình đỏ. |
+| `playDamageFx(lpEl, amount, { valueEl?, from?, to? })` | `amount < 0` mất LP, `> 0` hồi. Số đập xuống cạnh khung LP (cỡ chữ, độ rung, độ đậm viền đỏ màn hình tăng theo lượng, đầy ở 3000), mảnh vụn rơi. Có `valueEl` + `from` + `to` thì đếm số chạy và đặt số cuối. |
+| `playDestroyFx(cardEl)` | Lá rung + vết nứt toả ra (0,26 s), rồi vỡ như kính: mảnh tam giác lật 3D văng ra rồi rơi (18 mảnh; 12 trên màn cảm ứng; 8 khi `quality: 'low'`), khói tối, tàn lửa. Lá gốc để `opacity: 0`; UI vẽ lại (đưa xuống Mộ) sau khi xong. |
+| `playBanishFx(cardEl)` | Loại bỏ: khe không gian tím mở sau lá, lá xoắn lại bị hút vào, khe khép (~1 s). Lá gốc để `opacity: 0`. |
+| `playDetachFx(xyzEl, { count? })` | Tháo nguyên liệu Xyz: cầu vàng bật khỏi lá, bay vòng rồi nổ. Diễn trước khi vẽ lại số nguyên liệu. |
+| `playDrawFx(deckEl, cardEls, { faceDown? })` | Thêm lá vào tay trước rồi gọi. Mặt sau lá bay vòng cung từ Deck, lật giữa không trung, lá thật hiện ra với vệt sáng. `faceDown` (đối thủ rút): chỉ bay, không lật. Nhiều lá lệch nhau 130 ms. |
 | `playTurnFx('me' \| 'opp', { turn?, text? })` | Dải "Lượt của bạn" / "Lượt đối thủ". |
 | `playPhaseFx(label)` | Dải nhỏ khi đổi pha. |
 | `playDuelStartFx({ me?, opp? })` | Màn "DUEL!". |
 | `playResultFx('win' \| 'lose' \| 'draw') → Promise<HTMLElement>` | Lớp phủ còn lại (nhận click) sau khi diễn; UI gắn nút rồi tự `remove()`. |
 | `shake(power)` | Rung `shakeTarget`. |
 
-## Nối vào event của engine (gợi ý cho kế hoạch UI)
+## Nối vào event của engine
 
-Engine chưa có tên event chốt. Ánh xạ dự kiến:
+Tên event lấy theo `GameEventType` (`src/cards/schema.ts`).
 
-| Event | Gọi |
-|---|---|
-| `summoned` (normal / tribute) | `playSummonFx(tributes.length ? 'tribute' : 'normal', el, { materials, card })` |
-| `specialSummoned` | `playSummonFx(method ?? 'special', el, { materials, card, … })`, với `method` lấy từ cách triệu hồi (fusion/synchro/…) |
-| `flipped` / lá úp được lật | `playFlipFx` |
-| `activated` | `playActivateFx` rồi `playChainFx(el, chainLink)` |
-| `chainResolved(link)` | `playChainResolveFx(link)` |
-| `attackDeclared` | `playAttackFx` |
-| `destroyed` | `playDestroyFx` |
-| `battleDamage` / `effectDamage` / `lpGained` | `playDamageFx` |
-| `drew` | `playDrawFx` |
-| `turnStarted` / `phaseChanged` | `playTurnFx` / `playPhaseFx` |
-| bắt đầu / kết thúc trận | `playDuelStartFx` / `playResultFx` |
+| Event | Gọi | Thứ tự |
+|---|---|---|
+| `normalSummoned` | `playSummonFx(tributes ? 'tribute' : 'normal', el, { materials, card })` | vẽ state mới → diễn |
+| `specialSummoned` | `playSummonFx('special', el, { card })` | vẽ → diễn |
+| `fusionSummoned` / `ritualSummoned` / `synchroSummoned` / `xyzSummoned` | `playSummonFx('fusion' \| 'ritual' \| 'synchro' \| 'xyz', el, { materials, card: fromCardDef(def) })`. `materials` = phần tử (cũ) của các lá có event `usedAsMaterial` với `host` là quái này; Synchro đặt Tuner đầu tiên. | lấy phần tử nguyên liệu → vẽ → diễn |
+| `summoning` | không diễn (cửa sổ phản hồi) | |
+| `flipped` | `el = await playFlipFx(el, { reveal })` | `reveal` vẽ lá ngửa |
+| `activateSpell` / `activateTrap` / `activateMonsterEffect` | `playActivateFx(el, { type })` rồi `playChainFx(el, link, { waiting })` | |
+| chain giải (engine không có event: dò `chain.length` giảm) | `playChainResolveFx(link)` từ link cao xuống; huỷ cả chain → `clearChainFx()` | |
+| `attackDeclared` | `playAttackFx(attackerEl, targetEl \| lpPlateEl, { direct })` | diễn trên DOM cũ |
+| `destroyed` / `destroyedByBattle` | `playDestroyFx(el)` | diễn → vẽ |
+| `banished` | `playBanishFx(el)` | diễn → vẽ |
+| `detached` | `playDetachFx(hostEl)` (`host` = quái Xyz) | diễn → vẽ |
+| `battleDamage` / `effectDamage` / `lpGained` | `playDamageFx(lpPlateEl, ±amount, { valueEl, from, to })` | |
+| `drew` | `playDrawFx(deckEl, newHandEls, { faceDown: đối thủ })` | vẽ (thêm lá vào tay) → diễn |
+| đổi lượt / pha (dò state) | `playTurnFx` / `playPhaseFx` | |
+| bắt đầu / kết thúc trận | `playDuelStartFx` / `playResultFx` | |
 
-Cách chạy gợi ý: một hàng đợi event. Với mỗi event: render state sau event → `await` hoạt ảnh tương ứng → event kế tiếp. Event không có hoạt ảnh thì render luôn.
+Cách chạy: một hàng đợi event. Với mỗi event: vẽ hoặc diễn trước theo cột "Thứ tự" → `await` → event kế tiếp. Event không có hoạt ảnh thì vẽ luôn.
+
+## Hiệu năng
+
+- Chỉ animate `translate` / `scale` / `rotate` / `opacity` (chạy trên compositor). `filter` (loé sáng trên lá) bị bỏ khi `quality: 'low'`.
+- Hạt: một canvas duy nhất, chỉ chạy `requestAnimationFrame` khi còn hạt, trần 700 hạt sống cùng lúc, canvas tối đa 2× DPR (1× khi low). Màn cảm ứng dùng 60% số hạt, low dùng 40%.
+- Mỗi hàm dọn sạch phần tử tạm khi xong (`fling` xoá sau khi diễn).
+- Trang demo có đồng hồ fps và `window.fxStats` (khung chậm nhất, số khung > 33 ms); chọn "Chất lượng: thấp" để xem bản máy yếu.
 
 ## Giới hạn đã biết
 
 - Toạ độ đo bằng `getBoundingClientRect` lúc bắt đầu. Nếu bố cục đổi giữa chừng (cuộn, đổi cỡ) thì hiệu ứng lệch tới khi diễn xong. Badge chain không tự bám theo khi cuộn.
 - Sân Trận đấu (`design/duel.html`) nghiêng 3D: quãng lao khi tấn công tính theo toạ độ màn hình nên hơi lệch. Bóng ma nguyên liệu vẽ phẳng, không nghiêng theo sân.
 - Hoạt ảnh lá dùng các thuộc tính `translate` / `scale` / `rotate` riêng, nên không đè `transform` của trang (ví dụ lá đối thủ xoay 180°, lá thế thủ xoay 90°).
+- Chưa có hoạt ảnh Link / Pendulum trong engine (fx đã có sẵn).
 - Chưa có âm thanh và chưa có tuỳ chọn "chỉ xem lần đầu".
 - Kiểm tra trong Chromium (trình duyệt của app) ở 1440×900 và 390×844. Chưa thử Firefox / Safari.

@@ -20,14 +20,20 @@ export interface FxConfig {
   shakeTarget: HTMLElement | null;
   /** tâm sân khấu mặc định cho Fusion/Synchro/Xyz/Link/Ritual/Pendulum (thường là khung sân); mặc định giữa màn */
   stage: HTMLElement | null;
+  /** 'low': ít hạt, bỏ filter trên lá, canvas 1× (máy yếu). 'auto': low khi ≤ 4 nhân CPU hoặc ≤ 4 GB RAM. */
+  quality: 'auto' | 'high' | 'low';
 }
 
-const cfg: FxConfig = { enabled: true, speed: 1, meme: false, reducedMotion: 'auto', shakeTarget: null, stage: null };
+const cfg: FxConfig = { enabled: true, speed: 1, meme: false, reducedMotion: 'auto', shakeTarget: null, stage: null, quality: 'auto' };
 
-export function setFxConfig(p: Partial<FxConfig>): void { Object.assign(cfg, p); }
+export function setFxConfig(p: Partial<FxConfig>): void { Object.assign(cfg, p); layerEl?.classList.toggle('fx-low', low()); }
 export function getFxConfig(): Readonly<FxConfig> { return { ...cfg }; }
 
 const reduced = () => cfg.reducedMotion === 'always' || (cfg.reducedMotion === 'auto' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const weakHw = (navigator.hardwareConcurrency || 8) <= 4 || ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 4;
+const low = () => cfg.quality === 'low' || (cfg.quality === 'auto' && weakHw);
+/** Hệ số số hạt: máy yếu 0,4; màn cảm ứng 0,6 (điện thoại thường nhỏ, ít hạt vẫn đủ dày). */
+const pScale = () => (low() ? 0.4 : matchMedia('(pointer: coarse)').matches ? 0.6 : 1);
 const T = (ms: number) => ms / Math.max(0.1, cfg.speed);
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, T(ms)));
 const rnd = <X>(a: readonly X[]) => a[Math.floor(Math.random() * a.length)]!;
@@ -41,6 +47,7 @@ function layer(): HTMLElement {
     layerEl = document.createElement('div');
     layerEl.className = 'fx-layer';
     layerEl.setAttribute('aria-hidden', 'true');
+    layerEl.classList.toggle('fx-low', low());
     document.documentElement.append(layerEl);
   }
   return layerEl;
@@ -66,6 +73,8 @@ function play(el: Element, kf: Keyframe[], ms: number, o: { delay?: number; easi
   // easing áp cho TỪNG đoạn giữa hai keyframe (không phải cả dòng thời gian), để các nhịp "giữ" đứng yên đúng offset
   const ez = o.easing ?? 'cubic-bezier(.2,.8,.2,1)';
   const per = kf.length > 2 && !o.whole;
+  // máy yếu: bỏ filter (mỗi khung hình phải vẽ lại phần tử), giữ chuyển động transform/opacity chạy trên compositor
+  if (low()) kf = kf.map(({ filter: _f, ...k }) => k);
   const frames = per ? kf.map((k) => (k.easing ? k : { ...k, easing: ez })) : kf;
   const a = el.animate(frames, { duration: T(ms), delay: T(o.delay ?? 0), easing: per ? 'linear' : ez, fill: o.fill ?? 'both', iterations: o.iterations ?? 1 });
   return a.finished.then(() => undefined, () => undefined);
@@ -74,7 +83,7 @@ function play(el: Element, kf: Keyframe[], ms: number, o: { delay?: number; easi
 const fling = (el: Element, kf: Keyframe[], ms: number, o?: Parameters<typeof play>[3]) => play(el, kf, ms, o).then(() => el.remove());
 
 function particles(p: Pt, o: BurstOpts): void {
-  if (!reduced()) burst(layer(), p.x, p.y, { timeScale: cfg.speed, ...o });
+  if (!reduced()) burst(layer(), p.x, p.y, { timeScale: cfg.speed, dpr: low() ? 1 : 2, ...o, n: Math.max(1, Math.round((o.n ?? 16) * pScale())) });
 }
 
 /** Bản sao tạm của một lá (để tan / vỡ / bay) mà không đụng DOM của trang. */
@@ -85,6 +94,7 @@ function ghost(el: HTMLElement): HTMLElement {
   c.style.setProperty('--w', `${el.offsetWidth}px`);
   c.style.transform = `translate(-50%,-50%) ${tf === 'none' ? '' : tf}`;
   c.style.transition = 'none';
+  c.style.opacity = ''; // bản gốc có thể đã bị ẩn trước khi sao
   a.append(c);
   return a;
 }
@@ -138,7 +148,7 @@ function memeText(p: Pt, words: readonly string[], size = 44): void {
   ], 1100);
 }
 function deepFry(): void {
-  if (!cfg.meme || reduced()) return;
+  if (!cfg.meme || reduced() || low()) return;
   void play(document.documentElement, [{ filter: 'none' }, { filter: 'saturate(3.2) contrast(1.7) hue-rotate(-12deg)', offset: 0.2 }, { filter: 'none' }], 380, { fill: 'none', easing: 'linear' });
 }
 function shades(p: Pt, s: number): void {
@@ -212,7 +222,8 @@ function cinema(S: Pt): () => Promise<void> {
 
 /** Camera "đẩy" nhẹ vào điểm p (phóng to phần tử sân). */
 function bump(p: Pt, k = 0.035): void {
-  if (reduced() || !cfg.enabled) return;
+  // máy yếu: phóng to cả khung sân buộc vẽ lại lớp lớn, bỏ (rung vẫn giữ)
+  if (reduced() || !cfg.enabled || low()) return;
   const t = cfg.shakeTarget ?? document.body;
   const r = t.getBoundingClientRect();
   const o = `${p.x - r.left}px ${p.y - r.top}px`;
@@ -721,50 +732,69 @@ export async function playActivateFx(cardEl: HTMLElement, opts: { type?: Activat
 
 // ---------------------------------------------------------------- chain
 
-interface Badge { link: number; el: HTMLElement; line?: HTMLElement }
+interface Badge { link: number; el: HTMLElement; s: number; card: HTMLElement; line?: HTMLElement }
 let badges: Badge[] = [];
+const ptOf = (el: HTMLElement): Pt => ({ x: parseFloat(el.style.left), y: parseFloat(el.style.top) });
 
 /**
- * Thêm một link vào chain: badge số link đập vào lá, xích nối từ link trước.
- * `waiting: true` cho badge nhấp nháy (đang chờ đối phương phản hồi).
+ * Thêm một link vào chain: huy hiệu số link đập xuống lá kèm nhãn "CHAIN n", xích chạy nối từ link trước.
+ * `waiting: true` cho huy hiệu nhấp nháy (đang chờ đối phương phản hồi). Huy hiệu sống tới khi giải.
  */
 export async function playChainFx(cardEl: HTMLElement, link: number, opts: { waiting?: boolean } = {}): Promise<void> {
   const p = center(cardEl), u = unit(cardEl);
+  const s = Math.max(24, u * 0.7); // lá nhỏ trên điện thoại: huy hiệu không được che kín lá
   const prev = badges[badges.length - 1];
-  const el = put(p, `<div class="fx-chain">${link}</div>`, `--s:${Math.max(30, u * 0.62)}px`);
+  const el = put(p, `<div class="fx-chain"><i></i><b>${link}</b></div>`, `--s:${s}px`);
   let line: HTMLElement | undefined;
   if (prev) {
-    const q = { x: parseFloat(prev.el.style.left), y: parseFloat(prev.el.style.top) };
+    const q = ptOf(prev.el);
     const len = Math.hypot(p.x - q.x, p.y - q.y);
     line = put(q, '<div class="fx-link-line"></div>', `--len:${len}px;rotate:${Math.atan2(p.y - q.y, p.x - q.x)}rad`);
-    layer().insertBefore(line, prev.el);
+    layer().insertBefore(line, badges[0]!.el); // xích nằm dưới mọi huy hiệu
   }
-  badges.push({ link, el, line });
+  badges.push({ link, el, s, card: cardEl, line });
   badges.forEach((b) => b.el.firstElementChild!.classList.toggle('is-waiting', !!opts.waiting && b.el === el));
   if (!cfg.enabled || reduced()) return;
-  if (line) void play(line, [{ scale: '0 1' }, { scale: '1 1' }], 260);
+  if (line) void play(line, [{ scale: '0 1' }, { scale: '1 1' }], 300, { easing: 'cubic-bezier(.4,0,.2,1)' });
+  // nhãn bên cạnh, quay vào trong màn hình
+  const left = p.x > innerWidth * 0.62;
+  const tag = put({ x: p.x + (left ? -1 : 1) * (s * 0.55 + 4), y: p.y }, `<div class="fx-chain-tag${left ? ' is-left' : ''}">CHAIN ${link}</div>`, `--fs:${Math.max(13, s * 0.4)}px`);
+  void fling(tag, [{ opacity: 0, translate: `${left ? 24 : -24}px 0` }, { opacity: 1, translate: '0 0', offset: 0.22 }, { opacity: 1, translate: '0 0', offset: 0.82 }, { opacity: 0, translate: '0 0' }], 1150);
   memeText(p, MEME.chain, 36);
-  await play(el, [{ scale: 3, opacity: 0, rotate: '-40deg' }, { scale: 0.85, opacity: 1, rotate: '0deg', offset: 0.6 }, { scale: 1 }], 380, { easing: 'cubic-bezier(.5,0,.7,1)' });
-  ring(p, u * 1.6, '#ffd24a', 380);
-  particles(p, { n: 12, colors: ['#ffd24a', '#fff'], speed: 200, shape: 'spark', life: 0.35 });
+  void play(cardEl, [{ translate: '0 0' }, { translate: `0 ${-u * 0.06}px`, offset: 0.55 }, { translate: '0 0' }], 420, { fill: 'none' });
+  await play(el, [
+    { scale: 3.2, opacity: 0, rotate: '-120deg' },
+    { scale: 0.8, opacity: 1, rotate: '0deg', offset: 0.55, easing: 'cubic-bezier(.2,.8,.3,1.4)' },
+    { scale: 1.1, opacity: 1, rotate: '0deg', offset: 0.78 },
+    { scale: 1, opacity: 1, rotate: '0deg' },
+  ], 440, { easing: 'cubic-bezier(.55,0,.75,.6)' });
+  ring(p, s * 2.8, '#ffd24a', 460);
+  void flash(p, s * 2.2, '#ffd24a', 280);
+  particles(p, { n: 18, colors: ['#ffd24a', '#fff', '#ffb347'], speed: 260, shape: 'spark', life: 0.4 });
 }
 
-/** Giải một link (gọi từ link cao nhất xuống): badge loé rồi vỡ. */
+/** Giải một link (gọi từ link cao nhất xuống): huy hiệu đập sáng, sóng chạy vào lá, rồi vỡ. */
 export async function playChainResolveFx(link: number): Promise<void> {
   const i = badges.findIndex((b) => b.link === link);
   if (i < 0) return;
   const [b] = badges.splice(i, 1);
   if (!b) return;
-  // xích của link sau (nối vào badge này) cũng biến mất
+  // xích của link sau (nối vào huy hiệu này) cũng biến mất
   const after = badges.find((x) => x.link === link + 1);
-  if (after?.line) { after.line.remove(); after.line = undefined; }
-  if (!cfg.enabled || reduced()) { b.el.remove(); b.line?.remove(); return; }
-  const p = { x: parseFloat(b.el.style.left), y: parseFloat(b.el.style.top) };
-  await play(b.el, [{ scale: 1, filter: 'brightness(1)' }, { scale: 1.45, filter: 'brightness(2.2)' }], 200, { easing: 'ease-out' });
-  particles(p, { n: 26, colors: ['#ffd24a', '#fff', '#8a6a2a'], speed: 300, gravity: 500, life: 0.6, size: 3.5 });
-  void flash(p, 80, '#ffd24a', 260);
-  if (b.line) void fling(b.line, [{ opacity: 1 }, { opacity: 0, scale: '0.3 1' }], 200);
-  await fling(b.el, [{ scale: 1.45, opacity: 1 }, { scale: 0.2, opacity: 0, rotate: '50deg' }], 200);
+  const lines = [b.line, after?.line].filter((x): x is HTMLElement => !!x);
+  if (after) after.line = undefined;
+  if (!cfg.enabled || reduced()) { b.el.remove(); lines.forEach((l) => l.remove()); return; }
+  const p = ptOf(b.el);
+  await play(b.el, [{ scale: 1, filter: 'brightness(1)' }, { scale: 0.86, filter: 'brightness(1.2)', offset: 0.35 }, { scale: 1.4, filter: 'brightness(2.4)' }], 260, { easing: 'ease-in' });
+  if (b.card.isConnected) {
+    const q = center(b.card), u = unit(b.card);
+    ring(q, u * 2.4, '#fff', 420);
+    void play(b.card, [{ filter: 'brightness(1)' }, { filter: 'brightness(2.2)', offset: 0.3 }, { filter: 'brightness(1)' }], 420, { fill: 'none' });
+  }
+  particles(p, { n: 30, colors: ['#ffd24a', '#fff', '#8a6a2a'], speed: 340, gravity: 600, life: 0.65, size: 3.5 });
+  void flash(p, b.s * 2.6, '#ffd24a', 300);
+  for (const l of lines) void fling(l, [{ opacity: 1, scale: '1 1' }, { opacity: 0, scale: '1 0' }], 240);
+  await fling(b.el, [{ scale: 1.4, opacity: 1 }, { scale: 2.1, opacity: 0 }], 220, { easing: 'ease-out' });
 }
 
 export function clearChainFx(): void {
@@ -774,58 +804,129 @@ export function clearChainFx(): void {
 
 // ---------------------------------------------------------------- chiến đấu
 
+function vignette(c: string, k: number, ms = 700): void {
+  if (reduced()) return;
+  const el = document.createElement('div');
+  el.className = 'fx-vignette';
+  el.style.setProperty('--c', c);
+  layer().append(el);
+  void fling(el, [{ opacity: 0 }, { opacity: k, offset: 0.15 }, { opacity: 0 }], ms, { easing: 'ease-out' });
+}
+
 /**
- * Tấn công: quái lao tới mục tiêu (lá quái, hoặc phần tử LP / avatar khi tấn công trực tiếp), khựng, chém, quay về.
- * shortcut: vector tính theo toạ độ màn hình còn lá nằm trên sân nghiêng 3D, nên quãng lao hơi lệch; đủ dùng cho prototype.
+ * Tấn công theo nhịp Master Duel: ngắm (vạch + tâm ngắm trên mục tiêu), quái nhấc lên quay mặt về mục tiêu,
+ * lùi lấy đà, lao tới, khựng lại lúc va chạm (hit-stop), nổ va chạm + chém chữ X, mục tiêu bật lùi, quay về.
+ * `target`: lá quái, hoặc khung LP / avatar khi tấn công trực tiếp; `null` thì lao về mép màn.
+ * shortcut: vector tính theo toạ độ màn hình còn sân Trận đấu nghiêng 3D, nên quãng lao hơi lệch; đủ dùng.
  */
 export async function playAttackFx(attacker: HTMLElement, target: HTMLElement | null, opts: { direct?: boolean } = {}): Promise<void> {
   if (!cfg.enabled) return;
   const a = center(attacker), u = unit(attacker);
   const b = target ? center(target) : { x: innerWidth / 2, y: a.y < innerHeight / 2 ? innerHeight * 0.9 : innerHeight * 0.08 };
-  if (reduced()) { if (target) await play(target, [{ outline: '3px solid #ff4d5e' }, { outline: '3px solid #ff4d5e' }], 300, { fill: 'none' }); return; }
-  const dx = (b.x - a.x) * 0.78, dy = (b.y - a.y) * 0.78;
-  const ms = 900;
-  const lift = `0 ${-u * 0.2}px`;
-  const anim = play(attacker, [
-    { translate: '0 0', scale: 1, zIndex: 20 },
-    { translate: lift, scale: 1.25, zIndex: 20, offset: 0.28, easing: 'cubic-bezier(.7,0,1,.6)' },
-    { translate: `${dx}px ${dy}px`, scale: 1.2, zIndex: 20, offset: 0.55 },
-    { translate: `${dx * 0.97}px ${dy * 0.97}px`, scale: 1.2, zIndex: 20, offset: 0.66, easing: 'cubic-bezier(.3,0,.2,1)' },
-    { translate: '0 0', scale: 1, zIndex: 20 },
-  ], ms, { fill: 'none' });
-  await wait(ms * 0.55);
-  const ang = Math.atan2(dy, dx) * (180 / Math.PI) + 60;
-  void fling(put(b, '<div class="fx-slash"></div>', `--w:${Math.max(u * 4, BIG() * 0.4)}px;--c:${opts.direct ? '#ff4d5e' : '#ffb347'};rotate:${ang}deg`),
-    [{ scale: '0 1', opacity: 1 }, { scale: '1 1', opacity: 1, offset: 0.4 }, { scale: '1.2 0.2', opacity: 0 }], 300);
-  void flash(b, Math.max(u * 3, BIG() * 0.35), '#ffb347', 340);
-  bump(b, 0.03);
-  particles(b, { n: 60, colors: ['#fff', '#ffb347', '#ff4d5e'], speed: 620, shape: 'spark', life: 0.5, angle: Math.atan2(dy, dx), spread: 1.6 });
-  if (target) void play(target, [{ translate: '0 0', filter: 'brightness(2.5)' }, { translate: `${Math.sign(dx) * 6}px ${Math.sign(dy) * 6}px`, filter: 'brightness(1)' }, { translate: '0 0' }], 260, { fill: 'none' });
-  shake(opts.direct ? 1.6 : 1.1);
+  const direct = opts.direct ?? !target;
+  const col = direct ? '#ff4d5e' : '#ffb347';
+  if (reduced()) { if (target) await play(target, [{ outline: `3px solid ${col}` }, { outline: `3px solid ${col}` }], 300, { fill: 'none' }); return; }
+  const vx = b.x - a.x, vy = b.y - a.y, dist = Math.hypot(vx, vy), ang = Math.atan2(vy, vx);
+  const ux = vx / (dist || 1), uy = vy / (dist || 1);
+  // quay đầu lá về phía mục tiêu, tối đa 35°
+  const face = (ang * 180) / Math.PI - (vy < 0 ? -90 : 90);
+  const tilt = Math.max(-35, Math.min(35, ((face + 540) % 360) - 180));
+
+  // 1. ngắm
+  void fling(put(a, '<div class="fx-aim"></div>', `--len:${dist}px;--c:${col};rotate:${ang}rad`),
+    [{ scale: '0 1', opacity: 1 }, { scale: '1 1', opacity: 1, offset: 0.4 }, { scale: '1 1', opacity: 0.8, offset: 0.8 }, { scale: '1 1', opacity: 0 }], 760);
+  void fling(put(b, '<div class="fx-reticle"></div>', `--s:${Math.max(56, u * 1.9)}px;--c:${col}`),
+    [{ scale: 2.4, opacity: 0, rotate: '-90deg' }, { scale: 1, opacity: 1, rotate: '0deg', offset: 0.35 }, { scale: 1, opacity: 1, rotate: '30deg', offset: 0.8 }, { scale: 0.5, opacity: 0, rotate: '60deg' }], 860);
+
+  // 2. lao: nhấc + quay, lùi lấy đà, lao. Tách hai đoạn và chờ đoạn đầu xong (không dùng hẹn giờ)
+  //    để va chạm luôn khớp đúng khung hình lá chạm mục tiêu, kể cả khi máy chậm làm lệch setTimeout.
+  // dừng khi mép lá chạm mục tiêu (lá đứng: theo chiều cao khi lao dọc, chiều rộng khi lao ngang)
+  const ar = attacker.getBoundingClientRect();
+  const reach = Math.max(0, dist - (Math.abs(uy) * ar.height + Math.abs(ux) * ar.width) * 1.05);
+  const at = `${ux * reach}px ${uy * reach}px`;
+  const z = { zIndex: 20 };
+  const go = attacker.animate([
+    { translate: '0 0', scale: 1, rotate: '0deg', ...z, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    { translate: `0 ${-u * 0.18}px`, scale: 1.3, rotate: `${tilt}deg`, ...z, offset: 0.48, easing: 'cubic-bezier(.2,.8,.2,1)' },
+    { translate: `${-ux * u * 0.3}px ${-uy * u * 0.3 - u * 0.18}px`, scale: 1.34, rotate: `${tilt}deg`, ...z, offset: 0.8, easing: 'cubic-bezier(.8,0,1,.7)' },
+    { translate: at, scale: 1.22, rotate: `${tilt}deg`, ...z },
+  ], { duration: T(575), fill: 'forwards' });
+  await go.finished.catch(() => undefined);
+  const back = play(attacker, [
+    { translate: at, scale: 1.22, rotate: `${tilt}deg`, ...z },
+    { translate: at, scale: 1.22, rotate: `${tilt}deg`, ...z, offset: 0.2, easing: 'cubic-bezier(.3,0,.2,1)' },
+    { translate: '0 0', scale: 1, rotate: '0deg', ...z },
+  ], 575, { fill: 'none' });
+  go.cancel();
+
+  // 3. va chạm
+  const B = BIG();
+  void fling(put(b, '<div class="fx-impact"></div>', `--s:${Math.max(u * 3.4, B * 0.34)}px;--c:${col}`),
+    [{ scale: 0.25, opacity: 1, rotate: '0deg' }, { scale: 1, opacity: 1, rotate: '12deg', offset: 0.35 }, { scale: 1.25, opacity: 0, rotate: '20deg' }], 380);
+  const sw = Math.max(u * 4, B * 0.42);
+  for (const [k, d] of [[45, 0], [-45, 70]] as const) {
+    void fling(put(b, '<div class="fx-slash"></div>', `--w:${sw}px;--c:${col};rotate:${(ang * 180) / Math.PI + k}deg`),
+      [{ scale: '0 1', opacity: 1 }, { scale: '1 1', opacity: 1, offset: 0.4 }, { scale: '1.15 0.15', opacity: 0 }], 320, { delay: d });
+  }
+  ring(b, Math.max(u * 4.5, B * 0.5), '#fff', 520);
+  void flash(b, Math.max(u * 2.2, B * 0.22), col, 300);
+  if (direct) { whiteout(200); vignette('#ff1a33', 0.8, 800); }
+  bump(b, direct ? 0.045 : 0.03);
+  particles(b, { n: 70, colors: ['#fff', '#ffb347', col], speed: 680, shape: 'spark', life: 0.5, angle: ang, spread: 1.8 });
+  particles(b, { n: 24, colors: ['#ffe9a8', '#fff'], speed: 260, life: 0.8, gravity: 700, size: 3 });
+  if (target) void play(target, [
+    { translate: '0 0', filter: 'brightness(3) saturate(0)' },
+    { translate: `${ux * u * 0.22}px ${uy * u * 0.22}px`, filter: 'brightness(1.6) sepia(1) hue-rotate(-40deg) saturate(4)', offset: 0.25 },
+    { translate: `${-ux * u * 0.04}px ${-uy * u * 0.04}px`, filter: 'brightness(1)', offset: 0.7 },
+    { translate: '0 0' }], 420, { fill: 'none' });
+  shake(direct ? 1.7 : 1.2);
   memeText(b, MEME.attack);
-  await anim;
+  await back;
 }
 
 /**
- * Sát thương / hồi LP. amount < 0 là mất LP. Có `valueEl` + `from` + `to` thì đếm số chạy.
+ * Sát thương / hồi LP. amount < 0 là mất LP. Có `valueEl` + `from` + `to` thì số chạy và đặt số cuối.
+ * Số đập xuống khung LP, viền màn hình đỏ (xanh khi hồi) đậm theo lượng, mảnh vụn rơi khỏi khung.
  */
 export async function playDamageFx(lpEl: HTMLElement, amount: number, opts: { valueEl?: HTMLElement; from?: number; to?: number } = {}): Promise<void> {
   const setFinal = () => { if (opts.valueEl && opts.to != null) opts.valueEl.textContent = String(opts.to); };
   if (!cfg.enabled) { setFinal(); return; }
   const heal = amount > 0;
-  const p = center(lpEl);
+  const r = lpEl.getBoundingClientRect(), p = center(lpEl);
+  const mag = Math.min(1, Math.abs(amount) / 3000);
   const label = `${heal ? '+' : '−'}${Math.abs(amount)}`;
   const big = !heal && amount <= -2000 && cfg.meme;
-  const txt = put({ x: p.x, y: p.y - 30 }, `<div class="fx-text ${heal ? 'fx-heal' : 'fx-dmg'}">${big ? `${label}<br><small style="font-size:.5em">EMOTIONAL DAMAGE</small>` : label}</div>`, `--fs:${big ? 72 : 60}px;text-align:center`);
+  const fs = Math.round(Math.min(BIG() * 0.14, 46 + mag * 38));
+  // số nổi phía trên khung (khung ở nửa trên màn thì nổi phía dưới)
+  const above = p.y > innerHeight * 0.3;
+  const tp = { x: Math.min(innerWidth - fs * 2, Math.max(fs * 2, p.x)), y: above ? r.top - fs * 0.7 : r.bottom + fs * 0.7 };
+  const txt = put(tp, `<div class="fx-text ${heal ? 'fx-heal' : 'fx-dmg'}">${big ? `${label}<br><small style="font-size:.45em">EMOTIONAL DAMAGE</small>` : label}</div>`, `--fs:${fs}px;text-align:center`);
   if (reduced()) { setFinal(); await fling(txt, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 900, { easing: 'linear' }); return; }
-  void fling(txt, [{ scale: 0.3, opacity: 0, translate: '0 10px' }, { scale: 1.3, opacity: 1, translate: '0 -10px', offset: 0.18 }, { scale: 1, offset: 0.3 }, { opacity: 1, translate: '0 -40px', offset: 0.8 }, { opacity: 0, translate: '0 -60px' }], 1200);
   const col = heal ? '#6dffb0' : '#ff4d5e';
-  void play(lpEl, [{ filter: 'none', translate: '0 0' }, { filter: `drop-shadow(0 0 10px ${col}) brightness(1.4)`, translate: '-5px 0', offset: 0.15 }, { translate: '5px 0', offset: 0.3 }, { translate: '-3px 0', offset: 0.45 }, { filter: 'none', translate: '0 0' }], 700, { fill: 'none' });
-  if (!heal) { shake(Math.min(2, Math.abs(amount) / 1500)); particles(p, { n: 16, colors: ['#ff4d5e', '#fff'], speed: 200, life: 0.5 }); }
-  else particles(p, { n: 16, colors: ['#6dffb0', '#fff'], speed: 120, angle: -Math.PI / 2, spread: 1.2, life: 0.8, shape: 'star' });
-  if (cfg.meme && !big && !heal) memeText(p, MEME.damage, 34);
+  const drift = above ? -1 : 1;
+  void fling(txt, heal
+    ? [{ scale: 0.6, opacity: 0, translate: `0 ${-drift * 16}px` }, { scale: 1.1, opacity: 1, translate: '0 0', offset: 0.2 }, { scale: 1, opacity: 1, translate: `0 ${drift * 18}px`, offset: 0.8 }, { scale: 1, opacity: 0, translate: `0 ${drift * 30}px` }]
+    : [{ scale: 2.6, opacity: 0, translate: `0 ${drift * 30}px` }, { scale: 0.88, opacity: 1, translate: '0 0', offset: 0.14, easing: 'cubic-bezier(.2,.8,.3,1.5)' }, { scale: 1, opacity: 1, translate: '0 0', offset: 0.26 },
+      { scale: 1, opacity: 1, translate: `0 ${drift * 16}px`, offset: 0.8 }, { scale: 1, opacity: 0, translate: `0 ${drift * 30}px` }], 1350);
+  vignette(heal ? '#1fe08a' : '#ff1a33', heal ? 0.35 : 0.3 + mag * 0.55, heal ? 900 : 650 + mag * 300);
+  void play(lpEl, [
+    { translate: '0 0', scale: 1, filter: 'none' },
+    { translate: heal ? '0 0' : `${-6 - mag * 6}px 0`, scale: heal ? 1.08 : 1.06, filter: `drop-shadow(0 0 12px ${col}) brightness(1.5)`, offset: 0.12 },
+    { translate: heal ? '0 0' : `${5 + mag * 5}px 0`, scale: 1.03, offset: 0.26 },
+    { translate: heal ? '0 0' : '-3px 0', scale: 1, offset: 0.42 },
+    { translate: '0 0', scale: 1, filter: 'none' }], 760, { fill: 'none' });
+  if (!heal) {
+    void flash(p, Math.max(r.width, r.height) * 1.8, col, 320, 100);
+    shake(0.5 + mag * 1.4);
+    particles(tp, { n: 14 + Math.round(mag * 26), colors: ['#ff4d5e', '#ffb3bb', '#fff'], speed: 260, gravity: 900, life: 0.8, size: 3.5, angle: -Math.PI / 2, spread: 2.4 });
+    if (cfg.meme && !big) memeText(p, MEME.damage, 34);
+  } else {
+    ring(p, Math.max(r.width, r.height) * 1.6, col, 600);
+    particles(p, { n: 22, colors: ['#6dffb0', '#fff'], speed: 120, angle: -Math.PI / 2, spread: 1.4, life: 0.9, shape: 'star' });
+  }
   if (opts.valueEl && opts.from != null && opts.to != null) {
-    const { valueEl, from, to } = opts, dur = T(800), t0 = performance.now();
+    const { valueEl, from, to } = opts, dur = T(900), t0 = performance.now();
+    void play(valueEl, [{ color: col, scale: 1.25 }, { color: col, scale: 1.1, offset: 0.7 }, { scale: 1 }], 900, { fill: 'none' });
     await new Promise<void>((res) => {
       const step = (now: number) => {
         const k = Math.min(1, (now - t0) / dur);
@@ -834,55 +935,171 @@ export async function playDamageFx(lpEl: HTMLElement, amount: number, opts: { va
       };
       requestAnimationFrame(step);
     });
-  } else await wait(800);
+  } else await wait(900);
 }
 
-/** Phá huỷ: lá loé rồi vỡ thành mảnh. Lá gốc để opacity 0; UI vẽ lại (chuyển xuống Mộ) sau khi Promise xong. */
+/** Đường nứt toả từ một điểm lệch tâm, vẽ trên lá trước khi vỡ. */
+function cracks(): string {
+  const cx = 40 + Math.random() * 20, cy = 40 + Math.random() * 20;
+  let d = '';
+  for (let i = 0; i < 9; i++) {
+    let a = (i / 9) * Math.PI * 2 + Math.random() * 0.4, x = cx, y = cy;
+    d += `M${cx} ${cy}`;
+    for (let k = 0; k < 4; k++) { a += (Math.random() - 0.5) * 0.7; x += Math.cos(a) * 18; y += Math.sin(a) * 18; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; }
+  }
+  return `<svg class="fx-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}"/></svg>`;
+}
+
+/** Mảnh tam giác từ lưới cols×rows có đỉnh trong bị xô lệch (trông như kính vỡ). */
+function shardPolys(cols: number, rows: number): { poly: string; cx: number; cy: number }[] {
+  const V: [number, number][][] = [];
+  for (let j = 0; j <= rows; j++) {
+    V.push([]);
+    for (let i = 0; i <= cols; i++) {
+      const edgeX = i === 0 || i === cols, edgeY = j === 0 || j === rows;
+      V[j]!.push([(i / cols) * 100 + (edgeX ? 0 : (Math.random() - 0.5) * (60 / cols)), (j / rows) * 100 + (edgeY ? 0 : (Math.random() - 0.5) * (60 / rows))]);
+    }
+  }
+  const out: { poly: string; cx: number; cy: number }[] = [];
+  const tri = (...q: [number, number][]) => out.push({ poly: q.map(([x, y]) => `${x.toFixed(1)}% ${y.toFixed(1)}%`).join(','), cx: q.reduce((s, v) => s + v[0], 0) / 3, cy: q.reduce((s, v) => s + v[1], 0) / 3 });
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const a = V[j]![i]!, b = V[j]![i + 1]!, c = V[j + 1]![i + 1]!, d = V[j + 1]![i]!;
+    if ((i + j) % 2) { tri(a, b, d); tri(b, c, d); } else { tri(a, b, c); tri(a, c, d); }
+  }
+  return out;
+}
+
+/**
+ * Phá huỷ: lá rung, nứt toả ra, rồi vỡ như kính (mảnh lật 3D, văng ra rồi rơi), khói tối + tàn lửa.
+ * Lá gốc để opacity 0; UI vẽ lại (chuyển xuống Mộ) sau khi Promise xong.
+ */
 export async function playDestroyFx(cardEl: HTMLElement): Promise<void> {
   if (!cfg.enabled) { cardEl.style.opacity = '0'; return; }
-  const p = center(cardEl), u = unit(cardEl);
+  const p = center(cardEl), u = unit(cardEl), r = cardEl.getBoundingClientRect();
   if (reduced()) { await play(cardEl, [{ opacity: 1 }, { opacity: 0 }], 200, { fill: 'none' }); cardEl.style.opacity = '0'; return; }
-  await play(cardEl, [{ filter: 'brightness(1)' }, { filter: 'brightness(3) saturate(0)' }], 150, { fill: 'none' });
-  // 12 mảnh tam giác từ lưới 2×3
-  const shards: string[] = [];
-  for (let gx = 0; gx < 2; gx++) for (let gy = 0; gy < 3; gy++) {
-    const x0 = gx * 50, x1 = x0 + 50, y0 = gy * 33.4, y1 = y0 + 33.4;
-    shards.push(`${x0}% ${y0}%,${x1}% ${y0}%,${x0}% ${y1}%`, `${x1}% ${y0}%,${x1}% ${y1}%,${x0}% ${y1}%`);
-  }
-  cardEl.style.opacity = '0';
-  const jobs = shards.map((poly, i) => {
+  // Dựng sẵn mảnh (ẩn) ngay từ đầu: tạo hàng chục bản sao lá tốn một khung hình,
+  // để nó rơi vào lúc lá đang rung thay vì đúng khoảnh khắc vỡ.
+  const [cols, rows] = low() ? [2, 2] : matchMedia('(pointer: coarse)').matches ? [2, 3] : [3, 3];
+  const shards = shardPolys(cols, rows).map(({ poly, cx, cy }) => {
     const g = ghost(cardEl);
+    g.style.opacity = '0';
     (g.firstElementChild as HTMLElement).style.clipPath = `polygon(${poly})`;
-    const gx = i % 4 < 2 ? -1 : 1, gy = Math.floor(i / 4) - 1;
-    const dx = (gx * 0.7 + (Math.random() - 0.5)) * u, dy = (gy * 0.8 + (Math.random() - 0.5)) * u;
-    return fling(g, [
-      { translate: '0 0', rotate: '0deg', opacity: 1, filter: 'brightness(2.5)' },
-      { translate: `${dx * 0.5}px ${dy * 0.5}px`, rotate: `${(Math.random() - 0.5) * 120}deg`, opacity: 1, filter: 'brightness(1.4)', offset: 0.3 },
-      { translate: `${dx}px ${dy + u * 0.8}px`, rotate: `${(Math.random() - 0.5) * 400}deg`, opacity: 0, filter: 'brightness(1)' },
-    ], 650, { easing: 'cubic-bezier(.2,.7,.4,1)' });
+    return { g, ox: (cx - 50) / 50, oy: (cy - 50) / 50 }; // -1..1 từ tâm lá
   });
-  void flash(p, u * 2.2, '#fff', 300);
-  particles(p, { n: 34, colors: ['#fff', '#ffb347', '#d9b25f'], speed: 320, gravity: 500, life: 0.7 });
-  shake(0.7);
+  // 1. nứt
+  const tf = getComputedStyle(cardEl).transform;
+  const crack = put(p, cracks(), `--w:${cardEl.offsetWidth}px;--h:${cardEl.offsetHeight}px`);
+  (crack.firstElementChild as HTMLElement).style.transform = `translate(-50%,-50%) ${tf === 'none' ? '' : tf}`;
+  // clip-path đặt trên phần tử con: anchor 0×0 mà cắt thì mất hết
+  void play(crack.firstElementChild!, [{ opacity: 0, clipPath: 'circle(0% at 50% 50%)' }, { opacity: 1, clipPath: 'circle(80% at 50% 50%)' }], 220, { easing: 'ease-out' });
+  await play(cardEl, [
+    { translate: '0 0', filter: 'brightness(1)' }, { translate: '-3px 1px', offset: 0.25 }, { translate: '3px -1px', offset: 0.5 },
+    { translate: '-2px 0', filter: 'brightness(1.8)', offset: 0.75 }, { translate: '0 0', filter: 'brightness(3) saturate(0)' }], 260, { fill: 'none', easing: 'linear' });
+  crack.remove();
+  // 2. vỡ. Không animate filter trên từng mảnh (mỗi mảnh phải vẽ lại mỗi khung); độ loé do flash phủ lên đảm nhận.
+  cardEl.style.opacity = '0';
+  const jobs = shards.map(({ g, ox, oy }) => {
+    const dx = (ox * 1.1 + (Math.random() - 0.5) * 0.6) * u, dy = (oy * 1.1 + (Math.random() - 0.5) * 0.6) * u;
+    const axis = `${(Math.random() - 0.5).toFixed(2)} ${(Math.random() - 0.5).toFixed(2)} 1`;
+    const spin = (Math.random() - 0.5) * 540;
+    return fling(g, [
+      { translate: '0 0', rotate: `${axis} 0deg`, opacity: 1 },
+      { translate: `${dx * 0.55}px ${dy * 0.55 - u * 0.1}px`, rotate: `${axis} ${spin * 0.3}deg`, opacity: 1, offset: 0.25, easing: 'cubic-bezier(.3,0,.7,1)' },
+      { translate: `${dx}px ${dy + u * 1.1}px`, rotate: `${axis} ${spin}deg`, opacity: 0 },
+    ], 760 + Math.random() * 160, { easing: 'cubic-bezier(.15,.8,.35,1)' });
+  });
+  void flash(p, u * 2.6, '#fff', 320);
+  ring(p, u * 2.8, '#ffb347', 460);
+  void fling(put(p, '<div class="fx-smoke"></div>', `--s:${Math.max(r.width, r.height) * 2.2}px`), [{ scale: 0.4, opacity: 0 }, { scale: 0.9, opacity: 0.85, offset: 0.25 }, { scale: 1.4, opacity: 0, translate: `0 ${-u * 0.4}px` }], 900);
+  particles(p, { n: 40, colors: ['#fff', '#ffb347', '#d9b25f'], speed: 360, gravity: 700, life: 0.7 });
+  particles(p, { n: 16, colors: ['#ff8a3d', '#ffd24a'], speed: 70, life: 1.1, size: 2.5, angle: -Math.PI / 2, spread: 1.2, gravity: -60 });
+  shake(0.8);
   memeText(p, MEME.destroy);
   await Promise.all(jobs);
 }
 
-/** Rút bài: lá (đã nằm trên tay) bay từ Deck về chỗ. Nhiều lá thì lệch nhau 120 ms. */
-export async function playDrawFx(deckEl: HTMLElement, cards: HTMLElement | HTMLElement[]): Promise<void> {
+/** Loại bỏ (banish): khe không gian tím mở sau lá, lá xoắn lại và bị hút vào, khe khép. Lá gốc để opacity 0. */
+export async function playBanishFx(cardEl: HTMLElement): Promise<void> {
+  if (!cfg.enabled) { cardEl.style.opacity = '0'; return; }
+  const p = center(cardEl), u = unit(cardEl), r = cardEl.getBoundingClientRect();
+  if (reduced()) { await play(cardEl, [{ opacity: 1 }, { opacity: 0 }], 200, { fill: 'none' }); cardEl.style.opacity = '0'; return; }
+  const s = Math.max(r.width, r.height) * 1.9;
+  const rift = put(p, '<div class="fx-rift"></div>', `--s:${s}px`);
+  void fling(rift, [{ scale: '0 0.2', opacity: 0, rotate: '0deg' }, { scale: '1 1', opacity: 1, rotate: '40deg', offset: 0.3 }, { scale: '1 1', opacity: 1, rotate: '120deg', offset: 0.75 }, { scale: '0 0.1', opacity: 0, rotate: '160deg' }], 1050);
+  const g = ghost(cardEl);
+  cardEl.style.opacity = '0';
+  particles(p, { n: 26, colors: ['#c79bff', '#7a4dff', '#fff'], speed: 200, life: 0.6, size: 2.5, to: p });
+  await wait(220);
+  await fling(g, [
+    { scale: 1, rotate: '0deg', opacity: 1, filter: 'brightness(1)' },
+    { scale: 1.08, rotate: '-6deg', opacity: 1, filter: 'brightness(1.6) hue-rotate(40deg)', offset: 0.3 },
+    { scale: 0.04, rotate: '200deg', opacity: 0.2, filter: 'brightness(3) hue-rotate(80deg)' },
+  ], 620, { easing: 'cubic-bezier(.6,0,.9,.4)' });
+  void flash(p, u * 1.8, '#c79bff', 300);
+  particles(p, { n: 20, colors: ['#c79bff', '#fff'], speed: 260, shape: 'star', life: 0.45 });
+  memeText(p, MEME.destroy);
+  await wait(200);
+}
+
+/** Tháo nguyên liệu Xyz: quả cầu vàng bật ra khỏi lá, bay vòng rồi nổ tan. count = số nguyên liệu tháo. */
+export async function playDetachFx(hostEl: HTMLElement, opts: { count?: number } = {}): Promise<void> {
+  if (!cfg.enabled || reduced()) return;
+  const p = center(hostEl), u = unit(hostEl), n = Math.max(1, opts.count ?? 1);
+  void play(hostEl, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.7)', offset: 0.3 }, { filter: 'brightness(1)' }], 500, { fill: 'none' });
+  await Promise.all(Array.from({ length: n }, async (_, i) => {
+    const side = i % 2 ? -1 : 1;
+    const end = { x: p.x + side * u * 1.3, y: p.y - u * 0.9 - i * u * 0.2 };
+    const o = put(p, '<div class="fx-orb"></div>', `--s:${u * 0.55}px;--c:#ffd24a`);
+    ring(p, u * 1.8, '#ffd24a', 420, i * 120);
+    await fling(o, [
+      { translate: '0 0', scale: 0.4, opacity: 0 },
+      { translate: `${side * u * 0.55}px ${u * 0.3}px`, scale: 1.1, opacity: 1, offset: 0.3 },
+      { translate: `${end.x - p.x}px ${end.y - p.y}px`, scale: 1, opacity: 1 },
+    ], 520, { delay: i * 120, whole: true, easing: 'cubic-bezier(.3,.6,.4,1)' });
+    void flash(end, u * 1.1, '#ffd24a', 260);
+    particles(end, { n: 16, colors: ['#ffd24a', '#fff', '#c79bff'], speed: 220, shape: 'spark', life: 0.4 });
+  }));
+}
+
+/**
+ * Rút bài: mặt sau lá bay vòng cung từ Deck, lật giữa không trung rồi lá thật hiện ra ở chỗ trên tay kèm vệt sáng.
+ * UI thêm lá vào tay trước rồi gọi. `faceDown` (đối thủ rút): lá trên tay là mặt sau, chỉ bay không lật.
+ * Nhiều lá lệch nhau 130 ms.
+ */
+export async function playDrawFx(deckEl: HTMLElement, cards: HTMLElement | HTMLElement[], opts: { faceDown?: boolean } = {}): Promise<void> {
   if (!cfg.enabled) return;
   const list = Array.isArray(cards) ? cards : [cards];
   const d = center(deckEl);
   if (reduced()) { await Promise.all(list.map((c) => play(c, [{ opacity: 0 }, { opacity: 1 }], 200, { fill: 'backwards' }))); return; }
-  await Promise.all(list.map((c, i) => {
-    const t = center(c), dx = d.x - t.x, dy = d.y - t.y;
-    const mid = `${dx * 0.4}px ${dy * 0.4 - 80}px`;
-    setTimeout(() => particles(d, { n: 10, colors: ['#ffe9a8', '#fff'], to: t, life: 0.4, size: 2 }), T(i * 120));
-    return play(c, [
-      { translate: `${dx}px ${dy}px`, scale: 0.4, rotate: '-25deg', opacity: 0, filter: 'brightness(2)' },
-      { translate: mid, scale: 1.15, rotate: '-8deg', opacity: 1, offset: 0.55 },
-      { translate: '0 0', scale: 1, rotate: '0deg', opacity: 1, filter: 'brightness(1)' },
-    ], 460, { delay: i * 120, fill: 'backwards', easing: 'cubic-bezier(.3,.6,.4,1)' });
+  void play(deckEl, [{ scale: 1, filter: 'brightness(1)' }, { scale: 1.1, filter: 'brightness(1.6)', offset: 0.3 }, { scale: 1 }], 380 + list.length * 130, { fill: 'none' });
+  const FLY = 440, FLIP = 220;
+  await Promise.all(list.map(async (c, i) => {
+    const t = center(c), r = c.getBoundingClientRect();
+    const dx = t.x - d.x, dy = t.y - d.y;
+    const lift = -Math.max(60, Math.abs(dy) * 0.35);
+    const delay = i * 130;
+    setTimeout(() => particles(d, { n: 8, colors: ['#ffe9a8', '#fff'], to: t, life: 0.42, size: 2 }), T(delay));
+    if (opts.faceDown) {
+      await play(c, [
+        { translate: `${-dx}px ${-dy}px`, scale: 0.6, rotate: '-20deg', opacity: 0 },
+        { translate: `${-dx * 0.5}px ${-dy * 0.5 + lift}px`, scale: 1.1, rotate: '-6deg', opacity: 1, offset: 0.55 },
+        { translate: '0 0', scale: 1, rotate: '0deg', opacity: 1 },
+      ], FLY, { delay, fill: 'backwards', easing: 'cubic-bezier(.3,.6,.4,1)' });
+      return;
+    }
+    const back = put(d, '<div class="fx-back"></div>', `--w:${r.width}px;--h:${r.height}px`);
+    const inner = back.firstElementChild as HTMLElement;
+    c.style.opacity = '0';
+    void play(inner, [{ transform: 'translate(-50%,-50%) rotateY(0deg)' }, { transform: 'translate(-50%,-50%) rotateY(0deg)', offset: 0.65 }, { transform: 'translate(-50%,-50%) rotateY(90deg)' }], FLY, { delay, easing: 'ease-in' });
+    await fling(back, [
+      { translate: '0 0', scale: 0.7, rotate: '-18deg', opacity: 0 },
+      { translate: `${dx * 0.5}px ${dy * 0.5 + lift}px`, scale: 1.25, rotate: '-5deg', opacity: 1, offset: 0.55 },
+      { translate: `${dx}px ${dy}px`, scale: 1, rotate: '0deg', opacity: 1 },
+    ], FLY, { delay, easing: 'cubic-bezier(.3,.6,.4,1)' });
+    c.style.opacity = '';
+    void fling(put(t, '<div class="fx-shine"></div>', `--w:${r.width}px;--h:${r.height}px;--t:${T(380)}ms`), [{ opacity: 1 }, { opacity: 1 }], 400);
+    particles(t, { n: 8, colors: ['#fff', '#ffe9a8'], speed: 120, shape: 'star', life: 0.4 });
+    await play(c, [{ rotate: 'y -90deg', scale: 1.15, filter: 'brightness(1.8)' }, { rotate: 'y 0deg', scale: 1, filter: 'brightness(1)' }], FLIP, { easing: 'ease-out', fill: 'none' });
   }));
   if (cfg.meme) memeText(center(list[0]!), MEME.draw, 32);
 }

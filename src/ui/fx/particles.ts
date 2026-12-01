@@ -18,7 +18,13 @@ export interface BurstOpts {
   to?: { x: number; y: number };
   /** hệ số tốc độ thời gian (cấu hình speed của fx) */
   timeScale?: number;
+  /** trần devicePixelRatio của canvas (máy yếu: 1) */
+  dpr?: number;
 }
+
+/** Trần số hạt sống cùng lúc: quá thì bỏ bớt lần phun mới, giữ khung hình ổn định khi nhiều hiệu ứng chồng nhau. */
+const MAX_PARTS = 700;
+let dprCap = 2;
 
 interface P { x: number; y: number; vx: number; vy: number; t: number; life: number; size: number; color: string; g: number; shape: string; ts: number }
 
@@ -38,7 +44,8 @@ function ensure(host: HTMLElement): void {
 
 export function burst(host: HTMLElement, x: number, y: number, o: BurstOpts = {}): void {
   ensure(host);
-  const n = o.n ?? 16, colors = o.colors ?? ['#fff'], life = o.life ?? 0.7, sp = o.speed ?? 260;
+  dprCap = o.dpr ?? 2;
+  const n = Math.min(o.n ?? 16, MAX_PARTS - parts.length), colors = o.colors ?? ['#fff'], life = o.life ?? 0.7, sp = o.speed ?? 260;
   for (let i = 0; i < n; i++) {
     const a = o.angle != null ? o.angle + (Math.random() - 0.5) * (o.spread ?? 0.6) : Math.random() * Math.PI * 2;
     const v = sp * (0.4 + Math.random() * 0.8);
@@ -56,7 +63,7 @@ export function burst(host: HTMLElement, x: number, y: number, o: BurstOpts = {}
 
 function tick(now: number): void {
   if (!cv || !ctx) { raf = 0; return; }
-  const dpr = devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+  const dpr = Math.min(dprCap, devicePixelRatio || 1), w = innerWidth, h = innerHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const dt0 = Math.min(0.05, (now - last) / 1000);
   last = now;

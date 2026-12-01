@@ -3,7 +3,7 @@ import { renderCard, type CardView, type RenderOpts } from '../../src/ui/card';
 import { byId } from '../data/sample-cards';
 import {
   setFxConfig, playSummonFx, playCutIn, playFlipFx, playActivateFx, playChainFx, playChainResolveFx, clearChainFx,
-  playAttackFx, playDamageFx, playDestroyFx, playDrawFx, playTurnFx, playPhaseFx, playDuelStartFx, playResultFx,
+  playAttackFx, playDamageFx, playDestroyFx, playBanishFx, playDetachFx, playDrawFx, playTurnFx, playPhaseFx, playDuelStartFx, playResultFx,
 } from '../../src/ui/fx';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -131,7 +131,13 @@ const DEMOS: Demo[] = [
     await damage('me', -1000);
   }],
   ['g-play', 'Phá huỷ', async () => { const el = place(rows.meMz, 2, 'chan-luon'); await pause(); await playDestroyFx(el); }],
+  ['g-play', 'Loại bỏ', async () => { const el = place(rows.oppMz, 3, 'ai-hoi-q'); await pause(); await playBanishFx(el); }],
+  ['g-play', 'Tháo nguyên liệu Xyz', async () => {
+    const el = place(rows.mid, 3, 'gigachad', { materials: 2 });
+    await pause(); await playActivateFx(el, { type: 'monster' }); await playDetachFx(el);
+  }],
   ['g-play', 'Mất LP', () => damage('me', -1200)],
+  ['g-play', 'Mất LP lớn', () => damage('opp', -3500)],
   ['g-play', 'Hồi LP', () => damage('me', 1000)],
   ['g-play', 'Rút 2 lá', async () => {
     const hand = $('hand');
@@ -186,15 +192,17 @@ const sync = () => setFxConfig({
   enabled: opt('opt-on').checked,
   speed: Number(opt('opt-speed').value),
   reducedMotion: opt('opt-rm').value as 'auto' | 'always' | 'never',
+  quality: opt('opt-q').value as 'auto' | 'high' | 'low',
   shakeTarget: $('arena'),
   stage: $('arena'),
 });
-for (const id of ['opt-meme', 'opt-on', 'opt-speed', 'opt-rm']) $(id).addEventListener('change', sync);
+for (const id of ['opt-meme', 'opt-on', 'opt-speed', 'opt-rm', 'opt-q']) $(id).addEventListener('change', sync);
 const q = new URLSearchParams(location.search);
 if (q.has('meme')) opt('opt-meme').checked = true;
 // ?speed=0.5&rm=never&nocut: giữ tuỳ chọn qua lần tải lại (tiện chụp ảnh / thử)
 if (q.get('speed')) opt('opt-speed').value = q.get('speed')!;
 if (q.get('rm')) opt('opt-rm').value = q.get('rm')!;
+if (q.get('q')) opt('opt-q').value = q.get('q')!;
 if (q.has('nocut')) opt('opt-cut').checked = false;
 sync();
 build();
@@ -208,3 +216,42 @@ const press = async (label: string): Promise<void> => {
 (window as unknown as { fxPress: typeof press }).fxPress = press;
 const auto = q.get('play');
 if (auto) setTimeout(() => void press(auto), 600);
+
+// ---- đo khung hình: fps hiện tại + khung chậm nhất của lần diễn gần nhất (cũng có ở window.fxStats)
+const meter = $('fps');
+let frames: number[] = [], lastT = performance.now();
+const stats = { fps: 0, worstMs: 0, over33: 0, frames: 0 };
+(window as unknown as { fxStats: typeof stats }).fxStats = stats;
+const tick = (now: number) => {
+  const dt = now - lastT; lastT = now;
+  if (busy) { frames.push(dt); stats.worstMs = Math.max(stats.worstMs, dt); if (dt > 33) stats.over33++; stats.frames++; }
+  if (frames.length >= 30) { stats.fps = Math.round(1000 / (frames.slice(-30).reduce((a, b) => a + b, 0) / 30)); frames = frames.slice(-30); }
+  meter.textContent = `${stats.fps || '–'} fps · chậm nhất ${Math.round(stats.worstMs)} ms · ${stats.over33} khung > 33 ms`;
+  requestAnimationFrame(tick);
+};
+requestAnimationFrame(tick);
+document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('.ctrl button')) Object.assign(stats, { worstMs: 0, over33: 0, frames: 0 }); }, true);
+
+// ---- chụp ảnh: fxSnap('Tấn công', '.fx-impact', 80) bấm nút, đóng băng mọi hoạt ảnh lúc selector xuất hiện,
+// rồi tua tới `ms` sau khi phần tử đó bắt đầu diễn. fxStep(ms) tua tiếp, fxThaw() cho chạy lại.
+// (Đồng hồ hoạt ảnh không phụ thuộc requestAnimationFrame bị bóp khi tab ẩn, nên ảnh luôn đúng khung.)
+let frozen: Animation[] = [];
+const fxThaw = () => { frozen.forEach((a) => a.play()); frozen = []; };
+const fxStep = (ms: number) => frozen.forEach((a) => { a.currentTime = Math.max(0, Number(a.currentTime) + ms); });
+const fxSnap = (label: string, sel: string, ms = 0) => new Promise<number | string>((res) => {
+  fxThaw();
+  // bỏ qua phần tử còn sót từ lần diễn trước: chỉ bắt phần tử mới sinh sau khi bấm
+  const old = new Set(document.querySelectorAll(sel));
+  void press(label); const t0 = performance.now();
+  const chk = () => {
+    const el = [...document.querySelectorAll(sel)].find((x) => !old.has(x));
+    if (!el) { if (performance.now() - t0 > 10000) res('timeout'); else requestAnimationFrame(chk); return; }
+    frozen = document.getAnimations().filter((a) => a.playState === 'running');
+    frozen.forEach((a) => a.pause());
+    const ref = (el.closest('.fx-a') ?? el).getAnimations()[0];
+    fxStep(ref ? ms - Number(ref.currentTime) : 0);
+    res(frozen.length);
+  };
+  chk();
+});
+Object.assign(window, { fxSnap, fxStep, fxThaw });
