@@ -13,7 +13,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Pendulum: ở Standby Phase của bạn, đặt 1 Nhịp lên lá này. Quái: khi được Pendulum Summon: thêm 1 Phép bai-hat từ bộ lên tay.",
+    "text": "Pendulum: ở Standby Phase của bạn, đặt 1 Nhịp lên lá này. Quái: khi được triệu hồi Pendulum: thêm 1 Phép bai-hat từ bộ lên tay.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -150,7 +150,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Pendulum: quái Vocaloid từ 4 sao trở xuống của bạn +200 ATK. Quái: khi được triệu hồi thường hoặc Pendulum Summon: thêm \"Kagamine Len\" từ bộ lên tay.",
+    "text": "Pendulum: quái Vocaloid từ 4 sao trở xuống của bạn +200 ATK. Quái: khi được triệu hồi thường hoặc triệu hồi Pendulum: thêm \"Kagamine Len\" từ bộ lên tay.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -195,7 +195,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Pendulum: 1 lần/lượt, khi bạn Pendulum Summon: đặt 1 Nhịp lên lá này. Quái: khi bạn điều khiển \"Kagamine Rin\", cả hai lá không bị phá bởi chiến đấu.",
+    "text": "Pendulum: 1 lần/lượt, khi bạn triệu hồi Pendulum: đặt 1 Nhịp lên lá này. Quái: khi bạn điều khiển \"Kagamine Rin\", cả hai lá không bị phá bởi chiến đấu.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -294,7 +294,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Pendulum: 1 lần/lượt: bạn có thể Pendulum Summon thêm 1 quái Vocaloid từ 4 sao trở xuống từ mộ trong lần Pendulum Summon này. Quái: khi lá này tấn công quái thế thủ, gây sát thương xuyên giáp (\"quật cá ngừ\").",
+    "text": "Pendulum: 1 lần/lượt: bạn có thể triệu hồi Pendulum thêm 1 quái Vocaloid từ 4 sao trở xuống từ mộ trong lần triệu hồi Pendulum này. Quái: khi lá này tấn công quái thế thủ, gây sát thương xuyên giáp (\"quật cá ngừ\").",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -340,7 +340,7 @@
      "vocaloid",
      "do-ngot"
     ],
-    "text": "Pendulum: 1 lần/lượt, khi bạn kích hoạt một lá ngot: hồi 300 LP. Quái: khi được triệu hồi: thêm 1 Phép ngot hoặc 1 Phép bai-hat từ bộ lên tay. Liên kết Vocaloid × Hệ Ngọt.",
+    "text": "Pendulum: 1 lần/lượt, khi bạn kích hoạt một lá do-ngot: hồi 300 LP. Quái: khi được triệu hồi: thêm 1 Phép do-ngot hoặc 1 Phép bai-hat từ bộ lên tay. Liên kết Vocaloid × Chiikawa (tag đồ ngọt do-ngot).",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -430,7 +430,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Pendulum: 1 lần/lượt: bỏ 2 Nhịp; bốc 1 lá. Quái: khi được Pendulum Summon cùng từ 2 quái khác: bốc 1 lá.",
+    "text": "Pendulum: 1 lần/lượt: bỏ 2 Nhịp; bốc 1 lá. Quái: khi được triệu hồi Pendulum cùng từ 2 quái khác: bốc 1 lá.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -824,7 +824,7 @@
      "vocaloid",
      "toang"
     ],
-    "text": "Quái: khi bị phá: đặt lá này vào Vùng Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ Vùng Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "text": "Quái: khi bị phá: đặt lá này vào ô Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -909,7 +909,7 @@
      "vocaloid",
      "bai-hat"
     ],
-    "text": "1 lần/lượt: khi bạn Pendulum Summon từ 3 quái trở lên cùng lúc, phá 1 lá đối thủ điều khiển (\"xóa một hàng\"). Nếu đúng 4 quái: bốc thêm 1 lá (\"Tetris!\").",
+    "text": "1 lần/lượt: khi bạn triệu hồi Pendulum từ 3 quái trở lên cùng lúc, phá 1 lá đối thủ điều khiển (\"xóa một hàng\"). Nếu đúng 4 quái: bốc thêm 1 lá (\"Tetris!\").",
     "kind": "spell",
     "subtype": "continuous"
    },
@@ -1000,7 +1000,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Quái Vocaloid được Pendulum Summon +300 ATK (\"khán giả giơ que cổ vũ\"). 1 lần/lượt: bỏ 1 Nhịp; thêm 1 quái Pendulum Vocaloid ngửa từ Extra Deck lên tay.",
+    "text": "Quái Vocaloid được triệu hồi Pendulum +300 ATK (\"khán giả giơ que cổ vũ\"). 1 lần/lượt: bỏ 1 Nhịp; thêm 1 quái Pendulum Vocaloid ngửa từ Extra Deck lên tay.",
     "kind": "spell",
     "subtype": "field"
    },
@@ -1124,7 +1124,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Một lá Miku + một lá Teto + \"Akita Neru Bấm Điện Thoại\". Dung hợp tiếp xúc (không cần phép): 1 lần/lượt, đưa các nguyên liệu trên từ sân hoặc Vùng Pendulum của bạn về Extra Deck ngửa (quái Pendulum) hoặc xuống mộ (quái khác) để triệu hồi đặc biệt lá này. Khi được triệu hồi: bốc 1 lá cho mỗi tên Vocaloid khác nhau trong mộ của bạn, tối đa 3. Không bị phá bởi hiệu ứng của Bẫy.",
+    "text": "Một lá Miku + một lá Teto + \"Akita Neru Bấm Điện Thoại\". Dung hợp tiếp xúc (không cần phép): 1 lần/lượt, đưa các nguyên liệu trên từ sân hoặc ô Pendulum của bạn về Extra Deck ngửa (quái Pendulum) hoặc xuống mộ (quái khác) để triệu hồi đặc biệt lá này. Khi được triệu hồi: bốc 1 lá cho mỗi tên Vocaloid khác nhau trong mộ của bạn, tối đa 3. Không bị phá bởi hiệu ứng của Bẫy.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -1167,7 +1167,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "4 quái Vocaloid khác tên. 1 lần/lượt: bạn được Pendulum Summon thêm 1 lần vào các ô lá này trỏ tới. Liên khúc: quái Vocaloid lá này trỏ tới không bị phá bởi hiệu ứng của đối thủ.",
+    "text": "4 quái Vocaloid khác tên. 1 lần/lượt: bạn được triệu hồi Pendulum thêm 1 lần vào các ô lá này trỏ tới. Liên khúc: quái Vocaloid lá này trỏ tới không bị phá bởi hiệu ứng của đối thủ.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ Ảo",
@@ -1302,9 +1302,25 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Love is War",
-   "candidates": [],
-   "skip": "Không tìm được ảnh loa cầm tay Love is War",
+   "origin": "Bài Vocaloid \"Love is War\" (ryo/supercell) với Miku cầm loa cầm tay giữa trời đầy máy bay B-52.",
+   "candidates": [
+    {
+     "file": "love-is-war-1.webp",
+     "url": "https://safebooru.org/images/1115/a2dee0629b6de6c8894a19e106ce7338db41b489.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7336145",
+     "license": "không rõ (fan art)",
+     "note": "Fan art Miku cầm loa cầm tay, nền máy bay B-52 và loa phóng thanh, đúng cảnh Love is War.",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7336145",
+     "width": 1060,
+     "height": 1500,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 133930,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1359,7 +1375,7 @@
     "tags": [
      "vocaloid"
     ],
-    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\". Gửi \"Kagamine Rin\" xuống mộ (chi phí): phá tối đa 2 quái của đối thủ. Lượt này bạn không thể Pendulum Summon.",
+    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\". Gửi \"Kagamine Rin\" xuống mộ (chi phí): phá tối đa 2 quái của đối thủ. Lượt này bạn không thể triệu hồi Pendulum.",
     "kind": "trap",
     "subtype": "normal"
    },
@@ -1401,9 +1417,25 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "",
-   "candidates": [],
-   "skip": "Không tìm được ảnh phù hợp đã kiểm tra.",
+   "origin": "Bài \"Ghost Rule\" của DECO*27 do Miku hát, nổi tiếng với vẻ ngoài rạn nứt như búp bê.",
+   "candidates": [
+    {
+     "file": "ghost-rule-1.webp",
+     "url": "https://safebooru.org/images/836/0c889d72fcdd86d2c0117c3d8fca809bc1a7a046.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6921182",
+     "license": "không rõ (fan art)",
+     "note": "Fan art Miku mặt rạn nứt, ánh sáng sân khấu, tag ghost_rule; sạch, không máu.",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6921182",
+     "width": 1638,
+     "height": 2048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 128826,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {

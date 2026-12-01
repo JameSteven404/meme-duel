@@ -100,7 +100,7 @@
      "chiikawa",
      "meo"
     ],
-    "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\").",
+    "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\"). Hachiware là mèo, nên lá này cũng là quái Mèo. Liên kết Chiikawa × Mèo.",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -289,7 +289,7 @@
      "chiikawa",
      "do-ngot"
     ],
-    "text": "Nếu bạn điều khiển quái Link Chiikawa: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này phá quái bằng chiến đấu: thêm 1 lá ngot hoặc 1 Phép Chiikawa từ bộ lên tay (\"thưởng parfait sau thảo phạt\"). Liên kết Chiikawa × Hệ Ngọt.",
+    "text": "Nếu bạn điều khiển quái Link Chiikawa: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này phá quái bằng chiến đấu: thêm 1 lá do-ngot hoặc 1 Phép Chiikawa từ bộ lên tay (\"thưởng parfait sau thảo phạt\"). Liên kết Chiikawa × Vocaloid (qua tag do-ngot).",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -333,7 +333,7 @@
      "chiikawa",
      "do-ngot"
     ],
-    "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá ngot, hồi 1000 thay. Liên kết Chiikawa × Hệ Ngọt.",
+    "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá do-ngot, hồi 1000 thay. Liên kết Chiikawa × Vocaloid (qua do-ngot).",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -505,7 +505,7 @@
     "tags": [
      "chiikawa"
     ],
-    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế tấn công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa: chủ quái Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
+    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa: chủ quái Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -867,7 +867,7 @@
     "tags": [
      "chiikawa"
     ],
-    "text": "3 quái Chiikawa khác tên. Quái lá này trỏ tới được Khóc thêm 1 lần mỗi lượt. Khi lá này phá quái bằng chiến đấu: bốc 1 lá.",
+    "text": "3 quái Chiikawa khác tên. Quái lá này trỏ tới được Khóc thêm 1 lần/lượt. Khi lá này phá quái bằng chiến đấu: bốc 1 lá.",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -1235,7 +1235,7 @@
      "chiikawa",
      "do-ngot"
     ],
-    "text": "Thêm 1 lá banh-keo hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Hệ Ngọt.",
+    "text": "Thêm 1 lá do-ngot hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Vocaloid (qua do-ngot).",
     "kind": "spell",
     "subtype": "normal"
    },

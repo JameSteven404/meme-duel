@@ -73,7 +73,7 @@
      "sekai",
      "leoneed"
     ],
-    "text": "1 lần/lượt: khi bạn Synchro Summon một quái leoneed: bốc 1 lá.",
+    "text": "1 lần/lượt: khi bạn triệu hồi Synchro một quái leoneed: bốc 1 lá.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ",
@@ -376,9 +376,25 @@
     "atk": 1000,
     "def": 1000
    },
-   "origin": "Wonderhoy!",
-   "candidates": [],
-   "skip": "Không tìm được ảnh Emu Wonderhoy phù hợp",
+   "origin": "Emu Otori trong Project Sekai với câu cửa miệng \"Wonderhoy!\".",
+   "candidates": [
+    {
+     "file": "wonderhoy-1.webp",
+     "url": "https://safebooru.org/images/830/bc0db0aa662fdea516d599527bccc92126f2449a.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6800865",
+     "license": "không rõ (fan art)",
+     "note": "Fan art Emu nhảy giơ tay, chữ tiếng Nhật 'wonderhoy!' phía trên.",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6800865",
+     "width": 829,
+     "height": 1211,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 120490,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -508,9 +524,25 @@
     "atk": 1300,
     "def": 1700
    },
-   "origin": "Kanade meme (Project Sekai), hay thức khuya ăn mì",
-   "candidates": [],
-   "skip": "ảnh tìm được có chữ chê bai, đã loại",
+   "origin": "Kanade Yoisaki (25-ji) nổi tiếng thức đêm sáng tác, hay ăn mì ly.",
+   "candidates": [
+    {
+     "file": "kanade-khong-ngu-1.webp",
+     "url": "https://safebooru.org/images/3648/7d62abd3928101ad471d73646e023faf26bda2f8.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=3809227",
+     "license": "không rõ (fan art)",
+     "note": "Fan art Kanade ăn mì ly, tai nghe, đũa, nền tối; không có chữ chê bai.",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=3809227",
+     "width": 2048,
+     "height": 1042,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 64910,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -987,9 +1019,25 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "All Perfect: chuỗi nốt hoàn hảo trong game nhịp điệu.",
-   "candidates": [],
-   "skip": "Không tìm được ảnh đúng cảnh/meme từ nguồn khả dụng",
+   "origin": "Kết quả All Perfect trong game nhịp điệu Project Sekai (Hatsune Miku: Colorful Stage!).",
+   "candidates": [
+    {
+     "file": "all-perfect-1.webp",
+     "url": "https://i.ytimg.com/vi/tdba8FEnW0A/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tdba8FEnW0A",
+     "license": "không rõ (ảnh chụp màn hình/thumbnail video)",
+     "note": "Ảnh chụp màn hình gameplay Project Sekai: chữ PERFECT, combo 2273, ALL PERFECT!!! (chỉ thấy bàn tay).",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=tdba8FEnW0A",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 79324,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1009,9 +1057,25 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Chơi Ngón Cái Hay Ngón Trỏ?",
-   "candidates": [],
-   "skip": "Không có ảnh rõ cho meme ngón cái/ngón trỏ",
+   "origin": "Tranh cãi chơi game nhịp điệu bằng ngón cái hay ngón trỏ trên điện thoại/tablet.",
+   "candidates": [
+    {
+     "file": "choi-ngon-cai-hay-ngon-tro-1.webp",
+     "url": "https://i.ytimg.com/vi/bI4YojU4wGY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bI4YojU4wGY",
+     "license": "không rõ (ảnh chụp màn hình/thumbnail video)",
+     "note": "Ảnh so sánh THUMBS và INDEX khi chơi Project Sekai, chỉ thấy bàn tay và màn hình game, không có mặt người.",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=bI4YojU4wGY",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42570,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1027,7 +1091,7 @@
     "tags": [
      "sekai"
     ],
-    "text": "\"Miku Sekai Lớp Học\" + 1+ quái leoneed không phải Tuner. Khi được Synchro Summon: thêm 1 lá leoneed hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái leoneed khác không bị phá bởi hiệu ứng.",
+    "text": "\"Miku Sekai Lớp Học\" + 1+ quái leoneed không phải Tuner. Khi được triệu hồi Synchro: thêm 1 lá leoneed hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái leoneed khác không bị phá bởi hiệu ứng.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ",
@@ -1302,7 +1366,7 @@
      "sekai",
      "leoneed"
     ],
-    "text": "Hiệu ứng của đối thủ không thể đổi thế của lá này. Quái leoneed được Synchro Summon bằng lá này +500 ATK.",
+    "text": "Hiệu ứng của đối thủ không thể đổi thế của lá này. Quái leoneed được triệu hồi Synchro bằng lá này +500 ATK.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ",
@@ -1355,9 +1419,25 @@
     "atk": 1100,
     "def": 1100
    },
-   "origin": "Minori Không Bao Giờ Bỏ Cuộc",
-   "candidates": [],
-   "skip": "Không tìm được ảnh Minori meme",
+   "origin": "Minori Hanasato của Leo/need, nhân vật nổi tiếng vì không bỏ cuộc dù chưa giỏi.",
+   "candidates": [
+    {
+     "file": "minori-khong-bao-gio-bo-cuoc-1.webp",
+     "url": "https://safebooru.org/images/1372/75362ec5e0302d15ba6684c2e40acd0717e6f0ff.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7352693",
+     "license": "không rõ (fan art)",
+     "note": "Fan art Minori nắm hai tay trước ngực, vẻ quyết tâm, nền trắng.",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7352693",
+     "width": 604,
+     "height": 884,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 70256,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1565,7 +1645,7 @@
      "sekai",
      "niigo"
     ],
-    "text": "Lá này có thể được Triệu hồi Thường ở thế úp. Khi được lật ngửa: bốc 1 lá.",
+    "text": "Lá này có thể được triệu hồi thường ở thế úp. Khi được lật ngửa: bốc 1 lá.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Ca Sĩ",

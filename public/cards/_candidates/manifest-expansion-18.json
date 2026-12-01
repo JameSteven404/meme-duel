@@ -242,7 +242,7 @@
     "tags": [
      "genshin"
     ],
-    "text": "Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Lần đầu mỗi lượt đối thủ kích hoạt lá thuộc loại đó lần thứ 2: họ mất 500 LP (\"phá khế ước thì chịu phạt\"; tối đa 1 lần mỗi lượt).",
+    "text": "Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Lần đầu mỗi lượt đối thủ kích hoạt lá thuộc loại đó lần thứ 2: họ mất 500 LP (\"phá khế ước thì chịu phạt\"; tối đa 1 lần/lượt).",
     "kind": "trap",
     "subtype": "continuous"
    },
@@ -607,7 +607,7 @@
      "genshin",
      "pyro"
     ],
-    "text": "Có thể Triệu hồi Thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
+    "text": "Có thể triệu hồi thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
     "kind": "monster",
     "attribute": "lua",
     "race": "Lữ Khách Teyvat",
@@ -817,9 +817,25 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Cầu Nguyện",
-   "candidates": [],
-   "skip": "Không tìm được ảnh primogem meme",
+   "origin": "Hoạt ảnh quay Wish (cầu nguyện) bằng Primogem/Fate trong Genshin Impact.",
+   "candidates": [
+    {
+     "file": "cau-nguyen-1.webp",
+     "url": "https://i.ytimg.com/vi/a3Dew9RoNYU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=a3Dew9RoNYU",
+     "license": "không rõ (ảnh chụp màn hình/thumbnail video)",
+     "note": "Ảnh chụp màn hình hoạt ảnh Wish: tia sáng chói giữa bầu trời, mây và hạt sáng.",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=a3Dew9RoNYU",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31968,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -928,7 +944,7 @@
      "cryo",
      "tong-tai"
     ],
-    "text": "Ganyu, thư ký của Thất Tinh. Lá này cũng là quái Tổng Tài (\"thư ký\"). Khi lá này bị tế để Tribute Summon: thêm 1 Phép/Bẫy từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ (\"bàn giao việc trước khi tan ca\"). Khi bị chọn làm mục tiêu tấn công: đặt Dấu Băng lên quái tấn công. Liên kết Genshin × Tổng Tài.",
+    "text": "Ganyu, thư ký của Thất Tinh. Lá này cũng là quái Tổng Tài (\"thư ký\"). Khi lá này bị tế để triệu hồi hiến tế: thêm 1 Phép/Bẫy từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ (\"bàn giao việc trước khi tan ca\"). Khi bị chọn làm mục tiêu tấn công: đặt Dấu Băng lên quái tấn công. Liên kết Genshin × Tổng Tài.",
     "kind": "monster",
     "attribute": "nuoc",
     "race": "Lữ Khách Teyvat",

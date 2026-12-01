@@ -180,7 +180,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Tiến hoá từ: \"Magikarp Dùng Splash!\". Khi được Nghi lễ triệu hồi: phá 1 Phép/Bẫy của đối thủ (\"cá chép hóa rồng\").",
+    "text": "Tiến hoá từ: \"Magikarp Dùng Splash!\". Khi được triệu hồi Nghi lễ: phá 1 Phép/Bẫy của đối thủ (\"cá chép hóa rồng\").",
     "kind": "monster",
     "attribute": "nuoc",
     "race": "Pokémon",
@@ -499,7 +499,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Nghi lễ triệu hồi 1 quái Nghi lễ Pokémon từ tay, bằng cách tế từ tay hoặc sân quái có tên ghi trong dòng \"Tiến hoá từ\" của nó, bất kể số sao (\"What? … is evolving!\").",
+    "text": "Triệu hồi Nghi lễ 1 quái Nghi lễ Pokémon từ tay, bằng cách tế từ tay hoặc sân quái có tên ghi trong dòng \"Tiến hoá từ\" của nó, bất kể số sao (\"What? … is evolving!\").",
     "kind": "spell",
     "subtype": "ritual"
    },
@@ -552,7 +552,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Trả 1000 LP (chi phí). Khi đối thủ sắp Triệu hồi Đặc biệt quái từ Extra Deck hoặc Nghi lễ triệu hồi: vô hiệu lần triệu hồi đó và phá quái đó.",
+    "text": "Trả 1000 LP (chi phí). Khi đối thủ sắp triệu hồi đặc biệt quái từ Extra Deck hoặc triệu hồi Nghi lễ: vô hiệu lần triệu hồi đó và phá quái đó.",
     "kind": "trap",
     "subtype": "counter"
    },
@@ -1077,7 +1077,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Khi được Triệu hồi Thường: thêm 1 lá có tên đúng là \"Tiến Hoá\" hoặc \"Kẹo Hiếm\" từ bộ lên tay.",
+    "text": "Khi được triệu hồi thường: thêm 1 lá có tên đúng là \"Tiến Hoá\" hoặc \"Kẹo Hiếm\" từ bộ lên tay.",
     "kind": "monster",
     "attribute": "gio",
     "race": "Pokémon",

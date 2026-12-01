@@ -23,9 +23,40 @@
     "atk": 1000,
     "def": 1000
    },
-   "origin": "Khai Phá Giả Lục Thùng Rác",
-   "candidates": [],
-   "skip": "Không tìm được ảnh thùng rác Belobog",
+   "origin": "Trailblazer (Stelle) trong Honkai: Star Rail hay lục thùng rác ở Belobog.",
+   "candidates": [
+    {
+     "file": "khai-pha-gia-luc-thung-rac-1.webp",
+     "url": "https://i.ytimg.com/vi/ziAkEMEJ8_Y/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ziAkEMEJ8_Y",
+     "license": "không rõ (ảnh chụp màn hình/thumbnail video)",
+     "note": "Ảnh chụp màn hình trong game: Stelle đứng cạnh thùng rác ở Belobog, phụ đề 'it's empty'.",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=ziAkEMEJ8_Y",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52544,
+     "dupOf": null
+    },
+    {
+     "file": "khai-pha-gia-luc-thung-rac-2.webp",
+     "url": "https://i.ytimg.com/vi/M02WlP-ZwD4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=M02WlP-ZwD4",
+     "license": "không rõ (ảnh chụp màn hình/thumbnail video)",
+     "note": "Hoạt hình fan: Stelle ôm đàn ukulele ngồi trong thùng rác (Trash Can Song).",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=M02WlP-ZwD4",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 75370,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -263,7 +294,7 @@
      "hoyo",
      "hsr"
     ],
-    "text": "Nếu bạn điều khiển từ 2 quái HoYo: có thể Triệu hồi Thường lá này mà không cần tế. Khi được triệu hồi: mọi quái của đối thủ -500 ATK tới hết lượt (\"hố đen nhân tạo\").",
+    "text": "Nếu bạn điều khiển từ 2 quái HoYo: có thể triệu hồi thường lá này mà không cần tế. Khi được triệu hồi: mọi quái của đối thủ -500 ATK tới hết lượt (\"hố đen nhân tạo\").",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Khai Phá Giả",
@@ -671,9 +702,25 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Tiệm Băng Đĩa Random Play",
-   "candidates": [],
-   "skip": "Không tìm được ảnh Video Store meme",
+   "origin": "Tiệm băng đĩa Random Play trong Zenless Zone Zero.",
+   "candidates": [
+    {
+     "file": "tiem-bang-dia-random-play-1.webp",
+     "url": "https://i.ytimg.com/vi/E20yrZqvauA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=E20yrZqvauA",
+     "license": "không rõ (ảnh chính thức/thumbnail video)",
+     "note": "Ảnh cửa hàng Video Store Random Play trong ZZZ, kệ băng đĩa, logo ZZZ (OST chính thức).",
+     "seen": true,
+     "context": "https://www.youtube.com/watch?v=E20yrZqvauA",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61980,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1130,7 +1177,7 @@
     "tags": [
      "hoyo"
     ],
-    "text": "\"Bangboo 'En Nah! Ah!'\" + 1+ quái zzz không phải Tuner. Khi được Synchro Summon: đặt 2 Sức Bền. 1 lần/lượt: bỏ 1 Sức Bền; thêm 1 Tuner HoYo từ mộ lên tay.",
+    "text": "\"Bangboo 'En Nah! Ah!'\" + 1+ quái zzz không phải Tuner. Khi được triệu hồi Synchro: đặt 2 Sức Bền. 1 lần/lượt: bỏ 1 Sức Bền; thêm 1 Tuner HoYo từ mộ lên tay.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Khai Phá Giả",
@@ -1321,7 +1368,7 @@
      "hoyo",
      "hsr"
     ],
-    "text": "Quái Synchro HoYo được Synchro Summon khi lá này đang trên sân, hoặc bằng lá này làm nguyên liệu: +500 ATK.",
+    "text": "Quái Synchro HoYo được triệu hồi Synchro khi lá này đang trên sân, hoặc bằng lá này làm nguyên liệu: +500 ATK.",
     "kind": "monster",
     "attribute": "anh-sang",
     "race": "Khai Phá Giả",

@@ -96,7 +96,7 @@
      "lol",
      "mid"
     ],
-    "text": "Lá này +200 ATK cho mỗi quái trong mộ của bạn, tối đa +2000 (\"0/10 vẫn là power spike\").",
+    "text": "Lá này +200 ATK cho mỗi quái LoL trong mộ của bạn, tối đa +2000 (\"0/10 vẫn là power spike\").",
     "kind": "monster",
     "attribute": "bong-toi",
     "race": "Tướng",
@@ -105,21 +105,21 @@
     "atk": 1900,
     "def": 1000
    },
-   "origin": "Yasuo 0/10 power spike",
+   "origin": "Meme Yasuo được cho là đang ở đỉnh sức mạnh khi 0/10.",
    "candidates": [
     {
      "file": "yasuo-0-10-power-spike-1.webp",
-     "url": "https://images3.alphacoders.com/134/1347718.jpeg",
-     "page": "https://alphacoders.com/",
-     "license": "không rõ (fan art/ảnh chụp màn hình)",
-     "note": "Artwork Yasuo cầm kiếm, tóc bay, nền lửa (không phải meme chữ)",
+     "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+     "page": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg",
+     "license": "không rõ (ảnh chính thức Riot Games)",
+     "note": "Splash art Yasuo ngồi trên vách đá, tay cầm kiếm, nền hoàng hôn.",
      "seen": true,
-     "context": "https://alphacoders.com/",
-     "width": 4096,
-     "height": 2304,
-     "lowRes": false,
+     "context": "https://developer.riotgames.com/docs/lol",
+     "width": 1215,
+     "height": 717,
+     "lowRes": true,
      "quality": 90,
-     "bytes": 62448,
+     "bytes": 91522,
      "dupOf": null
     }
    ],
@@ -146,8 +146,8 @@
     "race": "Tướng",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1800,
-    "def": 1200
+    "atk": 1600,
+    "def": 1000
    },
    "origin": "Faker nhìn thấy Death Note khi Ryze tung chiêu.",
    "candidates": [
@@ -225,9 +225,25 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "Report Jungle",
-   "candidates": [],
-   "skip": "Không tìm được ảnh Report Jungle",
+   "origin": "Meme đồng đội đổ lỗi và report người đi rừng (jungle) trong LoL.",
+   "candidates": [
+    {
+     "file": "report-jungle-1.webp",
+     "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_1.jpg",
+     "page": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_1.jpg",
+     "license": "không rõ (ảnh chính thức Riot Games)",
+     "note": "Splash art Lee Sin skin Truyền Thống đang tung cước, đại diện tướng đi rừng.",
+     "seen": true,
+     "context": "https://developer.riotgames.com/docs/lol",
+     "width": 1215,
+     "height": 717,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62254,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -244,7 +260,7 @@
      "lol",
      "ca-khia"
     ],
-    "text": "Mỗi khi đối thủ kích hoạt một lá: gây 100 sát thương cho đối thủ (\"flame trong all chat\"). Lá này cũng là lá Cà Khịa. Liên kết LoL × Cà Khịa.",
+    "text": "Mỗi khi đối thủ kích hoạt một lá: gây 100 sát thương cho đối thủ (\"flame trong all chat\"), tối đa 500 sát thương mỗi lượt từ lá này. Lá này cũng là lá Cà Khịa. Liên kết LoL × Cà Khịa.",
     "kind": "spell",
     "subtype": "continuous"
    },
@@ -414,7 +430,7 @@
     "tags": [
      "lol"
     ],
-    "text": "Bỏ 1 Vàng (chi phí). Trang bị cho 1 quái LoL: +300 ATK. Khi quái đó gây sát thương chiến đấu: hồi 300 LP (\"đồ khởi đầu\").",
+    "text": "Trang bị cho 1 quái LoL: +500 ATK. Khi quái đó gây sát thương chiến đấu: hồi 300 LP (\"đồ khởi đầu\").",
     "kind": "spell",
     "subtype": "equip"
    },
@@ -550,7 +566,7 @@
      "lol",
      "streamer"
     ],
-    "text": "Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng chọn mục tiêu: tung 1 đồng xu. Sấp: hiệu ứng đó không làm gì (\"lag 999ms\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
+    "text": "Mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công (\"lag 999ms, bấm mãi không ra đòn\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
     "kind": "spell",
     "subtype": "continuous"
    },
@@ -696,9 +712,25 @@
     "atk": 1600,
     "def": 1200
    },
-   "origin": "Lee Sin Đá Ngược",
-   "candidates": [],
-   "skip": "Không tìm được ảnh Lee Sin insec",
+   "origin": "Cú đá ngược Insec của Lee Sin trong League of Legends.",
+   "candidates": [
+    {
+     "file": "lee-sin-da-nguoc-1.webp",
+     "url": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
+     "page": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg",
+     "license": "không rõ (ảnh chính thức Riot Games)",
+     "note": "Splash art Lee Sin tung cú đá xuyên gỗ vỡ, đúng hình ảnh đá ngược.",
+     "seen": true,
+     "context": "https://developer.riotgames.com/docs/lol",
+     "width": 1215,
+     "height": 717,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 48980,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -987,7 +1019,7 @@
     "race": "Tướng",
     "monsterType": "link",
     "linkRating": 2,
-    "atk": 2000,
+    "atk": 1800,
     "linkArrows": [
      "b",
      "tr"
@@ -1027,7 +1059,7 @@
     "tags": [
      "lol"
     ],
-    "text": "3+ quái LoL. Khi được triệu hồi: triệu hồi Token Lính lên sân bạn tới khi đủ 3; Token Lính của bạn +1000 ATK và được tấn công trực tiếp (\"lính Baron đẩy trụ\").",
+    "text": "3+ quái LoL. Khi được triệu hồi: triệu hồi Token Lính lên sân bạn tới khi đủ 3; Token Lính của bạn +500 ATK và được tấn công trực tiếp (\"lính Baron đẩy trụ\"). Lá này không thể tấn công ở lượt nó được triệu hồi.",
     "kind": "monster",
     "attribute": "bong-toi",
     "race": "Tướng",
