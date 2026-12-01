@@ -1,6 +1,7 @@
 import './card.css';
 import type { CardView, RenderOpts } from './types';
 import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TRAP_SUB, TAGS, frameOf } from './labels';
+import { EFF_STEPS, SPEC } from './spec';
 
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
@@ -29,6 +30,9 @@ function attrBadge(c: CardView): string {
   const a = ATTRIBUTES[c.attribute ?? ''] ?? { label: '?', color: '#666' };
   return `<span class="mc-attr" style="--attr:${a.color}" title="Thuộc tính ${a.label}"><b>${a.label}</b></span>`;
 }
+
+/** Bậc cỡ chữ khởi đầu theo độ dài (đoán trước khi đo); fitCards() đẩy tiếp từng bậc tới khi vừa. */
+const startStep = (len: number, ...limits: number[]) => limits.filter((n) => len > n).length;
 
 const stars = (n: number) => '<i class="mc-star"></i>'.repeat(n);
 
@@ -70,7 +74,7 @@ function art(c: CardView): string {
 function pend(c: CardView): string {
   const s = c.pendulumScale ?? 0;
   const t = c.pendulumText ?? '';
-  return `<div class="mc-pend"><span class="mc-scale mc-scale--l" title="Scale trái"><i>◀</i><b>${s}</b></span><p class="${lenClass(t, 90, 140).trim()}">${esc(t)}</p><span class="mc-scale mc-scale--r" title="Scale phải"><i>▶</i><b>${s}</b></span></div>`;
+  return `<div class="mc-pend"><span class="mc-scale mc-scale--l" title="Scale trái"><i>◀</i><b>${s}</b></span><p style="--fs:${EFF_STEPS[2 + startStep(t.length, 90, 140)]}">${esc(t)}</p><span class="mc-scale mc-scale--r" title="Scale phải"><i>▶</i><b>${s}</b></span></div>`;
 }
 
 function stat(base: number | undefined, cur: number | undefined): string {
@@ -91,14 +95,14 @@ function typeLine(c: CardView): string {
 
 function textBox(c: CardView, o: RenderOpts): string {
   const body = c.text
-    ? `<p class="mc-eff${lenClass(c.text, 130, 200, 280)}">${esc(c.text)}</p>`
+    ? `<p class="mc-eff" style="--fs:${EFF_STEPS[startStep(c.text.length, 130, 200, 280)]}">${esc(c.text)}</p>`
     : `<p class="mc-eff is-flavor">${esc(c.flavor ?? '')}</p>`;
   if (c.kind !== 'monster') return `<div class="mc-text">${body}</div>`;
   const stats =
     c.monsterType === 'link'
       ? `<span><small>ATK/</small>${stat(c.atk, o.atk)}</span><span><small>LINK–</small>${c.linkRating ?? 0}</span>`
       : `<span><small>ATK/</small>${stat(c.atk, o.atk)}</span><span><small>DEF/</small>${stat(c.def, o.def)}</span>`;
-  return `<div class="mc-text"><div class="mc-type">[${esc(typeLine(c))}]</div>${body}<div class="mc-stats">${stats}</div></div>`;
+  return `<div class="mc-text mc-text--mon"><div class="mc-type">[${esc(typeLine(c))}]</div>${body}<div class="mc-stats">${stats}</div></div>`;
 }
 
 function mini(c: CardView, o: RenderOpts): string {
@@ -188,8 +192,9 @@ function flushFit(): void {
     const box = el.querySelector<HTMLElement>('.mc-name');
     const span = box?.firstElementChild as HTMLElement | null;
     if (!box || !span) return null;
-    const cs = getComputedStyle(box);
-    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    // chỗ cho tên: từ mép trái chữ tới trước vòng thuộc tính (spec nameText); cỡ sm chiếm gần hết thanh
+    const mm = el.offsetWidth / 59;
+    const avail = el.classList.contains('mc--sm') ? box.clientWidth - 4 * mm : (SPEC.nameText.right - SPEC.nameText.left) * mm;
     // tính từ cỡ chữ gốc (lưu ở data-base) để co lại lần nữa không bị thu nhỏ chồng lên
     const cur = parseFloat(getComputedStyle(span).fontSize);
     const base = Number(span.dataset.base) || cur;
@@ -205,21 +210,24 @@ function flushFit(): void {
     n.span.style.fontSize = n.k < 1 ? `${(n.px * n.k).toFixed(2)}px` : '';
     n.span.style.setProperty('--sx', n.sx.toFixed(3));
   }
-  // chữ hiệu ứng: chỉ cỡ lg cần đọc được; co từng bậc 6% tới khi vừa (tối thiểu 1,3 mm)
+  // chữ hiệu ứng: co theo bậc cố định EFF_STEPS tới khi vừa (bậc cuối là nhỏ nhất)
   for (const el of ready) {
-    if (!el.classList.contains('mc--lg')) continue;
-    const mm = el.offsetWidth / 59;
-    for (const p of el.querySelectorAll<HTMLElement>('.mc-eff, .mc-pend p')) shrinkToFit(p, mm * 1.3);
+    if (el.classList.contains('mc--sm')) continue;
+    for (const p of el.querySelectorAll<HTMLElement>('.mc-eff, .mc-pend p')) stepToFit(p);
   }
   if (pending.size) frame = requestAnimationFrame(flushFit);
 }
 
-function shrinkToFit(p: HTMLElement, minPx: number): void {
-  let size = parseFloat(getComputedStyle(p).fontSize);
-  for (let i = 0; i < 12 && p.scrollHeight > p.clientHeight + 1 && size > minPx; i++) {
-    size = Math.max(minPx, size * 0.94);
-    p.style.fontSize = `${size}px`;
-  }
+// text-box cắt phần trên dòng đầu nên scrollHeight luôn lớn hơn clientHeight: đo đáy dòng chữ cuối thay vì scrollHeight
+const range = document.createRange();
+export function textOverflows(p: HTMLElement): boolean {
+  range.selectNodeContents(p);
+  return range.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom + 0.5;
+}
+
+function stepToFit(p: HTMLElement): void {
+  let i = Math.max(0, EFF_STEPS.indexOf(Number(p.style.getPropertyValue('--fs')) as (typeof EFF_STEPS)[number]));
+  while (textOverflows(p) && i < EFF_STEPS.length - 1) p.style.setProperty('--fs', String(EFF_STEPS[++i]));
 }
 
 // phông tải xong (hoặc đổi) thì đo lại: đo bằng phông dự phòng hẹp hơn sẽ tưởng tên đã vừa

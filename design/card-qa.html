@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Đo khung lá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1600px; margin: 0 auto; }
+    .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 8px 0 16px; color: var(--muted); }
+    #result { font: 800 18px var(--font-body); padding: 8px 14px; border-radius: 8px; }
+    #result.ok { background: #0f3d22; color: #7dffa8; }
+    #result.bad { background: #4a1010; color: #ff9b9b; }
+    .zoom h2 { font: 700 15px var(--font-body); color: var(--gold-hi); margin: 18px 0 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+    .cell { padding: 4px; }
+    .qa-grid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; pointer-events: none; display: none; fill: none; stroke: #00e5ff; stroke-width: 0.12; vector-effect: non-scaling-stroke; }
+    .qa-grid line { stroke: #ff2bd6; }
+    .qa-grid .mid { stroke: #ffe600; stroke-dasharray: 1 1; }
+    .show-grid .qa-grid { display: block; }
+    .cmp { display: flex; gap: 24px; overflow-x: auto; margin: 16px 0; }
+    .cmp .ov { position: relative; width: 813px; height: 1185px; flex: none; }
+    .cmp .ov img { position: absolute; inset: 0; width: 813px; height: 1185px; z-index: 10; opacity: var(--ref-op, 0.5); pointer-events: none; }
+    .cmp .side { flex: none; }
+    .cmp .side img { width: 813px; height: 1185px; display: block; }
+    table { border-collapse: collapse; font: 12px ui-monospace, monospace; margin-top: 12px; }
+    td, th { border: 1px solid var(--line); padding: 2px 8px; text-align: right; }
+    th { color: var(--gold-hi); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:32px">Đo khung lá</h1>
+    <p style="color:var(--muted)">So từng phần của lá với bảng <code>design/CARD-SPEC.md</code> (bản máy đọc <code>src/ui/card/spec.ts</code>). Lệch &gt; 0,5 px là hỏng. 10 loại khung × cỡ 64/120/300 px × zoom 100/125/150 %.</p>
+    <div class="bar">
+      <span id="result">Đang đo…</span>
+      <label><input type="checkbox" id="grid"> Hiện lưới số đo</label>
+      <button id="rerun" type="button">Đo lại</button>
+      <span id="env"></span>
+    </div>
+    <table id="fails"><thead><tr><th>khung</th><th>cỡ</th><th>zoom</th><th>phần</th><th>chuẩn (mm)</th><th>đo (mm)</th><th>lệch (px)</th></tr></thead><tbody></tbody></table>
+    <div id="board"></div>
+  </main>
+  <script type="module" src="./card-qa.ts"></script>
+</body>
+</html>

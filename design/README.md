@@ -22,7 +22,7 @@ Mở `http://localhost:5173/design/`. Khi repo đã có `package.json` với Vit
 
 ## Hướng phong cách
 
-Khung lá vẽ lại bằng CSS theo **bố cục quen thuộc của lá Yu-Gi-Oh**, đúng tỉ lệ lá chuẩn 59 × 86 mm (`src/ui/card/card.css` dùng **1em = 1 mm**, mọi phần đặt tuyệt đối theo mm). Thứ tự từ trên xuống:
+Khung lá vẽ lại bằng CSS theo **bố cục quen thuộc của lá Yu-Gi-Oh**, đúng tỉ lệ lá chuẩn 59 × 86 mm. **Mọi số đo lấy từ [`design/CARD-SPEC.md`](CARD-SPEC.md)** (đo trên ảnh lá thật 813 × 1185 px); `src/ui/card/card.css` dùng đơn vị gốc `--u` = 1 mm, đặt tuyệt đối theo bảng, cạnh hộp làm tròn theo px, chữ neo theo đỉnh chữ hoa / chân chữ (`text-box`). Thứ tự từ trên xuống:
 - thanh tên có viền nổi, tên tự ép ngang cho vừa;
 - vòng thuộc tính ở góc phải;
 - hàng sao căn phải (hạng Xyz căn trái);
@@ -55,15 +55,15 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
   - **Nối dữ liệu engine:** dùng `fromCardDef(def, { text, pendulumText, flavor })`. Hàm này đổi mũi tên Link dạng dài (`bottomLeft`) sang dạng ngắn (`bl`), và báo lỗi nếu gặp mũi tên lạ. Thuộc tính dạng slug tiếng Việt (`anh-sang`, `bong-toi`, `lua`, `nuoc`, `dat`, `gio`, `than`) được `labels.ts` nhận trực tiếp. Chữ hiệu ứng: `fromCardDef(def, describeCard(def, nameOf))`.
 - **`RenderOpts`** = trạng thái trên sân từ góc nhìn đã lọc của engine: `size` (`sm` trên sân, `md` tay bài / kho, `lg` xem chi tiết), `faceDown`, `position` (`'def'` = xoay ngang), `atk`/`def` hiện tại (khác gốc thì tô xanh/đỏ), `materials` (nguyên liệu Xyz), `counters`, `selected`, `targetable` (nhấp nháy xanh, dùng cho prompt chọn mục tiêu), `negated` (dấu "VÔ HIỆU").
 - `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
-- Tự co chữ theo độ dài: tên (> 14 / > 20 ký tự), hiệu ứng (> 150 / > 210), hiệu ứng Pendulum (> 90 / > 130). Hàng sao tự thu nhỏ khi 11–12 sao. Chip hệ dán như sticker ở góc dưới trái ảnh. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
+- Tự co chữ: xem `fitCards()` bên dưới. Hàng sao giữ đúng ⌀ 3,77 mm kể cả 12 sao. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
 - Lá đối thủ trên sân được xoay 180° bằng CSS của trang (`.half--opp .mc`), không phải việc của component.
 
 ### Tự co chữ: `fitCards()`
 
 `renderCard()` hẹn một lần đo ở khung hình kế tiếp. Lúc đó lá đã được gắn vào trang, và việc đo gom cho mọi lá: đọc hết rồi mới ghi.
 - **Tên quá dài:** thu nhỏ cỡ chữ trước (tối đa còn 70%), phần còn thiếu thì ép ngang (`scaleX`).
-- **Chữ hiệu ứng / Pendulum tràn ô** (chỉ cỡ lg): giảm 6% mỗi bậc, tối thiểu 1,3 mm.
-- Trước khi đo được thì dùng các bậc co sẵn bằng CSS (`is-long`, `is-xlong`, `is-xxlong` theo số ký tự).
+- **Chữ hiệu ứng / Pendulum tràn ô** (cỡ md, lg): nhảy theo bậc cố định `EFF_STEPS` = 1,83 → 1,66 → 1,50 → 1,38 → 1,28 mm (cách dòng = cỡ × 1,07) tới khi dòng cuối nằm trong ô. Bậc khởi đầu đoán theo số ký tự.
+- Đo tràn bằng đáy dòng chữ cuối (`textOverflows()`), không dùng `scrollHeight` vì `text-box` cắt phần trên dòng đầu.
 - Phông tải xong sẽ đo lại tự động.
 - Nếu lá hiện ra sau (mở dialog, đổi cỡ) thì gọi `fitCards(root)`.
 
@@ -77,6 +77,8 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
 - **Còn cải thiện được:** nếu phiên ảnh sinh thêm một file chỉ mục gọn (id → file) thì trang không phải tải cả 2,7 MB manifest.
 
 Trang `design/frames.html` (**Khung lá**): mỗi loại khung một lá thật có ảnh, ở 3 cỡ, kèm lá tên dài nhất / chữ dài nhất / chưa có ảnh. Dùng để soát mỗi khi sửa khung.
+
+Trang `design/card-qa.html` (**Đo khung lá**): kiểm tra máy theo `CARD-SPEC.md`, 10 loại khung × 3 cỡ × zoom 100/125/150 %, lệch > 0,5 px là hỏng (`window.__cardQa`). Thêm `?ref=<mã lá thật>&kind=effect|spell|xyz|pendulum` để chồng lá lên ảnh lá thật (mờ 50 %) và đặt cạnh nhau. Bật "Hiện lưới số đo" để vẽ các hộp trong bảng lên lá.
 
 ## Token
 
@@ -157,7 +159,8 @@ Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên 
   - chữ hiệu ứng tràn ô (cảnh báo);
   - thiếu chữ (cảnh báo).
 
-  Kết quả máy đọc được ở `window.__qa = { total, fail, warn, cases }`. Lần chạy 2026-12-01: 165/165 sạch.
+  Kết quả máy đọc được ở `window.__qa = { total, fail, warn, cases }`. Lần chạy 2026-12-01 (sau khi dựng lại khung theo CARD-SPEC): 166/166 sạch.
+- **`design/card-qa.html`:** đo khung theo bảng số (xem trên). Lần chạy 2026-12-01: 2 934 phép đo, 0 lệch > 0,5 px.
 - **Typecheck phần design** (`tsconfig` gốc chỉ bao `src/` và `tests/`):
 
   ```

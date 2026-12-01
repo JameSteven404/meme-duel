@@ -1,7 +1,8 @@
 // Tự kiểm tra khung lá trên dữ liệu thật. Mỗi lá: vẽ cỡ lg/md/sm, đo DOM, ghi lỗi (fail) hoặc cảnh báo (warn).
 // Chạy: mở /design/qa.html. Kết quả: window.__qa = { total, fail, warn, cases: [{ id, name, issues }] }.
 import { mountNav, h } from './shared';
-import { renderCard, fromCardDef, type CardView, type CardDefLike } from '../src/ui/card';
+import { renderCard, fromCardDef, textOverflows, type CardView, type CardDefLike } from '../src/ui/card';
+import { SPEC } from '../src/ui/card/spec';
 import rawCards from '../docs/balance/effects-v1.json';
 import { describeCard } from '../src/cards/describe';
 import type { CardDef } from '../src/cards/schema';
@@ -53,8 +54,7 @@ function check(c: CardView, lg: HTMLElement): Issue[] {
   const name = q('.mc-name');
   const span = name?.firstElementChild as HTMLElement | null;
   if (name && span) {
-    const cs = getComputedStyle(name);
-    const avail = name.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const avail = ((SPEC.nameText.right - SPEC.nameText.left) * lg.getBoundingClientRect().width) / 59;
     if (span.getBoundingClientRect().width > avail + 1) fail(`tên tràn thanh tên (${c.name.length} ký tự)`);
     const sx = parseFloat(span.style.getPropertyValue('--sx') || '1');
     if (sx < 0.55) warn(`tên bị ép còn ${Math.round(sx * 100)}% bề ngang`);
@@ -64,9 +64,9 @@ function check(c: CardView, lg: HTMLElement): Issue[] {
   for (const [sel, label] of [['.mc-eff', 'chữ hiệu ứng'], ['.mc-pend p', 'chữ Pendulum']] as const) {
     const p = q(sel);
     if (!p) continue;
-    if (p.scrollHeight > p.clientHeight + 2) fail(`${label} tràn ô (bị cắt)`);
+    if (textOverflows(p)) fail(`${label} tràn ô (bị cắt)`);
     const size = parseFloat(getComputedStyle(p).fontSize) / mm;
-    if (size < 1.45) warn(`${label} nhỏ ${size.toFixed(2)} mm`);
+    if (size < 1.38) warn(`${label} nhỏ ${size.toFixed(2)} mm`);
   }
   // chỉ cảnh báo khi dữ liệu có hiệu ứng Pendulum mà không tìm ra chữ (lá Pendulum không có hiệu ứng ô thì bỏ qua)
   if (hasPendEffect.has(c.id) && !c.pendulumText) warn('thiếu chữ hiệu ứng Pendulum');
