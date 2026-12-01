@@ -1687,6 +1687,567 @@
    ],
    "skip": null,
    "failed": []
+  },
+  {
+   "id": "my-name-is-yoshikage-kira",
+   "code": "JJ24",
+   "name": "My Name Is Yoshikage Kira",
+   "meme": "Đoạn độc thoại \"My name is Yoshikage Kira. I'm 33 years old…\" (Part 4), thành copypasta [S7]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "my-name-is-yoshikage-kira",
+    "name": "My Name Is Yoshikage Kira",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Nếu lượt trước bạn không tấn công (\"tôi chỉ muốn một cuộc sống yên bình\"): ở Standby Phase của bạn, bốc 1 lá. Khi lá này mang JJ12 \"Killer Queen Đã Chạm Vào Lá Đó\": counter Bom được đặt lên tối đa 2 lá mỗi lượt.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "Đoạn Kira tự giới thiệu với Shigekiyo trong Part 4 (Diamond is Unbreakable), lan thành copypasta \"My name is Yoshikage Kira. I'm 33 years old…\".",
+   "candidates": [
+    {
+     "file": "my-name-is-yoshikage-kira-1.webp",
+     "url": "https://i.ytimg.com/vi/OcY6MYpQuPU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=OcY6MYpQuPU",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime: Kira áo vest tím đứng nói, Shigechi quay lưng, các bom Sheer Heart Attack bay quanh, phụ đề đúng đoạn độc thoại về nhà ở Morioh. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 63312,
+     "dupOf": null
+    },
+    {
+     "file": "my-name-is-yoshikage-kira-2.webp",
+     "url": "https://i.ytimg.com/vi/sk7762AgM_U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=sk7762AgM_U",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Panel manga tô màu: Kira quay lưng nói 'Before I sleep I drink a warm glass of milk… in bed by 11 PM', đúng lời copypasta; có một bong bóng thoại bị xoá trắng. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 107044,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kars-da-ngung-suy-nghi",
+   "code": "JJ25",
+   "name": "Kars Đã Ngừng Suy Nghĩ",
+   "meme": "Kars đóng băng trôi ngoài vũ trụ, lời dẫn \"and then he stopped thinking\" (Part 2) [S8]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "kars-da-ngung-suy-nghi",
+    "name": "Kars Đã Ngừng Suy Nghĩ",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Chọn 1 quái của đối thủ có ATK cao nhất sân: loại bỏ nó, úp mặt (\"bay vào vũ trụ… và rồi hắn ngừng suy nghĩ\"). Chỉ kích hoạt được khi LP bạn thấp hơn đối thủ.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Cuối Part 2, Kars bị núi lửa bắn ra vũ trụ, hoá đá trôi mãi và lời dẫn 'and then he stopped thinking' thành meme.",
+   "candidates": [
+    {
+     "file": "kars-da-ngung-suy-nghi-1.webp",
+     "url": "https://i.ytimg.com/vi/rDSlLVsrZug/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=rDSlLVsrZug",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime: Kars hoá khối đá trôi giữa vũ trụ, Trái Đất xa xa, chữ katakana hồng; đúng khoảnh khắc meme. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45892,
+     "dupOf": null
+    },
+    {
+     "file": "kars-da-ngung-suy-nghi-2.webp",
+     "url": "https://i.ytimg.com/vi/qyZyp_fiDDs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qyZyp_fiDDs",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Màn hình sao tối với phụ đề 'So eventually, he stopped thinking.', đúng câu meme (ảnh chủ yếu là chữ). 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14606,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi",
+   "code": "JJ26",
+   "name": "Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi",
+   "meme": "Polnareff kể \"ta đang leo cầu thang mà tự nhiên lại ở dưới chân cầu thang\" (Part 3, sau The World) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi",
+    "name": "Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Khi đối thủ kích hoạt lá hay hiệu ứng khiến bạn bỏ qua Phase, hoặc khiến bạn không thể kích hoạt lá hay hiệu ứng: vô hiệu việc đó và phá lá đó.",
+    "kind": "trap",
+    "subtype": "counter"
+   },
+   "origin": "Part 3, Polnareff leo cầu thang dinh thự DIO rồi thấy mình lại ở dưới chân cầu thang, kể 'ありのまま今起こった事を話すぜ' — meme kinh điển.",
+   "candidates": [
+    {
+     "file": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi-1.webp",
+     "url": "https://i.ytimg.com/vi/nsJ6J6wZOKw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=nsJ6J6wZOKw",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cận mặt Polnareff đổ mồ hôi, tay đưa lên ngực đang kể chuyện vừa xảy ra (ありのまま…); có vệt máu nhỏ ở khoé miệng, không nặng. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40398,
+     "dupOf": null
+    },
+    {
+     "file": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi-2.webp",
+     "url": "https://static.jojowiki.com/images/a/a2/latest/20250423151204/Polnareff_Found_Himself_Step_Down_Stairs.png",
+     "page": "https://jojowiki.com/File:Polnareff_Found_Himself_Step_Down_Stairs.png",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Panel manga tô màu: Polnareff đang leo cầu thang, DIO đứng trên đỉnh, chữ '!?'. Đúng cảnh nhưng khổ dọc nhỏ 441x1120.",
+     "seen": true,
+     "context": null,
+     "width": 441,
+     "height": 1120,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 203420,
+     "dupOf": null
+    },
+    {
+     "file": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi-3.webp",
+     "url": "https://i.ytimg.com/vi/c3lB9NLwhFw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=c3lB9NLwhFw",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime DIO đứng trong bóng tối trên cầu thang với chữ ドドド; chỉ là ngữ cảnh cảnh cầu thang, không có Polnareff. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51860,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dojyaaa-n",
+   "code": "JJ27",
+   "name": "Dojyaaa~n",
+   "meme": "Tiếng \"Dojyaaa~n\" khi D4C (Funny Valentine) đổi thế giới song song (Part 7) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "dojyaaa-n",
+    "name": "Dojyaaa~n",
+    "tags": [
+     "jojo",
+     "stand"
+    ],
+    "text": "**Khi trang bị:** người dùng +400 ATK. 1 lần/lượt, khi người dùng sắp bị phá: có thể thay vào đó gửi người dùng xuống mộ, rồi triệu hồi đặc biệt 1 quái cùng tên từ bộ và gắn lá này lên nó (\"ta từ thế giới song song tới\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1800,
+    "def": 1600
+   },
+   "origin": "Part 7 (Steel Ball Run), Funny Valentine dùng D4C hiện ra từ thế giới song song kèm tiếng 'Dojyaaa~n'; phần này chưa có anime nên ảnh là manga.",
+   "candidates": [
+    {
+     "file": "dojyaaa-n-1.webp",
+     "url": "https://i.ytimg.com/vi/-RfOtP_tFFo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-RfOtP_tFFo",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Ảnh manga tô màu Valentine áo hồng tay giơ lên, D4C phía sau — đúng tư thế 'Dojyaaan'; khung eyecatch do fan dựng có chữ tiếng Nhật và biểu đồ chỉ số. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77056,
+     "dupOf": null
+    },
+    {
+     "file": "dojyaaa-n-2.webp",
+     "url": "https://i.ytimg.com/vi/hnpmiwZ6rMU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=hnpmiwZ6rMU",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Panel manga tô màu gốc: Valentine ngã ngửa, D4C sau lưng, chữ 'DOJYAAN' bị cắt ở mép trên; viền đen hai bên. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54514,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dem-so-nguyen-to-de-binh-tinh",
+   "code": "JJ28",
+   "name": "Đếm Số Nguyên Tố Để Bình Tĩnh",
+   "meme": "Pucci đếm số nguyên tố \"2, 3, 5, 7…\" để giữ bình tĩnh (Part 6) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "dem-so-nguyen-to-de-binh-tinh",
+    "name": "Đếm Số Nguyên Tố Để Bình Tĩnh",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Đặt 2 ゴ. Nếu sau đó trên sân của bạn có đúng 2, 3 hoặc 5 ゴ (số nguyên tố): bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Part 6 (Stone Ocean), Pucci đếm số nguyên tố '2, 3, 5, 7…' để giữ bình tĩnh, thành meme.",
+   "candidates": [
+    {
+     "file": "dem-so-nguyen-to-de-binh-tinh-1.webp",
+     "url": "https://static.jojowiki.com/images/c/cc/latest/20260609025829/Pucci_recite_the_prime_numbers.png",
+     "page": "https://jojowiki.com/File:Pucci_recite_the_prime_numbers.png",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Panel manga tô màu: tay Pucci đếm, các bong bóng 397, 389, 379, 373… — đúng cảnh đếm số nguyên tố. 1812x1180.",
+     "seen": true,
+     "context": null,
+     "width": 1812,
+     "height": 1180,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 148550,
+     "dupOf": null
+    },
+    {
+     "file": "dem-so-nguyen-to-de-binh-tinh-2.webp",
+     "url": "https://i.ytimg.com/vi/ZFQhOkEp-yo/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZFQhOkEp-yo",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Pucci cúi đầu đổ mồ hôi giữa đàn ếch, phụ đề 'Prime numbers are solitary numbers…'. Chỉ có hqdefault 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29230,
+     "dupOf": null
+    },
+    {
+     "file": "dem-so-nguyen-to-de-binh-tinh-3.webp",
+     "url": "https://i.ytimg.com/vi/rsz6e2Lccnc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=rsz6e2Lccnc",
+     "license": "ảnh manga, bản quyền thuộc chủ sở hữu",
+     "note": "Panel manga tô màu: Pucci đổ mồ hôi, ô chữ '2… 3… 5… 7… Calm down… count prime numbers'; có số '29' to ở góc phải do người đăng thêm. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66388,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ichiban-yori-no-2",
+   "code": "JJ29",
+   "name": "Ichiban Yori No.2",
+   "meme": "Câu châm ngôn \"Ichiban yori No.2\" của Hol Horse (Part 3) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "ichiban-yori-no-2",
+    "name": "Ichiban Yori No.2",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Nếu bạn điều khiển quái khác có ATK cao hơn lá này: lá này +700 ATK, và đối thủ không thể chọn nó làm mục tiêu (\"thà làm số 2 còn hơn số 1\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "Part 3, Hol Horse nêu triết lý sống 'Ichiban yori No.2' (thà làm số 2 còn hơn số 1), luôn đi cặp với kẻ mạnh hơn.",
+   "candidates": [
+    {
+     "file": "ichiban-yori-no-2-1.webp",
+     "url": "https://static.jojowiki.com/images/c/c7/latest/20210526120829/Hol_Horse_Anime_Gun.jpg",
+     "page": "https://jojowiki.com/File:Hol_Horse_Anime_Gun.jpg",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Hol Horse đội mũ cao bồi chĩa súng Emperor, nhếch mép — hình nhận diện nhân vật, không phải đúng khung câu No.2. 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 61068,
+     "dupOf": null
+    },
+    {
+     "file": "ichiban-yori-no-2-2.webp",
+     "url": "https://static.jojowiki.com/images/c/c4/latest/20210824062425/Hol_Horse_J_Geil_Assassination_Anime.png",
+     "page": "https://jojowiki.com/File:Hol_Horse_J_Geil_Assassination_Anime.png",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime hồi tưởng Hol Horse đi cặp với J. Geil (đúng tinh thần làm số 2 bên cạnh người khác); có bóng người ngã xa xa, không máu me rõ. 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 65008,
+     "dupOf": null
+    },
+    {
+     "file": "ichiban-yori-no-2-3.webp",
+     "url": "https://i.ytimg.com/vi/Yu4urpG7LuQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Yu4urpG7LuQ",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Hol Horse ngậm thuốc giơ ngón tay, phụ đề 'The gun is mightier than the sword.'; có credit tiếng Nhật đè. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59102,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "day-la-mui-vi-cua-ke-noi-doi",
+   "code": "JJ30",
+   "name": "Đây Là Mùi Vị Của Kẻ Nói Dối",
+   "meme": "Bucciarati liếm mồ hôi \"This is the taste of a liar\" (Part 5) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "day-la-mui-vi-cua-ke-noi-doi",
+    "name": "Đây Là Mùi Vị Của Kẻ Nói Dối",
+    "tags": [
+     "jojo"
+    ],
+    "text": "Xem tất cả lá úp trên sân đối thủ. Phá 1 lá Bẫy trong số đó. Nếu không có Bẫy nào, đối thủ bốc 1 lá.",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Part 5, Bucciarati liếm mồ hôi trên mặt Giorno và nói 'This is the taste of a liar!'.",
+   "candidates": [
+    {
+     "file": "day-la-mui-vi-cua-ke-noi-doi-1.webp",
+     "url": "https://static.jojowiki.com/images/a/a7/latest/20191015212913/Taste_of_a_liar.png",
+     "page": "https://jojowiki.com/File:Taste_of_a_liar.png",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cận cảnh Bucciarati thè lưỡi liếm mồ hôi trên má Giorno, Giorno trợn mắt — đúng khoảnh khắc meme. 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52904,
+     "dupOf": null
+    },
+    {
+     "file": "day-la-mui-vi-cua-ke-noi-doi-2.webp",
+     "url": "https://i.ytimg.com/vi/vIYVHlK8Cn8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=vIYVHlK8Cn8",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cùng cảnh: Bucciarati thè lưỡi sát Giorno, nắm cổ áo. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65846,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "may-vua-noi-gi-ve-toc-tao",
+   "code": "JJ31",
+   "name": "Mày Vừa Nói Gì Về Tóc Tao?",
+   "meme": "Josuke nổi điên khi bị chê kiểu tóc (Part 4) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "may-vua-noi-gi-ve-toc-tao",
+    "name": "Mày Vừa Nói Gì Về Tóc Tao?",
+    "tags": [
+     "jojo",
+     "nguoi-dung"
+    ],
+    "text": "Khi lá này bị đối thủ chọn làm mục tiêu bằng hiệu ứng: lá này +1000 ATK tới hết lượt kế tiếp, và lượt này phải tấn công nếu có thể.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Part 4, Josuke nổi điên mỗi khi có người chê kiểu tóc pompadour của mình.",
+   "candidates": [
+    {
+     "file": "may-vua-noi-gi-ve-toc-tao-1.webp",
+     "url": "https://static.jojowiki.com/images/7/73/latest/20191015214834/Rohan_mocks_Josuke%27s_hair.png",
+     "page": "https://jojowiki.com/File:Rohan_mocks_Josuke's_hair.png",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Josuke nghiến răng, hào quang hồng bùng lên khi Rohan chỉ tay chê tóc — đúng cảnh nổi giận vì tóc. 1920x1080.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 66114,
+     "dupOf": null
+    },
+    {
+     "file": "may-vua-noi-gi-ve-toc-tao-2.webp",
+     "url": "https://i.ytimg.com/vi/gwoas-WoFbI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=gwoas-WoFbI",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Josuke vuốt tóc, phụ đề 'What are you gonna do about that, huh?!' trong cảnh bị chê tóc. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50564,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "made-in-heaven",
+   "code": "JJ-E6",
+   "name": "Made in Heaven",
+   "meme": "Stand \"Made in Heaven\" của Pucci tăng tốc thời gian (Part 6) [S1]",
+   "system": "JoJo",
+   "file": "expansion-13.md",
+   "view": {
+    "id": "made-in-heaven",
+    "name": "Made in Heaven",
+    "tags": [
+     "jojo"
+    ],
+    "text": "2+ quái, có ít nhất 1 Link `jojo`. Chỉ tấn công được khi có quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. **Mỗi trận 1 lần**, ở Standby Phase của bạn (\"thời gian tăng tốc\"): bốc 2 lá và đặt 2 ゴ. Lượt đó bạn không thể Link Summon.",
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 2800,
+    "linkArrows": [
+     "tl",
+     "tr",
+     "bl",
+     "br"
+    ]
+   },
+   "origin": "Stand cuối của Pucci ở Part 6, tăng tốc thời gian tới mức vũ trụ quay vòng; tiếng hô 'Made in Heaven!' thành meme.",
+   "candidates": [
+    {
+     "file": "made-in-heaven-1.webp",
+     "url": "https://i.ytimg.com/vi/TNLNX3uVJzk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TNLNX3uVJzk",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Made in Heaven (nhân mã trắng, đồng hồ ở ngực) lao tới trên nền tia tốc độ tím; nét, không máu. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 98962,
+     "dupOf": null
+    },
+    {
+     "file": "made-in-heaven-2.webp",
+     "url": "https://i.ytimg.com/vi/0KtYdoA_t-c/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=0KtYdoA_t-c",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime người dân sững sờ khi mặt trời vụt thành vệt sáng ngang trời — hiệu ứng thời gian tăng tốc. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31328,
+     "dupOf": null
+    },
+    {
+     "file": "made-in-heaven-3.webp",
+     "url": "https://static.jojowiki.com/images/a/a3/latest/20221201105332/Made_In_Heaven_Render_Appearance_Anime.png",
+     "page": "https://jojowiki.com/File:Made_In_Heaven_Render_Appearance_Anime.png",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Render chính thức anime toàn thân Made in Heaven, nền tối; khổ dọc 876x2080.",
+     "seen": true,
+     "context": null,
+     "width": 876,
+     "height": 2080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 135852,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
   }
  ]
 }

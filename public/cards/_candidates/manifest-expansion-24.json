@@ -1,0 +1,1530 @@
+{
+ "cards": [
+  {
+   "id": "dattebayo",
+   "code": "NR1",
+   "name": "Dattebayo!",
+   "meme": "Câu cửa miệng \"Dattebayo!\" / bản lồng tiếng Anh \"Believe it!\" [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "dattebayo",
+    "name": "Dattebayo!",
+    "tags": [
+     "naruto",
+     "jinchuriki"
+    ],
+    "text": "Khi được triệu hồi thường: đặt 2 Ấn lên lá này (\"Believe it!\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200
+   },
+   "origin": "Câu cửa miệng 'Dattebayo!' của Naruto, bản lồng tiếng Anh dịch thành 'Believe it!'.",
+   "candidates": [
+    {
+     "file": "dattebayo-1.webp",
+     "url": "https://i.ytimg.com/vi/kqa6bicVVO0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kqa6bicVVO0",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Naruto Shippuden nhăn mặt chỉ tay về phía trước; có chữ to 'EVERY TIME THAT NARUTO SAYS \"DATTEBAYO\"' đè bên trái. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42996,
+     "dupOf": null
+    },
+    {
+     "file": "dattebayo-2.webp",
+     "url": "https://i.ytimg.com/vi/ohzYxheOA6U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ohzYxheOA6U",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Ghép 3 ô Kushina/Naruto/Boruto với chữ DATTEBANE/DATTEBAYO/DATTEBASA; ô giữa là art chính thức Naruto. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65660,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kakashi-doc-sach",
+   "code": "NR2",
+   "name": "Kakashi Đọc Sách",
+   "meme": "Kakashi vừa đánh nhau vừa đọc sách, thản nhiên [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "kakashi-doc-sach",
+    "name": "Kakashi Đọc Sách",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi ở thế thủ, lá này không bị chọn làm mục tiêu. 1 lần/lượt, khi đối thủ kích hoạt một Phép: đặt 1 Ấn (\"copy bằng Sharingan, mắt vẫn không rời sách\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600
+   },
+   "origin": "Kakashi thản nhiên đọc Icha Icha Paradise ngay cả khi đang đấu (bài kiểm tra chuông với Team 7).",
+   "candidates": [
+    {
+     "file": "kakashi-doc-sach-1.webp",
+     "url": "https://i.ytimg.com/vi/jcu299IsLkg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=jcu299IsLkg",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Kakashi đứng đọc cuốn Icha Icha Paradise màu cam, mắt cười, nền trời xanh; watermark 'Black Itachi' góc trái, viền đen hai bên. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29790,
+     "dupOf": null
+    },
+    {
+     "file": "kakashi-doc-sach-2.webp",
+     "url": "https://i.ytimg.com/vi/wM88h2XC0y4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=wM88h2XC0y4",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cận mặt Kakashi (không thấy sách), ngữ cảnh bị Pakkun bắt gặp đọc sách — chỉ dùng phụ. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12168,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rock-lee-thao-ta",
+   "code": "NR3",
+   "name": "Rock Lee Tháo Tạ",
+   "meme": "Cảnh Rock Lee tháo tạ chân, tạ rơi tạo hố lớn [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "rock-lee-thao-ta",
+    "name": "Rock Lee Tháo Tạ",
+    "tags": [
+     "naruto"
+    ],
+    "text": "1 lần/lượt: trả 1000 LP. Tới hết lượt, lá này +1500 ATK và được tấn công quái 2 lần. Ở End Phase lượt đó: đổi lá này sang thế thủ, và lượt kế tiếp nó không thể đổi thế.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1000
+   },
+   "origin": "Trận Rock Lee vs Gaara, Lee tháo tạ chân thả xuống, tạ rơi tạo hố bụi lớn khiến cả khán đài sốc.",
+   "candidates": [
+    {
+     "file": "rock-lee-thao-ta-1.webp",
+     "url": "https://i.ytimg.com/vi/yefsDpTI8Xk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=yefsDpTI8Xk",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Lee đứng trên tượng tay, hai tay cầm tạ vừa tháo, chuẩn bị thả. 1280x720; watermark nhỏ góc trái.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14978,
+     "dupOf": null
+    },
+    {
+     "file": "rock-lee-thao-ta-2.webp",
+     "url": "https://i.ytimg.com/vi/P6eKXz5uWiY/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=P6eKXz5uWiY",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime tạ rơi xuống sàn đấu nổ bụi lớn — đúng cảnh tạ tạo hố. Chỉ hqdefault 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11234,
+     "dupOf": null
+    },
+    {
+     "file": "rock-lee-thao-ta-3.webp",
+     "url": "https://i.ytimg.com/vi/8i243BPGX6I/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8i243BPGX6I",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Naruto và Kankuro há hốc mồm phản ứng khi tạ rơi. 1280x720, viền đen hai bên.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31586,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gaara-cua-lang-cat",
+   "code": "NR4",
+   "name": "Gaara Của Làng Cát",
+   "meme": "Lớp cát tự động che chắn cho Gaara [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "gaara-cua-lang-cat",
+    "name": "Gaara Của Làng Cát",
+    "tags": [
+     "naruto",
+     "jinchuriki"
+    ],
+    "text": "1 lần/lượt: lần đầu lá này sắp bị phá trong chiến đấu thì không bị phá (\"cát tự che chắn\"). Khi bạn trả Ấn cho một Thuật: lá này +300 DEF.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000
+   },
+   "origin": "Cát của Gaara tự động che chắn mọi đòn tấn công (Tuyệt đối phòng ngự), nổi bật trong kỳ thi Chunin.",
+   "candidates": [
+    {
+     "file": "gaara-cua-lang-cat-1.webp",
+     "url": "https://i.ytimg.com/vi/APiiDJX1hcM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=APiiDJX1hcM",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Sasuke đá xuyên qua lớp cát đang cuộn quanh Gaara — thấy rõ khiên cát. 1280x720; watermark 9anime và logo kênh.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54602,
+     "dupOf": null
+    },
+    {
+     "file": "gaara-cua-lang-cat-2.webp",
+     "url": "https://i.ytimg.com/vi/Pq3FiJ31W-0/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Pq3FiJ31W-0",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Lee đá Gaara, cát bay lên đỡ phía sau. Chỉ hqdefault 480x360.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31638,
+     "dupOf": null
+    },
+    {
+     "file": "gaara-cua-lang-cat-3.webp",
+     "url": "https://i.ytimg.com/vi/nH2hgUBc920/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=nH2hgUBc920",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cận mặt Gaara nhìn thẳng, hồ lô cát sau lưng — ảnh nhận diện nhân vật, không có khiên cát. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28652,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "forgive-me-sasuke-maybe-some-other-time",
+   "code": "NR5",
+   "name": "Forgive Me Sasuke, Maybe Some Other Time",
+   "meme": "Itachi búng trán Sasuke \"Forgive me Sasuke… maybe some other time\" [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "forgive-me-sasuke-maybe-some-other-time",
+    "name": "Forgive Me Sasuke, Maybe Some Other Time",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công đó. Ở Standby Phase kế tiếp của bạn: bốc 1 lá (\"để lần sau nhé\").",
+    "kind": "trap",
+    "subtype": "normal"
+   },
+   "origin": "Itachi búng trán Sasuke và nói 'Forgive me Sasuke… maybe some other time' mỗi khi từ chối em.",
+   "candidates": [
+    {
+     "file": "forgive-me-sasuke-maybe-some-other-time-1.webp",
+     "url": "https://i.ytimg.com/vi/mrlrNGboBZ0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=mrlrNGboBZ0",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Itachi chọc ngón tay vào trán Sasuke nhỏ trên nền hoàng hôn vàng — đúng cử chỉ meme. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19582,
+     "dupOf": null
+    },
+    {
+     "file": "forgive-me-sasuke-maybe-some-other-time-2.webp",
+     "url": "https://i.ytimg.com/vi/dkrUnM3WUyg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=dkrUnM3WUyg",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime toàn cảnh Itachi và Sasuke nhỏ ngồi hiên nhà lúc chiều (cảnh 'để lần sau'); viền đen. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35346,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wake-up-to-reality",
+   "code": "NR6",
+   "name": "Wake Up To Reality",
+   "meme": "Bài diễn văn \"Wake up to reality! Nothing ever goes as planned in this accursed world\" của Madara [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "wake-up-to-reality",
+    "name": "Wake Up To Reality",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi được triệu hồi: tới hết lượt, quái đối thủ mất hiệu ứng (\"chẳng có gì diễn ra theo kế hoạch cả\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 8,
+    "atk": 2600,
+    "def": 2200
+   },
+   "origin": "Madara già trong hang nói với Obito 'Wake up to reality! Nothing ever goes as planned in this accursed world.'",
+   "candidates": [
+    {
+     "file": "wake-up-to-reality-1.webp",
+     "url": "https://i.ytimg.com/vi/TUOFkKs54i8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=TUOFkKs54i8",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime cận mặt Madara già tóc bạc trong hang tối, Sharingan — đúng cảnh bài diễn văn. 1280x720; watermark nhỏ góc phải.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21790,
+     "dupOf": null
+    },
+    {
+     "file": "wake-up-to-reality-2.webp",
+     "url": "https://i.ytimg.com/vi/zzaIGC-MouU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=zzaIGC-MouU",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Madara Edo Tensei mắt Sharingan đỏ, phụ đề 'A world of only Love.' từ bài diễn văn. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23122,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shinra-tensei",
+   "code": "NR7",
+   "name": "Shinra Tensei",
+   "meme": "Thuật đẩy văng mọi thứ \"Shinra Tensei\" của Pain [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "shinra-tensei",
+    "name": "Shinra Tensei",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Bỏ 4 Ấn: trả mọi Phép/Bẫy đối thủ điều khiển về tay.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Pain dùng Shinra Tensei (Thần La Thiên Chinh) đẩy văng mọi thứ, xoá sổ Konoha.",
+   "candidates": [
+    {
+     "file": "shinra-tensei-1.webp",
+     "url": "https://i.ytimg.com/vi/An1ZrG0mbf4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=An1ZrG0mbf4",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Pain (Tendo) bay lơ lửng trên Konoha giang hai tay ngay trước khi tung Shinra Tensei. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35514,
+     "dupOf": null
+    },
+    {
+     "file": "shinra-tensei-2.webp",
+     "url": "https://i.ytimg.com/vi/7VZoDYc3Y40/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=7VZoDYc3Y40",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Pain giơ tay dùng Shinra Tensei đẩy văng Naruto dạng Kyuubi đuôi đỏ. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77888,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "shannaro",
+   "code": "NR8",
+   "name": "SHANNARO!",
+   "meme": "Tiếng hô \"SHANNARO!\" của Sakura [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "shannaro",
+    "name": "SHANNARO!",
+    "tags": [
+     "naruto"
+    ],
+    "text": "1 lần/lượt: bỏ 1 Ấn, chọn 1 quái thế thủ của đối thủ: phá nó (cú đấm). Khi một quái `naruto` khác của bạn bị phá: hồi 500 LP (ninja y tế).",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1100
+   },
+   "origin": "Tiếng hô 'Shannaro!' (しゃんなろ) của Sakura khi tung cú đấm siêu lực.",
+   "candidates": [
+    {
+     "file": "shannaro-1.webp",
+     "url": "https://i.ytimg.com/vi/F7eKGy0br9g/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=F7eKGy0br9g",
+     "license": "ảnh chụp anime, bản quyền thuộc chủ sở hữu",
+     "note": "Frame anime Sakura (áo giáp chiến tranh) vung nắm đấm hô to, phụ đề 'しゃんなろ! Shannaro!'; có chữ phụ đề Indonesia nhỏ ở trên. 1280x720.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32274,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sasukeee",
+   "code": "NR9",
+   "name": "SASUKEEE!",
+   "meme": "Hai bên gào tên nhau \"SASUKEEE!\" / \"NARUTOOO!\" [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "sasukeee",
+    "name": "SASUKEEE!",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 NR10 \"NARUTOOO!\" từ bộ lên tay. Nếu bạn điều khiển \"NARUTOOO!\": lá này +800 ATK.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "Naruto gào \"SASUKEEE!\" mỗi lần Sasuke bỏ đi hay đối đầu, thành meme gào tên nhau suốt series.",
+   "candidates": [
+    {
+     "file": "sasukeee-1.webp",
+     "url": "https://i.ytimg.com/vi/eMuGwpwQEiA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=eMuGwpwQEiA",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto nhí nghiêng mặt gào, phụ đề \"SASUKE!\"; có viền đen hai bên (khung 4:3) nên cần crop.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14694,
+     "dupOf": null
+    },
+    {
+     "file": "sasukeee-2.webp",
+     "url": "https://i.ytimg.com/vi/DSIqb4shtWQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DSIqb4shtWQ",
+     "license": "ảnh chụp game Naruto Storm, bản quyền Masashi Kishimoto/Bandai Namco",
+     "note": "Thumbnail tổng hợp NAARUTOOO/SAASUKEEE; ảnh là Sasuke gào \"Narutoooo!!!\" trong game Storm, chỉ làm phụ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39586,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "narutooo",
+   "code": "NR10",
+   "name": "NARUTOOO!",
+   "meme": "Như trên [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "narutooo",
+    "name": "NARUTOOO!",
+    "tags": [
+     "naruto",
+     "jinchuriki"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 NR9 \"SASUKEEE!\" từ bộ lên tay. Nếu bạn điều khiển \"SASUKEEE!\": lá này +800 ATK.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900
+   },
+   "origin": "Sasuke gào \"NARUTOOO!\" đáp lại, cặp đôi gào tên nhau thành meme.",
+   "candidates": [
+    {
+     "file": "narutooo-1.webp",
+     "url": "https://i.ytimg.com/vi/DSIqb4shtWQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DSIqb4shtWQ",
+     "license": "ảnh chụp game Naruto Storm, bản quyền Masashi Kishimoto/Bandai Namco",
+     "note": "Sasuke Mangekyō há miệng gào, chú thích \"Narutoooooo!!!\" (game Storm, nét đẹp).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39586,
+     "dupOf": "sasukeee"
+    },
+    {
+     "file": "narutooo-2.webp",
+     "url": "https://i.ytimg.com/vi/Ti3upA2JNg8/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Ti3upA2JNg8",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Sasuke nhí nghiến răng gào trong anime gốc (clip screaming for one minute); ảnh nhỏ, có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11274,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ket-an",
+   "code": "NR11",
+   "name": "Kết Ấn",
+   "meme": "Ảnh tay kết ấn (tý, sửu, dần…) quen thuộc [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "ket-an",
+    "name": "Kết Ấn",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Đặt 3 Ấn lên 1 quái `naruto` của bạn.",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Bảng 12 ấn tay theo 12 con giáp, ảnh mà fan Naruto ai cũng từng tập theo.",
+   "candidates": [
+    {
+     "file": "ket-an-1.webp",
+     "url": "https://i.ytimg.com/vi/s8U4qduygbs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=s8U4qduygbs",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Lưới 12 ấn tay (Dragon, Tiger, Dog, Rat...) chụp từ anime, có tên ấn và kanji; rất rõ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 81700,
+     "dupOf": null
+    },
+    {
+     "file": "ket-an-2.webp",
+     "url": "https://i.ytimg.com/vi/J5nNeZIw1vI/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=J5nNeZIw1vI",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Bảng 12 ấn gốc trong anime với kanji tý sửu dần...; ảnh nhỏ 480px.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21026,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rasengan",
+   "code": "NR12",
+   "name": "Rasengan",
+   "meme": "Rasengan, thuật đặc trưng của Naruto [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "rasengan",
+    "name": "Rasengan",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Bỏ 2 Ấn, chọn 1 quái `naruto` của bạn: +1000 ATK tới hết lượt. Nếu nó chiến đấu lượt này: phá quái kia ở cuối Damage Step.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Rasengan, quả cầu chakra xoáy Jiraiya dạy Naruto; lần đầu dùng thật là đánh Kabuto.",
+   "candidates": [
+    {
+     "file": "rasengan-1.webp",
+     "url": "https://i.ytimg.com/vi/r3OKzkD8dzk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=r3OKzkD8dzk",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto (nhìn từ sau lưng) ấn Rasengan xanh vào bụng Kabuto, cảnh kinh điển ep 94, không chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41784,
+     "dupOf": null
+    },
+    {
+     "file": "rasengan-2.webp",
+     "url": "https://i.ytimg.com/vi/qkw4z70RU1E/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qkw4z70RU1E",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Cùng cảnh Rasengan vào Kabuto kèm chữ \"Rasengan!!\"; có hàng reaction người thật phía trên nên chỉ là phụ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 82604,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chidori",
+   "code": "NR13",
+   "name": "Chidori",
+   "meme": "Chidori, thuật đặc trưng của Sasuke [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "chidori",
+    "name": "Chidori",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Bỏ 2 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Chidori, tia sét trên tay Sasuke (học từ Kakashi), đối trọng của Rasengan.",
+   "candidates": [
+    {
+     "file": "chidori-1.webp",
+     "url": "https://i.ytimg.com/vi/k1s92eb3x7o/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=k1s92eb3x7o",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Cận mặt Sasuke Shippuden mắt Sharingan, phía sau là Chidori sáng xanh; nét, không chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24538,
+     "dupOf": null
+    },
+    {
+     "file": "chidori-2.webp",
+     "url": "https://i.ytimg.com/vi/qDV3Ec1qDk8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qDV3Ec1qDk8",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Sasuke đứng giữa vách đá nổ tung bởi sét Chidori, hơi mờ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50684,
+     "dupOf": null
+    },
+    {
+     "file": "chidori-3.webp",
+     "url": "https://i.ytimg.com/vi/HyuymLpdVgA/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=HyuymLpdVgA",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Cảnh sân thượng bệnh viện: Sasuke lao xuống với Chidori, Naruto và Sakura chạy tới; ảnh nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33810,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thuat-the-than-khuc-go",
+   "code": "NR14",
+   "name": "Thuật Thế Thân (Khúc Gỗ)",
+   "meme": "Thế thân bằng khúc gỗ \"Kawarimi no Jutsu\" [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "thuat-the-than-khuc-go",
+    "name": "Thuật Thế Thân (Khúc Gỗ)",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Bỏ 1 Ấn: khi một quái `naruto` của bạn sắp bị phá, phá thay 1 Token \"Khúc Gỗ\" (L1 0/0) được triệu hồi đặc biệt ngay lúc đó.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Kawarimi no Jutsu: ninja tưởng bị đánh trúng hoá ra khúc gỗ, thành meme khúc gỗ chịu đòn.",
+   "candidates": [
+    {
+     "file": "thuat-the-than-khuc-go-1.webp",
+     "url": "https://i.ytimg.com/vi/IFbfHMc0uzM/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=IFbfHMc0uzM",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Khúc gỗ hiện ra trong làn khói trắng, đúng khoảnh khắc thế thân trong anime; ảnh nhỏ 480px và mờ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16438,
+     "dupOf": null
+    },
+    {
+     "file": "thuat-the-than-khuc-go-2.webp",
+     "url": "https://i.ytimg.com/vi/A82-1SXCh5w/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=A82-1SXCh5w",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Thumbnail fan: khúc gỗ vẽ + Naruto (art chính thức) với chữ to 'What if Naruto became a log worshipper'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 77980,
+     "dupOf": null
+    },
+    {
+     "file": "thuat-the-than-khuc-go-3.webp",
+     "url": "https://i.ytimg.com/vi/7o8L_pjdGA8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=7o8L_pjdGA8",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Bài test chuông: Naruto bị Kakashi lừa bằng thuật thế thân; trong khung hình không thấy khúc gỗ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59442,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ta-se-tro-thanh-hokage",
+   "code": "NR15",
+   "name": "Ta Sẽ Trở Thành Hokage!",
+   "meme": "Ước mơ \"Ta sẽ trở thành Hokage!\" của Naruto [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "ta-se-tro-thanh-hokage",
+    "name": "Ta Sẽ Trở Thành Hokage!",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Ở End Phase của bạn, nếu bạn điều khiển quái `naruto`: đặt 1 Ấn. Nếu trên sân bạn có từ 7 Ấn trở lên: quái `naruto` +500 ATK.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "Naruto tuyên bố \"Ta sẽ trở thành Hokage!\" ngay từ tập 1, câu cửa miệng cả series.",
+   "candidates": [
+    {
+     "file": "ta-se-tro-thanh-hokage-1.webp",
+     "url": "https://i.ytimg.com/vi/NUTOPsOTyp0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NUTOPsOTyp0",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto nhí nắm tay cười tự tin nói với Iruka rằng sẽ thành Hokage; có dòng chữ đỏ nhỏ phía trên.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42290,
+     "dupOf": null
+    },
+    {
+     "file": "ta-se-tro-thanh-hokage-2.webp",
+     "url": "https://i.ytimg.com/vi/CRRUWHnreH8/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=CRRUWHnreH8",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Iruka chỉ vết kunai trên cây, bảo Naruto cao tới đây sẽ thành Hokage; flashback đẹp, watermark nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 43542,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "killer-b-ya-fool",
+   "code": "NR16",
+   "name": "Killer B: Ya Fool!",
+   "meme": "Killer B nói chuyện bằng rap \"ya fool, ya fool!\" [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "killer-b-ya-fool",
+    "name": "Killer B: Ya Fool!",
+    "tags": [
+     "naruto",
+     "jinchuriki"
+    ],
+    "text": "1 lần/lượt, khi lá này phá một quái trong chiến đấu: đặt 2 Ấn (\"rap mừng chiến thắng\").",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Killer B nói gì cũng rap, kèm câu \"Bakayarō! Konoyarō!\" (bản Viz: \"Fool! Ya fool!\").",
+   "candidates": [
+    {
+     "file": "killer-b-ya-fool-1.webp",
+     "url": "https://i.ytimg.com/vi/6IhTNiEboVQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=6IhTNiEboVQ",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Killer B bắt chéo tay tạo dáng rap, phụ đề \"Step aside and prepare to be petrified ♪\".",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51248,
+     "dupOf": null
+    },
+    {
+     "file": "killer-b-ya-fool-2.webp",
+     "url": "https://i.ytimg.com/vi/93qaeFHzenE/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=93qaeFHzenE",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Killer B đội mũ cá mập rap, Naruto và Sasuke nhảy phía sau; ảnh nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17868,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giai-phong-vi-thu",
+   "code": "NR17",
+   "name": "Giải Phóng Vĩ Thú",
+   "meme": "Cảnh Jinchūriki hoá Vĩ Thú [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "giai-phong-vi-thu",
+    "name": "Giải Phóng Vĩ Thú",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Bỏ 3 Ấn: Dung hợp 1 quái Vĩ Thú từ Extra Deck, dùng nguyên liệu trên sân bạn. Nguyên liệu phải có ít nhất 1 quái `jinchuriki`.",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Jinchūriki bung chakra Vĩ Thú: khoác áo chakra rồi hoá hẳn thành con thú.",
+   "candidates": [
+    {
+     "file": "giai-phong-vi-thu-1.webp",
+     "url": "https://i.ytimg.com/vi/lYMMD4g0dno/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lYMMD4g0dno",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto khoác áo chakra Cửu Vĩ đỏ, đuôi chakra bủa quanh, đè Sasuke ở Thung lũng Tận cùng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26848,
+     "dupOf": null
+    },
+    {
+     "file": "giai-phong-vi-thu-2.webp",
+     "url": "https://i.ytimg.com/vi/QKwTDUjkPZw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QKwTDUjkPZw",
+     "license": "ảnh hoạt hình quảng bá game, bản quyền Masashi Kishimoto/Studio Pierrot/Tencent",
+     "note": "Naruto chế độ Lục Đạo cạnh Kurama vàng; hoạt hình quảng bá game Naruto Mobile, có logo và chữ 'Official Animation'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64770,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tien-nhan-coc-jiraiya-gia-lam",
+   "code": "NR18",
+   "name": "Tiên Nhân Cóc Jiraiya Giá Lâm!",
+   "meme": "Màn ra mắt kèm múa may \"Gama Sennin\" của Jiraiya [S2]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "tien-nhan-coc-jiraiya-gia-lam",
+    "name": "Tiên Nhân Cóc Jiraiya Giá Lâm!",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Phép Nhanh `naruto` (Thuật) từ bộ lên tay.",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300
+   },
+   "origin": "Jiraiya ra mắt bằng màn múa kabuki tự xưng \"Gama Sennin\" (Tiên Nhân Cóc) núi Myōboku.",
+   "candidates": [
+    {
+     "file": "tien-nhan-coc-jiraiya-gia-lam-1.webp",
+     "url": "https://i.ytimg.com/vi/xkvOyCvOvRQ/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xkvOyCvOvRQ",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Khung trong màn tự giới thiệu: chuỗi hạt chữ 忠 lóe sáng, phụ đề Nga 'ta là tiên nhân núi cóc Myōboku'; đúng màn ra mắt nhưng ảnh nhỏ, không thấy mặt Jiraiya.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13406,
+     "dupOf": null
+    },
+    {
+     "file": "tien-nhan-coc-jiraiya-gia-lam-2.webp",
+     "url": "https://i.ytimg.com/vi/DUvuiPbILAk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DUvuiPbILAk",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Jiraiya nắm tay hùng hồn nói với Naruto (giai đoạn ep 53), phụ đề Anh; rõ nhân vật nhưng không phải lúc múa.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47644,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sadness-and-sorrow",
+   "code": "NR19",
+   "name": "Sadness and Sorrow",
+   "meme": "Bản nhạc buồn \"Sadness and Sorrow\" dùng cho mọi video edit buồn [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "sadness-and-sorrow",
+    "name": "Sadness and Sorrow",
+    "tags": [
+     "naruto"
+    ],
+    "text": "1 lần/lượt, khi quái `naruto` của bạn bị phá: đặt 1 Ấn và bốc 1 lá.",
+    "kind": "spell",
+    "subtype": "continuous"
+   },
+   "origin": "\"Sadness and Sorrow\" của Toshio Masuda trong OST Naruto 2003, bị dùng cho mọi video edit buồn.",
+   "candidates": [
+    {
+     "file": "sadness-and-sorrow-1.webp",
+     "url": "https://i.ytimg.com/vi/VGS9nrEwXmw/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=VGS9nrEwXmw",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Bìa đĩa NARUTO Original Soundtrack (Naruto giơ tay có hình xoáy); đúng nguồn bài nhạc, ảnh nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21444,
+     "dupOf": null
+    },
+    {
+     "file": "sadness-and-sorrow-2.webp",
+     "url": "https://i.ytimg.com/vi/o8XEf5mg9Mk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=o8XEf5mg9Mk",
+     "license": "ảnh chụp game Naruto Storm, bản quyền Masashi Kishimoto/Bandai Namco",
+     "note": "Cận mặt Naruto trầm buồn dưới hoàng hôn tím (render game Storm), hợp tâm trạng bài.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36262,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tsukuyomi-vo-han",
+   "code": "NR20",
+   "name": "Tsukuyomi Vô Hạn",
+   "meme": "\"Infinite Tsukuyomi\", giấc mơ vô tận của Madara [S1]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "tsukuyomi-vo-han",
+    "name": "Tsukuyomi Vô Hạn",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Khi trên sân bạn có từ 5 Ấn trở lên: quái đối thủ không thể tấn công. Ở mỗi End Phase của bạn: bỏ 1 Ấn, hoặc phá lá này.",
+    "kind": "trap",
+    "subtype": "continuous"
+   },
+   "origin": "Madara chiếu Rinnegan lên mặt trăng kích hoạt Infinite Tsukuyomi, giấc mơ vô tận cho cả thế giới.",
+   "candidates": [
+    {
+     "file": "tsukuyomi-vo-han-1.webp",
+     "url": "https://i.ytimg.com/vi/DyqYxJf-wdA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DyqYxJf-wdA",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Madara Lục Đạo bay trước mặt trăng đỏ in hoa văn Rinne-Sharingan; logo TV Tokyo nhỏ, đúng khoảnh khắc.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30496,
+     "dupOf": null
+    },
+    {
+     "file": "tsukuyomi-vo-han-2.webp",
+     "url": "https://i.ytimg.com/vi/RVeV78fDgDA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=RVeV78fDgDA",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Sai mắt hiện vòng Rinne-Sharingan, đứng sững dưới ánh trăng, nạn nhân của Tsukuyomi.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21570,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "naruto-run-dung-chuan",
+   "code": "NR21",
+   "name": "Naruto Run Đúng Chuẩn",
+   "meme": "\"Naruto run\" (đã có CP25), bản chạy dang tay ra sau [S4]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "naruto-run-dung-chuan",
+    "name": "Naruto Run Đúng Chuẩn",
+    "tags": [
+     "naruto"
+    ],
+    "text": "Thêm 1 CP25 \"Chạy Kiểu Naruto\" từ bộ hoặc mộ lên tay. Nếu bạn điều khiển quái `naruto`: đặt thêm 1 Ấn. **Liên kết Naruto × Trung lập (CP25).**",
+    "kind": "spell",
+    "subtype": "quickplay"
+   },
+   "origin": "Kiểu chạy dang hai tay ra sau của ninja Naruto, nổi khắp nơi từ sự kiện Storm Area 51 năm 2019.",
+   "candidates": [
+    {
+     "file": "naruto-run-dung-chuan-1.webp",
+     "url": "https://i.imgflip.com/8ts2x8.png",
+     "page": "https://imgflip.com/memetemplate/533748428/Naruto-run-png",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto Shippuden chạy dang tay ra sau, nền trong suốt (654x642); sạch, đúng tư thế.",
+     "seen": true,
+     "context": null,
+     "width": 654,
+     "height": 642,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39436,
+     "dupOf": null
+    },
+    {
+     "file": "naruto-run-dung-chuan-2.webp",
+     "url": "https://i.imgflip.com/3ghxdk.jpg",
+     "page": "https://imgflip.com/memetemplate/209108792/Naruto-rage-running",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Naruto chạy dang tay, ảnh cố tình làm mờ + mắt laser đỏ (meme rage running), 2668x1381.",
+     "seen": true,
+     "context": null,
+     "width": 2668,
+     "height": 1381,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 21924,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "talk-no-jutsu-dich-thanh-ban",
+   "code": "NR22",
+   "name": "Talk no Jutsu: Địch Thành Bạn",
+   "meme": "\"Talk no Jutsu\" (đã có CP26) [S4]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "talk-no-jutsu-dich-thanh-ban",
+    "name": "Talk no Jutsu: Địch Thành Bạn",
+    "tags": [
+     "naruto",
+     "ca-khia"
+    ],
+    "text": "Bỏ 3 Ấn, chọn 1 quái thế thủ của đối thủ: chiếm quyền điều khiển nó tới End Phase lượt kế tiếp của bạn (\"nói một hồi, địch thành bạn\"). Nếu CP26 \"Thuật Thuyết Giáo\" đang ở mộ của bạn: chiếm hẳn. **Liên kết Naruto × Cà Khịa (CP26).**",
+    "kind": "spell",
+    "subtype": "normal"
+   },
+   "origin": "Naruto cảm hoá kẻ thù bằng cách nói chuyện, fan gọi đùa là Talk no Jutsu.",
+   "candidates": [
+    {
+     "file": "talk-no-jutsu-dich-thanh-ban-1.webp",
+     "url": "https://i.ytimg.com/vi/9v1ULJM5iGU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9v1ULJM5iGU",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Zabuza khóc và Nagato, hai nạn nhân nổi tiếng của Talk no Jutsu, chữ 'Ranking every Talk no Jutsu'; có vệt máu nhỏ trên mặt Zabuza.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52840,
+     "dupOf": null
+    },
+    {
+     "file": "talk-no-jutsu-dich-thanh-ban-2.webp",
+     "url": "https://i.ytimg.com/vi/8kkosuO2AII/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8kkosuO2AII",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Zabuza, Nagato, Obito ghép với chữ 'Talk no Jutsu'; ảnh nhỏ, vệt máu nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26210,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cuu-vi-kurama",
+   "code": "NR-E1",
+   "name": "Cửu Vĩ Kurama",
+   "meme": "Cửu Vĩ trong người Naruto [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "cuu-vi-kurama",
+    "name": "Cửu Vĩ Kurama",
+    "tags": [
+     "naruto"
+    ],
+    "text": "NR10 \"NARUTOOO!\" hoặc NR1 \"Dattebayo!\" + 1 quái `naruto`. Khi được Dung hợp: đặt 3 Ấn. 1 lần/lượt: bỏ 2 Ấn, phá 1 lá đối thủ điều khiển.",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 3000,
+    "def": 2500
+   },
+   "origin": "Cửu Vĩ Kurama, hồ ly chín đuôi bị phong ấn trong người Naruto.",
+   "candidates": [
+    {
+     "file": "cuu-vi-kurama-1.webp",
+     "url": "https://i.ytimg.com/vi/2JOx1FkNqGs/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=2JOx1FkNqGs",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Kurama cười nhe răng sau song sắt phong ấn, Naruto dang tay phía trước; đúng ý 'Cửu Vĩ trong người Naruto', ảnh nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25938,
+     "dupOf": null
+    },
+    {
+     "file": "cuu-vi-kurama-2.webp",
+     "url": "https://i.ytimg.com/vi/QKwTDUjkPZw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=QKwTDUjkPZw",
+     "license": "ảnh hoạt hình quảng bá game, bản quyền Masashi Kishimoto/Studio Pierrot/Tencent",
+     "note": "Kurama dạng chakra vàng cùng Naruto Lục Đạo, có logo game Naruto Mobile.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64770,
+     "dupOf": "giai-phong-vi-thu"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhat-vi-shukaku",
+   "code": "NR-E2",
+   "name": "Nhất Vĩ Shukaku",
+   "meme": "Nhất Vĩ trong người Gaara [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "nhat-vi-shukaku",
+    "name": "Nhất Vĩ Shukaku",
+    "tags": [
+     "naruto"
+    ],
+    "text": "NR4 \"Gaara Của Làng Cát\" + 1 quái `naruto`. Quái `naruto` khác của bạn không bị phá trong chiến đấu.",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2200,
+    "def": 3000
+   },
+   "origin": "Nhất Vĩ Shukaku, quái thú cát bị phong ấn trong Gaara.",
+   "candidates": [
+    {
+     "file": "nhat-vi-shukaku-1.webp",
+     "url": "https://i.ytimg.com/vi/Cz94oPjPBZQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Cz94oPjPBZQ",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Shukaku khổng lồ bằng cát đứng sau Gaara trưởng thành; có chữ 'Shukaku (One Tails)' và viền mờ (short dọc).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36688,
+     "dupOf": null
+    },
+    {
+     "file": "nhat-vi-shukaku-2.webp",
+     "url": "https://i.ytimg.com/vi/bu54XNUIcyk/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=bu54XNUIcyk",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Gaara nhí hoá Shukaku dạng đầu (cát phủ nửa người) trong rừng; mờ, có chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30300,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bat-vi-gyuki",
+   "code": "NR-E3",
+   "name": "Bát Vĩ Gyūki",
+   "meme": "Bát Vĩ trong người Killer B [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "bat-vi-gyuki",
+    "name": "Bát Vĩ Gyūki",
+    "tags": [
+     "naruto"
+    ],
+    "text": "NR16 \"Killer B: Ya Fool!\" + 1 quái `naruto`. Được tấn công 2 lần mỗi Battle Phase; mỗi lần phá quái thì đặt 1 Ấn.",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 2800,
+    "def": 2400
+   },
+   "origin": "Bát Vĩ Gyūki, bò-bạch tuộc tám đuôi sống trong Killer B.",
+   "candidates": [
+    {
+     "file": "bat-vi-gyuki-1.webp",
+     "url": "https://i.ytimg.com/vi/02zaS4wX14U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=02zaS4wX14U",
+     "license": "ảnh chụp game Naruto Storm, bản quyền Masashi Kishimoto/Bandai Namco",
+     "note": "Killer B quay lưng, Gyūki khổng lồ phía sau (render game Storm), nét.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42646,
+     "dupOf": null
+    },
+    {
+     "file": "bat-vi-gyuki-2.webp",
+     "url": "https://i.ytimg.com/vi/neLCfl_Ecro/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=neLCfl_Ecro",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Killer B trong lớp chakra Bát Vĩ đỏ lao tới, hơi mờ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29276,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "susanoo",
+   "code": "NR-E4",
+   "name": "Susanoo",
+   "meme": "Bộ giáp chakra Susanoo của nhà Uchiha [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "susanoo",
+    "name": "Susanoo",
+    "tags": [
+     "naruto"
+    ],
+    "text": "NR9 \"SASUKEEE!\" + 1 quái `naruto`. Không bị phá bởi hiệu ứng của đối thủ. 1 lần/lượt: bỏ 2 Ấn, chọn 1 quái của đối thủ: -1500 ATK tới hết lượt.",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 2900,
+    "def": 2600
+   },
+   "origin": "Susanoo, người khổng lồ chakra của Mangekyō Sharingan nhà Uchiha.",
+   "candidates": [
+    {
+     "file": "susanoo-1.webp",
+     "url": "https://i.ytimg.com/vi/U1UY6htnwWI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=U1UY6htnwWI",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Cận Susanoo hoàn chỉnh màu tím của Sasuke, thấy Sasuke trong viên pha lê trên trán (ep 425).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33890,
+     "dupOf": null
+    },
+    {
+     "file": "susanoo-2.webp",
+     "url": "https://i.ytimg.com/vi/o5YS_KzGtjE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=o5YS_KzGtjE",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Susanoo tím khổng lồ của Sasuke trước Naruto chế độ Kurama và Kakashi (Boruto), nét.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35178,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thap-vi",
+   "code": "NR-E5",
+   "name": "Thập Vĩ",
+   "meme": "Thập Vĩ, gốc của mọi Vĩ Thú [S3]",
+   "system": "Naruto",
+   "file": "expansion-24.md",
+   "view": {
+    "id": "thap-vi",
+    "name": "Thập Vĩ",
+    "tags": [
+     "naruto"
+    ],
+    "text": "3 quái Vĩ Thú. Chỉ Dung hợp được bằng NR17 \"Giải Phóng Vĩ Thú\". Khi được Dung hợp: phá mọi lá khác trên sân. Lá này không thể tấn công ở lượt nó được triệu hồi.",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 12,
+    "atk": 4000,
+    "def": 4000
+   },
+   "origin": "Thập Vĩ, quái thú gốc mà chín Vĩ Thú được tách ra.",
+   "candidates": [
+    {
+     "file": "thap-vi-1.webp",
+     "url": "https://i.ytimg.com/vi/Es_WJN8vLXQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Es_WJN8vLXQ",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Thập Vĩ dạng chưa hoàn chỉnh nhiều đuôi-tay, chữ đỏ to '10 Tails'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 60284,
+     "dupOf": null
+    },
+    {
+     "file": "thap-vi-2.webp",
+     "url": "https://i.ytimg.com/vi/KVoUztAXS88/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=KVoUztAXS88",
+     "license": "ảnh chụp anime, bản quyền Masashi Kishimoto/Studio Pierrot",
+     "note": "Ảnh so sánh kích thước, ô giữa là Juubi/Ten-Tails mắt Rinne-Sharingan há miệng; collage có chữ.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 75258,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
