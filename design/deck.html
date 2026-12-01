@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Xây bộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="deck">
+    <aside class="filters panel">
+      <input id="q" placeholder="Tìm tên lá…" aria-label="Tìm tên lá">
+      <h3>Hệ</h3>
+      <div class="chips" id="f-tag"></div>
+      <h3>Loại</h3>
+      <div class="chips" id="f-kind"></div>
+      <h3>Kiểu triệu hồi</h3>
+      <select id="f-summon" aria-label="Kiểu triệu hồi">
+        <option value="">Tất cả</option>
+        <option value="normal">Quái thường</option>
+        <option value="effect">Quái hiệu ứng</option>
+        <option value="fusion">Dung hợp</option>
+        <option value="ritual">Nghi lễ</option>
+        <option value="synchro">Đồng bộ (Synchro)</option>
+        <option value="xyz">Xyz</option>
+        <option value="link">Link</option>
+        <option value="pendulum">Pendulum</option>
+        <option value="tuner">Tuner</option>
+      </select>
+      <p style="font-size:12px;color:var(--muted);margin:0">Bấm lá để thêm vào bộ, chuột phải để bớt. Bấm dòng trong danh sách bên phải để bớt 1 bản.</p>
+    </aside>
+
+    <section class="library"><div class="lib-grid" id="lib"></div></section>
+
+    <aside class="deckpanel panel">
+      <select id="deck-select" aria-label="Chọn bộ bài">
+        <option>Bộ của tôi #1</option>
+        <option>Mẫu · Ai Hỏi (khoá)</option>
+        <option>Mẫu · Lật Kèo (Pendulum)</option>
+        <option>Mẫu · Cà Khịa (Dung hợp)</option>
+        <option>Mẫu · Toang (Synchro + Nghi lễ)</option>
+        <option>Mẫu · Hội Anh Em (Xyz)</option>
+      </select>
+      <div class="meter" id="m-main"></div>
+      <div class="meter" id="m-extra"></div>
+      <ul class="decklist" id="list"></ul>
+      <div class="deck-actions">
+        <button class="btn btn--primary btn--sm">Lưu</button>
+        <button class="btn btn--sm">Xuất JSON</button>
+        <button class="btn btn--sm">Nhập JSON</button>
+        <button class="btn btn--sm btn--ghost" id="clear">Xoá hết</button>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="./deck.ts"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Trận đấu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="duel">
+    <aside class="d-left">
+      <div class="player panel is-opp" id="p-opp"></div>
+      <div class="log panel">
+        <h3>Nhật ký</h3>
+        <ol id="log"></ol>
+      </div>
+      <div class="player panel is-me" id="p-me"></div>
+    </aside>
+
+    <section class="d-center">
+      <div class="design-bar">
+        <span>Mockup:</span>
+        <button class="btn btn--sm" data-demo="target">Prompt chọn mục tiêu</button>
+        <button class="btn btn--sm" data-demo="yesno">Prompt có kích hoạt?</button>
+        <button class="btn btn--sm" data-demo="gy">Xem Mộ</button>
+        <button class="btn btn--sm btn--ghost" data-demo="reset">Đặt lại</button>
+      </div>
+      <div class="hand hand--opp" id="hand-opp"></div>
+      <div class="board-wrap"><div class="board" id="board"></div></div>
+      <div class="hand hand--me" id="hand-me"></div>
+    </section>
+
+    <aside class="d-right">
+      <div class="turn panel">
+        <div class="timer" id="timer"><span>120</span></div>
+        <div>
+          <div class="turn-label">Lượt 5 · <b>Lượt của bạn</b></div>
+          <ol class="phases" id="phases"></ol>
+        </div>
+      </div>
+      <div class="detail" id="detail"></div>
+      <div class="chain panel">
+        <h3>Chain đang chờ</h3>
+        <ol id="chain"></ol>
+        <p class="chain-empty" id="chain-empty">Chưa có chain.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="action-menu" id="menu" hidden></div>
+
+  <dialog class="prompt prompt--target" id="prompt-target">
+    <h3 id="pt-title">Chọn mục tiêu</h3>
+    <p id="pt-desc"></p>
+    <div class="pt-picks" id="pt-picks"></div>
+    <div class="prompt-actions">
+      <button class="btn btn--ghost" data-close>Huỷ</button>
+      <button class="btn btn--primary" id="pt-ok" disabled>Xác nhận</button>
+    </div>
+  </dialog>
+
+  <dialog class="prompt" id="prompt-yesno">
+    <div class="yn-body">
+      <div id="yn-card"></div>
+      <div>
+        <h3>Xâu chuỗi?</h3>
+        <p id="yn-desc"></p>
+        <div class="countdown"><i id="yn-bar"></i></div>
+        <small><span id="yn-sec">15</span> giây · hết giờ tự bỏ qua</small>
+      </div>
+    </div>
+    <div class="prompt-actions">
+      <button class="btn btn--ghost" data-close>Bỏ qua</button>
+      <button class="btn btn--primary" id="yn-ok">Kích hoạt!</button>
+    </div>
+  </dialog>
+
+  <dialog class="prompt prompt--pile" id="prompt-pile">
+    <h3 id="pile-title">Mộ</h3>
+    <div class="pile-grid" id="pile-grid"></div>
+    <div class="prompt-actions"><button class="btn" data-close>Đóng</button></div>
+  </dialog>
+
+  <script type="module" src="./duel.ts"></script>
+</body>
+</html>

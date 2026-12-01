@@ -1,0 +1,136 @@
+import './card.css';
+import type { CardView, RenderOpts } from './types';
+import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TRAP_SUB, TAGS, frameOf } from './labels';
+
+const esc = (s: string) =>
+  s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+
+/** Màu ô ảnh tạm, cố định theo id để lá không đổi màu mỗi lần vẽ. */
+function hue(id: string): number {
+  let h = 0;
+  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return h;
+}
+
+function head(c: CardView): string {
+  let badge: string;
+  if (c.kind === 'monster') {
+    const a = ATTRIBUTES[c.attribute ?? ''] ?? { label: '?', color: '#666' };
+    badge = `<span class="mc-attr" style="--attr:${a.color}" title="Thuộc tính ${a.label}">${a.label}</span>`;
+  } else {
+    badge = `<span class="mc-attr mc-attr--${c.kind}">${c.kind === 'spell' ? 'Phép' : 'Bẫy'}</span>`;
+  }
+  return `<div class="mc-head"><span class="mc-name" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
+}
+
+function line(c: CardView): string {
+  if (c.kind !== 'monster') {
+    const sub = (c.kind === 'spell' ? SPELL_SUB : TRAP_SUB)[c.subtype ?? 'normal'] ?? '';
+    return `<div class="mc-line mc-line--st">[${c.kind === 'spell' ? 'Phép' : 'Bẫy'} ${sub}]</div>`;
+  }
+  if (c.monsterType === 'link') return `<div class="mc-line"></div>`;
+  if (c.monsterType === 'xyz') {
+    const r = c.rank ?? c.level ?? 0;
+    return `<div class="mc-line mc-line--rank" title="Hạng ${r}">${'<i class="mc-star"></i>'.repeat(r)}</div>`;
+  }
+  const l = c.level ?? 0;
+  return `<div class="mc-line" title="${l} sao">${'<i class="mc-star"></i>'.repeat(l)}</div>`;
+}
+
+const ARROWS = ['tl', 't', 'tr', 'l', 'r', 'bl', 'b', 'br'] as const;
+
+function art(c: CardView): string {
+  const img = c.image
+    ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" draggable="false">`
+    : `<div class="mc-ph" style="--hue:${hue(c.id)}"><b>${esc(c.name)}</b><small>ảnh meme</small></div>`;
+  const arrows =
+    c.monsterType === 'link'
+      ? ARROWS.map((p) => `<i class="mc-arr${c.linkArrows?.includes(p) ? ' is-on' : ''}" data-pos="${p}"></i>`).join('')
+      : '';
+  return `<div class="mc-art">${img}${arrows}</div>`;
+}
+
+function pend(c: CardView): string {
+  const s = c.pendulumScale ?? 0;
+  return `<div class="mc-pend"><b class="mc-scale mc-scale--l" title="Scale trái">◀${s}</b><p>${esc(c.pendulumText ?? '')}</p><b class="mc-scale mc-scale--r" title="Scale phải">${s}▶</b></div>`;
+}
+
+function stat(base: number | undefined, cur: number | undefined): string {
+  const b = base ?? 0;
+  if (cur === undefined || cur === b) return String(base ?? '?');
+  return `<span class="${cur > b ? 'is-up' : 'is-down'}">${cur}</span>`;
+}
+
+function typeLine(c: CardView): string {
+  const mt = c.monsterType ?? 'effect';
+  const parts = [c.race ?? '?'];
+  if (mt !== 'normal' && mt !== 'effect') parts.push(MONSTER_TYPES[mt]);
+  if (c.pendulum) parts.push('Pendulum');
+  if (c.tuner) parts.push('Tuner');
+  parts.push(mt === 'normal' ? 'Thường' : 'Hiệu ứng');
+  return parts.join(' / ');
+}
+
+function tagChips(c: CardView): string {
+  return c.tags
+    .filter((t) => TAGS[t])
+    .map((t) => `<span class="mc-tag" style="--tag:${TAGS[t]!.color}">${TAGS[t]!.label}</span>`)
+    .join('');
+}
+
+function textBox(c: CardView, o: RenderOpts): string {
+  const body = c.text
+    ? `<p class="mc-eff">${esc(c.text)}</p>`
+    : `<p class="mc-eff is-flavor">${esc(c.flavor ?? '')}</p>`;
+  if (c.kind !== 'monster') {
+    return `<div class="mc-text"><div class="mc-type"><span></span><span class="mc-tags">${tagChips(c)}</span></div>${body}</div>`;
+  }
+  const stats =
+    c.monsterType === 'link'
+      ? `<span>ATK/${stat(c.atk, o.atk)}</span><span>LINK-${c.linkRating ?? 0}</span>`
+      : `<span>ATK/${stat(c.atk, o.atk)}</span><span>DEF/${stat(c.def, o.def)}</span>`;
+  return `<div class="mc-text"><div class="mc-type"><span>[${esc(typeLine(c))}]</span><span class="mc-tags">${tagChips(c)}</span></div>${body}<div class="mc-stats">${stats}</div></div>`;
+}
+
+function mini(c: CardView, o: RenderOpts): string {
+  if (c.kind !== 'monster') return '';
+  const right = c.monsterType === 'link' ? `L${c.linkRating ?? 0}` : stat(c.def, o.def);
+  return `<div class="mc-mini">${stat(c.atk, o.atk)}<i>/</i>${right}</div>`;
+}
+
+function badges(o: RenderOpts): string {
+  let s = '';
+  if (o.materials) s += `<span class="mc-badge" title="${o.materials} nguyên liệu Xyz">◎${o.materials}</span>`;
+  if (o.counters) s += `<span class="mc-badge mc-badge--ctr" title="${o.counters} counter">●${o.counters}</span>`;
+  return s;
+}
+
+/**
+ * Vẽ 1 lá thành phần tử DOM. Không giữ state: dữ liệu đổi thì gọi lại.
+ * Phần tử có `data-id` = id lá; trang gọi tự gắn sự kiện click/hover.
+ */
+export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
+  const el = document.createElement('div');
+  const cls = ['mc', `mc--${o.size ?? 'md'}`];
+  if (o.position === 'def') cls.push('mc--def');
+  if (o.selected) cls.push('is-selected');
+  if (o.targetable) cls.push('is-targetable');
+  if (o.negated) cls.push('is-negated');
+  el.dataset.id = c.id;
+
+  if (o.faceDown) {
+    cls.push('mc--back');
+    el.className = cls.join(' ');
+    el.innerHTML = `<div class="mc-back"><span>MEME<br>DUEL</span></div>${badges(o)}`;
+    el.title = 'Lá úp';
+    return el;
+  }
+
+  cls.push(`mc--${frameOf(c)}`);
+  if (c.pendulum) cls.push('mc--pend');
+  el.className = cls.join(' ');
+  el.innerHTML =
+    `<div class="mc-body">${head(c)}${line(c)}${art(c)}${c.pendulum ? pend(c) : ''}${textBox(c, o)}${mini(c, o)}</div>` +
+    badges(o);
+  return el;
+}

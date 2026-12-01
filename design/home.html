@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Trang chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="home">
+    <div>
+      <h1 class="home-title meme-title">Meme<span>Duel</span></h1>
+      <p class="home-tag">Đấu bài đúng luật gốc, mỗi lá là một meme. Rủ bạn vào bằng mã phòng, không cần tài khoản.</p>
+      <div class="home-actions">
+        <button class="btn btn--primary" id="create">🃏 Tạo phòng <small>bạn làm chủ phòng</small></button>
+        <div class="room-box panel" id="room" hidden>
+          <span>Mã phòng</span><span class="room-code" id="code">K7Q2XM</span>
+          <button class="btn btn--sm" id="copy">Chép mã</button>
+          <small style="color:var(--muted);flex-basis:100%">Đang chờ bạn bè vào… gửi mã này cho họ.</small>
+        </div>
+        <div class="join">
+          <input id="join-code" maxlength="6" placeholder="Nhập mã 6 ký tự" aria-label="Mã phòng">
+          <button class="btn" id="join">Vào phòng</button>
+        </div>
+        <a class="btn" href="./duel.html">🤖 Đánh với bot <small>luyện tập</small></a>
+        <a class="btn" href="./deck.html">📚 Xây bộ</a>
+        <a class="btn" href="./creator.html">✏️ Tạo bài</a>
+        <button class="btn btn--ghost" id="rules">Luật chơi (tóm tắt)</button>
+      </div>
+    </div>
+    <div class="fan" id="fan"></div>
+  </main>
+
+  <dialog id="rules-dlg">
+    <h3 style="color:var(--accent);font-size:24px">Luật chơi tóm tắt</h3>
+    <ol class="rules-list">
+      <li>Mỗi người 8000 LP, bộ chính 40–60 lá, Extra 0–15 lá, tối đa 3 bản mỗi lá.</li>
+      <li>Bốc 5 lá đầu ván. Người đi trước không bốc và không tấn công ở lượt 1.</li>
+      <li>Mỗi lượt: Rút → Chờ → Chính 1 → Chiến đấu → Chính 2 → Kết thúc.</li>
+      <li>Triệu hồi thường 1 lần mỗi lượt. Quái 5–6 sao cần tế 1, từ 7 sao cần tế 2.</li>
+      <li>Bẫy và Phép Nhanh úp xuống chỉ dùng được từ lượt sau.</li>
+      <li>Chain giải quyết từ lá kích hoạt sau cùng ngược về đầu.</li>
+      <li>Thắng khi LP đối thủ về 0, đối thủ hết bài để bốc, hoặc gom đủ 5 mảnh Kẻ Nhảy Múa.</li>
+    </ol>
+    <div class="prompt-actions" style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="this.closest('dialog').close()">Hiểu rồi</button></div>
+  </dialog>
+  <script type="module" src="./home.ts"></script>
+</body>
+</html>

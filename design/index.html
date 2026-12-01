@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Bảng mẫu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+    .mockups { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 0 0 28px; }
+    .mockups a { display: block; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .mockups a b { display: block; font-family: var(--font-meme); font-weight: 400; font-size: 22px; color: var(--accent); }
+    .mockups a span { color: var(--muted); font-size: 13px; }
+    .sheet { display: flex; flex-wrap: wrap; gap: 22px 18px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-bottom: 26px; }
+    .cell { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .slot { display: grid; place-items: center; width: 100px; height: 100px; border: 2px dashed var(--line); border-radius: 8px; }
+    .sizes { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    section { margin-bottom: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:44px">Meme Duel · design</h1>
+    <p style="color:var(--muted)">Prototype tĩnh, dữ liệu giả, chưa nối engine. Xem <code>design/README.md</code> để biết token và cách component nhận dữ liệu.</p>
+    <div class="mockups">
+      <a class="panel" href="./home.html"><b>Trang chủ</b><span>Tạo phòng, vào phòng, đánh bot, luật</span></a>
+      <a class="panel" href="./duel.html"><b>Trận đấu</b><span>Sân đủ zone, tay bài, chain, prompt, menu hành động</span></a>
+      <a class="panel" href="./deck.html"><b>Xây bộ</b><span>Lọc hệ/loại, Main 40–60, Extra 0–15</span></a>
+      <a class="panel" href="./creator.html"><b>Tạo bài</b><span>Form, xem trước, thanh độ mạnh</span></a>
+    </div>
+
+    <section>
+      <h2>Cỡ và trạng thái</h2>
+      <div class="row" id="states"></div>
+    </section>
+
+    <section>
+      <h2>Bảng mẫu (cỡ lớn, lá thật từ card-list-v1)</h2>
+      <div class="sheet" id="sheet"></div>
+    </section>
+
+    <section>
+      <h2>Bảng mẫu cỡ vừa (tay bài / kho bài)</h2>
+      <div class="sheet" id="sheet-md"></div>
+    </section>
+  </main>
+  <script type="module" src="./index.ts"></script>
+</body>
+</html>

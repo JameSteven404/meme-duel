@@ -1,0 +1,59 @@
+// Dữ liệu tối thiểu để vẽ 1 lá. Trùng tên trường với `CardDef` của engine (src/cards/schema.ts, spec mục 7),
+// cộng thêm vài trường mà engine chưa có (rank, linkRating, linkArrows, pendulumScale, pendulumText, text).
+// shortcut: kiểu đứng riêng vì nhánh này chưa có src/cards/schema.ts; khi gộp, đổi thành `CardDef & {...}` hoặc import trực tiếp.
+
+export type CardKind = 'monster' | 'spell' | 'trap';
+export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+export type LinkArrow = 'tl' | 't' | 'tr' | 'l' | 'r' | 'bl' | 'b' | 'br';
+export type Attribute = 'light' | 'dark' | 'fire' | 'water' | 'earth' | 'wind' | 'divine';
+
+export interface CardView {
+  id: string;
+  name: string;
+  kind: CardKind;
+  /** spell: normal|continuous|equip|field|quickplay|ritual · trap: normal|continuous|counter */
+  subtype?: string;
+  monsterType?: MonsterType;
+  tuner?: boolean;
+  pendulum?: boolean;
+  attribute?: Attribute | string;
+  race?: string;
+  level?: number;
+  rank?: number;
+  linkRating?: number;
+  linkArrows?: LinkArrow[];
+  pendulumScale?: number;
+  /** Chữ hiệu ứng Pendulum (ô trên). */
+  pendulumText?: string;
+  atk?: number;
+  def?: number;
+  tags: string[];
+  /** Đường dẫn ảnh meme (public/cards/...) hoặc URL. Trống = ô ảnh tạm. */
+  image?: string;
+  flavor?: string;
+  /** Chữ hiệu ứng hiển thị. Engine sinh từ `effects` hoặc lấy từ card-list. Trống thì hiện `flavor`. */
+  text?: string;
+}
+
+/** Trạng thái lá khi nằm trên sân / tay — engine cung cấp từ góc nhìn đã lọc. */
+export interface CardState {
+  faceDown?: boolean;
+  position?: 'atk' | 'def';
+  /** ATK/DEF hiện tại (sau hiệu ứng). Khác chỉ số gốc thì tô xanh/đỏ. */
+  atk?: number;
+  def?: number;
+  /** Số nguyên liệu Xyz đang gắn. */
+  materials?: number;
+  counters?: number;
+  selected?: boolean;
+  /** Đang là mục tiêu hợp lệ của prompt chọn mục tiêu. */
+  targetable?: boolean;
+  negated?: boolean;
+}
+
+export type CardSize = 'sm' | 'md' | 'lg';
+
+export interface RenderOpts extends CardState {
+  /** sm = trên sân, md = tay bài / kho bài, lg = xem chi tiết. */
+  size?: CardSize;
+}

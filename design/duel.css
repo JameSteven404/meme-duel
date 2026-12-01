@@ -1,0 +1,222 @@
+/* Màn Trận đấu. Kích thước sân tính từ --card-sm (cỡ lá trên sân); ô sân là hình vuông đủ chỗ cho lá xoay ngang. */
+.duel {
+  --card-sm: clamp(42px, min(3.9vw, 6vh), 70px);
+  --card-md: clamp(84px, min(7vw, 13vh), 120px);
+  --card-lg: 262px;
+  --slot: calc(var(--card-sm) * 86 / 59 + 8px);
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 290px;
+  gap: 12px;
+  padding: 12px;
+  height: calc(100vh - 38px);
+}
+.d-left, .d-right, .d-center { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.d-center { align-items: stretch; }
+
+/* ---- người chơi ---- */
+.player { padding: 10px 12px; }
+.player.is-opp { border-color: var(--opp); }
+.player.is-me { border-color: var(--me); }
+.p-top { display: flex; align-items: center; gap: 8px; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+.is-opp .avatar { background: var(--opp); color: #fff; }
+.lp { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+.lp small { color: var(--muted); font-weight: 700; }
+.lp span { font-family: var(--font-meme); font-size: 34px; line-height: 1; }
+.lp-bar { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.lp-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--ok), #b6f36b); }
+.is-opp .lp-bar i { background: linear-gradient(90deg, var(--opp), #ffb36b); }
+.p-meta { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+/* ---- nhật ký ---- */
+.log { flex: 1; min-height: 120px; display: flex; flex-direction: column; padding: 10px 12px; }
+.log h3, .chain h3 { font-size: 16px; color: var(--accent); }
+.log ol { flex: 1; margin: 0; padding-left: 18px; overflow: auto; font-size: 13px; color: var(--muted); }
+.log li { margin-bottom: 4px; }
+.log li:last-child { color: var(--text); }
+
+/* ---- thanh mockup ---- */
+.design-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+/* ---- tay bài ---- */
+.hand { display: flex; justify-content: center; align-items: flex-end; min-height: 0; }
+.hand--opp { gap: 4px; --card-sm: 38px; }
+.hand--opp .mc { transform: rotate(180deg); }
+.hand--me { padding: 4px 0 2px; }
+.hand--me .mc { margin: 0 -6px; cursor: pointer; }
+.hand--me .mc:hover, .hand--me .mc.is-selected { transform: translateY(-14px) scale(1.04); z-index: 2; }
+
+/* ---- sân ---- */
+.board-wrap { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; }
+.board {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  border: 3px solid var(--ink);
+  background:
+    linear-gradient(180deg, rgba(255, 92, 122, 0.12), transparent 40%, transparent 60%, rgba(58, 160, 255, 0.14)),
+    var(--bg-2);
+  box-shadow: var(--shadow-hard);
+}
+.half { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: repeat(9, var(--slot)); gap: 6px; }
+.z {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--slot);
+  height: var(--slot);
+  border: 2px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.z-label {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+.z:has(.mc) .z-label { display: none; }
+.z--pile .z-label { display: block; bottom: -2px; color: var(--text); font-weight: 700; text-shadow: 0 1px 2px #000; z-index: 1; }
+.z--pile { cursor: pointer; border-style: solid; }
+.z--pend { border-color: rgba(31, 154, 134, 0.6); background: rgba(31, 154, 134, 0.1); }
+.z--field { border-color: rgba(255, 212, 0, 0.35); }
+.z--emz { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.05); }
+.z--none { border: none; background: none; }
+.vs { font-family: var(--font-meme); font-size: 26px; color: var(--accent); text-shadow: 3px 3px 0 #000; }
+.z .mc { cursor: pointer; }
+
+/* lá đối thủ xoay ngược như ngồi đối diện */
+.half--opp .mc, .z--emz.is-opp .mc { transform: rotate(180deg); }
+.half--opp .mc--def, .z--emz.is-opp .mc--def { transform: rotate(90deg); }
+
+/* ---- cột phải ---- */
+.turn { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+.timer {
+  --p: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: conic-gradient(var(--accent) calc(var(--p) * 360deg), rgba(255, 255, 255, 0.1) 0);
+}
+.timer span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--panel);
+  font: 400 20px var(--font-meme);
+}
+.timer.is-low { background: conic-gradient(var(--danger) calc(var(--p) * 360deg), rgba(255, 255, 255, 0.1) 0); }
+.turn-label { font-size: 13px; color: var(--muted); }
+.turn-label b { color: var(--text); }
+.phases { display: flex; flex-wrap: wrap; gap: 3px; margin: 6px 0 0; padding: 0; list-style: none; }
+.phases li {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+}
+.phases li.is-past { opacity: 0.45; }
+.phases li.is-on { background: var(--accent); color: var(--accent-ink); }
+.detail { display: grid; place-items: center; min-height: calc(var(--card-lg) * 86 / 59); }
+.chain { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; }
+.chain ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.chain li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid var(--me);
+  --card-sm: 34px;
+}
+.chain li.is-opp { border-left-color: var(--opp); }
+.chain li:first-child { outline: 2px solid var(--accent); }
+.chain li > b { font-family: var(--font-meme); font-weight: 400; font-size: 18px; color: var(--accent); }
+.chain li span { display: grid; font-size: 13px; }
+.chain li small { color: var(--muted); }
+.chain li .mc-name, .chain li .mc-mini { display: none; }
+.chain-empty { color: var(--muted); font-size: 13px; margin: 0; }
+
+/* ---- menu hành động ---- */
+.action-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 190px;
+  padding: 6px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+}
+.action-menu header { padding: 4px 8px 6px; font-weight: 800; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.action-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  text-align: left;
+  font: 600 14px var(--font-body);
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.action-menu button:hover { background: var(--accent); color: var(--accent-ink); }
+.action-menu p { margin: 4px 8px; font-size: 13px; color: var(--muted); }
+
+/* ---- prompt ---- */
+.prompt h3 { font-size: 22px; color: var(--accent); }
+.prompt p { margin: 0 0 10px; }
+.prompt-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.prompt--target { position: fixed; inset: auto 0 16px; margin: 0 auto; z-index: 40; }
+.pt-picks { display: flex; flex-wrap: wrap; gap: 10px; --card-sm: 60px; }
+.yn-body { display: flex; gap: 16px; align-items: center; --card-md: 120px; }
+.countdown { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin: 8px 0 4px; }
+.countdown i { display: block; height: 100%; width: 100%; background: var(--danger); transition: width 1s linear; }
+.yn-body small { color: var(--muted); }
+.pile-grid { display: flex; flex-wrap: wrap; gap: 10px; max-height: 60vh; overflow: auto; --card-md: 110px; }
+
+/* ---- màn hẹp: chỉ cần không vỡ (tối ưu điện thoại làm sau) ---- */
+@media (max-width: 1100px) {
+  .duel { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .d-center { order: -1; }
+  .d-left, .d-right { flex-direction: row; flex-wrap: wrap; }
+  .d-left > *, .d-right > * { flex: 1 1 240px; }
+  .board-wrap { justify-items: start; }
+  .hand--me { overflow-x: auto; justify-content: flex-start; }
+}

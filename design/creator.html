@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Tạo bài</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="creator">
+    <form class="cform panel" id="form" autocomplete="off">
+      <fieldset>
+        <legend>Cơ bản</legend>
+        <div class="grid2">
+          <div class="field"><label for="name">Tên lá</label><input id="name" name="name" value="Ối dồi ôi" maxlength="40"></div>
+          <div class="field"><label for="kind">Loại lá</label>
+            <select id="kind" name="kind"><option value="monster">Quái</option><option value="spell">Phép</option><option value="trap">Bẫy</option></select>
+          </div>
+          <div class="field"><label for="image">Ảnh meme (đường dẫn hoặc URL)</label><input id="image" name="image" placeholder="cards/oi-doi-oi.webp"></div>
+        </div>
+        <div class="field"><label>Hệ (tag)</label><div class="chips" id="tags"></div></div>
+      </fieldset>
+
+      <fieldset data-for="monster">
+        <legend>Quái</legend>
+        <div class="grid2">
+          <div class="field"><label for="monsterType">Kiểu</label>
+            <select id="monsterType" name="monsterType">
+              <option value="normal">Thường</option><option value="effect" selected>Hiệu ứng</option>
+              <option value="fusion">Dung hợp</option><option value="ritual">Nghi lễ</option>
+              <option value="synchro">Đồng bộ (Synchro)</option><option value="xyz">Xyz</option><option value="link">Link</option>
+            </select>
+          </div>
+          <div class="field"><label for="attribute">Thuộc tính</label>
+            <select id="attribute" name="attribute">
+              <option value="light">Sáng</option><option value="dark">Tối</option><option value="fire" selected>Lửa</option>
+              <option value="water">Nước</option><option value="earth">Đất</option><option value="wind">Gió</option><option value="divine">Thần</option>
+            </select>
+          </div>
+          <div class="field"><label for="race">Tộc</label><input id="race" name="race" value="Anh Hùng Bàn Phím"></div>
+          <div class="field" data-not="link"><label for="level">Sao / Hạng</label><input id="level" name="level" type="number" min="1" max="12" value="3"></div>
+          <div class="field"><label for="atk">ATK</label><input id="atk" name="atk" type="number" min="0" max="5000" step="100" value="1200"></div>
+          <div class="field" data-not="link"><label for="def">DEF</label><input id="def" name="def" type="number" min="0" max="5000" step="100" value="800"></div>
+        </div>
+        <div class="grid2">
+          <label class="check"><input type="checkbox" name="tuner"> Tuner</label>
+          <label class="check"><input type="checkbox" name="pendulum" id="pendulum"> Pendulum</label>
+        </div>
+        <div class="grid2" data-if="pendulum">
+          <div class="field"><label for="pendulumScale">Scale</label><input id="pendulumScale" name="pendulumScale" type="number" min="0" max="13" value="4"></div>
+          <div class="field" style="grid-column:span 2"><label for="pendulumText">Hiệu ứng Pendulum</label><input id="pendulumText" name="pendulumText"></div>
+        </div>
+        <div class="field" data-if="link"><label>Mũi tên Link (số mũi tên = LINK)</label>
+          <div class="arrows">
+            <label><input type="checkbox" name="arrow" value="tl">↖</label><label><input type="checkbox" name="arrow" value="t">↑</label><label><input type="checkbox" name="arrow" value="tr">↗</label>
+            <label><input type="checkbox" name="arrow" value="l">←</label><span class="mid"></span><label><input type="checkbox" name="arrow" value="r">→</label>
+            <label><input type="checkbox" name="arrow" value="bl">↙</label><label><input type="checkbox" name="arrow" value="b" checked>↓</label><label><input type="checkbox" name="arrow" value="br">↘</label>
+          </div>
+        </div>
+        <div class="field" data-if="extra"><label for="materials">Nguyên liệu</label><input id="materials" name="materials" placeholder='Ví dụ: "Thì?" + 1 quái Cà Khịa'></div>
+      </fieldset>
+
+      <fieldset data-for="st">
+        <legend>Phép / Bẫy</legend>
+        <div class="field"><label for="subtype">Loại</label><select id="subtype" name="subtype"></select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hiệu ứng</legend>
+        <div id="effects"></div>
+        <button type="button" class="btn btn--sm" id="add-eff" style="justify-self:start">+ Thêm hiệu ứng</button>
+        <div class="field"><label for="flavor">Câu đùa (flavor, hiện khi không có hiệu ứng)</label><textarea id="flavor" name="flavor" rows="2">Ối dồi ôi, trình là phải biết.</textarea></div>
+      </fieldset>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn--ghost">Huỷ</button>
+        <button type="button" class="btn btn--primary">Lưu lá</button>
+      </div>
+    </form>
+
+    <aside class="preview">
+      <div id="preview"></div>
+      <div class="power panel">
+        <div class="power-top"><span>Độ mạnh</span><b id="power-val">100%</b></div>
+        <div class="power-bar"><i id="power-pin"></i></div>
+        <div class="power-scale"><span>Yếu</span><span>Cân bằng ±15%</span><span>Quá mạnh</span></div>
+        <p id="power-note"></p>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="./creator.ts"></script>
+</body>
+</html>

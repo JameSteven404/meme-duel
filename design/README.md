@@ -1,0 +1,91 @@
+# Meme Duel · design prototype
+
+Prototype tĩnh (HTML/CSS/TS, dữ liệu giả, **chưa nối engine**) cho khung lá bài và 4 màn hình.
+
+## Chạy
+
+Từ gốc repo (không cần `npm install`, npx tự tải Vite):
+
+```
+npx vite
+```
+
+Mở `http://localhost:5173/design/`. Khi repo đã có `package.json` với Vite thì `npm run dev` rồi mở `/design/` cũng được.
+
+| Trang | Nội dung |
+|---|---|
+| `design/index.html` | Mục lục + bảng mẫu ~30 lá thật từ `docs/card-list-v1.md` (cỡ lg, md) + mọi trạng thái cỡ sm |
+| `design/duel.html` | Trận đấu: đủ zone, tay bài, LP, nhật ký, đồng hồ, chain, menu hành động, prompt chọn mục tiêu / xâu chuỗi, xem Mộ |
+| `design/home.html` | Trang chủ: tạo phòng (mã), vào phòng, bot, luật tóm tắt |
+| `design/deck.html` | Xây bộ: lọc hệ / loại / kiểu triệu hồi, đếm Main 40–60 và Extra 0–15, tối đa 3 bản |
+| `design/creator.html` | Tạo bài: form theo loại lá, mũi tên Link, Pendulum, hiệu ứng trigger → action, xem trước, thanh độ mạnh **giả** |
+
+## Hướng phong cách
+
+Khung lá theo kiểu "lá Yu-Gi-Oh chế meme" phổ biến trên Pinterest: tên chữ có chân trong thanh nổi, hàng sao tròn cam to chạy ngang, ảnh lớn ~55% chiều cao, ô chữ màu kem (Phép/Bẫy: màu nhạt theo khung), viền có vân giấy. Tất cả vẽ bằng CSS: không dùng ảnh khung, logo, phông hay chữ của Konami. Thuộc tính ghi bằng chữ Việt ("Lửa", "Nước"…), không dùng chữ Hán như lá gốc.
+
+Giao diện ngoài lá (nút, panel) theo kiểu "sticker": viền đen dày, bóng đổ cứng, tiêu đề phông Anton.
+
+## Component lá: `src/ui/card/`
+
+```ts
+import { renderCard } from '../src/ui/card';
+const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials: 2 });
+```
+
+- `renderCard(card: CardView, opts?: RenderOpts): HTMLElement` — hàm thuần, không giữ state. Dữ liệu đổi thì gọi lại và thay phần tử. Phần tử có `data-id` = id lá; trang gọi tự gắn click/hover (mockup Trận đấu thêm `data-loc` như `me:mmz:0`).
+- Tự import `card.css`.
+- **`CardView`** (`types.ts`) dùng đúng tên trường của `CardDef` trong spec mục 7 / kế hoạch engine Task 2 (`kind`, `subtype`, `monsterType`, `tuner`, `pendulum`, `attribute`, `race`, `level`, `atk`, `def`, `tags`, `image`, `flavor`) cộng thêm các trường engine chưa có:
+  - `rank`, `linkRating`, `linkArrows` (`'tl'|'t'|'tr'|'l'|'r'|'bl'|'b'|'br'`), `pendulumScale`, `pendulumText` — sẽ có ở kế hoạch 3–4.
+  - `text`: chữ hiệu ứng để hiển thị. Engine chỉ có `effects` dạng dữ liệu, nên cần một hàm sinh chữ từ `effects` hoặc thêm trường `text` vào dữ liệu lá. Trống thì hiện `flavor` in nghiêng.
+  - `attribute` nhận `light|dark|fire|water|earth|wind|divine`.
+  - Khi nối: đổi `CardView` thành `CardDef & { ... }` hoặc import thẳng từ `src/cards/schema.ts`.
+- **`RenderOpts`** = trạng thái trên sân từ góc nhìn đã lọc của engine: `size` (`sm` trên sân, `md` tay bài / kho, `lg` xem chi tiết), `faceDown`, `position` (`'def'` = xoay ngang), `atk`/`def` hiện tại (khác gốc thì tô xanh/đỏ), `materials` (nguyên liệu Xyz), `counters`, `selected`, `targetable` (nhấp nháy xanh, dùng cho prompt chọn mục tiêu), `negated` (dấu "VÔ HIỆU").
+- `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
+- Lá đối thủ trên sân được xoay 180° bằng CSS của trang (`.half--opp .mc`), không phải việc của component.
+
+## Token
+
+### Kích thước lá (đặt trên phần tử cha bất kỳ)
+
+| Biến | Mặc định | Dùng cho |
+|---|---|---|
+| `--card-sm` | 64px | lá trên sân (Trận đấu đặt `clamp(42px, min(3.9vw, 6vh), 70px)`) |
+| `--card-md` | 120px | tay bài, kho bài, Mộ |
+| `--card-lg` | 300px | xem chi tiết, xem trước khi tạo bài |
+
+Tỉ lệ lá 59:86. Bên trong lá mọi số đo tính theo `em` với `font-size = --w / 21`, nên chỉ cần đổi bề rộng. Ô sân trong Trận đấu là hình vuông `--slot = --card-sm × 86/59 + 8px` để lá xoay ngang vẫn vừa.
+
+### Màu khung (`card.css`, `--frame` → `--frame2` gradient)
+
+| Loại | Màu | Loại | Màu |
+|---|---|---|---|
+| Quái thường | `#d9b65e` | Synchro | `#f1f1f1` |
+| Hiệu ứng | `#cf6f2e` | Xyz | `#3a3a40` (tên chữ trắng) |
+| Dung hợp | `#9563b4` | Link | `#2d63ad` |
+| Nghi lễ | `#5d86cc` | Phép | `#1f9a86` (ô chữ `#c6e8df`) |
+| Pendulum | nửa trên màu quái, nửa dưới `#1f9a86` | Bẫy | `#b4508c` (ô chữ `#efcfe1`) |
+
+Ô chữ quái `--box: #f3e4c3`. Sao: đĩa cam `#e0501c` + ★ vàng; hạng Xyz: đĩa đen, xếp trái. Scale Pendulum: trái xanh, phải đỏ.
+
+### Giao diện (`design/base.css`)
+
+`--bg #15112b`, `--panel #251e4f`, `--accent #ffd400` (nút chính, điểm nhấn), `--danger #ff4d6d`, `--ok #3ddc97`, `--me #3aa0ff` / `--opp #ff5c7a` (màu hai phe), `--shadow-hard 4px 4px 0 #0d0b1a`.
+
+### Phông
+
+Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên lá, `--font-card`), **Be Vietnam Pro** (giao diện, `--font-body`), **Anton** (tiêu đề, mặt sau lá, chữ trong ô ảnh tạm, `--font-meme`). Trang dùng component phải tự nạp ba phông này (xem thẻ `<link>` trong các file HTML ở `design/`).
+
+## Nối vào engine (cho kế hoạch UI)
+
+- **Trận đấu** (`design/duel.ts`): object `state` giả có hình dạng gần với góc nhìn đã lọc mà engine trả về (mỗi bên: `lp`, `mmz[5]`, `st[5]`, `field`, `gy`, `banished`, `deck` (số lá), `extra`, `hand`; chung: `emz[2]` có `owner`, `chain`). Khi nối:
+  - thay `state` bằng view của engine, gọi lại `render()` mỗi khi nhận state mới;
+  - `actionsFor(loc)` nên lấy từ `legalActions(state, player)` lọc theo lá đang chọn, thay vì tự liệt kê;
+  - `askTarget()` / `askYesNo()` mở theo `state.prompt`, kết quả gửi bằng action `respond`;
+  - đồng hồ: 120 giây mỗi lượt, 15 giây mỗi lần phản hồi chain (spec mục 10).
+- **Xây bộ**: giới hạn đang hard-code (`MAX_COPIES`, Main 40–60, Extra 15); bản thật đọc `limit` của từng lá và lưu localStorage.
+- **Tạo bài**: công thức "độ mạnh" là số bịa; bản thật dùng `src/cards/budget.ts` (spec mục 9). Danh sách trigger/action trong form là tập con, cần đồng bộ với `GameEventType` / `ActionType` của schema.
+
+## Màn hẹp
+
+Mới chỉ đảm bảo không vỡ (thử ở 390px: không cuộn ngang cả trang, sân tự cuộn bên trong). Bố cục dọc cho điện thoại làm ở kế hoạch 9.
