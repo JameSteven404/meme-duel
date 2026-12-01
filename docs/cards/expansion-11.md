@@ -93,3 +93,20 @@ Chỉ số chỉ là ước lượng. Đã áp 2 cặp dedup 73, 74 (`dedup-repo
 - Shizuku lạc đường, Mafuyu "I'm fine", Rui với drone, Tsukasa tạo dáng ngôi sao: chỉ có pin meme chung của nhân vật.
 - Chơi ngón cái hay ngón trỏ (PJ23): chưa có pin.
 - Art riêng của từng unit: chỉ có pin chung, chưa chắc là art chính thức.
+
+---
+
+## Bổ sung đợt 2 (2026-12-01): các thành viên còn lại của unit — 8 lá
+
+Mỗi unit giờ có đủ thành viên chính. Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| PJ24 | Honami Chăm Cả Nhóm | Q `leoneed` | L3 1000/1400 | Khi được triệu hồi: hồi 500 LP. Nếu bạn đang có từ 3 Combo: đặt thêm 1 Combo. | "silly BABY HONAMI": https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/ |
+| PJ25 | Shiho Lạnh Lùng | Q `leoneed` | L4 1700/900 | Hiệu ứng của đối thủ không thể đổi thế của lá này. Quái `leoneed` được Synchro Summon bằng lá này +500 ATK. | Hinomori Shiho: https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/ |
+| PJ26 | Minori Không Bao Giờ Bỏ Cuộc | Q `mmj` | L3 1100/1100 | 1 lần/lượt: khi Combo của bạn bị đặt về 0, triệu hồi đặc biệt lá này từ mộ ("thử lại lần nữa"). | "shizuku & minori project sekai meme": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/ |
+| PJ27 | Haruka, Idol Hoàn Hảo | Q `mmj` | L4 1600/1400 | Mỗi khi đối thủ kích hoạt hiệu ứng chọn quái `mmj` của bạn làm mục tiêu: đặt 1 Combo ("fan theo dõi từng bước"). | Kiritani Haruka: https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/ |
+| PJ28 | Kohane Buồn Ngủ | Q `vbs` | L3 800/1400 | Ở End Phase: nếu lượt này lá này không tấn công, đặt 1 Combo ("ngủ gật mà vẫn tập"). | "kohane pjsk sleepy meme": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/ |
+| PJ29 | An Shiraishi | Q `vbs` | L4 1700/1000 | Khi lá này gây sát thương chiến đấu: đặt 2 Combo. | "An Shiraishi meme": https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/ |
+| PJ30 | Ena Chụp Selfie | Q `niigo` | L4 1500/1300 | Khi được triệu hồi: thêm 1 Phép Sekai từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ. | Shinonome Ena *(chưa chắc đúng cảnh selfie)*: https://www.pinterest.com/pin/ena-shinonome--835699274627909886/ |
+| PJ31 | Mizuki Giữ Bí Mật | Q `niigo` | L3 1200/1200 | Lá này có thể được Triệu hồi Thường ở thế úp. Khi được lật ngửa: bốc 1 lá. | "mizuki akiyama meme pjsk": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/ |
