@@ -485,7 +485,25 @@ Registry đủ 926 lá. Script không thấy tên mới nào trùng y hệt tên
 
 **So tên:** "Thầy Park" (BD6) nằm trong tên BD8 và BD-E3; BD7 gọi "Thầy Park" nên engine phải so cả tên. "Đi Bão" (N21) nằm trong tên BD17.
 
-**Còn mở 2 cặp: 92, 93.**
+**Đã đóng cặp 92** (commit e928542): BD15 khớp đề xuất, BD7 đã ghi "tên đúng là".
+
+## Lượt 24 — 91 lá mới
+
+Gồm Vocaloid đợt 2 (9), Chiikawa đợt 2 (6), HoYoverse đợt 2 (7) ở d099bce; Đấu Đồ DD21–DD28 và `expansion-23.md` Hallyu (25) ở b306979; JoJo đợt 2 (9) và `expansion-24.md` Naruto (27) ở 7aed415. Registry đủ 1017 lá, 1017 id khác nhau. Script: không tên mới nào trùng y hệt tên cũ. Đọc tay trên cột tên, loại và hiệu ứng: không thấy meme nào bị làm lại ngoài các liên kết có ghi rõ (NR21 với CP25, NR22 với CP26).
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 94 | VC31 Just Be Friends | HL19 Ăn Mì Gói Rồi Hãy Về? | c (chọn 1 quái mỗi bên, hai quái không tấn công nhau tới hết lượt kế tiếp, rồi bốc 1: y hệt) | Cho đối thủ xem 1 quái Hallyu trên tay; ở End Phase kế tiếp của đối thủ, nếu trong lượt đó họ không tuyên bố tấn công, bạn bốc 2 lá ("ở lại ăn mì") | cao | card-expansion-cn |
+| 95 | AE-04 Đại đại đi | HL3 Maknae On Top | c (làm nguyên liệu Xyz thì quái Xyz +500 ATK: y hệt, chỉ khác hệ) | Khi lá này bị tháo khỏi quái Xyz làm chi phí: trả nó từ mộ về tay ("em út được cưng") | cao | card-expansion-cn |
+| 96 | TL-11 Trà xanh | HL6 Bias Wrecker | c (triệu hồi thường thì cướp 1 quái tới 4 sao đến End Phase; lỗi đã sửa ở cặp 27 và 83) | Khi được triệu hồi thường: trả 1 quái Hallyu khác của bạn về tay, rồi triệu hồi đặc biệt từ bộ 1 quái Hallyu khác tên, cùng số sao ("đổi bias") | cao | card-expansion-cn |
+
+**Mức thấp:** JJ30 với CP22, CKG2 và PN21 (soi lá úp); NR22 cướp quái thế thủ (cùng meme với CP26, có chi phí và thời hạn riêng: chấp nhận, balance nên xem); NR5 với PN8; HL-E2 với CKG-E2 (tháo nguyên liệu phá 1 Phép/Bẫy); HL1 và HL15 với khuôn gọi đồng hệ và AE-14; DD24 với CK-19; DD27 với LK-20 và CK-16; DD28 với PT10 (khoá theo tên); CW23 với DO10; VC28 thêm một lá chống hiệu ứng chọn mục tiêu; HL19 dùng chữ "mì gói", vốn là bí danh của cụm khoá "Cuối tháng" (câu khác nghĩa).
+**So tên:** "Comeback!" (HL12) nằm trong tên HL-E2, mà HL-E4 đòi đúng lá "Comeback!"; "Lightstick" (HL11) nằm trong tên HL8; "Ratio" (Q2) nằm trong tên HY29.
+**Naruto, JoJo, Vocaloid, Chiikawa, HoYoverse, Đấu Đồ đợt này: không có cặp cần sửa** (cặp 94 sửa ở phía Hallyu vì VC31 được commit trước).
+
+`expansion-15.md` đang có sửa chưa commit nên chưa quét lại.
+
+**Còn mở 4 cặp: 93, 94, 95, 96.**
 
 ## Đã gửi đề xuất
 

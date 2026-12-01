@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (27 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), tổng 926 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), tổng 1017 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -965,3 +965,94 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "I wish I was that slime": https://www.pinterest.com/pin/655836764483604180/ | GI25 | Ước Gì Mình Là Slime | Genshin | expansion-18.md |
 | Lữ Khách, Paimon và Kaeya chibi: https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/ | GI26 | Nhà Lữ Hành Đổi Nguyên Tố | Genshin | expansion-18.md |
 | Quần Ngọc Các (Jade Chamber): https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/ | GI27 | Quần Ngọc Các | Genshin | expansion-18.md |
+| "Hatsune miku - Melt [AMV]": https://www.pinterest.com/pin/588704982514968528/ | VC24 | Melt | Vocaloid | expansion-09.md |
+| Loa cầm tay của Miku trong "Love is War": https://www.pinterest.com/pin/493566440391205578/ | VC25 | Love is War | Vocaloid | expansion-09.md |
+| "Gumi - Matryoshka": https://www.pinterest.com/pin/2885187248004224/ | VC26 | Matryoshka | Vocaloid | expansion-09.md |
+| "Meltdown - Kagamine Rin": https://www.pinterest.com/pin/564146290797671645/ | VC27 | Meltdown | Vocaloid | expansion-09.md |
+| "Ghost Rule - Miku": https://www.pinterest.com/pin/41376890325633346/ | VC28 | Ghost Rule | Vocaloid | expansion-09.md |
+| "Po pi po Miku Hatsune": https://www.pinterest.com/pin/12525705188397905/ | VC29 | PoPiPo | Vocaloid | expansion-09.md |
+| "Fortnite players react to Miku's 'off' face": https://www.pinterest.com/pin/1104859721082833565/ | VC30 | Miku Trong Fortnite | Vocaloid | expansion-09.md |
+| "Just be friends luka megurine": https://www.pinterest.com/pin/484840716119280283/ | VC31 | Just Be Friends | Vocaloid | expansion-09.md |
+| Len trong "Servant of Evil" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/ | VC32 | Servant of Evil | Vocaloid | expansion-09.md |
+| Hachiware ăn kem đêm trong hang: https://www.pinterest.com/pin/953074339887995943/ | CW21 | Hang Nhà Hachiware | Chiikawa | expansion-10.md |
+| Meme Usagi *(khớp lỏng)*: https://www.pinterest.com/pin/977633031633835467/ | CW22 | Pyaa! | Chiikawa | expansion-10.md |
+| Furuhonya: https://www.pinterest.com/pin/247627679505393360/ | CW23 | Furuhonya | Chiikawa | expansion-10.md |
+| "Adorable Chiikawa bakery in Tokyo": https://www.pinterest.com/pin/859976491382258272/ | CW24 | Tiệm Bánh Chiikawa | Chiikawa | expansion-10.md |
+| Bùa Chiikawa Pajama Party *(merch)*: https://www.pinterest.com/pin/907686499904538633/ | CW25 | Tiệc Ngủ Pyjama | Chiikawa | expansion-10.md |
+| Kurimanju: https://www.pinterest.com/pin/1022739396646270724/ | CW26 | Kurimanju Và Cốc Bia | Chiikawa | expansion-10.md |
+| Cách tự gọi "打工人" của dân văn phòng, cực hot năm 2020 [KĐ] | DD21 | Người Làm Công 打工人 | Đấu Đồ | expansion-12.md |
+| Kiểu viết "than mà thật ra là khoe" (凡尔赛), hot năm 2020 [KĐ] | DD22 | Văn Học Versailles 凡尔赛文学 | Đấu Đồ | expansion-12.md |
+| "摆烂": biết không cứu được nữa nên buông luôn, đi cặp với 躺平 [KĐ] | DD23 | Buông Xuôi 摆烂 | Đấu Đồ | expansion-12.md |
+| Kem que trông bình thường mà giá cắt cổ, meme hè 2022 [KĐ]. Đi cặp với CN8 Bing Chilling | DD24 | Sát Thủ Kem Que 雪糕刺客 | Đấu Đồ | expansion-12.md |
+| Câu khen "绝绝子" (đỉnh của chóp), hot năm 2021 [KĐ] | DD25 | Tuyệt Tuyệt Tử 绝绝子 | Đấu Đồ | expansion-12.md |
+| "破防了": bị chạm đúng chỗ đau nên vỡ oà, gốc từ game [KĐ] | DD26 | Phá Phòng Rồi 破防了 | Đấu Đồ | expansion-12.md |
+| Câu hô "退！退！退！" trong một clip viral năm 2022 [KĐ]. *Chỉ dùng câu nói, không dùng ảnh người trong clip.* | DD27 | Lùi! Lùi! Lùi! 退！退！退！ | Đấu Đồ | expansion-12.md |
+| "社死" (chết xã hội): xấu hổ trước đám đông, hot năm 2020 [KĐ]. *Gần PN3 "Tam Giác Biết Tuốt" (xem tay); dedup xem giúp.* | DD28 | Chết Xã Hội 社死 | Đấu Đồ | expansion-12.md |
+| Đoạn độc thoại "My name is Yoshikage Kira. I'm 33 years old…" (Part 4), thành copypasta [S7] | JJ24 | My Name Is Yoshikage Kira | JoJo | expansion-13.md |
+| Kars đóng băng trôi ngoài vũ trụ, lời dẫn "and then he stopped thinking" (Part 2) [S8] | JJ25 | Kars Đã Ngừng Suy Nghĩ | JoJo | expansion-13.md |
+| Polnareff kể "ta đang leo cầu thang mà tự nhiên lại ở dưới chân cầu thang" (Part 3, sau The World) [S1] | JJ26 | Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi | JoJo | expansion-13.md |
+| Tiếng "Dojyaaa~n" khi D4C (Funny Valentine) đổi thế giới song song (Part 7) [S1] | JJ27 | Dojyaaa~n | JoJo | expansion-13.md |
+| Pucci đếm số nguyên tố "2, 3, 5, 7…" để giữ bình tĩnh (Part 6) [S1] | JJ28 | Đếm Số Nguyên Tố Để Bình Tĩnh | JoJo | expansion-13.md |
+| Câu châm ngôn "Ichiban yori No.2" của Hol Horse (Part 3) [S1] | JJ29 | Ichiban Yori No.2 | JoJo | expansion-13.md |
+| Bucciarati liếm mồ hôi "This is the taste of a liar" (Part 5) [S1] | JJ30 | Đây Là Mùi Vị Của Kẻ Nói Dối | JoJo | expansion-13.md |
+| Josuke nổi điên khi bị chê kiểu tóc (Part 4) [S1] | JJ31 | Mày Vừa Nói Gì Về Tóc Tao? | JoJo | expansion-13.md |
+| Stand "Made in Heaven" của Pucci tăng tốc thời gian (Part 6) [S1] | JJ-E6 | Made in Heaven | JoJo | expansion-13.md |
+| "Sleeping Jing Yuan": https://www.pinterest.com/pin/828873506459185775/ | HY23 | Cảnh Nguyên Ngủ Gật | HoYoverse | expansion-19.md |
+| "GMFU MEME HSR Blade": https://www.pinterest.com/pin/1013309984891465472/ | HY24 | Blade | HoYoverse | expansion-19.md |
+| "Topaz and Numby Art": https://www.pinterest.com/pin/683421312231536802/ | HY25 | Topaz Và Numby | HoYoverse | expansion-19.md |
+| "RUAN MEI": https://www.pinterest.com/pin/688558230563820462/ | HY26 | Ruan Mei | HoYoverse | expansion-19.md |
+| "New Rose Variety Named After Argenti": https://www.pinterest.com/pin/839639924305872428/ | HY27 | Argenti Tặng Hoa Hồng | HoYoverse | expansion-19.md |
+| "Robin HSR": https://www.pinterest.com/pin/223983781463056504/ | HY28 | Robin Hát | HoYoverse | expansion-19.md |
+| "Dr Ratio Meme": https://www.pinterest.com/pin/137852438587708063/ | HY29 | Dr. Ratio: Đồ Ngốc | HoYoverse | expansion-19.md |
+| Trope thực tập sinh luyện nhiều năm mới được ra mắt [KĐ] | HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Hallyu | expansion-23.md |
+| Thuật ngữ fandom "visual": thành viên được xem là gương mặt của nhóm [K3] | HL2 | Visual Của Nhóm | Hallyu | expansion-23.md |
+| "Maknae": thành viên nhỏ tuổi nhất; câu đùa "em út mới là trùm" [K2][K3] | HL3 | Maknae On Top | Hallyu | expansion-23.md |
+| Vai trò "main vocal" trong nhóm [K3] | HL4 | Main Vocal Lên Nốt Cao | Hallyu | expansion-23.md |
+| Vai trò "main dancer" [K3] | HL5 | Main Dancer Nhảy Không Lệch Nhịp | Hallyu | expansion-23.md |
+| "Bias wrecker": thành viên khiến fan lung lay khỏi idol mình thích nhất [K2] | HL6 | Bias Wrecker | Hallyu | expansion-23.md |
+| Hai câu cửa miệng "Oppa" và "Saranghae" (사랑해, anh yêu em) kèm động tác bắn tim bằng ngón tay [KĐ] | HL7 | Oppa, Saranghae ♡ | Hallyu | expansion-23.md |
+| Văn hoá fan cầm lightstick riêng của từng nhóm [KĐ] | HL8 | Fan Cứng Cầm Lightstick | Hallyu | expansion-23.md |
+| "Second lead syndrome": khán giả mê nam phụ dù biết anh ấy sẽ thua [K1] | HL9 | Nam Phụ Tốt Bụng Luôn Thua | Hallyu | expansion-23.md |
+| Trope tài phiệt (chaebol) giấu thân phận vào công ty làm nhân viên [K1][KĐ]. *Khác TT-08.* | HL10 | Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Hallyu | expansion-23.md |
+| Lightstick của fandom [KĐ] | HL11 | Lightstick | Hallyu | expansion-23.md |
+| "Comeback": nhóm ra sản phẩm mới [K3] | HL12 | Comeback! | Hallyu | expansion-23.md |
+| Buổi showcase ra mắt của nhóm tân binh [KĐ] | HL13 | Showcase Debut | Hallyu | expansion-23.md |
+| Fan K-pop đăng fancam dưới các bài viết không liên quan [K4][KĐ] | HL14 | Đăng Fancam Dưới Mọi Bài Viết | Hallyu | expansion-23.md |
+| Fandom thức khuya cày vote cho show âm nhạc [KĐ] | HL15 | Fan Cứng Đi Vote Đến 3 Giờ Sáng | Hallyu | expansion-23.md |
+| MV "Gangnam Style" (2012), video đầu tiên vượt 1 tỷ lượt xem trên YouTube [K5] | HL16 | Oppa Gangnam Style | Hallyu | expansion-23.md |
+| Trope "Truck of Doom": xe tải trắng xuất hiện đúng lúc cao trào [K1] | HL17 | Xe Tải Từ Đâu Lao Ra | Hallyu | expansion-23.md |
+| Trope mất trí nhớ khi hai nhân vật chính vừa đến với nhau [K1] | HL18 | Mất Trí Nhớ Tập Cuối | Hallyu | expansion-23.md |
+| Câu mời "ăn mì gói rồi hãy về" thành câu tán tỉnh kinh điển trong phim Hàn [KĐ] | HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Hallyu | expansion-23.md |
+| Trope "wrist grab": nam chính nắm cổ tay nữ chính kéo đi [K1] | HL20 | Nắm Cổ Tay Kéo Đi | Hallyu | expansion-23.md |
+| Nhóm tân binh [KĐ] | HL-E1 | Nhóm Tân Binh Debut | Hallyu | expansion-23.md |
+| Lên hạng 1 show âm nhạc sau comeback [KĐ] | HL-E2 | Comeback Lên Top 1 | Hallyu | expansion-23.md |
+| "All-kill": bài hát đứng đầu mọi bảng xếp hạng nhạc số cùng lúc [KĐ] | HL-E3 | All-Kill Bảng Xếp Hạng | Hallyu | expansion-23.md |
+| "Daesang" (대상): giải thưởng lớn nhất của lễ trao giải âm nhạc [K2] | HL-E4 | Daesang — Đại Thưởng | Hallyu | expansion-23.md |
+| Chuyện nhiều nhóm tan rã khi hết hợp đồng 7 năm [KĐ] | HL-E5 | Lời Nguyền Năm Thứ 7 | Hallyu | expansion-23.md |
+| Câu cửa miệng "Dattebayo!" / bản lồng tiếng Anh "Believe it!" [S1] | NR1 | Dattebayo! | Naruto | expansion-24.md |
+| Kakashi vừa đánh nhau vừa đọc sách, thản nhiên [S2] | NR2 | Kakashi Đọc Sách | Naruto | expansion-24.md |
+| Cảnh Rock Lee tháo tạ chân, tạ rơi tạo hố lớn [S2] | NR3 | Rock Lee Tháo Tạ | Naruto | expansion-24.md |
+| Lớp cát tự động che chắn cho Gaara [S2] | NR4 | Gaara Của Làng Cát | Naruto | expansion-24.md |
+| Itachi búng trán Sasuke "Forgive me Sasuke… maybe some other time" [S1] | NR5 | Forgive Me Sasuke, Maybe Some Other Time | Naruto | expansion-24.md |
+| Bài diễn văn "Wake up to reality! Nothing ever goes as planned in this accursed world" của Madara [S1] | NR6 | Wake Up To Reality | Naruto | expansion-24.md |
+| Thuật đẩy văng mọi thứ "Shinra Tensei" của Pain [S1] | NR7 | Shinra Tensei | Naruto | expansion-24.md |
+| Tiếng hô "SHANNARO!" của Sakura [S2] | NR8 | SHANNARO! | Naruto | expansion-24.md |
+| Hai bên gào tên nhau "SASUKEEE!" / "NARUTOOO!" [S1] | NR9 | SASUKEEE! | Naruto | expansion-24.md |
+| Như trên [S1] | NR10 | NARUTOOO! | Naruto | expansion-24.md |
+| Ảnh tay kết ấn (tý, sửu, dần…) quen thuộc [S2] | NR11 | Kết Ấn | Naruto | expansion-24.md |
+| Rasengan, thuật đặc trưng của Naruto [S3] | NR12 | Rasengan | Naruto | expansion-24.md |
+| Chidori, thuật đặc trưng của Sasuke [S3] | NR13 | Chidori | Naruto | expansion-24.md |
+| Thế thân bằng khúc gỗ "Kawarimi no Jutsu" [S2] | NR14 | Thuật Thế Thân (Khúc Gỗ) | Naruto | expansion-24.md |
+| Ước mơ "Ta sẽ trở thành Hokage!" của Naruto [S1] | NR15 | Ta Sẽ Trở Thành Hokage! | Naruto | expansion-24.md |
+| Killer B nói chuyện bằng rap "ya fool, ya fool!" [S2] | NR16 | Killer B: Ya Fool! | Naruto | expansion-24.md |
+| Cảnh Jinchūriki hoá Vĩ Thú [S3] | NR17 | Giải Phóng Vĩ Thú | Naruto | expansion-24.md |
+| Màn ra mắt kèm múa may "Gama Sennin" của Jiraiya [S2] | NR18 | Tiên Nhân Cóc Jiraiya Giá Lâm! | Naruto | expansion-24.md |
+| Bản nhạc buồn "Sadness and Sorrow" dùng cho mọi video edit buồn [S1] | NR19 | Sadness and Sorrow | Naruto | expansion-24.md |
+| "Infinite Tsukuyomi", giấc mơ vô tận của Madara [S1] | NR20 | Tsukuyomi Vô Hạn | Naruto | expansion-24.md |
+| "Naruto run" (đã có CP25), bản chạy dang tay ra sau [S4] | NR21 | Naruto Run Đúng Chuẩn | Naruto | expansion-24.md |
+| "Talk no Jutsu" (đã có CP26) [S4] | NR22 | Talk no Jutsu: Địch Thành Bạn | Naruto | expansion-24.md |
+| Cửu Vĩ trong người Naruto [S3] | NR-E1 | Cửu Vĩ Kurama | Naruto | expansion-24.md |
+| Nhất Vĩ trong người Gaara [S3] | NR-E2 | Nhất Vĩ Shukaku | Naruto | expansion-24.md |
+| Bát Vĩ trong người Killer B [S3] | NR-E3 | Bát Vĩ Gyūki | Naruto | expansion-24.md |
+| Bộ giáp chakra Susanoo của nhà Uchiha [S3] | NR-E4 | Susanoo | Naruto | expansion-24.md |
+| Thập Vĩ, gốc của mọi Vĩ Thú [S3] | NR-E5 | Thập Vĩ | Naruto | expansion-24.md |
