@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất **chưa áp**). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất **chưa áp**). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất **chưa áp**). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1705,6 +1705,70 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 20 — Hệ Lướt Reels
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| RL1 | Rồi Đến Rồi Đến Rồi Đến Rồi Đến… | Q L2 | 1300 | 1150 | -12% | — | 1150 | -12% | ổn |
+| RL2 | Meme Này Không Hề Oi Oi Oi Tí Nào | Q L3 | 1900 | 1700 | -11% | — | 1700 | -11% | ổn |
+| RL3 | Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur | Q L1 | 700 | 900 | +29% | +29% vì lá 1 sao ngân sách nhỏ; Tuner nối hệ, giữ. | 900 | +29% | mạnh |
+| RL4 | Tôi Ghét Loại Rickroll Mới Này Trên TikTok | Q L2 | 1300 | 1275 | -2% | — | 1275 | -2% | ổn |
+| RL5 | Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| RL6 | Nhà Ráng Tạo Nội Dung | Q L4 | 2500 | 2600 | +4% | — | 2600 | +4% | ổn |
+| RL7 | Những Reels Này Không Hề Real | Q L3 | 1900 | 2000 | +5% | — | 2000 | +5% | ổn |
+| RL8 | Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | Q L4 | 2500 | 2260 | -10% | — | 2260 | -10% | ổn |
+| RL9 | Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước | Q L2 | 1300 | 1450 | +12% | — | 1450 | +12% | ổn |
+| RL10 | Lớp Học Trên TikTok Là Một Thứ Gì Đó | Q L4 | 2500 | 2575 | +3% | — | 2575 | +3% | ổn |
+| RL11 | Tiktok Xứng Đáng Giải Nobel Khoa Học | Q L6 | 3400 | 4013 | +18% | Quái 6 sao ra sân miễn phí từ bộ qua Lướt, rồi mỗi lượt tự Lướt 3 (+18%). ATK 2300 → 2100. Không cần bỏ vế tự ra sân: phải trúng đúng lá này khi Lướt. | 3813 | +12% | ổn |
+| RL12 | Tiktok Đang Dần Trở Thành Instagram | Q L4 | 2500 | 2325 | -7% | — | 2325 | -7% | ổn |
+| RL13 | Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra | Q L3 | 1900 | 1900 | 0% | 0%: không quá mạnh — chỉ xem 1 lá ngẫu nhiên và khoá 1 lá, không bỏ bài; giữ. | 1900 | 0% | ổn |
+| RL14 | Xem Tiktok Đã Giúp Tôi Có iPhone 16 | Phép normal | 500 | 500 | 0% | Không quá mạnh (0%): giống "Trúng Tủ" (xem 3 lấy 1) và đã có "1 lá có tên này/lượt". Ghép RL15 chỉ thêm 1 Giờ. Chỉ lấy được lá Reels nên không đào mảnh Phong Ấn. Giữ. | 500 | 0% | ổn |
+| RL15 | Reels Facebook Đã Khiến Tôi Sợ Hãi | Phép field | 650 | 540 | -17% | Hơi yếu (−17%) riêng lẻ; Giờ còn trả cho RL16 và RL-E3. Giữ. | 540 | -17% | yếu |
+| RL16 | Quá Đủ Reels Cho Ngày Hôm Nay | Phép quickplay | 450 | 550 | +22% | +22%: lá trả thưởng của counter, cần RL15 tích Giờ trước; chấp nhận. | 550 | +22% | mạnh |
+| RL17 | Những Video Từ Temu | Phép quickplay | 450 | 450 | 0% | Cùng khuôn "Trí Tưởng Tượng" (CP3, đã hạ còn nửa chỉ số); ổn. | 450 | 0% | ổn |
+| RL18 | Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này? | Phép normal | 500 | 340 | -32% | Lá may rủi (−32%); giữ. | 340 | -32% | RẤT YẾU |
+| RL19 | Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì | Phép normal | 500 | 550 | +10% | +10%. Cùng khuôn "Bánh Mì Trí Nhớ" (DO9). Vế "không có tên" làm lá này lách được mọi lá xét tên (Thơm Thật! DD12, Is This a JoJo Reference? JJ22, ACN20) — vô hại vì chỉ là Phép lọc bài. | 550 | +10% | ổn |
+| RL20 | Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | Bẫy normal | 550 | 225 | -59% | Lá tech (−59%), cùng khuôn "Mở Cửa, FBI Đây!" (PN16); giữ. | 225 | -59% | RẤT YẾU |
+| RL21 | Tôi Đã Hối Hận Khi Dùng Instagram | Bẫy normal | 550 | 469 | -15% | — | 469 | -15% | ổn |
+| RL22 | Đừng Dùng Instagram Việt Nam… | Bẫy counter | 500 | 550 | +10% | — | 550 | +10% | ổn |
+| RL-E1 | Những Meme Đến Từ Năm 2030 | Synchro L7 | 3740 | 4438 | +19% | Vừa xếp bộ vừa Lướt ra quái mỗi lượt (+19%). ATK 2500 → 2300. | 4238 | +13% | ổn |
+| RL-E2 | Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911 | Synchro L5 | 2720 | 3160 | +16% | +16%: đúng ngưỡng; giữ. | 3160 | +16% | mạnh |
+| RL-E3 | Những Meme NẶNG Nhất Internet | Synchro L9 (3 ng.liệu) | 4845 | 5210 | +8% | +8%, ổn. Chỉ cần ghi rõ trần: "+200 ATK cho mỗi Giờ Màn Hình, tối đa +1200" (đang không ghi; Giờ có thể tới 7 trước khi bị phạt = +1400, cộng RL15 +600 = 5000 ATK mà đối thủ không phản ứng được). | 5210 | +8% | ổn |
+| RL-E4 | Những Thứ Mà Đến AI Cũng Không Thể Tạo | Synchro L6 | 3230 | 3782 | +17% | +17%: lá khắc bộ token (Hội AE, Ngọt, CKG, Con Sen); khi không gặp token chỉ là thân 2300. Giữ. | 3782 | +17% | mạnh |
+| RL-E5 | Tiktok Đã Bị Fan MU Xâm Chiếm | Synchro L8 | 4250 | 4335 | +2% | +2% với ~1.5 lần Lướt mỗi lượt. Nhưng RL5 + RL14 + RL11 + RL-E1 cho 4–5 lần Lướt/lượt = 800–1000 sát thương/lượt (máy đốt như Cà Khịa trước khi nerf). Đề xuất an toàn: tối đa 600 sát thương mỗi lượt từ hiệu ứng này. | 4335 | +2% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 20 — Hệ Lướt Reels</summary>
+
+- **RL1** 600/400 · có hiệu ứng "Khi được lướt tới" +150; Lướt 1 +200
+- **RL2** 1000/800 · Lướt 2 +300
+- **RL3** 300/300 · có hiệu ứng "Khi được lướt tới" +150; thay 1 nguyên liệu Dung hợp tiếp xúc Brainrot +200; tag chéo +100
+- **RL4** 700/500 · úp "Rickroll" từ bộ/mộ, dùng ngay ×0.5 (phải được lướt tới) +225; tag chéo +100
+- **RL5** 1600/1000 · Lướt 2 ×1.5 +450
+- **RL6** 1500/1300 · có hiệu ứng "Khi được lướt tới" +150; 1 token +300
+- **RL7** 1200/1000 · 2 token ×0.5 (phải được lướt tới) +300
+- **RL8** 1000/1800 · ATK/DEF quái vừa triệu hồi đặc biệt thành 0 ×0.8999999999999999 +360
+- **RL9** 800/800 · loại bỏ từ mộ: đặt 1 lá Reels lên đỉnh bộ +250
+- **RL10** 1400/1400 · tự lên tay ×0.5 (khi được lướt tới) +200; 1 Tín chỉ hoặc Lướt 1 +175; tag chéo +100
+- **RL11** 2300/1500 · 6 sao tự ra sân từ bộ, không tế ×0.5 (khi được lướt tới) +250; Lướt 3 + 300 ATK/lá Reels (~+450 tới hết lượt) ×1.5 +713
+- **RL12** 1300/1300 · đổi cấp 1 quái Reels (chỉnh sao Synchro) ×1.5 +375
+- **RL13** 1100/900 · xem 1 lá tay đối thủ +150; khoá Phép/Bẫy đó 2 lượt ×0.5 (nếu trúng Phép/Bẫy) +200
+- **RL14** Lướt 3, hoặc lấy 1 lá Reels trong 3 lá lên tay (~88%) +400; 1 Giờ Màn Hình +100
+- **RL15** +100/Giờ cho cả hệ (~+400 × 2 quái) +640; phạt ở 7 Giờ: bỏ 1 lá + reset -100
+- **RL16** bỏ ~4 Giờ: bốc 2 +800; mất ATK cộng từ Giờ -200; không Lướt nữa lượt này -50
+- **RL17** token cùng tên/cấp, nửa chỉ số, không hiệu ứng +450
+- **RL18** cược 800 LP theo cấp lá đỉnh bộ (~+140) +140; Lướt 1 +200
+- **RL19** bốc 2, trả 1 xuống đáy bộ +550
+- **RL20** đối thủ bỏ 1 lá ×0.5 (đối thủ tìm bài lần 2 trong lượt) +225
+- **RL21** quái Reels bị phá lên đỉnh bộ rồi Lướt 1 (thường ra sân lại) ×0.7 +469
+- **RL22** lá đối thủ tìm bị đẩy xuống đáy bộ +550
+- **RL-E1** 2500/2000 · xếp 5 lá đỉnh bộ +300; Lướt 1, quái Reels có thể ra sân ×1.5 +638
+- **RL-E2** 2000/1600 · bị phá: quái Reels từ mộ lên đỉnh bộ + Lướt 1 ×0.8 +360
+- **RL-E3** 3000/2500 · +200/Giờ (~4 Giờ) +560; đối thủ không phản ứng khi nó tấn công +400
+- **RL-E4** 2300/2000 · miễn hiệu ứng Token +100; đối thủ ra Token: phá + đốt 500 ×0.44999999999999996 +382
+- **RL-E5** 2700/2100 · đốt 200 ×3 (~3 lần Lướt / 2 lượt) +360; gài 1 token sang sân đối thủ ×1.5 +225
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1740,5 +1804,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 16 — Hệ ACN | 27 | -2% | 13 → 6 | 9 |
 | Mở rộng 18 — Hệ Genshin | 26 | +1% | 6 → 3 | 5 |
 | Mở rộng 19 — Hệ HoYoverse | 27 | 0% | 7 → 5 | 8 |
+| Mở rộng 20 — Hệ Lướt Reels | 27 | 0% | 9 → 7 | 3 |
 
-Tổng: 695 lá.
+Tổng: 722 lá.

@@ -1024,6 +1024,51 @@ x('HY-E4', 'Ẩm Nguyệt', 'Synchro L9 (3 ng.liệu)', B.synchro(9, 3), 3000, 2
   { note: '−7%: ổn. 4 Sức Bền = 4 Standby (hoặc 2 lượt nếu có Pom-Pom/Proxy Belle), nên chỉ dùng được khoảng 1 lần mỗi 2–3 lượt.' });
 x('HY-E5', 'Proxy Belle Và Wise', 'Synchro L6 (Tuner đích danh)', Math.round(B.synchro(6) * 1.15), 2200, 2200, [SB19(2), rep(P.x('bỏ 1 Sức Bền: lấy lại 1 Tuner HoYo', 230), 1.5)]);
 
+// ═════════ expansion-20 (commit 2c71898, phiên acn): Hệ Lướt Reels — đề xuất chưa áp ═════════
+// Lướt N: bộ ~50% lá Reels → xác suất có ≥1 lá kích hoạt "Khi được lướt tới": N=1 50%, N=2 75%, N=3 ~88%; giá trị trung bình 1 lần kích hoạt ≈ 400
+const LUOT20 = (n = 1) => it(`Lướt ${n}`, [0, 200, 300, 340][n]);
+const GMH20 = (n = 1) => it(`${n} Giờ Màn Hình`, 100 * n); // chỉ có giá khi có Phép Sân RL15
+const OL20 = it('có hiệu ứng "Khi được lướt tới"', 150);
+sec('Mở rộng 20 — Hệ Lướt Reels');
+m('RL1', 'Rồi Đến Rồi Đến Rồi Đến Rồi Đến…', 2, 600, 400, [OL20, LUOT20(1)]);
+m('RL2', 'Meme Này Không Hề Oi Oi Oi Tí Nào', 3, 1000, 800, [LUOT20(2)]);
+m('RL3', 'Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur', 1, 300, 300, [OL20, P.x('thay 1 nguyên liệu Dung hợp tiếp xúc Brainrot', 200), P.x('tag chéo', 100)],
+  { note: '+29% vì lá 1 sao ngân sách nhỏ; Tuner nối hệ, giữ.' });
+m('RL4', 'Tôi Ghét Loại Rickroll Mới Này Trên TikTok', 2, 700, 500, [rep(P.x('úp "Rickroll" từ bộ/mộ, dùng ngay', 450), 0.5, 'phải được lướt tới'), P.x('tag chéo', 100)]);
+m('RL5', 'Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn', 4, 1600, 1000, [rep(LUOT20(2), 1.5)]);
+m('RL6', 'Nhà Ráng Tạo Nội Dung', 4, 1500, 1300, [OL20, P.token(1)]);
+m('RL7', 'Những Reels Này Không Hề Real', 3, 1200, 1000, [rep(P.token(2), 0.5, 'phải được lướt tới')]);
+m('RL8', 'Tôi Không Thể Tin Vào Video Trên Reels Được Nữa', 4, 1000, 1800, [rep(P.x('ATK/DEF quái vừa triệu hồi đặc biệt thành 0', 400), 0.6 * 1.5)]);
+m('RL9', 'Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước', 2, 800, 800, [P.x('loại bỏ từ mộ: đặt 1 lá Reels lên đỉnh bộ', 250)]);
+m('RL10', 'Lớp Học Trên TikTok Là Một Thứ Gì Đó', 4, 1400, 1400, [rep(P.x('tự lên tay', 400), 0.5, 'khi được lướt tới'), P.x('1 Tín chỉ hoặc Lướt 1', 175), P.x('tag chéo', 100)]);
+m('RL11', 'Tiktok Xứng Đáng Giải Nobel Khoa Học', 6, 2300, 1500, [rep(P.x('6 sao tự ra sân từ bộ, không tế', 500), 0.5, 'khi được lướt tới'), rep(P.x('Lướt 3 + 300 ATK/lá Reels (~+450 tới hết lượt)', 475), 1.5)],
+  { text: 'Quái 6 sao ra sân miễn phí từ bộ qua Lướt, rồi mỗi lượt tự Lướt 3 (+18%). ATK 2300 → 2100. Không cần bỏ vế tự ra sân: phải trúng đúng lá này khi Lướt.', atk: 2100 });
+m('RL12', 'Tiktok Đang Dần Trở Thành Instagram', 4, 1300, 1300, [rep(P.x('đổi cấp 1 quái Reels (chỉnh sao Synchro)', 250), 1.5)]);
+m('RL13', 'Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra', 3, 1100, 900, [P.x('xem 1 lá tay đối thủ', 150), rep(P.x('khoá Phép/Bẫy đó 2 lượt', 400), 0.5, 'nếu trúng Phép/Bẫy')],
+  { note: '0%: không quá mạnh — chỉ xem 1 lá ngẫu nhiên và khoá 1 lá, không bỏ bài; giữ.' });
+s('RL14', 'Xem Tiktok Đã Giúp Tôi Có iPhone 16', 'spell', 'normal', [P.x('Lướt 3, hoặc lấy 1 lá Reels trong 3 lá lên tay (~88%)', 400), GMH20(1)],
+  { note: 'Không quá mạnh (0%): giống "Trúng Tủ" (xem 3 lấy 1) và đã có "1 lá có tên này/lượt". Ghép RL15 chỉ thêm 1 Giờ. Chỉ lấy được lá Reels nên không đào mảnh Phong Ấn. Giữ.' });
+s('RL15', 'Reels Facebook Đã Khiến Tôi Sợ Hãi', 'spell', 'field', [P.x('+100/Giờ cho cả hệ (~+400 × 2 quái)', 640), P.x('phạt ở 7 Giờ: bỏ 1 lá + reset', -100)],
+  { note: 'Hơi yếu (−17%) riêng lẻ; Giờ còn trả cho RL16 và RL-E3. Giữ.' });
+s('RL16', 'Quá Đủ Reels Cho Ngày Hôm Nay', 'spell', 'quickplay', [P.x('bỏ ~4 Giờ: bốc 2', 800), P.x('mất ATK cộng từ Giờ', -200), P.x('không Lướt nữa lượt này', -50)],
+  { note: '+22%: lá trả thưởng của counter, cần RL15 tích Giờ trước; chấp nhận.' });
+s('RL17', 'Những Video Từ Temu', 'spell', 'quickplay', [P.x('token cùng tên/cấp, nửa chỉ số, không hiệu ứng', 450)], { note: 'Cùng khuôn "Trí Tưởng Tượng" (CP3, đã hạ còn nửa chỉ số); ổn.' });
+s('RL18', 'Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này?', 'spell', 'normal', [P.x('cược 800 LP theo cấp lá đỉnh bộ (~+140)', 140), LUOT20(1)], { note: 'Lá may rủi (−32%); giữ.' });
+s('RL19', 'Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì', 'spell', 'normal', [P.x('bốc 2, trả 1 xuống đáy bộ', 550)],
+  { note: '+10%. Cùng khuôn "Bánh Mì Trí Nhớ" (DO9). Vế "không có tên" làm lá này lách được mọi lá xét tên (Thơm Thật! DD12, Is This a JoJo Reference? JJ22, ACN20) — vô hại vì chỉ là Phép lọc bài.' });
+s('RL20', 'Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok', 'trap', 'normal', [rep(P.discardOpp(1), 0.5, 'đối thủ tìm bài lần 2 trong lượt')], { note: 'Lá tech (−59%), cùng khuôn "Mở Cửa, FBI Đây!" (PN16); giữ.' });
+s('RL21', 'Tôi Đã Hối Hận Khi Dùng Instagram', 'trap', 'normal', [rep(P.x('quái Reels bị phá lên đỉnh bộ rồi Lướt 1 (thường ra sân lại)', 670), 0.7)]);
+s('RL22', 'Đừng Dùng Instagram Việt Nam…', 'trap', 'counter', [P.x('lá đối thủ tìm bị đẩy xuống đáy bộ', 550)]);
+x('RL-E1', 'Những Meme Đến Từ Năm 2030', 'Synchro L7', B.synchro(7), 2500, 2000, [P.x('xếp 5 lá đỉnh bộ', 300), rep(P.x('Lướt 1, quái Reels có thể ra sân', 425), 1.5)],
+  { text: 'Vừa xếp bộ vừa Lướt ra quái mỗi lượt (+19%). ATK 2500 → 2300.', atk: 2300 });
+x('RL-E2', 'Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911', 'Synchro L5', B.synchro(5), 2000, 1600, [rep(P.x('bị phá: quái Reels từ mộ lên đỉnh bộ + Lướt 1', 450), 0.8)], { note: '+16%: đúng ngưỡng; giữ.' });
+x('RL-E3', 'Những Meme NẶNG Nhất Internet', 'Synchro L9 (3 ng.liệu)', B.synchro(9, 3), 3000, 2500, [P.x('+200/Giờ (~4 Giờ)', 560), P.x('đối thủ không phản ứng khi nó tấn công', 400)],
+  { text: '+8%, ổn. Chỉ cần ghi rõ trần: "+200 ATK cho mỗi Giờ Màn Hình, tối đa +1200" (đang không ghi; Giờ có thể tới 7 trước khi bị phạt = +1400, cộng RL15 +600 = 5000 ATK mà đối thủ không phản ứng được).' });
+x('RL-E4', 'Những Thứ Mà Đến AI Cũng Không Thể Tạo', 'Synchro L6', B.synchro(6), 2300, 2000, [P.x('miễn hiệu ứng Token', 100), rep(P.x('đối thủ ra Token: phá + đốt 500', 850), 0.3 * 1.5)],
+  { note: '+17%: lá khắc bộ token (Hội AE, Ngọt, CKG, Con Sen); khi không gặp token chỉ là thân 2300. Giữ.' });
+x('RL-E5', 'Tiktok Đã Bị Fan MU Xâm Chiếm', 'Synchro L8', B.synchro(8), 2700, 2100, [rep(P.burn(200), 3, '~3 lần Lướt / 2 lượt'), rep(P.x('gài 1 token sang sân đối thủ', 150), 1.5)],
+  { note: '+2% với ~1.5 lần Lướt mỗi lượt. Nhưng RL5 + RL14 + RL11 + RL-E1 cho 4–5 lần Lướt/lượt = 800–1000 sát thương/lượt (máy đốt như Cà Khịa trước khi nerf). Đề xuất an toàn: tối đa 600 sát thương mỗi lượt từ hiệu ứng này.' });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -1031,7 +1076,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-20.md\` (27 lá Lướt Reels; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
