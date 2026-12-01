@@ -630,6 +630,10 @@ Registry đủ 1311 lá, 1311 id khác nhau. Chưa quét: `expansion-29.md` (ch�
 
 **Còn mở 8 cặp: 100–103 (Truyện Tranh), 113–114 (Streamer), 116 (Minecraft 32), 117 (LoL).**
 
+**Đã đóng cặp 113, 114, 117** (97accb6, 30c24c4): GS4, GS5 và LL14 khớp đề xuất; GS-E1 đã bỏ ảnh trùng 5B8 (theo phiên chủ). Tên và meme gốc không đổi nên registry giữ nguyên.
+
+**Còn mở 5 cặp: 100–103 (Truyện Tranh), 116 (Minecraft 32).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
