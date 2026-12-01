@@ -599,9 +599,25 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Có thể dùng ảnh ghép thẻ trích dẫn của bài \"văn mẫu\" [V1].",
+   "origin": "Bài \"văn mẫu\" câu cửa miệng streamer Việt.",
+   "candidates": [
+    {
+     "file": "van-mau-streamer-1.webp",
+     "url": "https://i.vietgiaitri.com/2020/12/5/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-996-5421995.jpg",
+     "page": "https://vietgiaitri.com/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-20201205i5421995/",
+     "license": null,
+     "note": "Đã xem: thẻ trích dẫn \"văn mẫu\" của Kenh14, Độ Mixi với câu \"Tôi vừa… các ông ạ\". Đúng bộ thẻ văn mẫu của bài.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-20201205i5421995/",
+     "width": 620,
+     "height": 479,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 74306,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {

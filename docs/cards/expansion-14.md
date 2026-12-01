@@ -34,7 +34,7 @@ Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **35 
 Xem mục "Đã cân nhắc nhưng loại".
 
 ### Ảnh
-Ứng viên ảnh ở `public/cards/_candidates/manifest-expansion-14.json`: 18/27 lá có ảnh. Lá về Bomman dùng ảnh báo, ảnh hồ sơ 500Bros và thumbnail video. Lá CS dùng ảnh vật thể từ Wikimedia Commons, không có mặt người. 9 lá còn thiếu ảnh cảnh CS trong game, vì Liquipedia và Fandom chặn bằng Cloudflare.
+Ứng viên ảnh ở `public/cards/_candidates/manifest-expansion-14.json`: 32/35 lá có ảnh (gồm thumbnail kênh YouTube Bomman cho các lá CS và lá mở rộng). Lá về Bomman dùng ảnh báo, ảnh hồ sơ 500Bros và thumbnail video. Lá vũ khí CS (mìn, AWP, flash, khói, molotov…) dùng ảnh vật thể từ Wikimedia Commons, không có mặt người; lá CS khác dùng thumbnail kênh Bomman (chỉ có Bomman và tuyển thủ chuyên nghiệp). 3 lá còn thiếu ảnh (5B11, 5B16, 5B-E1); ghi chú cách bù trong manifest.
 
 ### Pinterest
 Đã tìm "bomman", "bomman meme" và "500bros" trên Pinterest (trình duyệt của người dùng). Gần như không có pin nào về Bomman, các kết quả trả về đều là meme khác như "mi bombo". Vì vậy cột "Meme gốc" dẫn link video hoặc bài báo thay cho link pin. Các lá dựa trên meme CS:GO kinh điển được ghi [KĐ]. card-images có thể dùng ảnh minh hoạ chung (bom, lựu đạn, bàn caster) mà không dùng ảnh người thật.
@@ -67,7 +67,7 @@ Xem mục "Đã cân nhắc nhưng loại".
 | 5B6 | Cắm Góc | Q | L3 800/1500 | Khi đang úp, lá này không bị phá bởi hiệu ứng. **Lật:** đổi 1 quái của đối thủ sang thế thủ úp. | Kiểu chơi "cắm góc" (camp) trong CS [KĐ] |
 | 5B7 | Clutch 1 Đánh 5 | Q | L4 1800/1000 | **Lật:** nếu đây là quái duy nhất bạn điều khiển, phá tối đa 2 lá có C4. Nếu không, đặt 1 C4 lên 1 lá. | Khoảnh khắc "clutch 1v5" mà caster gào trên sóng [KĐ] |
 | 5B8 | Caster Giải Ao Làng | Q · **Tag:** `500bro` `mixi` | L4 1500/1500 | **Lật:** thêm 1 lá `500bro` hoặc `mixi` từ 4 sao trở xuống từ bộ lên tay. Lá này cũng được tính là quái Mixi khi làm nguyên liệu Link. **Liên kết 500BRO × Mixi.** | Bomman cùng Độ Mixi và Mimosa bình luận giải PUBG "Ao Làng" [N1] |
-| 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | Q | L4 1400/1400 | **Lật:** chọn 1. **Tâm sự:** mỗi người bốc 1 lá, rồi bạn bốc thêm 1. **Bia rượu:** quái của đối thủ -400 ATK tới hết lượt kế tiếp. | Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi [N6] |
+| 5B9 | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu | Q | L4 1400/1400 | **Lật:** chọn 1. **Tâm sự:** mỗi người bốc 1 lá, rồi bạn bốc thêm 1. **Bia rượu:** mọi quái của đối thủ -400 ATK tới hết lượt kế tiếp. | Câu Mimosa trêu Bomman trong clip kèo nhậu với Độ Mixi [N6] |
 | 5B10 | Cài Bom | Phép Thường | — | Chỉ dùng được nếu bạn điều khiển quái úp. Đặt 2 C4 lên 1 lá đối thủ điều khiển (lượt này đối thủ không thể gỡ C4 trên lá đó), hoặc 1 C4 lên 2 lá khác nhau. | Hành động "cài bom" của phe tấn công CS [KĐ] |
 | 5B11 | Bom Đã Được Cài Đặt | Phép Duy trì | — | Ở Standby Phase của bạn: đặt 1 C4 lên tối đa 2 lá đối thủ điều khiển đang có C4 ("đồng hồ đếm"). Lá này tự phá ở End Phase thứ 3 kể từ khi kích hoạt. | Câu thông báo "The bomb has been planted" trong CS [KĐ] |
 | 5B12 | Flash Mù Mắt | Phép Nhanh | — | Chọn 1 quái của đối thủ: lượt này nó không thể tấn công. Nếu nó có C4, vô hiệu thêm hiệu ứng của nó tới hết lượt. | Lựu đạn choáng (flashbang) trong CS [KĐ] |
@@ -83,9 +83,9 @@ Xem mục "Đã cân nhắc nhưng loại".
 | 5B22 | Tăng 2 Để Hôm Sau | Phép Nhanh · **Tag:** `500bro` `mixi` | — | 1 lần/lượt. Nếu lượt này một quái 500BRO của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc "Phòng Stream Của Tộc Trưởng", đặt thêm 1 Donate. **Liên kết 500BRO × Mixi.** | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] |
 | **5B-E1** | 500 Anh Em | Dung hợp L10 | 3000/2500 | 5 quái 500BRO (úp, qua "Vào Đội Hình!"). Khi được triệu hồi: đặt 1 C4 lên mỗi lá đối thủ điều khiển. 1 lần/lượt: phá tối đa 2 lá có từ 2 C4. | Tên 500Bros ("500 Brothers"), đội 5 người [N2] |
 | **5B-E2** | Người Mìn Phát Nổ | Dung hợp L6 | 2400/1800 | "Bomman — Người Mìn" + 1 quái úp. Mỗi khi một lá có C4 bị phá: gây 300 sát thương cho đối thủ (tối đa 900 mỗi lượt). | "Người Mìn" [N1][N6] |
-| **5B-E3** | Hai Caster Một Trận | Dung hợp L5 | 2000/2000 | 2 quái 500BRO. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn có thể bỏ 2 C4 trên các lá của đối thủ để vô hiệu hiệu ứng đó. | Cặp caster bình luận song song [N1] |
-| **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO. Lá này được tấn công quái thêm số lần bằng số quái có C4 đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
-| **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO. +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 C4 lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
+| **5B-E3** | Hai Caster Một Trận | Dung hợp L5 | 2000/2000 | 2 quái 500BRO (úp, qua "Vào Đội Hình!"). 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn có thể bỏ 2 C4 trên các lá của đối thủ để vô hiệu hiệu ứng đó. | Cặp caster bình luận song song [N1] |
+| **5B-E4** | Ace Năm Mạng | Dung hợp L7 | 2600/1500 | 3 quái 500BRO (úp, qua "Vào Đội Hình!"). Lá này được tấn công quái thêm số lần bằng số quái có C4 đối thủ điều khiển (tối đa thêm 2). Lá này không thể tấn công trực tiếp. | "Ace": một người hạ cả 5 đối thủ trong CS [KĐ] |
+| **5B-E5** | Đại Chiến Hai Thế Giới | Dung hợp L8 | 2700/2200 | 2+ quái 500BRO (úp, qua "Vào Đội Hình!"). +200 ATK cho mỗi nguyên liệu Xyz trên sân đối thủ (tối đa +1000). 1 lần/lượt: đặt 1 C4 lên 1 quái Xyz của đối thủ. | Trailer showmatch "ĐẠI CHIẾN 2 THẾ GIỚI" [N8] · 12 streamer hai nhóm ở Predator Fest 2023 [N9] |
 
 
 ### 1b. Mở rộng 500BRO (8 lá, theo các series trên kênh YouTube của Bomman [N10])

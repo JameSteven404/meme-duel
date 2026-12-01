@@ -234,9 +234,25 @@
     "atk": 1700,
     "def": 1000
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh: cần cảnh CS:GO trong game (Liquipedia, Fandom chặn bằng Cloudflare); không dùng mặt người.",
+   "origin": "Thuật ngữ CS \"Rush B\"; thumbnail CS Major trên kênh Bomman.",
+   "candidates": [
+    {
+     "file": "rush-b-khong-dung-1.webp",
+     "url": "https://i.ytimg.com/vi/tEJRj5cdWs0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=tEJRj5cdWs0",
+     "license": null,
+     "note": "Đã xem: thumbnail CS Major trên kênh Bomman: Bomman bên phải, tuyển thủ chuyên nghiệp ôm đầu. Không phải cảnh \"Rush B\" cụ thể; ảnh minh hoạ không khí CS.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 118176,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -302,9 +318,40 @@
     "atk": 1800,
     "def": 1000
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh: cần cảnh CS trong game hoặc ảnh sân khấu giải.",
+   "origin": "Highlight của Bomman.",
+   "candidates": [
+    {
+     "file": "clutch-1-danh-5-1.webp",
+     "url": "https://i.vietgiaitri.com/2020/12/5/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-f73-5421995.jpg",
+     "page": "https://vietgiaitri.com/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-20201205i5421995/",
+     "license": null,
+     "note": "Đã xem: thẻ trích dẫn Kenh14 \"Đây cũng là một trong số hàng tỷ những highlight mà tôi làm được\" của Bomman, Bomman áo đỏ trước camera stream.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoc-van-mau-cuc-di-vao-long-nguoi-cua-do-mixi-misthy-va-cac-hot-streamer-dinh-dam-da-la-fan-cung-chac-chan-phai-biet-20201205i5421995/",
+     "width": 620,
+     "height": 560,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 102128,
+     "dupOf": null
+    },
+    {
+     "file": "clutch-1-danh-5-2.webp",
+     "url": "https://i.ytimg.com/vi/DtduxznluGU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=DtduxznluGU",
+     "license": null,
+     "note": "Đã xem: thumbnail chỉ số \"3.22 K/D, 29-9\", Bomman bên trái.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 129784,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -739,9 +786,25 @@
     "kind": "trap",
     "subtype": "counter"
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh: cần ảnh bàn phân tích của 500Bros; ảnh ESL có người không nổi tiếng nên bỏ.",
+   "origin": "Series \"Phân tích demo\" của Bomman.",
+   "candidates": [
+    {
+     "file": "phan-tich-sau-tran-1.webp",
+     "url": "https://i.ytimg.com/vi/qOWp_5HQiJc/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=qOWp_5HQiJc",
+     "license": null,
+     "note": "Đã xem: thumbnail phân tích demo, Bomman và tuyển thủ chuyên nghiệp, bảng tỉ số 13-0.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 144614,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -760,9 +823,25 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh: cần cảnh bomb site trong CS.",
+   "origin": "Thumbnail CS Major trên kênh Bomman.",
+   "candidates": [
+    {
+     "file": "giu-site-1.webp",
+     "url": "https://i.ytimg.com/vi/-f3OK4Gcvgw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=-f3OK4Gcvgw",
+     "license": null,
+     "note": "Đã xem: thumbnail \"THUA NGƯỢC BẠC NHƯỢC\", Bomman đeo tai nghe, tuyển thủ CS Major. Ảnh minh hoạ trận CS, không phải cảnh giữ site cụ thể.",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 112040,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -929,9 +1008,25 @@
     "atk": 2000,
     "def": 2000
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh riêng: có thể dùng ảnh bàn caster Ao Làng (5B8).",
+   "origin": "Cặp caster bình luận.",
+   "candidates": [
+    {
+     "file": "hai-caster-mot-tran-1.webp",
+     "url": "https://i.vietgiaitri.com/2022/7/19/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-3d9-6549043.jpg",
+     "page": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "license": null,
+     "note": "Đã xem: hai bình luận viên LMHT Việt đứng tại bàn caster trên sân khấu giải; bài chú thích chung \"Bình luận viên Esports đang dần được công nhận\", không nêu tên.",
+     "seen": true,
+     "context": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
+     "width": 620,
+     "height": 413,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62416,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -955,9 +1050,25 @@
     "atk": 2600,
     "def": 1500
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "Chưa có ảnh: cần cảnh \"ACE\" trong CS.",
+   "origin": "Killfeed nhiều mạng trong một pha.",
+   "candidates": [
+    {
+     "file": "ace-nam-mang-1.webp",
+     "url": "https://i.ytimg.com/vi/Z2IqZF8VKyo/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Z2IqZF8VKyo",
+     "license": null,
+     "note": "Đã xem: thumbnail có killfeed năm dòng liên tiếp và huy hiệu MVP, Bomman áo xanh. Hợp ý \"ace\".",
+     "seen": true,
+     "context": "https://www.youtube.com/@Bomman/videos",
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 143078,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
