@@ -17,6 +17,7 @@ Việc lớn như hệ mới, đổi luật hay đổi giao diện lớn thì n�
 3. **Hiệu ứng phải viết được bằng định dạng dữ liệu**, xem mục 7 của [spec](docs/superpowers/specs/2026-12-01-meme-duel-design.md): trigger / action / condition / static. Nếu cần action mới thì ghi rõ trong PR.
 4. **Chỉ số theo ngân sách:** quái không hiệu ứng có ATK+DEF ≈ 450 × sao. Lá có hiệu ứng thì giảm chỉ số tương ứng, xem [`docs/balance/`](docs/balance/).
 5. **Cập nhật `meme-registry.md`** cho meme bạn vừa dùng.
+6. **Kèm ảnh luôn:** mỗi lá mới cần 1–3 ảnh ứng viên của đúng meme đó, đặt ở `public/cards/_candidates/<id-lá>-<n>.webp` (WebP, rộng 840px, ≤250KB), kèm link nguồn trong `manifest-<tên-file>.json` cùng thư mục. Ảnh được duyệt trên trang `images-review.html` rồi mới gắn chính thức.
 
 Hệ mới nên có khoảng 20 lá Main Deck và 5 lá Extra Deck, có lối chơi riêng, gắn với một kiểu triệu hồi chính, và có ít nhất 2 lá nối với hệ khác.
 
