@@ -393,4 +393,4 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án. | RP1 | Cần Cù Thì Bù Siêng Năng | Sinh Viên | expansion-03.md |
 | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | expansion-03.md |
 | Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | expansion-03.md |
-| Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] | CQ1 | Đông Như Concert Quốc Gia | Hội AE | expansion-03.md |
+| Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] | CQ1 | Concert quốc gia | Hội AE | expansion-03.md |
