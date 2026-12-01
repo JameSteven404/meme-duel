@@ -12,13 +12,13 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 
 ---
 
-## Hệ LIÊN MINH — tag `lol` (Triệu hồi Hiến tế bằng Token Lính + counter Vàng + Trang bị + "Gank")
+## Hệ LIÊN MINH — tag `lol` (Triệu hồi hiến tế bằng Token Lính + counter Vàng + Trang bị + "Gank")
 
 **Lối chơi:** một trận đấu trên Khe Nứt Triệu Hồi.
 - **5 vai là 5 nhánh**, mỗi nhánh một tag con: `top`, `jungle`, `mid`, `adc`, `support`.
 - **Farm:** Phép Sân "Khe Nứt Triệu Hồi" sinh **Token Lính** mỗi lượt. Quái LoL phá Token Lính thì nhận counter **Vàng** ("ăn lính").
 - **Lên đồ:** Phép Trang bị tốn Vàng.
-- **Lính làm vật tế:** Token Lính còn là vật tế để **Triệu hồi Hiến tế** các tướng 5–6 sao ("lính chặn đạn cho tướng").
+- **Lính làm vật tế:** Token Lính còn là vật tế để **Triệu hồi hiến tế** các tướng 5–6 sao ("lính chặn đạn cho tướng").
   - Khác Tổng Tài: Tổng Tài cướp quái đối thủ để tế; Liên Minh tự nuôi lính.
 - **Gank:** quái `jungle` nằm úp ("trong bụi"), rồi bật ra giữa Battle Phase.
 - **ff 15:** đầu hàng chiến thuật. Bỏ quái của mình để đổi lấy lá bài.
@@ -27,9 +27,9 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 **Thuộc tính:** Bóng tối (Khe Nứt) · **Tộc:** Tướng (Token Lính thuộc tộc Lính)
 
 **Luật hệ:**
-- **Token Lính:** L1 Đất, 300/300, tộc Lính. Không thể tấn công trực tiếp. Không thể làm nguyên liệu Link, và chỉ được tế để Triệu hồi Hiến tế quái LoL. Mỗi bên tối đa 3 Token Lính.
+- **Token Lính:** L1 Đất, 300/300, tộc Lính. Không thể tấn công trực tiếp. Không thể làm nguyên liệu Link, và chỉ được tế để triệu hồi hiến tế quái LoL. Mỗi bên tối đa 3 Token Lính.
 - **Vàng:** counter trên "Khe Nứt Triệu Hồi". Khi quái LoL của bạn phá một Token bằng chiến đấu (Token Lính hay Token bất kỳ của đối thủ): đặt 1 Vàng.
-- **Gank:** 1 lần/lượt, trong Battle Phase của bạn, có thể lật ngửa 1 quái `jungle` úp (không tính là Flip Summon). Nó được tấn công ngay và +500 ATK trong lần tấn công đó.
+- **Gank:** 1 lần/lượt, trong Battle Phase của bạn, có thể lật ngửa 1 quái `jungle` úp (không tính là triệu hồi lật). Nó được tấn công ngay và +500 ATK trong lần tấn công đó.
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
@@ -67,7 +67,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 
 ## Đường combo
 
-- **Farm rồi tế:** LL1 sinh 1 Token Lính mỗi lượt → tế 2 Token Triệu hồi Hiến tế LL20 Darius 6 sao → dunk reset.
+- **Farm rồi tế:** LL1 sinh 1 Token Lính mỗi lượt → tế 2 Token triệu hồi hiến tế LL20 Darius 6 sao → dunk reset.
 - **Gank:** úp LL13 Rengar ở Main Phase → Gank giữa Battle Phase, +800 ATK → phá xong lặn lại vào bụi, lượt sau gank tiếp.
 - **Lên đồ:** Vàng từ ăn lính → LL11 Đồ Doran; LL-E2 tiêu 3 Vàng để phá lá.
 - **ff 15:** đang thua thì bỏ cả sân để bốc 3 lá, lượt đó không nhận sát thương.
@@ -83,7 +83,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 
 | Action / khái niệm | Dùng cho | Ghi chú |
 |---|---|---|
-| `gank` (lật ngửa trong Battle Phase + tấn công ngay) | luật hệ, LL13, LL18 | Khác Flip Summon. |
+| `gank` (lật ngửa trong Battle Phase + tấn công ngay) | luật hệ, LL13, LL18 | Khác triệu hồi lật. |
 | `equipMonsterAsSpell` | LL22 | Trang bị quái như Phép. |
 | `tokenCap` theo tên | LL1, LL-E4 | Tối đa 3 Token Lính. |
 | condition `destroyedByBattleThisTurn` (đếm) | LL19, LL15 | Đếm số lần phá trong lượt. |
