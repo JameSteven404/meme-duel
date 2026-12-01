@@ -1,6 +1,6 @@
 # Meme Duel — Mở rộng 13: Hệ JoJo (bản nháp để duyệt)
 
-Ngày: 2026-12-01 · Phiên: jojo (expansion-13) · Tổng: **28 lá** (20 Main lõi + 3 Main liên kết + 5 Extra)
+Ngày: 2026-12-01 · Phiên: jojo (expansion-13) · Tổng: **37 lá** (20 Main lõi + 3 Main liên kết + 5 Extra; đợt 2: 8 Main + 1 Extra từ các Part khác)
 
 **Nguồn:**
 - Web search, xem [S1]–[S6] ở cuối file.
@@ -78,6 +78,22 @@ Ngày: 2026-12-01 · Phiên: jojo (expansion-13) · Tổng: **28 lá** (20 Main 
 | **JJ-E4** | Killer Queen Daisan no Bakudan: Bites the Dust | Link-3 ⚠ | 2300 ↖↗↓ | 1 người dùng + Stand gắn trên nó + 1 quái `jojo`. **Mỗi trận 1 lần**, ở End Phase của lượt đối thủ, nếu lá này đã ở trên sân từ đầu lượt đó: hiến tế 1 quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. Sau đó **"tua lại"**: triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này từ mộ; các quái đối thủ triệu hồi trong lượt này về tay, hoặc về Extra Deck. | "Killer Queen Daisan no Bakudan: Bites the Dust" của Kira [S3] |
 | **JJ-E5** | Gold Experience Requiem | Link-4 ⚠ | 3000 ↖↗↙↘ | 2+ quái, có ít nhất 1 Link `jojo`. 1 lần/lượt, Quick: khi đối thủ kích hoạt lá hay hiệu ứng chọn lá này, hoặc chọn quái ở ô mũi tên của nó chỉ tới, làm mục tiêu: vô hiệu việc đó, rồi xáo lá đó vào bộ ("ngươi sẽ không bao giờ chạm tới sự thật"). | Câu kết của Gold Experience Requiem: "You will never arrive at the truth" [S1] |
 
+## Đợt 2 — thêm các Part khác (Part 2, 4, 5, 6, 7)
+
+Cùng luật Union, Link và ゴ như trên. Hai lá JJ26 và JJ27 cho hệ JoJo **tự phản chính mình** (đấu gương JoJo vs JoJo) và chặn các hệ khoá kiểu "dừng thời gian".
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| JJ24 | My Name Is Yoshikage Kira | Q · `nguoi-dung` | L4 1400/1400 | Nếu lượt trước bạn không tấn công ("tôi chỉ muốn một cuộc sống yên bình"): ở Standby Phase của bạn, bốc 1 lá. Khi lá này mang JJ12 "Killer Queen Đã Chạm Vào Lá Đó": counter Bom được đặt lên tối đa 2 lá mỗi lượt. | Đoạn độc thoại "My name is Yoshikage Kira. I'm 33 years old…" (Part 4), thành copypasta [S7] |
+| JJ25 | Kars Đã Ngừng Suy Nghĩ | Bẫy Thường | — | Chọn 1 quái của đối thủ có ATK cao nhất sân: loại bỏ nó, úp mặt ("bay vào vũ trụ… và rồi hắn ngừng suy nghĩ"). Chỉ kích hoạt được khi LP bạn thấp hơn đối thủ. | Kars đóng băng trôi ngoài vũ trụ, lời dẫn "and then he stopped thinking" (Part 2) [S8] |
+| JJ26 | Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi | Bẫy Phản | — | Khi đối thủ kích hoạt lá hay hiệu ứng khiến bạn bỏ qua Phase, hoặc khiến bạn không thể kích hoạt lá hay hiệu ứng: vô hiệu việc đó và phá lá đó. | Polnareff kể "ta đang leo cầu thang mà tự nhiên lại ở dưới chân cầu thang" (Part 3, sau The World) [S1] |
+| JJ27 | Dojyaaa~n | Q · `stand` (Union) | L5 1800/1600 | **Khi trang bị:** người dùng +400 ATK. 1 lần/lượt, khi người dùng sắp bị phá: có thể thay vào đó gửi người dùng xuống mộ, rồi triệu hồi đặc biệt 1 quái cùng tên từ bộ và gắn lá này lên nó ("ta từ thế giới song song tới"). | Tiếng "Dojyaaa~n" khi D4C (Funny Valentine) đổi thế giới song song (Part 7) [S1] |
+| JJ28 | Đếm Số Nguyên Tố Để Bình Tĩnh | Phép Nhanh | — | Đặt 2 ゴ. Nếu sau đó trên sân của bạn có đúng 2, 3 hoặc 5 ゴ (số nguyên tố): bốc 1 lá. | Pucci đếm số nguyên tố "2, 3, 5, 7…" để giữ bình tĩnh (Part 6) [S1] |
+| JJ29 | Ichiban Yori No.2 | Q · `nguoi-dung` | L4 1600/1000 | Nếu bạn điều khiển quái khác có ATK cao hơn lá này: lá này +700 ATK, và đối thủ không thể chọn nó làm mục tiêu ("thà làm số 2 còn hơn số 1"). | Câu châm ngôn "Ichiban yori No.2" của Hol Horse (Part 3) [S1] |
+| JJ30 | Đây Là Mùi Vị Của Kẻ Nói Dối | Bẫy Thường | — | Xem tất cả lá úp trên sân đối thủ. Phá 1 lá Bẫy trong số đó. Nếu không có Bẫy nào, đối thủ bốc 1 lá. | Bucciarati liếm mồ hôi "This is the taste of a liar" (Part 5) [S1] |
+| JJ31 | Mày Vừa Nói Gì Về Tóc Tao? | Q · `nguoi-dung` | L4 1500/1300 | Khi lá này bị đối thủ chọn làm mục tiêu bằng hiệu ứng: lá này +1000 ATK tới hết lượt kế tiếp, và lượt này phải tấn công nếu có thể. | Josuke nổi điên khi bị chê kiểu tóc (Part 4) [S1] |
+| **JJ-E6** | Made in Heaven | Link-4 ⚠ | 2800 ↖↗↙↘ | 2+ quái, có ít nhất 1 Link `jojo`. Chỉ tấn công được khi có quái `nguoi-dung` ở ô mũi tên của nó chỉ tới. **Mỗi trận 1 lần**, ở Standby Phase của bạn ("thời gian tăng tốc"): bốc 2 lá và đặt 2 ゴ. Lượt đó bạn không thể Link Summon. | Stand "Made in Heaven" của Pucci tăng tốc thời gian (Part 6) [S1] |
+
 ---
 
 ## Cần balance xem kỹ (⚠)
@@ -90,6 +106,7 @@ Ngày: 2026-12-01 · Phiên: jojo (expansion-13) · Tổng: **28 lá** (20 Main 
 | JJ-E3 ZA WARUDO (bỏ Battle Phase đối thủ) | Kéo dài thêm 1 lượt sống, giống Q4 nhưng không cần LP thấp. | Chỉ dùng được khi điều khiển quái `nguoi-dung` ở ô mũi tên. |
 | JJ-E4 Bites the Dust | Tua lại cả lượt của đối thủ. | **Đã áp (balance):** dùng phương án không cần chụp trạng thái — hồi tối đa 3 quái bị phá + đẩy quái mới của đối thủ về tay/Extra. |
 | JJ9 ORA + JJ-E2 Star Platinum | Đánh nhiều lần, cộng thêm ゴ trừ ATK đối thủ, nên dễ dọn sân. | Chỉ tấn công nhiều lần vào quái (đã ghi). Có thể thêm: không gây sát thương xuyên giáp. |
+| JJ-E6 Made in Heaven (đợt 2) | Bốc 2 kèm 2 ゴ, nên dễ đẩy nhanh JJ20 và JJ14. | Giảm còn bốc 1 lá. |
 | JJ-E5 Requiem | Vô hiệu rồi xáo vào bộ, gần như không thể bị chọn làm mục tiêu. | Hạ xuống "chỉ hiệu ứng quái", hoặc cần bỏ 2 ゴ mỗi lần. |
 
 ## Cần engine (ngoài danh sách action ở mục 7)
@@ -128,7 +145,7 @@ Ví dụ dữ liệu theo mục 7 (JJ15):
 |---|---|
 | "To be continued" | Đã có Q4; chỉ làm lá liên kết JJ21. |
 | "Omae wa mou shindeiru" | Không phải JoJo; đã có N13. |
-| "Speedwagon lặng lẽ rút lui" | Hiệu ứng "về tay" trùng JJ4 NIGERUNDAYO; để dành cho đợt sau. |
+| "Speedwagon lặng lẽ rút lui" | Hiệu ứng "về tay" trùng JJ4 NIGERUNDAYO; đợt 2 cũng chưa làm. |
 | "Hinh hinh" (cười của Okuyasu) / "Hayato…" | Ít phổ biến bên ngoài fandom. |
 
 ## Nguồn
@@ -138,4 +155,6 @@ Ví dụ dữ liệu theo mục 7 (JJ15):
 - [S3] Know Your Meme, Is This a JoJo Reference?: https://knowyourmeme.com/memes/is-this-a-jojo-reference · CBR: https://www.cbr.com/is-this-a-jojo-reference-the-10-year-rise-of-animes-ultimate-weeb-meme/
 - [S4] JoJo Wiki, Road Roller: https://jojowiki.com/Road_Roller
 - [S5] Know Your Meme, Giorno's Theme / Giorno's Piano: https://knowyourmeme.com/memes/giornos-theme-giornos-piano · TV Tropes, Awesome Music (Awaken / Pillar Men): https://tvtropes.org/pmwiki/pmwiki.php/AwesomeMusic/JoJosBizarreAdventure
+- [S7] Know Your Meme, "My name is Yoshikage Kira" explained: https://knowyourmeme.com/editorials/guides/how-did-this-jojo-line-go-viral-my-name-is-yoshikage-kira-explained
+- [S8] TV Tropes, JoJo (Kars "stopped thinking"): https://www.tvtropes.org/pmwiki/pmwiki.php/JoJosBizarreAdventure/TropesAToB
 - [S6] Meme.com, JoJo's Bizarre Adventure (To Be Continued edits): https://meme.com/memes/jojos-bizarre-adventure
