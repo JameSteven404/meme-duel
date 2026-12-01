@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất **chưa áp**). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất đã áp ở 9a924a6). Thêm `docs/cards/expansion-25.md` (25 lá Giới Streamer Việt) và 500BRO đợt 2 5B23–5B29, 5B-E6 (đề xuất đã áp ở 35d8a9f). Thêm `docs/cards/expansion-32.md` (26 lá Minecraft MN; đề xuất **chưa áp**). Thêm `docs/cards/expansion-31.md` (25 lá CS; đề xuất **chưa áp**). Thêm `docs/cards/expansion-23.md` (25 lá Hallyu) và DD21–DD28 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -2583,6 +2583,92 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 23 — Hệ Hallyu
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Q L4 | 2500 | 2050 | -18% | Hơi yếu (−18%): lá mở hệ chỉ 1200/1000. Lên 1400/1000. | 2250 | -10% | ổn |
+| HL2 | Visual Của Nhóm | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| HL3 | Maknae On Top | Q L4 | 2500 | 2345 | -6% | Bản dedup (94–96). −6%, ổn. | 2345 | -6% | ổn |
+| HL4 | Main Vocal Lên Nốt Cao | Q L4 | 2500 | 2325 | -7% | — | 2325 | -7% | ổn |
+| HL5 | Main Dancer Nhảy Không Lệch Nhịp | Q L4 | 2500 | 2200 | -12% | — | 2200 | -12% | ổn |
+| HL6 | Bias Wrecker | Q L4 | 2500 | 2800 | +12% | Bản dedup (94–96). +12%, ổn. | 2800 | +12% | ổn |
+| HL7 | Oppa, Saranghae ♡ | Q L3 | 1900 | 2200 | +16% | +16%: đúng ngưỡng; cùng khuôn "tính là n sao" (GI17, CKG11 bản sửa), giữ. | 2200 | +16% | mạnh |
+| HL8 | Fan Cứng Cầm Que Cổ Vũ | Q L2 | 1300 | 1000 | -23% | Hơi yếu (−23%); lá bảo vệ 2 sao, giữ. | 1000 | -23% | yếu |
+| HL9 | Nam Phụ Tốt Bụng Luôn Thua | Q L4 | 2500 | 2790 | +12% | — | 2790 | +12% | ổn |
+| HL10 | Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Q L6 | 3400 | 3850 | +13% | — | 3850 | +13% | ổn |
+| HL11 | Lightstick | Phép equip | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| HL12 | Comeback! | Phép quickplay | 450 | 800 | +78% | Thăng hạng ở tốc độ Phép Nhanh, cả trong lượt đối thủ, không tốn gì (+78%). Đổi thành **Phép Thường**; quái Xyz mới không tấn công ở lượt được thăng hạng. Vẫn +30%: lá trụ của hệ, và là đường duy nhất lên hạng 6–7 (đã có "1 lá/lượt" nên Daesang cần 3 lượt). | 650 | +30% | mạnh |
+| HL13 | Showcase Debut | Phép normal | 500 | 600 | +20% | +20%: vẫn tốn 2 lá trên tay, có "1 lá/lượt"; theo dõi vì mở Xyz không cần quái trên sân. | 600 | +20% | mạnh |
+| HL14 | Đăng Fancam Dưới Mọi Bài Viết | Phép continuous | 650 | 720 | +11% | — | 720 | +11% | ổn |
+| HL15 | Fan Cứng Đi Vote Đến 3 Giờ Sáng | Phép normal | 500 | 600 | +20% | +20%: 2 nguyên liệu = 2 lần dùng hiệu ứng tháo (tìm bài, phá Phép/Bẫy); chấp nhận. | 600 | +20% | mạnh |
+| HL16 | Oppa Gangnam Style | Phép normal | 500 | 630 | +26% | +26%. +300 ATK chỉ cho quái Xyz được chọn, không cho cả hệ. | 450 | -10% | ổn |
+| HL17 | Xe Tải Từ Đâu Lao Ra | Bẫy normal | 550 | 135 | -75% | Rất yếu (−75%): mất 1000 LP cho 1 lần phá có điều kiện. Bỏ vế mất LP. Vẫn −30%: lá tech. | 385 | -30% | yếu |
+| HL18 | Mất Trí Nhớ Tập Cuối | Bẫy normal | 550 | 360 | -35% | Lá tech chống Xyz (−35%); giữ. | 360 | -35% | RẤT YẾU |
+| HL19 | Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래? | Phép normal | 500 | 270 | -46% | Bản dedup (94–96) rất yếu (−46%): đối thủ tự chọn có cho bạn bốc hay không. Thêm: nếu họ có tấn công thì bạn bốc 1. | 510 | +2% | ổn |
+| HL20 | Nắm Cổ Tay Kéo Đi | Bẫy normal | 550 | 300 | -45% | Yếu (−45%). Thêm: quái tấn công −500 ATK tới hết Damage Step. | 450 | -18% | yếu |
+| HL-E1 | Nhóm Tân Binh Debut | Xyz R4 | 4250 | 4000 | -6% | — | 4000 | -6% | ổn |
+| HL-E2 | Lên Top 1 Show Âm Nhạc | Xyz R5 | 5100 | 4500 | -12% | Nguyên liệu ghi "2 quái 5 sao" không giới hạn hệ: hệ khác (Lật Kèo có Uno Reverse, Gậy ông…) cũng gọi được, ngang "Bị lừa rồi" (R5). Hệ Hallyu không có quái 5 sao nên chỉ lên được bằng Comeback!. Chấp nhận; nếu muốn giữ riêng cho Hallyu thì ghi "chỉ triệu hồi bằng Comeback!" như Daesang. | 4500 | -12% | ổn |
+| HL-E3 | All-Kill Bảng Xếp Hạng | Xyz R6 | 5780 | 4500 | -22% | Thấp trên giấy (−22%) vì ngân sách hạng 6 tính theo 2 quái 6 sao; thực tế lên bằng Comeback! mang theo nguyên liệu cũ (thường 3–4). Giữ. "2 quái 6 sao" cũng không giới hạn hệ. | 4500 | -22% | yếu |
+| HL-E4 | Daesang — Đại Thưởng | Xyz R7 | 6460 | 5550 | -14% | −14%: ổn. Cần 3 lượt Comeback! liền (1 lá/lượt) và giữ được Xyz sống qua 3 lượt; phá 2 lá tốn 2 nguyên liệu. | 5550 | -14% | ổn |
+| HL-E5 | Lời Nguyền Năm Thứ 7 | Xyz R4 | 4250 | 3720 | -12% | — | 3720 | -12% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 23 — Hệ Hallyu</summary>
+
+- **HL1** 1200/1000 · gọi thêm 1 quái từ tay +350
+- **HL2** 1800/800 · quái Hallyu khác không bị chọn tấn công (thế công) +300
+- **HL3** 1500/1200 · lấy 1 lá từ mộ/Extra ×0.7 (khi bị tháo làm chi phí: về tay) +245
+- **HL4** 1600/1000 · tháo 1 nguyên liệu: đốt 500 ×1.5 +225
+- **HL5** 1700/700 · không bị phá do chiến đấu 1 lần/lượt ×0.6 (khi làm nguyên liệu Xyz Hallyu) +150
+- **HL6** 1600/1400 · gọi 1 quái từ bộ +600; trả 1 quái của mình về tay -100
+- **HL7** 1300/900 · tính là 4 sao cho Xyz Hallyu +200; 1 quái đối thủ không tấn công lượt này +250
+- **HL8** 400/400 · hy sinh thay Xyz Hallyu (từ tay hoặc sân) +400
+- **HL9** 1700/1500 · bốc 1 ×0.6 +240; tag chéo +100
+- **HL10** 2300/1800 · tế bằng 1 quái Xyz +100; tìm 1 lá từ bộ +450; tag chéo +100
+- **HL11** +500 ATK lâu dài +350; Xyz miễn Bẫy chọn mục tiêu +150
+- **HL12** thăng hạng Xyz +1, giữ nguyên liệu (= nâng 1 quái miễn phí) +800
+- **HL13** Xyz hạng 4 thẳng từ 2 quái trên tay +600
+- **HL14** 1 nguyên liệu Xyz ×2.4 (1 lần/lượt, khi đối thủ dùng Phép) +720
+- **HL15** 1 nguyên liệu Xyz ×2 +600
+- **HL16** +300 ATK tới hết lượt ×3 +270; 1 Xyz đánh mỗi quái đối thủ 1 lần ×0.6 +360
+- **HL17** phá 1 lá ×0.7 (quái ≥2000 vừa triệu hồi đặc biệt) +385; trả 1000 LP -250
+- **HL18** tháo hết nguyên liệu 1 Xyz đối thủ (~2) ×0.6 +360
+- **HL19** cho xem 1 quái -50; bốc 2 ×0.4 (đối thủ chọn không tấn công) +320
+- **HL20** chuyển mục tiêu tấn công sang quái thủ +300
+- **HL-E1** 2200/1800 · tìm 1 lá từ bộ ×2 +900
+- **HL-E2** 2500/2000 · phá 1 Phép/Bẫy ×2 +1000
+- **HL-E3** 2800/2200 · mọi quái đối thủ −500 tới hết lượt ×1.5 +450; không bị chọn làm mục tiêu ×0.5 (khi có ≥4 nguyên liệu) +150
+- **HL-E4** 3200/2500 · tháo 2: phá tối đa 2 lá +1100
+- **HL-E5** 2000/2000 · vào mộ: hồi sinh tối đa 2 quái Hallyu 4 sao ×0.8 +720
+
+</details>
+
+## Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| DD21 | Người Làm Công 打工人 | Q L4 | 2500 | 2838 | +14% | **Máy đào cho bộ Phong Ấn:** bộ Phong Ấn không bao giờ tấn công, nên Scale bốc 1 lá mỗi lượt miễn phí (+14%, nhưng lỗi combo). Scale: bốc 1 **rồi bỏ 1**. | 2651 | +6% | ổn |
+| DD22 | Văn Học Versailles 凡尔赛文学 | Q L4 | 2500 | 2664 | +7% | — | 2664 | +7% | ổn |
+| DD23 | Buông Xuôi 摆烂 | Q L3 | 1900 | 1260 | -34% | Yếu (−34%). 600/600 → 800/800. Vẫn −18%: lá Scale 1 phòng thủ khi đang thua; giữ. | 1560 | -18% | yếu |
+| DD24 | Sát Thủ Kem Que 雪糕刺客 | Q L4 | 2500 | 2585 | +3% | — | 2585 | +3% | ổn |
+| DD25 | Tuyệt Tuyệt Tử 绝绝子 | Phép quickplay | 450 | 365 | -19% | Hơi yếu (−19%); Phép Nhanh rẻ, giữ. | 365 | -19% | yếu |
+| DD26 | Phá Phòng Rồi 破防了 | Bẫy normal | 550 | 400 | -27% | Lá tech (−27%); giữ. | 400 | -27% | yếu |
+| DD27 | Lùi! Lùi! Lùi! 退！退！退！ | Bẫy normal | 550 | 385 | -30% | Lá tech chống gọi đông (−30%), cùng vai "Đừng tưởng bở" (LK-20); giữ. | 385 | -30% | yếu |
+| DD28 | Chết Xã Hội 社死 | Phép normal | 500 | 450 | -10% | Gần PN3 "Tam Giác Biết Tuốt" (đã ghi trong file); −10%, ổn. | 450 | -10% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28)</summary>
+
+- **DD21** 1500/1300 · Pendulum: bị phá thì về Extra Deck +200; bốc 1 ×0.75 (Scale: không tấn công thì bốc) +300; hồi 500 LP ×1.5 +188
+- **DD22** 1200/1600 · Pendulum: bị phá thì về Extra Deck +200; bốc 1 ×0.6 (Scale: cho xem quái 7+ sao) +240; +800 ATK lâu dài ×0.4 (tay ≥4 lá) +224
+- **DD23** 600/600 · Pendulum: bị phá thì về Extra Deck +200; không bị phá bởi hiệu ứng ×0.4 (Scale: khi đang thua, quái thủ) +160; bị phá: mỗi người bỏ 1 lá +0
+- **DD24** 1700/500 · Pendulum: bị phá thì về Extra Deck +200; đốt 300 ×0.75 (Scale: khi đối thủ hồi LP) +135; đốt 1000 ×0.5 (chết trong chiến đấu) +300
+- **DD25** +800 ATK tới hết lượt +240; không bị phá do chiến đấu 1 lần/lượt ×0.5 (nếu là rep cuối) +125
+- **DD26** DEF quái thủ đối thủ về 0 + đổi sang thế công +400
+- **DD27** trả quái thứ 2+ vừa triệu hồi đặc biệt (quái Extra = xoá) ×0.7 +385
+- **DD28** xem tay đối thủ +150; cấm 1 tên Phép/Bẫy trên tay đối thủ tới hết lượt kế +300
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -2635,5 +2721,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -16% | 5 → 4 | 3 |
 | Mở rộng 32 — Hệ Minecraft (MN) | 26 | -9% | 10 → 7 | 8 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 12 → 7 | 8 |
+| Mở rộng 23 — Hệ Hallyu | 25 | -3% | 12 → 9 | 6 |
+| Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -11% | 4 → 4 | 2 |
 
-Tổng: 1049 lá.
+Tổng: 1082 lá.
