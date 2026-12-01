@@ -95,7 +95,7 @@ Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chư
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| HY23 | Cảnh Nguyên Ngủ Gật | Q `hsr` | L6 2400/2000 | Lá này không thể tấn công ở lượt nó được triệu hồi ("đang ngủ"). Lá này +300 ATK cho mỗi Sức Bền trên sân của bạn, tối đa +1800. | "Sleeping Jing Yuan": https://www.pinterest.com/pin/828873506459185775/ |
+| HY23 | Cảnh Nguyên Ngủ Gật | Q `hsr` | L6 2400/2000 | Lá này không thể tấn công ở lượt nó được triệu hồi ("đang ngủ"). Lá này +200 ATK cho mỗi Sức Bền trên sân của bạn, tối đa +1200. | "Sleeping Jing Yuan": https://www.pinterest.com/pin/828873506459185775/ |
 | HY24 | Blade | Q `hsr` | L5 2200/1000 | 1 lần/lượt: trả 1000 LP; lá này +1000 ATK tới hết lượt. Khi LP bạn từ 2000 trở xuống, lá này không bị phá bởi chiến đấu. | "GMFU MEME HSR Blade": https://www.pinterest.com/pin/1013309984891465472/ |
 | HY25 | Topaz Và Numby | Q `hsr` | L4 1500/1200 | Khi được triệu hồi: triệu hồi 1 "Token Numby" (Tuner, L1 500/500, heo vàng) lên sân của bạn. | "Topaz and Numby Art": https://www.pinterest.com/pin/683421312231536802/ |
 | HY26 | Ruan Mei | Q `hsr` | L4 1200/1600 | Quái Synchro HoYo được Synchro Summon khi lá này đang trên sân, hoặc bằng lá này làm nguyên liệu: +500 ATK. | "RUAN MEI": https://www.pinterest.com/pin/688558230563820462/ |
