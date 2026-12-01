@@ -56,6 +56,19 @@ assert.equal(e.day.duelLikes, G.EARN.duelCapPerDay, 'trần Like/ngày từ tr�
 for (let i = 0; i < 5; i++) G.earnMission(e);
 assert.equal(e.day.missions, 3);
 
+// bộ khởi đầu: đủ 40 lá Main, không UR, nhận 1 lần
+for (const tag of ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot', 'meo', 'sinh-vien', 'tong-tai']) {
+  const d = G.starterDeck(cat, tag);
+  const byId = new Map(cat.map((c) => [c.id, c]));
+  const ex = (c) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');
+  const main = [...d].filter(([id]) => !ex(byId.get(id))).reduce((a, [, n]) => a + n, 0);
+  assert.equal(main, G.STARTER_MAIN, 'bộ khởi đầu đủ 40: ' + tag);
+  assert.ok([...d.keys()].every((id) => byId.get(id).rarity !== 'UR'), 'không UR: ' + tag);
+}
+const st = G.fresh();
+assert.ok(G.claimStarter(st, cat, 'toang'));
+assert.ok(!G.claimStarter(st, cat, 'ai-hoi'), 'chỉ nhận 1 lần');
+
 // xuất / nhập
 assert.deepEqual(G.parseSave(JSON.stringify(t)).cards, t.cards);
 assert.throws(() => G.parseSave('{"v":1,"likes":-5,"dust":0,"cards":{}}'));

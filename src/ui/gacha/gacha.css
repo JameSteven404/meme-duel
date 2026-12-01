@@ -26,6 +26,9 @@
 .ga-tabs button.is-on { color: var(--text); border-bottom-color: var(--gold); }
 .ga-earn { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; margin-bottom: 14px; }
 .ga-earn > span { color: var(--muted); font-size: 13px; margin-right: 6px; }
+.ga-starter { padding: 14px 16px; margin-bottom: 14px; border-color: var(--gold); }
+.ga-starter p { margin: 4px 0 10px; }
+.ga-starter .btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .ga h2 { font-size: 22px; margin: 22px 0 10px; }
 .ga-note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
 

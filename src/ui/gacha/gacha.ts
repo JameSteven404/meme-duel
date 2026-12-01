@@ -90,6 +90,37 @@ export interface SaveData {
   day: { date: string; duelLikes: number; missions: number; firstWin: boolean };
   /** Lịch sử ngắn để kiểm chứng tỉ lệ khi chơi thử. */
   opened: number;
+  /** Tag hệ đã nhận bộ khởi đầu (mỗi người 1 lần). */
+  starter?: string;
+}
+
+// ─────────── Bộ khởi đầu (DESIGN.md mục 4a) ───────────
+export const STARTER_MAIN = 40;
+const STARTER_COPIES: Record<Rarity, number> = { N: 3, R: 2, SR: 1, UR: 0 };
+const isExtra = (c: GachaCard) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');
+
+/** Bộ 40 lá Main + Extra không UR của 1 hệ: N ×3, R ×2, SR ×1, lấy bậc thấp trước tới khi đủ 40. Không có UR để gacha vẫn còn ý nghĩa. */
+export function starterDeck(catalog: GachaCard[], tag: string): Map<string, number> {
+  const pool = catalog.filter((c) => c.tags.includes(tag) && c.rarity !== 'UR');
+  const order: Rarity[] = ['N', 'R', 'SR'];
+  const deck = new Map<string, number>();
+  let main = 0;
+  for (const r of order) for (const c of pool.filter((x) => x.rarity === r && !isExtra(x))) {
+    if (main >= STARTER_MAIN) break;
+    const n = Math.min(STARTER_COPIES[r], STARTER_MAIN - main);
+    deck.set(c.id, n);
+    main += n;
+  }
+  for (const c of pool.filter(isExtra)) deck.set(c.id, 1);
+  return deck;
+}
+
+/** Nhận bộ khởi đầu. Trả false nếu đã nhận rồi. */
+export function claimStarter(s: SaveData, catalog: GachaCard[], tag: string): boolean {
+  if (s.starter) return false;
+  for (const [id, n] of starterDeck(catalog, tag)) add(s, id, 'base', n);
+  s.starter = tag;
+  return true;
 }
 
 export const today = () => new Date().toISOString().slice(0, 10);

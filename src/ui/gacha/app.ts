@@ -82,7 +82,13 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
     const el = sec('shop');
     const sinceUR = G.PITY_UR - s.pity.sinceUR;
     const sinceSR = G.PITY_SR - s.pity.sinceSR;
-    el.innerHTML = `
+    const starter = s.starter ? '' : `
+      <div class="ga-starter panel">
+        <b class="meme-title" style="font-size:20px">Chọn bộ khởi đầu</b>
+        <p class="ga-note">Người mới nhận miễn phí 1 bộ 40 lá của 1 hệ (lá N, R, SR; không có UR) để xây bộ và vào trận ngay. Chỉ chọn được 1 lần.</p>
+        <div class="btns">${G.PACKS.filter((p) => p.id.startsWith('he:')).map((p) => `<button class="btn btn--sm" data-starter="${p.id.slice(3)}">${esc(p.name.replace(/^Hệ /, ''))}</button>`).join('')}</div>
+      </div>`;
+    el.innerHTML = `${starter}
       <div class="ga-earn panel">
         <span>Nhận Like khi chơi (giả lập):</span>
         <button class="btn btn--sm" data-earn="win">Thắng trận +${G.EARN.win}</button>
@@ -167,6 +173,17 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[]): void {
     if (open) openOne(G.PACKS.find((p) => p.id === open)!);
     if (ten) openTen(G.PACKS.find((p) => p.id === ten)!);
     if (t.closest('[data-act="rates"]')) { e.preventDefault(); showRates(); }
+    const tag = t.closest<HTMLElement>('[data-starter]')?.dataset.starter;
+    if (tag) {
+      const name = G.PACKS.find((p) => p.id === 'he:' + tag)!.name;
+      const deck = G.starterDeck(catalog, tag);
+      const n = [...deck.values()].reduce((a, b) => a + b, 0);
+      if (confirm(`Nhận bộ khởi đầu ${name}: ${n} lá (${deck.size} lá khác nhau)? Chỉ chọn được 1 lần.`) && G.claimStarter(s, catalog, tag)) {
+        persist();
+        toast(`Đã nhận bộ ${name}. Xem ở Bộ sưu tập.`);
+        render();
+      }
+    }
     if (earn) {
       const got = earn === 'mission' ? G.earnMission(s) : G.earnDuel(s, earn === 'win');
       persist();

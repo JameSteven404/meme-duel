@@ -9,7 +9,7 @@ Ngày: 2026-12-01 · Phiên: gacha · Nghiên cứu: `RESEARCH.md` · Prototype:
 Mọi chế độ chỉ dùng lá đã mở hoặc đã tạo. Hệ quả cần làm khi nối vào trò chơi:
 - Spec mục 10 (xây bộ tự do) phải sửa theo quyết định này. Phiên gacha không sửa spec; việc này để phiên sở hữu spec làm.
 - Màn Xây bộ (`design/deck.html`) cần lọc theo bộ sưu tập và giới hạn số bản theo số đã có.
-- Người mới cần đủ lá để ghép một bộ 40 lá ngay. 1000 Like ban đầu = 10 pack = 80 lá ngẫu nhiên, có thể chưa đủ một hệ. Đề xuất (chưa chốt): tặng thêm 1 bộ khởi đầu theo hệ người chơi chọn.
+- Người mới cần đủ lá để ghép một bộ 40 lá ngay, nên có **bộ khởi đầu** (mục 4a, đã chốt).
 - Vì bộ sưu tập nằm ở localStorage nên đây là luật danh dự giữa bạn bè, không chống gian lận được.
 
 Ba phương án đã đưa ra để chọn:
@@ -92,6 +92,13 @@ Secret Pack kiểu Master Duel (mở khoá 24 giờ): **để ngoài v1**. Pack 
 Chơi đều ~1 giờ/ngày được khoảng 300 Like = 3 pack. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
 Chưa làm: danh sách nhiệm vụ cụ thể (cần engine phát event), chống gian lận (không thể khi không có backend).
+
+### 4a. Bộ khởi đầu (người dùng duyệt 2026-12-01)
+
+- Lần đầu vào cửa hàng, người chơi chọn 1 trong 9 hệ (Ai Hỏi, Lật Kèo, Cà Khịa, Toang, Hội Anh Em, Brainrot, Mèo Meme, Sinh Viên, Tổng Tài). Chỉ chọn 1 lần, nhận cùng 1000 Like ban đầu.
+- Nội dung (`starterDeck()` trong `src/ui/gacha/gacha.ts`): lá Main của hệ, lấy bậc thấp trước, N ×3, R ×2, SR ×1, tới khi đủ đúng 40 lá; cộng 1 bản mỗi lá Extra Deck không phải UR. **Không có UR**, để mở pack vẫn có ý nghĩa.
+- Bộ khởi đầu chơi được ngay, nhưng chưa tối ưu: người chơi mở pack hệ đó để có UR và thêm bản SR.
+- Lá trung lập chưa được tính vào bộ khởi đầu. Nếu bộ của hệ nào thiếu lá nối (Tuner, nguyên liệu Link…), có thể thêm vài lá trung lập sau khi chạy thử với engine.
 
 ## 5. Chế tạo: Bụi Meme ✨
 
