@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất **chưa áp**). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1857,6 +1857,94 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 15 — Hệ One Piece (đợt 2: OP24–OP30)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| OP24 | Bệnh "Không Thể Vào Hòn Đảo Này" | Bẫy counter | 500 | 325 | -35% | Lá tech (−35%) chống Phép Sân; giữ. | 325 | -35% | RẤT YẾU |
+| OP25 | Binks' Sake | Phép continuous | 650 | 720 | +11% | +11%. Mang tag `vocaloid` + `bai-hat` nên tính là bài hát thứ 3 cho "Liên khúc" của Vocaloid và nhận Nhịp từ Hachune/Len; hợp lệ, không thấy combo lố. | 720 | +11% | ổn |
+| OP26 | Zoro Ngủ Trưa | Q L4 | 2500 | 2930 | +17% | Tường thủ bất tử trong chiến đấu rồi phản đòn (+17%). DEF 1900 → 1500. | 2730 | +9% | ổn |
+| OP27 | Kizaru "Ôi, Đáng Sợ Quá~" | Q L6 | 3400 | 3400 | 0% | **Vế thừa:** quái vốn đã tấn công được ngay lượt được triệu hồi (trừ lượt 1), nên "nhanh như ánh sáng" không làm gì. Đổi thành: "Khi được triệu hồi: quái đối thủ mang Truy nã −500 ATK tới hết lượt". Không phải hard counter: chỉ là quái 6 sao cần tế + bốc ~1 lá khi phá được quái có Truy nã; không chặn được máy Truy nã hay Gear của One Piece. Ngoài One Piece thì gần như quái thường. | 3580 | +5% | ổn |
+| OP28 | Rượu Kết Nghĩa Ba Anh Em | Phép normal | 500 | 800 | +60% | Tìm 2 lá từ 1 lá (+60%), cùng khuôn "Mãi đỉnh"/"Hôn Ước Từ Nhỏ" đã thêm chi phí. Thêm: bỏ 1 lá. (Nhánh hồi sinh Sabo bỏ qua điều kiện: nhớ quái gọi kiểu này không được hồi sinh lại, như PJ12.) | 500 | 0% | ổn |
+| OP29 | Robin, SAY YOU WANT TO LIVE!!! | Phép quickplay | 450 | 810 | +80% | Phép Nhanh vừa hồi sinh vừa bảo vệ cả sân (+80%). Bỏ vế "không bị phá bởi hiệu ứng của đối thủ". | 510 | +13% | ổn |
+| OP30 | Gear 5 Mắt Lồi | Phép quickplay | 450 | 350 | -22% | Hơi yếu (−22%) vì cần Gear 5; lá hỗ trợ trùm, giữ. | 350 | -22% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 15 — Hệ One Piece (đợt 2: OP24–OP30)</summary>
+
+- **OP24** vô hiệu + phá Phép Sân ×0.3 (đối thủ phải có Phép Sân) +165; bốc 1 ×0.4 (có lá Usopp) +160
+- **OP25** 1 Nhịp ×3 +450; mỗi ô nhịp: hồi 300 × thành viên (~2) +150; Brook miễn phá bởi hiệu ứng đối thủ ×0.3 +120
+- **OP26** 1300/1900 · thế thủ không chết do chiến đấu +400; +800 ATK lâu dài ×0.5 (sau khi bị đánh, tới hết lượt sau) +280
+- **OP27** 2300/1800 · "tấn công ngay lượt được triệu hồi" — luật gốc đã cho phép +0; bốc 1 mỗi 2 Truy nã trên quái bị phá ×0.5 +200
+- **OP28** tìm 2 lá từ bộ +900; lượt này Extra chỉ ra quái one-piece -100
+- **OP29** hồi sinh 1 ×0.6 (cần Robin trong mộ) +270; +300 ATK cho cả hệ +240; cả băng miễn phá bởi hiệu ứng 1 lượt +300
+- **OP30** 1 quái: không tấn công, vô hiệu, ATK 0 (1 lượt) ×0.5 (cần Gear 5 trên sân) +350
+
+</details>
+
+## Mở rộng 26 — Hệ Thỏ Bảy Màu
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| TB1 | Thỏ Bảy Màu | Q L3 | 1900 | 2525 | +33% | Máy tìm Bẫy mỗi lượt trên quái 3 sao (+33%). Chỉ tìm "khi được triệu hồi"; 1200/1000 → 1000/1000. | 2100 | +11% | ổn |
+| TB2 | Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ | Bẫy counter | 500 | 495 | -1% | Đúng ngân sách (−1%). Chuyển sang lá đối thủ là chuẩn của kiểu bẫy này và gần trùng hiệu ứng PN2 "Đỡ Đòn Đẩy Hướng" (expansion-02) → để phiên dedup xét; không cần giới hạn "chỉ lá của bạn". | 495 | -1% | ổn |
+| TB3 | Nói Lại Xem Nào | Bẫy counter | 500 | 525 | +5% | +5%. Khác TN15 (đã thêm chi phí 1000 LP): nhánh (a) cho đối thủ lấy lại lá nên yếu hơn vô hiệu thường; đối thủ luôn chọn nhánh rẻ hơn. Giữ. | 525 | +5% | ổn |
+| TB4 | Đáng Ăn Đòn | Bẫy normal | 550 | 585 | +6% | — | 585 | +6% | ổn |
+| TB5 | Tôi Ghi Nhận Sự Nỗ Lực Của Em | Bẫy counter | 500 | 750 | +50% | Bốc 1 + 2 Like mỗi lần đối thủ ra Extra Deck (rất thường xuyên) và còn khoá tấn công (+50%). Bỏ vế "không thể tấn công". | 550 | +10% | ổn |
+| TB6 | Muốn Bùng Cháy | Phép quickplay | 450 | 415 | -8% | — | 415 | -8% | ổn |
+| TB7 | Chị Xô | Q L4 | 2500 | 2900 | +16% | DEF 1400 → 1100 (+16%). | 2750 | +10% | ổn |
+| TB8 | Thỏ Bảy Màu Thần Bài Miền Tây | Q L4 | 2500 | 2331 | -7% | Mang tag `brainrot` nên "Thuật Toán Đề Xuất" cho ngửa chắc → bốc 1 mỗi lượt miễn phí (đào cho bộ Phong Ấn), cùng lỗi HY9. Ngửa: bốc 1 **rồi bỏ 1** + 1 Like. | 2200 | -12% | ổn |
+| TB9 | Thỏ Bảy Màu Làm Giang Hồ | Q L4 | 2500 | 2552 | +2% | — | 2552 | +2% | ổn |
+| TB10 | Thỏ Bảy Màu — Timeline Của Tôi Có Gì? | Nghi lễ L6 | 3825 | 4065 | +6% | — | 4065 | +6% | ổn |
+| TB11 | Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn | Nghi lễ L8 | 4505 | 5050 | +12% | Cướp mỗi lượt, và vì quái bị cướp đổi tộc thành Nhân Vật Truyện Tranh nên làm nguyên liệu TB-E4 hoặc tế cho Nghi lễ được = xoá vĩnh viễn (lỗi "Trà xanh" v1). Quái bị cướp không bị tế, không làm nguyên liệu. | 4750 | +5% | ổn |
+| TB12 | Gọi Vốn Làm Phim Hoạt Hình | Phép continuous | 650 | 830 | +28% | Máy bốc bài của hệ (+28%). Bốc 1 cần 4 Like. | 680 | +5% | ổn |
+| TB13 | Xuất Bản Sách | Phép ritual | 700 | 600 | -14% | Tỉ lệ 2 Like = 1 sao và trần "tối đa nửa số sao" khớp luật Điểm của ACN (đã chỉnh) → thống nhất, giữ. | 600 | -14% | ổn |
+| TB14 | Chiến Tranh Cầu Cá | Phép normal | 500 | 350 | -30% | Hơi yếu (−30%): đối thủ chọn quái của họ nên thường thua; giữ. | 350 | -30% | yếu |
+| TB15 | Quỳnh Aka | Q L4 | 2500 | 3095 | +24% | Tự gọi token để kích +500 cho chính nó (+24%). 1500/1500 → 1400/1100. | 2795 | +12% | ổn |
+| TB16 | Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới | Q L2 | 1300 | 1496 | +15% | Điểm ổn (+15%) nhưng nếu sống 6 lượt là 3200 ATK miễn mọi hiệu ứng đối thủ = chỉ đánh chết được bằng chiến đấu. Đổi vế cuối: từ 3000 ATK chỉ "không bị chọn làm mục tiêu bởi hiệu ứng của đối thủ" (vẫn bị phá hàng loạt). | 1466 | +13% | ổn |
+| TB17 | Nhật Kí Mèo Mốc | Q L3 | 1900 | 1675 | -12% | — | 1675 | -12% | ổn |
+| TB18 | Vàng Và Xám | Q L4 | 2500 | 2860 | +14% | Đúng ngưỡng (+14%); là máy đốt nhỏ ghép được với Cà Khịa; theo dõi. | 2860 | +14% | ổn |
+| TB19 | Én Quên Não | Q L2 | 1300 | 1325 | +2% | — | 1325 | +2% | ổn |
+| TB20 | Hổ Tên Thỏ, Thỏ Tên Hổ | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%). Rủi ro combo như "Giọng Trầm Bất Thường": mượn tên làm nguyên liệu chỉ định ("Thì?" cho "Thì? :)", "Uno Reverse" cho Lật Kèo Vương) hoặc làm hỏng điều kiện tag/thuộc tính của hệ khác trong 1 lượt. Theo dõi. | 300 | -33% | RẤT YẾU |
+| TB21 | Ai Rồi Cũng Khác | Phép continuous | 650 | 1725 | +165% | **Khoá cộng dồn:** mỗi lượt thêm 1 quái mất hiệu ứng vĩnh viễn (+165%). Bỏ lựa chọn "biến thành quái Thường"; giữ đổi thuộc tính/tộc (vẫn đủ để phá điều kiện của hệ khác, như quái Nước của One Piece). Sau sửa −19%; đổi tộc/thuộc tính lâu dài vẫn là khoá mềm với hệ dựa thuộc tính — theo dõi. | 525 | -19% | yếu |
+| TB22 | Crossover Hai Fanpage | Phép fusion | 700 | 490 | -30% | Lá trụ (−30%); Dung hợp của hệ cố ý không thưởng nhiều. Giữ. | 490 | -30% | yếu |
+| TB-E1 | Thỏ Bảy Màu Và Én Xanh | Fusion L6 | 3812 | 4030 | +6% | — | 4030 | +6% | ổn |
+| TB-E2 | Quỳnh Aka Và Củ Cải | Fusion L5 | 4985 | 3740 | -25% | Yếu trên giấy (−25%) do nguyên liệu chỉ định đích danh làm ngân sách cao; giữ. | 3740 | -25% | yếu |
+| TB-E3 | Chị Đậu Đỏ Và Anh Đậu Xanh | Fusion L5 | 3812 | 3460 | -9% | — | 3460 | -9% | ổn |
+| TB-E4 | Hội Fanpage Truyện Tranh Việt | Link-3 | 3300 | 3570 | +8% | — | 3570 | +8% | ổn |
+| TB-E5 | Mèo Mốc Và Đồng Bọn | Xyz R3 | 3230 | 3215 | 0% | — | 3215 | 0% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 26 — Hệ Thỏ Bảy Màu</summary>
+
+- **TB1** 1200/1000 · 2 Like +150; tìm 1 lá từ bộ ×1.5 (1 lần/lượt, mọi lượt) +675
+- **TB2** đổi mục tiêu hiệu ứng, kể cả sang lá đối thủ ×0.7 +420; 1 Like +75
+- **TB3** đối thủ chọn: tự vô hiệu + lấy lại lá / bạn bốc 2 → ≈ vô hiệu mềm +450; 1 Like +75
+- **TB4** +1000 ATK tới hết lượt +300; thêm 1 đòn vào quái đó ×0.7 +210; 1 Like +75
+- **TB5** bốc 1 +400; 2 Like +150; quái Extra vừa ra không tấn công lượt này +200
+- **TB6** +800 ATK tới hết lượt +240; không bị phá do chiến đấu 1 lần/lượt ×0.7 +175
+- **TB7** 1600/1400 · đỡ đòn/hiệu ứng thay quái Thỏ khác ×1.5 +450; 2 Like +150
+- **TB8** 1500/1200 · đồng xu: bốc 1 + 1 Like / bỏ 1 lá ×1.5 +131; tag chéo +100
+- **TB9** 1800/800 · đốt 700 ×0.6 (phá quái trong chiến đấu, 300 + 100/Like) +252; tag chéo +100
+- **TB10** 2400/2000 · lấy 1 lá từ mộ/Extra +350; +300 ATK lâu dài ×1.5 +315
+- **TB11** 2800/2400 · cướp quái tới hết lượt ×1.5 +750; quái cướp thành `truyen-tranh`: làm nguyên liệu TB-E4 / tế = xoá vĩnh viễn +300
+- **TB12** 1 Like ×4 +300; bỏ 3 Like: bốc 1 ×2 +350; 10 Like: gọi Nghi lễ bỏ qua điều kiện ×0.3 +180
+- **TB13** Nghi lễ +400; 2 Like thay 1 sao (tối đa nửa) +200
+- **TB14** phá 1 lá ×0.5 (đối thủ tự chọn quái để so) +275; 2 Like ×0.5 +75
+- **TB15** 1500/1500 · đổi ATK/DEF 1 quái 1 lượt ×1.5 +450; tự gọi Token Củ Cải +150; +500 ATK lâu dài ×0.7 +245
+- **TB16** 800/600 · +800 ATK lâu dài ×0.6 (+400/Standby, ~2 lượt sống) +336; từ 3000 ATK: miễn hiệu ứng đối thủ ×0.1 +60
+- **TB17** 1000/1000 · 1 Like ×1 +75; tag chéo +100
+- **TB18** 1400/1800 · đổi ATK/DEF chính nó ×1 +200; đốt 200 ×3 (khi ATK > DEF, mỗi lần đối thủ kích hoạt) +360
+- **TB19** 600/400 · vô hiệu hiệu ứng 1 quái tới hết lượt ×1.5 +525
+- **TB20** đổi tên/thuộc tính/tộc 2 quái 1 lượt +300
+- **TB21** biến 1 quái thành quái Thường lâu dài (cộng dồn mỗi lượt) ×3 +1500; 1 Like ×3 +225
+- **TB22** Dung hợp +400; 2 Like ×0.6 +90
+- **TB-E1** 2300/2000 · kích hoạt 1 Bẫy cau-che từ tay ×1.5 +450; lấy 1 lá từ mộ/Extra ×0.8 +280
+- **TB-E2** 2100/1900 · không chết do chiến đấu khi có Củ Cải ×0.6 +240; đổi ATK/DEF 1 quái đối thủ ×1.5 +450
+- **TB-E3** 1800/2200 · +400/Standby Đậu Đỏ đã qua (~2, tối đa +2000) +560
+- **TB-E4** 2400/LINK · quái được chỉ tới +300/fanpage (~3) +720; bỏ 2 Like: tìm 1 Bẫy cau-che ×1.5 +450
+- **TB-E5** 1900/1500 · tách: 2 Like + bốc 1 nếu là quái meo ×1.5 +465; tag chéo +100
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1894,5 +1982,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 19 — Hệ HoYoverse | 27 | +1% | 6 → 4 | 7 |
 | Mở rộng 20 — Hệ Lướt Reels | 27 | -5% | 12 → 10 | 3 |
 | Mở rộng 21 — Hệ Bóng Đá Việt | 25 | -10% | 12 → 7 | 7 |
+| Mở rộng 15 — Hệ One Piece (đợt 2: OP24–OP30) | 7 | -3% | 5 → 2 | 4 |
+| Mở rộng 26 — Hệ Thỏ Bảy Màu | 27 | -3% | 10 → 5 | 9 |
 
-Tổng: 761 lá.
+Tổng: 795 lá.
