@@ -711,6 +711,41 @@ Tên lá và cột "Meme gốc" không đổi. Registry đổi hệ của 26 lá
 
 **Tên NG8 "Thắng Ngọt Sybau": đã chốt giữ.** Theo phiên card-expansion chuyển lại ngày 2026-12-01, người dùng quyết giữ tên này. Lưu ý về nghĩa của "sybau" đã nêu ở lượt 31.
 
+## Lượt cuối — quét toàn kho sau khi đóng băng (mốc af71274)
+
+Lúc quét, 12 file `docs/cards` (01–08, 17, 21, 32, ce1) đang được phiên khác sửa, chưa commit. Lượt này chỉ quét bản **đã commit**.
+
+**Nhất quán**
+- 34 file, **1341 dòng lá**; registry **1341 dòng**, khớp từng cặp (file, tên). Không id nào trùng trong registry. Đã sửa 3 ô meme cũ (CK-01, JJ16, 5B21).
+- Mã lá trong file: chỉ `card-list-v1.md` và `expansion-01.md` dùng mã số trần hoặc E1–E5 lặp theo từng mục; registry gắn tiền tố nên id vẫn duy nhất. Các file khác không trùng mã với nhau.
+- `NUMBERS.md`: đủ 01–32 và ce1, không thiếu, không thừa file. Hai ô mô tả đã cũ: số 25 còn ghi "Streamer / Gamer Việt (giữ chỗ)" (nay là Giới Streamer Việt); số 32 còn ghi "Minecraft (hệ riêng…)" (nay là Hệ Khối phần 2).
+- Bộ đọc của game (`design/data/catalog-md.ts`): 0 dòng không đọc được, nhưng chỉ ra **1340 lá** (xem lỗi A).
+- Tag: `ngot` chỉ còn ở hệ Ngọt (expansion-07, ce1); 5 lá đồ ngọt mang `do-ngot`; `banh-keo` không còn lá nào mang hay gọi. Mọi token được nhắc đều có lá tạo. 39 tham chiếu "mã + tên" đều đúng (OP25 gọi OP9 bằng bí danh "Brook" mà OP9 tự khai).
+
+**Lỗi cần sửa (không phải cặp trùng)**
+
+| Lỗi | Lá | Mô tả | Đề xuất | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|
+| A | CK-01 "Thì?" và E1 "Thì? :)" (card-list-v1) | Hai tên cùng rút gọn thành `thi`; bộ đọc coi lá sau là bản sửa nên **làm mất lá "Thì?"**, trong khi nó là nguyên liệu của E1. `src/ui/gacha/catalog.ts` và `design/data/card-images.ts` cũng rút gọn tên kiểu này (chưa chạy thử hai chỗ đó). Các lượt trước ghi nhầm đây là trùng có chủ ý, vô hại | Đổi tên lá Dung hợp thành một tên rút gọn khác, ví dụ "Thì? Rồi Sao :)", và sửa mọi chỗ gọi (card-list-v1, `design/data/sample-cards.ts`, `tests/fixtures/cards.ts`, dữ liệu cân bằng, manifest ảnh); hoặc sửa hàm rút gọn tên trong bộ đọc | cao | phiên chính |
+| B | GI9 và GI-E1…GI-E5 (expansion-18) | GI9 đòi quái `electro` nhưng **không lá nào mang tag này**. Luật hệ ghi mỗi quái Genshin mang 1 tag nguyên tố, nhưng 5 Xyz đều không có | Thêm tag: GI-E1 `geo`, GI-E2 `electro`, GI-E3 `anemo`, GI-E4 `dendro`, GI-E5 `hydro`; rà lại GI7 (gọi `geo`). GI25 cũng không có tag, cần xác nhận có chủ ý hay không | cao | genshin |
+
+**Cặp mới**
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 122 | CKG-E5 Chiến Thắng Bữa Tối Gà | MN-E5 Speedrunner | c (Xyz R4: tháo 1 nguyên liệu, lá này tấn công trực tiếp, quái khác không tấn công: gần nguyên văn; hai lá hội tụ sau đợt cân bằng 95a8bf8) | Bỏ vế khoá quái khác, thay bằng: "ở End Phase lượt đó, trả lá này về Extra Deck" (phá đảo xong thì thoát). Cần chấm lại cân bằng | vừa | card-expansion (32) |
+
+**Trùng meme và trùng tên:** so toàn kho theo tên gần giống, URL nguồn, câu trích trong cột "Meme gốc" và bảng bí danh: **không có cặp mới**. Các lần khớp là liên kết đã ghi rõ (Naruto run, Talk no Jutsu, To be continued, Stonks, Ao Làng, Aw man), nguồn video ACN dùng chung (gồm AT-E4 với ACN22) hoặc chỉ trùng cụm từ thường.
+
+**Hiệu ứng giống nhau, chấp nhận có chủ ý** (không đề xuất sửa):
+- Khuôn chung của kiểu chơi: lá khởi động gọi quái cùng hệ khi triệu hồi (AH-04, CK-04, AE-01, HL1, CS1, MX2, US2, MC2…), Phép tìm bài hoặc lấy lại từ mộ của từng hệ (AH-16, AE-12, TG-16, NG15…), Link đặt counter khi triệu hồi, bẫy bảo vệ hệ khỏi bị chọn (MX14, VC28, NG5, SV-17).
+- Cặp đối xứng trong một hệ: NR9/NR10, MN3/MN4, AH-11/N1.
+- Mức thấp: PT24, CS8, LL2 (không bị chọn tấn công khi có quái khác); PN12 và CE1-F1-3; BR-05, CP39, CS-E5 (bỏ 1 lá ngẫu nhiên); TT-10 và GI23; LK-20 và DD27; MN12 và MC12.
+
+**Cách quét và giới hạn:** so mọi cặp cùng loại trong 1341 lá bằng script (bỏ câu đùa, thay tên, tag, tên hệ, con số bằng ký hiệu chung); đọc tay khoảng 100 cặp điểm cao nhất, 70 cặp Phép/Bẫy đứng đầu, và toàn bộ 165 Bẫy theo nhóm điều kiện. Cặp điểm thấp hơn và Phép/quái cùng ý nhưng viết rất khác chữ vẫn có thể sót. Không xem ảnh, không kiểm nguồn meme bên ngoài.
+
+**Còn mở: cặp 122, lỗi A và lỗi B.**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

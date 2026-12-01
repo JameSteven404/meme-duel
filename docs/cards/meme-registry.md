@@ -90,7 +90,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | — (không ghi meme gốc; khái niệm theo tên lá) | LK-E3 | Bị lừa rồi | Lật Kèo | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | LK-E4 | Lật Kèo Vương | Lật Kèo | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | LK-E5 | Thánh lật kèo | Lật Kèo | card-list-v1.md |
-| Lá gốc "Thì?" (combo mặt cười) | CK-01 | Thì? | Cà Khịa | card-list-v1.md |
+| Combo gốc "Thì?" + mặt cười | CK-01 | Thì? | Cà Khịa | card-list-v1.md |
 | "Còn cái nịt" | CK-02 | Còn cái nịt | Cà Khịa | card-list-v1.md |
 | "Ối dồi ôi" | CK-03 | Ối dồi ôi | Cà Khịa | card-list-v1.md |
 | "Gét gô" | CK-04 | Gét gô | Cà Khịa | card-list-v1.md |
@@ -633,7 +633,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Câu chào "Arrivederci" của Bruno Bucciarati [S1] | JJ13 | Arrivederci | JoJo | expansion-13.md |
 | Chữ hiệu ứng "ゴゴゴゴ" (menacing) quanh nhân vật [S2] | JJ14 | ゴゴゴゴ | JoJo | expansion-13.md |
 | Câu "Toki wo tomare" (時よ止まれ) của Dio [S2] | JJ15 | Toki wo Tomare | JoJo | expansion-13.md |
-| Dio thả xe lu "ROAD ROLLER DA!" [S4]. Vocaloid (card-expansion-2) có meme xe lu của Rin; đã nhắn để bên đó, nếu làm, thì làm lá liên kết tên khác | JJ16 | ROAD ROLLER DA! | JoJo | expansion-13.md |
+| Dio thả xe lu "ROAD ROLLER DA!" [S4]. Lá liên kết bên Vocaloid: VC6 "Xe Lu Song Sinh" (tag thêm jojo) | JJ16 | ROAD ROLLER DA! | JoJo | expansion-13.md |
 | Dáng đứng JoJo ("JoJo pose") [S1] | JJ17 | JoJo Pose | JoJo | expansion-13.md |
 | Đoạn piano "Giorno's Theme" báo hiệu đối thủ sắp thua [S5] | JJ18 | Giorno's Theme | JoJo | expansion-13.md |
 | Câu hỏi ngược của Dio: "Ngươi có nhớ mình đã ăn bao nhiêu ổ bánh mì không?" [S1] | JJ19 | Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không? | JoJo | expansion-13.md |
@@ -780,7 +780,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Bomman làm caster PUBG/Valorant, "đọc" trận trước khi đội kịp ra chiêu [N1][N5] | 5B18 | Caster Đọc Trận | 500BRO | expansion-14.md |
 | Màn phân tích sau trận của nhà đài [N2] · reaction showmatch 500Bros vs CKG [N7] | 5B19 | Phân Tích Sau Trận | 500BRO | expansion-14.md |
 | Phe thủ CS "giữ site" không cho đặt bom [KĐ] | 5B20 | Giữ Site | 500BRO | expansion-14.md |
-| Showmatch 500Bros vs CKG (Valorant, 2022) và trailer "Đại chiến 2 thế giới" [N7][N8] | 5B21 | Showmatch 500Bros vs CKG | 500BRO | expansion-14.md |
+| Showmatch 500Bros vs CKG (Valorant, 14/09/2021) và trailer "Đại chiến 2 thế giới" [N7][N8] | 5B21 | Showmatch 500Bros vs CKG | 500BRO | expansion-14.md |
 | Bomman thua Độ Mixi "1-0" trên bàn nhậu, xin "tăng 2 để hôm sau" [N6] | 5B22 | Tăng 2 Để Hôm Sau | 500BRO | expansion-14.md |
 | Tên 500Bros ("500 Brothers"), đội 5 người [N2] | 5B-E1 | 500 Anh Em | 500BRO | expansion-14.md |
 | "Người Mìn" [N1][N6] | 5B-E2 | Người Mìn Phát Nổ | 500BRO | expansion-14.md |
