@@ -1871,6 +1871,205 @@
    ],
    "skip": null,
    "failed": []
+  },
+  {
+   "id": "thang-ngot-meme-p-3",
+   "code": "CE1-NG1",
+   "name": "Thắng Ngọt Meme P.3",
+   "meme": "Pin chibi \"Thắng Ngọt meme p.3\" [expansion-07 N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-meme-p-3",
+    "name": "Thắng Ngọt Meme P.3",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [
+    {
+     "file": "thang-ngot-meme-p-3-1.webp",
+     "url": "https://i.pinimg.com/736x/86/e4/e8/86e4e82c6788c0c5924b55d4c512c107.jpg",
+     "page": "https://www.pinterest.com/yurita3882/th%E1%BA%AFng-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Thắng chibi pixel: kính tròn, má hồng, áo kẻ sọc đỏ trắng, nền trắng. Khớp mô tả \"chibi áo kẻ sọc\" nhưng KHÔNG thấy caption \"p.3\" (board không có tiêu đề pin).",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18576,
+     "dupOf": null
+    },
+    {
+     "file": "thang-ngot-meme-p-3-2.webp",
+     "url": "https://i.pinimg.com/736x/ce/bb/44/cebb448142bf578d6a8bed1788d41b0a.jpg",
+     "page": "https://www.pinterest.com/nguyenanh082011/ban-nh%E1%BA%A1c-ng%E1%BB%8Dt/",
+     "license": null,
+     "note": "Phương án phụ: Thắng chibi tóc xanh, kính tròn, áo sọc xanh, chắp tay cười.",
+     "seen": true,
+     "context": "Board Pinterest (trang board SSR, không lấy được ID pin dạng số; trang tìm kiếm Pinterest chỉ dựng bằng JS)",
+     "width": 736,
+     "height": 752,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49330,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thang-ngot-toc-vang",
+   "code": "CE1-NG2",
+   "name": "Thắng Ngọt Tóc Vàng",
+   "meme": "Pin ảnh chế Thắng Ngọt tóc vàng [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-toc-vang",
+    "name": "Thắng Ngọt Tóc Vàng",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [],
+   "skip": "Không thấy pin ảnh ghép Thắng tóc vàng (chỉ có ảnh thật Thắng tóc bạch kim, không phải ảnh chế) trong ~15 board Pinterest về Thắng Ngọt đã quét (~200 ảnh); trang tìm kiếm Pinterest chỉ dựng bằng JS nên dừng, web search không ra ID pin.",
+   "failed": []
+  },
+  {
+   "id": "thang-ngot-le-luoi",
+   "code": "CE1-NG3",
+   "name": "Thắng Ngọt Lè Lưỡi",
+   "meme": "Pin Thắng Ngọt lè lưỡi [N5]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "thang-ngot-le-luoi",
+    "name": "Thắng Ngọt Lè Lưỡi",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Ảnh chế Thắng Ngọt (Vũ Đinh Trọng Thắng, frontman Ngọt) lan trên Pinterest/TikTok, mục [N5] \"ngọt meme\".",
+   "candidates": [],
+   "skip": "Không thấy pin Thắng lè lưỡi (đen trắng) trong ~15 board Pinterest về Thắng Ngọt đã quét (~200 ảnh); trang tìm kiếm Pinterest chỉ dựng bằng JS nên dừng, web search không ra ID pin.",
+   "failed": []
+  },
+  {
+   "id": "may-khi",
+   "code": "CE1-NG4",
+   "name": "Mấy Khi",
+   "meme": "Single \"Mấy khi\" (2022) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "may-khi",
+    "name": "Mấy Khi",
+    "kind": "spell",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Single \"Mấy khi\" (30/03/2022), sau nằm trong Gieo.",
+   "candidates": [
+    {
+     "file": "may-khi-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/51/8e/1c/518e1c6f-0fac-ad1f-1502-026b67b45adf/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/m%E1%BA%A5y-khi-single/1615894056",
+     "license": null,
+     "note": "Bìa single: thành viên tóc bạch kim nằm ngửa trên nắp capo ô tô, tua-bin gió, chữ \"MẤY KHI\" hồng.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Mấy Khi - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 155086,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dot",
+   "code": "CE1-NG5",
+   "name": "Đốt",
+   "meme": "Single \"Đốt\" (2021) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "dot",
+    "name": "Đốt",
+    "kind": "trap",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Single \"Đốt\" (06/02/2021).",
+   "candidates": [
+    {
+     "file": "dot-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/e8/d4/26/e8d426b4-6c2f-b2d0-6a08-e26d23901cb4/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/%C4%91%E1%BB%91t-single/1605733971",
+     "license": null,
+     "note": "Bìa single: tranh isometric sàn nhảy, người cháy trong lửa, chữ \"ĐỐT\" đỏ.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Đốt - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 146700,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tim-nguoi-nha",
+   "code": "CE1-NG-E1",
+   "name": "Tìm Người Nhà",
+   "meme": "Single \"Tìm người nhà\" (2020) [N1]",
+   "system": "Ngọt (`ngot`) — ban nhạc Ngọt",
+   "file": "expansion-ce1.md",
+   "view": {
+    "id": "tim-nguoi-nha",
+    "name": "Tìm Người Nhà",
+    "kind": "monster",
+    "tags": [
+     "ngot"
+    ]
+   },
+   "origin": "Single \"Tìm người nhà\" (08/06/2020).",
+   "candidates": [
+    {
+     "file": "tim-nguoi-nha-1.webp",
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8b/e3/76/8be376df-cb8e-d322-c4bc-0b8665a6e0e0/cover.jpg/1200x1200bb.jpg",
+     "page": "https://music.apple.com/vn/album/t%C3%ACm-ng%C6%B0%E1%BB%9Di-nh%C3%A0-single/1605734112",
+     "license": null,
+     "note": "Bìa single: tranh minh hoạ người bay lộn ngược giữa nền xanh đêm, chim đỏ, mặt trời đỏ.",
+     "seen": true,
+     "context": "iTunes Search API, bìa phát hành chính thức: Tìm Người Nhà - Single",
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 80,
+     "bytes": 217756,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
   }
  ]
 }
