@@ -3,6 +3,8 @@
 import { mountNav, h } from './shared';
 import { renderCard, fromCardDef, type CardView, type CardDefLike } from '../src/ui/card';
 import rawCards from '../docs/balance/effects-v1.json';
+import { describeCard } from '../src/cards/describe';
+import type { CardDef } from '../src/cards/schema';
 import { CARD_TEXT, nameKey } from './data/card-text';
 
 mountNav();
@@ -13,7 +15,14 @@ interface Case { id: string; name: string; issues: Issue[] }
 
 const raw = rawCards as unknown as (CardDefLike & { pendulumEffects?: unknown[] })[];
 const hasPendEffect = new Set(raw.filter((d) => d.pendulumEffects?.length).map((d) => d.id));
-const cards: CardView[] = raw.map((d) => fromCardDef(d, CARD_TEXT.get(nameKey(d.name))));
+const nameById = new Map(raw.map((d) => [d.id, d.name]));
+// chữ hiệu ứng sinh từ dữ liệu (luôn khớp effects); markdown chỉ còn dùng cho câu đùa của quái thường
+const cards: CardView[] = raw.map((d) =>
+  fromCardDef(d, {
+    ...describeCard(d as unknown as CardDef, (id) => nameById.get(id)),
+    flavor: CARD_TEXT.get(nameKey(d.name))?.flavor,
+  }),
+);
 
 /** Đo 1 lá đã gắn vào DOM. */
 function check(c: CardView, lg: HTMLElement): Issue[] {

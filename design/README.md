@@ -41,7 +41,7 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
   - `rank`, `linkRating`, `linkArrows` (`'tl'|'t'|'tr'|'l'|'r'|'bl'|'b'|'br'`), `pendulumScale`, `pendulumText` — sẽ có ở kế hoạch 3–4.
   - `text`: chữ hiệu ứng để hiển thị. Engine chỉ có `effects` dạng dữ liệu, nên cần một hàm sinh chữ từ `effects` hoặc thêm trường `text` vào dữ liệu lá. Trống thì hiện `flavor` in nghiêng.
   - `attribute` nhận `light|dark|fire|water|earth|wind|divine`.
-  - **Nối dữ liệu engine:** dùng `fromCardDef(def, { text, pendulumText, flavor })`. Hàm này đổi mũi tên Link dạng dài (`bottomLeft`) sang dạng ngắn (`bl`), và báo lỗi nếu gặp mũi tên lạ. Thuộc tính dạng slug tiếng Việt (`anh-sang`, `bong-toi`, `lua`, `nuoc`, `dat`, `gio`, `than`) được `labels.ts` nhận trực tiếp. Engine chưa có chữ hiệu ứng: tạm ghép từ markdown như `design/data/card-text.ts`, về sau cần một hàm sinh chữ từ `effects`.
+  - **Nối dữ liệu engine:** dùng `fromCardDef(def, { text, pendulumText, flavor })`. Hàm này đổi mũi tên Link dạng dài (`bottomLeft`) sang dạng ngắn (`bl`), và báo lỗi nếu gặp mũi tên lạ. Thuộc tính dạng slug tiếng Việt (`anh-sang`, `bong-toi`, `lua`, `nuoc`, `dat`, `gio`, `than`) được `labels.ts` nhận trực tiếp. Chữ hiệu ứng: `fromCardDef(def, describeCard(def, nameOf))`.
 - **`RenderOpts`** = trạng thái trên sân từ góc nhìn đã lọc của engine: `size` (`sm` trên sân, `md` tay bài / kho, `lg` xem chi tiết), `faceDown`, `position` (`'def'` = xoay ngang), `atk`/`def` hiện tại (khác gốc thì tô xanh/đỏ), `materials` (nguyên liệu Xyz), `counters`, `selected`, `targetable` (nhấp nháy xanh, dùng cho prompt chọn mục tiêu), `negated` (dấu "VÔ HIỆU").
 - `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
 - Tự co chữ theo độ dài: tên (> 14 / > 20 ký tự), hiệu ứng (> 150 / > 210), hiệu ứng Pendulum (> 90 / > 130). Hàng sao tự thu nhỏ khi 11–12 sao. Chip hệ dán như sticker ở góc dưới trái ảnh. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
@@ -116,7 +116,7 @@ Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên 
 
 ## Kiểm thử
 
-- **`design/qa.html`:** vẽ toàn bộ 165 lá trong `docs/balance/effects-v1.json` ở cả 3 cỡ, chữ hiệu ứng ghép từ `docs/card-list-v1.md` (`design/data/card-text.ts`). Trang tự đo các lỗi sau:
+- **`design/qa.html`:** vẽ toàn bộ 165 lá trong `docs/balance/effects-v1.json` ở cả 3 cỡ. Chữ hiệu ứng sinh bằng `describeCard()` (`src/cards/describe.ts`), nên luôn khớp `effects`. Câu đùa của quái thường vẫn lấy từ `docs/card-list-v1.md` (`design/data/card-text.ts`), vì `CardDef` chưa có trường `flavor`. Trang tự đo các lỗi sau:
   - thuộc tính không nhận ra;
   - số sao/hạng sai, số mũi tên Link sáng sai;
   - hàng sao tràn;

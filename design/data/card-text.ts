@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
-// Chữ hiệu ứng hiển thị, lấy từ bảng trong docs/card-list-v1.md (dữ liệu engine chỉ có `effects` dạng máy đọc).
-// shortcut: ghép theo tên lá vì markdown không có id; khi engine có hàm sinh chữ từ `effects` thì bỏ file này.
+// Chữ trên lá lấy từ bảng trong docs/card-list-v1.md. Chữ hiệu ứng nay sinh bằng describeCard() (src/cards/describe.ts);
+// file này chỉ còn cần cho câu đùa (flavor) của quái thường, vì CardDef chưa có trường flavor.
+// shortcut: ghép theo tên lá vì markdown không có id; bỏ khi dữ liệu lá có trường `flavor`.
 import cardListMd from '../../docs/card-list-v1.md?raw';
 
 export interface CardText { text?: string; pendulumText?: string; flavor?: string }
@@ -30,9 +31,9 @@ function parse(md: string): Map<string, CardText> {
     const eff = cells[effCol];
     if (!name || eff === undefined) continue;
     const entry: CardText = {};
-    // "*(Không hiệu ứng.)* "Câu đùa"" → flavor
-    const flavor = /\*\(Không hiệu ứng\.\)\*\s*(.*)$/u.exec(eff);
-    if (flavor) entry.flavor = clean(flavor[1]!).replace(/^"|"$/g, '');
+    // quái không hiệu ứng: "*(Không hiệu ứng.)* "Câu đùa"" → câu đùa; "*(Mảnh phong ấn.)*" → chính chú thích đó
+    const flavor = /^\*\(([^)]*)\)\*\s*(.*)$/u.exec(eff);
+    if (flavor) entry.flavor = clean(flavor[2] || `(${flavor[1]})`).replace(/^"|"$/g, '');
     else {
       // "**Pendulum** (…): A. **Quái:** B"  /  "**Pendulum:** A. **Quái** (Nhanh…): B"
       const pend = /\*\*Pendulum:?\*\*:?\s*(.*?)\s*(?=\*\*Quái|$)/u.exec(eff);
