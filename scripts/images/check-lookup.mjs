@@ -38,14 +38,23 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop(
   const groups = new Map();
   for (const [id, v] of Object.entries(index)) { const k = slug(v.name); groups.set(k, [...(groups.get(k) ?? []), id]); }
   const collide = [...groups].filter(([, ids]) => ids.length > 1);
-  const wrong = [], missing = [];
+  // Lá có id khác index (id kho bài = slug tên hiện tại, index giữ id cũ) mà khớp đúng MỘT lá cùng tên rút gọn: đúng, chỉ ghi chú.
+  const wrong = [], viaName = [], noImage = [];
   for (const c of catalog) {
     const hit = r(c);
-    if (!index[c.id]) missing.push(`${c.id} ("${c.name}")${hit ? ` → đang ra ảnh của ${hit.id}` : ''}`);
-    else if (hit?.id !== c.id) wrong.push(`${c.id} → ${hit?.id ?? 'không ảnh'}`);
+    if (index[c.id]) {
+      if (hit?.id !== c.id) wrong.push(`${c.id} → ${hit?.id ?? 'không ảnh'}`);
+      // id có trong index nhưng là của lá tên khác: bộ đọc đặt sai id (lỗi "Thì? :)" mang id "thi").
+      else if (slug(index[c.id].name) !== slug(c.name)) wrong.push(`${c.id} ("${c.name}") trỏ tới lá "${index[c.id].name}"`);
+      continue;
+    }
+    if (!hit) noImage.push(`${c.id} ("${c.name}")`);
+    else if (slug(index[hit.id].name) === slug(c.name)) viaName.push(`${c.id} = ${hit.id}`);
+    else wrong.push(`${c.id} ("${c.name}") → ${hit.id}`);
   }
   console.log(`${catalog.length} lá kiểm, ${collide.length} tên rút gọn bị trùng (không được tra theo tên): ${collide.map(([k, ids]) => `${k}=[${ids.join(',')}]`).join(' ')}`);
-  if (missing.length) console.log(`Id không có trong index.json (${missing.length}), bộ đọc phải dùng đúng id kho bài:\n  ` + missing.join('\n  '));
-  if (wrong.length) console.log(`Tra sai (${wrong.length}):\n  ` + wrong.join('\n  '));
-  process.exit(wrong.length || missing.some((m) => m.includes('→')) ? 1 : 0);
+  if (viaName.length) console.log(`Khớp qua tên rút gọn duy nhất, đúng ảnh dù id khác index (${viaName.length}): ${viaName.join(', ')}`);
+  if (noImage.length) console.log(`Không có trong index, sẽ hiện nền mặc định (${noImage.length}):\n  ` + noImage.join('\n  '));
+  if (wrong.length) console.log(`TRA SAI (${wrong.length}):\n  ` + wrong.join('\n  '));
+  process.exit(wrong.length ? 1 : 0);
 }
