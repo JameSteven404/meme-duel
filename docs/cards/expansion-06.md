@@ -22,7 +22,7 @@ Meme từ Pinterest không cần nằm trong 15 ngày gần đây. Vì có nhi�
 
 ## 1. Mini-bộ TRIỀU ĐÌNH MÈO — tag `meo` + tag con `trieu-dinh`
 
-Trên Pinterest có rất nhiều ảnh chế cùng một kiểu: mèo đội mũ quan triều đình, kèm các câu tâu vua. Bộ này làm "bá quan" phục vụ lá "Hoàng Thượng" (Synchro của hệ Mèo, MEO-E1 trong expansion-01).
+Trên Pinterest có rất nhiều ảnh chế cùng một kiểu: mèo đội mũ quan triều đình, kèm các câu tâu vua. Bộ này làm "bá quan" phục vụ lá "Hoàng Thượng" (Synchro của hệ Mèo, MM-E1 trong expansion-01).
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
@@ -41,17 +41,17 @@ Trên Pinterest có rất nhiều ảnh chế cùng một kiểu: mèo đội m�
 | PT6 | Siêu Bá Khí | Tổng Tài | Q | L4 1800/1000 | Khi được triệu hồi: đổi 1 quái của đối thủ có ATK thấp hơn lá này sang thế thủ ("bị bá khí áp đảo"). | Ảnh hào quang tím "Siêu bá khí" (slang "bá khí", 09/2026): https://www.pinterest.com/pin/682647256075897305/ |
 | PT7 | Cảnh Tượng Thực Tế Khi Đi Học | Sinh Viên | Phép Duy trì | — | Ở Standby Phase của bạn: nếu đối thủ điều khiển nhiều quái hơn bạn ("bị rắn vây quanh"), đặt 1 Tín chỉ lên lá này. | Học sinh ngồi giữa đàn rắn: https://www.pinterest.com/pin/913315999440928869/ |
 | PT8 | Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì | Toang | Q | L3 0/1800 | Lá này không thể tấn công. Khi lá này ngửa trên sân, hiệu ứng của đối thủ không thể bắt bạn bỏ bài từ tay. | Con bò ngồi thiền "Tôi bị ngu, đừng bắt tôi làm gì": https://www.pinterest.com/pin/717057571969070908/ |
-| PT9 | Làm Ơn Đừng Làm Vậy | Ai Hỏi | Bẫy Phản | — | Trả 1000 LP. Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá từ 2 lá trở lên: vô hiệu nó. | Sticker ma trắng cầm thánh giá "Làm ơn đừng làm vậy": https://www.pinterest.com/pin/1003387991953093646/ |
-| PT10 | Hiểu Rồi! Đừng Nói Nữa | Ai Hỏi | Bẫy Duy trì | — | Chọn 1 quái mặt ngửa của đối thủ: khi lá này còn trên sân, quái đó không thể kích hoạt hiệu ứng ("khoá mõm"). | Lá chế: tay bịt mõm con chó, "Hiểu rồi! Đừng nói nữa": https://www.pinterest.com/pin/929641548101492833/ |
+| PT9 | Làm Ơn Đừng Làm Vậy | Ai Hỏi | Bẫy Phản | — | Trả 1000 LP. Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá từ 2 lá trở lên: vô hiệu nó. | Sticker ma trắng cầm thánh giá "Làm ơn đừng làm vậy": https://www.pinterest.com/pin/1003387991953093646/ *(khi gắn ảnh, dùng bản không có thánh giá, cho khớp lý do loại "Siêu Thanh Tẩy")* |
+| PT10 | Hiểu Rồi! Đừng Nói Nữa | Ai Hỏi | Bẫy Duy trì | — | Khi kích hoạt: tuyên bố tên 1 lá đang nằm trong mộ đối thủ. Khi lá này còn trên sân, đối thủ không thể kích hoạt lá có tên đó ("khoá mõm"). | Lá chế: tay bịt mõm con chó, "Hiểu rồi! Đừng nói nữa": https://www.pinterest.com/pin/929641548101492833/ |
 | PT11 | Nước Đi Hay Đấy | Trung lập | Bẫy Thường | — | Khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng: bạn thêm 1 lá **cùng loại** (Quái, Phép hoặc Bẫy) từ bộ của bạn lên tay ("học theo nước đi"). | Lá chế "Nước đi hay đấy": https://www.pinterest.com/pin/1146729123841959000/ *(chỉ dùng câu nói, không dùng ảnh người trên lá chế)* |
 | PT12 | Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe | Toang | Phép Thường | — | Bạn nhận 500 sát thương ("ngượng chín người"), rồi bốc 2 lá. | Biểu cảm nhăn mặt "Ghi âm thử giọng hát của mình xong đem ra nghe": https://www.pinterest.com/pin/923589836078522863/ |
-| PT13 | Uống Miếng Nước Đi Rồi Sủa Tiếp | Cà Khịa | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng gây sát thương lần thứ 2 trong cùng một lượt: vô hiệu nó, rồi đối thủ hồi 300 LP ("uống miếng nước"). | "Sủa rất hay!!! Ta rất khâm phục!!! Uống miếng nước đi rồi sủa tiếp!!!": https://www.pinterest.com/pin/761671355709596088/ *(khác "Cấm Sủa Bậy" PN6: meme khác, hiệu ứng khác)* |
+| PT13 | Uống Miếng Nước Đi Rồi Sủa Tiếp | Cà Khịa | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng gây sát thương lần thứ 2 trong cùng một lượt: 1 quái Cà Khịa của bạn +1000 ATK tới hết lượt kế tiếp của bạn ("uống nước xong sủa tiếp"). | "Sủa rất hay!!! Ta rất khâm phục!!! Uống miếng nước đi rồi sủa tiếp!!!": https://www.pinterest.com/pin/761671355709596088/ *(khác "Cấm Sủa Bậy" PN6: meme khác, hiệu ứng khác)* |
 | PT14 | Đùa Tí, Làm Gì Căng | Trung lập | Phép Nhanh | — | Tới hết lượt, sát thương chiến đấu mà cả hai người chơi nhận đều bằng 0. | Chim cánh cụt béo "Đùa tí / Làm gì căng": https://www.pinterest.com/pin/808748045601479933/ |
 | PT15 | Người Đẳng Cấp Không Chấp Kẻ Tầm Thường | Tổng Tài | Q | L6 2400/1800 | Lá này không bị ảnh hưởng bởi hiệu ứng của quái từ 4 sao trở xuống của đối thủ. | Ảnh chữ "người đẳng cấp không chấp kẻ tầm thường": https://www.pinterest.com/pin/953355814882205524/ |
 | PT16 | Đấm Làm Đau Con Hả? Cho Chừa Luôn | Toang | Phép Nhanh | — | Khi một quái của bạn bị phá bởi chiến đấu: phá 1 Phép Sân hoặc 1 Phép/Bẫy Duy trì trên sân ("đánh cái sàn cho chừa"). | "Bé đang đi tự nhiên bị té — Phụ huynh Việt Nam: 'đấm làm đau con hả? cho chừa luôn'": https://www.pinterest.com/pin/606156431105826172/ |
 | PT17 | Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo | Mèo | Q | L4 1600/1000 | Khi lá này gây sát thương chiến đấu: hồi LP bằng một nửa sát thương đó ("hút máu"). | Mèo nhe nanh mắt đỏ: https://www.pinterest.com/pin/701224604480897537/ |
 | PT18 | Mày Nói J Cơ?? | Mèo | Q | L4 1700/800 | 1 lần/lượt: khi đối thủ kích hoạt Phép chọn lá này làm mục tiêu, phá Phép đó (lá này vẫn chịu hiệu ứng). | Mèo đứng cầm giáo "Mày nói j cơ??": https://www.pinterest.com/pin/1117526095035164067/ |
-| PT19 | Nói Thế Thì Chịu | Lật Kèo | Phép Nhanh | — | Mỗi ván 1 lần: khi bạn sắp nhận sát thương chiến đấu làm LP về 0, LP của bạn thành 100 thay vào đó ("thua… nhưng chưa chết"). | Mèo mặt buồn "thua / nói thế thì chịu": https://www.pinterest.com/pin/829788300116787767/ |
+| PT19 | Nói Thế Thì Chịu | Lật Kèo | Phép Nhanh | — | Mỗi ván 1 lần. Chỉ dùng khi LP bạn từ 1000 trở xuống: gửi toàn bộ tay xuống mộ, rồi bốc 3 lá ("chịu thua… để làm lại"). | Mèo mặt buồn "thua / nói thế thì chịu": https://www.pinterest.com/pin/829788300116787767/ |
 | PT20 | Kiến Thức Kì Quái Này Đã Được Tiếp Thu | Sinh Viên | Q | L3 1000/1200 | Khi được triệu hồi: loại bỏ 1 Phép trong mộ đối thủ, rồi đặt 2 Tín chỉ. | Mèo mắt sáng trên nền vũ trụ "Kiến thức kì quái này đã được tiếp thu": https://www.pinterest.com/pin/671740100677218901/ |
 | PT21 | Ọe Ọe Ọe Tao Ói Nè | Toang | Phép Thường | — | Gửi 2 lá từ tay xuống mộ, rồi bốc 2 lá. | Mèo há miệng "ọe ọe ọe tao ói nè": https://www.pinterest.com/pin/961940801636742728/ |
 | PT22 | Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng | Toang | Q | L4 2000/1000 | Ở mỗi Standby Phase của bạn, lá này -500 ATK (thấp nhất là 0). Khi ATK lá này về 0 hoặc lá này bị phá: bốc 2 lá. | Hai ảnh mèo đạp xe "Tuổi trẻ vô tư năm ấy… / Giờ vô dụng": https://www.pinterest.com/pin/1036813145550298065/ |
@@ -62,15 +62,15 @@ Trên Pinterest có rất nhiều ảnh chế cùng một kiểu: mèo đội m�
 | PT27 | Mèo VN | Mèo · **Tag:** `hoi-ae` | Q | L3 1100/1100 | Lá này cũng là quái Hội AE. Khi được triệu hồi: nếu bạn điều khiển quái Hội AE khác, triệu hồi đặc biệt 1 quái Mèo từ 3 sao trở xuống từ tay. **Liên kết Mèo × Hội AE.** | Mèo đội mũ cối "Mèo vn": https://www.pinterest.com/pin/919649186398951317/ |
 
 ## Lá mình lo bị quá mạnh
-- **PT19 Nói Thế Thì Chịu:** cứu bạn khỏi thua một lần mỗi ván. Đã giới hạn 1 lần/ván; có thể cần thêm 1 bản/bộ.
+- **PT19 Nói Thế Thì Chịu:** đổi cả tay khi sắp thua, 1 lần/ván.
 - **PT14 Đùa Tí, Làm Gì Căng:** chặn toàn bộ sát thương chiến đấu của một lượt, như lá Waboku chỉ với 1 lá.
-- **PT10 Hiểu Rồi! Đừng Nói Nữa:** khoá hiệu ứng một quái lâu dài.
+- **PT10 Hiểu Rồi! Đừng Nói Nữa:** khoá lâu dài một tên lá đối thủ đã dùng.
 
 ## Action engine cần thêm (ngoài các file trước)
 
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
-| `preventLoss` (LP về 0 → giữ ở n) | static / trigger | PT19 | Thay việc thua vì LP về 0 bằng việc đặt LP thành n. |
+| `declareName` + `cannotActivateName` | static | PT10 | Tuyên bố tên 1 lá trong mộ đối thủ; khoá kích hoạt lá có tên đó. |
 | `zeroBattleDamage` | static (tới hết lượt) | PT14 | Sát thương chiến đấu của cả hai bên bằng 0. |
 | `mirrorSearch` | trigger | PT11 | Khi đối thủ tìm bài, bạn tìm 1 lá cùng loại. |
 | `decayAtk` | trigger mỗi Standby | PT22 | Giảm ATK theo lượt, kèm trigger khi ATK về 0. |
