@@ -1,18 +1,29 @@
 import { mountNav, h } from './shared';
 import './screens.css';
 import { renderCard, TAGS, isExtraDeck, frameOf, kindLabel, type CardView } from '../src/ui/card';
-import { CARDS } from './data/sample-cards';
+import { parseCatalog } from './data/catalog-md';
 import { attachImages } from './data/card-images';
+import { ownedCopies, deckLimit, MAX_COPIES } from '../src/ui/gacha/owned';
 
 mountNav();
 
-const MAX_COPIES = 3;
+// Kho thật (như trang Kho bài) thay cho lá mẫu, để id lá khớp bộ sưu tập gacha (id = slug tên).
+const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
+const CARDS: CardView[] = parseCatalog(
+  Object.entries(mdFiles)
+    .map(([path, md]) => ({ file: path.replace('../', ''), md }))
+    .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true }))),
+).cards;
+// Phải sở hữu lá mới xây bộ được (docs/gacha/DESIGN.md mục 0): tối đa min(3, số bản đang có).
+const owned = ownedCopies();
+const limit = (c: CardView) => deckLimit(owned, c.id);
+/** Vẽ tối đa chừng này lá trong thư viện; kho 1300+ lá vẽ hết sẽ chậm. */
+const LIB_MAX = 240;
 const MAIN = { min: 40, max: 60 };
 const EXTRA_MAX = 15;
 
-// bộ mẫu: mỗi lá Main 2 bản, mỗi lá Extra 1 bản
-const deck = new Map<string, number>(CARDS.map((c) => [c.id, isExtraDeck(c) ? 1 : 2]));
-const filter = { q: '', tags: new Set<string>(), kind: '', summon: '' };
+const deck = new Map<string, number>();
+const filter = { q: '', tags: new Set<string>(), kind: '', summon: '', own: true };
 
 const KINDS: [string, string][] = [['monster', 'Quái'], ['spell', 'Phép'], ['trap', 'Bẫy'], ['extra', 'Extra Deck']];
 const FRAME_COLOR: Record<string, string> = {
@@ -22,6 +33,7 @@ const FRAME_COLOR: Record<string, string> = {
 const $ = (id: string) => document.getElementById(id)!;
 
 function matches(c: CardView): boolean {
+  if (filter.own && owned(c.id) === 0) return false;
   if (filter.q && !c.name.toLowerCase().includes(filter.q.toLowerCase())) return false;
   if (filter.tags.size && !c.tags.some((t) => filter.tags.has(t))) return false;
   if (filter.kind === 'extra' ? !isExtraDeck(c) : filter.kind && c.kind !== filter.kind) return false;
@@ -37,6 +49,8 @@ function add(c: CardView, d: number): void {
   const cur = deck.get(c.id) ?? 0;
   // nói rõ vì sao không thêm được, thay vì im lặng
   if (d > 0 && cur >= MAX_COPIES) return note(`"${c.name}" đã đủ ${MAX_COPIES} bản.`, true);
+  if (d > 0 && cur >= limit(c))
+    return note(limit(c) ? `Bạn chỉ có ${limit(c)} bản "${c.name}". Mở pack hoặc tạo bằng Bụi để có thêm.` : `Bạn chưa có "${c.name}". Mở pack hoặc tạo bằng Bụi ở Cửa hàng.`, true);
   if (d > 0 && isExtraDeck(c) && total(true) >= EXTRA_MAX) return note(`Extra Deck đã đủ ${EXTRA_MAX} lá.`, true);
   if (d > 0 && !isExtraDeck(c) && total(false) >= MAIN.max) return note(`Bộ chính đã đủ ${MAIN.max} lá.`, true);
   if (d < 0 && cur === 0) return;
@@ -86,15 +100,18 @@ function meter(el: HTMLElement, label: string, n: number, min: number, max: numb
 
 function libItem(c: CardView): HTMLElement {
   const n = deck.get(c.id) ?? 0;
+  const lim = limit(c);
   const item = h(`<div class="lib-item" tabindex="0" role="button" data-id="${c.id}">
       <div class="lib-ctrl">
         <button type="button" class="lib-btn" data-d="-1" aria-label="Bớt 1" ${n === 0 ? 'disabled' : ''}>−</button>
-        <span class="lib-count ${n === MAX_COPIES ? 'is-full' : ''}">${n}/${MAX_COPIES}</span>
-        <button type="button" class="lib-btn" data-d="1" aria-label="Thêm 1" ${n === MAX_COPIES ? 'disabled' : ''}>+</button>
+        <span class="lib-count ${n >= lim && lim ? 'is-full' : ''}">${lim ? `${n}/${lim}` : '🔒 chưa có'}</span>
+        <button type="button" class="lib-btn" data-d="1" aria-label="Thêm 1" ${n >= lim ? 'disabled' : ''}>+</button>
       </div>
     </div>`);
-  item.setAttribute('aria-label', `${c.name}: ${n}/${MAX_COPIES} bản trong bộ. Enter để thêm, Delete để bớt.`);
-  item.prepend(renderCard(c, { size: 'md' }));
+  item.setAttribute('aria-label', lim ? `${c.name}: ${n}/${lim} bản trong bộ (đang có ${owned(c.id)}). Enter để thêm, Delete để bớt.` : `${c.name}: chưa sở hữu.`);
+  const card = renderCard(c, { size: 'md' });
+  if (!lim) card.style.filter = 'grayscale(1) brightness(.5)';
+  item.prepend(card);
   item.onclick = (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.lib-btn');
     add(c, btn ? Number(btn.dataset.d) : 1);
@@ -122,9 +139,13 @@ function resetFilters(): void {
 
 function render(): void {
   const shown = CARDS.filter(matches);
-  const empty = h(`<p class="lib-empty">Không có lá nào khớp bộ lọc. <button type="button" class="btn btn--sm">Bỏ lọc</button></p>`);
-  empty.querySelector('button')!.onclick = resetFilters;
-  $('lib').replaceChildren(...(shown.length ? shown.map(libItem) : [empty]));
+  const none = filter.own && !CARDS.some((c) => owned(c.id) > 0);
+  const empty = none
+    ? h(`<p class="lib-empty">Bạn chưa có lá nào. <a class="btn btn--sm btn--primary" href="./gacha/">Mở pack ở Cửa hàng</a> (người mới được tặng bộ khởi đầu 40 lá).</p>`)
+    : h(`<p class="lib-empty">Không có lá nào khớp bộ lọc. <button type="button" class="btn btn--sm">Bỏ lọc</button></p>`);
+  empty.querySelector('button')?.addEventListener('click', resetFilters);
+  const more = shown.length > LIB_MAX ? [h(`<p class="lib-empty">Còn ${shown.length - LIB_MAX} lá nữa: gõ tên hoặc lọc hệ để thu hẹp.</p>`)] : [];
+  $('lib').replaceChildren(...(shown.length ? [...shown.slice(0, LIB_MAX).map(libItem), ...more] : [empty]));
 
   meter($('m-main'), 'Bộ chính', total(false), MAIN.min, MAIN.max);
   meter($('m-extra'), 'Extra Deck', total(true), 0, EXTRA_MAX);
@@ -151,6 +172,15 @@ function render(): void {
 }
 
 // ---- bộ lọc ----
+const ownChip = h<HTMLButtonElement>(`<button class="chip is-on" aria-pressed="true">Chỉ lá đã có</button>`);
+ownChip.onclick = () => {
+  filter.own = !filter.own;
+  ownChip.classList.toggle('is-on', filter.own);
+  ownChip.setAttribute('aria-pressed', String(filter.own));
+  render();
+};
+$('q').after(h(`<div class="chips"></div>`));
+($('q').nextElementSibling as HTMLElement).append(ownChip, h(`<a class="chip" href="./gacha/">Cửa hàng ›</a>`));
 const fTag = $('f-tag');
 for (const [t, { label, color }] of Object.entries(TAGS)) {
   const chip = h<HTMLButtonElement>(`<button class="chip" style="--chip:${color}" aria-pressed="false">${label}</button>`);
