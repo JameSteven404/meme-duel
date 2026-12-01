@@ -41,15 +41,19 @@ function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
   return t?.select === 'chosen' ? t : undefined;
 }
 
+/** Hiệu ứng (theo mode) có triệu hồi đặc biệt: mục tiêu chọn được phải qua luật Nomi. */
+const summons = (eff: EffectDef, mode?: number): boolean =>
+  (eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? []).some(a => a.type === 'specialSummon');
+
 const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
 
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
 const costSpec = (eff: EffectDef): TargetSpec | undefined => eff.cost?.find(a => a.target?.select === 'chosen')?.target;
 
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
-function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec): number[] {
+function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false): number[] {
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
-  return candidates(s, p, t.filter ?? {}, uid).filter(u => !(leavesHand && u === uid));
+  return candidates(s, p, t.filter ?? {}, uid, forSummon).filter(u => !(leavesHand && u === uid));
 }
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
@@ -58,7 +62,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m);
-    return !t || pool(s, p, uid, t).length >= minTargets(t);
+    return !t || pool(s, p, uid, t, summons(eff, m)).length >= minTargets(t);
   });
 }
 
@@ -160,7 +164,7 @@ export function continueActivation(s: GameState): void {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
-    const options = candidates(s, p, t.filter ?? {}, link.uid);
+    const options = candidates(s, p, t.filter ?? {}, link.uid, kind === 'target' && summons(eff, link.mode));
     return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
   };
   const cost = costSpec(eff);

@@ -1,12 +1,12 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
 import { hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
-import { EXTRA_TYPES, newCard } from '../setup';
+import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
-import { drawCards, moveCard } from '../zones';
+import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
-import { defOf, matches } from './filter';
+import { defOf, matches, nomiLocked } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -141,7 +141,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const shuffled = new Set<PlayerId>();
       for (const u of targets) {
         const d = defOf(s, u);
-        const to: Zone = EXTRA_TYPES.includes(d.monsterType ?? '') ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
+        const to: Zone = isExtraDeckMonster(d) ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
         if (to === 'deck') shuffled.add(s.cards[u].owner);
         events.push(...moveCard(s, u, to));
       }
@@ -160,7 +160,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'specialSummon':
       for (const u of targets) {
         const pl = s.players[ctx.controller];
-        if (FIELD.includes(s.cards[u].zone) || !pl.mmz.includes(null)) continue;
+        if (FIELD.includes(s.cards[u].zone) || !pl.mmz.includes(null) || nomiLocked(s, u)) continue;
         const from = s.cards[u].zone;
         events.push(...moveCard(s, u, 'mmz', { faceUp: true, position: a.position ?? 'atk', controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;

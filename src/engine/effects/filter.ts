@@ -34,9 +34,15 @@ export const isNegated = (s: GameState, uid: number): boolean => {
   return n !== null && n >= s.turn;
 };
 
-/** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid. */
-export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number): number[] {
+/** Luật Nomi: quái Fusion/Ritual chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
+export const nomiLocked = (s: GameState, uid: number): boolean =>
+  ['fusion', 'ritual'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
+
+/** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
+ *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */
+export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number, forSummon = false): number[] {
   return Object.values(s.cards)
-    .filter(c => matches(s, viewer, c.uid, f, sourceUid) && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')))
+    .filter(c => matches(s, viewer, c.uid, f, sourceUid) && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent'))
+      && !(forSummon && nomiLocked(s, c.uid)))
     .map(c => c.uid);
 }

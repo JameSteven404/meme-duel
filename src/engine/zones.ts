@@ -1,4 +1,18 @@
+import type { CardDef } from '../cards/schema';
 import type { GameEvent, GameState, PlayerId, Zone } from './types';
+
+/** monsterType chỉ được nằm trong Extra Deck. */
+export const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
+export const isExtraDeckMonster = (def: CardDef): boolean => EXTRA_TYPES.includes(def.monsterType ?? '');
+
+/** Ô hợp lệ cho quái từ Extra Deck và quái Ritual (Master Rule 2020): MMZ trống, cộng EMZ trống nếu p chưa giữ EMZ nào. */
+export function freeSummonZones(s: GameState, p: PlayerId): { zone: 'mmz' | 'emz'; index: number }[] {
+  const out: { zone: 'mmz' | 'emz'; index: number }[] = [];
+  s.players[p].mmz.forEach((u, index) => { if (u === null) out.push({ zone: 'mmz', index }); });
+  if (!s.emz.some(u => u !== null && s.cards[u].controller === p))
+    s.emz.forEach((u, index) => { if (u === null) out.push({ zone: 'emz', index }); });
+  return out;
+}
 
 type FieldZone = 'mmz' | 'emz' | 'stz' | 'field';
 const isField = (z: Zone): z is FieldZone => z === 'mmz' || z === 'emz' || z === 'stz' || z === 'field';
@@ -28,6 +42,7 @@ export function moveCard(
   const c = s.cards[uid];
   const events: GameEvent[] = [];
   const from = c.zone;
+  if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(c.tokenDef ?? s.db[c.defId])) to = 'extra';
   if (isField(to)) {
     // Kiểm tra ô đích trước khi gỡ lá, để lỗi không làm mất lá.
     const p = opts.controller ?? c.controller;
@@ -62,7 +77,8 @@ export function moveCard(
     const arr = s.players[c.owner][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
     else arr.push(uid);
-    c.faceUp = opts.faceUp ?? !(to === 'deck' || to === 'extra');
+    c.faceUp = to === 'extra' ? false : opts.faceUp ?? to !== 'deck'; // shortcut: Pendulum ngửa trong Extra (kế hoạch 4) cần bỏ ép úp
+    if (to !== 'gy' && to !== 'banished') c.properlySummoned = false; // về Extra Deck, tay hoặc bộ bài
   }
   if (from !== to) c.moveSeq++;
   c.zone = to;
