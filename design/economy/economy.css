@@ -1,0 +1,70 @@
+.ec { max-width: 1200px; margin: 0 auto; padding: 12px 16px 40px; }
+.ec-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ec-bar h1 { font-size: 26px; margin: 0; }
+.ec-coins { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ec-coin { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-weight: 800; white-space: nowrap; }
+.ec-coin small { color: var(--muted); font-weight: 600; }
+.ec-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.ec-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--muted); font: 800 15px var(--font-body); padding: 8px 12px; cursor: pointer; }
+.ec-tabs button.is-on { color: var(--text); border-bottom-color: var(--gold); }
+.ec-tabs button:focus-visible { outline: 2px solid var(--gold); }
+.ec h2 { font-size: 22px; margin: 22px 0 10px; }
+.ec-note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+.ec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+/* Bảng giả lập để demo không cần engine */
+.ec-sim { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; margin-top: 12px; }
+.ec-sim > span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+
+/* Nhiệm vụ */
+.ec-mission { display: grid; gap: 8px; padding: 12px 14px; }
+.ec-mission.is-done { border-color: var(--gold); }
+.ec-mission.is-claimed { opacity: .55; }
+.ec-mission b { font-size: 14px; }
+.ec-bar-p { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--gold) var(--p), rgba(255,255,255,.1) 0); }
+.ec-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; font-size: 13px; }
+.ec-reward { color: var(--gold-hi); font-weight: 800; }
+
+/* Duel Pass */
+.ec-pass-head { display: grid; gap: 8px; padding: 14px 16px; }
+.ec-pass-head .ec-bar-p { height: 12px; }
+.ec-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+.ec-lv { display: grid; gap: 4px; justify-items: center; text-align: center; padding: 10px 6px; font-size: 12px; min-height: 104px; align-content: start; }
+.ec-lv .n { font: 400 20px var(--font-meme); color: var(--muted); }
+.ec-lv.is-open .n { color: var(--gold-hi); }
+.ec-lv.is-open { border-color: var(--gold); }
+.ec-lv.is-claimed { opacity: .5; }
+.ec-lv.is-big { background: linear-gradient(180deg, rgba(217,178,95,.18), var(--panel)); }
+.ec-swatch { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); }
+
+/* Cửa hàng */
+.ec-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.ec-pack { display: grid; justify-items: center; gap: 8px; padding: 14px 10px; text-align: center; }
+.ec-pack .gp { --pw: 120px; }
+.ec-pack p { margin: 0; font-size: 12px; color: var(--muted); }
+.ec-cos { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 10px 12px; }
+.ec-cos .look { width: 64px; height: 64px; border-radius: 12px; border: 2px solid var(--line); }
+.ec-cos.k-avatar .look { border-radius: 50%; }
+.ec-cos.k-frame .look { border-radius: 50%; box-shadow: inset 0 0 0 10px rgba(0,0,0,.0); outline: 6px solid transparent; }
+.ec-cos .info { display: grid; gap: 4px; font-size: 13px; }
+.ec-cos .info b { font-size: 14px; }
+
+/* Ví */
+.ec-ledger { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ec-ledger td, .ec-ledger th { padding: 6px 8px; border-bottom: 1px solid var(--line-soft); text-align: left; }
+.ec-ledger td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ec-ledger .plus { color: var(--ok); }
+.ec-ledger .minus { color: var(--danger); }
+.ec-table-wrap { overflow-x: auto; }
+.ec-io { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.ec .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
+.ec-toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99; padding: 10px 16px; max-width: calc(100vw - 32px); }
+@media (max-width: 520px) {
+  .ec-bar h1 { font-size: 22px; }
+  .ec-coins { margin-left: 0; }
+  .ec-tabs button { padding: 8px; font-size: 14px; }
+  .ec-track { grid-template-columns: repeat(3, 1fr); }
+  .ec-packs { grid-template-columns: repeat(2, 1fr); }
+  .ec-pack .gp { --pw: 100px; }
+}
