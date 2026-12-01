@@ -247,7 +247,9 @@ function flushFx(): Promise<void> {
     fxBusy = true;
     $('stage').inert = true;
     try {
-      for (const job of jobs) await job();
+      // chốt an toàn: một fx lỗi/treo không được khoá sân mãi (tab nền làm fx chậm lại chứ không treo)
+      for (const job of jobs)
+        await Promise.race([job().catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 8000))]);
     } finally {
       fxBusy = false;
       $('stage').inert = false;

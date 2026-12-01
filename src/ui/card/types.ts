@@ -4,8 +4,12 @@
 
 export type CardKind = 'monster' | 'spell' | 'trap';
 export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+/** Mũi tên Link dạng ngắn. Dữ liệu engine dùng dạng dài ('bottomLeft'…): chuyển bằng `fromCardDef()`. */
 export type LinkArrow = 'tl' | 't' | 'tr' | 'l' | 'r' | 'bl' | 'b' | 'br';
-export type Attribute = 'light' | 'dark' | 'fire' | 'water' | 'earth' | 'wind' | 'divine';
+/** Thuộc tính: dữ liệu engine dùng slug tiếng Việt ('anh-sang'…); bản mockup cũ dùng tiếng Anh. Nhận cả hai. */
+export type Attribute =
+  | 'light' | 'dark' | 'fire' | 'water' | 'earth' | 'wind' | 'divine'
+  | 'anh-sang' | 'bong-toi' | 'lua' | 'nuoc' | 'dat' | 'gio' | 'than';
 
 export interface CardView {
   id: string;

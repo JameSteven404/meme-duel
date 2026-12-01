@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Kiểm tra khung lá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+    .summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
+    .stat { padding: 10px 14px; min-width: 130px; }
+    .stat b { display: block; font: 400 30px var(--font-meme); }
+    .stat.is-bad b { color: var(--danger); }
+    .stat.is-ok b { color: var(--ok); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 18px; --card-lg: 240px; }
+    .case { display: grid; gap: 6px; justify-items: center; padding: 10px; }
+    .case.is-fail { border-color: var(--danger); }
+    .case.is-warn { border-color: #e8b923; }
+    .case ul { margin: 0; padding-left: 18px; font-size: 12px; width: 100%; }
+    .case li.fail { color: var(--danger); }
+    .case li.warn { color: #e8b923; }
+    .case small { color: var(--muted); }
+    .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: flex-end; --card-md: 110px; --card-sm: 56px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:36px">Kiểm tra khung lá</h1>
+    <p style="color:var(--muted);margin:0">Vẽ toàn bộ lá trong <code>docs/balance/effects-v1.json</code> (chữ hiệu ứng ghép từ <code>docs/card-list-v1.md</code>) ở 3 cỡ và tự đo lỗi. Kết quả máy đọc được ở <code>window.__qa</code>.</p>
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <div class="toolbar">
+      <label class="check"><input type="checkbox" id="only-issues" checked> Chỉ hiện lá có lỗi/cảnh báo</label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <script type="module" src="./qa.ts"></script>
+</body>
+</html>

@@ -13,8 +13,8 @@ function hue(id: string): number {
 }
 
 /** Bậc độ dài chữ → class co chữ. Lá thật cũng ép chữ khi tên/hiệu ứng dài. */
-const lenClass = (s: string, long: number, xlong: number) =>
-  s.length > xlong ? ' is-xlong' : s.length > long ? ' is-long' : '';
+const lenClass = (s: string, long: number, xlong: number, xxlong = Infinity) =>
+  s.length > xxlong ? ' is-xxlong' : s.length > xlong ? ' is-xlong' : s.length > long ? ' is-long' : '';
 
 function head(c: CardView): string {
   let badge: string;
@@ -24,7 +24,7 @@ function head(c: CardView): string {
   } else {
     badge = `<span class="mc-attr mc-attr--${c.kind}">${c.kind === 'spell' ? 'Phép' : 'Bẫy'}</span>`;
   }
-  return `<div class="mc-head"><span class="mc-name${lenClass(c.name, 14, 20)}" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
+  return `<div class="mc-head"><span class="mc-name${lenClass(c.name, 14, 20, 26)}" title="${esc(c.name)}">${esc(c.name)}</span>${badge}</div>`;
 }
 
 const stars = (n: number) => '<i class="mc-star"></i>'.repeat(n);
@@ -52,9 +52,10 @@ function art(c: CardView): string {
   const img = c.image
     ? `<img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" draggable="false">`
     : `<div class="mc-ph" style="--hue:${hue(c.id)}"><b>${esc(c.name)}</b><small>ảnh meme</small></div>`;
+  const lit = new Set<string>(c.linkArrows ?? []);
   const arrows =
     c.monsterType === 'link'
-      ? ARROWS.map((p) => `<i class="mc-arr${c.linkArrows?.includes(p) ? ' is-on' : ''}" data-pos="${p}"></i>`).join('')
+      ? ARROWS.map((p) => `<i class="mc-arr${lit.has(p) ? ' is-on' : ''}" data-pos="${p}"></i>`).join('')
       : '';
   const tags = c.tags
     .filter((t) => TAGS[t])

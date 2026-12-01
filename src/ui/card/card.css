@@ -97,6 +97,7 @@
 }
 .mc-name.is-long { font-size: 1.2em; letter-spacing: -0.01em; }
 .mc-name.is-xlong { font-size: 1.04em; letter-spacing: -0.02em; }
+.mc-name.is-xxlong { font-size: 0.86em; letter-spacing: -0.03em; }
 .mc--xyz .mc-name, .mc--spell .mc-name, .mc--trap .mc-name { text-shadow: 0 0.06em 0.05em rgba(0, 0, 0, 0.8); }
 .mc-attr {
   flex: none;

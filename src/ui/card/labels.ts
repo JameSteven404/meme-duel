@@ -9,6 +9,16 @@ export const ATTRIBUTES: Record<string, { label: string; color: string }> = {
   wind: { label: 'Gió', color: '#2fa36b' },
   divine: { label: 'Thần', color: '#b8892a' },
 };
+// slug tiếng Việt trong dữ liệu engine (docs/balance/effects-v1.json)
+Object.assign(ATTRIBUTES, {
+  'anh-sang': ATTRIBUTES.light,
+  'bong-toi': ATTRIBUTES.dark,
+  lua: ATTRIBUTES.fire,
+  nuoc: ATTRIBUTES.water,
+  dat: ATTRIBUTES.earth,
+  gio: ATTRIBUTES.wind,
+  than: ATTRIBUTES.divine,
+});
 
 export const MONSTER_TYPES: Record<MonsterType, string> = {
   normal: 'Thường',
@@ -27,6 +37,7 @@ export const SPELL_SUB: Record<string, string> = {
   field: 'Sân ⛰',
   quickplay: 'Nhanh ⚡',
   ritual: 'Nghi lễ ✦',
+  fusion: 'Dung hợp ⊕',
 };
 
 export const TRAP_SUB: Record<string, string> = {
@@ -43,6 +54,7 @@ export const TAGS: Record<string, { label: string; color: string }> = {
   toang: { label: 'Toang', color: '#2f86d6' },
   'hoi-ae': { label: 'Hội AE', color: '#8a6a3a' },
   'mat-cuoi': { label: ':)', color: '#2fa36b' },
+  'phong-an': { label: 'Phong Ấn', color: '#b8892a' },
 };
 
 /** Khung màu: monsterType cho quái, 'spell' / 'trap' cho phép bẫy. */

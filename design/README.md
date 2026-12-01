@@ -41,7 +41,7 @@ const el = renderCard(card, { size: 'sm', position: 'def', atk: 2300, materials:
   - `rank`, `linkRating`, `linkArrows` (`'tl'|'t'|'tr'|'l'|'r'|'bl'|'b'|'br'`), `pendulumScale`, `pendulumText` — sẽ có ở kế hoạch 3–4.
   - `text`: chữ hiệu ứng để hiển thị. Engine chỉ có `effects` dạng dữ liệu, nên cần một hàm sinh chữ từ `effects` hoặc thêm trường `text` vào dữ liệu lá. Trống thì hiện `flavor` in nghiêng.
   - `attribute` nhận `light|dark|fire|water|earth|wind|divine`.
-  - Khi nối: đổi `CardView` thành `CardDef & { ... }` hoặc import thẳng từ `src/cards/schema.ts`.
+  - **Nối dữ liệu engine:** dùng `fromCardDef(def, { text, pendulumText, flavor })`. Hàm này đổi mũi tên Link dạng dài (`bottomLeft`) sang dạng ngắn (`bl`), và báo lỗi nếu gặp mũi tên lạ. Thuộc tính dạng slug tiếng Việt (`anh-sang`, `bong-toi`, `lua`, `nuoc`, `dat`, `gio`, `than`) được `labels.ts` nhận trực tiếp. Engine chưa có chữ hiệu ứng: tạm ghép từ markdown như `design/data/card-text.ts`, về sau cần một hàm sinh chữ từ `effects`.
 - **`RenderOpts`** = trạng thái trên sân từ góc nhìn đã lọc của engine: `size` (`sm` trên sân, `md` tay bài / kho, `lg` xem chi tiết), `faceDown`, `position` (`'def'` = xoay ngang), `atk`/`def` hiện tại (khác gốc thì tô xanh/đỏ), `materials` (nguyên liệu Xyz), `counters`, `selected`, `targetable` (nhấp nháy xanh, dùng cho prompt chọn mục tiêu), `negated` (dấu "VÔ HIỆU").
 - `labels.ts`: nhãn tiếng Việt cho thuộc tính, kiểu quái, loại phép/bẫy, hệ (`TAGS`), cùng `frameOf`, `kindLabel`, `isExtraDeck`.
 - Tự co chữ theo độ dài: tên (> 14 / > 20 ký tự), hiệu ứng (> 150 / > 210), hiệu ứng Pendulum (> 90 / > 130). Hàng sao tự thu nhỏ khi 11–12 sao. Chip hệ dán như sticker ở góc dưới trái ảnh. Mép dưới lá in mã (id) và "Meme Duel" (ẩn ở cỡ sm/md).
@@ -113,6 +113,26 @@ Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên 
   - Ghi chú độ mạnh tô màu theo mức.
   - Nút mũi tên Link có nhãn đọc ("Mũi tên trên trái"…).
 - **Màn 390px:** cả bốn trang không cuộn ngang.
+
+## Kiểm thử
+
+- **`design/qa.html`:** vẽ toàn bộ 165 lá trong `docs/balance/effects-v1.json` ở cả 3 cỡ, chữ hiệu ứng ghép từ `docs/card-list-v1.md` (`design/data/card-text.ts`). Trang tự đo các lỗi sau:
+  - thuộc tính không nhận ra;
+  - số sao/hạng sai, số mũi tên Link sáng sai;
+  - hàng sao tràn;
+  - tên bị cắt;
+  - dòng loại Phép/Bẫy trống;
+  - khung sai tỉ lệ;
+  - chữ hiệu ứng tràn ô (cảnh báo);
+  - thiếu chữ (cảnh báo).
+
+  Kết quả máy đọc được ở `window.__qa = { total, fail, warn, cases }`. Lần chạy 2026-12-01: 165/165 sạch.
+- **Typecheck phần design** (`tsconfig` gốc chỉ bao `src/` và `tests/`):
+
+  ```
+  npx tsc --ignoreConfig --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --resolveJsonModule --lib es2022,dom,dom.iterable --skipLibCheck design/*.ts design/data/*.ts src/ui/card/*.ts
+  ```
+- **Soát trang** (thủ công, bằng script trong trình duyệt): ở 1440 / 768 / 390 px, cả 6 trang không cuộn ngang, không có nút/ô nhập thiếu tên đọc được, không trùng id. Vẽ lại màn Trận đấu khi bấm lá mất trung vị ~2 ms (~870 nút DOM).
 
 ## Nối vào engine (cho kế hoạch UI)
 
