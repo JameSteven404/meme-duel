@@ -12,6 +12,7 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 - Token "Thằng bạn" mang thêm `tags` để tính là quái Hội AE.
 - Id lá đổi do đổi tên: bộ lá test của kế hoạch 1 dùng `ai-hoi-trap` → nay là `bo-dep`.
 - Bộ Phong Ấn dùng trigger `standby` từ tay (luật mới, xem changelog), không dùng `checkAlways`.
+- `Filter.zone: "mmz"` = quái **trên sân**, gồm cả Extra Monster Zone (engine kế hoạch 2, commit 3e68405). Không lá nào trong bộ v1 cần đúng nghĩa "chỉ Main Monster Zone": lá duy nhất nói tới ô Main Monster Zone là "Không Ai Hỏi", và lá đó dùng static riêng `lockOppZonesInArrowColumns` chứ không qua Filter.
 
 Đánh dấu ⏭ = có trong spec mục 7 hoặc thuộc kế hoạch 2–4 (Dung hợp/Nghi lễ/Synchro/Xyz/Pendulum/Link), không phải thiếu sót của kế hoạch 1.
 
