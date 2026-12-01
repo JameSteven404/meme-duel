@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1534,11 +1534,11 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | ACN13 | Hóng Drama #4 | Phép field | 650 | 954 | +47% | Đối thủ chơi bài nào cũng nạp Drama (+47%); gặp hệ combo là 3 Điểm + tìm bài mỗi lượt. Tối đa **2** Drama mỗi lượt. | 711 | +9% | ổn |
 | ACN14 | Định Luật Bảo Toàn Túi Tiền | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%) khắc Mixi, CKG, Toang; giữ. | 300 | -33% | RẤT YẾU |
 | ACN15 | Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
-| ACN16 | Những Khoảnh Khắc Cắt Hoàn Hảo | Bẫy counter | 500 | 640 | +28% | Bẫy Phản vô hiệu + phá gần như mọi phản hồi, không chi phí (+28%; "Skill issue" cùng vai đã phải trả 1000 LP). Thêm chi phí: bỏ 2 Điểm trên sân đối thủ. | 490 | -2% | ổn |
+| ACN16 | Những Khoảnh Khắc Cắt Hoàn Hảo | Bẫy counter | 500 | 343 | -31% | Phiên dedup đổi (17260bd): không còn vô hiệu. Hơi yếu (−31%), là lá lấy bài khi đối thủ nối chuỗi; giữ. | 343 | -31% | RẤT YẾU |
 | ACN17 | Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay | Bẫy normal | 550 | 480 | -13% | Không quá mạnh (−13%): bẫy thường dùng 1 lần, khoá 1 lượt. Khác "Tắt Bình Luận" (N3, Duy trì, giới hạn 2 hiệu ứng quái mỗi lượt). Gặp Đấu Đồ/JoJo thì ngột ngạt đúng 1 lượt — giữ; không cần đổi thành "chỉ hiệu ứng quái". | 480 | -13% | ổn |
 | ACN18 | Tôi Lại Sai Rồi | Bẫy normal | 550 | 455 | -17% | Hơi yếu (−17%); giữ. | 455 | -17% | yếu |
 | ACN19 | Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa | Bẫy normal | 550 | 1150 | +109% | Phá hàng loạt (+109%) với điều kiện tự dựng được. Phá **tối đa 2** lá; bỏ hết Điểm còn lại **không hồi LP**; 1 bản/bộ. Vẫn +33% khi áp: chấp nhận vì 1 bản và tự xoá hết Điểm của hệ. | 730 | +33% | RẤT MẠNH |
-| ACN20 | Hãy Dừng Những Cái Meme Xe Tesla Này Lại! | Bẫy counter | 500 | 350 | -30% | Lá tech (−30%). Gần trùng hiệu ứng với JJ22 "Is This a JoJo Reference?" (trùng tên lá trong mộ); để phiên dedup xét. | 350 | -30% | yếu |
+| ACN20 | Hãy Dừng Những Cái Meme Xe Tesla Này Lại! | Bẫy counter | 500 | 225 | -55% | Phiên dedup đổi (17260bd): hết trùng JJ22. Lá tech (−55%) phạt dùng 2 bản cùng lượt; giữ. | 225 | -55% | RẤT YẾU |
 | ACN21 | Cậu Ấy Sẽ Vượt Qua Độ Mixi | Phép normal | 500 | 545 | +9% | — | 545 | +9% | ổn |
 | ACN22 | Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh | Phép equip | 500 | 850 | +70% | Lá trung lập, mọi bộ dùng được: +1000 ATK và bất tử trong chiến đấu (+70%). Bỏ vế "không bị phá bởi chiến đấu". | 450 | -10% | ổn |
 | ACN-E1 | Tôi Đánh Giá ACMeme Của Bạn #1 | Link-2 | 2200 | 1975 | -10% | — | 1975 | -10% | ổn |
@@ -1564,11 +1564,11 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **ACN13** ~9 Drama/3 lượt: 3 Điểm + tìm 1 lá +900; đốt 100 ×0.8999999999999999 (có "Hóng drama" CK-08) +54
 - **ACN14** đảo hồi máu ↔ mất máu 1 lượt ×0.5 (chỉ khi đối thủ hồi/trả LP) +300
 - **ACN15** xem 1 lá úp +150; khoá Phép/Bẫy đó 2 lượt / lật quái + 2 Điểm ×1 +250
-- **ACN16** vô hiệu + phá mắt xích ≥2 ×0.7 +560; bốc 1 ×0.2 (chuỗi ≥4) +80
+- **ACN16** -2 Điểm -150; đặt 3 Điểm + bốc 1 (chuỗi ≥4: bốc thêm 1) ×0.7 (cần chuỗi ≥2 mắt xích) +493
 - **ACN17** khoá mọi kích hoạt còn lại của lượt ×0.6 (từ lần kích hoạt thứ 3) +480
 - **ACN18** hồi 1000 + bốc 1 ×0.7 +455
 - **ACN19** phá mọi lá Điểm thấp (~2, dễ dựng bằng ACN10 chấm 1 / ACN9) +1100; bỏ hết Điểm, hồi 300/3 Điểm +50
-- **ACN20** vô hiệu 1 hiệu ứng bất kỳ ×0.4 (lá trùng tên lá vừa dùng lượt này) +300; loại bỏ +50
+- **ACN20** đối thủ mất 1000 LP + 2 Điểm ×0.3 (đối thủ dùng lại lá cùng tên trong lượt) +225
 - **ACN21** tìm 1 lá từ bộ +450; 1 Donate ×0.3 +45; tag chéo +50
 - **ACN22** +1000 ATK lâu dài +700; không chết do chiến đấu +400; trả 500 LP ×2 (phí duy trì) -250
 - **ACN-E1** 1600/LINK · 2 Điểm ×1.5 +225; quái Nghi lễ được chỉ tới miễn mục tiêu ×0.5 +150
@@ -1611,6 +1611,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 13 → 5 | 12 |
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 6 → 5 | 3 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 17 → 13 | 7 |
-| Mở rộng 16 — Hệ ACN | 27 | 0% | 13 → 5 | 10 |
+| Mở rộng 16 — Hệ ACN | 27 | -2% | 13 → 6 | 9 |
 
 Tổng: 642 lá.
