@@ -28,7 +28,7 @@
 | 22 | Pokémon | card-expansion-2 |
 | 23 | Hallyu (K-pop & phim Hàn) | card-expansion-3 |
 | 24 | Naruto | card-expansion-jojo |
-| 25 | Streamer / Gamer Việt (giữ chỗ) | card-expansion-500bro |
+| 25 | Giới Streamer Việt | card-expansion-500bro |
 | 26 | Thỏ Bảy Màu & truyện tranh mạng | card-expansion-onepiece |
 | 27 | Minecraft & Roblox | card-expansion-acn |
 | 28 | AI & Công Nghệ | card-expansion-acn |
