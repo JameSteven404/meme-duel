@@ -711,9 +711,9 @@ Tên lá và cột "Meme gốc" không đổi. Registry đổi hệ của 26 lá
 
 **Tên NG8 "Thắng Ngọt Sybau": đã chốt giữ.** Theo phiên card-expansion chuyển lại ngày 2026-12-01, người dùng quyết giữ tên này. Lưu ý về nghĩa của "sybau" đã nêu ở lượt 31.
 
-## Lượt cuối — quét toàn kho sau khi đóng băng (mốc af71274)
+## Lượt cuối — quét toàn kho sau khi đóng băng (mốc cuối a61f584)
 
-Lúc quét, 12 file `docs/cards` (01–08, 17, 21, 32, ce1) đang được phiên khác sửa, chưa commit. Lượt này chỉ quét bản **đã commit**.
+Lúc quét lần đầu, 12 file (01–08, 17, 21, 32, ce1) còn đang sửa dở. Sau khi chúng được commit (**mốc cuối a61f584**), đã chạy lại các phép kiểm: 1341 dòng khớp registry, không còn ô meme nào lệch, không đổi tên lá hay meme, lỗi A và B vẫn còn. Phép so hiệu ứng có thêm 4 cặp nổi lên do thống nhất chữ (SV-08/BD19, SV-08/AE-01 và CK-04, TG-20/PT12, CK-13/CE1-MM5): đều thuộc khuôn chung hoặc khác chi phí, phần thưởng. Hai vế hiệu ứng của cặp 122 nay **giống từng chữ**.
 
 **Nhất quán**
 - 34 file, **1341 dòng lá**; registry **1341 dòng**, khớp từng cặp (file, tên). Không id nào trùng trong registry. Đã sửa 3 ô meme cũ (CK-01, JJ16, 5B21).
