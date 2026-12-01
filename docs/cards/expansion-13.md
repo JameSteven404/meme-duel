@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 13: Hệ JoJo (bản nháp để duyệt)
+# Meme Duel — Mở rộng 13: Hệ JoJo (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: jojo (expansion-13) · Tổng: **37 lá** (20 Main lõi + 3 Main liên kết + 5 Extra; đợt 2: 8 Main + 1 Extra từ các Part khác)
 

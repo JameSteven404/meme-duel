@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 24: Hệ Naruto (bản nháp để duyệt)
+# Meme Duel — Mở rộng 24: Hệ Naruto (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: jojo (expansion-13, 24) · Tổng: **27 lá** (20 Main lõi + 2 Main liên kết + 5 Extra)
 
