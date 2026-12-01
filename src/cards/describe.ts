@@ -7,10 +7,29 @@ import type { CardDef } from './schema';
 type Any = any;
 type NameOf = (id: string) => string | undefined;
 
-const TAG: Record<string, string> = {
+/** Tag → tên hệ hiển thị, đúng tên trong tiêu đề file bài (docs/card-list-v1.md, docs/cards/expansion-*.md).
+ *  Thêm hệ / tag con mới thì thêm vào đây; test describe.test.ts quét các file bài và báo tag thiếu tên. */
+export const TAG: Record<string, string> = {
+  // 5 hệ gốc + lá lẻ
   'ai-hoi': 'Ai Hỏi', 'lat-keo': 'Lật Kèo', 'ca-khia': 'Cà Khịa', toang: 'Toang', 'hoi-ae': 'Hội Anh Em',
   'mat-cuoi': 'Mặt Cười', 'trung-lap': 'Trung Lập', 'phong-an': 'Bị Phong Ấn',
+  // hệ mở rộng
+  brainrot: 'Brainrot', meo: 'Mèo Meme', 'sinh-vien': 'Sinh Viên', 'tong-tai': 'Tổng Tài', doraemon: 'Túi Thần Kỳ',
+  mixi: 'Bộ Tộc Mixi', ckg: 'CKG', ngot: 'Ngọt', 'do-ngot': 'Đồ Ngọt', f1: 'F1', vocaloid: 'Vocaloid', chiikawa: 'Chiikawa',
+  sekai: 'Project Sekai', 'dau-do': 'Đấu Đồ', jojo: 'JoJo', '500bro': '500BRO', 'one-piece': 'One Piece', acn: 'ACN',
+  vtuber: 'VTuber', genshin: 'Genshin', hoyo: 'Hoyoverse', reels: 'Lướt Reels', 'bong-da': 'Bóng Đá Việt',
+  pokemon: 'Pokémon', hallyu: 'Hallyu', naruto: 'Naruto', streamer: 'Giới Streamer', 'truyen-tranh': 'Truyện Tranh Mạng',
+  khoi: 'Khối', 'ai-tech': 'AI & Công Nghệ', murica: 'Murica', lol: 'Liên Minh', cs: 'CS',
+  // tag con
+  vat: 'Con Vật', do: 'Đồ Vật', 'trieu-dinh': 'Triều Đình Mèo', 'bao-boi': 'Bảo Bối', album: 'Album', 'banh-keo': 'Bánh Kẹo',
+  'bai-hat': 'Bài Hát', stand: 'Stand', 'nguoi-dung': 'Người Dùng Stand', 'mu-rom': 'Băng Mũ Rơm', luffy: 'Luffy',
+  'trai-ac-quy': 'Trái Ác Quỷ', haki: 'Haki', 'hai-quan': 'Hải Quân',
+  pyro: 'Hỏa', hydro: 'Thủy', anemo: 'Phong', electro: 'Lôi', dendro: 'Thảo', cryo: 'Băng', geo: 'Nham',
+  hsr: 'Honkai: Star Rail', zzz: 'Zenless Zone Zero', hi3: 'Honkai Impact 3rd', jinchuriki: 'Jinchūriki',
+  'tho-bay-mau': 'Thỏ Bảy Màu', 'cau-che': 'Câu Chế', fanpage: 'Fanpage', minecraft: 'Minecraft', roblox: 'Roblox', undead: 'Undead',
+  top: 'Đường Trên', jungle: 'Đi Rừng', mid: 'Đường Giữa', adc: 'Xạ Thủ', support: 'Hỗ Trợ', 'phe-t': 'Phe T', 'phe-ct': 'Phe CT',
 };
+
 const ATTR: Record<string, string> = { 'anh-sang': 'Ánh Sáng', 'bong-toi': 'Bóng Tối', lua: 'Lửa', nuoc: 'Nước', dat: 'Đất', gio: 'Gió' };
 const MTYPE: Record<string, string> = {
   normal: 'thường', effect: 'hiệu ứng', fusion: 'Dung hợp', ritual: 'Nghi lễ', synchro: 'Synchro', xyz: 'Xyz', link: 'Link',
