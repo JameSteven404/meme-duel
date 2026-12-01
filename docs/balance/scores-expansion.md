@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -1579,6 +1579,68 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 18 — Hệ Genshin
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| GI1 | Ehe Te Nandayo?! | Q L1 | 700 | 1110 | +59% | Lá 1 sao tìm bài + khó bị đánh (+59%), lại lặp được qua "Paimon Không Phải Lương Thực Khẩn Cấp!" (gửi xuống mộ → lấy về → triệu hồi lại → tìm tiếp). 300/300 → 0/0; vế tìm bài 1 lần/lượt theo tên. Còn −6%. | 660 | -6% | ổn |
+| GI2 | Paimon Không Phải Lương Thực Khẩn Cấp! | Phép quickplay | 450 | 550 | +22% | +22%: hồi 2000 lặp được nhưng mỗi bản chỉ lấy Paimon về 1 lần (phải loại bỏ chính nó), và vế tìm bài của Paimon đã giới hạn ở GI1. Cộng dồn với hệ hồi máu Mixi (Phòng Stream, Like Mạnh) chỉ khi ghép bộ; chấp nhận. | 550 | +22% | mạnh |
+| GI3 | Ehe~ (Venti) | Q L4 | 2500 | 2725 | +9% | — | 2725 | +9% | ổn |
+| GI4 | Zhongli Quên Mang Mora | Q L4 | 2500 | 3050 | +22% | Tường bất tử + bốc mỗi lượt (+22%). DEF 1900 → 1500. | 2850 | +14% | ổn |
+| GI5 | Childe Bao Hết | Q L4 | 2500 | 2695 | +8% | +8%. Lưu ý bộ Phong Ấn: Childe + Zhongli = bốc 2 lá/lượt miễn phí, nhưng cần cả hai sống trên sân; theo dõi. | 2695 | +8% | ổn |
+| GI6 | Hợp Đồng Của Morax | Bẫy continuous | 650 | 1350 | +108% | Máy đốt theo mỗi lần đối thủ kích hoạt (+108%; cùng khuôn "Trùm khẩu nghiệp" đã bị hạ). **1 lần/lượt**, mỗi lần 400 LP. | 720 | +11% | ổn |
+| GI7 | Thiên Tinh! | Phép normal | 500 | 855 | +71% | Phá 1 quái + khoá cả sân đối thủ không tấn công 1 lượt (+71%). Bỏ vế khoá tấn công. | 495 | -1% | ổn |
+| GI8 | Boo Tao | Q L4 | 2500 | 2810 | +12% | — | 2810 | +12% | ổn |
+| GI9 | Musou No Hitotachi | Phép quickplay | 450 | 430 | -4% | — | 430 | -4% | ổn |
+| GI10 | Nahida Biết Hết Lore | Q L4 | 2500 | 2250 | -10% | — | 2250 | -10% | ổn |
+| GI11 | Furina Khóc | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| GI12 | Neuvillette Buồn Thì Trời Mưa | Q L4 | 2500 | 2700 | +8% | +8%: ổn; vế cấm quái hydro khác gắn Dấu đã đủ chặn. | 2700 | +8% | ổn |
+| GI13 | Kaeya Lại Trêu Diluc | Q L4 | 2500 | 2312 | -8% | — | 2312 | -8% | ổn |
+| GI14 | Diluc Chủ Tửu Trang | Q L5 | 3000 | 3510 | +17% | Bốc mỗi lần gây phản ứng, không giới hạn (+17%). Thêm 1 lần/lượt. | 3390 | +13% | ổn |
+| GI15 | Klee Ném Bom Nảy Nảy | Q L3 | 1900 | 1980 | +4% | — | 1980 | +4% | ổn |
+| GI16 | Long Qiqi Đến Phá 50/50 Của Bạn | Q L4 | 2500 | 2160 | -14% | — | 2160 | -14% | ổn |
+| GI17 | Hilichurl | Q L2 | 1300 | 1500 | +15% | **Vế nguyên liệu chết:** Archon Genshin là Xyz hạng 4, Xyz Hội AE hạng 3–4, nên quái 2 sao không làm nguyên liệu được. Thêm "khi làm nguyên liệu Xyz, lá này được tính là 4 sao", và đổi vế gọi bản sao từ **bộ** sang **tay** (nếu không, 1 lần triệu hồi thường = 2 nguyên liệu = 1 Archon ngay). Sau đó +29% vì ngân sách 2 sao nhỏ; chấp nhận. | 1675 | +29% | mạnh |
+| GI18 | Cầu Nguyện | Phép continuous | 650 | 600 | -8% | −8%: 500 LP mỗi lượt không rẻ (mặt trượt chỉ là gửi 1 lá xuống mộ). Đây là đường duy nhất lên [C4]/[C6] nên giữ. Lật bộ còn có thể lật trúng mảnh Phong Ấn và gửi nó xuống mộ — bất lợi cho bộ đó, không phải lợi. | 600 | -8% | ổn |
+| GI19 | Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp | Phép normal | 500 | 470 | -6% | — | 470 | -6% | ổn |
+| GI20 | Genshin Không Phải Bản Sao Zelda | Bẫy counter | 500 | 240 | -52% | Lá tech (−52%). **Trùng điều kiện** với ACN20 "Hãy Dừng Những Cái Meme Xe Tesla…" (cùng "lá cùng tên lá đã kích hoạt trong lượt") và gần JJ22; để phiên dedup xét. | 240 | -52% | RẤT YẾU |
+| GI21 | Cocogoat Tăng Ca | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| GI-E1 | Rex Lapis, Nham Thần | Xyz R4 | 4250 | 4777 | +12% | +12%. [C4] cùng khuôn "Thiên Tinh!" (phá + khoá tấn công) nhưng cần 4 nguyên liệu và tách làm tụt cung mệnh; giữ. | 4777 | +12% | ổn |
+| GI-E2 | Raiden Shogun, Lôi Thần | Xyz R4 | 4250 | 4410 | +4% | +4%. [C4] đánh 2 lần tự giới hạn: dùng [C2] (tách nguyên liệu) là tụt khỏi [C4]; muốn giữ [C4] phải gọi bằng 4 quái 4 sao hoặc gắn 2 bản trùng qua Cầu Nguyện. Giữ. | 4410 | +4% | ổn |
+| GI-E3 | Barbatos, Phong Thần | Xyz R4 | 4250 | 4002 | -6% | — | 4002 | -6% | ổn |
+| GI-E4 | Nahida, Thảo Thần | Xyz R4 | 4250 | 4020 | -5% | — | 4020 | -5% | ổn |
+| GI-E5 | Furina, Thủy Thần | Xyz R4 | 4250 | 4095 | -4% | — | 4095 | -4% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 18 — Hệ Genshin</summary>
+
+- **GI1** 300/300 · tìm 1 lá từ bộ +450; không bị chọn tấn công khi có quái khác ×0.7 +210
+- **GI2** hồi 2000 LP +500; gửi Paimon (lấy lại được) -300; loại bỏ khỏi mộ: Paimon về tay +350
+- **GI3** 1600/1200 · bị nhắm tấn công: về tay + Dấu Phong lên quái tấn công ×1.5 +525
+- **GI4** 1400/1900 · thế thủ không chết do chiến đấu +400; bốc 1 ×0.75 (có Childe, 1 lần/lượt) +300
+- **GI5** 1700/1000 · trả 500: bốc 1 (miễn phí nếu có Zhongli) ×1.5 +495
+- **GI6** đốt 500 ×4.5 (~1.5 lá đúng loại/lượt × 3 lượt) +1350
+- **GI7** phá 1 quái + khoá tấn công các quái còn lại tới hết lượt kế ×0.9 (cần quái geo) +855
+- **GI8** 1800/600 · mỗi quái đối thủ bị phá: hồi 300 + +300 ATK lâu dài (~2) +570; +500 ATK lâu dài ×0.4 (khi LP ≤ nửa) +140
+- **GI9** phá 1 lá ×0.6 (quái có Dấu, cần quái electro) +330; có Raiden: phá lá bất kỳ +100
+- **GI10** 1200/1600 · xem tay đối thủ +150; đặt Dấu Thảo +100
+- **GI11** 1500/1500 · bị sát thương: Dấu Thủy lên mọi quái chưa có Dấu ×1.5 +300
+- **GI12** 1700/1300 · mọi quái đối thủ coi như có Dấu Thủy (mở phản ứng cho mọi đòn Hỏa/Lôi/Băng) +400; quái hydro khác không gắn Dấu -50
+- **GI13** 1600/1000 · +400 ATK lâu dài ×0.4 +112; Đóng Băng không mất Dấu ×0.5 +100
+- **GI14** 2200/1400 · trả 1000 thay vật tế +250; bốc 1 ×0.9 (mỗi lần gây phản ứng) +360
+- **GI15** 1300/800 · đốt 300 +180; đặt Dấu Hỏa +100
+- **GI16** 1200/1800 · gọi 1 quái từ bộ ×0.5 (khi Cầu Nguyện lật trượt) +300; bỏ 1 lá (chi phí) ×0.8 (rời sân: bỏ 1 lá ngẫu nhiên) -240
+- **GI17** 800/600 · gọi 1 quái từ bộ ×0.5 +300; tag chéo +100; nguyên liệu Xyz Genshin/Hội AE — nhưng chỉ 2 sao +0
+- **GI18** trả 500: ~½ tìm quái Genshin / ½ gửi mộ + 1 Pity ×3 +600; bảo hiểm 9 Pity, lên cung mệnh bằng bản trùng +0
+- **GI19** ½ tìm quái Genshin bất kỳ / ½ tìm Diluc hoặc Qiqi + 2 Pity +470
+- **GI20** vô hiệu + phá ×0.3 (lá cùng tên lá đã kích hoạt lượt này) +240
+- **GI21** 1400/1400 · tính là 2 vật tế cho Tổng Tài ×0.5 +200; Dấu Băng lên quái tấn công +100; tag chéo +100
+- **GI-E1** 2400/3000 · [C2] quái Genshin khác không bị phá lần đầu mỗi lượt ×0.9 +450; [C4] tách 1: phá 1 + khoá tấn công ×0.44999999999999996 +427
+- **GI-E2** 2600/2000 · [C2] tách 1: phá quái có Dấu ×1.5 +495; [C4] đánh 2 lần ×0.3 +300; [C6] miễn mục tiêu +15
+- **GI-E3** 2300/2100 · [C2] Khuếch Tán không cần tấn công ×1.5 +450; trả 1 lá về tay ×0.44999999999999996 ([C4] tách 1) +202
+- **GI-E4** 2100/2600 · [C2] quái có Dấu Thảo không kích hoạt hiệu ứng +500; bốc 1 ×0.3 ([C4]) +120
+- **GI-E5** 2500/2200 · [C2] hồi nửa sát thương nhận ×1.5 +375; +500 ATK cho cả hệ ×0.3 ([C4]) +120
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -1612,5 +1674,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 6 → 5 | 3 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 17 → 13 | 7 |
 | Mở rộng 16 — Hệ ACN | 27 | -2% | 13 → 6 | 9 |
+| Mở rộng 18 — Hệ Genshin | 26 | +1% | 7 → 3 | 6 |
 
-Tổng: 642 lá.
+Tổng: 668 lá.
