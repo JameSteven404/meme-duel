@@ -30,14 +30,14 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 | PN13 | Thắt Lưng Và Dép Lào | Cà Khịa × Toang | Fusion L7 | 2600/1800 | 1 quái Cà Khịa + 1 quái Toang. Khi được Fusion Summon: phá 1 quái của đối thủ và gây sát thương bằng nửa ATK của nó. **Liên kết Cà Khịa × Toang.** | Lá chế fusion "Thắt lưng dép lào", tuyệt chiêu của phụ huynh Việt [P1] |
 | PN14 | Thượng Phương Bảo Kiếm | Trung lập | Phép Trang bị | — | Khi quái được trang bị tuyên bố tấn công một quái: phá quái đó ngay, trước khi tính sát thương ("tiền trảm hậu tấu"). Sau đó gửi lá này xuống mộ. | Lá chế "Thượng phương bảo kiếm" [P1] |
 | PN15 | Gạch Việt Nam Chất Lượng Cao | Hội AE | Phép Trang bị | — | Quái được trang bị +1000 ATK. Khi lá này rời sân: gây 500 sát thương cho đối thủ. | Lá chế "Gạch VN siêu cấp", "Hàng Việt Nam chất lượng cao" [P1] |
-| PN16 | Mở Cửa, FBI Đây! | Trung lập | Bẫy Thường | — | Khi đối thủ thêm lá từ bộ lên tay lần thứ 2 trong cùng một lượt: xem tay họ, rồi gửi 1 lá trong đó xuống mộ. | Lá chế "Super FBI Card", "Đội cứu viện FBI" (meme "FBI open up!") [P1] |
+| PN16 | Mở Cửa, FBI Đây! | Trung lập | Bẫy Thường | — | Khi đối thủ thêm lá từ bộ lên tay lần thứ 2 trong cùng một lượt: loại bỏ úp lá đó tới End Phase. | Lá chế "Super FBI Card", "Đội cứu viện FBI" (meme "FBI open up!") [P1] |
 | PN17 | Chiến Tranh Meme | Trung lập | Phép Thường | — | Phá mọi quái trên sân. Lượt này không bên nào được triệu hồi đặc biệt. Bộ bài chỉ được có 1 bản lá này. | Lá chế "Meme War", hình bom nguyên tử [P1] |
-| PN18 | Ta Đã Tới | Trung lập | Q | L4 1700/600 | Nếu bạn không điều khiển quái nào: triệu hồi đặc biệt lá này từ tay. Khi làm vậy, đối thủ không thể kích hoạt Bẫy cho tới hết lượt. | Lá chế "I have arrived — enter da chat like a boss" [P1] |
+| PN18 | Ta Đã Tới | Trung lập | Q | L4 1700/600 | Khi được triệu hồi thường: lượt này, khi quái của bạn tấn công, đối thủ không thể kích hoạt Bẫy. | Lá chế "I have arrived — enter da chat like a boss" [P1] |
 | PN19 | Phản Dame | Lật Kèo | Bẫy Thường | — | Lượt này, mỗi khi bạn nhận sát thương chiến đấu: bạn chỉ nhận một nửa, đối thủ nhận nửa còn lại. | Lá chế "Phản Dame" [P1] *(khác Uno Reverse: chia đôi, không trả hết)* |
 | PN20 | Thức Tỉnh Đê | Toang | Phép Nhanh | — | Quái Toang của bạn +500 ATK tới hết lượt. Hiệu ứng làm giảm ATK của chúng bị vô hiệu tới hết lượt. | Lá chế "Thức tỉnh đê" [P1] |
-| PN21 | À Ra Thế | Ai Hỏi | Q | L3 1100/1300 | Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Bẫy, lượt này nó không thể kích hoạt. | Lá chế "I See — dùng khi bạn hiểu ra điều gì đó" [P1] |
+| PN21 | À Ra Thế | Ai Hỏi | Q | L3 1100/1300 | Khi được triệu hồi: xem mọi lá úp của đối thủ. | Lá chế "I See — dùng khi bạn hiểu ra điều gì đó" [P1] |
 | PN22 | Mày Đã Kích Hoạt Bài Bẫy Của Tao! | Trung lập | Bẫy Thường | — | Nếu lá này đang úp và bị hiệu ứng của đối thủ phá: lật lên và phá 1 lá đối thủ điều khiển. Lá này không thể được kích hoạt theo cách thông thường. | Câu "You've activated my trap card!" (meme từ một series chế nhại hoạt hình Yu-Gi-Oh) [P1]. *Chỉ dùng câu nói.* |
-| PN23 | Bảo Vệ Chính Tả | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt một lá mà tên có từ 5 chữ trở lên: vô hiệu và phá lá đó. | Lá chế "Bảo vệ chính tả", "Tiếng chó" (dùng khi ai viết sai chính tả) [P1] |
+| PN23 | Bảo Vệ Chính Tả | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt một lá mà tên có từ 5 chữ trở lên: vô hiệu và phá lá đó. | Lá chế "Bảo vệ chính tả" (dùng khi ai viết sai chính tả) [P1] |
 | PN24 | Giải Trừ Cấm Bài | Trung lập | Phép Nhanh | — | Vô hiệu và phá 1 lá Phép/Bẫy Duy trì đang ngửa. Lá đó phải đang ngăn bạn kích hoạt lá hoặc triệu hồi. | Lá chế "Giải trừ CẤM BÀI" [P1] *(lá khắc chế hệ Ai Hỏi)* |
 | PN25 | Chống Rickroll | Trung lập | Phép Duy trì | — | Hiệu ứng của "Rickroll" (Q6) không áp dụng lên bạn. Khi đối thủ kích hoạt Bẫy Thường: gửi lá này xuống mộ để vô hiệu Bẫy đó. | Lá chế "Rick Roll Protection", "Un-Rick Roll" [P1] |
 | PN26 | Ngươi Không Được Qua! | Trung lập | Bẫy Duy trì | — | Mỗi lượt, đòn tấn công đầu tiên của đối thủ bị vô hiệu. Ở End Phase thứ 3 của đối thủ kể từ khi kích hoạt: phá lá này. | Câu "You shall not pass!" [P1] *(chỉ dùng câu nói, không vẽ nhân vật)* |
@@ -49,7 +49,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 
 ## Lá mình lo bị quá mạnh
 - **PN17 Chiến Tranh Meme:** giống lá Raigeki hoặc Dark Hole. Đã giới hạn 1 bản; có thể cần cấm hẳn trong chế độ xếp hạng.
-- **PN3 Tam Giác Biết Tuốt, PN16 Mở Cửa FBI Đây!:** vừa xem tay đối thủ vừa bắt họ bỏ bài.
+- **PN3 Tam Giác Biết Tuốt:** vừa xem tay đối thủ vừa bắt họ bỏ bài.
 - **PN23 Bảo Vệ Chính Tả:** rất nhiều tên lá meme dài từ 5 chữ trở lên. Có thể cần nâng ngưỡng lên 6 chữ.
 
 ## Action engine cần thêm (ngoài danh sách của expansion-01)
@@ -57,7 +57,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **31 lá**
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
 | `redirectTarget` | action | PN2 | Đổi mục tiêu của hiệu ứng đang trên chain sang một lá hợp lệ khác. |
-| `revealHand` + `sendToGrave` từ tay đối thủ | action | PN3, PN16 | Xem tay đối thủ, rồi chọn lá trong đó. |
+| `revealHand` + `sendToGrave` từ tay đối thủ | action | PN3 | Xem tay đối thủ, rồi chọn lá trong đó. |
 | `summonToken` với `side: "opponent"` | action | PN10 | Triệu hồi Token sang sân đối thủ. |
 | `nameWordsMin` | condition / filter | PN23 | Lọc lá theo số chữ trong tên. |
 | `activateWhenDestroyedFaceDown` | trigger | PN22 | Kích hoạt khi lá úp bị phá. Lá này không kích hoạt theo cách thường. |
