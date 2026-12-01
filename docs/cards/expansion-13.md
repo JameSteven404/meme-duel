@@ -102,10 +102,10 @@ Cùng luật Union, Link và ゴ như trên. Hai lá JJ26 và JJ27 cho hệ JoJo
 
 | Lá | Lý do dễ OP | Gợi ý nếu cần siết |
 |---|---|---|
-| JJ15 Toki wo Tomare + JJ-E3 ZA WARUDO | Khoá toàn bộ phản ứng của đối thủ trong Battle Phase. Đi cùng JJ16 "ROAD ROLLER DA!" và rush thì có thể kết thúc trận trong 1 lượt. | Giữ "Mỗi trận 1 lần" cùng hình phạt bỏ Battle Phase lượt sau. Có thể thêm: tổng sát thương chiến đấu lượt đó tối đa 4000. |
+| JJ15 Toki wo Tomare + JJ-E3 ZA WARUDO | Khoá toàn bộ phản ứng của đối thủ trong Battle Phase. Đi cùng JJ16 "ROAD ROLLER DA!" và rush thì có thể kết thúc trận trong 1 lượt. | **Đã áp (balance):** giữ "Mỗi trận 1 lần" cùng hình phạt bỏ Battle Phase lượt sau, và thêm trần 4000 sát thương chiến đấu. |
 | JJ-E3 ZA WARUDO (bỏ Battle Phase đối thủ) | Kéo dài thêm 1 lượt sống, giống Q4 nhưng không cần LP thấp. | Chỉ dùng được khi điều khiển quái `nguoi-dung` ở ô mũi tên. |
 | JJ-E4 Bites the Dust | Tua lại cả lượt của đối thủ. | **Đã áp (balance):** dùng phương án không cần chụp trạng thái — hồi tối đa 3 quái bị phá + đẩy quái mới của đối thủ về tay/Extra. |
-| JJ9 ORA + JJ-E2 Star Platinum | Đánh nhiều lần, cộng thêm ゴ trừ ATK đối thủ, nên dễ dọn sân. | Chỉ tấn công nhiều lần vào quái (đã ghi). Có thể thêm: không gây sát thương xuyên giáp. |
+| JJ9 ORA + JJ-E2 Star Platinum | Đánh nhiều lần, cộng thêm ゴ trừ ATK đối thủ, nên dễ dọn sân. | **Đã áp (balance):** JJ-E2 tối đa 2 lần tấn công; JJ9 giữ nguyên. |
 | JJ-E6 Made in Heaven (đợt 2) | Bốc 2 kèm 2 ゴ, nên dễ đẩy nhanh JJ20 và JJ14. | Giảm còn bốc 1 lá. |
 | JJ-E5 Requiem | Vô hiệu rồi xáo vào bộ, gần như không thể bị chọn làm mục tiêu. | Hạ xuống "chỉ hiệu ứng quái", hoặc cần bỏ 2 ゴ mỗi lần. |
 

@@ -46,7 +46,7 @@ Ngày: 2026-12-01 · Phiên: jojo (expansion-13, 24) · Tổng: **27 lá** (20 M
 | NR11 | Kết Ấn | Phép Thường | — | Đặt 3 Ấn lên 1 quái `naruto` của bạn. | Ảnh tay kết ấn (tý, sửu, dần…) quen thuộc [S2] |
 | NR12 | Rasengan | Phép Nhanh · Thuật | — | Bỏ 2 Ấn, chọn 1 quái `naruto` của bạn: +1000 ATK tới hết lượt. Nếu nó chiến đấu lượt này: phá quái kia ở cuối Damage Step. | Rasengan, thuật đặc trưng của Naruto [S3] |
 | NR13 | Chidori | Phép Nhanh · Thuật | — | Bỏ 1 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công. | Chidori, thuật đặc trưng của Sasuke [S3] |
-| NR14 | Thuật Thế Thân (Khúc Gỗ) | Phép Nhanh · Thuật | — | Khi một quái `naruto` của bạn sắp bị phá: phá thay 1 Token "Khúc Gỗ" (L1 0/0) được triệu hồi đặc biệt ngay lúc đó. | Thế thân bằng khúc gỗ "Kawarimi no Jutsu" [S2] |
+| NR14 | Thuật Thế Thân (Khúc Gỗ) | Phép Nhanh · Thuật | — | Khi một quái `naruto` của bạn sắp bị phá: triệu hồi đặc biệt 1 Token "Khúc Gỗ" (L1 0/0), rồi phá Token đó thay cho quái kia. | Thế thân bằng khúc gỗ "Kawarimi no Jutsu" [S2] |
 | NR15 | Ta Sẽ Trở Thành Hokage! | Phép Duy trì | — | Ở End Phase của bạn, nếu bạn điều khiển quái `naruto`: đặt 1 Ấn. Nếu trên sân bạn có từ 7 Ấn trở lên: quái `naruto` +500 ATK. | Ước mơ "Ta sẽ trở thành Hokage!" của Naruto [S1] |
 | NR16 | Killer B: Ya Fool! | Q · `jinchuriki` | L4 1500/1300 | 1 lần/lượt, khi lá này phá một quái trong chiến đấu: đặt 2 Ấn ("rap mừng chiến thắng"). | Killer B nói chuyện bằng rap "ya fool, ya fool!" [S2] |
 | NR17 | Giải Phóng Vĩ Thú | Phép Nhanh · Thuật | — | Bỏ 3 Ấn: Dung hợp 1 quái Vĩ Thú từ Extra Deck, dùng nguyên liệu trên sân bạn. Nguyên liệu phải có ít nhất 1 quái `jinchuriki`. | Cảnh Jinchūriki hoá Vĩ Thú [S3] |

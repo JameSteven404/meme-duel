@@ -759,7 +759,7 @@
     "tags": [
      "naruto"
     ],
-    "text": "Khi một quái `naruto` của bạn sắp bị phá: phá thay 1 Token \"Khúc Gỗ\" (L1 0/0) được triệu hồi đặc biệt ngay lúc đó.",
+    "text": "Khi một quái `naruto` của bạn sắp bị phá: triệu hồi đặc biệt 1 Token \"Khúc Gỗ\" (L1 0/0), rồi phá Token đó thay cho quái kia.",
     "kind": "spell",
     "subtype": "quickplay"
    },
