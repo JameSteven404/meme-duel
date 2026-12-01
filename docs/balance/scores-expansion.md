@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -589,6 +589,46 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 05 — trend cuối 11/2026 (TN)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| TN1 | Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi | Q L3 | 1900 | 1963 | +3% | Cùng "Huss Huss Huss" lên 2800 ATK và đánh 2 lần, nhưng chỉ khi bạn có đúng 1 quái còn đối thủ ≥3: đó là lá lật kèo, không phải combo mở màn. Giữ. | 1963 | +3% | ổn |
+| TN2 | Huss Huss Huss | Phép quickplay | 450 | 390 | -13% | — | 390 | -13% | ổn |
+| TN3 | Lucia Will Appreciate This | Phép continuous | 650 | 480 | -26% | Yếu (−26%), chậm. Cần 2 counter thay vì 3. | 640 | -2% | ổn |
+| TN4 | Đám Tang Giả Để Nghỉ Làm Chơi GTA 6 | Phép normal | 500 | 650 | +30% | **Lỗi luật:** quái Pendulum Lật Kèo rời sân thì về Extra Deck ngửa, không vào mộ, nên vế "triệu hồi từ mộ" thất bại với gần như cả hệ Lật Kèo. Sửa: "triệu hồi đặc biệt quái đó từ mộ hoặc Extra Deck ngửa". +30%: chấp nhận vì quái biến mất trọn 1 lượt (không chặn, không làm nguyên liệu). | 650 | +30% | mạnh |
+| TN5 | What Was General Grant Doing On The Thermostat? | Bẫy continuous | 650 | 1000 | +54% | Quái ≤2 sao bất tử + né mục tiêu = tường vĩnh viễn (+54%); ghép "Burbaloni Luliloli" (đối thủ không được đánh quái Brainrot khác) hoặc "Nobita Ngủ" là khoá Battle Phase. Chỉ "không bị phá bởi **hiệu ứng**" (vẫn chết khi chiến đấu). | 700 | +8% | ổn |
+| TN6 | I Got So Mad | Phép quickplay | 450 | 305 | -32% | Yếu (−32%). Sấp: 100 → 500 sát thương. | 425 | -6% | ổn |
+| TN7 | O Algo Keys | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
+| TN8 | Remember November 2026 Is Coming | Phép continuous | 650 | 245 | -62% | Rất yếu (−62%). Lấy lại ở Standby thứ **2**, được chọn tối đa **2** lá trong mộ. | 560 | -14% | ổn |
+| TN9 | Hôn Mê Sau Bữa Tối Lễ Tạ Ơn | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| TN10 | Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc | Phép normal | 500 | 600 | +20% | Gọi quái 7–8 sao từ tay không cần tế (+20%), gần trùng "Ta Chọn Ngươi!" (CP38). Thêm: lượt này hiệu ứng của quái đó bị vô hiệu. | 400 | -20% | yếu |
+| TN11 | Được Rồi Đi Thôi | Phép quickplay | 450 | 300 | -33% | Yếu (−33%). +300 → +500 ATK. | 480 | +7% | ổn |
+| TN12 | Một Ngày Trăm Họ, Một Đời Đôi Ta | Phép quickplay | 450 | 225 | -50% | Rất yếu (−50%). Quái còn lại cũng không bị phá cho tới hết lượt đó. | 425 | -6% | ổn |
+| TN13 | Thả Tim Bằng Cơ Bắp | Q L4 | 2500 | 2413 | -3% | — | 2413 | -3% | ổn |
+| TN14 | Khoe Profile Trong Một Bức Ảnh | Phép normal | 500 | 400 | -20% | **Rủi ro bộ Phong Ấn:** 5 mảnh đều 1 sao, nên cho xem 1 mảnh là tìm được mảnh khác (3 bản = tìm 3 mảnh). Thêm: không thể thêm lá có giới hạn 1 bản; mỗi lượt 1 lá có tên này. Điểm thấp nhưng sửa vì combo, không vì điểm. | 400 | -20% | yếu |
+| TN15 | Philomena Cunk Hỏi | Bẫy counter | 500 | 750 | +50% | Vế nào cũng có lợi (+50%). Thêm chi phí trả 1000 LP; giữ hai vế. | 500 | 0% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 05 — trend cuối 11/2026 (TN)</summary>
+
+- **TN1** 1000/1200 · +1500 ATK lâu dài ×0.25 (chỉ khi là quái duy nhất và đối thủ ≥3 quái) +263; tag chéo +100
+- **TN2** +300 ATK tới hết lượt ×3 +270; TN1 đánh 2 lần ×0.2 +120
+- **TN3** bốc 2 ×0.6 (cần 3 lượt dùng Phép Thường) +480
+- **TN4** né 1 lượt + nhiên liệu mộ +150; hồi sinh 1 +450; +500 ATK +50
+- **TN5** không bị chọn làm mục tiêu +300; không bị phá (cả chiến đấu lẫn hiệu ứng), lâu dài +700
+- **TN6** đồng xu: phá 1 lá / đốt 100 +305
+- **TN7** 3 xu, mỗi ngửa quái tấn công −500 (~−750) +400; tag chéo +50
+- **TN8** lấy 1 lá từ mộ/Extra ×0.7 (chậm 3 lượt) +245
+- **TN9** 1200/2000 · không đánh lượt ra sân -50; hồi 500 LP ×2 +250
+- **TN10** công khai tay -100; gọi 1 quái **mọi sao** từ tay (bỏ qua tế) +700
+- **TN11** vào Battle Phase ngay +30; +300 ATK tới hết lượt ×3 +270
+- **TN12** +1000 ATK cho quái còn lại ×0.5 +225
+- **TN13** 1700/900 · trả 500: +1000 ATK tới hết lượt ×1.5 +263
+- **TN14** cho xem 1 quái -50; tìm 1 lá từ bộ +450
+- **TN15** đối thủ chọn: tự vô hiệu (750) / bạn bốc 2 (800) → ≥750 +750
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -604,5 +644,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 03 — người thật (RP) và concert (CQ) | 11 | -12% | 7 → 5 | 5 |
 | Mở rộng 04 — Túi Thần Kỳ (Doraemon) | 13 | +3% | 5 → 3 | 4 |
 | Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -8% | 17 → 8 | 11 |
+| Mở rộng 05 — trend cuối 11/2026 (TN) | 15 | -4% | 11 → 4 | 10 |
 
-Tổng: 237 lá.
+Tổng: 252 lá.

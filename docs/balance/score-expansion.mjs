@@ -341,6 +341,33 @@ s('CP47', 'Vài Tiếng Sau…', 'spell', 'quickplay', [P.x('+2 counter hoặc c
 s('CP48', 'Ôi Không…', 'trap', 'normal', [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850)],
   { text: 'Khi bị đánh trực tiếp bạn thường không có quái, nên vế "phá 1 quái của bạn" không tốn gì (+55%). Đổi: phá quái đó, rồi **bạn** nhận 1000 sát thương (đối thủ không nhận).', p: [P.x('chặn đòn trực tiếp bằng cách phá quái tấn công', 850), P.pay(1000)] });
 
+// ═════════ expansion-05 (commit c3816fa): trend cuối 11/2026 — đề xuất chưa áp ═════════
+sec('Mở rộng 05 — trend cuối 11/2026 (TN)');
+m('TN1', 'Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi', 3, 1000, 1200, [rep(P.atkSelf(1500), 0.25, 'chỉ khi là quái duy nhất và đối thủ ≥3 quái'), P.x('tag chéo', 100)],
+  { note: 'Cùng "Huss Huss Huss" lên 2800 ATK và đánh 2 lần, nhưng chỉ khi bạn có đúng 1 quái còn đối thủ ≥3: đó là lá lật kèo, không phải combo mở màn. Giữ.' });
+s('TN2', 'Huss Huss Huss', 'spell', 'quickplay', [rep(P.atkTurn(300), 3), rep(P.x('TN1 đánh 2 lần', 600), 0.2)]);
+s('TN3', 'Lucia Will Appreciate This', 'spell', 'continuous', [rep(P.draw(2), 0.6, 'cần 3 lượt dùng Phép Thường')],
+  { text: 'Yếu (−26%), chậm. Cần 2 counter thay vì 3.', p: [rep(P.draw(2), 0.8)] });
+s('TN4', 'Đám Tang Giả Để Nghỉ Làm Chơi GTA 6', 'spell', 'normal', [P.x('né 1 lượt + nhiên liệu mộ', 150), P.ssGY(1), P.x('+500 ATK', 50)],
+  { text: '**Lỗi luật:** quái Pendulum Lật Kèo rời sân thì về Extra Deck ngửa, không vào mộ, nên vế "triệu hồi từ mộ" thất bại với gần như cả hệ Lật Kèo. Sửa: "triệu hồi đặc biệt quái đó từ mộ hoặc Extra Deck ngửa".', note: '+30%: chấp nhận vì quái biến mất trọn 1 lượt (không chặn, không làm nguyên liệu).' });
+s('TN5', 'What Was General Grant Doing On The Thermostat?', 'trap', 'continuous', [P.untargetable(), P.x('không bị phá (cả chiến đấu lẫn hiệu ứng), lâu dài', 700)],
+  { text: 'Quái ≤2 sao bất tử + né mục tiêu = tường vĩnh viễn (+54%); ghép "Burbaloni Luliloli" (đối thủ không được đánh quái Brainrot khác) hoặc "Nobita Ngủ" là khoá Battle Phase. Chỉ "không bị phá bởi **hiệu ứng**" (vẫn chết khi chiến đấu).', p: [P.untargetable(), P.effInd()] });
+s('TN6', 'I Got So Mad', 'spell', 'quickplay', [P.x('đồng xu: phá 1 lá / đốt 100', 305)], { text: 'Yếu (−32%). Sấp: 100 → 500 sát thương.', p: [P.x('đồng xu: phá 1 lá / đốt 500', 425)] });
+s('TN7', 'O Algo Keys', 'trap', 'normal', [P.x('3 xu, mỗi ngửa quái tấn công −500 (~−750)', 400), P.x('tag chéo', 50)], { note: 'Hơi yếu (−18%); giữ.' });
+s('TN8', 'Remember November 2026 Is Coming', 'spell', 'continuous', [rep(P.recover(1), 0.7, 'chậm 3 lượt')],
+  { text: 'Rất yếu (−62%). Lấy lại ở Standby thứ **2**, được chọn tối đa **2** lá trong mộ.', p: [rep(P.recover(2), 0.8)] });
+m('TN9', 'Hôn Mê Sau Bữa Tối Lễ Tạ Ơn', 4, 1200, 2000, [P.x('không đánh lượt ra sân', -50), rep(P.heal(500), 2)]);
+s('TN10', 'Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc', 'spell', 'normal', [P.x('công khai tay', -100), P.x('gọi 1 quái **mọi sao** từ tay (bỏ qua tế)', 700)],
+  { text: 'Gọi quái 7–8 sao từ tay không cần tế (+20%), gần trùng "Ta Chọn Ngươi!" (CP38). Thêm: lượt này hiệu ứng của quái đó bị vô hiệu.', p: [P.x('công khai tay', -100), P.x('gọi 1 quái mọi sao từ tay, hiệu ứng bị vô hiệu lượt này', 500)] });
+s('TN11', 'Được Rồi Đi Thôi', 'spell', 'quickplay', [P.x('vào Battle Phase ngay', 30), rep(P.atkTurn(300), 3)], { text: 'Yếu (−33%). +300 → +500 ATK.', p: [P.x('vào Battle Phase ngay', 30), rep(P.atkTurn(500), 3)] });
+s('TN12', 'Một Ngày Trăm Họ, Một Đời Đôi Ta', 'spell', 'quickplay', [rep(P.x('+1000 ATK cho quái còn lại', 450), 0.5)],
+  { text: 'Rất yếu (−50%). Quái còn lại cũng không bị phá cho tới hết lượt đó.', p: [rep(P.x('+1000 ATK và không bị phá cho quái còn lại', 850), 0.5)] });
+m('TN13', 'Thả Tim Bằng Cơ Bắp', 4, 1700, 900, [rep(P.x('trả 500: +1000 ATK tới hết lượt', 175), 1.5)]);
+s('TN14', 'Khoe Profile Trong Một Bức Ảnh', 'spell', 'normal', [P.x('cho xem 1 quái', -50), P.search(1)],
+  { text: '**Rủi ro bộ Phong Ấn:** 5 mảnh đều 1 sao, nên cho xem 1 mảnh là tìm được mảnh khác (3 bản = tìm 3 mảnh). Thêm: không thể thêm lá có giới hạn 1 bản; mỗi lượt 1 lá có tên này.', note: 'Điểm thấp nhưng sửa vì combo, không vì điểm.' });
+s('TN15', 'Philomena Cunk Hỏi', 'trap', 'counter', [P.x('đối thủ chọn: tự vô hiệu (750) / bạn bốc 2 (800) → ≥750', 750)],
+  { text: 'Vế nào cũng có lợi (+50%). Thêm chi phí trả 1000 LP; giữ hai vế.', p: [P.x('đối thủ chọn: tự vô hiệu / bạn bốc 2', 750), P.pay(1000)] });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -348,7 +375,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
