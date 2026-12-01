@@ -1,0 +1,1310 @@
+{
+ "cards": [
+  {
+   "id": "murica",
+   "code": "US1",
+   "name": "'MURICA",
+   "meme": "Cách viết chế giễu \"America\" để chỉ lòng yêu nước thái quá: đại bàng, cờ, pháo hoa [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "murica",
+    "name": "'MURICA",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "murica-1.webp",
+     "url": "https://live.staticflickr.com/2728/4517395724_9c3cd38164_b.jpg",
+     "page": "https://www.flickr.com/photos/43053584@N00/4517395724",
+     "license": "CC BY-SA",
+     "note": "Flickr \"Bald Eagle - American Flag\": đại bàng hói trước cờ Mỹ",
+     "seen": true,
+     "context": null,
+     "width": 683,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 207444,
+     "dupOf": null
+    },
+    {
+     "file": "murica-2.webp",
+     "url": "https://i.imgflip.com/ve91j.jpg",
+     "page": "https://imgflip.com/meme/52732999/American-Bald-Eagle",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Template \"American Bald Eagle\": đại bàng nhìn thẳng",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 540,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30560,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tieng-thet-dai-bang-hoi",
+   "code": "US2",
+   "name": "Tiếng Thét Đại Bàng Hói",
+   "meme": "Tiếng thét \"đại bàng\" trong phim thực ra là của diều hâu đuôi đỏ [S1]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "tieng-thet-dai-bang-hoi",
+    "name": "Tiếng Thét Đại Bàng Hói",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tieng-thet-dai-bang-hoi-1.webp",
+     "url": "https://live.staticflickr.com/1513/23301391053_c57739d451_b.jpg",
+     "page": "https://www.flickr.com/photos/65771669@N07/23301391053",
+     "license": "CC BY-NC-SA",
+     "note": "Diều hâu đuôi đỏ, ảnh cận",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87056,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dai-bang-hoi-keu-that",
+   "code": "US3",
+   "name": "Đại Bàng Hói Kêu Thật (Chíp Chíp)",
+   "meme": "Đại bàng hói thật kêu chíp chíp, nghe rất \"thất vọng\" [S1]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dai-bang-hoi-keu-that",
+    "name": "Đại Bàng Hói Kêu Thật (Chíp Chíp)",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dai-bang-hoi-keu-that-1.webp",
+     "url": "https://live.staticflickr.com/5129/5277661905_2f2462bcd4_b.jpg",
+     "page": "https://www.flickr.com/photos/43322816@N08/5277661905",
+     "license": "Public Domain Mark",
+     "note": "Đại bàng hói đang bay (đã xem)",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 751,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32306,
+     "dupOf": null
+    },
+    {
+     "file": "dai-bang-hoi-keu-that-2.webp",
+     "url": "https://live.staticflickr.com/127/348448681_ff0f56ab67_b.jpg",
+     "page": "https://www.flickr.com/photos/46286575@N00/348448681",
+     "license": "CC BY",
+     "note": "Đại bàng hói",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 684,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 59800,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "what-the-hell-is-a-kilometer",
+   "code": "US4",
+   "name": "What The Hell Is A Kilometer",
+   "meme": "\"What the f*** is a kilometer\", meme chống hệ mét của người Mỹ, có bản Team Fortress 2 [K1]. Giữ câu meme, đổi chữ tục thành \"hell\".",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "what-the-hell-is-a-kilometer",
+    "name": "What The Hell Is A Kilometer",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "what-the-hell-is-a-kilometer-1.webp",
+     "url": "https://i.imgflip.com/82wp04.png",
+     "page": "https://imgflip.com/meme/488614036/WTF-IS-A-KILOMETER",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Bản TF2 Soldier trước cờ Mỹ, chữ \"WHAT THE FUCK IS A KILOMETER\". Có súng hoạt hình và chữ tục: người duyệt cân nhắc",
+     "seen": true,
+     "context": null,
+     "width": 926,
+     "height": 518,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22638,
+     "dupOf": null
+    },
+    {
+     "file": "what-the-hell-is-a-kilometer-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/2014-06-13_11_01_08_A_10_miles-per-hour_speed_limit_sign_in_Elko%2C_Nevada.JPG",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=33543606",
+     "license": "CC BY-SA",
+     "note": "Ảnh thay thế không súng: biển tốc độ tính bằng dặm/giờ",
+     "seen": true,
+     "context": null,
+     "width": 2448,
+     "height": 3264,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 178184,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-chuoi-de-so-sanh",
+   "code": "US5",
+   "name": "Dùng Chuối Để So Sánh",
+   "meme": "\"Banana for scale\"; người Mỹ đo bằng mọi thứ trừ hệ mét [K3]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dung-chuoi-de-so-sanh",
+    "name": "Dùng Chuối Để So Sánh",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-chuoi-de-so-sanh-1.webp",
+     "url": "https://i.imgflip.com/6bhpf5.png",
+     "page": "https://imgflip.com/meme/382098929/Banana-for-scale",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Quả chuối vẽ thước kẻ (ảnh nhỏ)",
+     "seen": true,
+     "context": null,
+     "width": 350,
+     "height": 188,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11772,
+     "dupOf": null
+    },
+    {
+     "file": "dung-chuoi-de-so-sanh-2.webp",
+     "url": "https://live.staticflickr.com/1534/24526377781_1dab04b833_b.jpg",
+     "page": "https://www.flickr.com/photos/8142655@N07/24526377781",
+     "license": "CC BY-NC-ND",
+     "note": "Flickr \"Banana for scale\"",
+     "seen": true,
+     "context": null,
+     "width": 768,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88630,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "florida-man",
+   "code": "US6",
+   "name": "Florida Man",
+   "meme": "Trope \"Florida Man\" trong tiêu đề báo, ví dụ vụ ném cá sấu qua cửa drive-thru (2015) [KĐ]. Không dùng ảnh tù của người thật.",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "florida-man",
+    "name": "Florida Man",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "florida-man-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/American-alligator-florida-aquarium-tampa.jpg",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=4518294",
+     "license": "CC BY-SA",
+     "note": "Cá sấu Florida, gắn với tiêu đề \"ném cá sấu qua drive-thru\"",
+     "seen": true,
+     "context": null,
+     "width": 2518,
+     "height": 1561,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 102096,
+     "dupOf": null
+    },
+    {
+     "file": "florida-man-2.webp",
+     "url": "https://live.staticflickr.com/2637/4106233932_ac16c83f5b_b.jpg",
+     "page": "https://www.flickr.com/photos/42033648@N00/4106233932",
+     "license": "CC BY",
+     "note": "Cá sấu Florida",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 680,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 127134,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yeehaw",
+   "code": "US7",
+   "name": "Yeehaw! 🤠",
+   "meme": "\"Yeehaw Agenda\" (2019) và emoji cao bồi 🤠 [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "yeehaw",
+    "name": "Yeehaw! 🤠",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "yeehaw-1.webp",
+     "url": "https://live.staticflickr.com/2906/14614857564_01cfec7af8_b.jpg",
+     "page": "https://www.flickr.com/photos/39779442@N02/14614857564",
+     "license": "CC BY-NC-ND",
+     "note": "Cao bồi và ngựa",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 130218,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "uncle-sam-i-want-you",
+   "code": "US8",
+   "name": "Uncle Sam: I WANT YOU",
+   "meme": "Tranh cổ động \"I Want You\" của James Montgomery Flagg (1917), template chế vô số [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "uncle-sam-i-want-you",
+    "name": "Uncle Sam: I WANT YOU",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "uncle-sam-i-want-you-1.webp",
+     "url": "https://live.staticflickr.com/5065/5666047820_f41647b8d4_b.jpg",
+     "page": "https://www.flickr.com/photos/47422005@N04/5666047820",
+     "license": "CC BY",
+     "note": "Tranh cổ động Uncle Sam \"I Want You\" (Flagg 1917)",
+     "seen": true,
+     "context": null,
+     "width": 731,
+     "height": 1023,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 70800,
+     "dupOf": null
+    },
+    {
+     "file": "uncle-sam-i-want-you-2.webp",
+     "url": "https://live.staticflickr.com/5023/5665492077_549ccb94ee_b.jpg",
+     "page": "https://www.flickr.com/photos/47422005@N04/5665492077",
+     "license": "CC BY",
+     "note": "Bản không chữ, dễ chế",
+     "seen": true,
+     "context": null,
+     "width": 731,
+     "height": 1023,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61076,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "freedom",
+   "code": "US9",
+   "name": "FREEDOM!",
+   "meme": "Tiếng hô \"FREEDOM!\" đi kèm ảnh đại bàng và cờ Mỹ [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "freedom",
+    "name": "FREEDOM!",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "freedom-1.webp",
+     "url": "https://live.staticflickr.com/2444/3551616050_4c4f3731b6_b.jpg",
+     "page": "https://www.flickr.com/photos/10101046@N06/3551616050",
+     "license": "CC BY-NC",
+     "note": "Đại bàng hói và cờ Mỹ",
+     "seen": true,
+     "context": null,
+     "width": 1023,
+     "height": 801,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26434,
+     "dupOf": null
+    },
+    {
+     "file": "freedom-2.webp",
+     "url": "https://live.staticflickr.com/4205/35659545006_8c62f2b73d_b.jpg",
+     "page": "https://www.flickr.com/photos/149765444@N02/35659545006",
+     "license": "CC0",
+     "note": "\"God Bless the USA\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 127276,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "don-vi-tu-do",
+   "code": "US10",
+   "name": "Đơn Vị Tự Do",
+   "meme": "\"Freedom units\": dặm, feet, độ F, cốc… [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "don-vi-tu-do",
+    "name": "Đơn Vị Tự Do",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "don-vi-tu-do-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/2014-06-13_10_58_02_A_15_miles-per-hour_speed_limit_sign_in_Elko%2C_Nevada.JPG",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=33543605",
+     "license": "CC BY-SA",
+     "note": "Biển 15 dặm/giờ (đơn vị tự do)",
+     "seen": true,
+     "context": null,
+     "width": 2448,
+     "height": 3264,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 114518,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ngay-4-thang-7",
+   "code": "US11",
+   "name": "Ngày 4 Tháng 7",
+   "meme": "Ngày Độc Lập, pháo hoa và tiệc nướng, mùa nổi lại của mọi meme Murica [K1][KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "ngay-4-thang-7",
+    "name": "Ngày 4 Tháng 7",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ngay-4-thang-7-1.webp",
+     "url": "https://live.staticflickr.com/6018/5902472665_ba431f6d1a_b.jpg",
+     "page": "https://www.flickr.com/photos/71005308@N00/5902472665",
+     "license": "CC BY-NC",
+     "note": "Pháo hoa 4/7 ở New York",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 676,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 93320,
+     "dupOf": null
+    },
+    {
+     "file": "ngay-4-thang-7-2.webp",
+     "url": "https://live.staticflickr.com/3735/9239649474_1dfbf8ba35_b.jpg",
+     "page": "https://www.flickr.com/photos/83035350@N06/9239649474",
+     "license": "CC BY",
+     "note": "Pháo hoa 4/7",
+     "seen": true,
+     "context": null,
+     "width": 683,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 137302,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "moi-thu-deu-to-hon-o-texas",
+   "code": "US12",
+   "name": "Mọi Thứ Đều To Hơn Ở Texas",
+   "meme": "Câu \"Everything's bigger in Texas\" [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "moi-thu-deu-to-hon-o-texas",
+    "name": "Mọi Thứ Đều To Hơn Ở Texas",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "moi-thu-deu-to-hon-o-texas-1.webp",
+     "url": "https://live.staticflickr.com/4090/5001240956_79898403a1_b.jpg",
+     "page": "https://www.flickr.com/photos/31723929@N00/5001240956",
+     "license": "CC BY-NC-ND",
+     "note": "Flickr \"Everything is bigger in Texas\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 707,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 152406,
+     "dupOf": null
+    },
+    {
+     "file": "moi-thu-deu-to-hon-o-texas-2.webp",
+     "url": "https://live.staticflickr.com/145/434301930_1c451ba967_b.jpg",
+     "page": "https://www.flickr.com/photos/39547102@N00/434301930",
+     "license": "CC BY-NC-ND",
+     "note": "\"Yes - everything is bigger in TEXAS\"",
+     "seen": true,
+     "context": null,
+     "width": 1023,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36540,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hoa-don-vien-phi",
+   "code": "US13",
+   "name": "Hoá Đơn Viện Phí",
+   "meme": "Meme hoá đơn viện phí Mỹ: chữa xong là nợ [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "hoa-don-vien-phi",
+    "name": "Hoá Đơn Viện Phí",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hoa-don-vien-phi-1.webp",
+     "url": "https://live.staticflickr.com/2369/2199673035_3b1cfd30da_b.jpg",
+     "page": "https://www.flickr.com/photos/48973657@N00/2199673035",
+     "license": "CC BY-NC-SA",
+     "note": "Hoá đơn cấp cứu mổ ruột thừa (2008)",
+     "seen": true,
+     "context": null,
+     "width": 799,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 210550,
+     "dupOf": null
+    },
+    {
+     "file": "hoa-don-vien-phi-2.webp",
+     "url": "https://live.staticflickr.com/4141/4899037683_cf8ffc0f12_b.jpg",
+     "page": "https://www.flickr.com/photos/64348775@N00/4899037683",
+     "license": "CC BY-NC-ND",
+     "note": "\"My Hospital Bill\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 668,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 78518,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bua-sang-kieu-my",
+   "code": "US14",
+   "name": "Bữa Sáng Kiểu Mỹ",
+   "meme": "Bữa sáng pancake, bacon, siro chất cao, kiểu meme \"American breakfast\" [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "bua-sang-kieu-my",
+    "name": "Bữa Sáng Kiểu Mỹ",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "bua-sang-kieu-my-1.webp",
+     "url": "https://live.staticflickr.com/2909/14311300949_127c5a375b_b.jpg",
+     "page": "https://www.flickr.com/photos/110671496@N06/14311300949",
+     "license": "CC BY",
+     "note": "\"American Pancake Breakfast\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 126006,
+     "dupOf": null
+    },
+    {
+     "file": "bua-sang-kieu-my-2.webp",
+     "url": "https://live.staticflickr.com/6145/5993334630_58dc7bcfc0_b.jpg",
+     "page": "https://www.flickr.com/photos/14565347@N02/5993334630",
+     "license": "CC BY-ND",
+     "note": "\"all American breakfast pancakes\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42514,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "quet-the-o-walmart",
+   "code": "US15",
+   "name": "Quẹt Thẻ Ở Walmart",
+   "meme": "Walmart, \"cái gì cũng có\", mua trả góp bằng thẻ [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "quet-the-o-walmart",
+    "name": "Quẹt Thẻ Ở Walmart",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "quet-the-o-walmart-1.webp",
+     "url": "https://live.staticflickr.com/5166/5266815680_ec09e9d38f_b.jpg",
+     "page": "https://www.flickr.com/photos/50128414@N05/5266815680",
+     "license": "CC BY",
+     "note": "Mặt tiền Walmart",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 769,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 189936,
+     "dupOf": null
+    },
+    {
+     "file": "quet-the-o-walmart-2.webp",
+     "url": "https://live.staticflickr.com/8637/16342445051_f2a517db70_b.jpg",
+     "page": "https://www.flickr.com/photos/39160147@N03/16342445051",
+     "license": "CC BY",
+     "note": "Máy quẹt thẻ",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 707,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62348,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "burger-king-foot-lettuce",
+   "code": "US16",
+   "name": "Burger King Foot Lettuce",
+   "meme": "Ảnh nhân viên giẫm lên rau diếp (4chan, 2012), câu \"Number 15: Burger King foot lettuce\" [K2]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "burger-king-foot-lettuce",
+    "name": "Burger King Foot Lettuce",
+    "kind": "spell",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "burger-king-foot-lettuce-1.webp",
+     "url": "https://i.imgflip.com/2a8ftj.jpg",
+     "page": "https://imgflip.com/meme/138122263/Burger-King-Foot-Lettuce",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Ảnh gốc 2012: đôi giày giẫm lên hai khay rau diếp, không thấy mặt",
+     "seen": true,
+     "context": null,
+     "width": 680,
+     "height": 385,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24720,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "storm-area-51",
+   "code": "US17",
+   "name": "Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta",
+   "meme": "Sự kiện đùa \"Storm Area 51\" (20/9/2019), \"Naruto run nhanh hơn đạn\" [K4]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "storm-area-51",
+    "name": "Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta",
+    "kind": "spell",
+    "tags": [
+     "murica",
+     "naruto"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "storm-area-51-1.webp",
+     "url": "https://i.imgflip.com/3b3ncx.jpg",
+     "page": "https://imgflip.com/meme/200044545/Area-51-Naruto-Runner",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Khung hình tin tức ở Rachel, Nevada (9/2019): phóng viên phía trước, người chạy kiểu Naruto bị nhoè phía sau",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29556,
+     "dupOf": null
+    },
+    {
+     "file": "storm-area-51-2.webp",
+     "url": "https://live.staticflickr.com/3239/2594504288_4593d01959_b.jpg",
+     "page": "https://www.flickr.com/photos/23635617@N03/2594504288",
+     "license": "CC BY",
+     "note": "Biển Area 51",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 654,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 107542,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "quan-dui-co-my",
+   "code": "US18",
+   "name": "Quần Đùi Cờ Mỹ",
+   "meme": "Quần đùi cờ Mỹ của Ricardo Milos, đã là X1 \"Kẻ Nhảy Múa Bị Phong Ấn\" [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "quan-dui-co-my",
+    "name": "Quần Đùi Cờ Mỹ",
+    "kind": "spell",
+    "tags": [
+     "murica",
+     "phong-an"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "quan-dui-co-my-1.webp",
+     "url": "https://i.ytimg.com/vi/NUYvbT6vTPs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NUYvbT6vTPs",
+     "license": "thumbnail YouTube",
+     "note": "Ricardo Milos, cùng nguồn với X1",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31814,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dao-no-la-stonks",
+   "code": "US19",
+   "name": "Đảo Nợ Là Stonks",
+   "meme": "\"Stonks\" đã là Q18. Lá này nhắc tên, không dùng lại câu meme.",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dao-no-la-stonks",
+    "name": "Đảo Nợ Là Stonks",
+    "kind": "spell",
+    "tags": [
+     "murica",
+     "hoi-ae"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dao-no-la-stonks-1.webp",
+     "url": "https://live.staticflickr.com/73/178413447_e7680d0aa3_b.jpg",
+     "page": "https://www.flickr.com/photos/60179301@N00/178413447",
+     "license": "CC BY",
+     "note": "Đồng hồ nợ quốc gia New York, tránh trùng ảnh Stonks của Q18",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 172472,
+     "dupOf": null
+    },
+    {
+     "file": "dao-no-la-stonks-2.webp",
+     "url": "https://i.imgflip.com/372syy.png",
+     "page": "https://imgflip.com/meme/193286698/Empty-Stonks",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Empty Stonks (trùng ứng viên Q18)",
+     "seen": true,
+     "context": null,
+     "width": 825,
+     "height": 619,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76554,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cho-toi-gap-quan-ly",
+   "code": "US20",
+   "name": "Cho Tôi Gặp Quản Lý!",
+   "meme": "\"Karen\" và câu \"Can I speak to the manager?\" [KĐ] · **cần người dùng quyết** (xem ranh giới)",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "cho-toi-gap-quan-ly",
+    "name": "Cho Tôi Gặp Quản Lý!",
+    "kind": "trap",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "cho-toi-gap-quan-ly-1.webp",
+     "url": "https://i.imgflip.com/3e4z29.jpg",
+     "page": "https://imgflip.com/meme/205145217/Karen",
+     "license": "Template Imgflip, ảnh meme gốc",
+     "note": "Template \"Karen\": kiểu tóc gốc của meme; người trong ảnh là Kate Gosselin (truyền hình thực tế). Người dùng quyết",
+     "seen": true,
+     "context": null,
+     "width": 666,
+     "height": 375,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36980,
+     "dupOf": null
+    },
+    {
+     "file": "cho-toi-gap-quan-ly-2.webp",
+     "url": "https://live.staticflickr.com/7651/16791868067_dedbfe8bf0_b.jpg",
+     "page": "https://www.flickr.com/photos/97402086@N00/16791868067",
+     "license": "CC BY",
+     "note": "Ảnh thay thế: hũ tip ở quầy",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69808,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-goi-xe-cuu-thuong",
+   "code": "US21",
+   "name": "Đừng Gọi Xe Cứu Thương!",
+   "meme": "Meme \"đừng gọi xe cứu thương, tôi không trả nổi\" về chi phí y tế Mỹ [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dung-goi-xe-cuu-thuong",
+    "name": "Đừng Gọi Xe Cứu Thương!",
+    "kind": "trap",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-goi-xe-cuu-thuong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Private_Ambulance_New_York_City_NYC.JPG",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=8135488",
+     "license": "CC BY",
+     "note": "Xe cứu thương tư nhân ở New York",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 132862,
+     "dupOf": null
+    },
+    {
+     "file": "dung-goi-xe-cuu-thuong-2.webp",
+     "url": "https://live.staticflickr.com/3948/33297030320_dfce85db62_b.jpg",
+     "page": "https://www.flickr.com/photos/147079914@N03/33297030320",
+     "license": "CC BY",
+     "note": "Xe cứu thương FDNY",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32812,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-muon-tip-bao-nhieu",
+   "code": "US22",
+   "name": "Bạn Muốn Tip Bao Nhiêu?",
+   "meme": "Văn hoá tip và màn hình tip 18/20/25% ở Mỹ [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "ban-muon-tip-bao-nhieu",
+    "name": "Bạn Muốn Tip Bao Nhiêu?",
+    "kind": "trap",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-muon-tip-bao-nhieu-1.webp",
+     "url": "https://live.staticflickr.com/4066/4582854604_4e2b80c73b_b.jpg",
+     "page": "https://www.flickr.com/photos/71132408@N00/4582854604",
+     "license": "CC BY",
+     "note": "Hũ tip",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 760,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54808,
+     "dupOf": null
+    },
+    {
+     "file": "ban-muon-tip-bao-nhieu-2.webp",
+     "url": "https://live.staticflickr.com/4153/5025601209_3df1028ed6_b.jpg",
+     "page": "https://www.flickr.com/photos/37387065@N05/5025601209",
+     "license": "CC BY-SA",
+     "note": "Hũ tip ở quầy bar",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 710,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38986,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dai-bang-tu-do",
+   "code": "US-E1",
+   "name": "Đại Bàng Tự Do",
+   "meme": "Đại bàng hói + cờ Mỹ, hình tượng 'Murica [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dai-bang-tu-do",
+    "name": "Đại Bàng Tự Do",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dai-bang-tu-do-1.webp",
+     "url": "https://live.staticflickr.com/4016/35544606521_2cacc6a450_b.jpg",
+     "page": "https://www.flickr.com/photos/106835844@N02/35544606521",
+     "license": "CC BY-NC-SA",
+     "note": "\"BALD-EAGLE-&-American-flag\"",
+     "seen": true,
+     "context": null,
+     "width": 1023,
+     "height": 614,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36544,
+     "dupOf": null
+    },
+    {
+     "file": "dai-bang-tu-do-2.webp",
+     "url": "https://live.staticflickr.com/8196/8135272212_e0d5b580de_b.jpg",
+     "page": "https://www.flickr.com/photos/42515762@N08/8135272212",
+     "license": "CC BY-SA",
+     "note": "Đại bàng hói",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 111250,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "touchdown-super-bowl",
+   "code": "US-E2",
+   "name": "Touchdown! Super Bowl",
+   "meme": "Super Bowl, halftime show và quảng cáo đắt nhất năm [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "touchdown-super-bowl",
+    "name": "Touchdown! Super Bowl",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "touchdown-super-bowl-1.webp",
+     "url": "https://live.staticflickr.com/1484/24885532895_9d89edca76_b.jpg",
+     "page": "https://www.flickr.com/photos/98826299@N00/24885532895",
+     "license": "CC BY",
+     "note": "Halftime show Super Bowl 50 (sân khấu từ xa)",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 186060,
+     "dupOf": null
+    },
+    {
+     "file": "touchdown-super-bowl-2.webp",
+     "url": "https://live.staticflickr.com/8571/16018031207_26b6153493_b.jpg",
+     "page": "https://www.flickr.com/photos/39160147@N03/16018031207",
+     "license": "CC BY",
+     "note": "Super Bowl XLIX 2015",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 765,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 156792,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "grimace-shake",
+   "code": "US-E3",
+   "name": "Grimace Shake",
+   "meme": "Trend TikTok 6/2023: uống ly shake tím sinh nhật Grimace rồi \"nằm bất động\" trong cảnh rùng rợn giả [KĐ]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "grimace-shake",
+    "name": "Grimace Shake",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "grimace-shake-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Grimace_Shake.jpg",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=133672195",
+     "license": "CC BY-SA",
+     "note": "Ly shake tím Grimace (2023), đúng vật trong trend (đã xem: ly shake có chữ Grimace Birthday, tay cầm, không thấy mặt)",
+     "seen": true,
+     "context": null,
+     "width": 1131,
+     "height": 2048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 65572,
+     "dupOf": null
+    },
+    {
+     "file": "grimace-shake-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Grimace-mcdonalds-mc-230608-731819.jpg",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=134597033",
+     "license": "CC BY-SA",
+     "note": "Linh vật Grimace của McDonalds (6/2023, đúng đợt trend). Ảnh sự kiện quảng bá, có nhiều người phía sau: người duyệt cân nhắc",
+     "seen": true,
+     "context": null,
+     "width": 2500,
+     "height": 1658,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 124156,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ho-khong-the-can-tat-ca-chung-ta",
+   "code": "US-E4",
+   "name": "Họ Không Thể Cản Tất Cả Chúng Ta",
+   "meme": "Câu \"They can't stop all of us\" của sự kiện Storm Area 51 [K4]",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "ho-khong-the-can-tat-ca-chung-ta",
+    "name": "Họ Không Thể Cản Tất Cả Chúng Ta",
+    "kind": "monster",
+    "tags": [
+     "murica",
+     "naruto"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ho-khong-the-can-tat-ca-chung-ta-1.webp",
+     "url": "https://live.staticflickr.com/2212/2304997116_fc13acdf73_b.jpg",
+     "page": "https://www.flickr.com/photos/66727626@N00/2304997116",
+     "license": "CC BY-NC",
+     "note": "Biển cảnh báo Area 51",
+     "seen": true,
+     "context": null,
+     "width": 667,
+     "height": 1000,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 116612,
+     "dupOf": null
+    },
+    {
+     "file": "ho-khong-the-can-tat-ca-chung-ta-2.webp",
+     "url": "https://live.staticflickr.com/5508/11195633596_e76f065dbe_b.jpg",
+     "page": "https://www.flickr.com/photos/93801304@N00/11195633596",
+     "license": "CC BY-NC-ND",
+     "note": "\"The Area 51 sign isnt helping\"",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 681,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 107864,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dong-ho-no-quoc-gia",
+   "code": "US-E5",
+   "name": "Đồng Hồ Nợ Quốc Gia",
+   "meme": "Đồng hồ nợ quốc gia ở New York và meme \"nợ công Mỹ\" [KĐ] · **cần người dùng quyết**",
+   "system": "Murica",
+   "file": "expansion-29.md",
+   "view": {
+    "id": "dong-ho-no-quoc-gia",
+    "name": "Đồng Hồ Nợ Quốc Gia",
+    "kind": "monster",
+    "tags": [
+     "murica"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dong-ho-no-quoc-gia-1.webp",
+     "url": "https://live.staticflickr.com/2645/3980489159_9dcb615626_b.jpg",
+     "page": "https://www.flickr.com/photos/7338462@N06/3980489159",
+     "license": "CC BY-SA",
+     "note": "Đồng hồ nợ quốc gia Mỹ",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 96378,
+     "dupOf": null
+    },
+    {
+     "file": "dong-ho-no-quoc-gia-2.webp",
+     "url": "https://live.staticflickr.com/1308/5190843536_0c8d0af890_b.jpg",
+     "page": "https://www.flickr.com/photos/18179822@N00/5190843536",
+     "license": "CC BY-SA",
+     "note": "Đồng hồ nợ, New York",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 683,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 90074,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
