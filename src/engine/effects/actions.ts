@@ -7,7 +7,7 @@ import { runFusion } from '../fusion';
 import { attach, detach, hostOf } from '../overlay';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
-import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
+import { drawCards, isExtraDeckMonster, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { defOf, matches, nomiLocked } from './filter';
@@ -166,7 +166,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'specialSummon':
       for (const u of targets) {
         const pl = s.players[ctx.controller];
-        if (FIELD.includes(s.cards[u].zone) || !pl.mmz.includes(null) || nomiLocked(s, u)) continue;
+        if (FIELD.includes(s.cards[u].zone) || !openMmz(s, ctx.controller).length || nomiLocked(s, u)) continue;
         const from = s.cards[u].zone;
         events.push(...moveCard(s, u, 'mmz', { faceUp: true, position: a.position ?? 'atk', controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
@@ -181,10 +181,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const def: CardDef = { id: 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def, tags: [], effects: [] };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
-        for (let k = 0; k < (a.count ?? 1) && pl.mmz.includes(null); k++) {
+        for (let k = 0; k < (a.count ?? 1) && openMmz(s, p).length; k++) {
           const u = newCard(s, 'token', p, 'mmz', true);
           Object.assign(s.cards[u], { token: true, tokenDef: def, position: a.position ?? 'atk', summonedTurn: s.turn });
-          pl.mmz[pl.mmz.indexOf(null)] = u;
+          pl.mmz[openMmz(s, p)[0]] = u;
           pl.specialSummonsThisTurn++;
           events.push({ type: 'summoned', player: p, card: u }, { type: 'specialSummoned', player: p, card: u });
         }
@@ -199,7 +199,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (c.controller === ctx.controller) continue;
         const prev = c.controller;
         if (c.zone === 'emz') c.controller = ctx.controller; // quái EMZ đổi chủ tại chỗ, không chiếm ô MMZ
-        else if (c.zone === 'mmz' && s.players[ctx.controller].mmz.includes(null))
+        else if (c.zone === 'mmz' && openMmz(s, ctx.controller).length)
           events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
         else continue;
         c.controlUntil = a.duration === 'turn' ? { turn: s.turn, to: prev } : null;
@@ -226,7 +226,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'changePosition':
       for (const u of onField) {
         const c = s.cards[u];
-        if (c.zone !== 'mmz') continue;
+        if (c.zone !== 'mmz' || defOf(s, u).monsterType === 'link') continue; // quái Link luôn ở thế công
         c.position = a.position ?? (c.position === 'atk' ? 'def' : 'atk');
         if (!c.faceUp && c.position === 'atk') {
           c.faceUp = true;

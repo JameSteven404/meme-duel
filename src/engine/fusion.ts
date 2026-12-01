@@ -3,6 +3,7 @@ import { hasStatic } from './continuous';
 import type { EffectCtx } from './effects/actions';
 import { defOf, matches } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
+import { extraZones } from './link';
 import { freeSummonZones, moveCard, zoneCode } from './zones';
 
 export type FusionSpec = NonNullable<ActionDef['fusion']>;
@@ -58,7 +59,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec): { mo
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));
     const materialSets = combos(pool, slots.length, Infinity).filter(set =>
       set.filter(u => isSubstitute(s, u)).length <= 1 && assignable(s, p, set, slots)
-      && (free || set.some(u => ON_FIELD.includes(s.cards[u].zone))));
+      && (free || extraZones(s, p, { gone: set, arrowsOnly: false }).length > 0));
     return materialSets.length ? [{ monster, materialSets }] : [];
   });
 }

@@ -8,14 +8,14 @@ import { tributesNeeded } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
 import { xyzOptions } from './xyz';
-import { monstersOf } from './zones';
+import { monstersOf, openMmz } from './zones';
 
 const MAX_COMBOS = 50;
 
 /** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
 const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
 
-const own = monstersOf;
+const own: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: zones nằm trong vòng import với link
 
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
@@ -46,7 +46,6 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   const pl = s.players[p];
   if (s.phase === 'main1' || s.phase === 'main2') {
     const field = own(s, p);
-    const free = pl.mmz.filter(x => x === null).length;
     for (const u of pl.hand) {
       const def = defOf(s, u);
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
@@ -58,7 +57,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
       const n = tributesNeeded(def.level ?? 0);
       for (const tributes of combos(field, n, Infinity))
-        if (free + tributes.filter(t => s.cards[t].zone === 'mmz').length > 0) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
+        if (openMmz(s, p, tributes).length) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
     }
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
     for (const o of xyzOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: o.method });
@@ -66,7 +65,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       const c = s.cards[u];
       if (c.positionChangedTurn === s.turn) continue;
       if (!c.faceUp) { if (c.setTurn !== null && c.setTurn < s.turn) out.push({ type: 'flipSummon', uid: u }); }
-      else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0) out.push({ type: 'changePosition', uid: u });
+      else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0 && defOf(s, u).monsterType !== 'link') out.push({ type: 'changePosition', uid: u });
     }
   }
   if (s.phase === 'battle' && s.turn !== 1 && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {

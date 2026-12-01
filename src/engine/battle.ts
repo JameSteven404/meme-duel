@@ -11,7 +11,7 @@ export const REPLAY_CANCEL = -1;
 
 const fail = (msg: string): never => { throw new IllegalActionError(msg); };
 const name = (s: GameState, uid: number) => defOf(s, uid).name;
-const monsters = monstersOf;
+const monsters: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: zones nằm trong vòng import với link
 
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
 export function attackTargets(s: GameState, p: PlayerId): number[] {

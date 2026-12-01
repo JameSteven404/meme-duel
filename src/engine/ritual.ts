@@ -2,7 +2,7 @@ import type { ActionDef } from '../cards/schema';
 import type { EffectCtx } from './effects/actions';
 import { defOf, matches } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
-import { freeSummonZones, moveCard, zoneCode } from './zones';
+import { freeSummonZones, moveCard, openMmz, zoneCode } from './zones';
 
 export type RitualSpec = NonNullable<ActionDef['ritual']>;
 
@@ -35,7 +35,7 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
       if (tributeSets.length >= MAX_SETS) return;
       if (sum >= need) {
         const ok = spec.levelMode === 'exact' ? sum === need : cur.every(u => sum - lv(s, u) < need);
-        if (ok && (free || cur.some(u => s.cards[u].zone === 'mmz'))) tributeSets.push(cur);
+        if (ok && (free || openMmz(s, p, cur).length > 0)) tributeSets.push(cur);
         return;
       }
       for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]], sum + lv(s, xs[i]));

@@ -1,14 +1,21 @@
 import type { CardDef } from '../cards/schema';
+import { lockedMmz } from './link';
 import type { GameEvent, GameState, PlayerId, Zone } from './types';
 
 /** monsterType chỉ được nằm trong Extra Deck. */
 export const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
 export const isExtraDeckMonster = (def: CardDef): boolean => EXTRA_TYPES.includes(def.monsterType ?? '');
 
-/** Ô hợp lệ khi triệu hồi (Master Rule 2020): MMZ trống; EMZ trống chỉ khi quái đến từ Extra Deck và p chưa giữ EMZ nào. Ritual (từ tay) truyền fromExtra = false. */
+/** Chỉ số MMZ của p trống (hoặc có lá trong `gone`) và không bị lockOppZonesInArrowColumns khoá. */
+export function openMmz(s: GameState, p: PlayerId, gone: number[] = []): number[] {
+  const locked = lockedMmz(s, p);
+  return s.players[p].mmz.flatMap((u, i) => ((u === null || gone.includes(u)) && !locked.includes(i) ? [i] : []));
+}
+
+/** Ô hợp lệ khi triệu hồi (Master Rule 2020): MMZ trống, không bị khoá; EMZ trống chỉ khi quái đến từ Extra Deck và p chưa giữ EMZ nào. Ritual (từ tay) truyền fromExtra = false. */
 export function freeSummonZones(s: GameState, p: PlayerId, fromExtra: boolean): { zone: 'mmz' | 'emz'; index: number }[] {
   const out: { zone: 'mmz' | 'emz'; index: number }[] = [];
-  s.players[p].mmz.forEach((u, index) => { if (u === null) out.push({ zone: 'mmz', index }); });
+  for (const index of openMmz(s, p)) out.push({ zone: 'mmz', index });
   if (fromExtra && !s.emz.some(u => u !== null && s.cards[u].controller === p))
     s.emz.forEach((u, index) => { if (u === null) out.push({ zone: 'emz', index }); });
   return out;
@@ -40,9 +47,10 @@ function detach(s: GameState, uid: number): void {
 // shortcut: Phép/Bẫy không chỉ định ô tự lấp ô giữa trước, ô Pendulum (0, 4) sau cùng; nâng thành prompt chọn ô khi UI cần.
 const STZ_ORDER = [1, 2, 3, 0, 4];
 
-function slot(arr: (number | null)[], index: number | undefined, zone: Zone): number {
-  const i = index ?? (zone === 'stz' ? STZ_ORDER.find(j => arr[j] === null) ?? -1 : arr.indexOf(null));
-  if (i < 0 || arr[i] !== null) throw new Error(`Ô ${zone}${index === undefined ? '' : ' ' + index} không còn chỗ trống.`);
+/** locked: ô MMZ bị khoá, coi như đã có lá. */
+function slot(arr: (number | null)[], index: number | undefined, zone: Zone, locked: number[] = []): number {
+  const i = index ?? (zone === 'stz' ? STZ_ORDER.find(j => arr[j] === null) ?? -1 : arr.findIndex((x, j) => x === null && !locked.includes(j)));
+  if (i < 0 || arr[i] !== null || locked.includes(i)) throw new Error(`Ô ${zone}${index === undefined ? '' : ' ' + index} không còn chỗ trống.`);
   return i;
 }
 
@@ -58,11 +66,13 @@ export function moveCard(
   // Pendulum ngửa trên sân sắp vào mộ thì vào Extra Deck ngửa, không phát sentToGrave.
   const pendulumUp = to === 'gy' && isField(from) && c.faceUp && !!def.pendulum && !c.token;
   if (pendulumUp) to = 'extra';
+  // Ô bị khoá tính trước khi gỡ lá (lá khoá đang rời sân vẫn giữ khoá cho chính lần di chuyển này).
+  const locked = to === 'mmz' ? lockedMmz(s, opts.controller ?? c.controller) : [];
   if (isField(to)) {
     // Kiểm tra ô đích trước khi gỡ lá, để lỗi không làm mất lá.
     const p = opts.controller ?? c.controller;
     if (to === 'emz') slot(s.emz, opts.index, to);
-    else if (to !== 'field') slot(s.players[p][to], opts.index, to);
+    else if (to !== 'field') slot(s.players[p][to], opts.index, to, locked);
   }
   detach(s, uid);
   if (isField(from) && !isField(to)) {
@@ -85,7 +95,7 @@ export function moveCard(
     } else if (to === 'emz') {
       s.emz[slot(s.emz, opts.index, to)] = uid;
     } else {
-      pl[to][slot(pl[to], opts.index, to)] = uid;
+      pl[to][slot(pl[to], opts.index, to, locked)] = uid;
     }
     c.controller = p;
     c.faceUp = opts.faceUp ?? true;

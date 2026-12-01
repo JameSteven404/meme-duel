@@ -1,5 +1,5 @@
 import type { GameEvent, GameState, Phase } from './types';
-import { drawCards, moveCard } from './zones';
+import { drawCards, moveCard, openMmz } from './zones';
 
 const ORDER: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
 const NAMES: Record<Phase, string> = {
@@ -50,7 +50,7 @@ function startTurn(s: GameState): GameEvent[] {
       c.controlUntil = null;
       // Trả quyền điều khiển; bên kia hết ô quái thì lá vào mộ.
       if (c.zone === 'emz') { c.controller = back.to; continue; } // EMZ: trả quyền tại chỗ
-      events.push(...(s.players[back.to].mmz.includes(null)
+      events.push(...(openMmz(s, back.to).length
         ? moveCard(s, c.uid, 'mmz', { controller: back.to, faceUp: c.faceUp, position: c.position })
         : moveCard(s, c.uid, 'gy')));
     }

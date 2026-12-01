@@ -2,7 +2,7 @@ import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { defOf } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
-import { moveCard } from './zones';
+import { moveCard, openMmz } from './zones';
 
 export function tributesNeeded(level: number): 0 | 1 | 2 {
   return level >= 7 ? 2 : level >= 5 ? 1 : 0;
@@ -35,8 +35,8 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   if (new Set(tributes).size !== tributes.length) fail('Lá tế bị trùng.');
   if (tributes.length !== tributesNeeded(def.level ?? 0)) fail(`${def.name} cần tế ${tributesNeeded(def.level ?? 0)} quái.`);
   tributes.forEach(t => ownFieldMonster(s, p, t));
-  // Normal Summon chỉ vào MMZ: vật tế ở EMZ không làm trống ô MMZ nào.
-  if (pl.mmz.filter(x => x === null).length + tributes.filter(t => s.cards[t].zone === 'mmz').length === 0) fail('Không còn ô quái trống.');
+  // Normal Summon chỉ vào MMZ không bị khoá: vật tế ở EMZ không làm trống ô MMZ nào.
+  if (!openMmz(s, p, tributes).length) fail('Không còn ô quái trống.');
 
   const events = tributes.flatMap(t => moveCard(s, t, 'gy'));
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
@@ -117,6 +117,7 @@ export function changePosition(s: GameState, p: PlayerId, uid: number): GameEven
   if (c.summonedTurn === s.turn) fail('Quái vừa triệu hồi lượt này chưa đổi thế được.');
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
   if (c.attacksThisTurn > 0) fail('Quái đã tấn công lượt này không đổi thế được.');
+  if (defOf(s, uid).monsterType === 'link') fail('Quái Link luôn ở thế công.');
   c.position = c.position === 'atk' ? 'def' : 'atk';
   c.positionChangedTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} đổi ${name(s, uid)} sang thế ${c.position === 'atk' ? 'công' : 'thủ'}.`);
