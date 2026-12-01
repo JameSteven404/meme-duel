@@ -448,7 +448,13 @@ Registry đủ 887 lá. Script: không tên mới nào trùng y hệt; "Rickroll
 **Những chỗ phiên viết nhờ xem:** RL3 với BR-03, RL4 với Q6, RL10 với Sinh Viên: liên kết có ghi rõ, chấp nhận (điều kiện gọi "Rickroll" phải so cả tên vì còn PN25 và RL4). RL22 so với các lá chặn tìm bài: kết quả khác (đặt xuống đáy bộ) nên không thành cặp, nhưng là Bẫy Phản chặn đứng việc tìm bài mà không tốn gì, trong khi kho đã hơn 10 lá phạt tìm bài: nên thêm chi phí, balance quyết.
 **Mức thấp:** RL13 với VC12; RL-E3 với JJ10 và OP-E3 (đối thủ không phản hồi khi tấn công); "Quá Đủ Reels Cho Ngày Hôm Nay" (RL16) và "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay" (ACN17) cùng khuôn câu của kênh.
 
-**Còn mở 10 cặp: 80–85 (Genshin, HoYoverse) và 86–89 (Lướt Reels).**
+**Đã đóng cặp 80–85** (commit 3a2c6cc, vào ngay trước khi ghi lượt này): đã so bằng script, cả 6 khớp đề xuất; HY12 đã ghi rõ người bốc bài.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 90 | N3 Tắt Bình Luận | GI6 Hợp Đồng Của Morax (bản mới) | c (giới hạn số lần đối thủ kích hoạt mỗi lượt; tuyên bố Quái thì GI6 chỉ cho 1 lần còn N3 cho 2, nên hơn hẳn). **Lỗi từ đề xuất của chính báo cáo này ở cặp 80** | Không giới hạn: từ lần thứ 2 trở đi trong cùng lượt đối thủ kích hoạt lá thuộc loại đã tuyên bố, mỗi lần họ mất 1000 LP ("phá khế ước") | vừa | vocaloid-chiikawa-sekai |
+
+**Còn mở 5 cặp: 86–89 (Lướt Reels) và 90 (Genshin).**
 
 ## Đã gửi đề xuất
 
