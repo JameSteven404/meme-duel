@@ -8,7 +8,7 @@ export const SPELL_TRAP = {
   spell: { normal: 500, quickplay: 450, continuous: 650, field: 650, equip: 500, ritual: 700, fusion: 700 },
   trap: { normal: 550, continuous: 650, counter: 500 },
 };
-export const LINK = { 1: 1100, 2: 2200, 3: 3300, 4: 4400 };
+export const LINK = { 1: 1100, 2: 2200, 3: 3300, 4: 4400, 5: 5500 };
 export const GENERIC_LV = 3;     // "1 quái bất kỳ" làm nguyên liệu tính như quái 3 sao
 
 export const splitLv = (L, n) => Array.from({ length: n }, (_, i) => Math.floor(L / n) + (i < L % n ? 1 : 0));
