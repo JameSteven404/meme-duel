@@ -237,7 +237,7 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
-| `coinFlip` | action | Brainrot, N8, LC1, LC4 | Tung n đồng xu. Trả về số mặt ngửa. Nhánh `onHeads` / `onTails` / `perHeads` nằm trong action. Phát event `coinFlipped` với kết quả để trigger nghe (X4). |
+| `coinFlip` | action | Brainrot, N8, LC1, LC4 | Tung n đồng xu. Trả về số mặt ngửa. Nhánh `onHeads` / `onTails` / `perHeads` nằm trong action. Phát event `coinFlipped` với kết quả để trigger nghe (LC4). |
 | `chooseCoinResult` | static | Thuật Toán Đề Xuất | Một lần tung đồng xu của người điều khiển được chọn kết quả, kèm giới hạn mỗi lượt. |
 | `shuffleIntoDeck` | action | Brainrot, Cây Mũi To | Xáo lá vào bộ của chủ lá. Có thể dùng thay việc đưa vào mộ bằng `replaceDestination`. |
 | `contactFusion` | action / static | Fusion Brainrot, LC1 | Biến thể của `fusionSummon` với `materialsFrom: ["field","grave","hand?"]`, `materialsTo: "deck"`, không cần lá phép. Phát event `usedAsContactMaterial` (lá #6, #12). |
