@@ -23,12 +23,22 @@ function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
 // Chặn đệ quy: condition/filter của modifier có thể hỏi ATK của lá đang được tính (vd. atkMin).
 const computing = new Set<number>();
 
-function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
-  const c = s.cards[uid];
+const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
+  s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn));
+
+/**
+ * Giá trị sau gốc + các set, chưa cộng add và hiệu ứng duy trì. swapStats đổi giá trị này để các phần cộng
+ * (add, duy trì) áp sau khi đổi và không bị tính hai lần.
+ */
+export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): number {
   let v = defOf(s, uid)[k] ?? 0;
-  const mods = c.mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn));
-  for (const m of mods) if (m.mode === 'set') v = m.value;
-  for (const m of mods) if (m.mode === 'add') v += m.value;
+  for (const m of liveMods(s, uid, k)) if (m.mode === 'set') v = m.value;
+  return v;
+}
+
+function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
+  let v = setStatValue(s, uid, k);
+  for (const m of liveMods(s, uid, k)) if (m.mode === 'add') v += m.value;
   if (!computing.has(uid)) {
     computing.add(uid);
     try {

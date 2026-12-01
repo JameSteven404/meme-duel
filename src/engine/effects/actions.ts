@@ -1,5 +1,5 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
-import { currentAtk, currentDef, isUnaffected } from '../continuous';
+import { isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
@@ -212,9 +212,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'swapStats':
-      // shortcut: đổi theo ATK/DEF hiện tại nên phần cộng của hiệu ứng duy trì bị tính lại sau khi đổi; tách tầng nếu có lá cần.
+      // Đổi giá trị gốc+set; phần add và hiệu ứng duy trì vẫn áp lên stat của nó sau khi đổi (không tính hai lần).
       for (const u of onField) {
-        const [atk, def] = [currentAtk(s, u), currentDef(s, u)];
+        const [atk, def] = [setStatValue(s, u, 'atk'), setStatValue(s, u, 'def')];
         const untilTurn = a.duration === 'turn' ? s.turn : null;
         s.cards[u].mods.push({ stat: 'atk', value: def, mode: 'set', untilTurn, source: ctx.source },
           { stat: 'def', value: atk, mode: 'set', untilTurn, source: ctx.source });

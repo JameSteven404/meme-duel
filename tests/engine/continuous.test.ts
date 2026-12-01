@@ -93,3 +93,21 @@ test('targetAtk và atkMin dùng ATK hiện tại', () => {
     { type: 'damage', side: 'opponent', amount: { per: 'targetAtk', value: 1, half: true } });
   expect(ev[0].amount).toBe(1500);
 });
+
+test('swapStats dưới group-anti-fan: +200 áp sau khi đổi, không bị nướng vào giá trị đổi', () => {
+  const s = scenario({ p0: { mmz: [{ id: 'oi-doi-oi' }] }, p1: { field: 'group-anti-fan' } });
+  const u = uid(s, 0, 'mmz', 0);
+  expect([currentAtk(s, u), currentDef(s, u)]).toEqual([1400, 800]);
+  runAction(s, ctx(s, u, 1, u), { type: 'swapStats', target: { select: 'chosen' } });
+  expect([currentAtk(s, u), currentDef(s, u)]).toEqual([1000, 1200]); // 800+200 / 1200; tổng không tăng
+  moveCard(s, uid(s, 1, 'field'), 'gy');
+  expect([currentAtk(s, u), currentDef(s, u)]).toEqual([800, 1200]);
+});
+
+test('swapStats với add có sẵn: add ở lại stat của nó, không cộng hai lần', () => {
+  const s = scenario({ p0: { mmz: [{ id: 'oi-doi-oi' }] } });
+  const u = uid(s, 0, 'mmz', 0);
+  s.cards[u].mods.push({ stat: 'atk', value: 500, mode: 'add', untilTurn: null, source: 0 });
+  runAction(s, ctx(s, u, 0, u), { type: 'swapStats', target: { select: 'chosen' } });
+  expect([currentAtk(s, u), currentDef(s, u)]).toEqual([1300, 1200]);
+});
