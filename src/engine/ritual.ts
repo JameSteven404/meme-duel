@@ -13,14 +13,16 @@ const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
 
 /**
  * Quái Ritual trên tay p có ritualSpell === spellId, khớp spec.filter, cùng các tổ hợp vật tế hợp lệ.
- * Vật tế: quái trong tributeZones (cộng mộ nếu banishFromGy), trừ chính quái Ritual đó.
+ * Vật tế: quái trong tributeZones (cộng quái trong mộ khớp spec.filter nếu banishFromGy), trừ chính quái Ritual đó.
  * atLeast: tổng sao ≥ sao quái và không tế thừa (bỏ bất kỳ vật tế nào thì thiếu sao); exact: tổng sao = sao quái.
  * Ritual chỉ vào MMZ (freeSummonZones(..., false)): hết ô trống thì tổ hợp phải có vật tế đang ở MMZ.
  */
 export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spellId: string): { monster: number; tributeSets: number[][] }[] {
   const zones = [...(spec.tributeZones ?? ['hand', 'mmz', 'emz']), ...(spec.banishFromGy ? ['gy'] : [])];
   const pool = Object.values(s.cards)
-    .filter(c => c.controller === p && zones.includes(c.zone) && defOf(s, c.uid).kind === 'monster' && lv(s, c.uid) > 0).map(c => c.uid);
+    .filter(c => c.controller === p && zones.includes(c.zone) && defOf(s, c.uid).kind === 'monster' && lv(s, c.uid) > 0
+      // "Lễ cúng deadline": chỉ loại bỏ quái Toang trong mộ, nên quái trong mộ cũng phải khớp spec.filter.
+      && (c.zone !== 'gy' || matches(s, p, c.uid, spec.filter ?? {}))).map(c => c.uid);
   const free = freeSummonZones(s, p, false).length > 0;
   return s.players[p].hand.flatMap(monster => {
     const def = defOf(s, monster);

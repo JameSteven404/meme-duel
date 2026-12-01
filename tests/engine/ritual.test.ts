@@ -1,6 +1,7 @@
 import type { CardDef } from '../../src/cards/schema';
 import { canActivate } from '../../src/engine/activate';
 import { applyAction, IllegalActionError } from '../../src/engine/apply';
+import { defOf } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
 import { ritualOptions } from '../../src/engine/ritual';
 import type { Action, GameEvent, GameState, PlayerId } from '../../src/engine/types';
@@ -68,6 +69,13 @@ test('banishFromGy: 1 quái 4 sao trên sân + 1 quái Toang 4 sao trong mộ �
   expect(lastEvents).toContainEqual(expect.objectContaining({ type: 'sentToGrave', card: vo, reason: 'material' }));
   s = pick(s, 0);
   expect(s.cards[cot].zone).toBe('mmz');
+});
+
+test('banishFromGy chỉ nhận quái khớp filter: quái 4 sao không Toang trong mộ không làm vật tế được', () => {
+  const s = scenario({ db: DB, p0: { hand: ['cot-song', 'le-cung-deadline'], mmz: [{ id: 'thu-hai' }], gy: ['hoi-gi-noi-nay'] } });
+  expect(defOf(s, s.players[0].gy[0]).tags).not.toContain('toang');
+  expect(ritualOptions(s, 0, spec, 'le-cung-deadline')).toEqual([]);
+  expect(canActivate(s, 0, s.players[0].hand[1], 0)).toBe(false);
 });
 
 test('không tế thừa: 4 + 4 + 2 cho quái 8 sao không hợp lệ; 4 + 4 hợp lệ', () => {
