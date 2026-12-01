@@ -256,6 +256,24 @@ So với toàn kho, tổng 444 lá, 444 id khác nhau. Script: không tên mới
 **Chấp nhận được (mức thấp):** PT1 với LK-04 và TL-08; PT5 với TT-18, AE-15, CP48 (thêm bẫy phá quái tấn công; kho không nên thêm nữa); PT6 với CP41 và Q9; PT11 với Q6, AH-19, PN16 (cùng điều kiện đối thủ tìm bài); PT15 với Q17; PT24 với MM-12; PT27 với SV-08.
 **Ngoài phạm vi trùng lặp:** Phần giới thiệu ghi "Hoàng Thượng" là "MEO-E1"; id trong registry là MM-E1. PT9 dùng ảnh ma cầm thánh giá, trong khi mục loại của file này bỏ "Siêu Thanh Tẩy" vì dùng hình tượng tôn giáo: nên xem lại cho nhất quán.
 
+## Lượt 10 — expansion-07.md (52 lá, commit 94dfffe)
+
+So với toàn kho, tổng 496 lá (496 id khác nhau **sau khi** registry ghi tạm hệ CKG thành CKG…). Script: không tên lá nào trùng y hệt. Đọc tay: không meme gốc nào dùng lại cụm đã khoá. Các commit 82ad59b, 1d46b2a (TN10, PT10, PT13, PT19) đã đọc diff: không tạo trùng mới; a68fa9d chỉ đổi tiêu đề.
+Có 7 cặp (5 cao, 2 vừa), đều thuộc phiên card-expansion. Đề xuất chưa được chấm sức mạnh.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 56 | CK-01…CK-20, CK-E1…CK-E5 (Cà Khịa) | CK1…CK20, CK-E1…CK-E5 (CKG) | trùng id (CK-E1…E5 y hệt; CK1 và CK-01 dễ lẫn) | Đổi mã hệ CKG thành CKG1…CKG20, CKG-E1…E5, cả trong bảng action | cao | card-expansion |
+| 57 | CK-07 Gà (quái Cà Khịa) | Token "Gà" của CKG20 và hệ CKG | b (token trùng tên lá; CK-07 và nhiều chữ gọi theo tên) | Đổi token và tộc thành **"Gà Chiên"** | cao | card-expansion |
+| 58 | CKG13 Đâu, Thằng Nào Chọc Đàn Em Của Tao? | CKG17 Remind Sau Lưng Anh Kìa.. | c (cùng hệ: bị tấn công thì gọi quái CKG từ tay và chuyển mục tiêu sang nó) | Khi quái đối thủ tuyên bố tấn công: nếu bạn điều khiển quái CKG, phá 1 Phép/Bẫy của đối thủ ("đánh lén từ sau lưng") | cao | card-expansion |
+| 59 | AH-12 Ý kiến hay đấy nhưng…; Q1 Skill issue | MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi | c (vô hiệu triệu hồi quái hoặc hiệu ứng quái; gộp cả hai lá cũ, không tốn gì, không đòi quái Mixi) | Thêm chi phí bỏ 3 Donate, để lá chỉ chạy trong hệ Mixi và đi theo cơ chế counter | cao | card-expansion |
+| 60 | TT-05 "Nữ Nhân, Cô Đã Thu Hút…" | CKG-E3 Sangtraan Đại Ca (file ghi CK-E3) | c (cướp 1 quái ATK thấp hơn lá này tới End Phase; đúng lỗi đã sửa ở cặp 23) | Tháo 2 nguyên liệu: ATK của mọi quái đối thủ thấp hơn lá này giảm một nửa tới hết lượt | cao | card-expansion |
+| 61 | AH-12; TT-19 Phong Sát | CKG12 Quá Vô Đạo Bất Lương… | c (vô hiệu hoặc phá quái vừa triệu hồi từ Extra Deck; không tốn gì) | Thêm điều kiện và chi phí: tháo 1 nguyên liệu từ quái Xyz CKG | vừa | card-expansion |
+| 62 | TN15 Philomena Cunk Hỏi | CKG18 Bạn Có Thấy Sangtraan Đẹp Trai… | c (Bẫy Phản: đối thủ chọn giữa "vô hiệu" và "bạn bốc bài"; CKG18 không tốn gì) | Bỏ vế vô hiệu: hai bên chọn kín "Có" hoặc "Không"; giống nhau thì bạn bốc 2 lá, khác nhau thì không có gì | vừa | card-expansion |
+
+**Hai chỗ card-expansion nêu:** CKG10 với PT22 (meme khác, hiệu ứng khác) và việc chỉ dùng ảnh "absolute sangtraan" cho CKG-E3 mà không làm lá nhại "Tuyệt đối điện ảnh": đồng ý.
+**Chấp nhận được (mức thấp):** MX-E5 và MX1 (cùng câu "Hí anh em", coi là dạng Extra; MX7/8/9/11/18 chứa chữ "Tộc Trưởng" của MX-E4, engine phải so cả tên); CKG6 "Lửa" trùng tên thuộc tính mà CK-E3 (Báo thủ vô đối) gọi là "quái Lửa": nên đổi tên nếu engine so chuỗi; MX6 với DO11 (-1000 ATK); MX14 (thêm một lá chống hiệu ứng chọn mục tiêu); MX15 với PN24; CKG2 với CP22 và PN21; CKG4 với AE-01 và MX2 (khuôn gọi đồng hệ); CKG19 với TG-16 và CP35; CKG10/CKG11 với CP12; PT28 cùng điều kiện "đối thủ tìm bài" với Q6, AH-19, PN16, PT11: kho đã quá nhiều, không nên thêm.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15) và `expansion-06.md` (27 lá: PT1–PT27), tổng 444 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27) và `expansion-07.md` (52 lá: MX…, CKG…, PT28–PT29), tổng 496 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -483,3 +483,55 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Mèo trong máy xay sinh tố, chơi chữ "xay mê": https://www.pinterest.com/pin/937030266201257822/ | PT25 | Tôi Bị Xay Mê Vẻ Đẹp Của Em | Tổng Tài | expansion-06.md |
 | Mèo nằm truyền nước, chữ "Sì trét": https://www.pinterest.com/pin/1128503619108057333/ | PT26 | Sì Trét | Sinh Viên | expansion-06.md |
 | Mèo đội mũ cối "Mèo vn": https://www.pinterest.com/pin/919649186398951317/ | PT27 | Mèo VN | Mèo · **Tag:** `hoi-ae` | expansion-06.md |
+| Câu báo không lên sóng "Hí anh em" [S1] | MX1 | Hí Anh Em | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh cầm điện thoại "Alo Vũ hả Vũ": https://www.pinterest.com/pin/898960775640579694/ · ảnh gọi điện: https://www.pinterest.com/pin/1074882636078769328/ | MX2 | Alo Vũ Hả Vũ? | Bộ Tộc Mixi | expansion-07.md |
+| Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ | MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ | MX4 | Tưởng Thế Là Kinh À | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ | MX5 | Mày Tới Số Rồi À!!! | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ | MX6 | Ném Dép | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh giơ hai ngón tay chào: https://www.pinterest.com/pin/898960775640579724/ | MX7 | Tộc Trưởng Say Hi | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh há hốc mồm: https://www.pinterest.com/pin/898960775640579714/ | MX8 | Tộc Trưởng Há Hốc Mồm | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh giơ ngón cái: https://www.pinterest.com/pin/898960775640579709/ | MX9 | Tộc Trưởng Like Mạnh | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh ôm hũ khô gà: https://www.pinterest.com/pin/695524736246730364/ · https://www.pinterest.com/pin/898960775640579700/ | MX10 | Hăm Tơ Bán Khô Gà | Bộ Tộc Mixi | expansion-07.md |
+| Phòng stream ghế gaming quen thuộc (khái niệm chung, không dùng ảnh cụ thể) | MX11 | Phòng Stream Của Tộc Trưởng | Bộ Tộc Mixi | expansion-07.md |
+| Văn hoá donate khi xem live [KĐ] | MX12 | Donate Đi Anh Em | Bộ Tộc Mixi | expansion-07.md |
+| Câu cửa miệng "Vui vẻ không quạu nha" [S2] | MX13 | Vui Vẻ Không Quạu Nha | Bộ Tộc Mixi | expansion-07.md |
+| Câu nói được xếp vào nhóm "meme quốc dân" [S1] | MX14 | Chúng Tôi Không Làm Gì Sai Cả | Bộ Tộc Mixi | expansion-07.md |
+| Câu "Kệ đi!" [S1] | MX15 | Kệ Đi | Bộ Tộc Mixi | expansion-07.md |
+| Câu "Nghèo nhưng không hèn" [S1] | MX16 | Nghèo Nhưng Không Hèn | Bộ Tộc Mixi | expansion-07.md |
+| Câu "Âu mài gót!" [S1] | MX17 | Âu Mài Gót | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh hoá trang Thần Tài cầm mía: https://www.pinterest.com/pin/898960775640580006/ · https://www.pinterest.com/pin/1015632153485378251/ | MX18 | Tộc Trưởng Hoá Thần Tài | Bộ Tộc Mixi | expansion-07.md |
+| Ảnh mặc áo cử nhân kèm câu khuyên học: https://www.pinterest.com/pin/807903620639435253/ | MX19 | Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi | Bộ Tộc Mixi | expansion-07.md |
+| Cách gọi cộng đồng fan "anh em Bộ Tộc" [S2] | MX20 | Anh Em Bộ Tộc | Bộ Tộc Mixi | expansion-07.md |
+| Đội mod kênh chat [KĐ] | MX-E1 | Mod Bộ Tộc | Bộ Tộc Mixi | expansion-07.md |
+| Cộng đồng "Bộ Tộc MixiGaming" [S2] | MX-E2 | Bộ Tộc MixiGaming | Bộ Tộc Mixi | expansion-07.md |
+| Server nhập vai Mixi City [KĐ] | MX-E3 | Mixi City | Bộ Tộc Mixi | expansion-07.md |
+| Biệt danh "Tộc Trưởng" [S2] | MX-E4 | Tộc Trưởng | Bộ Tộc Mixi | expansion-07.md |
+| Câu "Hí anh em" [S1] | MX-E5 | Hí Anh Em, Hẹn Mai Live | Bộ Tộc Mixi | expansion-07.md |
+| Câu "đưa tiền đây" của Sangtraan [S3] · ảnh cầm tiền "donate điii": https://www.pinterest.com/pin/1096063628062927246/ | CKG1 | Đưa Tiền Đây | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/1079949185700010137/ | CKG2 | Sangtraan Phán Xét Bạn | CKG | expansion-07.md |
+| Ảnh ôm đầu hoảng hốt: https://www.pinterest.com/pin/924786104725279132/ | CKG3 | Angseng | CKG | expansion-07.md |
+| Câu của Remind trên stream [S3] · ảnh nhảy: https://www.pinterest.com/pin/958844576920446190/ | CKG4 | Nếu Mày Nhảy Thì Tao Nhảy | CKG | expansion-07.md |
+| Bộ đồ vàng tai thỏ trên stream: https://www.pinterest.com/pin/1103030133767348024/ | CKG5 | Remind Pikachu | CKG | expansion-07.md |
+| Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ | CKG6 | Lửa | CKG | expansion-07.md |
+| Ảnh mặt đỏ giữa lửa "Giận dữ": https://www.pinterest.com/pin/709598485058605502/ | CKG7 | Giận Dữ | CKG | expansion-07.md |
+| Ảnh HK15 thè lưỡi "absolute FREAKY": https://www.pinterest.com/pin/984036587330370764/ | CKG8 | Absolute Freaky | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054713499231/ | CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | CKG | expansion-07.md |
+| Ảnh hai khung "welp, real": https://www.pinterest.com/pin/935341416386134724/ *(khác PT22 "Giờ vô dụng": meme khác)* | CKG10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | CKG | expansion-07.md |
+| Ảnh ghép hai mặt "I have two sides": https://www.pinterest.com/pin/984036587336973891/ | CKG11 | I Have Two Sides | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/829788300133437483/ | CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054711271457/ | CKG13 | Đâu, Thằng Nào Chọc Đàn Em Của Tao? | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/1079949185698147034/ | CKG14 | Longaoden Shocked | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/984036587335935925/ | CKG15 | Anh Long Ẩm Thực | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054713119094/ | CKG16 | Idol Giới Trẻ À | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/1096063628067140855/ | CKG17 | Remind Sau Lưng Anh Kìa.. | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054711821321/ | CKG18 | Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện… | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/925349054712963442/ | CKG19 | Tư Liệu Hiếm | CKG | expansion-07.md |
+| Tên nhóm "Chicken Gang" [S3] | CKG20 | Gà Nhà | CKG | expansion-07.md |
+| Nhóm CKG [S4] | CKG-E1 | Chicken Gang | CKG | expansion-07.md |
+| Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ | CKG-E2 | CKG But Weezer | CKG | expansion-07.md |
+| Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ | CKG-E3 | Sangtraan Đại Ca | CKG | expansion-07.md |
+| https://www.pinterest.com/pin/1079949185702844082/ | CKG-E4 | CKG Mất Chất | CKG | expansion-07.md |
+| Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] | CKG-E5 | Chiến Thắng Bữa Tối Gà | CKG | expansion-07.md |
+| Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") | PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | expansion-07.md |
+| Ảnh lau mồ hôi "Nghe nói mà vã cả mồ hôi": https://www.pinterest.com/pin/735634920419597940/ | PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Toang | expansion-07.md |
