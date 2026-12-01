@@ -3,6 +3,7 @@ import { hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
+import { runFusion } from '../fusion';
 import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
@@ -271,6 +272,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.log.push(a.type === 'coinFlip' ? `Tung đồng xu: ${ctx.roll ? 'ngửa' : 'sấp'}.` : `Gieo xúc xắc: ${ctx.roll}.`);
       break;
     }
+    case 'fusionSummon':
+      events.push(...runFusion(s, ctx, a.fusion ?? {}));
+      break;
     case 'winGame':
       s.winner = ctx.controller;
       s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);

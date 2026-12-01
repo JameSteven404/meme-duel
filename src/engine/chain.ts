@@ -1,6 +1,6 @@
 import { canActivate } from './activate';
 import { IllegalActionError } from './apply';
-import { runAction } from './effects/actions';
+import { runAction, type EffectCtx } from './effects/actions';
 import { defOf } from './effects/filter';
 import { passBattleWindow } from './battle';
 import { advancePhase } from './phases';
@@ -57,17 +57,24 @@ export function pass(s: GameState, p: PlayerId): GameEvent[] {
     givePriority(s, other);
     return [];
   }
+  return resumeChain(s);
+}
+
+/** Resolve (hoặc tiếp tục resolve sau prompt Dung hợp/Nghi lễ); chain xong mà còn triệu hồi chờ thì hoàn tất nó. */
+export function resumeChain(s: GameState): GameEvent[] {
   const events = resolveChain(s);
-  return s.pendingSummon && s.winner === null ? [...events, ...finishSummon(s)] : events;
+  return s.pendingSummon && !s.chain.length && s.winner === null ? [...events, ...finishSummon(s)] : events;
 }
 
 /**
  * Resolve chain từ link trên cùng xuống. Link bị vô hiệu thì bỏ qua.
  * Lá Phép/Bẫy cần vào mộ chỉ vào mộ sau khi cả chain resolve xong (lá đã rời chỗ trong lúc đó thì bỏ qua).
+ * Action nào đặt prompt (Dung hợp/Nghi lễ) thì dừng, giữ tiến độ ở s.resolving; respond gọi lại hàm này để đi tiếp.
  */
 export function resolveChain(s: GameState): GameEvent[] {
   const events: GameEvent[] = [];
-  const cleanup: { uid: number; seq: number }[] = [];
+  const resumed = !!s.resolving;
+  const r = (s.resolving ??= { action: 0, events: [], cleanup: [] });
   s.prompt = null;
   s.priority = null;
   s.passes = 0;
@@ -78,18 +85,26 @@ export function resolveChain(s: GameState): GameEvent[] {
     const eff = def.effects[link.effectIndex];
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
     else {
-      const ctx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
-        eventCard: link.eventCard, chainIndex: i };
+      const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
+        eventCard: link.eventCard, chainIndex: i, roll: r.roll };
       const actions = eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
-      for (const a of actions) events.push(...runAction(s, ctx, a));
+      for (; r.action < actions.length; r.action++) {
+        events.push(...runAction(s, ctx, actions[r.action]));
+        if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
+        r.pick = undefined;
+      }
+      Object.assign(r, { action: 0, roll: undefined });
     }
     s.chain.pop();
     checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve
-    if (s.winner !== null) return events;
+    if (s.winner !== null) { delete s.resolving; return events; }
     const c = s.cards[link.uid];
     if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
-      cleanup.push({ uid: link.uid, seq: c.moveSeq });
+      r.cleanup.push({ uid: link.uid, seq: c.moveSeq });
   }
-  for (const { uid, seq } of cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy').map(e => ({ ...e, cleanup: true as const })));
+  for (const { uid, seq } of r.cleanup) if (s.cards[uid].moveSeq === seq) events.push(...moveCard(s, uid, 'gy').map(e => ({ ...e, cleanup: true as const })));
+  // Tiếp tục sau prompt: applyAction không ghi event của respond, nên ghi ở đây cả phần đã phát trước khi dừng.
+  if (resumed) s.eventsThisStep = [...r.events, ...events];
+  delete s.resolving;
   return events;
 }

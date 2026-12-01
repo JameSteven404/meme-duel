@@ -4,6 +4,7 @@ import { givePriority } from './chain';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { candidates, defOf, isNegated, matches } from './effects/filter';
+import { fusionOptions } from './fusion';
 import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
 
@@ -62,6 +63,9 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m);
+    const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
+    // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
+    if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
     return !t || pool(s, p, uid, t, summons(eff, m)).length >= minTargets(t);
   });
 }
@@ -91,7 +95,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
 
   if (def.kind === 'monster') {
     if (eff.type !== 'ignition' && eff.type !== 'quick') return false;
-    if (c.zone !== 'mmz' || !c.faceUp || isNegated(s, uid)) return false;
+    if ((c.zone !== 'mmz' && c.zone !== 'emz') || !c.faceUp || isNegated(s, uid)) return false;
   } else {
     if (eff.type !== 'activate') return false;
     if (c.zone === 'hand') {

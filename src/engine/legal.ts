@@ -2,24 +2,17 @@ import { canActivate } from './activate';
 import { attackTargets } from './battle';
 import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
+import { combos } from './fusion';
 import { tributesNeeded } from './summon';
 import type { Action, GameState, PlayerId } from './types';
+import { monstersOf } from './zones';
 
 const MAX_COMBOS = 50;
 
-/** Tổ hợp k phần tử (giữ thứ tự mảng vào), dừng khi đủ `limit`. */
-function combos(xs: number[], k: number, limit: number): number[][] {
-  const out: number[][] = [];
-  const go = (start: number, cur: number[]) => {
-    if (out.length >= limit) return;
-    if (cur.length === k) { out.push(cur); return; }
-    for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]]);
-  };
-  go(0, []);
-  return out;
-}
+/** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
+const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
 
-const own = (s: GameState, p: PlayerId) => s.players[p].mmz.filter((u): u is number => u !== null);
+const own = monstersOf;
 
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
@@ -37,6 +30,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     if (pr.player !== p) return [];
     if (pr.kind === 'priority') return [{ type: 'pass' }, ...activations(s, p)];
     // shortcut: cắt 50 tổ hợp, bot ở kế hoạch 5 cần duyệt đủ
+    const sets = materialSets(pr);
+    if (sets) return sets.slice(0, MAX_COMBOS).map(choice => ({ type: 'respond', promptId: pr.id, choice }));
     const opts = [...pr.options].sort((a, b) => a - b);
     const out: Action[] = [];
     for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)
@@ -88,7 +83,8 @@ export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
   if (a.type === 'respond') {
     const pr = s.prompt;
     return !!pr && pr.kind !== 'priority' && pr.player === p && pr.id === a.promptId && a.choice.length >= pr.min
-      && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c));
+      && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c))
+      && (materialSets(pr)?.some(set => sameSet(set, a.choice)) ?? true);
   }
   return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {
     const w = (b as Record<string, unknown>)[k];

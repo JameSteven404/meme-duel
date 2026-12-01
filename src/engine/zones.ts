@@ -14,6 +14,13 @@ export function freeSummonZones(s: GameState, p: PlayerId, fromExtra: boolean): 
   return out;
 }
 
+/** Quái p đang điều khiển trong MMZ và EMZ. */
+export const monstersOf = (s: GameState, p: PlayerId): number[] =>
+  [...s.players[p].mmz, ...s.emz].filter((u): u is number => u !== null && s.cards[u].controller === p);
+
+/** Mã ô cho prompt 'zone': MMZ i → i, EMZ i → 5 + i. */
+export const zoneCode = (z: { zone: 'mmz' | 'emz'; index: number }): number => (z.zone === 'mmz' ? z.index : 5 + z.index);
+
 type FieldZone = 'mmz' | 'emz' | 'stz' | 'field';
 const isField = (z: Zone): z is FieldZone => z === 'mmz' || z === 'emz' || z === 'stz' || z === 'field';
 

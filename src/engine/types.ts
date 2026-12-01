@@ -50,7 +50,9 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   costPending?: boolean }
 export type Prompt = {
   id: number; player: PlayerId;
-  kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
+  kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes'
+    /** Dung hợp/Nghi lễ lúc resolve: chọn quái → chọn tổ hợp nguyên liệu (context.sets) → chọn ô (MMZ i = i, EMZ i = 5 + i). */
+    | 'fusionMonster' | 'materials' | 'zone';
   options: number[]; min: number; max: number; context?: unknown;
 };
 export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;
@@ -69,7 +71,12 @@ export interface GameState {
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
   /** Triệu hồi thường/lật đang chờ cửa sổ "summoning" (chỉ Tốc độ 3). events phát khi triệu hồi thành công; negated: bị vô hiệu. */
   pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean } | null;
+  /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
+   *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
+  resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; cleanup: { uid: number; seq: number }[] };
 }
+
+export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number }
 
 export type Action =
   | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }

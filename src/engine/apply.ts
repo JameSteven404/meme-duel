@@ -1,6 +1,6 @@
 import { activate, continueActivation, payCost, pushLinkEvents } from './activate';
 import { battleTick, declareAttack, respondReplay } from './battle';
-import { givePriority, hasResponse, pass, requestNextPhase } from './chain';
+import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
@@ -125,6 +125,15 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       const events = payCost(s, link.uid, p, defOf(s, link.uid).effects[link.effectIndex], choice);
       continueActivation(s);
       return events;
+    }
+    case 'fusionMonster':
+    case 'materials':
+    case 'zone': {
+      const pick = (s.resolving!.pick ??= {});
+      if (pr.kind === 'fusionMonster') pick.monster = choice[0];
+      else if (pr.kind === 'materials') pick.materials = choice; // isLegal đã kiểm tra là một tổ hợp hợp lệ
+      else pick.zone = choice[0];
+      return resumeChain(s);
     }
     case 'optionalTrigger':
     case 'triggerOrder':

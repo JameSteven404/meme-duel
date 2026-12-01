@@ -3,7 +3,7 @@ import { givePriority, hasResponse } from './chain';
 import { currentAtk, currentDef, hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
-import { moveCard } from './zones';
+import { monstersOf, moveCard } from './zones';
 
 /** Lựa chọn đặc biệt trong prompt replay (uid luôn ≥ 1). */
 export const REPLAY_DIRECT = 0;
@@ -11,7 +11,7 @@ export const REPLAY_CANCEL = -1;
 
 const fail = (msg: string): never => { throw new IllegalActionError(msg); };
 const name = (s: GameState, uid: number) => defOf(s, uid).name;
-const monsters = (s: GameState, p: PlayerId) => s.players[p].mmz.filter((u): u is number => u !== null);
+const monsters = monstersOf;
 
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
 export function attackTargets(s: GameState, p: PlayerId): number[] {
@@ -20,7 +20,7 @@ export function attackTargets(s: GameState, p: PlayerId): number[] {
   return taunt.length ? taunt : opp;
 }
 
-const onField = (s: GameState, uid: number, p: PlayerId) => s.cards[uid]?.zone === 'mmz' && s.cards[uid].controller === p;
+const onField = (s: GameState, uid: number, p: PlayerId) => (s.cards[uid]?.zone === 'mmz' || s.cards[uid]?.zone === 'emz') && s.cards[uid].controller === p;
 
 /** Tuyên bố tấn công. Cửa sổ priority sau đó do applyAction mở (battleTick). */
 export function declareAttack(s: GameState, p: PlayerId, attacker: number, target: number | null): GameEvent[] {
@@ -184,7 +184,7 @@ export function damageCalc(s: GameState): GameEvent[] {
   // Xét miễn phá trước rồi mới đưa vào mộ: hai quái bị phá cùng lúc.
   for (const u of lose.filter(u => !survives(s, u))) {
     const c = s.cards[u];
-    events.push({ type: 'destroyed', player: c.controller, card: u, from: 'mmz' }, { type: 'destroyedByBattle', player: c.controller, card: u, from: 'mmz' });
+    events.push({ type: 'destroyed', player: c.controller, card: u, from: c.zone }, { type: 'destroyedByBattle', player: c.controller, card: u, from: c.zone });
     s.log.push(`${name(s, u)} bị phá huỷ trong chiến đấu.`);
     events.push(...moveCard(s, u, 'gy'));
   }
