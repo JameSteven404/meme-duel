@@ -18,3 +18,6 @@ export * from './ritual';
 export { synchroOptions } from './synchro';
 export { xyzOptions } from './xyz';
 export { attach, detach, levelOf } from './overlay';
+export { PENDULUM_BASE, effectAt, liveEffectIndices, scaleOf, pendulumRange, pendulumCandidates, pendulumSummonsAllowed } from './pendulum';
+export { linkOptions } from './linkSummon';
+export { pointedCells, linkedMmz, extraZones, isLinked, coLinked, lockedMmz } from './link';

@@ -36,8 +36,11 @@ test('cùng seed 77 → state cuối giống hệt', () => {
 });
 
 test('index.ts export đủ API công khai', () => {
-  for (const k of ['createGame', 'applyAction', 'legalActions', 'viewFor', 'currentAtk', 'currentDef', 'synchroOptions', 'xyzOptions', 'attach', 'detach', 'levelOf'] as const)
+  for (const k of ['createGame', 'applyAction', 'legalActions', 'viewFor', 'currentAtk', 'currentDef', 'synchroOptions', 'xyzOptions', 'attach', 'detach', 'levelOf',
+    'effectAt', 'liveEffectIndices', 'scaleOf', 'pendulumRange', 'pendulumCandidates', 'linkOptions', 'pointedCells', 'linkedMmz', 'extraZones',
+    'isLinked', 'coLinked', 'lockedMmz'] as const)
     expect(typeof engine[k]).toBe('function');
+  expect(engine.PENDULUM_BASE).toBe(100);
   const s = createGame({ decks: [{ main: pool.slice(0, 40), extra: [] }, { main: pool.slice(0, 40), extra: [] }], seed: 1, db });
   const v = viewFor(s, 0);
   expect(v.players[0].lp).toBe(8000);
