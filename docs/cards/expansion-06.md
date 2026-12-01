@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 06: Từ Pinterest (bản nháp để duyệt)
+# Meme Duel — Mở rộng 06: Từ Pinterest (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **27 lá**
 - Mini-bộ **Triều Đình Mèo**: 4 lá.

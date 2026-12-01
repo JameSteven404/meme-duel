@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 05: Trend cuối tháng 11/2026 (bản nháp để duyệt)
+# Meme Duel — Mở rộng 05: Trend cuối tháng 11/2026 (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **15 lá**
 
