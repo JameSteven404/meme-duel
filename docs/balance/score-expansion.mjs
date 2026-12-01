@@ -953,8 +953,7 @@ m('GI4', 'Zhongli Quên Mang Mora', 4, 1400, 1900, [P.x('thế thủ không ch�
   { text: 'Tường bất tử + bốc mỗi lượt (+22%). DEF 1900 → 1500.', def: 1500 });
 m('GI5', 'Childe Bao Hết', 4, 1700, 1000, [rep(P.x('trả 500: bốc 1 (miễn phí nếu có Zhongli)', 330), 1.5)],
   { note: '+8%. Lưu ý bộ Phong Ấn: Childe + Zhongli = bốc 2 lá/lượt miễn phí, nhưng cần cả hai sống trên sân; theo dõi.' });
-s('GI6', 'Hợp Đồng Của Morax', 'trap', 'continuous', [rep(P.burn(500), 4.5, '~1.5 lá đúng loại/lượt × 3 lượt')],
-  { text: 'Máy đốt theo mỗi lần đối thủ kích hoạt (+108%; cùng khuôn "Trùm khẩu nghiệp" đã bị hạ). **1 lần/lượt**, mỗi lần 400 LP.', p: [rep(P.burn(400), 3)] });
+s('GI6', 'Hợp Đồng Của Morax', 'trap', 'continuous', [P.x('đối thủ chỉ kích hoạt 1 lá thuộc loại đã tuyên bố mỗi lượt', 700)], { note: 'Phiên dedup đổi (3a2c6cc): không còn đốt máu, thành khoá kiểu "Tắt Bình Luận". +8%, ổn; đề xuất 1 lần/lượt + 400 LP cũ bỏ.' });
 s('GI7', 'Thiên Tinh!', 'spell', 'normal', [rep(P.x('phá 1 quái + khoá tấn công các quái còn lại tới hết lượt kế', 950), 0.9, 'cần quái geo')],
   { text: 'Phá 1 quái + khoá cả sân đối thủ không tấn công 1 lượt (+71%). Bỏ vế khoá tấn công.', p: [rep(P.destroy(1), 0.9)] });
 m('GI8', 'Boo Tao', 4, 1800, 600, [P.x('mỗi quái đối thủ bị phá: hồi 300 + +300 ATK lâu dài (~2)', 570), rep(P.atkSelf(500), 0.4, 'khi LP ≤ nửa')]);
@@ -973,9 +972,8 @@ m('GI17', 'Hilichurl', 2, 800, 600, [rep(P.ssDeck(), 0.5), P.x('tag chéo', 100)
 s('GI18', 'Cầu Nguyện', 'spell', 'continuous', [rep(P.x('trả 500: ~½ tìm quái Genshin / ½ gửi mộ + 1 Pity', 200), 3), P.x('bảo hiểm 9 Pity, lên cung mệnh bằng bản trùng', 0)],
   { note: '−8%: 500 LP mỗi lượt không rẻ (mặt trượt chỉ là gửi 1 lá xuống mộ). Đây là đường duy nhất lên [C4]/[C6] nên giữ. Lật bộ còn có thể lật trúng mảnh Phong Ấn và gửi nó xuống mộ — bất lợi cho bộ đó, không phải lợi.' });
 s('GI19', 'Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp', 'spell', 'normal', [P.x('½ tìm quái Genshin bất kỳ / ½ tìm Diluc hoặc Qiqi + 2 Pity', 470)]);
-s('GI20', 'Genshin Không Phải Bản Sao Zelda', 'trap', 'counter', [rep(P.x('vô hiệu + phá', 800), 0.3, 'lá cùng tên lá đã kích hoạt lượt này')],
-  { note: 'Lá tech (−52%). **Trùng điều kiện** với ACN20 "Hãy Dừng Những Cái Meme Xe Tesla…" (cùng "lá cùng tên lá đã kích hoạt trong lượt") và gần JJ22; để phiên dedup xét.' });
-m('GI21', 'Cocogoat Tăng Ca', 4, 1400, 1400, [rep(P.x('tính là 2 vật tế cho Tổng Tài', 400), 0.5), P.x('Dấu Băng lên quái tấn công', 100), P.x('tag chéo', 100)]);
+s('GI20', 'Genshin Không Phải Bản Sao Zelda', 'trap', 'normal', [rep(P.x('quái Genshin +ATK bằng quái đối thủ cùng sao vừa ra', 450), 0.6)], { note: 'Phiên dedup đổi (3a2c6cc): hết trùng ACN20/JJ22. Hơi yếu (−51%), lá tech; giữ.' });
+m('GI21', 'Cocogoat Tăng Ca', 4, 1400, 1400, [rep(P.recover(1), 0.7, 'khi bị tế: lấy lại 1 Phép/Bẫy'), P.x('tag chéo', 100)], { note: 'Phiên dedup đổi (3a2c6cc): bỏ "tính là 2 vật tế". Lưu ý: lấy lại Phép/Bẫy từ mộ nên chặn lá giới hạn 1 bản như "Rơi Não".' });
 x('GI-E1', 'Rex Lapis, Nham Thần', 'Xyz R4', B.xyz(4), 2400, 3000, [rep(P.x('[C2] quái Genshin khác không bị phá lần đầu mỗi lượt', 500), 0.9), rep(P.x('[C4] tách 1: phá 1 + khoá tấn công', 950), 0.3 * 1.5)],
   { note: '+12%. [C4] cùng khuôn "Thiên Tinh!" (phá + khoá tấn công) nhưng cần 4 nguyên liệu và tách làm tụt cung mệnh; giữ.' });
 x('GI-E2', 'Raiden Shogun, Lôi Thần', 'Xyz R4', B.xyz(4), 2600, 2000, [rep(P.x('[C2] tách 1: phá quái có Dấu', 330), 1.5), rep(P.x('[C4] đánh 2 lần', 1000), 0.3), P.x('[C6] miễn mục tiêu', 15)],
@@ -984,6 +982,48 @@ x('GI-E3', 'Barbatos, Phong Thần', 'Xyz R4', B.xyz(4), 2300, 2100, [rep(P.x('[
 x('GI-E4', 'Nahida, Thảo Thần', 'Xyz R4', B.xyz(4), 2100, 2600, [P.x('[C2] quái có Dấu Thảo không kích hoạt hiệu ứng', 500), rep(P.draw(1), 0.3, '[C4]')]);
 x('GI-E5', 'Furina, Thủy Thần', 'Xyz R4', B.xyz(4), 2500, 2200, [rep(P.x('[C2] hồi nửa sát thương nhận', 250), 1.5), rep(P.atkTeam(500), 0.3, '[C4]')]);
 
+// ═════════ expansion-19 (commit c9f8641, phiên vocaloid-chiikawa-sekai): Hệ HoYoverse — đề xuất chưa áp ═════════
+// Lưu ý: bản working copy của expansion-19.md đang bị ghi đè (chưa commit) bằng "Hệ Lướt Reels" của phiên ACN; chấm theo bản đã commit c9f8641.
+const SB19 = (n = 1) => it(`${n} Sức Bền`, 120 * n); // trần 6, +1/Standby: tài nguyên có trần nên rẻ hơn Donate/Nhịp
+sec('Mở rộng 19 — Hệ HoYoverse');
+m('HY1', 'Khai Phá Giả Lục Thùng Rác', 3, 1000, 1000, [rep(P.recover(1), 1.5, '1 Phép từ mộ mỗi lượt (lượt đó không dùng được)')],
+  { text: 'Điểm ổn (+7%) nhưng lấy lại được cả Phép giới hạn 1 bản (Chiến Tranh Meme, Cân Bằng Hoàn Hảo, Tuyệt đối điện ảnh). Thêm như "Rơi Não": không lấy lá có giới hạn 1 bản.' });
+m('HY2', 'Kuru Kuru Kururin!', 4, 1500, 1300, [rep(P.pos(), 1.5)]);
+m('HY3', 'Mommy Kafka', 5, 2100, 1500, [P.pos(), rep(P.x('dùng quái đối thủ làm nguyên liệu Synchro = xoá 1 quái', 550), 0.7)], { note: 'Phiên dedup đổi (3a2c6cc): không còn cướp quái; thay bằng dùng làm nguyên liệu Synchro trong lượt (kiểu "Thính" của Hệ Ngọt). +8%, ổn; đề xuất "quái cướp không làm nguyên liệu" cũ không còn cần.' });
+m('HY4', 'Silver Wolf Hack Game', 4, 1400, 1200, [rep(P.x('ATK gốc 1 quái đối thủ thành 1000 tới hết lượt', 300), 1.5)]);
+m('HY5', 'March 7th Xin Chụp Một Tấm', 4, 1300, 1500, [rep(P.negEffTurn(), 1.2, 'Nhanh, khi đối thủ triệu hồi')]);
+m('HY6', 'Pom-Pom Trưởng Tàu', 2, 600, 800, [SB19(1), SB19(1)]);
+m('HY7', 'Ông Nội Welt', 6, 2300, 2000, [rep(P.x('triệu hồi thường không cần tế', 500), 0.5), rep(P.atkTurn(500), 2)]);
+m('HY8', 'Sparkle Là Goat', 4, 1600, 1000, [P.x('mượn tên quái HoYo khi làm nguyên liệu Synchro', 150)],
+  { text: '**Hiệu ứng gần như chết:** Synchro HoYo duy nhất cần nguyên liệu đích danh là "Proxy Belle Và Wise", mà tên cần là Tuner "Bangboo"; lá này không phải Tuner nên mượn tên không giúp được. Đổi thành: "khi làm nguyên liệu Synchro cho quái HoYo, lá này có thể được coi là Tuner".', p: [P.x('coi là Tuner cho Synchro HoYo', 300)] });
+m('HY9', 'Đi Đánh Bạc Thôi', 4, 1500, 1500, [rep(P.x('đồng xu: bốc 2 / gửi 2 lá trên tay', 100), 1.5), P.x('tag chéo', 100)],
+  { text: 'Một mình ổn (0%), nhưng tính là Brainrot cho "Thuật Toán Đề Xuất" (chọn kết quả lần tung 1 xu) → mặt ngửa chắc chắn = bốc 2 mỗi lượt, máy đào cho bộ Phong Ấn. Ngửa: bốc 2 **rồi bỏ 1**; sấp: gửi **1** lá trên tay xuống mộ.', p: [rep(P.x('đồng xu: bốc 2 bỏ 1 / gửi 1 lá', 100), 1.5), P.x('tag chéo', 100)] });
+s('HY10', 'Đoàn Tàu Astral Express', 'spell', 'field', [rep(SB19(1), 3), P.atkTeam(200)], { note: 'Hơi yếu (−20%) riêng lẻ; giá trị Sức Bền nằm ở lá tiêu (Synchro HoYo). Giữ.' });
+s('HY11', 'Đi Quay Ngọc Sao', 'spell', 'normal', [P.search(1), rep(P.x('2 Pity lên "Cầu Nguyện"', 100), 0.5)]);
+s('HY12', 'Thua 50/50 Cho Bailu Rồi', 'trap', 'normal', [rep(P.x('đối thủ mất lá vừa tìm, bốc 1 thay', 400), 0.5, 'đồng xu sấp')],
+  { text: 'Rất yếu (−64%). Bỏ đồng xu: đối thủ luôn gửi lá đó xuống mộ rồi bốc 1 (giống "Rickroll" bản rẻ).', p: [P.x('đối thủ mất lá vừa tìm, bốc 1 thay', 400)], note: 'Vẫn −27%: lá tech.' });
+s('HY13', 'Nhiệm Vụ Hằng Ngày', 'spell', 'continuous', [rep(P.x('bốc 1 nếu đã tiêu Sức Bền / mất 500 nếu quên', 295), 3)],
+  { text: 'Bốc 1 lá mỗi lượt gần như chắc chắn, vì hệ luôn tiêu Sức Bền (+36%). Chỉ bốc nếu lượt đó bạn đã bỏ **từ 2** Sức Bền.', p: [rep(P.x('bốc 1 nếu tiêu ≥2 Sức Bền / mất 500 nếu không', 243), 3)] });
+m('HY14', 'Bangboo "En Nah! Ah!"', 1, 300, 300, [P.ssSelf(0.8)], { note: '+21% vì lá 1 sao ngân sách nhỏ; Tuner tự gọi, giữ.' });
+m('HY15', 'Nicole Cháy Túi', 3, 1200, 900, [rep(P.x('trả 1000: tìm 1 lá HoYo (miễn phí khi đang thua)', 325), 1.5)],
+  { note: '+13%: ổn. Tìm bài miễn phí mỗi lượt khi đang thua, nhưng chỉ tìm lá HoYo (không đào Phong Ấn). Theo dõi trong mô phỏng.' });
+s('HY16', 'Tiệm Băng Đĩa Random Play', 'spell', 'continuous', [rep(P.x('đổi 1 quái HoYo trên tay lấy quái khác cùng sao', 300), 3)],
+  { text: 'Máy đổi bài mỗi lượt không tốn gì (+38%). Thêm chi phí: bỏ 1 Sức Bền.', p: [rep(P.x('bỏ 1 Sức Bền: đổi 1 quái HoYo trên tay', 180), 3)] });
+m('HY17', 'Ellen Joe Muốn Tan Ca', 4, 1700, 900, [rep(P.atkSelf(800), 0.4, 'chỉ khi đánh quái thủ'), P.x('về thủ sau khi đánh', -100)]);
+m('HY18', 'Đúng Là Billy The Kid', 4, 1600, 1100, [rep(P.burn(500), 2, '200/quái HoYo (~2.5), cả hai lượt')]);
+m('HY19', 'Kiana Vung Gậy Bóng Chày', 4, 1800, 800, [rep(P.x('phá 1 Phép/Bẫy úp khi tấn công', 400), 1.5)]);
+m('HY20', 'Elysia, Tiểu Tiên Hồng', 4, 1400, 1400, [rep(P.heal(900), 0.9, 'bị nhắm tấn công: hồi nửa ATK quái tấn công')], { note: 'Phiên dedup đổi hiệu ứng (3a2c6cc).' });
+s('HY21', 'Kiến Thức Kì Quái Đã Được Thêm Vào', 'spell', 'quickplay', [P.banishGY(1), rep(P.x('1 Tín chỉ hoặc 1 Sức Bền', 120), 0.6)],
+  { text: 'Rất yếu (−51%). Loại bỏ tối đa **2** lá trong mộ đối thủ. Cùng meme với PT20 (bản Bronya, đã ghi là lá liên kết); để phiên dedup xét.', p: [P.banishGY(2), rep(P.x('1 Tín chỉ hoặc 1 Sức Bền', 120), 0.6)] });
+s('HY22', 'Người Chơi Genshin Vs Người Chơi HSR', 'spell', 'normal', [rep(P.draw(2), 0.3, 'cần cả quái Genshin lẫn HoYo'), rep(P.x('bốc 1 bỏ 1', 150), 0.7)],
+  { text: 'Yếu (−31%). Vế "nếu không": chỉ bốc 1 lá (bỏ vế gửi 1 lá xuống mộ).', p: [rep(P.draw(2), 0.3), rep(P.draw(1), 0.7)] });
+x('HY-E1', 'Kafka, Thợ Săn Stellaron', 'Synchro L8', B.synchro(8), 2700, 2200, [rep(P.x('bỏ 2 Sức Bền: vô hiệu 1 quái 2 lượt + ép nó tấn công', 450), 1.5)], { note: 'Phiên dedup đổi (3a2c6cc): không còn cướp quái nên hết lỗi "Trà xanh".' });
+x('HY-E2', 'Herta Thật, Không Phải Con Rối', 'Synchro L7', B.synchro(7), 2500, 2000, [rep(P.x('bỏ 1 Sức Bền: đổi thế mọi quái đối thủ', 280), 1.5)]);
+x('HY-E3', 'Firefly, SAM', 'Synchro L8', B.synchro(8), 2800, 1800, [rep(P.x('bỏ 3 Sức Bền: +1000 + miễn hiệu ứng đối thủ 1 lượt', 440), 1.5), rep(P.pay(1000), 0.7)]);
+x('HY-E4', 'Ẩm Nguyệt', 'Synchro L9 (3 ng.liệu)', B.synchro(9, 3), 3000, 2400, [P.x('bỏ 4 Sức Bền: đánh mọi quái (~1 lần/3 lượt)', 320)],
+  { note: '−7%: ổn. 4 Sức Bền = 4 Standby (hoặc 2 lượt nếu có Pom-Pom/Proxy Belle), nên chỉ dùng được khoảng 1 lần mỗi 2–3 lượt.' });
+x('HY-E5', 'Proxy Belle Và Wise', 'Synchro L6 (Tuner đích danh)', Math.round(B.synchro(6) * 1.15), 2200, 2200, [SB19(2), rep(P.x('bỏ 1 Sức Bền: lấy lại 1 Tuner HoYo', 230), 1.5)]);
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -991,7 +1031,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), \`docs/cards/expansion-09.md\` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), \`docs/cards/expansion-07.md\` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), \`docs/cards/expansion-08.md\` (26 lá F1; đề xuất đã áp ở d303137), \`docs/cards/expansion-13.md\` (28 lá JoJo; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-10.md\` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-11.md\` (28 lá Project Sekai; đề xuất đã áp ở 803c091). Thêm \`docs/cards/expansion-12.md\` (đề xuất đã áp ở 8c11e34). Thêm \`docs/cards/expansion-15.md\` (đề xuất **chưa áp**). Thêm \`docs/cards/expansion-17.md\` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm \`docs/cards/expansion-14.md\` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm \`docs/cards/expansion-16.md\` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm \`docs/cards/expansion-18.md\` (26 lá Genshin; đề xuất **chưa áp**). Thêm \`docs/cards/expansion-19.md\` (27 lá HoYoverse; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
