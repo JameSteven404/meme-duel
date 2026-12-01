@@ -81,17 +81,21 @@ Secret Pack kiểu Master Duel (mở khoá 24 giờ): **để ngoài v1**. Pack 
 
 ## 4. Tiền tệ: Like 👍
 
+**Nguồn chính là `docs/economy/DESIGN.md`** (phiên economy, người dùng chốt 2026-12-01: Duel Pass 1 nhánh miễn phí, tiền thứ 3 "Điểm Flex" 💅 chỉ mua cosmetic, độ cày nhẹ). Ví và sổ cái ở `src/economy/` (key `meme-duel:economy:v1`) giữ số dư Like/Bụi/Flex. Gacha giữ giá pack, tỉ lệ, giá Bụi; `SaveData` của gacha giữ bộ sưu tập, pity, bộ khởi đầu.
+
+Tóm tắt mức thưởng Like hiện tại (số chính xác xem file economy):
+
 | Nguồn | Like | Giới hạn |
 |---|---|---|
-| Người chơi mới | 1000 (10 pack) | 1 lần |
-| Thắng trận | 30 | tổng từ trận ≤150/ngày |
-| Thua trận | 10 | như trên; đầu hàng không nhận |
+| Người chơi mới | 1000 (10 pack) + bộ khởi đầu (mục 4a) | 1 lần |
+| Thắng / thua trận | 30 / 10 | tổng từ trận ≤250/ngày; đầu hàng không nhận |
 | Thắng trận đầu tiên trong ngày | +50 | 1 lần/ngày |
-| Nhiệm vụ ngày (vd. "Triệu hồi Link 3 lần", "Thắng bằng hệ Toang") | 40 mỗi nhiệm vụ | 3/ngày |
+| Nhiệm vụ ngày | 50 mỗi nhiệm vụ | 3/ngày |
+| Nhiệm vụ tuần, đăng nhập, Duel Pass | xem `docs/economy/DESIGN.md` | |
 
-Chơi đều ~1 giờ/ngày được khoảng 300 Like = 3 pack. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
+Tổng ~550 Like/ngày khi chơi đều 1 giờ. Mọi trận (đấu bạn, đấu bot) đều cộng Like vì lá phải tự mở mới dùng được.
 
-Chưa làm: danh sách nhiệm vụ cụ thể (cần engine phát event), chống gian lận (không thể khi không có backend).
+Hằng số `EARN` trong `src/ui/gacha/gacha.ts` chỉ dùng cho các nút "giả lập" trong trang demo gacha; khi nối ví thì thưởng đi qua `src/economy/`.
 
 ### 4a. Bộ khởi đầu (người dùng duyệt 2026-12-01)
 

@@ -34,8 +34,8 @@ export const DUST_COST: Record<Rarity, number> = { N: 20, R: 60, SR: 200, UR: 80
 export const FINISH_DUST_MUL: Record<Finish, number> = { base: 1, glossy: 1.5, royal: 3, gold: 5, meme: 8 };
 export const MAX_COPIES = 3;
 
-/** Nguồn Like (DESIGN.md mục 4). */
-export const EARN = { win: 30, loss: 10, firstWin: 50, mission: 40, duelCapPerDay: 150, missionsPerDay: 3, newPlayer: 1000 };
+/** Nguồn Like cho nút giả lập của demo. Nguồn thật: src/economy/ (docs/economy/DESIGN.md); giữ số khớp với đó. */
+export const EARN = { win: 30, loss: 10, firstWin: 50, mission: 50, duelCapPerDay: 250, missionsPerDay: 3, newPlayer: 1000 };
 
 // ─────────── Pack ───────────
 export interface PackDef { id: string; name: string; blurb: string; hue: number; filter: (c: GachaCard) => boolean }
