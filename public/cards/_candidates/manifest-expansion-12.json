@@ -1,0 +1,1940 @@
+{
+ "cards": [
+  {
+   "id": "gau-truc-mat-nguoi",
+   "code": "DD1",
+   "name": "Gấu Trúc Mặt Người 熊猫头",
+   "meme": "Sticker gấu trúc mặt người 熊猫头表情包",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "gau-truc-mat-nguoi",
+    "name": "Gấu Trúc Mặt Người 熊猫头",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 2,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1300,
+    "def": 1000
+   },
+   "origin": "Biểu cảm 熊猫头: hình gấu trúc vẽ nét ghép mặt người (ban đầu là mặt Kim Quán Trường), sticker đấu ảnh phổ biến nhất trên WeChat/QQ từ khoảng 2013.",
+   "candidates": [
+    {
+     "file": "gau-truc-mat-nguoi-1.webp",
+     "url": "https://i0.hdslb.com/bfs/article/8e0453f1efdc8a1f4c997e23c7cdc7c7794fa282.jpg",
+     "page": "https://www.bilibili.com/read/cv19175812/",
+     "license": null,
+     "note": "Gấu trúc mặt người kinh điển, cười gian, nền trắng; ảnh lớn nhất tìm được (bài Bilibili 'mấy chục sticker gấu trúc kinh điển').",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 31090,
+     "dupOf": null
+    },
+    {
+     "file": "gau-truc-mat-nguoi-2.webp",
+     "url": "https://pic2.zhimg.com/v2-790d4ae09b819fa023bd04489173a6e9_r.jpg",
+     "page": "https://zhuanlan.zhihu.com/p/45172152",
+     "license": null,
+     "note": "Gấu trúc mặt người cười tươi, kiểu sticker gốc.",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 556,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17024,
+     "dupOf": null
+    },
+    {
+     "file": "gau-truc-mat-nguoi-3.webp",
+     "url": "https://i0.hdslb.com/bfs/article/e052573f59f2a173ecc3da57eb09933f9a8f4859.jpg",
+     "page": "https://www.bilibili.com/read/cv5779994/",
+     "license": null,
+     "note": "Gấu trúc mặt người giơ tay, chữ '这么叼的吗..' — có chữ, dùng làm phương án 3.",
+     "seen": true,
+     "context": null,
+     "width": 750,
+     "height": 741,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23078,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kim-quan-truong-cuoi-ha-ha",
+   "code": "DD2",
+   "name": "Kim Quán Trường Cười Ha Hả 金馆长",
+   "meme": "Mặt cười 金馆长 trong sticker",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "kim-quan-truong-cuoi-ha-ha",
+    "name": "Kim Quán Trường Cười Ha Hả 金馆长",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 7,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 3,
+    "atk": 1000,
+    "def": 800
+   },
+   "origin": "Mặt cười há miệng của nhân vật 'Kim Quán Trường' trong phim hài Hàn 'Kim quán trưởng đấu Kim quán trưởng đấu Kim quán trưởng' (2003), thành sticker kinh điển và là mặt gốc ghép vào gấu trúc.",
+   "candidates": [
+    {
+     "file": "kim-quan-truong-cuoi-ha-ha-1.webp",
+     "url": "https://pic.nximg.cn/20130605/4526499_215605576193_2.jpg",
+     "page": "https://www.nipic.com/show/8234459.html",
+     "license": null,
+     "note": "Gấu trúc mang mặt cười Kim Quán Trường (金馆长熊猫), đúng kiểu sticker gốc, không phải ảnh chụp người.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 1004,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 22180,
+     "dupOf": null
+    },
+    {
+     "file": "kim-quan-truong-cuoi-ha-ha-2.webp",
+     "url": "https://5b0988e595225.cdn.sohucs.com/a_auto,c_cut,x_177,y_95,w_867,h_578/images/20180220/e4b8ac3ff8214bbab788f27fd3946b9d.png",
+     "page": "http://www.dashangu.com/postimg_4975409.html",
+     "license": null,
+     "note": "Ảnh chụp từ phim: diễn viên vai Kim Quán Trường cười lớn (người nổi tiếng, biểu cảm gốc của meme); trang trung gian, ảnh trên CDN Sohu. Ảnh gốc của khuôn mặt cười, diễn viên nổi tiếng.",
+     "seen": true,
+     "context": null,
+     "width": 867,
+     "height": 578,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44520,
+     "dupOf": null
+    },
+    {
+     "file": "kim-quan-truong-cuoi-ha-ha-3.webp",
+     "url": "https://weilegetu.com/images/202112/e347611b2f90743cf56770a125439492.gif",
+     "page": "https://weilegetu.com/image/509.html",
+     "license": null,
+     "note": "GIF Kim Quán Trường cười, chữ '跟我斗图?'; nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 192,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23536,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-la-ai-toi-dang-o-dau",
+   "code": "DD3",
+   "name": "Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì?",
+   "meme": "我是谁我在哪我要干什么",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "toi-la-ai-toi-dang-o-dau",
+    "name": "Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì?",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 1,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 2,
+    "atk": 300,
+    "def": 300
+   },
+   "origin": "Câu 'ba câu hỏi triết học' 我是谁？我在哪？我在干什么？ dân mạng dùng khi ngơ ngác không hiểu chuyện gì đang xảy ra.",
+   "candidates": [
+    {
+     "file": "toi-la-ai-toi-dang-o-dau-1.webp",
+     "url": "http://n.sinaimg.cn/sinakd20231101ac/448/w1024h1024/20231101/50fc-ff1fa7c90fc826f9642f6553f186a241.jpg",
+     "page": "https://k.sina.com.cn/article_2801138254_a6f5fa4e0400133nu.html",
+     "license": null,
+     "note": "Sticker vẽ tay chữ '我是谁 我在哪' với chú thỏ ngơ ngác, 1024px.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 76218,
+     "dupOf": null
+    },
+    {
+     "file": "toi-la-ai-toi-dang-o-dau-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6817a98b309106La.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/759833252658676990.html",
+     "license": null,
+     "note": "Mèo Tom nhìn gương ngơ ngác, chữ '我是谁我在哪我在干什么' (đủ cả ba câu).",
+     "seen": true,
+     "context": null,
+     "width": 690,
+     "height": 690,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 53646,
+     "dupOf": null
+    },
+    {
+     "file": "toi-la-ai-toi-dang-o-dau-3.webp",
+     "url": "https://memeprod.sgp1.digitaloceanspaces.com/user-wtf/1588825317943.jpg",
+     "page": "https://memes.tw/wtf/275001",
+     "license": null,
+     "note": "Thú bông mắt lồi với chữ '我是誰?我在哪?' (bản Đài Loan).",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 608,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42230,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-chi-ra-ngoai-mua-xi-dau",
+   "code": "DD4",
+   "name": "Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油",
+   "meme": "打酱油 (2008)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "toi-chi-ra-ngoai-mua-xi-dau",
+    "name": "Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": true,
+    "pendulumScale": 8,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 1,
+    "atk": 100,
+    "def": 100
+   },
+   "origin": "Năm 2008 một người qua đường bị phóng viên hỏi ý kiến đã đáp 'tôi chỉ ra ngoài mua xì dầu' (打酱油), thành câu 'chuyện không liên quan tới tôi'.",
+   "candidates": [
+    {
+     "file": "toi-chi-ra-ngoai-mua-xi-dau-1.webp",
+     "url": "https://5b0988e595225.cdn.sohucs.com/q_70,c_zoom,w_640/images/20181114/c65869fdebb746849b0f3b1e872b5e1a.gif",
+     "page": "http://www.dashangu.com/postimg_22826249.html",
+     "license": null,
+     "note": "Hình hoạt hình người gánh hai bình xì dầu, chữ '路过买酱油……' — đúng ý 'chỉ đi ngang mua xì dầu'.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 564,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14534,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chi-ra-ngoai-mua-xi-dau-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6098e80f2148dqvK.gif",
+     "page": "https://www.qiubiaoqing.com/img/gif/detail/6098e80f2daef.html",
+     "license": null,
+     "note": "Nhân vật hoạt hình cầm bình xì dầu, mặt tỉnh bơ.",
+     "seen": true,
+     "context": null,
+     "width": 369,
+     "height": 436,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36208,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chi-ra-ngoai-mua-xi-dau-3.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/608f04dc4db91nOK.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/333599744192413696.html",
+     "license": null,
+     "note": "Gà vàng cầm chai ghi '酱油', sticker '打酱油'; nhỏ (150px).",
+     "seen": true,
+     "context": null,
+     "width": 150,
+     "height": 150,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 4958,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nam-thang",
+   "code": "DD5",
+   "name": "Nằm Thẳng 躺平",
+   "meme": "躺平 (2021)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "nam-thang",
+    "name": "Nằm Thẳng 躺平",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 3,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 3,
+    "atk": 0,
+    "def": 2100
+   },
+   "origin": "'Nằm thẳng' (躺平) là từ khoá hot 2021: giới trẻ Trung Quốc từ chối cạnh tranh, sống tối giản; thường kèm ảnh mèo nằm ngửa.",
+   "candidates": [
+    {
+     "file": "nam-thang-1.webp",
+     "url": "http://n.sinaimg.cn/sinakd2021517s/580/w690h690/20210517/1cb1-kqhwhri6188828.jpg",
+     "page": "https://k.sina.com.cn/article_1901031071_714f6e9f01900v7g2.html",
+     "license": null,
+     "note": "Ảnh mèo nằm dài trên sàn từ loạt 'mèo nằm thẳng' 5/2021, đúng đợt meme lên đỉnh.",
+     "seen": true,
+     "context": "https://www.sgss8.cc/tpdq/4806968/",
+     "width": 690,
+     "height": 690,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18906,
+     "dupOf": null
+    },
+    {
+     "file": "nam-thang-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/67d01979e14d9OLj.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/740162109022667417.html",
+     "license": null,
+     "note": "Mèo trắng nằm dài trên sàn gỗ, chữ '躺平 别卷'.",
+     "seen": true,
+     "context": null,
+     "width": 690,
+     "height": 690,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28514,
+     "dupOf": null
+    },
+    {
+     "file": "nam-thang-3.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/67da35e8d728bsEE.jpeg",
+     "page": "https://www.qiubiaoqing.com/img_detail/742941407211163257.html",
+     "license": null,
+     "note": "Nhân vật nằm bẹp trên gối, chữ '世上无难事 只要肯放弃' (bộ sticker 躺平摆烂).",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1046,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 25422,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "city-khong-city",
+   "code": "DD6",
+   "name": "City Không City? City不City",
+   "meme": "City不City (2024)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "city-khong-city",
+    "name": "City Không City? City不City",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 6,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000
+   },
+   "origin": "Câu 'City不City' bắt nguồn từ vlog của một blogger Mỹ du lịch Thượng Hải (6/2024), hỏi 'có thành phố không?', thành trend lớn.",
+   "candidates": [
+    {
+     "file": "city-khong-city-1.webp",
+     "url": "https://pic.616pic.com/ys_bnew_img/00/52/62/TfN1kHSjQM.jpg",
+     "page": "https://616pic.com/sucai/zq9iqy8jq.html",
+     "license": null,
+     "note": "Chữ nghệ thuật viết tay 'city不city' màu hồng; ảnh preview stock. Ảnh stock, có watermark mờ.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29730,
+     "dupOf": null
+    },
+    {
+     "file": "city-khong-city-2.webp",
+     "url": "https://upload.jsw.com.cn/2024/0707/1720323457377.jpg",
+     "page": "https://www.jsw.com.cn/2024/0707/1854861.shtml",
+     "license": null,
+     "note": "Tranh biếm hoạ báo chí về 'city不city', khách nước ngoài du lịch Trung Quốc (hoạt hình).",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 359,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42520,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://preview.qiantucdn.com/58pic/70/83/87/66h58PICGzMKJxH4vC9H6_PIC2018.png!w1024_new_0_1",
+     "error": "HTTP 403"
+    }
+   ]
+  },
+  {
+   "id": "toi-va-cac-ban-nho-deu-kinh-ngac",
+   "code": "DD7",
+   "name": "Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc",
+   "meme": "我和我的小伙伴都惊呆了 (2013)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "toi-va-cac-ban-nho-deu-kinh-ngac",
+    "name": "Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 5,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400
+   },
+   "origin": "Câu trong bài văn của một học sinh tiểu học lan truyền năm 2013 'tôi và các bạn nhỏ của tôi đều kinh ngạc', dùng khi bất ngờ.",
+   "candidates": [
+    {
+     "file": "toi-va-cac-ban-nho-deu-kinh-ngac-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/61fa02559e3b7itQ.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/356629482431315968.html",
+     "license": null,
+     "note": "Cô bé hoạt hình tóc trắng tròn mắt kinh ngạc, chữ '我和我的小伙伴都惊呆了'.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18152,
+     "dupOf": null
+    },
+    {
+     "file": "toi-va-cac-ban-nho-deu-kinh-ngac-2.webp",
+     "url": "https://storage.moegirl.org.cn/moegirl/commons/e/e1/我和我的小伙伴都惊呆了清晰版.jpg",
+     "page": "https://mzh.moegirl.org.cn/我和我的小伙伴们都惊呆了",
+     "license": null,
+     "note": "Ảnh 'bản rõ' của meme trên Moegirl (hoạt hình kèm chữ meme); URL gốc không thumbnail.",
+     "seen": true,
+     "context": null,
+     "width": 400,
+     "height": 415,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33930,
+     "dupOf": null
+    },
+    {
+     "file": "toi-va-cac-ban-nho-deu-kinh-ngac-3.webp",
+     "url": "https://pic.nximg.cn/file/20180427/25159533_215016275082_2.jpg",
+     "page": "https://www.nipic.com/show/19864965.html",
+     "license": null,
+     "note": "Hình vẽ nhóm người que há hốc mồm với chữ '我和我的小伙伴们都惊呆了'.",
+     "seen": true,
+     "context": null,
+     "width": 805,
+     "height": 993,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52326,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "suc-manh-hong-hoang",
+   "code": "DD8",
+   "name": "Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力",
+   "meme": "洪荒之力 (Olympic 2016)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "suc-manh-hong-hoang",
+    "name": "Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 4,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 6,
+    "atk": 2300,
+    "def": 1000
+   },
+   "origin": "Câu 'tôi đã dùng hết sức mạnh hồng hoang' (洪荒之力) của một nữ VĐV bơi Trung Quốc khi phỏng vấn ở Olympic Rio 2016, thành meme tích cực.",
+   "candidates": [
+    {
+     "file": "suc-manh-hong-hoang-1.webp",
+     "url": "https://pic.pngsucai.com/00/77/90/645aa12a814670c2.webp",
+     "page": "https://www.pngsucai.com/png/7790995.html",
+     "license": null,
+     "note": "Hình hoạt hình người đeo kính bơi hét to, chữ '洪荒之力' và '我已使出洪荒之力' — không phải ảnh mặt thật.",
+     "seen": true,
+     "context": null,
+     "width": 789,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65086,
+     "dupOf": null
+    },
+    {
+     "file": "suc-manh-hong-hoang-2.webp",
+     "url": "http://img.soogif.com/S3zGwslW29UfwFlpswz7yqj6q0C89zat.gif",
+     "page": "https://www.soogif.com/materialPage/G9Nc7HJC3M0",
+     "license": null,
+     "note": "GIF chỉ có chữ '洪荒之力' bật lên (chỉ chữ).",
+     "seen": true,
+     "context": null,
+     "width": 240,
+     "height": 240,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11540,
+     "dupOf": null
+    },
+    {
+     "file": "suc-manh-hong-hoang-3.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6086c787bf495Isr.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/333599528353529856.html",
+     "license": null,
+     "note": "Hình hoạt hình đeo kính bơi '我已使出洪荒之力' bản GIF nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 150,
+     "height": 150,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 10022,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-kho-qua-roi",
+   "code": "DD9",
+   "name": "Tôi Khó Quá Rồi 我太难了",
+   "meme": "我太难了 (2019)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "toi-kho-qua-roi",
+    "name": "Tôi Khó Quá Rồi 我太难了",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 2,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 2,
+    "atk": 300,
+    "def": 600
+   },
+   "origin": "Câu than '我太难了' (tôi khó quá rồi) kèm tay ôm trán từ một video ngắn trên Kuaishou, hot nhất năm 2019.",
+   "candidates": [
+    {
+     "file": "toi-kho-qua-roi-1.webp",
+     "url": "https://p7.itc.cn/q_70/images03/20220423/0c1b78084d1442648487fcf7694f737f.png",
+     "page": "https://www.sohu.com/a/540421533_121118784",
+     "license": null,
+     "note": "Mèo ôm đầu khổ sở với chữ to '我太难了' (sticker đấu ảnh WeChat).",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 300,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13380,
+     "dupOf": null
+    },
+    {
+     "file": "toi-kho-qua-roi-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/63373decd8593tTQ.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/416996791817338880.html",
+     "license": null,
+     "note": "Gấu trúc mặt người khóc, chữ '我太难了 上辈子我一定是道数学题'.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 300,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15936,
+     "dupOf": null
+    },
+    {
+     "file": "toi-kho-qua-roi-3.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6055493817c588fo.gif",
+     "page": "https://www.qiubiaoqing.com/img/gif/detail/605549382e420.html",
+     "license": null,
+     "note": "Mèo đội dép crocs lên đầu, chữ '我太难了'.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31474,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cau-co-ap-luc-toi-co-ap-luc",
+   "code": "DD10",
+   "name": "Cậu Có Áp Lực, Tôi Có Áp Lực",
+   "meme": "Bus Uncle 你有壓力我有壓力 (2006)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "cau-co-ap-luc-toi-co-ap-luc",
+    "name": "Cậu Có Áp Lực, Tôi Có Áp Lực",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "effect",
+    "pendulum": true,
+    "tuner": false,
+    "pendulumScale": 6,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1800,
+    "def": 600
+   },
+   "origin": "Đoạn clip 'Bus Uncle' (巴士阿叔) năm 2006 quay một ông chú cãi nhau trên xe buýt Hong Kong, câu 'cậu có áp lực, tôi có áp lực' thành câu cửa miệng.",
+   "candidates": [
+    {
+     "file": "cau-co-ap-luc-toi-co-ap-luc-1.webp",
+     "url": "https://static.wixstatic.com/media/3b212f_6578bcc7441c43adadade86562745c30~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,usm_0.66_1.00_0.01/3b212f_6578bcc7441c43adadade86562745c30~mv2.png",
+     "page": "https://www.bigheartsmallheart.com/post/你有壓力-我都有壓力",
+     "license": null,
+     "note": "Bộ não hoạt hình mếu máo với chữ viết tay '你有壓力 我都有壓力' — chỉ câu nói, không mặt người thật (blog sức khoẻ tâm thần HK).",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 28352,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhom-chat-dau-do",
+   "code": "DD11",
+   "name": "Nhóm Chat Đấu Đồ 斗图群",
+   "meme": "Văn hoá 斗图",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "nhom-chat-dau-do",
+    "name": "Nhóm Chat Đấu Đồ 斗图群",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "field"
+   },
+   "origin": "'Đấu đồ' (斗图) là văn hoá đấu sticker trong nhóm chat WeChat/QQ: hai bên liên tục bắn ảnh chế cho tới khi một bên hết ảnh.",
+   "candidates": [
+    {
+     "file": "nhom-chat-dau-do-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6081493c6f35c6TS.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/333599378814009344.html",
+     "license": null,
+     "note": "Sticker '来啊! 互相伤害啊' — câu khiêu chiến kinh điển mở màn một trận đấu đồ.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24914,
+     "dupOf": null
+    },
+    {
+     "file": "nhom-chat-dau-do-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/60821c44c0142j1i.gif",
+     "page": "https://www.qiubiaoqing.com/img/gif/detail/60821c44d15a2.html",
+     "license": null,
+     "note": "Gấu trúc mặt người hét '出来斗图' (ra đây đấu ảnh); nhỏ.",
+     "seen": true,
+     "context": null,
+     "width": 200,
+     "height": 108,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5172,
+     "dupOf": null
+    },
+    {
+     "file": "nhom-chat-dau-do-3.webp",
+     "url": "http://n.sinaimg.cn/sinacn20190517s/426/w586h640/20190517/3c1c-hwzkfpu8638507.jpg",
+     "page": "https://k.sina.com.cn/article_1971473322_75824baa00100ike2.html",
+     "license": null,
+     "note": "Gấu trúc mặt người từ bài 'sticker đấu đồ gấu trúc' (chữ '爸爸的事你少管').",
+     "seen": true,
+     "context": null,
+     "width": 586,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26594,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thom-that",
+   "code": "DD12",
+   "name": "Thơm Thật! 真香",
+   "meme": "真香 (Wang Jingze)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "thom-that",
+    "name": "Thơm Thật! 真香",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Cậu thiếu niên trong show thực tế 'Biến hình kế' (2014) thề chết đói cũng không ăn cơm nhà nông, rồi ăn ngon lành và khen 'thơm thật' (真香).",
+   "candidates": [
+    {
+     "file": "thom-that-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/637fbf91522fevnK.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/437329769093136384.html",
+     "license": null,
+     "note": "Gấu trúc mặt người cầm bát ăn, chữ '真香' và '吃饭饭' — đúng ý meme, không dùng mặt cậu bé.",
+     "seen": true,
+     "context": null,
+     "width": 240,
+     "height": 240,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 9896,
+     "dupOf": null
+    },
+    {
+     "file": "thom-that-2.webp",
+     "url": "https://wimg.588ku.com/gif/21/06/15/8326ffd5cdde5ad09d70fdf3020eedc7.gif",
+     "page": "https://ecywang.com/pic/真香卡通表情包/",
+     "license": null,
+     "note": "Nhân vật hoạt hình ăn ngon lành, chữ to '真香'.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 800,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46864,
+     "dupOf": null
+    },
+    {
+     "file": "thom-that-3.webp",
+     "url": "https://pic.ibaotu.com/01/78/33/05u888piCh7g.jpg!wac",
+     "page": "https://ibaotu.com/tupian/257985235.html",
+     "license": null,
+     "note": "Chuột hoạt hình ôm bánh, chữ '真香'; ảnh stock preview.",
+     "seen": true,
+     "context": null,
+     "width": 850,
+     "height": 850,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 52740,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "duang",
+   "code": "DD13",
+   "name": "Duang~",
+   "meme": "Duang (2015)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "duang",
+    "name": "Duang~",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Năm 2015 dân mạng Bilibili remix tiếng 'duang' trong quảng cáo dầu gội Bá Vương năm 2004 của Thành Long ('thêm hiệu ứng, tóc duang duang'); còn chế ra chữ 'duang' ghép từ 成龍.",
+   "candidates": [
+    {
+     "file": "duang-1.webp",
+     "url": "https://img.moegirl.org.cn/common/d/da/Duang.JPG",
+     "page": "https://mzh.moegirl.org.cn/Duang",
+     "license": null,
+     "note": "Chữ 'duang' tự chế (成 chồng lên 龙) kèm pinyin duāng, nền trắng.",
+     "seen": true,
+     "context": null,
+     "width": 400,
+     "height": 400,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7002,
+     "dupOf": null
+    },
+    {
+     "file": "duang-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Duang_traditional.png",
+     "page": "https://en.wikipedia.org/wiki/Duang",
+     "license": null,
+     "note": "Chữ 'duang' phồn thể (成 trên 龍) trên Wikimedia Commons — nguồn rõ ràng nhất.",
+     "seen": true,
+     "context": "https://commons.wikimedia.org/wiki/File:Duang_traditional.png",
+     "width": 250,
+     "height": 250,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13612,
+     "dupOf": null
+    },
+    {
+     "file": "duang-3.webp",
+     "url": "https://www.weste.net/uploadfile/2015/0227/20150227102326375.jpg",
+     "page": "https://www.weste.net/2015/02-27/101810.html",
+     "license": null,
+     "note": "Chữ 'duang' đỏ đen kèm chú thích nghĩa 'thêm hiệu ứng' (bài 2015).",
+     "seen": true,
+     "context": null,
+     "width": 435,
+     "height": 405,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12648,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gia-quan-bang-me-goi-ve-an-com",
+   "code": "DD14",
+   "name": "Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm",
+   "meme": "贾君鹏你妈妈喊你回家吃饭 (2009)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "gia-quan-bang-me-goi-ve-an-com",
+    "name": "Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Bài đăng chỉ có một câu 'Giả Quân Bằng, mẹ cậu gọi về ăn cơm' trên diễn đàn Baidu Tieba (7/2009) thu hút hàng trăm nghìn lượt xem và trả lời.",
+   "candidates": [
+    {
+     "file": "gia-quan-bang-me-goi-ve-an-com-1.webp",
+     "url": "https://www.weilegetu.com/images/202202/434cc8a8dc8a6834764a7e02c65c1193.gif",
+     "page": "https://www.weilegetu.com/image/1279.html",
+     "license": null,
+     "note": "Gấu trúc mặt người ôm mặt gào '你妈喊你回家吃饭了'.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 267,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11040,
+     "dupOf": null
+    },
+    {
+     "file": "gia-quan-bang-me-goi-ve-an-com-2.webp",
+     "url": "https://i.guancha.cn/news/mainland/2019/07/16/20190716153341798.jpeg",
+     "page": "https://www.guancha.cn/politics/2019_07_16_509689_s.shtml",
+     "license": null,
+     "note": "Băng rôn đỏ ghi '贾君鹏，你妈妈喊你回家吃饭' ngày 2009.7.17 treo trong nhà ga (người qua đường nhỏ, không rõ mặt).",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 375,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51440,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-chim-toi-chim",
+   "code": "DD15",
+   "name": "Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟",
+   "meme": "蒜鸟蒜鸟 (2024)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "toi-chim-toi-chim",
+    "name": "Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟",
+    "kind": "trap",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "counter"
+   },
+   "origin": "'蒜鸟' (chim tỏi) đọc gần '算了' (thôi bỏ đi) theo giọng Vũ Hán; năm 2024 thành hashtag hàng trăm triệu lượt xem trên Douyin với hình con chim mình củ tỏi.",
+   "candidates": [
+    {
+     "file": "toi-chim-toi-chim-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/687d2332a6d0aefM.jpeg",
+     "page": "https://www.qiubiaoqing.com/img_detail/787729136859742381.html",
+     "license": null,
+     "note": "Chim mình củ tỏi vẫy cánh, chữ '蒜鸟~都不涌溢' (算了 都不容易).",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 33586,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chim-toi-chim-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/687d23349b587mp0.jpeg",
+     "page": "https://www.qiubiaoqing.com/img_detail/787729259891264064.html",
+     "license": null,
+     "note": "Củ tỏi có cánh, chữ '蒜鸟~' — đúng nhân vật meme.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 21208,
+     "dupOf": null
+    },
+    {
+     "file": "toi-chim-toi-chim-3.webp",
+     "url": "https://x0.ifengimg.com/res/2024/ECDB3EB4AF9B112955E6E7122AB6D72E0A72FA8C_size853_w1004_h780.png",
+     "page": "https://i.ifeng.com/c/8fFDt90A8MM",
+     "license": null,
+     "note": "Ảnh bài báo Phượng Hoàng về '蒜鸟 – chim hoà bình Vũ Hán' có búp bê tỏi; ảnh chụp màn hình, dùng tham khảo.",
+     "seen": true,
+     "context": null,
+     "width": 1004,
+     "height": 780,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61222,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rat-man-dieu",
+   "code": "DD16",
+   "name": "Rất Mạn Diệu 很曼妙",
+   "meme": "很曼妙 (2025)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "rat-man-dieu",
+    "name": "Rất Mạn Diệu 很曼妙",
+    "kind": "trap",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Câu 'không biết, dáng tôi rất mạn diệu' (不知道，我的身材很曼妙) trả lời dưới một link bán váy (4/2025), thành câu đáp vạn năng cho mọi câu hỏi khó.",
+   "candidates": [
+    {
+     "file": "rat-man-dieu-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/69add36379dd8A2u.jpg",
+     "page": "https://www.qiubiaoqing.com/img_detail/871487883293231313.html",
+     "license": null,
+     "note": "Gấu trúc bông ôm quả cam tạo dáng, chữ '我的身材很曼妙'.",
+     "seen": true,
+     "context": null,
+     "width": 504,
+     "height": 504,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16182,
+     "dupOf": null
+    },
+    {
+     "file": "rat-man-dieu-2.webp",
+     "url": "https://pica.zhimg.com/v2-c0918af502b6396eb1b807788dfcb578_1440w.jpg",
+     "page": "https://zhuanlan.zhihu.com/p/2000876708778222411",
+     "license": null,
+     "note": "Sao biển Patrick (SpongeBob) tạo dáng, chữ '不知道 我的身材很曼妙' — bài Zhihu giải thích nguồn gốc meme.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 961,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56690,
+     "dupOf": null
+    },
+    {
+     "file": "rat-man-dieu-3.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6977b4c28b21a1Dp.jpeg",
+     "page": "https://www.qiubiaoqing.com/search/user_album_imgs/不知道我的身材很曼妙.html",
+     "license": null,
+     "note": "Cô gái hoạt hình nhảy múa, chữ '不知道' và '我的身材很曼妙'.",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44076,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "no-zuo-no-die",
+   "code": "DD17",
+   "name": "No Zuo No Die 不作死就不会死",
+   "meme": "No zuo no die",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "no-zuo-no-die",
+    "name": "No Zuo No Die 不作死就不会死",
+    "kind": "trap",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "'No zuo no die' là câu tiếng Anh bồi dân mạng Trung dịch từ 不作死就不会死 (không tự tìm đường chết thì không chết), được Urban Dictionary ghi nhận năm 2014.",
+   "candidates": [
+    {
+     "file": "no-zuo-no-die-1.webp",
+     "url": "https://img.dancihu.com/pic/2024-09-03/3990e61e-9c03-be4a-813a-34d27f7ad350.jpg",
+     "page": "https://www.dancihu.com/liuxingyu/n9275.html",
+     "license": null,
+     "note": "Tom và Jerry với chữ 'no 作 no die' (trang giải nghĩa từ lóng).",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31432,
+     "dupOf": null
+    },
+    {
+     "file": "no-zuo-no-die-2.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/608d5eff1ce1fAtw.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/333599705051168768.html",
+     "license": null,
+     "note": "Người que hoạt hình mắng một người que bầm dập, chữ 'no zuo no die'.",
+     "seen": true,
+     "context": null,
+     "width": 350,
+     "height": 368,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12206,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-lam-co-ban-tan-lam-khong-co-ban",
+   "code": "DD18",
+   "name": "Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản",
+   "meme": "xx基础 (2025)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "di-lam-co-ban-tan-lam-khong-co-ban",
+    "name": "Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản",
+    "kind": "spell",
+    "tags": [
+     "dau-do"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Trend 'xx基础，xx就不基础' (2025) bắt đầu từ video phối đồ 'mặt thì cơ bản, phối đồ thì không cơ bản', rồi lan sang 'đi làm cơ bản, tan làm không cơ bản'.",
+   "candidates": [
+    {
+     "file": "di-lam-co-ban-tan-lam-khong-co-ban-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/68d42b98e7e1e8g2.jpeg",
+     "page": "https://www.qiubiaoqing.com/img_detail/811650719726702204.html",
+     "license": null,
+     "note": "Búp bê hoạt hình (Na Tra) trên nền lửa, chữ '长相基础 穿搭就不基础' — đúng câu gốc của trend; không tìm được sticker bản 'đi làm/tan làm'.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1077,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 43234,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kiem-mot-tram-trieu",
+   "code": "DD19",
+   "name": "Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu",
+   "meme": "先挣它一个亿 (2016)",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "kiem-mot-tram-trieu",
+    "name": "Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu",
+    "kind": "spell",
+    "tags": [
+     "dau-do",
+     "tong-tai"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Năm 2016 một tỷ phú bất động sản Trung Quốc nói trên talk show 'đặt mục tiêu nhỏ trước, ví dụ kiếm trước 100 triệu tệ', thành câu châm biếm.",
+   "candidates": [
+    {
+     "file": "kiem-mot-tram-trieu-1.webp",
+     "url": "https://imgs.qiubiaoqing.com/qiubiaoqing/imgs/6085e69c5dd74PFy.gif",
+     "page": "https://www.qiubiaoqing.com/img_detail/333599505498767360.html",
+     "license": null,
+     "note": "Người que hoạt hình với nguyên câu '先定个能达到的小目标 比方说我先挣它一个亿' — không mặt người thật.",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14496,
+     "dupOf": null
+    },
+    {
+     "file": "kiem-mot-tram-trieu-2.webp",
+     "url": "https://pic.ibaotu.com/02/05/69/58T888piCGps.jpg!wac",
+     "page": "https://ibaotu.com/sucai/19703153.html",
+     "license": null,
+     "note": "Ông chủ hoạt hình đeo kính giơ nắm đấm, chữ '定个小目标'; ảnh stock preview.",
+     "seen": true,
+     "context": null,
+     "width": 850,
+     "height": 850,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 34602,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "noi-quyen",
+   "code": "DD20",
+   "name": "Nội Quyển 内卷",
+   "meme": "内卷",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "noi-quyen",
+    "name": "Nội Quyển 内卷",
+    "kind": "spell",
+    "tags": [
+     "dau-do",
+     "sinh-vien"
+    ],
+    "subtype": "continuous"
+   },
+   "origin": "'Nội quyển' (内卷) vốn là thuật ngữ xã hội học, từ 2020 dân mạng dùng chỉ cạnh tranh vô nghĩa ai cũng mệt mà chẳng ai hơn ai; đi cặp với 'nằm thẳng'.",
+   "candidates": [
+    {
+     "file": "noi-quyen-1.webp",
+     "url": "https://pic3.zhimg.com/v2-3331e12af2c3694c6e9e6ea8a181481e_r.jpg",
+     "page": "https://zhuanlan.zhihu.com/p/490846301",
+     "license": null,
+     "note": "Sticker chữ '宁可累死自己 也要卷死别人' trên nền chồng sách (bài Zhihu 'một bộ sticker nội quyển').",
+     "seen": true,
+     "context": null,
+     "width": 440,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33760,
+     "dupOf": null
+    },
+    {
+     "file": "noi-quyen-2.webp",
+     "url": "https://pic1.zhimg.com/v2-88694e9525ac52581f99564c6ec40adc_1440w.jpg",
+     "page": "https://zhuanlan.zhihu.com/p/490846301",
+     "license": null,
+     "note": "Mèo cuộn tròn ngủ, chữ to '内卷中...'.",
+     "seen": true,
+     "context": null,
+     "width": 367,
+     "height": 375,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 18028,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "http://picview.iituku.com/iituku/thumb/500x500_5094_82a503ce4510e13c.jpg/wh860.jpg",
+     "error": "loại khi xem: watermark"
+    }
+   ]
+  },
+  {
+   "id": "dau-do-ba-tram-hiep",
+   "code": "DD-E1",
+   "name": "Đấu Đồ Ba Trăm Hiệp",
+   "meme": "斗图大战三百回合",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "dau-do-ba-tram-hiep",
+    "name": "Đấu Đồ Ba Trăm Hiệp",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2400,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "def": 1800
+   },
+   "origin": "Cách nói \"đại chiến ba trăm hiệp\" khi hai bên đấu ảnh chế (斗图) kéo dài trên WeChat/QQ.",
+   "candidates": [
+    {
+     "file": "dau-do-ba-tram-hiep-1.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/015Golden_Curator_Panda金馆长熊猫🐼BQB/金馆长熊猫00009-以为是个斗图高手原来是个白底狗.gif",
+     "page": "https://github.com/zhaoolee/ChineseBQB/tree/master/015Golden_Curator_Panda金馆长熊猫🐼BQB",
+     "license": null,
+     "note": "GIF gấu trúc Kim Quán Trường, chữ \"tưởng là cao thủ đấu đồ, hoá ra là đồ nền trắng\" — đúng chủ đề đấu ảnh",
+     "seen": true,
+     "context": "Kho sticker mã nguồn mở ChineseBQB",
+     "width": 341,
+     "height": 414,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22852,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/019Green_Hat绿帽子🖼BQB/绿帽子00011-就喜欢看你俩斗图谁赢了这个绿帽子给谁.gif",
+     "error": "loại khi xem: đùa mũ xanh"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/斗图之王BQB/斗图之王00004.jpg",
+     "error": "loại khi xem: ảnh trẻ em không nổi tiếng"
+    }
+   ]
+  },
+  {
+   "id": "vua-dau-do",
+   "code": "DD-E2",
+   "name": "Vua Đấu Đồ 斗图王",
+   "meme": "斗图王",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "vua-dau-do",
+    "name": "Vua Đấu Đồ 斗图王",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2600,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "def": 2000
+   },
+   "origin": "\"斗图王\" (Vua Đấu Đồ) là danh xưng cho người có kho ảnh chế nhiều nhất nhóm chat.",
+   "candidates": [],
+   "skip": "ứng viên bị loại khi xem",
+   "failed": [
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/斗图之王BQB/000000doutuzhiwang.jpg",
+     "error": "loại khi xem: súng chĩa vào mèo"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/斗图之王BQB/斗图之王00006.jpg",
+     "error": "loại khi xem: câu chửi tục"
+    }
+   ]
+  },
+  {
+   "id": "kho-bieu-cam",
+   "code": "DD-E3",
+   "name": "Kho Biểu Cảm 表情包",
+   "meme": "表情包",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "kho-bieu-cam",
+    "name": "Kho Biểu Cảm 表情包",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1500,
+    "attribute": "wind",
+    "race": "Biểu Cảm"
+   },
+   "origin": "\"表情包\" là từ chỉ chung các bộ sticker/ảnh biểu cảm trên mạng Trung Quốc.",
+   "candidates": [
+    {
+     "file": "kho-bieu-cam-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/%E5%8D%95%E8%BA%AB%E7%8B%97.png",
+     "page": "https://commons.wikimedia.org/wiki/File:单身狗.png",
+     "license": "Public domain",
+     "note": "Sticker kiểu 表情包 \"chó độc thân\" (mặt chó Shiba + chữ \"người yêu? không tồn tại\")",
+     "seen": true,
+     "context": "Minh hoạ trong bài zh.wikipedia \"表情包\"",
+     "width": 960,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20442,
+     "dupOf": null
+    },
+    {
+     "file": "kho-bieu-cam-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/An_expression_about_wiki_BY_FHH440.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:An_expression_about_wiki_BY_FHH440.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Một 表情包 chủ đề Wikipedia do người dùng tự làm",
+     "seen": true,
+     "context": "Minh hoạ trong bài zh.wikipedia \"表情包\"",
+     "width": 967,
+     "height": 769,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37528,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/54/A_Chinese_sticker_about_citation_needed.png",
+     "error": "loại khi xem: ảnh vỡ"
+    }
+   ]
+  },
+  {
+   "id": "gau-truc-kim-quan-truong",
+   "code": "DD-E4",
+   "name": "Gấu Trúc Kim Quán Trường",
+   "meme": "Sticker gấu trúc mặt 金馆长",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "gau-truc-kim-quan-truong",
+    "name": "Gấu Trúc Kim Quán Trường",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2300,
+    "attribute": "wind",
+    "race": "Biểu Cảm"
+   },
+   "origin": "Sticker gấu trúc mặt người (熊猫头) ghép khuôn mặt cười của \"Kim Quán Trường\" (金馆长, diễn viên Hàn Choi Sung-kook), bản kinh điển nhất của văn hoá đấu đồ.",
+   "candidates": [
+    {
+     "file": "gau-truc-kim-quan-truong-1.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/015Golden_Curator_Panda金馆长熊猫🐼BQB/000000015.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB/tree/master/015Golden_Curator_Panda金馆长熊猫🐼BQB",
+     "license": null,
+     "note": "Ảnh bìa bộ sticker Gấu Trúc Kim Quán Trường",
+     "seen": true,
+     "context": "ChineseBQB, ảnh bìa thư mục 金馆长熊猫",
+     "width": 182,
+     "height": 198,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6514,
+     "dupOf": null
+    },
+    {
+     "file": "gau-truc-kim-quan-truong-2.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/015Golden_Curator_Panda金馆长熊猫🐼BQB/金馆长熊猫00046-有本事你来打我啊.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB/tree/master/015Golden_Curator_Panda金馆长熊猫🐼BQB",
+     "license": null,
+     "note": "Gấu trúc Kim Quán Trường, chữ \"có giỏi thì đến đánh tao đi\"",
+     "seen": true,
+     "context": "ChineseBQB",
+     "width": 213,
+     "height": 236,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6522,
+     "dupOf": null
+    },
+    {
+     "file": "gau-truc-kim-quan-truong-3.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/015Golden_Curator_Panda金馆长熊猫🐼BQB/金馆长熊猫00008-快乐.gif",
+     "page": "https://github.com/zhaoolee/ChineseBQB/tree/master/015Golden_Curator_Panda金馆长熊猫🐼BQB",
+     "license": null,
+     "note": "GIF gấu trúc Kim Quán Trường \"vui vẻ\" (khả năng là mặt cười ha hả)",
+     "seen": true,
+     "context": "ChineseBQB",
+     "width": 229,
+     "height": 259,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5542,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nhin-gi-nhin-may-thi-sao",
+   "code": "DD-E5",
+   "name": "Nhìn Gì? Nhìn Mày Thì Sao? 你瞅啥瞅你咋地",
+   "meme": "你瞅啥瞅你咋地",
+   "system": "Đấu Đồ",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "nhin-gi-nhin-may-thi-sao",
+    "name": "Nhìn Gì? Nhìn Mày Thì Sao? 你瞅啥瞅你咋地",
+    "kind": "monster",
+    "tags": [
+     "dau-do"
+    ],
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "def": 1600
+   },
+   "origin": "Câu khiêu khích kiểu Đông Bắc \"你瞅啥？瞅你咋地\" (nhìn gì? nhìn mày thì sao?), thường đi kèm sticker.",
+   "candidates": [
+    {
+     "file": "nhin-gi-nhin-may-thi-sao-1.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/035TomAndJerry_猫和老鼠BQB/猫和老鼠00189-你瞅啥瞅你咋滴.gif",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "license": null,
+     "note": "GIF Tom và Jerry với chữ \"你瞅啥 瞅你咋滴\" — đủ cả câu",
+     "seen": true,
+     "context": "ChineseBQB, thư mục 035TomAndJerry (đường dẫn thấy trong git tree, URL ghép theo mẫu raw)",
+     "width": 440,
+     "height": 469,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26672,
+     "dupOf": null
+    },
+    {
+     "file": "nhin-gi-nhin-may-thi-sao-2.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/035TomAndJerry_猫和老鼠BQB/猫和老鼠00115-你瞅啥.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "license": null,
+     "note": "Sticker Tom và Jerry chữ \"你瞅啥\" (nửa đầu câu)",
+     "seen": true,
+     "context": "ChineseBQB, thư mục 035TomAndJerry (URL ghép theo mẫu raw)",
+     "width": 247,
+     "height": 250,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7616,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dai-su-huynh-su-phu-bi-bat",
+   "code": "CN1",
+   "name": "Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi!",
+   "meme": "大师兄师父被妖怪抓走了 (Tây Du Ký 1986)",
+   "system": "Hội Anh Em",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "dai-su-huynh-su-phu-bi-bat",
+    "name": "Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi!",
+    "kind": "trap",
+    "tags": [
+     "hoi-ae"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Câu Sa Tăng hô \"大师兄，师父被妖怪抓走了\" lặp lại qua nhiều tập Tây Du Ký 1986, thành meme ở cả Trung Quốc và Việt Nam.",
+   "candidates": [
+    {
+     "file": "dai-su-huynh-su-phu-bi-bat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/JourneytotheWest.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:JourneytotheWest.jpg",
+     "license": "CC BY-SA 3.0 / GFDL",
+     "note": "Tranh vẽ bốn thầy trò (Ngộ Không, Đường Tăng, Bát Giới, Sa Tăng) — không phải ảnh phim 1986; dùng tạm vì không tìm được still Sa Tăng tải trực tiếp được",
+     "seen": true,
+     "context": "Tranh hành lang Di Hoà Viên",
+     "width": 1440,
+     "height": 592,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 108424,
+     "dupOf": null
+    },
+    {
+     "file": "dai-su-huynh-su-phu-bi-bat-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/zh/9/95/Journey_to_the_West_1986.jpg",
+     "page": "https://zh.wikipedia.org/wiki/File:Journey_to_the_West_1986.jpg",
+     "license": "Non-free (fair use)",
+     "note": "Poster quảng bá Tây Du Ký 1986, độ phân giải thấp",
+     "seen": true,
+     "context": "Poster phim trên zh.wikipedia",
+     "width": 250,
+     "height": 350,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31326,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bay-muoi-hai-phep-bien-hoa",
+   "code": "CN2",
+   "name": "Bảy Mươi Hai Phép Biến Hoá",
+   "meme": "Ngộ Không 72 phép biến hoá",
+   "system": "Brainrot",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "bay-muoi-hai-phep-bien-hoa",
+    "name": "Bảy Mươi Hai Phép Biến Hoá",
+    "kind": "spell",
+    "tags": [
+     "brainrot"
+    ],
+    "subtype": "quickplay"
+   },
+   "origin": "Bảy mươi hai phép biến hoá của Tôn Ngộ Không, kèm loạt ảnh chế Ngộ Không biến thành đủ thứ.",
+   "candidates": [
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/en/5/54/Journey_to_the_West_%281986_TV_series%29.jpg",
+     "page": "https://en.wikipedia.org/wiki/File:Journey_to_the_West_(1986_TV_series).jpg",
+     "license": "Non-free (fair use)",
+     "note": "Poster quảng bá Tây Du Ký 1986 (có Ngộ Không của Lục Tiểu Linh Đồng), độ phân giải thấp",
+     "seen": true,
+     "context": "Poster phim trên en.wikipedia",
+     "width": 256,
+     "height": 350,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38026,
+     "dupOf": null
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-2.webp",
+     "url": "https://i.imgflip.com/7qkl6k.png",
+     "page": "https://imgflip.com/meme/467893820/Monkey-King",
+     "license": null,
+     "note": "Template meme Mỹ Hầu Vương do người dùng tải lên; chưa xác nhận là ảnh bản 1986",
+     "seen": true,
+     "context": "Template \"Monkey King\" trên imgflip",
+     "width": 1078,
+     "height": 766,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73342,
+     "dupOf": null
+    },
+    {
+     "file": "bay-muoi-hai-phep-bien-hoa-3.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/105_BlackMythWuKong_黑神话悟空🐒_BQB/0000000105.png",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "license": null,
+     "note": "Ảnh bìa bộ sticker Hắc Thần Thoại Ngộ Không — phương án thay thế kiểu \"Ngộ Không phiên bản khác\", không phải phim 1986 Hổ \"lại thêm một Tề Thiên Đại Thánh\", chỉ liên quan gián tiếp.",
+     "seen": true,
+     "context": "ChineseBQB, bộ sticker Black Myth: Wukong (URL ghép theo mẫu raw)",
+     "width": 452,
+     "height": 458,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36144,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "yeu-quai-an-mot-gay-lao-ton",
+   "code": "CN3",
+   "name": "Yêu Quái, Ăn Một Gậy Của Lão Tôn!",
+   "meme": "妖怪吃俺老孙一棒 (Tây Du Ký 1986)",
+   "system": "Trung lập",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "yeu-quai-an-mot-gay-lao-ton",
+    "name": "Yêu Quái, Ăn Một Gậy Của Lão Tôn!",
+    "kind": "spell",
+    "tags": [],
+    "subtype": "quickplay"
+   },
+   "origin": "Câu \"妖怪，吃俺老孙一棒\" của Tôn Ngộ Không khi vung Kim Cô Bổng trong Tây Du Ký 1986.",
+   "candidates": [
+    {
+     "file": "yeu-quai-an-mot-gay-lao-ton-1.webp",
+     "url": "https://i.imgflip.com/azrqb9.jpg",
+     "page": "https://imgflip.com/meme/664742133/journey-to-the-west",
+     "license": null,
+     "note": "Template Tây Du Ký do người dùng tải lên; nội dung chưa xác nhận",
+     "seen": true,
+     "context": "Template \"journey to the west\" trên imgflip",
+     "width": 1000,
+     "height": 750,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55300,
+     "dupOf": null
+    },
+    {
+     "file": "yeu-quai-an-mot-gay-lao-ton-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/en/5/54/Journey_to_the_West_%281986_TV_series%29.jpg",
+     "page": "https://en.wikipedia.org/wiki/File:Journey_to_the_West_(1986_TV_series).jpg",
+     "license": "Non-free (fair use)",
+     "note": "Poster Tây Du Ký 1986, độ phân giải thấp",
+     "seen": true,
+     "context": "Poster phim trên en.wikipedia",
+     "width": 256,
+     "height": 350,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 38026,
+     "dupOf": "bay-muoi-hai-phep-bien-hoa"
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/105_BlackMythWuKong_黑神话悟空🐒_BQB/黑神话悟空00008-吃了没-没吃吃我一拳.jpg",
+     "error": "loại khi xem: mờ, sai meme"
+    }
+   ]
+  },
+  {
+   "id": "an-thit-duong-tang",
+   "code": "CN4",
+   "name": "Ăn Thịt Đường Tăng Trường Sinh Bất Lão",
+   "meme": "Yêu quái muốn ăn thịt Đường Tăng",
+   "system": "Trung lập",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "an-thit-duong-tang",
+    "name": "Ăn Thịt Đường Tăng Trường Sinh Bất Lão",
+    "kind": "spell",
+    "tags": [],
+    "subtype": "normal"
+   },
+   "origin": "Yêu quái nào trong Tây Du Ký cũng muốn ăn thịt Đường Tăng để trường sinh bất lão.",
+   "candidates": [
+    {
+     "file": "an-thit-duong-tang-1.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/000Contribution_贡献🇨🇳BQB/悟空退下吧为师一个人就足够了.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "license": null,
+     "note": "Sticker Đường Tăng \"Ngộ Không lui ra, một mình vi sư là đủ\" — nội dung chưa xem Ảnh chế Đường Tăng cơ bắp \"悟空退下，为师一个人够了\"; hợp tinh thần lá hơn là câu \"ăn thịt Đường Tăng\".",
+     "seen": true,
+     "context": "ChineseBQB, thư mục đóng góp (URL ghép theo mẫu raw)",
+     "width": 318,
+     "height": 333,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 24826,
+     "dupOf": null
+    },
+    {
+     "file": "an-thit-duong-tang-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/JourneytotheWest.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:JourneytotheWest.jpg",
+     "license": "CC BY-SA 3.0 / GFDL",
+     "note": "Tranh bốn thầy trò Đường Tăng, không có yêu quái",
+     "seen": true,
+     "context": "Tranh hành lang Di Hoà Viên",
+     "width": 1440,
+     "height": 592,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 108424,
+     "dupOf": "dai-su-huynh-su-phu-bi-bat"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "than-thiep-lam-khong-duoc-a",
+   "code": "CN5",
+   "name": "Thần Thiếp Làm Không Được A!",
+   "meme": "臣妾做不到啊 (Chân Hoàn Truyện)",
+   "system": "Trung lập",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "than-thiep-lam-khong-duoc-a",
+    "name": "Thần Thiếp Làm Không Được A!",
+    "kind": "trap",
+    "tags": [],
+    "subtype": "counter"
+   },
+   "origin": "Câu thoại \"臣妾做不到啊\" của Hoàng hậu (Thái Thiếu Phân) trong Chân Hoàn Truyện (2011).",
+   "candidates": [
+    {
+     "file": "than-thiep-lam-khong-duoc-a-1.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/103EmpressesInThePalace_甄嬛传💃_BQB/甄嬛传00013-可是臣妾做不到啊.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB/tree/master/103EmpressesInThePalace_甄嬛传💃_BQB",
+     "license": null,
+     "note": "Sticker cảnh Hoàng hậu với chữ \"可是臣妾做不到啊\" — đúng câu thoại",
+     "seen": true,
+     "context": "ChineseBQB, bộ sticker Chân Hoàn Truyện",
+     "width": 867,
+     "height": 866,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 45784,
+     "dupOf": null
+    },
+    {
+     "file": "than-thiep-lam-khong-duoc-a-2.webp",
+     "url": "https://raw.githubusercontent.com/zhaoolee/ChineseBQB/master/078BeiFang_北方栖姬_BQB/北方栖姬00174-臣妾做不到啊.jpg",
+     "page": "https://github.com/zhaoolee/ChineseBQB",
+     "license": null,
+     "note": "Bản chế anime (Hoppō Seiki) cùng câu \"臣妾做不到啊\" — phương án dự phòng",
+     "seen": true,
+     "context": "ChineseBQB (URL ghép theo mẫu raw)",
+     "width": 191,
+     "height": 190,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8150,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-ma-ma-cham-kim",
+   "code": "CN6",
+   "name": "Dung Ma Ma Châm Kim",
+   "meme": "Dung ma ma (Hoàn Châu Cách Cách)",
+   "system": "Trung lập",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "dung-ma-ma-cham-kim",
+    "name": "Dung Ma Ma Châm Kim",
+    "kind": "trap",
+    "tags": [],
+    "subtype": "continuous"
+   },
+   "origin": "Cảnh Dung ma ma (Lý Minh Khải) cầm kim châm Tử Vy trong Hoàn Châu Cách Cách (1998).",
+   "candidates": [],
+   "skip": "Không tìm thấy URL ảnh trực tiếp tải được (Baidu/Moegirl/KYM chặn, Commons và imgflip không có, ChineseBQB không có 容嬷嬷)",
+   "failed": []
+  },
+  {
+   "id": "tha-ngoi-khoc-trong-xe-sang",
+   "code": "CN7",
+   "name": "Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp",
+   "meme": "宁愿坐在宝马车里哭 (2010)",
+   "system": "Tổng Tài",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "tha-ngoi-khoc-trong-xe-sang",
+    "name": "Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ],
+    "subtype": "normal"
+   },
+   "origin": "Câu trả lời \"宁愿坐在宝马车里哭\" của một nữ khách mời show hẹn hò Phi Thành Vật Nhiễu (2010).",
+   "candidates": [],
+   "skip": "Không tìm thấy ảnh chữ/meme trực tiếp; bài Wikipedia không có ảnh, ChineseBQB không có; không dùng ảnh người thật không nổi tiếng",
+   "failed": []
+  },
+  {
+   "id": "bing-chilling",
+   "code": "CN8",
+   "name": "Bing Chilling 冰淇淋",
+   "meme": "Bing Chilling (2021)",
+   "system": "Trung lập",
+   "file": "expansion-12.md",
+   "view": {
+    "id": "bing-chilling",
+    "name": "Bing Chilling 冰淇淋",
+    "kind": "spell",
+    "tags": [],
+    "subtype": "quickplay"
+   },
+   "origin": "Clip John Cena ăn kem và nói \"冰淇淋\" bằng tiếng Trung trên Weibo (5/2021), người nói tiếng Anh nghe thành \"Bing Chilling\".",
+   "candidates": [
+    {
+     "file": "bing-chilling-1.webp",
+     "url": "https://i.imgflip.com/5t1aa8.jpg",
+     "page": "https://imgflip.com/meme/351099728/Bing-Chilling",
+     "license": null,
+     "note": "Template Bing Chilling — John Cena cầm kem (theo tên template, chưa xem ảnh)",
+     "seen": true,
+     "context": "Template \"Bing Chilling\" trên imgflip (kết quả đầu khi tìm \"bing chilling\")",
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22708,
+     "dupOf": null
+    },
+    {
+     "file": "bing-chilling-2.webp",
+     "url": "https://i.imgflip.com/4/8rpq0y.jpg",
+     "page": "https://imgflip.com/meme/530279170/Bing-Chilling",
+     "license": null,
+     "note": "Ảnh thu nhỏ của template Bing Chilling thứ hai (bản /4/ là thumbnail, nhỏ)",
+     "seen": true,
+     "context": "Template \"Bing Chilling\" khác trên imgflip",
+     "width": 250,
+     "height": 243,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 10302,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
