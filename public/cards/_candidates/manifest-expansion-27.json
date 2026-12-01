@@ -1,0 +1,1004 @@
+{
+ "cards": [
+  {
+   "id": "toi-la-steve",
+   "code": "MC1",
+   "name": "Tôi… Là Steve",
+   "meme": "Câu \"I… am Steve\" của Jack Black trong teaser *A Minecraft Movie* (9/2024) [K1] · ảnh: teaser chính thức https://www.youtube.com/watch?v=PE2YZhcC4NY",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "toi-la-steve",
+    "name": "Tôi… Là Steve",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-la-steve-1.webp",
+     "url": "https://i.ytimg.com/vi/PE2YZhcC4NY/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=PE2YZhcC4NY",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: teaser chính thức, chữ A MINECRAFT MOVIE (không có Steve; có thể tìm cảnh I am Steve)",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 44656,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chicken-jockey",
+   "code": "MC2",
+   "name": "Chicken Jockey!",
+   "meme": "Câu \"Chicken jockey!\" trong *A Minecraft Movie* (2025), khán giả hò hét trong rạp [K2] · ảnh: clip chính thức Warner Bros. https://www.youtube.com/watch?v=EY4h38NaXwU",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "chicken-jockey",
+    "name": "Chicken Jockey!",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "chicken-jockey-1.webp",
+     "url": "https://i.ytimg.com/vi/EY4h38NaXwU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=EY4h38NaXwU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: clip Warner Bros. có gà và Jack Black",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58092,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "da-lua-va-thep",
+   "code": "MC3",
+   "name": "Đá Lửa Và Thép!",
+   "meme": "Câu \"Flint and steel!\" trong *A Minecraft Movie* [K3] · ảnh: https://www.youtube.com/watch?v=lVFPxFvg2x4",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "da-lua-va-thep",
+    "name": "Đá Lửa Và Thép!",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "da-lua-va-thep-1.webp",
+     "url": "https://i.ytimg.com/vi/lVFPxFvg2x4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lVFPxFvg2x4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Jack Black cầm đá lửa",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47094,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "day-la-nether",
+   "code": "MC4",
+   "name": "Đây Là… Nether",
+   "meme": "Câu \"The Nether\" của Steve trong phim [K3] · ảnh: https://www.youtube.com/watch?v=xkmp-oslL08",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "day-la-nether",
+    "name": "Đây Là… Nether",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "day-la-nether-1.webp",
+     "url": "https://i.ytimg.com/vi/xkmp-oslL08/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xkmp-oslL08",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Jack Black trước cổng Nether tím. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27836,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xo-nuoc-tha",
+   "code": "MC5",
+   "name": "Xô Nước… THẢ!",
+   "meme": "Câu \"Water bucket… release!\" trong phim [K3], và kỹ thuật \"MLG water bucket\" đáp đất bằng xô nước [KĐ] · ảnh: https://www.youtube.com/watch?v=xOtO3IvjpW0",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "xo-nuoc-tha",
+    "name": "Xô Nước… THẢ!",
+    "kind": "trap",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "xo-nuoc-tha-1.webp",
+     "url": "https://i.ytimg.com/vi/xOtO3IvjpW0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=xOtO3IvjpW0",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: cảnh rơi cầm xô nước",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 29910,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xiiiii",
+   "code": "MC6",
+   "name": "Xìiiii…",
+   "meme": "Tiếng xì của Creeper trước khi nổ [KĐ]. Câu \"Aw man\" đã là CP48, nên lá này chỉ là liên kết · ảnh: https://www.youtube.com/watch?v=nBsc4doOsBw",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "xiiiii",
+    "name": "Xìiiii…",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "xiiiii-1.webp",
+     "url": "https://i.ytimg.com/vi/nBsc4doOsBw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=nBsc4doOsBw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Creeper hoạt hình",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17240,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "da-xoa-herobrine",
+   "code": "MC7",
+   "name": "Đã Xoá Herobrine",
+   "meme": "Dòng \"Removed Herobrine\" lặp lại trong changelog Minecraft nhiều năm [KĐ] · ảnh: https://www.youtube.com/watch?v=AC8gPbqJtwI",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "da-xoa-herobrine",
+    "name": "Đã Xoá Herobrine",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "da-xoa-herobrine-1.webp",
+     "url": "https://i.ytimg.com/vi/AC8gPbqJtwI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=AC8gPbqJtwI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: thumbnail Herobrine removed. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58276,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-nhin-vao-mat-enderman",
+   "code": "MC8",
+   "name": "Đừng Nhìn Vào Mắt Enderman",
+   "meme": "Luật ngầm \"đừng nhìn vào mắt Enderman\" [KĐ] · ảnh: https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "dung-nhin-vao-mat-enderman",
+    "name": "Đừng Nhìn Vào Mắt Enderman",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-nhin-vao-mat-enderman-1.webp",
+     "url": "https://i.ytimg.com/vi/ZTNxGYSc_H4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=ZTNxGYSc_H4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Enderman trong game",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47294,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hum-dan-lang",
+   "code": "MC9",
+   "name": "Hừm. (Dân Làng)",
+   "meme": "Tiếng \"hmm\" của dân làng Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=fiwRZ_j61Dc",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "hum-dan-lang",
+    "name": "Hừm. (Dân Làng)",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hum-dan-lang-1.webp",
+     "url": "https://i.ytimg.com/vi/fiwRZ_j61Dc/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=fiwRZ_j61Dc",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: biểu tượng loa với mặt dân làng. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7586,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-bao-gio-dao-thang-xuong",
+   "code": "MC10",
+   "name": "Đừng Bao Giờ Đào Thẳng Xuống",
+   "meme": "Luật vàng \"never dig straight down\" của người chơi Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=t7k_5oQvfdQ",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "dung-bao-gio-dao-thang-xuong",
+    "name": "Đừng Bao Giờ Đào Thẳng Xuống",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "dung-bao-gio-dao-thang-xuong-1.webp",
+     "url": "https://i.ytimg.com/vi/t7k_5oQvfdQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=t7k_5oQvfdQ",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: hang đá trong game",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 100146,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kim-cuong",
+   "code": "MC11",
+   "name": "KIM CƯƠNG!!",
+   "meme": "Khoảnh khắc hét \"Diamonds!\" khi đào trúng kim cương [KĐ] · ảnh: https://www.youtube.com/watch?v=XaVDspBuEmM",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "kim-cuong",
+    "name": "KIM CƯƠNG!!",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "kim-cuong-1.webp",
+     "url": "https://i.ytimg.com/vi/XaVDspBuEmM/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=XaVDspBuEmM",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Steve giữa kim cương, chữ I FOUND A DIAMOND",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 57178,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ban-che-tao",
+   "code": "MC12",
+   "name": "Bàn Chế Tạo",
+   "meme": "Bàn chế tạo 3×3 của Minecraft, có cảnh riêng trong phim [KĐ] · ảnh: https://www.youtube.com/watch?v=9gjKiQUaeFs",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "ban-che-tao",
+    "name": "Bàn Chế Tạo",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ban-che-tao-1.webp",
+     "url": "https://i.ytimg.com/vi/9gjKiQUaeFs/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=9gjKiQUaeFs",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Jack Black trong cảnh bàn chế tạo (clip RT), bàn không rõ",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 49530,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ga-dung-nham",
+   "code": "MC13",
+   "name": "Gà Dung Nham",
+   "meme": "Bài hát \"Steve's Lava Chicken\" của Jack Black trong phim, viral 2025 [K3] (không dùng lời bài hát) · ảnh: MV chính thức https://www.youtube.com/watch?v=41O_MydqxTU",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "ga-dung-nham",
+    "name": "Gà Dung Nham",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "ga-dung-nham-1.webp",
+     "url": "https://i.ytimg.com/vi/41O_MydqxTU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=41O_MydqxTU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: MV chính thức Steve s Lava Chicken",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46872,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nha-dat-cua-noob",
+   "code": "MC14",
+   "name": "Nhà Đất Của Noob",
+   "meme": "Trope \"nhà đất của noob\" (noob vs pro) [KĐ] · ảnh: https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "nha-dat-cua-noob",
+    "name": "Nhà Đất Của Noob",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nha-dat-cua-noob-1.webp",
+     "url": "https://i.ytimg.com/vi/GhZn5-eJp0Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=GhZn5-eJp0Q",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: noob vs pro vs hacker nhà khối",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 188984,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vat-to-bat-tu",
+   "code": "MC15",
+   "name": "Vật Tổ Bất Tử",
+   "meme": "Vật Tổ Bất Tử của Minecraft, kèm meme \"totem pop\" [KĐ] · ảnh: https://www.youtube.com/watch?v=VHrxX5fwMxA",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "vat-to-bat-tu",
+    "name": "Vật Tổ Bất Tử",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "vat-to-bat-tu-1.webp",
+     "url": "https://i.ytimg.com/vi/VHrxX5fwMxA/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=VHrxX5fwMxA",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: vật tổ bất tử",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64888,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oof",
+   "code": "MC16",
+   "name": "Oof",
+   "meme": "Tiếng chết \"oof\" của Roblox, bị gỡ 26/7/2022 vì bản quyền rồi quay lại [K4] · ảnh: https://www.youtube.com/watch?v=3w-2gUSus34",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "oof",
+    "name": "Oof",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "oof-1.webp",
+     "url": "https://i.ytimg.com/vi/3w-2gUSus34/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=3w-2gUSus34",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: chỉ là biểu tượng loa, ảnh yếu",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6576,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "noob-vang",
+   "code": "MC17",
+   "name": "Noob Vàng",
+   "meme": "Avatar mặc định đầu vàng áo xanh của Roblox, biểu tượng \"noob\" [KĐ] · ảnh: https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "noob-vang",
+    "name": "Noob Vàng",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "noob-vang-1.webp",
+     "url": "https://i.ytimg.com/vi/8K2XQ-iwsF0/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=8K2XQ-iwsF0",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: noob vàng Roblox",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20720,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toc-thit-xong-khoi",
+   "code": "MC18",
+   "name": "Tóc Thịt Xông Khói",
+   "meme": "Kiểu tóc mặc định \"bacon hair\" của avatar Roblox mới [KĐ] · ảnh: https://www.youtube.com/watch?v=4WaHYriJNmU",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "toc-thit-xong-khoi",
+    "name": "Tóc Thịt Xông Khói",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toc-thit-xong-khoi-1.webp",
+     "url": "https://i.ytimg.com/vi/4WaHYriJNmU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=4WaHYriJNmU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: avatar Roblox mắt X tóc đỏ",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35284,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "grow-a-garden",
+   "code": "MC19",
+   "name": "Grow a Garden",
+   "meme": "Game Roblox *Grow a Garden* (2025), từng vượt 21 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=kaq_2zAMKUw",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "grow-a-garden",
+    "name": "Grow a Garden",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "grow-a-garden-1.webp",
+     "url": "https://i.ytimg.com/vi/kaq_2zAMKUw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=kaq_2zAMKUw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Grow a Garden cây pha lê",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 143438,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "steal-a-brainrot",
+   "code": "MC20",
+   "name": "Steal a Brainrot",
+   "meme": "Game Roblox *Steal a Brainrot* (2025), đỉnh 25,4 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=6jEPhI4ZpTg",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "steal-a-brainrot",
+    "name": "Steal a Brainrot",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "roblox",
+     "brainrot"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "steal-a-brainrot-1.webp",
+     "url": "https://i.ytimg.com/vi/6jEPhI4ZpTg/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=6jEPhI4ZpTg",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: server Steal a Brainrot",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 86912,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "admin-abuse",
+   "code": "MC21",
+   "name": "Admin Abuse",
+   "meme": "Sự kiện \"Admin Abuse\" ngày 23/8/2025 giữa Grow a Garden và Steal a Brainrot [R1] · ảnh: https://www.youtube.com/watch?v=M-ctcUV6nSw",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "admin-abuse",
+    "name": "Admin Abuse",
+    "kind": "spell",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "admin-abuse-1.webp",
+     "url": "https://i.ytimg.com/vi/M-ctcUV6nSw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=M-ctcUV6nSw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: so sánh Grow a Garden vs Steal a Brainrot",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 87566,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "obby",
+   "code": "MC22",
+   "name": "Obby",
+   "meme": "Thể loại *obby* (vượt chướng ngại vật) của Roblox [KĐ] · ảnh: https://www.youtube.com/watch?v=_KZc9OmYVGw",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "obby",
+    "name": "Obby",
+    "kind": "trap",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "obby-1.webp",
+     "url": "https://i.ytimg.com/vi/_KZc9OmYVGw/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=_KZc9OmYVGw",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: obby cầu thang cầu vồng",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40452,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "golem-sat",
+   "code": "MC-E1",
+   "name": "Golem Sắt",
+   "meme": "Công thức Golem Sắt: 4 khối sắt + bí ngô [KĐ] · ảnh: https://www.youtube.com/watch?v=gTpKcXUHpUE",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "golem-sat",
+    "name": "Golem Sắt",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "golem-sat-1.webp",
+     "url": "https://i.ytimg.com/vi/gTpKcXUHpUE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=gTpKcXUHpUE",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Golem Sắt",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51990,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "wither",
+   "code": "MC-E2",
+   "name": "Wither",
+   "meme": "Công thức Wither: 3 đầu lâu + 4 cát linh hồn; boss nổ lớn khi vừa sinh ra [KĐ] · ảnh: https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "wither",
+    "name": "Wither",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "wither-1.webp",
+     "url": "https://i.ytimg.com/vi/lIKtP3Ux2M0/hqdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=lIKtP3Ux2M0",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Wither trong game. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 26820,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-tuyet",
+   "code": "MC-E3",
+   "name": "Người Tuyết",
+   "meme": "Công thức Người Tuyết: 2 khối tuyết + bí ngô [KĐ] · ảnh: https://www.youtube.com/watch?v=EwfkD9NHbe4",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "nguoi-tuyet",
+    "name": "Người Tuyết",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nguoi-tuyet-1.webp",
+     "url": "https://i.ytimg.com/vi/EwfkD9NHbe4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=EwfkD9NHbe4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Người Tuyết",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 95092,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "rong-ender",
+   "code": "MC-E4",
+   "name": "Rồng Ender",
+   "meme": "Boss cuối Minecraft [KĐ] · ảnh: https://www.youtube.com/watch?v=pMCDQ6YXo6U",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "rong-ender",
+    "name": "Rồng Ender",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "minecraft"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "rong-ender-1.webp",
+     "url": "https://i.ytimg.com/vi/pMCDQ6YXo6U/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=pMCDQ6YXo6U",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: Rồng Ender trong game",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41138,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "server-47-trieu-nguoi",
+   "code": "MC-E5",
+   "name": "Server 47 Triệu Người",
+   "meme": "Roblox đạt 47,3 triệu người chơi cùng lúc, hơn cả Steam (23/8/2025) [R1] · ảnh: https://www.youtube.com/watch?v=Io0pzcZiVqI",
+   "system": "Minecraft & Roblox",
+   "file": "expansion-27.md",
+   "view": {
+    "id": "server-47-trieu-nguoi",
+    "name": "Server 47 Triệu Người",
+    "kind": "monster",
+    "tags": [
+     "khoi",
+     "roblox"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "server-47-trieu-nguoi-1.webp",
+     "url": "https://i.ytimg.com/vi/Io0pzcZiVqI/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=Io0pzcZiVqI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: bảng 47,29M Roblox vs Steam",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 41992,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
