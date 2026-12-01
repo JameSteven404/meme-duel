@@ -1,0 +1,959 @@
+{
+ "cards": [
+  {
+   "id": "than-ngu-dot",
+   "code": "PT1",
+   "name": "Thần Ngu Dốt",
+   "meme": "Mèo đội mũ quan, chữ \"Thần ngu dốt\": https://www.pinterest.com/pin/702772716891231356/",
+   "system": "1. Mini-bộ TRIỀU ĐÌNH MÈO — tag `meo` + tag con `trieu-dinh`",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "than-ngu-dot",
+    "name": "Thần Ngu Dốt",
+    "kind": "monster",
+    "tags": [
+     "trieu-dinh",
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "than-ngu-dot-1.webp",
+     "url": "https://i.pinimg.com/originals/2f/a4/58/2fa45872cf5f6f87e2abb28c07b9effc.jpg",
+     "page": "https://www.pinterest.com/pin/702772716891231356/",
+     "license": null,
+     "note": "Mèo vàng trắng đội mũ quan đỏ, áo quan, chắp tay; chữ 'THẦN NGU DỐT' trên khung trắng. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/702772716891231356/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 37612,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ta-on-hoang-thuong",
+   "code": "PT2",
+   "name": "Tạ Ơn Hoàng Thượng",
+   "meme": "Mèo quan cúi đầu \"Tạ ơn Hoàng Thượng\": https://www.pinterest.com/pin/715298353361016977/",
+   "system": "1. Mini-bộ TRIỀU ĐÌNH MÈO — tag `meo` + tag con `trieu-dinh`",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "ta-on-hoang-thuong",
+    "name": "Tạ Ơn Hoàng Thượng",
+    "kind": "spell",
+    "tags": [
+     "trieu-dinh",
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "ta-on-hoang-thuong-1.webp",
+     "url": "https://i.pinimg.com/originals/84/98/84/849884f35349b21312c111a8df427fda.jpg",
+     "page": "https://www.pinterest.com/pin/715298353361016977/",
+     "license": null,
+     "note": "Mèo lông vàng đội mũ quan đỏ, nền cung điện, chắp tay; chữ 'Tạ ơn Hoàng Thượng'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/715298353361016977/",
+     "width": 1080,
+     "height": 1019,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 68796,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "than-linh-chi",
+   "code": "PT3",
+   "name": "Thần Lĩnh Chỉ",
+   "meme": "Mèo quan \"Thần lĩnh chỉ\": https://www.pinterest.com/pin/702772716894014900/",
+   "system": "1. Mini-bộ TRIỀU ĐÌNH MÈO — tag `meo` + tag con `trieu-dinh`",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "than-linh-chi",
+    "name": "Thần Lĩnh Chỉ",
+    "kind": "monster",
+    "tags": [
+     "trieu-dinh",
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "than-linh-chi-1.webp",
+     "url": "https://i.pinimg.com/originals/66/d5/65/66d56579b08f5f17998ddc3227f7d2a0.jpg",
+     "page": "https://www.pinterest.com/pin/702772716894014900/",
+     "license": null,
+     "note": "Cùng mèo quan mũ đỏ, nền cung điện, chữ 'Thần Lĩnh Chỉ'. Ảnh dọc 9:16 có viền trống trên/dưới và watermark @ThiAn88, nên cắt.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/702772716894014900/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54120,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-thinh-kinh",
+   "code": "PT4",
+   "name": "Mèo Thỉnh Kinh",
+   "meme": "Mèo mặc áo cà sa cầm tích trượng (không có chữ): https://www.pinterest.com/pin/647533252679672416/",
+   "system": "1. Mini-bộ TRIỀU ĐÌNH MÈO — tag `meo` + tag con `trieu-dinh`",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "meo-thinh-kinh",
+    "name": "Mèo Thỉnh Kinh",
+    "kind": "monster",
+    "tags": [
+     "trieu-dinh",
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "meo-thinh-kinh-1.webp",
+     "url": "https://i.pinimg.com/originals/ba/a4/9c/baa49c78a275f1ef12aa5a6e17fe3cd1.jpg",
+     "page": "https://www.pinterest.com/pin/647533252679672416/",
+     "license": null,
+     "note": "Mèo xám mặc áo cà sa đỏ, mũ Phật vàng, cầm tích trượng và bát; không chữ. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/647533252679672416/",
+     "width": 828,
+     "height": 1236,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 100252,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thi-chu-ne-ra",
+   "code": "PT5",
+   "name": "Thí Chủ Né Ra",
+   "meme": "Đường Tăng cầm viên gạch, chữ \"Thí chủ né ra\": https://www.pinterest.com/pin/907686499868079408/",
+   "system": "Trung lập",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "thi-chu-ne-ra",
+    "name": "Thí Chủ Né Ra",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "thi-chu-ne-ra-1.webp",
+     "url": "https://i.pinimg.com/originals/b0/16/ad/b016adb8f948f46bf8dbfee001852772.jpg",
+     "page": "https://www.pinterest.com/pin/907686499868079408/",
+     "license": null,
+     "note": "Đường Tăng (diễn viên Từ Thiếu Hoa, Tây Du Ký 1986) cầm viên gạch, chữ trên 'Thí Chủ Né Ra'. Lưu ý: chữ dưới có câu tục ('...Chọi Chết Mẹ Thằng Chủ Tus') nên cắt bỏ dải dưới khi dùng.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/907686499868079408/",
+     "width": 525,
+     "height": 616,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 72570,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sieu-ba-khi",
+   "code": "PT6",
+   "name": "Siêu Bá Khí",
+   "meme": "Ảnh hào quang tím \"Siêu bá khí\" (slang \"bá khí\", 09/2026): https://www.pinterest.com/pin/682647256075897305/",
+   "system": "Tổng Tài",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "sieu-ba-khi",
+    "name": "Siêu Bá Khí",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "sieu-ba-khi-1.webp",
+     "url": "https://i.pinimg.com/originals/01/55/c8/0155c80495e6bb3a87a20879d9757dd1.jpg",
+     "page": "https://www.pinterest.com/pin/682647256075897305/",
+     "license": null,
+     "note": "Danh hài Trường Giang dựa tường, hào quang lửa tím, chữ 'Siêu Bá Khí'. Người nổi tiếng, đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/682647256075897305/",
+     "width": 1024,
+     "height": 1024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 64746,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "canh-tuong-thuc-te-khi-di-hoc",
+   "code": "PT7",
+   "name": "Cảnh Tượng Thực Tế Khi Đi Học",
+   "meme": "Học sinh ngồi giữa đàn rắn: https://www.pinterest.com/pin/913315999440928869/",
+   "system": "Sinh Viên",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "canh-tuong-thuc-te-khi-di-hoc",
+    "name": "Cảnh Tượng Thực Tế Khi Đi Học",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "canh-tuong-thuc-te-khi-di-hoc-1.webp",
+     "url": "https://i.pinimg.com/originals/3e/9f/43/3e9f438630975dd8a996d24ba4738620.jpg",
+     "page": "https://www.pinterest.com/pin/913315999440928869/",
+     "license": null,
+     "note": "Tranh kiểu anime: nữ sinh ngồi giữa lớp toàn rắn hổ mang, chữ 'Cảnh tượng thật tế khi đi học'. Nhân vật vẽ, không phải người thật.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/913315999440928869/",
+     "width": 720,
+     "height": 755,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 86822,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-bi-ngu-dung-bat-toi-lam-gi",
+   "code": "PT8",
+   "name": "Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì",
+   "meme": "Con bò ngồi thiền \"Tôi bị ngu, đừng bắt tôi làm gì\": https://www.pinterest.com/pin/717057571969070908/",
+   "system": "Toang",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "toi-bi-ngu-dung-bat-toi-lam-gi",
+    "name": "Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "toi-bi-ngu-dung-bat-toi-lam-gi-1.webp",
+     "url": "https://i.pinimg.com/736x/70/3e/26/703e2625d5257e5d989b7b9c965e6f02.jpg",
+     "page": "https://www.pinterest.com/pin/717057571969070908/",
+     "license": null,
+     "note": "Bò ngồi thiền trên đồng cỏ, chữ lớn 'TÔI BỊ NGU', 'đừng bắt tôi làm gì', 'xin cảm ơn'. Bản originals 404, dùng 736x.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/717057571969070908/",
+     "width": 736,
+     "height": 736,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 76210,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lam-on-dung-lam-vay",
+   "code": "PT9",
+   "name": "Làm Ơn Đừng Làm Vậy",
+   "meme": "Sticker ma trắng cầm thánh giá \"Làm ơn đừng làm vậy\": https://www.pinterest.com/pin/1003387991953093646/ (khi gắn ảnh, dùng bản không có thánh giá, cho khớp lý do loại \"Siêu Thanh Tẩy\")",
+   "system": "Ai Hỏi",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "lam-on-dung-lam-vay",
+    "name": "Làm Ơn Đừng Làm Vậy",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "lam-on-dung-lam-vay-1.webp",
+     "url": "https://i.pinimg.com/originals/5c/5a/b8/5c5ab8562a3d6b01b2136cfac50a6a50.jpg",
+     "page": "https://www.pinterest.com/pin/1003387991953093646/",
+     "license": null,
+     "note": "Sticker ma trắng đội mũ, ngậm thánh giá, chữ 'Làm ơn đừng làm vậy'. Bản này CÓ thánh giá; theo ghi chú lá cần bản không thánh giá, chưa tìm được bản đó.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1003387991953093646/",
+     "width": 750,
+     "height": 782,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51996,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "hieu-roi-dung-noi-nua",
+   "code": "PT10",
+   "name": "Hiểu Rồi! Đừng Nói Nữa",
+   "meme": "Lá chế: tay bịt mõm con chó, \"Hiểu rồi! Đừng nói nữa\": https://www.pinterest.com/pin/929641548101492833/",
+   "system": "Ai Hỏi",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "hieu-roi-dung-noi-nua",
+    "name": "Hiểu Rồi! Đừng Nói Nữa",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "hieu-roi-dung-noi-nua-1.webp",
+     "url": "https://i.pinimg.com/originals/97/40/56/974056b2bee3c4c596faf634f053f05d.jpg",
+     "page": "https://www.pinterest.com/pin/929641548101492833/",
+     "license": null,
+     "note": "Lá chế khung Yu-Gi-Oh: tay bịt mõm chó đen, chữ 'Hiểu rồi! Đừng nói nữa'; ô mô tả có chữ lóng 'khóa m.õm mấy thg lắm mồm'. Nên cắt lấy phần ảnh giữa.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/929641548101492833/",
+     "width": 1080,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 73438,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nuoc-di-hay-day",
+   "code": "PT11",
+   "name": "Nước Đi Hay Đấy",
+   "meme": "Lá chế \"Nước đi hay đấy\": https://www.pinterest.com/pin/1146729123841959000/ (chỉ dùng câu nói, không dùng ảnh người trên lá chế)",
+   "system": "Trung lập",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "nuoc-di-hay-day",
+    "name": "Nước Đi Hay Đấy",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [],
+   "skip": "Ảnh pin là lá chế khung Yu-Gi-Oh có ảnh chụp một thanh niên không rõ là người nổi tiếng (chữ 'NƯỚC ĐI HAY ĐẤY'); ghi chú lá cũng dặn không dùng ảnh người. Pin ảnh: https://i.pinimg.com/originals/a5/75/ec/a575ecaf13bfb9fb4daab7bbcc1ecfdd.jpg",
+   "failed": []
+  },
+  {
+   "id": "ghi-am-thu-giong-hat-cua-minh-xong-dem-ra-nghe",
+   "code": "PT12",
+   "name": "Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe",
+   "meme": "Biểu cảm nhăn mặt \"Ghi âm thử giọng hát của mình xong đem ra nghe\": https://www.pinterest.com/pin/923589836078522863/",
+   "system": "Toang",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "ghi-am-thu-giong-hat-cua-minh-xong-dem-ra-nghe",
+    "name": "Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "ghi-am-thu-giong-hat-cua-minh-xong-dem-ra-nghe-1.webp",
+     "url": "https://i.pinimg.com/originals/2d/6a/62/2d6a62d831c5eed39bf4d477d9039f87.jpg",
+     "page": "https://www.pinterest.com/pin/923589836078522863/",
+     "license": null,
+     "note": "Diễn viên nhóm hài 1977 Vlog trợn mắt há miệng, chữ 'Ghi âm thử giọng hát của mình xong đem ra nghe'; có logo 'Team MẶN' và '1977 Vlog'.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/923589836078522863/",
+     "width": 479,
+     "height": 466,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 30304,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "uong-mieng-nuoc-di-roi-sua-tiep",
+   "code": "PT13",
+   "name": "Uống Miếng Nước Đi Rồi Sủa Tiếp",
+   "meme": "\"Sủa rất hay!!! Ta rất khâm phục!!! Uống miếng nước đi rồi sủa tiếp!!!\": https://www.pinterest.com/pin/761671355709596088/ (khác \"Cấm Sủa Bậy\" PN6: meme khác, hiệu ứng khác)",
+   "system": "Cà Khịa",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "uong-mieng-nuoc-di-roi-sua-tiep",
+    "name": "Uống Miếng Nước Đi Rồi Sủa Tiếp",
+    "kind": "trap",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "uong-mieng-nuoc-di-roi-sua-tiep-1.webp",
+     "url": "https://i.pinimg.com/originals/8c/85/0c/8c850cf45150ccc94fba77e0be3a4b94.jpg",
+     "page": "https://www.pinterest.com/pin/761671355709596088/",
+     "license": null,
+     "note": "Diễn viên phim Hồng Kông tóc dài nâng bát nước, chữ 'Sủa Rất Hay!!! Ta Rất Khâm Phục!!! Uống Miếng Nước Đi Rồi Sủa Tiếp!!!'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/761671355709596088/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 75308,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dua-ti-lam-gi-cang",
+   "code": "PT14",
+   "name": "Đùa Tí, Làm Gì Căng",
+   "meme": "Chim cánh cụt béo \"Đùa tí / Làm gì căng\": https://www.pinterest.com/pin/808748045601479933/",
+   "system": "Trung lập",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "dua-ti-lam-gi-cang",
+    "name": "Đùa Tí, Làm Gì Căng",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "dua-ti-lam-gi-cang-1.webp",
+     "url": "https://i.pinimg.com/originals/24/a7/50/24a750403cc24d77d1421c239392a8d0.jpg",
+     "page": "https://www.pinterest.com/pin/808748045601479933/",
+     "license": null,
+     "note": "Chim cánh cụt hoàng đế béo tròn, chữ 'ĐÙA TÍ / LÀM GÌ CĂNG'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/808748045601479933/",
+     "width": 720,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 46376,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-dang-cap-khong-chap-ke-tam-thuong",
+   "code": "PT15",
+   "name": "Người Đẳng Cấp Không Chấp Kẻ Tầm Thường",
+   "meme": "Ảnh chữ \"người đẳng cấp không chấp kẻ tầm thường\": https://www.pinterest.com/pin/953355814882205524/",
+   "system": "Tổng Tài",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "nguoi-dang-cap-khong-chap-ke-tam-thuong",
+    "name": "Người Đẳng Cấp Không Chấp Kẻ Tầm Thường",
+    "kind": "monster",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "nguoi-dang-cap-khong-chap-ke-tam-thuong-1.webp",
+     "url": "https://i.pinimg.com/736x/e1/0c/de/e10cde014588967b65e6c51a78a21080.jpg",
+     "page": "https://www.pinterest.com/pin/953355814882205524/",
+     "license": null,
+     "note": "Ảnh chữ đen nền trắng 'người đẳng cấp không chấp kẻ tầm thường' (hơi mờ). Originals 404, dùng 736x.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/953355814882205524/",
+     "width": 648,
+     "height": 648,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14752,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dam-lam-dau-con-ha-cho-chua-luon",
+   "code": "PT16",
+   "name": "Đấm Làm Đau Con Hả? Cho Chừa Luôn",
+   "meme": "\"Bé đang đi tự nhiên bị té — Phụ huynh Việt Nam: 'đấm làm đau con hả? cho chừa luôn'\": https://www.pinterest.com/pin/606156431105826172/",
+   "system": "Toang",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "dam-lam-dau-con-ha-cho-chua-luon",
+    "name": "Đấm Làm Đau Con Hả? Cho Chừa Luôn",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "dam-lam-dau-con-ha-cho-chua-luon-1.webp",
+     "url": "https://i.pinimg.com/originals/64/fa/0b/64fa0b9e49cc0dbacee8a91823c53bac.jpg",
+     "page": "https://www.pinterest.com/pin/606156431105826172/",
+     "license": null,
+     "note": "Người nhện đấm xuống đất, chữ '*Em bé đang đi tự nhiên bị t.é *Phụ huynh Việt Nam:' và 'dám làm đau con tao hả?', 'cho chừa luôn', 'mày hư nè'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/606156431105826172/",
+     "width": 563,
+     "height": 517,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39088,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo",
+   "code": "PT17",
+   "name": "Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo",
+   "meme": "Mèo nhe nanh mắt đỏ: https://www.pinterest.com/pin/701224604480897537/",
+   "system": "Mèo",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo",
+    "name": "Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo-1.webp",
+     "url": "https://i.pinimg.com/736x/45/a2/37/45a237163988515a7cde340155841de4.jpg",
+     "page": "https://www.pinterest.com/pin/701224604480897537/",
+     "license": null,
+     "note": "Mèo mướp nhe nanh, mắt đỏ phát sáng, chữ 'NƯỚC NGOÀI CÓ MA CÀ RỒNG / VIỆT NAM CÓ MA CÀ MÈO'. Originals 404, dùng 736x.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/701224604480897537/",
+     "width": 500,
+     "height": 663,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 89240,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "may-noi-j-co",
+   "code": "PT18",
+   "name": "Mày Nói J Cơ??",
+   "meme": "Mèo đứng cầm giáo \"Mày nói j cơ??\": https://www.pinterest.com/pin/1117526095035164067/",
+   "system": "Mèo",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "may-noi-j-co",
+    "name": "Mày Nói J Cơ??",
+    "kind": "monster",
+    "tags": [
+     "meo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "may-noi-j-co-1.webp",
+     "url": "https://i.pinimg.com/originals/84/6a/c1/846ac1fbe27c662f83da477874c1b8cd.jpg",
+     "page": "https://www.pinterest.com/pin/1117526095035164067/",
+     "license": null,
+     "note": "Mèo trắng đứng hai chân cầm giáo, '??' và 'Mày nói j cơ'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1117526095035164067/",
+     "width": 720,
+     "height": 674,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36962,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "noi-the-thi-chiu",
+   "code": "PT19",
+   "name": "Nói Thế Thì Chịu",
+   "meme": "Mèo mặt buồn \"thua / nói thế thì chịu\": https://www.pinterest.com/pin/829788300116787767/",
+   "system": "Lật Kèo",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "noi-the-thi-chiu",
+    "name": "Nói Thế Thì Chịu",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "noi-the-thi-chiu-1.webp",
+     "url": "https://i.pinimg.com/originals/1d/6c/3a/1d6c3a020d6f5e883fc8b188e6bb8bda.jpg",
+     "page": "https://www.pinterest.com/pin/829788300116787767/",
+     "license": null,
+     "note": "Mèo trắng mặt buồn nhìn thẳng, chữ 'thua' / 'noi the thi chiu' (không dấu). Ảnh mờ, độ phân giải thấp.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/829788300116787767/",
+     "width": 446,
+     "height": 435,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14856,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kien-thuc-ki-quai-nay-da-duoc-tiep-thu",
+   "code": "PT20",
+   "name": "Kiến Thức Kì Quái Này Đã Được Tiếp Thu",
+   "meme": "Mèo mắt sáng trên nền vũ trụ \"Kiến thức kì quái này đã được tiếp thu\": https://www.pinterest.com/pin/671740100677218901/",
+   "system": "Sinh Viên",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "kien-thuc-ki-quai-nay-da-duoc-tiep-thu",
+    "name": "Kiến Thức Kì Quái Này Đã Được Tiếp Thu",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "kien-thuc-ki-quai-nay-da-duoc-tiep-thu-1.webp",
+     "url": "https://i.pinimg.com/originals/23/7c/dc/237cdc016199e122db15bd16319802a6.jpg",
+     "page": "https://www.pinterest.com/pin/671740100677218901/",
+     "license": null,
+     "note": "Mèo xám mắt tròn trên nền tia sáng vũ trụ, chữ 'Kiến thức kì quái này đã được tiếp thu'. Nhỏ (353px), có watermark nhỏ góc.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/671740100677218901/",
+     "width": 353,
+     "height": 353,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31926,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "oe-oe-oe-tao-oi-ne",
+   "code": "PT21",
+   "name": "Ọe Ọe Ọe Tao Ói Nè",
+   "meme": "Mèo há miệng \"ọe ọe ọe tao ói nè\": https://www.pinterest.com/pin/961940801636742728/",
+   "system": "Toang",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "oe-oe-oe-tao-oi-ne",
+    "name": "Ọe Ọe Ọe Tao Ói Nè",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "oe-oe-oe-tao-oi-ne-1.webp",
+     "url": "https://i.pinimg.com/originals/ca/41/e7/ca41e7771513f6aecc208b436d86941c.jpg",
+     "page": "https://www.pinterest.com/pin/961940801636742728/",
+     "license": null,
+     "note": "Mèo trắng há miệng thè lưỡi, chữ 'ọe ọe ọe tao ói nè ọe ọe ọe'; watermark mờ.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/961940801636742728/",
+     "width": 734,
+     "height": 754,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 45828,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tuoi-tre-vo-tu-nam-ay-gio-vo-dung",
+   "code": "PT22",
+   "name": "Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng",
+   "meme": "Hai ảnh mèo đạp xe \"Tuổi trẻ vô tư năm ấy… / Giờ vô dụng\": https://www.pinterest.com/pin/1036813145550298065/",
+   "system": "Toang",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "tuoi-tre-vo-tu-nam-ay-gio-vo-dung",
+    "name": "Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng",
+    "kind": "monster",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "tuoi-tre-vo-tu-nam-ay-gio-vo-dung-1.webp",
+     "url": "https://i.pinimg.com/originals/cd/98/b5/cd98b559b1ef3e4b81690542c99b068b.jpg",
+     "page": "https://www.pinterest.com/pin/1036813145550298065/",
+     "license": null,
+     "note": "Ghép mặt mèo vàng đạp xe giỏ hồng chở mèo đen, chữ 'Đứa trẻ vô tư năm ấy...' / 'Giờ vô dụng'. Một khung (pin là 1 ảnh, không phải 2), câu trên là 'Đứa trẻ' chứ không phải 'Tuổi trẻ'.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1036813145550298065/",
+     "width": 1284,
+     "height": 1135,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54496,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ai-cha-cha",
+   "code": "PT23",
+   "name": "Ái Chà Chà",
+   "meme": "Mèo nhíu mày \"Ái chà chà\": https://www.pinterest.com/pin/946459677922702695/",
+   "system": "Cà Khịa",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "ai-cha-cha",
+    "name": "Ái Chà Chà",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "ai-cha-cha-1.webp",
+     "url": "https://i.pinimg.com/originals/5e/4f/a5/5e4fa5d8723edaa282a9bdb9b4a38810.jpg",
+     "page": "https://www.pinterest.com/pin/946459677922702695/",
+     "license": null,
+     "note": "Mèo xám nhìn gần, vẽ lông mày nhíu, chữ 'Ái chà chà'. Rất nhỏ (218x218).",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/946459677922702695/",
+     "width": 218,
+     "height": 218,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6778,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "im-lang-khong-phai-toi-hien-ma-la-ban-chua-du-tu-cach-de-lam",
+   "code": "PT24",
+   "name": "Im Lặng Không Phải Tôi Hiền Mà Là Bạn Chưa Đủ Tư Cách Để Làm Phiền Đến Tôi",
+   "meme": "Mèo giơ ngón tay \"suỵt\": https://www.pinterest.com/pin/901142206682720816/ (khác \"Im lặng là vàng\" AH-20: câu khác, hiệu ứng khác)",
+   "system": "Ai Hỏi",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "im-lang-khong-phai-toi-hien-ma-la-ban-chua-du-tu-cach-de-lam",
+    "name": "Im Lặng Không Phải Tôi Hiền Mà Là Bạn Chưa Đủ Tư Cách Để Làm Phiền Đến Tôi",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "im-lang-khong-phai-toi-hien-ma-la-ban-chua-du-tu-cach-de-lam-1.webp",
+     "url": "https://i.pinimg.com/originals/23/73/c7/2373c72752f77ebdfb8bdd5799d8ed9a.jpg",
+     "page": "https://www.pinterest.com/pin/901142206682720816/",
+     "license": null,
+     "note": "Mèo cam trắng, emoji ngón tay 'suỵt', chữ 'Tôi nhịn không phải tôi hiền / Mà là Bạn chưa đủ tư cách để Làm Phiền đến tôi' (chữ 'nhịn' thay 'im lặng'). Watermark @rattiec,bandabiconmeo.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/901142206682720816/",
+     "width": 736,
+     "height": 1068,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62098,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-bi-xay-me-ve-dep-cua-em",
+   "code": "PT25",
+   "name": "Tôi Bị Xay Mê Vẻ Đẹp Của Em",
+   "meme": "Mèo trong máy xay sinh tố, chơi chữ \"xay mê\": https://www.pinterest.com/pin/937030266201257822/",
+   "system": "Tổng Tài",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "toi-bi-xay-me-ve-dep-cua-em",
+    "name": "Tôi Bị Xay Mê Vẻ Đẹp Của Em",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "toi-bi-xay-me-ve-dep-cua-em-1.webp",
+     "url": "https://i.pinimg.com/originals/7e/1e/9a/7e1e9a62a77dad2f4b2fec6171fa6b7b.jpg",
+     "page": "https://www.pinterest.com/pin/937030266201257822/",
+     "license": null,
+     "note": "Mèo trong máy xay sinh tố, chữ 'tôi bị xay' / 'xay mê vẻ đẹp của em'; watermark #HoangVu.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/937030266201257822/",
+     "width": 550,
+     "height": 544,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 21640,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "si-tret",
+   "code": "PT26",
+   "name": "Sì Trét",
+   "meme": "Mèo nằm truyền nước, chữ \"Sì trét\": https://www.pinterest.com/pin/1128503619108057333/",
+   "system": "Sinh Viên",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "si-tret",
+    "name": "Sì Trét",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "si-tret-1.webp",
+     "url": "https://i.pinimg.com/originals/b8/06/9f/b8069f154747d9be569f6eda2f2a3647.jpg",
+     "page": "https://www.pinterest.com/pin/1128503619108057333/",
+     "license": null,
+     "note": "Mèo trắng mặt mệt, nối dây truyền nước, chữ 'Sì trét'. Đúng meme.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/1128503619108057333/",
+     "width": 720,
+     "height": 712,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22114,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meo-vn",
+   "code": "PT27",
+   "name": "Mèo VN",
+   "meme": "Mèo đội mũ cối \"Mèo vn\": https://www.pinterest.com/pin/919649186398951317/",
+   "system": "Mèo · Tag: `hoi-ae`",
+   "file": "expansion-06.md",
+   "view": {
+    "id": "meo-vn",
+    "name": "Mèo VN",
+    "kind": "monster",
+    "tags": [
+     "meo",
+     "hoi-ae"
+    ]
+   },
+   "origin": "Ảnh chế/meme tiếng Việt lan truyền trên Facebook/TikTok, lưu trên Pinterest (pin trong trường meme).",
+   "candidates": [
+    {
+     "file": "meo-vn-1.webp",
+     "url": "https://i.pinimg.com/originals/16/de/9b/16de9b90a638c1262b158ced0fc5744f.jpg",
+     "page": "https://www.pinterest.com/pin/919649186398951317/",
+     "license": null,
+     "note": "Mèo trắng đội mũ cối, cầm cuốc, nền cờ đỏ sao vàng và Quốc huy Việt Nam, chữ 'Mèo vn'; watermark TikTok. Lưu ý: có Quốc huy, cân nhắc cắt/che nếu ngại dùng biểu tượng nhà nước.",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/919649186398951317/",
+     "width": 1200,
+     "height": 1201,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47438,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
