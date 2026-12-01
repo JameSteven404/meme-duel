@@ -622,11 +622,11 @@ Registry đủ 1311 lá, 1311 id khác nhau. Chưa quét: `expansion-29.md` (ch�
 | # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
 |---|---|---|---|---|---|---|
 | 116 | MN9 Rơi Vào Lava Mất Hết Đồ | MN21 Chết Mất Hết Đồ | b (tên gần trùng, cùng meme "chết là mất đồ" trong cùng một file) | Giữ meme đồ biến mất sau 5 phút, đổi tên thành "Chạy Về Nhặt Đồ Trong 5 Phút". Giữ hiệu ứng | nhẹ | card-expansion (32) |
-| 117 | LL12 Code Mì Ống Của Riot | LL14 Server Việt Nam | c (Duy trì: lần đầu mỗi lượt có hiệu ứng thì tung xu, sấp là mất hiệu ứng; cùng một file) | Giữ meme lag: "Trong mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công (lag, bấm không kịp)". Giữ tag liên kết Streamer | nhẹ | phiên giữ số 30 |
+| 117 | LL12 Code Mì Ống Của Riot | LL14 Server Việt Nam | c (Duy trì: lần đầu mỗi lượt có hiệu ứng thì tung xu, sấp là mất hiệu ứng; cùng một file) | Giữ meme lag: "Trong mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công (lag, bấm không kịp)". Giữ tag liên kết Streamer | nhẹ | card-expansion-2 (30) |
 
 **Mức thấp, giữ được:** LL2 có vế "không bị chọn làm mục tiêu tấn công khi có quái khác" giống CS8; LL7 với TB18 (đối thủ kích hoạt thì mất máu); LL3 cùng kiểu đùa KDA tệ với GS3 và 5B29 nhưng là ba meme khác nhau; LL18 và GS2 cùng tướng Lee Sin, khác pha; MN9 là bản Phép Nhanh không điều kiện của kiểu "phá quái đang tấn công" (so PT5 chỉ phá quái từ 1900 ATK trở xuống), nên nhắn cân bằng; MN15 và MN-E5 cùng meme speedrun trong một hệ; CS-E4 và HY8 cùng chữ "GOAT".
 
-**CS so với 500BRO:** đọc cột "Meme gốc", không thấy dùng lại meme đã có ở expansion-14. CS18 gỡ C4 là liên kết có ghi rõ. Bốn tên trùng một phần do script báo đều vô hại (xem lịch sử lệnh): chỉ là lá tiến hoá hoặc từ chung.
+**CS so với 500BRO:** đọc cột "Meme gốc", không thấy dùng lại meme đã có ở expansion-14. CS18 gỡ C4 là liên kết có ghi rõ. Script chỉ báo một tên trùng một phần: CS10 "Global Elite" và VT6 "Elite", vô hại vì chỉ là từ chung.
 
 **Còn mở 8 cặp: 100–103 (Truyện Tranh), 113–114 (Streamer), 116 (Minecraft 32), 117 (LoL).**
 
