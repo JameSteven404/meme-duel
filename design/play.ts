@@ -40,12 +40,14 @@ function cardView(def: CardDef): CardView {
   let v = views.get(def.id);
   if (!v) {
     v = fromCardDef(def as unknown as CardDefLike, describeCard(def, nameOf));
-    const img = images.get(def.id);
+    const img = OFFICIAL.has(def.id) ? { src: `${import.meta.env.BASE_URL}cards/${def.id}.webp`, meme: images.get(def.id)?.meme } : images.get(def.id);
     if (img) v = { ...v, image: img.src, meme: img.meme };
     views.set(def.id, v);
   }
   return v;
 }
+// Ảnh chính thức public/cards/<id>.webp thắng ảnh ứng viên. Glob không eager: lúc build chỉ lấy danh sách tên file.
+const OFFICIAL = new Set(Object.keys(import.meta.glob('../public/cards/*.webp')).map((p) => p.split('/').pop()!.replace(/\.webp$/, '')));
 const BACK = cardView(Object.values(CARD_DB)[0]!); // mặt sau: renderCard chỉ cần một lá bất kỳ
 void fetch(`${import.meta.env.BASE_URL}cards/_candidates/index.json`)
   .then((r) => (r.ok ? r.json() : {}))
@@ -204,7 +206,7 @@ function renderPhase(): void {
   const vw = v();
   $('phase-turn').textContent = `Lượt ${vw.turn} · ${who(vw.turnPlayer)}`;
   $('phase-name').textContent = PHASE_VI[vw.phase];
-  $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.winner !== null ? '' : 'chờ…';
+  $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.prompt?.player === ME && myActions().length ? 'Bấm: chọn' : vw.winner !== null ? '' : 'chờ…';
   $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === OPP);
   const busy = !myActions().length && vw.winner === null;
   $('status').textContent = busy ? (vw.prompt?.player === OPP || vw.turnPlayer === OPP ? `${who(OPP)} đang nghĩ…` : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
@@ -263,7 +265,7 @@ async function drain(): Promise<void> {
       shown = queue.shift()!;
       closeMenu();
       render();
-      $('stage').inert = !!queue.length;
+      $('stage').inert = true; // khoá sân trong lúc diễn fx; drain xong mới mở
       await Promise.race([playFx(prev, shown).catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 6000))]);
     }
   } finally {
@@ -482,10 +484,11 @@ function ask(q: Ask): void {
   if (q.cancel) {
     const c = h<HTMLButtonElement>(`<button class="pbtn pbtn--ghost"></button>`);
     c.textContent = q.cancel;
-    c.onclick = () => { dlg.close(); q.onCancel?.(); };
+    c.onclick = () => { if (!c.isConnected) return; dlg.close(); q.onCancel?.(); };
     actions.push(c);
   }
-  ok.onclick = () => { if (ok.disabled) return; dlg.close(); q.onOk(chosen); };
+  // nút của hộp thoại cũ (đã bị thay) không được đóng hộp thoại mới
+  ok.onclick = () => { if (ok.disabled || !ok.isConnected) return; dlg.close(); q.onOk(chosen); };
   actions.push(ok);
   $('ch-actions').replaceChildren(...actions);
   if (q.min === 0) chosen = [];
@@ -615,6 +618,8 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.
 
 // ---------- nút pha ----------
 $('phase-btn').onclick = () => {
+  // prompt đang chờ mà hộp thoại đã đóng: mở lại
+  if (shown && v().prompt?.player === ME && myActions().length && !($('choice') as HTMLDialogElement).open) return openPrompt();
   const acts = myActions();
   const next = acts.find((a) => a.type === 'nextPhase');
   if (!next) return toast(v().turnPlayer === OPP ? `Đang là lượt của ${who(OPP)}.` : 'Đang chờ, chưa chuyển pha được.');
