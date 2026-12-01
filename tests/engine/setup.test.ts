@@ -28,8 +28,10 @@ test('moveCard từ sân xuống mộ: xoá mods, có event leftField', () => {
   const s = scenario({ p0: { mmz: [{ id: 'vo-tri' }] } });
   const u = uid(s, 0, 'mmz', 0);
   s.cards[u].mods.push({ stat: 'atk', value: 500, mode: 'add', untilTurn: null, source: u });
+  s.cards[u].battleIndestructibleUsedTurn = 1;
   const ev = moveCard(s, u, 'gy');
   expect(s.cards[u].mods).toEqual([]);
+  expect(s.cards[u].battleIndestructibleUsedTurn).toBeNull(); // rời sân = lá mới, dùng lại được
   expect(s.cards[u].zone).toBe('gy');
   expect(s.players[0].mmz[0]).toBeNull();
   expect(s.players[0].gy).toContain(u);
