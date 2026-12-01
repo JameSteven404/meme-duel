@@ -216,6 +216,8 @@ So với toàn kho, tổng 402 lá, 402 id khác nhau. Script: không có tên m
 
 So từng dòng bằng script: không lá nào đổi tên, meme gốc hay hệ nên registry giữ nguyên. Đọc tay các hiệu ứng đã đổi: **không có cặp nào cần sửa.**
 
+**Bổ sung (commit 74c64db):** CP33 thêm bốc 1, CP35 đổi số lá lấy từ mộ, CP34 trả DEF về 1700. Không đổi tên, không tạo cặp trùng mới (CP35 cùng khuôn lấy quái hệ mình từ mộ với TG-16: chấp nhận được).
+
 **Gần hơn trước nhưng chấp nhận được (mức thấp):**
 - CP32 mặt sấp cho cùng kết quả với TL-08 (vô hiệu đòn, đổi thế thủ); khác ở chỗ CP32 là Phép Duy trì và chỉ ăn 50%. PN26 cũng chặn đòn đầu mỗi lượt. Kho không nên thêm lá chặn tấn công kiểu này.
 - CP25 và CK-15 đều là Phép Nhanh +1000 ATK; phần thưởng đi kèm khác nhau. Với quái không phải Cà Khịa, CP25 lợi hơn: balance nên xem.
