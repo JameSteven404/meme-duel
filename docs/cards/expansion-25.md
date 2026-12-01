@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 25: Hệ Giới Streamer Việt (bản nháp để duyệt)
+# Meme Duel — Mở rộng 25: Hệ Giới Streamer Việt (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: 500bro · Tổng: **25 lá** (20 Main + 5 Extra)
 

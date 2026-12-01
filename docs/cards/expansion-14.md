@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 14: Hệ 500BRO (Bomman) (bản nháp để duyệt)
+# Meme Duel — Mở rộng 14: Hệ 500BRO (Bomman) (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: 500bro (tách từ card-expansion) · Tổng: **35 lá** (29 Main + 6 Extra; 8 lá mở rộng ở mục 1b)
 
