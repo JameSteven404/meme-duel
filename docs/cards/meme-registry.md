@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), tổng 1233 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), tổng 1311 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1160,7 +1160,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Avatar mặc định đầu vàng áo xanh của Roblox, biểu tượng "noob" [KĐ] · ảnh: https://www.youtube.com/watch?v=8K2XQ-iwsF0 | MC17 | Noob Vàng | Minecraft & Roblox | expansion-27.md |
 | Kiểu tóc mặc định "bacon hair" của avatar Roblox mới [KĐ] · ảnh: https://www.youtube.com/watch?v=4WaHYriJNmU | MC18 | Tóc Thịt Xông Khói | Minecraft & Roblox | expansion-27.md |
 | Game Roblox *Grow a Garden* (2025), từng vượt 21 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=kaq_2zAMKUw | MC19 | Grow a Garden | Minecraft & Roblox | expansion-27.md |
-| Game Roblox *Steal a Brainrot* (2025), đỉnh 25,4 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=6jEPhI4ZpTg | MC20 | Steal a Brainrot | Minecraft & Roblox | expansion-27.md |
+| Game Roblox *Steal a Brainrot* (2025), đỉnh 25,4 triệu người chơi cùng lúc [R1] · ảnh: https://www.youtube.com/watch?v=6jEPhI4ZpTg | MC20 | Trộm Brainrot Về Căn Cứ | Minecraft & Roblox | expansion-27.md |
 | Sự kiện "Admin Abuse" ngày 23/8/2025 giữa Grow a Garden và Steal a Brainrot [R1] · ảnh: https://www.youtube.com/watch?v=M-ctcUV6nSw | MC21 | Admin Abuse | Minecraft & Roblox | expansion-27.md |
 | Thể loại *obby* (vượt chướng ngại vật) của Roblox [KĐ] · ảnh: https://www.youtube.com/watch?v=_KZc9OmYVGw | MC22 | Obby | Minecraft & Roblox | expansion-27.md |
 | Công thức Golem Sắt: 4 khối sắt + bí ngô [KĐ] · ảnh: https://www.youtube.com/watch?v=gTpKcXUHpUE | MC-E1 | Golem Sắt | Minecraft & Roblox | expansion-27.md |
@@ -1273,3 +1273,81 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Bạn thân PewPew và Độ Mixi, quán "Sà Bì Chưởng" [V3][K1] | GS-E3 | Hai Anh Em Cơm Tấm | Giới Streamer Việt | expansion-25.md |
 | Hội streamer collab [V1] | GS-E4 | Collab Văn Mẫu | Giới Streamer Việt | expansion-25.md |
 | "Fast flow" của Hữu Trung [V2] | GS-E5 | Rap God Fast Flow | Giới Streamer Việt | expansion-25.md |
+| "The clutch minion" *(khớp lỏng)*: https://www.pinterest.com/pin/1096767315503659405/ | LL1 | Khe Nứt Triệu Hồi | League of Legends | expansion-30.md |
+| "LoL - Captain teemo reporting for duty!": https://www.pinterest.com/pin/297026537905558983/ | LL2 | Captain Teemo Reporting For Duty! | League of Legends | expansion-30.md |
+| "Yasuo 0/10 powerspike be like": https://www.pinterest.com/pin/832532681096526196/ | LL3 | Yasuo 0/10 Power Spike | League of Legends | expansion-30.md |
+| Meme Faker *(khớp lỏng)*: https://www.pinterest.com/pin/143904150570951028/ | LL4 | What Was That?! | League of Legends | expansion-30.md |
+| "When you are trying to surrender" *(khớp lỏng)*: https://www.pinterest.com/pin/659988520378020217/ | LL5 | ff 15 | League of Legends | expansion-30.md |
+| "Report jungle??": https://www.pinterest.com/pin/675047431633285650/ | LL6 | Report Jungle | League of Legends | expansion-30.md |
+| "All flamers should use this lol": https://www.pinterest.com/pin/810085051693802678/ | LL7 | All Chat Toxic | League of Legends | expansion-30.md |
+| "If I, Miss a hook": https://www.pinterest.com/pin/726275877394313422/ | LL8 | Kéo Trượt Rồi | League of Legends | expansion-30.md |
+| "Garen Ultimate Demacia - Funny Memes": https://www.pinterest.com/pin/546131892311950356/ | LL9 | Demacia! | League of Legends | expansion-30.md |
+| "ezreal memes": https://www.pinterest.com/pin/655273814523994941/ | LL10 | Ezreal Mains | League of Legends | expansion-30.md |
+| "Bye dorans ring" *(khớp lỏng)*: https://www.pinterest.com/pin/461056080584362421/ | LL11 | Đồ Doran | League of Legends | expansion-30.md |
+| Meme "sửa bug trên code mì ống" *(chung, không riêng LoL)*: https://www.pinterest.com/pin/311100286734206427/ | LL12 | Code Mì Ống Của Riot | League of Legends | expansion-30.md |
+| "Rengar - League of Legends Memes": https://www.pinterest.com/pin/296885800420786935/ | LL13 | Rengar Nhảy Từ Bụi | League of Legends | expansion-30.md |
+| "Pin on LIEN MINH HUYEN THOAI" *(khớp lỏng)*: https://www.pinterest.com/pin/864409722202996863/ | LL14 | Server Việt Nam | League of Legends | expansion-30.md |
+| "GG EZ : LeagueOfMemes": https://www.pinterest.com/pin/575827502359888163/ | LL15 | gg ez | League of Legends | expansion-30.md |
+| Garen cướp Baron bằng Q: https://www.pinterest.com/pin/853995148082998159/ | LL16 | Cướp Baron Bằng Q | League of Legends | expansion-30.md |
+| "He said, 'Buy ward.' LOL!": https://www.pinterest.com/pin/354588170634282662/ | LL17 | Mua Mắt Đi! | League of Legends | expansion-30.md |
+| Lee Sin insec kick *(khớp lỏng)*: https://www.pinterest.com/pin/724868502520104087/ | LL18 | Lee Sin Đá Ngược | League of Legends | expansion-30.md |
+| "PENTA KILL - DRAAAAAAVEN": https://www.pinterest.com/pin/110478997081567727/ | LL19 | PENTA KILL | League of Legends | expansion-30.md |
+| "Darius le roi du dunk": https://www.pinterest.com/pin/748019819328568243/ | LL20 | Darius Úp Rổ | League of Legends | expansion-30.md |
+| "Top 26 memes de katarina": https://www.pinterest.com/pin/965318501365316453/ | LL21 | Katarina Mains | League of Legends | expansion-30.md |
+| "yuumi meme": https://www.pinterest.com/pin/691161874085651482/ | LL22 | Yuumi Bám Đồng Đội | League of Legends | expansion-30.md |
+| "T1 Faker - Unkillable Demon King": https://www.pinterest.com/pin/915075218031751381/ | LL-E1 | Faker, Quỷ Vương Bất Tử | League of Legends | expansion-30.md |
+| Cúp Summoner (Worlds): https://www.pinterest.com/pin/456130268524496073/ | LL-E2 | Đội Hình Năm Vai | League of Legends | expansion-30.md |
+| "I Stole The Elder Drake!" *(khớp lỏng)*: https://www.pinterest.com/pin/1009650810183081274/ | LL-E3 | Rồng Ngàn Tuổi | League of Legends | expansion-30.md |
+| Cướp Baron Nashor: https://www.pinterest.com/pin/853995148083151067/ | LL-E4 | Baron Nashor | League of Legends | expansion-30.md |
+| "The Summoners' Cup - LoL World Championship": https://www.pinterest.com/pin/22377329372193528/ | LL-E5 | Cúp Summoner | League of Legends | expansion-30.md |
+| Rank "Silver" bị cộng đồng trêu là nơi tụ tập của người chơi gà [C1][KĐ] | CS1 | Rank Bạc Đoàn Kết | CS | expansion-31.md |
+| Meme "P90 rush", người chơi ôm súng P90 chạy thẳng vào địch [KĐ] | CS2 | Thằng Bạn Cầm P90 Chạy Thẳng | CS | expansion-31.md |
+| Ngồi xuống đứng lên liên tục "chiến thuật" [KĐ] | CS3 | Tactical Crouch | CS | expansion-31.md |
+| "One deag": hạ địch bằng một phát Desert Eagle [KĐ] | CS4 | Một Phát Deagle | CS | expansion-31.md |
+| Câu hô "Ok let's go" đầu round [KĐ] | CS5 | Ok Let's Go | CS | expansion-31.md |
+| Bot chỉ đứng yên ở điểm hồi sinh [KĐ] | CS6 | Bot Đứng Im Ở Spawn | CS | expansion-31.md |
+| "Smurf": người giỏi tạo nick mới chơi ở rank thấp [KĐ] | CS7 | Smurf Ở Rank Bạc | CS | expansion-31.md |
+| Giữ Shift để đi không phát tiếng bước chân [KĐ] | CS8 | Đi Bộ Bằng Shift | CS | expansion-31.md |
+| Những pha bắn không ngắm của tuyển thủ kennyS [KĐ]. *Chỉ dùng khoảnh khắc đẹp.* | CS9 | kennyS No-Scope | CS | expansion-31.md |
+| Rank cao nhất của CS:GO [KĐ] | CS10 | Global Elite | CS | expansion-31.md |
+| Map Dust 2, biểu tượng của dòng game [KĐ] | CS11 | Dust 2 | CS | expansion-31.md |
+| Round tiết kiệm, không mua súng [KĐ] | CS12 | Eco Round | CS | expansion-31.md |
+| Round mua đủ đồ [KĐ] | CS13 | Full Buy | CS | expansion-31.md |
+| Skin dao hiếm được bán với giá cực cao [C3][KĐ] | CS14 | Skin Dao Giá Bằng Một Căn Nhà | CS | expansion-31.md |
+| Trào lưu quay video mở hòm skin, cầu ra dao [C3] | CS15 | Mở Case: Knife Pls | CS | expansion-31.md |
+| Tiếng "headshot" khi bắn trúng đầu [KĐ] | CS16 | Headshot! | CS | expansion-31.md |
+| Câu báo ném lựu đạn trong game [KĐ] | CS17 | Fire In The Hole! | CS | expansion-31.md |
+| "Ninja defuse": lén gỡ bom ngay giữa vòng vây [KĐ] | CS18 | Ninja Defuse | CS | expansion-31.md |
+| Hệ thống chống gian lận cấm vĩnh viễn tài khoản hack [KĐ] | CS19 | VAC Ban | CS | expansion-31.md |
+| Pha "Olofboost" ở DreamHack Winter 2014 và câu meme "Fnatic manager here, please delete this" [C2] | CS20 | Fnatic Manager Here, Please Delete This | CS | expansion-31.md |
+| Đội hình 5 người của một team [KĐ] | CS-E1 | Đội Hình 5 Người | CS | expansion-31.md |
+| Câu thông báo phe CT thắng round [KĐ] | CS-E2 | Counter-Terrorists Win | CS | expansion-31.md |
+| Câu thông báo phe T thắng round [KĐ] | CS-E3 | Terrorists Win | CS | expansion-31.md |
+| Tuyển thủ s1mple, thường được cộng đồng gọi là "GOAT" [KĐ]. *Chỉ dùng danh hiệu khen.* | CS-E4 | s1mple — GOAT | CS | expansion-31.md |
+| Kiểu hack quay tròn bắn mọi hướng [KĐ]. *Lá đùa chuyện hack bị phạt, không cổ vũ hack.* | CS-E5 | Spinbot 360 Độ | CS | expansion-31.md |
+| Câu đùa "we're punching trees over here", việc đầu tiên khi vào game [M1] | MN1 | Đấm Cây | Minecraft Ngày & Đêm | expansion-32.md |
+| Kinh nghiệm sống sót đêm đầu tiên [KĐ] | MN2 | Đêm Đầu Tiên | Minecraft Ngày & Đêm | expansion-32.md |
+| Mob đêm bốc cháy dưới mặt trời [KĐ] | MN3 | Ban Ngày | Minecraft Ngày & Đêm | expansion-32.md |
+| Mob xuất hiện khi trời tối [KĐ] | MN4 | Ban Đêm | Minecraft Ngày & Đêm | expansion-32.md |
+| Zombie đập cửa lúc nửa đêm [KĐ] | MN5 | Zombie Gõ Cửa | Minecraft Ngày & Đêm | expansion-32.md |
+| Meme skeleton bắn trúng từ rất xa [KĐ] | MN6 | Skeleton Bắn Như Aimbot | Minecraft Ngày & Đêm | expansion-32.md |
+| Phantom xuất hiện khi người chơi lâu không ngủ [KĐ] | MN7 | Phantom Vì Không Chịu Ngủ | Minecraft Ngày & Đêm | expansion-32.md |
+| Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ] | MN8 | Chết Vì Cát Rơi | Minecraft Ngày & Đêm | expansion-32.md |
+| Nỗi đau rơi vào lava mất sạch đồ [KĐ] | MN9 | Rơi Vào Lava Mất Hết Đồ | Minecraft Ngày & Đêm | expansion-32.md |
+| Ngủ trên giường trong Nether thì giường phát nổ [KĐ] | MN10 | Giường Nổ Trong Nether | Minecraft Ngày & Đêm | expansion-32.md |
+| Khối sculk phát hiện rung động [KĐ] | MN11 | Cảm Biến Sculk | Minecraft Ngày & Đêm | expansion-32.md |
+| Khung cổng obsidian [KĐ] | MN12 | Cổng Nether | Minecraft Ngày & Đêm | expansion-32.md |
+| Warden mù, đánh theo tiếng động [KĐ] | MN13 | Warden | Minecraft Ngày & Đêm | expansion-32.md |
+| Ghast khóc ở Nether [KĐ] | MN14 | Ghast Khóc | Minecraft Ngày & Đêm | expansion-32.md |
+| Trào lưu speedrun Minecraft nổi cùng các YouTuber Minecraft 2020 [M3] | MN15 | Speedrun Any% | Minecraft Ngày & Đêm | expansion-32.md |
+| Server 2b2t nổi tiếng không luật lệ [KĐ] | MN16 | 2b2t — Server Không Luật Lệ | Minecraft Ngày & Đêm | expansion-32.md |
+| Máy redstone của người chơi [KĐ] | MN17 | Mạch Redstone | Minecraft Ngày & Đêm | expansion-32.md |
+| Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] | MN18 | Alex | Minecraft Ngày & Đêm | expansion-32.md |
+| Mob Sniffer đánh hơi hạt giống cổ [KĐ] | MN19 | Sniffer Đánh Hơi | Minecraft Ngày & Đêm | expansion-32.md |
+| Lò nung quặng [KĐ] | MN20 | Lò Nung | Minecraft Ngày & Đêm | expansion-32.md |
+| Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] | MN21 | Chết Mất Hết Đồ | Minecraft Ngày & Đêm | expansion-32.md |
+| Làng dân trong Minecraft [KĐ] | MN-E1 | Ngôi Làng | Minecraft Ngày & Đêm | expansion-32.md |
+| Sự kiện Raid cướp làng [KĐ] | MN-E2 | Raid Cướp Làng | Minecraft Ngày & Đêm | expansion-32.md |
+| Nether Fortress [KĐ] | MN-E3 | Pháo Đài Nether | Minecraft Ngày & Đêm | expansion-32.md |
+| Danh tiếng server lâu đời nhất 2b2t [KĐ] | MN-E4 | Server Lâu Đời Nhất | Minecraft Ngày & Đêm | expansion-32.md |
+| Trào lưu speedrun [M3] | MN-E5 | Speedrunner | Minecraft Ngày & Đêm | expansion-32.md |

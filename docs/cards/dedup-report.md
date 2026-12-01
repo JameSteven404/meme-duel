@@ -609,6 +609,27 @@ Registry đủ 1233 lá, 1233 id khác nhau. Chưa quét: `expansion-29.md` và 
 
 **Còn mở 7 cặp: 100–103 (Truyện Tranh), 113–115 (Streamer).**
 
+## Lượt 29 — expansion-30 League of Legends (27 lá, b5d914c), expansion-31 CS (25 lá), expansion-32 Minecraft Ngày & Đêm (26 lá)
+
+Registry đủ 1311 lá, 1311 id khác nhau. Chưa quét: `expansion-29.md` (chưa commit).
+
+**Cập nhật sau lượt 28** (35d8a9f, 657566f, f3df2c0):
+- **Đóng cặp 115:** GS13 nay trả 500 LP, đã có chi phí.
+- Cặp 113 và 114: GS4 và GS5 chưa đổi, vẫn mở.
+- GS-E2 chỉ còn khoá tới hết lượt này.
+- MC20 đổi tên thành "Trộm Brainrot Về Căn Cứ" (đã cập nhật registry). MC20 còn cho chiếm quyền tới End Phase, một mẫu đã lặp nhiều trong kho, nhưng chỉ nhắm quái Brainrot: mức thấp.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 116 | MN9 Rơi Vào Lava Mất Hết Đồ | MN21 Chết Mất Hết Đồ | b (tên gần trùng, cùng meme "chết là mất đồ" trong cùng một file) | Giữ meme đồ biến mất sau 5 phút, đổi tên thành "Chạy Về Nhặt Đồ Trong 5 Phút". Giữ hiệu ứng | nhẹ | card-expansion (32) |
+| 117 | LL12 Code Mì Ống Của Riot | LL14 Server Việt Nam | c (Duy trì: lần đầu mỗi lượt có hiệu ứng thì tung xu, sấp là mất hiệu ứng; cùng một file) | Giữ meme lag: "Trong mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công (lag, bấm không kịp)". Giữ tag liên kết Streamer | nhẹ | phiên giữ số 30 |
+
+**Mức thấp, giữ được:** LL2 có vế "không bị chọn làm mục tiêu tấn công khi có quái khác" giống CS8; LL7 với TB18 (đối thủ kích hoạt thì mất máu); LL3 cùng kiểu đùa KDA tệ với GS3 và 5B29 nhưng là ba meme khác nhau; LL18 và GS2 cùng tướng Lee Sin, khác pha; MN9 là bản Phép Nhanh không điều kiện của kiểu "phá quái đang tấn công" (so PT5 chỉ phá quái từ 1900 ATK trở xuống), nên nhắn cân bằng; MN15 và MN-E5 cùng meme speedrun trong một hệ; CS-E4 và HY8 cùng chữ "GOAT".
+
+**CS so với 500BRO:** đọc cột "Meme gốc", không thấy dùng lại meme đã có ở expansion-14. CS18 gỡ C4 là liên kết có ghi rõ. Bốn tên trùng một phần do script báo đều vô hại (xem lịch sử lệnh): chỉ là lá tiến hoá hoặc từ chung.
+
+**Còn mở 8 cặp: 100–103 (Truyện Tranh), 113–114 (Streamer), 116 (Minecraft 32), 117 (LoL).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
