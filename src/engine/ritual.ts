@@ -1,0 +1,94 @@
+import type { ActionDef } from '../cards/schema';
+import type { EffectCtx } from './effects/actions';
+import { defOf, matches } from './effects/filter';
+import type { GameEvent, GameState, PlayerId, Prompt } from './types';
+import { freeSummonZones, moveCard, zoneCode } from './zones';
+
+export type RitualSpec = NonNullable<ActionDef['ritual']>;
+
+// shortcut: cắt số tổ hợp vật tế (mộ đầy quái 1 sao làm số tổ hợp bùng nổ); tổ hợp quá mốc không chọn được, nâng khi có lá cần.
+const MAX_SETS = 1000;
+
+const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
+
+/**
+ * Quái Ritual trên tay p có ritualSpell === spellId, khớp spec.filter, cùng các tổ hợp vật tế hợp lệ.
+ * Vật tế: quái trong tributeZones (cộng mộ nếu banishFromGy), trừ chính quái Ritual đó.
+ * atLeast: tổng sao ≥ sao quái và không tế thừa (bỏ bất kỳ vật tế nào thì thiếu sao); exact: tổng sao = sao quái.
+ * Ritual chỉ vào MMZ (freeSummonZones(..., false)): hết ô trống thì tổ hợp phải có vật tế đang ở MMZ.
+ */
+export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spellId: string): { monster: number; tributeSets: number[][] }[] {
+  const zones = [...(spec.tributeZones ?? ['hand', 'mmz', 'emz']), ...(spec.banishFromGy ? ['gy'] : [])];
+  const pool = Object.values(s.cards)
+    .filter(c => c.controller === p && zones.includes(c.zone) && defOf(s, c.uid).kind === 'monster' && lv(s, c.uid) > 0).map(c => c.uid);
+  const free = freeSummonZones(s, p, false).length > 0;
+  return s.players[p].hand.flatMap(monster => {
+    const def = defOf(s, monster);
+    if (def.monsterType !== 'ritual' || def.ritualSpell !== spellId || !matches(s, p, monster, spec.filter ?? {})) return [];
+    const need = def.level ?? 0;
+    const xs = pool.filter(u => u !== monster);
+    const tributeSets: number[][] = [];
+    // Dừng mở rộng khi đã đủ sao: thêm nữa thì là tế thừa (atLeast) hoặc vượt (exact).
+    const go = (start: number, cur: number[], sum: number) => {
+      if (tributeSets.length >= MAX_SETS) return;
+      if (sum >= need) {
+        const ok = spec.levelMode === 'exact' ? sum === need : cur.every(u => sum - lv(s, u) < need);
+        if (ok && (free || cur.some(u => s.cards[u].zone === 'mmz'))) tributeSets.push(cur);
+        return;
+      }
+      for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]], sum + lv(s, xs[i]));
+    };
+    go(0, [], 0);
+    return tributeSets.length ? [{ monster, tributeSets }] : [];
+  });
+}
+
+/**
+ * Action ritualSummon, chạy lại mỗi lần resolveChain tiếp tục sau một prompt (s.resolving.pick giữ các lựa chọn):
+ * chọn quái → chọn tổ hợp vật tế → vật tế trên tay/sân vào mộ, trong mộ bị loại bỏ → chọn ô (nếu > 1) → quái lên sân ngửa thế công.
+ */
+export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameEvent[] {
+  const p = ctx.controller;
+  const spellId = defOf(s, ctx.source).id;
+  const pick = ((s.resolving ??= { action: 0, events: [], cleanup: [] }).pick ??= {});
+  const ask = (kind: Prompt['kind'], options: number[], n = 1, context?: unknown): GameEvent[] => {
+    s.prompt = { id: s.nextUid++, player: p, kind, options, min: n, max: n, context };
+    return [];
+  };
+  if (pick.monster === undefined) {
+    const opts = ritualOptions(s, p, spec, spellId);
+    if (!opts.length) { s.log.push('Không đủ vật tế để Nghi lễ.'); return []; }
+    return ask('ritualMonster', opts.map(o => o.monster));
+  }
+  const m = pick.monster;
+  if (!pick.materials) {
+    const sets = ritualOptions(s, p, spec, spellId).find(o => o.monster === m)!.tributeSets;
+    // Tổ hợp dài ngắn khác nhau: min/max theo độ dài, isLegal vẫn chỉ nhận đúng một tổ hợp trong sets.
+    const lens = sets.map(x => x.length);
+    s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: [...new Set(sets.flat())].sort((a, b) => a - b),
+      min: Math.min(...lens), max: Math.max(...lens), context: { sets } };
+    return [];
+  }
+  const events: GameEvent[] = [];
+  if (!pick.sent) {
+    pick.sent = true;
+    for (const u of pick.materials) {
+      if (s.cards[u].zone === 'gy') {
+        const owner = s.cards[u].owner;
+        moveCard(s, u, 'banished', { faceUp: true });
+        events.push({ type: 'banished', player: owner, card: u, from: 'gy', reason: 'material' });
+      } else events.push(...moveCard(s, u, 'gy').map(e => (e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e)));
+    }
+    s.log.push(`Người chơi ${p + 1} tế ${pick.materials.length} vật tế.`);
+    const zones = freeSummonZones(s, p, false);
+    if (zones.length > 1) return [...events, ...ask('zone', zones.map(zoneCode))];
+    pick.zone = zoneCode(zones[0]);
+  }
+  events.push(...moveCard(s, m, 'mmz', { index: pick.zone!, faceUp: true, position: 'atk', controller: p }));
+  Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn });
+  s.players[p].specialSummonsThisTurn++;
+  s.log.push(`Người chơi ${p + 1} Triệu hồi Nghi lễ ${defOf(s, m).name}.`);
+  events.push({ type: 'summoned', player: p, card: m, from: 'hand' }, { type: 'specialSummoned', player: p, card: m, from: 'hand' },
+    { type: 'ritualSummoned', player: p, card: m, from: 'hand' });
+  return events;
+}

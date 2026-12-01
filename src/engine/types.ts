@@ -52,7 +52,7 @@ export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes'
     /** Dung hợp/Nghi lễ lúc resolve: chọn quái → chọn tổ hợp nguyên liệu (context.sets) → chọn ô (MMZ i = i, EMZ i = 5 + i). */
-    | 'fusionMonster' | 'materials' | 'zone';
+    | 'fusionMonster' | 'ritualMonster' | 'materials' | 'zone';
   options: number[]; min: number; max: number; context?: unknown;
 };
 export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;

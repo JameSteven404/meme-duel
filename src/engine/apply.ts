@@ -130,10 +130,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return events;
     }
     case 'fusionMonster':
+    case 'ritualMonster':
     case 'materials':
     case 'zone': {
       const pick = (s.resolving!.pick ??= {});
-      if (pr.kind === 'fusionMonster') pick.monster = choice[0];
+      if (pr.kind === 'fusionMonster' || pr.kind === 'ritualMonster') pick.monster = choice[0];
       else if (pr.kind === 'materials') pick.materials = choice; // isLegal đã kiểm tra là một tổ hợp hợp lệ
       else pick.zone = choice[0];
       return resumeChain(s);

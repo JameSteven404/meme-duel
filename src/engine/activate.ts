@@ -5,6 +5,7 @@ import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { candidates, defOf, isNegated, matches } from './effects/filter';
 import { fusionOptions } from './fusion';
+import { ritualOptions } from './ritual';
 import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
 
@@ -66,6 +67,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
+    // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
+    if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
     return !t || pool(s, p, uid, t, summons(eff, m)).length >= minTargets(t);
   });
 }

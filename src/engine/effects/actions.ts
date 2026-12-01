@@ -4,6 +4,7 @@ import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
+import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
@@ -275,6 +276,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'fusionSummon': {
       const afterZonePrompt = !!s.resolving?.pick?.sent; // nguyên liệu đã gửi trước prompt zone: triệu hồi vẫn cùng bước đó
       events.push(...runFusion(s, ctx, a.fusion ?? {}));
+      if (afterZonePrompt) return events;
+      break;
+    }
+    case 'ritualSummon': {
+      const afterZonePrompt = !!s.resolving?.pick?.sent; // như fusionSummon
+      events.push(...runRitual(s, ctx, a.ritual ?? { levelMode: 'atLeast' }));
       if (afterZonePrompt) return events;
       break;
     }
