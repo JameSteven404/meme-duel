@@ -27,7 +27,7 @@ Vui là chính, nhưng:
 - **Không** làm lá mà câu đùa dựa trên chủng tộc, sắc tộc hoặc chế độ nô lệ.
 - **Không** nhắm vào cá nhân bình thường (người không nổi tiếng). Meme về người nổi tiếng thì đùa vào câu nói hay khoảnh khắc đã thành meme, không bịa chuyện xấu về họ.
 - Meme về người có án tích: được dùng câu nói hoặc hình ảnh đã thành meme, nhưng **không** lấy tội danh hay nạn nhân làm trò cười, và **không** cổ vũ hành vi phạm tội.
-- **Không** đưa ảnh có bản quyền vào repo. Chỉ ghi tên hoặc mô tả meme gốc.
+- Ảnh meme đặt ở `public/cards/<id-lá>.webp` (WebP, rộng 840px, ≤250KB), và **phải ghi nguồn** trong `public/cards/CREDITS.md`. Dự án phi lợi nhuận, dùng ảnh ở mức meme chế; nếu chủ sở hữu yêu cầu gỡ ảnh nào thì sẽ gỡ ngay. Không đưa ảnh khiêu dâm, ảnh máu me thật, hay ảnh của người bình thường không nổi tiếng.
 
 PR vi phạm các quy tắc trên sẽ được nhờ sửa, hoặc bị đóng.
 

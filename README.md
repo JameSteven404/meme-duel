@@ -37,7 +37,7 @@ npx vite build --config vite.pages.config.ts    # build bản chơi thử
 ## Lưu ý về nội dung
 
 - Game có hài đen và cà khịa. Đây là meme, nhưng cũng đừng quá đà, xem quy tắc nội dung trong CONTRIBUTING.
-- Ảnh meme **không** có trong repo. Mỗi lá chỉ ghi tên meme gốc, và người chơi tự gắn ảnh.
+- Ảnh meme nằm trong `public/cards/`, nguồn ghi ở `public/cards/CREDITS.md`.
 - Tên và nhân vật thuộc bản quyền của chủ sở hữu (Konami, các hãng phim, hoạt hình…) chỉ được nhắc tới ở mức meme chế, không dùng cho mục đích thương mại. Nếu bạn là chủ sở hữu và muốn gỡ một lá nào đó, hãy mở issue, chúng mình sẽ gỡ.
 - Dự án không liên quan tới, và không được Konami hay Yu-Gi-Oh! bảo trợ.
 
