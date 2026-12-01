@@ -37,8 +37,11 @@ function detach(s: GameState, uid: number): void {
   if (i >= 0) arr.splice(i, 1);
 }
 
+// shortcut: Phép/Bẫy không chỉ định ô tự lấp ô giữa trước, ô Pendulum (0, 4) sau cùng; nâng thành prompt chọn ô khi UI cần.
+const STZ_ORDER = [1, 2, 3, 0, 4];
+
 function slot(arr: (number | null)[], index: number | undefined, zone: Zone): number {
-  const i = index ?? arr.indexOf(null);
+  const i = index ?? (zone === 'stz' ? STZ_ORDER.find(j => arr[j] === null) ?? -1 : arr.indexOf(null));
   if (i < 0 || arr[i] !== null) throw new Error(`Ô ${zone}${index === undefined ? '' : ' ' + index} không còn chỗ trống.`);
   return i;
 }

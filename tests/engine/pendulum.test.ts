@@ -161,3 +161,13 @@ test('viewFor đối thủ thấy lá Pendulum ngửa trong Extra Deck, không t
   expect(v.cards[up]).toMatchObject({ defId: 'quay-xe', faceUp: true });
   expect(v.cards[down]).toEqual({ uid: down, hidden: true });
 });
+
+test('úp Phép/Bẫy lấp ô 1, 2, 3 trước, ô Pendulum 0 và 4 sau cùng: vẫn đặt được Scale', () => {
+  let s = scenario({ p0: { hand: ['ai-hoi-trap', 'block', 'khau-nghiep', 'quay-xe', 'toi-cong-chuyen'] } });
+  const st = [0, 1, 2].map(i => uid(s, 0, 'hand', i));
+  for (const u of st) s = act(s, 0, { type: 'setSpellTrap', uid: u });
+  expect(s.players[0].stz).toEqual([null, ...st, null]);
+  const [qx, tcc] = [uid(s, 0, 'hand', 0), uid(s, 0, 'hand', 1)];
+  expect(legalActions(s, 0)).toContainEqual({ type: 'placePendulum', uid: qx, index: 0 });
+  expect(legalActions(s, 0)).toContainEqual({ type: 'placePendulum', uid: tcc, index: 4 });
+});
