@@ -157,6 +157,10 @@ Như vậy cả 19 cặp lượt 1 và cặp 35 đã đóng. Các mục "còn m�
 
 So với toàn kho, tổng 355 lá, 355 id khác nhau. Script: không có tên trùng y hệt (ngoài CK-01 / TL-E1 khác nhau ở ":)").
 
+**Trạng thái: đã đóng cả 4 cặp 36–39 (commit 8cff8bf).** Đã đọc diff, khớp đề xuất, không thấy cặp trùng mới. `expansion-01.md` đã hết tên cũ ở dòng 242; CP2 đã viết rõ người kích hoạt. Meme gốc và tên lá không đổi nên registry giữ nguyên. Bảng bên dưới giữ làm lịch sử.
+
+Hiện không còn cặp trùng lá nào mở trong kho 355 lá. Hai việc không phải trùng lặp (tên Brainrot cũ trong `docs/balance`, dẫn sai file trong `card-list-v1.md`) đã báo balance, chưa kiểm lại.
+
 - **Brainrot:** không lập hệ thứ hai; BR-01…BR-11 đổi sang tên gốc ngay trên lá cũ. 6 nhân vật mới không trùng nhân vật nào đã có.
 - **Meme quốc tế đã có** (Uno Reverse, Doge/Cheems, Trollface, This is fine, Stonks, Rickroll, It's over 9000, To be continued, Coffin dance): không thấy bị làm lại dưới tên nhân vật khác.
 - **Sót tên cũ:** `expansion-01.md` dòng 242 còn "Cây Mũi To" (phải là Brr Brr Patapim). `docs/balance/score-expansion.mjs` và `scores-expansion.md` còn 11 tên Brainrot cũ.
