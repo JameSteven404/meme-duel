@@ -3,7 +3,7 @@
 import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
 import './play.css';
-import { renderCard, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
+import { renderCard, fitCards, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
 import { describeCard } from '../src/cards/describe';
 import type { CardDef } from '../src/cards/schema';
 import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
@@ -165,7 +165,7 @@ function renderBoard(): void {
   for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
   board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
 }
-addEventListener('resize', () => shown && renderBoard());
+addEventListener('resize', () => { if (shown) renderBoard(); fitCards(); });
 
 function renderHands(): void {
   const hand = v().players[ME].hand;
@@ -488,6 +488,7 @@ function ask(q: Ask): void {
   if (q.min === 0) chosen = [];
   sync();
   if (!dlg.open) dlg.showModal();
+  fitCards(dlg); // lá trong dialog chỉ đo được kích thước sau khi dialog hiện
 }
 ($('choice') as HTMLDialogElement).addEventListener('cancel', (e) => e.preventDefault()); // Esc không đóng prompt bắt buộc
 
@@ -605,6 +606,7 @@ function openPile(key: string): void {
       : [h(`<p>${list.length ? `${list.length} lá, không xem được.` : 'Trống.'}</p>`)]),
   );
   ($('prompt-pile') as HTMLDialogElement).showModal();
+  fitCards($('prompt-pile'));
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.onclick = () => b.closest('dialog')!.close();
 
