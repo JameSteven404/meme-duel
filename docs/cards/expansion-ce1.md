@@ -100,7 +100,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-F1-2 | Valtteri, It's James | Phép Thường | — | Chọn 1 quái F1 của bạn: tới hết lượt kế tiếp của đối thủ, nó không bị phá bởi hiệu ứng, nhưng ATK của nó không thể cao hơn quái F1 có ATK cao nhất khác của bạn ("lệnh đội"). | Câu radio "Valtteri, it's James" [KĐ] |
 | CE1-F1-3 | Honey Badger | Q | L4 1500/1300 | Khi lá này bị tấn công: lá này +1000 ATK tới hết Damage Step. | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] |
 | CE1-F1-4 | Rain Master | Phép Sân | — | Quái F1 +200 ATK. Lốp Cứng trên sân bạn được tính là cả Lốp Mềm (nhận thêm +300 ATK, không bị mòn). 1 lần/lượt: thêm 1 lá "Lốp…" từ mộ lên tay. | Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] |
-| CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Chọn 1 quái F1 của bạn: bỏ hết counter Vòng trên các Phép "Lốp…" nó đang mang ("thay lốp mới"); lượt này nó +300 ATK. | Kỷ lục pit stop dưới 2 giây [KĐ] |
+| CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Chọn 1 quái F1 của bạn: bỏ hết counter Vòng trên các Phép "Lốp…" nó đang mang ("thay lốp mới"); lượt này nó +600 ATK. | Kỷ lục pit stop dưới 2 giây [KĐ] |
 | CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 1700 ←→ | 2 quái F1. Khi một quái F1 ở ô mũi tên chỉ tới bị phá: thêm 1 quái F1 từ mộ lên tay ("đồng đội"). | Mỗi đội có hai tay đua [KĐ] |
 
 ## VTuber (`vtuber`)
