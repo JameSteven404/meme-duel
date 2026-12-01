@@ -1,0 +1,210 @@
+/// <reference types="vite/client" />
+// Trang Kho bài: mọi lá + mọi hệ, đọc thẳng từ docs/ lúc build (thêm file expansion mới là trang tự cập nhật).
+import { mountNav, h } from './shared';
+import './catalog.css';
+import { renderCard, kindLabel, isExtraDeck } from '../src/ui/card';
+import { buildCatalog, RARITIES, type Rarity } from '../src/ui/gacha/catalog';
+import { parseCatalog, slug, type CatCard, type CatSystem } from './data/catalog-md';
+
+mountNav();
+
+// ---- nạp dữ liệu ----
+const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const files = Object.entries(mdFiles)
+  .map(([path, md]) => ({ file: path.replace('../', ''), md }))
+  // card-list-v1 trước, rồi expansion theo số: bản sau đè bản trước khi trùng tên
+  .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true })));
+const { systems, cards, problems, overridden } = parseCatalog(files);
+
+// độ hiếm: lấy từ mô hình gacha (src/ui/gacha), so theo tên
+const rarityByName = new Map<string, Rarity>();
+for (const g of buildCatalog(files.map((f) => ({ set: f.file, md: f.md })))) rarityByName.set(slug(g.name), g.rarity);
+
+// ảnh: chỉ biết danh sách file có sẵn lúc build; ảnh phục vụ từ public/ (không nhân bản vào bundle)
+// shortcut: glob không eager vẫn sinh vài chunk nhỏ khi có ảnh; nếu ảnh nhiều, thay bằng manifest do phiên ảnh sinh.
+const imageIds = new Set(Object.keys(import.meta.glob('../public/cards/*.webp')).map((p) => p.split('/').pop()!.replace(/\.webp$/, '')));
+for (const c of cards) if (imageIds.has(c.id)) c.image = `${import.meta.env.BASE_URL}cards/${c.id}.webp`;
+
+const sysByKey = new Map(systems.map((s) => [s.key, s]));
+const rarity = (c: CatCard) => rarityByName.get(c.id);
+const REPO = 'https://github.com/JameSteven404/meme-duel/blob/main/';
+const shortFile = (f: string) => f.replace(/^docs\/(cards\/)?/, '').replace(/\.md$/, '');
+
+// ---- trạng thái lọc (giữ trong URL để chia sẻ được) ----
+const params = new URLSearchParams(location.search);
+const filter = { q: params.get('q') ?? '', sys: params.get('he') ?? '', kind: params.get('loai') ?? '', rar: params.get('hiem') ?? '' };
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+
+function saveUrl(): void {
+  const p = new URLSearchParams();
+  if (filter.q) p.set('q', filter.q);
+  if (filter.sys) p.set('he', filter.sys);
+  if (filter.kind) p.set('loai', filter.kind);
+  if (filter.rar) p.set('hiem', filter.rar);
+  history.replaceState(null, '', `${location.pathname}${p.size ? `?${p}` : ''}`);
+}
+
+// ---- tìm kiếm ----
+const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+const plain = (c: CatCard) => [c.name, c.meme, c.text, c.pendulumText, c.flavor].filter(Boolean).join(' ').toLowerCase();
+const exactHay = new Map(cards.map((c) => [c, plain(c)]));
+const foldHay = new Map(cards.map((c) => [c, fold(plain(c))]));
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hasDiacritic = (s: string) => fold(s) !== s.toLowerCase();
+
+/** Khớp cả cụm, tính từ đầu một từ. Gõ có dấu → so có dấu ("hỏi" không ra "hồi"); gõ không dấu → so không dấu. */
+function queryRe(q: string): { re: RegExp; folded: boolean } {
+  const folded = !hasDiacritic(q);
+  const needle = (folded ? fold(q) : q.toLowerCase()).trim().replace(/\s+/g, ' ');
+  return { re: new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(needle)}`, 'u'), folded };
+}
+let currentQuery: ReturnType<typeof queryRe> | null = null;
+
+function matches(c: CatCard): boolean {
+  if (filter.sys && c.system !== filter.sys) return false;
+  if (filter.rar && rarity(c) !== filter.rar) return false;
+  if (filter.kind === 'extra' && !isExtraDeck(c)) return false;
+  if (filter.kind === 'main-monster' && (c.kind !== 'monster' || isExtraDeck(c))) return false;
+  if ((filter.kind === 'spell' || filter.kind === 'trap') && c.kind !== filter.kind) return false;
+  if (currentQuery) {
+    const { re, folded } = currentQuery;
+    if (!re.test((folded ? foldHay : exactHay).get(c)!)) return false;
+  }
+  return true;
+}
+
+// ---- phần đầu ----
+const extraCount = (list: CatCard[]) => list.filter(isExtraDeck).length;
+$('stats').innerHTML = `
+  <div class="stat"><b>${cards.length}</b> lá</div>
+  <div class="stat"><b>${systems.filter((s) => s.key !== 'trung-lap').length}</b> hệ</div>
+  <div class="stat"><b>${cards.length - extraCount(cards)}</b> bộ chính · <b>${extraCount(cards)}</b> Extra</div>
+  <div class="stat"><b>${files.length}</b> file nguồn</div>`;
+
+// ---- lưới hệ ----
+function sysCard(s: CatSystem): HTMLElement {
+  const list = cards.filter((c) => c.system === s.key);
+  const ex = extraCount(list);
+  const el = h<HTMLButtonElement>(`<button type="button" class="sys" aria-pressed="false">
+      <span class="sys-name"></span>
+      <span class="sys-summon"></span>
+      <span class="sys-play"></span>
+      <span class="sys-foot"><b>${list.length - ex}</b> chính · <b>${ex}</b> Extra <i></i></span>
+    </button>`);
+  el.dataset.key = s.key;
+  el.querySelector('.sys-name')!.textContent = s.name;
+  el.querySelector('.sys-summon')!.textContent = s.summon ?? '';
+  el.querySelector('.sys-play')!.textContent = s.playstyle ?? '';
+  el.querySelector('.sys-foot i')!.textContent = shortFile(s.file);
+  el.onclick = () => {
+    filter.sys = filter.sys === s.key ? '' : s.key;
+    sync();
+    $('cards-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  return el;
+}
+$('systems').replaceChildren(...systems.map(sysCard));
+
+// ---- bộ lọc ----
+const fSys = $<HTMLSelectElement>('f-sys');
+for (const s of systems) fSys.append(new Option(s.name, s.key));
+const fRar = $<HTMLSelectElement>('f-rar');
+if (rarityByName.size) for (const r of RARITIES) fRar.append(new Option(r, r));
+else fRar.hidden = true;
+
+// ---- lưới lá: vẽ một lần, lọc bằng hidden (nhanh hơn vẽ lại 800 lá) ----
+const cardEls = new Map<CatCard, HTMLElement>();
+const grid = $('cards');
+for (const c of cards) {
+  const r = rarity(c);
+  const item = h<HTMLButtonElement>(`<button type="button" class="cat-card">${r ? `<span class="rar rar--${r}">${r}</span>` : ''}</button>`);
+  item.prepend(renderCard(c, { size: 'md' }));
+  item.setAttribute('aria-label', `${c.name}, ${kindLabel(c)}${r ? `, độ hiếm ${r}` : ''}. Mở chi tiết.`);
+  item.onclick = () => openDetail(c);
+  cardEls.set(c, item);
+  grid.append(item);
+}
+
+function sync(): void {
+  $<HTMLInputElement>('q').value = filter.q;
+  fSys.value = filter.sys;
+  $<HTMLSelectElement>('f-kind').value = filter.kind;
+  fRar.value = filter.rar;
+  currentQuery = filter.q.trim() ? queryRe(filter.q) : null;
+  let shown = 0;
+  for (const [c, el] of cardEls) {
+    const ok = matches(c);
+    el.hidden = !ok;
+    if (ok) shown++;
+  }
+  $('count').textContent = `Hiện ${shown} / ${cards.length} lá`;
+  $('empty').hidden = shown > 0;
+  document.querySelectorAll<HTMLElement>('.sys').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.key === filter.sys)));
+  saveUrl();
+}
+
+let qTimer = 0;
+$<HTMLInputElement>('q').oninput = (e) => {
+  clearTimeout(qTimer);
+  qTimer = window.setTimeout(() => ((filter.q = (e.target as HTMLInputElement).value), sync()), 120);
+};
+fSys.onchange = () => ((filter.sys = fSys.value), sync());
+$<HTMLSelectElement>('f-kind').onchange = (e) => ((filter.kind = (e.target as HTMLSelectElement).value), sync());
+fRar.onchange = () => ((filter.rar = fRar.value), sync());
+const reset = () => ((filter.q = filter.sys = filter.kind = filter.rar = ''), sync());
+$('reset').onclick = reset;
+$('reset2').onclick = reset;
+
+// ---- chi tiết ----
+const dlg = $<HTMLDialogElement>('detail');
+function openDetail(c: CatCard): void {
+  const s = sysByKey.get(c.system);
+  const r = rarity(c);
+  $('d-card').replaceChildren(renderCard(c, { size: 'lg' }));
+  $('d-name').textContent = c.name;
+  const stats =
+    c.kind !== 'monster' ? '' : c.monsterType === 'link' ? `ATK ${c.atk} · LINK-${c.linkRating}` : `${c.monsterType === 'xyz' ? 'Hạng' : 'Sao'} ${c.rank ?? c.level} · ATK ${c.atk ?? '?'} / DEF ${c.def ?? '?'}`;
+  const parts = [kindLabel(c), stats, s ? `Hệ ${s.name}` : '', `#${c.code} · ${shortFile(c.file)}`, r ? `Độ hiếm ${r}` : ''].filter(Boolean);
+  $('d-meta').replaceChildren(
+    ...parts.map((p) => {
+      const sp = document.createElement('span');
+      sp.textContent = p;
+      return sp;
+    }),
+  );
+  $('d-pend').hidden = !c.pendulumText;
+  $('d-pend').textContent = c.pendulumText ? `Pendulum (Scale ${c.pendulumScale}): ${c.pendulumText}` : '';
+  $('d-text').textContent = c.text ?? c.flavor ?? '';
+  $('d-meme').hidden = !c.meme;
+  $('d-meme').textContent = c.meme ? `Meme gốc: ${c.meme}` : '';
+  $('d-src').innerHTML = `Nguồn: <a target="_blank" rel="noopener"></a>`;
+  const a = $('d-src').querySelector('a')!;
+  a.href = REPO + c.file;
+  a.textContent = c.file;
+  dlg.showModal();
+}
+dlg.querySelector<HTMLButtonElement>('[data-close]')!.onclick = () => dlg.close();
+dlg.addEventListener('click', (e) => e.target === dlg && dlg.close()); // bấm ra ngoài để đóng
+
+// ---- báo dòng không đọc được ----
+if (problems.length) {
+  const box = $<HTMLDetailsElement>('problems');
+  box.hidden = false;
+  box.querySelector('summary')!.textContent = `${problems.length} dòng trong file bài không đọc được (để soát lại markdown)`;
+  box.querySelector('ul')!.replaceChildren(
+    ...problems.map((p) => {
+      const li = h(`<li><code></code> <span></span><br><small></small></li>`);
+      li.querySelector('code')!.textContent = `${p.file}${p.line ? `:${p.line}` : ''}`;
+      li.querySelector('span')!.textContent = p.why;
+      li.querySelector('small')!.textContent = p.text;
+      return li;
+    }),
+  );
+}
+
+sync();
+Object.assign(window, { __catalog: { cards: cards.length, systems: systems.length, problems, overridden } });

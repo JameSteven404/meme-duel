@@ -3,6 +3,7 @@ import './base.css';
 const PAGES = [
   ['index.html', 'Mục lục + bảng mẫu'],
   ['home.html', 'Trang chủ'],
+  ['catalog.html', 'Kho bài'],
   ['qa.html', 'Kiểm tra'],
   ['duel.html', 'Trận đấu'],
   ['deck.html', 'Xây bộ'],

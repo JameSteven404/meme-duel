@@ -30,21 +30,24 @@ function parse(md: string): Map<string, CardText> {
     const name = cells[nameCol];
     const eff = cells[effCol];
     if (!name || eff === undefined) continue;
-    const entry: CardText = {};
-    // quái không hiệu ứng: "*(Không hiệu ứng.)* "Câu đùa"" → câu đùa; "*(Mảnh phong ấn.)*" → chính chú thích đó
-    const flavor = /^\*\(([^)]*)\)\*\s*(.*)$/u.exec(eff);
-    if (flavor) entry.flavor = clean(flavor[2] || `(${flavor[1]})`).replace(/^"|"$/g, '');
-    else {
-      // "**Pendulum** (…): A. **Quái:** B"  /  "**Pendulum:** A. **Quái** (Nhanh…): B"
-      const pend = /\*\*Pendulum:?\*\*:?\s*(.*?)\s*(?=\*\*Quái|$)/u.exec(eff);
-      const mon = /\*\*Quái:?\*\*:?\s*(.*)$/u.exec(eff);
-      if (pend) entry.pendulumText = clean(pend[1]!);
-      // có ô Pendulum: chữ quái là phần sau "Quái:"; không có: giữ cả câu (kể cả điều kiện đứng trước "Quái:")
-      entry.text = clean(pend ? (mon?.[1] ?? '') : eff.replace(/\*\*Quái:?\*\*:?/u, '')) || undefined;
-    }
-    out.set(nameKey(name), entry);
+    out.set(nameKey(name), splitEffect(eff));
   }
   return out;
+}
+
+/** Ô "Hiệu ứng" trong bảng markdown → chữ quái / chữ Pendulum / câu đùa. Dùng chung với trang catalog. */
+export function splitEffect(eff: string): CardText {
+  // quái không hiệu ứng: "*(Không hiệu ứng.)* "Câu đùa"" → câu đùa; "*(Mảnh phong ấn.)*" → chính chú thích đó
+  const flavor = /^\*\(([^)]*)\)\*\s*(.*)$/u.exec(eff);
+  if (flavor) return { flavor: clean(flavor[2] || `(${flavor[1]})`).replace(/^"|"$/g, '') };
+  // "**Pendulum** (…): A. **Quái:** B"  /  "**Pendulum:** A. **Quái** (Nhanh…): B"
+  const pend = /\*\*Pendulum:?\*\*:?\s*(.*?)\s*(?=\*\*Quái|$)/u.exec(eff);
+  const mon = /\*\*Quái:?\*\*:?\s*(.*)$/u.exec(eff);
+  return {
+    pendulumText: pend ? clean(pend[1]!) || undefined : undefined,
+    // có ô Pendulum: chữ quái là phần sau "Quái:"; không có: giữ cả câu (kể cả điều kiện đứng trước "Quái:")
+    text: clean(pend ? (mon?.[1] ?? '') : eff.replace(/\*\*Quái:?\*\*:?/u, '')) || undefined,
+  };
 }
 
 export const CARD_TEXT = parse(cardListMd);

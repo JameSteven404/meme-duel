@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Kho bài</title>
+  <meta name="description" content="Toàn bộ lá và hệ của Meme Duel, đọc thẳng từ các file bài trong docs/.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="cat">
+    <header class="cat-head">
+      <h1 class="meme-title">Kho bài</h1>
+      <div class="cat-stats" id="stats" aria-live="polite"></div>
+    </header>
+
+    <section aria-labelledby="sys-h">
+      <h2 id="sys-h">Các hệ <small>bấm để lọc</small></h2>
+      <div class="sys-grid" id="systems"></div>
+    </section>
+
+    <section aria-labelledby="cards-h">
+      <div class="cat-bar">
+        <h2 id="cards-h">Lá bài</h2>
+        <input id="q" type="search" placeholder="Tìm tên, meme, hiệu ứng, mã…" aria-label="Tìm lá">
+        <select id="f-sys" aria-label="Lọc theo hệ"><option value="">Mọi hệ</option></select>
+        <select id="f-kind" aria-label="Lọc theo loại">
+          <option value="">Mọi loại</option>
+          <option value="main-monster">Quái (bộ chính)</option>
+          <option value="extra">Quái Extra Deck</option>
+          <option value="spell">Phép</option>
+          <option value="trap">Bẫy</option>
+        </select>
+        <select id="f-rar" aria-label="Lọc theo độ hiếm"><option value="">Mọi độ hiếm</option></select>
+        <button class="btn btn--sm btn--ghost" id="reset" type="button">Bỏ lọc</button>
+        <span class="cat-count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="card-grid" id="cards"></div>
+      <p class="cat-empty" id="empty" hidden>Không có lá nào khớp. <button class="btn btn--sm" type="button" id="reset2">Bỏ lọc</button></p>
+    </section>
+
+    <details class="cat-problems" id="problems" hidden>
+      <summary></summary>
+      <ul></ul>
+    </details>
+  </main>
+
+  <dialog class="cat-detail" id="detail" aria-labelledby="d-name">
+    <div class="d-body">
+      <div id="d-card"></div>
+      <div class="d-info">
+        <h3 id="d-name"></h3>
+        <div class="d-meta" id="d-meta"></div>
+        <p class="d-pend" id="d-pend" hidden></p>
+        <p class="d-text" id="d-text"></p>
+        <p class="d-meme" id="d-meme" hidden></p>
+        <p class="d-src" id="d-src"></p>
+      </div>
+    </div>
+    <div class="d-actions"><button class="btn" type="button" data-close>Đóng</button></div>
+  </dialog>
+
+  <script type="module" src="./catalog.ts"></script>
+</body>
+</html>
