@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (14 lá TN — TN7 đã gỡ ở 5dfcf58; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất đã áp ở c245517; mã CK… đổi thành CKG…), `docs/cards/expansion-09.md` (28 lá Vocaloid; đề xuất đã áp ở da831b5; VC15, VC20 chấm theo bản dedup), `docs/cards/expansion-07.md` §4 (25 lá Hệ Ngọt; đề xuất đã áp ở d303137), `docs/cards/expansion-08.md` (26 lá F1; đề xuất đã áp ở d303137), `docs/cards/expansion-13.md` (28 lá JoJo; đề xuất **chưa áp**). Thêm `docs/cards/expansion-10.md` (25 lá Chiikawa; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-11.md` (36 lá Project Sekai gồm PJ24–PJ31; đề xuất đã áp ở 803c091). Thêm `docs/cards/expansion-12.md` (đề xuất đã áp ở 8c11e34). Thêm `docs/cards/expansion-15.md` (đề xuất **chưa áp**). Thêm `docs/cards/expansion-17.md` (27 lá VTuber) và F1-22…F1-30 (đề xuất đã áp ở b730359). Thêm `docs/cards/expansion-14.md` (27 lá 500BRO; đề xuất đã áp ở 5d2e89d; counter đổi tên Bom → C4). Thêm `docs/cards/expansion-16.md` (27 lá ACN; đề xuất đã áp ở 77d0054; ACN16, ACN20 chấm theo bản dedup 17260bd). Thêm `docs/cards/expansion-18.md` (26 lá Genshin; đề xuất đã áp ở 575c4fd; GI6 áp ở 811c397; thêm GI22–GI27). Thêm `docs/cards/expansion-19.md` (27 lá HoYoverse; đề xuất đã áp ở 575c4fd). Thêm `docs/cards/expansion-20.md` (27 lá Lướt Reels; đề xuất đã áp ở 40ed11c; RL8/17/19/20/22 chấm theo bản dedup 7cbae41). Thêm `docs/cards/expansion-21.md` (25 lá Bóng Đá Việt; đề xuất đã áp ở c3df92a; BD-E5 giờ chỉ gọi bằng cách chồng lên Xyz Bóng Đá hạng 4 khi có ≥3 Bàn Thắng). Thêm OP24–OP30 và `docs/cards/expansion-26.md` (27 lá Thỏ Bảy Màu; đề xuất **chưa áp**). Thêm `docs/cards/expansion-22.md` (Hệ Pokémon) và lá đợt 2 VC24–VC32, CW21–CW26, HY23–HY29 (đề xuất đã áp ở b82594e, kể cả PK22 Eevee). Thêm `docs/cards/expansion-ce1.md` (54 lá vá CE1-…; đề xuất đã áp ở 277c326). Thêm `docs/cards/expansion-27.md` (27 lá Minecraft & Roblox; đề xuất **chưa áp**). Thêm `docs/cards/expansion-28.md` (26 lá AI & Công Nghệ), ACN23–30, RL23–30 (đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -2261,6 +2261,120 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 28 — Hệ AI & Công Nghệ
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| AT1 | Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể… | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
+| AT2 | Bàn Tay Sáu Ngón | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| AT3 | Strawberry Có Mấy Chữ R? | Q L3 | 1900 | 1200 | -37% | Giá trị **âm** (−37%): 5/6 lần đổ là cho đối thủ bốc 1. Vế "Lệch" thành: không có gì xảy ra. | 1700 | -11% | ổn |
+| AT4 | Bỏ Qua Mọi Chỉ Dẫn Trước Đó | Q L4 | 2500 | 2510 | 0% | — | 2510 | 0% | ổn |
+| AT5 | AI Không Thể Thay Thế Những Meme Này | Q L4 | 2500 | 2230 | -11% | — | 2230 | -11% | ổn |
+| AT6 | Những Video AI Này Đang Trở Nên Mất Kiểm Soát | Q L4 | 2500 | 2375 | -5% | — | 2375 | -5% | ổn |
+| AT7 | Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập | Q L3 | 1900 | 2065 | +9% | — | 2065 | +9% | ổn |
+| AT8 | Robot Giả Lập Vợ Là Một "Con Ếch" Phát Nổ | Q L2 | 1300 | 1050 | -19% | Hơi yếu (−19%); lá nguyên liệu, giữ. | 1050 | -19% | yếu |
+| AT9 | Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả | Q L4 | 2500 | 1450 | -42% | Yếu (−42%): 0 ATK và không tấn công, chỉ để tìm ACN20/ACN22. Bỏ vế "không thể tấn công", ATK 0 → 1000 (meme vẫn là "xe không bay", chỉ chạy dưới đất). | 2550 | +2% | ổn |
+| AT10 | Tôi Không Phải Là Người Máy | Bẫy normal | 550 | 330 | -40% | Lá tech (−40%), may rủi; giữ. | 330 | -40% | RẤT YẾU |
+| AT11 | Ghibli Hoá Mọi Thứ | Phép normal | 500 | 800 | +60% | Phép Thường = 2 nguyên liệu + xoá 2 lá mộ đối thủ (+60%). Chỉ dùng khi bạn điều khiển Mô hình (không nạp được cho Mô hình triệu hồi sau trong lượt). | 560 | +12% | ổn |
+| AT12 | Vibe Coding | Phép quickplay | 450 | 217 | -52% | Yếu (−52%) vì mặt 1 mất nguyên một Mô hình. Mặt 1: tháo hết nguyên liệu của Mô hình đó (thay vì phá). Vẫn −37%, lá may rủi; giữ. | 283 | -37% | RẤT YẾU |
+| AT13 | Đã Thử Tắt Đi Bật Lại Chưa? | Phép quickplay | 450 | 450 | 0% | — | 450 | 0% | ổn |
+| AT14 | Màn Hình Xanh Chết Chóc | Bẫy normal | 550 | 500 | -9% | Đối xứng; mạnh nhất khi chặn combo lượt đối thủ. −9%, ổn. | 500 | -9% | ổn |
+| AT15 | 404 Not Found | Bẫy counter | 500 | 500 | 0% | 0%, ổn: Bẫy Phản dùng 1 lần, khắc chế có chủ đích các hệ chơi mộ (Toang, Hồi sinh, Chằm Zn). Lật Kèo ít bị ảnh hưởng vì quái Pendulum về Extra Deck chứ không vào mộ. Không cần siết. | 500 | 0% | ổn |
+| AT16 | Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát | Phép field | 650 | 660 | +2% | +2%. Ghép "Biết Tuốt" (AT-E1) thành máy +1 lá/lượt: Phép Sân nạp nguyên liệu miễn phí, AT-E1 tháo ra bốc bài. Siết ở AT-E1. | 660 | +2% | ổn |
+| AT17 | Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI | Bẫy normal | 550 | 455 | -17% | Lá tech (−26%) chống Xyz; giữ. | 455 | -17% | yếu |
+| AT18 | Người Việt Và "Tác Phẩm" Phim Bằng AI Của Anh Ấy | Phép normal | 500 | 700 | +40% | Vừa gọi Xyz vừa Cào 1 (+40%). Thêm: lượt này Mô hình đó không tấn công được. | 550 | +10% | ổn |
+| AT19 | Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ | Phép continuous | 650 | 360 | -45% | Yếu (−45%): ít khi giữ được 3 nguyên liệu. Ngưỡng 3 → 2 nguyên liệu. Vẫn −22%; giữ. | 510 | -22% | yếu |
+| AT20 | Tôi Chơi Minecraft Do AI Tạo Ra | Phép normal | 500 | 590 | +18% | +18%: lá nối hệ; chấp nhận. | 590 | +18% | mạnh |
+| AT21 | AI Sợ Thì Đi Về | Phép quickplay | 450 | 325 | -28% | Lá tech (−28%); giữ. | 325 | -28% | yếu |
+| AT-E1 | Biết Tuốt | Xyz R4 | 4250 | 4140 | -3% | −3% trên giấy, nhưng Cào dữ liệu rẻ (AT2, AT11, AT16 miễn phí mỗi lượt) nên giữ ≥4 nguyên liệu dễ: thành bốc 2 mỗi lượt gần như miễn phí, kể cả đào bài cho bộ Phong Ấn. Vế bốc 2 phải **tháo 2** nguyên liệu. | 4020 | -5% | ổn |
+| AT-E2 | Máy Vẽ Sáu Ngón | Xyz R4 | 4250 | 4125 | -3% | — | 4125 | -3% | ổn |
+| AT-E3 | Ảo Giác Tự Tin | Xyz R3 | 3230 | 3200 | -1% | Chỉ đổ lại được xúc xắc; "Thuật Toán Đề Xuất" (Brainrot) chỉ áp cho lần tung 1 đồng xu nên không chọn được kết quả xúc xắc. Không có combo chọn chắc kết quả. | 3200 | -1% | ổn |
+| AT-E4 | Siêu Máy Tính Card Đồ Hoạ | Xyz R6 (hoặc lên hạng từ Mô hình R4) | 4888 | 4680 | -4% | +300/nguyên liệu không trần; lên hạng từ R4 (giữ nguyên liệu) nên rẻ; ghép "Jensen Huang…" (ACN22, +1000, miễn trả 500 LP mỗi Standby) và Cào dữ liệu là 5300+ ATK. Thêm trần: **tối đa +1500**. Lưu ý câu "không cần trả LP ở Standby" là miễn chi phí của ACN22, nên ghi rõ "chi phí Standby của lá Trang bị đó". Ngân sách tính theo đường lên hạng (R4 × 1,15) vì đó là cách gọi thật. | 4680 | -4% | ổn |
+| AT-E5 | Trợ Lý Ảo | Link-2 | 2200 | 1950 | -11% | — | 1950 | -11% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 28 — Hệ AI & Công Nghệ</summary>
+
+- **AT1** 1500/1200 · tìm 1 lá từ bộ +450
+- **AT2** 1400/1400 · Cào dữ liệu 1 +400
+- **AT3** 1000/1000 · xúc xắc: 1/6 bốc 2, 5/6 đối thủ bốc 1 ×1.5 -300
+- **AT4** 1600/800 · Nhanh: tháo 1 nguyên liệu, vô hiệu hiệu ứng quái ×1.5 +450; có Neuro-sama: miễn chi phí ×0.2 +60
+- **AT5** 1300/1300 · lấy 1 lá từ mộ/Extra ×0.8 (bị tháo khỏi Mô hình thì về tay) +280
+- **AT6** 1800/600 · xúc xắc: ⅓ tự phá / ⅓ bốc 1 / ⅓ phá 1 quái đối thủ ×1.5 +275
+- **AT7** 1100/1300 · bị nhắm: ½ chặn đòn / ½ bốc 1 ×0.9 +315
+- **AT8** 600/600 · đốt 500 ×0.5 (chỉ khi bị tháo khỏi Mô hình; bị phá thì 2 bên cùng mất) +150
+- **AT9** không tấn công -100; tìm 1 lá từ bộ +450; tag chéo +100
+- **AT10** phá 1 lá ×0.6 (đối thủ đoán sai loại lá đầu bộ) +330
+- **AT11** Cào dữ liệu 2 +800
+- **AT12** xúc xắc: 1/6 phá Mô hình / 4/6 +1 nguyên liệu / 1/6 lên hạng +217
+- **AT13** né + dùng lại hiệu ứng triệu hồi (Mô hình mất nguyên liệu) +450
+- **AT14** vô hiệu mọi hiệu ứng quái 2 bên 1 lượt +500
+- **AT15** vô hiệu 1 hiệu ứng bất kỳ ×0.6 (chỉ hiệu ứng chọn lá trong mộ) +450; loại bỏ lá đó +50
+- **AT16** Mô hình +100/nguyên liệu (~3) +240; Cào dữ liệu 1 ×1.05 (1 lần/lượt khi lá đối thủ từ sân vào mộ) +420
+- **AT17** tháo hết nguyên liệu 1 Xyz đối thủ (~2) ×0.6 +360; 1 Tín chỉ ×0.3 +45; tag chéo +50
+- **AT18** Xyz Summon bằng quái trên sân (mở đường) +300; Cào dữ liệu 1 +400
+- **AT19** Mô hình ≥3 nguyên liệu miễn phá bởi hiệu ứng đối thủ ×0.6 +360
+- **AT20** Cào dữ liệu 1 +400; 2 Khoáng nếu có Bàn Chế Tạo ×0.3 +90; tag chéo +100
+- **AT21** 1 Xyz đối thủ không tấn công 1 lượt ×0.6 +150; 2 Điểm ×0.5 +75; tag chéo +100
+- **AT-E1** 2300/2000 · tháo 1: bốc 1 (≥4 nguyên liệu: bốc 2) ×1.5 +840
+- **AT-E2** 2200/2200 · tháo 1: ATK = quái đối thủ + 100 (thắng 1 trận đấu) ×1.5 +825
+- **AT-E3** 1800/1800 · tháo 1: đổ lại xúc xắc Ảo giác ×2 +500
+- **AT-E4** 2800/2500 · +300/nguyên liệu (~3) +630
+- **AT-E5** 1500/LINK · gắn 1 lá mộ mình vào Mô hình được chỉ tới ×1.5 +450
+
+</details>
+
+## Mở rộng 16 — Hệ ACN (đợt 2: ACN23–30)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| ACN23 | Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25 | Q L3 | 1900 | 1790 | -6% | Hơi lạ: Điểm trên lá đối thủ là tài nguyên Nghi lễ của **bạn**, nên vế "bỏ Điểm" tự hại (chỉ có ích khi đấu bộ ACN khác). −6% vì thân 3 sao; giữ, nhưng nên ghi rõ "Điểm do đối thủ đặt" nếu ý là chống ACN. | 1790 | -6% | ổn |
+| ACN24 | Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12 | Bẫy normal | 550 | 650 | +18% | +18%: kiểu "Waboku"; chấp nhận. | 650 | +18% | mạnh |
+| ACN25 | Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt) | Phép quickplay | 450 | 400 | -11% | Lách trần của ACN10 (X 1–7, đã sửa để khỏi bật ACN4/ACN19/ACN9): 9 Điểm → 1 Điểm bật ngay vế phá của ACN19/ACN9; 1 → 9 lấy gần 5 sao vật tế. Thêm: kết quả không được là 1 hoặc 10; mỗi lượt 1 lá có tên này. | 350 | -22% | yếu |
+| ACN26 | Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này | Phép normal | 500 | 360 | -28% | Hơi yếu (−28%): 100/Điểm, ~6 Điểm. Không tốn Điểm nên là lá kết liễu; giữ. | 360 | -28% | yếu |
+| ACN27 | Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi | Q L4 | 2500 | 2370 | -5% | — | 2370 | -5% | ổn |
+| ACN28 | Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ | Phép quickplay | 450 | 458 | +2% | — | 458 | +2% | ổn |
+| ACN29 | Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã | Phép normal | 500 | 445 | -11% | — | 445 | -11% | ổn |
+| ACN30 | Tại Sao Tôi Bán Kênh ACN? | Phép normal | 500 | 500 | 0% | 0%; bản dedup (1 lần/lượt) ổn, kể cả với bộ Phong Ấn (cần quái ACN). | 500 | 0% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 16 — Hệ ACN (đợt 2: ACN23–30)</summary>
+
+- **ACN23** 1200/1000 · bỏ ≤3 Điểm (tài nguyên của chính bạn) → quái đó −300 +90
+- **ACN24** 1 lượt: quái ACN không chết + không nhận sát thương chiến đấu +500; hồi 600 LP +150
+- **ACN25** đổi Điểm x → 10−x trên 1 lá +400
+- **ACN26** đốt 600 +360
+- **ACN27** 1500/1500 · lấy lại quái bị cướp + 3 Điểm ×0.2 +120
+- **ACN28** úp 1 quái ACN (né) +300; 3 Điểm ×0.7 +158
+- **ACN29** 4 Điểm +300; 1 Tín chỉ ×0.3 +45; tag chéo +100
+- **ACN30** bốc 2 +800; gửi 1 quái ACN xuống mộ -300
+
+</details>
+
+## Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| RL23 | Tiktok Lại Chứng Nào Tật Nấy… | Phép quickplay | 450 | 350 | -22% | — | 350 | -22% | yếu |
+| RL24 | Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố | Q L4 | 2500 | 2304 | -8% | — | 2304 | -8% | ổn |
+| RL25 | Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen) | Bẫy normal | 550 | 300 | -45% | Lá tech (−45%) chống bộ gọi đông; giữ. | 300 | -45% | RẤT YẾU |
+| RL26 | Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó | Phép normal | 500 | 250 | -50% | Yếu (−50%) vì đối thủ chọn vế nhẹ hơn; lá tech chống bài úp (500BRO, bẫy), giữ. | 250 | -50% | RẤT YẾU |
+| RL27 | Những Khoảnh Khắc Cũ Nhưng Kim Cương | Phép normal | 500 | 350 | -30% | Hơi yếu (−30%); giữ. | 350 | -30% | yếu |
+| RL28 | Chúng Tôi Đơn Giản Là Phân Giải 144p | Q L1 | 700 | 500 | -29% | Tuner 1 sao (−29% vì ngân sách nhỏ); giữ. | 500 | -29% | yếu |
+| RL29 | Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp | Q L2 | 1300 | 1060 | -18% | Hơi yếu (−18%). Bốc 2 khi tay trống giúp nhẹ bộ Phong Ấn; chấp nhận. | 1060 | -18% | yếu |
+| RL30 | Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên) | Bẫy normal | 550 | 880 | +60% | Bốc 2 + Lướt 2 từ 1 lá (+60%), cùng khuôn "bốc 2 có điều kiện chậm" nhưng thêm Lướt; cũng đào bài cho bộ Phong Ấn. Bốc 2 → bốc 1. | 560 | +2% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30)</summary>
+
+- **RL23** đặt 1 lá Reels từ mộ lên đỉnh bộ +150; Lướt 1 +200
+- **RL24** 1700/800 · có hiệu ứng "Khi được lướt tới" +150; +300 ATK tới hết lượt ×0.6 (~1 token) +54
+- **RL25** khoá nguyên liệu các quái vừa ra 2 lượt ×0.6 +300
+- **RL26** đối thủ chọn: lật 1 lá úp / trả 800 LP (≈ phần nhẹ hơn) +250
+- **RL27** hồi sinh 1 +450; thế thủ, hiệu ứng vô hiệu lượt này -100
+- **RL28** có hiệu ứng "Khi được lướt tới" +150; Synchro từ lá này né mục tiêu lượt đó +200
+- **RL29** 500/500 · bốc 2 ×0.45 (tay trống, 1 lần/lượt) +360; tay ≥5 lá: không tấn công -50
+- **RL30** bốc 2 + Lướt 2 ×0.8 (phải úp 2 lượt) +880
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -2306,5 +2420,8 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 19 — HoYoverse (đợt 2: HY23–HY29) | 7 | -5% | 2 → 1 | 1 |
 | Mở rộng CE1 — lá vá cho các hệ | 54 | -6% | 23 → 12 | 14 |
 | Mở rộng 27 — Hệ Minecraft & Roblox | 27 | -4% | 16 → 6 | 12 |
+| Mở rộng 28 — Hệ AI & Công Nghệ | 26 | -6% | 11 → 7 | 8 |
+| Mở rộng 16 — Hệ ACN (đợt 2: ACN23–30) | 8 | -6% | 2 → 3 | 1 |
+| Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30) | 8 | -25% | 7 → 6 | 1 |
 
-Tổng: 923 lá.
+Tổng: 965 lá.
