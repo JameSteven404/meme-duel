@@ -103,7 +103,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 1 | Tân Sinh Viên | Q | L2 800/600 | Khi được triệu hồi thường: thêm 1 "Giảng Đường" từ bộ lên tay. | Năm nhất ngơ ngác [KĐ] |
 | 2 | Sinh Viên Cày Đêm | Q | L4 1500/1000 | Ở End Phase của bạn: đặt 1 Tín chỉ. | Thức trắng trước kỳ thi [KĐ] |
 | 3 | Học Đến Khi Tan Đá | Q | L3 1000/1200 | Khi được triệu hồi: đặt 2 Tín chỉ. Lượt này lá này không thể tấn công. | Trend "học đến khi tan đá" [S14] |
-| 4 | Điểm Danh Hộ | Q | L1 0/0 | Khi bị tế cho Nghi lễ Sinh Viên, lá này được tính là 4 sao. | Nhờ bạn điểm danh hộ [KĐ] |
+| 4 | Đi Học Hộ | Q | L1 0/0 | Khi bị tế cho Nghi lễ Sinh Viên, lá này được tính là 4 sao. | Nhờ bạn đi học hộ [KĐ] *(tránh "Điểm danh", đang giữ chỗ)* |
 | 5 | Trúng Tủ | Q | L4 1600/800 | Khi được triệu hồi: xem 3 lá trên cùng bộ. Thêm 1 lá Sinh Viên trong số đó lên tay, xáo phần còn lại vào bộ. | "Ôn tủ, trúng tủ" [KĐ] |
 | 6 | Học Lệch Tủ | Q | L3 1200/1000 | Khi bị phá: thêm 1 Phép Nghi lễ Sinh Viên từ bộ lên tay. | "Lệch tủ" [KĐ] |
 | 7 | Bạn Cùng Phòng Cũng Chín Rồi | Q · **Tag:** `toang` | L4 1400/1400 | Nếu bạn điều khiển 1 quái Sinh Viên khác, cả hai không bị phá bởi chiến đấu. Lá này cũng là quái Toang. **Liên kết Sinh Viên × Toang.** | "Me and bro during exams knowing we are both cooked" [S15] |
@@ -119,7 +119,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 17 | Qua Môn | Bẫy Thường | — | Khi quái Nghi lễ Sinh Viên bị chọn làm mục tiêu bởi hiệu ứng: vô hiệu hiệu ứng đó, đặt 2 Tín chỉ. | "Qua môn" [KĐ] |
 | 18 | Tạch Môn | Bẫy Thường | — | Khi quái Sinh Viên của bạn bị phá: triệu hồi đặc biệt 1 quái Sinh Viên từ 4 sao trở xuống từ bộ. | "Tạch môn" [KĐ] |
 | 19 | Mã Đề Thách Đố | Bẫy Duy trì | — | Mỗi lượt, đối thủ chỉ được thêm lá từ bộ lên tay 1 lần, không tính lần bốc ở Draw Phase. | Mã đề "thách đố" học sinh quay cóp [S18] |
-| 20 | Thầy Điểm Danh Đột Xuất | Bẫy Thường | — | Đối thủ chọn 1 trong 2: bỏ 1 lá trên tay, hoặc mất 1000 LP. Bạn đặt 1 Tín chỉ. | Điểm danh bất ngờ [KĐ] |
+| 20 | Kiểm Tra 15 Phút Đột Xuất | Bẫy Thường | — | Đối thủ chọn 1 trong 2: bỏ 1 lá trên tay, hoặc mất 1000 LP. Bạn đặt 1 Tín chỉ. | Kiểm tra 15 phút không báo trước [KĐ] |
 | **R1** | Thủ Khoa | Nghi lễ L8 | 3000/2500 | Gọi bằng một phép Nghi lễ Sinh Viên. Lượt được gọi ra, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ. 1 lần/lượt: bỏ 3 Tín chỉ để phá 1 lá. | Thủ khoa đầu ra [KĐ] |
 | **R2** | Đồ Án 10 Điểm | Nghi lễ L6 | 2400/2000 | Khi được gọi ra: đặt Tín chỉ bằng số quái đã tế. Đối thủ không thể chọn quái Sinh Viên khác làm mục tiêu tấn công. | — |
 | **R3** | Thạc Sĩ Chạy Bài Báo | Nghi lễ L7 | 2600/2300 | Nhanh (1 lần/lượt): bỏ 2 Tín chỉ để vô hiệu 1 Phép hoặc Bẫy đối thủ vừa kích hoạt. | Học cao học [KĐ] |
@@ -246,7 +246,7 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 | `addCounter` / `removeCounter` | action + cost | Mèo (Mạng), Sinh Viên (Tín chỉ), N7 (Aura) | Counter có tên. Condition `counterCount`, amount `{ per: "counter:tin-chi" }`. |
 | `destroyReplacement` | static | Chín Mạng, Mèo Chín Mạng | "Nếu sắp bị phá, bỏ X thay thế." |
 | `ritualTributeSubstitute` | static | Giảng Đường, R4 | Bỏ counter để tính thay sao vật tế khi gọi Nghi lễ. |
-| `ritualLevelOverride` | static | Điểm Danh Hộ | Khi bị tế cho Nghi lễ, lá được tính là n sao. |
+| `ritualLevelOverride` | static | Đi Học Hộ | Khi bị tế cho Nghi lễ, lá được tính là n sao. |
 | `doubleTribute` | static | Tài Xế Riêng | Lá được tính là 2 vật tế cho quái có filter. |
 | `extraNormalSummon` | action / static | Thư Ký Riêng, E1 Tổng Tài | Cho thêm lượt Triệu hồi Thường, có filter. |
 | `tributeSummonNow` | action | Đừng Khinh Thiếu Niên Nghèo | Tribute Summon ngay, kể cả trong lượt đối thủ. |
@@ -254,7 +254,7 @@ Các lá chéo đã có trong bảng của hệ: Tôm Đầu Mèo (Brainrot × M
 | event `tributeSummoned`, `usedAsTribute` | event | mọi lá Tổng Tài | Trigger "khi được Tribute Summon" và "khi bị tế". |
 | `redirectAttack` | action | Vệ Sĩ Áo Đen | Đổi mục tiêu tấn công sang lá này. |
 | `negateAttack`, `endBattlePhase` | action | Hét Tralala, Cô Ơi Em Ốm | Nếu engine chưa có (v1 cũng cần). |
-| `opponentChooses` | modes | N10, Thầy Điểm Danh | Nhánh `modes` do đối thủ chọn, thêm trường `chooser: "opponent"`. |
+| `opponentChooses` | modes | N10, Kiểm Tra 15 Phút Đột Xuất | Nhánh `modes` do đối thủ chọn, thêm trường `chooser: "opponent"`. |
 | `excavate` | action | Trúng Tủ | Xem n lá trên cùng, thêm lá khớp filter lên tay, xáo phần còn lại. |
 | `drawUntil` | action | 24 Giờ Trước Khi Thi | Bốc cho tới khi tay có n lá. |
 | `attackAll` / `extraAttack` | static | Một Con Khỉ Đột, E2 Brainrot, Thắng Đời | Tấn công mọi quái, hoặc tấn công thêm lần. |
