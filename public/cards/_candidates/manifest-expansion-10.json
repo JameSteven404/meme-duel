@@ -65,15 +65,15 @@
     "atk": 1200,
     "def": 1000
    },
-   "origin": "Hachiware cạnh Chiikawa, câu cửa miệng \"Nantoka nare!\": https://mx.pinterest.com/pin/934637728921023293/",
+   "origin": "Hachiware, câu cửa miệng Nantoka nare!",
    "candidates": [
     {
      "file": "nantoka-nare-roi-se-on-thoi-1.webp",
      "url": "https://i.pinimg.com/originals/1a/6b/9b/1a6b9b984efd0a509987ffe47d3fb7de.jpg",
      "page": "https://mx.pinterest.com/pin/934637728921023293/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Hachiware ăn mì trong tô xanh, hơi nước bay lên",
+     "seen": true,
      "context": "https://mx.pinterest.com/pin/934637728921023293/",
      "width": 968,
      "height": 968,
@@ -151,21 +151,21 @@
     "atk": 1400,
     "def": 600
    },
-   "origin": "Usagi với tiếng hét \"Ura!\", \"Yaha!\": https://www.pinterest.com/pin/792070653250200047/",
+   "origin": "Usagi (Chiikawa) hét \"Ura!\" \"Yaha!\" khi lao vào đánh nhau.",
    "candidates": [
     {
      "file": "ura-yaha-1.webp",
-     "url": "https://i.pinimg.com/736x/d7/06/18/d706184426b54a34f4565befb4c37255.jpg",
-     "page": "https://www.pinterest.com/pin/792070653250200047/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/792070653250200047/",
-     "width": 736,
-     "height": 736,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/4439/cf442c3cd29cfcdf8069ea76cd547deeba5be247.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7291487",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Hachiware và Usagi (Chiikawa) la hét, bong bóng thoại kiểu Ura/Yaha",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7291487",
+     "width": 2030,
+     "height": 1795,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 32660,
+     "bytes": 52196,
      "dupOf": null
     }
    ],
@@ -194,9 +194,25 @@
     "atk": 1000,
     "def": 300
    },
-   "origin": "Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Usagi (Chiikawa) hay giật đồ ăn của bạn bè.",
+   "candidates": [
+    {
+     "file": "usagi-cuop-do-an-1.webp",
+     "url": "https://safebooru.org/images/4180/c4c2e7cf7d17f3689869a47f4c7c3afbd9e950e7.png",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Usagi vàng đang cầm bánh ăn cạnh nhân vật trắng xanh (fan art Chiikawa)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1101,
+     "height": 686,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23018,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -222,9 +238,40 @@
     "atk": 600,
     "def": 500
    },
-   "origin": "Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Momonga làm nũng, đòi được khen",
+   "candidates": [
+    {
+     "file": "momonga-doi-duoc-khen-1.webp",
+     "url": "https://i.pinimg.com/originals/94/b9/35/94b935a8f0a1595c1f7b69876fe59b71.jpg",
+     "page": "https://www.bing.com/images/search?q=Momonga+chiikawa",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Momonga mắt long lanh, má hồng, cận cảnh dễ thương, nền trời",
+     "seen": true,
+     "context": "https://www.bing.com/images/search?q=Momonga+chiikawa",
+     "width": 1440,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 40962,
+     "dupOf": null
+    },
+    {
+     "file": "momonga-doi-duoc-khen-2.webp",
+     "url": "https://media1.tenor.com/m/YQwXMLKRsXgAAAAC/chiikawa-momonga.gif",
+     "page": "https://tenor.com/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Momonga nhăn mũi, mặt dỗi/đòi hỏi (GIF)",
+     "seen": true,
+     "context": "https://tenor.com/",
+     "width": 498,
+     "height": 281,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15692,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -295,21 +342,21 @@
     "atk": 1200,
     "def": 1600
    },
-   "origin": "Kurimanju (bánh hạt dẻ), uống xong thở \"puhaa\": https://www.pinterest.com/pin/1133147956251635070/",
+   "origin": "Kurimanju (Chiikawa) uống xong thở \"puhaa!\".",
    "candidates": [
     {
      "file": "kurimanju-puhaa-1.webp",
-     "url": "https://i.pinimg.com/originals/07/6b/3d/076b3d68dd690f424a2ae09504b56416.jpg",
-     "page": "https://www.pinterest.com/pin/1133147956251635070/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/1133147956251635070/",
-     "width": 736,
-     "height": 974,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 36670,
+     "url": "https://safebooru.org/images/3852/8bbdba2c2ab3a10f38a69519bc7089340748ecf0.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=5725125",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kurimanju ngồi quán nhậu uống bia, tranh fan art",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=5725125",
+     "width": 2894,
+     "height": 3681,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 251124,
      "dupOf": null
     }
    ],
@@ -381,9 +428,25 @@
     "atk": 300,
     "def": 300
    },
-   "origin": "Kani (cua): https://www.pinterest.com/pin/962363014152484397/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Kani (Furuhonya) là nhân vật hồng có râu cua trong Chiikawa.",
+   "candidates": [
+    {
+     "file": "kani-1.webp",
+     "url": "https://safebooru.org/images/3914/8c9727976f4eee53dd84041bd340b101544a5597.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cả hội Chiikawa chất chồng trên nền hồng, có Furuhonya/Kani (fan art)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2000,
+     "height": 2356,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 82832,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -489,15 +552,15 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Thẻ chứng chỉ nhổ cỏ (merch): https://www.pinterest.com/pin/1091419290943729329/",
+   "origin": "Chứng chỉ nhổ cỏ (草むしり) của Chiikawa, hạng 3/5",
    "candidates": [
     {
      "file": "nho-co-1.webp",
      "url": "https://i.pinimg.com/originals/69/0d/07/690d0757d3c85c103c24b7c6a79cbdc3.jpg",
      "page": "https://www.pinterest.com/pin/1091419290943729329/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bao thẻ chứng chỉ nhổ cỏ cấp 3 và 5 có Usagi và Hachiware (ảnh sản phẩm merch, có chữ msclaw25.com)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/1091419290943729329/",
      "width": 1200,
      "height": 1200,
@@ -527,15 +590,15 @@
     "kind": "spell",
     "subtype": "field"
    },
-   "origin": "Các cảnh chiến đấu của Chiikawa (merch): https://www.pinterest.com/pin/products--495325659033948512/",
+   "origin": "Kỳ thi thảo phạt (săn quái) trong Chiikawa.",
    "candidates": [
     {
      "file": "ky-thi-thao-phat-cap-5-1.webp",
      "url": "https://i.pinimg.com/originals/18/d9/17/18d91788f88ac7a6981c11ccaf2709af.jpg",
      "page": "https://www.pinterest.com/pin/products--495325659033948512/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Tượng figure quái vật quấn Chiikawa, Hachiware, Usagi (không có cảnh thi thảo phạt; dùng tạm vì không có ảnh khác)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/products--495325659033948512/",
      "width": 800,
      "height": 800,
@@ -641,21 +704,36 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/",
+   "origin": "Cả nhóm Chiikawa ôm nhau đông đủ.",
    "candidates": [
     {
      "file": "om-nhau-dong-du-1.webp",
-     "url": "https://i.pinimg.com/originals/b2/9a/f7/b29af751669f36401b553a2db8c30581.jpg",
-     "page": "https://www.pinterest.com/pin/1118089045000086661/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/1118089045000086661/",
-     "width": 1434,
-     "height": 1165,
+     "url": "https://safebooru.org/images/4619/35d91f413d344f9bafbe633328117177ee6e2a26.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Fan art ôm nhau cùng các mascot Chiikawa/Hachiware/Usagi",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1000,
+     "height": 1058,
      "lowRes": false,
      "quality": 90,
-     "bytes": 88196,
+     "bytes": 179700,
+     "dupOf": null
+    },
+    {
+     "file": "om-nhau-dong-du-2.webp",
+     "url": "https://safebooru.org/images/279/17c928767cf4f3b44d4542d8f63eec7eec176f1a.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cả nhóm mặc áo hoodie kiểu Chiikawa quây quần",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1564,
+     "height": 1277,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 146052,
      "dupOf": null
     }
    ],
@@ -679,21 +757,21 @@
     "kind": "trap",
     "subtype": "counter"
    },
-   "origin": "Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/",
+   "origin": "Chiikawa khóc, mắt rưng rưng",
    "candidates": [
     {
      "file": "mat-rung-rung-1.webp",
-     "url": "https://i.pinimg.com/originals/6b/a6/74/6ba674fab3b86907d173fe286b43b42e.jpg",
-     "page": "https://es.pinterest.com/pin/746612444521775235/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://es.pinterest.com/pin/746612444521775235/",
-     "width": 380,
-     "height": 452,
+     "url": "https://i.pinimg.com/originals/79/0a/5c/790a5c78c7a27d91b9ff6d9122e24e53.jpg",
+     "page": "https://www.pinterest.com/pin/897201557048698881/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Chiikawa che mặt khóc, bóng thoại 'waaah' (pin 'Angry chiikawa' nhưng thật ra là cảnh khóc)",
+     "seen": true,
+     "context": "https://www.pinterest.com/pin/897201557048698881/",
+     "width": 308,
+     "height": 382,
      "lowRes": true,
      "quality": 90,
-     "bytes": 8158,
+     "bytes": 11250,
      "dupOf": null
     }
    ],
@@ -717,15 +795,15 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "\"Ramen acquired!!\": https://in.pinterest.com/pin/588423507612281837/",
+   "origin": "Usagi \"Ramen acquired!!\" khi cuối cùng cũng có được tô ramen.",
    "candidates": [
     {
      "file": "ramen-rou-lay-roi-1.webp",
      "url": "https://i.pinimg.com/originals/d2/5d/1e/d25d1eb0dc74a245203a91512f8c21d5.jpg",
      "page": "https://in.pinterest.com/pin/588423507612281837/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Thú bông Usagi cạnh tô ramen trứng (ảnh chụp merch, dùng tạm vì không tìm thấy cảnh khác)",
+     "seen": true,
      "context": "https://in.pinterest.com/pin/588423507612281837/",
      "width": 1620,
      "height": 2160,
@@ -755,21 +833,21 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Bộ chăn ga Chiikawa ngủ (merch): https://www.pinterest.com/pin/915497430507706588/",
+   "origin": "Chui vào chăn ngủ cùng Chiikawa (cảnh ngủ ấm áp).",
    "candidates": [
     {
      "file": "chui-vao-chan-1.webp",
-     "url": "https://i.pinimg.com/originals/bf/42/ff/bf42ff6acb143fd650555661cd9509b5.jpg",
-     "page": "https://www.pinterest.com/pin/915497430507706588/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/915497430507706588/",
-     "width": 450,
-     "height": 450,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/1358/a26199d334a32fc62be54ba87ca1175eabc63772.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Nhân vật nằm trong chăn ôm gấu bông Chiikawa/Hachiware (fan art, khớp lỏng)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2190,
+     "height": 2480,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 51968,
+     "bytes": 145056,
      "dupOf": null
     }
    ],
@@ -848,21 +926,21 @@
      "br"
     ]
    },
-   "origin": "\"Angry chiikawa\": https://www.pinterest.com/pin/897201557048698881/",
+   "origin": "Chiikawa nổi giận",
    "candidates": [
     {
      "file": "chiikawa-noi-gian-1.webp",
-     "url": "https://i.pinimg.com/originals/79/0a/5c/790a5c78c7a27d91b9ff6d9122e24e53.jpg",
-     "page": "https://www.pinterest.com/pin/897201557048698881/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/897201557048698881/",
-     "width": 308,
-     "height": 382,
+     "url": "https://i.pinimg.com/originals/6b/a6/74/6ba674fab3b86907d173fe286b43b42e.jpg",
+     "page": "https://es.pinterest.com/pin/746612444521775235/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Chiikawa nhíu mày, mặt giận dữ há miệng, nền cỏ",
+     "seen": true,
+     "context": "https://es.pinterest.com/pin/746612444521775235/",
+     "width": 380,
+     "height": 452,
      "lowRes": true,
      "quality": 90,
-     "bytes": 11250,
+     "bytes": 8158,
      "dupOf": null
     }
    ],
@@ -894,21 +972,21 @@
      "br"
     ]
    },
-   "origin": "Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/",
+   "origin": "Chiikawa và Hachiware, cặp bạn thân trong Chiikawa.",
    "candidates": [
     {
      "file": "chiikawa-va-hachiware-1.webp",
-     "url": "https://i.pinimg.com/736x/74/e6/3b/74e63bc1be7af3f45996afa32a10b32f.jpg",
-     "page": "https://www.pinterest.com/pin/1033998395696372429/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/1033998395696372429/",
-     "width": 651,
-     "height": 326,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/344/e0f1740a8802585a12642d696a64457b75c11d7a.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7302863",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Chiikawa, Hachiware, Usagi và Momonga trong fan art (hơi có watermark)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7302863",
+     "width": 1724,
+     "height": 1293,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 20604,
+     "bytes": 85436,
      "dupOf": null
     }
    ],
@@ -988,21 +1066,36 @@
      "t"
     ]
    },
-   "origin": "Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/",
+   "origin": "Hachiware hóa thành Kimera (quái vật hợp thể) trong Chiikawa.",
    "candidates": [
     {
      "file": "hachiware-hoa-kimera-1.webp",
-     "url": "https://i.pinimg.com/originals/ca/0d/9c/ca0d9c5c701c847dceee3ae5b2bcbf5d.jpg",
-     "page": "https://kr.pinterest.com/pin/330381322688769147/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://kr.pinterest.com/pin/330381322688769147/",
+     "url": "https://safebooru.org/images/1101/0a9bb43e6fbfc9d7b1a2404855fe1d83aa62bebe.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Hachiware soi bóng thấy hình dạng Kimera trong gương (fan art)",
+     "seen": true,
+     "context": "https://safebooru.org/",
      "width": 1080,
-     "height": 1080,
+     "height": 1496,
      "lowRes": false,
      "quality": 90,
-     "bytes": 111980,
+     "bytes": 54018,
+     "dupOf": null
+    },
+    {
+     "file": "hachiware-hoa-kimera-2.webp",
+     "url": "https://safebooru.org/images/3661/1c2ea9e7f7ccc132a2e47bdf0a0e8f95eaf2eff6.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kimera khổng lồ với Hachiware và Usagi nhỏ (fan art)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1280,
+     "height": 1280,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 90254,
      "dupOf": null
     }
    ],
@@ -1026,15 +1119,15 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Hachiware ăn kem đêm trong hang: https://www.pinterest.com/pin/953074339887995943/",
+   "origin": "Hachiware ăn kem đêm trong hang (Blueberry Swirl, dọn cỏ 5 cấp)",
    "candidates": [
     {
      "file": "hang-nha-hachiware-1.webp",
      "url": "https://i.pinimg.com/originals/6e/ad/35/6ead35cf97506fb12834b028992d3dbf.jpg",
      "page": "https://www.pinterest.com/pin/953074339887995943/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Hộp kem Blueberry Swirl có Hachiware ôm giỏ việt quất, fan art",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/953074339887995943/",
      "width": 1440,
      "height": 1440,
@@ -1064,22 +1157,22 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Meme Usagi (khớp lỏng): https://www.pinterest.com/pin/977633031633835467/",
+   "origin": "Usagi la \"Pyaa!\" (meme Usagi khớp lỏng).",
    "candidates": [
     {
      "file": "pyaa-1.webp",
-     "url": "https://i.pinimg.com/originals/e3/f1/39/e3f1394563ea83cd18ecc94a8eb585f3.jpg",
-     "page": "https://www.pinterest.com/pin/977633031633835467/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/977633031633835467/",
-     "width": 706,
-     "height": 576,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/4439/cf442c3cd29cfcdf8069ea76cd547deeba5be247.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7291487",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Usagi và Hachiware la hét, bong bóng thoại (dùng tạm cho Pyaa)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7291487",
+     "width": 2030,
+     "height": 1795,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 8102,
-     "dupOf": null
+     "bytes": 52196,
+     "dupOf": "ura-yaha"
     }
    ],
    "skip": null,
@@ -1147,9 +1240,25 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "\"Adorable Chiikawa bakery in Tokyo\": https://www.pinterest.com/pin/859976491382258272/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Tiệm bánh/trà chiều dễ thương của các nhân vật Chiikawa.",
+   "candidates": [
+    {
+     "file": "tiem-banh-chiikawa-1.webp",
+     "url": "https://safebooru.org/images/3661/50aa4bc8924e48e9ceff41c5e41b69a0cccba441.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Các nhân vật Chiikawa dự tiệc trà với nhiều bánh kem (fan art)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2039,
+     "height": 2039,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 171160,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1169,15 +1278,15 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "Bùa Chiikawa Pajama Party (merch): https://www.pinterest.com/pin/907686499904538633/",
+   "origin": "Chiikawa Pajama Party: ba nhân vật mặc đồ ngủ trùm đầu",
    "candidates": [
     {
      "file": "tiec-ngu-pyjama-1.webp",
      "url": "https://i.pinimg.com/736x/e2/5b/98/e25b98bca5ce31c301aa04308a8d90e4.jpg",
      "page": "https://www.pinterest.com/pin/907686499904538633/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Móc khóa acrylic và sticker Chiikawa/Hachiware/Usagi đồ ngủ (ảnh chụp merch)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/907686499904538633/",
      "width": 735,
      "height": 551,
@@ -1207,21 +1316,36 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Kurimanju: https://www.pinterest.com/pin/1022739396646270724/",
+   "origin": "Kurimanju và cốc bia.",
    "candidates": [
     {
      "file": "kurimanju-va-coc-bia-1.webp",
-     "url": "https://i.pinimg.com/originals/89/a2/51/89a2514fadd7b4bff150f5a8db2ccc93.jpg",
-     "page": "https://www.pinterest.com/pin/1022739396646270724/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/1022739396646270724/",
-     "width": 1440,
-     "height": 1441,
+     "url": "https://safebooru.org/images/87/ac66feece6ca7207a1cdb15f8636ea20ccd17f2b.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7276455",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kurimanju cầm bia Modelo cùng Shadow, fan art",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7276455",
+     "width": 1966,
+     "height": 2048,
      "lowRes": false,
      "quality": 90,
-     "bytes": 160200,
+     "bytes": 150170,
+     "dupOf": null
+    },
+    {
+     "file": "kurimanju-va-coc-bia-2.webp",
+     "url": "https://safebooru.org/images/593/961335ff8682d44be1c81e6707530224a2d2a9d6.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7178909",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kurimanju và cốc bia trong tranh phác họa fan art",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7178909",
+     "width": 2000,
+     "height": 2865,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 184524,
      "dupOf": null
     }
    ],

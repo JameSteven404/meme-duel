@@ -23,9 +23,9 @@
     "atk": 1000,
     "def": 1000
    },
-   "origin": "Thùng rác Belobog mà Khai Phá Giả hay lục (merch): https://www.pinterest.com/pin/trash-can-honkai-star-rail-acrylic-standee-belobog-funny-star-rail-ornaments-regisbox--851954454534677394/",
+   "origin": "Khai Phá Giả Lục Thùng Rác",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh thùng rác Belobog",
    "failed": []
   },
   {
@@ -51,21 +51,21 @@
     "atk": 1500,
     "def": 1300
    },
-   "origin": "Herta \"kuru kuru kururin\": https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
+   "origin": "Herta \"kuru kuru kururin!\" (Honkai: Star Rail).",
    "candidates": [
     {
      "file": "kuru-kuru-kururin-1.webp",
-     "url": "https://i.pinimg.com/originals/58/9f/3d/589f3db6306a0e2cbd30a3a1df9101d8.jpg",
-     "page": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://in.pinterest.com/pin/herta-kuru-kuru-kururin--709528116318196244/",
-     "width": 1200,
-     "height": 1200,
+     "url": "https://safebooru.org/images/349/bd2224ee59bef60d2407a34f93642889deac3eac.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7361273",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Herta đội mũ phù thủy, tay đưa lên môi",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7361273",
+     "width": 1280,
+     "height": 1580,
      "lowRes": false,
-     "quality": 88,
-     "bytes": 234442,
+     "quality": 90,
+     "bytes": 154766,
      "dupOf": null
     }
    ],
@@ -316,21 +316,36 @@
     "atk": 1600,
     "def": 1000
    },
-   "origin": "\"Sparkle is the goat\": https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
+   "origin": "Sparkle là goat (nhân vật Honkai Star Rail đáng yêu hỗn loạn).",
    "candidates": [
     {
      "file": "sparkle-la-goat-1.webp",
-     "url": "https://i.pinimg.com/originals/56/8c/14/568c149bb7abd7400bfd018d05d93f96.jpg",
-     "page": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/honkai-star-rail--139470919704479524/",
-     "width": 865,
-     "height": 640,
+     "url": "https://safebooru.org/images/1372/82fac42ba69ece01a46a7a1958141b0c2ac6acf1.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Sparkle cầm mặt nạ cười tinh nghịch",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1719,
+     "height": 1772,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 103676,
+     "dupOf": null
+    },
+    {
+     "file": "sparkle-la-goat-2.webp",
+     "url": "https://safebooru.org/images/602/42e8361b45efe45dac6ed0c92f5a9ef404e0ca7a.png",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Sparkle tóc nâu mặt nạ cáo",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 498,
+     "height": 532,
      "lowRes": true,
      "quality": 90,
-     "bytes": 98854,
+     "bytes": 48202,
      "dupOf": null
     }
    ],
@@ -361,9 +376,25 @@
     "atk": 1500,
     "def": 1500
    },
-   "origin": "\"love is in the air? wrong, let's go gambling\" (Aventurine): https://www.pinterest.com/ideas/aventurine-memes/914070488513/ (ideas)",
-   "candidates": [],
-   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "origin": "Aventurine 'let's go gambling' (Honkai Star Rail)",
+   "candidates": [
+    {
+     "file": "di-danh-bac-thoi-1.webp",
+     "url": "https://i.pinimg.com/originals/01/6b/ad/016bad7fe554a78a189909f5c87b6c9f.jpg",
+     "page": "https://www.pinterest.com/ideas/aventurine-memes/914070488513/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Aventurine tóc vàng trên nền tiền, chữ KEEP GAMBLING (meme)",
+     "seen": true,
+     "context": "https://www.pinterest.com/ideas/aventurine-memes/914070488513/",
+     "width": 1200,
+     "height": 1481,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89312,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -422,21 +453,21 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "\"Pulling for Jade\" (Stellar Jade): https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
+   "origin": "Đi quay (kéo gacha) Ngọc Sao Stellar Jade trong Honkai: Star Rail.",
    "candidates": [
     {
      "file": "di-quay-ngoc-sao-1.webp",
-     "url": "https://i.pinimg.com/originals/1b/e7/5c/1be75cb5007a162253f7fe1daeef2b9f.jpg",
-     "page": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/pulling-for-jade--416934878022453149/",
-     "width": 920,
-     "height": 1632,
+     "url": "https://safebooru.org/images/92/672b3214d79f905c0e9e059ef566a271f3925322.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7345885",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Pom-Pom (chú thỏ tàu hỏa) nhiều tư thế (dùng tạm cho chủ đề quay gacha)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7345885",
+     "width": 1530,
+     "height": 1396,
      "lowRes": false,
      "quality": 90,
-     "bytes": 73018,
+     "bytes": 92974,
      "dupOf": null
     }
    ],
@@ -460,21 +491,36 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "\"i lost my 50/50 to bailu bro\": https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
+   "origin": "Thua 50/50 cho Bailu (meme gacha Honkai Star Rail).",
    "candidates": [
     {
      "file": "thua-50-50-cho-bailu-roi-1.webp",
-     "url": "https://i.pinimg.com/originals/7f/a2/ea/7fa2eaa8c5ee239690972d7ec3ae08f9.jpg",
-     "page": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://in.pinterest.com/pin/i-lost-my-5050-to-bailu-bro--1072067886291498692/",
-     "width": 1080,
-     "height": 1920,
+     "url": "https://safebooru.org/images/825/cd10bccb4ba241d2e37e7ccce87ce6cd42aecd69.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bailu cười tươi cạnh chậu cây",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1620,
+     "height": 2160,
      "lowRes": false,
      "quality": 90,
-     "bytes": 111050,
+     "bytes": 128690,
+     "dupOf": null
+    },
+    {
+     "file": "thua-50-50-cho-bailu-roi-2.webp",
+     "url": "https://safebooru.org/images/1339/e33fe474b54c3b01bb7b148743a2e36ae66bf5d8.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bailu chibi đứng dưới nước",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1209,
+     "height": 1800,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 155264,
      "dupOf": null
     }
    ],
@@ -625,9 +671,9 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "\"Just Another Day At The Video Store\": https://www.pinterest.com/pin/4602045590254615040/",
+   "origin": "Tiệm Băng Đĩa Random Play",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh Video Store meme",
    "failed": []
   },
   {
@@ -741,21 +787,36 @@
     "atk": 1800,
     "def": 800
    },
-   "origin": "\"Kiana meme\": https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
+   "origin": "Kiana Kaslana vung gậy bóng chày (Honkai Impact 3).",
    "candidates": [
     {
      "file": "kiana-vung-gay-bong-chay-1.webp",
-     "url": "https://i.pinimg.com/originals/eb/4b/aa/eb4baa3a5d65058aeee4a7521ff1c239.jpg",
-     "page": "https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/kiana-meme--403212972912085365/",
-     "width": 800,
-     "height": 800,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/3916/7f985d9738a498461a26a79b1fff8e0aee733d8c.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7072339",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kiana tóc trắng vác gậy bóng chày",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7072339",
+     "width": 1878,
+     "height": 2658,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 69436,
+     "bytes": 79930,
+     "dupOf": null
+    },
+    {
+     "file": "kiana-vung-gay-bong-chay-2.webp",
+     "url": "https://safebooru.org/images/1861/bc33f4e4cbd19e044dd11adebe8b9f23420e1d44.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6945575",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kiana vung gậy bóng chày",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6945575",
+     "width": 1250,
+     "height": 1164,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 74860,
      "dupOf": null
     }
    ],
@@ -1210,9 +1271,40 @@
     "atk": 1500,
     "def": 1200
    },
-   "origin": "\"Topaz and Numby Art\": https://www.pinterest.com/pin/683421312231536802/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Topaz và Numby, cặp kiếm tiền của Honkai Star Rail.",
+   "candidates": [
+    {
+     "file": "topaz-va-numby-1.webp",
+     "url": "https://safebooru.org/images/3915/7e939ba900be1752f7f8e12b4add0e1e3c167a79.png",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Topaz và Aventurine cầm thẻ cùng Numby",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 904,
+     "height": 1260,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 205380,
+     "dupOf": null
+    },
+    {
+     "file": "topaz-va-numby-2.webp",
+     "url": "https://safebooru.org/images/4439/d157276730020093144f853e567d5f52883f190a.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bảng thiết kế Topaz áo kimono kèm Numby",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 900,
+     "height": 1260,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 104606,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {

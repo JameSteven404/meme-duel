@@ -17,15 +17,15 @@
     "kind": "spell",
     "subtype": "field"
    },
-   "origin": "\"The clutch minion\" (khớp lỏng): https://www.pinterest.com/pin/1096767315503659405/",
+   "origin": "Khe nứt triệu hồi: minion đẩy nhà chính lúc cuối trận.",
    "candidates": [
     {
      "file": "khe-nut-trieu-hoi-1.webp",
      "url": "https://i.pinimg.com/originals/68/d7/e6/68d7e64245a193d0cd2cd06e843108a6.jpg",
      "page": "https://www.pinterest.com/pin/1096767315503659405/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Màn hình nhà chính hồng với chữ The minion backdoor clutch",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/1096767315503659405/",
      "width": 480,
      "height": 360,
@@ -61,15 +61,15 @@
     "atk": 1000,
     "def": 800
    },
-   "origin": "\"LoL - Captain teemo reporting for duty!\": https://www.pinterest.com/pin/297026537905558983/",
+   "origin": "Teemo lính cờ hiệu \"Captain Teemo reporting for duty\".",
    "candidates": [
     {
      "file": "captain-teemo-reporting-for-duty-1.webp",
      "url": "https://i.pinimg.com/originals/95/47/9a/95479ac95faf19965136b8ceb576d8b6.jpg",
      "page": "https://www.pinterest.com/pin/297026537905558983/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Teemo chibi cầm kèn/ống nhòm bước đi",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/297026537905558983/",
      "width": 480,
      "height": 360,
@@ -105,9 +105,25 @@
     "atk": 1900,
     "def": 1000
    },
-   "origin": "\"Yasuo 0/10 powerspike be like\": https://www.pinterest.com/pin/832532681096526196/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Yasuo 0/10 power spike",
+   "candidates": [
+    {
+     "file": "yasuo-0-10-power-spike-1.webp",
+     "url": "https://images3.alphacoders.com/134/1347718.jpeg",
+     "page": "https://alphacoders.com/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Artwork Yasuo cầm kiếm, tóc bay, nền lửa (không phải meme chữ)",
+     "seen": true,
+     "context": "https://alphacoders.com/",
+     "width": 4096,
+     "height": 2304,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 62448,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -133,15 +149,15 @@
     "atk": 1800,
     "def": 1200
    },
-   "origin": "Meme Faker (khớp lỏng): https://www.pinterest.com/pin/143904150570951028/",
+   "origin": "Faker nhìn thấy Death Note khi Ryze tung chiêu.",
    "candidates": [
     {
      "file": "what-was-that-1.webp",
      "url": "https://i.pinimg.com/originals/9f/59/48/9f59489787abe4dd02b93d7ba6225971.jpg",
      "page": "https://www.pinterest.com/pin/143904150570951028/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Meme \"What we see / What Faker sees\" với Ryze và cuốn Death Note",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/143904150570951028/",
      "width": 460,
      "height": 543,
@@ -171,15 +187,15 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "\"When you are trying to surrender\" (khớp lỏng): https://www.pinterest.com/pin/659988520378020217/",
+   "origin": "Meme muốn đầu hàng (ff 15) kiểu Drake.",
    "candidates": [
     {
      "file": "ff-15-1.webp",
      "url": "https://i.pinimg.com/originals/0f/71/05/0f7105c84eba7fbf05d98bc3ce29017d.jpg",
      "page": "https://www.pinterest.com/pin/659988520378020217/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Chuỗi meme Drake chối rồi đồng ý, tiêu đề \"When you are trying to surrender\"",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/659988520378020217/",
      "width": 1080,
      "height": 469,
@@ -209,9 +225,9 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "\"Report jungle??\": https://www.pinterest.com/pin/675047431633285650/",
+   "origin": "Report Jungle",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh Report Jungle",
    "failed": []
   },
   {
@@ -232,15 +248,15 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "\"All flamers should use this lol\": https://www.pinterest.com/pin/810085051693802678/",
+   "origin": "Bàn phím \"Antiflamer pack\" chỉ giữ phím QWERDF.",
    "candidates": [
     {
      "file": "all-chat-toxic-1.webp",
      "url": "https://i.pinimg.com/originals/c7/51/12/c75112fdaa6f0d5d77fb2f19e0917c3a.jpg",
      "page": "https://www.pinterest.com/pin/810085051693802678/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bàn phím chỉ còn QWERDF, chữ League of Legends Antiflamer pack",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/810085051693802678/",
      "width": 530,
      "height": 696,
@@ -276,15 +292,15 @@
     "atk": 1200,
     "def": 1600
    },
-   "origin": "\"If I, Miss a hook\": https://www.pinterest.com/pin/726275877394313422/",
+   "origin": "Blitzcrank hụt cú kéo.",
    "candidates": [
     {
      "file": "keo-truot-roi-1.webp",
      "url": "https://i.pinimg.com/originals/a0/fa/c5/a0fac58a418c71cd463ad84cb1443f69.jpg",
      "page": "https://www.pinterest.com/pin/726275877394313422/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Blitzcrank với chữ \"The hook... Can't be miss\"",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/726275877394313422/",
      "width": 1280,
      "height": 720,
@@ -320,15 +336,15 @@
     "atk": 2100,
     "def": 1500
    },
-   "origin": "\"Garen Ultimate Demacia - Funny Memes\": https://www.pinterest.com/pin/546131892311950356/",
+   "origin": "Garen ult Demacia",
    "candidates": [
     {
      "file": "demacia-1.webp",
      "url": "https://i.pinimg.com/originals/b7/90/db/b790db4e6db77771a1badd738548237c.jpg",
      "page": "https://www.pinterest.com/pin/546131892311950356/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Tượng kiếm khổng lồ giữa hai trụ đá, giống kiếm Demacia (9GAG watermark)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/546131892311950356/",
      "width": 460,
      "height": 575,
@@ -364,21 +380,21 @@
     "atk": 1600,
     "def": 1000
    },
-   "origin": "\"ezreal memes\": https://www.pinterest.com/pin/655273814523994941/",
+   "origin": "Meme Ezreal mains (League of Legends).",
    "candidates": [
     {
      "file": "ezreal-mains-1.webp",
-     "url": "https://i.pinimg.com/originals/c7/18/01/c71801dfc48be1980cc75011ce986324.jpg",
-     "page": "https://www.pinterest.com/pin/655273814523994941/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/655273814523994941/",
-     "width": 577,
-     "height": 672,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/807/fdf8ea41919d8e857036ff66cbf51bee5c319bf1.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6357850",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ezreal tóc vàng, áo lông, găng Arcane Gauntlet",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6357850",
+     "width": 2480,
+     "height": 3507,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 58062,
+     "bytes": 143466,
      "dupOf": null
     }
    ],
@@ -402,15 +418,15 @@
     "kind": "spell",
     "subtype": "equip"
    },
-   "origin": "\"Bye dorans ring\" (khớp lỏng): https://www.pinterest.com/pin/461056080584362421/",
+   "origin": "Meme Doran: lên đồ muộn mới có nhẫn Doran.",
    "candidates": [
     {
      "file": "do-doran-1.webp",
      "url": "https://i.pinimg.com/originals/b1/d0/b5/b1d0b50ac0da94a8b5157458ca8baeb8.jpg",
      "page": "https://www.pinterest.com/pin/461056080584362421/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Meme Frodo \"I finally reached late game\" cầm nhẫn Doran",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/461056080584362421/",
      "width": 427,
      "height": 720,
@@ -440,15 +456,15 @@
     "kind": "trap",
     "subtype": "continuous"
    },
-   "origin": "Meme \"sửa bug trên code mì ống\" (chung, không riêng LoL): https://www.pinterest.com/pin/311100286734206427/",
+   "origin": "Sửa bug code mì ống: Scrat vá",
    "candidates": [
     {
      "file": "code-mi-ong-cua-riot-1.webp",
      "url": "https://i.pinimg.com/originals/cc/5a/89/cc5a89e20505cf70b9b7466a6f029fd4.jpg",
      "page": "https://www.pinterest.com/pin/311100286734206427/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "GIF Scrat ôm hạt dẻ cạnh tường băng (Ice Age), watermark Gifsforum",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/311100286734206427/",
      "width": 384,
      "height": 288,
@@ -484,21 +500,36 @@
     "atk": 1700,
     "def": 800
    },
-   "origin": "\"Rengar - League of Legends Memes\": https://www.pinterest.com/pin/296885800420786935/",
+   "origin": "Rengar nhảy ra từ bụi cỏ (League of Legends).",
    "candidates": [
     {
      "file": "rengar-nhay-tu-bui-1.webp",
-     "url": "https://i.pinimg.com/736x/fd/75/be/fd75be028a92eef5a69241347051b105.jpg",
-     "page": "https://www.pinterest.com/pin/296885800420786935/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/296885800420786935/",
-     "width": 480,
-     "height": 270,
+     "url": "https://safebooru.org/images/4375/eddb6b6715733f3debdb976a2a60acdbac8a03ce.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4565160",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rengar chibi mèo 0/11/5 (meme feed)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4565160",
+     "width": 1785,
+     "height": 1594,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 38040,
+     "dupOf": null
+    },
+    {
+     "file": "rengar-nhay-tu-bui-2.webp",
+     "url": "https://safebooru.org/images/4347/cd9472483fcda54ad2aff97f16d7d3be5bb8e278.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=4536293",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rengar sư tử trong tranh nghệ thuật",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=4536293",
+     "width": 700,
+     "height": 604,
      "lowRes": true,
      "quality": 90,
-     "bytes": 3446,
+     "bytes": 91742,
      "dupOf": null
     }
    ],
@@ -523,25 +554,9 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "\"Pin on LIEN MINH HUYEN THOAI\" (khớp lỏng): https://www.pinterest.com/pin/864409722202996863/",
-   "candidates": [
-    {
-     "file": "server-viet-nam-1.webp",
-     "url": "https://i.pinimg.com/originals/23/0b/74/230b74d05d30249e68a6844b360c4f9c.jpg",
-     "page": "https://www.pinterest.com/pin/864409722202996863/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/864409722202996863/",
-     "width": 1279,
-     "height": 719,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 67964,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Server Việt Nam trong Liên Minh Huyền Thoại.",
+   "candidates": [],
+   "skip": "Ảnh cũ có watermark cờ bạc fb88, chưa tìm được ảnh thay thế phù hợp",
    "failed": []
   },
   {
@@ -561,15 +576,15 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "\"GG EZ : LeagueOfMemes\": https://www.pinterest.com/pin/575827502359888163/",
+   "origin": "gg ez (LeagueOfMemes)",
    "candidates": [
     {
      "file": "gg-ez-1.webp",
      "url": "https://i.pinimg.com/736x/43/02/e0/4302e07bdcb32283bd07c2e6eb848442.jpg",
      "page": "https://www.pinterest.com/pin/575827502359888163/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Meme Yes-hand tray 'One Hextech Chest please' của LoL (khớp lỏng)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/575827502359888163/",
      "width": 454,
      "height": 766,
@@ -599,15 +614,15 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Garen cướp Baron bằng Q: https://www.pinterest.com/pin/853995148082998159/",
+   "origin": "Garen cướp Baron bằng chiêu Q.",
    "candidates": [
     {
      "file": "cuop-baron-bang-q-1.webp",
      "url": "https://i.pinimg.com/originals/f6/76/59/f67659803137ec3c37a8c30930e70ac5.jpg",
      "page": "https://www.pinterest.com/pin/853995148082998159/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cảnh Garen xoay Q cướp Baron trong game",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/853995148082998159/",
      "width": 1280,
      "height": 720,
@@ -637,15 +652,15 @@
     "kind": "trap",
     "subtype": "continuous"
    },
-   "origin": "\"He said, 'Buy ward.' LOL!\": https://www.pinterest.com/pin/354588170634282662/",
+   "origin": "Meme \"Buy ward\" khi đồng đội bảo đi shop.",
    "candidates": [
     {
      "file": "mua-mat-di-1.webp",
      "url": "https://i.pinimg.com/originals/ad/e1/14/ade11408d97b3dea1db27f362e31277f.jpg",
      "page": "https://www.pinterest.com/pin/354588170634282662/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Meme \"I told him I'm going to shop, he said buy ward\"",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/354588170634282662/",
      "width": 700,
      "height": 782,
@@ -681,9 +696,9 @@
     "atk": 1600,
     "def": 1200
    },
-   "origin": "Lee Sin insec kick (khớp lỏng): https://www.pinterest.com/pin/724868502520104087/",
+   "origin": "Lee Sin Đá Ngược",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh Lee Sin insec",
    "failed": []
   },
   {
@@ -703,15 +718,15 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "\"PENTA KILL - DRAAAAAAVEN\": https://www.pinterest.com/pin/110478997081567727/",
+   "origin": "Draven penta kill, meme DRAAAVEN.",
    "candidates": [
     {
      "file": "penta-kill-1.webp",
      "url": "https://i.pinimg.com/originals/78/d3/ad/78d3addcdf9a50cc38676acfd6e84ff9.jpg",
      "page": "https://www.pinterest.com/pin/110478997081567727/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Chữ PENTA KILL phía trên, Draven cười hả hê trên nền cầu vồng",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/110478997081567727/",
      "width": 699,
      "height": 872,
@@ -747,15 +762,15 @@
     "atk": 2400,
     "def": 1600
    },
-   "origin": "\"Darius le roi du dunk\": https://www.pinterest.com/pin/748019819328568243/",
+   "origin": "Darius úp rổ (Dunkmaster).",
    "candidates": [
     {
      "file": "darius-up-ro-1.webp",
      "url": "https://i.pinimg.com/originals/4c/7c/4d/4c7c4d50376e7c999514b7c8c017fc23.jpg",
      "page": "https://www.pinterest.com/pin/748019819328568243/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Darius áo bóng rổ Noxus úp rổ",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/748019819328568243/",
      "width": 480,
      "height": 800,
@@ -791,15 +806,15 @@
     "atk": 1700,
     "def": 900
    },
-   "origin": "\"Top 26 memes de katarina\": https://www.pinterest.com/pin/965318501365316453/",
+   "origin": "Katarina mains",
    "candidates": [
     {
      "file": "katarina-mains-1.webp",
      "url": "https://i.pinimg.com/originals/5e/ae/46/5eae46c19b078878f13cb2445587718d.jpg",
      "page": "https://www.pinterest.com/pin/965318501365316453/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Tranh Talon cầm biển 'My sister' bên Katarina che mặt, kiss cam (vrutal watermark)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/965318501365316453/",
      "width": 500,
      "height": 520,
@@ -836,15 +851,15 @@
     "atk": 0,
     "def": 0
    },
-   "origin": "\"yuumi meme\": https://www.pinterest.com/pin/691161874085651482/",
+   "origin": "Meme Yuumi bám đồng đội.",
    "candidates": [
     {
      "file": "yuumi-bam-dong-doi-1.webp",
      "url": "https://i.pinimg.com/originals/fd/d3/0d/fdd30d641d0de3c2067b432a5549db2f.jpg",
      "page": "https://www.pinterest.com/pin/691161874085651482/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Yuumi dạng mèo núp sau ghế ngắm súng đồ chơi, meme Yuumi",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/691161874085651482/",
      "width": 1200,
      "height": 1200,
@@ -883,15 +898,15 @@
      "br"
     ]
    },
-   "origin": "\"T1 Faker - Unkillable Demon King\": https://www.pinterest.com/pin/915075218031751381/",
+   "origin": "Faker, Quỷ Vương Bất Tử của T1.",
    "candidates": [
     {
      "file": "faker-quy-vuong-bat-tu-1.webp",
      "url": "https://i.pinimg.com/originals/82/ea/8b/82ea8bfc98ed42f62eb1ad3b5a88cc8c.jpg",
      "page": "https://www.pinterest.com/pin/915075218031751381/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Poster Faker \"Unkillable Demon King\" với cúp",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/915075218031751381/",
      "width": 1080,
      "height": 1920,
@@ -932,15 +947,15 @@
      "r"
     ]
    },
-   "origin": "Cúp Summoner (Worlds): https://www.pinterest.com/pin/456130268524496073/",
+   "origin": "Cúp Summoner (Worlds) / đội hình năm vai",
    "candidates": [
     {
      "file": "doi-hinh-nam-vai-1.webp",
      "url": "https://i.pinimg.com/736x/29/6b/c0/296bc0e293f61bc1d2228070d7d44e3f.jpg",
      "page": "https://www.pinterest.com/pin/456130268524496073/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Hai ảnh Cúp Summoner's Cup, logo ONE Esports",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/456130268524496073/",
      "width": 734,
      "height": 413,
@@ -978,15 +993,15 @@
      "tr"
     ]
    },
-   "origin": "\"I Stole The Elder Drake!\" (khớp lỏng): https://www.pinterest.com/pin/1009650810183081274/",
+   "origin": "Cướp Rồng Ngàn Tuổi (Elder Drake) cuối trận.",
    "candidates": [
     {
      "file": "rong-ngan-tuoi-1.webp",
      "url": "https://i.pinimg.com/originals/5a/4a/7e/5a4a7ecd0238e83ed96d4ea9b9487ec0.jpg",
      "page": "https://www.pinterest.com/pin/1009650810183081274/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cảnh cướp Rồng Ngàn Tuổi trong game, rồng tím cùng hiệu ứng nổ",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/1009650810183081274/",
      "width": 1280,
      "height": 720,
@@ -1026,15 +1041,15 @@
      "t"
     ]
    },
-   "origin": "Cướp Baron Nashor: https://www.pinterest.com/pin/853995148083151067/",
+   "origin": "Cướp Baron Nashor.",
    "candidates": [
     {
      "file": "baron-nashor-1.webp",
      "url": "https://i.pinimg.com/originals/3f/80/3d/3f803d3257343e1403ebc96af0636643.jpg",
      "page": "https://www.pinterest.com/pin/853995148083151067/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cảnh cướp Baron trong trận (có logo Bandicam nhỏ)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/853995148083151067/",
      "width": 1280,
      "height": 720,
@@ -1074,15 +1089,15 @@
      "b"
     ]
    },
-   "origin": "\"The Summoners' Cup - LoL World Championship\": https://www.pinterest.com/pin/22377329372193528/",
+   "origin": "Cúp Summoner - LoL World Championship",
    "candidates": [
     {
      "file": "cup-summoner-1.webp",
      "url": "https://i.pinimg.com/originals/49/27/53/4927530c3da46ae0a9e8e36e2cffa0c8.jpg",
      "page": "https://www.pinterest.com/pin/22377329372193528/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Cúp Summoner's Cup bạc nền đen",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/22377329372193528/",
      "width": 1366,
      "height": 768,

@@ -63,9 +63,40 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Bài dân ca Phần Lan Miku hát kèm cọng hành xoay: https://br.pinterest.com/pin/683843524660002455/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Miku nhảy múa xoay cọng hành theo bài Ievan Polkka (Loituma).",
+   "candidates": [
+    {
+     "file": "ievan-polkka-1.webp",
+     "url": "https://safebooru.org/images/4369/5123c479a32c3e9e3342f7f3e99dbc615701c735.png",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku cầm cọng hành bước trên đường làng, tranh fan art",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2976,
+     "height": 4175,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 202894,
+     "dupOf": null
+    },
+    {
+     "file": "ievan-polkka-2.webp",
+     "url": "https://safebooru.org/images/3920/44ce97cdd5d310ef2ca5caf09fe0fce90ece34cf.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku vung cọng hành, tranh fan art",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2708,
+     "height": 4096,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 197180,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -85,15 +116,15 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Câu hô \"1 2 3 Miku Miku Beam!!!\" kèm tư thế bắn tia: https://www.pinterest.com/pin/960463058042172756/",
+   "origin": "Miku hô Miku Miku Beam và bắn tia vào khán giả (video M@GICAL CURE! LOVE SHOT!, redraw meme)",
    "candidates": [
     {
      "file": "1-2-3-miku-miku-beam-1.webp",
      "url": "https://i.pinimg.com/originals/86/33/15/8633150b9a249d1a1783ff9d6ecb6da1.jpg",
      "page": "https://www.pinterest.com/pin/960463058042172756/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Khung hoạt hình redraw: nhân vật trắng ngồi bàn với tách, Miku chibi xuất hiện bên phải (bị cắt mép); khớp lỏng",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/960463058042172756/",
      "width": 599,
      "height": 1064,
@@ -175,21 +206,36 @@
     "atk": 1000,
     "def": 800
    },
-   "origin": "Cặp song sinh Kagamine và xe lu: https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
+   "origin": "Rin và Len Kagamine lái xe lu (ROAD ROLLER DA!) - meme Vocaloid kinh điển.",
    "candidates": [
     {
      "file": "kagamine-len-1.webp",
-     "url": "https://i.pinimg.com/originals/8b/1c/fd/8b1cfd1297dd1cc20c3d6b1fabc0ed3e.jpg",
-     "page": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/the-kagamine-twins-and-the-road-roller--195484440047340599/",
-     "width": 900,
-     "height": 675,
+     "url": "https://safebooru.org/images/1972/661c2916a96d08c22d82a8fc2b0fcc1988289584.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=2057839",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rin và Len ngồi xe lu vàng có chữ RIN LEN, mèo trắng chạy phía trước",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=2057839",
+     "width": 850,
+     "height": 700,
      "lowRes": true,
      "quality": 90,
-     "bytes": 166214,
+     "bytes": 53006,
+     "dupOf": null
+    },
+    {
+     "file": "kagamine-len-2.webp",
+     "url": "https://safebooru.org/images/980/0557efc4e8a5dbf3ca76974e3bbe5e6969521a23.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=985636",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rin và Len lái xe lu vàng trên đường, tranh vẽ chi tiết",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=985636",
+     "width": 960,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 79072,
      "dupOf": null
     }
    ],
@@ -573,21 +619,36 @@
     "atk": 0,
     "def": 2500
    },
-   "origin": "Linh vật Mikudayo \"đáng sợ\": https://www.pinterest.com/pin/720646377915446100/",
+   "origin": "Mikudayo là mô hình 3D chibi \"Miku-dayo\" của Miku, hay bị đem ra làm meme đáng sợ.",
    "candidates": [
     {
      "file": "mikudayo-1.webp",
-     "url": "https://i.pinimg.com/originals/0d/da/82/0dda82eb3d4cea9202ee4cf6473a5ebd.jpg",
-     "page": "https://www.pinterest.com/pin/720646377915446100/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/720646377915446100/",
-     "width": 2480,
-     "height": 3508,
-     "lowRes": false,
+     "url": "https://i.pinimg.com/originals/23/69/aa/2369aab2ab844b81e5a70c1e04a8cbe6.png",
+     "page": "https://www.bing.com/images",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Mô hình 3D chibi Mikudayo trên nền đen",
+     "seen": true,
+     "context": "https://www.bing.com/images",
+     "width": 832,
+     "height": 961,
+     "lowRes": true,
      "quality": 90,
-     "bytes": 134646,
+     "bytes": 74268,
+     "dupOf": null
+    },
+    {
+     "file": "mikudayo-2.webp",
+     "url": "https://media.tenor.com/vfQx2ayqL-AAAAAM/mikudayo-vocaloid.gif",
+     "page": "https://tenor.com/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ảnh Mikudayo chibi kèm chữ MIKU-DAYO (ảnh nhỏ)",
+     "seen": true,
+     "context": "https://tenor.com/",
+     "width": 220,
+     "height": 220,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17096,
      "dupOf": null
     }
    ],
@@ -651,15 +712,15 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Miku đội vương miện trong \"World is Mine\": https://in.pinterest.com/pin/597641813088015694/",
+   "origin": "Hatsune Miku trong World is Mine (supercell)",
    "candidates": [
     {
      "file": "world-is-mine-1.webp",
      "url": "https://i.pinimg.com/originals/c8/5a/97/c85a972e6a7acf8cea237639c1f96319.jpg",
      "page": "https://in.pinterest.com/pin/597641813088015694/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Figure Miku World is Mine (Brown Frame) nằm trên nền caro, hai tay làm hình trái tim",
+     "seen": true,
      "context": "https://in.pinterest.com/pin/597641813088015694/",
      "width": 533,
      "height": 800,
@@ -852,9 +913,40 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "Bài \"Tetoris\" của Teto: https://mx.pinterest.com/maggieabundisflor/tetoris/ (bảng ghim)",
-   "candidates": [],
-   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "origin": "Bài \"Tetoris\" của Kasane Teto: Teto cùng các khối Tetris.",
+   "candidates": [
+    {
+     "file": "tetoris-1.webp",
+     "url": "https://safebooru.org/images/589/f00b3f835e40441ff65188696c830121dcf2bf7d.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7092030",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Teto đứng khoanh tay giữa các khối Tetris, chữ TETORIS",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7092030",
+     "width": 2500,
+     "height": 3100,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 103198,
+     "dupOf": null
+    },
+    {
+     "file": "tetoris-2.webp",
+     "url": "https://safebooru.org/images/822/2ec0118c90bef220aab7a9a35556a6468c575fe2.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=6636085",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Teto đứng trên trái tim ghép từ khối Tetris",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=6636085",
+     "width": 1414,
+     "height": 2000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 46628,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -912,21 +1004,21 @@
     "kind": "spell",
     "subtype": "field"
    },
-   "origin": "Đêm diễn Miku Expo, khán giả giơ que phát sáng: https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
+   "origin": "Đêm diễn Miku Expo, khán giả giơ que phát sáng trước sân khấu.",
    "candidates": [
     {
      "file": "miku-expo-bien-que-phat-sang-1.webp",
-     "url": "https://i.pinimg.com/originals/a2/c9/09/a2c909dbc01d6c41f616f4d26e5d0e9e.jpg",
+     "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
      "page": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Sân khấu hologram Miku với biển que phát sáng của khán giả",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/miku-expo-2018-usa-mx-concert-glow-stick-preorders-open-glow-stick-guidelines-explained-mikufancom--227009637453801682/",
-     "width": 274,
-     "height": 320,
+     "width": 640,
+     "height": 480,
      "lowRes": true,
      "quality": 90,
-     "bytes": 9088,
+     "bytes": 63200,
      "dupOf": null
     }
    ],
@@ -955,22 +1047,22 @@
     "atk": 0,
     "def": 2000
    },
-   "origin": "\"39\" đọc là \"san-kyu\" (cảm ơn), ngày 39's Giving Day: https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
+   "origin": "Miku 39 (san-kyu = cảm ơn), 39's Giving Day",
    "candidates": [
     {
      "file": "miku-39-cam-on-moi-nguoi-1.webp",
      "url": "https://i.pinimg.com/originals/0f/4a/8b/0f4a8beeec544de636078e254f0d2b2d.jpg",
      "page": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku hologram trên sân khấu, khán giả giơ que sáng (DENGEKI watermark nhẹ)",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/hatsune-miku-39s-giving-day--3377768440867020/",
      "width": 640,
      "height": 480,
      "lowRes": true,
      "quality": 90,
      "bytes": 63200,
-     "dupOf": null
+     "dupOf": "miku-expo-bien-que-phat-sang"
     }
    ],
    "skip": null,
@@ -1089,9 +1181,25 @@
      "t"
     ]
    },
-   "origin": "Sân khấu hologram của Miku: https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/ (ideas)",
-   "candidates": [],
-   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "origin": "Miku trình diễn dạng hologram trên sân khấu concert Magical Mirai.",
+   "candidates": [
+    {
+     "file": "magical-mirai-ca-nha-len-san-khau-1.webp",
+     "url": "https://i.pinimg.com/originals/d0/e7/bd/d0e7bd8966187d2dac8b42856279a332.jpg",
+     "page": "https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku dạng hologram cầm micro trên sân khấu tối, que phát sáng xanh của khán giả phía trước",
+     "seen": true,
+     "context": "https://www.pinterest.com/ideas/hatsune-miku-hologram-live-concert/913341696028/",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56472,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1155,21 +1263,21 @@
     "kind": "spell",
     "subtype": "continuous"
    },
-   "origin": "\"Hatsune miku - Melt [AMV]\": https://www.pinterest.com/pin/588704982514968528/",
+   "origin": "Bài \"Melt\" của supercell do Hatsune Miku hát (AMV/PV Melt).",
    "candidates": [
     {
      "file": "melt-1.webp",
-     "url": "https://i.pinimg.com/originals/9f/a5/83/9fa583f8672b17754b64a4136f6848fe.jpg",
-     "page": "https://www.pinterest.com/pin/588704982514968528/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/588704982514968528/",
-     "width": 480,
-     "height": 360,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/3901/12bbae8cbb1b24436b1bb0dae6fb1c8e47a31a74.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku áo gile vàng cười tươi, fan art gắn thẻ Melt",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1722,
+     "height": 2435,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 13104,
+     "bytes": 131050,
      "dupOf": null
     }
    ],
@@ -1194,25 +1302,9 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Loa cầm tay của Miku trong \"Love is War\": https://www.pinterest.com/pin/493566440391205578/",
-   "candidates": [
-    {
-     "file": "love-is-war-1.webp",
-     "url": "https://i.pinimg.com/originals/13/f0/e7/13f0e7cce575c1d8cedc33aac49ba1c2.jpg",
-     "page": "https://www.pinterest.com/pin/493566440391205578/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/493566440391205578/",
-     "width": 491,
-     "height": 1624,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 115406,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Love is War",
+   "candidates": [],
+   "skip": "Không tìm được ảnh loa cầm tay Love is War",
    "failed": []
   },
   {
@@ -1309,25 +1401,9 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "\"Ghost Rule - Miku\": https://www.pinterest.com/pin/41376890325633346/",
-   "candidates": [
-    {
-     "file": "ghost-rule-1.webp",
-     "url": "https://i.pinimg.com/originals/98/78/94/987894a7ab0049bcdad1d9e4a076fa5a.jpg",
-     "page": "https://www.pinterest.com/pin/41376890325633346/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/41376890325633346/",
-     "width": 800,
-     "height": 1189,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 174018,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "",
+   "candidates": [],
+   "skip": "Không tìm được ảnh phù hợp đã kiểm tra.",
    "failed": []
   },
   {
@@ -1468,21 +1544,21 @@
     "kind": "trap",
     "subtype": "normal"
    },
-   "origin": "Len trong \"Servant of Evil\" (ảnh cosplay): https://www.pinterest.com/pin/375065475194070843/",
+   "origin": "Bộ ba Servant of Evil: Len và Rin hoàng tộc trong series Evillious.",
    "candidates": [
     {
      "file": "servant-of-evil-1.webp",
-     "url": "https://i.pinimg.com/originals/20/89/08/208908a471db6d6225248afdc4d3ffb9.jpg",
-     "page": "https://www.pinterest.com/pin/375065475194070843/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/375065475194070843/",
-     "width": 400,
-     "height": 600,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/1099/6ad463910b57fa86165bc2c0c7bc1446ecfd55c6.png",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rin và Len đội vương miện, áo choàng đỏ trong vườn hồng (tranh Servant of Evil)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1100,
+     "height": 1100,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 54018,
+     "bytes": 162362,
      "dupOf": null
     }
    ],

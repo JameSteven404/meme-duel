@@ -23,9 +23,40 @@
     "atk": 1600,
     "def": 1200
    },
-   "origin": "Ichika, guitar chính Leo/need: https://www.pinterest.com/pin/hoshino-ichika-project-sekai--616500636522809574/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Hoshino Ichika, guitar chính của Leo/need trong Project Sekai.",
+   "candidates": [
+    {
+     "file": "hoshino-ichika-1.webp",
+     "url": "https://safebooru.org/images/605/e81b8294b26cc89ae9177a3a8266b571b324f42c.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ichika chơi guitar hát bên micro nền xanh",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2048,
+     "height": 1365,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 47280,
+     "dupOf": null
+    },
+    {
+     "file": "hoshino-ichika-2.webp",
+     "url": "https://safebooru.org/images/588/540dea81a7a5f46cbd142d0b2b8ac46a78a1597c.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ichika cầm guitar, áo đồng phục",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1240,
+     "height": 1748,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 177366,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -95,15 +126,15 @@
     "atk": 1800,
     "def": 1000
    },
-   "origin": "Meme Shizuku (chưa tìm được pin đúng cảnh lạc đường): https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
+   "origin": "Meme Shizuku 'smells like' (Project Sekai)",
    "candidates": [
     {
      "file": "shizuku-lac-duong-1.webp",
      "url": "https://i.pinimg.com/originals/df/dd/af/dfddaffeb453690d796f9ed5d2c3845e.jpg",
      "page": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Meme 'I think this character smells like' với ba hình Shizuku và sóng biển",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/shizuku-hinomori-project-sekai-meme--637470522287742823/",
      "width": 1432,
      "height": 1448,
@@ -139,9 +170,40 @@
     "atk": 1100,
     "def": 900
    },
-   "origin": "Meme Airi Momoi: https://www.pinterest.com/pin/airi-momoi-meme-in-2024--612137774387723528/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Momoi Airi (Project Sekai) cố gắng không bỏ cuộc.",
+   "candidates": [
+    {
+     "file": "airi-khong-bo-cuoc-1.webp",
+     "url": "https://safebooru.org/images/4439/89dd74eff5e0611e63c93979f5e486a160c30384.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7295026",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Airi hét cổ vũ trên sân khấu, tinh thần không bỏ cuộc",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7295026",
+     "width": 2520,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 74224,
+     "dupOf": null
+    },
+    {
+     "file": "airi-khong-bo-cuoc-2.webp",
+     "url": "https://safebooru.org/images/4439/f5eb6a073828dccc23b54186a0962398c8d1566a.png",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7294523",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Airi ôm gối ngồi trong phòng tập, vẻ kiên trì",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7294523",
+     "width": 2520,
+     "height": 1440,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 50730,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -255,9 +317,40 @@
     "atk": 1800,
     "def": 800
    },
-   "origin": "Meme Tsukasa (chưa chắc đúng tư thế ngôi sao): https://www.pinterest.com/pin/903956956453310914/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Tenma Tsukasa, nam chính tự xưng ngôi sao tương lai của Wonderlands x Showtime.",
+   "candidates": [
+    {
+     "file": "tenma-tsukasa-ngoi-sao-tuong-lai-1.webp",
+     "url": "https://safebooru.org/images/348/f597b7e14aa7e8753d26647ed720416e2c1e323e.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Tsukasa cười tươi áo gile xanh nền xanh nhạt",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2120,
+     "height": 2904,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 80660,
+     "dupOf": null
+    },
+    {
+     "file": "tenma-tsukasa-ngoi-sao-tuong-lai-2.webp",
+     "url": "https://safebooru.org/images/88/59f7ca26d96fbbbbd17856950b8c44194622bc8d.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Tsukasa nháy mắt tạo dáng giơ tay",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 714,
+     "height": 921,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 94714,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -283,9 +376,9 @@
     "atk": 1000,
     "def": 1000
    },
-   "origin": "Emu \"Wonderhoy!\": https://mx.pinterest.com/pin/emu-wonderhoy-in-2024--854980310540345061/",
+   "origin": "Wonderhoy!",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh Emu Wonderhoy phù hợp",
    "failed": []
   },
   {
@@ -311,9 +404,40 @@
     "atk": 1400,
     "def": 1400
    },
-   "origin": "\"rui explode\": https://www.pinterest.com/pin/rui-explode--603060206384612487/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Kamishiro Rui và những phát minh dễ phát nổ (Project Sekai).",
+   "candidates": [
+    {
+     "file": "rui-va-phat-minh-no-tung-1.webp",
+     "url": "https://safebooru.org/images/92/8b6820f76c303b8ec6226d751f627e02a1aa3c42.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7344940",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rui tay chống cằm, tranh fan art (không có cảnh nổ, dùng tạm)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7344940",
+     "width": 1500,
+     "height": 1700,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 89814,
+     "dupOf": null
+    },
+    {
+     "file": "rui-va-phat-minh-no-tung-2.webp",
+     "url": "https://safebooru.org/images/348/d75fd5ce2f54e95e3dac4f728533ede4c1d12f78.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7350810",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Rui đứng cạnh tượng gấu với mũ Pikachu, fan art vui",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7350810",
+     "width": 1537,
+     "height": 2049,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 236910,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -339,9 +463,25 @@
     "atk": 0,
     "def": 1800
    },
-   "origin": "Robo-Nene: https://se.pinterest.com/pin/412642384626078492/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Nene-Robo là phiên bản robot của Kusanagi Nene trong Project Sekai.",
+   "candidates": [
+    {
+     "file": "nene-robo-1.webp",
+     "url": "https://safebooru.org/images/4185/48c66138c6cd645631c035632e6a40aa0bd377ed.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Nene đeo tai nghe thu âm (chỉ có Nene, không có yếu tố robot)",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1000,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 140764,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -368,25 +508,9 @@
     "atk": 1300,
     "def": 1700
    },
-   "origin": "\"Kanade is such a cup noodle eater\": https://www.pinterest.com/pin/884887026786199996/",
-   "candidates": [
-    {
-     "file": "kanade-khong-ngu-1.webp",
-     "url": "https://i.pinimg.com/736x/b2/36/b2/b236b2798b09be248ff59cb1be987791.jpg",
-     "page": "https://www.pinterest.com/pin/884887026786199996/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/884887026786199996/",
-     "width": 676,
-     "height": 708,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 49994,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Kanade meme (Project Sekai), hay thức khuya ăn mì",
+   "candidates": [],
+   "skip": "ảnh tìm được có chữ chê bai, đã loại",
    "failed": []
   },
   {
@@ -413,9 +537,40 @@
     "atk": 1400,
     "def": 1000
    },
-   "origin": "Meme Mafuyu: https://www.pinterest.com/pin/mafuyu-pjsk-meme--642325965636458738/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Asahina Mafuyu với ánh mắt vô hồn (Project Sekai).",
+   "candidates": [
+    {
+     "file": "mafuyu-mat-vo-hon-1.webp",
+     "url": "https://safebooru.org/images/4444/fd8e3d33340b879b660d3d993f15568b4298c7c3.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7356841",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Mafuyu tóc tím, ánh mắt vô hồn nền tối",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7356841",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 44234,
+     "dupOf": null
+    },
+    {
+     "file": "mafuyu-mat-vo-hon-2.webp",
+     "url": "https://safebooru.org/images/4187/f98f37b2a87bb2763d7b81144bb49ad63c8cbe68.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7339834",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Mafuyu cầm pháo hoa, ánh mắt trống rỗng",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7339834",
+     "width": 1244,
+     "height": 1931,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 156598,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -489,21 +644,36 @@
     "atk": 1000,
     "def": 600
    },
-   "origin": "Mô hình Miku \"Stage no Sekai\" (khớp lỏng): https://www.pinterest.com/pin/627267054355852942/",
+   "origin": "Miku trên sân khấu Stage no Sekai trong Project Sekai.",
    "candidates": [
     {
      "file": "miku-sekai-san-khau-1.webp",
-     "url": "https://i.pinimg.com/originals/88/0e/ec/880eec377e3491c477add28d9af7238f.jpg",
-     "page": "https://www.pinterest.com/pin/627267054355852942/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/627267054355852942/",
-     "width": 600,
-     "height": 600,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/4313/155373bb17ecd8cd23b102e1f6b6679e7cd0608b.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku nhảy trên sân khấu bóng bay, ảnh minh họa Project Sekai",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 3145,
+     "height": 1768,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 45968,
+     "bytes": 137010,
+     "dupOf": null
+    },
+    {
+     "file": "miku-sekai-san-khau-2.webp",
+     "url": "https://safebooru.org/images/4350/892dc0e17403894fa6115bf2b870653d37fa0743.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Miku cùng nhóm nhảy trên sân khấu xanh Project Sekai",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1920,
+     "height": 1080,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 137028,
      "dupOf": null
     }
    ],
@@ -627,15 +797,15 @@
     "atk": 200,
     "def": 200
    },
-   "origin": "Miku ở Sekai trống rỗng (Nightcord): https://es.pinterest.com/pin/1063694005740852321/",
+   "origin": "Miku ở Sekai trống rỗng (Nightcord)",
    "candidates": [
     {
      "file": "miku-sekai-trong-rong-1.webp",
      "url": "https://i.pinimg.com/originals/09/6b/47/096b47f0263062a53547444405e0d68f.jpg",
      "page": "https://es.pinterest.com/pin/1063694005740852321/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ảnh ghép aesthetic tím trắng, Miku Nightcord và các nhân vật",
+     "seen": true,
      "context": "https://es.pinterest.com/pin/1063694005740852321/",
      "width": 1152,
      "height": 2048,
@@ -741,9 +911,25 @@
     "kind": "spell",
     "subtype": "normal"
    },
-   "origin": "Trang chủ đề gacha Project Sekai: https://www.pinterest.com/ideas/project-sekai-gacha/915824823316/ (ideas)",
-   "candidates": [],
-   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "origin": "Quay gacha thẻ trong Project Sekai bị lệch.",
+   "candidates": [
+    {
+     "file": "gacha-lech-1.webp",
+     "url": "https://safebooru.org/images/92/db3f928c6229be9bb54ee10413a288e4bddc554d.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7345485",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Emu Otori trong tranh sinh nhật với lá bài (chủ đề thẻ, dùng tạm)",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7345485",
+     "width": 2894,
+     "height": 4093,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 212364,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -801,9 +987,9 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "\"I FULL COMBOED A SONG THAT I NEVER DID BEFORE\": https://www.pinterest.com/pin/i-full-comboed-a-song-that-i-never-did-before-my-heart-was-beating-so-fast--314900198964857557/",
+   "origin": "All Perfect: chuỗi nốt hoàn hảo trong game nhịp điệu.",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh đúng cảnh/meme từ nguồn khả dụng",
    "failed": []
   },
   {
@@ -823,9 +1009,9 @@
     "kind": "spell",
     "subtype": "quickplay"
    },
-   "origin": "Tranh cãi quen thuộc của người chơi rhythm game (chưa tìm được pin; card-images cần tìm ảnh)",
+   "origin": "Chơi Ngón Cái Hay Ngón Trỏ?",
    "candidates": [],
-   "skip": "không có link pin (chỉ có /ideas/ hoặc bảng ghim)",
+   "skip": "Không có ảnh rõ cho meme ngón cái/ngón trỏ",
    "failed": []
   },
   {
@@ -936,9 +1122,25 @@
     "atk": 2600,
     "def": 2000
    },
-   "origin": "Vivid BAD SQUAD: https://www.pinterest.com/pin/854346991844869627/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Vivid BAD SQUAD (Kohane và An) trong Project Sekai.",
+   "candidates": [
+    {
+     "file": "vivid-bad-squad-vuot-qua-rad-weekend-1.webp",
+     "url": "https://safebooru.org/images/595/0a296bf866858cd497739e92a93fc9bccf985d6a.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7219338",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bìa Vivid BAD SQUAD với Kohane và An",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7219338",
+     "width": 700,
+     "height": 1029,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 163278,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1006,21 +1208,36 @@
     "atk": 2400,
     "def": 2000
    },
-   "origin": "25-ji, Nightcord de. (phát hành nhạc lúc \"25 giờ\"): https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
+   "origin": "25-ji, Nightcord de. là nhóm sáng tác nhạc cứu rỗi trong Project Sekai.",
    "candidates": [
     {
      "file": "25-ji-nightcord-de-bai-hat-cuu-roi-1.webp",
-     "url": "https://i.pinimg.com/736x/47/ac/77/47ac77f4ca8059302b0d02280d32ca76.jpg",
-     "page": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/25ji-nightcord-de--711850284876435401/",
-     "width": 736,
-     "height": 736,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/4085/f55047701b70b2b890f8989b0d2dca15f46eceb9.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bốn thành viên 25-ji, banner ngang",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 2048,
+     "height": 1079,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 51326,
+     "bytes": 113018,
+     "dupOf": null
+    },
+    {
+     "file": "25-ji-nightcord-de-bai-hat-cuu-roi-2.webp",
+     "url": "https://safebooru.org/images/4085/6aaa8436a4d3dd46a304c0a1fa82beded4944547.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Bốn thành viên 25-ji đứng chung, mùa đông",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1625,
+     "height": 1048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 139542,
      "dupOf": null
     }
    ],
@@ -1138,9 +1355,9 @@
     "atk": 1100,
     "def": 1100
    },
-   "origin": "\"shizuku & minori project sekai meme\": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/",
+   "origin": "Minori Không Bao Giờ Bỏ Cuộc",
    "candidates": [],
-   "skip": "pin không có og:image",
+   "skip": "Không tìm được ảnh Minori meme",
    "failed": []
   },
   {
@@ -1210,9 +1427,40 @@
     "atk": 800,
     "def": 1400
    },
-   "origin": "\"kohane pjsk sleepy meme\": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Azusawa Kohane buồn ngủ (Project Sekai).",
+   "candidates": [
+    {
+     "file": "kohane-buon-ngu-1.webp",
+     "url": "https://safebooru.org/images/1372/327c4381c2d260d9f1e755406a8b6b862781ec3d.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7353112",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kohane chibi nhắm mắt buồn ngủ",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7353112",
+     "width": 2048,
+     "height": 2048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 23226,
+     "dupOf": null
+    },
+    {
+     "file": "kohane-buon-ngu-2.webp",
+     "url": "https://safebooru.org/images/92/21339de22f30017a043d86998e33ab2564242672.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7345388",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Kohane che miệng ngáp",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7345388",
+     "width": 1536,
+     "height": 2172,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 97576,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1238,21 +1486,21 @@
     "atk": 1700,
     "def": 1000
    },
-   "origin": "\"An Shiraishi meme\": https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
+   "origin": "An Shiraishi, nhân vật Vivid BAD SQUAD trong Project Sekai.",
    "candidates": [
     {
      "file": "an-shiraishi-1.webp",
-     "url": "https://i.pinimg.com/736x/0f/9c/b7/0f9cb7cf565fec95effed3435b676b69.jpg",
-     "page": "https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
-     "context": "https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/",
-     "width": 736,
-     "height": 981,
-     "lowRes": true,
+     "url": "https://safebooru.org/images/1111/bc426847932914dfb3a4a058739e77da50ed266b.jpg",
+     "page": "https://safebooru.org/",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "An tóc cột cao áo xanh lá chống cằm",
+     "seen": true,
+     "context": "https://safebooru.org/",
+     "width": 1786,
+     "height": 2048,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 65480,
+     "bytes": 74702,
      "dupOf": null
     }
    ],
@@ -1282,15 +1530,15 @@
     "atk": 1500,
     "def": 1300
    },
-   "origin": "Shinonome Ena (chưa chắc đúng cảnh selfie): https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
+   "origin": "Shinonome Ena (Project Sekai)",
    "candidates": [
     {
      "file": "ena-chup-selfie-1.webp",
      "url": "https://i.pinimg.com/originals/84/e3/dc/84e3dce1311172a3746984c59c646f1a.jpg",
      "page": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
-     "license": "ảnh của người đăng pin, không rõ",
-     "note": "Ảnh chính của pin tham khảo (og:image, bản lớn nhất tải được).",
-     "seen": false,
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Ena tóc đen ngắn, kẹp tóc, cầm bút chống cằm; chưa phải cảnh selfie",
+     "seen": true,
      "context": "https://www.pinterest.com/pin/ena-shinonome--835699274627909886/",
      "width": 960,
      "height": 960,
@@ -1326,9 +1574,40 @@
     "atk": 1200,
     "def": 1200
    },
-   "origin": "\"mizuki akiyama meme pjsk\": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/",
-   "candidates": [],
-   "skip": "pin không có og:image",
+   "origin": "Akiyama Mizuki giơ ngón tay \"suỵt\", giữ bí mật (Project Sekai).",
+   "candidates": [
+    {
+     "file": "mizuki-giu-bi-mat-1.webp",
+     "url": "https://safebooru.org/images/1365/320ec5987e2072fee4d97ae9e112c377a381ee41.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7249804",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Mizuki đưa ngón tay lên môi \"suỵt\"",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7249804",
+     "width": 1120,
+     "height": 1358,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 90474,
+     "dupOf": null
+    },
+    {
+     "file": "mizuki-giu-bi-mat-2.webp",
+     "url": "https://safebooru.org/images/4439/a417f49918d73617bb5326396f52060b5863b8c8.jpg",
+     "page": "https://safebooru.org/index.php?page=post&s=view&id=7295056",
+     "license": "không rõ (fan art/ảnh chụp màn hình)",
+     "note": "Mizuki hai tư thế đưa tay lên môi",
+     "seen": true,
+     "context": "https://safebooru.org/index.php?page=post&s=view&id=7295056",
+     "width": 1536,
+     "height": 2048,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 93802,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   }
  ]
