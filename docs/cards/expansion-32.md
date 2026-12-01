@@ -4,7 +4,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 E
 
 **Gộp với expansion-27:** người dùng chọn gộp (2026-12-01). File này là **phần 2 của Hệ Minecraft & Roblox** ở expansion-27 (phiên ACN), không phải hệ riêng.
 - **Tag:** `khoi`, tag con `minecraft`, giống các lá MC của 27. Thêm tag con `undead` cho mob đêm. Mọi chữ "quái Minecraft" trong file này nghĩa là quái `minecraft` của Hệ Khối, gồm cả các lá MC ở 27.
-- **Token dùng chung:** Token "Khối Đất" của 27, thay cho Token "Khối Đất" riêng của bản nháp.
+- **Token dùng chung:** Token "Khối Đất" của 27, thay cho Token Khối riêng (0/0) của bản nháp.
 - **Counter dùng chung:** Khoáng trên "Bàn Chế Tạo" (MC12). Mạch Redstone đào Khoáng thay vì dùng counter riêng.
 - **Cách gọi boss dùng chung:** Dung hợp "chế tạo" qua "Bàn Chế Tạo". Warden và Ghast đổi từ Nghi lễ sang Fusion Khối; bản nháp không còn Nghi lễ.
 - **Phần 32 thêm vào hệ:** chu kỳ Ban Ngày/Ban Đêm, phe mob `undead`, và các lá Extra Link/Xyz.
