@@ -1554,7 +1554,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | ACN12 | Video Mà Sẽ Lãng Phí Thời Gian Của Bạn | Phép ritual | 700 | 800 | +14% | +14%: ổn; trần "nửa số sao bằng Điểm" đã áp. | 800 | +14% | ổn |
 | ACN13 | Hóng Drama #4 | Phép field | 650 | 711 | +9% | — | 711 | +9% | ổn |
 | ACN14 | Định Luật Bảo Toàn Túi Tiền | Phép quickplay | 450 | 300 | -33% | Lá tech (−33%) khắc Mixi, CKG, Toang; giữ. | 300 | -33% | RẤT YẾU |
-| ACN15 | Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | Phép quickplay | 450 | 550 | +22% | **Chờ áp:** Phiên dedup bỏ vế khoá (cặp 77) và thêm "bốc 1" ở nhánh Phép/Bẫy → Phép Nhanh vừa xem bài úp vừa có lợi cả hai nhánh (+22%). Nhánh Phép/Bẫy: chỉ bốc 1 lá (bỏ 2 Điểm). → sau khi áp: 475 (+6%) | 550 | +22% | mạnh |
+| ACN15 | Tôi Đã Xem Phim Này Để Bạn Khỏi Phải Xem | Phép quickplay | 450 | 550 | +22% | Đã áp ở 3c6e088: Phiên dedup bỏ vế khoá (cặp 77) và thêm "bốc 1" ở nhánh Phép/Bẫy → Phép Nhanh vừa xem bài úp vừa có lợi cả hai nhánh (+22%). Nhánh Phép/Bẫy: chỉ bốc 1 lá (bỏ 2 Điểm). | 475 | +6% | ổn |
 | ACN16 | Những Khoảnh Khắc Cắt Hoàn Hảo | Bẫy counter | 500 | 343 | -31% | Phiên dedup đổi (17260bd): không còn vô hiệu. Hơi yếu (−31%), là lá lấy bài khi đối thủ nối chuỗi; giữ. | 343 | -31% | RẤT YẾU |
 | ACN17 | Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay | Bẫy normal | 550 | 480 | -13% | Không quá mạnh (−13%): bẫy thường dùng 1 lần, khoá 1 lượt. Khác "Tắt Bình Luận" (N3, Duy trì, giới hạn 2 hiệu ứng quái mỗi lượt). Gặp Đấu Đồ/JoJo thì ngột ngạt đúng 1 lượt — giữ; không cần đổi thành "chỉ hiệu ứng quái". | 480 | -13% | ổn |
 | ACN18 | Tôi Lại Sai Rồi | Bẫy normal | 550 | 455 | -17% | Hơi yếu (−17%); giữ. | 455 | -17% | yếu |
@@ -2928,7 +2928,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 17 — Hệ VTuber | 27 | -2% | 5 → 5 | 0 |
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 5 → 5 | 1 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 13 → 13 | 0 |
-| Mở rộng 16 — Hệ ACN | 27 | -1% | 7 → 7 | 1 |
+| Mở rộng 16 — Hệ ACN | 27 | -2% | 7 → 6 | 1 |
 | Mở rộng 18 — Hệ Genshin | 32 | -1% | 4 → 4 | 1 |
 | Mở rộng 19 — Hệ HoYoverse | 27 | +1% | 4 → 4 | 0 |
 | Mở rộng 20 — Hệ Lướt Reels | 27 | -5% | 10 → 10 | 0 |
