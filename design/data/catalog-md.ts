@@ -33,7 +33,8 @@ const clean = (s: string) =>
 export const slug = (s: string) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** Tên lá trùng slug với lá khác: id cố định, khớp public/cards/_candidates/index.json. */
+/** Tên lá trùng slug với lá khác: id cố định, khớp public/cards/_candidates/index.json.
+ *  Bản sao ở buildCatalog (src/ui/gacha/catalog.ts): thêm alias thì thêm cả hai chỗ. */
 const ID_ALIAS: Record<string, string> = { 'thì? :)': 'thi-mat-cuoi' };
 
 /** Tên hệ viết khác tag: slug(tên) → tag. */
