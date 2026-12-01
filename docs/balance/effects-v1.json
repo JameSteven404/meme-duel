@@ -1450,8 +1450,8 @@
     ]
   },
   {
-    "id": "quay-xe-gap",
-    "name": "Quay xe gấp",
+    "id": "luon-leo",
+    "name": "Lươn lẹo",
     "kind": "trap",
     "subtype": "normal",
     "tags": [
@@ -2398,8 +2398,8 @@
     ]
   },
   {
-    "id": "livestream-boc-phot",
-    "name": "Livestream bóc phốt",
+    "id": "livestream-flex",
+    "name": "Livestream flex",
     "kind": "spell",
     "subtype": "continuous",
     "tags": [
@@ -3383,8 +3383,8 @@
     ]
   },
   {
-    "id": "cuoi-trong-dau-kho",
-    "name": "Cười trong đau khổ",
+    "id": "qua-la-met-moi",
+    "name": "Quá là mệt mỏi",
     "kind": "spell",
     "subtype": "continuous",
     "tags": [
@@ -4698,17 +4698,15 @@
           {
             "type": "grantStatic",
             "static": [
-              "cannotBeDestroyedByEffect"
+              "destroyTokenInstead"
             ],
-            "target": {
-              "select": "all",
-              "filter": {
-                "zone": "mmz",
-                "kind": "monster",
-                "side": "self",
-                "tag": "hoi-ae"
-              }
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "hoi-ae"
             },
+            "side": "self",
             "duration": "turn"
           }
         ]
@@ -5450,7 +5448,13 @@
         },
         "actions": [
           {
-            "type": "negateEffect",
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": {
+              "per": "targetAtk",
+              "value": -1,
+              "half": true
+            },
             "duration": "turn"
           }
         ]

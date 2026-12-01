@@ -50,7 +50,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | LK-10 | Ăn hành | effect Tuner L2 | 1300 | 1450 | +12% | 1450 | +12% | ổn | chỉ số 1200 · tự triệu hồi đặc biệt (khả năng 0.5) +250 |
 | LK-11 | Đổi trắng thay đen | Bẫy normal | 550 | 1530 | +178% | 930 | +69% | RẤT MẠNH | hoán đổi LP khi thua ≥3000 (đổi chiều ≥6000 LP, khả năng 0.6) +1530; mất Battle Phase lượt sau + đối thủ miễn sát thương hiệu ứng -600 · **đã chỉnh** |
 | LK-12 | Gáy sớm *(trước: Uno Reverse Card)* | Bẫy counter | 500 | 870 | +74% | 445 | -11% | ổn | vô hiệu hiệu ứng quái ×0.7 (chỉ hiệu ứng chọn mục tiêu) +420; trả 1 lá về tay ×0.5 (chỉ khi là quái) +225; trả 800 LP -200 · **đã chỉnh** |
-| LK-13 | Quay xe gấp | Bẫy normal | 550 | 700 | +27% | 500 | -9% | ổn | đổi thế mọi quái thế công (cả hai bên) +500 · **đã chỉnh** |
+| LK-13 | Lươn lẹo *(trước: Quay xe gấp)* | Bẫy normal | 550 | 700 | +27% | 500 | -9% | ổn | đổi thế mọi quái thế công (cả hai bên) +500 · **đã chỉnh** |
 | LK-14 | Tưởng ngon | Bẫy normal | 550 | 400 | -27% | 550 | 0% | ổn | ATK quái Extra Deck thành 0 tới hết lượt kế +550 · **đã chỉnh** |
 | LK-15 | Plot armor | Phép quickplay | 450 | 350 | -22% | 500 | +11% | ổn | không bị phá 1 lượt +350; +500 ATK tới hết lượt +150 · **đã chỉnh** |
 | LK-16 | Quay đầu là bờ | Phép normal | 500 | 350 | -30% | 525 | +5% | ổn | lấy 1 lá từ mộ/Extra +350; lấy 1 lá từ mộ/Extra ×0.5 (nếu đang thua) +175 · **đã chỉnh** |
@@ -81,7 +81,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | CK-11 | Cà khịa | Phép fusion | 700 | 760 | +9% | 640 | -9% | ổn | Dung hợp (giá trị nằm ở ngân sách quái Fusion) +400; đốt 400 +240 · **đã chỉnh** · Lá trụ của hệ. |
 | CK-12 | Khẩu nghiệp | Phép normal | 500 | 672 | +34% | 504 | +1% | ổn | đốt 600 +360; đốt 600 ×0.4 (nếu có quái Fusion) +144 · **đã chỉnh** |
 | CK-13 | Ét ô ét | Bẫy normal | 550 | 960 | +75% | 600 | +9% | ổn | vô hiệu đòn tấn công +300; đốt 500 +300 · **đã chỉnh** |
-| CK-14 | Livestream bóc phốt | Phép continuous | 650 | 720 | +11% | 720 | +11% | ổn | đốt 300 ×4 (~4 lần trong 3 lượt) +720 |
+| CK-14 | Livestream flex *(trước: Livestream bóc phốt)* | Phép continuous | 650 | 720 | +11% | 720 | +11% | ổn | đốt 300 ×4 (~4 lần trong 3 lượt) +720 · **đã chỉnh** |
 | CK-15 | Đỉnh nóc kịch trần bay phấp phới | Phép quickplay | 450 | 440 | -2% | 440 | -2% | ổn | +1000 ATK tới hết lượt +300; xuyên thủ ×0.7 +140 |
 | CK-16 | Làm gì khó coi vậy trời | Bẫy normal | 550 | 720 | +31% | 480 | -13% | ổn | đốt 1000 ×0.8 +480 · **đã chỉnh** |
 | CK-17 | Group anti-fan | Phép field | 650 | 520 | -20% | 520 | -20% | yếu | +200 ATK cho cả hệ +160; đốt 200 ×3 +360 · Hơi yếu, cố ý: đốt chậm, không cần thêm. |
@@ -112,7 +112,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | TG-12 | Hồi sinh sau deadline | ritual L6 | 3825 | 3750 | -2% | 3750 | -2% | ổn | chỉ số 3400 · lấy 1 lá từ mộ/Extra +350 |
 | TG-13 | Lễ cúng deadline | Phép ritual | 700 | 700 | 0% | 700 | 0% | ổn | Nghi lễ +400; tế bằng quái Toang trong mộ +300 · Lá trụ của hệ. |
 | TG-14 | Thôi xong | Phép normal | 500 | 850 | +70% | 690 | +38% | RẤT MẠNH | gửi 3 lá trên cùng bộ của mình xuống mộ (nhiên liệu) +450; bốc 1 ×0.6 (nếu có lá Toang bị gửi) +240 · **đã chỉnh** · Vẫn +38% vì giá "nhiên liệu mộ" chỉ đúng cho Toang; với hệ khác lá này yếu. |
-| TG-15 | Cười trong đau khổ | Phép continuous | 650 | 375 | -42% | 600 | -8% | ổn | hồi 800 LP ×3 +600 · **đã chỉnh** |
+| TG-15 | Quá là mệt mỏi *(trước: Cười trong đau khổ)* | Phép continuous | 650 | 375 | -42% | 600 | -8% | ổn | hồi 800 LP ×3 +600 · **đã chỉnh** |
 | TG-16 | Lương về | Phép quickplay | 450 | 350 | -22% | 350 | -22% | yếu | lấy 1 lá từ mộ/Extra +350 · Hơi yếu (−22%) nhưng là Phép Nhanh; giữ. |
 | TG-17 | Phòng trọ 8 mét vuông *(trước: Phòng trọ cuối tháng)* | Phép field | 650 | 460 | -29% | 540 | -17% | yếu | +300 ATK cho cả hệ +240; chống loại bỏ mộ +300 · **đã chỉnh** |
 | TG-18 | Hồi sinh | Bẫy normal | 550 | 450 | -18% | 450 | -18% | yếu | hồi sinh 1 +450 |
@@ -151,7 +151,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | AE-E1 | Đông như kiến | xyz R4 | 4250 | 4620 | +9% | 4345 | +2% | ổn | chỉ số 3100 · +300/nguyên liệu (~2) +420; phá 1 lá ×1.5 +825 · **đã chỉnh** |
 | AE-E2 | Hội Anh Em Cột Chèo | xyz R3 | 3230 | 3750 | +16% | 3450 | +7% | ổn | chỉ số 2550 · 2 token ×1.5 +900 · **đã chỉnh** |
 | AE-E3 | Đại ca khu phố | xyz R4 | 6375 | 4400 | -31% | 5000 | -22% | yếu | chỉ số 4000 · cả hệ né mục tiêu + không bị phá bởi hiệu ứng 1 lượt ×2 +1000 · **đã chỉnh** · Vẫn −22%: Xyz 3 nguyên liệu rẻ với hệ gọi đông. |
-| AE-E4 | Ae mình cứ thế thôi | xyz R4 | 4250 | 3720 | -12% | 3800 | -11% | ổn | chỉ số 3000 · cả hệ không bị phá bởi hiệu ứng 1 lượt ×2 +800 · **đã chỉnh** |
+| AE-E4 | Ae mình cứ thế thôi | xyz R4 | 4250 | 3720 | -12% | 3800 | -11% | ổn | chỉ số 3000 · quái Hội AE sắp bị phá: phá 1 token thay (1 lượt) ×2 +800 · **đã chỉnh** |
 | AE-E5 | Tiệc tất niên | xyz R3 | 4845 | 3850 | -21% | 4150 | -14% | ổn | chỉ số 3250 · +500 cả hệ (~3 quái) tới hết lượt ×2 +900 · **đã chỉnh** |
 
 ## Trung lập
@@ -179,7 +179,7 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 | Mã | Lá | Loại | Ngân sách | Điểm gốc | % gốc | Điểm mới | % mới | Đánh giá | Chi tiết giá (mới) / ghi chú |
 |---|---|---|---|---|---|---|---|---|---|
 | Q1 | Skill issue *(trước: Nobody asked)* | Bẫy counter | 500 | 820 | +64% | 570 | +14% | ổn | vô hiệu hiệu ứng quái +600; phá 1 lá ×0.4 (nếu có "Ai hỏi?") +220; trả 1000 LP -250 · **đã chỉnh** |
-| Q2 | Ratio | effect L4 | 2500 | 2515 | +1% | 2515 | +1% | ổn | chỉ số 2200 · vô hiệu hiệu ứng 1 quái tới hết lượt ×0.9 (có điều kiện, 1 lần/lượt) +315 |
+| Q2 | Ratio | effect L4 | 2500 | 2515 | +1% | 2515 | +1% | ổn | chỉ số 2200 · ATK 1 quái đối thủ giảm nửa tới hết lượt ×0.9 (có điều kiện, 1 lần/lượt) +315 · **đã chỉnh** |
 | Q3 | Ight imma head out | Phép quickplay | 450 | 550 | +22% | 550 | +22% | mạnh | cứu 1 quái về tay +250; không bị chọn làm mục tiêu +300 · +22%: Phép Nhanh phòng thủ, giữ. |
 | Q4 | To be continued | Bẫy normal | 550 | 750 | +36% | 600 | +9% | ổn | sống sót 1 lượt chết chắc ×0.8 (1 lần/trận) +600 · **đã chỉnh** |
 | Q5 | Mission failed | effect+P L4 | 2500 | 2610 | +4% | 2610 | +4% | ổn | chỉ số 2050 · Pendulum: bị phá thì về Extra Deck +200; tìm 1 lá từ bộ ×0.8 +360 |
@@ -215,11 +215,11 @@ Sinh tự động bởi `node docs/balance/build.mjs` (đừng sửa tay). Công
 |---|---|---|---|---|---|
 | Ai Hỏi | 25 | -5% | -4% | 10 → 2 | 13 |
 | Lật Kèo | 25 | +19% | +6% | 17 → 4 | 17 |
-| Cà Khịa | 25 | +2% | -9% | 11 → 6 | 10 |
+| Cà Khịa | 25 | +2% | -9% | 11 → 6 | 11 |
 | Toang | 25 | -1% | +1% | 12 → 6 | 13 |
 | Hội Anh Em | 25 | -2% | -2% | 9 → 6 | 8 |
 | Trung lập | 15 | +4% | +1% | 8 → 2 | 9 |
-| Quốc tế | 20 | +15% | +2% | 10 → 4 | 9 |
+| Quốc tế | 20 | +15% | +2% | 10 → 4 | 10 |
 | Phong Ấn | 5 | — | — | — | 1 |
 
 Tổng: 165 lá.

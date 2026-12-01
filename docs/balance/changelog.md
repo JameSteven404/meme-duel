@@ -28,7 +28,7 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 - **LK-07 Gậy ông đập lưng ông** (+18% → +10%): Lá thứ hai của bộ phản sát thương; chỉ số 5 sao cao (+18%). DEF 2100 → 1600.
 - **LK-11 Đổi trắng thay đen** (+178% → +69%): Ghép với đốt máu là thắng ngay trong lượt (đổi LP rồi đốt nốt). Thêm: chỉ 1 bản/bộ; lượt sau bạn không có Battle Phase và đối thủ không nhận sát thương hiệu ứng cho tới hết lượt đó. Vẫn vượt ngân sách (+69%) — chấp nhận vì là lá tuyệt chiêu 1 lần/trận, cần theo dõi bằng mô phỏng.
 - **LK-12 Uno Reverse Card → Gáy sớm** (+74% → -11%): Tên trùng "Uno Reverse" (Lật Kèo Vương gọi nguyên liệu theo tên) — đổi tên theo dedup #6. Vô hiệu + trả về tay miễn phí (+74%): thêm chi phí 800 LP, chỉ trả về tay nếu là quái.
-- **LK-13 Quay xe gấp** (+27% → -9%): Lá 1 bản chặn cả lượt tấn công (+27%). Giờ đổi thế mọi quái thế công trên sân, cả của bạn.
+- **LK-13 Quay xe gấp → Lươn lẹo** (+27% → -9%): Lá 1 bản chặn cả lượt tấn công (+27%). Giờ đổi thế mọi quái thế công trên sân, cả của bạn. Đổi tên vì trùng cụm "Quay xe" với LK-01 (dedup #12); giữ hiệu ứng đã cân bằng thay vì hiệu ứng dedup gợi ý.
 - **LK-14 Tưởng ngon** (-27% → 0%): Yếu (−27%): đối thủ chỉ cần chờ hết lượt. Kéo dài tới hết lượt kế tiếp.
 - **LK-15 Plot armor** (-22% → +11%): Yếu (−22%). Thêm +500 ATK tới hết lượt.
 - **LK-16 Quay đầu là bờ** (-30% → +5%): Yếu (−30%). Nếu LP bạn thấp hơn đối thủ: thêm tối đa 2 lá.
@@ -46,6 +46,7 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 - **CK-11 Cà khịa** (+9% → -9%): Thưởng đốt 300/nguyên liệu không giới hạn (3 nguyên liệu = 900). 200/nguyên liệu, tối đa 600.
 - **CK-12 Khẩu nghiệp** (+34% → +1%): 3 bản × 800–1600 = nửa LP đối thủ chỉ trong 1 lượt (+34%). 800/1600 → 600/1200 và mỗi lượt 1 lá có tên này.
 - **CK-13 Ét ô ét** (+75% → +9%): Chặn đòn + đốt nửa ATK quái to (+75%). Đốt cố định 500.
+- **CK-14 Livestream bóc phốt → Livestream flex** (+11% → +11%): Trùng tên/meme với "Bóc phốt" (dedup #14). Chỉ đổi tên.
 - **CK-16 Làm gì khó coi vậy trời** (+31% → -13%): 1500 cho 1 bẫy gần như chắc kích hoạt (+31%). 1500 → 1000.
 - **CK-18 Mãi đỉnh** (+50% → -10%): Tìm 2 lá từ 1 lá (+50%). Thêm chi phí bỏ 1 lá.
 - **CK-20 Nói ít hiểu nhiều** (+60% → -20%): Nhân đôi tác dụng của mọi lá đốt (+60%). +300 không giới hạn → +200 cho tối đa 3 lần.
@@ -60,7 +61,7 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 - **TG-07 Gòi xong → Chết chùm** (+3% → +3%): "Gòi xong" là cách nói trại của "Rồi xong", trùng cụm meme với "Thôi xong" (dedup #7). Chỉ đổi tên.
 - **TG-09 Vô tri** (-24% → -8%): Quái thường yếu (−24%). 1900/0 → 2000/600.
 - **TG-14 Thôi xong** (+70% → +38%): Gửi 3 + bốc 1 vô điều kiện (+70%), bộ nào cũng chơi được để đào bài (kể cả bộ Phong Ấn). Chỉ bốc nếu trong 3 lá có lá Toang.
-- **TG-15 Cười trong đau khổ** (-42% → -8%): Rất yếu (−42%). Hồi 500 → 800.
+- **TG-15 Cười trong đau khổ → Quá là mệt mỏi** (-42% → -8%): Rất yếu (−42%). Hồi 500 → 800. Đổi tên vì trùng ý cười gượng với "Tôi ổn :)" và meme gốc là ảnh người thật (dedup #16).
 - **TG-17 Phòng trọ cuối tháng → Phòng trọ 8 mét vuông** (-29% → -17%): Yếu (−29%): +200 → +300. Đổi tên vì trùng cụm "cuối tháng" với lá TG-06 (dedup #15).
 - **TG-19 Mất ngủ** (-54% → -8%): Rất yếu (−54%). Đối thủ gửi 1 → 2 lá.
 - **TG-20 Nghỉ việc** (0% → 0%): Cộng "Toang rồi" (vào mộ thì bốc) thành bốc 3 từ 1 lá, lặp được. Mỗi lượt 1 lá có tên này.
@@ -77,7 +78,7 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 - **AE-E1 Đông như kiến** (+9% → +2%): Không có giới hạn lượt: tháo 2 nguyên liệu phá 2 lá ngay lượt ra sân. Thêm 1 lần/lượt.
 - **AE-E2 Hội Anh Em Cột Chèo** (+16% → +7%): Không giới hạn lượt: 1 lá ra 4 token ngay, đủ nguyên liệu cho 2 Xyz nữa. Thêm 1 lần/lượt.
 - **AE-E3 Đại ca khu phố** (-31% → -22%): Yếu (−31%) so với chi phí 3 nguyên liệu. ATK 2800 → 3000; thêm "không bị phá bởi hiệu ứng".
-- **AE-E4 Ae mình cứ thế thôi** (-12% → -11%): Trùng hiệu ứng với "Ai Hỏi – Bộ Trưởng" (dedup #10). Đổi thành: lượt này quái Hội AE không bị phá bởi hiệu ứng.
+- **AE-E4 Ae mình cứ thế thôi** (-12% → -11%): Trùng hiệu ứng với "Ai Hỏi – Bộ Trưởng" (dedup #10), rồi trùng với vế mới của "Đại ca khu phố" (dedup #35). Đổi thành: lượt này khi quái Hội AE sắp bị phá, có thể phá 1 token "Thằng bạn" thay.
 - **AE-E5 Tiệc tất niên** (-21% → -14%): Yếu (−21%). ATK 2100 → 2400.
 
 ### Trung lập
@@ -95,6 +96,7 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 ### Quốc tế
 
 - **Q1 Nobody asked → Skill issue** (+64% → +14%): Vô hiệu mọi hiệu ứng quái không tốn gì (+64%). Thêm chi phí 1000 LP. Đổi tên vì là bản dịch của "Ai hỏi" (dedup #2).
+- **Q2 Ratio** (+1% → +1%): Trùng vai với "Block" (vô hiệu 1 quái tới hết lượt; dedup #19). Đổi thành giảm nửa ATK; giá tương đương.
 - **Q4 To be continued** (+36% → +9%): Chơi 3 bản = 3 lần thoát chết (+36%). Mỗi trận chỉ kích hoạt 1 lá có tên này.
 - **Q7 Emotional damage** (+62% → +8%): Lượt đầu đối thủ cầm 5–6 lá = 1500–1800 sát thương mỗi bản (+62%). 300 → 200 mỗi lá, tối đa 1000, mỗi lượt 1 lá có tên này.
 - **Q10 It's over 9000** (+233% → +22%): Ghép với "Đỉnh nóc kịch trần…" (xuyên thủ) đánh vào quái thủ = 9000+ sát thương, thắng ngay từ 2 lá. Lượt này đối thủ không nhận sát thương chiến đấu từ quái đó (thay cho "không tấn công trực tiếp").

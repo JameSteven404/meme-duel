@@ -38,7 +38,7 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 |---|---|---|
 | `static` | 17 | Đang soạn tin…, Im lặng là vàng, Đổi trắng thay đen, Plot armor, Đỉnh nóc kịch trần bay phấp phới, Mãi đỉnh, Nói ít hiểu nhiều, Cứu, Tập hợp anh em, Đi đâu cũng có nhau, Đại ca khu phố, Ae mình cứ thế thôi, Trà xanh, Tổng tài, Ight imma head out, It's over 9000, Gigachad |
 | `condition` | 11 | Gáy sớm, Quay đầu là bờ, Đừng tưởng bở, Khẩu nghiệp, Đỉnh nóc kịch trần bay phấp phới, Thứ Hai, Thôi xong, Tôi hỏi, 6-7, Đen thôi đỏ quên đi, Skill issue |
-| `filter` | 2 | Cà khịa, Lễ cúng deadline |
+| `filter` | 3 | Cà khịa, Lễ cúng deadline, Ae mình cứ thế thôi |
 | `optional` | 1 | Ai mượn? |
 | `chooser` | 1 | Hỏi lắm thế |
 | `then` | 1 | Tôi biết nhưng không thể chứng minh |
@@ -115,7 +115,6 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 | Mục | Số lá | Lá |
 |---|---|---|
 | `cannotBeDestroyed` | 2 | Plot armor, Cứu |
-| `cannotBeDestroyedByEffect` | 2 | Đại ca khu phố, Ae mình cứ thế thôi |
 | `cannotActivateTraps` | 1 | Im lặng là vàng |
 | `lockOppZonesInArrowColumns` | 1 | Không Ai Hỏi |
 | `reflectFirstEffectDamage` | 1 | Uno Reverse |
@@ -129,6 +128,8 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 | `oppCannotBanishMyGY` | 1 | Phòng trọ 8 mét vuông |
 | `extraDeckOnlyXyz` | 1 | Tập hợp anh em |
 | `tokensCannotBeDestroyedByBattle` | 1 | Anh em bốn bể |
+| `cannotBeDestroyedByEffect` | 1 | Đại ca khu phố |
+| `destroyTokenInstead` | 1 | Ae mình cứ thế thôi |
 | `rightScaleIs7` | 1 | 6-7 |
 | `extraNormalSummonLevel4OrLowerBothPlayers` | 1 | Phiên chợ đông |
 | `cannotBeMaterial` | 1 | Trà xanh |

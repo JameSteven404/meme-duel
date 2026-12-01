@@ -70,7 +70,7 @@ Ngày: 2026-12-01 · Tổng: **165 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 10 | Ăn hành | Tuner | L2 800/800 | Khi bạn nhận từ 1000 sát thương chiến đấu trở lên: triệu hồi đặc biệt lá này từ tay. | "Ăn hành ngập mặt" |
 | 11 | Đổi trắng thay đen | Bẫy Thường | — | Nếu LP bạn thấp hơn đối thủ từ 3000 trở lên: hoán đổi LP hai bên; sau đó lượt kế tiếp của bạn không có Battle Phase, và đối thủ không nhận sát thương hiệu ứng cho tới hết lượt đó. Mỗi trận chỉ kích hoạt được 1 lá có tên này. *(Chỉ được 1 bản trong bộ.)* | Lá "Đổi Trắng Thay Đen" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)* |
 | 12 | Gáy sớm | Bẫy Phản | — | Trả 800 LP. Khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển: vô hiệu nó; nếu đó là quái, trả nó về tay đối thủ. | "Gáy sớm" |
-| 13 | Quay xe gấp | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công trên sân (cả hai bên) sang thế thủ. | "Quay xe gấp" |
+| 13 | Lươn lẹo | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công trên sân (cả hai bên) sang thế thủ. | "Lươn lẹo" |
 | 14 | Tưởng ngon | Bẫy Thường | — | Khi đối thủ triệu hồi quái từ Extra Deck: ATK của nó thành 0 cho tới hết lượt kế tiếp. | "Tưởng ngon ăn" |
 | 15 | Plot armor | Phép Nhanh | — | 1 quái Lật Kèo không thể bị phá và +500 ATK cho tới hết lượt. | "Hào quang nhân vật chính" |
 | 16 | Quay đầu là bờ | Phép Thường | — | Thêm 1 quái Pendulum Lật Kèo ngửa từ Extra Deck lên tay; nếu LP bạn thấp hơn đối thủ, thêm tối đa 2 lá. | Thành ngữ |
@@ -106,7 +106,7 @@ Ngày: 2026-12-01 · Tổng: **165 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 11 | Cà khịa | Phép Dung hợp | — | Dung hợp 1 quái Cà Khịa, nguyên liệu lấy từ tay hoặc sân. Sau đó gây 200 sát thương cho mỗi nguyên liệu đã dùng (tối đa 600). | — |
 | 12 | Khẩu nghiệp | Phép Thường | — | Gây 600 sát thương. Gây 1200 nếu bạn điều khiển quái Dung hợp Cà Khịa. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | "Khẩu nghiệp" |
 | 13 | Ét ô ét | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: vô hiệu đòn tấn công, rồi gây 500 sát thương. | "Ét ô ét" (SOS) |
-| 14 | Livestream bóc phốt | Phép Duy trì | — | Mỗi lần đối thủ triệu hồi đặc biệt: gây 300 sát thương. | — |
+| 14 | Livestream flex | Phép Duy trì | — | Mỗi lần đối thủ triệu hồi đặc biệt: gây 300 sát thương. | "Flex" khi livestream |
 | 15 | Đỉnh nóc kịch trần bay phấp phới | Phép Nhanh | — | 1 quái +1000 ATK cho tới hết lượt. Nếu là quái Cà Khịa, nó gây sát thương xuyên thủ. | "Đỉnh nóc kịch trần bay phấp phới" |
 | 16 | Làm gì khó coi vậy trời | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt lần thứ 2 trong lượt: gây 1000 sát thương. | "Làm cái gì khó coi vậy trời" |
 | 17 | Group anti-fan | Phép Sân | — | Quái Cà Khịa +200 ATK. Ở End Phase của bạn: gây 200 sát thương. | — |
@@ -142,7 +142,7 @@ Ngày: 2026-12-01 · Tổng: **165 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | 12 | Hồi sinh sau deadline | Nghi lễ L6 | 2400/2000 | Triệu hồi bằng "Lễ cúng deadline". Khi được Nghi lễ triệu hồi: thêm 1 quái Toang từ mộ lên tay. | — |
 | 13 | Lễ cúng deadline | Phép Nghi lễ | — | Nghi lễ triệu hồi 1 quái Nghi lễ Toang. Có thể loại bỏ quái Toang trong mộ để dùng làm nguyên liệu tế. | — |
 | 14 | Thôi xong | Phép Thường | — | Gửi 3 lá trên cùng của bộ bài xuống mộ. Nếu trong đó có lá Toang, bốc 1 lá. | "Thôi xong" |
-| 15 | Cười trong đau khổ | Phép Duy trì | — | Mỗi lần quái Toang bị phá: hồi 800 LP. | Kiểu meme "ông cụ cười gượng" |
+| 15 | Quá là mệt mỏi | Phép Duy trì | — | Mỗi lần quái Toang bị phá: hồi 800 LP. | "Quá là mệt mỏi" |
 | 16 | Lương về | Phép Nhanh | — | Thêm 1 quái Toang từ mộ lên tay. | "Lương về" |
 | 17 | Phòng trọ 8 mét vuông | Phép Sân | — | Quái Toang +300 ATK. Đối thủ không thể loại bỏ lá trong mộ của bạn. | — |
 | 18 | Hồi sinh | Bẫy Thường | — | Triệu hồi đặc biệt 1 quái từ mộ của bạn. | — |
@@ -186,7 +186,7 @@ Ngày: 2026-12-01 · Tổng: **165 lá** (5 hệ × 25 lá + 15 lá trung lập 
 | **E1** | Đông như kiến | Xyz R4 | 2200/1800 | 2 quái 4 sao. +300 ATK cho mỗi nguyên liệu. 1 lần/lượt, tháo 1 nguyên liệu: phá 1 lá. | "Đông như kiến" |
 | **E2** | Hội Anh Em Cột Chèo | Xyz R3 | 1800/1500 | 2 quái 3 sao. 1 lần/lượt, tháo 1 nguyên liệu: tạo 2 token "Thằng bạn". | — |
 | **E3** | Đại ca khu phố | Xyz R4 | 3000/2000 | 3 quái 4 sao. Tháo 1 nguyên liệu: lượt này quái Hội AE không thể bị chọn làm mục tiêu và không bị phá bởi hiệu ứng. | — |
-| **E4** | Ae mình cứ thế thôi | Xyz R4 | 2000/2000 | 2 quái Hội AE 4 sao. Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này quái Hội AE không bị phá bởi hiệu ứng. | — |
+| **E4** | Ae mình cứ thế thôi | Xyz R4 | 2000/2000 | 2 quái Hội AE 4 sao. Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này, khi quái Hội AE của bạn sắp bị phá, bạn có thể phá 1 token "Thằng bạn" thay thế. | — |
 | **E5** | Tiệc tất niên | Xyz R3 | 2400/1700 | 3 quái 3 sao. Tháo 1 nguyên liệu: mọi quái Hội AE +500 ATK cho tới hết lượt. | — |
 
 ---
@@ -222,7 +222,7 @@ Mỗi lá mang tag của hệ tương ứng nên dùng chung combo với các l�
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
 | Q1 | Skill issue | Ai Hỏi | Bẫy Phản | — | Trả 1000 LP. Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu nó. Nếu bạn điều khiển "Ai hỏi?": phá quái đó. | "Skill issue" |
-| Q2 | Ratio | Ai Hỏi | Q | L4 1600/1200 | 1 lần/lượt: nếu bạn điều khiển nhiều lá hơn đối thủ, vô hiệu hiệu ứng của 1 quái đối thủ cho tới hết lượt. | "Ratio" trên Twitter/X |
+| Q2 | Ratio | Ai Hỏi | Q | L4 1600/1200 | 1 lần/lượt: nếu bạn điều khiển nhiều lá hơn đối thủ, ATK của 1 quái đối thủ giảm một nửa cho tới hết lượt. | "Ratio" trên Twitter/X |
 | Q3 | Ight imma head out | Ai Hỏi | Phép Nhanh | — | Trả 1 quái của bạn về tay. Lượt này đối thủ không thể chọn quái của bạn làm mục tiêu. | "Ight imma head out" |
 | Q4 | To be continued | Lật Kèo | Bẫy Thường | — | Khi đòn tấn công trực tiếp sẽ khiến LP bạn về 0: vô hiệu đòn tấn công và kết thúc Battle Phase. Mỗi trận chỉ kích hoạt được 1 lá có tên này. | Mũi tên "To be continued" |
 | Q5 | Mission failed | Lật Kèo | P[S3] | L4 1300/1500 | **Quái:** khi bị phá, thêm 1 lá "Lật Kèo" từ bộ lên tay. "We'll get 'em next time." | "Mission failed, we'll get 'em next time" |
@@ -270,6 +270,8 @@ Mỗi lá mang tag của hệ tương ứng nên dùng chung combo với các l�
 | Hội AE × Ai Hỏi | Quái Link nhận 2 quái bất kỳ | Token của Hội AE làm nguyên liệu Link cho "Rep tin nhắn" và "Bạn bè xã giao". |
 | Lật Kèo × Cà Khịa | Phản sát thương + đốt máu | "Uno Reverse" + "Gậy ông đập lưng ông" ghép với đốt máu của Cà Khịa: bộ "OTK bằng sát thương". Sau v1.1: đốt máu mỗi lá có trần/1 lần mỗi lượt, "Đổi trắng thay đen" chặn sát thương hiệu ứng 1 lượt sau khi đổi LP, nên không còn thắng ngay trong 1 lượt. |
 | Mọi hệ | "Tổng tài", "Bạn bè xã giao", "Hội người ổn" | Quái Extra Deck trung lập, hệ nào cũng gọi được. |
+| Toang × Trung lập (cặp có chủ đích) | "Ổn mà :)" + "Hội người ổn" | Cùng meme "ổn": "Ổn mà :)" (Synchro Toang `mat-cuoi`) là nguyên liệu tự nhiên, "Hội người ổn" lấy lại lá `mat-cuoi` từ mộ. |
+| Hội AE × Trung lập (cặp có chủ đích) | "Stonks" + "Not stonks" | Cùng một template meme, hai mặt: "Stonks" bốc bài, "Not stonks" phạt đối thủ bốc nhiều. |
 
 ## Những lá mình lo bị quá mạnh (theo dõi khi chạy mô phỏng)
 Trạng thái sau v1.1 (chi tiết: `docs/balance/changelog.md`, `docs/balance/analysis.md`):
@@ -281,8 +283,9 @@ Trạng thái sau v1.1 (chi tiết: `docs/balance/changelog.md`, `docs/balance/a
 - **Phiên chợ đông:** cho cả hai bên Normal Summon thêm, nên hệ swarm hưởng lợi nhiều nhất. → *Đã nerf:* chỉ quái từ 4 sao trở xuống, 1 bản/bộ.
 - *Thêm sau khi chấm điểm:* **Thì? :)** (3000/3000 từ nguyên liệu 4 sao + 1 sao → 2500/2000), **It's over 9000** (ghép "Đỉnh nóc…" xuyên thủ = thắng ngay → không gây sát thương chiến đấu), **Emotional damage / Khẩu nghiệp / Nói ít hiểu nhiều** (đốt nửa LP trong lượt 1 → có trần, 1 lần/lượt).
 
-## Meme đã cân nhắc nhưng chưa đưa vào
-- **Italian Brainrot** (Bombardiro, Tralalero…): hợp làm một bản mở rộng riêng, vì cả nhóm nhân vật đủ thành một hệ.
-- **Meme gắn với nhân vật có bản quyền** (Pikachu ngạc nhiên, SpongeBob, Thanos, Shrek, Big Chungus, Pepe): không làm thành lá. Riêng câu nói nổi tiếng của chúng thì có thể dùng, như "Ight imma head out".
-- **Meme dựa trên người thật có án tích:** tránh, chỉ dùng câu nói nếu nó đã thành thành ngữ.
-- **"Concert quốc gia":** gắn với sự kiện của nhà nước, dễ bị hiểu lệch ý.
+## Meme trước đây để ngoài — nay chuyển sang `docs/cards/expansion-02.md`
+Người dùng đã đổi quyết định (2026-12-01): các nhóm dưới đây được đưa vào, do phiên card-expansion làm trong `docs/cards/expansion-02.md` (không thêm vào file này). Lá mới sẽ được chấm ở `docs/balance/scores-expansion.md`.
+- **Italian Brainrot** (Bombardiro, Tralalero…).
+- **Meme gắn với nhân vật có bản quyền** (Pikachu ngạc nhiên, SpongeBob, Thanos, Shrek, Big Chungus, Pepe…).
+- **Meme dựa trên người thật có án tích:** chỉ những meme vui, không phản cảm.
+- **"Concert quốc gia".**

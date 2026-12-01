@@ -244,11 +244,11 @@ st('LK-12', 'Gáy sớm', LK, 'trap', 'counter', [
   why: 'Tên trùng "Uno Reverse" (Lật Kèo Vương gọi nguyên liệu theo tên) — đổi tên theo dedup #6. Vô hiệu + trả về tay miễn phí (+74%): thêm chi phí 800 LP, chỉ trả về tay nếu là quái.',
   md: [['| 12 | Uno Reverse Card | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển: vô hiệu nó, rồi trả lá đó về tay đối thủ. | Lá Uno Reverse |',
     '| 12 | Gáy sớm | Bẫy Phản | — | Trả 800 LP. Khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển: vô hiệu nó; nếu đó là quái, trả nó về tay đối thủ. | "Gáy sớm" |']] });
-st('LK-13', 'Quay xe gấp', LK, 'trap', 'normal', [
+st('LK-13', 'Lươn lẹo', LK, 'trap', 'normal', [
   { type: 'activate', speed: 2, when: W('attackDeclared', OPP), actions: [A.pos(every(mm({ side: 'any', position: 'atk', faceUp: true })), 'def')] },
-], { p: [P.x('đổi thế mọi quái thế công (cả hai bên)', 500)], was: { p: [P.x('đổi thế mọi quái thế công của đối thủ', 400), P.x('chặn luôn đòn đánh', 300)] },
-  why: 'Lá 1 bản chặn cả lượt tấn công (+27%). Giờ đổi thế mọi quái thế công trên sân, cả của bạn.',
-  md: [['Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công của đối thủ sang thế thủ.', 'Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công trên sân (cả hai bên) sang thế thủ.']] });
+], { p: [P.x('đổi thế mọi quái thế công (cả hai bên)', 500)], was: { name: 'Quay xe gấp', p: [P.x('đổi thế mọi quái thế công của đối thủ', 400), P.x('chặn luôn đòn đánh', 300)] },
+  why: 'Lá 1 bản chặn cả lượt tấn công (+27%). Giờ đổi thế mọi quái thế công trên sân, cả của bạn. Đổi tên vì trùng cụm "Quay xe" với LK-01 (dedup #12); giữ hiệu ứng đã cân bằng thay vì hiệu ứng dedup gợi ý.',
+  md: [['| 13 | Quay xe gấp | Bẫy Thường |', '| 13 | Lươn lẹo | Bẫy Thường |'], ['sang thế thủ. | "Quay xe gấp" |', 'sang thế thủ. | "Lươn lẹo" |'], ['Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công của đối thủ sang thế thủ.', 'Khi quái đối thủ tuyên bố tấn công: đổi mọi quái thế công trên sân (cả hai bên) sang thế thủ.']] });
 st('LK-14', 'Tưởng ngon', LK, 'trap', 'normal', [
   { type: 'activate', speed: 2, when: W('specialSummoned', OPP, { fromZone: 'extra' }), actions: [A.setStat(0, { target: EV, duration: 'untilNextTurnEnd' })] },
 ], { p: [P.x('ATK quái Extra Deck thành 0 tới hết lượt kế', 550)], was: { p: [P.x('ATK quái Extra Deck thành 0 tới hết lượt', 400)] },
@@ -344,7 +344,9 @@ st('CK-13', 'Ét ô ét', CK, 'trap', 'normal', [{ type: 'activate', speed: 2, w
   { p: [P.negAttack(), P.burn(500)], was: { p: [P.negAttack(), P.x('đốt nửa ATK (~1100)', 660)] },
     why: 'Chặn đòn + đốt nửa ATK quái to (+75%). Đốt cố định 500.',
     md: [['vô hiệu đòn tấn công, rồi gây sát thương bằng một nửa ATK của quái đó.', 'vô hiệu đòn tấn công, rồi gây 500 sát thương.']] });
-st('CK-14', 'Livestream bóc phốt', CK, 'spell', 'continuous', [T('specialSummoned', [A.dmg(300)], { by: OPP, card: undefined })], { p: [rep(P.burn(300), 4, '~4 lần trong 3 lượt')] });
+st('CK-14', 'Livestream flex', CK, 'spell', 'continuous', [T('specialSummoned', [A.dmg(300)], { by: OPP, card: undefined })], { p: [rep(P.burn(300), 4, '~4 lần trong 3 lượt')], was: { name: 'Livestream bóc phốt' },
+  why: 'Trùng tên/meme với "Bóc phốt" (dedup #14). Chỉ đổi tên.',
+  md: [['| 14 | Livestream bóc phốt | Phép Duy trì | — | Mỗi lần đối thủ triệu hồi đặc biệt: gây 300 sát thương. | — |', '| 14 | Livestream flex | Phép Duy trì | — | Mỗi lần đối thủ triệu hồi đặc biệt: gây 300 sát thương. | "Flex" khi livestream |']] });
 st('CK-15', 'Đỉnh nóc kịch trần bay phấp phới', CK, 'spell', 'quickplay', [
   { type: 'activate', speed: 2, target: pick(mm({ side: ME, faceUp: true })), actions: [A.stat(1000), { type: 'grantStatic', static: ['piercing'], duration: 'turn', condition: { targetTag: 'ca-khia' } }] },
 ], { p: [P.atkTurn(1000), rep(P.pierce(), 0.7)] });
@@ -419,9 +421,9 @@ st('TG-14', 'Thôi xong', TG, 'spell', 'normal', [{ type: 'activate', speed: 1, 
   { p: [P.mill(3), rep(P.draw(1), 0.6, 'nếu có lá Toang bị gửi')], was: { p: [P.mill(3), P.draw(1)] },
     why: 'Gửi 3 + bốc 1 vô điều kiện (+70%), bộ nào cũng chơi được để đào bài (kể cả bộ Phong Ấn). Chỉ bốc nếu trong 3 lá có lá Toang.', note: 'Vẫn +38% vì giá "nhiên liệu mộ" chỉ đúng cho Toang; với hệ khác lá này yếu.',
     md: [['Gửi 3 lá trên cùng của bộ bài xuống mộ, rồi bốc 1 lá.', 'Gửi 3 lá trên cùng của bộ bài xuống mộ. Nếu trong đó có lá Toang, bốc 1 lá.']] });
-st('TG-15', 'Cười trong đau khổ', TG, 'spell', 'continuous', [T('destroyed', [A.heal(800)], { card: { side: ME, kind: 'monster', tag: 'toang' } })],
-  { p: [rep(P.heal(800), 3)], was: { p: [rep(P.heal(500), 3)] }, why: 'Rất yếu (−42%). Hồi 500 → 800.',
-    md: [['Mỗi lần quái Toang bị phá: hồi 500 LP.', 'Mỗi lần quái Toang bị phá: hồi 800 LP.']] });
+st('TG-15', 'Quá là mệt mỏi', TG, 'spell', 'continuous', [T('destroyed', [A.heal(800)], { card: { side: ME, kind: 'monster', tag: 'toang' } })],
+  { p: [rep(P.heal(800), 3)], was: { name: 'Cười trong đau khổ', p: [rep(P.heal(500), 3)] }, why: 'Rất yếu (−42%). Hồi 500 → 800. Đổi tên vì trùng ý cười gượng với "Tôi ổn :)" và meme gốc là ảnh người thật (dedup #16).',
+    md: [['| 15 | Cười trong đau khổ | Phép Duy trì | — | Mỗi lần quái Toang bị phá: hồi 800 LP. | Kiểu meme "ông cụ cười gượng" |', '| 15 | Quá là mệt mỏi | Phép Duy trì | — | Mỗi lần quái Toang bị phá: hồi 800 LP. | "Quá là mệt mỏi" |']] });
 st('TG-16', 'Lương về', TG, 'spell', 'quickplay', [{ type: 'activate', speed: 2, actions: [{ type: 'search', target: pick(gyF({ kind: 'monster', tag: 'toang' })) }] }],
   { p: [P.recover(1)], note: 'Hơi yếu (−22%) nhưng là Phép Nhanh; giữ.' });
 st('TG-17', 'Phòng trọ 8 mét vuông', TG, 'spell', 'field', [
@@ -507,10 +509,10 @@ ex('AE-E3', 'Đại ca khu phố', AE, 'xyz', { rank: 4 }, 3000, 2000, { xyz: { 
   why: 'Yếu (−31%) so với chi phí 3 nguyên liệu. ATK 2800 → 3000; thêm "không bị phá bởi hiệu ứng".', note: 'Vẫn −22%: Xyz 3 nguyên liệu rẻ với hệ gọi đông.',
   md: [['| Xyz R4 | 2800/2000 | 3 quái 4 sao. Tháo 1 nguyên liệu: lượt này quái Hội AE không thể bị chọn làm mục tiêu. |', '| Xyz R4 | 3000/2000 | 3 quái 4 sao. Tháo 1 nguyên liệu: lượt này quái Hội AE không thể bị chọn làm mục tiêu và không bị phá bởi hiệu ứng. |']] });
 ex('AE-E4', 'Ae mình cứ thế thôi', AE, 'xyz', { rank: 4 }, 2000, 2000, { xyz: { level: 4, count: 2, filter: { tag: 'hoi-ae' } } }, [
-  { type: 'quick', speed: 2, ...OPT, cost: [{ type: 'detachMaterial', count: 1 }], actions: [{ type: 'grantStatic', static: ['cannotBeDestroyedByEffect'], target: every(myMon({ tag: 'hoi-ae' })), duration: 'turn' }] },
-], B.xyz(4), { p: [rep(P.x('cả hệ không bị phá bởi hiệu ứng 1 lượt', 400), 2)], was: { p: [rep(P.x('vô hiệu hiệu ứng chọn mục tiêu quái Hội AE', 360), 2)] },
-  why: 'Trùng hiệu ứng với "Ai Hỏi – Bộ Trưởng" (dedup #10). Đổi thành: lượt này quái Hội AE không bị phá bởi hiệu ứng.',
-  md: [['Nhanh, tháo 1 nguyên liệu: vô hiệu 1 hiệu ứng chọn mục tiêu quái Hội AE.', 'Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này quái Hội AE không bị phá bởi hiệu ứng.']] });
+  { type: 'quick', speed: 2, ...OPT, cost: [{ type: 'detachMaterial', count: 1 }], actions: [{ type: 'grantStatic', static: ['destroyTokenInstead'], filter: myMon({ tag: 'hoi-ae' }), side: ME, duration: 'turn' }] },
+], B.xyz(4), { p: [rep(P.x('quái Hội AE sắp bị phá: phá 1 token thay (1 lượt)', 400), 2)], was: { p: [rep(P.x('vô hiệu hiệu ứng chọn mục tiêu quái Hội AE', 360), 2)] },
+  why: 'Trùng hiệu ứng với "Ai Hỏi – Bộ Trưởng" (dedup #10), rồi trùng với vế mới của "Đại ca khu phố" (dedup #35). Đổi thành: lượt này khi quái Hội AE sắp bị phá, có thể phá 1 token "Thằng bạn" thay.',
+  md: [['Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này quái Hội AE không bị phá bởi hiệu ứng.', 'Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này, khi quái Hội AE của bạn sắp bị phá, bạn có thể phá 1 token "Thằng bạn" thay thế.']] });
 ex('AE-E5', 'Tiệc tất niên', AE, 'xyz', { rank: 3 }, 2400, 1700, { xyz: { level: 3, count: 3 } }, [
   { type: 'ignition', cost: [{ type: 'detachMaterial', count: 1 }], actions: [A.stat(500, { target: every(myMon({ tag: 'hoi-ae', faceUp: true })) })] },
 ], B.xyz(3, 3), { p: [rep(P.x('+500 cả hệ (~3 quái) tới hết lượt', 450), 2)], was: { atk: 2100 }, why: 'Yếu (−21%). ATK 2100 → 2400.', md: [['| Xyz R3 | 2100/1700 |', '| Xyz R3 | 2400/1700 |']] });
@@ -574,7 +576,10 @@ st('Q1', 'Skill issue', AH, 'trap', 'counter', [
   why: 'Vô hiệu mọi hiệu ứng quái không tốn gì (+64%). Thêm chi phí 1000 LP. Đổi tên vì là bản dịch của "Ai hỏi" (dedup #2).',
   md: [['| Q1 | Nobody asked | Ai Hỏi | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu nó.', '| Q1 | Skill issue | Ai Hỏi | Bẫy Phản | — | Trả 1000 LP. Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu nó.'],
     ['phá quái đó. | "Nobody asked" / "Who asked?" |', 'phá quái đó. | "Skill issue" |']] });
-mon('Q2', 'Ratio', AH, 4, 1600, 1200, [{ type: 'ignition', ...OPT, condition: { moreCardsThanOpponent: true }, target: pick(oppMon()), actions: [A.negEff({ duration: 'turn' })] }], { p: [rep(P.negEffTurn(), 0.9, 'có điều kiện, 1 lần/lượt')] });
+mon('Q2', 'Ratio', AH, 4, 1600, 1200, [{ type: 'ignition', ...OPT, condition: { moreCardsThanOpponent: true }, target: pick(oppMon()), actions: [{ type: 'changeStat', stat: 'atk', amount: { per: 'targetAtk', value: -1, half: true }, duration: 'turn' }] }],
+  { p: [rep(P.x('ATK 1 quái đối thủ giảm nửa tới hết lượt', 350), 0.9, 'có điều kiện, 1 lần/lượt')], was: { p: [rep(P.negEffTurn(), 0.9)] },
+    why: 'Trùng vai với "Block" (vô hiệu 1 quái tới hết lượt; dedup #19). Đổi thành giảm nửa ATK; giá tương đương.',
+    md: [['nếu bạn điều khiển nhiều lá hơn đối thủ, vô hiệu hiệu ứng của 1 quái đối thủ cho tới hết lượt.', 'nếu bạn điều khiển nhiều lá hơn đối thủ, ATK của 1 quái đối thủ giảm một nửa cho tới hết lượt.']] });
 st('Q3', 'Ight imma head out', AH, 'spell', 'quickplay', [{ type: 'activate', speed: 2, target: pick(myMon()), actions: [A.bounce(), { type: 'grantStatic', static: ['myMonstersCannotBeTargetedByOpponent'], side: ME, duration: 'turn' }] }],
   { p: [P.x('cứu 1 quái về tay', 250), P.untargetable()], note: '+22%: Phép Nhanh phòng thủ, giữ.' });
 st('Q4', 'To be continued', LK, 'trap', 'normal', [{ type: 'activate', speed: 2, oncePerDuel: true, when: W('directAttackLethal', OPP), actions: [A.negAtk(), { type: 'endBattlePhase' }] }],
