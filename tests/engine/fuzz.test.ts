@@ -1,7 +1,7 @@
 import { createGame, applyAction, legalActions, nextRandom, shuffle, isExtraDeckMonster, fusionOptions, ritualOptions, freeSummonZones,
   synchroOptions, xyzOptions, attach, detach, levelOf, PENDULUM_BASE, effectAt, liveEffectIndices, scaleOf, pendulumRange, pendulumCandidates,
   linkOptions, pointedCells, linkedMmz, extraZones, isLinked, coLinked, lockedMmz, pendulumSummonsAllowed } from '../../src/engine/index';
-import type { DeckList, GameEvent, GameState, PlayerId } from '../../src/engine/index';
+import type { Action, DeckList, GameEvent, GameState, PlayerId } from '../../src/engine/index';
 import { CARDS } from '../fixtures/cards';
 
 const db = Object.fromEntries(CARDS.map(c => [c.id, c]));
@@ -54,8 +54,15 @@ function checkExtra(s: GameState): string | null {
 type Stats = { fusion: number; ritual: number; synchro: number; xyz: number; link: number; pendulum: number };
 
 /** Bất biến theo event của một action: quái Link vừa gọi nằm ở ô được trỏ tới / EMZ; Pendulum bị phá không nằm úp trong Extra Deck; số lần Triệu hồi Pendulum. */
-function checkEvents(before: GameState, s: GameState, p: PlayerId, events: GameEvent[], perTurn: Map<string, number>, stats: Stats): string | null {
+function checkEvents(before: GameState, s: GameState, p: PlayerId, a: Action, events: GameEvent[], perTurn: Map<string, number>, stats: Stats): string | null {
   let pend = false;
+  // Đếm theo action của người gọi: event pendulumSummoned có thể nổ trong nước pass của đối thủ, và lần gọi bị vô hiệu không có event nào.
+  if (a.type === 'pendulumSummon') {
+    const k = `${before.turn}:${p}`;
+    const n = (perTurn.get(k) ?? 0) + 1;
+    perTurn.set(k, n);
+    if (n > pendulumSummonsAllowed(before, p)) return `Triệu hồi Pendulum lần ${n} trong lượt ${before.turn}`;
+  }
   for (const e of events) {
     if (e.type === 'fusionSummoned') stats.fusion++;
     if (e.type === 'ritualSummoned') stats.ritual++;
@@ -71,13 +78,7 @@ function checkEvents(before: GameState, s: GameState, p: PlayerId, events: GameE
     }
     if (e.type === 'destroyed' && db[c.defId]?.pendulum && c.zone === 'extra' && !c.faceUp) return `Pendulum ${c.defId} bị phá mà nằm úp trong Extra Deck`;
   }
-  if (pend) {
-    stats.pendulum++;
-    const k = `${s.turn}:${p}`;
-    const n = (perTurn.get(k) ?? 0) + 1;
-    perTurn.set(k, n);
-    if (n > pendulumSummonsAllowed(before, p)) return `Triệu hồi Pendulum lần ${n} trong lượt ${s.turn}`;
-  }
+  if (pend) stats.pendulum++;
   return null;
 }
 
@@ -106,7 +107,7 @@ function play(seed: number, stats: Stats, maxMoves = 3000): GameState {
     } catch (e) {
       throw new Error(`seed ${seed} nước ${i}: ${JSON.stringify(a)} ném ${(e as Error).message}`);
     }
-    const badEv = checkEvents(before, s, p, events, perTurn, stats);
+    const badEv = checkEvents(before, s, p, a, events, perTurn, stats);
     if (badEv) throw new Error(`seed ${seed} nước ${i}: ${badEv}`);
     if (s.players[0].lp + s.players[1].lp > lpBefore && !s.log.slice(logBefore).some(l => LP_UP.test(l)))
       throw new Error(`seed ${seed} nước ${i}: tổng LP tăng không qua heal/swapLP`);
@@ -129,6 +130,16 @@ test('fuzz: 300 ván nước đi ngẫu nhiên (có Extra Deck, Pendulum, Link) 
   expect(stats.link).toBeGreaterThanOrEqual(1);
   expect(stats.pendulum).toBeGreaterThanOrEqual(1);
 }, 600_000);
+
+test('fuzz checkEvents đếm mỗi action pendulumSummon, kể cả khi không có event', () => {
+  const s = createGame({ decks: [fuzzDeck(1)[0], fuzzDeck(2)[0]], seed: 1, db });
+  const stats: Stats = { fusion: 0, ritual: 0, synchro: 0, xyz: 0, link: 0, pendulum: 0 };
+  const perTurn = new Map<string, number>();
+  const a: Action = { type: 'pendulumSummon' };
+  expect(checkEvents(s, s, 0, a, [], perTurn, stats)).toBeNull();
+  expect(checkEvents(s, s, 1, a, [], perTurn, stats)).toBeNull(); // lượt riêng của người 2
+  expect(checkEvents(s, s, 0, a, [], perTurn, stats)).toMatch(/lần 2/);
+});
 
 test('index.ts export API Dung hợp / Nghi lễ / Synchro / Xyz', () => {
   for (const f of [fusionOptions, ritualOptions, freeSummonZones, isExtraDeckMonster, synchroOptions, xyzOptions, attach, detach, levelOf]) expect(typeof f).toBe('function');
