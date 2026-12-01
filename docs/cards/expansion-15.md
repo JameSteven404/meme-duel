@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 15: Hệ One Piece (bản nháp để duyệt)
+# Meme Duel — Mở rộng 15: Hệ One Piece (đã duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-one-piece · Tổng: **28 lá** (23 Main + 5 Extra)
 
