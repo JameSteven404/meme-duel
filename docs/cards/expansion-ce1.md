@@ -22,9 +22,9 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-BR1 | Bobrito Bandito | Q `vat` `do` | L4 1600/1000 | Khi được triệu hồi: chọn 1 quái Brainrot trong mộ của bạn; lượt này nó được tính là nguyên liệu Dung hợp tiếp xúc nằm trên sân. | Hải ly đội mũ cầm súng nước, nhân vật Brainrot [KĐ] |
 | CE1-BR2 | Orangutini Ananassini | Q `vat` `do` | L5 1900/1700 | Có thể triệu hồi đặc biệt từ tay nếu bạn điều khiển quái Fusion Brainrot. Khi được triệu hồi: tung 1 đồng xu; **Ngửa:** bốc 1 lá. | Đười ươi thân quả dứa [KĐ] |
 | CE1-BR3 | Tric Trac Baraboom | Q `do` | L3 1100/900 | Khi lá này được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: gây 300 sát thương cho mỗi nguyên liệu khác cùng xáo vào. | Nhân vật Brainrot tiếng nổ "baraboom" [KĐ] |
-| CE1-BR4 | Udin Din Din Din Dun | Tuner `vat` | L2 700/700 | Khi được triệu hồi: thêm 1 Phép Brainrot từ bộ lên tay. Lá này cũng được tính là quái `do`. | Nhân vật Brainrot lặp âm "din din" [KĐ] |
+| CE1-BR4 | Udin Din Din Din Dun | Tuner `vat` | L2 500/500 | Khi được triệu hồi: thêm 1 Phép Brainrot từ bộ lên tay. Lá này cũng được tính là quái `do`. | Nhân vật Brainrot lặp âm "din din" [KĐ] |
 | CE1-BR5 | Trộm Brainrot | Phép Nhanh | — | Chọn 1 quái Fusion Brainrot trong Extra Deck của bạn, cho đối thủ xem. Lượt này, Dung hợp tiếp xúc gọi quái đó được dùng thêm nguyên liệu từ vùng loại bỏ của bạn. | Trò chơi "Steal a Brainrot" trên Roblox [KĐ] |
-| CE1-BR6 | Brainrot Tiến Hoá | Phép Duy trì | — | Quái Fusion Brainrot từ 8 sao trở lên của bạn +500 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ. (Vá cho Hội Đồng Brainrot và Brainrot Hợp Thể.) | Video "tiến hoá" nhân vật Brainrot [KĐ] |
+| CE1-BR6 | Brainrot Tiến Hoá | Phép Duy trì | — | Quái Fusion Brainrot của bạn +500 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ. | Video "tiến hoá" nhân vật Brainrot [KĐ] |
 
 ## Mèo Meme (`meo`)
 
@@ -32,20 +32,20 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 |---|---|---|---|---|---|
 | CE1-MM1 | Chipi Chipi Chapa Chapa | Tuner | L2 700/600 | Khi được triệu hồi: đổi thế 1 quái Mèo khác của bạn; quái đó được kích hoạt lại hiệu ứng "khi được triệu hồi" của nó. | Mèo nhảy theo nhạc "Chipi chipi chapa chapa" [KĐ] |
 | CE1-MM2 | Happy Happy Happy | Q | L3 1100/1000 | Khi được triệu hồi: hồi 300 LP cho mỗi quái Mèo bạn điều khiển. | Mèo nhảy cẫng "happy happy happy" [KĐ] |
-| CE1-MM3 | Mèo Lườm | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn quái Mèo làm mục tiêu: loại bỏ tạm quái Mèo đó; đối thủ mất 500 LP. | Ảnh mèo lườm nguýt (side-eye cat) [KĐ] |
+| CE1-MM3 | Mèo Lườm | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn quái Mèo làm mục tiêu: loại bỏ tạm quái Mèo đó; đối thủ mất 300 LP. | Ảnh mèo lườm nguýt (side-eye cat) [KĐ] |
 | CE1-MM4 | Mèo Ổ Bánh Mì | Q | L4 1000/2000 | Khi ở thế thủ, lá này không bị phá bởi chiến đấu ("cat loaf"). Khi lá này quay lại từ loại bỏ tạm: đặt 1 counter Mạng. | Mèo ngồi thu mình như ổ bánh mì (cat loaf) [KĐ] |
-| CE1-MM5 | Mèo Đen Đi Ngang Đường | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tung 1 đồng xu. **Ngửa:** đòn tấn công bị huỷ và quái đó -500 ATK vĩnh viễn ("xui"). | Mê tín mèo đen đi ngang đường [KĐ] |
-| CE1-MM-E1 | Mèo Chonky Ngồi Lên Ghế Sếp | Synchro L7 | 2600/2400 | 1 Tuner + 2+ quái Mèo. Mỗi lượt 1 lần, nếu lá này sắp bị phá: thay vào đó loại bỏ tạm nó. **Liên kết Mèo × Tổng Tài:** quái Tổng Tài của bạn +300 ATK. | Mèo béo chiếm ghế văn phòng [KĐ] |
+| CE1-MM5 | Mèo Đen Đi Ngang Đường | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: huỷ đòn tấn công. Rồi tung 1 đồng xu; **Ngửa:** quái đó -500 ATK vĩnh viễn ("xui"). | Mê tín mèo đen đi ngang đường [KĐ] |
+| CE1-MM-E1 | Mèo Chonky Ngồi Lên Ghế Sếp | Synchro L7 | 2400/2000 | 1 Tuner + 2+ quái Mèo. Mỗi lượt 1 lần, nếu lá này sắp bị phá: thay vào đó loại bỏ tạm nó. **Liên kết Mèo × Tổng Tài:** quái Tổng Tài của bạn +300 ATK. | Mèo béo chiếm ghế văn phòng [KĐ] |
 
 ## Sinh Viên (`sinh-vien`) — thêm Extra
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-SV1 | Thi Xong Quên Sạch | Phép Nhanh | — | Bỏ 1 Tín chỉ: xáo tối đa 3 lá trong mộ đối thủ vào bộ của họ ("quên sạch"). | "Thi xong là quên sạch" [KĐ] |
+| CE1-SV1 | Thi Xong Quên Sạch | Phép Nhanh | — | Xáo tối đa 3 lá trong mộ đối thủ vào bộ của họ ("quên sạch"). | "Thi xong là quên sạch" [KĐ] |
 | CE1-SV2 | Điểm F Đỏ Chót | Bẫy Thường | — | Khi quái Sinh Viên của bạn bị phá: đặt 2 Tín chỉ, rồi đối thủ mất 500 LP ("chấm sai rồi cô ơi"). | Nỗi sợ điểm F [KĐ] |
-| CE1-SV3 | Đi Học Muộn Bị Ghi Tên | Q | L3 900/1500 | Có thể triệu hồi đặc biệt từ tay ở End Phase của đối thủ ("tới muộn"). Khi được triệu hồi bằng cách này: đặt 1 Tín chỉ. | Đi học muộn bị lớp trưởng ghi tên [KĐ] |
+| CE1-SV3 | Đi Học Muộn Bị Ghi Tên | Q | L3 900/1200 | Có thể triệu hồi đặc biệt từ tay ở End Phase của đối thủ ("tới muộn"). Khi được triệu hồi bằng cách này: đặt 1 Tín chỉ. | Đi học muộn bị lớp trưởng ghi tên [KĐ] |
 | CE1-SV4 | Cô Ơi Cho Em Chép Kịp | Phép Nhanh | — | Khi đối thủ kích hoạt Phép: bạn được kích hoạt ngay 1 Phép Nhanh Sinh Viên từ tay trong cùng chuỗi ("chép theo"). | Xin cô chậm lại cho chép kịp [KĐ] |
-| CE1-SV-E1 | Đồ Án Nhóm Một Người Gánh | Xyz R3 | 2200/1800 | 2+ quái 3 sao. Tháo 1 nguyên liệu: đặt Tín chỉ bằng số nguyên liệu còn lại. Nếu lá này còn đúng 1 nguyên liệu, nó +1500 ATK ("một mình gánh team"). | Meme làm đồ án nhóm chỉ một người làm [KĐ] |
+| CE1-SV-E1 | Đồ Án Nhóm Một Người Gánh | Xyz R3 | 2200/1800 | 2+ quái 3 sao. Tháo 1 nguyên liệu: đặt Tín chỉ bằng số nguyên liệu còn lại. Nếu lá này còn đúng 1 nguyên liệu, nó +1000 ATK ("một mình gánh team"). | Meme làm đồ án nhóm chỉ một người làm [KĐ] |
 | CE1-SV-E2 | Lớp Trưởng | Link-2 | 1600 ↙↘ | 2 quái Sinh Viên. Khi được Link Summon: đặt 2 Tín chỉ. Quái Nghi lễ Sinh Viên ở ô mũi tên chỉ tới không thể bị chọn làm mục tiêu bởi hiệu ứng đối thủ. | Vai trò lớp trưởng [KĐ] |
 
 ## Tổng Tài (`tong-tai`) — thêm Tuner
@@ -55,8 +55,8 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-TT1 | Thư Ký Mới Vào Làm | Tuner | L3 1000/1000 | Khi bị tế để Tribute Summon quái Tổng Tài: thêm 1 quái Tổng Tài từ 4 sao trở xuống từ bộ lên tay. (Tuner cho "Truy Thê Hoả Táng Tràng".) | Trope nữ chính mới vào làm thư ký [KĐ] |
 | CE1-TT2 | Người Phụ Nữ Của Tôi, Ai Dám Động? | Bẫy Thường | — | Khi một quái không phải Tổng Tài của bạn bị chọn làm mục tiêu tấn công: chuyển mục tiêu sang 1 quái Tổng Tài của bạn, và nó +800 ATK tới hết Damage Step. | Câu thoại tổng tài kinh điển [KĐ] |
 | CE1-TT3 | Cô Đã Thành Công Chọc Giận Tôi | Q | L5 2000/1500 | Khi được Tribute Summon: chọn 1 quái của đối thủ đã tấn công ở lượt trước; phá nó. | Biến thể câu "Nữ nhân, cô đã thành công…" [KĐ] |
-| CE1-TT4 | Mang Thai Bỏ Trốn | Phép Nhanh | — | Trả 1 quái Tổng Tài của bạn về tay. Ở Standby Phase thứ 2 của bạn: triệu hồi đặc biệt nó từ tay, +1000 ATK tới hết lượt ("5 năm sau quay về"). | Trope phim ngắn "mang thai bỏ trốn" [KĐ] |
-| CE1-TT5 | Hôn Trán | Phép Trang bị | — | Chỉ trang bị cho quái Tổng Tài: +500 ATK. Khi quái được trang bị bị chọn làm mục tiêu bởi hiệu ứng: gửi lá này xuống mộ thay vào đó, vô hiệu hiệu ứng. | Cảnh tổng tài hôn trán nữ chính [KĐ] |
+| CE1-TT4 | Mang Thai Bỏ Trốn | Phép Nhanh | — | Trả 1 quái Tổng Tài của bạn về tay. Ở Standby Phase thứ 2 của bạn: triệu hồi đặc biệt nó từ tay ở thế thủ ("5 năm sau quay về"). | Trope phim ngắn "mang thai bỏ trốn" [KĐ] |
+| CE1-TT5 | Hôn Trán | Phép Trang bị | — | Chỉ trang bị cho quái Tổng Tài: +300 ATK. Khi quái được trang bị bị chọn làm mục tiêu bởi hiệu ứng: gửi lá này xuống mộ thay vào đó, vô hiệu hiệu ứng. | Cảnh tổng tài hôn trán nữ chính [KĐ] |
 | CE1-TT6 | Bồi Thường Gấp Mười | Bẫy Duy trì | — | Khi Phép/Bẫy của bạn bị đối thủ phá: đối thủ mất 800 LP, và bạn hồi 800 LP (1 lần/lượt). | Trope tổng tài đòi bồi thường gấp mười lần [KĐ] |
 
 ## Bộ Tộc Mixi (`mixi`) — thêm lá từ pin đã thấy
@@ -66,7 +66,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-MX1 | Tộc Trưởng Đội Mũ Bảo Hiểm Hồng | Q | L3 1000/1200 | Lá này không bị phá bởi chiến đấu khi ở thế thủ. Khi bị tấn công: đặt 1 Donate. | Ảnh đội mũ bảo hiểm hồng: https://www.pinterest.com/pin/1101693127589647297/ |
 | CE1-MX2 | Tộc Trưởng Nhảy Dù | Phép Nhanh | — | Bỏ 1 Donate: triệu hồi đặc biệt 1 quái Mixi từ tay vào bất kỳ ô quái nào ("nhảy dù"); lượt này nó được tấn công trực tiếp nhưng gây nửa sát thương. | Ảnh nhảy dù có chữ LOVE: https://www.pinterest.com/pin/1049479519414796126/ |
 | CE1-MX3 | Tộc Trưởng Kéo Violin | Phép Duy trì | — | Mỗi End Phase của bạn: nếu bạn không tấn công ở lượt này, hồi 500 LP ("buổi live hoà nhạc"). | Ảnh kéo violin bên tai: https://www.pinterest.com/pin/1073897473662198725/ |
-| CE1-MX4 | Tộc Trưởng Cosplay Đô Đốc | Q | L6 2200/1800 | Có thể Triệu hồi Thường bằng cách bỏ 3 Donate thay cho vật tế. Khi được triệu hồi: loại bỏ 1 Phép/Bẫy úp của đối thủ. **Liên kết Mixi × CKG:** dùng được làm nguyên liệu Xyz hạng 6 của CKG. | Ảnh cosplay đô đốc tóc trắng: https://www.pinterest.com/pin/1003036148277499922/ |
+| CE1-MX4 | Tộc Trưởng Cosplay Đô Đốc | Q | L6 2200/1800 | Có thể Triệu hồi Thường bằng cách bỏ 3 Donate thay cho vật tế. Khi được triệu hồi: loại bỏ 1 Phép/Bẫy úp của đối thủ. **Liên kết Mixi × CKG:** khi làm nguyên liệu Xyz cho quái CKG, lá này được tính là quái 4 sao. | Ảnh cosplay đô đốc tóc trắng: https://www.pinterest.com/pin/1003036148277499922/ |
 | CE1-MX5 | Tộc Trưởng Tự Ti Với Hình Ảnh | Q | L2 400/1400 | Khi lá này bị chọn làm mục tiêu bởi hiệu ứng đối thủ: đặt 2 Donate. | Ảnh đứng ngại ngùng: https://www.pinterest.com/pin/798403840195631490/ |
 | CE1-MX-E1 | Buổi Live 24 Giờ | Link-3 | 2400 ↙↓↘ | 2+ quái Mixi. Mỗi Standby Phase của bạn: đặt 1 Donate. 1 lần/lượt: bỏ 2 Donate để bốc 1 lá. | Các buổi live xuyên đêm [KĐ] |
 
@@ -79,16 +79,16 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-CKG3 | Bạn Đã Đoán Đúng | Phép Nhanh | — | Tuyên bố 1 loại lá (Quái/Phép/Bẫy), rồi xem 1 lá úp của đối thủ. Nếu đúng loại, phá nó và bạn hồi 500 LP. | Ảnh "Bạn đã đoán đúng": https://www.pinterest.com/pin/1031113277171306629/ |
 | CE1-CKG4 | Gánh Team Valorant | Q | L4 1800/900 | Nếu bạn điều khiển từ 2 quái CKG khác, lá này không bị phá bởi hiệu ứng. Bẫy CKG của bạn ("Remind Sau Lưng Anh Kìa..", "Bạn Có Thấy Sangtraan…") được kích hoạt từ tay khi lá này ở trên sân. (Vá hai bẫy đang yếu.) | Stream Valorant của nhóm [KĐ] |
 | CE1-CKG5 | Chuồng Gà | Phép Duy trì | — | Mỗi lần bạn triệu hồi Token Gà Chiên: hồi 200 LP, và đối thủ mất 200 LP. | Tên nhóm "Chicken Gang" [KĐ] |
-| CE1-CKG-E1 | Gà Chiên Vàng | Xyz R6 | 2700/2000 | 2 quái 6 sao (CKG hoặc "Tộc Trưởng Cosplay Đô Đốc"). Tháo 1 nguyên liệu: đối thủ mất 800 LP, bạn hồi 800 LP. **Liên kết CKG × Mixi.** | Chơi chữ "gà chiên" của Chicken Gang [KĐ] |
+| CE1-CKG-E1 | Gà Chiên Vàng | Xyz R4 | 2500/2000 | 2+ quái 4 sao, có ít nhất 1 quái CKG và 1 quái Mixi. Tháo 1 nguyên liệu: đối thủ mất 800 LP, bạn hồi 800 LP. **Liên kết CKG × Mixi.** | Chơi chữ "gà chiên" của Chicken Gang [KĐ] |
 
 ## Ngọt (`ngot`)
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | CE1-NG1 | I'm A Gummy Bear | Q `banh-keo` | L2 600/600 | Khi được triệu hồi: triệu hồi 1 Token Kẹo sang sân đối thủ. Khi lá này bị phá: thêm 1 quái `banh-keo` từ bộ lên tay. | Bài hát "Gummy Bear" lan khắp mạng [KĐ] |
-| CE1-NG2 | Ăn Kẹo Không Anh? | Phép Thường | — | Đối thủ chọn: nhận 1 Token Kẹo trên sân họ, hoặc để bạn bốc 1 lá. | Câu mời mọc "ăn kẹo không anh?" [KĐ] |
+| CE1-NG2 | Ăn Kẹo Không Anh? | Phép Thường | — | Đối thủ chọn: nhận 2 Token Kẹo trên sân họ, hoặc để bạn bốc 1 lá. | Câu mời mọc "ăn kẹo không anh?" [KĐ] |
 | CE1-NG3 | Socola Valentine Tự Mua | Phép Thường | — | Chỉ dùng khi bạn không điều khiển quái Fusion: hồi 1000 LP, rồi thêm 1 "Crush" hoặc "Thả Thính" từ bộ lên tay ("tự thưởng"). | Meme người độc thân tự mua socola Valentine [KĐ] |
-| CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Phép Trang bị `banh-keo` | — | Quái được trang bị +300 ATK. Mỗi Standby của bạn: hồi 200 LP. | Kẹo mút to [KĐ] |
+| CE1-NG4 | Kẹo Mút Ngậm Mãi Không Hết | Phép Trang bị `banh-keo` | — | Quái được trang bị +500 ATK. Mỗi Standby của bạn: hồi 200 LP. | Kẹo mút to [KĐ] |
 | CE1-NG5 | Tim Đập Thình Thịch | Bẫy Thường | — | Khi một quái có counter Thính tuyên bố tấn công: đổi quái đó sang thế thủ, và bạn bốc 1 lá. | Biểu tượng tim đập trong meme thả thính [KĐ] |
 | CE1-NG-E1 | Đám Cưới Kẹo Ngọt | Fusion L9 | 3000/2600 | 1 Fusion Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: bạn bốc 1 lá cho mỗi Token Kẹo trên sân đối thủ (tối đa 2). | Cái kết ngọt ngào sau "cẩu lương" [KĐ] |
 
@@ -99,15 +99,15 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-F1-1 | Get In There, Lewis! | Phép Nhanh | — | Khi quái F1 của bạn phá một quái trong chiến đấu: nó được tấn công thêm 1 lần ở lượt này. | Câu radio mừng chiến thắng của kỹ sư Mercedes [KĐ] |
 | CE1-F1-2 | Valtteri, It's James | Phép Thường | — | Chọn 1 quái F1 của bạn: tới hết lượt kế tiếp của đối thủ, nó không bị phá bởi hiệu ứng, nhưng ATK của nó không thể cao hơn quái F1 có ATK cao nhất khác của bạn ("lệnh đội"). | Câu radio "Valtteri, it's James" [KĐ] |
 | CE1-F1-3 | Honey Badger | Q | L4 1500/1300 | Khi lá này bị tấn công: lá này +1000 ATK tới hết Damage Step. | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] |
-| CE1-F1-4 | Rain Master | Phép Sân | — | Quái F1 +200 ATK. Lốp Cứng trên sân bạn được tính là cả Lốp Mềm (nhận thêm +300 ATK, không bị mòn). | Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] |
+| CE1-F1-4 | Rain Master | Phép Sân | — | Quái F1 +200 ATK. Lốp Cứng trên sân bạn được tính là cả Lốp Mềm (nhận thêm +300 ATK, không bị mòn). 1 lần/lượt: thêm 1 lá "Lốp…" từ mộ lên tay. | Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] |
 | CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Chọn 1 quái F1 của bạn: bỏ hết counter Vòng trên các Phép "Lốp…" nó đang mang ("thay lốp mới"); lượt này nó +300 ATK. | Kỷ lục pit stop dưới 2 giây [KĐ] |
-| CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 1600 ←→ | 2 quái F1. Khi một quái F1 ở ô mũi tên chỉ tới bị phá: thêm 1 quái F1 từ mộ lên tay ("đồng đội"). | Mỗi đội có hai tay đua [KĐ] |
+| CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 1700 ←→ | 2 quái F1. Khi một quái F1 ở ô mũi tên chỉ tới bị phá: thêm 1 quái F1 từ mộ lên tay ("đồng đội"). | Mỗi đội có hai tay đua [KĐ] |
 
 ## VTuber (`vtuber`)
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-VT1 | Pekodam | Phép Duy trì | — | Mỗi khi một Token trên sân bị phá: đặt 1 Stream. Hồi 200 LP mỗi khi đặt Stream bằng hiệu ứng này (tối đa 3 lần mỗi lượt). | Công trình Minecraft của Pekora, "mộ" cho golem bị bẫy [V2 – TV Tropes Running Gag Hololive] |
+| CE1-VT1 | Pekodam | Phép Duy trì | — | 1 lần/lượt: khi một Token bất kỳ trên sân bị phá, đặt 1 Stream và hồi 200 LP. | Công trình Minecraft của Pekora, "mộ" cho golem bị bẫy [V2 – TV Tropes Running Gag Hololive] |
 | CE1-VT2 | Peanuts Peanuts | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng gây sát thương: đổi nó thành hồi LP cho bạn cùng lượng ("đọc biển DIE DIE DIE thành peanuts"). | Korone đổi "DIE DIE DIE" thành "peanuts peanuts" [V2] |
 | CE1-VT3 | Mogu Mogu | Q P[S3] | L3 1000/1100 | **Quái:** khi được Pendulum Summon, hồi 500 LP. | Okayu "mogu mogu" [KĐ] |
 | CE1-VT4 | WAH! | Q P[S5] | L4 1400/1400 | **Pendulum:** 1 lần/lượt, khi quái VTuber bị phá, đặt 1 Stream. **Quái:** khi bị tấn công, đổi thế quái tấn công. | Tiếng "WAH" của Ninomae Ina'nis [KĐ] |
