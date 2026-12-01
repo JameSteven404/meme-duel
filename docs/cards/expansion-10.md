@@ -13,7 +13,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **25 lá** (20 M
 **Lối chơi:** quái nhỏ, yếu, nhưng **sống dai**.
 - **Khóc:** quái Chiikawa né đòn bằng cách khóc thay vì đánh nhau. Sống sót xong thì chúng gom lại thành **quái Link "đội thảo phạt"** đi săn Kimera.
 - **Nhổ cỏ:** việc làm thêm quen thuộc của nhóm. Mỗi lượt gửi bài trên cùng bộ xuống mộ, đổi lấy counter **Cỏ**; sau đó bỏ Cỏ để tìm bài. Đây là nguồn tài nguyên của hệ.
-- **Kimera:** hệ tự đặt quái **lên sân đối thủ** rồi đánh hạ để lấy "tiền thưởng thảo phạt". Kiểu chơi "nuôi mồi cho đối thủ" này chưa hệ nào có.
+- **Kimera:** hệ tự đặt quái **lên sân đối thủ** rồi đánh hạ để lấy "tiền thưởng thảo phạt". Hệ Ngọt (NG18, token Kẹo) cũng đặt lá sang sân đối thủ, nhưng Chiikawa làm vậy để đánh hạ lấy thưởng.
 - **Usagi:** gây hỗn loạn bằng **xúc xắc** (Brainrot dùng đồng xu).
 
 **Thuộc tính:** Đất (bãi cỏ) · **Tộc:** Bé Nhỏ Dễ Thương
@@ -45,9 +45,9 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **25 lá** (20 M
 | CW20 | Chui Vào Chăn | Phép Nhanh | — | Chọn tối đa 2 quái Chiikawa của bạn: đổi chúng sang thế thủ; tới hết lượt, chúng không bị phá. | Bộ chăn ga Chiikawa ngủ *(merch)*: https://www.pinterest.com/pin/915497430507706588/ |
 | **CW-E1** | Đội Thảo Phạt Ba Người | Link-3 ↙↓↘ | 2400 | 3 quái Chiikawa khác tên. Quái lá này trỏ tới được Khóc thêm 1 lần mỗi lượt. Khi lá này phá quái bằng chiến đấu: bốc 1 lá. | Chiikawa, Hachiware và Usagi: https://www.pinterest.com/pin/773634042278502223/ |
 | **CW-E2** | Chiikawa Nổi Giận | Link-2 ↓↘ | 1200 | 2 quái Chiikawa, trong đó có "Chiikawa Khóc". Lá này +400 ATK cho mỗi Dũng Cảm từng nằm trên các nguyên liệu (ghi lại khi triệu hồi). | "Angry chiikawa": https://www.pinterest.com/pin/897201557048698881/ |
-| **CW-E3** | Chiikawa Và Hachiware | Link-2 ↙↘ | 1600 | "Chiikawa Khóc" + 1 Hachiware. Quái Chiikawa lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: đặt 1 Cỏ lên lá này. | Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/ |
+| **CW-E3** | Chiikawa Và Hachiware | Link-2 ↙↘ | 1600 | "Chiikawa Khóc" + "Nantoka Nare! (Rồi Sẽ Ổn Thôi!)" hoặc "Hachiware Ôm Đàn Hát". Quái Chiikawa lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: đặt 1 Cỏ lên lá này. | Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/ |
 | **CW-E4** | Rakko Hạng Nhất Bảng Thảo Phạt | Link-4 ←↙↘→ | 3000 | 3+ quái Chiikawa, gồm ít nhất 1 quái Link. Lá này được tấn công mọi quái mà đối thủ điều khiển, mỗi quái 1 lần. Khi lá này phá Kimera (CW12) hoặc quái trên 2000 ATK: đặt 2 Cỏ. | Rakko: https://www.pinterest.com/pin/969329519825553762/ |
-| **CW-E5** | Hachiware Hóa Kimera | Link-2 ↓↑ | 1800 | 2 quái, trong đó có ít nhất 1 "Kimera". Được dùng "Kimera" trên **sân đối thủ** làm nguyên liệu. Khi được triệu hồi: đối thủ bốc 1 lá, bạn bốc 2 lá ("vẫn là bạn bè"). | Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/ |
+| **CW-E5** | Hachiware Hóa Kimera | Link-2 ↓↑ | 1800 | 2 quái, trong đó có ít nhất 1 lá tên đúng là "Kimera" (CW12; so cả tên, nên lá này không tính). Được dùng "Kimera" trên **sân đối thủ** làm nguyên liệu. Khi được triệu hồi: đối thủ bốc 1 lá, bạn bốc 2 lá ("vẫn là bạn bè"). | Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/ |
 
 **Lá liên kết với hệ khác (3):** CW6 (`ca-khia`), CW7 và CW8 (`ngot`). Tag `ngot` đã được phiên card-expansion xác nhận; CW8 mang thêm tag con `banh-keo` (Kurimanju là bánh hạt dẻ). Hệ Ngọt sẽ có 1 lá gọi ngược tag `chiikawa`.
 
