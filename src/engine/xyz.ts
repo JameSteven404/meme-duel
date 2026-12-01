@@ -1,5 +1,6 @@
 import { evalCondition } from './effects/condition';
 import { defOf, matches } from './effects/filter';
+import { lockedMmz } from './link';
 import { attach, levelOf } from './overlay';
 import { summonWindow } from './summon';
 import { zonesAfter } from './synchro';
@@ -39,7 +40,10 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     go(0, [], 0);
     if (sets.length) out.push({ monster, method: 'xyz', materialSets: sets });
     if (xm.alt && evalCondition(s, p, xm.alt.condition, monster)) {
-      const alt = field.filter(u => defOf(s, u).monsterType === 'xyz' && matches(s, p, u, xm.alt!.onTopOf, monster)).map(u => [u]);
+      // Quái mới thay ô quái cũ, nên quái cũ ở MMZ bị khoá thì không chồng được (ô khoá cấm mọi cách đưa quái vào MMZ).
+      const locked = lockedMmz(s, p);
+      const alt = field.filter(u => defOf(s, u).monsterType === 'xyz' && matches(s, p, u, xm.alt!.onTopOf, monster)
+        && !(s.cards[u].zone === 'mmz' && locked.includes(s.players[p].mmz.indexOf(u)))).map(u => [u]);
       if (alt.length) out.push({ monster, method: 'xyzAlt', materialSets: alt.slice(0, MAX_SETS) });
     }
     return out;

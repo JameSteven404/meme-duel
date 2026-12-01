@@ -161,6 +161,13 @@ test('bd-e5 xyzAlt chồng lên Xyz Bóng Đá có 1 nguyên liệu → 2 nguyê
   expect(lastEvents.map(e => e.type)).toContain('xyzSummoned');
 });
 
+test('xyzAlt không được chồng lên Xyz đứng ở MMZ bị khong-ai-hoi khoá; ô không khoá thì vẫn được', () => {
+  const s = scenario({ db, turnPlayer: 1, p0: { emz: [{ id: 'khong-ai-hoi' }] },
+    p1: { mmz: [null, null, { id: 'bd-xyz', overlay: ['vo-tri'] }, { id: 'bd-xyz', overlay: ['vo-tri'] }], extra: ['bd-e5'] } });
+  const [e5] = byId(s, 'bd-e5');
+  expect(xyzOptions(s, 1)).toEqual([{ monster: e5, method: 'xyzAlt', materialSets: [[uid(s, 1, 'mmz', 3)]] }]);
+});
+
 test('bị y-kien-hay vô hiệu → quái Xyz vào mộ, nguyên liệu vào mộ', () => {
   let s = scenario({ db, p0: { mmz: [{ id: 'vo-tri' }, { id: 'vo-tri' }], extra: ['tong-tai'] },
     p1: { stz: [{ id: 'y-kien-hay', set: true, setTurn: 0 }] } });
