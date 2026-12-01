@@ -659,6 +659,11 @@ Registry đủ 1338 lá, 1338 id khác nhau. Đã cập nhật tên MN21 và CE1
 
 **Còn mở 5 cặp: 100–103 (Truyện Tranh), 118 (Murica).**
 
+**Xét lại theo yêu cầu của phiên cân bằng** (đã đọc nguyên văn): giữ cả hai, mức thấp, không mở cặp.
+- LL5 "ff 15" và PT19 "Nói Thế Thì Chịu": cùng ý "đang thua thì bỏ bài để bốc", nhưng LL5 bỏ quái trên sân và chặn sát thương, còn PT19 bỏ tay, cần LP từ 2000 trở xuống và mỗi ván 1 lần.
+- LL7 "All Chat Toxic" và card-list-v1 E4 "Trùm khẩu nghiệp" (lượt 29 bỏ sót): cùng khuôn "đối thủ kích hoạt lá thì mất máu" (TB18 cũng gần khuôn này). Giữ vì E4 là Fusion L9 gây 300, còn LL7 là Phép Duy trì gây 100 để liên kết LoL × Cà Khịa. Hai lá **cộng dồn** thành 400 mỗi lần, phần này để phiên cân bằng đánh giá.
+- 23c66a5 (cân bằng LoL): đọc phần thay đổi, không thấy cặp mới.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
