@@ -4,7 +4,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 M
 
 **Nguồn:** giống expansion-09 đến 11. Link pin lấy từ kết quả tìm kiếm web lọc theo `pinterest.com`, không vượt chặn, chưa mở xem từng pin. Pin chỉ khớp lỏng thì ghi *(khớp lỏng)*.
 
-**Cách đọc:** giống các file trước. Mã id: `GI1…`, Extra là `GI-E1…`. Chỉ số chỉ là ước lượng. Đã áp dedup 80–82 (`dedup-report.md`).
+**Cách đọc:** giống các file trước. Mã id: `GI1…`, Extra là `GI-E1…`. Chỉ số chỉ là ước lượng. Đã áp dedup 80–82 và 90 (`dedup-report.md`).
 
 Đã tra `meme-registry.md`: chưa có lá Genshin hay HoYoverse nào. Những chỗ gần lá cũ:
 - **Klee:** không dùng counter Bom, để khỏi trùng Killer Queen (JJ12) và C4 của 500BRO. Lá Klee gây sát thương và gắn nguyên tố Lửa.
@@ -48,7 +48,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 M
 | GI3 | Ehe~ (Venti) | Q `anemo` | L4 1600/1200 | 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công: trả lá này về tay, rồi đặt Dấu Phong lên quái tấn công ("ehe~"). | Venti "Ehe": https://www.pinterest.com/pin/791296597067162501/ |
 | GI4 | Zhongli Quên Mang Mora | Q `geo` | L4 1400/1900 | Khi ở thế thủ, lá này không bị phá bởi chiến đấu ("khiên ngọc"). 1 lần/lượt: nếu bạn điều khiển "Childe Bao Hết", bốc 1 lá ("ghi nợ cho Childe"). | "I'm just as broke as Zhongli": https://in.pinterest.com/pin/im-just-as-broke-as-zhongli--12103492739834361/ |
 | GI5 | Childe Bao Hết | Q `hydro` | L4 1700/1000 | 1 lần/lượt: trả 500 LP; bốc 1 lá ("Childe trả tiền"). Nếu bạn điều khiển "Zhongli Quên Mang Mora": không cần trả LP. | Childe "hối lộ" Zhongli bằng tiền: https://id.pinterest.com/pin/705024516670065593/ |
-| GI6 | Hợp Đồng Của Morax | Bẫy Duy trì | — | Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Mỗi lượt, đối thủ chỉ được kích hoạt 1 lá thuộc loại đó ("khế ước đã ký thì phải giữ"). | Meme "việc làm thật" của Zhongli *(khớp lỏng)*: https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/ |
+| GI6 | Hợp Đồng Của Morax | Bẫy Duy trì | — | Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Từ lần thứ 2 trong mỗi lượt đối thủ kích hoạt lá thuộc loại đó, mỗi lần họ mất 1000 LP ("phá khế ước thì chịu phạt"). | Meme "việc làm thật" của Zhongli *(khớp lỏng)*: https://www.pinterest.com/pin/zhonglis-real-business-genshin-impact-meme--1044553707323643018/ |
 | GI7 | Thiên Tinh! | Phép Thường | — | Chỉ dùng khi bạn điều khiển quái `geo`. Phá 1 quái của đối thủ; tới hết lượt kế tiếp của đối thủ, các quái khác của họ không thể tấn công ("hóa đá"). | Zhongli tung chiêu Planet Befall (thiên thạch): https://www.pinterest.com/pin/zhongli-planet-befall--345229127702708330/ |
 | GI8 | Boo Tao | Q `pyro` | L4 1800/600 | Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Mỗi khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK ("khách hàng mới"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK. | "Boo Tao": https://www.pinterest.com/pin/boo-tao-genshin-impact--615445105337687085/ |
 | GI9 | Musou No Hitotachi | Phép Nhanh | — | Chỉ dùng khi bạn điều khiển quái `electro`. Phá 1 quái của đối thủ đang có Dấu nguyên tố. Nếu bạn điều khiển "Raiden Shogun, Lôi Thần": phá 1 lá bất kỳ thay vì quái có Dấu. | "Venti trộm chiêu Musou no Hitotachi của Raiden": https://www.pinterest.com/pin/venti-stole-raiden-shoguns-musou-no-hitotachi-genshin-impact-shorts-genshinimpact-youtube-in-2022--692287773985232724/ |
