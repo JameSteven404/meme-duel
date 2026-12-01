@@ -9,14 +9,18 @@ import { defOf, matches } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
- * - targets: mục tiêu chọn lúc kích hoạt; targetZones[i] là vùng của targets[i] lúc chọn (nếu có, lá đã rời vùng đó bị bỏ qua).
+ * - targets: mục tiêu chọn lúc kích hoạt; targetSeqs[i] = moveSeq của targets[i] lúc chọn (seqsOf).
+ *   Lá đã đổi vùng từ lúc chọn (kể cả rời rồi quay lại) bị bỏ qua.
  * - chainIndex: vị trí (từ 0) của link đang resolve; `chainLink` trỏ tới link ngay dưới nó (chainIndex - 1).
  * - roll: kết quả coinFlip/dieRoll gần nhất, các action sau đọc qua condition.roll.
  */
 export interface EffectCtx {
   source: number; controller: PlayerId; targets: number[]; eventCard?: number; chainIndex?: number; isCost?: boolean;
-  targetZones?: Zone[]; roll?: number;
+  targetSeqs: number[]; roll?: number;
 }
+
+/** Chụp moveSeq của các mục tiêu lúc chọn; lưu vào ChainLink.targetSeqs. */
+export const seqsOf = (s: GameState, uids: number[]): number[] => uids.map(u => s.cards[u]?.moveSeq ?? -1);
 
 const who = (p: PlayerId) => `Người chơi ${p + 1}`;
 const EXTRA_TYPES = ['fusion', 'synchro', 'xyz', 'link'];
@@ -30,8 +34,7 @@ function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent
 
 function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   const spec = a.target;
-  const chosen = () => ctx.targets.filter((u, i) =>
-    s.cards[u] && (ctx.targetZones?.[i] === undefined || s.cards[u].zone === ctx.targetZones[i]));
+  const chosen = () => ctx.targets.filter((u, i) => s.cards[u] !== undefined && s.cards[u].moveSeq === ctx.targetSeqs[i]);
   if (!spec || spec.select === 'chosen') return chosen();
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
@@ -73,6 +76,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'damage':
     case 'payLP': {
       const n = amount();
+      if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
       for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
         s.players[p].lp = Math.max(0, s.players[p].lp - n);
         if (a.type === 'damage') events.push({ type: 'effectDamage', player: p, amount: n });
@@ -82,6 +86,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'heal': {
       const n = amount();
+      if (n <= 0) break;
       for (const p of sides(ctx, a.side, 'self')) {
         s.players[p].lp += n;
         events.push({ type: 'lpGained', player: p, amount: n });
@@ -180,11 +185,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'takeControl':
-      // shortcut: đổi quyền điều khiển vĩnh viễn; duration 'turn' cần trả lại ở End Phase (chưa có).
+      // duration 'turn': startTurn (phases.ts) trả lại quyền điều khiển khi sang lượt sau.
       for (const u of onField) {
         const c = s.cards[u];
         if (c.zone !== 'mmz' || c.controller === ctx.controller || !s.players[ctx.controller].mmz.includes(null)) continue;
+        const prev = c.controller;
         events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
+        c.controlUntil = a.duration === 'turn' ? { turn: s.turn, to: prev } : null;
         s.log.push(`${who(ctx.controller)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
       }
       break;

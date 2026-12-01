@@ -13,6 +13,10 @@ export interface CardInst {
   position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
   counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
+  /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
+  moveSeq: number;
+  /** takeControl tạm thời: trả quyền điều khiển cho `to` khi sang lượt sau `turn`. */
+  controlUntil: { turn: number; to: PlayerId } | null;
 }
 
 export interface PlayerState {
@@ -25,7 +29,9 @@ export interface PlayerState {
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone }
 
 // Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
-export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[]; negated: boolean; eventCard?: number; mode?: number }
+export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
+  /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. */
+  targetSeqs: number[]; negated: boolean; eventCard?: number; mode?: number }
 export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';

@@ -38,7 +38,7 @@ export function moveCard(
   if (isField(from) && !isField(to)) {
     events.push({ type: 'leftField', player: c.controller, card: uid, from });
     Object.assign(c, {
-      mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, controller: c.owner,
+      mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, controller: c.owner,
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null,
     });
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
@@ -64,6 +64,7 @@ export function moveCard(
     else arr.push(uid);
     c.faceUp = opts.faceUp ?? !(to === 'deck' || to === 'extra');
   }
+  if (from !== to) c.moveSeq++;
   c.zone = to;
   if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from });
   if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });

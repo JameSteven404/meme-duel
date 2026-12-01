@@ -28,10 +28,16 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   return true;
 }
 
+/** Lá đang bị vô hiệu hiệu ứng? negatedUntilTurn là lượt cuối còn hiệu lực. Task 9 hasStatic dùng chung hàm này. */
+export const isNegated = (s: GameState, uid: number): boolean => {
+  const n = s.cards[uid].negatedUntilTurn;
+  return n !== null && n >= s.turn;
+};
+
 // shortcut: chỉ xét static của chính lá; Task 9 thay bằng hasStatic (gồm static được trao và bị vô hiệu).
 const untargetable = (s: GameState, uid: number): boolean => {
   const c = s.cards[uid];
-  return c.faceUp && c.negatedUntilTurn === null && (c.zone === 'mmz' || c.zone === 'stz' || c.zone === 'field')
+  return c.faceUp && !isNegated(s, uid) && (c.zone === 'mmz' || c.zone === 'stz' || c.zone === 'field')
     && defOf(s, uid).effects.some(e => e.static?.includes('cannotBeTargetedByOpponent'));
 };
 

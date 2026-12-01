@@ -1,5 +1,5 @@
 import type { GameEvent, GameState, Phase } from './types';
-import { drawCards } from './zones';
+import { drawCards, moveCard } from './zones';
 
 const ORDER: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
 const NAMES: Record<Phase, string> = {
@@ -41,10 +41,19 @@ function startTurn(s: GameState): GameEvent[] {
   s.turn++;
   s.turnPlayer = s.turnPlayer === 0 ? 1 : 0;
   for (const pl of s.players) Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [] });
+  const events: GameEvent[] = [];
   for (const c of Object.values(s.cards)) {
     c.attacksThisTurn = 0;
     c.mods = c.mods.filter(m => m.untilTurn === null || m.untilTurn >= s.turn);
+    const back = c.controlUntil;
+    if (back && back.turn < s.turn) {
+      c.controlUntil = null;
+      // Trả quyền điều khiển; bên kia hết ô quái thì lá vào mộ.
+      events.push(...(s.players[back.to].mmz.includes(null)
+        ? moveCard(s, c.uid, 'mmz', { controller: back.to, faceUp: c.faceUp, position: c.position })
+        : moveCard(s, c.uid, 'gy')));
+    }
   }
   s.log.push(`Lượt ${s.turn}: Người chơi ${s.turnPlayer + 1}.`);
-  return enter(s, 'draw');
+  return [...events, ...enter(s, 'draw')];
 }

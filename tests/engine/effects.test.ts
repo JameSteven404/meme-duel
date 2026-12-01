@@ -1,12 +1,16 @@
-import { runAction, type EffectCtx } from '../../src/engine/effects/actions';
+import { runAction, seqsOf, type EffectCtx } from '../../src/engine/effects/actions';
 import { evalAmount } from '../../src/engine/effects/amount';
 import { evalCondition } from '../../src/engine/effects/condition';
 import { candidates, matches } from '../../src/engine/effects/filter';
+import { advancePhase } from '../../src/engine/phases';
+import type { GameState } from '../../src/engine/types';
 import { moveCard } from '../../src/engine/zones';
 import { scenario, uid } from '../helpers/scenario';
 
 const PIECES = ['phong-an-dau', 'phong-an-tay-phai', 'phong-an-tay-trai', 'phong-an-chan-phai', 'phong-an-chan-trai'];
-const ctx = (over: Partial<EffectCtx> = {}): EffectCtx => ({ source: 0, controller: 0, targets: [], ...over });
+const ctx = (over: Partial<EffectCtx> = {}): EffectCtx => ({ source: 0, controller: 0, targets: [], targetSeqs: [], ...over });
+/** Chọn mục tiêu như lúc kích hoạt: chụp moveSeq. */
+const pick = (s: GameState, ...targets: number[]) => ({ targets, targetSeqs: seqsOf(s, targets) });
 
 test('damage 800 → LP đối thủ còn 7200', () => {
   const s = scenario({});
@@ -25,7 +29,7 @@ test('draw 2 → tay +2', () => {
 test('destroy quái đối thủ → vào mộ, có event destroyed', () => {
   const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
   const t = uid(s, 1, 'mmz');
-  const ev = runAction(s, ctx({ targets: [t] }), { type: 'destroy', target: { select: 'chosen' } });
+  const ev = runAction(s, ctx(pick(s, t)), { type: 'destroy', target: { select: 'chosen' } });
   expect(s.cards[t].zone).toBe('gy');
   expect(s.players[1].gy).toContain(t);
   expect(ev.map(e => e.type)).toContain('destroyed');
@@ -34,7 +38,7 @@ test('destroy quái đối thủ → vào mộ, có event destroyed', () => {
 test('changeStat +1000 turn → mods có untilTurn = turn', () => {
   const s = scenario({ turn: 3, p0: { mmz: [{ id: 'vo-tri' }] } });
   const t = uid(s, 0, 'mmz');
-  runAction(s, ctx({ source: t, targets: [t] }), { type: 'changeStat', stat: 'atk', amount: 1000, duration: 'turn', target: { select: 'chosen' } });
+  runAction(s, ctx({ source: t, ...pick(s, t) }), { type: 'changeStat', stat: 'atk', amount: 1000, duration: 'turn', target: { select: 'chosen' } });
   expect(s.cards[t].mods).toEqual([{ stat: 'atk', value: 1000, mode: 'add', untilTurn: 3, source: t }]);
 });
 
@@ -89,11 +93,63 @@ test('coinFlip ghi ctx.roll; action sau chỉ chạy khi condition.roll khớp',
   expect(s.players[1].lp).toBe(7000);
 });
 
-test('mục tiêu đã rời zone lúc chọn thì bị bỏ qua', () => {
+test('mục tiêu đã rời zone lúc chọn thì bị bỏ qua: banish không đụng lá đã bị bounce', () => {
   const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
   const t = uid(s, 1, 'mmz');
-  const c = ctx({ targets: [t], targetZones: ['mmz'] });
+  const c = ctx(pick(s, t));
   moveCard(s, t, 'hand');
-  expect(runAction(s, c, { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
+  expect(runAction(s, c, { type: 'banish', target: { select: 'chosen' } })).toEqual([]);
   expect(s.cards[t].zone).toBe('hand');
+});
+
+test('bounce không kéo lá đã bị phá (mmz → gy) từ mộ lên tay', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 1, 'mmz');
+  const c = ctx(pick(s, t));
+  moveCard(s, t, 'gy');
+  runAction(s, c, { type: 'bounce', target: { select: 'chosen' } });
+  expect(s.cards[t].zone).toBe('gy');
+});
+
+test('lá rời sân rồi quay lại là lá mới: mục tiêu cũ mất hiệu lực', () => {
+  const s = scenario({ p1: { mmz: [{ id: 'vo-tri' }] } });
+  const t = uid(s, 1, 'mmz');
+  const c = ctx(pick(s, t));
+  moveCard(s, t, 'gy');
+  moveCard(s, t, 'mmz', { controller: 1 });
+  expect(runAction(s, c, { type: 'destroy', target: { select: 'chosen' } })).toEqual([]);
+  expect(s.cards[t].zone).toBe('mmz');
+});
+
+test('negateEffect turn hết hạn sang lượt sau: khum-quan-tam lại không bị chọn', () => {
+  const s = scenario({ turn: 3, p1: { mmz: [{ id: 'khum-quan-tam' }] } });
+  const k = uid(s, 1, 'mmz');
+  runAction(s, ctx(pick(s, k)), { type: 'negateEffect', duration: 'turn', target: { select: 'chosen' } });
+  expect(candidates(s, 0, { zone: 'mmz' })).toEqual([k]);
+  s.turn = 4;
+  expect(candidates(s, 0, { zone: 'mmz' })).toEqual([]);
+});
+
+test('takeControl duration turn: trả lại quyền điều khiển khi sang lượt sau', () => {
+  const s = scenario({ phase: 'end', p1: { mmz: [{ id: 'vo-tri' }], deck: ['vo-tri'] } });
+  const t = uid(s, 1, 'mmz');
+  runAction(s, ctx(pick(s, t)), { type: 'takeControl', duration: 'turn', target: { select: 'chosen' } });
+  expect([s.cards[t].controller, s.players[0].mmz[0]]).toEqual([0, t]);
+  advancePhase(s);
+  expect([s.turn, s.cards[t].controller, s.players[1].mmz.includes(t), s.players[0].mmz[0]]).toEqual([2, 1, true, null]);
+});
+
+test('takeControl vĩnh viễn giữ quyền điều khiển qua lượt', () => {
+  const s = scenario({ phase: 'end', p1: { mmz: [{ id: 'vo-tri' }], deck: ['vo-tri'] } });
+  const t = uid(s, 1, 'mmz');
+  runAction(s, ctx(pick(s, t)), { type: 'takeControl', target: { select: 'chosen' } });
+  advancePhase(s);
+  expect(s.cards[t].controller).toBe(0);
+});
+
+test('damage/heal 0 không phát event, không đổi LP', () => {
+  const s = scenario({});
+  expect(runAction(s, ctx(), { type: 'damage', amount: { per: 'cardsInHand', side: 'opponent', value: 300 } })).toEqual([]);
+  expect(runAction(s, ctx(), { type: 'heal', amount: 0 })).toEqual([]);
+  expect([s.players[0].lp, s.players[1].lp, s.log]).toEqual([8000, 8000, []]);
 });
