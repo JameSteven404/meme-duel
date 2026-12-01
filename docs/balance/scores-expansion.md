@@ -1,0 +1,406 @@
+# Điểm cân bằng — lá mở rộng
+
+Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
+Nguồn: `docs/cards/expansion-01.md` (127 lá), `docs/cards/expansion-02.md` (31 lá). Phiên balance **không sửa** hai file đó; cột "Đề xuất" là để phiên card-expansion (hoặc người dùng) áp dụng.
+
+**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
+
+## Brainrot
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| BR-1 | Cá Mập Ba Chân Đi Giày | Q L4 | 2500 | 2625 | +5% | ổn | — | — |
+| BR-2 | Cá Sấu Máy Bay Ném Bom | Q L7 | 3800 | 4325 | +14% | ổn | — | — |
+| BR-3 | Khúc Gỗ Gõ Mõ Lúc Sahur | Q L4 | 2500 | 2420 | -3% | ổn | — | — |
+| BR-4 | Vũ Công Đầu Tách Cà Phê | Q L3 | 1900 | 2170 | +14% | ổn | — | — |
+| BR-5 | Sát Thủ Ly Cà Phê | Q L4 | 2500 | 2325 | -7% | ổn | — | — |
+| BR-6 | Khỉ Đột Bọc Vỏ Chuối | Q L4 | 2500 | 2520 | +1% | ổn | — | — |
+| BR-7 | Voi Xương Rồng Đi Dép | Q L5 | 3000 | 3075 | +3% | ổn | — | — |
+| BR-8 | Cây Mũi To Brr Brr | Q L3 | 1900 | 2170 | +14% | ổn | — | — |
+| BR-9 | Ếch Lốp Xe | Q L2 | 1300 | 1410 | +8% | ổn | — | — |
+| BR-10 | Lạc Đà Tủ Lạnh | Q L4 | 2500 | 2650 | +6% | ổn | — | — |
+| BR-11 | Tôm Đầu Mèo | Q L3 | 1900 | 2200 | +16% | mạnh | +16%: lá tìm bài 3 sao kiêm nối hệ; chấp nhận. | — |
+| BR-12 | Bánh Mì Tên Lửa | Q L4 | 2500 | 2440 | -2% | ổn | — | — |
+| BR-13 | Cá Rô Cầm Dép Lào | Q L1 | 700 | 700 | 0% | ổn | — | — |
+| BR-14 | Lò Đúc Brainrot AI | Phép field | 650 | 840 | +29% | mạnh | Bỏ vế +300 ATK; giữ đồng xu 1 lần/lượt. | 600 (-8%) |
+| BR-15 | Bảy Câu Prompt | Phép fusion | 700 | 700 | 0% | ổn | — | — |
+| BR-16 | Đọc Tên Ba Lần | Phép quickplay | 450 | 700 | +56% | RẤT MẠNH | Thành Phép Thường, phá tối đa 2 lá; mỗi lượt 1 lá có tên này. Phép Nhanh phá 1.5 lá trung bình là quá rẻ, và ghép "Thuật Toán Đề Xuất" thành phá chắc. | 631 (+26%) |
+| BR-17 | Tay Chụm Kiểu Ý | Bẫy normal | 550 | 525 | -5% | ổn | — | — |
+| BR-18 | Thuật Toán Đề Xuất | Phép continuous | 650 | 900 | +38% | RẤT MẠNH | Chỉ áp dụng cho lần tung **đúng 1** đồng xu (không dùng cho Đọc Tên Ba Lần, Khúc Gỗ). Đổi thành "1 lần mỗi ván" thì lá quá yếu. | 600 (-8%) |
+| BR-19 | Brainrot Lây Lan | Bẫy continuous | 650 | 700 | +8% | ổn | — | — |
+| BR-20 | Gen Alpha Gào Thét | Bẫy counter | 500 | 500 | 0% | ổn | — | — |
+| BR-E1 | Cá Mập Sấu Bom Giày | Fusion L6 tiếp xúc | 4250 | 3950 | -7% | ổn | — | — |
+| BR-E2 | Khúc Gỗ Múa Ba Lê | Fusion L5 tiếp xúc | 4888 | 3725 | -24% | yếu | Yếu: 2200/1500 → 2500/1800. | 4175 (-15%) |
+| BR-E3 | Brainrot Hợp Thể | Fusion L8 tiếp xúc | 6375 | 4700 | -26% | yếu | ATK = 700 × số tên Brainrot trong bộ, tối đa 4200; tính trung bình 3500. Yếu trên giấy vì công thức 3 nguyên liệu (xem budget.md); để mô phỏng quyết định. | — |
+| BR-E4 | Hội Đồng Brainrot | Fusion L10 tiếp xúc | 10625 | 6850 | -36% | RẤT YẾU | Mặt ngửa đổi thành "lượt này đối thủ không thể kích hoạt Phép/Bẫy" (như phiên expansion đã gợi ý). Khoá trọn 1 lượt theo xác suất 50% mỗi lượt là thua không có cách chơi, dù điểm trên giấy thấp (công thức 5 nguyên liệu phóng to ngân sách). | 5950 (-44%) |
+| BR-E5 | Khỉ Chuối Siêu Cấp | Fusion L7 tiếp xúc | 4250 | 4500 | +6% | ổn | — | — |
+
+<details><summary>Chi tiết giá Brainrot</summary>
+
+- **BR-1** 1600/1000 · đồng xu: gọi từ bộ / tìm 1 +525
+- **BR-2** 2600/1800 · đồng xu: phá 2 / phá 1 +825
+- **BR-3** 1700/900 · +600 ATK tới hết lượt ×1.5 (3 xu × 400, kỳ vọng +600) +270
+- **BR-4** 1200/1400 · ½ vô hiệu hiệu ứng chọn mục tiêu ×1.5 +270
+- **BR-5** 1700/800 · đối thủ bỏ 1 lá ×0.5 +225
+- **BR-6** 1400/1400 · 2 tag con +100; bốc 1 ×0.8 +320
+- **BR-7** 1900/1600 · 1 quái không tấn công ×1.5 +375
+- **BR-8** 1000/1700 · bốc 1 ×0.8 +320
+- **BR-9** 800/500 · tìm 1 lá từ bộ ×0.8 +360
+- **BR-10** 1300/1900 · khoá 1 quái tới hết lượt kế đối thủ +400
+- **BR-11** 1100/1100 · tìm 1 lá từ bộ +450; tag chéo +100
+- **BR-12** 1600/1200 · đốt 500 ×0.8 +240
+- **BR-13** 300/200 · Dung hợp tiếp xúc dùng thêm nguyên liệu từ tay +300
+- **BR-14** +300 ATK cho cả hệ +240; đồng xu: tìm 1 / gửi 1 xuống mộ ×2 +600
+- **BR-15** Dung hợp tiếp xúc thêm +400; nguyên liệu từ mộ +300
+- **BR-16** 3 xu, mỗi ngửa phá 1 (kỳ vọng 1.5) +825; 1/8 phá hết Brainrot của mình -125
+- **BR-17** đồng xu: chặn + kết thúc Battle / hồi sinh 1 +525
+- **BR-18** chọn kết quả 1 lần tung/lượt ×3 +900
+- **BR-19** biến quái đối thủ thành nguyên liệu của mình (xoá vĩnh viễn) +700
+- **BR-20** vô hiệu hiệu ứng quái +600; xáo 1 Brainrot từ mộ (chi phí) -100
+- **BR-E1** 2500/1800 · 2 xu, mỗi ngửa phá 1 quái +550
+- **BR-E2** 2200/1500 · không chết do chiến đấu +400; ½ đánh thêm 1 lần ×1.5 +375
+- **BR-E3** 3500/2400
+- **BR-E4** 3500/3000 · đồng xu: đối thủ mất nguyên 1 lượt / lấy lại 1 nguyên liệu ×2 +1850
+- **BR-E5** 2700/2000 · bốc 2 +800
+
+</details>
+
+## Mèo Meme
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| MEO-1 | Mèo "Hả?" | Q L2 | 1300 | 1750 | +35% | RẤT MẠNH | Né + gọi thêm quái trên Tuner 2 sao (+35%). 800/600 → 600/400. | 1450 (+12%) |
+| MEO-2 | Mèo Xoay Ú Ì Á | Q L1 | 700 | 750 | +7% | ổn | — | — |
+| MEO-3 | Mèo Xoay Vòng Vòng | Q L4 | 2500 | 2460 | -2% | ổn | — | — |
+| MEO-4 | Mèo Bị Quát | Q L4 | 2500 | 2560 | +2% | ổn | — | — |
+| MEO-5 | Mèo Lịch Sự | Q L3 | 1900 | 2110 | +11% | ổn | — | — |
+| MEO-6 | Mèo Chuối Khóc | Q L2 | 1300 | 1300 | 0% | ổn | — | — |
+| MEO-7 | Mèo Trọc Bingus | Q L4 | 2500 | 2500 | 0% | ổn | — | — |
+| MEO-8 | Mèo Đẩy Ly Khỏi Bàn | Q L4 | 2500 | 2950 | +18% | mạnh | Gỡ Phép/Bẫy lặp mỗi lượt trên quái 4 sao (+18%). ATK 1700 → 1500. | 2750 (+10%) |
+| MEO-9 | Mèo Chất Lỏng | Q L3 | 1900 | 1950 | +3% | ổn | — | — |
+| MEO-10 | Mèo Ngồi Lên Laptop | Q L2 | 1300 | 1450 | +12% | ổn | — | — |
+| MEO-11 | Mèo Lắc Đầu Theo Nhạc | Q L4 | 2500 | 2890 | +16% | mạnh | +16%: tăng mạnh khi đông Mèo; theo dõi. | — |
+| MEO-12 | Hoàng Thượng Ngủ Trưa | Q L5 | 3000 | 3525 | +18% | mạnh | DEF 2200 → 1800 (+18%). | 3325 (+11%) |
+| MEO-13 | Gọi Mãi Không Thèm Quay Lại | Q L3 | 1900 | 2240 | +18% | mạnh | Cùng khuôn với "Seen không rep" (đã hạ 1000/1000). 1000/1200 → 1000/1000. | 2140 (+13%) |
+| MEO-14 | Pate Thưởng | Phép continuous | 650 | 1200 | +85% | RẤT MẠNH | Khi kích hoạt chỉ đặt 1 counter Mạng lên 1 quái Mèo; mỗi quái Mèo giữ tối đa 1 counter Mạng (trừ Mèo Chín Mạng). Rải counter cho cả sân = cả sân không bị phá 1 lần. | 750 (+15%) |
+| MEO-15 | Hộp Các-tông | Phép quickplay | 450 | 725 | +61% | RẤT MẠNH | Bỏ vế +500 ATK. | 500 (+11%) |
+| MEO-16 | Cơn Điên 3 Giờ Sáng | Phép normal | 500 | 600 | +20% | mạnh | +20%: không đánh trực tiếp được; chấp nhận. | — |
+| MEO-17 | Bạc Hà Mèo | Phép equip | 500 | 850 | +70% | RẤT MẠNH | +700 → +500 ATK; chỉ tìm Tuner khi lá này bị đối thủ phá (không phải rời sân bằng mọi cách). | 530 (+6%) |
+| MEO-18 | Gọi Sen | Phép normal | 500 | 500 | 0% | ổn | — | — |
+| MEO-19 | Mèo Nhìn Chằm Chằm | Bẫy normal | 550 | 600 | +9% | ổn | — | — |
+| MEO-20 | Sen Hầu Hạ | Bẫy continuous | 650 | 900 | +38% | RẤT MẠNH | Tối đa 3 → 2 Con Sen (+38%). | 600 (-8%) |
+| MEO-E1 | Hoàng Thượng | Synchro L6 | 3230 | 4505 | +39% | RẤT MẠNH | Boss nhưng phá lặp mỗi lượt + miễn phá (+39%). 2400/2000 → 2200/1800; chỉ phá **quái**; bỏ vế không bị phá bởi hiệu ứng. | 3850 (+19%) |
+| MEO-E2 | Mèo Chín Mạng | Synchro L8 | 4250 | 5530 | +30% | mạnh | Giữ 9 counter (đúng tên) nhưng mỗi lượt chỉ bỏ được 1 counter để thay việc bị phá; bỏ vế +100 ATK/counter. | 4750 (+12%) |
+| MEO-E3 | Mèo Xoay Vô Cực | Synchro L5 | 2720 | 3950 | +45% | RẤT MẠNH | Nhanh → khởi động (chỉ trong lượt mình), chỉ xoá tạm **quái** đối thủ; 2100/1600 → 1800/1400. | 3100 (+14%) |
+| MEO-E4 | Mèo To Đùng | Synchro L7 (3 ng.liệu) | 3825 | 4400 | +15% | ổn | — | — |
+| MEO-E5 | Mèo Đen Về Nhà | Synchro L4 | 2210 | 2900 | +31% | RẤT MẠNH | 1800/1400 → 1500/1000 (+31%). | 2400 (+9%) |
+
+<details><summary>Chi tiết giá Mèo Meme</summary>
+
+- **MEO-1** 800/600 · né hiệu ứng chọn mục tiêu +300; gọi thêm 1 quái từ tay +350
+- **MEO-2** 300/300 · loại bỏ tạm 1 Mèo (dùng lại hiệu ứng triệu hồi) +300
+- **MEO-3** 1500/1200 · đốt 300 ×2 +360
+- **MEO-4** 1600/1300 · đốt 500 ×0.7 +210; tag chéo +100
+- **MEO-5** 1000/1500 · tìm 1 lá từ bộ ×0.8 (Lật, chậm) +360
+- **MEO-6** 600/800 · 1 counter Mạng +300
+- **MEO-7** 1400/1400 · nguyên liệu Synchro quay lại sân +400
+- **MEO-8** 1700/1000 · gửi 1 Phép/Bẫy ngửa xuống mộ + tự né ×1.5 +750
+- **MEO-9** 900/1600 · tự triệu hồi đặc biệt (khả năng 0.5) +250
+- **MEO-10** 700/700 · vô hiệu 1 lần bốc bài (khắc chế Phong Ấn) +400
+- **MEO-11** 1500/1500 · +200/Mèo khác tên cho cả hệ (~+400 × 2 quái) +640
+- **MEO-12** 1600/2200 · thế thủ không bị chọn tấn công +300; lấy 1 lá từ mộ/Extra ×1.5 +525
+- **MEO-13** 1000/1200 · vô hiệu hiệu ứng chọn mục tiêu ×1.5 +540; tự né +100
+- **MEO-14** counter Mạng cho mọi Mèo (~2) +600; thêm 1 counter Mạng ×2 +600
+- **MEO-15** né + dùng lại hiệu ứng triệu hồi +500; +500 ATK tới hết lượt ×1.5 +225
+- **MEO-16** mọi Mèo đánh quái 2 lần +600
+- **MEO-17** +700 ATK lâu dài +490; tìm 1 lá từ bộ ×0.8 (rời sân bằng mọi cách) +360
+- **MEO-18** 2 token +600; lượt này Extra chỉ ra Synchro -100
+- **MEO-19** xoá tạm quái vừa triệu hồi suốt 1 lượt +600
+- **MEO-20** 1 token ×3 +900
+- **MEO-E1** 2400/2000 · không bị phá bởi hiệu ứng ×0.7 +280; phá 1 lá ×1.5 +825
+- **MEO-E2** 2800/2400 · 9 lần thay thế bị phá ≈ bất tử +900; +900 ATK lâu dài +630
+- **MEO-E3** 2100/1600 · Nhanh: né + xoá tạm 1 lá đối thủ ×1.5 +1050
+- **MEO-E4** 2800/2500 · miễn đổi thế/trả về tay/cướp +350
+- **MEO-E5** 1800/1400 · gọi ngay mọi Mèo bị loại bỏ tạm +400
+
+</details>
+
+## Sinh Viên
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| SV-1 | Tân Sinh Viên | Q L2 | 1300 | 1550 | +19% | mạnh | 800/600 → 600/400 (+19%). | 1250 (-4%) |
+| SV-2 | Sinh Viên Cày Đêm | Q L4 | 2500 | 2450 | -2% | ổn | — | — |
+| SV-3 | Học Đến Khi Tan Đá | Q L3 | 1900 | 1850 | -3% | ổn | — | — |
+| SV-4 | Đi Học Hộ | Q L1 | 700 | 600 | -14% | ổn | — | — |
+| SV-5 | Trúng Tủ | Q L4 | 2500 | 2360 | -6% | ổn | — | — |
+| SV-6 | Học Lệch Tủ | Q L3 | 1900 | 2015 | +6% | ổn | — | — |
+| SV-7 | Bạn Cùng Phòng Cũng Chín Rồi | Q L4 | 2500 | 2480 | -1% | ổn | — | — |
+| SV-8 | Học Nhóm Toàn Buôn Chuyện | Q L3 | 1900 | 2100 | +11% | ổn | — | — |
+| SV-9 | Thi Online Treo Thời Khoá Biểu | Q L2 | 1300 | 1650 | +27% | mạnh | +27% vì lá 2 sao ngân sách nhỏ; tường thủ, giữ. | — |
+| SV-10 | Giảng Đường | Phép field | 650 | 750 | +15% | ổn | — | — |
+| SV-11 | Bảo Vệ Đồ Án | Phép ritual | 700 | 600 | -14% | ổn | — | — |
+| SV-12 | Nộp Bài Lúc 23:59 | Phép quickplay | 450 | 700 | +56% | RẤT MẠNH | Gọi Nghi lễ tốc độ 2 không mất quái (+56%). Chỉ gọi quái Nghi lễ từ 6 sao trở xuống; mỗi lượt 1 lá có tên này. Vẫn +22%: lá trụ của hệ. | 550 (+22%) |
+| SV-13 | Học Lại | Phép normal | 500 | 450 | -10% | ổn | — | — |
+| SV-14 | 24 Giờ Trước Khi Thi | Phép normal | 500 | 800 | +60% | RẤT MẠNH | 1 bản/bộ (như phiên expansion gợi ý) và thêm "lượt này không thể triệu hồi đặc biệt". | 500 (0%) |
+| SV-15 | Phao Thi | Phép equip | 500 | 460 | -8% | ổn | — | — |
+| SV-16 | Cô Ơi Em Ốm | Bẫy normal | 550 | 450 | -18% | yếu | Hơi yếu (−18%); bẫy phòng thủ rẻ, giữ. | — |
+| SV-17 | Qua Môn | Bẫy normal | 550 | 660 | +20% | mạnh | — | — |
+| SV-18 | Tạch Môn | Bẫy normal | 550 | 540 | -2% | ổn | — | — |
+| SV-19 | Mã Đề Thách Đố | Bẫy continuous | 650 | 500 | -23% | yếu | Lá tech (−23%), khắc chế bộ tìm bài; giữ. | — |
+| SV-20 | Kiểm Tra 15 Phút Đột Xuất | Bẫy normal | 550 | 600 | +9% | ổn | — | — |
+| SV-R1 | Thủ Khoa | Nghi lễ L8 | 4505 | 4700 | +4% | ổn | — | — |
+| SV-R2 | Đồ Án 10 Điểm | Nghi lễ L6 | 3825 | 3925 | +3% | ổn | — | — |
+| SV-R3 | Thạc Sĩ Chạy Bài Báo | Nghi lễ L7 | 4165 | 3975 | -5% | ổn | — | — |
+| SV-R4 | Sinh Viên Năm Cuối | Nghi lễ L4 | 3060 | 3350 | +9% | ổn | — | — |
+| SV-E1 | Hội Đồng Chấm Thi | Link-3 | 3300 | 2825 | -14% | ổn | — | — |
+
+<details><summary>Chi tiết giá Sinh Viên</summary>
+
+- **SV-1** 800/600 · tìm 1 lá từ bộ +450
+- **SV-2** 1500/1000 · 1 Tín chỉ ×3 +450
+- **SV-3** 1000/1200 · 2 Tín chỉ +300; không tấn công -50
+- **SV-4** tính là 4 sao khi tế Nghi lễ +600
+- **SV-5** 1600/800 · tìm 1 lá từ bộ ×0.8 +360
+- **SV-6** 1200/1000 · tìm 1 lá từ bộ ×0.7 +315
+- **SV-7** 1400/1400 · 2 quái không chết do chiến đấu ×0.7 +280; tag chéo +100
+- **SV-8** 1100/1100 · gọi thêm 1 quái từ tay +350; tag chéo +100
+- **SV-9** 500/1500 · không bị phá do chiến đấu 1 lần/lượt +250; 1 Tín chỉ +150
+- **SV-10** 1 Tín chỉ ×3 +450; cho dùng Tín chỉ thay vật tế +300
+- **SV-11** Nghi lễ +400; tế bằng Tín chỉ +200
+- **SV-12** Nghi lễ ở lượt đối thủ, chỉ bằng Tín chỉ +700
+- **SV-13** bỏ 2 Tín chỉ -300; lấy 1 lá từ mộ/Extra +350; bốc 1 +400
+- **SV-14** bốc tới 4 lá (~2.5 lá) +1000; bỏ Battle Phase -200
+- **SV-15** +800 ATK lâu dài +560; bị phá khi đối thủ dùng Bẫy -100
+- **SV-16** vô hiệu đòn tấn công +300; 1 Tín chỉ +150
+- **SV-17** vô hiệu hiệu ứng quái ×0.6 (chỉ hiệu ứng chọn mục tiêu quái Nghi lễ) +360; 2 Tín chỉ +300
+- **SV-18** gọi 1 quái từ bộ ×0.9 +540
+- **SV-19** giới hạn tìm bài của đối thủ +500
+- **SV-20** đối thủ chọn: bỏ 1 lá / mất 1000 +450; 1 Tín chỉ +150
+- **SV-R1** 3000/2500 · miễn hiệu ứng đối thủ lượt ra sân +300; phá 1 lá (trả 3 Tín chỉ) ×1.5 +150
+- **SV-R2** 2400/2000 · 1 Tín chỉ ×1.5 +225; bảo vệ quái Sinh Viên khác khỏi bị tấn công +300
+- **SV-R3** 2600/2300 · vô hiệu Phép/Bẫy (trả 2 Tín chỉ) ×1.5 +225
+- **SV-R4** 1800/1800 · gọi chỉ bằng Tín chỉ +200; tìm 1 lá từ bộ +450
+- **SV-E1** 2300/LINK · 1 Tín chỉ ×1.5 +225; Nghi lễ được chỉ tới không chết do chiến đấu +300
+
+</details>
+
+## Tổng Tài
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| TT-1 | Quản Gia "Lâu Rồi Thiếu Gia Không Cười" | Q L3 | 1900 | 1920 | +1% | ổn | — | — |
+| TT-2 | Thư Ký Riêng | Q L4 | 2500 | 2525 | +1% | ổn | — | — |
+| TT-3 | Tài Xế Riêng | Q L2 | 1300 | 1400 | +8% | ổn | — | — |
+| TT-4 | Vệ Sĩ Áo Đen | Q L4 | 2500 | 2500 | 0% | ổn | — | — |
+| TT-5 | "Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi" | Q L6 | 3400 | 4000 | +18% | mạnh | ATK 2400 → 2200 (+18%). | 3800 (+12%) |
+| TT-6 | "Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi" | Q L8 | 4200 | 5140 | +22% | mạnh | Đối thủ gửi 2 → 1 lá từ tay (+22%). | 4780 (+14%) |
+| TT-7 | Tổng Tài Giấu Thân Phận | Q L5 | 3000 | 3710 | +24% | mạnh | 2100/1500 → 1900/1200: quái 5 sao không cần tế mà vẫn tìm bài (+24%). | 3360 (+12%) |
+| TT-8 | Mẹ Chồng "Cầm Năm Tỷ Rời Xa Con Trai Tôi" | Q L5 | 3000 | 3000 | 0% | ổn | — | — |
+| TT-9 | Bạch Nguyệt Quang | Q L4 | 2500 | 2700 | +8% | ổn | — | — |
+| TT-10 | Nữ Chính Trùng Sinh | Q L4 | 2500 | 2950 | +18% | mạnh | ATK 1600 → 1400 (+18%). | 2750 (+10%) |
+| TT-11 | Cô Dâu Thế Thân | Q L3 | 1900 | 2220 | +17% | mạnh | 1300/1000 → 1000/1000 (+17%). | 1920 (+1%) |
+| TT-12 | Hợp Đồng Hôn Nhân Một Năm | Phép equip | 500 | 1100 | +120% | RẤT MẠNH | 1 bản/bộ; hết hạn ở Standby thứ **2**; nếu quái mượn bị tế hoặc làm nguyên liệu, bạn mất 1000 LP ("bồi thường hợp đồng"). Vẫn +40%: lá tuyệt chiêu của hệ, 1 bản. | 700 (+40%) |
+| TT-13 | Thẻ Đen Không Hạn Mức | Phép continuous | 650 | 650 | 0% | ổn | — | — |
+| TT-14 | Tập Đoàn Đa Quốc Gia | Phép field | 650 | 1075 | +65% | RẤT MẠNH | +500 → +300 ATK; chỉ tìm bài khi Tribute Summon bằng 2 vật tế (+65%). | 578 (-11%) |
+| TT-15 | Ký Séc | Phép quickplay | 450 | 50 | -89% | RẤT YẾU | Rất yếu (−89%). Trả 2000 → 800 LP. | 350 (-22%) |
+| TT-16 | Thu Mua Công Ty | Phép normal | 500 | 825 | +65% | RẤT MẠNH | Trả LP bằng **toàn bộ** ATK của quái đó; mỗi lượt 1 lá có tên này (+65%). | 600 (+20%) |
+| TT-17 | Đừng Khinh Thiếu Niên Nghèo | Bẫy normal | 550 | 600 | +9% | ổn | — | — |
+| TT-18 | Cái Tát Giữa Tiệc Đính Hôn | Bẫy normal | 550 | 1150 | +109% | RẤT MẠNH | Chỉ dùng khi bạn điều khiển quái Tổng Tài; bỏ vế 1000 sát thương (+109%). | 595 (+8%) |
+| TT-19 | Phong Sát | Bẫy normal | 550 | 455 | -17% | yếu | — | — |
+| TT-20 | Hôn Ước Từ Nhỏ | Phép normal | 500 | 800 | +60% | RẤT MẠNH | Tìm 2 lá từ 1 lá (+60%): thêm chi phí bỏ 1 lá (như "Mãi đỉnh"). | 500 (0%) |
+| TT-E1 | Hội Đồng Quản Trị | Link-3 | 3300 | 3100 | -6% | ổn | — | — |
+| TT-E2 | Bá Đạo Tổng Tài | Xyz R6 | 5780 | 5100 | -12% | ổn | — | — |
+| TT-E3 | Cặp Đôi Ngôn Tình | Fusion L8 | 6451 | 4340 | -33% | RẤT YẾU | **Hệ Tổng Tài không có phép Dung hợp** (phép "Cà khịa" chỉ gọi quái Cà Khịa) nên lá này không gọi được. Đề xuất Dung hợp tiếp xúc: tế 2 nguyên liệu trên sân. Kèm 2800/2600 → 3000/2500. | 4490 (-22%) |
+| TT-E4 | Trợ Lý Đặc Biệt | Link-2 | 2200 | 1950 | -11% | ổn | — | — |
+| TT-E5 | Truy Thê Hoả Táng Tràng | Synchro L9 | 4675 | 4825 | +3% | ổn | Hệ Tổng Tài không có Tuner: cần Tuner hệ khác (Con Sen, Toang). | — |
+
+<details><summary>Chi tiết giá Tổng Tài</summary>
+
+- **TT-1** 1000/1200 · bốc 1 ×0.8 +320
+- **TT-2** 1400/1200 · thêm 1 lần Tribute Summon ×1.5 +525
+- **TT-3** 600/800 · tính là 2 vật tế +400
+- **TT-4** 1700/1100 · nhận đòn thay Tổng Tài +250
+- **TT-5** 2400/1800 · cướp quái tới hết lượt +500; quái mượn tế tiếp được = xoá vĩnh viễn +200
+- **TT-6** 2900/2200 · đối thủ gửi 2 lá từ tay (tự chọn) +810; phá 1 lá ×0.6 +330
+- **TT-7** 2100/1500 · úp không cần tế +500; tìm 1 lá từ bộ ×0.8 +360
+- **TT-8** 1800/2000 · trả 1 lá về tay +450; đối thủ hồi 1000 -250
+- **TT-9** 1200/1800 · +1000 ATK tới hết lượt ×2 +600
+- **TT-10** 1600/1000 · 1 lần/ván: hồi sinh +1000 ATK +750; tag chéo +100
+- **TT-11** 1300/1000 · vô hiệu hiệu ứng quái ×0.7 +420
+- **TT-12** cướp quái 3 lượt (tế tiếp được) +1100
+- **TT-13** Tribute Summon không cần tế (trả 1000 LP) ×2 +700; không tấn công trực tiếp -50
+- **TT-14** +500 ATK cho cả hệ +400; tìm 1 lá từ bộ ×1.5 +675
+- **TT-15** trả 2000 LP -500; phá 1 lá +550
+- **TT-16** trả ½ ATK (~900) -225; xoá 1 quái đối thủ +550; Tribute Summon miễn phí +500
+- **TT-17** Tribute Summon ở lượt đối thủ ×0.6 +600
+- **TT-18** chặn + phá quái tấn công +850; đốt 1000 ×0.5 +300
+- **TT-19** phá quái Extra Deck ×0.7 +455
+- **TT-20** tìm 2 lá từ bộ +900; không triệu hồi đặc biệt -100
+- **TT-E1** 2400/LINK · thêm 1 lần triệu hồi thường Tổng Tài ×2 +700
+- **TT-E2** 2800/2200 · khoá hiệu ứng quái yếu hơn 1 lượt ×2 +1200
+- **TT-E3** 2800/2600 · không bị phá bởi hiệu ứng ×0.6 +240
+- **TT-E4** 1500/LINK · tìm 1 lá từ bộ +450
+- **TT-E5** 3200/2400 · trả + phá quái đang mượn, đốt 500/quái ×0.5 +425
+
+</details>
+
+## Bổ sung hệ cũ (expansion-01 §10)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| N1 | Thả Haha | Bẫy counter | 500 | 450 | -10% | ổn | — | — |
+| N2 | Tin Nhắn Đã Thu Hồi | Phép quickplay | 450 | 300 | -33% | RẤT YẾU | Yếu (−33%): thêm "rồi bạn có thể úp nó ngay". | 400 (-11%) |
+| N3 | Tắt Bình Luận | Phép continuous | 650 | 600 | -8% | ổn | — | — |
+| N4 | Hỏi Câu Nào Khó Câu Đó | Q L4 | 2500 | 2650 | +6% | ổn | — | — |
+| N5 | Thắng Đời | Q L4 | 2500 | 2570 | +3% | ổn | — | — |
+| N6 | Thua Đời | Q L3 | 1900 | 2346 | +23% | mạnh | 1000/1500 → 800/1200 (+24%). | 1996 (+5%) |
+| N7 | Aura Farming | Q L4 | 2500 | 2720 | +9% | ổn | — | — |
+| N8 | Bốc Trúng Sít Rịt | Phép normal | 500 | 560 | +12% | ổn | Mỗi lượt 1 lá có tên này (cùng lý do "Còn thở là còn gỡ": máy đào bài cho bộ Phong Ấn). | 560 (+12%) |
+| N9 | Plus Ultra | Phép quickplay | 450 | 240 | -47% | RẤT YẾU | Yếu (−47%). Điều kiện "LP ≤ 2000" → "LP bạn thấp hơn đối thủ". | 360 (-20%) |
+| N10 | Cơm Nước Gì Chưa Người Đẹp? | Q L3 | 1900 | 1800 | -5% | ổn | — | — |
+| N11 | Fen Ơi | Q L2 | 1300 | 1400 | +8% | ổn | — | — |
+| N12 | Clanker | Bẫy normal | 550 | 510 | -7% | ổn | Đánh được cả token Hội AE và Con Sen của Mèo, không chỉ Brainrot; chấp nhận vì là lá khắc chế chung cho bộ token. | — |
+| N13 | Ngươi Đã Chết Rồi | Phép normal | 500 | 1090 | +118% | RẤT MẠNH | Phá vô điều kiện + đốt nửa ATK (+118%). Bỏ vế đốt; sát thương thêm để dành cho "Nani?!". | 550 (+10%) |
+| N14 | Nani?! | Bẫy normal | 550 | 520 | -5% | ổn | — | — |
+| N15 | Xỉu Ngang | Q L3 | 1900 | 1860 | -2% | ổn | — | — |
+| N16 | Cảnh Báo Học Vụ | Q L2 | 1300 | 1450 | +12% | ổn | — | — |
+| N17 | NPC | Q L1 | 700 | 450 | -36% | RẤT YẾU | Yếu trên giấy; Tuner 1 sao, giữ. | — |
+| N18 | Bay Màu | Phép normal | 500 | 500 | 0% | ổn | — | — |
+| N19 | 100 Người Đấu 1 Khỉ Đột | Phép normal | 500 | 450 | -10% | ổn | Token "Người" không thể dùng làm nguyên liệu triệu hồi Extra Deck: 5 thân quái từ 1 lá = Link-4 ngay lập tức. Giữ đúng meme (đông mà yếu). Điểm thấp vì token 1 sao tính rẻ; nguy hiểm thật nằm ở nguyên liệu Link. | 450 (-10%) |
+| N20 | Một Con Khỉ Đột | Q L8 | 4200 | 4750 | +13% | ổn | — | — |
+| N21 | Đi Bão | Phép normal | 500 | 1770 | +254% | RẤT MẠNH | Có 4+ quái thì cả sân đánh thẳng = thắng ngay (+254%). Chỉ 1 quái Hội AE được tấn công trực tiếp. | 600 (+20%) |
+| N22 | Bàn Nhậu Thiếu Một Người | Q L3 | 1900 | 1750 | -8% | ổn | — | — |
+
+<details><summary>Chi tiết giá Bổ sung hệ cũ (expansion-01 §10)</summary>
+
+- **N1** vô hiệu Bẫy +400; phá +50
+- **N2** lấy lại 1 Phép/Bẫy của mình +300
+- **N3** đối thủ tối đa 2 hiệu ứng quái/lượt +600
+- **N4** 1500/1300 · vô hiệu 1 quái khi lá này còn ngửa +500
+- **N5** 1500/1200 · Pendulum: bị phá thì về Extra Deck +200; +300 ATK cho cả hệ ×0.5 +120; đánh 2 lần ×0.3 +150
+- **N6** 1000/1500 · Pendulum: bị phá thì về Extra Deck +200; đốt 1100 ×0.6 (nửa ATK quái thắng) +396
+- **N7** 1400/1400 · Pendulum: bị phá thì về Extra Deck +200; +500/counter, chậm +420
+- **N8** ½ bốc 3, ½ bốc 1 ×0.7 (chỉ khi đang thua) +560
+- **N9** +2000 ATK tới hết lượt ×0.4 (LP ≤ 2000) +240
+- **N10** 1200/800 · đối thủ chọn: mất 500 / đổi thế +200
+- **N11** 700/500 · tìm 1 lá từ bộ +450
+- **N12** phá Token/Brainrot + đốt 500 ×0.6 +510
+- **N13** phá 1 lá +550; đốt 900 +540
+- **N14** đốt 1000 ×0.7 +420; kích hoạt từ tay +100
+- **N15** 1000/1000 · hồi sinh 1 ×0.8 +360
+- **N16** 600/600 · tìm 1 lá từ bộ +450; tag chéo +100
+- **N17** 100/100 · 1 lần/ván tự hồi sinh +300
+- **N18** gửi 2 Toang khác tên từ bộ xuống mộ +600; không tấn công -100
+- **N19** 5 token ×0.6 (đối thủ đúng 1 quái) +450
+- **N20** 3000/2500 · tự triệu hồi đặc biệt (khả năng 0.2) +100; đánh mọi quái ×0.5 +400
+- **N21** +300 ATK tới hết lượt ×3 +270; mọi quái đánh trực tiếp (~OTK) ×0.3 +1500
+- **N22** 1000/1000 · tự triệu hồi đặc biệt (khả năng 0.5) +250
+
+</details>
+
+## Liên kết chéo mới (expansion-01 §10b)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| LC1 | Mèo Brainrot Lai | Fusion L6 tiếp xúc | 4250 | 3900 | -8% | ổn | — | — |
+| LC2 | Mèo Của Tổng Tài | Q L5 | 3000 | 3350 | +12% | ổn | — | — |
+| LC3 | Thực Tập Sinh Tập Đoàn | Q L3 | 1900 | 1960 | +3% | ổn | — | — |
+| LC4 | Brainrot Bàn Phím | Q L4 | 2500 | 2540 | +2% | ổn | Brainrot × Cà Khịa thành máy đốt theo đồng xu. Tối đa 600 sát thương mỗi lượt. | 2540 (+2%) |
+| LC5 | Sinh Viên Nuôi Mèo | Q L2 | 1300 | 1575 | +21% | mạnh | +21% vì lá 2 sao; giữ. | — |
+
+<details><summary>Chi tiết giá Liên kết chéo mới (expansion-01 §10b)</summary>
+
+- **LC1** 2300/1700 · né + ½ xoá tạm 1 lá đối thủ ×1.5 +750
+- **LC2** 2000/1500 · tế bằng 1 Con Sen +200; 1 token +300; 2 tag +100
+- **LC3** 1000/1300 · 2 Tín chỉ ×0.7 +210; 2 tag +100
+- **LC4** 1400/1200 · đốt 300 ×3 (~3 mặt ngửa / 2 lượt; "Đọc Tên Ba Lần" = 3 xu) +540
+- **LC5** 700/900 · 1 Tín chỉ ×1.5 +225; Tuner cho Synchro Mèo +100; 2 tag +100
+
+</details>
+
+## Mở rộng 02 (PN)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |
+|---|---|---|---|---|---|---|---|---|
+| PN1 | OK. | Phép quickplay | 450 | 225 | -50% | RẤT YẾU | Rất yếu (−50%). Điều kiện → "tay bạn có tối đa 1 lá khác". | 375 (-17%) |
+| PN2 | Đỡ Đòn Đẩy Hướng | Bẫy counter | 500 | 540 | +8% | ổn | — | — |
+| PN3 | Tam Giác Biết Tuốt | Phép normal | 500 | 465 | -7% | ổn | — | — |
+| PN4 | Keo Dán Mắt | Phép quickplay | 450 | 400 | -11% | ổn | — | — |
+| PN5 | Điện Thoại Cục Gạch Bất Tử | Q L2 | 1300 | 1640 | +26% | mạnh | Tường bất tử + ép đánh vào nó = khoá cả Battle Phase của bộ đánh thường (+64%). Bỏ vế ép tấn công; DEF 1000 → 500. | 1150 (-12%) |
+| PN6 | Cấm Sủa Bậy | Bẫy continuous | 650 | 500 | -23% | yếu | Lá tech (−23%); giữ. | — |
+| PN7 | Rơi Não | Phép normal | 500 | 350 | -30% | yếu | Không được lấy lá có giới hạn 1 bản (nếu không thì "Chiến Tranh Meme" dùng được 2 lần). | 350 (-30%) |
+| PN8 | Né Cực Mạnh | Phép quickplay | 450 | 500 | +11% | ổn | — | — |
+| PN9 | Xoá Ký Ức | Phép quickplay | 450 | 250 | -44% | RẤT YẾU | Lá tech (−44%), khắc chế Phong Ấn; giữ. | — |
+| PN10 | Cầm Chữ L Về | Phép normal | 500 | 500 | 0% | ổn | — | — |
+| PN11 | Vua Lì Đòn | Q L4 | 2500 | 1850 | -26% | yếu | Yếu (−26%). Cần 2 counter thay vì 3. | 2050 (-18%) |
+| PN12 | Thì Ra Mày Chọn Cái Chết | Q L5 | 3000 | 3025 | +1% | ổn | — | — |
+| PN13 | Thắt Lưng Và Dép Lào | Fusion L7 | 4845 | 4590 | -5% | ổn | Cần tag `ca-khia` (hoặc `toang`) trên chính lá Fusion thì phép "Cà khịa" mới gọi được; nếu không thì không gọi được. | — |
+| PN14 | Thượng Phương Bảo Kiếm | Phép equip | 500 | 550 | +10% | ổn | — | — |
+| PN15 | Gạch Việt Nam Chất Lượng Cao | Phép equip | 500 | 1000 | +100% | RẤT MẠNH | +1000 → +500 ATK; đốt 500 → 300 (+100%). | 530 (+6%) |
+| PN16 | Mở Cửa, FBI Đây! | Bẫy normal | 550 | 400 | -27% | yếu | Lá tech (−27%); giữ. | — |
+| PN17 | Chiến Tranh Meme | Phép normal | 500 | 900 | +80% | RẤT MẠNH | +80%: đã 1 bản/bộ (lá tuyệt chiêu). Kèm sửa "Rơi Não" để không lấy lại được. | — |
+| PN18 | Ta Đã Tới | Q L4 | 2500 | 2300 | -8% | ổn | — | — |
+| PN19 | Phản Dame | Bẫy normal | 550 | 850 | +55% | RẤT MẠNH | Phần đối thủ nhận tối đa 1000 trong lượt (+55%). | 600 (+9%) |
+| PN20 | Thức Tỉnh Đê | Phép quickplay | 450 | 400 | -11% | ổn | — | — |
+| PN21 | À Ra Thế | Q L3 | 1900 | 2000 | +5% | ổn | — | — |
+| PN22 | Mày Đã Kích Hoạt Bài Bẫy Của Tao! | Bẫy normal | 550 | 220 | -60% | RẤT YẾU | Rất yếu (−60%). Kích hoạt khi lá úp này rời sân do hiệu ứng đối thủ (phá, trả về tay, loại bỏ): phá 1 lá đối thủ và bốc 1 lá. | 475 (-14%) |
+| PN23 | Bảo Vệ Chính Tả | Bẫy counter | 500 | 225 | -55% | RẤT YẾU | Hẹp (−55%), cố ý: chủ yếu phạt các lá Tổng Tài tên dài. Giữ theo ý người dùng. | — |
+| PN24 | Giải Trừ Cấm Bài | Phép quickplay | 450 | 275 | -39% | RẤT YẾU | Bỏ điều kiện "phải đang ngăn bạn": phá được mọi Phép/Bẫy Duy trì ngửa (−39%). | 440 (-2%) |
+| PN25 | Chống Rickroll | Phép continuous | 650 | 450 | -31% | RẤT YẾU | Lá tech (−31%); giữ. | — |
+| PN26 | Ngươi Không Được Qua! | Bẫy continuous | 650 | 900 | +38% | RẤT MẠNH | 3 → 2 lượt (+38%). | 600 (-8%) |
+| PN27 | Lợi Thế Địa Hình | Phép continuous | 650 | 900 | +38% | RẤT MẠNH | −1000 → −700 ATK (+38%). | 660 (+2%) |
+| PN28 | Lâu Đài Tình Ái | Phép continuous | 650 | 240 | -63% | RẤT YẾU | Rất yếu (−63%). 4 → 2 counter. | 480 (-26%) |
+| PN29 | Bạt Tai Thập Bát Chưởng | Phép normal | 500 | 690 | +38% | RẤT MẠNH | Trả quái Extra Deck về đã là xoá luôn; bỏ vế đốt 800 (+38%). | 450 (-10%) |
+| PN30 | IQ Căng Cực | Q L4 | 2500 | 2300 | -8% | ổn | — | — |
+| PN31 | Lưu Về Máy | Phép continuous | 650 | 375 | -42% | RẤT YẾU | Rất yếu (−42%). Khi kích hoạt: đặt 2 Tín chỉ. | 675 (+4%) |
+
+<details><summary>Chi tiết giá Mở rộng 02 (PN)</summary>
+
+- **PN1** vô hiệu 1 hiệu ứng bất kỳ ×0.3 (tay không còn lá nào khác) +225
+- **PN2** đổi mục tiêu sang lá đối thủ ×0.6 +540
+- **PN3** xem tay đối thủ +150; đối thủ bỏ 1 lá ×0.7 (nếu có Phép) +315
+- **PN4** 1 quái không tấn công 2 lượt +400
+- **PN5** 500/1000 · không bao giờ chết do chiến đấu +400; khiêu khích (taunt) ×0.8 +240
+- **PN6** khoá hiệu ứng quái trên tay +500
+- **PN7** lấy 1 lá từ mộ/Extra +350
+- **PN8** vô hiệu đòn tấn công +300; bốc 1 ×0.5 +200
+- **PN9** đối thủ đổi 1 lá ngẫu nhiên trên tay +250
+- **PN10** đốt 1000 ×0.5 +300; token chiếm ô đối thủ +200
+- **PN11** 100/2900 · 3 counter → 3000 ATK, đánh thẳng (chậm) +300
+- **PN12** 2000/1000 · +1500 ATK lâu dài ×0.5 (chỉ khi bị đánh) +525
+- **PN13** 2600/1800 · phá 1 lá +550; đốt 900 +540
+- **PN14** phá 1 lá +550
+- **PN15** +1000 ATK lâu dài +700; đốt 500 +300
+- **PN16** giữ lá đối thủ vừa tìm tới End Phase +400
+- **PN17** phá mọi quái (đối thủ thường nhiều hơn) +900
+- **PN18** 1700/600 · khoá Bẫy khi tấn công lượt này +300
+- **PN19** chia đôi mọi sát thương chiến đấu cả lượt +850
+- **PN20** +500 ATK tới hết lượt ×2 +300; vô hiệu hiệu ứng giảm ATK +100
+- **PN21** 1100/1300 · xem mọi lá úp đối thủ +250
+- **PN22** phá 1 lá ×0.4 +220
+- **PN23** vô hiệu 1 hiệu ứng bất kỳ ×0.3 (chỉ tên ≥8 chữ) +225
+- **PN24** vô hiệu + phá Duy trì đang khoá bạn ×0.5 +275
+- **PN25** miễn Rickroll +50; vô hiệu 1 Bẫy Thường +400
+- **PN26** vô hiệu đòn tấn công ×3 +900
+- **PN27** quái tấn công −1000 (lần đầu mỗi lượt) ×3 +900
+- **PN28** gọi 1 quái từ bộ ×0.4 (cần 4 lần Tribute Summon) +240
+- **PN29** trả 1 lá về tay +450; đốt 800 ×0.5 +240
+- **PN30** 1600/1000 · bốc 1 ×0.5 +200
+- **PN31** 1 Tín chỉ ×2.5 +375
+
+</details>
+
+## Tổng hợp
+
+| Nhóm | Số lá | Lệch TB | Ngoài ±15% (hiện tại → nếu áp đề xuất) | Lá có đề xuất |
+|---|---|---|---|---|
+| Brainrot | 25 | +4% | 7 → 4 | 5 |
+| Mèo Meme | 25 | +23% | 14 → 3 | 12 |
+| Sinh Viên | 25 | +5% | 7 → 5 | 3 |
+| Tổng Tài | 25 | +15% | 13 → 5 | 12 |
+| Bổ sung hệ cũ (expansion-01 §10) | 22 | +13% | 6 → 3 | 7 |
+| Liên kết chéo mới (expansion-01 §10b) | 5 | +6% | 1 → 1 | 1 |
+| Mở rộng 02 (PN) | 31 | -4% | 19 → 10 | 13 |
+
+Tổng: 158 lá.

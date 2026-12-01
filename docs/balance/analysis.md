@@ -95,3 +95,18 @@ Ngày: 2026-12-01 · Số liệu: `scores-v1.md` · Lý do từng thay đổi: `
 3. Các Extra Deck 3 nguyên liệu (Đại ca khu phố, Còn cái nịt Tối Thượng, Trùm khẩu nghiệp) điểm thấp trên giấy: xem có ai gọi được không.
 4. Bộ Phong Ấn: tỉ lệ thắng của bộ "chỉ đào bài" theo lượt.
 5. Ai Hỏi: bot chơi bẫy kém (spec mục 9) nên tỉ lệ thắng của hệ này sẽ thấp hơn thật.
+
+## 9. Lá mở rộng (expansion-01, expansion-02) — tóm tắt
+
+Chi tiết: `scores-expansion.md` (158 lá, 53 đề xuất; phiên balance không sửa file expansion).
+
+| Nhóm | Lệch TB | Ngoài ±15% (nay → nếu áp đề xuất) | Nhận xét |
+|---|---|---|---|
+| Mèo Meme | **+23%** | 14 → 3 | Hệ mới mạnh nhất: né hiệu ứng + counter Mạng + Synchro phá lặp. Đề xuất nerf Pate Thưởng, Mèo Chín Mạng (1 counter/lượt, bỏ +ATK), Hoàng Thượng, Mèo Xoay Vô Cực, Sen Hầu Hạ, Bạc Hà Mèo |
+| Tổng Tài | +15% | 13 → 5 | "Mua quái" quá rẻ (Hợp Đồng Hôn Nhân +120%, Thu Mua Công Ty +65%, Cái Tát +109%). **Cặp Đôi Ngôn Tình không gọi được** (hệ không có phép Dung hợp) |
+| Brainrot | +4% | 7 → 4 | Ổn trung bình nhưng đồng xu + "Thuật Toán Đề Xuất" biến may rủi thành chắc ăn; Hội Đồng Brainrot khoá trọn lượt đối thủ |
+| Sinh Viên | +5% | 7 → 5 | Ổn; Nộp Bài Lúc 23:59 và 24 Giờ Trước Khi Thi cần giới hạn |
+| Bổ sung hệ cũ | +13% | 6 → 3 | **Đi Bão** (+254%): 4+ quái đánh thẳng = thắng ngay; **Ngươi Đã Chết Rồi** (+118%) |
+| PN (expansion-02) | −4% | 19 → 10 | Nhiều lá tech cố ý yếu; Gạch VN (+100%), Chiến Tranh Meme (+80%, đã 1 bản) |
+
+Combo chéo mới đáng chú ý: Brainrot Bàn Phím × đồng xu (máy đốt), "Rơi Não" lấy lại "Chiến Tranh Meme" 1 bản, Clanker đánh cả token Hội AE/Con Sen, 100 Người Đấu 1 Khỉ Đột ra 5 nguyên liệu Link từ 1 lá.
