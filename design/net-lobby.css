@@ -1,0 +1,13 @@
+.net-lobby { display: grid; gap: 12px; max-width: 560px; margin: 24px auto; padding: 18px; }
+.net-lobby h2 { margin: 0; color: var(--accent); }
+.net-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.net-row label { display: grid; gap: 4px; flex: 1; min-width: 140px; }
+.net-row .join { flex: 1; min-width: 220px; }
+.net-custom ul { max-height: 50vh; overflow: auto; padding-left: 18px; }
+.net-custom .net-row { justify-content: flex-end; }
+.net-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px;
+  background: rgb(0 0 0 / 0.45); font-size: 13px; color: var(--muted); }
+.net-status i { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.net-status[data-phase='closed'] { color: var(--danger); }
+.net-status[data-phase='closed'] i { background: var(--danger); box-shadow: 0 0 6px var(--danger); }
+.net-status[data-phase='ended'] i { background: var(--gold); box-shadow: none; }
