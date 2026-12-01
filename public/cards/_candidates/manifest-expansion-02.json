@@ -1,0 +1,968 @@
+{
+ "cards": [
+  {
+   "id": "ok",
+   "code": "PN1",
+   "name": "OK.",
+   "meme": "Lá chế \"OK. — kích hoạt khi bạn không còn gì để nói\" [P1]. Chỉ lấy chữ \"OK\", không vẽ nhân vật anime.",
+   "system": "Ai Hỏi",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "ok",
+    "name": "OK.",
+    "kind": "spell",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "Lá chỉ lấy chữ 'OK', không cần ảnh meme; ảnh Commons tìm được (OK hand gesture) là ảnh mặt một người thường nên bỏ.",
+   "failed": []
+  },
+  {
+   "id": "do-don-day-huong",
+   "code": "PN2",
+   "name": "Đỡ Đòn Đẩy Hướng",
+   "meme": "Lá chế \"Deflect\", hình mũi tên bật lại qua gương [P1]",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "do-don-day-huong",
+    "name": "Đỡ Đòn Đẩy Hướng",
+    "kind": "trap",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "Lá chế 'Deflect' fan-made, không truy xuất được ảnh gốc; Commons không có ảnh mũi tên phản xạ gương phù hợp.",
+   "failed": []
+  },
+  {
+   "id": "tam-giac-biet-tuot",
+   "code": "PN3",
+   "name": "Tam Giác Biết Tuốt",
+   "meme": "Lá chế \"Card Killer\", hình con mắt trên kim tự tháp [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "tam-giac-biet-tuot",
+    "name": "Tam Giác Biết Tuốt",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "tam-giac-biet-tuot-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/The_Eye_of_Providence.jpg/1280px-The_Eye_of_Providence.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Eye_of_Providence.jpg",
+     "license": "Public domain",
+     "note": "Ảnh minh hoạ khái niệm (Commons: The Eye of Providence.jpg). Thạch bản cổ: con mắt toả hào quang vàng, sao và trái tim; không có kim tự tháp. Hợp ý 'con mắt biết tuốt'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1324,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 216010,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "keo-dan-mat",
+   "code": "PN4",
+   "name": "Keo Dán Mắt",
+   "meme": "Lá chế \"Keo 502 — làm sạch mắt\" [P1] (không dùng tên thương hiệu)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "keo-dan-mat",
+    "name": "Keo Dán Mắt",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": []
+  },
+  {
+   "id": "dien-thoai-cuc-gach-bat-tu",
+   "code": "PN5",
+   "name": "Điện Thoại Cục Gạch Bất Tử",
+   "meme": "Lá chế \"Indestructible Nokia\" [P1]. Vẽ máy cục gạch chung chung, không logo.",
+   "system": "Hội Anh Em",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "dien-thoai-cuc-gach-bat-tu",
+    "name": "Điện Thoại Cục Gạch Bất Tử",
+    "kind": "monster",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "dien-thoai-cuc-gach-bat-tu-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nokia_3310_blue.jpg/1280px-Nokia_3310_blue.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Nokia_3310_blue.jpg",
+     "license": "Public domain",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Nokia 3310 blue.jpg). Nokia 3310 xanh, mặt trước, nền tách sẵn. Có chữ NOKIA trên máy (lá dặn không logo, cần che/xoá chữ).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 3030,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 80482,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cam-sua-bay",
+   "code": "PN6",
+   "name": "Cấm Sủa Bậy",
+   "meme": "Lá chế \"Cấm sủa bậy — khu vực không dành cho chó\" [P1]",
+   "system": "Ai Hỏi",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "cam-sua-bay",
+    "name": "Cấm Sủa Bậy",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "cam-sua-bay-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Sign_reading_%22NO_DOGS_ALLOWED%22_at_a_park.jpg/1280px-Sign_reading_%22NO_DOGS_ALLOWED%22_at_a_park.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sign_reading_%22NO_DOGS_ALLOWED%22_at_a_park.jpg",
+     "license": "CC BY 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Sign reading \"NO DOGS ALLOWED\" at a park.jpg). Biển 'NO DOGS ALLOWED' có hình chó gạch chéo, cắm ở lối mòn công viên.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1707,
+     "lowRes": false,
+     "quality": 70,
+     "bytes": 260888,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "roi-nao",
+   "code": "PN7",
+   "name": "Rơi Não",
+   "meme": "Lá chế \"Rơi não — bạn làm rớt não nè\" [P1]",
+   "system": "Toang",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "roi-nao",
+    "name": "Rơi Não",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "roi-nao-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/The_Human_Brain_Model_01.jpg/1280px-The_Human_Brain_Model_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Human_Brain_Model_01.jpg",
+     "license": "CC0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: The Human Brain Model 01.jpg). Mô hình não người bằng nhựa trắng cầm trên tay.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1707,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 95486,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "ne-cuc-manh",
+   "code": "PN8",
+   "name": "Né Cực Mạnh",
+   "meme": "Lá chế \"Né cực mạnh\" [P1]",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "ne-cuc-manh",
+    "name": "Né Cực Mạnh",
+    "kind": "spell",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "Lá chế 'Né cực mạnh' fan-made, không có ảnh gốc; ảnh Commons về né bóng có người thường và trẻ em nên bỏ.",
+   "failed": []
+  },
+  {
+   "id": "xoa-ky-uc",
+   "code": "PN9",
+   "name": "Xoá Ký Ức",
+   "meme": "Lá chế \"Forget\", hình chiếc bút xoá trí nhớ trong phim [P1] (chỉ lấy ý \"xoá ký ức\", không dùng hình phim)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "xoa-ky-uc",
+    "name": "Xoá Ký Ức",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "xoa-ky-uc-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pink_Pearl_eraser.jpg/1280px-Pink_Pearl_eraser.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Pink_Pearl_eraser.jpg",
+     "license": "Public domain",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Pink Pearl eraser.jpg). Cục tẩy hồng Pink Pearl (có chữ thương hiệu Paper Mate), ý 'xoá'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 38768,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cam-chu-l-ve",
+   "code": "PN10",
+   "name": "Cầm Chữ L Về",
+   "meme": "\"Take this L\" [P1]",
+   "system": "Cà Khịa",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "cam-chu-l-ve",
+    "name": "Cầm Chữ L Về",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "'Take the L' (nhận thua), phổ biến qua emote Fortnite khoảng 2018.",
+   "candidates": [
+    {
+     "file": "cam-chu-l-ve-1.webp",
+     "url": "https://i.imgflip.com/2pchwv.jpg",
+     "page": "https://imgflip.com/meme/163505839/Take-The-L",
+     "license": null,
+     "note": "Template imgflip 'Take The L': nhân vật Fortnite làm động tác chữ L trên trán (emote gốc của câu 'Take the L').",
+     "seen": true,
+     "context": null,
+     "width": 392,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36464,
+     "dupOf": null
+    },
+    {
+     "file": "cam-chu-l-ve-2.webp",
+     "url": "https://i.imgflip.com/25gien.jpg",
+     "page": "https://imgflip.com/meme/130100783/Take-the-l",
+     "license": null,
+     "note": "Template imgflip 'Take the L': Drake chìa tay đưa chữ L neon tím (người nổi tiếng).",
+     "seen": true,
+     "context": null,
+     "width": 419,
+     "height": 299,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 14542,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "vua-li-don",
+   "code": "PN11",
+   "name": "Vua Lì Đòn",
+   "meme": "Lá chế \"Vua Lì Đòn\" [P1]",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "vua-li-don",
+    "name": "Vua Lì Đòn",
+    "kind": "monster",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "vua-li-don-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Punching_Bag.jpg/1280px-Punching_Bag.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Punching_Bag.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Punching Bag.jpg). Bao cát đấm bốc trong phòng gym, ảnh đen trắng; trên bao có chữ 'THE UNBEATABLE', hợp ý 'lì đòn'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1707,
+     "lowRes": false,
+     "quality": 75,
+     "bytes": 221046,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thi-ra-may-chon-cai-chet",
+   "code": "PN12",
+   "name": "Thì Ra Mày Chọn Cái Chết",
+   "meme": "Sticker gấu trắng cầm rìu \"Thì ra mày chọn cái chết\" [P1]",
+   "system": "Cà Khịa",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "thi-ra-may-chon-cai-chet",
+    "name": "Thì Ra Mày Chọn Cái Chết",
+    "kind": "monster",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "Không tìm được sticker gấu trắng cầm rìu 'Thì ra mày chọn cái chết' ở nguồn truy cập được (web search không ra, Pinterest search không đọc được).",
+   "failed": []
+  },
+  {
+   "id": "that-lung-va-dep-lao",
+   "code": "PN13",
+   "name": "Thắt Lưng Và Dép Lào",
+   "meme": "Lá chế fusion \"Thắt lưng dép lào\", tuyệt chiêu của phụ huynh Việt [P1]",
+   "system": "Cà Khịa × Toang",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "that-lung-va-dep-lao",
+    "name": "Thắt Lưng Và Dép Lào",
+    "kind": "monster",
+    "tags": [
+     "ca-khia",
+     "toang"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "that-lung-va-dep-lao-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/A_Two_Black_Flip_Flops_and_leather_sandals_on_the_beach.jpg/1280px-A_Two_Black_Flip_Flops_and_leather_sandals_on_the_beach.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:A_Two_Black_Flip_Flops_and_leather_sandals_on_the_beach.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: A Two Black Flip Flops and leather sandals on the beach.jpg). Hai đôi dép tông đế gai (kiểu dép lào) và một đôi dép sục trên bậc đá cạnh bãi cát; không có thắt lưng.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 230116,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thuong-phuong-bao-kiem",
+   "code": "PN14",
+   "name": "Thượng Phương Bảo Kiếm",
+   "meme": "Lá chế \"Thượng phương bảo kiếm\" [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "thuong-phuong-bao-kiem",
+    "name": "Thượng Phương Bảo Kiếm",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "thuong-phuong-bao-kiem-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Warring_States_Bronze_Jian_%28Sword%29.jpg/1280px-Warring_States_Bronze_Jian_%28Sword%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Warring_States_Bronze_Jian_(Sword).jpg",
+     "license": "CC0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Warring States Bronze Jian (Sword).jpg). Kiếm đồng thời Chiến Quốc trong tủ kính bảo tàng, gỉ xanh; minh hoạ khá yếu cho 'bảo kiếm'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 55668,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "gach-viet-nam-chat-luong-cao",
+   "code": "PN15",
+   "name": "Gạch Việt Nam Chất Lượng Cao",
+   "meme": "Lá chế \"Gạch VN siêu cấp\", \"Hàng Việt Nam chất lượng cao\" [P1]",
+   "system": "Hội Anh Em",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "gach-viet-nam-chat-luong-cao",
+    "name": "Gạch Việt Nam Chất Lượng Cao",
+    "kind": "spell",
+    "tags": [
+     "hoi-ae"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "gach-viet-nam-chat-luong-cao-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Clay_Block_Brick.jpg/1280px-Clay_Block_Brick.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Clay_Block_Brick.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Clay Block Brick.jpg). Gạch đất nung lỗ tổ ong mới ép, xếp trên băng chuyền nhà máy (không phải gạch 4 lỗ kiểu VN).",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 168862,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "mo-cua-fbi-day",
+   "code": "PN16",
+   "name": "Mở Cửa, FBI Đây!",
+   "meme": "Lá chế \"Super FBI Card\", \"Đội cứu viện FBI\" (meme \"FBI open up!\") [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "mo-cua-fbi-day",
+    "name": "Mở Cửa, FBI Đây!",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Meme 'FBI, open up!' từ clip game Rainbow Six Siege khoảng 2018, dùng khi ai nói điều đáng ngờ.",
+   "candidates": [
+    {
+     "file": "mo-cua-fbi-day-1.webp",
+     "url": "https://i.imgflip.com/2qu042.jpg",
+     "page": "https://imgflip.com/meme/166002194/FBI-OPEN-UP",
+     "license": null,
+     "note": "Template imgflip 'FBI OPEN UP': ảnh tin thời sự cảnh sát chĩa súng ập vào cửa (không thấy rõ mặt), logo NEWS 8. Ảnh thật có súng, cân nhắc.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 25802,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chien-tranh-meme",
+   "code": "PN17",
+   "name": "Chiến Tranh Meme",
+   "meme": "Lá chế \"Meme War\", hình bom nguyên tử [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "chien-tranh-meme",
+    "name": "Chiến Tranh Meme",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": []
+  },
+  {
+   "id": "ta-da-toi",
+   "code": "PN18",
+   "name": "Ta Đã Tới",
+   "meme": "Lá chế \"I have arrived — enter da chat like a boss\" [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "ta-da-toi",
+    "name": "Ta Đã Tới",
+    "kind": "monster",
+    "tags": []
+   },
+   "origin": "Câu đùa 'enter da chat like a boss', gắn với meme 'Like a Boss'.",
+   "candidates": [
+    {
+     "file": "ta-da-toi-1.webp",
+     "url": "https://i.imgflip.com/1tbei6.jpg",
+     "page": "https://imgflip.com/meme/109707054/Like-a-Boss",
+     "license": null,
+     "note": "Template imgflip 'Like a Boss': rage face nét đen nền trắng vẻ ta đây; hợp ý 'enter da chat like a boss'.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 20906,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "phan-dame",
+   "code": "PN19",
+   "name": "Phản Dame",
+   "meme": "Lá chế \"Phản Dame\" [P1] (khác Uno Reverse: chia đôi, không trả hết)",
+   "system": "Lật Kèo",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "phan-dame",
+    "name": "Phản Dame",
+    "kind": "trap",
+    "tags": [
+     "lat-keo"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "Lá chế 'Phản Dame' fan-made, không có ảnh gốc; ứng viên Commons (khiên chống bạo động) không phù hợp/không xem được (429).",
+   "failed": []
+  },
+  {
+   "id": "thuc-tinh-de",
+   "code": "PN20",
+   "name": "Thức Tỉnh Đê",
+   "meme": "Lá chế \"Thức tỉnh đê\" [P1]",
+   "system": "Toang",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "thuc-tinh-de",
+    "name": "Thức Tỉnh Đê",
+    "kind": "spell",
+    "tags": [
+     "toang"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "thuc-tinh-de-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Seth_Thomas_Long_Alarm_clock_advertisement%2C_Munsey%27s_Magazine%2C_April_1895.jpg/1280px-Seth_Thomas_Long_Alarm_clock_advertisement%2C_Munsey%27s_Magazine%2C_April_1895.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Seth_Thomas_Long_Alarm_clock_advertisement,_Munsey%27s_Magazine,_April_1895.jpg",
+     "license": "Public domain",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Seth Thomas Long Alarm clock advertisement, Munsey's Magazine, April 1895.jpg). Tranh quảng cáo đồng hồ báo thức Seth Thomas năm 1895 (in đen trắng, nhiều chữ tiếng Anh); minh hoạ yếu cho 'thức tỉnh'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1025,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 158230,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "a-ra-the",
+   "code": "PN21",
+   "name": "À Ra Thế",
+   "meme": "Lá chế \"I See — dùng khi bạn hiểu ra điều gì đó\" [P1]",
+   "system": "Ai Hỏi",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "a-ra-the",
+    "name": "À Ra Thế",
+    "kind": "monster",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "a-ra-the-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Simple_light_bulb_graphic.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Simple_light_bulb_graphic.png",
+     "license": "Public domain",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Simple light bulb graphic.png). Biểu tượng bóng đèn toả sáng đen trắng (ý 'à, hiểu rồi').",
+     "seen": true,
+     "context": null,
+     "width": 717,
+     "height": 744,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 17268,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "may-da-kich-hoat-bai-bay-cua-tao",
+   "code": "PN22",
+   "name": "Mày Đã Kích Hoạt Bài Bẫy Của Tao!",
+   "meme": "Câu \"You've activated my trap card!\" (meme từ một series chế nhại hoạt hình Yu-Gi-Oh) [P1]. Chỉ dùng câu nói.",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "may-da-kich-hoat-bai-bay-cua-tao",
+    "name": "Mày Đã Kích Hoạt Bài Bẫy Của Tao!",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Câu thoại từ Yu-Gi-Oh! The Abridged Series (LittleKuriboh), đi kèm ảnh 'trap card guy'.",
+   "candidates": [
+    {
+     "file": "may-da-kich-hoat-bai-bay-cua-tao-1.webp",
+     "url": "https://i.imgflip.com/1tucbs.jpg",
+     "page": "https://imgflip.com/meme/110590696/Trap-Card",
+     "license": null,
+     "note": "Khung lá 'Trap Card' Yu-Gi-Oh để trống (template imgflip). Không dùng ảnh 'trap card guy' (người thường) vì lá dặn chỉ dùng câu nói.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 888,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31502,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bao-ve-chinh-ta",
+   "code": "PN23",
+   "name": "Bảo Vệ Chính Tả",
+   "meme": "Lá chế \"Bảo vệ chính tả\" (dùng khi ai viết sai chính tả) [P1]",
+   "system": "Ai Hỏi",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "bao-ve-chinh-ta",
+    "name": "Bảo Vệ Chính Tả",
+    "kind": "trap",
+    "tags": [
+     "ai-hoi"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "bao-ve-chinh-ta-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Example_of_copyedited_manuscript.jpg/1280px-Example_of_copyedited_manuscript.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Example_of_copyedited_manuscript.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Example of copyedited manuscript.jpg). Bản in tiếng Anh bị sửa bút tay, gạch xoá, bút chì kim đặt lên; ý 'sửa chính tả'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 2276,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 208258,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "giai-tru-cam-bai",
+   "code": "PN24",
+   "name": "Giải Trừ Cấm Bài",
+   "meme": "Lá chế \"Giải trừ CẤM BÀI\" [P1] (lá khắc chế hệ Ai Hỏi)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "giai-tru-cam-bai",
+    "name": "Giải Trừ Cấm Bài",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "giai-tru-cam-bai-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Padlock_with_chain.jpg/1280px-Padlock_with_chain.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Padlock_with_chain.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Padlock with chain.jpg). Ổ khoá đồng có chìa cắm sẵn, khoá xích (chưa mở). Có chữ 'PADO BRAZIL'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 30972,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chong-rickroll",
+   "code": "PN25",
+   "name": "Chống Rickroll",
+   "meme": "Lá chế \"Rick Roll Protection\", \"Un-Rick Roll\" [P1]",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "chong-rickroll",
+    "name": "Chống Rickroll",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Rickroll: trò đánh lừa mở video 'Never Gonna Give You Up' (Rick Astley, 1987), phổ biến từ 2007.",
+   "candidates": [
+    {
+     "file": "chong-rickroll-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Rick_Astley_performing_at_Let%27s_Rock_Bristol%2C_2014.jpg/1280px-Rick_Astley_performing_at_Let%27s_Rock_Bristol%2C_2014.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Rick_Astley_performing_at_Let%27s_Rock_Bristol,_2014.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Rick Astley performing at Let's Rock Bristol, 2014.jpg). Rick Astley hát trên sân khấu Let's Rock Bristol 2014 (người nổi tiếng, ảnh có license). Có nhạc công phía sau.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 1838,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 225176,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "nguoi-khong-duoc-qua",
+   "code": "PN26",
+   "name": "Ngươi Không Được Qua!",
+   "meme": "Câu \"You shall not pass!\" [P1] (chỉ dùng câu nói, không vẽ nhân vật)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "nguoi-khong-duoc-qua",
+    "name": "Ngươi Không Được Qua!",
+    "kind": "trap",
+    "tags": []
+   },
+   "origin": "Câu thoại của Gandalf trong The Lord of the Rings: The Fellowship of the Ring (2001).",
+   "candidates": [
+    {
+     "file": "nguoi-khong-duoc-qua-1.webp",
+     "url": "https://i.imgflip.com/14xbe.jpg",
+     "page": "https://imgflip.com/meme/1909418/gandalf-you-shall-not-pass",
+     "license": null,
+     "note": "Cảnh Gandalf (Chúa tể những chiếc nhẫn) giơ gậy hét 'You shall not pass'. Lá dặn không vẽ nhân vật: chỉ để tham khảo.",
+     "seen": true,
+     "context": null,
+     "width": 620,
+     "height": 260,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 16534,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "loi-the-dia-hinh",
+   "code": "PN27",
+   "name": "Lợi Thế Địa Hình",
+   "meme": "Câu \"I have the high ground\" [P1] (chỉ dùng câu nói)",
+   "system": "Trung lập",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "loi-the-dia-hinh",
+    "name": "Lợi Thế Địa Hình",
+    "kind": "spell",
+    "tags": []
+   },
+   "origin": "Câu thoại của Obi-Wan trong Star Wars: Revenge of the Sith (2005).",
+   "candidates": [
+    {
+     "file": "loi-the-dia-hinh-1.webp",
+     "url": "https://i.imgflip.com/1wvleb.jpg",
+     "page": "https://imgflip.com/meme/115687955/high-ground",
+     "license": null,
+     "note": "Cảnh Mustafar (Star Wars Ep. III): Obi-Wan đứng trên dốc cao, Anakin dưới dung nham, đúng khoảnh khắc 'I have the high ground'. Lá dặn chỉ dùng câu nói: tham khảo.",
+     "seen": true,
+     "context": null,
+     "width": 970,
+     "height": 545,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35158,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "lau-dai-tinh-ai",
+   "code": "PN28",
+   "name": "Lâu Đài Tình Ái",
+   "meme": "Lá chế \"Im mồm đi, tao đang xây lâu đài tình ái\" [P1]",
+   "system": "Tổng Tài",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "lau-dai-tinh-ai",
+    "name": "Lâu Đài Tình Ái",
+    "kind": "spell",
+    "tags": [
+     "tong-tai"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "lau-dai-tinh-ai-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Sand_Castle_Eagle_Beach_Noord_Aruba.jpg/1280px-Sand_Castle_Eagle_Beach_Noord_Aruba.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sand_Castle_Eagle_Beach_Noord_Aruba.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Sand Castle Eagle Beach Noord Aruba.jpg). Lâu đài cát đơn giản (vòng tường cát có cổng) trên bãi biển Aruba; minh hoạ yếu, hơi xấu.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 194652,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bat-tai-thap-bat-chuong",
+   "code": "PN29",
+   "name": "Bạt Tai Thập Bát Chưởng",
+   "meme": "Lá chế \"Bạt tai thập bát chưởng\" [P1] (không dùng ảnh người thật trên lá gốc)",
+   "system": "Cà Khịa",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "bat-tai-thap-bat-chuong",
+    "name": "Bạt Tai Thập Bát Chưởng",
+    "kind": "spell",
+    "tags": [
+     "ca-khia"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [
+    {
+     "file": "bat-tai-thap-bat-chuong-1.webp",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Open_Palm_of_the_Left_Hand%2C_Fingers.jpg/1280px-Open_Palm_of_the_Left_Hand%2C_Fingers.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Open_Palm_of_the_Left_Hand,_Fingers.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh minh hoạ khái niệm (Commons: Open Palm of the Left Hand, Fingers.jpg). Hai bàn tay mở lòng bàn tay, chụp cận, không thấy mặt; minh hoạ 'cái tát'.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 104928,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "iq-cang-cuc",
+   "code": "PN30",
+   "name": "IQ Căng Cực",
+   "meme": "Lá chế \"IQ căng cực\" [P1] (không dùng ảnh người thật)",
+   "system": "Sinh Viên",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "iq-cang-cuc",
+    "name": "IQ Căng Cực",
+    "kind": "monster",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": []
+  },
+  {
+   "id": "luu-ve-may",
+   "code": "PN31",
+   "name": "Lưu Về Máy",
+   "meme": "Lá chế \"Save về điện thoại\" (thấy ảnh hay là lưu lại) [P1]",
+   "system": "Sinh Viên",
+   "file": "expansion-02.md",
+   "view": {
+    "id": "luu-ve-may",
+    "name": "Lưu Về Máy",
+    "kind": "spell",
+    "tags": [
+     "sinh-vien"
+    ]
+   },
+   "origin": "Lá chế Yu-Gi-Oh fan-made trên Pinterest (nguồn [P1]: tìm 'yugioh meme card'); ảnh lá gốc không truy xuất được (trang tìm kiếm Pinterest render bằng JS, API nội bộ trả 403).",
+   "candidates": [],
+   "skip": "tải ứng viên lỗi",
+   "failed": []
+  }
+ ]
+}
