@@ -35,7 +35,11 @@ export const slug = (s: string) =>
 
 /** Tên lá trùng slug với lá khác: id cố định, khớp public/cards/_candidates/index.json.
  *  Bản sao ở buildCatalog (src/ui/gacha/catalog.ts): thêm alias thì thêm cả hai chỗ. */
-const ID_ALIAS: Record<string, string> = { 'thì? :)': 'thi-mat-cuoi' };
+const ID_ALIAS: Record<string, string> = {
+  'thì? :)': 'thi-mat-cuoi',
+  'ゴゴゴゴ': 'gogogogo', // slug rỗng
+  'we look like a bunch of w*nkers': 'we-look-like-a-bunch-of-wnkers',
+};
 
 /** Tên hệ viết khác tag: slug(tên) → tag. */
 const ALIAS: Record<string, string> = {
@@ -119,13 +123,15 @@ export function parseCatalog(files: { file: string; md: string }[]): Catalog {
   const byName = new Map<string, CatCard>();
   // id = slug(tên); hai tên khác nhau trùng slug thì dùng id của kho ảnh (ID_ALIAS) hoặc thêm hậu tố -2, -3…
   const idOfName = new Map<string, string>();
-  const cardId = (name: string): string => {
+  const cardId = (name: string, code: string): string => {
     const key = name.trim().toLowerCase();
     let id = idOfName.get(key);
     if (id) return id;
-    id = ID_ALIAS[key] ?? slug(name);
+    // tên không có chữ Latin (vd. "ゴゴゴゴ") cho slug rỗng → dùng mã lá
+    const base = slug(name) || `la-${slug(code)}`;
+    id = ID_ALIAS[key] ?? base;
     const taken = new Set(idOfName.values());
-    for (let n = 2; taken.has(id); n++) id = `${slug(name)}-${n}`;
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
     idOfName.set(key, id);
     return id;
   };
@@ -193,7 +199,7 @@ export function parseCatalog(files: { file: string; md: string }[]): Catalog {
       const system = systemFromText(get('Hệ') || get('Nối')) ?? section ?? neutral(file);
       const s = systems.get(system);
       const card: CatCard = {
-        id: cardId(name),
+        id: cardId(name, clean(cells[0]!)),
         code: clean(cells[0]!),
         file,
         system,
