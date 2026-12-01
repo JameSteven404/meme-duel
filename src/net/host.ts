@@ -19,6 +19,8 @@ export interface NetStatus {
 export interface NetGame {
   /** Ghế của mình: host 0, khách 1. */
   me: PlayerId;
+  /** Giống nhau ở hai máy, khác nhau mỗi ván (ví dụ để ví chặn cộng thưởng hai lần). */
+  matchId: string;
   match: Match;
   opponent: Hello;
   /** db gồm cả lá tự tạo của hai bên, để vẽ lá. */
@@ -78,8 +80,9 @@ export async function startHost(o: { conn: Conn; me: Hello; confirm: ConfirmCust
     throw new Error(message);
   }
   const hub = statusHub(conn);
+  const matchId = `net-${[...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, '0')).join('')}`;
   match.subscribe(1, (mv, events) => {
-    if (hub.status().phase === 'playing') conn.send({ v: 1, t: 'view', view: mv.view, legal: mv.actions, events });
+    if (hub.status().phase === 'playing') conn.send({ v: 1, t: 'view', matchId, view: mv.view, legal: mv.actions, events });
   });
   conn.onMessage(m => {
     if (hub.status().phase !== 'playing') return;
@@ -94,7 +97,7 @@ export async function startHost(o: { conn: Conn; me: Hello; confirm: ConfirmCust
     catch (e) { conn.send({ v: 1, t: 'reject', reason: (e as Error).message }); }
   });
   return {
-    me: 0, match, opponent: opp, db,
+    me: 0, matchId, match, opponent: opp, db,
     status: hub.status, onStatus: hub.onStatus,
     onReject: () => () => {},
     resign() { conn.send({ v: 1, t: 'resign' }); hub.set({ phase: 'ended', winner: 1, message: 'Bạn đã đầu hàng.' }); },

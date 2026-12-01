@@ -8,6 +8,7 @@ import { DECKS } from '../src/game/decks';
 import { joinGame } from '../src/net/client';
 import type { ConfirmCustom, Hello } from '../src/net/handshake';
 import { startHost, type NetGame, type NetStatus } from '../src/net/host';
+import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
 import { createRoom, isRoomCode, joinRoom, normalizeCode } from '../src/net/peer';
 
 const NAME_KEY = 'meme-duel.net.name';
@@ -104,6 +105,7 @@ export function mountLobby(root: HTMLElement, onReady: (game: NetGame) => void):
     } catch (err) { fail(err); }
   };
   if (fromUrl) code.focus();
+  else if (new URLSearchParams(location.search).get('net') === 'host') $('net-create').click(); // từ nút Tạo phòng ở trang chủ
 }
 
 /** Thanh trạng thái trong trận: chấm màu + độ trễ, báo rõ khi rớt. Trả phần tử để trang chơi đặt chỗ nào tuỳ ý. */
@@ -124,4 +126,43 @@ export function netStatusBar(game: NetGame): HTMLElement {
   draw(game.status());
   game.onStatus(draw);
   return el;
+}
+
+export interface DuelStart { match: NetGame['match']; me: NetGame['me']; names: [string, string]; db: NetGame['db'] }
+
+/**
+ * Trang chơi gọi một lần: URL có `?room=XXXXXX` hoặc `?net` thì thay màn chọn bộ (#setup) bằng khung phòng,
+ * kết nối xong thì gọi startDuel và gắn thanh trạng thái vào .topbar. Trả true nếu đang ở chế độ mạng.
+ */
+export function mountNetIfAsked(startDuel: (o: DuelStart) => void): boolean {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('room') && !q.has('net')) return false;
+  const setup = document.getElementById('setup');
+  if (setup) setup.hidden = true;
+  const holder = h(`<section class="setup net-setup"></section>`);
+  document.body.append(holder);
+  mountLobby(holder, game => {
+    holder.remove();
+    const myName = load(NAME_KEY) || 'Bạn';
+    const names: [string, string] = game.me === 0 ? [myName, game.opponent.name] : [game.opponent.name, myName];
+    startDuel({ match: game.match, me: game.me, names, db: game.db });
+    (document.querySelector('.topbar') ?? document.body).append(netStatusBar(game));
+    rewardOnce(game);
+  });
+  return true;
+}
+
+/** Cộng thưởng ví máy này đúng một lần khi ván xong (có người thắng hoặc đầu hàng). Rớt kết nối thì không thưởng. */
+function rewardOnce(game: NetGame): void {
+  let done = false;
+  const settle = (winner: 0 | 1 | 'draw', resignedBy?: 0 | 1) => {
+    if (done) return;
+    done = true;
+    const r = reportMatchEnd({ matchId: game.matchId, me: game.me, winner, vs: 'friend', turns: game.match.viewOf(game.me).view.turn, resignedBy });
+    const note = h(`<span class="net-reward"></span>`);
+    note.textContent = settlementText(r);
+    (document.querySelector('.net-status') ?? document.body).append(note);
+  };
+  game.match.subscribe(game.me, mv => { if (mv.view.winner !== null) settle(mv.view.winner); });
+  game.onStatus(s => { if (s.phase === 'ended' && s.winner !== undefined) settle(s.winner, (1 - s.winner) as 0 | 1); });
 }

@@ -12,11 +12,13 @@ export async function joinGame(o: { conn: Conn; me: Hello; confirm: ConfirmCusto
   // Nghe view ngay từ đầu: host có thể gửi view đầu tiên ngay sau verdict, trước khi handshake ở đây trả về.
   let first: ((mv: MatchView) => void) | null = null;
   let current: MatchView | null = null;
+  let matchId = '';
   const listeners = new Set<Listener>();
   const rejects = new Set<(r: string) => void>();
   conn.onMessage((m: Msg) => {
     if (m.t === 'view') {
       current = { view: m.view, actions: m.legal };
+      matchId = m.matchId;
       first?.(current);
       first = null;
       listeners.forEach(fn => fn(current!, m.events as GameEvent[]));
@@ -54,7 +56,7 @@ export async function joinGame(o: { conn: Conn; me: Hello; confirm: ConfirmCusto
     dispose() { conn.close(); },
   };
   return {
-    me: 1, match, opponent: opp, db,
+    me: 1, matchId, match, opponent: opp, db,
     status: hub.status, onStatus: hub.onStatus,
     onReject(fn) { rejects.add(fn); return () => rejects.delete(fn); },
     resign() { conn.send({ v: 1, t: 'resign' }); hub.set({ phase: 'ended', winner: 0, message: 'Bạn đã đầu hàng.' }); },

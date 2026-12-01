@@ -14,7 +14,7 @@ export type Msg =
   | { v: 1; t: 'verdict'; accept: boolean }
   | { v: 1; t: 'action'; action: Action }
   /** Host → khách: góc nhìn đã lọc, nước đi hợp lệ của khách, event mới. */
-  | { v: 1; t: 'view'; view: PlayerView; legal: Action[]; events: GameEvent[] }
+  | { v: 1; t: 'view'; matchId: string; view: PlayerView; legal: Action[]; events: GameEvent[] }
   | { v: 1; t: 'reject'; reason: string }
   | { v: 1; t: 'ping'; at: number }
   | { v: 1; t: 'pong'; at: number }
@@ -66,8 +66,8 @@ export function parseMsg(raw: unknown): Msg | null {
       // Host là trọng tài (spec mục 5), nên khách chỉ kiểm hình dạng chính, không kiểm từng trường.
       const view = m.view;
       if (!isObj(view) || !Array.isArray(view.players) || view.players.length !== 2 || !isObj(view.cards)) return null;
-      if (!Array.isArray(m.legal) || !m.legal.every(isAction) || !Array.isArray(m.events)) return null;
-      return { v: 1, t: 'view', view: view as unknown as PlayerView, legal: m.legal, events: m.events as GameEvent[] };
+      if (!isStr(m.matchId, 64) || !Array.isArray(m.legal) || !m.legal.every(isAction) || !Array.isArray(m.events)) return null;
+      return { v: 1, t: 'view', matchId: m.matchId, view: view as unknown as PlayerView, legal: m.legal, events: m.events as GameEvent[] };
     }
     case 'reject': case 'error': {
       const text = m.t === 'reject' ? m.reason : m.message;

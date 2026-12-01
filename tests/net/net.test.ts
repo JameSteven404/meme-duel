@@ -129,6 +129,8 @@ describe('host + client qua transport trong bộ nhớ', () => {
   it('đầu hàng báo người thắng cho cả hai', async () => {
     const { host, guest } = await connect();
     const [H, G] = await Promise.all([host, guest]);
+    expect(G.matchId).toBe(H.matchId);
+    expect(H.matchId).toMatch(/^net-[0-9a-f]{16}$/);
     G.resign();
     await tick();
     expect(H.status()).toMatchObject({ phase: 'ended', winner: 0 });
