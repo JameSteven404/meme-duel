@@ -239,7 +239,7 @@ Các lá chéo đã có trong bảng của hệ: Trippi Troppi (Brainrot × Mèo
 |---|---|---|---|
 | `coinFlip` | action | Brainrot, N8, LC1, LC4 | Tung n đồng xu. Trả về số mặt ngửa. Nhánh `onHeads` / `onTails` / `perHeads` nằm trong action. Phát event `coinFlipped` với kết quả để trigger nghe (LC4). |
 | `chooseCoinResult` | static | Thuật Toán Đề Xuất | Một lần tung đồng xu của người điều khiển được chọn kết quả, kèm giới hạn mỗi lượt. |
-| `shuffleIntoDeck` | action | Brainrot, Cây Mũi To | Xáo lá vào bộ của chủ lá. Có thể dùng thay việc đưa vào mộ bằng `replaceDestination`. |
+| `shuffleIntoDeck` | action | Brainrot, Brr Brr Patapim | Xáo lá vào bộ của chủ lá. Có thể dùng thay việc đưa vào mộ bằng `replaceDestination`. |
 | `contactFusion` | action / static | Fusion Brainrot, LC1 | Biến thể của `fusionSummon` với `materialsFrom: ["field","grave","hand?"]`, `materialsTo: "deck"`, không cần lá phép. Phát event `usedAsContactMaterial` (lá #6, #12). |
 | `banishTemporary` | action | Mèo, LC1, LC5 | Loại bỏ một lá và đặt `returnAt` (`endPhase` hoặc `nextStandby:opponent`). Khi quay lại, lá được tính là vừa được triệu hồi đặc biệt. Phát event `returnedFromBanish`. |
 | `returnBanishedNow` | action | Mèo Đen Về Nhà | Đưa ngay về sân mọi lá đang bị loại bỏ tạm. |

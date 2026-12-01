@@ -49,11 +49,11 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 |---|---|---|---|---|---|
 | BR-21 | Bombombini Gusini | Q `vat` `do` | L5 2000/1400 | Nếu bạn điều khiển "Bombardiro Crocodilo": triệu hồi đặc biệt lá này từ tay. Khi được triệu hồi: tung 1 đồng xu. **Ngửa:** phá 1 Phép/Bẫy của đối thủ. | Ngỗng chiến đấu cơ, "em trai" của Bombardiro [S2] |
 | BR-22 | La Vaca Saturno Saturnita | Q `vat` `do` | L6 2200/2200 | 1 lần/lượt: tung 1 đồng xu. **Ngửa:** lượt này quái Brainrot của bạn không bị phá bởi hiệu ứng. **Sấp:** xáo 1 quái Brainrot từ mộ vào bộ, rồi bốc 1 lá. | Con bò mang thân sao Thổ [S2] |
-| BR-23 | Trulimero Trulicina | Q `vat` · **Tag:** `meo` | L3 1000/1200 | Lá này cũng là quái Mèo. Khi lá này bị loại bỏ tạm rồi quay lại: thêm 1 quái Brainrot `do` từ bộ lên tay. **Liên kết Brainrot × Mèo.** | Cá đầu mèo có chân người [S2] |
+| BR-23 | Trulimero Trulicina | Q `vat` · **Tag:** `meo` | L3 1000/1200 | Lá này cũng là quái Mèo. Khi lá này bị loại bỏ tạm rồi quay lại: đặt 1 counter Mạng lên 1 quái Brainrot hoặc Mèo của bạn. **Liên kết Brainrot × Mèo.** | Cá đầu mèo có chân người [S2] |
 | BR-24 | Glorbo Fruttodrillo | Q `vat` `do` | L4 1500/1500 | Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: hồi 1000 LP. | Cá sấu thân quả dưa hấu [S2] |
 | BR-25 | Burbaloni Luliloli | Q `vat` `do` | L2 400/1800 | Khi lá này ở thế thủ, đối thủ không thể chọn quái Brainrot khác của bạn làm mục tiêu tấn công. | Chuột lang nước ngồi trong quả dừa [S2] |
 | BR-26 | Svinino Bombondino | Q `do` | L3 1200/600 | Khi bị phá: tung 1 đồng xu. **Ngửa:** gây 800 sát thương cho đối thủ. **Sấp:** gây 800 sát thương cho bạn. | Lợn hình quả bom [S2] |
-| BR-E6 | Anh Em Ném Bom | Fusion L8 | 2900/2000 | "Bombardiro Crocodilo" + "Bombombini Gusini". Dùng được Dung hợp tiếp xúc. Khi được triệu hồi: tung 3 đồng xu; mỗi mặt ngửa phá 1 lá đối thủ điều khiển. | Cặp anh em Bombardiro / Bombombini [S2] |
+| BR-E6 | Anh Em Ném Bom | Fusion L8 | 2900/2000 | "Bombardiro Crocodilo" + "Bombombini Gusini". Dùng được Dung hợp tiếp xúc. Khi được triệu hồi: tung 3 đồng xu; mỗi mặt ngửa gây 800 sát thương cho đối thủ. | Cặp anh em Bombardiro / Bombombini [S2] |
 
 > Mô tả hình các nhân vật lấy theo danh sách tổng hợp [S2]. Danh sách nhân vật không có bản chính thức, nên cần xem lại ảnh trước khi gắn.
 
@@ -65,15 +65,15 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| CP1 | Pikachu Ngạc Nhiên | Lật Kèo | Q | L3 1000/1000 | Khi lá này bị phá bởi chiến đấu: quái đã phá nó bị phá ở End Phase ("hậu quả tới, ai ngờ"). | Surprised Pikachu [S5] |
-| CP2 | BọT bIểN cHế NhẠo | Cà Khịa | Phép Nhanh | — | Ngay sau khi một hiệu ứng gây sát thương hoặc làm mất LP của đối thủ được giải quyết: áp dụng lại hiệu ứng đó, lần này lên chính đối thủ. | Mocking SpongeBob [S6] |
+| CP1 | Pikachu Ngạc Nhiên | Lật Kèo | Q | L3 1000/1000 | Khi lá này bị phá bởi chiến đấu: quái đã phá nó -1000 ATK, rồi bạn bốc 1 lá ("hậu quả tới, ai ngờ"). | Surprised Pikachu [S5] |
+| CP2 | BọT bIểN cHế NhẠo | Cà Khịa | Phép Nhanh | — | Ngay sau khi một hiệu ứng **do đối thủ kích hoạt** gây sát thương cho bạn hoặc làm bạn mất LP được giải quyết: áp dụng lại hiệu ứng đó, lần này lên chính đối thủ ("nhại lại"). | Mocking SpongeBob [S6] |
 | CP3 | Trí Tưởng Tượng | Hội AE | Phép Thường | — | Chọn 1 quái của bạn. Triệu hồi 1 Token "Tưởng Tượng" có cùng sao, ATK và DEF với quái đó. Token không có hiệu ứng. | SpongeBob "Imagination" (tay vẽ cầu vồng) [S6] |
 | CP4 | Mình Wumbo, Bạn Wumbo | Hội AE | Phép Nhanh | — | Tới hết lượt, mọi quái Hội AE +100 ATK cho mỗi quái trên sân, tính cả hai bên. | SpongeBob và Patrick, tập "Wumbo" [KĐ] |
 | CP5 | Mực Ngồi Cửa Sổ | Ai Hỏi | Q | L4 1500/1500 | Nếu đối thủ điều khiển từ 4 quái trở lên: lá này +1000 ATK và không bị phá bởi chiến đấu. **Lá khắc chế các bộ swarm.** | Squidward nhìn ra cửa sổ ghen tị [KĐ] |
 | CP6 | Mực Đẹp Trai | Tổng Tài | Q | L6 2300/1700 | Có thể Tribute Summon lá này chỉ với 1 vật tế. Khi được Tribute Summon: đối thủ không thể chọn lá này làm mục tiêu bởi hiệu ứng tới hết lượt kế tiếp. | Handsome Squidward [KĐ] |
 | CP7 | Ông Cua Bối Rối | Toang | Tuner | L2 700/700 | Nếu đối thủ kích hoạt từ 3 lá hoặc hiệu ứng trở lên trong một lượt: triệu hồi đặc biệt lá này từ tay. | Confused Mr. Krabs [KĐ] |
 | CP8 | Búng Tay | Trung lập | Phép Thường | — | Mỗi người chơi phá ngẫu nhiên một nửa số quái mình điều khiển (làm tròn xuống). Bộ bài chỉ được có 1 bản lá này. | Thanos snap [S7] |
-| CP9 | Cân Bằng Hoàn Hảo | Trung lập | Phép Thường | — | Nếu số quái hai bên khác nhau: người có nhiều quái hơn gửi quái xuống mộ cho tới khi hai bên bằng nhau. | "Perfectly balanced, as all things should be" [S7] |
+| CP9 | Cân Bằng Hoàn Hảo | Trung lập | Phép Thường | — | Nếu số lá trên tay hai bên khác nhau: người có nhiều lá hơn bỏ bài tới khi hai bên bằng nhau. Bộ bài chỉ được có 1 bản lá này. | "Perfectly balanced, as all things should be" [S7] |
 | CP10 | Mày Làm Gì Trong Đầm Lầy Của Tao?! | Trung lập | Phép Sân | — | Quái của đối thủ được triệu hồi đặc biệt bị -500 ATK. Đối thủ không thể kích hoạt Phép Sân. | Shrek, "What are you doing in my swamp?!" [S8] |
 | CP11 | Chằn Tinh Có Nhiều Lớp | Trung lập | Q | L7 2700/2300 | Nếu bạn điều khiển "Mày Làm Gì Trong Đầm Lầy Của Tao?!": có thể Tribute Summon lá này chỉ với 1 vật tế. Mỗi lượt, lần đầu lá này sắp bị phá: thay vào đó, lá này -700 ATK ("bóc một lớp hành"). | Shrek, "Ogres are like onions" [S8] |
 | CP12 | Big Chungus | Hội AE | Q | L4 1200/1200 | Khi dùng làm nguyên liệu Xyz, lá này được tính là quái 8 sao. | Big Chungus [S9] |
@@ -139,7 +139,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 
 ## Lá mình lo bị quá mạnh
 - **CP8 Búng Tay:** xoá nửa sân của cả hai bên. Bộ swarm (Hội AE) và Toang (có lợi khi bị phá) hưởng lợi nhiều hơn. Đã giới hạn 1 bản.
-- **CP2 BọT bIểN cHế NhẠo:** nhân đôi hiệu ứng đốt máu của đối thủ. Cần giới hạn lượng sát thương được dội lại.
+- **CP2 BọT bIểN cHế NhẠo:** dội lại hiệu ứng đốt máu của đối thủ lên chính họ. Cần giới hạn lượng sát thương được dội lại.
 - **CQ1 Đông Như Concert Quốc Gia:** có thể lấp đầy sân bằng token rồi chồng Xyz ngay. Token cùng 1 sao, nên chỉ gọi được Xyz hạng 1.
 - **CP21 Người Nhện Chỉ Tay Nhau:** tự gọi thêm bản của mình, rất giống lá Rescue Cat.
 
@@ -148,7 +148,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
 | `destroyRandomHalf` | action | CP8 | Mỗi bên phá ngẫu nhiên floor(n/2) quái. |
-| `equalizeMonsterCount` | action | CP9 | Bên có nhiều quái hơn gửi quái xuống mộ cho tới khi hai bên bằng nhau. |
+| `equalizeHandSize` | action | CP9 | Bên có nhiều lá trên tay hơn bỏ bài cho tới khi hai bên bằng nhau. |
 | `replayEffectOnOpponent` | action | CP2 | Áp dụng lại hiệu ứng vừa giải quyết, đổi người chịu sang đối thủ. |
 | `copyMonsterToken` | action | CP3 | Tạo Token có sao, ATK, DEF bằng một quái được chọn. |
 | `xyzLevelOverride` | static | CP12 | Tính quái là n sao khi dùng làm nguyên liệu Xyz. |
