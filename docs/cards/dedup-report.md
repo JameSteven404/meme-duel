@@ -147,6 +147,30 @@ So với 292 lá trước đó và trong nội bộ file. Script (323 lá, 323 i
 
 `expansion-02.md` ở 056769d chỉ đổi tiêu đề và ngưỡng PN23: không có trùng mới.
 
+## Đóng lượt 1 và cặp 35 (commit 8cbc869)
+
+Đã đọc diff `card-list-v1.md`. **Đã đóng: 12, 14, 16, 17, 18, 19, 35.** LK-13 thành "Lươn lẹo" và giữ hiệu ứng đã cân bằng: meme không còn trùng. Cặp 17 và 18 đã ghi vào bảng combo chéo.
+**Cặp 11: đóng, giữ có chủ đích** (quyết định của balance): AH-03 và AH-E3 là cặp tiến hoá của cùng ảnh chế; AH-03 chỉ bảo vệ lá Ai Hỏi, AH-E3 bảo vệ mọi lá; đề xuất đốt 800 LP làm Ai Hỏi lấn vai Cà Khịa.
+Như vậy cả 19 cặp lượt 1 và cặp 35 đã đóng. Các mục "còn mở" ở trên là lịch sử.
+
+## Lượt 4 — expansion-03.md (32 lá, commit accf29f) và đổi tên BR-01…BR-11
+
+So với toàn kho, tổng 355 lá, 355 id khác nhau. Script: không có tên trùng y hệt (ngoài CK-01 / TL-E1 khác nhau ở ":)").
+
+- **Brainrot:** không lập hệ thứ hai; BR-01…BR-11 đổi sang tên gốc ngay trên lá cũ. 6 nhân vật mới không trùng nhân vật nào đã có.
+- **Meme quốc tế đã có** (Uno Reverse, Doge/Cheems, Trollface, This is fine, Stonks, Rickroll, It's over 9000, To be continued, Coffin dance): không thấy bị làm lại dưới tên nhân vật khác.
+- **Sót tên cũ:** `expansion-01.md` dòng 242 còn "Cây Mũi To" (phải là Brr Brr Patapim). `docs/balance/score-expansion.mjs` và `scores-expansion.md` còn 11 tên Brainrot cũ.
+- **Chỉ dẫn lệch file:** `card-list-v1.md` (mục "Meme trước đây để ngoài") trỏ tới `expansion-02.md`; nội dung đó nằm ở `expansion-03.md`.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 36 | TG-07 Chết chùm | CP1 Pikachu Ngạc Nhiên | c (bị phá bởi chiến đấu thì phá quái đã phá nó; CP1 chỉ chậm hơn) | Đổi CP1: khi bị phá bởi chiến đấu, quái đã phá nó mất 1000 ATK và bạn bốc 1 lá | cao | card-expansion |
+| 37 | BR-16 Đọc Tên Ba Lần; BR-E1 | BR-E6 Anh Em Ném Bom | c (tung 3 xu, mỗi mặt ngửa phá 1 lá, giống BR-16; là bản mạnh hơn của BR-E1) | Đổi BR-E6: khi được triệu hồi, tung 3 đồng xu; mỗi mặt ngửa gây 800 sát thương | vừa | card-expansion |
+| 38 | BR-11 Trippi Troppi | BR-23 Trulimero Trulicina | c (cùng là quái Brainrot kiêm Mèo, cùng tìm quái Brainrot `do`) | Đổi BR-23: khi bị loại bỏ tạm rồi quay lại, đặt 1 counter Mạng lên 1 quái Brainrot hoặc Mèo của bạn | vừa | card-expansion |
+| 39 | CP8 Búng Tay | CP9 Cân Bằng Hoàn Hảo | a, c (cùng meme Thanos, cùng là phép trung lập dọn quái; kho đã có thêm PN17) | Đổi CP9 sang cân bằng bài trên tay: bên nhiều bài hơn bỏ cho tới khi hai bên bằng nhau (1 bản/bộ) | vừa | card-expansion |
+
+**Chấp nhận được (mức thấp):** CP16 với MM-13 (hai lá nối Mèo × Ai Hỏi cùng khuôn, khác điều kiện); CP2 với LK-07 (dội sát thương; câu chữ "hiệu ứng ... của đối thủ" nên viết rõ ai là người kích hoạt); CQ1 với N19 (Hội AE tạo nhiều token, khác điều kiện); RP2 với TG-14; CP5 / CP6 (cùng nhân vật, khác meme); CP13 / CP14 (Pepe, khác meme); CP4 với AE-13; RP1 với TG-10 (cùng người gốc, khác câu).
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

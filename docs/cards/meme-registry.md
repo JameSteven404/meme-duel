@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá) và `expansion-02.md` (31 lá, PN1–PN31), tổng 323 lá.
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31) và `expansion-03.md` (32 lá: BR-21…BR-26, BR-E6, CP, RP, CQ), tổng 355 lá.
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -14,11 +14,11 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Đã xem / đã đọc | Seen, Seen không rep, Đọc mà không rep, Left on read | AH-02, AH-E1 |
 | Block | Chặn, Chặn luôn, Blocked | AH-15 |
 | Uno Reverse | Uno Reverse Card, lá đảo chiều | LK-02, LK-E4 |
-| Quay xe | Quay xe gấp, Quay xe 180°, U-turn | LK-01, LK-13, LK-E2 |
+| Quay xe | Quay xe gấp, Quay xe 180°, U-turn | LK-01, LK-E2 |
 | Toang / Thôi xong | Toang rồi, Gòi xong, Rồi xong | TG-01, TG-14, TG-E1 |
 | Tôi ổn :) | This is fine, I'm fine, Ổn mà, cười gượng, Hide the Pain | TG-02, TG-15, TG-E3, TL-E4 |
 | Thì? | Thì sao?, So? | CK-01, CK-E1, TL-E1 |
-| Bóc phốt | Phốt, Expose | CK-10, CK-14 |
+| Bóc phốt | Phốt, Expose | CK-10 |
 | Cuối tháng | Hết tiền, ăn mì gói, ví mỏng | TG-06 |
 | Deadline | Deadline dí, chạy deadline | TG-04, TG-12, TG-13, TG-E5 |
 | Ae mình cứ thế thôi | "…hẹ hẹ hẹ" | AE-03, AE-E4 |
@@ -76,7 +76,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | "Ăn hành ngập mặt" | LK-10 | Ăn hành | Lật Kèo | card-list-v1.md |
 | Lá "Đổi Trắng Thay Đen" của bạn *(chỉ dùng tên thành ngữ, ảnh để trống cho bạn tự gắn)* | LK-11 | Đổi trắng thay đen | Lật Kèo | card-list-v1.md |
 | "Gáy sớm" | LK-12 | Gáy sớm | Lật Kèo | card-list-v1.md |
-| "Quay xe gấp" | LK-13 | Quay xe gấp | Lật Kèo | card-list-v1.md |
+| "Lươn lẹo" | LK-13 | Lươn lẹo | Lật Kèo | card-list-v1.md |
 | "Tưởng ngon ăn" | LK-14 | Tưởng ngon | Lật Kèo | card-list-v1.md |
 | "Hào quang nhân vật chính" | LK-15 | Plot armor | Lật Kèo | card-list-v1.md |
 | Thành ngữ | LK-16 | Quay đầu là bờ | Lật Kèo | card-list-v1.md |
@@ -102,7 +102,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | — (không ghi meme gốc; khái niệm theo tên lá) | CK-11 | Cà khịa | Cà Khịa | card-list-v1.md |
 | "Khẩu nghiệp" | CK-12 | Khẩu nghiệp | Cà Khịa | card-list-v1.md |
 | "Ét ô ét" (SOS) | CK-13 | Ét ô ét | Cà Khịa | card-list-v1.md |
-| — (không ghi meme gốc; khái niệm theo tên lá) | CK-14 | Livestream bóc phốt | Cà Khịa | card-list-v1.md |
+| "Flex" khi livestream | CK-14 | Livestream flex | Cà Khịa | card-list-v1.md |
 | "Đỉnh nóc kịch trần bay phấp phới" | CK-15 | Đỉnh nóc kịch trần bay phấp phới | Cà Khịa | card-list-v1.md |
 | "Làm cái gì khó coi vậy trời" | CK-16 | Làm gì khó coi vậy trời | Cà Khịa | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | CK-17 | Group anti-fan | Cà Khịa | card-list-v1.md |
@@ -128,7 +128,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-12 | Hồi sinh sau deadline | Toang | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-13 | Lễ cúng deadline | Toang | card-list-v1.md |
 | "Thôi xong" | TG-14 | Thôi xong | Toang | card-list-v1.md |
-| Kiểu meme "ông cụ cười gượng" | TG-15 | Cười trong đau khổ | Toang | card-list-v1.md |
+| "Quá là mệt mỏi" | TG-15 | Quá là mệt mỏi | Toang | card-list-v1.md |
 | "Lương về" | TG-16 | Lương về | Toang | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-17 | Phòng trọ 8 mét vuông | Toang | card-list-v1.md |
 | — (không ghi meme gốc; khái niệm theo tên lá) | TG-18 | Hồi sinh | Toang | card-list-v1.md |
@@ -204,17 +204,17 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | X the Forbidden One (bộ mảnh phong ấn) | X3 | Tay Trái của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
 | X the Forbidden One (bộ mảnh phong ấn) | X4 | Chân Phải của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
 | X the Forbidden One (bộ mảnh phong ấn) | X5 | Chân Trái của Kẻ Nhảy Múa | Phong Ấn | card-list-v1.md |
-| Tralalero Tralala [S1][S2] | BR-01 | Cá Mập Ba Chân Đi Giày | Brainrot | expansion-01.md |
-| Bombardiro Crocodilo [S1][S2] | BR-02 | Cá Sấu Máy Bay Ném Bom | Brainrot | expansion-01.md |
-| Tung Tung Tung Sahur [S1][S3] | BR-03 | Khúc Gỗ Gõ Mõ Lúc Sahur | Brainrot | expansion-01.md |
-| Ballerina Cappuccina [S1] | BR-04 | Vũ Công Đầu Tách Cà Phê | Brainrot | expansion-01.md |
-| Cappuccino Assassino [S1] | BR-05 | Sát Thủ Ly Cà Phê | Brainrot | expansion-01.md |
-| Chimpanzini Bananini [S1] | BR-06 | Khỉ Đột Bọc Vỏ Chuối | Brainrot | expansion-01.md |
-| Lirilì Larilà [S2] | BR-07 | Voi Xương Rồng Đi Dép | Brainrot | expansion-01.md |
-| Brr Brr Patapim [S1] | BR-08 | Cây Mũi To Brr Brr | Brainrot | expansion-01.md |
-| Boneca Ambalabu [S1] | BR-09 | Ếch Lốp Xe | Brainrot | expansion-01.md |
-| Frigo Camelo [S2] | BR-10 | Lạc Đà Tủ Lạnh | Brainrot | expansion-01.md |
-| Trippi Troppi (tôm đầu mèo) [S2] | BR-11 | Tôm Đầu Mèo | Brainrot | expansion-01.md |
+| Tralalero Tralala [S1][S2] | BR-01 | Tralalero Tralala | Brainrot | expansion-01.md |
+| Bombardiro Crocodilo [S1][S2] | BR-02 | Bombardiro Crocodilo | Brainrot | expansion-01.md |
+| Tung Tung Tung Sahur [S1][S3] | BR-03 | Tung Tung Tung Sahur | Brainrot | expansion-01.md |
+| Ballerina Cappuccina [S1] | BR-04 | Ballerina Cappuccina | Brainrot | expansion-01.md |
+| Cappuccino Assassino [S1] | BR-05 | Cappuccino Assassino | Brainrot | expansion-01.md |
+| Chimpanzini Bananini [S1] | BR-06 | Chimpanzini Bananini | Brainrot | expansion-01.md |
+| Lirilì Larilà [S2] | BR-07 | Lirilì Larilà | Brainrot | expansion-01.md |
+| Brr Brr Patapim [S1] | BR-08 | Brr Brr Patapim | Brainrot | expansion-01.md |
+| Boneca Ambalabu [S1] | BR-09 | Boneca Ambalabu | Brainrot | expansion-01.md |
+| Frigo Camelo [S2] | BR-10 | Frigo Camelo | Brainrot | expansion-01.md |
+| Trippi Troppi (tôm đầu mèo) [S2] | BR-11 | Trippi Troppi | Brainrot | expansion-01.md |
 | Kiểu "brainrot Việt" do người dùng tự chế: đồ ăn Việt lai vũ khí *(lá sáng tác, không có meme gốc cụ thể)* | BR-12 | Bánh Mì Tên Lửa | Brainrot | expansion-01.md |
 | Brainrot Việt tự chế *(lá sáng tác)* | BR-13 | Cá Rô Cầm Dép Lào | Brainrot | expansion-01.md |
 | Nhân vật Brainrot được tạo bằng AI [S1][S3] | BR-14 | Lò Đúc Brainrot AI | Brainrot | expansion-01.md |
@@ -362,3 +362,35 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Lá chế "Bạt tai thập bát chưởng" [P1] *(không dùng ảnh người thật trên lá gốc)* | PN29 | Bạt Tai Thập Bát Chưởng | Cà Khịa | expansion-02.md |
 | Lá chế "IQ căng cực" [P1] *(không dùng ảnh người thật)* | PN30 | IQ Căng Cực | Sinh Viên | expansion-02.md |
 | Lá chế "Save về điện thoại" (thấy ảnh hay là lưu lại) [P1] | PN31 | Lưu Về Máy | Sinh Viên | expansion-02.md |
+| Ngỗng chiến đấu cơ, "em trai" của Bombardiro [S2] | BR-21 | Bombombini Gusini | Brainrot | expansion-03.md |
+| Con bò mang thân sao Thổ [S2] | BR-22 | La Vaca Saturno Saturnita | Brainrot | expansion-03.md |
+| Cá đầu mèo có chân người [S2] | BR-23 | Trulimero Trulicina | Brainrot | expansion-03.md |
+| Cá sấu thân quả dưa hấu [S2] | BR-24 | Glorbo Fruttodrillo | Brainrot | expansion-03.md |
+| Chuột lang nước ngồi trong quả dừa [S2] | BR-25 | Burbaloni Luliloli | Brainrot | expansion-03.md |
+| Lợn hình quả bom [S2] | BR-26 | Svinino Bombondino | Brainrot | expansion-03.md |
+| Cặp anh em Bombardiro / Bombombini [S2] | BR-E6 | Anh Em Ném Bom | Brainrot | expansion-03.md |
+| Surprised Pikachu [S5] | CP1 | Pikachu Ngạc Nhiên | Lật Kèo | expansion-03.md |
+| Mocking SpongeBob [S6] | CP2 | BọT bIểN cHế NhẠo | Cà Khịa | expansion-03.md |
+| SpongeBob "Imagination" (tay vẽ cầu vồng) [S6] | CP3 | Trí Tưởng Tượng | Hội AE | expansion-03.md |
+| SpongeBob và Patrick, tập "Wumbo" [KĐ] | CP4 | Mình Wumbo, Bạn Wumbo | Hội AE | expansion-03.md |
+| Squidward nhìn ra cửa sổ ghen tị [KĐ] | CP5 | Mực Ngồi Cửa Sổ | Ai Hỏi | expansion-03.md |
+| Handsome Squidward [KĐ] | CP6 | Mực Đẹp Trai | Tổng Tài | expansion-03.md |
+| Confused Mr. Krabs [KĐ] | CP7 | Ông Cua Bối Rối | Toang | expansion-03.md |
+| Thanos snap [S7] | CP8 | Búng Tay | Trung lập | expansion-03.md |
+| "Perfectly balanced, as all things should be" [S7] | CP9 | Cân Bằng Hoàn Hảo | Trung lập | expansion-03.md |
+| Shrek, "What are you doing in my swamp?!" [S8] | CP10 | Mày Làm Gì Trong Đầm Lầy Của Tao?! | Trung lập | expansion-03.md |
+| Shrek, "Ogres are like onions" [S8] | CP11 | Chằn Tinh Có Nhiều Lớp | Trung lập | expansion-03.md |
+| Big Chungus [S9] | CP12 | Big Chungus | Hội AE | expansion-03.md |
+| Pepe "Feels good man" (chỉ bản gốc của tác giả) [S10] | CP13 | Feels Good Man | Cà Khịa | expansion-03.md |
+| Sad Pepe [S10] | CP14 | Ếch Buồn | Toang | expansion-03.md |
+| Kermit uống trà, "But that's none of my business" [KĐ] | CP15 | Nhưng Đó Không Phải Việc Của Tôi | Ai Hỏi | expansion-03.md |
+| Grumpy Cat [S11] | CP16 | Mèo Cau Có | Mèo · **Tag:** `ai-hoi` | expansion-03.md |
+| Nyan Cat [KĐ] | CP17 | Mèo Cầu Vồng Bánh Quy | Mèo | expansion-03.md |
+| Tom (Tom & Jerry) cười đểu, meme Việt rất phổ biến [KĐ] | CP18 | Mèo Tom Cười Nham Hiểm | Mèo | expansion-03.md |
+| Among Us "sus" / kẻ giả mạo [KĐ] | CP19 | Kẻ Giả Mạo Chui Ống Thông Gió | Trung lập | expansion-03.md |
+| "Objection!" (Phoenix Wright) [KĐ] | CP20 | Phản Đối! | Ai Hỏi | expansion-03.md |
+| Spider-Man pointing at Spider-Man [S12] | CP21 | Người Nhện Chỉ Tay Nhau | Hội AE | expansion-03.md |
+| Câu nói lặp nghĩa nổi tiếng của một nhân vật mạng Việt [S13]. Lá chỉ dùng câu nói về chăm chỉ. Người này đang bị khởi tố, và lá không nhắc tới vụ án. | RP1 | Cần Cù Thì Bù Siêng Năng | Sinh Viên | expansion-03.md |
+| Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | expansion-03.md |
+| Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | expansion-03.md |
+| Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] | CQ1 | Đông Như Concert Quốc Gia | Hội AE | expansion-03.md |
