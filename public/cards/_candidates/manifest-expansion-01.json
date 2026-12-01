@@ -15,9 +15,40 @@
      "vat"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá mập đi giày Nike xanh.",
+   "candidates": [
+    {
+     "file": "tralalero-tralala-1.webp",
+     "url": "https://i.imgflip.com/9p82jm.jpg",
+     "page": "https://imgflip.com/meme/586562530",
+     "license": null,
+     "note": "Cá mập 3 chân mang giày Nike xanh trên bãi biển, đúng ảnh gốc Tralalero Tralala.",
+     "seen": true,
+     "context": null,
+     "width": 516,
+     "height": 516,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31826,
+     "dupOf": null
+    },
+    {
+     "file": "tralalero-tralala-2.webp",
+     "url": "https://i.imgflip.com/9ootbq.jpg",
+     "page": "https://imgflip.com/meme/585664118",
+     "license": null,
+     "note": "Cùng ảnh, bản ngang nhỏ hơn.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11216,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -36,9 +67,40 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá sấu lai máy bay ném bom.",
+   "candidates": [
+    {
+     "file": "bombardiro-crocodilo-1.webp",
+     "url": "https://i.imgflip.com/9pzc1i.png",
+     "page": "https://imgflip.com/meme/587834550",
+     "license": null,
+     "note": "Đầu cá sấu gắn thân máy bay ném bom cánh quạt, ảnh gốc, bản .png lớn.",
+     "seen": true,
+     "context": null,
+     "width": 1920,
+     "height": 1032,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 48254,
+     "dupOf": null
+    },
+    {
+     "file": "bombardiro-crocodilo-2.webp",
+     "url": "https://i.imgflip.com/9q3kcu.jpg",
+     "page": "https://imgflip.com/meme/588031950",
+     "license": null,
+     "note": "Cùng ảnh, bản jpg 1000px.",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 563,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 64954,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -56,9 +118,25 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khúc gỗ cầm gậy bóng chày, gốc tiếng gọi sahur Indonesia.",
+   "candidates": [
+    {
+     "file": "tung-tung-tung-sahur-1.webp",
+     "url": "https://i.imgflip.com/9nkdxa.jpg",
+     "page": "https://imgflip.com/meme/583777918",
+     "license": null,
+     "note": "Khúc gỗ có mặt cầm gậy đứng trước chòi gác 'Pentungan Pos Ronda', ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 511,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32246,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -76,9 +154,40 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Nữ vũ công ba lê đầu tách cappuccino.",
+   "candidates": [
+    {
+     "file": "ballerina-cappuccina-1.webp",
+     "url": "https://i.imgflip.com/a0011p.png",
+     "page": "https://imgflip.com/meme/604663117",
+     "license": null,
+     "note": "Ba lê đầu tách cappuccino, nền đen, toàn thân.",
+     "seen": true,
+     "context": null,
+     "width": 617,
+     "height": 962,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 52528,
+     "dupOf": null
+    },
+    {
+     "file": "ballerina-cappuccina-2.webp",
+     "url": "https://i.imgflip.com/9skmc2.jpg",
+     "page": "https://imgflip.com/meme/592186898",
+     "license": null,
+     "note": "Bản ảnh gốc có nền, nhỏ 225px.",
+     "seen": true,
+     "context": null,
+     "width": 225,
+     "height": 225,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13872,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -96,9 +205,40 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ly cappuccino ninja cầm hai katana.",
+   "candidates": [
+    {
+     "file": "cappuccino-assassino-1.webp",
+     "url": "https://i.imgflip.com/a005nu.png",
+     "page": "https://imgflip.com/meme/604669098",
+     "license": null,
+     "note": "Ly cà phê đeo băng ninja Konoha cầm hai kiếm, nền đen, đúng nhân vật.",
+     "seen": true,
+     "context": null,
+     "width": 974,
+     "height": 943,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 117194,
+     "dupOf": null
+    },
+    {
+     "file": "cappuccino-assassino-2.webp",
+     "url": "https://i.imgflip.com/9vlt8x.jpg",
+     "page": "https://imgflip.com/meme/597281361",
+     "license": null,
+     "note": "Bản có nền phố Nhật đêm trăng.",
+     "seen": true,
+     "context": null,
+     "width": 540,
+     "height": 529,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -117,9 +257,25 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tinh tinh trong vỏ chuối.",
+   "candidates": [
+    {
+     "file": "chimpanzini-bananini-1.webp",
+     "url": "https://i.imgflip.com/9r9mu1.jpg",
+     "page": "https://imgflip.com/meme/589994713",
+     "license": null,
+     "note": "Tinh tinh lông xanh trong vỏ chuối bóc, nền rừng, ảnh gốc 1000px.",
+     "seen": true,
+     "context": null,
+     "width": 1000,
+     "height": 936,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57090,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -138,9 +294,40 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Voi thân xương rồng đi dép sandal.",
+   "candidates": [
+    {
+     "file": "lirili-larila-1.webp",
+     "url": "https://i.imgflip.com/9r9md1.jpg",
+     "page": "https://imgflip.com/meme/589994101",
+     "license": null,
+     "note": "Voi xương rồng mang dép trên sa mạc, có đồng hồ bay — ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 640,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42712,
+     "dupOf": null
+    },
+    {
+     "file": "lirili-larila-2.webp",
+     "url": "https://i.imgflip.com/a2m0k1.png",
+     "page": "https://imgflip.com/meme/609048145",
+     "license": null,
+     "note": "Bản tách nền đen, lớn hơn.",
+     "seen": true,
+     "context": null,
+     "width": 846,
+     "height": 1042,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 77154,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -158,9 +345,40 @@
      "vat"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khỉ vòi mũi thân cây với bàn chân người to.",
+   "candidates": [
+    {
+     "file": "brr-brr-patapim-1.webp",
+     "url": "https://i.imgflip.com/9r9mr5.jpg",
+     "page": "https://imgflip.com/meme/589994609",
+     "license": null,
+     "note": "Sinh vật cây rêu mặt khỉ vòi, bàn chân người to, giữa rừng, ảnh gốc 1080px.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1074,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 144696,
+     "dupOf": null
+    },
+    {
+     "file": "brr-brr-patapim-2.webp",
+     "url": "https://i.imgflip.com/a2m15f.png",
+     "page": "https://imgflip.com/meme/609048915",
+     "license": null,
+     "note": "Bản tách nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 1219,
+     "height": 1601,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 129546,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -179,9 +397,25 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ếch mình lốp xe chân người.",
+   "candidates": [
+    {
+     "file": "boneca-ambalabu-1.webp",
+     "url": "https://i.imgflip.com/9r9mlg.jpg",
+     "page": "https://imgflip.com/meme/589994404",
+     "license": null,
+     "note": "Ếch thân lốp xe với chân người đi trên phố, ảnh gốc.",
+     "seen": true,
+     "context": null,
+     "width": 1078,
+     "height": 1074,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 101614,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -199,9 +433,25 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Lạc đà thân tủ lạnh đi giày.",
+   "candidates": [
+    {
+     "file": "frigo-camelo-1.webp",
+     "url": "https://i.imgflip.com/a2lve8.png",
+     "page": "https://imgflip.com/meme/609041456",
+     "license": null,
+     "note": "Lạc đà có thân là tủ lạnh, đi giày da, nền đen.",
+     "seen": true,
+     "context": null,
+     "width": 519,
+     "height": 691,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 40820,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -220,9 +470,25 @@
      "meo"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tôm thân mèo (Trippi Troppi).",
+   "candidates": [
+    {
+     "file": "trippi-troppi-1.webp",
+     "url": "https://i.imgflip.com/9vcll5.png",
+     "page": "https://imgflip.com/meme/596851529",
+     "license": null,
+     "note": "Tôm có đầu mèo dưới nước — đúng 'tôm đầu mèo' của lá. Lưu ý template 589342970 tên 'trippi troppi' lại là cá-gấu (nhân vật khác).",
+     "seen": true,
+     "context": null,
+     "width": 360,
+     "height": 349,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19702,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -240,9 +506,25 @@
      "do"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; dùng ảnh minh hoạ bánh mì.",
+   "candidates": [
+    {
+     "file": "banh-mi-ten-lua-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/B%C3%A1nh_m%C3%AC.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bánh_mì.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Ổ bánh mì Việt Nam — ảnh khái niệm để vẽ lại thành bánh mì tên lửa.",
+     "seen": true,
+     "context": null,
+     "width": 2560,
+     "height": 1920,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 113288,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -260,9 +542,25 @@
      "vat"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; ảnh minh hoạ cá rô đồng.",
+   "candidates": [
+    {
+     "file": "ca-ro-cam-dep-lao-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/A_testudineus.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:A_testudineus.jpg",
+     "license": "CC BY 3.0",
+     "note": "Cá rô đồng (Anabas testudineus) — ảnh khái niệm.",
+     "seen": true,
+     "context": null,
+     "width": 1500,
+     "height": 679,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73578,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -278,9 +576,9 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
+   "origin": "Khái niệm: nhân vật brainrot do AI tạo.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Khái niệm chung, không có ảnh meme riêng; nên dùng lại ảnh các nhân vật brainrot (vd Tung Tung Sahur) hoặc vẽ.",
    "failed": []
   },
   {
@@ -296,9 +594,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Tác giả Tung Tung Tung Sahur nói đã tạo nhân vật bằng 7 câu prompt trong 15 phút (NPR 08/2026).",
+   "candidates": [
+    {
+     "file": "bay-cau-prompt-1.webp",
+     "url": "https://i.imgflip.com/9nkemr.jpg",
+     "page": "https://imgflip.com/meme/583778835",
+     "license": null,
+     "note": "Ảnh gốc Tung Tung Tung Sahur — nhân vật được nói đến trong câu chuyện 7 câu prompt.",
+     "seen": true,
+     "context": null,
+     "width": 542,
+     "height": 511,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32246,
+     "dupOf": "tung-tung-tung-sahur"
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -314,9 +628,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Trend gọi tên nhân vật lặp lại (vd 'Tung tung tung… sahur').",
+   "candidates": [
+    {
+     "file": "doc-ten-ba-lan-1.webp",
+     "url": "https://i.imgflip.com/9p82jm.jpg",
+     "page": "https://imgflip.com/meme/586562530",
+     "license": null,
+     "note": "Tralalero Tralala — tên lặp âm điển hình của trend đọc tên; ảnh minh hoạ (không có ảnh riêng cho trend).",
+     "seen": true,
+     "context": null,
+     "width": 516,
+     "height": 516,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31826,
+     "dupOf": "tralalero-tralala"
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -332,9 +662,40 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Cử chỉ chụm tay 'ma che vuoi?' của người Ý, gắn với meme Ý.",
+   "candidates": [
+    {
+     "file": "tay-chum-kieu-y-1.webp",
+     "url": "https://i.imgflip.com/20mbw9.jpg",
+     "page": "https://imgflip.com/meme/121974201",
+     "license": null,
+     "note": "Bàn tay chụm ngón kiểu Ý, ảnh đen trắng nền trắng, không lộ mặt.",
+     "seen": true,
+     "context": null,
+     "width": 510,
+     "height": 543,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22944,
+     "dupOf": null
+    },
+    {
+     "file": "tay-chum-kieu-y-2.webp",
+     "url": "https://i.imgflip.com/2hwz5v.jpg",
+     "page": "https://imgflip.com/meme/151024387",
+     "license": null,
+     "note": "Kronk (Emperor's New Groove) làm cử chỉ 'chef's kiss' — biến thể, ít khớp hơn.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 600,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19834,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -350,9 +711,9 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
+   "origin": "Video brainrot lan nhờ thuật toán TikTok.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Khái niệm trừu tượng (thuật toán TikTok), không có ảnh meme; logo TikTok là nhãn hiệu, không nên dùng.",
    "failed": []
   },
   {
@@ -368,9 +729,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Gen Alpha 'nhiễm' từ lóng brainrot.",
+   "candidates": [
+    {
+     "file": "brainrot-lay-lan-1.webp",
+     "url": "https://i.imgflip.com/98a1eq.jpg",
+     "page": "https://imgflip.com/meme/558100898",
+     "license": null,
+     "note": "Nam châm tủ lạnh ghép chữ 'Fanum tax, Ohio, Rizz, Skibidi, Sigma, Brain rot…' — minh hoạ từ lóng brainrot lan vào nhà; ảnh nhỏ 299px, không có người.",
+     "seen": true,
+     "context": null,
+     "width": 299,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12408,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -386,9 +763,9 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
+   "origin": "Nỗi lo của phụ huynh về trẻ hét tên nhân vật brainrot.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Các ảnh meme tìm được ('Gen alpha kid going berserk', 'Aggressive iPad kid') đều là trẻ em thật không nổi tiếng — bỏ theo quy tắc.",
    "failed": []
   },
   {
@@ -404,9 +781,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Lá ghép Tralalero Tralala + Bombardiro Crocodilo.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc (tralalero-tralala, bombardiro-crocodilo) để vẽ hợp thể.",
    "failed": []
   },
   {
@@ -422,9 +799,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Lá ghép Tung Tung Tung Sahur + Ballerina Cappuccina.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc để vẽ hợp thể.",
    "failed": []
   },
   {
@@ -440,9 +817,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Video 'Brainrot tổng hợp' gom nhiều nhân vật.",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không tìm được ảnh tổng hợp sạch (chỉ có ảnh dải dọc của Hội Đồng); dùng ghép từ ảnh các lá gốc.",
    "failed": []
   },
   {
@@ -458,9 +835,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Danh sách ~39 nhân vật Italian brainrot (The Tab 04/2025).",
+   "candidates": [
+    {
+     "file": "hoi-dong-brainrot-1.webp",
+     "url": "https://i.imgflip.com/a7e5co.jpg",
+     "page": "https://imgflip.com/meme/617079192",
+     "license": null,
+     "note": "Template 'steal a brainrot commons': dải dọc ghép nhiều nhân vật brainrot (Noobini, Tung Tung, Boneca…). Dải 500x5285, cần cắt/ghép lại.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 5285,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 54364,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -476,9 +869,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Chimpanzini Bananini (bản 'siêu cấp').",
+   "candidates": [
+    {
+     "file": "khi-chuoi-sieu-cap-1.webp",
+     "url": "https://i.imgflip.com/a2m0b0.png",
+     "page": "https://imgflip.com/meme/609047820",
+     "license": null,
+     "note": "Chimpanzini Bananini bản tách nền đen (khác ảnh lá chimpanzini-bananini).",
+     "seen": true,
+     "context": null,
+     "width": 306,
+     "height": 376,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 27794,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -494,9 +903,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Huh Cat: clip mèo trắng đốm đen ngơ ngác (TikTok), ghép âm 'huh?' từ 12/2022, nổi mạnh 2023.",
+   "candidates": [
+    {
+     "file": "meo-ha-1.webp",
+     "url": "https://lede-admin.dailydot.com/wp-content/uploads/sites/69/2024/06/huh-cat.jpg?w=2880",
+     "page": "https://www.dailydot.com/memes/huh-cat-meme",
+     "license": null,
+     "note": "Mèo trắng đốm đen ngồi trên thảm nhìn camera ngơ ngác — đúng Huh Cat. ?w=2880 trả bản 2000x1000.",
+     "seen": true,
+     "context": "https://knowyourmeme.com/memes/huh-cat",
+     "width": 2000,
+     "height": 1000,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 49896,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -512,9 +937,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "OIIA cat: mèo mướp xám xoay tròn kèm âm 'oo ee a e a', remix TikTok cuối 2024.",
+   "candidates": [
+    {
+     "file": "meo-xoay-u-i-a-1.webp",
+     "url": "https://i.imgflip.com/9k1o08.png",
+     "page": "https://imgflip.com/meme/577865672",
+     "license": null,
+     "note": "Mèo mướp xám tách nền đen — đúng con mèo OIIA.",
+     "seen": true,
+     "context": null,
+     "width": 339,
+     "height": 519,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22452,
+     "dupOf": null
+    },
+    {
+     "file": "meo-xoay-u-i-a-2.webp",
+     "url": "https://i.imgflip.com/9j59wh.jpg",
+     "page": "https://imgflip.com/meme/576354401",
+     "license": null,
+     "note": "Khung hình mèo xoay trên phông xanh (makeagif), nhỏ, có watermark.",
+     "seen": true,
+     "context": null,
+     "width": 320,
+     "height": 180,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 2356,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -530,9 +986,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Maxwell the Cat: mô hình 3D mèo đen trắng xoay theo nhạc (2022).",
+   "candidates": [
+    {
+     "file": "meo-xoay-vong-vong-1.webp",
+     "url": "https://i.imgflip.com/7740hi.jpg",
+     "page": "https://imgflip.com/meme/435207798",
+     "license": null,
+     "note": "Mô hình 3D Maxwell trên nền lưới.",
+     "seen": true,
+     "context": null,
+     "width": 480,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23712,
+     "dupOf": null
+    },
+    {
+     "file": "meo-xoay-vong-vong-2.webp",
+     "url": "https://i.imgflip.com/74gq2o.jpg",
+     "page": "https://imgflip.com/meme/430761984",
+     "license": null,
+     "note": "Maxwell nền trắng.",
+     "seen": true,
+     "context": null,
+     "width": 360,
+     "height": 241,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 4734,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -550,9 +1037,25 @@
      "ca-khia"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Woman Yelling at a Cat (2019): ghép Taylor Armstrong (Real Housewives) với mèo Smudge ngồi bàn ăn.",
+   "candidates": [
+    {
+     "file": "meo-bi-quat-1.webp",
+     "url": "https://i.imgflip.com/33egr8.jpg",
+     "page": "https://imgflip.com/meme/187112276",
+     "license": null,
+     "note": "Ảnh ghép đầy đủ: 2 nữ diễn viên RHOBH quát + mèo Smudge trắng trước đĩa salad. Lá chỉ cần con mèo (nửa phải) → cắt/vẽ lại.",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 434,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 42404,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -568,9 +1071,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Polite Cat: mèo trắng đốm mím môi 'lịch sự' (Reddit 2018).",
+   "candidates": [
+    {
+     "file": "meo-lich-su-1.webp",
+     "url": "https://i.imgflip.com/2dq3nf.jpg",
+     "page": "https://imgflip.com/meme/143985147",
+     "license": null,
+     "note": "Mèo trắng đốm đen mím môi, đúng Polite Cat.",
+     "seen": true,
+     "context": null,
+     "width": 513,
+     "height": 440,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19686,
+     "dupOf": null
+    },
+    {
+     "file": "meo-lich-su-2.webp",
+     "url": "https://i.imgflip.com/2dx3jz.jpg",
+     "page": "https://imgflip.com/meme/144311615",
+     "license": null,
+     "note": "Bản ngang 800px.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32404,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -586,9 +1120,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Banana Cat: mèo con mặc đồ chuối khóc (GIF lan 2023).",
+   "candidates": [
+    {
+     "file": "meo-chuoi-khoc-1.webp",
+     "url": "https://i.imgflip.com/7s8bhl.png",
+     "page": "https://imgflip.com/meme/470680617",
+     "license": null,
+     "note": "Mèo mặc đồ quả chuối khóc tuôn nước mắt xanh — đúng Banana Cat khóc.",
+     "seen": true,
+     "context": null,
+     "width": 445,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11740,
+     "dupOf": null
+    },
+    {
+     "file": "meo-chuoi-khoc-2.webp",
+     "url": "https://i.imgflip.com/7xvmrm.jpg",
+     "page": "https://imgflip.com/meme/480166402",
+     "license": null,
+     "note": "Cùng hình, nhỏ hơn.",
+     "seen": true,
+     "context": null,
+     "width": 220,
+     "height": 217,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5954,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -604,9 +1169,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Bingus: mèo Sphynx không lông hồng (meme 2020).",
+   "candidates": [
+    {
+     "file": "meo-troc-bingus-1.webp",
+     "url": "https://i.imgflip.com/4p6c9o.png",
+     "page": "https://imgflip.com/meme/284150940",
+     "license": null,
+     "note": "Mèo Sphynx hồng được tay đỡ — đúng Bingus.",
+     "seen": true,
+     "context": null,
+     "width": 353,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 7852,
+     "dupOf": null
+    },
+    {
+     "file": "meo-troc-bingus-2.webp",
+     "url": "https://i.imgflip.com/4l0w32.png",
+     "page": "https://imgflip.com/meme/277178222",
+     "license": null,
+     "note": "Cùng con mèo, toàn thân.",
+     "seen": true,
+     "context": null,
+     "width": 294,
+     "height": 360,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 8368,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -622,9 +1218,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Thói quen mèo gạt đồ khỏi bàn (meme khái niệm).",
+   "candidates": [
+    {
+     "file": "meo-day-ly-khoi-ban-1.webp",
+     "url": "https://i.imgflip.com/50wsiw.jpg",
+     "page": "https://imgflip.com/meme/303860840",
+     "license": null,
+     "note": "Mèo tam thể gạt tượng người tuyết khỏi kệ; có watermark Newsflare nhỏ góc dưới.",
+     "seen": true,
+     "context": null,
+     "width": 634,
+     "height": 357,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 32762,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -640,9 +1252,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Cats are liquid': mèo nhét vừa mọi vật chứa.",
+   "candidates": [
+    {
+     "file": "meo-chat-long-1.webp",
+     "url": "https://i.imgflip.com/3u4fuo.jpg",
+     "page": "https://imgflip.com/meme/231994176",
+     "license": null,
+     "note": "Mèo trắng đen lấp đầy hộp nhựa trong, đúng meme mèo chất lỏng.",
+     "seen": true,
+     "context": null,
+     "width": 660,
+     "height": 880,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 67136,
+     "dupOf": null
+    },
+    {
+     "file": "meo-chat-long-2.webp",
+     "url": "https://i.imgflip.com/45lqhm.jpg",
+     "page": "https://imgflip.com/meme/251276890",
+     "license": null,
+     "note": "Cùng ảnh, khung khác.",
+     "seen": true,
+     "context": null,
+     "width": 700,
+     "height": 866,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 39386,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -658,9 +1301,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Mèo nằm lên bàn phím/laptop khi chủ làm việc.",
+   "candidates": [
+    {
+     "file": "meo-ngoi-len-laptop-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Cat_lying_on_keyboard.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cat_lying_on_keyboard.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Mèo nằm chắn trước laptop trên bàn.",
+     "seen": true,
+     "context": null,
+     "width": 2268,
+     "height": 1088,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 74526,
+     "dupOf": null
+    },
+    {
+     "file": "meo-ngoi-len-laptop-2.webp",
+     "url": "https://i.imgflip.com/3t1xoi.jpg",
+     "page": "https://imgflip.com/meme/230197698",
+     "license": null,
+     "note": "Mèo mướp nằm ngủ ngang bàn phím laptop.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 51230,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -676,9 +1350,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Vibing Cat: mèo trắng gật gù (ghép cùng người đánh trống, nhạc Ievan Polkka, 2020).",
+   "candidates": [
+    {
+     "file": "meo-lac-dau-theo-nhac-1.webp",
+     "url": "https://i.imgflip.com/4cxt5f.jpg",
+     "page": "https://imgflip.com/meme/263597523",
+     "license": null,
+     "note": "Cận mặt mèo trắng gật gù, đã tách nền (nửa phải đen); bản gốc có người đánh trống không nổi tiếng nên chọn bản chỉ có mèo.",
+     "seen": true,
+     "context": null,
+     "width": 880,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 13282,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -694,9 +1384,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Mèo ngủ 12–16 tiếng/ngày (khái niệm).",
+   "candidates": [
+    {
+     "file": "hoang-thuong-ngu-trua-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Cat-sleeping-curled-up.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cat-sleeping-curled-up.jpg",
+     "license": "CC0",
+     "note": "Mèo mướp ngủ cuộn tròn trên sofa.",
+     "seen": true,
+     "context": null,
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "quality": 85,
+     "bytes": 239678,
+     "dupOf": null
+    },
+    {
+     "file": "hoang-thuong-ngu-trua-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Sleeping_cat_curled_up.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Sleeping_cat_curled_up.JPG",
+     "license": "CC0",
+     "note": "Mèo cam ngủ cuộn tròn trên khăn.",
+     "seen": true,
+     "context": null,
+     "width": 3648,
+     "height": 2736,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 91430,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -714,9 +1435,9 @@
      "ai-hoi"
     ]
    },
-   "origin": null,
+   "origin": "Mèo không đáp khi bị gọi tên (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không tìm được ảnh mèo quay lưng/làm ngơ phù hợp (ảnh imgflip 'Ignored cat' có người thường).",
    "failed": []
   },
   {
@@ -732,9 +1453,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Thưởng pate cho mèo (khái niệm).",
+   "candidates": [
+    {
+     "file": "pate-thuong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cat_eating_wet_plant-based_cat_food.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cat_eating_wet_plant-based_cat_food.jpg",
+     "license": "CC BY 4.0",
+     "note": "Mèo đen trắng ăn pate trong bát thuỷ tinh.",
+     "seen": true,
+     "context": null,
+     "width": 952,
+     "height": 952,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 54736,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -750,9 +1487,40 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Mèo mê hộp các-tông (khái niệm).",
+   "candidates": [
+    {
+     "file": "hop-cac-tong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Cats_in_cardboard_boxes_Philippines.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cats_in_cardboard_boxes_Philippines.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Mèo mướp nằm trong nắp hộp các-tông trên nền xi măng.",
+     "seen": true,
+     "context": null,
+     "width": 4661,
+     "height": 2268,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 128660,
+     "dupOf": null
+    },
+    {
+     "file": "hop-cac-tong-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Two_Cats_in_a_Box_-_Mid-City_New_Orleans_April_2021.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Two_Cats_in_a_Box_-_Mid-City_New_Orleans_April_2021.jpg",
+     "license": "CC BY 2.0",
+     "note": "Hai con mèo chen trong một hộp giấy nông.",
+     "seen": true,
+     "context": null,
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 120574,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -768,9 +1536,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Zoomies': mèo chạy điên cuồng ban đêm (khái niệm).",
+   "candidates": [
+    {
+     "file": "con-dien-3-gio-sang-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Orange_cat_running_blurry.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Orange_cat_running_blurry.jpg",
+     "license": "CC0",
+     "note": "Mèo cam chạy vụt mờ nhoè trên sàn gạch hoa — đúng cảm giác zoomies.",
+     "seen": true,
+     "context": null,
+     "width": 2954,
+     "height": 3423,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 122192,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -786,9 +1570,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Catnip / bạc hà mèo (Nepeta cataria).",
+   "candidates": [
+    {
+     "file": "bac-ha-meo-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Catnip_flowers.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Catnip_flowers.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Cụm hoa cây bạc hà mèo (catnip).",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 768,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 69528,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -804,9 +1604,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Con sen' — mèo kêu gọi người nuôi (từ lóng VN).",
+   "candidates": [
+    {
+     "file": "goi-sen-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Kitty_meowing.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Kitty_meowing.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Mèo con mướp há miệng kêu meo — như đang gọi sen.",
+     "seen": true,
+     "context": null,
+     "width": 560,
+     "height": 559,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 105866,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -822,9 +1638,40 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Mèo nhìn vô hồn vào khoảng không (khái niệm).",
+   "candidates": [
+    {
+     "file": "meo-nhin-cham-cham-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/THE_SILENCE_IN_CAT%27S_EYES.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:THE_SILENCE_IN_CAT'S_EYES.jpg",
+     "license": "CC0",
+     "note": "Mèo mướp ngồi nhìn đăm đăm sang một bên, nền tối.",
+     "seen": true,
+     "context": null,
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 98090,
+     "dupOf": null
+    },
+    {
+     "file": "meo-nhin-cham-cham-2.webp",
+     "url": "https://i.imgflip.com/5h9s7y.png",
+     "page": "https://imgflip.com/meme/331340830",
+     "license": null,
+     "note": "Mèo cam cận mặt nhìn thẳng vô hồn vào camera.",
+     "seen": true,
+     "context": null,
+     "width": 474,
+     "height": 473,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 23618,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -840,9 +1687,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Con sen' hầu hạ 'hoàng thượng' mèo (từ lóng VN).",
+   "candidates": [
+    {
+     "file": "sen-hau-ha-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Cat_petted.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cat_petted.jpg",
+     "license": "CC0",
+     "note": "Bàn tay người vuốt đầu mèo đen trắng nằm trên cỏ (chỉ thấy tay).",
+     "seen": true,
+     "context": null,
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "quality": 75,
+     "bytes": 215344,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -858,9 +1721,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Hoàng thượng' — cách gọi mèo của dân nuôi mèo VN.",
+   "candidates": [
+    {
+     "file": "hoang-thuong-1.webp",
+     "url": "https://i.imgflip.com/2z44lz.jpg",
+     "page": "https://imgflip.com/meme/179911511",
+     "license": null,
+     "note": "Tranh vẽ mèo mướp đội vương miện, khoác áo choàng ngồi trên nệm đỏ — đúng 'hoàng thượng'.",
+     "seen": true,
+     "context": null,
+     "width": 1080,
+     "height": 1349,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 138136,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -876,9 +1755,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Thành ngữ 'mèo chín mạng'.",
+   "candidates": [
+    {
+     "file": "meo-chin-mang-1.webp",
+     "url": "https://i.imgflip.com/3899ki.jpg",
+     "page": "https://imgflip.com/meme/195267762",
+     "license": null,
+     "note": "Mèo xám treo lủng lẳng bám mép ban công, mèo cam nhìn xuống — minh hoạ mèo thoát hiểm/chín mạng.",
+     "seen": true,
+     "context": null,
+     "width": 1066,
+     "height": 779,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31568,
+     "dupOf": null
+    },
+    {
+     "file": "meo-chin-mang-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Tabby_cat_jumping_to_a_window-Hisashi-01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tabby_cat_jumping_to_a_window-Hisashi-01.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Mèo mướp nhảy giữa gờ tường và cửa sổ trên cao.",
+     "seen": true,
+     "context": null,
+     "width": 2144,
+     "height": 1424,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 76454,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -894,9 +1804,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Remix OIIA cat xoay vô hạn (TikTok 2024–25).",
+   "candidates": [
+    {
+     "file": "meo-xoay-vo-cuc-1.webp",
+     "url": "https://i.imgflip.com/9j59wh.jpg",
+     "page": "https://imgflip.com/meme/576354401",
+     "license": null,
+     "note": "Khung hình mèo OIIA đang xoay trên phông xanh (biến thể remix); nhỏ 320x180, có watermark makeagif.",
+     "seen": true,
+     "context": null,
+     "width": 320,
+     "height": 180,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 2356,
+     "dupOf": "meo-xoay-u-i-a"
+    },
+    {
+     "file": "meo-xoay-vo-cuc-2.webp",
+     "url": "https://i.imgflip.com/9k1o08.png",
+     "page": "https://imgflip.com/meme/577865672",
+     "license": null,
+     "note": "Mèo OIIA tách nền (dùng chung với lá Mèo Xoay Ú Ì Á).",
+     "seen": true,
+     "context": null,
+     "width": 339,
+     "height": 519,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22452,
+     "dupOf": "meo-xoay-u-i-a"
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -912,9 +1853,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Absolute unit' — con vật to bất thường.",
+   "candidates": [
+    {
+     "file": "meo-to-dung-1.webp",
+     "url": "https://i.imgflip.com/7g1jw.jpg",
+     "page": "https://imgflip.com/meme/12505820",
+     "license": null,
+     "note": "Mèo trắng đen béo ú ngồi như người — mèo to đùng.",
+     "seen": true,
+     "context": null,
+     "width": 600,
+     "height": 723,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 66766,
+     "dupOf": null
+    },
+    {
+     "file": "meo-to-dung-2.webp",
+     "url": "https://i.imgflip.com/3vttkg.jpg",
+     "page": "https://imgflip.com/meme/234857968",
+     "license": null,
+     "note": "Mèo mướp béo ngồi ngửa trên chăn.",
+     "seen": true,
+     "context": null,
+     "width": 720,
+     "height": 1280,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 190690,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -930,9 +1902,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Mèo đi hoang về nhà (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Ảnh Commons tìm được có mèo đen quá nhỏ trong khung hoặc không phải mèo đen; chưa có ảnh tốt.",
    "failed": []
   },
   {
@@ -948,9 +1920,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Sinh viên năm nhất ngơ ngác (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Ảnh meme tìm được ('Sheltered College Freshman', 'first day of college') là ảnh stock/người thường không nổi tiếng hoặc không khớp; không có ảnh khái niệm không người phù hợp.",
    "failed": []
   },
   {
@@ -966,9 +1938,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Thức trắng ôn thi (khái niệm).",
+   "candidates": [
+    {
+     "file": "sinh-vien-cay-dem-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/HK_ML_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_HKU_Pokfulam_campus_students%27_study_room_night_December_2022_Px3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:HK_ML_半山區_Mid-levels_HKU_Pokfulam_campus_students'_study_room_night_December_2022_Px3.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Phòng tự học ĐH HKU lúc tối, vài sinh viên ngồi xa, không rõ mặt.",
+     "seen": true,
+     "context": null,
+     "width": 3264,
+     "height": 2448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 145280,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -984,9 +1972,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Trend TikTok 2026: đặt viên đá cạnh bàn, học tới khi đá tan (Tuổi Trẻ 04/2026).",
+   "candidates": [
+    {
+     "file": "hoc-den-khi-tan-da-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Melting_-_Flickr_-_Trinity.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Melting_-_Flickr_-_Trinity.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Khối đá đang tan trên mặt bàn gỗ — minh hoạ khái niệm. Ảnh trong bài Tuổi Trẻ là chụp TikTok của người thường/trẻ em nên không dùng.",
+     "seen": true,
+     "context": null,
+     "width": 800,
+     "height": 473,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 73958,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1002,9 +2006,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "Nhờ bạn đi học hộ/điểm danh hộ (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không tìm được ảnh minh hoạ phù hợp không có người thường.",
    "failed": []
   },
   {
@@ -1020,9 +2024,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
+   "origin": "'Ôn tủ, trúng tủ' (khái niệm thi cử).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không tìm được ảnh minh hoạ phù hợp.",
    "failed": []
   },
   {
@@ -1038,9 +2042,40 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Lệch tủ' — ôn sai phần ra thi.",
+   "candidates": [
+    {
+     "file": "hoc-lech-tu-1.webp",
+     "url": "https://i.imgflip.com/6li09z.jpg",
+     "page": "https://imgflip.com/meme/398909159",
+     "license": null,
+     "note": "Truyện tranh rage-comic: học sinh cầm đề thi dài nhăn mặt — hợp ý 'lệch tủ'.",
+     "seen": true,
+     "context": null,
+     "width": 500,
+     "height": 534,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 35320,
+     "dupOf": null
+    },
+    {
+     "file": "hoc-lech-tu-2.webp",
+     "url": "https://i.imgflip.com/60uzqc.jpg",
+     "page": "https://imgflip.com/meme/364243044",
+     "license": null,
+     "note": "Template 'When you find out you studied for the wrong test' (Patrick mặt ngơ) — đúng nghĩa lệch tủ nhưng ảnh nhỏ 300px.",
+     "seen": true,
+     "context": null,
+     "width": 300,
+     "height": 168,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 5502,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1058,9 +2093,25 @@
      "toang"
     ]
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Meme 'Me and bro during exams knowing we are both cooked…' ghép cảnh nhảy trong Squid Game mùa 2, viral trên Instagram ĐH Malta 06/2025.",
+   "candidates": [
+    {
+     "file": "ban-cung-phong-cung-chin-roi-1.webp",
+     "url": "https://www.um.edu.mt/__data/assets/image/0010/533782/varieties/banner.jpg",
+     "page": "https://www.um.edu.mt/newspoint/news/2025/06/the-meme-that-went-viral-mid-exams",
+     "license": null,
+     "note": "Ảnh chụp bài đăng Instagram UM: caption meme + cảnh người chơi 230 và 124 nhảy trong Squid Game 2; có phần giao diện IG bên phải cần cắt.",
+     "seen": true,
+     "context": null,
+     "width": 1250,
+     "height": 450,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 33164,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1078,9 +2129,9 @@
      "hoi-ae"
     ]
    },
-   "origin": null,
+   "origin": "Học nhóm thành tụ tập buôn chuyện (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không tìm được ảnh minh hoạ không có người thường.",
    "failed": []
   },
   {
@@ -1096,9 +2147,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Tuổi Trẻ 28/10/2021: nam sinh năm cuối thi online treo bảng lịch thi trước nhà.",
+   "candidates": [
+    {
+     "file": "thi-online-treo-thoi-khoa-bieu-1.webp",
+     "url": "https://cdn.tuoitre.vn/ttc/r/2021/10/28/treo-lich-thi-online-truoc-nha-1-1635402369.jpg",
+     "page": "https://tuoitre.vn/thi-online.html",
+     "license": null,
+     "note": "Bảng trắng ghi lịch thi treo trên tường trước nhà trong hẻm — ảnh gốc của bài, không có người.",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 211318,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1114,9 +2181,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Giảng đường đại học (khái niệm).",
+   "candidates": [
+    {
+     "file": "giang-duong-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Curtis_Lecture_Halls_interior_view1_empty_class.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Curtis_Lecture_Halls_interior_view1_empty_class.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Giảng đường bậc thang ghế xanh trống, không người.",
+     "seen": true,
+     "context": null,
+     "width": 3072,
+     "height": 2304,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 130348,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1132,9 +2215,9 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
+   "origin": "Bảo vệ đồ án tốt nghiệp (khái niệm).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Ảnh Commons tìm được là buổi bảo vệ có mặt người thật không nổi tiếng; không có ảnh khái niệm không người.",
    "failed": []
   },
   {
@@ -1150,9 +2233,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Nộp bài sát hạn 23:59 (khái niệm).",
+   "candidates": [
+    {
+     "file": "nop-bai-luc-23-59-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Reloj_digital_2359.svg/500px-Reloj_digital_2359.svg.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Reloj_digital_2359.svg",
+     "license": "CC BY-SA 4.0",
+     "note": "Đồng hồ số hiển thị 23:59 nền đen (bản PNG render 500px của file SVG; SVG gốc ở context).",
+     "seen": true,
+     "context": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Reloj_digital_2359.svg",
+     "width": 500,
+     "height": 215,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 6050,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1168,9 +2267,25 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "'Học lại', 'trả nợ môn' (khái niệm).",
+   "candidates": [
+    {
+     "file": "hoc-lai-1.webp",
+     "url": "https://i.imgflip.com/8xx8su.png",
+     "page": "https://imgflip.com/meme/540707790",
+     "license": null,
+     "note": "Hình vẽ bài thi điểm F đỏ — minh hoạ trượt môn phải học lại; nhỏ 199x253.",
+     "seen": true,
+     "context": null,
+     "width": 199,
+     "height": 253,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 11320,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1186,9 +2301,9 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
+   "origin": "'Me 24 hours before the exam': meme GIF đếm ngược, nhân vật vui chơi tới giây cuối rồi hoảng (Reddit 11/2020).",
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Meme dạng GIF/video nhiều biến thể; KYM 403, không tìm được ảnh tĩnh chuẩn.",
    "failed": []
   },
   {
@@ -1204,9 +2319,40 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Phao thi",
+   "candidates": [
+    {
+     "file": "phao-thi-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/School_exam_cheating.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:School_exam_cheating.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Tay cầm mẩu giấy phao chép chữ nhỏ, tay kia cầm bút chì làm bài: đúng hình ảnh \"phao thi\".",
+     "seen": true,
+     "context": null,
+     "width": 4592,
+     "height": 3448,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 37722,
+     "dupOf": null
+    },
+    {
+     "file": "phao-thi-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cheating_notes_seized_from_students_taking_exams_in_Kirkuk_01.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Cheating_notes_seized_from_students_taking_exams_in_Kirkuk_01.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Xấp phao thi chữ chi chít bị thu giữ ở kỳ thi tại Kirkuk (Iraq).",
+     "seen": true,
+     "context": null,
+     "width": 4608,
+     "height": 3456,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 94740,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1222,9 +2368,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Xin nghỉ học",
+   "candidates": [
+    {
+     "file": "co-oi-em-om-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Clinical_thermometer%2C_Europe%2C_1851-1900_Wellcome_L0058018.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Clinical_thermometer,_Europe,_1851-1900_Wellcome_L0058018.jpg",
+     "license": "CC BY 4.0",
+     "note": "Nhiệt kế y tế cổ (Wellcome Collection), ảnh minh hoạ khái niệm \"ốm, sốt\" để xin nghỉ học.",
+     "seen": true,
+     "context": null,
+     "width": 4256,
+     "height": 2832,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 14260,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1240,9 +2402,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "\"Qua môn\"",
+   "candidates": [
+    {
+     "file": "qua-mon-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Certificate%2C_examination_%28AM_1999.155.117-3%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Certificate,_examination_(AM_1999.155.117-3).jpg",
+     "license": "CC BY 4.0",
+     "note": "Giấy chứng nhận đã qua kỳ thi (Trinity College of Music), minh hoạ \"qua môn\".",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 47078,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1258,9 +2436,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "\"Tạch môn\"",
+   "candidates": [
+    {
+     "file": "tach-mon-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Diem0.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Diem0.png",
+     "license": "Public domain",
+     "note": "Chữ số 0 đỏ gạch hai nét bút đỏ kiểu chấm bài (Diem0.png), đúng ý \"tạch môn\". Đã xem bản gốc qua WebFetch.",
+     "seen": true,
+     "context": null,
+     "width": 304,
+     "height": 394,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12184,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1276,9 +2470,40 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Mã đề \"thách đố\" học sinh quay cóp",
+   "candidates": [
+    {
+     "file": "ma-de-thach-do-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Basic_State_Exam_%28OGE%29_Answer_Sheet_No._1_-_Mathematics_%282024%29.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Basic_State_Exam_(OGE)_Answer_Sheet_No._1_-_Mathematics_(2024).png",
+     "license": "Public domain",
+     "note": "Phiếu trả lời trắc nghiệm kỳ thi OGE (Nga, 2024) có ô mã đề, minh hoạ \"mã đề\".",
+     "seen": true,
+     "context": null,
+     "width": 1654,
+     "height": 2340,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 183182,
+     "dupOf": null
+    },
+    {
+     "file": "ma-de-thach-do-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/History_exam_paper_1967_001.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:History_exam_paper_1967_001.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Đề thi môn Lịch sử năm 1967 in máy chữ.",
+     "seen": true,
+     "context": null,
+     "width": 2382,
+     "height": 2646,
+     "lowRes": false,
+     "quality": 88,
+     "bytes": 244484,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1294,9 +2519,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": null,
-   "candidates": [],
-   "skip": "chưa tìm",
+   "origin": "Kiểm tra 15 phút không báo trước",
+   "candidates": [
+    {
+     "file": "kiem-tra-15-phut-dot-xuat-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Students_taking_computerized_exam.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Students_taking_computerized_exam.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Tờ bài kiểm tra đặt trên bàn học (Exam paper 1), minh hoạ bài kiểm tra đột xuất.",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 121482,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -1465,7 +2706,7 @@
    },
    "origin": null,
    "candidates": [],
-   "skip": "chưa tìm",
+   "skip": "Không có ảnh khái niệm phù hợp: kết quả Commons chỉ là ảnh người bình thường (giáo viên chấm bài, lộ mặt).",
    "failed": []
   },
   {
@@ -1481,40 +2722,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá mập đi giày Nike xanh.",
-   "candidates": [
-    {
-     "file": "quan-gia-lau-roi-thieu-gia-khong-cuoi-1.webp",
-     "url": "https://i.imgflip.com/9p82jm.jpg",
-     "page": "https://imgflip.com/meme/586562530",
-     "license": null,
-     "note": "Cá mập 3 chân mang giày Nike xanh trên bãi biển, đúng ảnh gốc Tralalero Tralala.",
-     "seen": true,
-     "context": null,
-     "width": 516,
-     "height": 516,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 31826,
-     "dupOf": null
-    },
-    {
-     "file": "quan-gia-lau-roi-thieu-gia-khong-cuoi-2.webp",
-     "url": "https://i.imgflip.com/9ootbq.jpg",
-     "page": "https://imgflip.com/meme/585664118",
-     "license": null,
-     "note": "Cùng ảnh, bản ngang nhỏ hơn.",
-     "seen": true,
-     "context": null,
-     "width": 300,
-     "height": 168,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 11216,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Câu thoại \"Đã lâu lắm rồi thiếu gia không cười như vậy\" trong truyện tổng tài",
+   "candidates": [],
+   "skip": "Chỉ tìm được ảnh nhân viên phục vụ là người bình thường lộ mặt (Butler style service.jpg); không có minh hoạ quản gia phù hợp.",
    "failed": []
   },
   {
@@ -1530,40 +2740,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Cá sấu lai máy bay ném bom.",
-   "candidates": [
-    {
-     "file": "thu-ky-rieng-1.webp",
-     "url": "https://i.imgflip.com/9pzc1i.png",
-     "page": "https://imgflip.com/meme/587834550",
-     "license": null,
-     "note": "Đầu cá sấu gắn thân máy bay ném bom cánh quạt, ảnh gốc, bản .png lớn.",
-     "seen": true,
-     "context": null,
-     "width": 1920,
-     "height": 1032,
-     "lowRes": false,
-     "quality": 90,
-     "bytes": 48254,
-     "dupOf": null
-    },
-    {
-     "file": "thu-ky-rieng-2.webp",
-     "url": "https://i.imgflip.com/9q3kcu.jpg",
-     "page": "https://imgflip.com/meme/588031950",
-     "license": null,
-     "note": "Cùng ảnh, bản jpg 1000px.",
-     "seen": true,
-     "context": null,
-     "width": 1000,
-     "height": 563,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 64954,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Nhân vật thư ký trong phim tổng tài",
+   "candidates": [],
+   "skip": "Không tìm được ảnh minh hoạ thư ký phù hợp (kết quả là chân dung người thật hoặc không liên quan).",
    "failed": []
   },
   {
@@ -1579,21 +2758,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khúc gỗ cầm gậy bóng chày, gốc tiếng gọi sahur Indonesia.",
+   "origin": "\"Chú Lâm, lái xe\" (công thức phim ngắn)",
    "candidates": [
     {
      "file": "tai-xe-rieng-1.webp",
-     "url": "https://i.imgflip.com/9nkdxa.jpg",
-     "page": "https://imgflip.com/meme/583777918",
-     "license": null,
-     "note": "Khúc gỗ có mặt cầm gậy đứng trước chòi gác 'Pentungan Pos Ronda', ảnh gốc.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Rolls_Royce_Phantom_II_%2851794974149%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolls_Royce_Phantom_II_(51794974149).jpg",
+     "license": "CC BY 2.0",
+     "note": "Xe Rolls-Royce Phantom II cổ màu xanh, minh hoạ xe sang có tài xế riêng.",
      "seen": true,
      "context": null,
-     "width": 542,
-     "height": 511,
-     "lowRes": true,
+     "width": 4288,
+     "height": 2848,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 32246,
+     "bytes": 107956,
      "dupOf": null
     }
    ],
@@ -1613,40 +2792,9 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Nữ vũ công ba lê đầu tách cappuccino.",
-   "candidates": [
-    {
-     "file": "ve-si-ao-den-1.webp",
-     "url": "https://i.imgflip.com/a0011p.png",
-     "page": "https://imgflip.com/meme/604663117",
-     "license": null,
-     "note": "Ba lê đầu tách cappuccino, nền đen, toàn thân.",
-     "seen": true,
-     "context": null,
-     "width": 617,
-     "height": 962,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 52528,
-     "dupOf": null
-    },
-    {
-     "file": "ve-si-ao-den-2.webp",
-     "url": "https://i.imgflip.com/9skmc2.jpg",
-     "page": "https://imgflip.com/meme/592186898",
-     "license": null,
-     "note": "Bản ảnh gốc có nền, nhỏ 225px.",
-     "seen": true,
-     "context": null,
-     "width": 225,
-     "height": 225,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 13872,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Vệ sĩ đứng sau tổng tài",
+   "candidates": [],
+   "skip": "Ảnh vệ sĩ áo đen trên Commons đều là người bình thường lộ mặt (Paspampres, close protection officer); không có minh hoạ không người.",
    "failed": []
   },
   {
@@ -1662,36 +2810,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ly cappuccino ninja cầm hai katana.",
+   "origin": "Câu thoại kinh điển của tổng tài ngôn tình",
    "candidates": [
     {
      "file": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi-1.webp",
-     "url": "https://i.imgflip.com/a005nu.png",
-     "page": "https://imgflip.com/meme/604669098",
-     "license": null,
-     "note": "Ly cà phê đeo băng ninja Konoha cầm hai kiếm, nền đen, đúng nhân vật.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Red_rose_with_black_background.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Red_rose_with_black_background.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Bông hồng đỏ trên nền đen, minh hoạ không khí ngôn tình tổng tài.",
      "seen": true,
      "context": null,
-     "width": 974,
-     "height": 943,
+     "width": 3077,
+     "height": 2365,
      "lowRes": false,
      "quality": 90,
-     "bytes": 117194,
-     "dupOf": null
-    },
-    {
-     "file": "nu-nhan-co-da-thu-hut-su-chu-y-cua-toi-2.webp",
-     "url": "https://i.imgflip.com/9vlt8x.jpg",
-     "page": "https://imgflip.com/meme/597281361",
-     "license": null,
-     "note": "Bản có nền phố Nhật đêm trăng.",
-     "seen": true,
-     "context": null,
-     "width": 540,
-     "height": 529,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 35500,
+     "bytes": 21788,
      "dupOf": null
     }
    ],
@@ -1711,21 +2844,36 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tinh tinh trong vỏ chuối.",
+   "origin": "Meme 天凉了，让王氏破产吧",
    "candidates": [
     {
      "file": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di-1.webp",
-     "url": "https://i.imgflip.com/9r9mu1.jpg",
-     "page": "https://imgflip.com/meme/589994713",
-     "license": null,
-     "note": "Tinh tinh lông xanh trong vỏ chuối bóc, nền rừng, ảnh gốc 1000px.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Bankrupt_computer_store_02.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bankrupt_computer_store_02.jpg",
+     "license": "CC BY-SA 2.0",
+     "note": "Cửa hàng máy tính phá sản dán giấy đóng cửa, minh hoạ \"phá sản\".",
      "seen": true,
      "context": null,
-     "width": 1000,
-     "height": 936,
+     "width": 808,
+     "height": 1054,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 173614,
+     "dupOf": null
+    },
+    {
+     "file": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Bike_on_a_snowy_street_in_Quebec_City_at_night.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Bike_on_a_snowy_street_in_Quebec_City_at_night.jpg",
+     "license": "CC0",
+     "note": "Phố đêm tuyết phủ ở Quebec, minh hoạ \"trời lạnh rồi\".",
+     "seen": true,
+     "context": null,
+     "width": 7728,
+     "height": 5162,
      "lowRes": false,
      "quality": 90,
-     "bytes": 57090,
+     "bytes": 89556,
      "dupOf": null
     }
    ],
@@ -1745,36 +2893,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Voi thân xương rồng đi dép sandal.",
+   "origin": "Trope \"tổng tài giấu thân phận\"",
    "candidates": [
     {
      "file": "tong-tai-giau-than-phan-1.webp",
-     "url": "https://i.imgflip.com/9r9md1.jpg",
-     "page": "https://imgflip.com/meme/589994101",
-     "license": null,
-     "note": "Voi xương rồng mang dép trên sa mạc, có đồng hồ bay — ảnh gốc.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Undercover_Boss_logo.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Undercover_Boss_logo.jpg",
+     "license": "Public domain",
+     "note": "Logo chương trình \"Undercover Boss\" (sếp lớn giấu thân phận), đúng tinh thần trope.",
      "seen": true,
      "context": null,
-     "width": 640,
-     "height": 640,
+     "width": 476,
+     "height": 225,
      "lowRes": true,
      "quality": 90,
-     "bytes": 42712,
-     "dupOf": null
-    },
-    {
-     "file": "tong-tai-giau-than-phan-2.webp",
-     "url": "https://i.imgflip.com/a2m0k1.png",
-     "page": "https://imgflip.com/meme/609048145",
-     "license": null,
-     "note": "Bản tách nền đen, lớn hơn.",
-     "seen": true,
-     "context": null,
-     "width": 846,
-     "height": 1042,
-     "lowRes": false,
-     "quality": 90,
-     "bytes": 77154,
+     "bytes": 8268,
      "dupOf": null
     }
    ],
@@ -1794,36 +2927,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Khỉ vòi mũi thân cây với bàn chân người to.",
+   "origin": "Cảnh mẹ chồng đưa séc trong phim Hoa ngữ",
    "candidates": [
     {
      "file": "me-chong-cam-nam-ty-roi-xa-con-trai-toi-1.webp",
-     "url": "https://i.imgflip.com/9r9mr5.jpg",
-     "page": "https://imgflip.com/meme/589994609",
-     "license": null,
-     "note": "Sinh vật cây rêu mặt khỉ vòi, bàn chân người to, giữa rừng, ảnh gốc 1080px.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Deutsche_Bank_Cheque_%2812966830924%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Deutsche_Bank_Cheque_(12966830924).jpg",
+     "license": "No restrictions",
+     "note": "Tờ séc Deutsche Bank cổ (1909), minh hoạ cảnh mẹ chồng đưa séc.",
      "seen": true,
      "context": null,
-     "width": 1080,
-     "height": 1074,
-     "lowRes": false,
+     "width": 720,
+     "height": 392,
+     "lowRes": true,
      "quality": 90,
-     "bytes": 144696,
-     "dupOf": null
-    },
-    {
-     "file": "me-chong-cam-nam-ty-roi-xa-con-trai-toi-2.webp",
-     "url": "https://i.imgflip.com/a2m15f.png",
-     "page": "https://imgflip.com/meme/609048915",
-     "license": null,
-     "note": "Bản tách nền đen.",
-     "seen": true,
-     "context": null,
-     "width": 1219,
-     "height": 1601,
-     "lowRes": false,
-     "quality": 90,
-     "bytes": 129546,
+     "bytes": 58676,
      "dupOf": null
     }
    ],
@@ -1843,21 +2961,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Ếch mình lốp xe chân người.",
+   "origin": "Trope \"bạch nguyệt quang\" (mối tình đầu không quên)",
    "candidates": [
     {
      "file": "bach-nguyet-quang-1.webp",
-     "url": "https://i.imgflip.com/9r9mlg.jpg",
-     "page": "https://imgflip.com/meme/589994404",
-     "license": null,
-     "note": "Ếch thân lốp xe với chân người đi trên phố, ảnh gốc.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sun_and_moon_2_-_Full_moon_in_the_night_sky.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Sun_and_moon_2_-_Full_moon_in_the_night_sky.jpg",
+     "license": "CC BY 4.0",
+     "note": "Trăng tròn sáng trên nền trời đêm, minh hoạ \"bạch nguyệt quang\".",
      "seen": true,
      "context": null,
-     "width": 1078,
-     "height": 1074,
+     "width": 4147,
+     "height": 2932,
      "lowRes": false,
      "quality": 90,
-     "bytes": 101614,
+     "bytes": 5448,
      "dupOf": null
     }
    ],
@@ -1879,21 +2997,36 @@
      "lat-keo"
     ]
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Lạc đà thân tủ lạnh đi giày.",
+   "origin": "Phim ngắn \"trùng sinh\"",
    "candidates": [
     {
      "file": "nu-chinh-trung-sinh-1.webp",
-     "url": "https://i.imgflip.com/a2lve8.png",
-     "page": "https://imgflip.com/meme/609041456",
-     "license": null,
-     "note": "Lạc đà có thân là tủ lạnh, đi giày da, nền đen.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Artists_of_Abraham_Lincoln_portraits_%281893%29_%2814774845131%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Artists_of_Abraham_Lincoln_portraits_(1893)_(14774845131).jpg",
+     "license": "No restrictions",
+     "note": "Tranh phượng hoàng tung cánh trong lửa (sách 1893), minh hoạ \"trùng sinh\".",
      "seen": true,
      "context": null,
-     "width": 519,
-     "height": 691,
-     "lowRes": true,
+     "width": 2819,
+     "height": 2342,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 40820,
+     "bytes": 171006,
+     "dupOf": null
+    },
+    {
+     "file": "nu-chinh-trung-sinh-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Wooden_hourglass_3.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Wooden_hourglass_3.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Đồng hồ cát gỗ, minh hoạ quay ngược thời gian.",
+     "seen": true,
+     "context": null,
+     "width": 967,
+     "height": 1959,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 91364,
      "dupOf": null
     }
    ],
@@ -1913,21 +3046,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Nhân vật Italian brainrot (ảnh AI, lan trên TikTok đầu 2025). Tôm thân mèo (Trippi Troppi).",
+   "origin": "Trope \"cô dâu thế thân\"",
    "candidates": [
     {
      "file": "co-dau-the-than-1.webp",
-     "url": "https://i.imgflip.com/9vcll5.png",
-     "page": "https://imgflip.com/meme/596851529",
-     "license": null,
-     "note": "Tôm có đầu mèo dưới nước — đúng 'tôm đầu mèo' của lá. Lưu ý template 589342970 tên 'trippi troppi' lại là cá-gấu (nhân vật khác).",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Mannequin_wearing_a_wedding_dress_%281561525%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mannequin_wearing_a_wedding_dress_(1561525).jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ma-nơ-canh mặc váy cưới và khăn voan (ảnh trắng đen), cô dâu không lộ mặt thật, hợp ý \"thế thân\".",
      "seen": true,
      "context": null,
-     "width": 360,
-     "height": 349,
-     "lowRes": true,
+     "width": 1200,
+     "height": 1822,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 19702,
+     "bytes": 163056,
      "dupOf": null
     }
    ],
@@ -1947,21 +3080,21 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; dùng ảnh minh hoạ bánh mì.",
+   "origin": "Trope \"cưới hợp đồng\"",
    "candidates": [
     {
      "file": "hop-dong-hon-nhan-mot-nam-1.webp",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/B%C3%A1nh_m%C3%AC.jpg",
-     "page": "https://commons.wikimedia.org/wiki/File:Bánh_mì.jpg",
-     "license": "CC BY-SA 2.0",
-     "note": "Ổ bánh mì Việt Nam — ảnh khái niệm để vẽ lại thành bánh mì tên lửa.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/George_Sheridan_Knowles_Signing_the_marriage_contract_1905.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:George_Sheridan_Knowles_Signing_the_marriage_contract_1905.jpg",
+     "license": "Public domain",
+     "note": "Tranh \"Signing the marriage contract\" của George Sheridan Knowles (1905), cảnh ký hợp đồng hôn nhân.",
      "seen": true,
      "context": null,
-     "width": 2560,
-     "height": 1920,
+     "width": 3282,
+     "height": 1952,
      "lowRes": false,
      "quality": 90,
-     "bytes": 113288,
+     "bytes": 140038,
      "dupOf": null
     }
    ],
@@ -1981,25 +3114,9 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Lá sáng tác 'brainrot Việt', không có meme gốc; ảnh minh hoạ cá rô đồng.",
-   "candidates": [
-    {
-     "file": "the-den-khong-han-muc-1.webp",
-     "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/A_testudineus.jpg",
-     "page": "https://commons.wikimedia.org/wiki/File:A_testudineus.jpg",
-     "license": "CC BY 3.0",
-     "note": "Cá rô đồng (Anabas testudineus) — ảnh khái niệm.",
-     "seen": true,
-     "context": null,
-     "width": 1500,
-     "height": 679,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 73578,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "origin": "Thẻ đen của tổng tài",
+   "candidates": [],
+   "skip": "ảnh thẻ in tên chủ thẻ cá nhân",
    "failed": []
   },
   {
@@ -2015,10 +3132,31 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Khái niệm: nhân vật brainrot do AI tạo.",
-   "candidates": [],
-   "skip": "Khái niệm chung, không có ảnh meme riêng; nên dùng lại ảnh các nhân vật brainrot (vd Tung Tung Sahur) hoặc vẽ.",
-   "failed": []
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tap-doan-da-quoc-gia-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Landmark_81_in_2021.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Landmark_81_in_2021.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Toà Landmark 81 (TP.HCM) năm 2021, minh hoạ tập đoàn lớn.",
+     "seen": true,
+     "context": null,
+     "width": 1060,
+     "height": 1884,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 136500,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": [
+    {
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Suzlon_One_Earth_Global_Corporate_Headquarters_by_Christopher_Charles_Benninger.tif",
+     "error": "quá lớn"
+    }
+   ]
   },
   {
    "id": "ky-sec",
@@ -2033,22 +3171,22 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Tác giả Tung Tung Tung Sahur nói đã tạo nhân vật bằng 7 câu prompt trong 15 phút (NPR 08/2026).",
+   "origin": "\"Muốn bao nhiêu, cứ điền vào\"",
    "candidates": [
     {
      "file": "ky-sec-1.webp",
-     "url": "https://i.imgflip.com/9nkemr.jpg",
-     "page": "https://imgflip.com/meme/583778835",
-     "license": null,
-     "note": "Ảnh gốc Tung Tung Tung Sahur — nhân vật được nói đến trong câu chuyện 7 câu prompt.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Enzo_Ferrari_signed_cheque_1970-01-21_Museo_Ferrari.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Enzo_Ferrari_signed_cheque_1970-01-21_Museo_Ferrari.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Tờ séc có chữ ký của Enzo Ferrari (1970), trưng bày ở Museo Ferrari.",
      "seen": true,
      "context": null,
-     "width": 542,
-     "height": 511,
-     "lowRes": true,
+     "width": 3840,
+     "height": 2560,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 32246,
-     "dupOf": "tai-xe-rieng"
+     "bytes": 72046,
+     "dupOf": null
     }
    ],
    "skip": null,
@@ -2067,22 +3205,22 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Trend gọi tên nhân vật lặp lại (vd 'Tung tung tung… sahur').",
+   "origin": "Tổng tài thu mua công ty đối thủ",
    "candidates": [
     {
      "file": "thu-mua-cong-ty-1.webp",
-     "url": "https://i.imgflip.com/9p82jm.jpg",
-     "page": "https://imgflip.com/meme/586562530",
-     "license": null,
-     "note": "Tralalero Tralala — tên lặp âm điển hình của trend đọc tên; ảnh minh hoạ (không có ảnh riêng cho trend).",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Business_man_and_woman_handshake_in_work_office.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Business_man_and_woman_handshake_in_work_office.jpg",
+     "license": "CC BY 2.0",
+     "note": "Hai bàn tay bắt nhau trong văn phòng (không lộ mặt), minh hoạ chốt thương vụ thu mua.",
      "seen": true,
      "context": null,
-     "width": 516,
-     "height": 516,
-     "lowRes": true,
+     "width": 4000,
+     "height": 2667,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 31826,
-     "dupOf": "quan-gia-lau-roi-thieu-gia-khong-cuoi"
+     "bytes": 32604,
+     "dupOf": null
     }
    ],
    "skip": null,
@@ -2101,36 +3239,21 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": "Cử chỉ chụm tay 'ma che vuoi?' của người Ý, gắn với meme Ý.",
+   "origin": "Câu 莫欺少年穷 trong truyện \"nghèo lật kèo\"",
    "candidates": [
     {
      "file": "dung-khinh-thieu-nien-ngheo-1.webp",
-     "url": "https://i.imgflip.com/20mbw9.jpg",
-     "page": "https://imgflip.com/meme/121974201",
-     "license": null,
-     "note": "Bàn tay chụm ngón kiểu Ý, ảnh đen trắng nền trắng, không lộ mặt.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Chinese_Brush_for_Writing_Calligraphy.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Chinese_Brush_for_Writing_Calligraphy.jpg",
+     "license": "CC BY 2.0",
+     "note": "Bút lông thư pháp Trung Hoa trên giá, minh hoạ câu thư pháp 莫欺少年穷.",
      "seen": true,
      "context": null,
-     "width": 510,
-     "height": 543,
-     "lowRes": true,
+     "width": 4592,
+     "height": 2576,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 22944,
-     "dupOf": null
-    },
-    {
-     "file": "dung-khinh-thieu-nien-ngheo-2.webp",
-     "url": "https://i.imgflip.com/2hwz5v.jpg",
-     "page": "https://imgflip.com/meme/151024387",
-     "license": null,
-     "note": "Kronk (Emperor's New Groove) làm cử chỉ 'chef's kiss' — biến thể, ít khớp hơn.",
-     "seen": true,
-     "context": null,
-     "width": 600,
-     "height": 600,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 19834,
+     "bytes": 111070,
      "dupOf": null
     }
    ],
@@ -2150,9 +3273,25 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": "Video brainrot lan nhờ thuật toán TikTok.",
-   "candidates": [],
-   "skip": "Khái niệm trừu tượng (thuật toán TikTok), không có ảnh meme; logo TikTok là nhãn hiệu, không nên dùng.",
+   "origin": "Cảnh tát giữa tiệc trong phim ngắn",
+   "candidates": [
+    {
+     "file": "cai-tat-giua-tiec-dinh-hon-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Champagne.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Champagne.jpg",
+     "license": "Public domain",
+     "note": "Ly sâm panh trên bàn tiệc, minh hoạ bữa tiệc đính hôn.",
+     "seen": true,
+     "context": null,
+     "width": 768,
+     "height": 1024,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 165854,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -2168,21 +3307,21 @@
     "kind": "trap",
     "tags": []
    },
-   "origin": "Gen Alpha 'nhiễm' từ lóng brainrot.",
+   "origin": "Trope \"phong sát\" (tổng tài cấm cửa đối thủ khỏi ngành)",
    "candidates": [
     {
      "file": "phong-sat-1.webp",
-     "url": "https://i.imgflip.com/98a1eq.jpg",
-     "page": "https://imgflip.com/meme/558100898",
-     "license": null,
-     "note": "Nam châm tủ lạnh ghép chữ 'Fanum tax, Ohio, Rizz, Skibidi, Sigma, Brain rot…' — minh hoạ từ lóng brainrot lan vào nhà; ảnh nhỏ 299px, không có người.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/NTK_prohibition_signs.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:NTK_prohibition_signs.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Dãy biển cấm hình tròn đỏ gạch chéo (thư viện NTK Praha), minh hoạ \"cấm cửa / phong sát\".",
      "seen": true,
      "context": null,
-     "width": 299,
-     "height": 168,
-     "lowRes": true,
+     "width": 2405,
+     "height": 1692,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 12408,
+     "bytes": 60054,
      "dupOf": null
     }
    ],
@@ -2202,9 +3341,40 @@
     "kind": "spell",
     "tags": []
    },
-   "origin": "Nỗi lo của phụ huynh về trẻ hét tên nhân vật brainrot.",
-   "candidates": [],
-   "skip": "Các ảnh meme tìm được ('Gen alpha kid going berserk', 'Aggressive iPad kid') đều là trẻ em thật không nổi tiếng — bỏ theo quy tắc.",
+   "origin": "Trope \"hôn ước từ nhỏ\"",
+   "candidates": [
+    {
+     "file": "hon-uoc-tu-nho-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Trau_cau_%28Vietnam%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Trau_cau_(Vietnam).JPG",
+     "license": "Public domain",
+     "note": "Mâm trầu cau sính lễ trong đám hỏi Việt Nam, minh hoạ hôn ước.",
+     "seen": true,
+     "context": null,
+     "width": 1664,
+     "height": 2496,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 248122,
+     "dupOf": null
+    },
+    {
+     "file": "hon-uoc-tu-nho-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Vintage_diamond_engagement_ring.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_diamond_engagement_ring.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Nhẫn đính hôn kim cương cổ.",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 43616,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -2220,9 +3390,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Lá ghép Tralalero Tralala + Bombardiro Crocodilo.",
-   "candidates": [],
-   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc (tralalero-tralala, bombardiro-crocodilo) để vẽ hợp thể.",
+   "origin": null,
+   "candidates": [
+    {
+     "file": "hoi-dong-quan-tri-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Tables_in_a_boardroom_%28Unsplash%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Tables_in_a_boardroom_(Unsplash).jpg",
+     "license": "CC0",
+     "note": "Phòng họp hội đồng trống với bàn dài và ghế đen.",
+     "seen": true,
+     "context": null,
+     "width": 5586,
+     "height": 3724,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 62186,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -2238,9 +3424,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Lá ghép Tung Tung Tung Sahur + Ballerina Cappuccina.",
-   "candidates": [],
-   "skip": "Không có ảnh gốc cho bản ghép; dùng ảnh 2 lá gốc để vẽ hợp thể.",
+   "origin": "\"Bá đạo tổng tài\"",
+   "candidates": [
+    {
+     "file": "ba-dao-tong-tai-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Mr._Harding%27s_desk_in_the_executive_office_LCCN2002713194.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Mr._Harding%27s_desk_in_the_executive_office_LCCN2002713194.jpg",
+     "license": "Public domain",
+     "note": "Bàn làm việc trong phòng điều hành (ảnh tư liệu Library of Congress), minh hoạ ghế quyền lực tổng tài.",
+     "seen": true,
+     "context": null,
+     "width": 4096,
+     "height": 3252,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 56744,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -2256,9 +3458,25 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Video 'Brainrot tổng hợp' gom nhiều nhân vật.",
-   "candidates": [],
-   "skip": "Không tìm được ảnh tổng hợp sạch (chỉ có ảnh dải dọc của Hội Đồng); dùng ghép từ ảnh các lá gốc.",
+   "origin": "Kết phim ngôn tình",
+   "candidates": [
+    {
+     "file": "cap-doi-ngon-tinh-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Couple_in_sunset_07.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Couple_in_sunset_07.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Bóng một cặp đôi trên đồng cỏ lúc hoàng hôn (chỉ thấy bóng), cảnh kết ngôn tình.",
+     "seen": true,
+     "context": null,
+     "width": 3840,
+     "height": 2560,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 51252,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   },
   {
@@ -2274,21 +3492,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Danh sách ~39 nhân vật Italian brainrot (The Tab 04/2025).",
+   "origin": null,
    "candidates": [
     {
      "file": "tro-ly-dac-biet-1.webp",
-     "url": "https://i.imgflip.com/a7e5co.jpg",
-     "page": "https://imgflip.com/meme/617079192",
-     "license": null,
-     "note": "Template 'steal a brainrot commons': dải dọc ghép nhiều nhân vật brainrot (Noobini, Tung Tung, Boneca…). Dải 500x5285, cần cắt/ghép lại.",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Skilcraft_items.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Skilcraft_items.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Bìa kẹp hồ sơ với bút, minh hoạ trợ lý.",
      "seen": true,
      "context": null,
-     "width": 500,
-     "height": 5285,
-     "lowRes": true,
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 54364,
+     "bytes": 111628,
      "dupOf": null
     }
    ],
@@ -2308,21 +3526,21 @@
     "kind": "monster",
     "tags": []
    },
-   "origin": "Chimpanzini Bananini (bản 'siêu cấp').",
+   "origin": "Trope \"truy thê hoả táng tràng\" (theo đuổi lại vợ cũ sau khi hối hận)",
    "candidates": [
     {
      "file": "truy-the-hoa-tang-trang-1.webp",
-     "url": "https://i.imgflip.com/a2m0b0.png",
-     "page": "https://imgflip.com/meme/609047820",
-     "license": null,
-     "note": "Chimpanzini Bananini bản tách nền đen (khác ảnh lá chimpanzini-bananini).",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Crimson_Bouquet_%2850703702043%29.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Crimson_Bouquet_(50703702043).jpg",
+     "license": "CC BY 2.0",
+     "note": "Bó hồng đỏ thắm (Crimson Bouquet), minh hoạ cầm hoa theo đuổi lại vợ cũ.",
      "seen": true,
      "context": null,
-     "width": 306,
-     "height": 376,
-     "lowRes": true,
+     "width": 6240,
+     "height": 4182,
+     "lowRes": false,
      "quality": 90,
-     "bytes": 27794,
+     "bytes": 48848,
      "dupOf": null
     }
    ],
