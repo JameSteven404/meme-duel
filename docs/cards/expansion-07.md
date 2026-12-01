@@ -32,7 +32,7 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 |---|---|---|---|---|---|
 | MX1 | Hí Anh Em | Q | L3 1000/1000 | Khi được triệu hồi thường: thêm 1 "Phòng Stream Của Tộc Trưởng" từ bộ lên tay. Nếu bạn bỏ qua Battle Phase lượt này ("hôm nay không live"), bốc thêm 1 lá. | Câu báo không lên sóng "Hí anh em" [S1] |
 | MX2 | Alo Vũ Hả Vũ? | Q | L4 1500/1200 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mixi từ 4 sao trở xuống từ tay ("gọi đồng đội"). | Ảnh cầm điện thoại "Alo Vũ hả Vũ": https://www.pinterest.com/pin/898960775640579694/ · ảnh gọi điện: https://www.pinterest.com/pin/1074882636078769328/ |
-| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 3 Donate (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
+| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 2 Donate (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
 | MX4 | Tưởng Thế Là Kinh À | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ triệu hồi một quái có từ 2000 ATK trở lên, lá này +800 ATK tới hết lượt kế tiếp. | Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ |
 | MX5 | Mày Tới Số Rồi À!!! | Phép Trang bị | — | Chỉ trang bị cho quái Mixi: +700 ATK ("cây chổi"). Khi quái được trang bị phá một quái của đối thủ trong chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ. | Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ |
 | MX6 | Ném Dép | Phép Nhanh | — | Chọn 1 quái của đối thủ: -1000 ATK tới hết lượt. Nếu bạn có từ 3 Donate trở lên, có thể bỏ 3 Donate để loại bỏ quái đó. | Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ |
@@ -117,7 +117,7 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 Lối chơi gộp hai nghĩa: **tặng kẹo cho đối thủ rồi cho kẹo "phát nổ"**, và **thả thính để ghép đôi**.
 
 **Lối chơi:**
-- **Token Kẹo** (L1 0/0, Ánh sáng, tag `banh-keo`) được triệu hồi **sang sân đối thủ**. Token chiếm ô của họ. Khi token rời sân, đối thủ bị "sâu răng" (mất LP).
+- **Token Kẹo** (L1 0/0, Ánh sáng, tag `banh-keo`) được triệu hồi **sang sân đối thủ**. **Luật hệ:** đối thủ điều khiển tối đa 3 Token Kẹo; token vượt quá thì không được triệu hồi. Token chiếm ô của họ. Khi token rời sân, đối thủ bị "sâu răng" (mất LP).
 - **Counter Thính** đặt lên quái đối thủ ("thả thính"). Quái đã "dính thính" được dùng làm **nguyên liệu Dung hợp của bạn**. Đó là cách ghép đôi bằng phép "Hẹn Hò".
 - Khi bạn có quái Fusion Ngọt ("cặp đôi"), đối thủ "ăn cẩu lương": mất LP theo số quái họ có.
 
@@ -137,21 +137,21 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 | NG7 | Cẩu Độc Thân | Q · **Tag:** `ca-khia` | L3 1200/1000 | Nếu đối thủ điều khiển quái Fusion mà bạn thì không: lá này +1000 ATK. Lá này cũng là quái Cà Khịa. **Liên kết Ngọt × Cà Khịa** (vừa là lá khắc chế chính hệ Ngọt). | Cách tự gọi vui "cẩu độc thân" [N4] · board meme cẩu lương: https://www.pinterest.com/chamhoihiuman/c%E1%BA%A9u-l%C6%B0%C6%A1ng-/ |
 | NG8 | Ăn Cơm Chó | Phép Thường | — | Phá 1 Token Kẹo trên sân đối thủ: đối thủ mất 500 LP, rồi bạn bốc 1 lá. | Thành ngữ mạng "ăn cơm chó" [N4] |
 | NG9 | Sâu Răng | Bẫy Duy trì | — | Mỗi khi một Token Kẹo rời sân đối thủ (bị tế, làm nguyên liệu, bị phá hay bị trả về): đối thủ mất 500 LP. | Ăn kẹo nhiều thì sâu răng [KĐ] |
-| NG10 | Kẹo Này Không Rút Ra Được Đâu | Phép Duy trì | — | Token Kẹo trên sân đối thủ không thể bị tế, không thể làm nguyên liệu và không bị phá bởi hiệu ứng của đối thủ ("kẹo dính chặt"). | Câu đùa "Kẹo này không rút ra được đâu" [N6] |
+| NG10 | Kẹo Này Không Rút Ra Được Đâu | Phép Duy trì | — | Token Kẹo trên sân đối thủ không thể bị tế và không thể làm nguyên liệu ("kẹo dính chặt"). | Câu đùa "Kẹo này không rút ra được đâu" [N6] |
 | NG11 | Gấu Mèo Rửa Kẹo Bông | Phép Nhanh | — | Loại bỏ 1 Token Kẹo hoặc 1 quái có counter Thính trên sân đối thủ ("rửa một cái là tan mất"). | Meme gấu mèo rửa kẹo bông gòn tan biến [KĐ] |
-| NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Bẫy Thường | — | Khi đối thủ triệu hồi một quái từ 2 sao trở xuống: chiếm quyền điều khiển quái đó. | Thành ngữ "dễ như lấy kẹo của trẻ con" [KĐ] |
+| NG12 | Dễ Như Lấy Kẹo Của Trẻ Con | Bẫy Thường | — | Khi đối thủ triệu hồi một quái từ 4 sao trở xuống: chiếm quyền điều khiển quái đó. | Thành ngữ "dễ như lấy kẹo của trẻ con" [KĐ] |
 | NG13 | Trà Sữa Full Topping | Phép Trang bị `banh-keo` | — | Quái được trang bị +500 ATK. Khi lá này rời sân: hồi 500 LP. | Văn hoá trà sữa của giới trẻ [KĐ] |
 | NG14 | Sweet! Delicious! Divine! | Phép Thường | — | Chỉ dùng nếu bạn đã kích hoạt từ 2 lá `banh-keo` trở lên ở lượt này ("combo"): bốc 2 lá. | Câu khen combo trong game xếp kẹo nổi tiếng [KĐ] |
 | NG15 | Sugar Rush | Phép Nhanh | — | Tới hết lượt, mọi quái Ngọt +700 ATK. Ở End Phase, chúng đổi sang thế thủ ("tụt đường"). | "Sugar rush" sau khi ăn đồ ngọt [KĐ] |
 | NG16 | Ồ, Kể Tôi Nghe Thêm Đi | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng tìm bài: triệu hồi 2 Token Kẹo sang sân đối thủ ("cười mỉa trao kẹo"). | Meme "Condescending Wonka" (ông chủ xưởng kẹo cười mỉa) [KĐ] |
 | NG17 | Crush | Q | L4 1700/1000 | Khi lá này được dùng làm nguyên liệu Dung hợp: bốc 1 lá. | "Thả thính crush" [N3] |
 | NG18 | Quà Tặng Ngọt Ngào | Q `banh-keo` | L2 0/1000 | Có thể triệu hồi đặc biệt lá này từ tay **sang sân đối thủ** ở thế thủ. Khi lá này bị phá khi đang trên sân đối thủ: đối thủ mất 1000 LP ("kẹo bọc đường"). | Kiểu tặng quà "ngọt" mà có bẫy [KĐ] |
-| NG19 | Hẹn Hò | Phép Dung hợp | — | Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn, và/hoặc quái có counter Thính, hoặc Token Kẹo, trên sân đối thủ. | Ghép đôi sau khi "dính thính" [N3] |
+| NG19 | Hẹn Hò | Phép Dung hợp | — | Bỏ 1 lá (chi phí). Gọi 1 quái Fusion Ngọt bằng nguyên liệu từ tay hoặc sân của bạn, và/hoặc quái có counter Thính, hoặc Token Kẹo, trên sân đối thủ. | Ghép đôi sau khi "dính thính" [N3] |
 | NG20 | Chia Bánh Cho Bạn Nhỏ | Phép Thường · **Tag:** `chiikawa` | — | Thêm 1 quái `ngot` hoặc `chiikawa` từ 2 sao trở xuống từ bộ lên tay. **Liên kết Ngọt × Chiikawa** (hệ của phiên card-expansion-2). | Chủ đề "đồ ngọt dễ thương" chung với Chiikawa [KĐ] |
 | **NG-E1** | Cặp Đôi Rải Cẩu Lương | Fusion L6 | 2300/2000 | 1 quái Ngọt + 1 quái có counter Thính. Khi được Fusion Summon: đối thủ mất 300 LP cho mỗi quái họ điều khiển. | "Cặp đôi rải cẩu lương" [N4] |
-| **NG-E2** | Crush Đổ Rồi | Fusion L5 | 2100/1700 | "Crush" + 1 quái. Khi trên sân đối thủ có Token Kẹo, đối thủ không thể chọn lá này làm mục tiêu tấn công. | "Crush đổ", thả thính thành công [N3] |
+| **NG-E2** | Crush Đổ Rồi | Fusion L5 | 2400/1800 | "Crush" + 1 quái. Khi trên sân đối thủ có Token Kẹo, đối thủ không thể chọn lá này làm mục tiêu tấn công. | "Crush đổ", thả thính thành công [N3] |
 | **NG-E3** | Vua Kẹo | Fusion L8 | 2600/2200 | 2+ quái Ngọt. Lá này +300 ATK cho mỗi Token Kẹo trên sân đối thủ. 1 lần/lượt: phá mọi Token Kẹo trên sân đối thủ; mỗi token gây 400 sát thương. | Xưởng kẹo, vua kẹo [KĐ] |
-| **NG-E4** | Kẹo Bông Khổng Lồ | Fusion L7 | 2500/2500 | 1 quái `banh-keo` + 1 Token Kẹo. Không bị phá bởi chiến đấu. Khi bị phá bởi hiệu ứng: triệu hồi 3 Token Kẹo sang sân đối thủ. | Kẹo bông gòn [KĐ] |
+| **NG-E4** | Kẹo Bông Khổng Lồ | Fusion L7 | 1500/1500 | 1 quái `banh-keo` + 1 Token Kẹo. Khi bị phá bởi hiệu ứng: triệu hồi 3 Token Kẹo sang sân đối thủ. | Kẹo bông gòn [KĐ] |
 | **NG-E5** | Hũ Thính Vạn Năng | Fusion L4 | 1600/1600 | "Kẹo Con" + 1 quái. Khi được Fusion Summon: đặt 1 counter Thính lên mỗi quái mặt ngửa của đối thủ. | "Thả thính" [N3] |
 
 **Nguồn hệ Ngọt:**
@@ -169,7 +169,7 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 ---
 
 ## Lá mình lo bị quá mạnh
-- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 3 Donate.
+- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 2 Donate.
 - **CKG12:** vô hiệu và phá mọi lần triệu hồi Extra Deck.
 - **CKG-E5 + CKG1/CKG6:** hút LP liên tục, rồi mỗi lượt tháo 1 nguyên liệu để đánh thẳng.
 - **NG9 Sâu Răng + NG1/NG18/NG16:** token rời sân là đối thủ mất LP; đối thủ khó gỡ token mà không bị phạt.

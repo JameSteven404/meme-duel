@@ -45,7 +45,7 @@ Khác Lật Kèo (Pendulum phản đòn khi đang thua): VTuber sống nhờ đ�
 | VT19 | Heart Heart Heart | Phép Thường | — | Hồi 300 LP cho mỗi quái VTuber bạn điều khiển. | Tật nói "heart heart heart…" của Neuro-sama [V4] |
 | VT20 | Con Rùa Lập Trình | Q | L2 500/1500 | Khi "Neuro-sama" của bạn bị phá: triệu hồi đặc biệt nó từ mộ ("sửa code"). | Avatar con rùa của người tạo Neuro-sama [V5] |
 | VT21 | Cover Bài Vocaloid | Phép Thường · **Tag:** `vocaloid` | — | Thêm 1 lá `vocaloid` hoặc 1 quái VTuber từ bộ lên tay. **Liên kết VTuber × Vocaloid** (hệ của phiên card-expansion-2). | VTuber hát cover bài Vocaloid trong karaoke stream [KĐ] |
-| VT22 | Unicorn | Bẫy Phản | — | Khi đối thủ triệu hồi một quái Fusion, hoặc dùng quái có counter Thính làm nguyên liệu: vô hiệu việc đó ("fan unicorn phản đối"). **Lá đối đầu hệ Ngọt.** | Meme fan "unicorn" trong cộng đồng VTuber [KĐ] |
+| VT22 | Unicorn | Bẫy Phản | — | Bỏ 2 Stream (chi phí). Khi đối thủ triệu hồi một quái Fusion, hoặc dùng quái có counter Thính làm nguyên liệu: vô hiệu việc đó ("fan unicorn phản đối"). **Lá đối đầu hệ Ngọt.** | Meme fan "unicorn" trong cộng đồng VTuber [KĐ] |
 | **VT-E1** | Holo Collab Lớn | Link-3 | 2300 ←↓→ | 2+ quái VTuber khác tên. Khi được Link Summon: đặt 3 Stream. Quái VTuber ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng. | Collab nhiều thành viên [V1] |
 | **VT-E2** | Superchat Đỏ | Link-2 | 1500 ↙↘ | 2 quái, có ít nhất 1 quái VTuber. 1 lần/lượt: bỏ 3 Stream để bốc 2 lá. | Superchat mức cao nhất [KĐ] |
 | **VT-E3** | Đội 3D Live | Link-4 | 3000 ↖↗↙↘ | 3+ quái VTuber. Khi được Link Summon: Pendulum Summon ngay 1 lần (ngoài lượt thông thường). Không bị ảnh hưởng bởi hiệu ứng của Bẫy. | Concert 3D [KĐ] |
