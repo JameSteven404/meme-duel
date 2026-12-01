@@ -13,7 +13,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **77 lá**
 
 **Về người thật:** Độ Mixi và các thành viên CKG là streamer nổi tiếng. Theo CONTRIBUTING, lá chỉ đùa vào câu nói và khoảnh khắc đã thành meme trên stream, không bịa chuyện xấu. Không làm lá về các "lùm xùm" giữa thành viên (ví dụ chuyện tiền điện), vì đó là tin đồn chưa xác minh. Cũng không dùng biệt danh về cơ thể.
 
-**Cách đọc:** giống các file trước. Mã id: `MX…` cho Mixi, `CK…` cho CKG, `PT28…` cho lá Pinterest (tiếp nối expansion-06). Đã tra `meme-registry.md`. Chỉ số chỉ là ước lượng; phiên balance sẽ chỉnh.
+**Cách đọc:** giống các file trước. Mã id: `MX…` cho Mixi, `CKG…` cho CKG (đổi từ `CK…` để khỏi đụng mã hệ Cà Khịa), `PT28…` cho lá Pinterest (tiếp nối expansion-06). Đã tra `meme-registry.md`. Chỉ số chỉ là ước lượng; phiên balance sẽ chỉnh.
 
 ---
 
@@ -32,15 +32,15 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 |---|---|---|---|---|---|
 | MX1 | Hí Anh Em | Q | L3 1000/1000 | Khi được triệu hồi thường: thêm 1 "Phòng Stream Của Tộc Trưởng" từ bộ lên tay. Nếu bạn bỏ qua Battle Phase lượt này ("hôm nay không live"), bốc thêm 1 lá. | Câu báo không lên sóng "Hí anh em" [S1] |
 | MX2 | Alo Vũ Hả Vũ? | Q | L4 1500/1200 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mixi từ 4 sao trở xuống từ tay ("gọi đồng đội"). | Ảnh cầm điện thoại "Alo Vũ hả Vũ": https://www.pinterest.com/pin/898960775640579694/ · ảnh gọi điện: https://www.pinterest.com/pin/1074882636078769328/ |
-| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
+| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy Phản | — | Bỏ 3 Donate hoặc trả 1000 LP (chi phí). Khi đối thủ triệu hồi một quái, hoặc kích hoạt hiệu ứng của quái: vô hiệu việc đó và loại bỏ lá đó ("ban"). | Câu giả vờ sợ rồi ban người đe doạ trên kênh chat [S1]: https://www.pinterest.com/pin/1017250634574711586/ |
 | MX4 | Tưởng Thế Là Kinh À | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ triệu hồi một quái có từ 2000 ATK trở lên, lá này +800 ATK tới hết lượt kế tiếp. | Ảnh chỉ tay "Tưởng thế là kinh à": https://www.pinterest.com/pin/1150036454862329227/ |
 | MX5 | Mày Tới Số Rồi À!!! | Phép Trang bị | — | Chỉ trang bị cho quái Mixi: +700 ATK ("cây chổi"). Khi quái được trang bị phá một quái của đối thủ trong chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ. | Ảnh cầm chổi "mày tới số rồi à!!!": https://www.pinterest.com/pin/1109996639431408776/ |
 | MX6 | Ném Dép | Phép Nhanh | — | Chọn 1 quái của đối thủ: -1000 ATK tới hết lượt. Nếu bạn có từ 3 Donate trở lên, có thể bỏ 3 Donate để loại bỏ quái đó. | Ảnh cầm dép "ném dép, chọi dép": https://www.pinterest.com/pin/898960775640579749/ · https://www.pinterest.com/pin/951315121271457682/ |
-| MX7 | Tộc Trưởng Say Hi | Q | L2 500/500 | Khi được triệu hồi: đặt 1 Donate. | Ảnh giơ hai ngón tay chào: https://www.pinterest.com/pin/898960775640579724/ |
+| MX7 | Tộc Trưởng Say Hi | Q | L2 800/600 | Khi được triệu hồi: đặt 1 Donate. | Ảnh giơ hai ngón tay chào: https://www.pinterest.com/pin/898960775640579724/ |
 | MX8 | Tộc Trưởng Há Hốc Mồm | Q | L3 1100/1100 | 1 lần/lượt: khi đối thủ kích hoạt một lá Bẫy, đặt 1 Donate ("chat đang dậy sóng"). | Ảnh há hốc mồm: https://www.pinterest.com/pin/898960775640579714/ |
 | MX9 | Tộc Trưởng Like Mạnh | Q | L4 1500/1300 | Mỗi lần bạn hồi LP: quái Mixi của bạn +300 ATK tới hết lượt. | Ảnh giơ ngón cái: https://www.pinterest.com/pin/898960775640579709/ |
 | MX10 | Hăm Tơ Bán Khô Gà | Phép Thường | — | Hồi 1000 LP, rồi đặt thêm 1 Donate. | Ảnh ôm hũ khô gà: https://www.pinterest.com/pin/695524736246730364/ · https://www.pinterest.com/pin/898960775640579700/ |
-| MX11 | Phòng Stream Của Tộc Trưởng | Phép Sân | — | Mỗi lần bạn hồi LP: đặt 1 Donate lên lá này (tối đa 2 lần mỗi lượt). Quái Mixi +100 ATK cho mỗi 2 Donate trên sân của bạn (tối đa +500). | Phòng stream ghế gaming quen thuộc (khái niệm chung, không dùng ảnh cụ thể) |
+| MX11 | Phòng Stream Của Tộc Trưởng | Phép Sân | — | Mỗi lần bạn hồi LP: đặt 1 Donate lên lá này (tối đa 1 lần mỗi lượt). Quái Mixi +100 ATK cho mỗi 2 Donate trên sân của bạn (tối đa +500). | Phòng stream ghế gaming quen thuộc (khái niệm chung, không dùng ảnh cụ thể) |
 | MX12 | Donate Đi Anh Em | Phép Nhanh | — | Bỏ 2 Donate: bốc 1 lá. Hoặc bỏ 4 Donate: thêm 1 quái Mixi từ bộ lên tay. | Văn hoá donate khi xem live [KĐ] |
 | MX13 | Vui Vẻ Không Quạu Nha | Phép Duy trì | — | Mỗi lượt, lần đầu bạn nhận sát thương hiệu ứng: thay vào đó bạn hồi lượng LP bằng nửa sát thương đó. | Câu cửa miệng "Vui vẻ không quạu nha" [S2] |
 | MX14 | Chúng Tôi Không Làm Gì Sai Cả | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn quái Mixi làm mục tiêu: vô hiệu hiệu ứng đó, rồi hồi 500 LP. | Câu nói được xếp vào nhóm "meme quốc dân" [S1] |
@@ -51,10 +51,10 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 | MX19 | Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi | Phép Thường · **Tag:** `sinh-vien` | — | Chọn 1: đặt 2 Tín chỉ; hoặc, nếu bạn điều khiển quái Mixi, bốc 1 lá. **Liên kết Mixi × Sinh Viên.** | Ảnh mặc áo cử nhân kèm câu khuyên học: https://www.pinterest.com/pin/807903620639435253/ |
 | MX20 | Anh Em Bộ Tộc | Phép Thường | — | Triệu hồi 2 Token "Anh Em Bộ Tộc" (L1 0/0, Đất). Token chỉ được dùng làm nguyên liệu Link cho quái Mixi. | Cách gọi cộng đồng fan "anh em Bộ Tộc" [S2] |
 | **MX-E1** | Mod Bộ Tộc | Link-1 | 800 ↓ | 1 quái Mixi. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn quái Mixi khác làm mục tiêu, bỏ 1 Donate để vô hiệu nó. | Đội mod kênh chat [KĐ] |
-| **MX-E2** | Bộ Tộc MixiGaming | Link-2 | 1500 ↙↘ | 2 quái, có ít nhất 1 quái Mixi. Khi được Link Summon: đặt 2 Donate lên lá này. | Cộng đồng "Bộ Tộc MixiGaming" [S2] |
+| **MX-E2** | Bộ Tộc MixiGaming | Link-2 | 1700 ↙↘ | 2 quái, có ít nhất 1 quái Mixi. Khi được Link Summon: đặt 2 Donate lên lá này. | Cộng đồng "Bộ Tộc MixiGaming" [S2] |
 | **MX-E3** | Mixi City | Link-3 | 2300 ←↓→ | 2+ quái, có ít nhất 1 quái Mixi. Quái Mixi ở ô mũi tên chỉ tới không bị phá bởi chiến đấu. 1 lần/lượt: bỏ 2 Donate để loại bỏ 1 Phép/Bẫy của đối thủ. | Server nhập vai Mixi City [KĐ] |
-| **MX-E4** | Tộc Trưởng | Link-4 | 2800 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Mixi. +100 ATK cho mỗi Donate trên sân của bạn. 1 lần/lượt: bỏ 3 Donate để loại bỏ 1 lá đối thủ điều khiển. | Biệt danh "Tộc Trưởng" [S2] |
-| **MX-E5** | Hí Anh Em, Hẹn Mai Live | Link-2 | 1400 ←→ | 2 quái Mixi. Khi lá này rời sân: thêm 1 quái Mixi từ mộ lên tay và đặt 1 Donate. | Câu "Hí anh em" [S1] |
+| **MX-E4** | Tộc Trưởng | Link-4 | 3000 ↖↗↙↘ | 3+ quái, có ít nhất 1 quái Link Mixi. +100 ATK cho mỗi Donate trên sân của bạn. 1 lần/lượt: bỏ 2 Donate để loại bỏ 1 lá đối thủ điều khiển. | Biệt danh "Tộc Trưởng" [S2] |
+| **MX-E5** | Hí Anh Em, Hẹn Mai Live | Link-2 | 1600 ←→ | 2 quái Mixi. Khi lá này rời sân: thêm 1 quái Mixi từ mộ lên tay và đặt 1 Donate. | Câu "Hí anh em" [S1] |
 
 ---
 
@@ -63,39 +63,39 @@ Khác Ai Hỏi (Link khoá bằng mũi tên và vô hiệu): Mixi chạy bằng 
 **Lối chơi:** băng streamer "Chicken Gang".
 - Thành viên phần lớn là quái 4 sao, chồng thành Xyz hạng 4.
 - Hệ **hút LP**: đối thủ mất LP thì bạn hồi đúng lượng đó ("đưa tiền đây").
-- Có Token **"Gà"** làm nguyên liệu Xyz.
+- Có Token **"Gà Chiên"** làm nguyên liệu Xyz.
 
 Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng hút LP và đòn tấn công trực tiếp kết liễu. Lá kết liễu là "Chiến Thắng Bữa Tối Gà".
 **Thuộc tính:** Lửa · **Tộc:** Streamer
-**Token Gà:** L4 0/0, Lửa, tộc Gà, không thể tấn công, chỉ dùng làm nguyên liệu Xyz cho quái CKG.
+**Token Gà Chiên:** L4 0/0, Lửa, tộc Gà, không thể tấn công, chỉ dùng làm nguyên liệu Xyz cho quái CKG.
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CK1 | Đưa Tiền Đây | Phép Thường | — | Đối thủ mất 500 LP, rồi bạn hồi 500 LP. Nếu bạn điều khiển "Sangtraan Phán Xét Bạn", lượng này thành 1000. | Câu "đưa tiền đây" của Sangtraan [S3] · ảnh cầm tiền "donate điii": https://www.pinterest.com/pin/1096063628062927246/ |
-| CK2 | Sangtraan Phán Xét Bạn | Q | L4 1700/1000 | Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Phép, phá nó. | https://www.pinterest.com/pin/1079949185700010137/ |
-| CK3 | Angseng | Q | L4 1300/1300 | Khi đối thủ triệu hồi một quái có từ 2500 ATK trở lên: triệu hồi đặc biệt lá này từ tay. | Ảnh ôm đầu hoảng hốt: https://www.pinterest.com/pin/924786104725279132/ |
-| CK4 | Nếu Mày Nhảy Thì Tao Nhảy | Q | L4 1500/1300 | Khi được triệu hồi: nếu bạn điều khiển quái CKG khác, triệu hồi đặc biệt 1 quái CKG 4 sao từ tay. | Câu của Remind trên stream [S3] · ảnh nhảy: https://www.pinterest.com/pin/958844576920446190/ |
-| CK5 | Remind Pikachu | Q | L4 1400/1400 | Khi lá này bị phá: thêm 1 "Lửa" hoặc "Giận Dữ" từ bộ lên tay. | Bộ đồ vàng tai thỏ trên stream: https://www.pinterest.com/pin/1103030133767348024/ |
-| CK6 | Lửa | Phép Nhanh | — | Gây 300 sát thương cho mỗi quái CKG bạn điều khiển, tối đa 1200. Bạn hồi lượng LP bằng nửa sát thương đó. | Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ |
-| CK7 | Giận Dữ | Bẫy Thường | — | Khi quái CKG của bạn bị phá: gây 800 sát thương cho đối thủ, rồi bạn hồi 400 LP. | Ảnh mặt đỏ giữa lửa "Giận dữ": https://www.pinterest.com/pin/709598485058605502/ |
-| CK8 | Absolute Freaky | Q | L4 1600/1100 | Khi được triệu hồi: đổi thế 1 quái của đối thủ. | Ảnh HK15 thè lưỡi "absolute FREAKY": https://www.pinterest.com/pin/984036587330370764/ |
-| CK9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | Phép Nhanh | — | Chỉ dùng trong Battle Phase của bạn: Xyz Summon 1 quái CKG bằng nguyên liệu trên sân ("vào thẳng nội dung"). | https://www.pinterest.com/pin/925349054713499231/ |
-| CK10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | Q · **Tag:** `toang` | L2 500/500 | Khi dùng làm nguyên liệu Xyz cho quái CKG, lá này được tính là 2 nguyên liệu 4 sao. Khi được tháo khỏi Xyz: bốc 1 lá. Lá này cũng là quái Toang. **Liên kết CKG × Toang.** | Ảnh hai khung "welp, real": https://www.pinterest.com/pin/935341416386134724/ *(khác PT22 "Giờ vô dụng": meme khác)* |
-| CK11 | I Have Two Sides | Q | L4 1400/1400 | Khi làm nguyên liệu Xyz, lá này được tính là 4 sao hoặc 8 sao, tuỳ bạn chọn. | Ảnh ghép hai mặt "I have two sides": https://www.pinterest.com/pin/984036587336973891/ |
-| CK12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy Phản | — | Khi đối thủ triệu hồi đặc biệt từ Extra Deck: vô hiệu việc triệu hồi đó và phá quái đó. Sau đó đối thủ hồi 500 LP. | https://www.pinterest.com/pin/829788300133437483/ |
-| CK13 | Đâu, Thằng Nào Chọc Đàn Em Của Tao? | Bẫy Thường | — | Khi quái CKG của bạn bị chọn làm mục tiêu tấn công: triệu hồi đặc biệt 1 quái CKG từ tay, rồi chuyển mục tiêu tấn công sang quái đó. | https://www.pinterest.com/pin/925349054711271457/ |
-| CK14 | Longaoden Shocked | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, gây 400 sát thương cho đối thủ và bạn hồi 400 LP. | https://www.pinterest.com/pin/1079949185698147034/ |
-| CK15 | Anh Long Ẩm Thực | Phép Thường | — | Hồi 800 LP. Nếu bạn điều khiển Xyz CKG, gắn lá này vào nó làm nguyên liệu thay vì gửi xuống mộ. | https://www.pinterest.com/pin/984036587335935925/ |
-| CK16 | Idol Giới Trẻ À | Phép Nhanh | — | Khi đối thủ triệu hồi quái có ATK cao nhất sân: quái đó -800 ATK tới hết lượt kế tiếp. | https://www.pinterest.com/pin/925349054713119094/ |
-| CK17 | Remind Sau Lưng Anh Kìa.. | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: triệu hồi đặc biệt 1 quái CKG từ tay ở thế thủ, rồi chuyển mục tiêu tấn công sang quái đó ("đánh lén từ sau lưng"). | https://www.pinterest.com/pin/1096063628067140855/ |
-| CK18 | Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện… | Bẫy Phản | — | Khi đối thủ kích hoạt một lá: đối thủ chọn trả lời. **"Có":** bạn bốc 1 lá. **"Không":** vô hiệu lá đó. | https://www.pinterest.com/pin/925349054711821321/ |
-| CK19 | Tư Liệu Hiếm | Phép Thường | — | Thêm 1 quái CKG từ mộ lên tay. | https://www.pinterest.com/pin/925349054712963442/ |
-| CK20 | Gà Nhà | Phép Thường | — | Triệu hồi 2 Token Gà. | Tên nhóm "Chicken Gang" [S3] |
-| **CK-E1** | Chicken Gang | Xyz R4 | 2400/2000 | 2+ quái 4 sao. 1 lần/lượt: tháo 1 nguyên liệu để đối thủ mất 500 LP, rồi bạn hồi 500 LP. | Nhóm CKG [S4] |
-| **CK-E2** | CKG But Weezer | Xyz R4 | 2500/2200 | 3 quái 4 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy của đối thủ. Nếu lá này có 4 nguyên liệu khác tên trở lên, nó không bị phá bởi hiệu ứng. | Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ |
-| **CK-E3** | Sangtraan Đại Ca | Xyz R4 | 2600/2000 | 2+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chiếm quyền điều khiển 1 quái của đối thủ có ATK thấp hơn lá này, tới End Phase. | Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ |
-| **CK-E4** | CKG Mất Chất | Xyz R2 | 1200/1200 | 2 quái 2 sao. Tháo 1 nguyên liệu: bốc 1 lá. | https://www.pinterest.com/pin/1079949185702844082/ |
-| **CK-E5** | Chiến Thắng Bữa Tối Gà | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. Nếu LP đối thủ từ 2000 trở xuống, sát thương chiến đấu lá này gây khi tấn công trực tiếp tăng gấp đôi. Tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
+| CKG1 | Đưa Tiền Đây | Phép Thường | — | Đối thủ mất 500 LP, rồi bạn hồi 500 LP. Nếu bạn điều khiển "Sangtraan Phán Xét Bạn", lượng này thành 1000. | Câu "đưa tiền đây" của Sangtraan [S3] · ảnh cầm tiền "donate điii": https://www.pinterest.com/pin/1096063628062927246/ |
+| CKG2 | Sangtraan Phán Xét Bạn | Q | L4 1700/1000 | Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Phép, phá nó. | https://www.pinterest.com/pin/1079949185700010137/ |
+| CKG3 | Angseng | Q | L4 1300/1300 | Khi đối thủ triệu hồi một quái có từ 2500 ATK trở lên: triệu hồi đặc biệt lá này từ tay. | Ảnh ôm đầu hoảng hốt: https://www.pinterest.com/pin/924786104725279132/ |
+| CKG4 | Nếu Mày Nhảy Thì Tao Nhảy | Q | L4 1500/1300 | Khi được triệu hồi: nếu bạn điều khiển quái CKG khác, triệu hồi đặc biệt 1 quái CKG 4 sao từ tay. | Câu của Remind trên stream [S3] · ảnh nhảy: https://www.pinterest.com/pin/958844576920446190/ |
+| CKG5 | Remind Pikachu | Q | L4 1400/1400 | Khi lá này bị phá: thêm 1 "Lửa" hoặc "Giận Dữ" từ bộ lên tay. | Bộ đồ vàng tai thỏ trên stream: https://www.pinterest.com/pin/1103030133767348024/ |
+| CKG6 | Lửa | Phép Nhanh | — | Gây 300 sát thương cho mỗi quái CKG bạn điều khiển, tối đa 1200. Bạn hồi lượng LP bằng nửa sát thương đó. | Ảnh đứng giữa biển lửa: https://www.pinterest.com/pin/1100496858927252891/ |
+| CKG7 | Giận Dữ | Bẫy Thường | — | Khi quái CKG của bạn bị phá: gây 800 sát thương cho đối thủ, rồi bạn hồi 400 LP. | Ảnh mặt đỏ giữa lửa "Giận dữ": https://www.pinterest.com/pin/709598485058605502/ |
+| CKG8 | Absolute Freaky | Q | L4 1600/1100 | Khi được triệu hồi: đổi thế 1 quái của đối thủ. | Ảnh HK15 thè lưỡi "absolute FREAKY": https://www.pinterest.com/pin/984036587330370764/ |
+| CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | Phép Nhanh | — | Chỉ dùng trong Battle Phase của bạn: Xyz Summon 1 quái CKG bằng nguyên liệu trên sân ("vào thẳng nội dung"). | https://www.pinterest.com/pin/925349054713499231/ |
+| CKG10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | Q · **Tag:** `toang` | L2 500/500 | Khi dùng làm nguyên liệu Xyz cho quái CKG, lá này được tính là 2 nguyên liệu 4 sao. Lá này cũng là quái Toang. **Liên kết CKG × Toang.** | Ảnh hai khung "welp, real": https://www.pinterest.com/pin/935341416386134724/ *(khác PT22 "Giờ vô dụng": meme khác)* |
+| CKG11 | I Have Two Sides | Q | L4 1400/1400 | Khi làm nguyên liệu Xyz, lá này được tính là 3 sao hoặc 4 sao, tuỳ bạn chọn. | Ảnh ghép hai mặt "I have two sides": https://www.pinterest.com/pin/984036587336973891/ |
+| CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy Phản | — | Tháo 1 nguyên liệu từ một quái Xyz CKG của bạn (chi phí). Khi đối thủ triệu hồi đặc biệt từ Extra Deck: vô hiệu việc triệu hồi đó và phá quái đó. | https://www.pinterest.com/pin/829788300133437483/ |
+| CKG13 | Đâu, Thằng Nào Chọc Đàn Em Của Tao? | Bẫy Thường | — | Khi quái CKG của bạn bị chọn làm mục tiêu tấn công: triệu hồi đặc biệt 1 quái CKG từ tay, rồi chuyển mục tiêu tấn công sang quái đó. | https://www.pinterest.com/pin/925349054711271457/ |
+| CKG14 | Longaoden Shocked | Q | L4 1700/900 | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, gây 400 sát thương cho đối thủ và bạn hồi 400 LP. | https://www.pinterest.com/pin/1079949185698147034/ |
+| CKG15 | Anh Long Ẩm Thực | Phép Thường | — | Hồi 800 LP. Nếu bạn điều khiển Xyz CKG, gắn lá này vào nó làm nguyên liệu thay vì gửi xuống mộ. | https://www.pinterest.com/pin/984036587335935925/ |
+| CKG16 | Idol Giới Trẻ À | Phép Nhanh | — | Khi đối thủ triệu hồi quái có ATK cao nhất sân: quái đó -800 ATK tới hết lượt kế tiếp. | https://www.pinterest.com/pin/925349054713119094/ |
+| CKG17 | Remind Sau Lưng Anh Kìa.. | Bẫy Thường | — | Khi một quái của bạn bị tấn công, nếu bạn điều khiển quái CKG: phá 1 Phép/Bẫy của đối thủ ("đánh lén từ sau lưng"). | https://www.pinterest.com/pin/1096063628067140855/ |
+| CKG18 | Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện… | Bẫy Thường | — | Bạn và đối thủ cùng chọn kín "Có" hoặc "Không". Nếu hai bên chọn giống nhau, bạn bốc 2 lá. | https://www.pinterest.com/pin/925349054711821321/ |
+| CKG19 | Tư Liệu Hiếm | Phép Thường | — | Thêm 1 quái CKG từ mộ lên tay; nếu bạn điều khiển Xyz CKG, thêm tối đa 2. | https://www.pinterest.com/pin/925349054712963442/ |
+| CKG20 | Gà Nhà | Phép Thường | — | Triệu hồi 2 Token Gà Chiên. Lượt này bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz CKG. | Tên nhóm "Chicken Gang" [S3] |
+| **CKG-E1** | Chicken Gang | Xyz R4 | 2400/2000 | 2+ quái 4 sao. 1 lần/lượt: tháo 1 nguyên liệu để đối thủ mất 500 LP, rồi bạn hồi 500 LP. | Nhóm CKG [S4] |
+| **CKG-E2** | CKG But Weezer | Xyz R4 | 2500/2200 | 3 quái 4 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy của đối thủ. Nếu lá này có 4 nguyên liệu khác tên trở lên, nó không bị phá bởi hiệu ứng. | Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ |
+| **CKG-E3** | Sangtraan Đại Ca | Xyz R4 | 2600/2000 | 2+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chọn 1 quái của đối thủ có ATK thấp hơn lá này; ATK của nó còn một nửa tới hết lượt. | Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ |
+| **CKG-E4** | CKG Mất Chất | Xyz R2 | 1000/1000 | 2 quái 2 sao. Tháo 1 nguyên liệu: bốc 1 lá. | https://www.pinterest.com/pin/1079949185702844082/ |
+| **CKG-E5** | Chiến Thắng Bữa Tối Gà | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. 1 lần/lượt: tháo 1 nguyên liệu; lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
 
 ---
 
@@ -103,7 +103,7 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 
 | # | Tên | Hệ | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|---|
-| PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | Phép Nhanh | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: thay vào đó, lá đó được thêm lên tay **bạn** nếu bạn có cùng loại lá đó trên sân. | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") |
+| PT28 | Thôi, Cho Bần Tăng Xin | Trung lập | Phép Nhanh | — | Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: thay vào đó, lá đó được thêm lên tay **bạn** nếu bạn có cùng loại lá đó trên sân. Không áp dụng với lá có giới hạn 1 bản/bộ hoặc lá của bộ Bị Phong Ấn. | Đường Tăng chắp tay "Thôi, cho bần tăng xin": https://www.pinterest.com/pin/649151733805706661/ (đi cặp với PT5 "Thí Chủ Né Ra") |
 | PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Toang | Q | L3 1000/1300 | 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng gây sát thương, bạn bốc 1 lá sau khi hiệu ứng đó giải quyết. | Ảnh lau mồ hôi "Nghe nói mà vã cả mồ hôi": https://www.pinterest.com/pin/735634920419597940/ |
 
 ---
@@ -169,9 +169,9 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 ---
 
 ## Lá mình lo bị quá mạnh
-- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** Bẫy Phản vô hiệu và loại bỏ cả quái lẫn hiệu ứng quái, không có chi phí. Có thể cần trả LP hoặc bỏ Donate.
-- **CK12:** vô hiệu và phá mọi lần triệu hồi Extra Deck.
-- **CK-E5 + CK1/CK6:** đốt và hút LP liên tục, rồi kết liễu bằng sát thương trực tiếp nhân đôi.
+- **MX3 Sợ Quá Sợ Quá, Phải Ban Nó Thôi:** đã thêm chi phí 3 Donate hoặc 1000 LP.
+- **CKG12:** vô hiệu và phá mọi lần triệu hồi Extra Deck.
+- **CKG-E5 + CKG1/CKG6:** hút LP liên tục, rồi mỗi lượt tháo 1 nguyên liệu để đánh thẳng.
 - **NG9 Sâu Răng + NG1/NG18/NG16:** token rời sân là đối thủ mất LP; đối thủ khó gỡ token mà không bị phạt.
 - **NG19 Hẹn Hò:** dùng quái đối thủ làm nguyên liệu, tương đương xoá quái của họ.
 - **PT28 Thôi, Cho Bần Tăng Xin:** "cướp" lá đối thủ vừa tìm. Có thể cần giới hạn 1 bản/bộ.
@@ -181,12 +181,11 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
 | event `lifeGained` | event | MX9, MX11, MX13 | Trigger khi người chơi hồi LP. |
-| `drain` (damage + heal cùng lượng) | action | CK1, CK-E1 | Đối thủ mất X LP, bạn hồi X LP. |
+| `drain` (damage + heal cùng lượng) | action | CKG1, CKG-E1 | Đối thủ mất X LP, bạn hồi X LP. |
 | `convertDamageToHeal` | static | MX13 | Thay sát thương hiệu ứng bằng hồi LP. |
-| `xyzMaterialCount` / `xyzLevelChoice` | static | CK10, CK11 | Lá được tính là 2 nguyên liệu, hoặc chọn sao khi làm nguyên liệu Xyz. |
-| `attachSelfAsMaterial` | action | CK15 | Phép tự gắn vào quái Xyz làm nguyên liệu. |
-| `quickXyzSummon` | action | CK9 | Triệu hồi Xyz trong Battle Phase. |
-| `doubleDirectDamage` | static | CK-E5 | Nhân đôi sát thương tấn công trực tiếp khi thoả điều kiện. |
+| `xyzMaterialCount` / `xyzLevelChoice` | static | CKG10, CKG11 | Lá được tính là 2 nguyên liệu, hoặc chọn sao khi làm nguyên liệu Xyz. |
+| `attachSelfAsMaterial` | action | CKG15 | Phép tự gắn vào quái Xyz làm nguyên liệu. |
+| `quickXyzSummon` | action | CKG9 | Triệu hồi Xyz trong Battle Phase. |
 | `stealSearch` | action | PT28 | Chuyển lá đối thủ vừa tìm sang tay bạn. |
 | event `tokenLeftField` theo tên token | event | NG9 | Trigger khi Token Kẹo rời sân đối thủ. |
 | `summonToOpponentField` (quái từ tay) | action | NG18 | Triệu hồi đặc biệt quái của mình sang sân đối thủ. |
@@ -205,7 +204,7 @@ Khác Cà Khịa (Dung hợp đốt máu bằng nguyên liệu của mình) và 
 | "phắc you" (giơ ngón giữa) | Thô tục. |
 | "Mông Vũ" (biệt danh của Desmond Vũ) | Biệt danh về cơ thể người thật. |
 | Lùm xùm tiền điện giữa thành viên CKG | Tin đồn mâu thuẫn cá nhân chưa xác minh. Làm lá là lan truyền chuyện riêng. |
-| "Absolute Sangtraan (cinema)" làm lá riêng | Nhại "Tuyệt đối điện ảnh" (đã có ở v1). Chỉ dùng ảnh làm minh hoạ cho CK-E3. |
+| "Absolute Sangtraan (cinema)" làm lá riêng | Nhại "Tuyệt đối điện ảnh" (đã có ở v1). Chỉ dùng ảnh làm minh hoạ cho CKG-E3. |
 | "Nà Ní??????" (lá chế mèo) | Trùng "Nani?!" (N14). |
 | "Thật là vãi cứt", "Alo… cứu", "Sét đánh quá bất ngờ" (ảnh chính khách), ảnh chế lãnh đạo nước ngoài | Tục, trùng cụm khoá "Cứu", hoặc chính trị. |
 | "Cà Rì Mai này", "Anh nhắc em", "Bạn đã đoán đúng", "Hẳn là tin" (pin CKG) | Chưa rõ ngữ cảnh meme. Tránh hiểu sai. |
