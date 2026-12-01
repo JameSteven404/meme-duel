@@ -2408,9 +2408,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | GS20 | Refund Top 1 PGI 2018 | Phép quickplay | 450 | 500 | +11% | Đã áp: bỏ vế bốc 1. | 500 | +11% | ổn |
 | GS-E1 | Bộ Ba Ao Làng | Fusion L8 tiếp xúc (3 ng.liệu) | 7331 | 4375 | -40% | Đã áp: Dung hợp tiếp xúc. −40% do công thức 3 nguyên liệu đích danh (budget.md §2 ghi nhận); chỉ chơi trong bộ trộn 3 hệ, giữ. | 4375 | -40% | RẤT YẾU |
 | GS-E2 | Thầy Ba Xin Pelu Đừng Phán Nữa | Fusion L7 tiếp xúc | 4888 | 4400 | -10% | Đã áp: chỉ tới hết lượt này; Dung hợp tiếp xúc. −10%, ổn. | 4400 | -10% | ổn |
-| GS-E3 | Hai Anh Em Cơm Tấm | Fusion L6 tiếp xúc | 4888 | 3830 | -22% | **Chờ áp:** Yếu (−22%) kể cả khi tính ngân sách tiếp xúc. ATK 2300 → 2700. → sau khi áp: 4230 (-13%) Sau sửa −13%. | 3830 | -22% | yếu |
+| GS-E3 | Hai Anh Em Cơm Tấm | Fusion L6 tiếp xúc | 4888 | 4230 | -13% | Đã áp ở 64ff42d: ATK 2300 → 2700. −13%. | 4230 | -13% | ổn |
 | GS-E4 | Collab Văn Mẫu | Fusion L8 tiếp xúc (3 ng.liệu) | 6375 | 4670 | -27% | Đã áp: Dung hợp tiếp xúc. −27% do công thức 3 nguyên liệu; giữ chỉ số. | 4670 | -27% | yếu |
-| GS-E5 | Rap God Fast Flow | Fusion L7 tiếp xúc | 4888 | 3900 | -20% | **Chờ áp:** Đã áp 2800 ATK + điều kiện 1 Phép Nhanh nhưng vẫn yếu (−20%). DEF 1600 → 2200 (không tăng sức đánh). → sau khi áp: 4200 (-14%) Sau sửa −14%. | 3900 | -20% | yếu |
+| GS-E5 | Rap God Fast Flow | Fusion L7 tiếp xúc | 4888 | 4200 | -14% | Đã áp ở 64ff42d: DEF 1600 → 2200. −14%. | 4200 | -14% | ổn |
 
 <details><summary>Chi tiết giá Mở rộng 25 — Hệ Giới Streamer Việt</summary>
 
@@ -2436,9 +2436,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 - **GS20** +1000 ATK tới hết lượt +300; xuyên thủ +200
 - **GS-E1** 2800/2200 · chọn 1: C4 / Donate / bật live ×1.5 +375; 3 tag +100
 - **GS-E2** 2500/2000 · khoá hiệu ứng 1 loại lá của đối thủ trong lượt của bạn ×1.5 +900
-- **GS-E3** 2300/2000 · +300 ATK tới hết lượt ×2 (mỗi lần hồi LP) +180; hồi 1000 LP +250; tag chéo +100
+- **GS-E3** 2700/2000 · +300 ATK tới hết lượt ×2 (mỗi lần hồi LP) +180; hồi 1000 LP +250; tag chéo +100
 - **GS-E4** 2800/2000 · +200/Streamer khác tên trong mộ (~3, tối đa +1000) +420; bật live 1 quái ×1.5 +450
-- **GS-E5** 2800/1600 · đánh thêm 1 lần khi đã dùng 1 Phép Nhanh ×0.6 +300
+- **GS-E5** 2800/2200 · đánh thêm 1 lần khi đã dùng 1 Phép Nhanh ×0.6 +300
 
 </details>
 
@@ -2944,7 +2944,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 28 — Hệ AI & Công Nghệ | 26 | -5% | 6 → 6 | 0 |
 | Mở rộng 16 — Hệ ACN (đợt 2: ACN23–30) | 8 | -5% | 3 → 3 | 0 |
 | Mở rộng 20 — Hệ Lướt Reels (đợt 2: RL23–30) | 8 | -25% | 6 → 6 | 0 |
-| Mở rộng 25 — Hệ Giới Streamer Việt | 25 | -13% | 9 → 9 | 2 |
+| Mở rộng 25 — Hệ Giới Streamer Việt | 25 | -13% | 7 → 7 | 0 |
 | Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6) | 8 | -17% | 4 → 4 | 0 |
 | Mở rộng 32 — Hệ Khối (gộp từ MN) | 26 | -11% | 7 → 7 | 1 |
 | Mở rộng 31 — Hệ CS | 25 | -9% | 7 → 7 | 0 |

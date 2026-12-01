@@ -1290,11 +1290,11 @@ s('GS19', 'Sà Bì Chưởng', 'spell', 'continuous', [rep(P.heal(500), 2), P.re
 s('GS20', 'Refund Top 1 PGI 2018', 'spell', 'quickplay', [P.atkTurn(1000), P.pierce()], { note: 'Đã áp: bỏ vế bốc 1.' });
 x('GS-E1', 'Bộ Ba Ao Làng', 'Fusion L8 tiếp xúc (3 ng.liệu)', B.fusion([4, 4, 4], true, true), 2800, 2200, [rep(P.x('chọn 1: C4 / Donate / bật live', 250), 1.5), P.x('3 tag', 100)], { note: 'Đã áp: Dung hợp tiếp xúc. −40% do công thức 3 nguyên liệu đích danh (budget.md §2 ghi nhận); chỉ chơi trong bộ trộn 3 hệ, giữ.' });
 x('GS-E2', 'Thầy Ba Xin Pelu Đừng Phán Nữa', 'Fusion L7 tiếp xúc', B.fusion([4, 4], true, true), 2500, 2000, [rep(P.x('khoá hiệu ứng 1 loại lá của đối thủ trong lượt của bạn', 600), 1.5)], { note: 'Đã áp: chỉ tới hết lượt này; Dung hợp tiếp xúc. −10%, ổn.' });
-x('GS-E3', 'Hai Anh Em Cơm Tấm', 'Fusion L6 tiếp xúc', B.fusion([4, 4], true, true), 2300, 2000, [rep(P.atkTurn(300), 2, 'mỗi lần hồi LP'), P.heal(1000), P.x('tag chéo', 100)],
-  { text: 'Yếu (−22%) kể cả khi tính ngân sách tiếp xúc. ATK 2300 → 2700.', atk: 2700, note: 'Sau sửa −13%.' });
+x('GS-E3', 'Hai Anh Em Cơm Tấm', 'Fusion L6 tiếp xúc', B.fusion([4, 4], true, true), 2700, 2000, [rep(P.atkTurn(300), 2, 'mỗi lần hồi LP'), P.heal(1000), P.x('tag chéo', 100)],
+  { note: 'Đã áp ở 64ff42d: ATK 2300 → 2700. −13%.' });
 x('GS-E4', 'Collab Văn Mẫu', 'Fusion L8 tiếp xúc (3 ng.liệu)', B.fusion([4, 4, 4], false, true), 2800, 2000, [P.x('+200/Streamer khác tên trong mộ (~3, tối đa +1000)', 420), rep(P.x('bật live 1 quái', 300), 1.5)], { note: 'Đã áp: Dung hợp tiếp xúc. −27% do công thức 3 nguyên liệu; giữ chỉ số.' });
-x('GS-E5', 'Rap God Fast Flow', 'Fusion L7 tiếp xúc', B.fusion([4, 4], true, true), 2800, 1600, [rep(P.x('đánh thêm 1 lần khi đã dùng 1 Phép Nhanh', 500), 0.6)],
-  { text: 'Đã áp 2800 ATK + điều kiện 1 Phép Nhanh nhưng vẫn yếu (−20%). DEF 1600 → 2200 (không tăng sức đánh).', def: 2200, note: 'Sau sửa −14%.' });
+x('GS-E5', 'Rap God Fast Flow', 'Fusion L7 tiếp xúc', B.fusion([4, 4], true, true), 2800, 2200, [rep(P.x('đánh thêm 1 lần khi đã dùng 1 Phép Nhanh', 500), 0.6)],
+  { note: 'Đã áp ở 64ff42d: DEF 1600 → 2200. −14%.' });
 
 sec('Mở rộng 14 — Hệ 500BRO (đợt 2: 5B23–5B29, 5B-E6)');
 s('5B23', 'Tam Thái Tử', 'spell', 'normal', [P.token(2, 200), P.x('tag chéo', 50)], { note: 'Đã áp: 2 Token (không hiến tế được, tự phá ở End Phase lượt kế).' });
