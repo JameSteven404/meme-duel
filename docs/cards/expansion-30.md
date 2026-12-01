@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 30: Hệ League of Legends (bản nháp để duyệt)
+# Meme Duel — Mở rộng 30: Hệ League of Legends (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5 Extra)
 
