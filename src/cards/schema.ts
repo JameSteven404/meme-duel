@@ -1,0 +1,138 @@
+// Lá bài là dữ liệu: chỉ có type ở đây, kiểm tra nằm ở validate.ts.
+
+/** Vùng chứa lá. Khai báo ở đây vì Filter cần; engine (Task 3) dùng lại type này. */
+export type Zone = 'deck' | 'hand' | 'mmz' | 'emz' | 'stz' | 'field' | 'gy' | 'banished' | 'extra';
+
+export type CardKind = 'monster' | 'spell' | 'trap';
+export type SpellSub = 'normal' | 'continuous' | 'equip' | 'field' | 'quickplay' | 'ritual';
+export type TrapSub = 'normal' | 'continuous' | 'counter';
+export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+
+export interface CardDef {
+  id: string;
+  name: string;
+  kind: CardKind;
+  subtype?: SpellSub | TrapSub;
+  monsterType?: MonsterType;
+  tuner?: boolean;
+  pendulum?: boolean;
+  attribute?: string;
+  race?: string;
+  level?: number;
+  atk?: number;
+  def?: number;
+  tags: string[];
+  limit?: 1 | 2 | 3;
+  image?: string;
+  flavor?: string;
+  effects: EffectDef[];
+}
+
+export type EffectType = 'activate' | 'ignition' | 'trigger' | 'quick' | 'continuous' | 'flip';
+
+export interface EffectDef {
+  type: EffectType;
+  speed?: 1 | 2 | 3;
+  when?: EventPattern;
+  timing?: 'when' | 'if';
+  optional?: boolean;
+  condition?: Condition;
+  cost?: ActionDef[];
+  target?: TargetSpec;
+  actions?: ActionDef[];
+  modes?: { label: string; actions: ActionDef[] }[];
+  oncePerTurn?: boolean;
+  static?: StaticDef[];
+  modifiers?: StatModifier[];
+  checkAlways?: boolean;
+}
+
+export type GameEventType =
+  | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
+  | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
+  | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
+  | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField';
+
+export interface EventPattern {
+  event: GameEventType;
+  by?: 'self' | 'opponent' | 'any';
+  card?: 'self' | Filter;
+}
+
+export interface Filter {
+  side?: 'self' | 'opponent' | 'any';
+  zone?: Zone | Zone[];
+  kind?: CardKind;
+  tag?: string;
+  id?: string;
+  attribute?: string;
+  race?: string;
+  levelMin?: number;
+  levelMax?: number;
+  atkMin?: number;
+  atkMax?: number;
+  faceUp?: boolean;
+  position?: 'atk' | 'def';
+  /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
+  self?: boolean;
+  notSelf?: boolean;
+}
+
+export interface TargetSpec {
+  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random';
+  filter?: Filter;
+  count?: number;
+  min?: number;
+}
+
+export type Amount =
+  | number
+  | {
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'targetAtk';
+      side?: 'self' | 'opponent';
+      value: number;
+      half?: boolean;
+    };
+
+export type ActionType =
+  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce'
+  | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
+  | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
+  | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
+  | 'winGame';
+
+export type ActionDef = {
+  type: ActionType;
+  amount?: Amount;
+  to?: Zone;
+  target?: TargetSpec;
+  stat?: 'atk' | 'def';
+  duration?: 'turn' | 'permanent';
+  side?: 'self' | 'opponent' | 'both';
+  token?: { name: string; level: number; atk: number; def: number };
+  position?: 'atk' | 'def';
+  count?: number;
+};
+
+export interface Condition {
+  lpLowerThanOpponent?: boolean;
+  lpAtMostHalfOpponent?: boolean;
+  lpDiffAtLeast?: number;
+  control?: { filter: Filter; min: number };
+  gyCount?: { filter: Filter; min: number };
+  handHasAll?: string[];
+  oppActivationsThisTurnAtLeast?: number;
+  summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
+}
+
+export type StaticDef =
+  | 'taunt' | 'cannotBeTargetedByOpponent' | 'unaffectedByTraps' | 'unaffectedByOpponent'
+  | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'
+  | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack';
+
+export interface StatModifier {
+  stat: 'atk' | 'def';
+  amount: Amount;
+  filter: Filter;
+  condition?: Condition;
+}

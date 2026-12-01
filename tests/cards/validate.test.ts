@@ -1,0 +1,56 @@
+import { validateCard } from '../../src/cards/validate';
+import { CARDS } from '../fixtures/cards';
+
+const errorsOf = (c: unknown): string[] => {
+  const r = validateCard(c);
+  return r.ok ? [] : r.errors;
+};
+
+const monster = { id: 'x', name: 'X', kind: 'monster', monsterType: 'normal', level: 4, atk: 1000, def: 1000, tags: [], effects: [] };
+const spell = { id: 'y', name: 'Y', kind: 'spell', subtype: 'normal', tags: [], effects: [{ type: 'activate', actions: [{ type: 'draw', amount: 1 }] }] };
+
+describe('validateCard', () => {
+  it.each(CARDS.map((c) => [c.id, c] as const))('chấp nhận lá fixture %s', (_id, c) => {
+    expect(validateCard(c)).toEqual({ ok: true, card: c });
+  });
+
+  it('fixture có đủ các lá brief yêu cầu và id không trùng', () => {
+    const ids = CARDS.map((c) => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ['vo-tri', 'hoi-gi-noi-nay', 'oi-doi-oi', 'bao-thu', 'toang-roi', 'thi', 'mat-cuoi', 'khum-quan-tam', 'chan-luon',
+      'seen-khong-rep', 'ai-hoi-trap', 'ai-muon', 'et-o-et', 'khau-nghiep', 'tuyet-doi-dien-anh', 'dinh-noc', 'block', 'group-anti-fan',
+      'luong-ve', 'cuoi-trong-dau-kho', 'doi-trang-thay-den', 'to-be-continued', 'phong-an-dau', 'phong-an-tay-phai', 'phong-an-tay-trai',
+      'phong-an-chan-phai', 'phong-an-chan-trai', 'test-flip', 'ight-imma-head-out', 'test-cost-spell', 'y-kien-hay'])
+      expect(ids).toContain(id);
+  });
+
+  it('chấp nhận lá tối thiểu hợp lệ', () => {
+    expect(validateCard(monster).ok).toBe(true);
+    expect(validateCard(spell).ok).toBe(true);
+  });
+
+  it('từ chối quái thiếu level', () => {
+    const { level: _drop, ...noLevel } = monster;
+    expect(errorsOf(noLevel).some((e) => e.startsWith('level'))).toBe(true);
+  });
+
+  it('từ chối hiệu ứng có type lạ', () => {
+    const bad = { ...spell, effects: [{ type: 'teleport' }] };
+    expect(errorsOf(bad).some((e) => e.startsWith('effects[0].type'))).toBe(true);
+  });
+
+  it('từ chối lá phép có atk', () => {
+    expect(errorsOf({ ...spell, atk: 1000 }).some((e) => e.startsWith('atk'))).toBe(true);
+  });
+
+  it('từ chối action lạ, static lạ, event lạ và đầu vào không phải object', () => {
+    const e1 = errorsOf({ ...spell, effects: [{ type: 'activate', actions: [{ type: 'explode' }] }] });
+    expect(e1.some((e) => e.startsWith('effects[0].actions[0].type'))).toBe(true);
+    const e2 = errorsOf({ ...monster, effects: [{ type: 'continuous', static: ['flying'] }] });
+    expect(e2.some((e) => e.startsWith('effects[0].static[0]'))).toBe(true);
+    const e3 = errorsOf({ ...monster, effects: [{ type: 'trigger', when: { event: 'sneezed' } }] });
+    expect(e3.some((e) => e.startsWith('effects[0].when.event'))).toBe(true);
+    expect(validateCard(null).ok).toBe(false);
+    expect(errorsOf({ ...spell, subtype: 'counter' }).some((e) => e.startsWith('subtype'))).toBe(true);
+  });
+});

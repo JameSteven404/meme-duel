@@ -1,0 +1,173 @@
+import type {
+  ActionDef, ActionType, CardDef, CardKind, EffectType, GameEventType, MonsterType, SpellSub, StaticDef, TrapSub, Zone,
+} from './schema';
+
+// Record<Union, 1> bắt tsc báo lỗi nếu danh sách runtime lệch khỏi type trong schema.ts.
+const KINDS: Record<CardKind, 1> = { monster: 1, spell: 1, trap: 1 };
+const SPELL_SUBS: Record<SpellSub, 1> = { normal: 1, continuous: 1, equip: 1, field: 1, quickplay: 1, ritual: 1 };
+const TRAP_SUBS: Record<TrapSub, 1> = { normal: 1, continuous: 1, counter: 1 };
+const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
+const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
+const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1 };
+const EVENTS: Record<GameEventType, 1> = {
+  summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
+  activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
+  battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
+};
+const ACTIONS: Record<ActionType, 1> = {
+  damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
+  negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
+  changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
+  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1,
+};
+const STATICS: Record<StaticDef, 1> = {
+  taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
+  cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
+  oppCannotActivateFromGY: 1, cannotAttack: 1,
+};
+const SELECTS = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, targetAtk: 1 };
+
+type Obj = Record<string, unknown>;
+const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
+const inSet = (set: object, v: unknown) => typeof v === 'string' && Object.hasOwn(set, v);
+const isNum = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+const isStat = (v: unknown) => isNum(v) && (v as number) >= 0 && Number.isInteger(v);
+
+/** Kiểm tra một lá bài. Mỗi lỗi bắt đầu bằng đường dẫn trường, ví dụ "level: ..." hay "effects[0].type: ...". */
+export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: false; errors: string[] } {
+  const errors: string[] = [];
+  const err = (path: string, msg: string) => errors.push(`${path}: ${msg}`);
+  if (!isObj(c)) return { ok: false, errors: ['(lá): phải là object'] };
+
+  if (typeof c.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) err('id', 'phải là chuỗi kebab-case');
+  if (typeof c.name !== 'string' || !c.name.trim()) err('name', 'thiếu tên');
+  if (!inSet(KINDS, c.kind)) err('kind', `không hợp lệ: ${String(c.kind)}`);
+  if (!Array.isArray(c.tags) || !c.tags.every((t) => typeof t === 'string')) err('tags', 'phải là mảng chuỗi');
+  if (c.limit !== undefined && ![1, 2, 3].includes(c.limit as number)) err('limit', 'phải là 1, 2 hoặc 3');
+  for (const k of ['image', 'flavor', 'attribute', 'race'] as const)
+    if (c[k] !== undefined && typeof c[k] !== 'string') err(k, 'phải là chuỗi');
+  for (const k of ['tuner', 'pendulum'] as const)
+    if (c[k] !== undefined && typeof c[k] !== 'boolean') err(k, 'phải là boolean');
+
+  if (c.kind === 'monster') {
+    if (!inSet(MONSTER_TYPES, c.monsterType)) err('monsterType', 'quái phải có monsterType hợp lệ');
+    if (c.subtype !== undefined) err('subtype', 'quái không có subtype');
+    // shortcut: quái Link không có level/def; schema chưa có linkRating, thêm khi làm Link.
+    const isLink = c.monsterType === 'link';
+    if (!isLink && !(isStat(c.level) && (c.level as number) >= 1 && (c.level as number) <= 12)) err('level', 'quái phải có level 1–12');
+    if (!isStat(c.atk)) err('atk', 'quái phải có atk là số nguyên ≥ 0');
+    if (!isLink && !isStat(c.def)) err('def', 'quái phải có def là số nguyên ≥ 0');
+  } else if (c.kind === 'spell' || c.kind === 'trap') {
+    if (!inSet(c.kind === 'spell' ? SPELL_SUBS : TRAP_SUBS, c.subtype)) err('subtype', `không hợp lệ cho ${c.kind}: ${String(c.subtype)}`);
+    for (const k of ['monsterType', 'tuner', 'pendulum', 'level', 'atk', 'def'] as const)
+      if (c[k] !== undefined) err(k, `lá ${c.kind === 'spell' ? 'phép' : 'bẫy'} không có trường này`);
+  }
+
+  if (!Array.isArray(c.effects)) err('effects', 'phải là mảng');
+  else c.effects.forEach((e, i) => checkEffect(e, `effects[${i}]`, err));
+
+  return errors.length ? { ok: false, errors } : { ok: true, card: c as unknown as CardDef };
+}
+
+type Err = (path: string, msg: string) => void;
+
+function checkEffect(e: unknown, p: string, err: Err) {
+  if (!isObj(e)) return err(p, 'phải là object');
+  if (!inSet(EFFECT_TYPES, e.type)) err(`${p}.type`, `loại hiệu ứng lạ: ${String(e.type)}`);
+  if (e.speed !== undefined && ![1, 2, 3].includes(e.speed as number)) err(`${p}.speed`, 'phải là 1, 2 hoặc 3');
+  if (e.timing !== undefined && e.timing !== 'when' && e.timing !== 'if') err(`${p}.timing`, 'phải là when hoặc if');
+  for (const k of ['optional', 'oncePerTurn', 'checkAlways'] as const)
+    if (e[k] !== undefined && typeof e[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
+  if (e.when !== undefined) {
+    const w = e.when;
+    if (!isObj(w)) err(`${p}.when`, 'phải là object');
+    else {
+      if (!inSet(EVENTS, w.event)) err(`${p}.when.event`, `sự kiện lạ: ${String(w.event)}`);
+      if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
+      if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
+    }
+  }
+  if (e.condition !== undefined) checkCondition(e.condition, `${p}.condition`, err);
+  if (e.target !== undefined) checkTarget(e.target, `${p}.target`, err);
+  for (const k of ['cost', 'actions'] as const) if (e[k] !== undefined) checkActions(e[k], `${p}.${k}`, err);
+  if (e.modes !== undefined) {
+    if (!Array.isArray(e.modes)) err(`${p}.modes`, 'phải là mảng');
+    else e.modes.forEach((m, i) => {
+      if (!isObj(m) || typeof m.label !== 'string') return err(`${p}.modes[${i}]`, 'cần label và actions');
+      checkActions(m.actions, `${p}.modes[${i}].actions`, err);
+    });
+  }
+  if (e.static !== undefined) {
+    if (!Array.isArray(e.static)) err(`${p}.static`, 'phải là mảng');
+    else e.static.forEach((s, i) => { if (!inSet(STATICS, s)) err(`${p}.static[${i}]`, `static lạ: ${String(s)}`); });
+  }
+  if (e.modifiers !== undefined) {
+    if (!Array.isArray(e.modifiers)) err(`${p}.modifiers`, 'phải là mảng');
+    else e.modifiers.forEach((m, i) => {
+      const q = `${p}.modifiers[${i}]`;
+      if (!isObj(m)) return err(q, 'phải là object');
+      if (m.stat !== 'atk' && m.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
+      checkAmount(m.amount, `${q}.amount`, err);
+      checkFilter(m.filter, `${q}.filter`, err);
+      if (m.condition !== undefined) checkCondition(m.condition, `${q}.condition`, err);
+    });
+  }
+}
+
+function checkActions(list: unknown, p: string, err: Err) {
+  if (!Array.isArray(list)) return err(p, 'phải là mảng');
+  list.forEach((a: unknown, i) => {
+    const q = `${p}[${i}]`;
+    if (!isObj(a)) return err(q, 'phải là object');
+    const x = a as Partial<Record<keyof ActionDef, unknown>>;
+    if (!inSet(ACTIONS, x.type)) err(`${q}.type`, `action lạ: ${String(x.type)}`);
+    if (x.amount !== undefined) checkAmount(x.amount, `${q}.amount`, err);
+    if (x.to !== undefined && !inSet(ZONES, x.to)) err(`${q}.to`, 'vùng lạ');
+    if (x.target !== undefined) checkTarget(x.target, `${q}.target`, err);
+    if (x.stat !== undefined && x.stat !== 'atk' && x.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
+    if (x.duration !== undefined && x.duration !== 'turn' && x.duration !== 'permanent') err(`${q}.duration`, 'không hợp lệ');
+    if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
+    if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
+    if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
+    if (x.token !== undefined) {
+      const t = x.token;
+      if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))
+        err(`${q}.token`, 'cần name, level, atk, def');
+    }
+  });
+}
+
+function checkTarget(t: unknown, p: string, err: Err) {
+  if (!isObj(t)) return err(p, 'phải là object');
+  if (!inSet(SELECTS, t.select)) err(`${p}.select`, `không hợp lệ: ${String(t.select)}`);
+  if (t.filter !== undefined) checkFilter(t.filter, `${p}.filter`, err);
+  for (const k of ['count', 'min'] as const) if (t[k] !== undefined && !isStat(t[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
+}
+
+function checkAmount(a: unknown, p: string, err: Err) {
+  if (isNum(a)) return;
+  if (!isObj(a) || !inSet(PERS, a.per) || !isNum(a.value)) err(p, 'phải là số hoặc { per, value }');
+}
+
+function checkFilter(f: unknown, p: string, err: Err) {
+  if (!isObj(f)) return err(p, 'phải là object');
+  if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
+  if (f.side !== undefined && !['self', 'opponent', 'any'].includes(f.side as string)) err(`${p}.side`, 'không hợp lệ');
+  if (f.zone !== undefined) {
+    const zs = Array.isArray(f.zone) ? f.zone : [f.zone];
+    if (!zs.every((z) => inSet(ZONES, z))) err(`${p}.zone`, 'vùng lạ');
+  }
+}
+
+function checkCondition(c: unknown, p: string, err: Err) {
+  if (!isObj(c)) return err(p, 'phải là object');
+  for (const k of ['control', 'gyCount'] as const) {
+    const v = c[k];
+    if (v === undefined) continue;
+    if (!isObj(v) || !isStat(v.min)) err(`${p}.${k}`, 'cần filter và min');
+    else checkFilter(v.filter, `${p}.${k}.filter`, err);
+  }
+  if (c.handHasAll !== undefined && !(Array.isArray(c.handHasAll) && c.handHasAll.every((s) => typeof s === 'string')))
+    err(`${p}.handHasAll`, 'phải là mảng id');
+}
