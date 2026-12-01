@@ -4,7 +4,7 @@ import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from '
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
-import { effectAt, placePendulum } from './pendulum';
+import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
 import { linkStep, startLink } from './linkSummon';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
@@ -59,6 +59,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     case 'extraSummon':
       events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : a.method === 'link' ? startLink(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
       break;
+    case 'pendulumSummon':
+      events = startPendulumSummon(s, p);
+      break;
     case 'respond':
       events = respond(s, p, a.promptId, a.choice);
       break;
@@ -87,7 +90,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   }
   // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
   const opp = (1 - s.turnPlayer) as PlayerId;
-  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra;
+  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra || !!s0.pendingPendulum;
   if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && s.eventsThisStep.length) {
     s.priority = opp; // canActivate chỉ cho người giữ priority
     if (hasResponse(s, opp)) {
@@ -139,10 +142,19 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       continueActivation(s);
       return events;
     }
+    case 'pendulumMonster':
+      if (choice.length) s.pendingPendulum!.current = choice[0];
+      return pendulumStep(s, !choice.length); // trả lời rỗng: chọn xong
     case 'fusionMonster':
     case 'ritualMonster':
     case 'materials':
     case 'zone': {
+      if (s.pendingPendulum) {
+        const x = s.pendingPendulum;
+        x.picks.push({ uid: x.current!, zone: choice[0] });
+        delete x.current;
+        return pendulumStep(s);
+      }
       if (s.pendingExtra) { // thủ tục gốc Synchro/Xyz/Link (không có chain)
         if (pr.kind === 'materials') s.pendingExtra.materials = choice;
         else s.pendingExtra.zone = choice[0];

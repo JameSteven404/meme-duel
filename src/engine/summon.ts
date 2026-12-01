@@ -57,15 +57,17 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
  * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
  */
 export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[],
-  extra: { before?: GameEvent[]; special?: true } = {}): GameEvent[] {
+  extra: { before?: GameEvent[]; special?: true; group?: { uid: number; seq: number }[] } = {}): GameEvent[] {
   const opp = (1 - p) as PlayerId;
-  const summoning: GameEvent = { type: 'summoning', player: p, card: uid, stepStart: true };
+  // Nhóm (Pendulum) được triệu hồi cùng lúc: mỗi quái một event summoning, chung một bước.
+  const summoning: GameEvent[] = [uid, ...(extra.group ?? []).map(m => m.uid)]
+    .map((card, i) => ({ type: 'summoning' as const, player: p, card, ...(i ? {} : { stepStart: true as const }) }));
   s.pendingSummon = { uid, seq: s.cards[uid].moveSeq, events: done, ...extra };
-  s.eventsThisStep = [summoning];
+  s.eventsThisStep = summoning;
   s.priority = opp; // canActivate chỉ cho người giữ priority
   if (hasResponse(s, opp)) {
     givePriority(s, opp);
-    return [summoning];
+    return summoning;
   }
   s.priority = null;
   const ps = s.pendingSummon;
@@ -91,12 +93,20 @@ export function finishSummon(s: GameState): GameEvent[] {
   const ps = s.pendingSummon!;
   s.pendingSummon = null;
   const before = ps.before ?? [];
-  if (ps.negated || s.cards[ps.uid]?.moveSeq !== ps.seq) {
+  const here = [{ uid: ps.uid, seq: ps.seq }, ...(ps.group ?? [])].filter(m => s.cards[m.uid]?.moveSeq === m.seq).map(m => m.uid);
+  if (ps.negated || !here.length) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
+    // Triệu hồi nhóm (Pendulum) bị vô hiệu: phá mọi quái của lần triệu hồi còn trên sân, cùng bước với hành động cuối của chain.
+    if (ps.negated && ps.group) for (const u of here) {
+      before.push({ type: 'destroyed', player: s.cards[u].controller, card: u, from: s.cards[u].zone });
+      s.log.push(`${name(s, u)} bị phá huỷ.`);
+      before.push(...moveCard(s, u, 'gy'));
+    }
     // Chỉ tới đây sau khi chain resolve: không mở bước mới, để hành động cuối của chain (phá quái) vẫn là bước cuối.
     return before;
   }
-  return oneStep([...before, ...succeed(s, ps)]);
+  // Quái trong nhóm đã rời chỗ thì không được triệu hồi; các quái còn lại vẫn thành công.
+  return oneStep([...before, ...succeed(s, { ...ps, events: ps.events.filter(e => e.card === undefined || here.includes(e.card)) })]);
 }
 
 export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] {

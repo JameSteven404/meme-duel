@@ -249,7 +249,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         ? [s.chain[(ctx.chainIndex ?? s.chain.length) - 1]]
         : s.chain.filter(l => targets.includes(l.uid));
       for (const l of links) if (l) l.negated = true;
-      if (s.pendingSummon && a.target?.select !== 'chainLink' && targets.includes(s.pendingSummon.uid)) s.pendingSummon.negated = true;
+      const ps = s.pendingSummon;
+      // Vô hiệu một quái của lần triệu hồi nhóm (Pendulum) là vô hiệu cả lần triệu hồi.
+      if (ps && a.target?.select !== 'chainLink' && [ps.uid, ...(ps.group ?? []).map(m => m.uid)].some(u => targets.includes(u))) ps.negated = true;
       break;
     }
     case 'negateEffect':

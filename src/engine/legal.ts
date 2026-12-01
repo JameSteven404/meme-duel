@@ -4,7 +4,7 @@ import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import { combos } from './fusion';
 import { linkOptions } from './linkSummon';
-import { liveEffectIndices, PENDULUM_ZONES } from './pendulum';
+import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
 import { tributesNeeded } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
@@ -63,6 +63,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
     for (const o of xyzOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: o.method });
     for (const o of linkOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'link' });
+    if (pendulumRange(s, p) && pl.pendulumSummonsThisTurn < pendulumSummonsAllowed(s, p) && pendulumCandidates(s, p, []).length)
+      out.push({ type: 'pendulumSummon' });
     for (const u of field) {
       const c = s.cards[u];
       if (c.positionChangedTurn === s.turn) continue;
