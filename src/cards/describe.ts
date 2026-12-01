@@ -115,6 +115,7 @@ const PER: Record<string, (s: string) => string> = {
   counters: () => 'counter trên lá này',
   materialsUsed: () => 'nguyên liệu đã dùng',
   materialsAttached: () => 'nguyên liệu đang gắn',
+  overlayCount: () => 'nguyên liệu đang gắn',
   targetAtk: () => 'ATK của chính nó',
   eventCardBaseAtk: () => 'ATK gốc của lá đó',
   cardsInHand: (s) => `lá trên tay ${s}`,
@@ -237,7 +238,7 @@ const STATIC: Record<string, (s: string, p: string, a: Any) => string> = {
   pendulumSummonedBattleIndestructibleThisTurn: () => 'quái được triệu hồi Pendulum không bị phá bởi chiến đấu trong lượt đó',
   extraPendulumSummon: () => 'mỗi lượt bạn được triệu hồi Pendulum thêm 1 lần',
   linkedZonesAllowPendulumFromExtra: () => 'bạn có thể triệu hồi Pendulum từ Extra Deck vào ô lá này chỉ tới',
-  fusionSubstitute: (s) => `${s} có thể thay thế cho bất kỳ 1 nguyên liệu Dung hợp nào`,
+  fusionSubstitute: (s) => `${s} có thể thay thế 1 nguyên liệu Dung hợp được ghi tên`,
   rightScaleIs7: () => 'Scale phải của lá này là 7',
   extraNormalSummonLevel4OrLowerBothPlayers: () =>
     'mỗi người chơi được triệu hồi thường thêm 1 quái từ 4 sao trở xuống mỗi lượt',
@@ -245,7 +246,7 @@ const STATIC: Record<string, (s: string, p: string, a: Any) => string> = {
 const staticText = (k: string, s: string, p: string, a: Any = {}) => STATIC[k]?.(s, p, a) ?? miss(`static:${k}`);
 
 const POS: Record<string, string> = { atk: 'thế công', def: 'thế thủ', faceDownDef: 'thế thủ úp' };
-const MAT_FOR: Record<string, string> = { link: 'Link', xyz: 'Xyz', synchro: 'Synchro', fusion: 'Dung hợp' };
+const MAT_FOR: Record<string, string> = { link: 'Link', xyz: 'Xyz', synchro: 'Synchro', fusion: 'Dung hợp', ritual: 'Nghi lễ' };
 
 type Ctx = { nameOf: NameOf; hasTarget: boolean };
 
@@ -308,8 +309,11 @@ const ACTION: Record<string, (a: Any, t: string, c: Ctx) => string> = {
     return `${joinAnd(xs)}${DUR[a.duration] ?? ''}`;
   },
   fusionSummon: (a, _t, c) => {
-    const from = a.materialsFrom ? ` dùng nguyên liệu ${zones(a.materialsFrom, true)}` : '';
-    return `triệu hồi Dung hợp 1 ${noun({ kind: 'monster', ...a.filter }, c.nameOf)} từ Extra Deck${from}`;
+    const f = a.fusion ?? a; // dạng cũ để filter/materialsFrom ngay trên action
+    const mz = f.materialZones ?? a.materialsFrom;
+    const from = mz ? ` dùng nguyên liệu ${zones(mz, true)}` : '';
+    const dmg = f.afterDamagePerMaterial ? `, rồi gây cho đối thủ ${f.afterDamagePerMaterial} sát thương cho mỗi nguyên liệu đã dùng` : '';
+    return `triệu hồi Dung hợp 1 ${noun({ kind: 'monster', ...f.filter }, c.nameOf)} từ Extra Deck${from}${dmg}`;
   },
   ritualSummon: (a, _t, c) => {
     const parts = (a.tributesFrom ?? []).map((z: Any) =>
@@ -317,10 +321,17 @@ const ACTION: Record<string, (a: Any, t: string, c: Ctx) => string> = {
         ? (ZONE[z] ?? z)
         : `${z.banish ? 'loại bỏ ' : ''}quái ${z.tag ? tagName(z.tag) + ' ' : ''}trong ${ZONE[z.zone] ?? z.zone}`,
     );
-    const { monsterType: _m, ...f } = a.filter ?? {};
-    return `triệu hồi Nghi lễ 1 quái Nghi lễ ${noun(f, c.nameOf, { base: '' }).trim()}${parts.length ? `, hiến tế từ ${parts.join(', ')}` : ''}`.replace(/\s+,/, ',');
+    const r = a.ritual ?? {};
+    if (r.tributeZones) parts.push(zones(r.tributeZones, true).replace(/^từ /, 'trên '));
+    const { monsterType: _m, ...f } = r.filter ?? a.filter ?? {};
+    const lv = r.levelMode === 'exact' ? 'bằng đúng' : 'bằng hoặc lớn hơn';
+    const head = `triệu hồi Nghi lễ 1 quái Nghi lễ ${noun(f, c.nameOf, { base: '' }).trim()}`;
+    const trib = !parts.length ? '' : a.ritual ? `, hiến tế quái ${parts.join(', ')} có tổng sao ${lv} sao của quái đó` : `, hiến tế từ ${parts.join(', ')}`;
+    const gy = r.banishFromGy ? `; có thể loại bỏ ${noun({ kind: 'monster', ...f, zone: 'gy' }, c.nameOf)} thay cho vật tế` : '';
+    return `${head}${trib}${gy}`.replace(/\s+,/, ',');
   },
   attach: (a, t, c) => `gắn ${targetText(a.from, c.nameOf, true)} vào ${t} làm nguyên liệu`,
+  attachMaterial: (_a, t) => `gắn ${t} vào lá này làm nguyên liệu`,
   extraAttack: (a, t) => `${t} được tấn công thêm ${a.count ?? 1} lần${DUR[a.duration] ?? ''}`,
   placeInPendulumZone: (_a, t) => `đặt ${t} vào ô Pendulum`,
   lookTopDeck: (a) =>
@@ -329,7 +340,7 @@ const ACTION: Record<string, (a: Any, t: string, c: Ctx) => string> = {
 
 const ACTION_KEYS = new Set([
   'type', 'amount', 'to', 'target', 'stat', 'duration', 'side', 'token', 'position', 'count', 'static', 'condition',
-  'optional', 'chooser', 'phase', 'turn', 'max', 'filter', 'materialsFrom', 'value', 'uses', 'tributesFrom', 'from', 'then',
+  'optional', 'chooser', 'phase', 'turn', 'max', 'filter', 'materialsFrom', 'fusion', 'ritual', 'value', 'uses', 'tributesFrom', 'from', 'then',
 ]);
 
 function actionText(a: Any, c: Ctx): string {
@@ -370,6 +381,7 @@ const EVENT: Record<string, (c: string, by: string, e: Any) => string> = {
   destroyedByBattle: (c) => `${c} bị phá bởi chiến đấu`,
   sentToGrave: (c) => `${c} vào mộ`,
   leftField: (c) => `${c} rời sân`,
+  detached: (c) => `${c} bị tháo khỏi quái Xyz`,
   usedAsMaterial: (c, _by, e) => `${c} vào mộ làm nguyên liệu${e.materialFor ? ` ${MAT_FOR[e.materialFor] ?? e.materialFor}` : ''}`,
   activated: (c, by) => `${by || 'một người chơi'} kích hoạt ${c}`,
   activateSpell: (c, by) => `${by || 'một người chơi'} kích hoạt ${c}`,
@@ -469,8 +481,22 @@ function effectText(e: Any, nameOf: NameOf): string {
   return cap(`${head}${body}`.trim()).replace(/[;:,]$/, '') + tailOnce + '.';
 }
 
+/** Dựng lại dạng `materials` từ các trường của schema (fusionMaterials, synchroMaterials, xyzMaterials) khi lá không có `materials`. */
+function schemaMaterials(def: Any): Any {
+  if (def.fusionMaterials) {
+    return { fusion: (def.fusionMaterials as Any[]).flatMap((x) => Array(x.count ?? 1).fill(x.id ? { id: x.id } : { ...x.filter })) };
+  }
+  const sm = def.synchroMaterials;
+  if (sm) {
+    const n = sm.nonTunerMin ?? 1;
+    return { tuner: { count: 1, filter: sm.tuner }, nonTuner: sm.nonTunerMax === n ? { count: n, filter: sm.nonTuner } : { min: n, filter: sm.nonTuner } };
+  }
+  if (def.xyzMaterials) return { xyz: { level: def.rank, count: def.xyzMaterials.count, filter: def.xyzMaterials.filter } };
+  return undefined;
+}
+
 function materialsText(def: Any, nameOf: NameOf): string {
-  const m = def.materials;
+  const m = def.materials ?? schemaMaterials(def);
   const parts: string[] = [];
   if (m) {
     for (const [k, v] of Object.entries<Any>(m)) {
@@ -491,9 +517,16 @@ function materialsText(def: Any, nameOf: NameOf): string {
         }
         case 'xyz': parts.push(`${v.count} ${noun({ kind: 'monster', ...v.filter, level: v.level }, nameOf, { count: '' }).trim()}`); break;
         case 'fusion':
-          parts.push(
-            (v as Any[]).map((f) => (f.id ? quote(f.id, nameOf) : `1 ${noun({ kind: 'monster', ...f }, nameOf)}`)).join(' + '),
-          );
+        {
+          // gộp nguyên liệu giống nhau liền nhau: "1 quái Cà Khịa + 1 quái Cà Khịa" → "2 quái Cà Khịa"
+          const g: [string, number][] = [];
+          for (const f of v as Any[]) {
+            const k = f.id ? quote(f.id, nameOf) : noun({ kind: 'monster', ...f }, nameOf);
+            if (g.length && g[g.length - 1][0] === k) g[g.length - 1][1]++;
+            else g.push([k, 1]);
+          }
+          parts.push(g.map(([k, n]) => (k.startsWith('"') ? Array(n).fill(k).join(' + ') : `${n} ${k}`)).join(' + '));
+        }
           break;
         case 'contact': break;
         default: parts.push(miss(`materials.${k}`));
@@ -504,6 +537,12 @@ function materialsText(def: Any, nameOf: NameOf): string {
   if (m?.contact) {
     s += ` Triệu hồi bằng cách đưa các nguyên liệu ${zones(m.contact.from, true).replace('từ', 'trên')} của bạn về Extra Deck${m.contact.to === 'extraFaceUp' ? ' ngửa' : ''} (không cần phép Dung hợp).`;
   }
+  const alt = def.xyzMaterials?.alt;
+  if (alt) {
+    const cond = alt.condition ? `, nếu ${condText(alt.condition, nameOf)}` : '';
+    s += ` Cũng có thể triệu hồi Xyz bằng cách chồng lên 1 ${noun({ kind: 'monster', ...alt.onTopOf }, nameOf)} bạn điều khiển${cond}.`;
+  }
+  if (def.materialCountAs) s += ` Khi làm nguyên liệu Xyz, lá này được tính là ${def.materialCountAs} nguyên liệu.`;
   if (def.ritualSpell) s += ` Phải triệu hồi Nghi lễ bằng ${quote(def.ritualSpell, nameOf)}.`;
   return s.trim();
 }

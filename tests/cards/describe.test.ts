@@ -6,6 +6,7 @@ import data from '../../docs/balance/effects-v1.json';
 const CARDS = data as unknown as CardDef[];
 const byId = new Map(CARDS.map((c) => [c.id, c]));
 const nameOf = (id: string) => byId.get(id)?.name;
+const describeHasMaterials = (c: CardDef) => ['materials', 'fusionMaterials', 'synchroMaterials', 'xyzMaterials', 'ritualSpell', 'materialCountAs'].some((k) => k in c);
 const describe_ = (id: string) => {
   const c = byId.get(id);
   if (!c) throw new Error(`thiếu lá ${id}`);
@@ -20,7 +21,7 @@ describe('describeCard trên effects-v1.json', () => {
     const r = describeCard(c, nameOf);
     const all = `${r.text ?? ''} ${r.pendulumText ?? ''}`;
     expect(all).not.toMatch(/⟨|undefined|NaN|\[object/);
-    if (c.effects.length || (c as { materials?: unknown }).materials) expect(r.text).toBeTruthy();
+    if (c.effects.length || describeHasMaterials(c)) expect(r.text).toBeTruthy();
     else expect(r.text).toBeUndefined();
   });
 });
@@ -43,10 +44,18 @@ describe('describeCard: câu mong đợi', () => {
     // Xyz + modifier theo số nguyên liệu + cost detach.
     ['dong-nhu-kien', { text: '2 quái 4 sao. Lá này +300 ATK cho mỗi nguyên liệu đang gắn. 1 lần/lượt: tháo 1 nguyên liệu khỏi lá này; chọn 1 lá của đối thủ; phá lá đó.' }],
     // Synchro.
-    ['deadline-vo-tan', { text: '1 quái Tuner + 2+ quái Toang không phải Tuner. Lá này +100 ATK cho mỗi quái trong mộ bạn (tối đa 1500).' }],
+    ['deadline-vo-tan', { text: '1 quái Tuner + 2+ quái Toang không phải Tuner. Lá này +50 ATK cho mỗi lá trong mộ bạn.' }],
     // Fusion.
     ['bao-thu-vo-doi', { text: '"Báo thủ" + 1 quái thuộc tính Lửa. Khi lá này bị phá: gây 1500 sát thương cho đối thủ.' }],
     ['lat-keo-vuong', { text: '"Uno Reverse" + "Plot twist". Triệu hồi bằng cách đưa các nguyên liệu trên sân hoặc ô Pendulum của bạn về Extra Deck ngửa (không cần phép Dung hợp). Lần đầu bạn nhận sát thương mỗi lượt, đối thủ nhận thay (1 lần/lượt).' }],
+    // Phép Dung hợp: dạng action.fusion, sát thương theo số nguyên liệu.
+    ['ca-khia', { text: 'Triệu hồi Dung hợp 1 quái Cà Khịa từ Extra Deck dùng nguyên liệu từ tay hoặc sân, rồi gây cho đối thủ 200 sát thương cho mỗi nguyên liệu đã dùng.' }],
+    // Nguyên liệu Dung hợp lặp lại được gộp.
+    ['con-cai-nit-toi-thuong', { text: '3 quái Cà Khịa. Khi lá này được triệu hồi Dung hợp: bỏ 2 lá trên tay đối thủ ngẫu nhiên. Khi đối thủ nhận sát thương chiến đấu: bỏ 1 lá trên tay đối thủ ngẫu nhiên.' }],
+    // Phép Nghi lễ: dạng action.ritual.
+    ['le-cung-deadline', { text: 'Triệu hồi Nghi lễ 1 quái Nghi lễ Toang, hiến tế quái trên tay hoặc sân có tổng sao bằng hoặc lớn hơn sao của quái đó; có thể loại bỏ quái Toang trong mộ thay cho vật tế.' }],
+    // usedAsMaterial + summonedWithMaterial.
+    ['dai-dai-di', { text: 'Khi lá này vào mộ làm nguyên liệu Xyz: quái được triệu hồi bằng lá này +500 ATK.' }],
     // Nghi lễ.
     ['cot-song-cua-team', { text: 'Phải triệu hồi Nghi lễ bằng "Lễ cúng deadline". 1 lần/lượt: triệu hồi đặc biệt 1 quái Toang từ mộ.' }],
     // Pendulum hai ô.
@@ -71,6 +80,19 @@ describe('describeCard: câu mong đợi', () => {
     expect(describe_(id)).toEqual(expected);
   });
 
+  it('trường schema (xyzMaterials.alt, materialCountAs, fusionMaterials, synchroMaterials), detached, attachMaterial', () => {
+    const x = {
+      id: 'x', name: 'X', kind: 'monster', monsterType: 'xyz', rank: 4, tags: [],
+      effects: [{ type: 'trigger', when: { event: 'detached', card: 'self' }, actions: [{ type: 'attachMaterial', target: { select: 'chosen', filter: { kind: 'monster', zone: 'gy' }, count: 1 } }] }],
+      xyzMaterials: { count: 2, alt: { onTopOf: { tag: 'hoi-ae', monsterType: 'xyz' }, condition: { lpLowerThanOpponent: true } } }, materialCountAs: 2,
+    } as unknown as CardDef;
+    expect(describeCard(x).text).toBe('2 quái 4 sao. Cũng có thể triệu hồi Xyz bằng cách chồng lên 1 quái Xyz Hội Anh Em bạn điều khiển, nếu LP bạn thấp hơn đối thủ. Khi làm nguyên liệu Xyz, lá này được tính là 2 nguyên liệu. Khi lá này bị tháo khỏi quái Xyz: gắn 1 quái trong mộ vào lá này làm nguyên liệu.');
+    const f = { id: 'f', name: 'F', kind: 'monster', monsterType: 'fusion', tags: [], effects: [], fusionMaterials: [{ id: 'thi' }, { filter: { tag: 'ca-khia' }, count: 2 }] } as unknown as CardDef;
+    expect(describeCard(f, nameOf).text).toBe('"Thì?" + 2 quái Cà Khịa.');
+    const s = { id: 's', name: 'S', kind: 'monster', monsterType: 'synchro', tags: [], effects: [], synchroMaterials: { nonTuner: { tag: 'toang' }, nonTunerMin: 2 } } as unknown as CardDef;
+    expect(describeCard(s).text).toBe('1 quái Tuner + 2+ quái Toang không phải Tuner.');
+  });
+
   it('timing "if" ra "Nếu", thiếu nameOf thì in id', () => {
     const c: CardDef = {
       id: 't', name: 'T', kind: 'monster', monsterType: 'effect', level: 4, atk: 0, def: 0, tags: [],
@@ -87,7 +109,6 @@ describe('describeCard: câu mong đợi', () => {
 // - "(1 lần/lượt)" của hiệu ứng duy trì có câu "lần đầu … mỗi lượt" bị lặp nghĩa (Uno Reverse, Lật Kèo Vương).
 // - "lá đó" dùng chung cho quái/Phép/Bẫy; chưa đổi theo kind của target ("quái đó").
 // - "Khi quái (lần thứ 2 trong lượt) được triệu hồi đặc biệt" — nthThisTurn chèn ngoặc giữa câu.
-// - "1 quái Cà Khịa + 1 quái Cà Khịa + 1 quái Cà Khịa" chưa gộp thành "3 quái Cà Khịa".
 // - "lá đó mất ATK bằng một nửa ATK của chính nó" (Ratio) — nên là "ATK lá đó giảm một nửa".
 // - "Gây cho đối thủ 200 sát thương cho mỗi lá trên tay đối thủ (tối đa 1000) (1 lần/lượt)" — hai ngoặc liền.
 // - Tag in tên hệ ("Mặt Cười"), bản viết tay dùng `mat-cuoi`; tên hệ lấy từ bảng TAG cứng trong describe.ts.
