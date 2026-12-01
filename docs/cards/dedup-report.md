@@ -570,7 +570,19 @@ Gồm `expansion-ce1.md` (54), 500BRO mở rộng 5B23–5B29 và 5B-E6 (8), ACN
 
 c3df92a (cân bằng Bóng Đá Việt): không đổi tên hay meme gốc, không tạo cặp mới. `expansion-25.md` (đúng số đã giữ trong NUMBERS.md) và phần mới của `expansion-28.md` chưa commit nên chưa quét.
 
-**Còn mở 12 cặp: 100–103 (Truyện Tranh) và 104–111.**
+**Đã đóng cặp 104–108** (commit 954f0c5): đã so bằng script, cả 5 khớp đề xuất, không tạo trùng mới; CE1-TT6 đổi tên "Bồi Thường Gấp Mười", registry đã cập nhật.
+
+## Lượt 27 — expansion-28.md AI & Công Nghệ (26 lá, 52c5dc1)
+
+Registry đủ 1208 lá, 1208 id khác nhau. Script: không tên mới nào trùng y hệt tên cũ. Đọc tay: không dùng lại meme đã khoá ngoài các liên kết có ghi rõ. Số 28 khớp NUMBERS.md. `expansion-25.md` chưa commit nên chưa quét.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 112 | HL18 Mất Trí Nhớ Tập Cuối | AT17 Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI | c (Bẫy Thường: chọn 1 quái Xyz đối thủ, tháo toàn bộ nguyên liệu: y hệt) | Chuyển tối đa 2 nguyên liệu từ 1 quái Xyz của đối thủ sang 1 Mô hình của bạn ("đạo bài"). Giữ vế Tín chỉ | cao | acn |
+
+**Mức thấp:** AT10 với PK2 và CP33 (đoán loại lá rồi lật lá đầu bộ); AT-E1 với CKG-E4 (tháo nguyên liệu để bốc); AT21 với TL-E3; AT13 với CE1-MM1 (kích hoạt lại hiệu ứng triệu hồi).
+
+**Còn mở 8 cặp: 100–103 (Truyện Tranh), 109 (500BRO), 110–112 (ACN, Lướt Reels, AI).**
 
 ## Đã gửi đề xuất
 

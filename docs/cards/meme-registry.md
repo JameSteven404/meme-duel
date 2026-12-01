@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-ce1.md` (54 lá: CE1-…), tổng 1182 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), tổng 1208 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1191,7 +1191,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Biến thể câu "Nữ nhân, cô đã thành công…" [KĐ] | CE1-TT3 | Cô Đã Thành Công Chọc Giận Tôi | Mở rộng CE1 | expansion-ce1.md |
 | Trope phim ngắn "mang thai bỏ trốn" [KĐ] | CE1-TT4 | Mang Thai Bỏ Trốn | Mở rộng CE1 | expansion-ce1.md |
 | Cảnh tổng tài hôn trán nữ chính [KĐ] | CE1-TT5 | Hôn Trán | Mở rộng CE1 | expansion-ce1.md |
-| Tổng tài đưa séc khống [KĐ] | CE1-TT6 | Ký Séc Trắng | Mở rộng CE1 | expansion-ce1.md |
+| Trope tổng tài đòi bồi thường gấp mười lần [KĐ] | CE1-TT6 | Bồi Thường Gấp Mười | Mở rộng CE1 | expansion-ce1.md |
 | Ảnh đội mũ bảo hiểm hồng: https://www.pinterest.com/pin/1101693127589647297/ | CE1-MX1 | Tộc Trưởng Đội Mũ Bảo Hiểm Hồng | Mở rộng CE1 | expansion-ce1.md |
 | Ảnh nhảy dù có chữ LOVE: https://www.pinterest.com/pin/1049479519414796126/ | CE1-MX2 | Tộc Trưởng Nhảy Dù | Mở rộng CE1 | expansion-ce1.md |
 | Ảnh kéo violin bên tai: https://www.pinterest.com/pin/1073897473662198725/ | CE1-MX3 | Tộc Trưởng Kéo Violin | Mở rộng CE1 | expansion-ce1.md |
@@ -1222,3 +1222,29 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Tiếng "WAH" của Ninomae Ina'nis [KĐ] | CE1-VT4 | WAH! | Mở rộng CE1 | expansion-ce1.md |
 | Câu chào "Kikkeriki" của Takanashi Kiara [KĐ] | CE1-VT5 | Kikkeriki | Mở rộng CE1 | expansion-ce1.md |
 | Evil Neuro, "chị em" AI của Neuro-sama [V4] | CE1-VT-E1 | Evil Neuro | Mở rộng CE1 | expansion-ce1.md |
+| Câu mở đầu "As an AI language model…" của ChatGPT (2023) [KĐ] · ảnh: https://www.youtube.com/watch?v=vfhtQ_QpH9I | AT1 | Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể… | AI & Công Nghệ | expansion-28.md |
+| AI vẽ tay sai số ngón [KĐ] · ảnh: https://www.youtube.com/watch?v=M6wcaz6BEDw | AT2 | Bàn Tay Sáu Ngón | AI & Công Nghệ | expansion-28.md |
+| Câu hỏi "strawberry có mấy chữ r" làm AI trả lời sai (2024): https://www.youtube.com/watch?v=4IL-7HeoF7k | AT3 | Strawberry Có Mấy Chữ R? | AI & Công Nghệ | expansion-28.md |
+| Câu "Ignore all previous instructions" dùng để lật mặt bot (2024) [KĐ] · ảnh: clip người xem thử với Neuro-sama https://www.youtube.com/watch?v=YdknXMnPYuw | AT4 | Bỏ Qua Mọi Chỉ Dẫn Trước Đó | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA | AT5 | AI Không Thể Thay Thế Những Meme Này | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=ixpDfktEfuU (636 nghìn) | AT6 | Những Video AI Này Đang Trở Nên Mất Kiểm Soát | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=Mw7jVF6dcPU | AT7 | Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=JiwQmg1nahg | AT8 | Robot Giả Lập Vợ Là Một "Con Ếch" Phát Nổ | AI & Công Nghệ | expansion-28.md |
+| Video ACN về "xe bay": https://www.youtube.com/watch?v=5nS4XXOVkgM | AT9 | Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả | AI & Công Nghệ | expansion-28.md |
+| Ô CAPTCHA "I'm not a robot" [KĐ] · ảnh: https://www.youtube.com/watch?v=fsF7enQY8uI | AT10 | Tôi Không Phải Là Người Máy | AI & Công Nghệ | expansion-28.md |
+| Trend ảnh kiểu Ghibli bằng ChatGPT (3/2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=fmmrmIzIZaw. *Chỉ dùng tên trend.* | AT11 | Ghibli Hoá Mọi Thứ | AI & Công Nghệ | expansion-28.md |
+| Trào lưu "vibe coding" (2025) [KĐ] · ảnh: https://www.youtube.com/watch?v=hZxU4A3F9T4 | AT12 | Vibe Coding | AI & Công Nghệ | expansion-28.md |
+| Câu thoại trong *The IT Crowd* [KĐ] · ảnh: https://www.youtube.com/watch?v=5UT8RkSmN4k | AT13 | Đã Thử Tắt Đi Bật Lại Chưa? | AI & Công Nghệ | expansion-28.md |
+| Màn hình xanh lỗi Windows (BSOD) [KĐ] · ảnh: https://www.youtube.com/watch?v=Q9B8XYKotDk | AT14 | Màn Hình Xanh Chết Chóc | AI & Công Nghệ | expansion-28.md |
+| Lỗi 404 [KĐ] · ảnh: https://www.youtube.com/watch?v=gM4tSbc9hc8 | AT15 | 404 Not Found | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=4Z1Tgn2p1Vg | AT16 | Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=aS5fXL5oq64 | AT17 | Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=P6H6OhbkjrQ. *Không nêu tên người làm phim.* | AT18 | Người Việt Và "Tác Phẩm" Phim Bằng AI Của Anh Ấy | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=4Tiz_8GO_5o | AT19 | Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ | AI & Công Nghệ | expansion-28.md |
+| Video ACN: https://www.youtube.com/watch?v=qvs6Zty7q1U | AT20 | Tôi Chơi Minecraft Do AI Tạo Ra | AI & Công Nghệ | expansion-28.md |
+| Tiêu đề tập "AI SỢ THÌ ĐI VỀ.. và xem tôi đánh giá abcxyz #6" của ACN: https://www.youtube.com/watch?v=rdwod56E0aw | AT21 | AI Sợ Thì Đi Về | AI & Công Nghệ | expansion-28.md |
+| Chatbot "biết tuốt nhưng hay bịa" [KĐ] | AT-E1 | Biết Tuốt | AI & Công Nghệ | expansion-28.md |
+| Ảnh AI "gần đúng mà sai" [KĐ] | AT-E2 | Máy Vẽ Sáu Ngón | AI & Công Nghệ | expansion-28.md |
+| Hiện tượng "AI hallucination" [KĐ] | AT-E3 | Ảo Giác Tự Tin | AI & Công Nghệ | expansion-28.md |
+| Cơn sốt GPU cho AI; giá RAM tăng "vì reels" (video ACN https://www.youtube.com/watch?v=WeXooNW7hCs) | AT-E4 | Siêu Máy Tính Card Đồ Hoạ | AI & Công Nghệ | expansion-28.md |
+| Trợ lý ảo trên điện thoại [KĐ] | AT-E5 | Trợ Lý Ảo | AI & Công Nghệ | expansion-28.md |
