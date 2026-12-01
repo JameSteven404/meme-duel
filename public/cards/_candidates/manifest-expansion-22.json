@@ -56,7 +56,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Úp 1 quái Pokémon từ tay lên sân ở thế thủ úp. Đối thủ đoán thuộc tính của nó (\"bóng đen này là ai?\"). Lật cho xem; nếu đối thủ đoán sai: bạn bốc 2 lá.",
+    "text": "Úp 1 quái Pokémon từ tay lên sân ở thế thủ úp. Đối thủ đoán thuộc tính của nó (\"bóng đen này là ai?\"). Lật cho xem; nếu đối thủ đoán sai: bạn bốc 1 lá.",
     "kind": "spell",
     "subtype": "normal"
    },
@@ -423,7 +423,7 @@
     "tags": [
      "pokemon"
     ],
-    "text": "Chọn 1 quái của đối thủ có ATK hiện tại từ một nửa ATK gốc trở xuống, hoặc có ATK từ 1000 trở xuống. Đối thủ có thể gửi 1 lá trên tay xuống mộ để nó \"thoát bóng\". Nếu không: chiếm quyền điều khiển quái đó vĩnh viễn; nó được coi là quái Pokémon (\"Gotcha!\").",
+    "text": "Chọn 1 quái của đối thủ từ 7 sao trở xuống, không phải quái Xyz hoặc Link, có ATK hiện tại từ một nửa ATK gốc trở xuống hoặc từ 1000 trở xuống. Đối thủ có thể gửi 1 lá trên tay xuống mộ để nó \"thoát bóng\". Nếu không: chiếm quyền điều khiển quái đó vĩnh viễn; nó được coi là quái Pokémon (\"Gotcha!\").",
     "kind": "spell",
     "subtype": "normal"
    },

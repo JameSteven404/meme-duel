@@ -505,7 +505,7 @@
     "tags": [
      "chiikawa"
     ],
-    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa: chủ quái Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
+    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa, hoặc bởi hiệu ứng của lá Chiikawa: chủ của lá Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
     "kind": "monster",
     "attribute": "dat",
     "race": "Bé Nhỏ Dễ Thương",
@@ -1153,7 +1153,7 @@
     "tags": [
      "chiikawa"
     ],
-    "text": "Tung 1 xúc xắc. Chẵn: phá 1 Phép/Bẫy. Lẻ: đổi thế 1 quái trên sân.",
+    "text": "Tung 1 xúc xắc; nếu bạn điều khiển quái Usagi, chọn kết quả thay vì tung. Chẵn: phá 1 Phép/Bẫy. Lẻ: đổi thế 1 quái trên sân.",
     "kind": "spell",
     "subtype": "quickplay"
    },

@@ -863,7 +863,7 @@
     "tags": [
      "sekai"
     ],
-    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 tag unit. Triệu hồi đặc biệt tối đa 2 quái khác tên mang tag đó từ tay và/hoặc mộ; trong số đó, 1 Virtual Singer có thể lấy từ bộ. Lượt này các quái đó chỉ dùng được làm nguyên liệu Synchro, và bạn chỉ được triệu hồi từ Extra Deck quái Synchro Sekai.",
+    "text": "Bộ bài chỉ được có tối đa 2 bản lá này. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 tag unit. Triệu hồi đặc biệt tối đa 2 quái khác tên mang tag đó từ tay và/hoặc mộ; trong số đó, 1 Virtual Singer có thể lấy từ bộ. Lượt này các quái đó chỉ dùng được làm nguyên liệu Synchro, và bạn chỉ được triệu hồi từ Extra Deck quái Synchro Sekai.",
     "kind": "spell",
     "subtype": "normal"
    },
@@ -977,7 +977,7 @@
     "tags": [
      "sekai"
     ],
-    "text": "Kích hoạt khi một chuỗi từ 2 mắt xích trở lên đã giải quyết xong: đối thủ mất 400 LP cho mỗi mắt xích họ đã thêm vào chuỗi đó (\"trượt nốt cuối\").",
+    "text": "Kích hoạt khi một chuỗi từ 2 mắt xích trở lên đã giải quyết xong: đối thủ mất 800 LP cho mỗi mắt xích họ đã thêm vào chuỗi đó (\"trượt nốt cuối\").",
     "kind": "trap",
     "subtype": "normal"
    },

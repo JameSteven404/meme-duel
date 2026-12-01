@@ -159,7 +159,7 @@
     "pendulumScale": 8,
     "level": 3,
     "atk": 1000,
-    "def": 800
+    "def": 600
    },
    "origin": "Rin cùng chiếc xe lu \"Road roller\": https://www.pinterest.com/pin/kagamine-twins-with-the-roadroller--628463322975436330/",
    "candidates": [
@@ -256,7 +256,7 @@
      "vocaloid",
      "jojo"
     ],
-    "text": "Chỉ dùng khi bạn điều khiển cả \"Kagamine Rin\" lẫn \"Kagamine Len\". Phá mọi quái thế thủ của đối thủ (\"cán bằng xe lu\"). Lượt này Rin và Len không thể tấn công. Liên kết với JJ \"ROAD ROLLER DA!\" của Hệ JoJo (expansion-13): câu gốc là của Dio, lá này chỉ dùng hình xe lu của Rin/Len.",
+    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\" hoặc \"Kagamine Len\". Phá mọi quái thế thủ của đối thủ (\"cán bằng xe lu\"). Lượt này Rin và Len không thể tấn công. Liên kết với JJ \"ROAD ROLLER DA!\" của Hệ JoJo (expansion-13): câu gốc là của Dio, lá này chỉ dùng hình xe lu của Rin/Len.",
     "kind": "spell",
     "subtype": "normal"
    },
@@ -1298,7 +1298,7 @@
      "vocaloid",
      "bai-hat"
     ],
-    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +500 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\").",
+    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +500 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\"). Nếu bỏ đủ 4 Nhịp: bốc 1 lá.",
     "kind": "spell",
     "subtype": "quickplay"
    },
