@@ -53,7 +53,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 | US6 | Florida Man | Q `murica` · Lửa | L4 1500/1500 | Ở Standby Phase của bạn: tung 1 xúc xắc ("tiêu đề báo hôm nay"). 1: lá này bị phá, bạn nhận 1 Hoá Đơn ("tiền bảo lãnh"). 2: gây 500 sát thương cho đối thủ. 3: chiếm quyền 1 quái từ 4 sao trở xuống của đối thủ tới End Phase; quái đó không thể bị Hiến tế hay dùng làm nguyên liệu. 4: lá này +1000 ATK tới hết lượt ("vật cá sấu"). 5: phá 1 Phép/Bẫy trên sân ("ném cá sấu qua cửa drive-thru"). 6: bốc 1 lá. | Trope "Florida Man" trong tiêu đề báo, ví dụ vụ ném cá sấu qua cửa drive-thru (2015) [KĐ]. Không dùng ảnh tù của người thật. |
 | US7 | Yeehaw! 🤠 | Q `murica` · Đất | L4 1600/1300 | (1 lần/lượt) Chọn 1 quái của đối thủ: đổi nó sang thế thủ; nó không thể đổi tư thế tới hết lượt kế tiếp của đối thủ ("quăng thòng lọng"). | "Yeehaw Agenda" (2019) và emoji cao bồi 🤠 [KĐ] |
 | US8 | Uncle Sam: I WANT YOU | Q `murica` · Đất | L4 1400/1400 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái từ 4 sao trở xuống từ mộ của **bất kỳ** người chơi nào lên sân bạn ở thế thủ, hiệu ứng của nó bị vô hiệu ("gọi nhập ngũ"); nhận 1 Hoá Đơn. | Tranh cổ động "I Want You" của James Montgomery Flagg (1917), template chế vô số [KĐ] |
-| US9 | FREEDOM! | Phép Nhanh `murica` | — | FREEDOM!. Nếu bạn điều khiển quái `murica` Gió: có thể FREEDOM! thêm 1 lần. | Tiếng hô "FREEDOM!" đi kèm ảnh đại bàng và cờ Mỹ [KĐ] |
+| US9 | FREEDOM! | Phép Nhanh `murica` | — | Thực hiện FREEDOM! 1 lần. Nếu bạn điều khiển quái `murica` Gió: có thể FREEDOM! thêm 1 lần. | Tiếng hô "FREEDOM!" đi kèm ảnh đại bàng và cờ Mỹ [KĐ] |
 | US10 | Đơn Vị Tự Do | Phép Nhanh `murica` | — | Đổi Đơn Vị tối đa 2 quái trên sân (mỗi quái chọn ×1,6 hoặc ÷1,6 riêng). Rồi nhận 1 Hoá Đơn. | "Freedom units": dặm, feet, độ F, cốc… [KĐ] |
 | US11 | Ngày 4 Tháng 7 | Phép Sân `murica` | — | (1 lần/lượt) Khi bạn Synchro Summon quái `murica`: gây 300 sát thương cho đối thủ ("pháo hoa"). (1 lần/lượt) Khi Phép/Bẫy của đối thủ bị phá bởi hiệu ứng lá `murica` của bạn: bốc 1 lá. | Ngày Độc Lập, pháo hoa và tiệc nướng, mùa nổi lại của mọi meme Murica [K1][KĐ] |
 | US12 | Mọi Thứ Đều To Hơn Ở Texas | Phép Duy trì `murica` | — | Quái `murica` của bạn +1 Level, +500 ATK và +500 DEF. | Câu "Everything's bigger in Texas" [KĐ] |
@@ -106,7 +106,7 @@ Danh sách lo ban đầu:
 | Clip viral về các "Karen" thật | Người bình thường bị quay lén. US20 chỉ dùng câu "gặp quản lý". |
 | "Walmart yodel boy", "People of Walmart" | Trẻ em / chế giễu người thường. |
 | Ohio ("Only in Ohio") | Gần với nhóm brainrot Gen Alpha hơn là Murica; để dành. |
-| Boston Tea Party | Trùng cơ chế với FREEDOM!. |
+| Boston Tea Party | Trùng cơ chế với FREEDOM! |
 | George Washington cưỡi khủng long | Không tìm được nguồn gốc; tranh nổi tiếng là Reagan cưỡi khủng long (dính chính trị). |
 
 ## Action engine cần thêm
