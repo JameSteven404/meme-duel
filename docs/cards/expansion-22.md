@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 22: Hệ Pokémon (bản nháp để duyệt)
+# Meme Duel — Mở rộng 22: Hệ Pokémon (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (22 Main + 4 Extra)
 

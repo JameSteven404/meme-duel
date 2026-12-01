@@ -96,7 +96,7 @@ Chỉ số chỉ là ước lượng. Đã áp 2 cặp dedup 73, 74 (`dedup-repo
 
 ---
 
-## Bổ sung đợt 2 (2026-12-01): các thành viên còn lại của unit — 8 lá
+## Bổ sung đợt 2 (2026-12-01, đã được duyệt): các thành viên còn lại của unit — 8 lá
 
 Mỗi unit giờ có đủ thành viên chính. Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
 

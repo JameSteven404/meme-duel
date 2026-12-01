@@ -4,7 +4,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 
 **Nguồn:** link pin lấy từ kết quả tìm kiếm web lọc theo `pinterest.com`, không vượt chặn, chưa mở xem từng pin. Pin chỉ khớp lỏng thì ghi *(khớp lỏng)*. Ảnh ứng viên ở `public/cards/_candidates/manifest-expansion-30.json`.
 
-**Cách đọc:** giống các file trước. Mã id: `LL1…`, Extra là `LL-E1…`. Chỉ số chỉ là ước lượng.
+**Cách đọc:** giống các file trước. Mã id: `LL1…`, Extra là `LL-E1…`. Chỉ số chỉ là ước lượng. Đã áp dedup 117.
 
 Đã tra `meme-registry.md`: chưa có lá LoL nào. Các streamer và bình luận viên LMHT Việt (PewPew, Thầy Giáo Ba, Hoàng Luân, Hữu Trung) đã thuộc hệ Giới Streamer (expansion-25), nên file này không làm lá về họ. LL14 "Server Việt Nam" là lá liên kết với hệ đó.
 
@@ -46,7 +46,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-2 · Tổng: **27 lá** (22 Main + 5
 | LL11 | Đồ Doran | Phép Trang bị | — | Bỏ 1 Vàng (chi phí). Trang bị cho 1 quái LoL: +300 ATK. Khi quái đó gây sát thương chiến đấu: hồi 300 LP ("đồ khởi đầu"). | "Bye dorans ring" *(khớp lỏng)*: https://www.pinterest.com/pin/461056080584362421/ |
 | LL12 | Code Mì Ống Của Riot | Bẫy Duy trì | — | Khi lá này trên sân: lần đầu mỗi lượt một người chơi kích hoạt hiệu ứng quái, người đó tung 1 đồng xu. **Sấp:** hiệu ứng đó bị vô hiệu ("bug"). Ở Standby Phase thứ 3 kể từ khi kích hoạt: phá lá này ("đã vá"). | Meme "sửa bug trên code mì ống" *(chung, không riêng LoL)*: https://www.pinterest.com/pin/311100286734206427/ |
 | LL13 | Rengar Nhảy Từ Bụi | Q `jungle` | L4 1700/800 | Khi lá này tấn công nhờ Gank: +800 ATK thay vì +500. Khi lá này phá quái bằng chiến đấu: đổi lá này về thế úp ("lặn lại vào bụi"). | "Rengar - League of Legends Memes": https://www.pinterest.com/pin/296885800420786935/ |
-| LL14 | Server Việt Nam | Phép Duy trì · **Tag:** `streamer` | — | Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng chọn mục tiêu: tung 1 đồng xu. **Sấp:** hiệu ứng đó không làm gì ("lag 999ms"). Lá này cũng là lá Giới Streamer. **Liên kết LoL × Giới Streamer** (expansion-25). | "Pin on LIEN MINH HUYEN THOAI" *(khớp lỏng)*: https://www.pinterest.com/pin/864409722202996863/ |
+| LL14 | Server Việt Nam | Phép Duy trì · **Tag:** `streamer` | — | Mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công ("lag 999ms, bấm mãi không ra đòn"). Lá này cũng là lá Giới Streamer. **Liên kết LoL × Giới Streamer** (expansion-25). | "Pin on LIEN MINH HUYEN THOAI" *(khớp lỏng)*: https://www.pinterest.com/pin/864409722202996863/ |
 | LL15 | gg ez | Bẫy Thường | — | Khi một quái LoL của bạn phá quái đối thủ bằng chiến đấu: gây 500 sát thương cho đối thủ. Nếu đó là lần phá thứ 2 trở lên trong lượt: gây 1000 thay. | "GG EZ : LeagueOfMemes": https://www.pinterest.com/pin/575827502359888163/ |
 | LL16 | Cướp Baron Bằng Q | Phép Nhanh | — | Chỉ dùng khi bạn điều khiển quái LoL. Phá 1 quái của đối thủ có từ 2500 ATK trở lên. Tới hết lượt kế tiếp của bạn, quái LoL của bạn +500 ATK ("bùa Baron"). | Garen cướp Baron bằng Q: https://www.pinterest.com/pin/853995148082998159/ |
 | LL17 | Mua Mắt Đi! | Bẫy Duy trì | — | Khi lá này trên sân: quái úp của đối thủ phải cho bạn xem mặt ("cắm mắt"). Quái của đối thủ được lật ngửa trong Battle Phase không nhận ATK cộng thêm. | "He said, 'Buy ward.' LOL!": https://www.pinterest.com/pin/354588170634282662/ |

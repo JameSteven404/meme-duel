@@ -85,7 +85,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **28 lá** (23 M
 
 ---
 
-## Bổ sung đợt 2 (2026-12-01): 9 lá
+## Bổ sung đợt 2 (2026-12-01, đã được duyệt): 9 lá
 
 Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
 

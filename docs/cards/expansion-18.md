@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 18: Hệ Genshin Impact (bản nháp để duyệt)
+# Meme Duel — Mở rộng 18: Hệ Genshin Impact (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 Main + 5 Extra)
 
@@ -105,7 +105,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **26 lá** (21 M
 
 ---
 
-## Bổ sung đợt 2 (2026-12-01): 6 lá
+## Bổ sung đợt 2 (2026-12-01, đã được duyệt): 6 lá
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|

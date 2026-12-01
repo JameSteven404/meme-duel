@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 19: Hệ HoYoverse (bản nháp để duyệt)
+# Meme Duel — Mở rộng 19: Hệ HoYoverse (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **27 lá** (22 Main + 5 Extra)
 
@@ -89,7 +89,7 @@ Ngày: 2026-12-01 · Phiên: vocaloid-chiikawa-sekai · Tổng: **27 lá** (22 M
 
 ---
 
-## Bổ sung đợt 2 (2026-12-01): 7 lá
+## Bổ sung đợt 2 (2026-12-01, đã được duyệt): 7 lá
 
 Cùng định dạng bảng chính; pin lấy từ kết quả tìm kiếm, chưa mở xem.
 
