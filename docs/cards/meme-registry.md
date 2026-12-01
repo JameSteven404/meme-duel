@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (26 lá: GI…) và `expansion-19.md` (27 lá: HY…), tổng 860 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (26 lá: GI…), `expansion-19.md` (27 lá: HY…) và `expansion-20.md` (27 lá: RL…), tổng 887 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -899,3 +899,30 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Firefly *(chung)*: https://www.pinterest.com/pin/firefly-in-2024--579768152060362717/ | HY-E3 | Firefly, SAM | HoYoverse | expansion-19.md |
 | Dan Heng — Imbibitor Lunae: https://www.pinterest.com/pin/670473463300358367/ | HY-E4 | Ẩm Nguyệt | HoYoverse | expansion-19.md |
 | "#zzz #meme #belle #wise": https://www.pinterest.com/pin/575897871125356159/ | HY-E5 | Proxy Belle Và Wise | HoYoverse | expansion-19.md |
+| Video có tiêu đề lặp "Rồi đến" 12 lần: https://www.youtube.com/watch?v=nfjrUTTchfw | RL1 | Rồi Đến Rồi Đến Rồi Đến Rồi Đến… | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=ABFXoDUTMXE (1,2 triệu lượt xem) | RL2 | Meme Này Không Hề Oi Oi Oi Tí Nào | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=CR8gJoN0w2o (886 nghìn) | RL3 | Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=5EqKGBuRIhc (983 nghìn). Cụm "Rickroll" đã khoá cho Q6; lá này là lá liên kết. | RL4 | Tôi Ghét Loại Rickroll Mới Này Trên TikTok | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=z7bXL1emQz8 | RL5 | Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn | Lướt Reels | expansion-20.md |
+| Chơi chữ "nhà sáng tạo nội dung": https://www.youtube.com/watch?v=IR9qGlzXtMk (2,6 triệu, video Reels nhiều view nhất kênh) | RL6 | Nhà Ráng Tạo Nội Dung | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=BEIZRKajQls | RL7 | Những Reels Này Không Hề Real | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=20KPDg14ekA (947 nghìn) | RL8 | Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=DpM78bbthTQ | RL9 | Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=geRD5RZeMAQ (1,1 triệu) | RL10 | Lớp Học Trên TikTok Là Một Thứ Gì Đó | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=Ca3BbcIhJwk (1,3 triệu) | RL11 | Tiktok Xứng Đáng Giải Nobel Khoa Học | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=e5wI0_6P-hw | RL12 | Tiktok Đang Dần Trở Thành Instagram | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=GguC6lfAcqE | RL13 | Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=eto8p5R-_hk (1,5 triệu) | RL14 | Xem Tiktok Đã Giúp Tôi Có iPhone 16 | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=ouQ-iT7C-Zg (1,05 triệu) | RL15 | Reels Facebook Đã Khiến Tôi Sợ Hãi | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=A6ovB2ICw4Y | RL16 | Quá Đủ Reels Cho Ngày Hôm Nay | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=ZJcLmpFLoTk | RL17 | Những Video Từ Temu | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=7TJgIKc7PPY (1,4 triệu) | RL18 | Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này? | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=de1bvxCUZc4 | RL19 | Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=jLjhDwZyTvc (871 nghìn) | RL20 | Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=9JEqMSobWLQ | RL21 | Tôi Đã Hối Hận Khi Dùng Instagram | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=jky_qrpHaoY (672 nghìn) | RL22 | Đừng Dùng Instagram Việt Nam… | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=3GBF3nPPY2Q (991 nghìn) | RL-E1 | Những Meme Đến Từ Năm 2030 | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=Xx9fV2vxZYk | RL-E2 | Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911 | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=rp7Bx54s-BM (1,1 triệu) | RL-E3 | Những Meme NẶNG Nhất Internet | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=gTyuj2LbtPs · "Những reels mà AI không thể tạo": https://www.youtube.com/watch?v=Er0iTS0899U | RL-E4 | Những Thứ Mà Đến AI Cũng Không Thể Tạo | Lướt Reels | expansion-20.md |
+| https://www.youtube.com/watch?v=cF0L-tbGDog (1,2 triệu). *Chỉ đùa về cộng đồng fan, không nhắm cầu thủ.* | RL-E5 | Tiktok Đã Bị Fan MU Xâm Chiếm | Lướt Reels | expansion-20.md |

@@ -434,6 +434,22 @@ Registry đủ 860 lá. Script: không tên mới nào trùng hoặc chứa tên
 
 **Còn mở 6 cặp: 80–85.**
 
+## Lượt 21 — expansion-20.md Hệ Lướt Reels (27 lá, 2c71898)
+
+Registry đủ 887 lá. Script: không tên mới nào trùng y hệt; "Rickroll" (Q6) nằm trong tên RL4 (liên kết có ghi rõ). Đọc tay: không dùng lại meme đã khoá ngoài liên kết có ghi rõ. Có 4 cặp hiệu ứng (2 cao, 2 vừa), thuộc phiên acn. Đề xuất chưa được chấm sức mạnh. **Cặp 80–85 vẫn mở** (expansion-18, 19 chưa đổi).
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 86 | LK-14 Tưởng ngon | RL8 Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | c (quái đối thủ vừa triệu hồi bị đưa ATK về 0; RL8 dùng lại mỗi lượt, áp cho mọi kiểu triệu hồi đặc biệt, thêm DEF) | Chọn 1 quái của đối thủ được triệu hồi đặc biệt trong lượt này: nó mất mọi phần ATK/DEF được cộng thêm, và lượt này không nhận thêm ("fake") | vừa | acn |
+| 87 | CP3 Trí Tưởng Tượng | RL17 Những Video Từ Temu | c (chọn quái của mình, tạo token cùng cấp, ATK/DEF một nửa, không hiệu ứng: y hệt) | Trả 500 LP: triệu hồi 2 Token "Hàng Temu" ATK/DEF 0; tung xúc xắc cho từng token để định cấp ("hàng về không giống hình") | cao | acn |
+| 88 | DO9 Bánh Mì Trí Nhớ | RL19 Những Thứ Hài Tới Mức… | c (Phép Thường: bốc 2, đặt 1 lá từ tay trở lại bộ; chỉ khác đỉnh hay đáy) | Chọn 1 lá ngửa của bạn: tới hết lượt nó được coi là không có tên, rồi Lướt 2. Giữ vế "lá này không có tên" | cao | acn |
+| 89 | AH-19 Hỏi lắm thế | RL20 Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | c (đối thủ tìm bài thì bỏ 1 lá; kho đã có nhiều lá phạt tìm bài) | Khi đối thủ thêm lá lần thứ 2 trong lượt: ở Draw Phase kế tiếp, họ không bốc bài ("thức khuya nên ngủ quên"). Balance cần xem sức mạnh | vừa | acn |
+
+**Những chỗ phiên viết nhờ xem:** RL3 với BR-03, RL4 với Q6, RL10 với Sinh Viên: liên kết có ghi rõ, chấp nhận (điều kiện gọi "Rickroll" phải so cả tên vì còn PN25 và RL4). RL22 so với các lá chặn tìm bài: kết quả khác (đặt xuống đáy bộ) nên không thành cặp, nhưng là Bẫy Phản chặn đứng việc tìm bài mà không tốn gì, trong khi kho đã hơn 10 lá phạt tìm bài: nên thêm chi phí, balance quyết.
+**Mức thấp:** RL13 với VC12; RL-E3 với JJ10 và OP-E3 (đối thủ không phản hồi khi tấn công); "Quá Đủ Reels Cho Ngày Hôm Nay" (RL16) và "Thế Là Quá Đủ Kiều Lương Tâm Cho Ngày Hôm Nay" (ACN17) cùng khuôn câu của kênh.
+
+**Còn mở 10 cặp: 80–85 (Genshin, HoYoverse) và 86–89 (Lướt Reels).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
