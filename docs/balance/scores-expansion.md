@@ -763,7 +763,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | CKG6 | Lửa | Phép quickplay | 450 | 435 | -3% | — | 435 | -3% | ổn |
 | CKG7 | Giận Dữ | Bẫy normal | 550 | 580 | +5% | — | 580 | +5% | ổn |
 | CKG8 | Absolute Freaky | Q L4 | 2500 | 2350 | -6% | — | 2350 | -6% | ổn |
-| CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
+| CKG9 | Bé Ngoan Đích Thực — Không Bao Giờ Đòi Intro | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
 | CKG10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | Q L2 | 1300 | 1770 | +36% | 1 lá 2 sao = 2 nguyên liệu Xyz hạng 4, lại bốc bài khi bị tháo (+36%). Bỏ vế bốc 1. | 1450 | +12% | ổn |
 | CKG11 | I Have Two Sides | Q L4 | 2500 | 2100 | -16% | **Hiệu ứng chết** (như Big Chungus): không có quái Xyz hạng 8. Đổi thành "tính là 3 sao hoặc 4 sao", mở cả Xyz hạng 3 (Hội AE). | 2400 | -4% | ổn |
 | CKG12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy counter | 500 | 500 | 0% | Đã áp (c245517) với chi phí tháo 1 nguyên liệu Xyz CKG thay cho trả 1000 LP: tương đương (0%), ổn. | 500 | 0% | ổn |

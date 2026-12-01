@@ -447,7 +447,7 @@ m('CKG5', 'Remind Pikachu', 4, 1400, 1400, [rep(P.search(1), 0.8)]);
 s('CKG6', 'Lửa', 'spell', 'quickplay', [P.burn(600), P.heal(300)]);
 s('CKG7', 'Giận Dữ', 'trap', 'normal', [P.burn(800), P.heal(400)]);
 m('CKG8', 'Absolute Freaky', 4, 1600, 1100, [P.pos()]);
-s('CKG9', 'Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro', 'spell', 'quickplay', [P.x('Xyz Summon giữa Battle Phase', 500)]);
+s('CKG9', 'Bé Ngoan Đích Thực — Không Bao Giờ Đòi Intro', 'spell', 'quickplay', [P.x('Xyz Summon giữa Battle Phase', 500)]);
 m('CKG10', 'Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng', 2, 500, 500, [P.x('tính là 2 nguyên liệu Xyz 4 sao', 600), rep(P.draw(1), 0.8, 'khi được tháo'), P.x('tag chéo', 100)],
   { text: '1 lá 2 sao = 2 nguyên liệu Xyz hạng 4, lại bốc bài khi bị tháo (+36%). Bỏ vế bốc 1.', p: [P.x('tính là 2 nguyên liệu Xyz 4 sao', 600), P.x('tag chéo', 100)] });
 m('CKG11', 'I Have Two Sides', 4, 1400, 1400, [P.x('4 hoặc 8 sao cho Xyz — kho bài không có Xyz hạng 8', 0)],
