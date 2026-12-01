@@ -120,6 +120,7 @@ Google Fonts, đều có bộ chữ tiếng Việt: **Noto Serif** (chữ trên 
   - thay `state` bằng view của engine, gọi lại `render()` mỗi khi nhận state mới;
   - `actionsFor(loc)` nên lấy từ `legalActions(state, player)` lọc theo lá đang chọn, thay vì tự liệt kê;
   - `askTarget()` / `askYesNo()` mở theo `state.prompt`, kết quả gửi bằng action `respond`;
+  - hoạt ảnh: `duel.ts` đã gọi `src/ui/fx` (phiên fx làm) qua một hàng đợi: thao tác đổi state → `render()` → `flushFx()` diễn lần lượt. Trong lúc diễn, sân bị `inert` và `render()` được hoãn tới khi xong. Đang dùng: `playDuelStartFx`, `playTurnFx`, `playPhaseFx`, `playSummonFx` (thường / tế), `playActivateFx` + `playChainFx`, `playChainResolveFx` (giải chain sau khi đóng prompt xâu chuỗi), `playAttackFx`. Khi nối engine: mỗi event của engine → một job fx;
   - đồng hồ: 120 giây mỗi lượt, 15 giây mỗi lần phản hồi chain (spec mục 10).
 - **Xây bộ**: giới hạn đang hard-code (`MAX_COPIES`, Main 40–60, Extra 15); bản thật đọc `limit` của từng lá và lưu localStorage.
 - **Tạo bài**: công thức "độ mạnh" là số bịa; bản thật dùng `src/cards/budget.ts` (spec mục 9). Danh sách trigger/action trong form là tập con, cần đồng bộ với `GameEventType` / `ActionType` của schema.

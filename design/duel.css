@@ -415,34 +415,6 @@
 .log li { margin-bottom: 4px; }
 .log li:last-child { color: var(--text); }
 
-/* ---------- banner lượt ---------- */
-.banner {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 42%;
-  z-index: 20;
-  display: grid;
-  place-items: center;
-  height: 90px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(10, 26, 33, 0.95) 18%, rgba(10, 26, 33, 0.95) 82%, transparent);
-  border-block: 2px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-hi) 50%, var(--gold) 80%, transparent) 1;
-}
-.banner span {
-  font: 400 52px var(--font-meme);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold-hi);
-  text-shadow: 0 3px 0 var(--gold-lo), 0 0 30px rgba(217, 178, 95, 0.5);
-}
-.banner.is-on { animation: banner 1.7s ease-in-out; }
-.banner.is-on span { animation: banner-text 1.7s ease-in-out; }
-@keyframes banner { 0% { opacity: 0; transform: scaleY(0.2); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes banner-text { 0% { transform: translateX(-40vw); } 15%, 80% { transform: none; } 100% { transform: translateX(40vw); } }
-
 /* ---------- prompt ---------- */
 .prompt h3 { font-size: 24px; color: var(--gold-hi); margin-bottom: 4px; }
 .prompt p { margin: 0 0 12px; color: var(--muted); }
@@ -471,7 +443,7 @@
 
 /* ---------- màn hẹp: chỉ cần không vỡ (tối ưu điện thoại làm sau) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .banner.is-on, .banner.is-on span, .mc.is-new, .detail, .chain, .action-menu { animation: none; }
+  .mc.is-new, .detail, .chain, .action-menu { animation: none; }
   .hand-slot, .toast { transition: none; }
 }
 

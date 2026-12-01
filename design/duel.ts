@@ -6,9 +6,14 @@ import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
 import { renderCard, kindLabel, type CardView, type RenderOpts } from '../src/ui/card';
 import { byId } from './data/sample-cards';
+import {
+  setFxConfig, playSummonFx, playActivateFx, playChainFx, playChainResolveFx, clearChainFx,
+  playAttackFx, playTurnFx, playPhaseFx, playDuelStartFx,
+} from '../src/ui/fx';
 
 mountNav();
 mountAmbience(document.getElementById('stage')!);
+setFxConfig({ shakeTarget: document.getElementById('stage') }); // rung cả sân, không rung thanh điều hướng
 
 type Who = 'me' | 'opp';
 interface Slot { id: string; faceDown?: boolean; position?: 'atk' | 'def'; atk?: number; materials?: number; counters?: number }
@@ -89,7 +94,7 @@ function card(loc: string, s: Slot, size: RenderOpts['size'], extra: RenderOpts 
     ...extra,
   });
   if (targeting?.pick === loc) el.classList.add('is-selected');
-  if (justPlaced === loc) el.classList.add('is-new');
+  if (justPlaced === loc && loc.includes(':st:')) el.classList.add('is-new');
   // gợi ý lá dùng được ngay (kiểu viền xanh của Master Duel): chỉ lá của mình, đúng lượt, không đang chọn mục tiêu
   if (!targeting && loc.startsWith('me:') && state.turnOwner === 'me' && actionsFor(loc).length) el.classList.add('is-playable');
   el.dataset.loc = loc;
@@ -224,7 +229,37 @@ function renderLog(): void {
   $('log-list').scrollTop = 1e6;
 }
 
+// ---------- hàng đợi hoạt ảnh ----------
+// Thao tác đổi state → vẽ state mới → diễn fx theo thứ tự. Trong lúc diễn: sân khoá (inert) và
+// render() được hoãn tới khi xong, để fx không chạy trên phần tử đã bị thay.
+const fxQueue: (() => Promise<unknown>)[] = [];
+const fx = (job: () => Promise<unknown>) => fxQueue.push(job);
+const at = (loc: string) => document.querySelector<HTMLElement>(`.mc[data-loc="${loc}"]`);
+let fxBusy = false;
+let renderPending = false;
+let running: Promise<void> = Promise.resolve();
+
+/** Chạy các fx đang chờ; trả Promise xong khi mọi fx đã đưa vào (kể cả lượt trước) diễn xong. */
+function flushFx(): Promise<void> {
+  if (!fxQueue.length) return running;
+  const jobs = fxQueue.splice(0);
+  running = running.then(async () => {
+    fxBusy = true;
+    $('stage').inert = true;
+    try {
+      for (const job of jobs) await job();
+    } finally {
+      fxBusy = false;
+      $('stage').inert = false;
+      if (renderPending) render();
+    }
+  });
+  return running;
+}
+
 function render(): void {
+  if (fxBusy) return void (renderPending = true);
+  renderPending = false;
   renderBoard();
   renderHands();
   renderPlates();
@@ -232,6 +267,7 @@ function render(): void {
   renderChain();
   renderLog();
   justPlaced = null;
+  void flushFx();
 }
 
 // ---------- chi tiết lá (bên trái) ----------
@@ -319,7 +355,7 @@ function actionsFor(loc: string): Item[] {
       ['Hiệu ứng', () => log(`Bạn kích hoạt hiệu ứng của "${c.name}".`)],
     ];
   }
-  if (area === 'st' && s.faceDown) return [['Kích hoạt', () => { s.faceDown = false; addChain(s.id, 'me'); }]];
+  if (area === 'st' && s.faceDown) return [['Kích hoạt', () => { s.faceDown = false; addChain(s.id, 'me', loc); }]];
   return [];
 }
 
@@ -396,8 +432,22 @@ function summon(loc: string, set: boolean): void {
   if (free < 0) return log('Hết ô quái.');
   const id = takeFromHand(loc);
   state.me.mmz[free] = set ? { id, faceDown: true, position: 'def' } : { id };
-  justPlaced = `me:mmz:${free}`;
+  const at_ = `me:mmz:${free}`;
+  justPlaced = at_;
+  const lv = byId(id).level ?? 0;
+  fx(async () => {
+    const el = at(at_);
+    if (el) await playSummonFx(lv >= 5 ? 'tribute' : 'normal', el, set ? { cutIn: false } : { card: byId(id) });
+  });
   log(set ? 'Bạn úp 1 quái.' : `Bạn triệu hồi thường "${byId(id).name}".`);
+}
+
+/** Phép từ tay: đặt ngửa vào ô Phép/Bẫy trống rồi kích hoạt (như luật thật). Trả loc mới. */
+function placeSpell(loc: string): string | null {
+  const free = [1, 2, 3, 0, 4].find((i) => !state.me.st[i]);
+  if (free === undefined) return log('Hết ô Phép/Bẫy.'), null;
+  state.me.st[free] = { id: takeFromHand(loc) };
+  return `me:st:${free}`;
 }
 
 function setST(loc: string): void {
@@ -408,9 +458,33 @@ function setST(loc: string): void {
   log('Bạn úp 1 lá Phép/Bẫy.');
 }
 
-function addChain(id: string, who: Who): void {
+function addChain(id: string, who: Who, loc?: string): void {
   state.chain.push({ id, who });
-  log(`${who === 'me' ? 'Bạn' : 'Đối thủ'} kích hoạt "${byId(id).name}" (CL${state.chain.length}).`);
+  const n = state.chain.length;
+  log(`${who === 'me' ? 'Bạn' : 'Đối thủ'} kích hoạt "${byId(id).name}" (CL${n}).`);
+  if (loc)
+    fx(async () => {
+      const el = at(loc);
+      if (!el) return;
+      await playActivateFx(el);
+      await playChainFx(el, n);
+    });
+}
+
+/** Giải chain từ link cao nhất về 1, rồi xoá chain. */
+function resolveChain(): void {
+  if (!state.chain.length) return;
+  const links = [...state.chain];
+  fx(async () => {
+    for (let n = links.length; n >= 1; n--) {
+      log(`Giải CL${n}: "${byId(links[n - 1]!.id).name}".`);
+      await playChainResolveFx(n);
+    }
+    state.chain = [];
+    clearChainFx();
+    renderPending = true;
+  });
+  void flushFx();
 }
 
 function oppFaceUpMonsters(): string[] {
@@ -422,18 +496,20 @@ function oppFaceUpMonsters(): string[] {
 function activate(loc: string): void {
   const id = slotAt(loc)!.id;
   if (id !== 'block') {
-    takeFromHand(loc);
-    addChain(id, 'me');
+    const st = placeSpell(loc);
+    if (st) addChain(id, 'me', st);
     return;
   }
   askTarget('Block', 'Chọn 1 quái ngửa của đối thủ; vô hiệu hiệu ứng của nó cho tới hết lượt.', oppFaceUpMonsters(), (t) => {
-    takeFromHand(loc);
-    addChain('block', 'me');
+    const st = placeSpell(loc);
+    if (!st) return;
+    addChain('block', 'me', st);
     log(`Mục tiêu: "${byId(slotAt(t)!.id).name}".`);
     state.opp.st[2] = { id: 'ai-hoi-trap' };
-    addChain('ai-hoi-trap', 'opp');
+    addChain('ai-hoi-trap', 'opp', 'opp:st:2');
     render();
-    setTimeout(() => askYesNo('tat-thong-bao', 'Đối thủ xâu chuỗi "Ai hỏi" (CL2). Kích hoạt "Tắt thông báo" đang úp làm CL3?'), 500);
+    // hỏi xâu chuỗi sau khi fx kích hoạt của hai bên diễn xong
+    void flushFx().then(() => askYesNo('tat-thong-bao', 'Đối thủ xâu chuỗi "Ai hỏi" (CL2). Kích hoạt "Tắt thông báo" đang úp làm CL3?'));
   });
 }
 
@@ -443,6 +519,10 @@ function attack(loc: string): void {
   askTarget(`Tấn công bằng "${byId(s.id).name}"`, 'Chọn quái của đối thủ làm mục tiêu tấn công.', targets, (t) => {
     const tgt = slotAt(t)!;
     log(`"${byId(s.id).name}" tấn công ${tgt.faceDown ? 'lá úp' : `"${byId(tgt.id).name}"`}.`);
+    fx(async () => {
+      const a = at(loc);
+      if (a) await playAttackFx(a, at(t));
+    });
   });
 }
 
@@ -501,11 +581,15 @@ function askYesNo(id: string, desc: string): void {
   $('yn-ok').onclick = () => {
     const i = state.me.st.findIndex((s) => s?.id === id);
     if (i >= 0) state.me.st[i]!.faceDown = false;
-    addChain(id, 'me');
+    addChain(id, 'me', i >= 0 ? `me:st:${i}` : undefined);
     dlg.close();
     render();
   };
-  dlg.onclose = () => clearInterval(ynTimer);
+  // đóng prompt (kích hoạt hoặc bỏ qua) = không ai xâu chuỗi thêm → giải chain sau khi fx xong
+  dlg.onclose = () => {
+    clearInterval(ynTimer);
+    void flushFx().then(resolveChain);
+  };
   dlg.showModal();
 }
 
@@ -530,13 +614,9 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) {
   };
 }
 
-// ---------- banner lượt ----------
-function banner(text: string): void {
-  const b = $('banner');
-  $('banner-text').textContent = text;
-  b.classList.remove('is-on');
-  void b.offsetWidth; // chạy lại animation
-  b.classList.add('is-on');
+// ---------- dải lượt (dùng playTurnFx của src/ui/fx) ----------
+function banner(side: Who): void {
+  fx(() => playTurnFx(side, { turn: state.turn }));
 }
 
 // ---------- nút pha + đồng hồ ----------
@@ -555,12 +635,13 @@ $('phase-btn').onclick = () => {
           state.turn += 1;
           state.phase = 0;
           log(`Lượt ${state.turn} bắt đầu.`);
-          banner(state.turnOwner === 'me' ? 'Lượt của bạn' : 'Lượt đối thủ');
+          banner(state.turnOwner);
           // mockup: đối thủ "suy nghĩ" 3 giây rồi trả lượt
           if (state.turnOwner === 'opp') setTimeout(() => endOppTurn(), 3000);
         } else {
           state.phase = i;
           log(`Chuyển sang pha ${p}.`);
+          fx(() => playPhaseFx(p));
         }
         sec = 120;
         render();
@@ -576,7 +657,7 @@ function endOppTurn(): void {
   state.turn += 1;
   state.phase = 2;
   log(`Lượt ${state.turn}: tới lượt bạn.`);
-  banner('Lượt của bạn');
+  banner('me');
   sec = 120;
   render();
 }
@@ -598,9 +679,10 @@ document.querySelector('.design-bar')!.addEventListener('click', (e) => {
   if (k === 'target') activate('me:hand:0');
   if (k === 'yesno') askYesNo('ai-hoi-trap', 'Đối thủ kích hoạt "Tuyệt đối điện ảnh" (Phép). Kích hoạt "Ai hỏi" để vô hiệu và phá lá đó?');
   if (k === 'gy') openPile('me:gy');
-  if (k === 'banner') banner('Lượt của bạn');
+  if (k === 'banner') (banner('me'), void flushFx());
   if (k === 'reset') {
     state = initialState();
+    clearChainFx();
     render();
   }
 });
@@ -630,5 +712,7 @@ document.addEventListener('focusin', (e) => {
   if (el) detailFor(el.dataset.loc!);
 });
 
+// mở trận: màn "DUEL!" rồi dải lượt
+fx(() => playDuelStartFx({ me: state.me.name, opp: state.opp.name }));
+banner('me');
 render();
-banner('Lượt của bạn');
