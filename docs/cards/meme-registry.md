@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48) và `expansion-05.md` (15 lá: TN1–TN15), tổng 417 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15) và `expansion-06.md` (27 lá: PT1–PT27), tổng 444 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -456,3 +456,30 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Trào lưu thả tim bằng cơ bắp, từ Mỹ cuối tháng 10, Tuổi Trẻ ghi nhận **13/11/2026** [S12] | TN13 | Thả Tim Bằng Cơ Bắp | Trung lập | expansion-05.md |
 | Trend giới trẻ khoe thông số quanh một bức ảnh để tìm người yêu trước Tết, Soha **25/11/2026** [S13] | TN14 | Khoe Profile Trong Một Bức Ảnh | Trung lập | expansion-05.md |
 | Trend ghép hình nhân vật hài Philomena Cunk với câu hỏi chơi chữ ngô nghê, 24h **29/11/2026** [S14] | TN15 | Philomena Cunk Hỏi | Ai Hỏi | expansion-05.md |
+| Mèo đội mũ quan, chữ "Thần ngu dốt": https://www.pinterest.com/pin/702772716891231356/ | PT1 | Thần Ngu Dốt | Mèo Meme (Triều Đình Mèo) | expansion-06.md |
+| Mèo quan cúi đầu "Tạ ơn Hoàng Thượng": https://www.pinterest.com/pin/715298353361016977/ | PT2 | Tạ Ơn Hoàng Thượng | Mèo Meme (Triều Đình Mèo) | expansion-06.md |
+| Mèo quan "Thần lĩnh chỉ": https://www.pinterest.com/pin/702772716894014900/ | PT3 | Thần Lĩnh Chỉ | Mèo Meme (Triều Đình Mèo) | expansion-06.md |
+| Mèo mặc áo cà sa cầm tích trượng (không có chữ): https://www.pinterest.com/pin/647533252679672416/ | PT4 | Mèo Thỉnh Kinh | Mèo Meme (Triều Đình Mèo) | expansion-06.md |
+| Đường Tăng cầm viên gạch, chữ "Thí chủ né ra": https://www.pinterest.com/pin/907686499868079408/ | PT5 | Thí Chủ Né Ra | Trung lập | expansion-06.md |
+| Ảnh hào quang tím "Siêu bá khí" (slang "bá khí", 09/2026): https://www.pinterest.com/pin/682647256075897305/ | PT6 | Siêu Bá Khí | Tổng Tài | expansion-06.md |
+| Học sinh ngồi giữa đàn rắn: https://www.pinterest.com/pin/913315999440928869/ | PT7 | Cảnh Tượng Thực Tế Khi Đi Học | Sinh Viên | expansion-06.md |
+| Con bò ngồi thiền "Tôi bị ngu, đừng bắt tôi làm gì": https://www.pinterest.com/pin/717057571969070908/ | PT8 | Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì | Toang | expansion-06.md |
+| Sticker ma trắng cầm thánh giá "Làm ơn đừng làm vậy": https://www.pinterest.com/pin/1003387991953093646/ | PT9 | Làm Ơn Đừng Làm Vậy | Ai Hỏi | expansion-06.md |
+| Lá chế: tay bịt mõm con chó, "Hiểu rồi! Đừng nói nữa": https://www.pinterest.com/pin/929641548101492833/ | PT10 | Hiểu Rồi! Đừng Nói Nữa | Ai Hỏi | expansion-06.md |
+| Lá chế "Nước đi hay đấy": https://www.pinterest.com/pin/1146729123841959000/ *(chỉ dùng câu nói, không dùng ảnh người trên lá chế)* | PT11 | Nước Đi Hay Đấy | Trung lập | expansion-06.md |
+| Biểu cảm nhăn mặt "Ghi âm thử giọng hát của mình xong đem ra nghe": https://www.pinterest.com/pin/923589836078522863/ | PT12 | Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe | Toang | expansion-06.md |
+| "Sủa rất hay!!! Ta rất khâm phục!!! Uống miếng nước đi rồi sủa tiếp!!!": https://www.pinterest.com/pin/761671355709596088/ *(khác "Cấm Sủa Bậy" PN6: meme khác, hiệu ứng khác)* | PT13 | Uống Miếng Nước Đi Rồi Sủa Tiếp | Cà Khịa | expansion-06.md |
+| Chim cánh cụt béo "Đùa tí / Làm gì căng": https://www.pinterest.com/pin/808748045601479933/ | PT14 | Đùa Tí, Làm Gì Căng | Trung lập | expansion-06.md |
+| Ảnh chữ "người đẳng cấp không chấp kẻ tầm thường": https://www.pinterest.com/pin/953355814882205524/ | PT15 | Người Đẳng Cấp Không Chấp Kẻ Tầm Thường | Tổng Tài | expansion-06.md |
+| "Bé đang đi tự nhiên bị té — Phụ huynh Việt Nam: 'đấm làm đau con hả? cho chừa luôn'": https://www.pinterest.com/pin/606156431105826172/ | PT16 | Đấm Làm Đau Con Hả? Cho Chừa Luôn | Toang | expansion-06.md |
+| Mèo nhe nanh mắt đỏ: https://www.pinterest.com/pin/701224604480897537/ | PT17 | Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo | Mèo | expansion-06.md |
+| Mèo đứng cầm giáo "Mày nói j cơ??": https://www.pinterest.com/pin/1117526095035164067/ | PT18 | Mày Nói J Cơ?? | Mèo | expansion-06.md |
+| Mèo mặt buồn "thua / nói thế thì chịu": https://www.pinterest.com/pin/829788300116787767/ | PT19 | Nói Thế Thì Chịu | Lật Kèo | expansion-06.md |
+| Mèo mắt sáng trên nền vũ trụ "Kiến thức kì quái này đã được tiếp thu": https://www.pinterest.com/pin/671740100677218901/ | PT20 | Kiến Thức Kì Quái Này Đã Được Tiếp Thu | Sinh Viên | expansion-06.md |
+| Mèo há miệng "ọe ọe ọe tao ói nè": https://www.pinterest.com/pin/961940801636742728/ | PT21 | Ọe Ọe Ọe Tao Ói Nè | Toang | expansion-06.md |
+| Hai ảnh mèo đạp xe "Tuổi trẻ vô tư năm ấy… / Giờ vô dụng": https://www.pinterest.com/pin/1036813145550298065/ | PT22 | Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng | Toang | expansion-06.md |
+| Mèo nhíu mày "Ái chà chà": https://www.pinterest.com/pin/946459677922702695/ | PT23 | Ái Chà Chà | Cà Khịa | expansion-06.md |
+| Mèo giơ ngón tay "suỵt": https://www.pinterest.com/pin/901142206682720816/ *(khác "Im lặng là vàng" AH-20: câu khác, hiệu ứng khác)* | PT24 | Im Lặng Không Phải Tôi Hiền Mà Là Bạn Chưa Đủ Tư Cách Để Làm Phiền Đến Tôi | Ai Hỏi | expansion-06.md |
+| Mèo trong máy xay sinh tố, chơi chữ "xay mê": https://www.pinterest.com/pin/937030266201257822/ | PT25 | Tôi Bị Xay Mê Vẻ Đẹp Của Em | Tổng Tài | expansion-06.md |
+| Mèo nằm truyền nước, chữ "Sì trét": https://www.pinterest.com/pin/1128503619108057333/ | PT26 | Sì Trét | Sinh Viên | expansion-06.md |
+| Mèo đội mũ cối "Mèo vn": https://www.pinterest.com/pin/919649186398951317/ | PT27 | Mèo VN | Mèo · **Tag:** `hoi-ae` | expansion-06.md |

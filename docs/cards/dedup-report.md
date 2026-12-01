@@ -238,6 +238,20 @@ So với toàn kho, tổng 417 lá, 417 id khác nhau. Script: không tên mới
 **Chấp nhận được (mức thấp):** TN14 với RP6 (cùng kiểu "khoe", khác hiệu ứng: đồng ý với card-expansion); TN15 với RP10, SV-20, N10 (đối thủ chọn 1 trong 2); TN3 với Q18 và PN28 (gom counter); TN7 với BR-17 và PN27; TN1 với RP3 (điều kiện "một mình").
 **Ghi chú cân bằng, ngoài phạm vi trùng lặp:** TN14 tìm được mọi quái cùng sao, không giới hạn số bản: cho xem một mảnh phong ấn 1 sao (X2–X5) là lấy được mảnh khác. Nên để balance xem.
 
+## Lượt 9 — expansion-06.md (27 lá PT1–PT27, commit ddd270c)
+
+So với toàn kho, tổng 444 lá, 444 id khác nhau. Script: không tên mới nào trùng y hệt; "Tạ Ơn Hoàng Thượng" chứa "Hoàng Thượng" (liên kết có chủ đích). Đọc tay: không meme gốc nào dùng lại cụm đã khoá. Có 3 cặp hiệu ứng (2 cao, 1 vừa), thuộc phiên card-expansion. Đề xuất chưa được chấm sức mạnh. **Cặp 49–52 vẫn mở** (expansion-05 chưa đổi).
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 53 | N4 Hỏi Câu Nào Khó Câu Đó | PT10 Hiểu Rồi! Đừng Nói Nữa | c (cùng hệ: chọn 1 quái đối thủ, khoá hiệu ứng của nó khi lá này còn trên sân) | Khi kích hoạt, tuyên bố tên 1 lá trong mộ đối thủ: khi lá này còn trên sân, đối thủ không thể kích hoạt lá hay hiệu ứng có tên đó | cao | card-expansion |
+| 54 | Q4 To be continued | PT19 Nói Thế Thì Chịu | c (cùng hệ Lật Kèo, 1 lần/trận, cứu khỏi đòn làm LP về 0; PT19 chặn rộng hơn Q4, chỉ đỡ đòn trực tiếp) | Chỉ dùng khi LP bạn từ 1000 trở xuống: bỏ cả tay, rồi bốc 3 lá ("thôi chịu, làm lại"). Mỗi trận 1 lần | cao | card-expansion |
+| 55 | CP36 Cú Tát Của Người Dơi | PT13 Uống Miếng Nước Đi Rồi Sủa Tiếp | c (cùng hệ Cà Khịa, vô hiệu hiệu ứng gây sát thương; PT13 thua hẳn CP36) | Khi đối thủ kích hoạt hiệu ứng gây sát thương lần thứ 2 trong lượt: không vô hiệu; 1 quái Cà Khịa của bạn +1000 ATK tới hết lượt kế tiếp của bạn ("cứ sủa tiếp") | vừa | card-expansion |
+
+**Hai chỗ card-expansion nêu:** PT13 với PN6 ("sủa") và PT24 với AH-20 ("im lặng") đều là meme khác, hiệu ứng khác: đồng ý. (PT13 còn trùng hiệu ứng với CP36, xem cặp 55.)
+**Chấp nhận được (mức thấp):** PT1 với LK-04 và TL-08; PT5 với TT-18, AE-15, CP48 (thêm bẫy phá quái tấn công; kho không nên thêm nữa); PT6 với CP41 và Q9; PT11 với Q6, AH-19, PN16 (cùng điều kiện đối thủ tìm bài); PT15 với Q17; PT24 với MM-12; PT27 với SV-08.
+**Ngoài phạm vi trùng lặp:** Phần giới thiệu ghi "Hoàng Thượng" là "MEO-E1"; id trong registry là MM-E1. PT9 dùng ảnh ma cầm thánh giá, trong khi mục loại của file này bỏ "Siêu Thanh Tẩy" vì dùng hình tượng tôn giáo: nên xem lại cho nhất quán.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
