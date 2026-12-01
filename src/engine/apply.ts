@@ -51,7 +51,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   }
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
-  if (a.type !== 'respond' && !(a.type === 'pass' && (s.chain.length || s.prompt?.kind === 'priority'))) s.eventsThisStep = events;
+  // Activate thì nối thêm: kích hoạt cùng thời điểm không làm mất event cũ (vd. attackDeclared vẫn chain được Chain Link 2+).
+  if (a.type === 'activate') s.eventsThisStep = [...s.eventsThisStep, ...events];
+  else if (a.type !== 'respond' && !(a.type === 'pass' && (s.chain.length || s.prompt?.kind === 'priority'))) s.eventsThisStep = events;
   checkSpecialWin(s); // thắng đặc biệt chạy ngay, không qua chain
   settle(s, events);
   // Đòn tấn công đang diễn ra và không còn gì chờ: mở cửa sổ của bước hiện tại, không ai dùng gì thì đi tiếp.

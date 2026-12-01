@@ -112,6 +112,21 @@ test('et-o-et → đòn tấn công bị huỷ, người tấn công nhận ATK/
   expect(() => attack(s, a, null)).toThrow(IllegalActionError); // đã tuyên bố tấn công rồi
 });
 
+test('P0 dùng priority sau khi tuyên bố tấn công (dinh-noc) → P1 vẫn chain được et-o-et', () => {
+  let s = bs({ p0: { mmz: [{ id: 'vo-tri' }], hand: ['dinh-noc'] }, p1: { stz: [{ id: 'et-o-et', set: true, setTurn: 2 }] } });
+  const a = uid(s, 0, 'mmz');
+  s = attack(s, a, null);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 0 });
+  s = activate(s, 0, uid(s, 0, 'hand'));
+  s = pick(s, 0, a);
+  expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
+  expect(canActivate(s, 1, uid(s, 1, 'stz'), 0)).toBe(true);
+  s = activate(s, 1, uid(s, 1, 'stz'));
+  s = act(s, 0, { type: 'pass' });
+  expect(s.attack).toBe(null);
+  expect(s.players[0].lp).toBeLessThan(8000); // et-o-et resolve: người tấn công nhận ATK/2
+});
+
 test('(RF5) P1 bounce mục tiêu khi bị tuyên bố tấn công → prompt replay; chọn đánh trực tiếp → LP P1 giảm', () => {
   const mk = () => bs({ p0: { mmz: [{ id: 'vo-tri' }] },
     p1: { mmz: [{ id: 'hoi-gi-noi-nay' }], stz: [{ id: 'ight-imma-head-out', set: true, setTurn: 2 }] } });
