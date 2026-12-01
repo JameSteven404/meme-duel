@@ -47,12 +47,12 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 | DD11 | Nhóm Chat Đấu Đồ 斗图群 | Phép Sân | — | Quái Đấu Đồ +200 ATK. 1 lần/lượt: khi bạn kích hoạt lá hoặc hiệu ứng Đấu Đồ làm mắt xích thứ 2 trở lên của chuỗi ("rep ảnh"): bốc 1 lá. | Văn hoá đấu ảnh chế trong nhóm chat (斗图) [S1] |
 | DD12 | Thơm Thật! 真香 | Phép Nhanh | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 Phép Thường trong mộ đối thủ: áp dụng hiệu ứng của nó như thể bạn vừa kích hoạt, rồi loại bỏ lá đó ("thề không ăn, ăn rồi thì… thơm thật"). | Cậu thiếu niên trong show thực tế thề chết cũng không ăn, rồi ăn và khen "thơm thật" [S4]. *Gần nghĩa "Quay xe" (LK-01) nhưng là meme khác; dedup xem giúp.* |
 | DD13 | Duang~ | Phép Nhanh | — | Chọn 1 quái Đấu Đồ: tới hết lượt nó không bị phá bởi hiệu ứng và +500 ATK ("thêm hiệu ứng đặc biệt"). Nếu lá này được kích hoạt để rep ảnh: còn có thể đặt 1 quái Pendulum Đấu Đồ từ bộ vào Vùng Pendulum. | Tiếng "duang" trong một quảng cáo dầu gội, được dân mạng Bilibili remix (2015) [S4] |
-| DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm 贾君鹏，你妈妈喊你回家吃饭 | Phép Thường | — | Trả 1 quái ngửa từ 6 sao trở xuống của đối thủ về tay. | Bài đăng chỉ có một câu trên diễn đàn Baidu Tieba, hơn 400.000 lượt xem (2009) [S4] |
-| DD15 | Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟 | Bẫy Phản | — | Khi quái đối thủ tuyên bố tấn công: vô hiệu đòn tấn công đó, rồi kết thúc Battle Phase ("thôi bỏ đi, bỏ đi"). | "蒜鸟" đọc gần "算了" (thôi bỏ đi) theo giọng Vũ Hán; hashtag trên Douyin hơn 780 triệu lượt xem (2024) [S8] |
+| DD14 | Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm 贾君鹏，你妈妈喊你回家吃饭 | Phép Thường | — | Mỗi người chơi chọn 1 quái ngửa từ 6 sao trở xuống mình điều khiển và trả nó về tay ("ai về nhà nấy ăn cơm"). Sau đó bạn bốc 1 lá. | Bài đăng chỉ có một câu trên diễn đàn Baidu Tieba, hơn 400.000 lượt xem (2009) [S4] |
+| DD15 | Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟 | Bẫy Phản | — | Khi quái đối thủ tuyên bố tấn công một quái: vô hiệu đòn tấn công đó, rồi trả cả hai quái về tay ("thôi bỏ đi, ai về nhà nấy"). | "蒜鸟" đọc gần "算了" (thôi bỏ đi) theo giọng Vũ Hán; hashtag trên Douyin hơn 780 triệu lượt xem (2024) [S8] |
 | DD16 | Rất Mạn Diệu 很曼妙 | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn đúng 1 lá bạn điều khiển làm mục tiêu: vô hiệu hiệu ứng đó. Nếu đây là rep cuối: úp lá này trở lại thay vì gửi xuống mộ ("câu trả lời vạn năng"). | Câu trả lời dưới một link bán váy (4/2025), thành câu đáp cho mọi câu hỏi khó [S8] |
 | DD17 | No Zuo No Die 不作死就不会死 | Bẫy Thường | — | Khi đối thủ trả LP làm chi phí để kích hoạt lá hoặc hiệu ứng: vô hiệu việc kích hoạt đó và phá lá đó ("không tự tìm đường chết thì đã không chết"). | Câu tiếng Anh kiểu bồi do chính dân mạng Trung tạo ra [S4] |
 | DD18 | Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Thêm 1 quái Pendulum Đấu Đồ từ bộ lên tay. Nếu kích hoạt ở Main Phase 2 ("tan làm"): thay vào đó, thêm 2 lá Đấu Đồ khác tên lên tay, rồi bỏ 1 lá. | Trend "xx基础，xx就不基础" (2025), từ video phối đồ rồi lan sang chuyện đi làm [S8] |
-| DD19 | Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu 先定一个小目标，比如先挣它一个亿 | Phép Thường · **Tag:** `tong-tai` | — | Trả 1000 LP: bốc 2 lá. Nếu bạn điều khiển quái Tổng Tài, không cần trả LP. **Liên kết Đấu Đồ × Tổng Tài.** | Lời khuyên "mục tiêu nhỏ: kiếm trước 100 triệu tệ" của một tỷ phú trong buổi phỏng vấn (2016) [S4] |
+| DD19 | Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu 先定一个小目标，比如先挣它一个亿 | Phép Thường · **Tag:** `tong-tai` | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Ở End Phase của lượt này: nếu đối thủ đã mất từ 1000 LP trở lên trong lượt ("đạt mục tiêu nhỏ"), bạn bốc 2 lá. **Liên kết Đấu Đồ × Tổng Tài.** | Lời khuyên "mục tiêu nhỏ: kiếm trước 100 triệu tệ" của một tỷ phú trong buổi phỏng vấn (2016) [S4] |
 | DD20 | Nội Quyển 内卷 | Phép Duy trì · **Tag:** `sinh-vien` | — | Mỗi lần đối thủ thêm lá từ bộ lên tay ngoài Draw Phase: đặt 1 Tín chỉ lên lá này (tối đa 5). Bạn có thể dùng Tín chỉ trên lá này cho hiệu ứng Sinh Viên. Bỏ 3 Tín chỉ: mỗi người chơi xáo 1 lá trên tay vào bộ ("cạnh tranh mà chẳng ai hơn ai"). **Liên kết Đấu Đồ × Sinh Viên.** | "Nội quyển" (nèijuǎn): bị cuốn vào cuộc cạnh tranh vô nghĩa, đi cặp với "nằm thẳng" [S5][S6] |
 | **DD-E1** | Đấu Đồ Ba Trăm Hiệp | Xyz R4 | 2400/1800 | 2 quái Pendulum 4 sao. (Nhanh) Tháo 1 nguyên liệu, khi đối thủ kích hoạt Phép/Bẫy: vô hiệu nó. Nếu đây là rep cuối: gắn lá bị vô hiệu vào lá này làm nguyên liệu. | Cách nói "đại chiến ba trăm hiệp" khi đấu ảnh kéo dài [KĐ] |
 | **DD-E2** | Vua Đấu Đồ 斗图王 | Synchro L7 | 2600/2000 | 1 Tuner + 1+ quái Pendulum không phải Tuner. 1 lần/lượt: khi một chuỗi từ 3 mắt xích trở lên giải quyết xong và rep cuối là của bạn: phá 1 lá đối thủ điều khiển. Khi lá này bị phá: đặt 1 quái Pendulum Đấu Đồ ngửa từ Extra Deck vào Vùng Pendulum. | Danh xưng "斗图王" cho người có kho ảnh chế nhiều nhất nhóm [KĐ] |
@@ -76,20 +76,19 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 | CN2 | Bảy Mươi Hai Phép Biến Hoá | Brainrot · **Tag:** `brainrot` | Phép Nhanh | — | Chọn 1 quái của bạn: tới hết lượt, nó được coi là quái Brainrot, và có thể thay cho bất kỳ 1 nguyên liệu có tên được ghi trên một quái Fusion Brainrot khi Dung hợp tiếp xúc. **Liên kết Tây Du × Brainrot** (Ngộ Không biến thành nửa con này nửa đồ kia). | Ngộ Không biến hoá, kèm loạt ảnh chế Ngộ Không do AI vẽ [S9][KĐ] · cần pin |
 | CN3 | Yêu Quái, Ăn Một Gậy Của Lão Tôn! 妖怪，吃俺老孙一棒 | Trung lập | Phép Nhanh | — | Lật ngửa 1 quái úp của đối thủ ("hoả nhãn kim tinh"). Nếu đó là quái hiệu ứng: phá nó. | Câu thoại của Tôn Ngộ Không trong *Tây Du Ký* (1986) [KĐ] · cần pin |
 | CN4 | Ăn Thịt Đường Tăng Trường Sinh Bất Lão | Trung lập | Phép Thường | — | Hồi 1500 LP. Nếu trong mộ bạn có "Thí Chủ Né Ra" hoặc "Thôi, Cho Bần Tăng Xin": bốc thêm 1 lá. | Câu yêu quái nào cũng nói trong *Tây Du Ký* [KĐ]. Đi cặp với PT5, PT28 |
-| CN5 | Thần Thiếp Làm Không Được A! 臣妾做不到啊 | Trung lập | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng buộc bạn bỏ bài, gửi bài từ bộ xuống mộ, hoặc mất LP: vô hiệu việc kích hoạt đó. | Câu thoại kinh điển của *Chân Hoàn Truyện* (2011) [S10] · cần pin |
+| CN5 | Thần Thiếp Làm Không Được A! 臣妾做不到啊 | Trung lập | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng buộc bạn bỏ bài, gửi bài từ bộ xuống mộ, hoặc mất LP: hiệu ứng đó cũng áp dụng lên chính đối thủ ("thần thiếp không làm được thì nương nương làm cùng"). | Câu thoại kinh điển của *Chân Hoàn Truyện* (2011) [S10] · cần pin |
 | CN6 | Dung Ma Ma Châm Kim | Trung lập | Bẫy Duy trì | — | Chọn 1 quái ngửa của đối thủ. Ở mỗi Standby Phase của đối thủ: nó -300 ATK. Khi quái đó rời sân: phá lá này. | Cảnh Dung ma ma lấy kim châm trong *Hoàn Châu Cách Cách* (1998), quen thuộc với khán giả Việt [KĐ] · cần pin |
 | CN7 | Thà Ngồi Khóc Trong Xe Sang Còn Hơn Cười Sau Xe Đạp 宁愿坐在宝马车里哭 | Tổng Tài | Phép Thường | — | Chọn 1: hồi 1000 LP; hoặc, nếu bạn điều khiển quái Tổng Tài, thêm 1 quái Tổng Tài từ bộ lên tay. Dù chọn gì, lượt này quái của bạn không thể tấn công trực tiếp ("ngồi trong xe mà khóc"). | Câu trả lời của một thí sinh show hẹn hò *If You Are the One* (2010) [S4]. *Bản gốc nói tên một hãng xe; lá đổi thành "xe sang" theo lệ không dùng tên thương hiệu.* |
-| CN8 | Bing Chilling 冰淇淋 | Trung lập | Phép Nhanh | — | Chọn 1 quái ngửa: tới hết lượt kế tiếp, nó không thể tấn công và không thể đổi thế ("đóng băng"). | Clip một diễn viên Mỹ ăn kem và nói "冰淇淋" trên Weibo (5/2021); người nói tiếng Anh nghe thành "Bing Chilling" [S11] · cần pin |
+| CN8 | Bing Chilling 冰淇淋 | Trung lập | Phép Nhanh | — | Tới hết lượt kế tiếp, LP của cả hai người chơi không thay đổi bởi hiệu ứng của lá bài ("đóng băng"). | Clip một diễn viên Mỹ ăn kem và nói "冰淇淋" trên Weibo (5/2021); người nói tiếng Anh nghe thành "Bing Chilling" [S11] · cần pin |
 
 ---
 
 ## 3. Lá mình lo bị quá mạnh
 
 - **DD12 Thơm Thật!:** dùng lại Phép Thường của đối thủ (ví dụ PN17 Chiến Tranh Meme). Có thể cần cấm các lá "chỉ được 1 bản/bộ".
-- **DD15 Tỏi Chim, Tỏi Chim:** Bẫy Phản kết thúc Battle Phase. Rất mạnh với hệ đánh trực diện (CKG, Hội AE).
 - **DD-E4:** vô hiệu mỗi lượt chỉ với giá bỏ 1 lá.
 - **DD1 + DD11:** mỗi Phép/Bẫy của đối thủ có thể cho bạn bốc 2 lá.
-- **CN8 Bing Chilling:** khoá một quái gần 2 lượt với giá 1 Phép Nhanh.
+- *Đã sửa theo dedup-report 68–72 (lá cũ: PN29, Q4, PT12, JJ23, PN4):* DD14, DD15, DD19, CN5, CN8.
 
 ## 4. Meme đã cân nhắc nhưng không làm lá (bạn quyết)
 
@@ -98,7 +97,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 | Thảo Nê Mã 草泥马 (Baidu 10 thần thú) | Chơi chữ một câu chửi, lại gắn với phản đối kiểm duyệt [S12] | Nói mình biết, có thể làm "linh vật" trung lập chỉ dùng hình con alpaca |
 | "Too simple, sometimes naive" và các meme về lãnh đạo | Meme chính trị nhạy cảm | Không khuyên làm |
 | Gấu Pooh bản chính trị, "social credit" | Chế giễu người Trung theo định kiến | Không làm. CP46 đã chỉ dùng bản Pooh mặc vest |
-| "Emotional Damage" | Phổ biến quốc tế, nhưng cái cười dựa vào khuôn mẫu "bố mẹ châu Á" | Có thể làm nếu bạn thấy ổn |
+| "Emotional Damage" | Kho đã có lá này (Q7) | Không làm thêm |
 | "Bé Mập" Tiền Chí Quân | Đùa ngoại hình người thật | Không làm |
 | "Như hà ni, hựu năng chẩm" 如何呢，又能怎 | Trùng nghĩa cụm đã khoá "Thì? / Thì sao?" (CK-01) | Bỏ |
 | "Ultraman 2 trong 1", "Ai cũng có ước mơ" | Không tìm được nguồn rõ ràng | Gửi mình ảnh hoặc link, mình làm lá |
