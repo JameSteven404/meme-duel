@@ -155,3 +155,20 @@ Giữ nguyên ACN7 và ACN17 theo đánh giá của balance.
 - Hiệu ứng tới hết lượt "hồi LP thành gây sát thương / trả LP thành hồi LP" (ACN14).
 - `revive self at End Phase, once per duel` (ACN7).
 - `peekFaceDown` không lật (ACN15).
+
+---
+
+## Lá bổ sung (đợt 2, 01/12/2026)
+
+8 lá thêm theo yêu cầu mở rộng hệ. Nguồn là các tập khác của series chấm điểm, cùng vài video nổi bật của kênh.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| ACN23 | Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25 | Q | L3 1200/1000 | Khi được triệu hồi: bỏ tối đa 3 Điểm khỏi 1 lá của đối thủ ("chấm lại"). Nếu sau đó lá đó có Điểm thấp: nó −300 ATK tới hết lượt. | https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn) |
+| ACN24 | Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12 | Bẫy Thường | — | Tới hết lượt: quái ACN của bạn không bị phá bởi chiến đấu, và bạn không nhận sát thương chiến đấu. Ở End Phase: hồi 300 LP cho mỗi đòn tấn công của đối thủ trong lượt này ("vẫn điềm tĩnh"). | https://www.youtube.com/watch?v=N6gZWu9uIvU (585 nghìn) |
+| ACN25 | Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt) | Phép Nhanh | — | Chọn 1 lá của đối thủ đang có Điểm: đổi số Điểm trên nó thành 10 trừ số hiện tại ("gõ nhầm số"). | Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn) |
+| ACN26 | Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này | Phép Thường | — | Đối thủ mất 100 LP cho mỗi Điểm trên sân của họ (tối đa 1500). | Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo |
+| ACN27 | Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi | Q | L4 1500/1500 | (Nhanh, 1 lần/lượt) Khi đối thủ chiếm quyền điều khiển một quái của bạn: lấy lại quái đó, rồi đặt 3 Điểm lên 1 lá ngửa của đối thủ. | https://www.youtube.com/watch?v=06wVnpK24UQ (1,05 triệu). *Không nêu tên người hack.* |
+| ACN28 | Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ | Phép Nhanh | — | Đổi 1 quái ACN của bạn sang thế thủ úp ("trốn"). Lần tới lá đó được lật ngửa: đặt 3 Điểm lên 1 lá ngửa của đối thủ ("tìm thấy rồi"). | Video collab vẽ trốn tìm với các hoạ sĩ: https://www.youtube.com/watch?v=oOcPsIcF8q4 |
+| ACN29 | Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã | Phép Thường · **Tag:** `acn` + `sinh-vien` | — | Chọn 1 quái ngửa của đối thủ: đặt Điểm bằng cấp của nó (tối đa 10) lên nó ("chấm bài"). Nếu bạn điều khiển lá Sinh Viên: còn đặt 1 Tín chỉ lên lá đó. **Liên kết ACN × Sinh Viên.** | https://www.youtube.com/watch?v=5J28yQ99Qns |
+| ACN30 | Tại Sao Tôi Bán Kênh ACN? | Phép Thường | — | Trả 1000 LP: bốc 2 lá. Lượt này bạn không thể triệu hồi Nghi lễ ("tiêu đề câu view, kênh vẫn còn"). | https://www.youtube.com/watch?v=S5P9wUQaWzI (895 nghìn) |

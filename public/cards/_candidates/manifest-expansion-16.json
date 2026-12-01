@@ -22,7 +22,7 @@
      "url": "https://i.ytimg.com/vi/XelHlPJAY_0/maxresdefault.jpg",
      "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
      "license": "thumbnail video kênh ACN",
-     "note": "Đã xem: ACN đội tóc giả, chữ \"W ACN\" (thumbnail ACMeme #1)",
+     "note": "Đã xem: ACN đội tóc giả, chữ W ACN (thumbnail ACMeme #1)",
      "seen": true,
      "context": "https://www.youtube.com/@ACN2511",
      "width": 1280,
@@ -507,7 +507,7 @@
      "url": "https://i.ytimg.com/vi/k1QD8JTAjXw/maxresdefault.jpg",
      "page": "https://www.youtube.com/watch?v=k1QD8JTAjXw",
      "license": "thumbnail video kênh ACN",
-     "note": "Đã xem: ACN ôm mặt (\"I was wrong again\")",
+     "note": "Đã xem: ACN ôm mặt (I was wrong again)",
      "seen": true,
      "context": "https://www.youtube.com/@ACN2511",
      "width": 1280,
@@ -600,7 +600,7 @@
      "url": "https://i.ytimg.com/vi/UOUuYQYoyp4/sddefault.jpg",
      "page": "https://www.youtube.com/watch?v=UOUuYQYoyp4",
      "license": "thumbnail video kênh ACN",
-     "note": "Đã xem: thumbnail live \"Tôi sẽ vượt qua anh Độ Mixi\" của một streamer; cần xác nhận người trong ảnh. Thumbnail 4:3 có viền đen.",
+     "note": "Đã xem: thumbnail live Tôi sẽ vượt qua anh Độ Mixi của một streamer; cần xác nhận người trong ảnh. Thumbnail 4:3 có viền đen.",
      "seen": true,
      "context": "https://www.youtube.com/@ACN2511",
      "width": 640,
@@ -764,6 +764,247 @@
    "origin": null,
    "candidates": [],
    "skip": "nguồn là bài đăng/kênh, chưa có ảnh",
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-do-ngu-ngoc-cua",
+   "code": "ACN23",
+   "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+   "meme": "https://www.youtube.com/watch?v=V_JpGdpZlEY (842 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-do-ngu-ngoc-cua",
+    "name": "Tôi Đánh Giá Độ Ngu Ngốc Của Abcxyz Của Bạn #25",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người chưa rõ danh tính (clip TikTok); cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-su-diem-tinh-cua",
+   "code": "ACN24",
+   "name": "Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12",
+   "meme": "https://www.youtube.com/watch?v=N6gZWu9uIvU (585 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-su-diem-tinh-cua",
+    "name": "Tôi Đánh Giá Sự Điềm Tĩnh Của Bạn #12",
+    "kind": "trap",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-danh-gia-su-diem-tinh-cua-1.webp",
+     "url": "https://i.ytimg.com/vi/N6gZWu9uIvU/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=N6gZWu9uIvU",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: chó hoạt hình mặc áo len",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 28610,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+   "code": "ACN25",
+   "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+   "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "hai người chưa rõ danh tính; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "ban-se-bi-tra-tan-boi-dong",
+   "code": "ACN26",
+   "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+   "meme": "Tập #4 của series chấm điểm, 1,74 triệu lượt xem, nhiều nhất kênh: https://www.youtube.com/watch?v=anNWebZGFNo",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "ban-se-bi-tra-tan-boi-dong",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "anti-fan-nay-mat-3-nam-de",
+   "code": "ACN27",
+   "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+   "meme": "https://www.youtube.com/watch?v=06wVnpK24UQ (1,05 triệu). *Không nêu tên người hack.*",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "anti-fan-nay-mat-3-nam-de",
+    "name": "Anti Fan Này Mất 3 Năm Để Hack Facebook Tôi",
+    "kind": "monster",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "anti-fan-nay-mat-3-nam-de-1.webp",
+     "url": "https://i.ytimg.com/vi/06wVnpK24UQ/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=06wVnpK24UQ",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ảnh chụp màn hình ACN ĐÃ BỊ HACK",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 19400,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-choi-tron-tim-bang-tranh-ve",
+   "code": "ACN28",
+   "name": "Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ",
+   "meme": "Video collab vẽ trốn tìm với các hoạ sĩ: https://www.youtube.com/watch?v=oOcPsIcF8q4",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-choi-tron-tim-bang-tranh-ve",
+    "name": "Tôi Chơi Trốn Tìm Bằng Tranh Vẽ Với Mọi Hoạ Sĩ",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-choi-tron-tim-bang-tranh-ve-1.webp",
+     "url": "https://i.ytimg.com/vi/oOcPsIcF8q4/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=oOcPsIcF8q4",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: tranh ghép các hoạ sĩ collab và chibi ACN",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 80336,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "toi-chua-de-thi-toan-thpt-2026",
+   "code": "ACN29",
+   "name": "Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã",
+   "meme": "https://www.youtube.com/watch?v=5J28yQ99Qns",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "toi-chua-de-thi-toan-thpt-2026",
+    "name": "Tôi Chữa Đề Thi Toán THPT 2026 Và Nó Thật Hoang Dã",
+    "kind": "spell",
+    "tags": [
+     "acn",
+     "sinh-vien"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "toi-chua-de-thi-toan-thpt-2026-1.webp",
+     "url": "https://i.ytimg.com/vi/5J28yQ99Qns/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=5J28yQ99Qns",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: ACN ôm mặt cạnh đề hình học",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34114,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tai-sao-toi-ban-kenh-acn",
+   "code": "ACN30",
+   "name": "Tại Sao Tôi Bán Kênh ACN?",
+   "meme": "https://www.youtube.com/watch?v=S5P9wUQaWzI (895 nghìn)",
+   "system": "ACN",
+   "file": "expansion-16.md",
+   "view": {
+    "id": "tai-sao-toi-ban-kenh-acn",
+    "name": "Tại Sao Tôi Bán Kênh ACN?",
+    "kind": "spell",
+    "tags": [
+     "acn"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "tai-sao-toi-ban-kenh-acn-1.webp",
+     "url": "https://i.ytimg.com/vi/S5P9wUQaWzI/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=S5P9wUQaWzI",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: mặt ACN cận. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12494,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
    "failed": []
   }
  ]

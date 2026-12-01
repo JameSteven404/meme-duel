@@ -569,7 +569,7 @@
      "url": "https://i.ytimg.com/vi/9JEqMSobWLQ/sddefault.jpg",
      "page": "https://www.youtube.com/watch?v=9JEqMSobWLQ",
      "license": "thumbnail video kênh ACN",
-     "note": "Đã xem: ảnh stock \"10 năm trước từ chối ăn rau và nói 36\". Thumbnail 4:3 có viền đen.",
+     "note": "Đã xem: ảnh stock 10 năm trước từ chối ăn rau và nói 36. Thumbnail 4:3 có viền đen.",
      "seen": true,
      "context": "https://www.youtube.com/@ACN2511",
      "width": 640,
@@ -645,7 +645,7 @@
      "url": "https://i.ytimg.com/vi/Xx9fV2vxZYk/sddefault.jpg",
      "page": "https://www.youtube.com/watch?v=Xx9fV2vxZYk",
      "license": "thumbnail video kênh ACN",
-     "note": "Đã xem: \"π = 9.11\". Thumbnail 4:3 có viền đen.",
+     "note": "Đã xem: π = 9.11. Thumbnail 4:3 có viền đen.",
      "seen": true,
      "context": "https://www.youtube.com/@ACN2511",
      "width": 640,
@@ -729,6 +729,214 @@
      "lowRes": true,
      "quality": 90,
      "bytes": 33838,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tiktok-lai-chung-nao-tat-nay",
+   "code": "RL23",
+   "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+   "meme": "https://www.youtube.com/watch?v=iI36wE6tBcQ (533 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "tiktok-lai-chung-nao-tat-nay",
+    "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "meme-ma-se-khien-ban-tro-thanh",
+   "code": "RL24",
+   "name": "Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố",
+   "meme": "https://www.youtube.com/watch?v=c1SkFu5cgKE (798 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-ma-se-khien-ban-tro-thanh",
+    "name": "Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bị mờ; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "meme-ma-se-khien-cho-kenh-ban",
+   "code": "RL25",
+   "name": "Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen)",
+   "meme": "https://www.youtube.com/watch?v=gERhffKusEY (725 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-ma-se-khien-cho-kenh-ban",
+    "name": "Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen)",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "video-nay-rat-meme-chi-la-toi",
+   "code": "RL26",
+   "name": "Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó",
+   "meme": "https://www.youtube.com/watch?v=dwB72ctyCCw (553 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "video-nay-rat-meme-chi-la-toi",
+    "name": "Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "mặt người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "nhung-khoanh-khac-cu-nhung-kim-cuong",
+   "code": "RL27",
+   "name": "Những Khoảnh Khắc Cũ Nhưng Kim Cương",
+   "meme": "https://www.youtube.com/watch?v=u2Ko48vXn0Q (440 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "nhung-khoanh-khac-cu-nhung-kim-cuong",
+    "name": "Những Khoảnh Khắc Cũ Nhưng Kim Cương",
+    "kind": "spell",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "nhung-khoanh-khac-cu-nhung-kim-cuong-1.webp",
+     "url": "https://i.ytimg.com/vi/u2Ko48vXn0Q/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=u2Ko48vXn0Q",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: bóng người trắng trên phố",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31178,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "chung-toi-don-gian-la-phan-giai",
+   "code": "RL28",
+   "name": "Chúng Tôi Đơn Giản Là Phân Giải 144p",
+   "meme": "https://www.youtube.com/watch?v=j3LyjX8yZRE",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "chung-toi-don-gian-la-phan-giai",
+    "name": "Chúng Tôi Đơn Giản Là Phân Giải 144p",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "chung-toi-don-gian-la-phan-giai-1.webp",
+     "url": "https://i.ytimg.com/vi/j3LyjX8yZRE/maxresdefault.jpg",
+     "page": "https://www.youtube.com/watch?v=j3LyjX8yZRE",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: gấu, gấu trúc, gấu trắng chồng lên nhau",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 31210,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+   "code": "RL29",
+   "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+   "meme": "https://www.youtube.com/watch?v=dvseILDiayw · \"Đồ Án Thất Nghiệp\": https://www.youtube.com/watch?v=F2vAO-xdYSU",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "meme-that-nghiep-danh-cho-nhung-nguoi",
+    "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+    "kind": "monster",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "người bình thường; cần tìm ảnh khác",
+   "failed": []
+  },
+  {
+   "id": "video-hai-toi-muc-toi-qua-so",
+   "code": "RL30",
+   "name": "Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên)",
+   "meme": "https://www.youtube.com/watch?v=NJG2Yv3PWrc (645 nghìn)",
+   "system": "Lướt Reels",
+   "file": "expansion-20.md",
+   "view": {
+    "id": "video-hai-toi-muc-toi-qua-so",
+    "name": "Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên)",
+    "kind": "trap",
+    "tags": [
+     "reels"
+    ]
+   },
+   "origin": null,
+   "candidates": [
+    {
+     "file": "video-hai-toi-muc-toi-qua-so-1.webp",
+     "url": "https://i.ytimg.com/vi/NJG2Yv3PWrc/sddefault.jpg",
+     "page": "https://www.youtube.com/watch?v=NJG2Yv3PWrc",
+     "license": "thumbnail YouTube",
+     "note": "Đã xem: người đội mặt nạ đỏ, không thấy mặt. Thumbnail 4:3 có viền đen.",
+     "seen": true,
+     "context": null,
+     "width": 640,
+     "height": 480,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 15216,
      "dupOf": null
     }
    ],

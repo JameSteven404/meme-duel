@@ -104,3 +104,20 @@ Ngày: 2026-12-01 · Phiên: acn · Tổng: **27 lá** (22 Main + 5 Extra)
 - `placeTopDeck` thay vì gửi xuống mộ (RL21), và `redirectSearchToBottom` (RL22).
 - `levelModify ±1 / set` (RL12).
 - `nameless` tới hết lượt, chọn 1 lá (RL19).
+
+---
+
+## Lá bổ sung (đợt 2, 01/12/2026)
+
+8 lá thêm theo yêu cầu mở rộng hệ, lấy từ các video tổng hợp Reels khác của kênh ACN.
+
+| # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
+|---|---|---|---|---|---|
+| RL23 | Tiktok Lại Chứng Nào Tật Nấy… | Phép Nhanh | — | Đặt 1 lá Reels từ mộ của bạn lên đỉnh bộ, rồi Lướt 1. | https://www.youtube.com/watch?v=iI36wE6tBcQ (533 nghìn) |
+| RL24 | Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố | Q | L4 1700/800 | **Khi được lướt tới:** triệu hồi đặc biệt lá này. Khi lá này tấn công: +300 ATK cho mỗi Token trên sân của bạn tới hết Damage Step ("có hội đi cùng"). | https://www.youtube.com/watch?v=c1SkFu5cgKE (798 nghìn) |
+| RL25 | Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen) | Bẫy Thường | — | Khi đối thủ triệu hồi đặc biệt từ 2 quái trở lên trong cùng lượt: loại bỏ 1 trong số đó ("bay màu"). | https://www.youtube.com/watch?v=gERhffKusEY (725 nghìn) |
+| RL26 | Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó | Phép Thường | — | Chọn 1 lá úp của đối thủ: đối thủ chọn lật ngửa nó, hoặc trả 800 LP ("chứng minh đi"). Nếu nó được lật và là quái: đặt nó ở thế thủ ngửa. | https://www.youtube.com/watch?v=dwB72ctyCCw (553 nghìn) |
+| RL27 | Những Khoảnh Khắc Cũ Nhưng Kim Cương | Phép Thường | — | Triệu hồi đặc biệt 1 quái Reels từ mộ của bạn ở thế thủ; hiệu ứng của nó bị vô hiệu tới hết lượt. | https://www.youtube.com/watch?v=u2Ko48vXn0Q (440 nghìn) |
+| RL28 | Chúng Tôi Đơn Giản Là Phân Giải 144p | Q · Tuner | L1 0/300 | **Khi được lướt tới:** triệu hồi đặc biệt lá này. Khi dùng làm nguyên liệu Synchro: quái Synchro được triệu hồi bằng lá này không bị chọn làm mục tiêu bởi hiệu ứng của đối thủ ở lượt đó ("mờ quá không thấy"). | https://www.youtube.com/watch?v=j3LyjX8yZRE |
+| RL29 | Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp | Q | L2 500/500 | Nếu bạn không có lá nào trên tay: (1 lần/lượt) bốc 2 lá ("rảnh quá"). Khi bạn có từ 5 lá trên tay trở lên: lá này không thể tấn công ("đi làm rồi"). | https://www.youtube.com/watch?v=dvseILDiayw · "Đồ Án Thất Nghiệp": https://www.youtube.com/watch?v=F2vAO-xdYSU |
+| RL30 | Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên) | Bẫy Thường | — | Chỉ kích hoạt được khi lá này đã úp từ 2 lượt của bạn trở lên ("để nháp quá lâu"). Bốc 2 lá, rồi Lướt 2. | https://www.youtube.com/watch?v=NJG2Yv3PWrc (645 nghìn) |
