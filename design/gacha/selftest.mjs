@@ -87,6 +87,15 @@ assert.ok(!G.claimStarter(st, cat, 'ai-hoi'), 'chỉ nhận 1 lần');
   assert.equal(res({ id: 'zz', name: 'Khác', code: 'Q1' }), 'x', 'theo mã lá');
 }
 
+// tra ảnh trên index thật: lá khớp theo mã phải cùng tên (bỏ dấu câu), để mã lệch không gắn nhầm ảnh lá khác
+{
+  const idx = JSON.parse(r('public/cards/_candidates/index.json'));
+  const res = makeResolver(idx);
+  const key = (x) => (x ?? '').normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const wrong = cat.filter((c) => { const id = res(c); return id && key(idx[id].name) !== key(c.name); });
+  assert.equal(wrong.length, 0, 'ảnh gắn nhầm: ' + wrong.map((c) => c.code + ' ' + c.name).join(', '));
+}
+
 // xuất / nhập
 assert.deepEqual(G.parseSave(JSON.stringify(t)).cards, t.cards);
 assert.throws(() => G.parseSave('{"v":1,"likes":-5,"dust":0,"cards":{}}'));
