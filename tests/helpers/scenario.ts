@@ -1,0 +1,50 @@
+import type { CardDef } from '../../src/cards/schema';
+import { emptyGame, newCard } from '../../src/engine/setup';
+import type { GameState, Phase, PlayerId, Zone } from '../../src/engine/types';
+import { CARDS } from '../fixtures/cards';
+
+export interface SideSpec {
+  lp?: number; deck?: string[]; hand?: string[];
+  mmz?: ({ id: string; pos?: 'atk' | 'def'; faceDown?: boolean; summonedTurn?: number } | null)[];
+  stz?: ({ id: string; set?: boolean; setTurn?: number } | null)[];
+  field?: string; gy?: string[]; extra?: string[];
+}
+
+/** Dựng state trực tiếp, bỏ qua kiểm tra bộ bài. deck[0] là đỉnh bộ. db mặc định là bộ lá test. */
+export function scenario(spec: { db?: CardDef[]; turn?: number; turnPlayer?: PlayerId; phase?: Phase; p0?: SideSpec; p1?: SideSpec }): GameState {
+  const s = emptyGame(Object.fromEntries((spec.db ?? CARDS).map(c => [c.id, c])), 1);
+  s.turn = spec.turn ?? 1;
+  s.turnPlayer = spec.turnPlayer ?? 0;
+  s.phase = spec.phase ?? 'main1';
+  for (const p of [0, 1] as const) {
+    const side = (p === 0 ? spec.p0 : spec.p1) ?? {};
+    const pl = s.players[p];
+    const mk = (id: string, zone: Zone, faceUp: boolean) => {
+      if (!s.db[id]) throw new Error(`scenario: không có lá "${id}"`);
+      return newCard(s, id, p, zone, faceUp);
+    };
+    pl.lp = side.lp ?? 8000;
+    for (const z of ['deck', 'hand', 'gy', 'extra'] as const)
+      pl[z] = (side[z] ?? []).map(id => mk(id, z, z !== 'deck' && z !== 'extra'));
+    (side.mmz ?? []).forEach((m, i) => {
+      if (!m) return;
+      const u = mk(m.id, 'mmz', !m.faceDown);
+      Object.assign(s.cards[u], { position: m.pos ?? (m.faceDown ? 'def' : 'atk'), summonedTurn: m.summonedTurn ?? null });
+      pl.mmz[i] = u;
+    });
+    (side.stz ?? []).forEach((t, i) => {
+      if (!t) return;
+      const u = mk(t.id, 'stz', !t.set);
+      s.cards[u].setTurn = t.setTurn ?? null;
+      pl.stz[i] = u;
+    });
+    if (side.field) pl.field = mk(side.field, 'field', true);
+  }
+  return s;
+}
+
+export function uid(s: GameState, p: PlayerId, zone: Zone, index = 0): number {
+  const v = zone === 'field' ? s.players[p].field : zone === 'emz' ? s.emz[index] : s.players[p][zone][index];
+  if (v == null) throw new Error(`uid: ${zone}[${index}] của người chơi ${p} trống`);
+  return v;
+}

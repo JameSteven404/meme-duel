@@ -1,0 +1,57 @@
+import type { CardDef, GameEventType, Zone } from '../cards/schema';
+
+export type { Zone };
+export type PlayerId = 0 | 1;
+export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
+export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
+export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
+
+export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set'; untilTurn: number | null; source: number }
+
+export interface CardInst {
+  uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
+  position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
+  counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
+  negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
+}
+
+export interface PlayerState {
+  lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
+  gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
+  specialSummonsThisTurn: number; usedOnce: string[];
+}
+
+/** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
+export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone }
+
+// Định nghĩa đầy đủ ở Task 7 / Task 8; khai báo sẵn ở đây.
+export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[]; negated: boolean; eventCard?: number; mode?: number }
+export type Prompt = {
+  id: number; player: PlayerId;
+  kind: 'priority' | 'target' | 'mode' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
+  options: number[]; min: number; max: number; context?: unknown;
+};
+export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number }
+
+export interface GameState {
+  seed: number; rng: number; db: Record<string, CardDef>; turn: number; turnPlayer: PlayerId; phase: Phase;
+  battleStep: BattleStep | null; damageStep: DamageSubstep | null; players: [PlayerState, PlayerState];
+  /** Hai Extra Monster Zone dùng chung; kế hoạch này chưa dùng. */
+  emz: [number | null, number | null];
+  cards: Record<number, CardInst>; nextUid: number; chain: ChainLink[]; priority: PlayerId | null; passes: number;
+  pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
+  attack: { attacker: number; target: number | null; replay?: boolean } | null;
+  winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
+}
+
+export type Action =
+  | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }
+  | { type: 'flipSummon' | 'changePosition'; uid: number }
+  | { type: 'activate'; uid: number; effectIndex: number }
+  | { type: 'setSpellTrap'; uid: number }
+  | { type: 'attack'; attacker: number; target: number | null }
+  | { type: 'nextPhase' }
+  | { type: 'pass' }
+  | { type: 'respond'; promptId: number; choice: number[] };
+
+export interface DeckList { main: string[]; extra: string[] }

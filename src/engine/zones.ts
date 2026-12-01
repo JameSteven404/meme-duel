@@ -1,0 +1,83 @@
+import type { GameEvent, GameState, PlayerId, Zone } from './types';
+
+type FieldZone = 'mmz' | 'emz' | 'stz' | 'field';
+const isField = (z: Zone): z is FieldZone => z === 'mmz' || z === 'emz' || z === 'stz' || z === 'field';
+
+/** Gỡ uid khỏi vùng hiện tại của nó. */
+function detach(s: GameState, uid: number): void {
+  const c = s.cards[uid];
+  if (c.zone === 'emz') { s.emz = s.emz.map(x => (x === uid ? null : x)) as GameState['emz']; return; }
+  const pl = s.players[c.controller];
+  if (c.zone === 'field') { if (pl.field === uid) pl.field = null; return; }
+  if (c.zone === 'mmz' || c.zone === 'stz') { pl[c.zone] = pl[c.zone].map(x => (x === uid ? null : x)); return; }
+  const arr = s.players[c.owner][c.zone];
+  const i = arr.indexOf(uid);
+  if (i >= 0) arr.splice(i, 1);
+}
+
+function slot(arr: (number | null)[], index: number | undefined, zone: Zone): number {
+  const i = index ?? arr.indexOf(null);
+  if (i < 0 || arr[i] !== null) throw new Error(`Ô ${zone}${index === undefined ? '' : ' ' + index} không còn chỗ trống.`);
+  return i;
+}
+
+export function moveCard(
+  s: GameState, uid: number, to: Zone,
+  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId } = {},
+): GameEvent[] {
+  const c = s.cards[uid];
+  const events: GameEvent[] = [];
+  const from = c.zone;
+  if (isField(to)) {
+    // Kiểm tra ô đích trước khi gỡ lá, để lỗi không làm mất lá.
+    const p = opts.controller ?? c.controller;
+    if (to === 'emz') slot(s.emz, opts.index, to);
+    else if (to !== 'field') slot(s.players[p][to], opts.index, to);
+  }
+  detach(s, uid);
+  if (isField(from) && !isField(to)) {
+    events.push({ type: 'leftField', player: c.controller, card: uid, from });
+    Object.assign(c, {
+      mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, attacksThisTurn: 0, controller: c.owner,
+      position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null,
+    });
+    if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
+  }
+  if (isField(to)) {
+    const p = opts.controller ?? c.controller;
+    const pl = s.players[p];
+    if (to === 'field') {
+      if (pl.field !== null) events.push(...moveCard(s, pl.field, 'gy')); // Phép Môi Trường mới thay lá cũ
+      pl.field = uid;
+    } else if (to === 'emz') {
+      s.emz[slot(s.emz, opts.index, to)] = uid;
+    } else {
+      pl[to][slot(pl[to], opts.index, to)] = uid;
+    }
+    c.controller = p;
+    c.faceUp = opts.faceUp ?? true;
+    c.position = opts.position ?? c.position;
+    if (!c.faceUp && !isField(from)) c.setTurn = s.turn;
+  } else {
+    const arr = s.players[c.owner][to];
+    if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
+    else arr.push(uid);
+    c.faceUp = opts.faceUp ?? !(to === 'deck' || to === 'extra');
+  }
+  c.zone = to;
+  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from });
+  if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });
+  return events;
+}
+
+/** Bốc từ đỉnh bộ (deck[0]). Bộ không đủ thì đánh dấu drewFromEmpty; checkWin xử lý thua. */
+export function drawCards(s: GameState, p: PlayerId, n: number): GameEvent[] {
+  const events: GameEvent[] = [];
+  for (let i = 0; i < n; i++) {
+    const top = s.players[p].deck[0];
+    if (top === undefined) { s.drewFromEmpty[p] = true; break; }
+    moveCard(s, top, 'hand'); // bốc bài phát 'drew', không phát 'addedToHand'
+    events.push({ type: 'drew', player: p, card: top, from: 'deck' });
+  }
+  return events;
+}
