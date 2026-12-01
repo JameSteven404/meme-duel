@@ -672,6 +672,12 @@ Registry đủ 1338 lá, 1338 id khác nhau. Đã cập nhật tên MN21 và CE1
 
 **Còn mở 4 cặp: 100–103 (Truyện Tranh).**
 
+**Đã đóng cặp 100–103** (30b1543): TB2, TB3, TB11, TB19 khớp đề xuất.
+
+Cũng đã đọc phần thay đổi ở expansion-15, 26, 29 (25fbdc5 → 30b1543; US20 nay nhận 2 Hoá Đơn): không đổi tên lá hay meme gốc, đọc phần đổi không thấy cặp mới. Chưa dò lại cả kho cho các hiệu ứng này.
+
+**Không còn cặp nào mở (cặp 1–119 đã đóng; cặp 11 và 65 được chấp nhận một phần vì có chủ ý).**
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
