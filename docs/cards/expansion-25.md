@@ -63,8 +63,8 @@ Chỉ lấy người có câu nói hoặc khoảnh khắc đã được báo ghi
 | GS1 | Vỗ Tay, Vỗ Tay, Vỗ Tay! | Q Gemini | L4 1600/1200 | **Đang live:** 1 lần/lượt, khi một quái của đối thủ bị phá: gây 100 sát thương cho đối thủ 3 lần. | Câu cà khịa của PewPew trên stream [V1] |
 | GS2 | Lee Sin Solo Tryndamere | Q Gemini | L4 1700/1000 | **Đang live:** khi lá này chiến đấu với quái có ATK cao hơn, lá này +700 ATK chỉ trong Damage Step. | Pha PewPew cầm Lee Sin solo thắng Tryndamere rồi gào lên trên stream [K1] |
 | GS3 | Susan 0175 | Q Gemini | L4 0/1750 | Chỉ số lấy theo KDA 0/17/5. Khi đang live, hoặc khi đang ở thế thủ (kể cả offline): mỗi lượt, lần đầu lá này bị phá trong chiến đấu, thay vào đó nó không bị phá, và bạn bốc 1 lá ("chết 17 lần vẫn chơi tiếp"). | Thầy Giáo Ba cầm Nasus ra KDA 0/17/5; "Susan" là Nasus viết ngược [K1] |
-| GS4 | Tú Ơi Cứu Anh Ba | Bẫy Thường | — | Khi quái Streamer của bạn bị chọn làm mục tiêu tấn công: triệu hồi đặc biệt 1 quái Streamer từ tay; nó được coi là đang live. Chuyển mục tiêu tấn công sang quái đó. | Câu kêu cứu của Thầy Giáo Ba mỗi lần bị gank đường giữa [V1] |
-| GS5 | Tôi Nói Thật Với Các Bạn | Q Gemini | L4 1500/1500 | **Đang live:** 1 lần/lượt, tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ bài của bạn. Nếu đúng loại đã tuyên bố, thêm lá đó lên tay. Nếu sai, gửi nó xuống mộ ("bẻ lái"). | Câu mở đầu của Mimosa, theo sau là một cú bẻ lái [V1] |
+| GS4 | Tú Ơi Cứu Anh Ba | Bẫy Thường | — | Khi quái Streamer của bạn bị chọn làm mục tiêu tấn công: đòn tấn công này không thể phá quái đó; rồi bật live 1 quái Streamer khác của bạn ("Tú" tới cứu). | Câu kêu cứu của Thầy Giáo Ba mỗi lần bị gank đường giữa [V1] |
+| GS5 | Tôi Nói Thật Với Các Bạn | Q Gemini | L4 1500/1500 | **Đang live:** 1 lần/lượt, gửi 1 lá từ tay xuống mộ, rồi thêm 1 lá khác loại (Quái/Phép/Bẫy) từ mộ lên tay ("bẻ lái"). | Câu mở đầu của Mimosa, theo sau là một cú bẻ lái [V1] |
 | GS6 | Chào Em, Anh Đứng Đây Từ Chiều | Phép Duy trì | — | Quái Streamer của bạn +500 ATK. | Câu bình luận đùa của Mimosa khi khen ảnh, thành trend [K1] |
 | GS7 | Pelu — Nhà Tiên Tri | Q Gemini | L4 1300/1700 | **Đang live:** 1 lần/lượt, tuyên bố Quái, Phép hoặc Bẫy; đối thủ lật lá trên cùng bộ bài của họ. Nếu bạn đoán **sai**, bạn bốc 1 lá. Nếu đoán đúng, không có gì xảy ra ("đoán đâu trật đó"). | Biệt danh "Pelu" của BLV Hoàng Luân [K2] |
 | GS8 | Chỉ Cần Không Bốc Vào Damwon | Phép Nhanh | — | Tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ bài của bạn. Nếu đúng loại đã tuyên bố (lời nguyền ứng nghiệm), gửi nó xuống mộ và bạn bốc 1 lá. Nếu không, thêm nó lên tay. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. | Hoàng Luân viết "chỉ cần không bốc vào Damwon" trước lễ bốc thăm CKTG 2019, rồi bốc trúng Damwon [X1] |
@@ -100,7 +100,7 @@ Chỉ lấy người có câu nói hoặc khoảnh khắc đã được báo ghi
 |---|---|---|---|
 | `gemini` + trạng thái `live` | monsterType/flag | GS1–3, GS5, GS7, GS10, GS15 | Chưa live thì coi là quái Thường; triệu hồi thường lần 2 để live. |
 | `setLive` / `unsetLive` | action | GS4, GS13, GS16, GS17, GS-E1, GS-E4 | Bật hoặc tắt live không qua triệu hồi; GS13 tắt live một quái của đối thủ. |
-| `declareAndReveal` | action | GS5, GS7, GS8 | Tuyên bố loại lá rồi lật lá trên cùng bộ (của mình hoặc đối thủ). |
+| `declareAndReveal` | action | GS7, GS8 | Tuyên bố loại lá rồi lật lá trên cùng bộ (của mình hoặc đối thủ). |
 | `opponentChooses` | action | GS9 | Đã có từ expansion-01. |
 | `lockCardType` | static | GS-E2 | Đối thủ không kích hoạt được loại lá đã tuyên bố. |
 | `extraAttackIf` | static | GS-E5 | Tấn công thêm khi thoả điều kiện số Phép Nhanh. |

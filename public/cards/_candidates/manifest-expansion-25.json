@@ -734,24 +734,8 @@
     "def": 2200
    },
    "origin": "Mimosa, Bomman và Độ Mixi bình luận giải \"Ao Làng\".",
-   "candidates": [
-    {
-     "file": "bo-ba-ao-lang-1.webp",
-     "url": "https://i.vietgiaitri.com/2022/7/19/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-636-6549043.jpg",
-     "page": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
-     "license": null,
-     "note": "Đã xem: ba caster tại bàn bình luận, phông \"AO LÀNG ALLSTAR\". Trùng ảnh lá 5B8 (expansion-14).",
-     "seen": true,
-     "context": "https://vietgiaitri.com/hoang-luan-bomman-va-nhung-cai-ten-hot-dang-thoi-lua-cho-esports-viet-nam-20220719i6549043/",
-     "width": 620,
-     "height": 349,
-     "lowRes": true,
-     "quality": 90,
-     "bytes": 29508,
-     "dupOf": null
-    }
-   ],
-   "skip": null,
+   "candidates": [],
+   "skip": "Đã bỏ ảnh trùng 5B8 (dedup). Cần ảnh khác của Mimosa, Bomman và Độ Mixi cùng nhau, hoặc ghép ảnh 5B1 + GS5.",
    "failed": []
   },
   {
