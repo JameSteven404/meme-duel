@@ -1,7 +1,7 @@
 # Điểm cân bằng — lá mở rộng
 
 Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa tay). Công thức: `budget.md` (giống bộ v1).
-Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
+Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ expansion-03), `docs/cards/expansion-02.md` (31 lá), `docs/cards/expansion-03.md` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), `docs/cards/expansion-04.md` (40 lá: 13 Doraemon, 27 CP), `docs/cards/expansion-05.md` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), `docs/cards/expansion-06.md` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), `docs/cards/expansion-07.md` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.
 
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
@@ -693,6 +693,140 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 
 </details>
 
+## Mở rộng 07 — Bộ Tộc Mixi
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| MX1 | Hí Anh Em | Q L3 | 1900 | 2150 | +13% | — | 2150 | +13% | ổn |
+| MX2 | Alo Vũ Hả Vũ? | Q L4 | 2500 | 2450 | -2% | — | 2450 | -2% | ổn |
+| MX3 | Sợ Quá Sợ Quá, Phải Ban Nó Thôi | Bẫy counter | 500 | 800 | +60% | Bẫy Phản bao cả triệu hồi lẫn hiệu ứng quái, loại bỏ luôn, không chi phí (+60%). Thêm chi phí: trả 1000 LP **hoặc** bỏ 2 Donate (hợp chất hệ hồi LP + Donate). | 550 | +10% | ổn |
+| MX4 | Tưởng Thế Là Kinh À | Q L4 | 2500 | 2402 | -4% | — | 2402 | -4% | ổn |
+| MX5 | Mày Tới Số Rồi À!!! | Phép equip | 500 | 590 | +18% | +18%: Phép Trang bị chỉ cho Mixi; chấp nhận. | 590 | +18% | mạnh |
+| MX6 | Ném Dép | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| MX7 | Tộc Trưởng Say Hi | Q L2 | 1300 | 900 | -31% | Yếu (−31%). 500/500 → 800/600. | 1250 | -4% | ổn |
+| MX8 | Tộc Trưởng Há Hốc Mồm | Q L3 | 1900 | 1763 | -7% | — | 1763 | -7% | ổn |
+| MX9 | Tộc Trưởng Like Mạnh | Q L4 | 2500 | 2510 | 0% | — | 2510 | 0% | ổn |
+| MX10 | Hăm Tơ Bán Khô Gà | Phép normal | 500 | 400 | -20% | Hơi yếu (−20%) riêng lẻ, nhưng mỗi lần hồi máu còn kích Phòng Stream (+Donate) và Like Mạnh (+ATK); giữ. | 400 | -20% | yếu |
+| MX11 | Phòng Stream Của Tộc Trưởng | Phép field | 650 | 915 | +41% | Máy Donate tới 2 lần mỗi lượt (+41%): đủ 3 Donate mỗi 2 lượt là loại bỏ được 1 lá. Tối đa **1** lần mỗi lượt. | 690 | +6% | ổn |
+| MX12 | Donate Đi Anh Em | Phép quickplay | 450 | 300 | -33% | Lá tiêu Donate (−33%); giữ. | 300 | -33% | RẤT YẾU |
+| MX13 | Vui Vẻ Không Quạu Nha | Phép continuous | 650 | 645 | -1% | — | 645 | -1% | ổn |
+| MX14 | Chúng Tôi Không Làm Gì Sai Cả | Bẫy normal | 550 | 485 | -12% | — | 485 | -12% | ổn |
+| MX15 | Kệ Đi | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
+| MX16 | Nghèo Nhưng Không Hèn | Q L4 | 2500 | 2400 | -4% | — | 2400 | -4% | ổn |
+| MX17 | Âu Mài Gót | Phép quickplay | 450 | 350 | -22% | Yếu (−22%); lá kích hoạt hồi máu cho hệ, giữ. | 350 | -22% | yếu |
+| MX18 | Tộc Trưởng Hoá Thần Tài | Phép continuous | 650 | 600 | -8% | — | 600 | -8% | ổn |
+| MX19 | Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi | Phép normal | 500 | 400 | -20% | Lá nối hệ (−20%); giữ. | 400 | -20% | yếu |
+| MX20 | Anh Em Bộ Tộc | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
+| MX-E1 | Mod Bộ Tộc | Link-1 | 1100 | 1115 | +1% | — | 1115 | +1% | ổn |
+| MX-E2 | Bộ Tộc MixiGaming | Link-2 | 2200 | 1800 | -18% | Yếu (−18%). ATK 1500 → 1700. | 2000 | -9% | ổn |
+| MX-E3 | Mixi City | Link-3 | 3300 | 2975 | -10% | — | 2975 | -10% | ổn |
+| MX-E4 | Tộc Trưởng | Link-4 | 4400 | 3380 | -23% | Yếu (−23%) cho Link-4 trùm hệ. ATK 2800 → 3000; loại bỏ chỉ tốn 2 Donate. | 3805 | -14% | ổn |
+| MX-E5 | Hí Anh Em, Hẹn Mai Live | Link-2 | 2200 | 1800 | -18% | Yếu (−18%). ATK 1400 → 1600. | 2000 | -9% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 07 — Bộ Tộc Mixi</summary>
+
+- **MX1** 1000/1000 · tìm 1 lá từ bộ +450; bốc 1 ×0.5 (nếu bỏ Battle Phase) +200
+- **MX2** 1500/1200 · gọi thêm 1 quái từ tay +350
+- **MX3** vô hiệu triệu hồi HOẶC hiệu ứng quái +700; loại bỏ lá đó +100
+- **MX4** 1700/900 · +800 ATK lâu dài ×0.44999999999999996 (khi đối thủ ra quái ≥2000) +252
+- **MX5** +700 ATK lâu dài +490; quái bị phá trong chiến đấu bị loại bỏ +100
+- **MX6** +1000 ATK tới hết lượt +300; tuỳ chọn: bỏ 3 Donate loại bỏ quái đó +100
+- **MX7** 500/500 · 1 Donate +150
+- **MX8** 1100/1100 · 1 Donate ×0.75 (khi đối thủ dùng Bẫy, 1 lần/lượt) +113
+- **MX9** 1500/1300 · +300 ATK tới hết lượt ×4 (~2 lần hồi máu × 2 quái) +360
+- **MX10** hồi 1000 LP +250; 1 Donate +150
+- **MX11** 1 Donate ×4.5 (tối đa 2 lần/lượt × 3 lượt) +675; +300 ATK cho cả hệ +240
+- **MX12** đổi Donate lấy bài (giá Donate tính ở lá tạo Donate) +300
+- **MX13** lần đốt đầu mỗi lượt thành hồi nửa ×1.5 +645
+- **MX14** vô hiệu hiệu ứng quái ×0.6 +360; hồi 500 LP +125
+- **MX15** vô hiệu 1 Phép/Bẫy Duy trì 1 lượt +250; 1 Donate +150
+- **MX16** 1400/1600 · không bị phá bởi hiệu ứng ×0.5 (khi đang thua) +200
+- **MX17** hồi 1000 LP +250; kích Donate / Like Mạnh +100
+- **MX18** hồi 300 LP ×4 +300; 1 Donate ×2 (kích Phòng Stream) +300
+- **MX19** 2 Tín chỉ hoặc bốc 1 (có Mixi) +400
+- **MX20** 2 token +500
+- **MX-E1** 800/LINK · bỏ 1 Donate: vô hiệu hiệu ứng nhắm quái Mixi ×1.5 +315
+- **MX-E2** 1500/LINK · 2 Donate +300
+- **MX-E3** 2300/LINK · quái Mixi được chỉ tới không chết do chiến đấu +300; bỏ 2 Donate: loại bỏ 1 Phép/Bẫy ×1.5 +375
+- **MX-E4** 2800/LINK · +100/Donate (~4) +280; bỏ 3 Donate: loại bỏ 1 lá ×1.5 +300
+- **MX-E5** 1400/LINK · rời sân: lấy lại 1 quái Mixi + 1 Donate ×0.8 +400
+
+</details>
+
+## Mở rộng 07 — CKG (Chicken Gang)
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| CK2 | Sangtraan Phán Xét Bạn | Q L4 | 2500 | 2515 | +1% | — | 2515 | +1% | ổn |
+| CK1 | Đưa Tiền Đây | Phép normal | 500 | 595 | +19% | +19%: hút máu là trục chính của hệ; chấp nhận. | 595 | +19% | mạnh |
+| CK3 | Angseng | Q L4 | 2500 | 2150 | -14% | — | 2150 | -14% | ổn |
+| CK4 | Nếu Mày Nhảy Thì Tao Nhảy | Q L4 | 2500 | 2395 | -4% | — | 2395 | -4% | ổn |
+| CK5 | Remind Pikachu | Q L4 | 2500 | 2460 | -2% | — | 2460 | -2% | ổn |
+| CK6 | Lửa | Phép quickplay | 450 | 435 | -3% | — | 435 | -3% | ổn |
+| CK7 | Giận Dữ | Bẫy normal | 550 | 580 | +5% | — | 580 | +5% | ổn |
+| CK8 | Absolute Freaky | Q L4 | 2500 | 2350 | -6% | — | 2350 | -6% | ổn |
+| CK9 | Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro | Phép quickplay | 450 | 500 | +11% | — | 500 | +11% | ổn |
+| CK10 | Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng | Q L2 | 1300 | 1770 | +36% | 1 lá 2 sao = 2 nguyên liệu Xyz hạng 4, lại bốc bài khi bị tháo (+36%). Bỏ vế bốc 1. | 1450 | +12% | ổn |
+| CK11 | I Have Two Sides | Q L4 | 2500 | 2100 | -16% | **Hiệu ứng chết** (như Big Chungus): không có quái Xyz hạng 8. Đổi thành "tính là 3 sao hoặc 4 sao", mở cả Xyz hạng 3 (Hội AE). | 2400 | -4% | ổn |
+| CK12 | Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp | Bẫy counter | 500 | 675 | +35% | Bản chuẩn của "vô hiệu triệu hồi đặc biệt" luôn có chi phí (+35%; so với "Ý kiến hay đấy nhưng…" trả 1000). Thay "đối thủ hồi 500" bằng: trả 1000 LP. | 550 | +10% | ổn |
+| CK13 | Đâu, Thằng Nào Chọc Đàn Em Của Tao? | Bẫy normal | 550 | 650 | +18% | +18%. Gần trùng hiệu ứng với CK17 (cùng gọi quái CKG từ tay rồi đổi mục tiêu); nên để phiên dedup xét. | 650 | +18% | mạnh |
+| CK14 | Longaoden Shocked | Q L4 | 2500 | 2354 | -6% | — | 2354 | -6% | ổn |
+| CK15 | Anh Long Ẩm Thực | Phép normal | 500 | 380 | -24% | Hơi yếu (−24%); lá hồi máu + nguyên liệu, giữ. | 380 | -24% | yếu |
+| CK16 | Idol Giới Trẻ À | Phép quickplay | 450 | 360 | -20% | Hơi yếu (−20%); giữ. | 360 | -20% | yếu |
+| CK17 | Remind Sau Lưng Anh Kìa.. | Bẫy normal | 550 | 650 | +18% | +18%. Gần trùng CK13 (xem ghi chú ở đó). | 650 | +18% | mạnh |
+| CK18 | Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện… | Bẫy counter | 500 | 400 | -20% | Hơi yếu (−20%); khác TN15 ở chỗ chỉ bốc 1 nên không cần chi phí. Giữ. | 400 | -20% | yếu |
+| CK19 | Tư Liệu Hiếm | Phép normal | 500 | 350 | -30% | Yếu (−30%). Nếu bạn điều khiển quái Xyz CKG, thêm tối đa 2. | 525 | +5% | ổn |
+| CK20 | Gà Nhà | Phép normal | 500 | 600 | +20% | 1 lá = 2 nguyên liệu Xyz hạng 4 (+20%), cùng khuôn "Gọi Sen". Thêm: lượt này chỉ triệu hồi đặc biệt từ Extra Deck quái Xyz CKG. | 500 | 0% | ổn |
+| CK-E1 | Chicken Gang | Xyz R4 | 4250 | 4038 | -5% | — | 4038 | -5% | ổn |
+| CK-E2 | CKG But Weezer | Xyz R4 (3 ng.liệu) | 6375 | 4690 | -26% | Yếu trên giấy vì công thức 3 nguyên liệu (xem budget.md); giữ. | 4690 | -26% | yếu |
+| CK-E3 | Sangtraan Đại Ca | Xyz R4 | 4250 | 4520 | +6% | — | 4520 | +6% | ổn |
+| CK-E4 | CKG Mất Chất | Xyz R2 | 2210 | 2600 | +18% | Xyz 2 sao bốc 2 lá (+18%). 1200/1200 → 1000/1000. | 2300 | +4% | ổn |
+| CK-E5 | Chiến Thắng Bữa Tối Gà | Xyz R4 (3 ng.liệu) | 6375 | 5050 | -21% | **Vế nhân đôi thừa:** đối thủ ≤2000 LP thì 2800 sát thương trực tiếp đã đủ hạ gục. Combo bạn lo (CK1/CK6 hút máu rồi kết liễu) thật ra nằm ở vế "tháo 1: đánh thẳng" — mỗi lượt 2800 không chặn được, 3 lượt liền. Đề xuất: bỏ vế nhân đôi; vế đánh thẳng 1 lần/lượt và lượt đó các quái khác của bạn không tấn công. Điểm thấp trên giấy (công thức 3 nguyên liệu) nhưng là đường kết liễu chính của hệ; theo dõi trong mô phỏng. | 4825 | -24% | yếu |
+
+<details><summary>Chi tiết giá Mở rộng 07 — CKG (Chicken Gang)</summary>
+
+- **CK2** 1700/1000 · xem 1 lá úp +150; phá 1 lá ×0.3 (nếu là Phép) +165
+- **CK1** đốt 500 +300; hồi 500 LP +125; gấp đôi nếu có Sangtraan ×0.4 +170
+- **CK3** 1300/1300 · tự triệu hồi đặc biệt (khả năng 0.4) +200
+- **CK4** 1500/1300 · gọi thêm 1 quái từ tay ×0.7 +245
+- **CK5** 1400/1400 · tìm 1 lá từ bộ ×0.8 +360
+- **CK6** đốt 600 +360; hồi 300 LP +75
+- **CK7** đốt 800 +480; hồi 400 LP +100
+- **CK8** 1600/1100 · đổi thế 1 quái +200
+- **CK9** Xyz Summon giữa Battle Phase +500
+- **CK10** 500/500 · tính là 2 nguyên liệu Xyz 4 sao +600; bốc 1 ×0.8 (khi được tháo) +320; tag chéo +100
+- **CK11** 1400/1400 · 4 hoặc 8 sao cho Xyz — kho bài không có Xyz hạng 8 +0
+- **CK12** vô hiệu triệu hồi +700; chỉ quái Extra Deck (đáng giá hơn) +100; đối thủ hồi 500 -125
+- **CK13** gọi thêm 1 quái từ tay +350; đổi mục tiêu tấn công +300
+- **CK14** 1700/900 · bị nhắm: hút 400 ×0.6 +204
+- **CK15** hồi 800 LP +200; thành nguyên liệu Xyz ×0.6 +180
+- **CK16** +800 ATK tới hết lượt ×1.5 +360
+- **CK17** gọi thêm 1 quái từ tay +350; đổi mục tiêu tấn công +300
+- **CK18** đối thủ chọn: bạn bốc 1 / tự vô hiệu → ≈ bốc 1 +400
+- **CK19** lấy 1 lá từ mộ/Extra +350
+- **CK20** 2 token +600
+- **CK-E1** 2400/2000 · tháo 1: hút 500 ×1.5 +638
+- **CK-E2** 2500/2200 · phá 1 lá ×1.8 (chỉ Phép/Bẫy) +990; miễn phá khi 4 nguyên liệu khác tên +100
+- **CK-E3** 2600/2000 · +300/nguyên liệu (~2) +420; tháo 2: cướp quái yếu hơn tới End Phase +500
+- **CK-E4** 1200/1200 · bốc 1 ×2 +800
+- **CK-E5** 2800/1800 · tháo 1: đánh thẳng lượt này ×1.5 +1350; nhân đôi sát thương trực tiếp khi đối thủ ≤2000 LP +0
+
+</details>
+
+## Mở rộng 07 — PT28–PT29
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| PT28 | Thôi, Cho Bần Tăng Xin | Phép quickplay | 450 | 480 | +7% | +7%: chênh 2 lá nhưng điều kiện khó. Ghi rõ: lá bị cướp không được là lá giới hạn 1 bản hay mảnh Phong Ấn (tránh "cướp" mảnh của đối thủ để chặn bộ Phong Ấn mãi mãi). | 480 | +7% | ổn |
+| PT29 | Nghe Nói Mà Vã Cả Mồ Hôi | Q L3 | 1900 | 1890 | -1% | — | 1890 | -1% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 07 — PT28–PT29</summary>
+
+- **PT28** cướp lá đối thủ vừa tìm (+1 bạn, −1 họ) ×0.6 (cần cùng loại lá trên sân) +480
+- **PT29** 1000/1300 · bốc 1 ×0.6000000000000001 +240
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -710,5 +844,8 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 04 — nhân vật có bản quyền đợt 2 (CP22–CP48) | 27 | -8% | 17 → 8 | 11 |
 | Mở rộng 05 — trend cuối 11/2026 (TN) | 15 | -4% | 10 → 3 | 9 |
 | Mở rộng 06 — Pinterest (PT) | 27 | -5% | 13 → 6 | 10 |
+| Mở rộng 07 — Bộ Tộc Mixi | 25 | -6% | 11 → 5 | 6 |
+| Mở rộng 07 — CKG (Chicken Gang) | 25 | -2% | 14 → 8 | 7 |
+| Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
 
-Tổng: 279 lá.
+Tổng: 331 lá.

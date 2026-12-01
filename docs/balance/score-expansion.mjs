@@ -408,6 +408,72 @@ s('PT25', 'Tôi Bị Xay Mê Vẻ Đẹp Của Em', 'spell', 'equip', [P.x('1 qu
 m('PT26', 'Sì Trét', 3, 800, 1400, [P.x('hồi 300/Tín chỉ bỏ ra (~4)', 300)]);
 m('PT27', 'Mèo VN', 3, 1100, 1100, [rep(P.ssHand(), 0.6), P.x('tag chéo', 100)]);
 
+// ═════════ expansion-07 (commit 94dfffe): Bộ Tộc Mixi, CKG, PT28–29 — đề xuất chưa áp ═════════
+const DN = (n = 1) => it(`${n} Donate`, 150 * n); // 1 Donate ≈ 1 Tín chỉ: 2 = bốc 1, 3 = loại bỏ 1 lá
+sec('Mở rộng 07 — Bộ Tộc Mixi');
+m('MX1', 'Hí Anh Em', 3, 1000, 1000, [P.search(1), rep(P.draw(1), 0.5, 'nếu bỏ Battle Phase')]);
+m('MX2', 'Alo Vũ Hả Vũ?', 4, 1500, 1200, [P.ssHand()]);
+s('MX3', 'Sợ Quá Sợ Quá, Phải Ban Nó Thôi', 'trap', 'counter', [P.x('vô hiệu triệu hồi HOẶC hiệu ứng quái', 700), P.x('loại bỏ lá đó', 100)],
+  { text: 'Bẫy Phản bao cả triệu hồi lẫn hiệu ứng quái, loại bỏ luôn, không chi phí (+60%). Thêm chi phí: trả 1000 LP **hoặc** bỏ 2 Donate (hợp chất hệ hồi LP + Donate).', p: [P.x('vô hiệu triệu hồi HOẶC hiệu ứng quái', 700), P.x('loại bỏ lá đó', 100), P.pay(1000)] });
+m('MX4', 'Tưởng Thế Là Kinh À', 4, 1700, 900, [rep(P.atkSelf(800), 0.3 * 1.5, 'khi đối thủ ra quái ≥2000')]);
+s('MX5', 'Mày Tới Số Rồi À!!!', 'spell', 'equip', [P.atkSelf(700), P.x('quái bị phá trong chiến đấu bị loại bỏ', 100)], { note: '+18%: Phép Trang bị chỉ cho Mixi; chấp nhận.' });
+s('MX6', 'Ném Dép', 'spell', 'quickplay', [P.atkTurn(1000), P.x('tuỳ chọn: bỏ 3 Donate loại bỏ quái đó', 100)]);
+m('MX7', 'Tộc Trưởng Say Hi', 2, 500, 500, [DN(1)], { text: 'Yếu (−31%). 500/500 → 800/600.', atk: 800, def: 600 });
+m('MX8', 'Tộc Trưởng Há Hốc Mồm', 3, 1100, 1100, [rep(DN(1), 0.75, 'khi đối thủ dùng Bẫy, 1 lần/lượt')]);
+m('MX9', 'Tộc Trưởng Like Mạnh', 4, 1500, 1300, [rep(P.atkTurn(300), 4, '~2 lần hồi máu × 2 quái')]);
+s('MX10', 'Hăm Tơ Bán Khô Gà', 'spell', 'normal', [P.heal(1000), DN(1)], { note: 'Hơi yếu (−20%) riêng lẻ, nhưng mỗi lần hồi máu còn kích Phòng Stream (+Donate) và Like Mạnh (+ATK); giữ.' });
+s('MX11', 'Phòng Stream Của Tộc Trưởng', 'spell', 'field', [rep(DN(1), 4.5, 'tối đa 2 lần/lượt × 3 lượt'), P.atkTeam(300)],
+  { text: 'Máy Donate tới 2 lần mỗi lượt (+41%): đủ 3 Donate mỗi 2 lượt là loại bỏ được 1 lá. Tối đa **1** lần mỗi lượt.', p: [rep(DN(1), 3), P.atkTeam(300)] });
+s('MX12', 'Donate Đi Anh Em', 'spell', 'quickplay', [P.x('đổi Donate lấy bài (giá Donate tính ở lá tạo Donate)', 300)], { note: 'Lá tiêu Donate (−33%); giữ.' });
+s('MX13', 'Vui Vẻ Không Quạu Nha', 'spell', 'continuous', [rep(P.x('lần đốt đầu mỗi lượt thành hồi nửa', 430), 1.5)]);
+s('MX14', 'Chúng Tôi Không Làm Gì Sai Cả', 'trap', 'normal', [rep(P.negMon(), 0.6), P.heal(500)]);
+s('MX15', 'Kệ Đi', 'spell', 'quickplay', [P.x('vô hiệu 1 Phép/Bẫy Duy trì 1 lượt', 250), DN(1)]);
+m('MX16', 'Nghèo Nhưng Không Hèn', 4, 1400, 1600, [rep(P.effInd(), 0.5, 'khi đang thua')]);
+s('MX17', 'Âu Mài Gót', 'spell', 'quickplay', [P.heal(1000), P.x('kích Donate / Like Mạnh', 100)], { note: 'Yếu (−22%); lá kích hoạt hồi máu cho hệ, giữ.' });
+s('MX18', 'Tộc Trưởng Hoá Thần Tài', 'spell', 'continuous', [rep(P.heal(300), 4), rep(DN(1), 2, 'kích Phòng Stream')]);
+s('MX19', 'Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi', 'spell', 'normal', [P.x('2 Tín chỉ hoặc bốc 1 (có Mixi)', 400)], { note: 'Lá nối hệ (−20%); giữ.' });
+s('MX20', 'Anh Em Bộ Tộc', 'spell', 'normal', [P.token(2, 250)]);
+x('MX-E1', 'Mod Bộ Tộc', 'Link-1', B.link(1), 800, 0, [rep(P.x('bỏ 1 Donate: vô hiệu hiệu ứng nhắm quái Mixi', 210), 1.5)]);
+x('MX-E2', 'Bộ Tộc MixiGaming', 'Link-2', B.link(2), 1500, 0, [DN(2)], { text: 'Yếu (−18%). ATK 1500 → 1700.', atk: 1700 });
+x('MX-E3', 'Mixi City', 'Link-3', B.link(3), 2300, 0, [P.x('quái Mixi được chỉ tới không chết do chiến đấu', 300), rep(P.x('bỏ 2 Donate: loại bỏ 1 Phép/Bẫy', 250), 1.5)]);
+x('MX-E4', 'Tộc Trưởng', 'Link-4', B.link(4), 2800, 0, [P.x('+100/Donate (~4)', 280), rep(P.x('bỏ 3 Donate: loại bỏ 1 lá', 200), 1.5)],
+  { text: 'Yếu (−23%) cho Link-4 trùm hệ. ATK 2800 → 3000; loại bỏ chỉ tốn 2 Donate.', atk: 3000, p: [P.x('+100/Donate (~4)', 280), rep(P.x('bỏ 2 Donate: loại bỏ 1 lá', 350), 1.5)] });
+x('MX-E5', 'Hí Anh Em, Hẹn Mai Live', 'Link-2', B.link(2), 1400, 0, [rep(P.x('rời sân: lấy lại 1 quái Mixi + 1 Donate', 500), 0.8)], { text: 'Yếu (−18%). ATK 1400 → 1600.', atk: 1600 });
+sec('Mở rộng 07 — CKG (Chicken Gang)');
+m('CK2', 'Sangtraan Phán Xét Bạn', 4, 1700, 1000, [P.x('xem 1 lá úp', 150), rep(P.destroy(1), 0.3, 'nếu là Phép')]);
+s('CK1', 'Đưa Tiền Đây', 'spell', 'normal', [P.burn(500), P.heal(500), rep(P.x('gấp đôi nếu có Sangtraan', 425), 0.4)], { note: '+19%: hút máu là trục chính của hệ; chấp nhận.' });
+m('CK3', 'Angseng', 4, 1300, 1300, [P.ssSelf(0.4)]);
+m('CK4', 'Nếu Mày Nhảy Thì Tao Nhảy', 4, 1500, 1300, [rep(P.ssHand(), 0.7)]);
+m('CK5', 'Remind Pikachu', 4, 1400, 1400, [rep(P.search(1), 0.8)]);
+s('CK6', 'Lửa', 'spell', 'quickplay', [P.burn(600), P.heal(300)]);
+s('CK7', 'Giận Dữ', 'trap', 'normal', [P.burn(800), P.heal(400)]);
+m('CK8', 'Absolute Freaky', 4, 1600, 1100, [P.pos()]);
+s('CK9', 'Bé Ngoan Đích Thực — Không Bao Giờ Đợi Intro', 'spell', 'quickplay', [P.x('Xyz Summon giữa Battle Phase', 500)]);
+m('CK10', 'Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng', 2, 500, 500, [P.x('tính là 2 nguyên liệu Xyz 4 sao', 600), rep(P.draw(1), 0.8, 'khi được tháo'), P.x('tag chéo', 100)],
+  { text: '1 lá 2 sao = 2 nguyên liệu Xyz hạng 4, lại bốc bài khi bị tháo (+36%). Bỏ vế bốc 1.', p: [P.x('tính là 2 nguyên liệu Xyz 4 sao', 600), P.x('tag chéo', 100)] });
+m('CK11', 'I Have Two Sides', 4, 1400, 1400, [P.x('4 hoặc 8 sao cho Xyz — kho bài không có Xyz hạng 8', 0)],
+  { text: '**Hiệu ứng chết** (như Big Chungus): không có quái Xyz hạng 8. Đổi thành "tính là 3 sao hoặc 4 sao", mở cả Xyz hạng 3 (Hội AE).', p: [P.x('3 hoặc 4 sao cho Xyz', 300)] });
+s('CK12', 'Quá Vô Đạo Bất Lương, Dừng Lại Đi, Quá Khủng Khiếp', 'trap', 'counter', [P.negSummon(), P.x('chỉ quái Extra Deck (đáng giá hơn)', 100), P.x('đối thủ hồi 500', -125)],
+  { text: 'Bản chuẩn của "vô hiệu triệu hồi đặc biệt" luôn có chi phí (+35%; so với "Ý kiến hay đấy nhưng…" trả 1000). Thay "đối thủ hồi 500" bằng: trả 1000 LP.', p: [P.negSummon(), P.x('chỉ quái Extra Deck', 100), P.pay(1000)] });
+s('CK13', 'Đâu, Thằng Nào Chọc Đàn Em Của Tao?', 'trap', 'normal', [P.ssHand(), P.x('đổi mục tiêu tấn công', 300)], { note: '+18%. Gần trùng hiệu ứng với CK17 (cùng gọi quái CKG từ tay rồi đổi mục tiêu); nên để phiên dedup xét.' });
+m('CK14', 'Longaoden Shocked', 4, 1700, 900, [rep(P.x('bị nhắm: hút 400', 340), 0.6)]);
+s('CK15', 'Anh Long Ẩm Thực', 'spell', 'normal', [P.heal(800), rep(P.x('thành nguyên liệu Xyz', 300), 0.6)], { note: 'Hơi yếu (−24%); lá hồi máu + nguyên liệu, giữ.' });
+s('CK16', 'Idol Giới Trẻ À', 'spell', 'quickplay', [rep(P.atkTurn(800), 1.5)], { note: 'Hơi yếu (−20%); giữ.' });
+s('CK17', 'Remind Sau Lưng Anh Kìa..', 'trap', 'normal', [P.ssHand(), P.x('đổi mục tiêu tấn công', 300)], { note: '+18%. Gần trùng CK13 (xem ghi chú ở đó).' });
+s('CK18', 'Bạn Có Thấy Sangtraan Đẹp Trai, Thân Thiện…', 'trap', 'counter', [P.x('đối thủ chọn: bạn bốc 1 / tự vô hiệu → ≈ bốc 1', 400)], { note: 'Hơi yếu (−20%); khác TN15 ở chỗ chỉ bốc 1 nên không cần chi phí. Giữ.' });
+s('CK19', 'Tư Liệu Hiếm', 'spell', 'normal', [P.recover(1)], { text: 'Yếu (−30%). Nếu bạn điều khiển quái Xyz CKG, thêm tối đa 2.', p: [P.recover(1), rep(P.recover(1), 0.5)] });
+s('CK20', 'Gà Nhà', 'spell', 'normal', [P.token(2)], { text: '1 lá = 2 nguyên liệu Xyz hạng 4 (+20%), cùng khuôn "Gọi Sen". Thêm: lượt này chỉ triệu hồi đặc biệt từ Extra Deck quái Xyz CKG.', p: [P.token(2), P.x('Extra chỉ ra Xyz CKG', -100)] });
+x('CK-E1', 'Chicken Gang', 'Xyz R4', B.xyz(4), 2400, 2000, [rep(P.x('tháo 1: hút 500', 425), 1.5)]);
+x('CK-E2', 'CKG But Weezer', 'Xyz R4 (3 ng.liệu)', B.xyz(4, 3), 2500, 2200, [rep(P.destroy(1), 0.9 * 2, 'chỉ Phép/Bẫy'), P.x('miễn phá khi 4 nguyên liệu khác tên', 100)], { note: 'Yếu trên giấy vì công thức 3 nguyên liệu (xem budget.md); giữ.' });
+x('CK-E3', 'Sangtraan Đại Ca', 'Xyz R4', B.xyz(4), 2600, 2000, [P.x('+300/nguyên liệu (~2)', 420), P.x('tháo 2: cướp quái yếu hơn tới End Phase', 500)]);
+x('CK-E4', 'CKG Mất Chất', 'Xyz R2', B.xyz(2), 1200, 1200, [rep(P.draw(1), 2)], { text: 'Xyz 2 sao bốc 2 lá (+18%). 1200/1200 → 1000/1000.', atk: 1000, def: 1000 });
+x('CK-E5', 'Chiến Thắng Bữa Tối Gà', 'Xyz R4 (3 ng.liệu)', B.xyz(4, 3), 2800, 1800, [rep(P.x('tháo 1: đánh thẳng lượt này', 900), 1.5), P.x('nhân đôi sát thương trực tiếp khi đối thủ ≤2000 LP', 0)],
+  { text: '**Vế nhân đôi thừa:** đối thủ ≤2000 LP thì 2800 sát thương trực tiếp đã đủ hạ gục. Combo bạn lo (CK1/CK6 hút máu rồi kết liễu) thật ra nằm ở vế "tháo 1: đánh thẳng" — mỗi lượt 2800 không chặn được, 3 lượt liền. Đề xuất: bỏ vế nhân đôi; vế đánh thẳng 1 lần/lượt và lượt đó các quái khác của bạn không tấn công.', note: 'Điểm thấp trên giấy (công thức 3 nguyên liệu) nhưng là đường kết liễu chính của hệ; theo dõi trong mô phỏng.', p: [rep(P.x('tháo 1: đánh thẳng (quái khác nghỉ)', 750), 1.5)] });
+sec('Mở rộng 07 — PT28–PT29');
+s('PT28', 'Thôi, Cho Bần Tăng Xin', 'spell', 'quickplay', [rep(P.x('cướp lá đối thủ vừa tìm (+1 bạn, −1 họ)', 800), 0.6, 'cần cùng loại lá trên sân')],
+  { note: '+7%: chênh 2 lá nhưng điều kiện khó. Ghi rõ: lá bị cướp không được là lá giới hạn 1 bản hay mảnh Phong Ấn (tránh "cướp" mảnh của đối thủ để chặn bộ Phong Ấn mãi mãi).' });
+m('PT29', 'Nghe Nói Mà Vã Cả Mồ Hôi', 3, 1000, 1300, [rep(P.draw(1), 0.4 * 1.5)]);
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -415,7 +481,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (39 lá: 7 Brainrot, 21 CP, 10 RP, 1 CQ), \`docs/cards/expansion-04.md\` (40 lá: 13 Doraemon, 27 CP), \`docs/cards/expansion-05.md\` (15 lá TN; đề xuất đã áp ở 896c5c1 (TN10 ở 82ad59b); TN1, TN9, TN10, TN11 chấm theo bản dedup 28e7536), \`docs/cards/expansion-06.md\` (27 lá PT; đề xuất đã áp ở 6032c6b; PT10, PT13, PT19 chấm theo bản dedup e1ac871, đề xuất buff áp ở 1d46b2a), \`docs/cards/expansion-07.md\` (52 lá: 25 Mixi, 25 CKG, PT28–29; đề xuất **chưa áp**). Phiên balance **không sửa** các file đó. Với expansion-01/02 và CP1–CP21, RP1–RP3, CQ1: cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**. Với RP4–RP10 và expansion-04: cột "Chỉnh sửa" đã được áp ở commit 84f290f (CP33, CP35 ở 74c64db); 8 lá RP4, RP9, DO6, CP24, CP33, CP34, CP35, CP47 được chấm theo bản phiên dedup sửa ở 437cad9.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
