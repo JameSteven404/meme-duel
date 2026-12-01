@@ -128,6 +128,9 @@ function pile(p: PlayerId, kind: 'gy' | 'banished' | 'deck' | 'extra', label: st
   const el = top !== null && inst(top) ? cardEl(top, 'sm') : renderCard(BACK, { size: 'sm', faceDown: true });
   el.dataset.pile = z.dataset.pile;
   delete el.dataset.uid;
+  el.classList.remove('is-playable');
+  // có quái Extra triệu hồi được: sáng viền chồng Extra (bấm vào để chọn)
+  if (p === ME && kind === 'extra' && myActions().some((a) => a.type === 'extraSummon')) el.classList.add('is-playable');
   z.prepend(el);
   return z;
 }

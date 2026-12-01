@@ -73,7 +73,7 @@ conn.on('data', msg => { if (msg.t === 'action') try { m.submit(1, msg.action); 
 
 ## Bộ bài mẫu (`decks.ts`)
 
-`CARD_DB`: lá trong `docs/balance/effects-v1.json` qua được `validateCard` và engine chạy được (bỏ Pendulum, Link, Xyz, quái Nghi lễ không có phép Nghi lễ hợp lệ). `DECKS`: 4 bộ 40 lá Ai Hỏi, Cà Khịa, Toang, Hội Anh Em; mỗi lá của hệ 3 bản (theo `limit`), thiếu thì bù lá Trung Lập. Extra Deck lấy quái Extra của hệ có trong `CARD_DB` (hiện chưa có lá nào: quái Fusion/Synchro trong JSON chưa qua `validateCard`).
+`CARD_DB`: lá trong `docs/balance/effects-v1.json` qua được `validateCard` và engine chạy được (bỏ Pendulum, Link, quái Nghi lễ không có phép Nghi lễ hợp lệ). `DECKS`: 4 bộ 40 lá Ai Hỏi, Cà Khịa, Toang, Hội Anh Em; mỗi lá của hệ 3 bản (theo `limit`), thiếu thì bù lá Trung Lập. Extra Deck lấy quái Extra của hệ có trong `CARD_DB` (hiện chưa có lá nào: quái Fusion/Synchro trong JSON chưa qua `validateCard`).
 
 ## Bot (`src/bot/greedy.ts`)
 

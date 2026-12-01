@@ -5,9 +5,9 @@ import { validateCard } from '../cards/validate';
 import type { DeckList } from '../engine/types';
 import { isExtraDeckMonster } from '../engine/zones';
 
-/** Lá qua validateCard nhưng engine chưa chạy đúng (Pendulum, Link, Xyz chưa có; Nghi lễ thiếu phép Nghi lễ hợp lệ). */
+/** Lá qua validateCard nhưng engine chưa chạy đúng (Pendulum, Link chưa có; Nghi lễ thiếu phép Nghi lễ hợp lệ). */
 function supported(c: CardDef, ok: Map<string, CardDef>): boolean {
-  if (c.pendulum || c.monsterType === 'link' || c.monsterType === 'xyz') return false;
+  if (c.pendulum || c.monsterType === 'link') return false;
   if (c.monsterType === 'ritual') return !!c.ritualSpell && ok.has(c.ritualSpell);
   return true;
 }
@@ -27,7 +27,9 @@ const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 function build(tag: string): DeckList {
   const all = Object.values(CARD_DB);
   const of = (t: string) => all.filter(c => c.tags.includes(t) && !isExtraDeckMonster(c));
-  const main = [...of(tag).flatMap(copies), ...of('trung-lap').flatMap(copies)].slice(0, 40);
+  // Phép Dung hợp / Nghi lễ và quái Nghi lễ đứng đầu để không bị cắt khi hệ có hơn 40 lá
+  const key = (c: CardDef) => (c.monsterType === 'ritual' || c.effects.some(e => e.actions?.some(a => a.type === 'fusionSummon' || a.type === 'ritualSummon')) ? 0 : 1);
+  const main = [...of(tag).sort((a, b) => key(a) - key(b)).flatMap(copies), ...of('trung-lap').flatMap(copies)].slice(0, 40);
   const extra = all.filter(c => c.tags.includes(tag) && isExtraDeckMonster(c)).flatMap(copies).slice(0, 15);
   return { main, extra };
 }

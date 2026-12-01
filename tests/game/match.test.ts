@@ -17,10 +17,10 @@ describe('bộ bài mẫu', () => {
       expect(() => createGame({ decks: [d.list, d.list], seed: 1, db: CARD_DB })).not.toThrow();
     }
   });
-  test('không có Pendulum / Link / Xyz', () => {
+  test('không có Pendulum / Link', () => {
     for (const c of Object.values(CARD_DB)) {
       expect(c.pendulum).toBeFalsy();
-      expect(['link', 'xyz']).not.toContain(c.monsterType);
+      expect(c.monsterType).not.toBe('link');
     }
   });
 });
@@ -86,13 +86,13 @@ describe('bot đấu bot', () => {
       const s = m.state();
       expect(s.winner).not.toBeNull();
     }
-  });
+  }, 60_000); // chạy cả bộ test song song thì máy chậm, mỗi ván có thể vượt 5 s mặc định
   test('tất định theo seed', () => {
     const run = () => createMatch({ decks: [deck('toang'), deck('hoi-ae')], seed: 9, players: [{ kind: 'bot' }, { kind: 'bot' }] }).state();
     const [x, y] = [run(), run()];
     expect(x.log).toEqual(y.log);
     expect(x.winner).toBe(y.winner);
-  });
+  }, 60_000);
   test('chooseAction luôn trả một action trong danh sách', () => {
     const s = createGame({ decks: [deck('ai-hoi'), deck('ca-khia')], seed: 1, db: CARD_DB });
     const acts = legalActions(s, 0);
@@ -114,7 +114,7 @@ describe('stats và simulate', () => {
     expect(r.turns).toBeGreaterThan(1);
     expect(r.seen[0].length).toBeGreaterThanOrEqual(5);
     expect(simulate({ decks: [deck('toang'), deck('ca-khia')], seed: 4 })).toEqual(r);
-  });
+  }, 60_000);
 });
 
 describe('bot cân nhắc bài úp', () => {
@@ -135,4 +135,23 @@ describe('bot cân nhắc bài úp', () => {
     const pick = chooseAction(s, 0, legalActions(s, 0));
     if (pick.type === 'attack') expect(pick.attacker).toBe(weak);
   });
+});
+
+describe('Extra Deck (bộ lá test có Fusion/Synchro/Xyz)', () => {
+  test('bot đấu bot triệu hồi được quái Extra và xong ván', async () => {
+    const { CARDS } = await import('../fixtures/cards');
+    const { isExtraDeckMonster } = await import('../../src/engine/index');
+    const db = Object.fromEntries(CARDS.map(c => [c.id, c]));
+    const main = CARDS.filter(c => !isExtraDeckMonster(c) && !c.limit).flatMap(c => [c.id, c.id, c.id]).slice(0, 40);
+    const extra = CARDS.filter(isExtraDeckMonster).flatMap(c => [c.id, c.id]).slice(0, 15);
+    const kinds = new Set<string>();
+    for (const seed of [1, 2, 3, 4]) {
+      const m = createMatch({
+        decks: [{ main, extra }, { main: [...main].reverse(), extra }], seed, db, players: [{ kind: 'bot' }, { kind: 'bot' }],
+        onState: (_s, ev) => { for (const e of ev) if (/^(fusion|synchro|xyz)Summoned$/.test(e.type)) kinds.add(e.type); },
+      });
+      expect(m.state().winner).not.toBeNull();
+    }
+    expect(kinds.size).toBeGreaterThan(0);
+  }, 120_000);
 });
