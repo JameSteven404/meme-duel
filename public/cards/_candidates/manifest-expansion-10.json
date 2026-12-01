@@ -97,7 +97,8 @@
     "id": "hachiware-om-dan-hat",
     "name": "Hachiware Ôm Đàn Hát",
     "tags": [
-     "chiikawa"
+     "chiikawa",
+     "meo"
     ],
     "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\").",
     "kind": "monster",
@@ -286,7 +287,7 @@
     "name": "Rakko Ăn Parfait",
     "tags": [
      "chiikawa",
-     "ngot"
+     "do-ngot"
     ],
     "text": "Nếu bạn điều khiển quái Link Chiikawa: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này phá quái bằng chiến đấu: thêm 1 lá ngot hoặc 1 Phép Chiikawa từ bộ lên tay (\"thưởng parfait sau thảo phạt\"). Liên kết Chiikawa × Hệ Ngọt.",
     "kind": "monster",
@@ -330,8 +331,7 @@
     "name": "Kurimanju \"Puhaa!\"",
     "tags": [
      "chiikawa",
-     "ngot",
-     "banh-keo"
+     "do-ngot"
     ],
     "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá ngot, hồi 1000 thay. Liên kết Chiikawa × Hệ Ngọt.",
     "kind": "monster",
@@ -1233,8 +1233,7 @@
     "name": "Tiệm Bánh Chiikawa",
     "tags": [
      "chiikawa",
-     "ngot",
-     "banh-keo"
+     "do-ngot"
     ],
     "text": "Thêm 1 lá banh-keo hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Hệ Ngọt.",
     "kind": "spell",
