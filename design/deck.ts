@@ -109,9 +109,11 @@ function libItem(c: CardView): HTMLElement {
       </div>
     </div>`);
   item.setAttribute('aria-label', lim ? `${c.name}: ${n}/${lim} bản trong bộ (đang có ${owned(c.id)}). Enter để thêm, Delete để bớt.` : `${c.name}: chưa sở hữu.`);
-  const card = renderCard(c, { size: 'md' });
-  if (!lim) card.style.filter = 'grayscale(1) brightness(.5)';
-  item.prepend(card);
+  // lá chưa có: làm xám từ ô bọc bên ngoài, không đụng CSS của khung lá
+  const wrap = document.createElement('div');
+  if (!lim) wrap.style.filter = 'grayscale(1) brightness(.5)';
+  wrap.append(renderCard(c, { size: 'md' }));
+  item.prepend(wrap);
   item.onclick = (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.lib-btn');
     add(c, btn ? Number(btn.dataset.d) : 1);
