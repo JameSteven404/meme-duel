@@ -1,0 +1,196 @@
+import '../base.css';
+import { renderCard, type CardView, type RenderOpts } from '../../src/ui/card';
+import { byId } from '../data/sample-cards';
+import {
+  setFxConfig, playSummonFx, playCutIn, playFlipFx, playActivateFx, playChainFx, playChainResolveFx, clearChainFx,
+  playAttackFx, playDamageFx, playDestroyFx, playDrawFx, playTurnFx, playPhaseFx, playDuelStartFx, playResultFx,
+} from '../../src/ui/fx';
+
+const $ = (id: string) => document.getElementById(id)!;
+
+// lá giả thêm cho cut-in quái Main Deck ≥ 7 sao (Tribute)
+const SEP: CardView = { id: 'sep-tong', name: 'Sếp Gọi Lúc 11 Giờ Đêm', kind: 'monster', monsterType: 'effect', level: 8, atk: 3000, def: 2500, attribute: 'dark', race: 'Dân Văn Phòng', tags: ['toang'], text: 'Khi được triệu hồi: mọi lá trên sân phải "xem tin nhắn ngay".' };
+const card = (id: string) => (id === SEP.id ? SEP : byId(id));
+
+// ---- dựng sân: mỗi hàng 5 ô
+const rows = { oppSt: $('opp-st'), oppMz: $('opp-mz'), mid: $('mid'), meMz: $('me-mz'), meSt: $('me-st') };
+const slot = (cls: string) => Object.assign(document.createElement('div'), { className: `slot ${cls}` });
+function build(): void {
+  rows.oppSt.replaceChildren(...Array.from({ length: 5 }, () => slot('st')));
+  rows.oppMz.replaceChildren(...Array.from({ length: 5 }, () => slot('')));
+  rows.mid.replaceChildren(slot('scale'), slot('emz'), slot('ghosty'), slot('emz'), slot('scale'));
+  rows.meMz.replaceChildren(...Array.from({ length: 5 }, () => slot('')));
+  rows.meSt.replaceChildren(...Array.from({ length: 5 }, () => slot('st')));
+  $('hand').replaceChildren(...['thi', 'block', 'cheems'].map((id) => renderCard(card(id), { size: 'sm' })));
+  $('lpv-me').textContent = '8000'; $('lpv-opp').textContent = '8000';
+  clearChainFx();
+}
+const at = (row: HTMLElement, i: number) => row.children[i] as HTMLElement;
+function place(row: HTMLElement, i: number, id: string, o: RenderOpts = {}): HTMLElement {
+  const el = renderCard(card(id), { size: 'sm', ...o });
+  at(row, i).replaceChildren(el);
+  return el;
+}
+const lp = { me: 8000, opp: 8000 };
+async function damage(side: 'me' | 'opp', amount: number): Promise<void> {
+  const from = lp[side];
+  lp[side] = Math.max(0, from + amount);
+  await playDamageFx($(`lp-${side}`), amount, { valueEl: $(`lpv-${side}`), from, to: lp[side] });
+}
+
+// ---- kịch bản
+type Demo = [group: string, label: string, run: () => Promise<unknown>, main?: boolean];
+const DEMOS: Demo[] = [
+  ['g-summon', 'Thường', () => playSummonFx('normal', place(rows.meMz, 2, 'vo-tri'))],
+  ['g-summon', 'Hiến tế', async () => {
+    const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'thi')];
+    await pause(); await playSummonFx('tribute', place(rows.meMz, 2, 'chan-luon'), { materials: m });
+  }],
+  ['g-summon', 'Đặc biệt', () => playSummonFx('special', place(rows.meMz, 4, 'ai-hoi-q'))],
+  ['g-summon', 'Fusion', async () => {
+    const m = [place(rows.meMz, 1, 'thi'), place(rows.meMz, 3, 'ai-hoi-q')];
+    await pause(); await playSummonFx('fusion', place(rows.mid, 1, 'thi-max-cap'), { materials: m, card: card('thi-max-cap'), stage: rows.mid });
+  }],
+  ['g-summon', 'Ritual', async () => {
+    const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'phong-an-dau'), place(rows.meSt, 2, 'le-cung-deadline')];
+    await pause(); await playActivateFx(m[2]!);
+    await playSummonFx('ritual', place(rows.meMz, 2, 'cot-song'), { materials: m, card: card('cot-song') });
+  }],
+  ['g-summon', 'Synchro', async () => {
+    const m = [place(rows.meMz, 0, 'toang-roi'), place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'phong-an-dau')];
+    await pause(); await playSummonFx('synchro', place(rows.mid, 1, 'toang-toan-tap'), { materials: m, tunerLevel: 2, card: card('toang-toan-tap') });
+  }],
+  ['g-summon', 'Xyz', async () => {
+    const m = [place(rows.meMz, 1, 'hoi-gi-noi-nay'), place(rows.meMz, 3, 'vo-tri')];
+    await pause(); await playSummonFx('xyz', place(rows.mid, 3, 'gigachad', { materials: 2 }), { materials: m, card: card('gigachad'), stage: rows.mid });
+  }],
+  ['g-summon', 'Pendulum', async () => {
+    const sL = place(rows.mid, 0, 'quay-xe'), sR = place(rows.mid, 4, 'uno-reverse');
+    await pause();
+    const t = [place(rows.meMz, 0, 'thi'), place(rows.meMz, 2, 'ai-hoi-q'), place(rows.meMz, 4, 'chan-luon')];
+    await playSummonFx('pendulum', t[0]!, { targets: t.slice(1), scales: [sL, sR], cutIn: false });
+  }],
+  ['g-summon', 'Link', async () => {
+    const m = [place(rows.meMz, 0, 'thi'), place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'vo-tri')];
+    await pause(); await playSummonFx('link', place(rows.mid, 1, 'hoi-dong-kah'), { materials: m, card: card('hoi-dong-kah'), stage: rows.mid });
+  }],
+  ['g-cut', 'Hiến tế 8 sao + cut-in', async () => {
+    const m = [place(rows.meMz, 1, 'cheems'), place(rows.meMz, 3, 'thi')];
+    await pause(); await playSummonFx('tribute', place(rows.meMz, 2, SEP.id), { materials: m, card: SEP });
+  }],
+  ['g-cut', 'Synchro 10 sao', async () => {
+    const m = [place(rows.meMz, 0, 'toang-roi'), place(rows.meMz, 1, 'chan-luon'), place(rows.meMz, 3, 'cheems')];
+    await pause(); await playSummonFx('synchro', place(rows.mid, 3, 'deadline-vo-tan'), { materials: m, tunerLevel: 2, card: card('deadline-vo-tan') });
+  }],
+  ['g-cut', 'Chỉ cut-in', () => playCutIn(place(rows.meMz, 2, 'thi-cuoi'), { card: card('thi-cuoi') }, 'fusion')],
+  ['g-play', 'Lật lá', async () => {
+    const el = place(rows.meMz, 2, 'cheems', { faceDown: true, position: 'def' });
+    await pause(); await playFlipFx(el, { reveal: () => place(rows.meMz, 2, 'cheems', { position: 'def' }) });
+  }],
+  ['g-play', 'Phép', async () => {
+    const el = place(rows.meSt, 1, 'block', { faceDown: true });
+    await pause();
+    const up = await playFlipFx(el, { reveal: () => place(rows.meSt, 1, 'block') });
+    await playActivateFx(up, { type: 'quickplay' });
+  }],
+  ['g-play', 'Bẫy', async () => {
+    const el = place(rows.oppSt, 2, 'doi-trang-thay-den', { faceDown: true });
+    await pause();
+    const up = await playFlipFx(el, { reveal: () => place(rows.oppSt, 2, 'doi-trang-thay-den') });
+    await playActivateFx(up, { type: 'trap' });
+  }],
+  ['g-play', 'Chain 3 link', async () => {
+    const a = place(rows.meSt, 1, 'block'), b = place(rows.oppSt, 2, 'ai-hoi-trap'), c = place(rows.meSt, 3, 'tat-thong-bao');
+    await pause();
+    await playActivateFx(a, { type: 'quickplay' }); await playChainFx(a, 1);
+    await playActivateFx(b, { type: 'counter' }); await playChainFx(b, 2);
+    await playActivateFx(c, { type: 'trap' }); await playChainFx(c, 3, { waiting: true });
+    await pause(900);
+    for (const n of [3, 2, 1]) { await playChainResolveFx(n); await pause(150); }
+  }],
+  ['g-play', 'Tấn công', async () => {
+    const atk = place(rows.meMz, 2, 'gigachad', { materials: 2 }), def = place(rows.oppMz, 2, 'thi');
+    await pause();
+    await playAttackFx(atk, def);
+    await playDestroyFx(def);
+    await damage('opp', -1100);
+  }],
+  ['g-play', 'Tấn công trực tiếp', async () => {
+    const atk = place(rows.meMz, 3, 'deadline-vo-tan');
+    await pause();
+    await playAttackFx(atk, $('lp-opp'), { direct: true });
+    await damage('opp', -3000);
+  }],
+  ['g-play', 'Đối thủ đánh', async () => {
+    const atk = place(rows.oppMz, 1, 'toang-toan-tap'), def = place(rows.meMz, 1, 'vo-tri');
+    await pause();
+    await playAttackFx(atk, def);
+    await playDestroyFx(def);
+    await damage('me', -1000);
+  }],
+  ['g-play', 'Phá huỷ', async () => { const el = place(rows.meMz, 2, 'chan-luon'); await pause(); await playDestroyFx(el); }],
+  ['g-play', 'Mất LP', () => damage('me', -1200)],
+  ['g-play', 'Hồi LP', () => damage('me', 1000)],
+  ['g-play', 'Rút 2 lá', async () => {
+    const hand = $('hand');
+    const news = ['gigachad', 'tuyet-doi-dien-anh'].map((id) => renderCard(card(id), { size: 'sm' }));
+    hand.append(...news);
+    await playDrawFx($('deck-me'), news);
+  }],
+  ['g-flow', 'DUEL!', () => playDuelStartFx({ me: 'Bạn', opp: 'Bot Cạn Lời' })],
+  ['g-flow', 'Lượt của bạn', () => playTurnFx('me', { turn: 3 })],
+  ['g-flow', 'Lượt đối thủ', () => playTurnFx('opp', { turn: 4 })],
+  ['g-flow', 'Đổi pha', () => playPhaseFx('Pha Chiến đấu')],
+  ['g-flow', 'Thắng', async () => { const el = await playResultFx('win'); await closeOnClick(el); }],
+  ['g-flow', 'Thua', async () => { const el = await playResultFx('lose'); await closeOnClick(el); }],
+  ['g-all', 'Chạy hết', async () => {
+    for (const d of DEMOS) {
+      if (d[0] === 'g-all' || d[1] === 'Thắng' || d[1] === 'Thua' || d[1] === 'Chỉ cut-in') continue;
+      build(); await d[2](); await pause(500);
+    }
+  }, true],
+];
+
+function pause(ms = 350): Promise<void> { return new Promise((r) => setTimeout(r, ms)); }
+function closeOnClick(el: HTMLElement): Promise<void> {
+  const hint = Object.assign(document.createElement('div'), { textContent: 'bấm để đóng' });
+  hint.style.cssText = 'position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#fff;font:600 14px var(--font-body);opacity:.75';
+  el.append(hint);
+  return new Promise((r) => el.addEventListener('click', () => { el.remove(); r(); }, { once: true }));
+}
+
+let busy = false;
+for (const [group, label, run, main] of DEMOS) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  if (main) b.className = 'is-main';
+  b.onclick = async () => {
+    if (busy) return;
+    busy = true;
+    document.querySelectorAll<HTMLButtonElement>('.ctrl button').forEach((x) => (x.disabled = true));
+    if (group !== 'g-flow' || label === 'DUEL!') build();
+    try { await run(); } finally {
+      busy = false;
+      document.querySelectorAll<HTMLButtonElement>('.ctrl button').forEach((x) => (x.disabled = false));
+    }
+  };
+  $(group).append(b);
+}
+
+// ---- tuỳ chọn
+const opt = (id: string) => $(id) as HTMLInputElement & HTMLSelectElement;
+const sync = () => setFxConfig({
+  meme: opt('opt-meme').checked,
+  enabled: opt('opt-on').checked,
+  speed: Number(opt('opt-speed').value),
+  reducedMotion: opt('opt-rm').value as 'auto' | 'always' | 'never',
+  shakeTarget: $('arena'),
+});
+for (const id of ['opt-meme', 'opt-on', 'opt-speed', 'opt-rm']) $(id).addEventListener('change', sync);
+const q = new URLSearchParams(location.search);
+if (q.has('meme')) opt('opt-meme').checked = true;
+sync();
+build();
+// ?play=Tên-nút: tự bấm (để chụp ảnh / thử)
+const auto = q.get('play');
+if (auto) setTimeout(() => Array.from(document.querySelectorAll<HTMLButtonElement>('.ctrl button')).find((b) => b.textContent === auto)?.click(), 600);

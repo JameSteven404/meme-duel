@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Hoạt ảnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body { --card-sm: clamp(36px, 4.4vw, 70px); --slot: calc(var(--card-sm) * 86 / 59 + 8px); }
+    .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 16px; padding: 16px; max-width: 1500px; margin: 0 auto; }
+    .ctrl { display: grid; gap: 14px; align-content: start; }
+    .ctrl h1 { font-size: 34px; margin: 0; }
+    .ctrl p { margin: 0; color: var(--muted); font-size: 13px; }
+    .ctrl fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 12px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ctrl legend { font-family: var(--font-meme); color: var(--gold); letter-spacing: .04em; padding: 0 4px; }
+    .ctrl button { font: 600 13px var(--font-body); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    .ctrl button:hover { border-color: var(--gold); }
+    .ctrl button.is-main { background: var(--gold); color: var(--accent-ink); border-color: var(--gold-hi); }
+    .ctrl label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .ctrl select { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+    .ctrl button:disabled { opacity: .5; cursor: wait; }
+
+    .arena { position: relative; display: grid; justify-items: center; gap: 10px; padding: 16px 8px 20px; border-radius: 16px; border: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, rgba(79, 214, 208, .1), transparent 70%), linear-gradient(#0e2430, #0a1a22); overflow: hidden; }
+    .row { display: grid; grid-template-columns: repeat(5, var(--slot)); gap: 6px; }
+    .slot { width: var(--slot); height: var(--slot); display: grid; place-items: center; border: 1.5px dashed rgba(217, 178, 95, .25); border-radius: 8px; }
+    .slot.st { border-color: rgba(47, 224, 192, .22); }
+    .slot.emz { border-color: rgba(61, 155, 255, .35); }
+    .slot.scale { border-color: rgba(79, 240, 208, .5); }
+    .slot.ghosty { border-color: transparent; }
+    .side--opp .mc { transform: rotate(180deg); }
+    .side--opp .mc.mc--def { transform: rotate(90deg); }
+    .side { display: grid; gap: 6px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; width: calc(var(--slot) * 5 + 24px); }
+    .plate { display: flex; align-items: baseline; gap: 6px; padding: 4px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+    .plate b { font-family: var(--font-meme); font-weight: 400; font-size: 26px; letter-spacing: .03em; }
+    .plate small { color: var(--muted); }
+    .plate--me b { color: var(--me); } .plate--opp b { color: var(--opp); }
+    .deck { width: calc(var(--card-sm) * .8); aspect-ratio: 59/86; border-radius: 4px; border: 2px solid var(--gold); display: grid; place-items: center;
+      background: repeating-linear-gradient(45deg, #2a1b48 0 6px, #1b1033 6px 12px); font: 400 12px var(--font-meme); color: var(--gold); }
+    .hand { display: flex; justify-content: center; gap: 4px; min-height: calc(var(--card-sm) * 1.46); --card-sm: clamp(36px, 4.4vw, 70px); }
+    .mid { position: relative; }
+
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; padding: 8px; }
+      .arena { position: sticky; top: 0; z-index: 2; order: -1; padding: 10px 4px 12px; gap: 6px; }
+      .row { gap: 3px; } .bar { width: calc(var(--slot) * 5 + 12px); }
+      .plate b { font-size: 20px; }
+      body { --card-sm: clamp(30px, 8.6vw, 44px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="ctrl">
+      <div>
+        <h1 class="meme-title">Hoạt ảnh</h1>
+        <p>Prototype <code>src/ui/fx</code>. Bấm từng nút để xem. API: <code>design/fx/README.md</code>. <a href="../index.html">← mục lục design</a></p>
+      </div>
+      <fieldset>
+        <legend>Tuỳ chọn</legend>
+        <label><input type="checkbox" id="opt-meme"> Meme hoá</label>
+        <label><input type="checkbox" id="opt-on" checked> Bật hoạt ảnh</label>
+        <label>Tốc độ <select id="opt-speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option><option>3</option></select></label>
+        <label>Giảm chuyển động <select id="opt-rm"><option value="auto">theo máy</option><option value="always">luôn</option><option value="never">không</option></select></label>
+      </fieldset>
+      <fieldset id="g-summon"><legend>Triệu hồi</legend></fieldset>
+      <fieldset id="g-cut"><legend>Cut-in (≥ 7 sao, Extra)</legend></fieldset>
+      <fieldset id="g-play"><legend>Trận đấu</legend></fieldset>
+      <fieldset id="g-flow"><legend>Lượt và trận</legend></fieldset>
+      <fieldset id="g-all"><legend>Tổng hợp</legend></fieldset>
+    </section>
+
+    <section class="arena" id="arena">
+      <div class="bar"><div class="plate plate--opp" id="lp-opp"><small>ĐỐI THỦ</small><b id="lpv-opp">8000</b></div><div class="deck" id="deck-opp">40</div></div>
+      <div class="side side--opp">
+        <div class="row" id="opp-st"></div>
+        <div class="row" id="opp-mz"></div>
+      </div>
+      <div class="row mid" id="mid"></div>
+      <div class="side side--me">
+        <div class="row" id="me-mz"></div>
+        <div class="row" id="me-st"></div>
+      </div>
+      <div class="bar"><div class="plate plate--me" id="lp-me"><small>BẠN</small><b id="lpv-me">8000</b></div><div class="deck" id="deck-me">33</div></div>
+      <div class="hand" id="hand"></div>
+    </section>
+  </div>
+  <script type="module" src="./demo.ts"></script>
+</body>
+</html>
