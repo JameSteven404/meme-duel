@@ -283,8 +283,8 @@ Trạng thái sau v1.1 (chi tiết: `docs/balance/changelog.md`, `docs/balance/a
 - **Phiên chợ đông:** cho cả hai bên Normal Summon thêm, nên hệ swarm hưởng lợi nhiều nhất. → *Đã nerf:* chỉ quái từ 4 sao trở xuống, 1 bản/bộ.
 - *Thêm sau khi chấm điểm:* **Thì? :)** (3000/3000 từ nguyên liệu 4 sao + 1 sao → 2500/2000), **It's over 9000** (ghép "Đỉnh nóc…" xuyên thủ = thắng ngay → không gây sát thương chiến đấu), **Emotional damage / Khẩu nghiệp / Nói ít hiểu nhiều** (đốt nửa LP trong lượt 1 → có trần, 1 lần/lượt).
 
-## Meme trước đây để ngoài — nay chuyển sang `docs/cards/expansion-02.md`
-Người dùng đã đổi quyết định (2026-12-01): các nhóm dưới đây được đưa vào, do phiên card-expansion làm trong `docs/cards/expansion-02.md` (không thêm vào file này). Lá mới sẽ được chấm ở `docs/balance/scores-expansion.md`.
+## Meme trước đây để ngoài — nay chuyển sang `docs/cards/expansion-03.md`
+Người dùng đã đổi quyết định (2026-12-01): các nhóm dưới đây được đưa vào, do phiên card-expansion làm trong `docs/cards/expansion-03.md` (không thêm vào file này; Italian Brainrot dùng tên gốc trong hệ Brainrot của `expansion-01.md`, thêm 7 lá ở expansion-03). Lá mới sẽ được chấm ở `docs/balance/scores-expansion.md`.
 - **Italian Brainrot** (Bombardiro, Tralalero…).
 - **Meme gắn với nhân vật có bản quyền** (Pikachu ngạc nhiên, SpongeBob, Thanos, Shrek, Big Chungus, Pepe…).
 - **Meme dựa trên người thật có án tích:** chỉ những meme vui, không phản cảm.

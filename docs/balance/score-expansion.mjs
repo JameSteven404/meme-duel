@@ -16,24 +16,24 @@ const coin = (label, heads, tails) => it(`đồng xu: ${label}`, (heads + tails)
 
 // ═════════ Brainrot (Dung hợp tiếp xúc: không cần phép) ═════════
 sec('Brainrot');
-m('BR-1', 'Cá Mập Ba Chân Đi Giày', 4, 1600, 1000, [coin('gọi từ bộ / tìm 1', 600, 450)]);
-m('BR-2', 'Cá Sấu Máy Bay Ném Bom', 7, 2600, 1800, [coin('phá 2 / phá 1', 1100, 550)]);
-m('BR-3', 'Khúc Gỗ Gõ Mõ Lúc Sahur', 4, 1700, 900, [rep(P.atkTurn(600), 1.5, '3 xu × 400, kỳ vọng +600')]);
-m('BR-4', 'Vũ Công Đầu Tách Cà Phê', 3, 1200, 1400, [rep(P.x('½ vô hiệu hiệu ứng chọn mục tiêu', 180), 1.5)]);
-m('BR-5', 'Sát Thủ Ly Cà Phê', 4, 1700, 800, [rep(P.discardOpp(1), 0.5)]);
-m('BR-6', 'Khỉ Đột Bọc Vỏ Chuối', 4, 1400, 1400, [P.x('2 tag con', 100), rep(P.draw(1), 0.8)]);
-m('BR-7', 'Voi Xương Rồng Đi Dép', 5, 1900, 1600, [rep(P.x('1 quái không tấn công', 250), 1.5)]);
-m('BR-8', 'Cây Mũi To Brr Brr', 3, 1000, 1700, [rep(P.draw(1), 0.8)]);
-m('BR-9', 'Ếch Lốp Xe', 2, 800, 500, [rep(P.search(1), 0.8)]);
-m('BR-10', 'Lạc Đà Tủ Lạnh', 4, 1300, 1900, [P.x('khoá 1 quái tới hết lượt kế đối thủ', 400)]);
-m('BR-11', 'Tôm Đầu Mèo', 3, 1100, 1100, [P.search(1), P.x('tag chéo', 100)], { note: '+16%: lá tìm bài 3 sao kiêm nối hệ; chấp nhận.' });
+m('BR-1', 'Tralalero Tralala', 4, 1600, 1000, [coin('gọi từ bộ / tìm 1', 600, 450)]);
+m('BR-2', 'Bombardiro Crocodilo', 7, 2600, 1800, [coin('phá 2 / phá 1', 1100, 550)]);
+m('BR-3', 'Tung Tung Tung Sahur', 4, 1700, 900, [rep(P.atkTurn(600), 1.5, '3 xu × 400, kỳ vọng +600')]);
+m('BR-4', 'Ballerina Cappuccina', 3, 1200, 1400, [rep(P.x('½ vô hiệu hiệu ứng chọn mục tiêu', 180), 1.5)]);
+m('BR-5', 'Cappuccino Assassino', 4, 1700, 800, [rep(P.discardOpp(1), 0.5)]);
+m('BR-6', 'Chimpanzini Bananini', 4, 1400, 1400, [P.x('2 tag con', 100), rep(P.draw(1), 0.8)]);
+m('BR-7', 'Lirilì Larilà', 5, 1900, 1600, [rep(P.x('1 quái không tấn công', 250), 1.5)]);
+m('BR-8', 'Brr Brr Patapim', 3, 1000, 1700, [rep(P.draw(1), 0.8)]);
+m('BR-9', 'Boneca Ambalabu', 2, 800, 500, [rep(P.search(1), 0.8)]);
+m('BR-10', 'Frigo Camelo', 4, 1300, 1900, [P.x('khoá 1 quái tới hết lượt kế đối thủ', 400)]);
+m('BR-11', 'Trippi Troppi', 3, 1100, 1100, [P.search(1), P.x('tag chéo', 100)], { note: '+16%: lá tìm bài 3 sao kiêm nối hệ; chấp nhận.' });
 m('BR-12', 'Bánh Mì Tên Lửa', 4, 1600, 1200, [rep(P.burn(500), 0.8)]);
 m('BR-13', 'Cá Rô Cầm Dép Lào', 1, 300, 200, [P.x('Dung hợp tiếp xúc dùng thêm nguyên liệu từ tay', 300)]);
 s('BR-14', 'Lò Đúc Brainrot AI', 'spell', 'field', [P.atkTeam(300), rep(coin('tìm 1 / gửi 1 xuống mộ', 450, 150), 2)],
   { text: 'Bỏ vế +300 ATK; giữ đồng xu 1 lần/lượt.', p: [rep(coin('tìm 1 / gửi 1 xuống mộ', 450, 150), 2)] });
 s('BR-15', 'Bảy Câu Prompt', 'spell', 'fusion', [P.x('Dung hợp tiếp xúc thêm', 400), P.x('nguyên liệu từ mộ', 300)]);
 s('BR-16', 'Đọc Tên Ba Lần', 'spell', 'quickplay', [P.x('3 xu, mỗi ngửa phá 1 (kỳ vọng 1.5)', 825), P.x('1/8 phá hết Brainrot của mình', -125)],
-  { text: 'Thành Phép Thường, phá tối đa 2 lá; mỗi lượt 1 lá có tên này. Phép Nhanh phá 1.5 lá trung bình là quá rẻ, và ghép "Thuật Toán Đề Xuất" thành phá chắc.', kind: 'Phép normal', budget: SPELL_TRAP.spell.normal,
+  { text: 'Thành Phép Thường, phá tối đa 2 lá; mỗi lượt 1 lá có tên này. Phép Nhanh phá 1.5 lá trung bình là quá rẻ, và ghép "Thuật Toán Đề Xuất" thành phá chắc. Từ expansion-03 hệ có thêm lá phá bài bằng đồng xu (Bombombini, Anh Em Ném Bom), nên càng cần giới hạn.', kind: 'Phép normal', budget: SPELL_TRAP.spell.normal,
     p: [P.x('3 xu, phá tối đa 2 (kỳ vọng 1.375)', 756), P.x('1/8 phá hết Brainrot của mình', -125)] });
 s('BR-17', 'Tay Chụm Kiểu Ý', 'trap', 'normal', [coin('chặn + kết thúc Battle / hồi sinh 1', 600, 450)]);
 s('BR-18', 'Thuật Toán Đề Xuất', 'spell', 'continuous', [rep(P.x('chọn kết quả 1 lần tung/lượt', 300), 3)],
@@ -43,11 +43,22 @@ s('BR-20', 'Gen Alpha Gào Thét', 'trap', 'counter', [P.negMon(), P.x('xáo 1 B
 x('BR-E1', 'Cá Mập Sấu Bom Giày', 'Fusion L6 tiếp xúc', B.fusion([4, 4], false, true), 2500, 1800, [P.x('2 xu, mỗi ngửa phá 1 quái', 550)]);
 x('BR-E2', 'Khúc Gỗ Múa Ba Lê', 'Fusion L5 tiếp xúc', B.fusion([4, 4], true, true), 2200, 1500, [P.x('không chết do chiến đấu', 400), rep(P.x('½ đánh thêm 1 lần', 250), 1.5)],
   { text: 'Yếu: 2200/1500 → 2500/1800.', atk: 2500, def: 1800 });
-x('BR-E3', 'Brainrot Hợp Thể', 'Fusion L8 tiếp xúc', B.fusion([4, 4, 4], false, true), 3500, 2400, [], { note: 'ATK = 700 × số tên Brainrot trong bộ, tối đa 4200; tính trung bình 3500. Yếu trên giấy vì công thức 3 nguyên liệu (xem budget.md); để mô phỏng quyết định.' });
+x('BR-E3', 'Brainrot Hợp Thể', 'Fusion L8 tiếp xúc', B.fusion([4, 4, 4], false, true), 4000, 2400, [], { note: 'ATK = 700 × số tên Brainrot trong bộ, tối đa 4200; với 26 tên Brainrot (sau expansion-03) bộ thường có ≥6 tên nên tính trung bình 4000 (trước: 3500). Yếu trên giấy vì công thức 3 nguyên liệu (xem budget.md); để mô phỏng quyết định.' });
 x('BR-E4', 'Hội Đồng Brainrot', 'Fusion L10 tiếp xúc', B.fusion([4, 4, 4, 4, 4], false, true), 3500, 3000, [rep(coin('đối thủ mất nguyên 1 lượt / lấy lại 1 nguyên liệu', 1500, 350), 2)],
   { text: 'Mặt ngửa đổi thành "lượt này đối thủ không thể kích hoạt Phép/Bẫy" (như phiên expansion đã gợi ý). Khoá trọn 1 lượt theo xác suất 50% mỗi lượt là thua không có cách chơi, dù điểm trên giấy thấp (công thức 5 nguyên liệu phóng to ngân sách).',
     p: [rep(coin('khoá Phép/Bẫy 1 lượt / lấy lại 1 nguyên liệu', 600, 350), 2)] });
 x('BR-E5', 'Khỉ Chuối Siêu Cấp', 'Fusion L7 tiếp xúc', B.fusion([4, 4], false, true), 2700, 2000, [P.draw(2)]);
+// expansion-03: 6 nhân vật Brainrot + 1 Fusion
+m('BR-21', 'Bombombini Gusini', 5, 2000, 1400, [P.ssSelf(0.3), rep(P.destroy(1), 0.5, 'ngửa: phá 1 Phép/Bẫy')]);
+m('BR-22', 'La Vaca Saturno Saturnita', 6, 2200, 2200, [rep(coin('cả hệ không bị phá bởi hiệu ứng / xáo 1 từ mộ + bốc 1', 400, 400), 1.5)], { note: '+15%: đúng ngưỡng; theo dõi.' });
+m('BR-23', 'Trulimero Trulicina', 3, 1000, 1200, [rep(P.search(1), 0.5, 'cần cơ chế loại bỏ tạm của Mèo'), P.x('tag chéo', 100)]);
+m('BR-24', 'Glorbo Fruttodrillo', 4, 1500, 1500, [rep(P.heal(1000), 0.8)]);
+m('BR-25', 'Burbaloni Luliloli', 2, 400, 1800, [P.x('bảo vệ quái Brainrot khác khỏi bị tấn công', 300)], { note: '+23% vì lá 2 sao; tường thủ, giữ.' });
+m('BR-26', 'Svinino Bombondino', 3, 1200, 600, [P.x('đồng xu: đốt 800 đối thủ / đốt 800 bản thân', 0)],
+  { text: 'Yếu (−21%): mặt sấp tự mất 800 triệt tiêu mặt ngửa. Sấp: bạn mất 400 thay vì 800.', p: [P.x('đồng xu: đốt 800 đối thủ / tự mất 400', 120)] });
+x('BR-E6', 'Anh Em Ném Bom', 'Fusion L8 tiếp xúc', B.fusion([7, 5], true, true), 2900, 2000, [P.x('3 xu, mỗi ngửa phá 1 lá (kỳ vọng 1.5)', 825)],
+  { note: 'Yếu trên giấy vì nguyên liệu 7 sao + 5 sao đắt. Nhưng chuỗi Bombardiro (phá 1–2) → Bombombini (phá 1 Phép/Bẫy) → Anh Em Ném Bom (phá ~1.5) dọn ~4 lá trong 1 lượt; giữ chỉ số, theo dõi trong mô phỏng.' });
+
 
 // ═════════ Mèo Meme ═════════
 sec('Mèo Meme');
@@ -218,6 +229,49 @@ s('PN29', 'Bạt Tai Thập Bát Chưởng', 'spell', 'normal', [P.bounce(1), re
 m('PN30', 'IQ Căng Cực', 4, 1600, 1000, [rep(P.draw(1), 0.5)]);
 s('PN31', 'Lưu Về Máy', 'spell', 'continuous', [rep(TC(1), 2.5)], { text: 'Rất yếu (−42%). Khi kích hoạt: đặt 2 Tín chỉ.', p: [TC(2), rep(TC(1), 2.5)] });
 
+
+// ═════════ expansion-03: nhân vật có bản quyền (CP), người thật (RP), concert (CQ) ═════════
+sec('Mở rộng 03 — nhân vật có bản quyền (CP)');
+m('CP1', 'Pikachu Ngạc Nhiên', 3, 1000, 1000, [rep(P.destroy(1), 0.6, 'phải chết trong chiến đấu')]);
+s('CP2', 'BọT bIểN cHế NhẠo', 'spell', 'quickplay', [P.x('dội lại 1 hiệu ứng đốt của đối thủ (không trần; ~1200 khi gặp bộ đốt)', 720)],
+  { text: 'Dội lại tối đa 1000 sát thương; chỉ hiệu ứng gây sát thương (không tính trả LP làm chi phí). Không có trần thì "Báo thủ vô đối" (1500) thành vũ khí của bên kia.', p: [P.x('dội lại tối đa 1000 sát thương', 480)] });
+s('CP3', 'Trí Tưởng Tượng', 'spell', 'normal', [P.x('token cùng sao/ATK/DEF với quái mạnh nhất của mình', 800)],
+  { text: 'Chép nguyên chỉ số = thêm 1 quái 2500–3000 ATK từ 1 lá (+60%). Token cùng sao nhưng ATK/DEF bằng **một nửa**.', p: [P.x('token cùng sao, nửa chỉ số', 600)] });
+s('CP4', 'Mình Wumbo, Bạn Wumbo', 'spell', 'quickplay', [P.x('Hội AE +100/quái trên sân (~+600 × 3 quái) tới hết lượt', 540)], { note: '+20%: chỉ 1 lượt; chấp nhận.' });
+m('CP5', 'Mực Ngồi Cửa Sổ', 4, 1500, 1500, [rep(P.x('+1000 ATK và không chết do chiến đấu', 1100), 0.3, 'đối thủ ≥4 quái')]);
+m('CP6', 'Mực Đẹp Trai', 6, 2300, 1700, [P.x('"Tribute Summon chỉ với 1 vật tế" (6 sao vốn chỉ cần 1)', 0), P.untargetable()],
+  { text: '**Hiệu ứng thừa:** quái 6 sao vốn chỉ cần 1 vật tế. Đổi thành 7 sao (giữ chỉ số) để "chỉ với 1 vật tế" có tác dụng.', kind: 'Q L7', budget: BM[7], p: [P.x('7 sao chỉ cần 1 vật tế', 500), P.untargetable()] });
+m('CP7', 'Ông Cua Bối Rối', 2, 700, 700, [P.ssSelf(0.5)]);
+s('CP8', 'Búng Tay', 'spell', 'normal', [P.x('mỗi bên mất nửa số quái (ngẫu nhiên); dùng khi đối thủ đông hơn', 600)], { note: '+20%: đã 1 bản/bộ. Toang và Hội AE hưởng lợi khi bị phá; theo dõi.' });
+s('CP9', 'Cân Bằng Hoàn Hảo', 'spell', 'normal', [P.x('bên đông hơn gửi quái xuống mộ cho bằng (~2 quái, vượt mọi miễn phá)', 1100)],
+  { text: 'Khi bạn có 0 quái thì thành "gửi mọi quái đối thủ xuống mộ", vượt cả miễn phá (+120%). Không dùng được nếu bạn không điều khiển quái; 1 bản/bộ.', note: 'Vẫn +40%: lá tuyệt chiêu 1 bản.', p: [P.x('cân bằng số quái (bạn có ≥1 quái)', 700)] });
+s('CP10', 'Mày Làm Gì Trong Đầm Lầy Của Tao?!', 'spell', 'field', [P.x('quái đối thủ triệu hồi đặc biệt −500 ATK (lâu dài)', 750), P.x('đối thủ không dùng Phép Sân', 100)],
+  { text: '−500 → −400 ATK (+31%).', p: [P.x('quái đối thủ triệu hồi đặc biệt −400 ATK', 600), P.x('đối thủ không dùng Phép Sân', 100)] });
+m('CP11', 'Chằn Tinh Có Nhiều Lớp', 7, 2700, 2300, [rep(P.x('tế 1 khi có Phép Sân Đầm Lầy', 500), 0.5), P.x('1 lần/lượt mất 700 ATK thay vì bị phá', 600)],
+  { text: '2700/2300 → 2500/2000 (+24%).', atk: 2500, def: 2000 });
+m('CP12', 'Big Chungus', 4, 1200, 1200, [P.x('tính là 8 sao cho Xyz — kho bài không có Xyz hạng 8', 0)],
+  { text: '**Hiệu ứng chết:** không có quái Xyz hạng 8 nào (cao nhất R6). Đổi thành: "khi Xyz Summon quái Hội AE, lá này được tính là 2 nguyên liệu".', p: [P.x('tính là 2 nguyên liệu Xyz Hội AE', 400)] });
+m('CP13', 'Feels Good Man', 4, 1600, 1100, [rep(P.heal(500), 1.5)]);
+m('CP14', 'Ếch Buồn', 1, 200, 200, [rep(P.search(1), 0.7)]);
+s('CP15', 'Nhưng Đó Không Phải Việc Của Tôi', 'spell', 'continuous', [P.x('miễn sát thương "cả hai người chơi"', 50), rep(P.draw(1), 0.9, 'khi đối thủ tự mất LP; ~30% lượt × 3')],
+  { text: 'Ghi rõ "mất LP vì hiệu ứng của chính họ" **gồm cả trả LP làm chi phí** (Skill issue, Gáy sớm, Thẻ Đen, Ký Séc…); nếu không thì gần như không bao giờ kích hoạt.', note: 'Vẫn yếu: lá tech.', p: [P.x('miễn sát thương "cả hai người chơi"', 50), rep(P.draw(1), 1.2)] });
+m('CP16', 'Mèo Cau Có', 3, 900, 1500, [rep(P.x('Nhanh: tự né + vô hiệu Phép', 450), 1.5), P.x('tag chéo', 100)],
+  { text: 'Vô hiệu Phép lặp mỗi lượt trên quái 3 sao (+28%). 900/1500 → 800/1000.', atk: 800, def: 1000 });
+m('CP17', 'Mèo Cầu Vồng Bánh Quy', 3, 1000, 1000, [P.x('đánh trực tiếp', 400), P.x('tự né sau khi đánh', 200)]);
+m('CP18', 'Mèo Tom Cười Nham Hiểm', 4, 1600, 1000, [rep(P.negAttack(), 2, 'không giới hạn lượt')],
+  { text: 'Không giới hạn: vô hiệu mọi đòn đánh vào quái Mèo = khoá Battle Phase đối thủ. Thêm 1 lần/lượt.', p: [rep(P.negAttack(), 1.5)] });
+s('CP19', 'Kẻ Giả Mạo Chui Ống Thông Gió', 'trap', 'normal', [rep(P.x('loại bỏ quái hồi sinh', 550), 0.6)], { note: 'Lá tech (−40%), khắc chế Toang; giữ.' });
+s('CP20', 'Phản Đối!', 'trap', 'counter', [rep(P.negAny(), 0.6, 'chain ≥2 khâu')]);
+m('CP21', 'Người Nhện Chỉ Tay Nhau', 4, 1400, 1400, [P.ssDeck(), rep(P.untargetable(), 0.8)],
+  { text: '1 lần triệu hồi thường ra 2 quái 4 sao = Xyz hạng 4 ngay (+18%). 1400/1400 → 1200/1200; hiệu ứng gọi bản sao 1 lần/lượt theo tên.', atk: 1200, def: 1200 });
+sec('Mở rộng 03 — người thật (RP) và concert (CQ)');
+s('RP1', 'Cần Cù Thì Bù Siêng Năng', 'spell', 'normal', [P.x('2 Tín chỉ', 300), rep(P.draw(1), 0.8)], { text: '2 → 1 Tín chỉ (+24%).', p: [P.x('1 Tín chỉ', 150), rep(P.draw(1), 0.8)] });
+s('RP2', 'Bánh Mì Kẹp Phô Mai Lễ Hội VIP', 'spell', 'normal', [P.mill(1), rep(P.draw(2), 0.6, 'nếu là lá Toang'), rep(P.heal(500), 0.4)],
+  { text: 'Bộ Toang có ~60% lá Toang nên đây gần như "bốc 2" (+36%). Bốc 2 → bốc 1; mỗi lượt 1 lá có tên này.', p: [P.mill(1), rep(P.draw(1), 0.6), rep(P.heal(500), 0.4)] });
+m('RP3', 'Ngồi Chờ Một Mình', 4, 1200, 1600, [rep(P.draw(1), 0.8, '~40% lượt × 2')]);
+s('CQ1', 'Đông Như Concert Quốc Gia', 'spell', 'normal', [rep(P.token(2, 150), 0.7, 'token 1 sao, không có Xyz hạng 1')],
+  { text: 'Token 1 sao vô dụng cho Xyz (không có hạng 1) trong khi lượt đó chỉ được ra Xyz; sang lượt sau lại thành 2–3 nguyên liệu Link miễn phí. Đổi: token 3 sao (như "Thằng bạn"), không thể dùng làm nguyên liệu Link.', p: [rep(P.token(2, 300), 0.7)] });
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -225,7 +279,7 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá), \`docs/cards/expansion-02.md\` (31 lá). Phiên balance **không sửa** hai file đó; cột "Đề xuất" là để phiên card-expansion (hoặc người dùng) áp dụng.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (32 lá: 7 Brainrot, 21 CP, 3 RP, 1 CQ). Phiên balance **không sửa** các file đó; cột "Đề xuất" là để phiên card-expansion (hoặc người dùng) áp dụng.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
