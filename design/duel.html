@@ -7,56 +7,63 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
-<body>
-  <div class="duel">
-    <aside class="d-left">
-      <div class="player panel is-opp" id="p-opp"></div>
-      <div class="log panel">
-        <h3>Nhật ký</h3>
-        <ol id="log"></ol>
-      </div>
-      <div class="player panel is-me" id="p-me"></div>
-    </aside>
+<body class="duel-page">
+  <main class="stage" id="stage">
+    <!-- sân nghiêng phối cảnh -->
+    <div class="board-wrap"><div class="board" id="board"></div></div>
 
-    <section class="d-center">
+    <!-- tay bài -->
+    <div class="hand hand--opp" id="hand-opp"></div>
+    <div class="hand hand--me" id="hand-me"></div>
+
+    <!-- LP hai góc -->
+    <div class="plate plate--opp" id="p-opp"></div>
+    <div class="plate plate--me" id="p-me"></div>
+
+    <!-- chi tiết lá đang chọn (trái) -->
+    <aside class="detail" id="detail" hidden></aside>
+
+    <!-- nút lượt / pha (phải) -->
+    <div class="phase-dial">
+      <button class="phase-btn" id="phase-btn" aria-haspopup="true">
+        <span class="phase-turn" id="phase-turn">Lượt 5</span>
+        <b id="phase-name">Chính 1</b>
+        <span class="phase-sec" id="phase-sec">120</span>
+      </button>
+      <div class="phase-menu" id="phase-menu" hidden></div>
+    </div>
+
+    <!-- chain đang chờ -->
+    <div class="chain" id="chain" hidden></div>
+
+    <!-- góc trên trái: menu + nhật ký + nút mockup -->
+    <div class="topbar">
+      <button class="icon-btn" id="log-btn" title="Nhật ký">☰</button>
       <div class="design-bar">
         <span>Mockup:</span>
-        <button class="btn btn--sm" data-demo="target">Prompt chọn mục tiêu</button>
-        <button class="btn btn--sm" data-demo="yesno">Prompt có kích hoạt?</button>
-        <button class="btn btn--sm" data-demo="gy">Xem Mộ</button>
-        <button class="btn btn--sm btn--ghost" data-demo="reset">Đặt lại</button>
+        <button data-demo="target">Chọn mục tiêu</button>
+        <button data-demo="yesno">Xâu chuỗi?</button>
+        <button data-demo="gy">Xem Mộ</button>
+        <button data-demo="banner">Banner lượt</button>
+        <button data-demo="reset">Đặt lại</button>
       </div>
-      <div class="hand hand--opp" id="hand-opp"></div>
-      <div class="board-wrap"><div class="board" id="board"></div></div>
-      <div class="hand hand--me" id="hand-me"></div>
-    </section>
-
-    <aside class="d-right">
-      <div class="turn panel">
-        <div class="timer" id="timer"><span>120</span></div>
-        <div>
-          <div class="turn-label">Lượt 5 · <b>Lượt của bạn</b></div>
-          <ol class="phases" id="phases"></ol>
-        </div>
-      </div>
-      <div class="detail" id="detail"></div>
-      <div class="chain panel">
-        <h3>Chain đang chờ</h3>
-        <ol id="chain"></ol>
-        <p class="chain-empty" id="chain-empty">Chưa có chain.</p>
-      </div>
+    </div>
+    <aside class="log" id="log" hidden>
+      <header><b>Nhật ký</b><button class="icon-btn" data-close-log>✕</button></header>
+      <ol id="log-list"></ol>
     </aside>
-  </div>
 
-  <div class="action-menu" id="menu" hidden></div>
+    <div class="banner" id="banner"><span id="banner-text">Lượt của bạn</span></div>
+    <div class="action-menu" id="menu" hidden></div>
+  </main>
 
   <dialog class="prompt prompt--target" id="prompt-target">
     <h3 id="pt-title">Chọn mục tiêu</h3>
     <p id="pt-desc"></p>
     <div class="pt-picks" id="pt-picks"></div>
     <div class="prompt-actions">
-      <button class="btn btn--ghost" data-close>Huỷ</button>
-      <button class="btn btn--primary" id="pt-ok" disabled>Xác nhận</button>
+      <button class="pbtn pbtn--ghost" data-close>Huỷ</button>
+      <button class="pbtn pbtn--ok" id="pt-ok" disabled>Xác nhận</button>
     </div>
   </dialog>
 
@@ -71,15 +78,15 @@
       </div>
     </div>
     <div class="prompt-actions">
-      <button class="btn btn--ghost" data-close>Bỏ qua</button>
-      <button class="btn btn--primary" id="yn-ok">Kích hoạt!</button>
+      <button class="pbtn pbtn--ghost" data-close>Bỏ qua</button>
+      <button class="pbtn pbtn--ok" id="yn-ok">Kích hoạt</button>
     </div>
   </dialog>
 
   <dialog class="prompt prompt--pile" id="prompt-pile">
     <h3 id="pile-title">Mộ</h3>
     <div class="pile-grid" id="pile-grid"></div>
-    <div class="prompt-actions"><button class="btn" data-close>Đóng</button></div>
+    <div class="prompt-actions"><button class="pbtn" data-close>Đóng</button></div>
   </dialog>
 
   <script type="module" src="./duel.ts"></script>

@@ -1,5 +1,6 @@
-// Mockup màn Trận đấu. State giả, thao tác giả — chỉ để thử bố cục và luồng click.
-// Khi nối engine: thay `state` bằng góc nhìn đã lọc từ engine, thay các nhánh trong `act()` bằng gửi `Action`,
+// Mockup màn Trận đấu, bố cục tham khảo kiểu Master Duel (sân nghiêng, tay bài to ở dưới,
+// chi tiết lá bên trái, nút pha tròn bên phải, LP ở hai góc). State giả, thao tác giả.
+// Khi nối engine: thay `state` bằng góc nhìn đã lọc từ engine, `actionsFor()` lấy từ legalActions,
 // và mở prompt theo `state.prompt` thay vì nút "Mockup".
 import { mountNav, h } from './shared';
 import './duel.css';
@@ -27,6 +28,7 @@ function initialState() {
   return {
     turn: 5,
     phase: 2,
+    turnOwner: 'me' as Who,
     emz: [
       { owner: 'opp' as Who, slot: { id: 'khong-ai-hoi' } as Slot },
       { owner: 'me' as Who, slot: { id: 'seen-9-gio' } as Slot },
@@ -68,8 +70,7 @@ let state = initialState();
 let selected: string | null = null; // loc của lá đang chọn
 let targeting: { locs: string[]; pick: string | null; onOk: (loc: string) => void } | null = null;
 
-const TURN_OWNER: Who = 'me'; // mockup: luôn là lượt của bạn
-const PHASES =['Rút', 'Chờ', 'Chính 1', 'Chiến đấu', 'Chính 2', 'Kết thúc'];
+const PHASES = ['Rút bài', 'Chờ', 'Chính 1', 'Chiến đấu', 'Chính 2', 'Kết thúc'];
 const $ = (id: string) => document.getElementById(id)!;
 
 // ---------- vẽ ----------
@@ -99,32 +100,33 @@ function zone(cls: string, label: string, loc?: string, s?: Slot | null): HTMLEl
 function pile(who: Who, kind: 'gy' | 'banished' | 'deck' | 'extra', label: string): HTMLElement {
   const side = state[who];
   const n = kind === 'deck' ? side.deck : side[kind].length;
-  const z = zone(`z--pile z--${kind}`, `${label} · ${n}`);
+  const z = zone(`z--pile z--${kind}`, label);
   z.dataset.pile = `${who}:${kind}`;
+  z.append(h(`<span class="z-count">${n}</span>`));
   if (n === 0) return z;
   const top = kind === 'gy' || kind === 'banished' ? side[kind][n - 1] : null;
   const el = top ? renderCard(byId(top), { size: 'sm' }) : renderCard(byId('thi'), { size: 'sm', faceDown: true });
   el.dataset.pile = z.dataset.pile;
-  z.append(el);
+  z.prepend(el);
   return z;
 }
 
-/** Hàng sân của 1 người. Đối thủ đảo trái/phải và đảo trên/dưới như ngồi đối diện. */
+/** Hàng sân của 1 người. Đối thủ đảo trái/phải và trên/dưới như ngồi đối diện. */
 function sideRows(who: Who): HTMLElement[] {
   const s = state[who];
   const idx = who === 'me' ? [0, 1, 2, 3, 4] : [4, 3, 2, 1, 0];
   const blank = () => h(`<div class="z z--none"></div>`);
-  const mz = idx.map((i) => zone('z--m', `Quái ${i + 1}`, `${who}:mmz:${i}`, s.mmz[i]));
+  const mz = idx.map((i) => zone('z--m', '', `${who}:mmz:${i}`, s.mmz[i]));
   const sz = idx.map((i) => {
     const pend = i === 0 || i === 4 ? ' z--pend' : '';
-    return zone(`z--st${pend}`, i === 0 ? 'P/B · Scale trái' : i === 4 ? 'P/B · Scale phải' : `Phép/Bẫy ${i + 1}`, `${who}:st:${i}`, s.st[i]);
+    return zone(`z--st${pend}`, i === 0 || i === 4 ? 'P' : '', `${who}:st:${i}`, s.st[i]);
   });
-  // 9 cột đối xứng để 5 ô quái hai bên thẳng hàng: [Loại bỏ?] [Sân|Mộ] [5 ô] [Mộ|Sân] [Loại bỏ?]
+  // 9 cột đối xứng để 5 ô quái hai bên thẳng hàng: [_] [Sân|Mộ] [5 ô] [Mộ|Sân] [Loại bỏ]
   const monCols = [blank(), zone('z--field', 'Sân', `${who}:field`, s.field), ...mz, pile(who, 'gy', 'Mộ'), pile(who, 'banished', 'Loại bỏ')];
   const stCols = [blank(), pile(who, 'extra', 'Extra'), ...sz, pile(who, 'deck', 'Bộ'), blank()];
   if (who === 'opp') monCols.reverse(), stCols.reverse();
-  const mon = h(`<div class="row"></div>`);
-  const st = h(`<div class="row"></div>`);
+  const mon = h(`<div class="row row--${who}"></div>`);
+  const st = h(`<div class="row row--${who}"></div>`);
   mon.append(...monCols);
   st.append(...stCols);
   return who === 'me' ? [mon, st] : [st, mon];
@@ -133,72 +135,96 @@ function sideRows(who: Who): HTMLElement[] {
 function renderBoard(): void {
   const board = $('board');
   board.replaceChildren();
-  const [oppSt, oppMon] = sideRows('opp');
   const mid = h(`<div class="row row--mid"></div>`);
   for (let col = 0; col < 9; col++) {
     if (col === 3 || col === 5) {
       const i = col === 3 ? 0 : 1;
       const e = state.emz[i];
-      const z = zone('z--emz', 'Extra chung', e ? `${e.owner}:emz:${i}` : undefined, e?.slot);
+      const z = zone('z--emz', 'EX', e ? `${e.owner}:emz:${i}` : undefined, e?.slot);
       if (e) z.classList.add(`is-${e.owner}`);
       mid.append(z);
-    } else if (col === 4) {
-      mid.append(h(`<div class="z z--none vs">VS</div>`));
     } else mid.append(h(`<div class="z z--none"></div>`));
   }
-  const oppHalf = h(`<div class="half half--opp"></div>`);
-  oppHalf.append(oppSt!, oppMon!);
-  const meHalf = h(`<div class="half half--me"></div>`);
-  meHalf.append(...sideRows('me'));
-  board.append(oppHalf, mid, meHalf);
+  board.append(...sideRows('opp'), mid, ...sideRows('me'));
+  fitBoard();
 }
+
+/** Màn hẹp hơn sân thì thu nhỏ cả sân cho vừa (shortcut: bố cục dọc cho điện thoại làm ở kế hoạch 9). */
+function fitBoard(): void {
+  const board = $('board');
+  board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
+}
+addEventListener('resize', fitBoard);
 
 function renderHands(): void {
   const me = $('hand-me');
-  me.replaceChildren(...state.me.hand.map((id, i) => card(`me:hand:${i}`, { id }, 'md')));
+  const n = state.me.hand.length;
+  me.replaceChildren(
+    ...state.me.hand.map((id, i) => {
+      const off = i - (n - 1) / 2;
+      const slot = h(`<div class="hand-slot" style="--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}"></div>`);
+      slot.append(card(`me:hand:${i}`, { id }, 'md'));
+      if (selected === `me:hand:${i}`) slot.classList.add('is-up');
+      return slot;
+    }),
+  );
   const opp = $('hand-opp');
   opp.replaceChildren(...state.opp.hand.map(() => renderCard(byId('thi'), { size: 'sm', faceDown: true })));
 }
 
-function renderPlayers(): void {
+function renderPlates(): void {
   for (const who of ['opp', 'me'] as Who[]) {
     const s = state[who];
     const pct = Math.max(0, Math.min(100, (s.lp / 8000) * 100));
     $(`p-${who}`).innerHTML = `
-      <div class="p-top"><span class="avatar">${who === 'me' ? ':)' : '?'}</span><b>${s.name}</b>${who === TURN_OWNER ?'<span class="chip is-on">Đang đi</span>' : ''}</div>
-      <div class="lp"><small>LP</small><span>${s.lp}</span></div>
-      <div class="lp-bar"><i style="width:${pct}%"></i></div>
-      <div class="p-meta">Tay ${s.hand.length} · Bộ ${s.deck} · Extra ${s.extra.length} · Mộ ${s.gy.length}</div>`;
+      <span class="avatar">${who === 'me' ? ':)' : ':|'}</span>
+      <div class="plate-body">
+        <div class="plate-name">${s.name}${who === state.turnOwner ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}</div>
+        <div class="plate-lp"><small>LP</small><span>${s.lp}</span></div>
+        <div class="lp-bar"><i style="width:${pct}%"></i></div>
+        <div class="plate-meta">Tay ${s.hand.length} · Bộ ${s.deck} · Mộ ${s.gy.length}</div>
+      </div>`;
   }
 }
 
-function renderSide(): void {
-  $('phases').innerHTML = PHASES.map((p, i) => `<li class="${i === state.phase ? 'is-on' : i < state.phase ? 'is-past' : ''}">${p}</li>`).join('');
-  $('log').innerHTML = state.log.map((l) => `<li>${l}</li>`).join('');
-  $('log').scrollTop = 1e6;
-  const chain = $('chain');
-  chain.replaceChildren(
+function renderPhase(): void {
+  $('phase-turn').textContent = `Lượt ${state.turn} · ${state.turnOwner === 'me' ? 'Bạn' : 'Đối thủ'}`;
+  $('phase-name').textContent = PHASES[state.phase]!;
+  $('phase-btn').classList.toggle('is-opp', state.turnOwner === 'opp');
+}
+
+function renderChain(): void {
+  const c = $('chain');
+  c.hidden = state.chain.length === 0;
+  c.replaceChildren(
+    h(`<header>Chain ${state.chain.length}<small>giải quyết từ trái sang</small></header>`),
     ...[...state.chain].reverse().map((l, k) => {
       const n = state.chain.length - k;
-      const li = h(`<li class="is-${l.who}"><b>CL${n}</b><span><strong>${byId(l.id).name}</strong><small>${l.who === 'me' ? 'Bạn' : 'Đối thủ'}</small></span></li>`);
+      const li = h(`<div class="chain-link is-${l.who}"><span class="cl-num">${n}</span><span class="cl-who">${l.who === 'me' ? 'Bạn' : 'Đối thủ'}</span></div>`);
       li.prepend(renderCard(byId(l.id), { size: 'sm' }));
       return li;
     }),
   );
-  $('chain-empty').hidden = state.chain.length > 0;
-  if (state.chain.length) $('chain-empty').hidden = true;
+}
+
+function renderLog(): void {
+  $('log-list').innerHTML = state.log.map((l) => `<li>${l}</li>`).join('');
+  $('log-list').scrollTop = 1e6;
 }
 
 function render(): void {
   renderBoard();
   renderHands();
-  renderPlayers();
-  renderSide();
+  renderPlates();
+  renderPhase();
+  renderChain();
+  renderLog();
 }
 
-// ---------- chi tiết khi rê chuột ----------
+// ---------- chi tiết lá (bên trái) ----------
 function showDetail(c: CardView | null, s?: Slot): void {
   const d = $('detail');
+  d.hidden = !c;
   d.replaceChildren();
   if (c) d.append(renderCard(c, { size: 'lg', atk: s?.atk, materials: s?.materials }));
 }
@@ -212,66 +238,67 @@ function slotAt(loc: string): Slot | null {
   return null;
 }
 
-document.addEventListener('mouseover', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-loc]');
-  if (!el) return;
-  const loc = el.dataset.loc!;
+function detailFor(loc: string): void {
   const s = slotAt(loc);
   // lá úp của đối thủ: không lộ thông tin
   if (!s || (s.faceDown && loc.startsWith('opp'))) return showDetail(null);
   showDetail(byId(s.id), s);
+}
+
+document.addEventListener('mouseover', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-loc]');
+  if (el) detailFor(el.dataset.loc!);
+  else if (!selected) showDetail(null);
 });
 
-// ---------- menu hành động ----------
+// ---------- menu hành động (nổi phía trên lá) ----------
 type Item = [label: string, run: () => void];
 
 function actionsFor(loc: string): Item[] {
   const s = slotAt(loc)!;
   const c = byId(s.id);
   const [who, area] = loc.split(':');
-  const view: Item = ['Xem chi tiết', () => showDetail(c, s)];
-  if (who === 'opp') return [view];
+  if (who === 'opp') return [];
   if (area === 'hand') {
     if (c.kind === 'monster') {
       const items: Item[] = [
-        ['Triệu hồi thường', () => summon(loc, false)],
-        ['Úp thế thủ', () => summon(loc, true)],
+        ['Triệu hồi', () => summon(loc, false)],
+        ['Úp', () => summon(loc, true)],
       ];
-      if (c.pendulum) items.push(['Đặt vào ô Pendulum', () => log(`Bạn đặt "${c.name}" vào ô Pendulum.`)]);
-      return [...items, view];
+      if (c.pendulum) items.push(['Đặt Scale', () => log(`Bạn đặt "${c.name}" vào ô Pendulum.`)]);
+      return items;
     }
     const items: Item[] = [['Úp', () => setST(loc)]];
     if (c.kind === 'spell') items.unshift(['Kích hoạt', () => activate(loc)]);
-    return [...items, view];
+    return items;
   }
   if (area === 'mmz' || area === 'emz') {
-    if (s.faceDown) return [['Lật (Flip Summon)', () => { s.faceDown = false; s.position = 'atk'; log(`Bạn lật "${c.name}".`); }], view];
+    if (s.faceDown) return [['Lật lên', () => { s.faceDown = false; s.position = 'atk'; log(`Bạn lật "${c.name}".`); }]];
     return [
       ['Tấn công', () => attack(loc)],
       ['Đổi thế', () => { s.position = s.position === 'def' ? 'atk' : 'def'; log(`"${c.name}" đổi sang thế ${s.position === 'def' ? 'thủ' : 'công'}.`); }],
-      ['Kích hoạt hiệu ứng', () => log(`Bạn kích hoạt hiệu ứng của "${c.name}".`)],
-      view,
+      ['Hiệu ứng', () => log(`Bạn kích hoạt hiệu ứng của "${c.name}".`)],
     ];
   }
-  if (area === 'st' && s.faceDown) return [['Kích hoạt', () => { s.faceDown = false; addChain(s.id, 'me'); }], view];
-  return [view];
+  if (area === 'st' && s.faceDown) return [['Kích hoạt', () => { s.faceDown = false; addChain(s.id, 'me'); }]];
+  return [];
 }
 
-function openMenu(loc: string, x: number, y: number): void {
+function openMenu(loc: string, anchor: HTMLElement): void {
   const menu = $('menu');
-  const s = slotAt(loc)!;
-  const hiddenOpp = s.faceDown && loc.startsWith('opp');
-  menu.innerHTML = `<header>${hiddenOpp ? 'Lá úp' : byId(s.id).name}</header>`;
-  for (const [label, run] of hiddenOpp ? [] : actionsFor(loc)) {
+  const items = actionsFor(loc);
+  menu.replaceChildren();
+  for (const [label, run] of items) {
     const b = h<HTMLButtonElement>(`<button>${label}</button>`);
     b.onclick = () => { closeMenu(); run(); render(); };
     menu.append(b);
   }
-  if (hiddenOpp) menu.append(h(`<p>Không xem được lá úp của đối thủ.</p>`));
+  if (!items.length) return;
   menu.hidden = false;
-  const r = menu.getBoundingClientRect();
-  menu.style.left = `${Math.min(x + 8, innerWidth - r.width - 8)}px`;
-  menu.style.top = `${Math.min(y + 8, innerHeight - r.height - 8)}px`;
+  const r = anchor.getBoundingClientRect();
+  const m = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
+  menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
 }
 function closeMenu(): void {
   $('menu').hidden = true;
@@ -280,23 +307,25 @@ function closeMenu(): void {
 
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
-  if (t.closest('#menu') || t.closest('dialog')) return;
+  if (t.closest('#menu, dialog, .phase-dial, .topbar, .log')) return;
+  $('phase-menu').hidden = true;
   const pileEl = t.closest<HTMLElement>('[data-pile]');
   if (pileEl && !targeting) return openPile(pileEl.dataset.pile!);
   const el = t.closest<HTMLElement>('.mc[data-loc]');
   if (targeting) {
-    if (el && targeting.locs.includes(el.dataset.loc!)) {
-      targeting.pick = el.dataset.loc!;
-      ($('pt-ok') as HTMLButtonElement).disabled = false;
-      renderPicks();
-      render();
-    }
+    if (el && targeting.locs.includes(el.dataset.loc!)) pick(el.dataset.loc!);
     return;
   }
-  if (!el) return closeMenu(), render();
+  if (!el) {
+    closeMenu();
+    showDetail(null);
+    return render();
+  }
   selected = el.dataset.loc!;
+  detailFor(selected);
   render();
-  openMenu(selected, e.clientX, e.clientY);
+  const again = document.querySelector<HTMLElement>(`.mc[data-loc="${selected}"]`) ?? el;
+  openMenu(selected, again);
 });
 
 // ---------- thao tác giả ----------
@@ -305,8 +334,7 @@ function log(s: string): void {
 }
 
 function takeFromHand(loc: string): string {
-  const i = Number(loc.split(':')[2]);
-  return state.me.hand.splice(i, 1)[0]!;
+  return state.me.hand.splice(Number(loc.split(':')[2]), 1)[0]!;
 }
 
 function summon(loc: string, set: boolean): void {
@@ -329,7 +357,6 @@ function addChain(id: string, who: Who): void {
   log(`${who === 'me' ? 'Bạn' : 'Đối thủ'} kích hoạt "${byId(id).name}" (CL${state.chain.length}).`);
 }
 
-/** Mọi quái ngửa của đối thủ (mmz + emz). */
 function oppFaceUpMonsters(): string[] {
   const locs = state.opp.mmz.flatMap((s, i) => (s && !s.faceDown ? [`opp:mmz:${i}`] : []));
   state.emz.forEach((e, i) => e?.owner === 'opp' && locs.push(`opp:emz:${i}`));
@@ -347,11 +374,10 @@ function activate(loc: string): void {
     takeFromHand(loc);
     addChain('block', 'me');
     log(`Mục tiêu: "${byId(slotAt(t)!.id).name}".`);
-    // đối thủ xâu chuỗi bằng bẫy úp, rồi tới lượt bạn phản hồi
     state.opp.st[2] = { id: 'ai-hoi-trap' };
     addChain('ai-hoi-trap', 'opp');
     render();
-    setTimeout(() => askYesNo('tat-thong-bao', 'Đối thủ xâu chuỗi "Ai hỏi" (CL2). Kích hoạt "Tắt thông báo" đang úp làm CL3?'), 400);
+    setTimeout(() => askYesNo('tat-thong-bao', 'Đối thủ xâu chuỗi "Ai hỏi" (CL2). Kích hoạt "Tắt thông báo" đang úp làm CL3?'), 500);
   });
 }
 
@@ -375,18 +401,20 @@ function askTarget(title: string, desc: string, locs: string[], onOk: (loc: stri
   render();
 }
 
+function pick(loc: string): void {
+  targeting!.pick = loc;
+  ($('pt-ok') as HTMLButtonElement).disabled = false;
+  renderPicks();
+  render();
+}
+
 function renderPicks(): void {
   if (!targeting) return;
   $('pt-picks').replaceChildren(
     ...targeting.locs.map((loc) => {
       const s = slotAt(loc)!;
-      const el = card(loc, s, 'sm', { position: 'atk', faceDown: s.faceDown });
-      el.onclick = () => {
-        targeting!.pick = loc;
-        ($('pt-ok') as HTMLButtonElement).disabled = false;
-        renderPicks();
-        render();
-      };
+      const el = card(loc, s, 'md', { position: 'atk', faceDown: s.faceDown });
+      el.onclick = () => pick(loc);
       return el;
     }),
   );
@@ -429,9 +457,8 @@ function openPile(key: string): void {
   const [who, kind] = key.split(':') as [Who, 'gy' | 'banished' | 'deck' | 'extra'];
   const names = { gy: 'Mộ', banished: 'Vùng loại bỏ', deck: 'Bộ bài', extra: 'Extra Deck' };
   $('pile-title').textContent = `${names[kind]} của ${who === 'me' ? 'bạn' : 'đối thủ'}`;
-  const grid = $('pile-grid');
   const hidden = kind === 'deck' || (kind === 'extra' && who === 'opp');
-  grid.replaceChildren(
+  $('pile-grid').replaceChildren(
     ...(hidden
       ? [h(`<p>Không xem được: ${kind === 'deck' ? `còn ${state[who].deck} lá, thứ tự bị giấu.` : `${state[who].extra.length} lá úp.`}</p>`)]
       : state[who][kind as 'gy'].map((id) => renderCard(byId(id), { size: 'md' }))),
@@ -447,26 +474,66 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) {
   };
 }
 
-// ---------- nút mockup + đồng hồ ----------
+// ---------- banner lượt ----------
+function banner(text: string): void {
+  const b = $('banner');
+  $('banner-text').textContent = text;
+  b.classList.remove('is-on');
+  void b.offsetWidth; // chạy lại animation
+  b.classList.add('is-on');
+}
+
+// ---------- nút pha + đồng hồ ----------
+$('phase-btn').onclick = () => {
+  const m = $('phase-menu');
+  m.hidden = !m.hidden;
+  if (m.hidden) return;
+  m.replaceChildren(
+    ...PHASES.map((p, i) => {
+      const b = h<HTMLButtonElement>(`<button ${i <= state.phase ? 'disabled' : ''}>${i === PHASES.length - 1 ? 'Kết thúc lượt' : p}</button>`);
+      b.onclick = () => {
+        m.hidden = true;
+        if (i === PHASES.length - 1) {
+          state.turnOwner = state.turnOwner === 'me' ? 'opp' : 'me';
+          state.turn += 1;
+          state.phase = 0;
+          log(`Lượt ${state.turn} bắt đầu.`);
+          banner(state.turnOwner === 'me' ? 'Lượt của bạn' : 'Lượt đối thủ');
+        } else {
+          state.phase = i;
+          log(`Chuyển sang pha ${p}.`);
+        }
+        sec = 120;
+        render();
+      };
+      return b;
+    }),
+  );
+};
+
+let sec = 120;
+setInterval(() => {
+  sec = sec <= 0 ? 120 : sec - 1;
+  const btn = $('phase-btn');
+  btn.style.setProperty('--p', String(sec / 120));
+  btn.classList.toggle('is-low', sec <= 20);
+  $('phase-sec').textContent = `${sec}s`;
+}, 1000);
+
+// ---------- thanh trên ----------
+$('log-btn').onclick = () => ($('log').hidden = !$('log').hidden);
+document.querySelector('[data-close-log]')!.addEventListener('click', () => ($('log').hidden = true));
 document.querySelector('.design-bar')!.addEventListener('click', (e) => {
   const k = (e.target as HTMLElement).dataset.demo;
   if (k === 'target') activate('me:hand:0');
   if (k === 'yesno') askYesNo('ai-hoi-trap', 'Đối thủ kích hoạt "Tuyệt đối điện ảnh" (Phép). Kích hoạt "Ai hỏi" để vô hiệu và phá lá đó?');
   if (k === 'gy') openPile('me:gy');
+  if (k === 'banner') banner('Lượt của bạn');
   if (k === 'reset') {
     state = initialState();
     render();
   }
 });
 
-let sec = 120;
-setInterval(() => {
-  sec = sec <= 0 ? 120 : sec - 1;
-  const t = $('timer');
-  t.style.setProperty('--p', String(sec / 120));
-  t.classList.toggle('is-low', sec <= 20);
-  t.firstElementChild!.textContent = String(sec);
-}, 1000);
-
 render();
-showDetail(byId('thi'), { id: 'thi', atk: 3000 });
+banner('Lượt của bạn');
