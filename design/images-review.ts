@@ -3,7 +3,7 @@ import { mountNav, h } from './shared';
 import { renderCard } from '../src/ui/card';
 import type { CardView } from '../src/ui/card';
 
-interface Candidate { file: string; url: string; page: string | null; license: string | null; note: string; width?: number; height?: number; lowRes?: boolean; dupOf?: string | null; context?: string | null }
+interface Candidate { file: string; url: string; page: string | null; license: string | null; note: string; width?: number; height?: number; lowRes?: boolean; seen?: boolean; dupOf?: string | null; context?: string | null }
 interface Entry { origin?: string | null; id: string; code: string; name: string; meme: string | null; system: string; file: string; view: CardView; candidates: Candidate[]; skip: string | null }
 type Status = 'pending' | 'approved' | 'rejected';
 type Crop = 'center' | 'top' | 'bottom' | 'contain';
@@ -68,7 +68,8 @@ function card(e: Entry): HTMLElement {
       (safeUrl(cand.url) && cand.url !== src ? ` · <a href="${esc(cand.url)}" target="_blank" rel="noopener noreferrer">ảnh gốc</a>` : '') +
       (cand.license ? ` · ${esc(cand.license)}` : '') +
       (cand.width ? `<br>Gốc ${cand.width}×${cand.height}${cand.lowRes ? ' · <b style="color:#ffb3a1">low-res</b>' : ''}` : '') +
-      (cand.dupOf ? `<br><b style="color:#ffb3a1">Trùng ảnh với ${esc(cand.dupOf)}</b>` : '') : '') + '</div>'));
+      (cand.dupOf ? `<br><b style="color:#ffb3a1">Trùng ảnh với ${esc(cand.dupOf)}</b>` : '') +
+      (cand.seen === false ? `<br><b style="color:#ffd27a">Chưa ai xem tận mắt ảnh này</b>` : '') : '') + '</div>'));
   if (!cand) {
     el.append(h(`<div class="none">Không có ảnh: ${esc(e.skip ?? '')}</div>`));
     return el;
