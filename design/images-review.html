@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meme Duel · Duyệt ảnh lá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    main { padding: 16px; max-width: 1500px; margin: 0 auto; }
+    .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 12px; margin-bottom: 16px; }
+    .bar select, .item select { font: inherit; padding: 5px 8px; border-radius: 8px; background: var(--bg-2, #1a1a22); color: var(--text); border: 1px solid var(--line); }
+    .bar .stats { color: var(--muted); font-size: 13px; margin-right: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+    .item { display: grid; gap: 8px; padding: 12px; justify-items: center; border: 2px solid transparent; }
+    .item[data-status="approved"] { border-color: #2fa36b; }
+    .item[data-status="rejected"] { border-color: #d9472c; opacity: .6; }
+    .item .meta { font-size: 12px; color: var(--muted); width: 100%; overflow-wrap: anywhere; }
+    .item .meta b { color: var(--text); }
+    .item .meta a { color: var(--accent); }
+    .item .acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .item .none { font-size: 12px; color: #ffb3a1; width: 100%; }
+    .help { color: var(--muted); max-width: 900px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="meme-title" style="font-size:40px">Duyệt ảnh lá bài</h1>
+    <p class="help">Mỗi lá hiện bằng khung lá thật với ảnh ứng viên đang chọn. <b>Đổi ứng viên</b> để xem ảnh khác, <b>Duyệt</b> để chọn ảnh đó, <b>Loại</b> nếu không ảnh nào hợp. Ô chọn bên dưới mỗi lá đổi kiểu cắt ảnh vào ô vuông (giữ chữ, giữ mặt nhân vật). Nhãn <b>low-res</b> là ảnh gốc có cạnh ngắn dưới 840px. Lựa chọn được lưu tạm trong trình duyệt này. Xong thì bấm <b>Xuất kết quả</b> và gửi lại file <code>approved.json</code>.</p>
+    <div class="bar panel">
+      <select id="f-group" aria-label="Lọc theo hệ hoặc file"></select>
+      <select id="f-status" aria-label="Lọc theo trạng thái">
+        <option value="">Mọi trạng thái</option>
+        <option value="pending">Chưa duyệt</option>
+        <option value="approved">Đã duyệt</option>
+        <option value="rejected">Đã loại</option>
+        <option value="noimg">Không có ảnh</option>
+      </select>
+      <span class="stats" id="stats"></span>
+      <button class="btn btn--primary" id="export">Xuất kết quả</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <script type="module" src="./images-review.ts"></script>
+</body>
+</html>
