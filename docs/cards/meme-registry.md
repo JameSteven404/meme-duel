@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…) và `expansion-13.md` (28 lá: JJ…), tổng 603 lá. Hệ CKG trong file 07 ghi mã CK1…CK20 và CK-E1…E5, đụng mã hệ Cà Khịa, nên ở đây ghi tạm là CKG1…CKG20 và CKG-E1…E5. Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (26 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…) và `expansion-13.md` (28 lá: JJ…), tổng 628 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -642,3 +642,28 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Tiếng hô "ZA WARUDO" (The World) [S2] | JJ-E3 | ZA WARUDO | JoJo | expansion-13.md |
 | "Killer Queen Daisan no Bakudan: Bites the Dust" của Kira [S3] | JJ-E4 | Killer Queen Daisan no Bakudan: Bites the Dust | JoJo | expansion-13.md |
 | Câu kết của Gold Experience Requiem: "You will never arrive at the truth" [S1] | JJ-E5 | Gold Experience Requiem | JoJo | expansion-13.md |
+| Chiikawa khóc: https://mx.pinterest.com/pin/726275877450428234/ | CW1 | Chiikawa Khóc | Chiikawa | expansion-10.md |
+| Hachiware cạnh Chiikawa, câu cửa miệng "Nantoka nare!": https://mx.pinterest.com/pin/934637728921023293/ | CW2 | Nantoka Nare! (Rồi Sẽ Ổn Thôi!) | Chiikawa | expansion-10.md |
+| Hachiware chơi guitar: https://www.pinterest.com/pin/833799318560195496/ | CW3 | Hachiware Ôm Đàn Hát | Chiikawa | expansion-10.md |
+| Usagi với tiếng hét "Ura!", "Yaha!": https://www.pinterest.com/pin/792070653250200047/ | CW4 | Ura! Yaha! | Chiikawa | expansion-10.md |
+| Usagi giật đồ ăn: https://ru.pinterest.com/pin/587156870210603630/ | CW5 | Usagi Cướp Đồ Ăn | Chiikawa | expansion-10.md |
+| Momonga làm nũng, đòi khen: https://www.pinterest.com/pin/659988520425960059/ | CW6 | Momonga Đòi Được Khen | Chiikawa | expansion-10.md |
+| Rakko, kiếm sĩ thảo phạt hạng nhất, mê đồ ngọt: https://id.pinterest.com/pin/477522366762176887/ | CW7 | Rakko Ăn Parfait | Chiikawa | expansion-10.md |
+| Kurimanju (bánh hạt dẻ), uống xong thở "puhaa": https://www.pinterest.com/pin/1133147956251635070/ | CW8 | Kurimanju "Puhaa!" | Chiikawa | expansion-10.md |
+| Shisa: https://ca.pinterest.com/pin/728738783497964121/ | CW9 | Shisa Làm Thêm Ở Tiệm Ramen | Chiikawa | expansion-10.md |
+| Kani (cua): https://www.pinterest.com/pin/962363014152484397/ | CW10 | Kani | Chiikawa | expansion-10.md |
+| Yoroi-san (労働の鎧さん): https://jp.pinterest.com/pin/974184963149403243/ | CW11 | Áo Giáp Lao Động | Chiikawa | expansion-10.md |
+| Hachiware hoá Kimera (trang thêm 1070): https://www.pinterest.com/pin/739505201358453583/ | CW12 | Kimera | Chiikawa | expansion-10.md |
+| Thẻ chứng chỉ nhổ cỏ *(merch)*: https://www.pinterest.com/pin/1091419290943729329/ | CW13 | Nhổ Cỏ | Chiikawa | expansion-10.md |
+| Các cảnh chiến đấu của Chiikawa *(merch)*: https://www.pinterest.com/pin/products--495325659033948512/ | CW14 | Kỳ Thi Thảo Phạt Cấp 5 | Chiikawa | expansion-10.md |
+| Chiikawa cầm sasumata (mẫu móc len): https://jp.pinterest.com/pin/49469295902268264/ | CW15 | Cây Chĩa Sasumata | Chiikawa | expansion-10.md |
+| Tên đầy đủ của truyện ("Thứ gì đó nho nhỏ dễ thương"): https://www.pinterest.com/pin/910571619415467305/ | CW16 | Nanka Chiisakute Kawaii Yatsu | Chiikawa | expansion-10.md |
+| Ảnh cả nhóm ôm nhau: https://www.pinterest.com/pin/1118089045000086661/ | CW17 | Ôm Nhau Đông Đủ | Chiikawa | expansion-10.md |
+| Chiikawa mặt lo lắng sắp khóc: https://es.pinterest.com/pin/746612444521775235/ | CW18 | Mắt Rưng Rưng | Chiikawa | expansion-10.md |
+| "Ramen acquired!!": https://in.pinterest.com/pin/588423507612281837/ | CW19 | Ramen Rou Lấy Rồi!! | Chiikawa | expansion-10.md |
+| Bộ chăn ga Chiikawa ngủ *(merch)*: https://www.pinterest.com/pin/915497430507706588/ | CW20 | Chui Vào Chăn | Chiikawa | expansion-10.md |
+| Chiikawa, Hachiware và Usagi: https://www.pinterest.com/pin/773634042278502223/ | CW-E1 | Đội Thảo Phạt Ba Người | Chiikawa | expansion-10.md |
+| "Angry chiikawa": https://www.pinterest.com/pin/897201557048698881/ | CW-E2 | Chiikawa Nổi Giận | Chiikawa | expansion-10.md |
+| Chiikawa và Hachiware: https://www.pinterest.com/pin/1033998395696372429/ | CW-E3 | Chiikawa Và Hachiware | Chiikawa | expansion-10.md |
+| Rakko: https://www.pinterest.com/pin/969329519825553762/ | CW-E4 | Rakko Hạng Nhất Bảng Thảo Phạt | Chiikawa | expansion-10.md |
+| Chimera Hachiware: https://kr.pinterest.com/pin/330381322688769147/ | CW-E5 | Hachiware Hóa Kimera | Chiikawa | expansion-10.md |

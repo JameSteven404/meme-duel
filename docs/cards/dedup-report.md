@@ -312,6 +312,17 @@ Registry đủ 603 lá. Script: có 1 tên trùng y hệt (cặp 67). Đọc tay
 **Chấp nhận được (mức thấp):** JJ7 với DO2 (lật lá trên cùng, đúng hệ thì lấy); JJ13 với MX5 (loại bỏ thay vì gửi xuống mộ); JJ22 với PT10 (đều dựa vào tên lá trong mộ đối thủ); JJ-E5 thêm một lá chống bị chọn làm mục tiêu; JJ-E1 với AH-E1.
 **Ghi chú cân bằng:** JJ16 phá 1 quái và gây 500 sát thương mà không đòi điều khiển lá JoJo nào: balance nên xem, cùng các lá file này đã đánh dấu ⚠.
 
+## Lượt 14 — bản sửa expansion-07 (c245517) và expansion-10.md Chiikawa (25 lá, 8cb7cac)
+
+**Đã đóng 6 cặp: 56, 57, 58, 60, 61, 62.** Mã CKG đã đổi trong file; token thành "Gà Chiên"; CKG17, CKG-E3, CKG12, CKG18 đã đổi hiệu ứng. CKG-E3 giờ cùng kiểu giảm nửa ATK với Q2 Ratio: mức thấp, chấp nhận. Các chỉnh cân bằng đi kèm không tạo cặp mới.
+**Cặp 59 vẫn mở:** MX3 thêm chi phí "bỏ 3 Donate **hoặc trả 1000 LP**". Với lựa chọn trả LP, MX3 vẫn hơn hẳn AH-12 (cùng giá 1000 LP, MX3 chặn thêm hiệu ứng quái và loại bỏ) và Q1. Đề xuất: bỏ lựa chọn trả LP.
+
+**Chiikawa: không có cặp nào cần sửa.** Registry đủ 628 lá. Đọc tay: không meme gốc nào dùng lại cụm đã khoá.
+**Mức thấp:** CW5 thêm một lá phạt đối thủ tìm bài (cùng AH-19, Q6, PN16, PT11, PT28, NG16: không nên thêm); CW12 đặt quái mình sang sân đối thủ như NG18 và token Ngọt, nên câu "chưa hệ nào có" ở phần lối chơi không đúng, nhưng phần thưởng khác; CW19 với MX10 (hồi 1000 và thưởng theo hệ); CW16 cùng khuôn "không có quái thì lấy 2" với CP35; CW-E4 với N20 (đánh mọi quái).
+**Cách ghi tên cần chốt:** "Kimera" (CW12) nằm trong tên "Hachiware Hóa Kimera" (CW-E5), nên điều kiện theo tên phải so cả tên. CW-E3 đòi "1 Hachiware" nhưng CW2 là Hachiware mà tên không có chữ đó: nên ghi rõ những lá nào được tính.
+
+**Cặp 63–67 vẫn mở** (expansion-09 chưa đổi). Hiện mở tổng cộng: 59 và 63–67.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
