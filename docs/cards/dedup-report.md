@@ -196,6 +196,8 @@ RP2 đã đổi đúng đề xuất: **đóng cặp 40.** CP9 thêm trần "tố
 
 So với toàn kho, tổng 402 lá, 402 id khác nhau. Script: không có tên mới trùng y hệt; "Tập Hợp!" (CP35) nằm trong "Tập hợp anh em" (AE-11). Không thấy meme gốc nào dùng lại cụm đã khoá. Có 8 cặp, đều thuộc phiên card-expansion (3 cao, 5 vừa). Đề xuất hiệu ứng chưa được chấm sức mạnh.
 
+**Trạng thái: đã đóng cả 8 cặp 41–48 (commit 437cad9).** Đã đọc diff, khớp đề xuất, không thấy cặp trùng mới; CP35 đổi tên, registry đã cập nhật. Bảng bên dưới giữ làm lịch sử. Hiện không còn cặp trùng nào mở trong kho 402 lá. Sức mạnh của hiệu ứng mới chờ balance chấm.
+
 | # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
 |---|---|---|---|---|---|---|
 | 41 | AE-06 Hội chị em bạn dì | RP4 Bảnh Ơi | c (y hệt: quái Hội AE khác +200 ATK; cùng 4 sao) | Khi được triệu hồi thường: 1 quái Hội AE khác của bạn thành 4 sao tới hết lượt | cao | card-expansion |

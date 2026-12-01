@@ -427,7 +427,7 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Trò "Đèn đỏ đèn xanh" (Squid Game) [KĐ] | CP32 | Đèn Đỏ Đèn Xanh | Trung lập | expansion-04.md |
 | Trò tách kẹo đường (Squid Game) [KĐ] | CP33 | Kẹo Đường Dalgona | Trung lập | expansion-04.md |
 | "I can do this all day" (Captain America) [KĐ] | CP34 | "Tôi Có Thể Làm Cả Ngày" | Lật Kèo | expansion-04.md |
-| "Avengers, assemble!" [KĐ] | CP35 | Tập Hợp! | Hội AE | expansion-04.md |
+| "Avengers, assemble!" [KĐ] | CP35 | Avengers, Tập Kết! | Hội AE | expansion-04.md |
 | Meme "Batman slapping Robin" [KĐ] | CP36 | Cú Tát Của Người Dơi | Cà Khịa | expansion-04.md |
 | "We live in a society" (meme Joker) [KĐ] | CP37 | Chúng Ta Sống Trong Một Xã Hội | Toang | expansion-04.md |
 | "I choose you!" (Pokémon) [KĐ] | CP38 | Ta Chọn Ngươi! | Trung lập | expansion-04.md |
