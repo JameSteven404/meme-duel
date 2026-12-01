@@ -56,8 +56,8 @@ m('BR-24', 'Glorbo Fruttodrillo', 4, 1500, 1500, [rep(P.heal(1000), 0.8)]);
 m('BR-25', 'Burbaloni Luliloli', 2, 400, 1800, [P.x('bảo vệ quái Brainrot khác khỏi bị tấn công', 300)], { note: '+23% vì lá 2 sao; tường thủ, giữ.' });
 m('BR-26', 'Svinino Bombondino', 3, 1200, 600, [P.x('đồng xu: đốt 800 đối thủ / đốt 800 bản thân', 0)],
   { text: 'Yếu (−21%): mặt sấp tự mất 800 triệt tiêu mặt ngửa. Sấp: bạn mất 400 thay vì 800.', p: [P.x('đồng xu: đốt 800 đối thủ / tự mất 400', 120)] });
-x('BR-E6', 'Anh Em Ném Bom', 'Fusion L8 tiếp xúc', B.fusion([7, 5], true, true), 2900, 2000, [P.x('3 xu, mỗi ngửa phá 1 lá (kỳ vọng 1.5)', 825)],
-  { note: 'Yếu trên giấy vì nguyên liệu 7 sao + 5 sao đắt. Nhưng chuỗi Bombardiro (phá 1–2) → Bombombini (phá 1 Phép/Bẫy) → Anh Em Ném Bom (phá ~1.5) dọn ~4 lá trong 1 lượt; giữ chỉ số, theo dõi trong mô phỏng.' });
+x('BR-E6', 'Anh Em Ném Bom', 'Fusion L8 tiếp xúc', B.fusion([7, 5], true, true), 2900, 2000, [rep(P.burn(800), 1.5, '3 xu, mỗi ngửa đốt 800')],
+  { note: 'Phiên dedup đã đổi từ phá lá sang đốt 800 mỗi mặt ngửa (tối đa 2400). Yếu trên giấy vì nguyên liệu 7 sao + 5 sao đắt, và chuỗi Bombardiro → Bombombini không còn dọn ~4 lá. Giữ; để mô phỏng quyết định có buff không.' });
 
 
 // ═════════ Mèo Meme ═════════
@@ -232,7 +232,8 @@ s('PN31', 'Lưu Về Máy', 'spell', 'continuous', [rep(TC(1), 2.5)], { text: 'R
 
 // ═════════ expansion-03: nhân vật có bản quyền (CP), người thật (RP), concert (CQ) ═════════
 sec('Mở rộng 03 — nhân vật có bản quyền (CP)');
-m('CP1', 'Pikachu Ngạc Nhiên', 3, 1000, 1000, [rep(P.destroy(1), 0.6, 'phải chết trong chiến đấu')]);
+m('CP1', 'Pikachu Ngạc Nhiên', 3, 1000, 1000, [rep(P.x('quái đã phá nó −1000 ATK lâu dài', 700), 0.6, 'phải chết trong chiến đấu'), rep(P.draw(1), 0.6)],
+  { note: 'Phiên dedup đã đổi hiệu ứng (không còn phá quái); điểm tính theo bản mới.' });
 s('CP2', 'BọT bIểN cHế NhẠo', 'spell', 'quickplay', [P.x('dội lại 1 hiệu ứng đốt của đối thủ (không trần; ~1200 khi gặp bộ đốt)', 720)],
   { text: 'Dội lại tối đa 1000 sát thương; chỉ hiệu ứng gây sát thương (không tính trả LP làm chi phí). Không có trần thì "Báo thủ vô đối" (1500) thành vũ khí của bên kia.', p: [P.x('dội lại tối đa 1000 sát thương', 480)] });
 s('CP3', 'Trí Tưởng Tượng', 'spell', 'normal', [P.x('token cùng sao/ATK/DEF với quái mạnh nhất của mình', 800)],
@@ -243,8 +244,8 @@ m('CP6', 'Mực Đẹp Trai', 6, 2300, 1700, [P.x('"Tribute Summon chỉ với 1
   { text: '**Hiệu ứng thừa:** quái 6 sao vốn chỉ cần 1 vật tế. Đổi thành 7 sao (giữ chỉ số) để "chỉ với 1 vật tế" có tác dụng.', kind: 'Q L7', budget: BM[7], p: [P.x('7 sao chỉ cần 1 vật tế', 500), P.untargetable()] });
 m('CP7', 'Ông Cua Bối Rối', 2, 700, 700, [P.ssSelf(0.5)]);
 s('CP8', 'Búng Tay', 'spell', 'normal', [P.x('mỗi bên mất nửa số quái (ngẫu nhiên); dùng khi đối thủ đông hơn', 600)], { note: '+20%: đã 1 bản/bộ. Toang và Hội AE hưởng lợi khi bị phá; theo dõi.' });
-s('CP9', 'Cân Bằng Hoàn Hảo', 'spell', 'normal', [P.x('bên đông hơn gửi quái xuống mộ cho bằng (~2 quái, vượt mọi miễn phá)', 1100)],
-  { text: 'Khi bạn có 0 quái thì thành "gửi mọi quái đối thủ xuống mộ", vượt cả miễn phá (+120%). Không dùng được nếu bạn không điều khiển quái; 1 bản/bộ.', note: 'Vẫn +40%: lá tuyệt chiêu 1 bản.', p: [P.x('cân bằng số quái (bạn có ≥1 quái)', 700)] });
+s('CP9', 'Cân Bằng Hoàn Hảo', 'spell', 'normal', [P.discardOpp(3), P.x('(bản mới: cân bằng số lá trên tay; bạn còn 1–2 lá, đối thủ 4–5 → bỏ ~3)', 0)],
+  { pending: true, text: 'Phiên dedup đã đổi sang cân bằng **số lá trên tay**: khi bạn còn 1 lá, đối thủ cầm 5 lá phải bỏ 4 (+170%). Bên nhiều lá hơn bỏ **tối đa 2 lá**.', note: 'Sau khi áp vẫn +80%: chấp nhận vì 1 bản/bộ (tuyệt chiêu).', p: [P.discardOpp(2)] });
 s('CP10', 'Mày Làm Gì Trong Đầm Lầy Của Tao?!', 'spell', 'field', [P.x('quái đối thủ triệu hồi đặc biệt −500 ATK (lâu dài)', 750), P.x('đối thủ không dùng Phép Sân', 100)],
   { text: '−500 → −400 ATK (+31%).', p: [P.x('quái đối thủ triệu hồi đặc biệt −400 ATK', 600), P.x('đối thủ không dùng Phép Sân', 100)] });
 m('CP11', 'Chằn Tinh Có Nhiều Lớp', 7, 2700, 2300, [rep(P.x('tế 1 khi có Phép Sân Đầm Lầy', 500), 0.5), P.x('1 lần/lượt mất 700 ATK thay vì bị phá', 600)],
@@ -279,36 +280,37 @@ const pc = (v, b) => Math.round(((v - b) / b) * 100);
 const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
-let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (32 lá: 7 Brainrot, 21 CP, 3 RP, 1 CQ). Phiên balance **không sửa** các file đó; cột "Đề xuất" là để phiên card-expansion (hoặc người dùng) áp dụng.\n\n`;
+let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\nNguồn: \`docs/cards/expansion-01.md\` (127 lá; Brainrot dùng tên gốc từ expansion-03), \`docs/cards/expansion-02.md\` (31 lá), \`docs/cards/expansion-03.md\` (32 lá: 7 Brainrot, 21 CP, 3 RP, 1 CQ). Phiên balance **không sửa** các file đó; các chỉnh sửa trong cột "Chỉnh sửa" đã được phiên card-expansion áp ở commit d056f37/5f8bfbc, trừ dòng ghi **Chờ áp**.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];
 for (const sc of secs) {
   const rs = ROWS.filter((r) => r.sec === sc);
-  out += `## ${sc}\n\n| Mã | Lá | Loại | Ngân sách | Điểm | % | Đánh giá | Đề xuất | Sau đề xuất |\n|---|---|---|---|---|---|---|---|---|\n`;
+  out += `## ${sc}\n\n| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |\n|---|---|---|---|---|---|---|---|---|---|\n`;
   let fixed = 0, outNow = 0, outAfter = 0;
   for (const r of rs) {
     const v = Math.round(stat(r.atk, r.def, r.link) + sum(r.p)); const d = pc(v, r.budget);
     const f = r.fix ?? {};
-    let after = '—';
+    let cur = v, dc = d, extra = '';
     if (f.text) {
       fixed++;
       const b2 = f.budget ?? r.budget;
       const v2 = Math.round(stat(f.atk ?? r.atk, f.def ?? r.def, r.link) + sum(f.p ?? r.p)); const d2 = pc(v2, b2);
-      after = `${v2} (${sg(d2)})`; if (Math.abs(d2) > 15) outAfter++;
-    } else if (Math.abs(d) > 15) outAfter++;
+      if (f.pending) extra = ` → sau khi áp: ${v2} (${sg(d2)})`; else { cur = v2; dc = d2; }
+    }
+    if (Math.abs(dc) > 15) outAfter++;
     if (Math.abs(d) > 15) outNow++;
     const detail = [r.atk ? `${r.atk}/${r.link ? 'LINK' : r.def}` : '', fmt(r.p)].filter(Boolean).join(' · ');
-    const prop = [f.text, f.note].filter(Boolean).join(' ');
-    out += `| ${r.code} | ${r.name} | ${r.kind} | ${r.budget} | ${v} | ${sg(d)} | ${verdict(d)} | ${prop || '—'} | ${after} |\n`;
+    const prop = [f.pending ? `**Chờ áp:** ${f.text}${extra}` : f.text, f.note].filter(Boolean).join(' ');
+    out += `| ${r.code} | ${r.name} | ${r.kind} | ${r.budget} | ${v} | ${sg(d)} | ${prop || '—'} | ${cur} | ${sg(dc)} | ${verdict(dc)} |\n`;
     out += ``; // chi tiết giá để dưới bảng cho gọn
-    r._detail = detail; r._d = d;
+    r._detail = detail; r._d = dc;
   }
   out += `\n<details><summary>Chi tiết giá ${sc}</summary>\n\n${rs.map((r) => `- **${r.code}** ${r._detail}`).join('\n')}\n\n</details>\n\n`;
   const avg = Math.round(rs.reduce((a, r) => a + r._d, 0) / rs.length);
   tot.push({ sc, n: rs.length, avg, outNow, outAfter, fixed });
 }
-out += `## Tổng hợp\n\n| Nhóm | Số lá | Lệch TB | Ngoài ±15% (hiện tại → nếu áp đề xuất) | Lá có đề xuất |\n|---|---|---|---|---|\n`;
+out += `## Tổng hợp\n\n| Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |\n|---|---|---|---|---|\n`;
 for (const t of tot) out += `| ${t.sc} | ${t.n} | ${sg(t.avg)} | ${t.outNow} → ${t.outAfter} | ${t.fixed} |\n`;
 out += `\nTổng: ${ROWS.length} lá.\n`;
 writeFileSync(new URL('./scores-expansion.md', import.meta.url), out);

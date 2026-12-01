@@ -116,3 +116,10 @@ Combo chéo mới đáng chú ý: Brainrot Bàn Phím × đồng xu (máy đốt
 - **Brainrot** (32 lá, +3%): đổi về tên gốc không đổi điểm. Thêm 7 lá làm hệ có nhiều lá phá bài bằng đồng xu hơn: chuỗi Bombardiro → Bombombini → Anh Em Ném Bom dọn ~4 lá/lượt. Vì vậy hai đề xuất cũ (Đọc Tên Ba Lần tối đa phá 2; Thuật Toán Đề Xuất chỉ cho lần tung 1 đồng xu) càng cần. Brainrot Hợp Thể được tính lại ATK trung bình 4000 vì bộ có nhiều tên hơn.
 - **Nhân vật có bản quyền (CP, 21 lá, +13%):** hai lá có hiệu ứng **không chạy**: Big Chungus (không có Xyz hạng 8) và Mực Đẹp Trai (quái 6 sao vốn chỉ cần 1 vật tế). Mạnh: Cân Bằng Hoàn Hảo (+120%, xoá sạch sân khi bạn có 0 quái), Trí Tưởng Tượng (chép nguyên chỉ số), BọT bIểN (dội lại không trần), Mèo Tom (khoá Battle Phase).
 - **Người thật / concert (4 lá):** Bánh Mì Kẹp Phô Mai gần như "bốc 2" trong bộ Toang → bốc 1. Concert Quốc Gia ra token 1 sao trong khi lượt đó chỉ được ra Xyz (không có hạng 1) → đổi token 3 sao, cấm làm nguyên liệu Link.
+
+### Chấm lại sau khi áp đề xuất (commit d056f37/5f8bfbc của phiên card-expansion)
+
+Mọi nhóm mở rộng về trong ±10% trung bình (Mèo Meme +23% → +9%, Tổng Tài +15% → +2%). Ba lá phiên dedup sửa sau khi chấm:
+- **Pikachu Ngạc Nhiên** (−1000 ATK quái thắng + bốc 1): +14%, ổn.
+- **Anh Em Ném Bom** (3 xu × 800 sát thương): −30% trên giấy, giữ; chuỗi Bombardiro không còn dọn 4 lá.
+- **Cân Bằng Hoàn Hảo** (cân bằng số lá trên tay): **+170%** — bạn còn 1 lá thì đối thủ cầm 5 lá phải bỏ 4. Đề xuất mới: bên nhiều lá hơn bỏ tối đa 2 lá (chờ áp).
