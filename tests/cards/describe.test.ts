@@ -13,7 +13,8 @@ const describe_ = (id: string) => {
 };
 
 describe('describeCard trên effects-v1.json', () => {
-  it('có đủ 165 lá', () => expect(CARDS).toHaveLength(165));
+  // kho bài còn lớn dần (phiên balance thêm lá), nên chỉ chặn dưới; từng lá được kiểm tra ở test bên dưới
+  it('đọc được ít nhất 165 lá', () => expect(CARDS.length).toBeGreaterThanOrEqual(165));
 
   it.each(CARDS.map((c) => [c.id, c] as const))('%s: không ném lỗi, không còn khoá thiếu câu', (_id, c) => {
     const r = describeCard(c, nameOf);
