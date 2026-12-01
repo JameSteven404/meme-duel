@@ -1,7 +1,8 @@
-import { activate, continueActivation, pushLinkEvents } from './activate';
+import { activate, continueActivation, payCost, pushLinkEvents } from './activate';
 import { battleTick, declareAttack, respondReplay } from './battle';
-import { pass, requestNextPhase } from './chain';
+import { givePriority, hasResponse, pass, requestNextPhase } from './chain';
 import { seqsOf } from './effects/actions';
+import { defOf } from './effects/filter';
 import { advancePhase } from './phases';
 import { isLegal } from './legal';
 import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
@@ -58,7 +59,9 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
   if (a.type === 'activate') pushLinkEvents(s, events);
-  else if (a.type !== 'respond' && !(a.type === 'pass' && (s.chain.length || s.prompt?.kind === 'priority'))) s.eventsThisStep = events;
+  // nextPhase mà đối thủ được hỏi trước (chưa đổi pha): giữ event để đối thủ còn phản hồi được.
+  else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
+    s.eventsThisStep = events;
   checkSpecialWin(s); // thắng đặc biệt chạy ngay, không qua chain
   settle(s, events);
   // Đòn tấn công đang diễn ra và không còn gì chờ: mở cửa sổ của bước hiện tại, không ai dùng gì thì đi tiếp.
@@ -68,6 +71,16 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     events.push(...ev);
     s.eventsThisStep = ev;
     settle(s, ev);
+  }
+  // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
+  const opp = (1 - s.turnPlayer) as PlayerId;
+  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon;
+  if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && s.eventsThisStep.length) {
+    s.priority = opp; // canActivate chỉ cho người giữ priority
+    if (hasResponse(s, opp)) {
+      givePriority(s, opp);
+      s.prompt!.context = { response: true };
+    } else s.priority = null;
   }
   return { state: s, events };
 }
@@ -104,8 +117,14 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [];
     }
     case 'replay':
-      respondReplay(s, choice[0]);
-      return [];
+      return respondReplay(s, choice[0]);
+    case 'cost': {
+      const link = s.chain[s.chain.length - 1];
+      link.costPending = false;
+      const events = payCost(s, link.uid, p, defOf(s, link.uid).effects[link.effectIndex], choice);
+      continueActivation(s);
+      return events;
+    }
     case 'optionalTrigger':
     case 'triggerOrder':
       respondTrigger(s, pr.kind, pr.options, choice);

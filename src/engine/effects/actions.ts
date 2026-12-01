@@ -241,11 +241,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of a.target ? onField : [ctx.source]) if (s.cards[u]) s.cards[u].counters += amount();
       break;
     case 'negate': {
-      // Chỉ đánh dấu; chain (Task 7) bỏ qua link bị vô hiệu. Vô hiệu triệu hồi (eventCard ngoài chain) xử lý ở Task 10.
+      // Chỉ đánh dấu; chain bỏ qua link bị vô hiệu, finishSummon (summon.ts) bỏ việc triệu hồi bị vô hiệu.
       const links = !a.target || a.target.select === 'chainLink'
         ? [s.chain[(ctx.chainIndex ?? s.chain.length) - 1]]
         : s.chain.filter(l => targets.includes(l.uid));
       for (const l of links) if (l) l.negated = true;
+      if (s.pendingSummon && a.target?.select !== 'chainLink' && targets.includes(s.pendingSummon.uid)) s.pendingSummon.negated = true;
       break;
     }
     case 'negateEffect':

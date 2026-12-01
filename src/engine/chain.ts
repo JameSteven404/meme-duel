@@ -4,7 +4,9 @@ import { runAction } from './effects/actions';
 import { defOf } from './effects/filter';
 import { passBattleWindow } from './battle';
 import { advancePhase } from './phases';
+import { finishSummon } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
+import { checkWin } from './win';
 import { moveCard } from './zones';
 
 /** Lá Phép/Bẫy ở lại sân sau khi resolve; còn lại vào mộ. */
@@ -21,14 +23,15 @@ export const hasResponse = (s: GameState, p: PlayerId): boolean =>
 /** Người có lượt muốn đổi pha: đối thủ có hiệu ứng Speed ≥ 2 dùng được thì hỏi priority trước, không thì đổi pha ngay. */
 export function requestNextPhase(s: GameState): GameEvent[] {
   if (s.chain.length) throw new IllegalActionError('Không đổi pha khi chain chưa giải quyết xong.');
-  s.eventsThisStep = []; // sắp đổi pha: event cũ hết thời điểm phản hồi
   const opp = (1 - s.turnPlayer) as PlayerId;
   s.priority = opp;
+  // Hỏi trước khi xoá event: đối thủ còn phản hồi được việc vừa xảy ra (vd. quái vừa được triệu hồi).
   if (hasResponse(s, opp)) {
     s.prompt = { id: s.nextUid++, player: opp, kind: 'priority', options: [], min: 0, max: 0, context: { nextPhase: true } };
     return [];
   }
   s.priority = null;
+  s.eventsThisStep = []; // đổi pha: event cũ hết thời điểm phản hồi
   return advancePhase(s);
 }
 
@@ -38,10 +41,15 @@ export function requestNextPhase(s: GameState): GameEvent[] {
  */
 export function pass(s: GameState, p: PlayerId): GameEvent[] {
   if (s.prompt?.kind !== 'priority' || s.prompt.player !== p) throw new IllegalActionError('Người chơi này không giữ quyền ưu tiên.');
+  const responseWindow = (s.prompt.context as { response?: boolean } | undefined)?.response;
   s.prompt = null;
   s.priority = null;
   s.log.push(`Người chơi ${p + 1} bỏ qua.`);
-  if (!s.chain.length) return s.attack ? passBattleWindow(s, p) : advancePhase(s);
+  if (!s.chain.length) {
+    if (s.pendingSummon) return finishSummon(s);
+    if (responseWindow) return []; // cửa sổ phản hồi sau hành động của người có lượt: quay lại trạng thái mở
+    return s.attack ? passBattleWindow(s, p) : advancePhase(s);
+  }
   s.passes++;
   const other = (1 - p) as PlayerId;
   s.priority = other; // canActivate chỉ cho người giữ priority
@@ -49,7 +57,8 @@ export function pass(s: GameState, p: PlayerId): GameEvent[] {
     givePriority(s, other);
     return [];
   }
-  return resolveChain(s);
+  const events = resolveChain(s);
+  return s.pendingSummon && s.winner === null ? [...events, ...finishSummon(s)] : events;
 }
 
 /**
@@ -75,6 +84,8 @@ export function resolveChain(s: GameState): GameEvent[] {
       for (const a of actions) events.push(...runAction(s, ctx, a));
     }
     s.chain.pop();
+    checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve
+    if (s.winner !== null) return events;
     const c = s.cards[link.uid];
     if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
       cleanup.push({ uid: link.uid, seq: c.moveSeq });

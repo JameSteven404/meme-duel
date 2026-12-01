@@ -39,10 +39,12 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. Tuỳ chọn để khớp brief Task 7. */
   targetSeqs?: number[]; negated: boolean; eventCard?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
-  trigger?: boolean }
+  trigger?: boolean;
+  /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
+  costPending?: boolean }
 export type Prompt = {
   id: number; player: PlayerId;
-  kind: 'priority' | 'target' | 'mode' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
+  kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes';
   options: number[]; min: number; max: number; context?: unknown;
 };
 export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;
@@ -59,6 +61,8 @@ export interface GameState {
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
   attack: { attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
+  /** Triệu hồi thường/lật đang chờ cửa sổ "summoning" (chỉ Tốc độ 3). events phát khi triệu hồi thành công; negated: bị vô hiệu. */
+  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean } | null;
 }
 
 export type Action =

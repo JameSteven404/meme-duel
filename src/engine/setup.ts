@@ -16,7 +16,7 @@ export function emptyGame(db: Record<string, CardDef>, seed: number): GameState 
     seed, rng: seed, db, turn: 1, turnPlayer: 0, phase: 'main1', battleStep: null, damageStep: null,
     players: [emptyPlayer(), emptyPlayer()], emz: [null, null], cards: {}, nextUid: 1, chain: [], priority: null,
     passes: 0, pendingTriggers: [], prompt: null, attack: null, winner: null, drewFromEmpty: [false, false],
-    log: [], eventsThisStep: [],
+    log: [], eventsThisStep: [], pendingSummon: null,
   };
 }
 

@@ -1,4 +1,5 @@
 import { IllegalActionError } from './apply';
+import { givePriority, hasResponse } from './chain';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
 
@@ -45,7 +46,38 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   }
   c.summonedTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} Triệu hồi thường ${def.name}.`);
-  return [...events, { type: 'summoned', player: p, card: uid, from: 'hand' }, { type: 'normalSummoned', player: p, card: uid, from: 'hand' }];
+  return [...events, ...summonWindow(s, p, uid,
+    [{ type: 'summoned', player: p, card: uid, from: 'hand' }, { type: 'normalSummoned', player: p, card: uid, from: 'hand' }])];
+}
+
+/**
+ * Cửa sổ "đang triệu hồi" (Triệu hồi thường/lật; Triệu hồi đặc biệt bằng hiệu ứng thì không vô hiệu được nên không có).
+ * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
+ */
+function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[]): GameEvent[] {
+  const opp = (1 - p) as PlayerId;
+  const summoning: GameEvent = { type: 'summoning', player: p, card: uid, stepStart: true };
+  s.pendingSummon = { uid, seq: s.cards[uid].moveSeq, events: done };
+  s.eventsThisStep = [summoning];
+  s.priority = opp; // canActivate chỉ cho người giữ priority
+  if (hasResponse(s, opp)) {
+    givePriority(s, opp);
+    return [summoning];
+  }
+  s.priority = null;
+  s.pendingSummon = null;
+  return done;
+}
+
+/** Đóng cửa sổ "đang triệu hồi": bị vô hiệu hoặc quái đã rời chỗ thì không thành công, không phát event triệu hồi. */
+export function finishSummon(s: GameState): GameEvent[] {
+  const ps = s.pendingSummon!;
+  s.pendingSummon = null;
+  if (ps.negated || s.cards[ps.uid]?.moveSeq !== ps.seq) {
+    s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
+    return [];
+  }
+  return ps.events.map((e, i) => (i ? e : { ...e, stepStart: true as const }));
 }
 
 export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] {
@@ -56,7 +88,7 @@ export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
   Object.assign(c, { faceUp: true, position: 'atk', positionChangedTurn: s.turn, summonedTurn: s.turn });
   s.log.push(`Người chơi ${p + 1} Triệu hồi lật ${name(s, uid)}.`);
-  return [{ type: 'flipped', player: p, card: uid, from: 'mmz' }, { type: 'summoned', player: p, card: uid, from: 'mmz' }];
+  return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: 'mmz' }, { type: 'summoned', player: p, card: uid, from: 'mmz' }]);
 }
 
 export function changePosition(s: GameState, p: PlayerId, uid: number): GameEvent[] {

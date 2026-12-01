@@ -4,7 +4,7 @@ import { givePriority } from './chain';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { candidates, defOf, isNegated, matches } from './effects/filter';
-import type { GameEvent, GameState, PlayerId } from './types';
+import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
 import { moveCard } from './zones';
 
 const DAMAGE_STEP_OK = ['changeStat', 'setStat', 'negate', 'negateEffect'];
@@ -43,11 +43,22 @@ function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
 
 const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
 
+/** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
+const costSpec = (eff: EffectDef): TargetSpec | undefined => eff.cost?.find(a => a.target?.select === 'chosen')?.target;
+
+/** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
+function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec): number[] {
+  const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
+  return candidates(s, p, t.filter ?? {}, uid).filter(u => !(leavesHand && u === uid));
+}
+
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
+  const cost = costSpec(eff);
+  if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m);
-    return !t || candidates(s, p, t.filter ?? {}, uid).length >= minTargets(t);
+    return !t || pool(s, p, uid, t).length >= minTargets(t);
   });
 }
 
@@ -92,6 +103,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(`${def.id}:${effectIndex}`)) return false;
   if (!evalCondition(s, p, eff.condition, uid)) return false;
   if (eff.when && !s.eventsThisStep.some(e => eventMatches(s, p, uid, eff.when!, e))) return false;
+  if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp)) return false;
   return modeOptions(s, p, uid, eff).length > 0;
@@ -116,12 +128,27 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(`${def.id}:${effectIndex}`);
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
-  for (const a of eff.cost ?? []) events.push(...runAction(s, { source: uid, controller: p, targets: [], isCost: true }, a));
+  const costPending = !!costSpec(eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
+  if (!costPending) events.push(...payCost(s, uid, p, eff, []));
   const kind = def.kind === 'spell' ? 'activateSpell' : def.kind === 'trap' ? 'activateTrap' : 'activateMonsterEffect';
   events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: kind, player: p, card: uid, from });
-  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false, eventCard });
+  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], negated: false, eventCard, costPending });
   continueActivation(s);
   return events;
+}
+
+export function payCost(s: GameState, uid: number, p: PlayerId, eff: EffectDef, targets: number[]): GameEvent[] {
+  return (eff.cost ?? []).flatMap(a => runAction(s, { source: uid, controller: p, targets, isCost: true }, a));
+}
+
+/** Link không còn đủ lá để chọn (cost vừa trả / lá vừa rời tay lấy mất mục tiêu): bỏ link, Phép/Bẫy vào mộ, trả lại priority. */
+function fizzle(s: GameState, link: ChainLink): void {
+  s.chain.pop();
+  const c = s.cards[link.uid];
+  s.log.push(`${defOf(s, link.uid).name} không đủ mục tiêu, kích hoạt thất bại.`);
+  if (defOf(s, link.uid).kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field')) moveCard(s, link.uid, 'gy');
+  if (link.trigger) return; // buildTriggerChain xếp tiếp / trao priority
+  if (s.chain.length) givePriority(s, link.controller);
 }
 
 /** Link trên cùng còn thiếu mode/mục tiêu thì tạo prompt; đủ rồi thì chuyển priority cho đối thủ. */
@@ -129,12 +156,21 @@ export function continueActivation(s: GameState): void {
   const link = s.chain[s.chain.length - 1];
   const p = link.controller;
   const eff = defOf(s, link.uid).effects[link.effectIndex];
-  const ask = (kind: 'mode' | 'target', options: number[], min: number, max: number) => {
+  const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number) => {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };
-  if (eff.modes && link.mode === undefined) return ask('mode', modeOptions(s, p, link.uid, eff), 1, 1);
+  const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
+    const options = candidates(s, p, t.filter ?? {}, link.uid);
+    return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
+  };
+  const cost = costSpec(eff);
+  if (cost && link.costPending) return choose('cost', cost);
+  if (eff.modes && link.mode === undefined) {
+    const modes = modeOptions(s, p, link.uid, eff);
+    return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);
+  }
   const t = targetSpec(eff, link.mode);
-  if (t && link.targetSeqs === undefined) return ask('target', candidates(s, p, t.filter ?? {}, link.uid), minTargets(t), t.count ?? 1);
+  if (t && link.targetSeqs === undefined) return choose('target', t);
   if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);
 }

@@ -117,17 +117,21 @@ function endAttack(s: GameState): GameEvent[] {
 }
 
 /** Trả lời prompt replay: chọn mục tiêu mới, REPLAY_DIRECT hoặc REPLAY_CANCEL (quái vẫn tính là đã tấn công). */
-export function respondReplay(s: GameState, choice: number): void {
+export function respondReplay(s: GameState, choice: number): GameEvent[] {
   const at = s.attack!;
   if (choice === REPLAY_CANCEL) {
     s.log.push(`${name(s, at.attacker)} không tấn công nữa.`);
     endAttack(s);
-    return;
+    return [];
   }
   at.target = choice === REPLAY_DIRECT ? null : choice;
   at.replay = true;
   at.defenders = monsters(s, (1 - s.turnPlayer) as PlayerId).length;
   s.log.push(at.target === null ? `${name(s, at.attacker)} chuyển sang tấn công trực tiếp.` : `${name(s, at.attacker)} chuyển sang tấn công ${name(s, at.target)}.`);
+  // Replay là tuyên bố tấn công lại: hiệu ứng "khi đối thủ tấn công" phản hồi được.
+  const tp = s.turnPlayer;
+  return (s.eventsThisStep = [{ type: 'attackDeclared', player: tp, card: at.attacker, stepStart: true },
+    { type: 'attackTargeted', player: (1 - tp) as PlayerId, card: at.target ?? undefined }]);
 }
 
 function battleDamage(s: GameState, p: PlayerId, n: number): GameEvent[] {
