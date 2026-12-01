@@ -37,10 +37,10 @@ Phần 32 dùng chung Khoáng, Bàn Chế Tạo và Token "Khối Đất" Đất
 | MN5 | Zombie Gõ Cửa | Q `undead` | L3 1300/800 | 1 lần/lượt, khi trên sân có "Ban Đêm": nếu lá này ở trong mộ, triệu hồi đặc biệt nó. | Zombie đập cửa lúc nửa đêm [KĐ] |
 | MN6 | Skeleton Bắn Như Aimbot | Q `undead` | L4 1700/700 | 1 lần/lượt: gây 400 sát thương cho đối thủ. Khi trên sân có "Ban Ngày", hiệu ứng này không dùng được. | Meme skeleton bắn trúng từ rất xa [KĐ] |
 | MN7 | Phantom Vì Không Chịu Ngủ | Q `undead` | L4 1800/600 | Khi trên sân có "Ban Đêm", lá này có thể tấn công trực tiếp. | Phantom xuất hiện khi người chơi lâu không ngủ [KĐ] |
-| MN8 | Chết Vì Cát Rơi | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tế 1 Token "Khối Đất" để phá quái tấn công ("cát rơi đè"). | Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ] |
+| MN8 | Chết Vì Cát Rơi | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: tế 1 quái Khối không phải Token để phá quái tấn công ("cát rơi đè"). | Cái chết lãng xẹt vì cát rơi trúng đầu [KĐ] |
 | MN9 | Rơi Vào Lava Mất Hết Đồ | Phép Nhanh | — | Chọn 1 quái đang tấn công của đối thủ. Nếu nó đang mang Phép Trang bị: phá nó và loại bỏ mọi Phép Trang bị của nó ("đồ cháy hết"). Nếu không: nó -1000 ATK tới hết lượt. | Nỗi đau rơi vào lava mất sạch đồ [KĐ] |
 | MN10 | Giường Nổ Trong Nether | Phép Thường | — | Phá mọi quái có ATK từ 1500 trở xuống của **cả hai bên**, rồi bạn mất 1000 LP. Bộ bài chỉ được có 1 bản lá này. | Ngủ trên giường trong Nether thì giường phát nổ [KĐ] |
-| MN11 | Cảm Biến Sculk | Bẫy Duy trì | — | 1 lần/lượt: khi đối thủ kích hoạt một lá, Đào 1 ("phát hiện rung động"). Nếu bạn điều khiển "Warden": Đào 2 thay vào đó. | Khối sculk phát hiện rung động [KĐ] |
+| MN11 | Cảm Biến Sculk | Bẫy Duy trì | — | Khi kích hoạt: Đào 1. 1 lần/lượt: khi đối thủ kích hoạt một lá, Đào 1 ("phát hiện rung động"). Nếu bạn điều khiển "Warden": Đào 2 thay vào đó. | Khối sculk phát hiện rung động [KĐ] |
 | MN12 | Cổng Nether | Phép Thường | — | Dung hợp 1 quái Fusion Khối `minecraft` từ Extra Deck, dùng nguyên liệu từ tay hoặc sân của bạn. Có thể bỏ 3 Khoáng trên "Bàn Chế Tạo" thay cho 1 nguyên liệu. Nếu gọi được "Ghast Khóc": triệu hồi 1 Token "Khối Đất". | Khung cổng obsidian [KĐ] |
 | MN13 | Warden | Fusion L10 `minecraft` | 3500/3000 | 3 quái Khối; không dùng được Token, "Noob Vàng" hay Khoáng để thay nguyên liệu (giống Wither). Không thể bị chọn làm mục tiêu bởi hiệu ứng ("bị mù"). Mỗi lần đối thủ kích hoạt một lá: lá này +300 ATK tới hết lượt ("cảm nhận rung động"). | Warden mù, đánh theo tiếng động [KĐ] |
 | MN14 | Ghast Khóc | Fusion L7 `minecraft` | 2500/2000 | 1 quái `undead` + 1 quái Khối. Khi được Dung hợp: gây 800 sát thương cho đối thủ ("quả cầu lửa"). Ở End Phase của bạn: hồi 300 LP ("nước mắt Ghast"). | Ghast khóc ở Nether [KĐ] |
@@ -49,12 +49,12 @@ Phần 32 dùng chung Khoáng, Bàn Chế Tạo và Token "Khối Đất" Đất
 | MN17 | Mạch Redstone | Phép Duy trì | — | Mỗi lần bạn kích hoạt một Phép Duy trì khác: Đào 1. Việc "Ban Ngày"/"Ban Đêm" tự đổi chỗ ở End Phase **không** tính là kích hoạt. Gửi lá này vào mộ và bỏ 3 Khoáng: phá 1 lá trên sân ("máy redstone"). | Máy redstone của người chơi [KĐ] |
 | MN18 | Alex | Q | L4 1600/1000 | Khi được triệu hồi: thêm 1 "Ban Ngày" hoặc "Ban Đêm" từ bộ lên tay. | Nhân vật Alex, cặp với Steve (MC1 ở expansion-27) [KĐ] |
 | MN19 | Sniffer Đánh Hơi | Q | L2 600/900 | Khi được triệu hồi: thêm 1 lá Minecraft từ 4 sao trở xuống, hoặc "Bàn Chế Tạo", hoặc "Cổng Nether", từ bộ lên tay. | Mob Sniffer đánh hơi hạt giống cổ [KĐ] |
-| MN20 | Lò Nung | Phép Duy trì | — | Ở End Phase của bạn: bỏ 1 Khoáng trên "Bàn Chế Tạo" để triệu hồi 1 Token "Khối Đất" ("nung quặng thành khối"). | Lò nung quặng [KĐ] |
+| MN20 | Lò Nung | Phép Duy trì | — | Ở End Phase của bạn, nếu bạn điều khiển "Bàn Chế Tạo": triệu hồi 1 Token "Khối Đất" ("nung quặng thành khối"). | Lò nung quặng [KĐ] |
 | MN21 | Chạy Về Nhặt Đồ Trong 5 Phút | Phép Nhanh · **Tag:** `toang` | — | Khi một quái Minecraft của bạn bị phá: thêm 1 Phép Minecraft từ mộ của bạn lên tay, trừ lá có giới hạn 1 bản/bộ ("nhặt lại đồ trước khi biến mất"). **Liên kết Minecraft × Toang.** | Đồ rơi ra và biến mất sau 5 phút khi chết [KĐ] |
-| **MN-E1** | Ngôi Làng | Link-2 | 1400 ↙↘ | 2 quái, có ít nhất 1 quái Minecraft. Khi được Link Summon: triệu hồi 2 Token "Khối Đất". | Làng dân trong Minecraft [KĐ] |
+| **MN-E1** | Ngôi Làng | Link-2 | 1600 ↙↘ | 2 quái, có ít nhất 1 quái Minecraft. Khi được Link Summon: triệu hồi 2 Token "Khối Đất". | Làng dân trong Minecraft [KĐ] |
 | **MN-E2** | Raid Cướp Làng | Xyz R4 | 2400/1800 | 2+ quái `undead` 4 sao. Tháo 1 nguyên liệu: phá 1 Token trên sân (bất kỳ bên nào), và đối thủ mất 500 LP. | Sự kiện Raid cướp làng [KĐ] |
 | **MN-E3** | Pháo Đài Nether | Link-3 | 2600 ←↓→ | 2+ quái Minecraft. Quái Fusion Khối ở ô mũi tên chỉ tới +500 ATK và không bị phá bởi hiệu ứng. | Nether Fortress [KĐ] |
-| **MN-E4** | Server Lâu Đời Nhất | Link-4 | 3000 ↖↗↙↘ | 3+ quái Minecraft. Không bị ảnh hưởng bởi hiệu ứng của Phép Duy trì (kể cả "2b2t"). 1 lần/lượt: tế 1 Token "Khối Đất" để phá 1 lá đối thủ. | Danh tiếng server lâu đời nhất 2b2t [KĐ] |
+| **MN-E4** | Server Lâu Đời Nhất | Link-4 | 3000 ↖↗↙↘ | 3+ quái Minecraft. Không bị ảnh hưởng bởi hiệu ứng của Phép Duy trì (kể cả "2b2t"). 1 lần/lượt, trong Main Phase của bạn: tế 2 Token "Khối Đất" để phá 1 lá đối thủ. | Danh tiếng server lâu đời nhất 2b2t [KĐ] |
 | **MN-E5** | Speedrunner | Xyz R4 | 2500/1500 | 2+ quái Minecraft 4 sao. 1 lần/lượt: tháo 1 nguyên liệu; lượt này lá này tấn công trực tiếp được, và các quái khác của bạn không thể tấn công. | Trào lưu speedrun [M3] |
 
 ## Lá mình lo bị quá mạnh
