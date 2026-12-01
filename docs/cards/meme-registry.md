@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (28 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (26 lá: GI…), `expansion-19.md` (27 lá: HY…) và `expansion-20.md` (27 lá: RL…), tổng 887 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (15 lá: TN1–TN15), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (77 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (28 lá: VC…), `expansion-10.md` (25 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (33 lá: DD…, CN…), `expansion-13.md` (28 lá: JJ…), `expansion-14.md` (27 lá: 5B…), `expansion-15.md` (28 lá: OP…), `expansion-16.md` (27 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (27 lá: HY…), `expansion-20.md` (27 lá: RL…) và `expansion-21.md` (25 lá: BD…), tổng 926 lá. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -926,3 +926,42 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | https://www.youtube.com/watch?v=rp7Bx54s-BM (1,1 triệu) | RL-E3 | Những Meme NẶNG Nhất Internet | Lướt Reels | expansion-20.md |
 | https://www.youtube.com/watch?v=gTyuj2LbtPs · "Những reels mà AI không thể tạo": https://www.youtube.com/watch?v=Er0iTS0899U | RL-E4 | Những Thứ Mà Đến AI Cũng Không Thể Tạo | Lướt Reels | expansion-20.md |
 | https://www.youtube.com/watch?v=cF0L-tbGDog (1,2 triệu). *Chỉ đùa về cộng đồng fan, không nhắm cầu thủ.* | RL-E5 | Tiktok Đã Bị Fan MU Xâm Chiếm | Lướt Reels | expansion-20.md |
+| Câu bình luận của BLV Tạ Biên Cương [B3] | BD1 | Quang Hải Đang Làm Thơ Trên Sân Cỏ | Bóng Đá Việt | expansion-21.md |
+| "Quang Hải đã treo bóng theo kiểu lá vàng rơi, nhìn anh đá, tôi muốn làm thơ" [B3] | BD2 | Treo Bóng Kiểu Lá Vàng Rơi | Bóng Đá Việt | expansion-21.md |
+| Câu bình luận bàn thắng trên tuyết ở Thường Châu (U23 châu Á 2018) [B3] | BD3 | Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu | Bóng Đá Việt | expansion-21.md |
+| Quang Hải đứng yên tránh việt vị trận gặp UAE [B4] | BD4 | Đứng Hình Tránh Việt Vị | Bóng Đá Việt | expansion-21.md |
+| Ảnh Quang Hải bị 4 cầu thủ đối phương vây, thành ảnh chế [B5] | BD5 | Bị Bốn Cầu Thủ Kẹp | Bóng Đá Việt | expansion-21.md |
+| HLV Park Hang-seo, nhân vật trung tâm của ảnh chế đội tuyển [B1][B2] | BD6 | Thầy Park | Bóng Đá Việt | expansion-21.md |
+| Câu gắn với loạt ảnh thầy Park bảo vệ học trò [B2] | BD7 | Đừng Có Đụng Vào Học Trò Của Tôi! | Bóng Đá Việt | expansion-21.md |
+| Meme thầy Park "xem trộm" màn hình VAR trận gặp Australia [B6] | BD8 | Thầy Park Xem Trộm VAR | Bóng Đá Việt | expansion-21.md |
+| Công nghệ VAR, chủ đề ảnh chế thường gặp [B6] | BD9 | VAR | Bóng Đá Việt | expansion-21.md |
+| Màn nhảy hip-hop của HLV Kim Sang-sik sau chức vô địch AFF Cup 2024 (05/01/2025) [B7] | BD10 | Kim Sang-sik Nhảy Hip-hop | Bóng Đá Việt | expansion-21.md |
+| HLV Kim Sang-sik nói tiếng Việt "Xin cảm ơn, Việt Nam vô địch" [B8] | BD11 | Xin Cảm Ơn, Việt Nam Vô Địch | Bóng Đá Việt | expansion-21.md |
+| Trào lưu "tấm ảnh may mắn" của cổ động viên [B9] | BD12 | Tấm Ảnh May Mắn Của Người Hâm Mộ | Bóng Đá Việt | expansion-21.md |
+| Bài "Đội tuyển Việt Nam và những khoảnh khắc 'chúa hề'" [B10] | BD13 | Khoảnh Khắc Chúa Hề | Bóng Đá Việt | expansion-21.md |
+| Các câu bình luận "cười đau ruột" của BLV Tạ Biên Cương [B3] | BD14 | Bình Luận Cười Đau Ruột | Bóng Đá Việt | expansion-21.md |
+| Hình ảnh thủ thành đội tuyển cản phá phạt đền [KĐ] | BD15 | Thủ Môn Bắt Penalty | Bóng Đá Việt | expansion-21.md |
+| Loạt luân lưu căng thẳng, chủ đề meme quen thuộc [KĐ] | BD16 | Loạt Sút Luân Lưu | Bóng Đá Việt | expansion-21.md |
+| Cổ động viên đi bão sau trận thắng [KĐ] (N21 "Đi Bão" đã có) | BD17 | Đi Bão Cả Đêm | Bóng Đá Việt | expansion-21.md |
+| Các trận chung kết AFF Cup của đội tuyển [B7] | BD18 | Trận Chung Kết | Bóng Đá Việt | expansion-21.md |
+| — *(lá khái niệm đội hình)* | BD19 | Tiền Vệ Kiến Tạo | Bóng Đá Việt | expansion-21.md |
+| Kiểu meme "ăn mừng quá đà" trong bộ "chúa hề" [B10] | BD20 | Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân | Bóng Đá Việt | expansion-21.md |
+| Hành trình U23 châu Á 2018 [B1][B3] | BD-E1 | U23 Thường Châu | Bóng Đá Việt | expansion-21.md |
+| Chức vô địch AFF Cup 2024 [B7] | BD-E2 | Đội Tuyển Vô Địch AFF | Bóng Đá Việt | expansion-21.md |
+| Ảnh thầy Park hội ngộ học trò [B11] | BD-E3 | Thầy Park Và Các Học Trò | Bóng Đá Việt | expansion-21.md |
+| "Cái chân trái ma thuật ấy đã vẽ lên một siêu phẩm…" [B3] | BD-E4 | Cái Chân Trái Ma Thuật | Bóng Đá Việt | expansion-21.md |
+| Chiếc cúp vô địch [B7] | BD-E5 | Cúp Vàng | Bóng Đá Việt | expansion-21.md |
+| "silly BABY HONAMI": https://www.pinterest.com/pin/honamimochizuki-projectsekai-projectsekaicolorfulstage-leoneed-silly-baby-honami--596023331966806382/ | PJ24 | Honami Chăm Cả Nhóm | Project Sekai | expansion-11.md |
+| Hinomori Shiho: https://www.pinterest.com/pin/shihohinomori-pjsk-in-2024--593349319687858850/ | PJ25 | Shiho Lạnh Lùng | Project Sekai | expansion-11.md |
+| "shizuku & minori project sekai meme": https://www.pinterest.com/pin/shizuku-hinomori-and-minori-hanasato-project-sekai-meme-in-2024--874331715150238654/ | PJ26 | Minori Không Bao Giờ Bỏ Cuộc | Project Sekai | expansion-11.md |
+| Kiritani Haruka: https://www.pinterest.com/pin/haruka-kiritani-project-sekai-in-2024--1003317623227964129/ | PJ27 | Haruka, Idol Hoàn Hảo | Project Sekai | expansion-11.md |
+| "kohane pjsk sleepy meme": https://www.pinterest.com/pin/kohane-pjsk-sleepy-meme-in-2025--112378953197426880/ | PJ28 | Kohane Buồn Ngủ | Project Sekai | expansion-11.md |
+| "An Shiraishi meme": https://www.pinterest.com/pin/an-shiraishi-meme-in-2023--633178028887265023/ | PJ29 | An Shiraishi | Project Sekai | expansion-11.md |
+| Shinonome Ena *(chưa chắc đúng cảnh selfie)*: https://www.pinterest.com/pin/ena-shinonome--835699274627909886/ | PJ30 | Ena Chụp Selfie | Project Sekai | expansion-11.md |
+| "mizuki akiyama meme pjsk": https://www.pinterest.com/pin/mizuki-akiyama-meme-in-2024--871728071619377424/ | PJ31 | Mizuki Giữ Bí Mật | Project Sekai | expansion-11.md |
+| "this broke astrologist": https://in.pinterest.com/pin/red-on-instagram-happiest-belated-birthday-to-this-broke-astrologist-genshinimpact-genshinimpactfanart-mona-monamegistus-monagenshin-monagenshini--627900373074347513/ | GI22 | Mona Không Có Mora | Genshin | expansion-18.md |
+| Đoạn giới thiệu Qiqi "Icy Resurrection": https://www.pinterest.com/pin/582371795561956648/ | GI23 | Qiqi Quên Mất Rồi | Genshin | expansion-18.md |
+| "I would like his hat": https://www.pinterest.com/pin/i-would-like-his-hat-video--183310647326274657/ | GI24 | Wanderer Và Cái Mũ To | Genshin | expansion-18.md |
+| "I wish I was that slime": https://www.pinterest.com/pin/655836764483604180/ | GI25 | Ước Gì Mình Là Slime | Genshin | expansion-18.md |
+| Lữ Khách, Paimon và Kaeya chibi: https://www.pinterest.com/pin/genshin-impact-traveler-aether-lumine-paimon-kaeya-silly-chibi-sticker-meme-mine-in-2025--564990715771840988/ | GI26 | Nhà Lữ Hành Đổi Nguyên Tố | Genshin | expansion-18.md |
+| Quần Ngọc Các (Jade Chamber): https://uk.pinterest.com/pin/jade-chamber-genshin-impact-in-2024--749145719296230245/ | GI27 | Quần Ngọc Các | Genshin | expansion-18.md |

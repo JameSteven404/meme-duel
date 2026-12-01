@@ -470,7 +470,22 @@ So từng dòng bằng script: không lá nào đổi tên hay meme gốc, regis
 
 **Mức thấp:** GI7 giờ chỉ còn "có quái `geo`: phá 1 quái đối thủ", cùng khuôn với JJ16 (mỗi lá bị khoá vào hệ riêng, JJ16 có thêm vế không bị vô hiệu); HY9 mặt ngửa cho kết quả giống TL-04 nhưng phụ thuộc đồng xu.
 
-**Còn mở 1 cặp: 91.**
+**Đã đóng cặp 91** (commit cb1f789): HY12 khớp đề xuất, không tạo trùng mới.
+
+## Lượt 23 — expansion-21.md Bóng Đá Việt (25 lá, e3822f2); đợt 2 của Project Sekai PJ24–PJ31 (cb1f789) và Genshin GI22–GI27 (811c397)
+
+Registry đủ 926 lá. Script không thấy tên mới nào trùng y hệt tên cũ. Đọc tay: không dùng lại meme đã khoá ngoài liên kết có ghi rõ ("Đi Bão" N21 được BD17 gọi tới). So từng dòng bằng script các file 01–20: ngoài HY12, chỉ GI6 đổi hiệu ứng (theo balance: không tạo cặp mới). `expansion-27.md` mới là giữ chỗ, chưa có lá; `expansion-12.md` và `expansion-13.md` đang có sửa chưa commit nên chưa quét lại.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 92 | PT1 Thần Ngu Dốt | BD15 Thủ Môn Bắt Penalty | c (mỗi lượt 1 lần, bị tấn công thì vô hiệu đòn; BD15 4 sao, DEF cao hơn và không phải đổi thế) | Khi lá này bị tấn công: tung 1 đồng xu ("đoán hướng"). Ngửa: vô hiệu đòn tấn công và đặt 1 Bàn Thắng. Sấp: chiến đấu bình thường | vừa | card-expansion |
+| 93 | PJ6 Toya Mất Full Combo | PJ26 Minori Không Bao Giờ Bỏ Cuộc | c (cùng hệ: Combo về 0 thì tự triệu hồi từ mộ; PJ6 hơn hẳn) | Khi lá này sắp bị phá: bạn có thể bỏ 3 Combo thay thế ("không bỏ cuộc") | cao | vocaloid-chiikawa-sekai |
+
+**Mức thấp:** BD9 với PN29 (trả quái về tay; BD9 là Phép Nhanh nhưng chỉ với quái vừa được triệu hồi đặc biệt); BD7 với TT-18 (phá quái tấn công); BD11 với CW19 và MX10 (hồi 1000 và thưởng theo hệ); BD4 với CW20 và JJ17; GI23 với OP9 và N17 (hồi sinh 1 lần/ván), và GI16 đã dùng câu "Qiqi… quên rồi" làm lời thoại; GI27 với HY15 (trả 1000 LP để tìm bài). Kho đã rất nhiều lá chặn tấn công: không nên thêm.
+
+**So tên:** "Thầy Park" (BD6) nằm trong tên BD8 và BD-E3; BD7 gọi "Thầy Park" nên engine phải so cả tên. "Đi Bão" (N21) nằm trong tên BD17.
+
+**Còn mở 2 cặp: 92, 93.**
 
 ## Đã gửi đề xuất
 
