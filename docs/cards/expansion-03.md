@@ -109,7 +109,7 @@ Các lá Fusion (E1–E5) và lá Brainrot Việt tự chế (Bánh Mì Tên L�
 | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | Phép Thường | — | Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Gửi lá trên cùng bộ xuống mộ. Nếu đó là quái Toang, thêm chính lá đó từ mộ lên tay. Nếu không, hồi 500 LP ("ít ra còn có bánh mì"). | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. |
 | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | Q | L4 1200/1600 | Nếu lá này là quái duy nhất bạn điều khiển và đối thủ không tấn công ở lượt của họ: ở End Phase của lượt đó, bạn bốc 1 lá. | Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] |
 
-### 3b. Mở rộng nhánh người thật (thêm 7 lá, 2026-12-01)
+### 3b. Mở rộng nhánh người thật (thêm 7 lá, đã được duyệt 2026-12-01)
 
 Người dùng muốn mở rộng nhánh này và cho phép dùng **hình ảnh** meme, không chỉ câu nói. Phiên này đã xét lại 9 meme từng loại và tìm thêm meme mới. Ranh giới vẫn giữ:
 - Chỉ đùa vào câu nói, biểu cảm, tình huống đã thành meme.

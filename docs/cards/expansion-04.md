@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 04: meme nhân vật có bản quyền, đợt 2 (bản nháp để duyệt)
+# Meme Duel — Mở rộng 04: meme nhân vật có bản quyền, đợt 2 (đã được duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **40 lá**
 - Mini-hệ **Túi Thần Kỳ** (Doraemon): 13 lá.
