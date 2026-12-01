@@ -41,9 +41,9 @@ export const isNegated = (s: GameState, uid: number): boolean => {
   return n !== null && n >= s.turn;
 };
 
-/** Luật Nomi: quái Fusion/Ritual chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
+/** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
 export const nomiLocked = (s: GameState, uid: number): boolean =>
-  ['fusion', 'ritual'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
+  ['fusion', 'ritual', 'synchro', 'xyz'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */

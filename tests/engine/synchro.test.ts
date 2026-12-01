@@ -1,5 +1,6 @@
 import type { CardDef } from '../../src/cards/schema';
 import { applyAction, IllegalActionError } from '../../src/engine/apply';
+import { candidates } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
 import { newCard } from '../../src/engine/setup';
 import { synchroOptions } from '../../src/engine/synchro';
@@ -132,6 +133,11 @@ test('(RF3) y-kien-hay vô hiệu triệu hồi Synchro: quái vào mộ, proper
   // mat-trigger bốc 1 lá dù việc triệu hồi bị vô hiệu.
   expect(s.players[0].hand).toHaveLength(1);
   expect(s.pendingSummon).toBeNull();
+  // Luật Nomi: Synchro bị vô hiệu không được hiệu ứng khác hồi sinh; Synchro đã triệu hồi đúng cách thì được.
+  const gyMonsters = { side: 'self', zone: 'gy', kind: 'monster' } as const;
+  expect(candidates(s, 0, gyMonsters, undefined, true)).not.toContain(ttt);
+  s.cards[ttt].properlySummoned = true;
+  expect(candidates(s, 0, gyMonsters, undefined, true)).toContain(ttt);
 });
 
 test.each([false, true])('trigger "when" tuỳ chọn của nguyên liệu không lỡ thời điểm (cửa sổ summoning: %s)', withTrap => {

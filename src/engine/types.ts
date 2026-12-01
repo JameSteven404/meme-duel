@@ -19,7 +19,7 @@ export interface CardInst {
   controlUntil: { turn: number; to: PlayerId } | null;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null }[];
-  /** Luật Nomi: Fusion/Ritual đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
+  /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
   properlySummoned: boolean;
   /** Nguyên liệu Xyz nằm dưới lá này (các lá ở zone 'overlay'), theo thứ tự gắn. */
   overlay: number[];

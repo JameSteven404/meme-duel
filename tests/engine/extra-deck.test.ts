@@ -49,6 +49,18 @@ test('Fusion gửi thẳng từ Extra Deck vào mộ: Hồi sinh không chọn �
   expect(s.cards[f].zone).toBe('gy');
 });
 
+test.each(['toang-toan-tap', 'tong-tai'])('luật Nomi áp dụng cho Synchro/Xyz (%s): chưa triệu hồi đúng cách thì không hồi sinh được', id => {
+  const s = scenario({ p0: { extra: [id] } });
+  const m = uid(s, 0, 'extra');
+  runAction(s, ctx(s, [m]), { type: 'sendToGrave', target: { select: 'chosen' } });
+  expect(s.cards[m].zone).toBe('gy');
+  expect(candidates(s, 0, gyMonsters, undefined, true)).toEqual([]);
+  expect(runAction(s, ctx(s, [m]), { type: 'specialSummon', target: { select: 'chosen' } })).toEqual([]);
+  expect(s.cards[m].zone).toBe('gy');
+  s.cards[m].properlySummoned = true;
+  expect(candidates(s, 0, gyMonsters, undefined, true)).toEqual([m]);
+});
+
 test('Fusion đã triệu hồi đúng cách rồi bị phá: Hồi sinh hồi sinh được', () => {
   let s = scenario({ turn: 2, p0: { mmz: [{ id: 'thi-max' }], stz: [{ id: 'hoi-sinh', set: true, setTurn: 1 }] } });
   const f = uid(s, 0, 'mmz');
