@@ -23,6 +23,8 @@ export interface EconomyState {
   achievements: string[];
   owned: string[];
   equipped: Partial<Record<CosmeticKind, string>>;
+  /** Mã các ván đã cộng thưởng gần đây (match-hook.ts), chống cộng hai lần. */
+  settled?: string[];
 }
 
 // ─────────── Thời gian (giờ máy người chơi, reset 0h) ───────────

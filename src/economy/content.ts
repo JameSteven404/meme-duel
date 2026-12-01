@@ -17,6 +17,8 @@ export const DUEL = {
   /** Số trận thắng bạn (PeerJS, không trọng tài) được tính thưởng mỗi ngày. */
   friendWinsPerDay: 5,
   xpWin: 40, xpLoss: 20,
+  /** Ván ngắn hơn số lượt này không tính thưởng (chống đầu hàng qua lại để cày). */
+  minTurns: 3,
 };
 
 export const LOGIN = { daily: 20, streakEvery: 7, streakBonus: { like: 100, flex: 30 } as Reward };
