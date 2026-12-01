@@ -33,4 +33,7 @@
 | 27 | Minecraft & Roblox | card-expansion-acn |
 | 28 | AI & Công Nghệ | card-expansion-acn |
 | 29 | Mỹ ("Murica") | card-expansion-usa |
+| 30 | League of Legends (LoL) | card-expansion-2 |
+| 31 | CS:GO / CS2 | card-expansion-3 |
+| 32 | Minecraft (hệ riêng; phối hợp với 27) | card-expansion |
 | ce1 | Lá thêm cho 9 hệ của card-expansion | card-expansion |
