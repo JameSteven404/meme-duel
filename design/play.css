@@ -1,0 +1,42 @@
+/* Phần riêng của trang Chơi thử; bố cục sân dùng chung duel.css. */
+.play-status { font-size: 12px; font-weight: 700; color: var(--gold-hi); text-shadow: 0 1px 4px #000; }
+
+/* chọn bộ bài */
+.setup {
+  position: fixed; inset: 38px 0 0; z-index: 40; display: grid; place-items: center; padding: 16px; overflow: auto;
+  background: radial-gradient(ellipse at 50% 30%, rgba(79, 214, 208, 0.12), transparent 60%), rgba(4, 12, 16, 0.92);
+}
+.setup[hidden] { display: none; }
+.setup-box { max-width: 640px; width: 100%; padding: 20px; }
+.setup-box h1 { font-size: clamp(30px, 7vw, 46px); margin: 0 0 6px; }
+.setup-box h3 { margin: 16px 0 8px; color: var(--gold-hi); }
+.setup-box p { color: var(--muted); margin: 0; }
+.deck-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; --card-sm: 56px; }
+.deck-opt {
+  display: grid; justify-items: center; gap: 6px; padding: 10px 4px; cursor: pointer; color: var(--text);
+  font: 700 13px var(--font-body); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 10px;
+}
+.deck-opt:hover { border-color: var(--gold); }
+.deck-opt.is-on { border-color: var(--gold-hi); background: rgba(217, 178, 95, 0.16); box-shadow: 0 0 0 2px var(--gold-lo); }
+.setup-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+/* hộp thoại chọn */
+.prompt--choice { max-width: min(760px, calc(100vw - 24px)); }
+.pick-wrap { display: grid; justify-items: center; gap: 4px; cursor: pointer; border-radius: 8px; padding: 4px; }
+.pick-wrap small { color: var(--muted); font-size: 11px; }
+.pick-wrap.is-selected { background: rgba(217, 178, 95, 0.22); box-shadow: 0 0 0 2px var(--gold-hi); }
+.pick-text {
+  padding: 10px 14px; font: 700 14px var(--font-body); color: var(--text); cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 8px;
+}
+.pick-text.is-selected, .pick-text:hover { border-color: var(--gold-hi); background: rgba(217, 178, 95, 0.2); }
+#ch-picks { flex-wrap: wrap; }
+
+/* màn kết quả: nút gắn vào lớp phủ của playResultFx */
+.result-actions { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.result-actions p { flex-basis: 100%; text-align: center; margin: 0 0 6px; font-weight: 800; color: #fff; text-shadow: 0 2px 8px #000; }
+
+@media (max-width: 900px) {
+  .deck-pick { --card-sm: 44px; }
+  .topbar .play-status { display: none; }
+}

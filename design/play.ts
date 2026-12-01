@@ -1,0 +1,676 @@
+// Bản chơi thử: đấu bot bằng engine thật. Bố cục và style mượn của màn Trận đấu (duel.css, chỉ import, không sửa).
+// Dữ liệu lấy từ src/game (createMatch + bộ bài mẫu), vẽ lá bằng renderCard, ảnh từ public/cards/_candidates/index.json.
+import { mountNav, mountAmbience, h } from './shared';
+import './duel.css';
+import './play.css';
+import { renderCard, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
+import { describeCard } from '../src/cards/describe';
+import type { CardDef } from '../src/cards/schema';
+import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
+import { currentAtk, currentDef, REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
+import type { Action, CardInst, GameEvent, Phase, PlayerId } from '../src/engine';
+import type { HiddenCard, PlayerView } from '../src/engine/view';
+import {
+  setFxConfig, playSummonFx, playActivateFx, playAttackFx, playDamageFx, playTurnFx, playPhaseFx, playDuelStartFx,
+  playResultFx, clearChainFx, type SummonKind,
+} from '../src/ui/fx';
+
+mountNav();
+mountAmbience(document.getElementById('stage')!);
+setFxConfig({ shakeTarget: document.getElementById('stage'), speed: 1.4 });
+
+const ME: PlayerId = 0;
+const BOT: PlayerId = 1;
+const BOT_DELAY = 600;
+const $ = (id: string) => document.getElementById(id)!;
+const PHASE_VI: Record<Phase, string> = { draw: 'Rút bài', standby: 'Chờ', main1: 'Chính 1', battle: 'Chiến đấu', main2: 'Chính 2', end: 'Kết thúc' };
+
+// ---------- dữ liệu lá ----------
+const images = new Map<string, { src: string; meme?: string }>();
+const views = new Map<string, CardView>();
+const nameOf = (id: string) => CARD_DB[id]?.name;
+function cardView(def: CardDef): CardView {
+  let v = views.get(def.id);
+  if (!v) {
+    v = fromCardDef(def as unknown as CardDefLike, describeCard(def, nameOf));
+    const img = images.get(def.id);
+    if (img) v = { ...v, image: img.src, meme: img.meme };
+    views.set(def.id, v);
+  }
+  return v;
+}
+const BACK = cardView(Object.values(CARD_DB)[0]!); // mặt sau: renderCard chỉ cần một lá bất kỳ
+void fetch(`${import.meta.env.BASE_URL}cards/_candidates/index.json`)
+  .then((r) => (r.ok ? r.json() : {}))
+  .then((idx: Record<string, { file: string; meme?: string }>) => {
+    for (const [id, e] of Object.entries(idx)) images.set(id, { src: `${import.meta.env.BASE_URL}cards/_candidates/${e.file}`, meme: e.meme });
+    views.clear();
+    if (shown) render();
+    else renderSetup();
+  })
+  .catch(() => {}); // không có ảnh vẫn chơi được
+
+// ---------- trạng thái trang ----------
+interface Frame { mv: MatchView; events: GameEvent[]; stats: Record<number, { atk: number; def: number }> }
+let match: Match | null = null;
+let shown: Frame | null = null; // khung đang vẽ (có thể trễ hơn state thật trong lúc diễn fx)
+const queue: Frame[] = [];
+let draining = false;
+let autoEndTurn: number | null = null; // đang tự bấm "pha kế" tới hết lượt này
+let selected: number | null = null;
+let picks: number[] = [];
+let resultShown = false;
+let deckMe = DECKS[0]!.id;
+let deckBot = DECKS[2]!.id;
+
+const v = () => shown!.mv.view;
+const isCard = (c: CardInst | HiddenCard | undefined): c is CardInst => !!c && !('hidden' in c);
+const inst = (uid: number) => { const c = v().cards[uid]; return isCard(c) ? c : null; };
+const defOf = (uid: number) => { const c = inst(uid); return c ? (c.tokenDef ?? CARD_DB[c.defId]) : null; };
+const who = (p: PlayerId) => (p === ME ? 'Bạn' : 'Bot');
+const viText = (s: string) => s.replace(/Người chơi 1/g, 'Bạn').replace(/Người chơi 2/g, 'Bot').replace(/người chơi 1/g, 'bạn').replace(/người chơi 2/g, 'bot');
+
+// ---------- vẽ ----------
+function cardEl(uid: number, size: RenderOpts['size'], extra: RenderOpts = {}): HTMLElement {
+  const c = inst(uid);
+  const d = defOf(uid);
+  if (!c || !d) {
+    const el = renderCard(BACK, { size, faceDown: true, ...extra });
+    el.dataset.uid = String(uid);
+    el.setAttribute('aria-label', 'Lá úp');
+    return el;
+  }
+  const onField = c.zone === 'mmz' || c.zone === 'emz';
+  const st = shown!.stats[uid];
+  const el = renderCard(cardView(d), {
+    size,
+    faceDown: !c.faceUp,
+    position: onField ? c.position : undefined,
+    atk: onField && c.faceUp ? st?.atk : undefined,
+    def: onField && c.faceUp ? st?.def : undefined,
+    materials: c.overlay.length || undefined,
+    counters: c.counters || undefined,
+    selected: selected === uid,
+    targetable: picks.includes(uid),
+    ...extra,
+  });
+  el.dataset.uid = String(uid);
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', `${d.name}${c.faceUp ? '' : ' (úp)'}`);
+  if (c.controller === ME && actionsFor(uid).length) el.classList.add('is-playable');
+  return el;
+}
+
+function zone(cls: string, label: string, uid: number | null): HTMLElement {
+  const z = h(`<div class="z ${cls}"><span class="z-label">${label}</span></div>`);
+  if (uid !== null) z.append(cardEl(uid, 'sm'));
+  return z;
+}
+
+function pile(p: PlayerId, kind: 'gy' | 'banished' | 'deck' | 'extra', label: string): HTMLElement {
+  const list = v().players[p][kind];
+  const z = zone(`z--pile z--${kind}`, label, null);
+  z.dataset.pile = `${p}:${kind}`;
+  z.tabIndex = 0;
+  z.setAttribute('role', 'button');
+  z.setAttribute('aria-label', `${label} ${p === ME ? 'của bạn' : 'của bot'}: ${list.length} lá`);
+  z.append(h(`<span class="z-count">${list.length}</span>`));
+  if (!list.length) return z;
+  const top = kind === 'gy' || kind === 'banished' ? list[list.length - 1]! : null;
+  const el = top !== null && inst(top) ? cardEl(top, 'sm') : renderCard(BACK, { size: 'sm', faceDown: true });
+  el.dataset.pile = z.dataset.pile;
+  delete el.dataset.uid;
+  z.prepend(el);
+  return z;
+}
+
+function sideRows(p: PlayerId): HTMLElement[] {
+  const pl = v().players[p];
+  const idx = p === ME ? [0, 1, 2, 3, 4] : [4, 3, 2, 1, 0];
+  const blank = () => h(`<div class="z z--none"></div>`);
+  const mz = idx.map((i) => zone('z--m', '', pl.mmz[i] ?? null));
+  const sz = idx.map((i) => zone('z--st', '', pl.stz[i] ?? null));
+  const monCols = [blank(), zone('z--field', 'Sân', pl.field), ...mz, pile(p, 'gy', 'Mộ'), pile(p, 'banished', 'Loại bỏ')];
+  const stCols = [blank(), pile(p, 'extra', 'Extra'), ...sz, pile(p, 'deck', 'Bộ'), blank()];
+  if (p === BOT) monCols.reverse(), stCols.reverse();
+  const tag = p === ME ? 'me' : 'opp';
+  const mon = h(`<div class="row row--${tag}"></div>`);
+  const st = h(`<div class="row row--${tag}"></div>`);
+  mon.append(...monCols);
+  st.append(...stCols);
+  return p === ME ? [mon, st] : [st, mon];
+}
+
+function renderBoard(): void {
+  const board = $('board');
+  board.replaceChildren();
+  const mid = h(`<div class="row row--mid"></div>`);
+  for (let col = 0; col < 9; col++) {
+    if (col === 3 || col === 5) {
+      const u = v().emz[col === 3 ? 0 : 1];
+      const z = zone('z--emz', 'EX', u);
+      if (u !== null) z.classList.add(`is-${inst(u)?.controller === BOT ? 'opp' : 'me'}`);
+      mid.append(z);
+    } else mid.append(h(`<div class="z z--none"></div>`));
+  }
+  board.append(...sideRows(BOT), mid, ...sideRows(ME));
+  for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
+  board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
+}
+addEventListener('resize', () => shown && renderBoard());
+
+function renderHands(): void {
+  const hand = v().players[ME].hand;
+  const n = hand.length;
+  $('hand-me').replaceChildren(
+    ...hand.map((uid, i) => {
+      const off = i - (n - 1) / 2;
+      const slot = h(`<div class="hand-slot" style="--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}"></div>`);
+      slot.append(cardEl(uid, 'md'));
+      if (selected === uid) slot.classList.add('is-up');
+      return slot;
+    }),
+  );
+  $('hand-opp').replaceChildren(...v().players[BOT].hand.map(() => renderCard(BACK, { size: 'sm', faceDown: true })));
+}
+
+function renderPlates(): void {
+  for (const p of [BOT, ME]) {
+    const pl = v().players[p];
+    const pct = Math.max(0, Math.min(100, (pl.lp / 8000) * 100));
+    $(`p-${p === ME ? 'me' : 'opp'}`).innerHTML = `
+      <span class="avatar">${p === ME ? ':)' : '🤖'}</span>
+      <div class="plate-body">
+        <div class="plate-name">${p === ME ? 'Bạn' : 'Bot'} · ${DECKS.find((d) => d.id === (p === ME ? deckMe : deckBot))!.name}${p === v().turnPlayer ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}</div>
+        <div class="plate-lp"><small>LP</small><span class="lp-val">${pl.lp}</span></div>
+        <div class="lp-bar"><i style="width:${pct}%"></i></div>
+        <div class="plate-meta">Tay ${pl.hand.length} · Bộ ${pl.deck.length} · Mộ ${pl.gy.length}</div>
+      </div>`;
+  }
+}
+
+function renderPhase(): void {
+  const vw = v();
+  $('phase-turn').textContent = `Lượt ${vw.turn} · ${who(vw.turnPlayer)}`;
+  $('phase-name').textContent = PHASE_VI[vw.phase];
+  $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.winner !== null ? '' : 'chờ…';
+  $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === BOT);
+  const busy = !myActions().length && vw.winner === null;
+  $('status').textContent = busy ? (vw.prompt?.player === BOT || vw.turnPlayer === BOT ? 'Bot đang nghĩ…' : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
+}
+
+function renderChain(): void {
+  const ch = v().chain;
+  const el = $('chain');
+  el.hidden = ch.length === 0;
+  if (!ch.length) return void clearChainFx();
+  el.replaceChildren(
+    h(`<header>Chain ${ch.length}<small>giải quyết từ trái sang</small></header>`),
+    ...[...ch].reverse().map((l, k) => {
+      const li = h(`<div class="chain-link is-${l.controller === ME ? 'me' : 'opp'}"><span class="cl-num">${ch.length - k}</span><span class="cl-who">${who(l.controller)}</span></div>`);
+      li.prepend(cardEl(l.uid, 'sm'));
+      return li;
+    }),
+  );
+}
+
+let logLen = 0;
+function renderLog(): void {
+  const log = v().log;
+  $('log-list').innerHTML = log.map((l) => `<li>${esc(viText(l))}</li>`).join('');
+  $('log-list').scrollTop = 1e6;
+  if (log.length > logLen && log.length) toast(viText(log[log.length - 1]!));
+  logLen = log.length;
+}
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+function render(): void {
+  if (!shown) return;
+  renderBoard();
+  renderHands();
+  renderPlates();
+  renderPhase();
+  renderChain();
+  renderLog();
+}
+
+// ---------- nhận khung từ bộ điều khiển, diễn fx theo thứ tự ----------
+function onUpdate(mv: MatchView, events: GameEvent[]): void {
+  const s = match!.state();
+  const stats: Frame['stats'] = {};
+  for (const p of [ME, BOT])
+    for (const u of [...s.players[p].mmz, ...s.emz]) if (u !== null && s.cards[u]?.faceUp) stats[u] = { atk: currentAtk(s, u), def: currentDef(s, u) };
+  queue.push({ mv, events, stats });
+  void drain();
+}
+
+async function drain(): Promise<void> {
+  if (draining) return;
+  draining = true;
+  try {
+    while (queue.length) {
+      const prev = shown;
+      shown = queue.shift()!;
+      closeMenu();
+      render();
+      $('stage').inert = !!queue.length;
+      await Promise.race([playFx(prev, shown).catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 6000))]);
+    }
+  } finally {
+    draining = false;
+    $('stage').inert = false;
+  }
+  afterSettled();
+}
+
+const at = (uid: number) => document.querySelector<HTMLElement>(`.mc[data-uid="${uid}"]`);
+const SUMMON_KIND: Partial<Record<GameEvent['type'], SummonKind>> = {
+  normalSummoned: 'normal', specialSummoned: 'special', fusionSummoned: 'fusion', ritualSummoned: 'ritual', synchroSummoned: 'synchro', xyzSummoned: 'xyz',
+};
+
+async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
+  const pv: PlayerView | undefined = prev?.mv.view;
+  const vw = cur.mv.view;
+  if (pv && pv.turn !== vw.turn) await playTurnFx(vw.turnPlayer === ME ? 'me' : 'opp', { turn: vw.turn });
+  else if (pv && pv.phase !== vw.phase && vw.phase !== 'draw' && vw.phase !== 'standby') await playPhaseFx(PHASE_VI[vw.phase]);
+  const kinds = new Map<number, SummonKind>();
+  for (const e of cur.events) {
+    const k = e.card !== undefined ? SUMMON_KIND[e.type] : undefined;
+    if (k && (kinds.get(e.card!) ?? 'normal') === 'normal') kinds.set(e.card!, k);
+  }
+  for (const [uid, k] of kinds) {
+    const el = at(uid);
+    const d = defOf(uid);
+    if (!el) continue;
+    const kind = k === 'normal' && (d?.level ?? 0) >= 5 ? 'tribute' : k;
+    await playSummonFx(kind, el, inst(uid)?.faceUp && d ? { card: cardView(d) } : { cutIn: false });
+  }
+  for (const e of cur.events) {
+    if (e.type === 'activated' && e.card !== undefined) {
+      const el = at(e.card);
+      const d = defOf(e.card);
+      if (el) await playActivateFx(el, { type: d?.kind === 'trap' ? (d.subtype === 'counter' ? 'counter' : 'trap') : d?.kind === 'spell' ? (d.subtype === 'quickplay' ? 'quickplay' : 'spell') : 'monster' });
+    }
+    if (e.type === 'attackDeclared' && e.card !== undefined) {
+      const el = at(e.card);
+      const tgt = vw.attack?.target ?? null;
+      if (el) await playAttackFx(el, tgt !== null ? at(tgt) : null, { direct: tgt === null });
+    }
+    if ((e.type === 'battleDamage' || e.type === 'effectDamage') && e.amount && pv) {
+      const plate = $(`p-${e.player === ME ? 'me' : 'opp'}`);
+      await playDamageFx(plate, e.amount, { valueEl: plate.querySelector<HTMLElement>('.lp-val') ?? undefined, from: pv.players[e.player].lp, to: vw.players[e.player].lp });
+    }
+  }
+}
+
+/** Sau khi diễn xong: tự trả lời những gì không cần hỏi, mở prompt, hết ván thì hiện kết quả. */
+function afterSettled(): void {
+  if (!shown || queue.length) return;
+  const vw = v();
+  if (vw.winner !== null) return void showResult(vw.winner);
+  const acts = myActions();
+  if (!acts.length) return;
+  const pr = vw.prompt;
+  // chỉ còn "bỏ qua" (không có lá nào phản hồi được) hoặc xếp thứ tự trigger: tự trả lời
+  if (pr?.kind === 'priority' && acts.length === 1) return send(acts[0]!);
+  if (pr?.kind === 'triggerOrder') return send(acts[0]!);
+  if (pr?.player === ME) return openPrompt();
+  if (autoEndTurn === vw.turn) {
+    const next = acts.find((a) => a.type === 'nextPhase');
+    if (next) return void setTimeout(() => send(next), 120);
+  }
+  autoEndTurn = null;
+}
+
+function send(a: Action): void {
+  if (!match) return;
+  try {
+    match.submit(ME, a);
+  } catch (e) {
+    toast((e as Error).message);
+    console.warn('action bị từ chối:', a, e);
+  }
+}
+
+const myActions = (): Action[] => (shown && !queue.length ? shown.mv.actions : []);
+
+// ---------- menu hành động của lá ----------
+type Item = [label: string, run: () => void];
+const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+function actionsFor(uid: number): Item[] {
+  const acts = myActions();
+  if (v().prompt && v().prompt!.kind !== 'priority') return [];
+  const items: Item[] = [];
+  const d = defOf(uid);
+  const sums = acts.filter((a): a is Extract<Action, { type: 'normalSummon' | 'set' }> => (a.type === 'normalSummon' || a.type === 'set') && a.uid === uid);
+  for (const type of ['normalSummon', 'set'] as const) {
+    const opts = sums.filter((a) => a.type === type);
+    if (!opts.length) continue;
+    const n = opts[0]!.tributes.length;
+    const label = (type === 'normalSummon' ? 'Triệu hồi' : 'Úp') + (n ? ` (tế ${n})` : '');
+    items.push([label, () => (opts.length === 1 ? send(opts[0]!) : chooseTributes(uid, opts))]);
+  }
+  const effs = acts.filter((a): a is Extract<Action, { type: 'activate' }> => a.type === 'activate' && a.uid === uid);
+  for (const a of effs) items.push([effs.length > 1 ? `Kích hoạt (hiệu ứng ${a.effectIndex + 1})` : 'Kích hoạt', () => send(a)]);
+  for (const a of acts) {
+    if (a.type === 'setSpellTrap' && a.uid === uid) items.push(['Úp', () => send(a)]);
+    if (a.type === 'flipSummon' && a.uid === uid) items.push(['Lật lên', () => send(a)]);
+    if (a.type === 'changePosition' && a.uid === uid) items.push([`Đổi sang thế ${inst(uid)?.position === 'atk' ? 'thủ' : 'công'}`, () => send(a)]);
+    if (a.type === 'extraSummon' && a.uid === uid) items.push([`Triệu hồi ${a.method === 'synchro' ? 'Synchro' : 'Xyz'}`, () => send(a)]);
+  }
+  const atks = acts.filter((a): a is Extract<Action, { type: 'attack' }> => a.type === 'attack' && a.attacker === uid);
+  if (atks.length === 1 && atks[0]!.target === null) items.push(['Tấn công trực tiếp', () => send(atks[0]!)]);
+  else if (atks.length) items.push(['Tấn công', () => chooseAttack(uid, atks)]);
+  void d;
+  return items;
+}
+
+function openMenu(uid: number, anchor: HTMLElement): void {
+  const menu = $('menu');
+  const items = actionsFor(uid);
+  menu.replaceChildren();
+  if (!items.length) return void (menu.hidden = true);
+  for (const [label, run] of items) {
+    const b = h<HTMLButtonElement>(`<button></button>`);
+    b.textContent = label;
+    b.onclick = () => { closeMenu(); run(); };
+    menu.append(b);
+  }
+  menu.hidden = false;
+  const r = anchor.getBoundingClientRect();
+  const m = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
+  menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
+  menu.querySelector('button')?.focus({ preventScroll: true });
+}
+function closeMenu(): void {
+  $('menu').hidden = true;
+  selected = null;
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  if (!shown || t.closest('#menu, dialog, .phase-dial, .topbar, .log, .setup')) return;
+  $('phase-menu').hidden = true;
+  const pileEl = t.closest<HTMLElement>('[data-pile]');
+  if (pileEl) return openPile(pileEl.dataset.pile!);
+  const el = t.closest<HTMLElement>('.mc[data-uid]');
+  if (!el) {
+    closeMenu();
+    showDetail(null);
+    return render();
+  }
+  const uid = Number(el.dataset.uid);
+  selected = uid;
+  detailFor(uid);
+  render();
+  openMenu(uid, document.querySelector<HTMLElement>(`.mc[data-uid="${uid}"]`) ?? el);
+});
+
+// ---------- hộp thoại chọn ----------
+interface Opt { value: number; uid?: number; label?: string }
+interface Ask { title: string; desc: string; opts: Opt[]; min: number; max: number; onOk: (choice: number[]) => void; cancel?: string; onCancel?: () => void; okLabel?: string }
+
+function ask(q: Ask): void {
+  const dlg = $('choice') as HTMLDialogElement;
+  let chosen: number[] = [];
+  $('ch-title').textContent = q.title;
+  $('ch-desc').textContent = q.desc;
+  const ok = h<HTMLButtonElement>(`<button class="pbtn pbtn--ok"></button>`);
+  ok.textContent = q.okLabel ?? 'Xác nhận';
+  const sync = () => {
+    ok.disabled = chosen.length < q.min || chosen.length > q.max;
+    for (const el of $('ch-picks').children) el.classList.toggle('is-selected', chosen.includes(Number((el as HTMLElement).dataset.value)));
+  };
+  $('ch-picks').replaceChildren(
+    ...q.opts.map((o) => {
+      let el: HTMLElement;
+      if (o.uid !== undefined) {
+        const c = cardEl(o.uid, 'md', { position: 'atk', selected: false });
+        c.classList.remove('is-playable');
+        el = h(`<div class="pick-wrap"></div>`);
+        el.append(c);
+        if (o.label) el.append(h(`<small>${esc(o.label)}</small>`));
+      } else {
+        el = h(`<button class="pick-text"></button>`);
+        el.textContent = o.label ?? String(o.value);
+      }
+      el.dataset.value = String(o.value);
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        if (q.max === 1) chosen = [o.value];
+        else chosen = chosen.includes(o.value) ? chosen.filter((x) => x !== o.value) : [...chosen, o.value].slice(-q.max);
+        sync();
+        if (q.max === 1 && q.min === 1 && q.opts.length > 0 && o.uid === undefined) ok.click(); // chọn chữ: một chạm là xong
+      };
+      el.onmouseenter = () => o.uid !== undefined && detailFor(o.uid);
+      return el;
+    }),
+  );
+  const actions: HTMLElement[] = [];
+  if (q.cancel) {
+    const c = h<HTMLButtonElement>(`<button class="pbtn pbtn--ghost"></button>`);
+    c.textContent = q.cancel;
+    c.onclick = () => { dlg.close(); q.onCancel?.(); };
+    actions.push(c);
+  }
+  ok.onclick = () => { if (ok.disabled) return; dlg.close(); q.onOk(chosen); };
+  actions.push(ok);
+  $('ch-actions').replaceChildren(...actions);
+  if (q.min === 0) chosen = [];
+  sync();
+  if (!dlg.open) dlg.showModal();
+}
+($('choice') as HTMLDialogElement).addEventListener('cancel', (e) => e.preventDefault()); // Esc không đóng prompt bắt buộc
+
+function chooseTributes(uid: number, opts: Extract<Action, { type: 'normalSummon' | 'set' }>[]): void {
+  const n = opts[0]!.tributes.length;
+  const pool = [...new Set(opts.flatMap((a) => a.tributes))];
+  ask({
+    title: `Chọn ${n} quái để tế`, desc: `Tế để ${opts[0]!.type === 'set' ? 'úp' : 'triệu hồi'} "${defOf(uid)?.name}".`,
+    opts: pool.map((u) => ({ value: u, uid: u })), min: n, max: n, cancel: 'Huỷ',
+    onOk: (c) => { const a = opts.find((o) => sameSet(o.tributes, c)); if (a) send(a); },
+  });
+}
+
+function chooseAttack(uid: number, atks: Extract<Action, { type: 'attack' }>[]): void {
+  ask({
+    title: `Tấn công bằng "${defOf(uid)?.name}"`, desc: 'Chọn quái của bot làm mục tiêu.',
+    opts: atks.map((a) => (a.target === null ? { value: 0, label: 'Tấn công trực tiếp' } : { value: a.target, uid: a.target })),
+    min: 1, max: 1, cancel: 'Huỷ',
+    onOk: ([t]) => { const a = atks.find((x) => (x.target ?? 0) === t); if (a) send(a); },
+  });
+}
+
+const PROMPT_TITLE: Record<string, string> = {
+  target: 'Chọn mục tiêu', cost: 'Chọn lá trả giá', mode: 'Chọn hiệu ứng', discard: 'Bỏ bớt bài', attackTarget: 'Chọn mục tiêu tấn công',
+  replay: 'Mục tiêu thay đổi: tấn công lại?', tributes: 'Chọn quái để tế', fusionMonster: 'Chọn quái Fusion', ritualMonster: 'Chọn quái Nghi lễ',
+  materials: 'Chọn nguyên liệu', zone: 'Chọn ô', optionalTrigger: 'Dùng hiệu ứng?',
+};
+
+/** Mở hộp thoại cho prompt engine đang hỏi người chơi. */
+function openPrompt(): void {
+  const pr = v().prompt!;
+  const acts = myActions();
+  const top = v().chain[v().chain.length - 1];
+  const src = top ? defOf(top.uid) : null;
+  const respond = (choice: number[]) => send({ type: 'respond', promptId: pr.id, choice });
+  if (pr.kind === 'priority') {
+    const effs = acts.filter((a): a is Extract<Action, { type: 'activate' }> => a.type === 'activate');
+    const what = top ? `${who(top.controller)} vừa kích hoạt "${src?.name}".` : 'Bạn có thể phản hồi việc vừa xảy ra.';
+    return ask({
+      title: 'Xâu chuỗi?', desc: `${what} Chọn lá để kích hoạt, hoặc bỏ qua.`,
+      opts: effs.map((a, i) => ({ value: i, uid: a.uid, label: effs.filter((b) => b.uid === a.uid).length > 1 ? `Hiệu ứng ${a.effectIndex + 1}` : undefined })),
+      min: 1, max: 1, cancel: 'Bỏ qua', okLabel: 'Kích hoạt',
+      onCancel: () => send({ type: 'pass' }), onOk: ([i]) => send(effs[i!]!),
+    });
+  }
+  if (pr.kind === 'optionalTrigger') {
+    const t = v().pendingTriggers[pr.options[0]!];
+    return ask({
+      title: 'Dùng hiệu ứng?', desc: `Hiệu ứng của "${t ? defOf(t.uid)?.name : ''}" có thể kích hoạt.`,
+      opts: t ? [{ value: pr.options[0]!, uid: t.uid }] : [], min: 0, max: 1, cancel: 'Không', okLabel: 'Dùng',
+      onCancel: () => respond([]), onOk: () => respond([pr.options[0]!]),
+    });
+  }
+  const sets = (pr.context as { sets?: number[][] } | undefined)?.sets;
+  if (pr.kind === 'materials' && sets) {
+    return ask({
+      title: 'Chọn tổ hợp nguyên liệu', desc: 'Mỗi dòng là một tổ hợp hợp lệ.',
+      opts: sets.slice(0, 30).map((set, i) => ({ value: i, label: set.map((u) => defOf(u)?.name ?? '?').join(' + ') })),
+      min: 1, max: 1, onOk: ([i]) => respond(sets[i!]!),
+    });
+  }
+  const opts: Opt[] = pr.options.map((o) => {
+    if (pr.kind === 'mode') return { value: o, label: src?.effects[top!.effectIndex]?.modes?.[o]?.label ?? `Lựa chọn ${o + 1}` };
+    if (pr.kind === 'zone') return { value: o, label: o < 5 ? `Ô quái ${o + 1}` : `Ô Extra ${o - 4}` };
+    if (pr.kind === 'replay' && o === REPLAY_DIRECT) return { value: o, label: 'Tấn công trực tiếp' };
+    if (pr.kind === 'replay' && o === REPLAY_CANCEL) return { value: o, label: 'Huỷ tấn công' };
+    return { value: o, uid: o };
+  });
+  const range = pr.min === pr.max ? `${pr.min}` : `${pr.min}–${pr.max}`;
+  ask({
+    title: PROMPT_TITLE[pr.kind] ?? 'Chọn', desc: `${src && (pr.kind === 'target' || pr.kind === 'cost' || pr.kind === 'mode') ? `"${src.name}": ` : ''}chọn ${range}.`,
+    opts, min: pr.min, max: pr.max, onOk: respond,
+  });
+}
+
+// ---------- chi tiết lá ----------
+let hideTimer = 0;
+function showDetail(uid: number | null): void {
+  clearTimeout(hideTimer);
+  const det = $('detail');
+  const c = uid !== null ? inst(uid) : null;
+  const d = uid !== null ? defOf(uid) : null;
+  if (!c || !d || (!c.faceUp && c.controller !== ME)) return void (hideTimer = window.setTimeout(() => (det.hidden = true), 160));
+  det.hidden = false;
+  const cv = cardView(d);
+  const st = shown!.stats[uid!];
+  const stats = cv.kind !== 'monster' ? '' : `ATK ${st?.atk ?? cv.atk} · DEF ${st?.def ?? cv.def}`;
+  const info = h(`<div class="detail-info"><h4></h4><div class="detail-meta">${kindLabel(cv)}${stats ? ` · <b>${stats}</b>` : ''}</div><p class="detail-text"></p></div>`);
+  info.querySelector('h4')!.textContent = cv.name;
+  info.querySelector('.detail-text')!.textContent = cv.text ?? cv.flavor ?? '';
+  det.replaceChildren(renderCard(cv, { size: 'lg', atk: st?.atk }), info);
+}
+const detailFor = (uid: number) => showDetail(uid);
+document.addEventListener('mouseover', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-uid]');
+  if (el && shown) detailFor(Number(el.dataset.uid));
+  else if (selected === null && shown) showDetail(null);
+});
+
+function openPile(key: string): void {
+  const [p, kind] = key.split(':') as [string, 'gy' | 'banished' | 'deck' | 'extra'];
+  const pid = Number(p) as PlayerId;
+  const names = { gy: 'Mộ', banished: 'Vùng loại bỏ', deck: 'Bộ bài', extra: 'Extra Deck' };
+  $('pile-title').textContent = `${names[kind]} của ${pid === ME ? 'bạn' : 'bot'}`;
+  const list = v().players[pid][kind];
+  const visible = list.filter((u) => inst(u));
+  $('pile-grid').replaceChildren(
+    ...(visible.length
+      ? visible.map((u) => {
+          const el = cardEl(u, 'md');
+          const items = pid === ME ? actionsFor(u) : [];
+          if (items.length) el.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); items[0]![1](); };
+          return el;
+        })
+      : [h(`<p>${list.length ? `${list.length} lá, không xem được.` : 'Trống.'}</p>`)]),
+  );
+  ($('prompt-pile') as HTMLDialogElement).showModal();
+}
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.onclick = () => b.closest('dialog')!.close();
+
+// ---------- nút pha ----------
+$('phase-btn').onclick = () => {
+  const acts = myActions();
+  const next = acts.find((a) => a.type === 'nextPhase');
+  if (!next) return toast(v().turnPlayer === BOT ? 'Đang là lượt của bot.' : 'Đang chờ, chưa chuyển pha được.');
+  const m = $('phase-menu');
+  m.hidden = !m.hidden;
+  if (m.hidden) return;
+  const order: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
+  const nextName = PHASE_VI[order[order.indexOf(v().phase) + 1] ?? 'end'];
+  const b1 = h<HTMLButtonElement>(`<button>Sang pha ${nextName}</button>`);
+  b1.onclick = () => { m.hidden = true; send(next); };
+  const b2 = h<HTMLButtonElement>(`<button>Kết thúc lượt</button>`);
+  b2.onclick = () => { m.hidden = true; autoEndTurn = v().turn; send(next); };
+  m.replaceChildren(...(v().phase === 'end' ? [] : [b1]), b2);
+};
+
+let toastTimer = 0;
+function toast(msg: string): void {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.remove('is-on');
+  void t.offsetWidth;
+  t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => t.classList.remove('is-on'), 2400);
+}
+
+$('log-btn').onclick = () => ($('log').hidden = !$('log').hidden);
+document.querySelector('[data-close-log]')!.addEventListener('click', () => ($('log').hidden = true));
+$('quit-btn').onclick = () => { if (!match || v().winner !== null || confirm('Bỏ trận này và chọn lại bộ bài?')) backToSetup(); };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { closeMenu(); $('phase-menu').hidden = true; $('log').hidden = true; showDetail(null); if (shown) render(); }
+  const t = e.target as HTMLElement;
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-uid], [data-pile]')) { e.preventDefault(); t.click(); }
+});
+
+// ---------- kết quả ----------
+async function showResult(winner: PlayerId | 'draw'): Promise<void> {
+  if (resultShown) return;
+  resultShown = true;
+  const res = winner === 'draw' ? 'draw' : winner === ME ? 'win' : 'lose';
+  const el = await playResultFx(res);
+  const box = h(`<div class="result-actions"><p></p><button class="btn btn--primary">Chơi lại</button><button class="btn">Đổi bộ bài</button></div>`);
+  box.querySelector('p')!.textContent = res === 'win' ? 'Bạn thắng bot!' : res === 'lose' ? 'Bot thắng. Gỡ lại không?' : 'Hoà.';
+  const [again, change] = box.querySelectorAll('button');
+  again!.onclick = () => { el.remove(); start(); };
+  change!.onclick = () => { el.remove(); backToSetup(); };
+  el.append(box);
+}
+
+// ---------- chọn bộ & vào trận ----------
+function renderSetup(): void {
+  for (const [id, get, set] of [['pick-me', () => deckMe, (x: string) => (deckMe = x)], ['pick-bot', () => deckBot, (x: string) => (deckBot = x)]] as const) {
+    $(id).replaceChildren(
+      ...DECKS.map((d) => {
+        const b = h<HTMLButtonElement>(`<button class="deck-opt${get() === d.id ? ' is-on' : ''}" aria-pressed="${get() === d.id}"></button>`);
+        const face = CARD_DB[d.list.main.find((x) => CARD_DB[x]!.kind === 'monster')!]!;
+        b.append(renderCard(cardView(face), { size: 'sm' }), h(`<b>${d.name}</b>`));
+        b.onclick = () => { set(d.id); renderSetup(); };
+        return b;
+      }),
+    );
+  }
+}
+
+function start(): void {
+  match?.dispose();
+  queue.length = 0;
+  shown = null;
+  logLen = 0;
+  resultShown = false;
+  autoEndTurn = null;
+  $('setup').hidden = true;
+  const decks = [DECKS.find((d) => d.id === deckMe)!.list, DECKS.find((d) => d.id === deckBot)!.list] as const;
+  match = createMatch({ decks: [decks[0], decks[1]], seed: Date.now() % 2147483647, players: [{ kind: 'local' }, { kind: 'bot' }], botDelayMs: BOT_DELAY });
+  void playDuelStartFx({ me: 'Bạn', opp: 'Bot' });
+  match.subscribe(ME, onUpdate);
+}
+
+function backToSetup(): void {
+  match?.dispose();
+  match = null;
+  shown = null;
+  queue.length = 0;
+  ($('choice') as HTMLDialogElement).close();
+  $('setup').hidden = false;
+  renderSetup();
+}
+
+$('start').onclick = start;
+renderSetup();
