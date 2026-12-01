@@ -709,6 +709,8 @@ Tên lá và cột "Meme gốc" không đổi. Registry đổi hệ của 26 lá
 - **MN12 và MC12 Bàn Chế Tạo** (mức thấp, giữ được): vế Dung hợp từ tay hoặc sân, 3 Khoáng thay 1 nguyên liệu, gần như trùng chữ. Chấp nhận là lá Dung hợp dự phòng cùng hệ: MC12 là Phép Sân giữ Khoáng và dùng lặp mỗi lượt, còn MN12 là Phép Thường dùng một lần, kèm thưởng khi gọi Ghast Khóc.
 - **MN11 và MX8** (mức thấp): cùng khuôn "1 lần/lượt, đối thủ kích hoạt thì được counter".
 
+**Tên NG8 "Thắng Ngọt Sybau": đã chốt giữ.** Theo phiên card-expansion chuyển lại ngày 2026-12-01, người dùng quyết giữ tên này. Lưu ý về nghĩa của "sybau" đã nêu ở lượt 31.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.
