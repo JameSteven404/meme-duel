@@ -188,6 +188,28 @@ So từng dòng bằng script: không lá nào đổi tên, meme gốc hay hệ 
 
 **Hai chỗ lệch báo balance ở lượt 4:** đã sửa ở ff5e61c (card-list-v1.md trỏ đúng expansion-03; docs/balance không còn thấy tên cũ khi tìm 3 tên mẫu).
 
+## Đóng cặp 40 (commit 20d4d5b)
+
+RP2 đã đổi đúng đề xuất: **đóng cặp 40.** CP9 thêm trần "tối đa 2 lá" (54fd704): không tạo trùng mới.
+
+## Lượt 6 — expansion-03 §3b (RP4–RP10, 9c04b86) và expansion-04.md (40 lá, 6ede5f2)
+
+So với toàn kho, tổng 402 lá, 402 id khác nhau. Script: không có tên mới trùng y hệt; "Tập Hợp!" (CP35) nằm trong "Tập hợp anh em" (AE-11). Không thấy meme gốc nào dùng lại cụm đã khoá. Có 8 cặp, đều thuộc phiên card-expansion (3 cao, 5 vừa). Đề xuất hiệu ứng chưa được chấm sức mạnh.
+
+| # | Lá A (giữ) | Lá B | Kiểu | Đề xuất cho lá B | Mức | Phiên sở hữu |
+|---|---|---|---|---|---|---|
+| 41 | AE-06 Hội chị em bạn dì | RP4 Bảnh Ơi | c (y hệt: quái Hội AE khác +200 ATK; cùng 4 sao) | Khi được triệu hồi thường: 1 quái Hội AE khác của bạn thành 4 sao tới hết lượt | cao | card-expansion |
+| 42 | TL-09 Đen thôi đỏ quên đi | CP33 Kẹo Đường Dalgona | c (trung lập, tung xu: ngửa bốc 2, sấp bị thiệt bài) | Tuyên bố Quái, Phép hoặc Bẫy rồi lật lá trên cùng bộ: đúng thì thêm lên tay; sai thì xáo vào bộ và mất 500 LP | cao | card-expansion |
+| 43 | AE-11 Tập hợp anh em | CP35 Tập Hợp! | a, b, c (cùng ý "tập hợp", gọi tối đa 2 quái Hội AE từ tay) | Đổi tên "Avengers, Tập Kết!"; thêm tối đa 2 quái Hội AE khác tên từ mộ lên tay | cao | card-expansion |
+| 44 | PN11 Vua Lì Đòn | CP34 "Tôi Có Thể Làm Cả Ngày" | c (cùng hệ: trụ qua đòn tấn công rồi mạnh lên) | Khi LP bạn thấp hơn đối thủ: lá này +ATK bằng nửa chênh lệch LP, tối đa 1000 | vừa | card-expansion |
+| 45 | AH-06 Khum quan tâm | RP9 Cười Mỉm Và Im Lặng | c (cùng hệ, miễn nhiễm hiệu ứng chọn mục tiêu). Ngoài ra câu chữ RP9 tự mâu thuẫn: miễn hiệu ứng chọn mục tiêu nhưng lại phản ứng khi bị chọn | Bỏ vế miễn nhiễm. 1 lần/lượt, khi đối thủ chọn lá này làm mục tiêu hiệu ứng: đổi nó sang thế thủ và bạn bốc 1 lá | vừa | card-expansion |
+| 46 | Q4 To be continued | CP47 Vài Tiếng Sau… | c (kết thúc Battle Phase, cùng kiểu meme chuyển cảnh; CP47 dễ dùng hơn, không giới hạn 1 lần/trận) | Chọn 1 lá có counter hoặc thời hạn: đặt thêm 2 counter, hoặc cho nó hết hạn ngay | vừa | card-expansion |
+| 47 | CP3 Trí Tưởng Tượng | CP24 Ảnh Phân Thân | c (chọn quái của mình, tạo token sao chép; với Xyz thì CP24 hơn hẳn) | Chọn 1 Token của bạn: tới hết lượt, nó mang tên và sao của 1 quái Hội AE khác của bạn | vừa | card-expansion |
+| 48 | RP6 Bugatti Màu Gì? | DO6 Xeko Khoe Đồ Chơi Mới | c (đều khoe: cho đối thủ xem 1 lá trên tay rồi bốc 1) | Đổi vế triệu hồi của DO6: bạn có thể triệu hồi đặc biệt "Của Mày Là Của Tao" từ tay | vừa | card-expansion |
+
+**Chấp nhận được (mức thấp):** RP8 (đổi tên tạm, không lá nào giống); CP26 với PN4 và BR-10 (khoá tấn công); CP31 với N19 và CQ1 (Hội AE đã có nhiều lá tạo token, không nên thêm); CP38 với CP35; CP36 với TT-18 và PN29 (cùng cái tát, khác meme); CP22 với AH-01 và PN21 (soi lá úp); DO5 với LK-13; DO9 với TL-04 (bốc 2 bỏ lại 1, không giới hạn số bản trong bộ: balance nên xem vì bộ Bị Phong Ấn hưởng lợi); CP32 với PN26; RP10 với SV-20 và N10; DO3 với PN5.
+**Ghi chú ngoài phạm vi lọc trùng:** lượt này chỉ kiểm trùng; không đánh giá rủi ro pháp lý hay bôi nhọ của các lá dùng ảnh người thật.
+
 ## Đã gửi đề xuất
 
 Gửi ngày 2026-12-01 bằng SendMessage. Cả hai tin đang nằm trong hàng đợi vì phiên nhận đang chạy dở lượt; chưa xác nhận đã đọc.

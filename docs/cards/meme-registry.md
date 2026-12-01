@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31) và `expansion-03.md` (32 lá: BR-21…BR-26, BR-E6, CP, RP, CQ), tổng 355 lá.
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (165 lá) `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1) và `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), tổng 402 lá. Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -394,3 +394,50 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Bữa tối "sang chảnh" tại Fyre Festival (2017) hoá ra là bánh mì kẹp phô mai [S14]. Lá cười tình huống "kỳ vọng vs thực tế", không chế giễu người bị lừa. Người tổ chức đã lãnh án vì gian lận; lá không nhắc tới người này. | RP2 | Bánh Mì Kẹp Phô Mai Lễ Hội VIP | Toang | expansion-03.md |
 | Meme "Lonely Pablo" (cảnh trong một phim truyền hình: nhân vật ngồi chờ, buồn chán). Chỉ lấy cảm giác "chờ mà không ai tới", không nhắc tới tội phạm ma tuý. [KĐ] | RP3 | Ngồi Chờ Một Mình | Ai Hỏi | expansion-03.md |
 | Slang "concert quốc gia" của giới trẻ 2025 chỉ các sự kiện quy mô cực lớn, hàng chục nghìn khán giả [S15][S16] | CQ1 | Concert quốc gia | Hội AE | expansion-03.md |
+| Trend gọi nhau là "bảnh" của giới trẻ, gắn với tên Khá Bảnh [S17][S18]. **Ảnh:** ảnh đời thường đeo kính đen, cười tươi. **Không** dùng clip "múa quạt". | RP4 | Bảnh Ơi | Hội AE | expansion-03.md |
+| Video nồi cháo thả nguyên con gà chưa vặt lông (2020) [S19]. **Ảnh:** khoảnh khắc nồi cháo có con gà nguyên lông. Người làm video bị **phạt hành chính** (không phải án hình sự); lá chỉ cười món ăn thất bại. | RP5 | Cháo Gà Nguyên Lông | Toang | expansion-03.md |
+| Màn khoe 33 chiếc xe trên mạng xã hội (12/2022) và câu trả lời viral của một nhà hoạt động trẻ [KĐ]. **Ảnh:** ảnh khoe xe. Lá chỉ cười việc khoe của, không nhắc tới các cáo buộc hình sự của người này. | RP6 | Bugatti Màu Gì? | Tổng Tài | expansion-03.md |
+| Meme "hot felon" (2014), ảnh chân dung mắt xanh viral [KĐ]. **Ảnh:** chính ảnh chân dung đó. Lá chỉ đùa về ngoại hình, không nhắc tới vụ án. Người này sau đó làm người mẫu. | RP7 | Ảnh Thẻ Đẹp Trai Nhất Đồn | Trung lập | expansion-03.md |
+| Meme giọng trầm "giả" của một nữ CEO công nghệ (2019) [S20]. **Ảnh:** ảnh mặc áo cổ lọ đen phát biểu. Lá chỉ đùa về giọng nói, không nhắc tới vụ gian lận. | RP8 | Giọng Trầm Bất Thường | Cà Khịa | expansion-03.md |
+| Loạt ảnh cười mỉm tại buổi điều trần Quốc hội Mỹ (02/2016) [S21]. **Ảnh:** khoảnh khắc cười mỉm trước micro. Không nhắc tới vụ án. | RP9 | Cười Mỉm Và Im Lặng | Ai Hỏi | expansion-03.md |
+| Câu "Sell me this pen", nổi tiếng qua một phim điện ảnh (2013) và các buổi dạy bán hàng của người được dựng thành phim [KĐ]. **Ảnh:** cảnh cầm cây bút trong phim. Lá đùa kỹ năng chào hàng, không nhắc tới vụ án. | RP10 | Bán Cho Tôi Cây Bút Này | Tổng Tài | expansion-03.md |
+| Câu Nobita mếu máo gọi Doraemon mỗi khi gặp chuyện [KĐ] | DO1 | "Doraemon Ơi!" | Túi Thần Kỳ | expansion-04.md |
+| Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ] | DO2 | Doraemon Lục Túi | Túi Thần Kỳ | expansion-04.md |
+| "Kỷ lục" ngủ 0,93 giây của Nobita [KĐ] | DO3 | Nobita Ngủ Trong 0,93 Giây | Túi Thần Kỳ | expansion-04.md |
+| Câu cửa miệng của Chaien: "Của mày là của tao, của tao vẫn là của tao" [KĐ] | DO4 | "Của Mày Là Của Tao" | Túi Thần Kỳ | expansion-04.md |
+| Chaien hát dở tới mức cả xóm ngất [KĐ] | DO5 | Buổi Hoà Nhạc Của Chaien | Túi Thần Kỳ | expansion-04.md |
+| Xeko khoe đồ, núp sau Chaien [KĐ] | DO6 | Xeko Khoe Đồ Chơi Mới | Túi Thần Kỳ | expansion-04.md |
+| Bảo bối "Cánh cửa thần kỳ" [KĐ] | DO7 | Cánh Cửa Thần Kỳ | Túi Thần Kỳ | expansion-04.md |
+| Bảo bối "Chong chóng tre" [KĐ] | DO8 | Chong Chóng Tre | Túi Thần Kỳ | expansion-04.md |
+| Bảo bối "Bánh mì trí nhớ", dùng để học bài [KĐ] | DO9 | Bánh Mì Trí Nhớ | Túi Thần Kỳ | expansion-04.md |
+| Cỗ máy thời gian trong ngăn kéo bàn học [KĐ] | DO10 | Cỗ Máy Thời Gian | Túi Thần Kỳ | expansion-04.md |
+| Bảo bối "Đèn pin thu nhỏ" [KĐ] | DO11 | Đèn Pin Thu Nhỏ | Túi Thần Kỳ | expansion-04.md |
+| Doraemon mê bánh rán (dorayaki) [KĐ] | DO12 | Bánh Rán | Túi Thần Kỳ | expansion-04.md |
+| Nhóm bạn Nobita, Chaien, Xeko… [KĐ] | DO-E1 | Nhóm Bạn Phố Nobita | Túi Thần Kỳ | expansion-04.md |
+| Câu "Chân lý chỉ có một!" (Thám tử lừng danh Conan) [KĐ] | CP22 | Chân Lý Chỉ Có Một | Ai Hỏi | expansion-04.md |
+| Meme "Conan đi đâu cũng có án" [KĐ] | CP23 | Thần Chết Học Sinh Tiểu Học | Toang | expansion-04.md |
+| "Kage Bunshin" (Naruto) [KĐ] | CP24 | Ảnh Phân Thân | Hội AE | expansion-04.md |
+| "Naruto run" [KĐ] | CP25 | Chạy Kiểu Naruto | Trung lập | expansion-04.md |
+| Meme "Talk no Jutsu" (Naruto) [KĐ] | CP26 | Thuật Thuyết Giáo | Cà Khịa | expansion-04.md |
+| "Fusion dance" (Dragon Ball) [KĐ] | CP27 | Điệu Nhảy Hợp Thể | Trung lập | expansion-04.md |
+| "Senzu bean" (Dragon Ball) [KĐ] | CP28 | Đậu Thần | Trung lập | expansion-04.md |
+| Meme Zoro lạc đường (One Piece) [KĐ] | CP29 | Kiếm Sĩ Lạc Đường | Trung lập | expansion-04.md |
+| Cảnh Mr. Bean liếc bài thi của bạn [KĐ] | CP30 | Mr. Bean Chép Bài | Sinh Viên | expansion-04.md |
+| Minions la "Banana!" [KĐ] | CP31 | Banana! | Hội AE | expansion-04.md |
+| Trò "Đèn đỏ đèn xanh" (Squid Game) [KĐ] | CP32 | Đèn Đỏ Đèn Xanh | Trung lập | expansion-04.md |
+| Trò tách kẹo đường (Squid Game) [KĐ] | CP33 | Kẹo Đường Dalgona | Trung lập | expansion-04.md |
+| "I can do this all day" (Captain America) [KĐ] | CP34 | "Tôi Có Thể Làm Cả Ngày" | Lật Kèo | expansion-04.md |
+| "Avengers, assemble!" [KĐ] | CP35 | Tập Hợp! | Hội AE | expansion-04.md |
+| Meme "Batman slapping Robin" [KĐ] | CP36 | Cú Tát Của Người Dơi | Cà Khịa | expansion-04.md |
+| "We live in a society" (meme Joker) [KĐ] | CP37 | Chúng Ta Sống Trong Một Xã Hội | Toang | expansion-04.md |
+| "I choose you!" (Pokémon) [KĐ] | CP38 | Ta Chọn Ngươi! | Trung lập | expansion-04.md |
+| Psyduck ôm đầu (Pokémon) [KĐ] | CP39 | Vịt Đau Đầu | Toang | expansion-04.md |
+| Team Rocket "blasting off again" (Pokémon) [KĐ] | CP40 | Lại Thất Bại Rồi! | Toang | expansion-04.md |
+| "Luigi death stare" [KĐ] | CP41 | Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước | Ai Hỏi | expansion-04.md |
+| "Nah, I'd win", Jujutsu Kaisen chương 221 [S1] | CP42 | "Nah, I'd Win" | Lật Kèo | expansion-04.md |
+| "Domain Expansion" (Jujutsu Kaisen) [S1] | CP43 | Bành Trướng Lãnh Địa | Trung lập | expansion-04.md |
+| Homer lùi vào bụi cây (The Simpsons) [KĐ] | CP44 | Lùi Vào Bụi Cây | Ai Hỏi | expansion-04.md |
+| Câu cửa miệng của Rick (Rick and Morty), nghĩa là "tôi đang rất đau khổ" [KĐ] | CP45 | Wubba Lubba Dub Dub | Toang | expansion-04.md |
+| Meme "Tuxedo Winnie the Pooh" [KĐ]. *Chỉ dùng bản "bình thường vs sang chảnh"; không dùng các biến thể chính trị.* | CP46 | Gấu Mặc Vest | Tổng Tài | expansion-04.md |
+| Thẻ chuyển cảnh "A few hours later…" (SpongeBob) [KĐ] | CP47 | Vài Tiếng Sau… | Trung lập | expansion-04.md |
+| Creeper "Aw man" (Minecraft) [KĐ] | CP48 | Ôi Không… | Trung lập | expansion-04.md |
