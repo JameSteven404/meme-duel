@@ -434,10 +434,10 @@ sec('Mở rộng 09 — Vocaloid');
 m('VC1', 'Miku Xoay Hành Lá', 4, 1400, 1200, [P.pend(), rep(NH(1), 2), rep(P.search(1), 0.8)], { note: 'Đã áp ATK 1400.' });
 s('VC2', 'Ievan Polkka', 'spell', 'continuous', [rep(NH(1), 3), P.x('đổi 4 Nhịp lấy 1 quái từ tay/Extra', 100)]);
 s('VC3', '1, 2, 3, Miku Miku Beam!!!', 'spell', 'quickplay', [rep(P.destroy(1), 0.8, 'cần lá Miku, ATK không cao hơn'), P.x('tuỳ chọn: bỏ 3 Nhịp phá thêm 1', 100)], { note: '+20%: Phép Nhanh phá quái có điều kiện; chấp nhận.' });
-m('VC4', 'Kagamine Rin', 3, 1000, 800, [P.pend(), P.atkTeam(200), P.search(1)], { text: 'Đã áp 1000/800; vẫn +16% (thân + Scale + tìm Len). DEF 800 → 600.', def: 600 });
+m('VC4', 'Kagamine Rin', 3, 1000, 800, [P.pend(), P.atkTeam(200), P.search(1)], { pending: false, text: 'Đã áp ở 18654c9: Đã áp 1000/800; vẫn +16% (thân + Scale + tìm Len). DEF 800 → 600.', def: 600 });
 m('VC5', 'Kagamine Len', 3, 1000, 800, [P.pend(), rep(NH(1), 1.5), rep(P.x('Rin + Len không chết do chiến đấu', 400), 0.7)], { note: 'Đã áp DEF 800.' });
 s('VC6', 'Xe Lu Song Sinh', 'spell', 'normal', [rep(P.x('phá mọi quái thế thủ đối thủ (~1.5)', 825), 0.5, 'cần cả Rin lẫn Len'), P.x('Rin, Len không tấn công lượt này', -50), P.x('tag chéo jojo', 50)],
-  { text: 'Bản mới (đổi tên, tag `jojo`, Rin/Len không tấn công lượt đó) còn −17%. Chỉ cần điều khiển "Kagamine Rin" **hoặc** "Kagamine Len".', p: [rep(P.x('phá mọi quái thế thủ đối thủ (~1.5)', 825), 0.65, 'cần Rin hoặc Len'), P.x('Rin, Len không tấn công lượt này', -50), P.x('tag chéo jojo', 50)] });
+  { pending: false, text: 'Đã áp ở 18654c9: Bản mới (đổi tên, tag `jojo`, Rin/Len không tấn công lượt đó) còn −17%. Chỉ cần điều khiển "Kagamine Rin" **hoặc** "Kagamine Len".', p: [rep(P.x('phá mọi quái thế thủ đối thủ (~1.5)', 825), 0.65, 'cần Rin hoặc Len'), P.x('Rin, Len không tấn công lượt này', -50), P.x('tag chéo jojo', 50)] });
 m('VC7', 'Luka Vác Cá Ngừ', 5, 1800, 1500, [P.pend(), rep(P.x('Pendulum Summon thêm 1 quái ≤4 sao từ mộ', 300), 1.5), P.pierce()], { note: 'Đã áp.' });
 m('VC8', 'KAITO Và Que Kem', 4, 1400, 1200, [P.pend(), P.x('hồi 300 khi dùng lá do-ngot', 25), P.search(1), P.x('tag chéo', 100)], { note: 'Đã áp 1400/1200.' });
 m('VC9', 'MEIKO Chị Cả', 6, 2200, 1800, [P.pend(), rep(P.atkTeam(300), 0.5), rep(P.x('triệu hồi thường không cần tế', 500), 0.6)]);
@@ -554,7 +554,7 @@ s('JJ15', 'Toki wo Tomare', 'spell', 'normal', [rep(P.x('đối thủ không ph�
 s('JJ16', 'ROAD ROLLER DA!', 'spell', 'normal', [rep(P.destroy(1), 0.7, 'cần người dùng đang mang Stand')], { note: 'Đã áp: phiên JoJo giữ điều kiện "người dùng mang Stand" (chặt hơn đề xuất "có quái jojo") và bỏ vế 500 sát thương. Hơi yếu (−23%), chấp nhận vì không thể bị vô hiệu sau Toki wo Tomare.' });
 s('JJ17', 'JoJo Pose', 'spell', 'quickplay', [P.x('1 quái không bị chọn làm mục tiêu 1 lượt', 300), GO(1), rep(P.atkTurn(500), 0.3, 'có Pillar Men')], { note: 'Đã áp: bỏ vế miễn phá; bản mới thêm +500 ATK khi có JJ20.' });
 s('JJ18', 'Giorno\'s Theme', 'spell', 'continuous', [rep(P.destroy(1), 1.4)],
-  { text: 'Đã áp 1 lần/lượt; vẫn +18% (phá chắc chắn mỗi lượt, cả lượt bạn tấn công). Chỉ khi quái của đối thủ **tấn công** người dùng của bạn.', p: [rep(P.destroy(1), 1.1, 'chỉ khi bị tấn công')] });
+  { pending: false, text: 'Đã áp ở 29fecfe: Đã áp 1 lần/lượt; vẫn +18% (phá chắc chắn mỗi lượt, cả lượt bạn tấn công). Chỉ khi quái của đối thủ **tấn công** người dùng của bạn.', p: [rep(P.destroy(1), 1.1, 'chỉ khi bị tấn công')] });
 s('JJ19', 'Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không?', 'trap', 'normal', [P.x('quái tấn công −100/lá mộ đối thủ (tối đa −1500)', 450)], { note: 'Hơi yếu (−18%); giữ.' });
 m('JJ20', 'Pillar Men Thức Giấc', 8, 2700, 2000, [P.x('tự gọi: tế 1 + bỏ 3 ゴ', 50), rep(P.atkTurn(300), 3)]);
 s('JJ21', 'Roundabout', 'spell', 'quickplay', [rep(P.x('tìm "To be continued" / 2 ゴ + bốc 1', 450), 0.7, 'khi đang thua')], { note: 'Lá nối hệ (−27%); giữ.' });
@@ -584,7 +584,7 @@ m('CW8', 'Kurimanju "Puhaa!"', 4, 1200, 1600, [rep(P.heal(600), 2), P.x('2 tag c
 m('CW9', 'Shisa Làm Thêm Ở Tiệm Ramen', 3, 1000, 1400, [rep(P.x('bỏ 2 Cỏ: tìm 1 Phép', 150), 1.5)]);
 m('CW10', 'Kani', 1, 300, 300, [P.x('tính là 2 nguyên liệu Link', 350)], { note: 'Đã áp 300/300. +14% vì ngân sách 1 sao nhỏ.' });
 m('CW11', 'Áo Giáp Lao Động', 4, 1500, 1400, [rep(P.draw(1), 1.4, 'mỗi lượt có đặt Cỏ (Nhổ Cỏ)')], { note: 'Đã áp DEF 1400.' });
-m('CW12', 'Kimera', 4, 1800, 0, [P.x('gửi mồi 1800 ATK sang đối thủ (chỉ làm bia)', -200), rep(P.draw(2), 0.6, 'bị quái Chiikawa phá trong chiến đấu')], { text: 'Đã áp khoá sân đối thủ; còn −17%. Bốc 2 khi bị phá bởi chiến đấu **hoặc hiệu ứng** của lá Chiikawa.', p: [P.x('gửi mồi 1800 ATK sang đối thủ (chỉ làm bia)', -200), rep(P.draw(2), 0.75, 'bị lá Chiikawa phá')] });
+m('CW12', 'Kimera', 4, 1800, 0, [P.x('gửi mồi 1800 ATK sang đối thủ (chỉ làm bia)', -200), rep(P.draw(2), 0.6, 'bị quái Chiikawa phá trong chiến đấu')], { pending: false, text: 'Đã áp ở 18654c9: Đã áp khoá sân đối thủ; còn −17%. Bốc 2 khi bị phá bởi chiến đấu **hoặc hiệu ứng** của lá Chiikawa.', p: [P.x('gửi mồi 1800 ATK sang đối thủ (chỉ làm bia)', -200), rep(P.draw(2), 0.75, 'bị lá Chiikawa phá')] });
 s('CW13', 'Nhổ Cỏ', 'spell', 'continuous', [rep(CO(1), 3.9, '1–2 Cỏ mỗi lượt'), P.x('đổi 3 Cỏ lấy 1 quái', 50)]);
 s('CW14', 'Kỳ Thi Thảo Phạt Cấp 5', 'spell', 'field', [P.atkTeam(300), P.x('thắng quái mạnh hơn: 2 Cỏ hoặc bốc 1', 400)], { note: 'Đã áp +300.' });
 s('CW15', 'Cây Chĩa Sasumata', 'spell', 'equip', [P.atkSelf(500), rep(P.atkSelf(400), 0.5, 'thêm +400 cho quái ≤2 sao')], { note: 'Đã áp +500/+900.' });
@@ -622,11 +622,11 @@ m('PJ14', 'Miku Sekai Sân Khấu', 3, 1000, 600, [P.ssHand(), P.x('đổi mục
 m('PJ15', 'Miku Sekai Đường Phố', 3, 1200, 800, [P.atkTurn(500), rep(P.atkTurn(500), 0.5, 'Full Combo: +1000'), P.x('tag vocaloid', 100)]);
 m('PJ16', 'KAITO Sekai Xứ Sở Diệu Kỳ', 2, 500, 500, [rep(P.heal(500), 1.5), P.recover(1), P.x('tag vocaloid', 100)], { note: 'Đã áp 500/500.' });
 m('PJ17', 'Miku Sekai Trống Rỗng', 1, 200, 200, [P.x('từ mộ: loại bỏ + tìm 1 Phép Sekai', 400), P.x('tag vocaloid', 100)], { note: 'Đã áp 200/200.' });
-s('PJ18', 'Live! Cả Unit Lên Sân Khấu', 'spell', 'normal', [rep(P.x('gọi tới 2 quái (1 Virtual Singer từ bộ)', 950), 0.7), P.x('Extra chỉ ra Synchro Sekai', -65)], { text: 'Đã áp tối đa 2 quái + 1 lá/lượt + khoá Extra; vẫn +20%, là lá trụ mọi bộ Sekai phải chạy. Giới hạn 2 bản/bộ.' });
+s('PJ18', 'Live! Cả Unit Lên Sân Khấu', 'spell', 'normal', [rep(P.x('gọi tới 2 quái (1 Virtual Singer từ bộ)', 950), 0.7), P.x('Extra chỉ ra Synchro Sekai', -65)], { pending: false, text: 'Đã áp ở 18654c9: Đã áp tối đa 2 quái + 1 lá/lượt + khoá Extra; vẫn +20%, là lá trụ mọi bộ Sekai phải chạy. Giới hạn 2 bản/bộ.' });
 s('PJ19', 'Event: Cày Rank Xuyên Đêm', 'spell', 'field', [CB11(6, 60), P.atkTeam(300), P.x('bỏ 7 Combo: bốc 2 (đổi ngang)', 0)], { note: 'Máy Combo của hệ; Combo tính nửa giá vì đã tính ở lá tiêu Combo.' });
 s('PJ20', 'Gacha Lệch', 'spell', 'normal', [P.pay(1000), P.x('lật 3: lấy mọi quái Sekai (~1.5), không có thì bốc 1', 735)]);
 s('PJ21', 'Rớt Combo Ở Nốt Cuối', 'trap', 'normal', [rep(P.burn(600), 0.5, '400/mắt xích của đối thủ (~1.5), chuỗi ≥2')],
-  { text: 'Đã áp ngưỡng 2 mắt xích (giờ 400 LP mỗi mắt xích đối thủ thêm); vẫn −67%. 400 → 800 LP mỗi mắt xích.', p: [rep(P.burn(1200), 0.5)], note: 'Vẫn −35%: lá tech khắc bộ nối chuỗi.' });
+  { pending: false, text: 'Đã áp ở 18654c9: Đã áp ngưỡng 2 mắt xích (giờ 400 LP mỗi mắt xích đối thủ thêm); vẫn −67%. 400 → 800 LP mỗi mắt xích.', p: [rep(P.burn(1200), 0.5)], note: 'Vẫn −35%: lá tech khắc bộ nối chuỗi.' });
 s('PJ22', 'All Perfect!', 'spell', 'quickplay', [rep(P.x('3 Combo = phá 1 lá, tối đa 2', 740), 0.7)], { note: 'Đã áp.' });
 s('PJ23', 'Chơi Ngón Cái Hay Ngón Trỏ?', 'spell', 'quickplay', [P.x('ngón cái: 1 Combo +300 / ngón trỏ: đánh thêm 1 lần', 400)]);
 // expansion-11 đợt 2 (PJ24–PJ31)
@@ -868,7 +868,7 @@ m('GI14', 'Diluc Chủ Tửu Trang', 5, 2200, 1400, [P.x('trả 1000 thay vật 
 m('GI15', 'Klee Ném Bom Nảy Nảy', 3, 1300, 800, [P.burn(300), P.x('đặt Dấu Hỏa', 100)]);
 m('GI16', 'Long Qiqi Đến Phá 50/50 Của Bạn', 4, 1200, 1800, [rep(P.ssDeck(), 0.5, 'khi Cầu Nguyện lật trượt'), rep(P.discardSelf(1), 0.8, 'rời sân: bỏ 1 lá ngẫu nhiên')]);
 m('GI17', 'Hilichurl', 2, 800, 600, [rep(P.ssHand(), 0.5), P.x('tag chéo', 100), P.x('tính là 4 sao cho Xyz', 300)],
-  { text: 'Bản đã áp +29%: lá 2 sao vừa gọi thêm bản sao từ tay vừa là nguyên liệu 4 sao cho Archon/Hội AE. 800/600 → 500/400.', atk: 500, def: 400 });
+  { pending: false, text: 'Đã áp ở 18654c9: Bản đã áp +29%: lá 2 sao vừa gọi thêm bản sao từ tay vừa là nguyên liệu 4 sao cho Archon/Hội AE. 800/600 → 500/400.', atk: 500, def: 400 });
 s('GI18', 'Cầu Nguyện', 'spell', 'continuous', [rep(P.x('trả 500: ~½ tìm quái Genshin / ½ gửi mộ + 1 Pity', 200), 3), P.x('bảo hiểm 9 Pity, lên cung mệnh bằng bản trùng', 0)],
   { note: '−8%: 500 LP mỗi lượt không rẻ (mặt trượt chỉ là gửi 1 lá xuống mộ). Đây là đường duy nhất lên [C4]/[C6] nên giữ. Lật bộ còn có thể lật trúng mảnh Phong Ấn và gửi nó xuống mộ — bất lợi cho bộ đó, không phải lợi.' });
 s('GI19', 'Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp', 'spell', 'normal', [P.x('½ tìm quái Genshin bất kỳ / ½ tìm Diluc hoặc Qiqi + 2 Pity', 470)]);
@@ -1046,7 +1046,7 @@ const RIT22 = Math.round((BM[4] + SPELL_TRAP.spell.ritual + 400) * 0.85);
 sec('Mở rộng 22 — Hệ Pokémon');
 m('PK1', 'Pikachu Không Chịu Vào Bóng', 4, 1600, 1000, [P.x('miễn bị chiếm quyền', 150), rep(P.atkTurn(500), 0.5)]);
 s('PK2', "Who's That Pokémon?", 'spell', 'normal', [P.ssHand(), rep(P.draw(2), 0.6, 'đối thủ đoán sai thuộc tính (~5 thuộc tính)')],
-  { text: 'Bản hiện tại: úp 1 quái từ tay (thêm 1 thân) + đoán sai thì bốc **2** (+66%). Đoán sai: bốc **1** lá.', p: [P.ssHand(), rep(P.draw(1), 0.6)], note: 'Sau sửa +18%: lá vào bài + may rủi; chấp nhận.' });
+  { pending: false, text: 'Đã áp ở 18654c9: Bản hiện tại: úp 1 quái từ tay (thêm 1 thân) + đoán sai thì bốc **2** (+66%). Đoán sai: bốc **1** lá.', p: [P.ssHand(), rep(P.draw(1), 0.6)], note: 'Sau sửa +18%: lá vào bài + may rủi; chấp nhận.' });
 m('PK3', 'Ash Mãi Mãi 10 Tuổi', 4, 1500, 1500, [P.search(1), P.x('miễn đổi sao', 50)], { note: 'Đã áp: chỉ tìm khi được triệu hồi, 1 lần/lượt theo tên.' });
 m('PK4', 'Magikarp Dùng Splash!', 1, 0, 0, [P.x('vật tế tiến hoá cho Gyarados', 300)], { note: 'Cố ý vô dụng (−57%); giá trị nằm ở Gyarados.' });
 x('PK5', 'Gyarados Nổi Giận', 'Nghi lễ L7 (tế Magikarp)', RIT22, 2200, 1800, [P.destroy(1)], { note: 'Đã áp: 2200/1800, phá 1 Phép/Bẫy. +19%: lá trụ, cần đúng Magikarp; giữ.' });
@@ -1056,7 +1056,7 @@ m('PK8', 'Snorlax Chặn Đường', 6, 1000, 3000, [P.ssSelf(0.6), P.taunt(), P
 s('PK9', "Gotta Catch 'Em All", 'spell', 'continuous', [rep(P.draw(1), 0.9, 'mỗi lần bắt bằng Poké Ball'), rep(P.atkSelf(300), 0.5)], { note: 'Hơi yếu (−28%); phụ thuộc Poké Ball, giữ.' });
 m('PK10', 'Sudowoodo Giả Làm Cây', 4, 1400, 1600, [P.x('úp: miễn phá bởi hiệu ứng', 200), P.x('bị đánh lúc úp: lật + chặn đòn', 300)]);
 s('PK11', 'Poké Ball', 'spell', 'normal', [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.5, 'ATK ≤ nửa gốc hoặc ≤1000')],
-  { text: 'Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link".', p: [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.45, 'ATK ≤ nửa gốc hoặc ≤1000, ≤7 sao, không Xyz/Link')] });
+  { pending: false, text: 'Đã áp ở 18654c9: Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link".', p: [rep(P.x('đối thủ chọn: bỏ 1 lá hoặc mất quái vĩnh viễn', 650), 0.45, 'ATK ≤ nửa gốc hoặc ≤1000, ≤7 sao, không Xyz/Link')] });
 s('PK12', 'Bóng Rung Ba Lần Rồi Vỡ', 'trap', 'normal', [rep(P.x('quái bị cướp quay về ở End Phase + đối thủ mất nửa ATK của nó (~1000)', 1100), 0.35, 'chỉ khi đối thủ cướp quái')], { note: 'Bản hiện tại là Bẫy Thường (không còn vô hiệu + phá). Lá tech (−30%) chống cướp quái; giữ.' });
 s('PK13', 'Tiến Hoá', 'spell', 'ritual', [P.x('Nghi lễ', 400), P.x('tế bất kể sao', 300)], { note: 'Đã áp: chỉ gọi từ tay.' });
 s('PK14', 'Bấm B Huỷ Tiến Hoá', 'trap', 'counter', [P.negSummon(), P.x('chỉ Extra/Nghi lễ', 100), P.pay(1000)], { note: 'Đã áp: trả 1000 LP.' });
@@ -1077,7 +1077,7 @@ x('PK-E4', 'Dragonite Đưa Thư', 'Link-2', B.link(2), 1800, 0, [rep(P.draw(1),
 sec('Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32)');
 s('VC24', 'Melt', 'spell', 'continuous', [rep(NH(1), 3), rep(P.atkTurn(500), 1.5, 'quái đánh vào lá Miku')], { note: 'Lưu ý: −500 ATK cho quái tấn công thoả điều kiện "ATK thấp hơn gốc" của Poké Ball (PK11) — đã xử lý ở PK11.' });
 s('VC25', 'Love is War', 'spell', 'quickplay', [P.x('đổi ≤4 Nhịp lấy +500 ATK/Nhịp', 350)],
-  { text: 'Đã áp +500/Nhịp; vẫn −22%. Thêm: "Nếu bỏ đủ 4 Nhịp: bốc 1 lá".', p: [P.x('đổi ≤4 Nhịp lấy +500 ATK/Nhịp', 350), rep(P.draw(1), 0.3, 'bỏ đủ 4 Nhịp')] });
+  { pending: false, text: 'Đã áp ở 18654c9: Đã áp +500/Nhịp; vẫn −22%. Thêm: "Nếu bỏ đủ 4 Nhịp: bốc 1 lá".', p: [P.x('đổi ≤4 Nhịp lấy +500 ATK/Nhịp', 350), rep(P.draw(1), 0.3, 'bỏ đủ 4 Nhịp')] });
 s('VC26', 'Matryoshka', 'spell', 'normal', [P.discardSelf(1), P.x('quái Vocaloid vào mộ (nhiên liệu cho Luka)', 100), P.search(1), rep(P.search(1), 0.2, 'lặp với GUMI')], { note: 'Hơi yếu (−32%), là lá lọc bài + nuôi mộ; giữ.' });
 s('VC27', 'Meltdown', 'trap', 'normal', [rep(P.x('gửi Rin: phá tối đa 2 quái đối thủ', 700), 0.7, 'cần Rin trên sân')]);
 s('VC28', 'Ghost Rule', 'trap', 'normal', [rep(P.negMon(), 0.6), rep(NH(2), 0.5)]);
@@ -1089,7 +1089,7 @@ s('VC32', 'Servant of Evil', 'trap', 'normal', [P.x('Len chết thay Rin', 100),
 sec('Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26)');
 s('CW21', 'Hang Nhà Hachiware', 'spell', 'continuous', [P.x('quái Chiikawa thủ +500 DEF', 200), rep(P.heal(500), 3)], { note: 'Đã áp hồi 500.' });
 s('CW22', 'Pyaa!', 'spell', 'quickplay', [P.x('xúc xắc: chẵn phá 1 Phép/Bẫy, lẻ đổi thế 1 quái', 350)],
-  { text: 'Đã áp bỏ điều kiện Usagi; còn −22%. Thêm: "Nếu bạn điều khiển quái Usagi: chọn kết quả thay vì tung".', p: [P.x('xúc xắc: chẵn phá 1 Phép/Bẫy, lẻ đổi thế 1 quái', 350), rep(P.x('chọn kết quả khi có Usagi', 150), 0.6)] });
+  { pending: false, text: 'Đã áp ở 18654c9: Đã áp bỏ điều kiện Usagi; còn −22%. Thêm: "Nếu bạn điều khiển quái Usagi: chọn kết quả thay vì tung".', p: [P.x('xúc xắc: chẵn phá 1 Phép/Bẫy, lẻ đổi thế 1 quái', 350), rep(P.x('chọn kết quả khi có Usagi', 150), 0.6)] });
 m('CW23', 'Furuhonya', 4, 1300, 1500, [rep(P.x('xáo 1 lá mộ vào bộ, bốc 1', 350), 1.5)], { note: 'Bốc 1 mỗi lượt (+1 lá/lượt) — theo dõi với bộ Phong Ấn.' });
 s('CW24', 'Tiệm Bánh Chiikawa', 'spell', 'normal', [P.search(1), rep(P.heal(500), 0.4), P.x('tag chéo', 100)], { note: '+20%: lá tìm bài nối hệ; chấp nhận.' });
 s('CW25', 'Tiệc Ngủ Pyjama', 'spell', 'normal', [rep(P.ssGY(1), 1.6, '≤2 quái ≤2 sao khác tên'), P.x('không tấn công', -100), P.x('Extra chỉ ra Link Chiikawa', -100)], { note: 'Đã áp tối đa 2 quái + khoá Extra.' });
@@ -1439,7 +1439,7 @@ m('NR10', 'NARUTOOO!', 4, 1500, 900, [rep(P.search(1), 1, '1 lần/lượt theo 
 s('NR11', 'Kết Ấn', 'spell', 'normal', [AN24(3)]);
 s('NR12', 'Rasengan', 'spell', 'quickplay', [AN24(-2), P.atkTurn(1000), rep(P.destroy(1), 0.8, 'quái chiến đấu cùng nó')]);
 s('NR13', 'Chidori', 'spell', 'quickplay', [AN24(-1), P.pierce(), P.x('khoá Bẫy khi nó tấn công', 300)],
-  { text: 'Đã áp chi phí 1 Ấn nhưng vẫn yếu (−22%). Thêm: quái đó +500 ATK tới hết lượt.', p: [AN24(-1), P.pierce(), P.x('khoá Bẫy khi nó tấn công', 300), P.atkTurn(500)] });
+  { pending: false, text: 'Đã áp ở 29fecfe: Đã áp chi phí 1 Ấn nhưng vẫn yếu (−22%). Thêm: quái đó +500 ATK tới hết lượt.', p: [AN24(-1), P.pierce(), P.x('khoá Bẫy khi nó tấn công', 300), P.atkTurn(500)] });
 s('NR14', 'Thuật Thế Thân (Khúc Gỗ)', 'spell', 'quickplay', [P.x('thay việc bị phá bằng Token Khúc Gỗ', 400)]);
 s('NR15', 'Ta Sẽ Trở Thành Hokage!', 'spell', 'continuous', [rep(AN24(1), 3), rep(P.atkTeam(500), 0.3, 'khi ≥7 Ấn')]);
 m('NR16', 'Killer B: Ya Fool!', 4, 1500, 1300, [rep(AN24(2), 0.9), P.x('tag jinchuriki', 50)]);
@@ -1452,7 +1452,7 @@ s('NR21', 'Naruto Run Đúng Chuẩn', 'spell', 'quickplay', [rep(P.search(1), 0
 s('NR22', 'Talk no Jutsu: Địch Thành Bạn', 'spell', 'normal', [AN24(-2), P.x('chiếm quái thế thủ ~2 lượt (không tế, không làm nguyên liệu)', 800)]);
 x('NR-E1', 'Cửu Vĩ Kurama', 'Fusion L8', B.fusion([4, 4], true), 3000, 2500, [AN24(3), rep(P.x('bỏ 2 Ấn: phá 1 lá', 250), 1.5)], { note: '−9%: phá 1 lá mỗi lượt nhưng mỗi lần tốn 2 Ấn, nên tự giới hạn. Giữ; không cần "chỉ phá quái".' });
 x('NR-E2', 'Nhất Vĩ Shukaku', 'Fusion L7', B.fusion([4, 4], true), 2500, 3000, [P.x('quái naruto khác không chết do chiến đấu', 600)],
-  { text: 'Đã áp ATK 2500 nhưng vẫn yếu (−17%). ATK 2500 → **2700**.', atk: 2700 });
+  { pending: false, text: 'Đã áp ở 29fecfe: Đã áp ATK 2500 nhưng vẫn yếu (−17%). ATK 2500 → **2700**.', atk: 2700 });
 x('NR-E3', 'Bát Vĩ Gyūki', 'Fusion L8', B.fusion([4, 4], true), 2800, 2400, [P.x('đánh 2 lần', 1000), rep(AN24(1), 1.5)]);
 x('NR-E4', 'Susanoo', 'Fusion L8', B.fusion([4, 4], true), 2900, 2600, [P.x('miễn phá bởi hiệu ứng đối thủ', 400), rep(P.x('bỏ 2 Ấn: 1 quái −1500 ATK', 150), 1.5)]);
 x('NR-E5', 'Thập Vĩ', 'Fusion L12 (3 ng.liệu)', B.fusion([8, 8, 7], true), 4000, 4000, [P.x('phá mọi lá khác trên sân (1 lần/trận)', 3000), P.x('không tấn công lượt được triệu hồi', -150)],

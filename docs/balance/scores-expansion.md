@@ -833,9 +833,9 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | VC1 | Miku Xoay Hành Lá | Q L4 | 2500 | 2860 | +14% | Đã áp ATK 1400. | 2860 | +14% | ổn |
 | VC2 | Ievan Polkka | Phép continuous | 650 | 550 | -15% | — | 550 | -15% | ổn |
 | VC3 | 1, 2, 3, Miku Miku Beam!!! | Phép quickplay | 450 | 540 | +20% | +20%: Phép Nhanh phá quái có điều kiện; chấp nhận. | 540 | +20% | mạnh |
-| VC4 | Kagamine Rin | Q L3 | 1900 | 2210 | +16% | **Chờ áp:** Đã áp 1000/800; vẫn +16% (thân + Scale + tìm Len). DEF 800 → 600. → sau khi áp: 2110 (+11%) | 2210 | +16% | mạnh |
+| VC4 | Kagamine Rin | Q L3 | 1900 | 2210 | +16% | Đã áp ở 18654c9: Đã áp 1000/800; vẫn +16% (thân + Scale + tìm Len). DEF 800 → 600. | 2110 | +11% | ổn |
 | VC5 | Kagamine Len | Q L3 | 1900 | 2105 | +11% | Đã áp DEF 800. | 2105 | +11% | ổn |
-| VC6 | Xe Lu Song Sinh | Phép normal | 500 | 413 | -17% | **Chờ áp:** Bản mới (đổi tên, tag `jojo`, Rin/Len không tấn công lượt đó) còn −17%. Chỉ cần điều khiển "Kagamine Rin" **hoặc** "Kagamine Len". → sau khi áp: 536 (+7%) | 413 | -17% | yếu |
+| VC6 | Xe Lu Song Sinh | Phép normal | 500 | 413 | -17% | Đã áp ở 18654c9: Bản mới (đổi tên, tag `jojo`, Rin/Len không tấn công lượt đó) còn −17%. Chỉ cần điều khiển "Kagamine Rin" **hoặc** "Kagamine Len". | 536 | +7% | ổn |
 | VC7 | Luka Vác Cá Ngừ | Q L5 | 3000 | 3400 | +13% | Đã áp. | 3400 | +13% | ổn |
 | VC8 | KAITO Và Que Kem | Q L4 | 2500 | 2775 | +11% | Đã áp 1400/1200. | 2775 | +11% | ổn |
 | VC9 | MEIKO Chị Cả | Q L6 | 3400 | 3720 | +9% | — | 3720 | +9% | ổn |
@@ -1041,7 +1041,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | JJ15 | Toki wo Tomare | Phép normal | 500 | 240 | -52% | Đã áp trần 4000 sát thương chiến đấu, 1 lần/trận, mất Battle Phase lượt sau. | 240 | -52% | RẤT YẾU |
 | JJ16 | ROAD ROLLER DA! | Phép normal | 500 | 385 | -23% | Đã áp: phiên JoJo giữ điều kiện "người dùng mang Stand" (chặt hơn đề xuất "có quái jojo") và bỏ vế 500 sát thương. Hơi yếu (−23%), chấp nhận vì không thể bị vô hiệu sau Toki wo Tomare. | 385 | -23% | yếu |
 | JJ17 | JoJo Pose | Phép quickplay | 450 | 495 | +10% | Đã áp: bỏ vế miễn phá; bản mới thêm +500 ATK khi có JJ20. | 495 | +10% | ổn |
-| JJ18 | Giorno's Theme | Phép continuous | 650 | 770 | +18% | **Chờ áp:** Đã áp 1 lần/lượt; vẫn +18% (phá chắc chắn mỗi lượt, cả lượt bạn tấn công). Chỉ khi quái của đối thủ **tấn công** người dùng của bạn. → sau khi áp: 605 (-7%) | 770 | +18% | mạnh |
+| JJ18 | Giorno's Theme | Phép continuous | 650 | 770 | +18% | Đã áp ở 29fecfe: Đã áp 1 lần/lượt; vẫn +18% (phá chắc chắn mỗi lượt, cả lượt bạn tấn công). Chỉ khi quái của đối thủ **tấn công** người dùng của bạn. | 605 | -7% | ổn |
 | JJ19 | Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không? | Bẫy normal | 550 | 450 | -18% | Hơi yếu (−18%); giữ. | 450 | -18% | yếu |
 | JJ20 | Pillar Men Thức Giấc | Q L8 | 4200 | 4020 | -4% | — | 4020 | -4% | ổn |
 | JJ21 | Roundabout | Phép quickplay | 450 | 315 | -30% | Lá nối hệ (−27%); giữ. | 315 | -30% | yếu |
@@ -1101,7 +1101,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | CW9 | Shisa Làm Thêm Ở Tiệm Ramen | Q L3 | 1900 | 1925 | +1% | — | 1925 | +1% | ổn |
 | CW10 | Kani | Q L1 | 700 | 800 | +14% | Đã áp 300/300. +14% vì ngân sách 1 sao nhỏ. | 800 | +14% | ổn |
 | CW11 | Áo Giáp Lao Động | Q L4 | 2500 | 2760 | +10% | Đã áp DEF 1400. | 2760 | +10% | ổn |
-| CW12 | Kimera | Q L4 | 2500 | 2080 | -17% | **Chờ áp:** Đã áp khoá sân đối thủ; còn −17%. Bốc 2 khi bị phá bởi chiến đấu **hoặc hiệu ứng** của lá Chiikawa. → sau khi áp: 2200 (-12%) | 2080 | -17% | yếu |
+| CW12 | Kimera | Q L4 | 2500 | 2080 | -17% | Đã áp ở 18654c9: Đã áp khoá sân đối thủ; còn −17%. Bốc 2 khi bị phá bởi chiến đấu **hoặc hiệu ứng** của lá Chiikawa. | 2200 | -12% | ổn |
 | CW13 | Nhổ Cỏ | Phép continuous | 650 | 635 | -2% | — | 635 | -2% | ổn |
 | CW14 | Kỳ Thi Thảo Phạt Cấp 5 | Phép field | 650 | 640 | -2% | Đã áp +300. | 640 | -2% | ổn |
 | CW15 | Cây Chĩa Sasumata | Phép equip | 500 | 490 | -2% | Đã áp +500/+900. | 490 | -2% | ổn |
@@ -1167,10 +1167,10 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PJ15 | Miku Sekai Đường Phố | Q L3 | 1900 | 1925 | +1% | — | 1925 | +1% | ổn |
 | PJ16 | KAITO Sekai Xứ Sở Diệu Kỳ | Q L2 | 1300 | 1388 | +7% | Đã áp 500/500. | 1388 | +7% | ổn |
 | PJ17 | Miku Sekai Trống Rỗng | Q L1 | 700 | 800 | +14% | Đã áp 200/200. | 800 | +14% | ổn |
-| PJ18 | Live! Cả Unit Lên Sân Khấu | Phép normal | 500 | 600 | +20% | **Chờ áp:** Đã áp tối đa 2 quái + 1 lá/lượt + khoá Extra; vẫn +20%, là lá trụ mọi bộ Sekai phải chạy. Giới hạn 2 bản/bộ. → sau khi áp: 600 (+20%) | 600 | +20% | mạnh |
+| PJ18 | Live! Cả Unit Lên Sân Khấu | Phép normal | 500 | 600 | +20% | Đã áp ở 18654c9: Đã áp tối đa 2 quái + 1 lá/lượt + khoá Extra; vẫn +20%, là lá trụ mọi bộ Sekai phải chạy. Giới hạn 2 bản/bộ. | 600 | +20% | mạnh |
 | PJ19 | Event: Cày Rank Xuyên Đêm | Phép field | 650 | 600 | -8% | Máy Combo của hệ; Combo tính nửa giá vì đã tính ở lá tiêu Combo. | 600 | -8% | ổn |
 | PJ20 | Gacha Lệch | Phép normal | 500 | 485 | -3% | — | 485 | -3% | ổn |
-| PJ21 | Rớt Combo Ở Nốt Cuối | Bẫy normal | 550 | 180 | -67% | **Chờ áp:** Đã áp ngưỡng 2 mắt xích (giờ 400 LP mỗi mắt xích đối thủ thêm); vẫn −67%. 400 → 800 LP mỗi mắt xích. → sau khi áp: 360 (-35%) Vẫn −35%: lá tech khắc bộ nối chuỗi. | 180 | -67% | RẤT YẾU |
+| PJ21 | Rớt Combo Ở Nốt Cuối | Bẫy normal | 550 | 180 | -67% | Đã áp ở 18654c9: Đã áp ngưỡng 2 mắt xích (giờ 400 LP mỗi mắt xích đối thủ thêm); vẫn −67%. 400 → 800 LP mỗi mắt xích. Vẫn −35%: lá tech khắc bộ nối chuỗi. | 360 | -35% | RẤT YẾU |
 | PJ22 | All Perfect! | Phép quickplay | 450 | 518 | +15% | Đã áp. | 518 | +15% | ổn |
 | PJ23 | Chơi Ngón Cái Hay Ngón Trỏ? | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
 | PJ24 | Honami Chăm Cả Nhóm | Q L3 | 1900 | 1885 | -1% | — | 1885 | -1% | ổn |
@@ -1620,7 +1620,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | GI14 | Diluc Chủ Tửu Trang | Q L5 | 3000 | 3390 | +13% | — | 3390 | +13% | ổn |
 | GI15 | Klee Ném Bom Nảy Nảy | Q L3 | 1900 | 1980 | +4% | — | 1980 | +4% | ổn |
 | GI16 | Long Qiqi Đến Phá 50/50 Của Bạn | Q L4 | 2500 | 2160 | -14% | — | 2160 | -14% | ổn |
-| GI17 | Hilichurl | Q L2 | 1300 | 1675 | +29% | **Chờ áp:** Bản đã áp +29%: lá 2 sao vừa gọi thêm bản sao từ tay vừa là nguyên liệu 4 sao cho Archon/Hội AE. 800/600 → 500/400. → sau khi áp: 1275 (-2%) | 1675 | +29% | mạnh |
+| GI17 | Hilichurl | Q L2 | 1300 | 1675 | +29% | Đã áp ở 18654c9: Bản đã áp +29%: lá 2 sao vừa gọi thêm bản sao từ tay vừa là nguyên liệu 4 sao cho Archon/Hội AE. 800/600 → 500/400. | 1275 | -2% | ổn |
 | GI18 | Cầu Nguyện | Phép continuous | 650 | 600 | -8% | −8%: 500 LP mỗi lượt không rẻ (mặt trượt chỉ là gửi 1 lá xuống mộ). Đây là đường duy nhất lên [C4]/[C6] nên giữ. Lật bộ còn có thể lật trúng mảnh Phong Ấn và gửi nó xuống mộ — bất lợi cho bộ đó, không phải lợi. | 600 | -8% | ổn |
 | GI19 | Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp | Phép normal | 500 | 470 | -6% | — | 470 | -6% | ổn |
 | GI20 | Genshin Không Phải Bản Sao Zelda | Bẫy normal | 550 | 270 | -51% | Phiên dedup đổi (3a2c6cc): hết trùng ACN20/JJ22. Hơi yếu (−51%), lá tech; giữ. | 270 | -51% | RẤT YẾU |
@@ -1955,7 +1955,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
 | PK1 | Pikachu Không Chịu Vào Bóng | Q L4 | 2500 | 2325 | -7% | — | 2325 | -7% | ổn |
-| PK2 | Who's That Pokémon? | Phép normal | 500 | 830 | +66% | **Chờ áp:** Bản hiện tại: úp 1 quái từ tay (thêm 1 thân) + đoán sai thì bốc **2** (+66%). Đoán sai: bốc **1** lá. → sau khi áp: 590 (+18%) Sau sửa +18%: lá vào bài + may rủi; chấp nhận. | 830 | +66% | RẤT MẠNH |
+| PK2 | Who's That Pokémon? | Phép normal | 500 | 830 | +66% | Đã áp ở 18654c9: Bản hiện tại: úp 1 quái từ tay (thêm 1 thân) + đoán sai thì bốc **2** (+66%). Đoán sai: bốc **1** lá. Sau sửa +18%: lá vào bài + may rủi; chấp nhận. | 590 | +18% | mạnh |
 | PK3 | Ash Mãi Mãi 10 Tuổi | Q L4 | 2500 | 2750 | +10% | Đã áp: chỉ tìm khi được triệu hồi, 1 lần/lượt theo tên. | 2750 | +10% | ổn |
 | PK4 | Magikarp Dùng Splash! | Q L1 | 700 | 300 | -57% | Cố ý vô dụng (−57%); giá trị nằm ở Gyarados. | 300 | -57% | RẤT YẾU |
 | PK5 | Gyarados Nổi Giận | Nghi lễ L7 (tế Magikarp) | 3060 | 3650 | +19% | Đã áp: 2200/1800, phá 1 Phép/Bẫy. +19%: lá trụ, cần đúng Magikarp; giữ. | 3650 | +19% | mạnh |
@@ -1964,7 +1964,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | PK8 | Snorlax Chặn Đường | Q L6 | 3400 | 3400 | 0% | — | 3400 | 0% | ổn |
 | PK9 | Gotta Catch 'Em All | Phép continuous | 650 | 465 | -28% | Hơi yếu (−28%); phụ thuộc Poké Ball, giữ. | 465 | -28% | yếu |
 | PK10 | Sudowoodo Giả Làm Cây | Q L4 | 2500 | 2700 | +8% | — | 2700 | +8% | ổn |
-| PK11 | Poké Ball | Phép normal | 500 | 325 | -35% | **Chờ áp:** Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link". → sau khi áp: 293 (-41%) | 325 | -35% | RẤT YẾU |
+| PK11 | Poké Ball | Phép normal | 500 | 325 | -35% | Đã áp ở 18654c9: Combo chéo: GS11 (ATK thành 0) làm Poké Ball bắt được boss bất kỳ vĩnh viễn. Thêm: "chỉ chọn quái từ 7 sao trở xuống, không phải Xyz/Link". | 293 | -41% | RẤT YẾU |
 | PK12 | Bóng Rung Ba Lần Rồi Vỡ | Bẫy normal | 550 | 385 | -30% | Bản hiện tại là Bẫy Thường (không còn vô hiệu + phá). Lá tech (−30%) chống cướp quái; giữ. | 385 | -30% | yếu |
 | PK13 | Tiến Hoá | Phép ritual | 700 | 700 | 0% | Đã áp: chỉ gọi từ tay. | 700 | 0% | ổn |
 | PK14 | Bấm B Huỷ Tiến Hoá | Bẫy counter | 500 | 550 | +10% | Đã áp: trả 1000 LP. | 550 | +10% | ổn |
@@ -2017,7 +2017,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
 | VC24 | Melt | Phép continuous | 650 | 675 | +4% | Lưu ý: −500 ATK cho quái tấn công thoả điều kiện "ATK thấp hơn gốc" của Poké Ball (PK11) — đã xử lý ở PK11. | 675 | +4% | ổn |
-| VC25 | Love is War | Phép quickplay | 450 | 350 | -22% | **Chờ áp:** Đã áp +500/Nhịp; vẫn −22%. Thêm: "Nếu bỏ đủ 4 Nhịp: bốc 1 lá". → sau khi áp: 470 (+4%) | 350 | -22% | yếu |
+| VC25 | Love is War | Phép quickplay | 450 | 350 | -22% | Đã áp ở 18654c9: Đã áp +500/Nhịp; vẫn −22%. Thêm: "Nếu bỏ đủ 4 Nhịp: bốc 1 lá". | 470 | +4% | ổn |
 | VC26 | Matryoshka | Phép normal | 500 | 340 | -32% | Hơi yếu (−32%), là lá lọc bài + nuôi mộ; giữ. | 340 | -32% | RẤT YẾU |
 | VC27 | Meltdown | Bẫy normal | 550 | 490 | -11% | — | 490 | -11% | ổn |
 | VC28 | Ghost Rule | Bẫy normal | 550 | 510 | -7% | — | 510 | -7% | ổn |
@@ -2045,7 +2045,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
 |---|---|---|---|---|---|---|---|---|---|
 | CW21 | Hang Nhà Hachiware | Phép continuous | 650 | 575 | -12% | Đã áp hồi 500. | 575 | -12% | ổn |
-| CW22 | Pyaa! | Phép quickplay | 450 | 350 | -22% | **Chờ áp:** Đã áp bỏ điều kiện Usagi; còn −22%. Thêm: "Nếu bạn điều khiển quái Usagi: chọn kết quả thay vì tung". → sau khi áp: 440 (-2%) | 350 | -22% | yếu |
+| CW22 | Pyaa! | Phép quickplay | 450 | 350 | -22% | Đã áp ở 18654c9: Đã áp bỏ điều kiện Usagi; còn −22%. Thêm: "Nếu bạn điều khiển quái Usagi: chọn kết quả thay vì tung". | 440 | -2% | ổn |
 | CW23 | Furuhonya | Q L4 | 2500 | 2575 | +3% | Bốc 1 mỗi lượt (+1 lá/lượt) — theo dõi với bộ Phong Ấn. | 2575 | +3% | ổn |
 | CW24 | Tiệm Bánh Chiikawa | Phép normal | 500 | 600 | +20% | +20%: lá tìm bài nối hệ; chấp nhận. | 600 | +20% | mạnh |
 | CW25 | Tiệc Ngủ Pyjama | Phép normal | 500 | 520 | +4% | Đã áp tối đa 2 quái + khoá Extra. | 520 | +4% | ổn |
@@ -2692,7 +2692,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | NR10 | NARUTOOO! | Q L4 | 2500 | 2786 | +11% | — | 2786 | +11% | ổn |
 | NR11 | Kết Ấn | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
 | NR12 | Rasengan | Phép quickplay | 450 | 440 | -2% | — | 440 | -2% | ổn |
-| NR13 | Chidori | Phép quickplay | 450 | 350 | -22% | **Chờ áp:** Đã áp chi phí 1 Ấn nhưng vẫn yếu (−22%). Thêm: quái đó +500 ATK tới hết lượt. → sau khi áp: 500 (+11%) | 350 | -22% | yếu |
+| NR13 | Chidori | Phép quickplay | 450 | 350 | -22% | Đã áp ở 29fecfe: Đã áp chi phí 1 Ấn nhưng vẫn yếu (−22%). Thêm: quái đó +500 ATK tới hết lượt. | 500 | +11% | ổn |
 | NR14 | Thuật Thế Thân (Khúc Gỗ) | Phép quickplay | 450 | 400 | -11% | — | 400 | -11% | ổn |
 | NR15 | Ta Sẽ Trở Thành Hokage! | Phép continuous | 650 | 570 | -12% | — | 570 | -12% | ổn |
 | NR16 | Killer B: Ya Fool! | Q L4 | 2500 | 2470 | -1% | — | 2470 | -1% | ổn |
@@ -2703,7 +2703,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | NR21 | Naruto Run Đúng Chuẩn | Phép quickplay | 450 | 330 | -27% | Lá nối (−27%); giữ. | 330 | -27% | yếu |
 | NR22 | Talk no Jutsu: Địch Thành Bạn | Phép normal | 500 | 500 | 0% | — | 500 | 0% | ổn |
 | NR-E1 | Cửu Vĩ Kurama | Fusion L8 | 5572 | 5075 | -9% | −9%: phá 1 lá mỗi lượt nhưng mỗi lần tốn 2 Ấn, nên tự giới hạn. Giữ; không cần "chỉ phá quái". | 5075 | -9% | ổn |
-| NR-E2 | Nhất Vĩ Shukaku | Fusion L7 | 5572 | 4600 | -17% | **Chờ áp:** Đã áp ATK 2500 nhưng vẫn yếu (−17%). ATK 2500 → **2700**. → sau khi áp: 4800 (-14%) | 4600 | -17% | yếu |
+| NR-E2 | Nhất Vĩ Shukaku | Fusion L7 | 5572 | 4600 | -17% | Đã áp ở 29fecfe: Đã áp ATK 2500 nhưng vẫn yếu (−17%). ATK 2500 → **2700**. | 4800 | -14% | ổn |
 | NR-E3 | Bát Vĩ Gyūki | Fusion L8 | 5572 | 5225 | -6% | — | 5225 | -6% | ổn |
 | NR-E4 | Susanoo | Fusion L8 | 5572 | 4825 | -13% | — | 4825 | -13% | ổn |
 | NR-E5 | Thập Vĩ | Fusion L12 (3 ng.liệu) | 12610 | 8850 | -30% | −30% trên giấy vì ngân sách 3 Vĩ Thú bị thổi lên (budget.md: Dung hợp 3 nguyên liệu). Đã áp 1 lần/trận + không tấn công lượt ra; gần như không gọi nổi. Không buff. | 8850 | -30% | yếu |
@@ -2916,12 +2916,12 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 07 — Bộ Tộc Mixi | 25 | -7% | 5 → 5 | 0 |
 | Mở rộng 07 — CKG (Chicken Gang) | 25 | -5% | 7 → 7 | 0 |
 | Mở rộng 07 — PT28–PT29 | 2 | +3% | 0 → 0 | 0 |
-| Mở rộng 09 — Vocaloid | 28 | +2% | 6 → 6 | 2 |
+| Mở rộng 09 — Vocaloid | 28 | +3% | 6 → 4 | 2 |
 | Mở rộng 07 — Hệ Ngọt (NG, làm lại 87207a4) | 28 | -20% | 19 → 19 | 5 |
 | Mở rộng 08 — Hệ F1 | 26 | -3% | 11 → 11 | 2 |
-| Mở rộng 13 — Hệ JoJo | 28 | -4% | 6 → 6 | 1 |
-| Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 4 → 4 | 1 |
-| Mở rộng 11 — Hệ Project Sekai | 36 | +1% | 2 → 2 | 2 |
+| Mở rộng 13 — Hệ JoJo | 28 | -5% | 6 → 5 | 1 |
+| Mở rộng 10 — Hệ Chiikawa | 25 | +1% | 4 → 3 | 1 |
+| Mở rộng 11 — Hệ Project Sekai | 36 | +2% | 2 → 2 | 2 |
 | Mở rộng 12 — Hệ Đấu Đồ (DD) | 25 | 0% | 8 → 5 | 4 |
 | Mở rộng 12 — lá lẻ meme Trung Quốc (CN) | 8 | -17% | 5 → 5 | 0 |
 | Mở rộng 15 — Hệ One Piece | 28 | +4% | 5 → 2 | 3 |
@@ -2929,15 +2929,15 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 08 — Hệ F1 (bổ sung F1-22…30) | 9 | -22% | 5 → 5 | 1 |
 | Mở rộng 14 — Hệ 500BRO | 27 | -11% | 13 → 13 | 0 |
 | Mở rộng 16 — Hệ ACN | 27 | -2% | 7 → 6 | 1 |
-| Mở rộng 18 — Hệ Genshin | 32 | -1% | 4 → 4 | 1 |
+| Mở rộng 18 — Hệ Genshin | 32 | -2% | 4 → 3 | 1 |
 | Mở rộng 19 — Hệ HoYoverse | 27 | +1% | 4 → 4 | 0 |
 | Mở rộng 20 — Hệ Lướt Reels | 27 | -5% | 10 → 10 | 0 |
 | Mở rộng 21 — Hệ Bóng Đá Việt | 25 | -10% | 7 → 7 | 0 |
 | Mở rộng 15 — Hệ One Piece (đợt 2: OP24–OP30) | 7 | -3% | 2 → 2 | 0 |
 | Mở rộng 26 — Hệ Thỏ Bảy Màu | 27 | -4% | 6 → 6 | 0 |
-| Mở rộng 22 — Hệ Pokémon | 26 | -3% | 8 → 8 | 2 |
-| Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32) | 9 | -8% | 2 → 2 | 1 |
-| Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26) | 6 | -9% | 3 → 3 | 1 |
+| Mở rộng 22 — Hệ Pokémon | 26 | -5% | 8 → 8 | 2 |
+| Mở rộng 09 — Vocaloid (đợt 2: VC24–VC32) | 9 | -5% | 2 → 1 | 1 |
+| Mở rộng 10 — Chiikawa (đợt 2: CW21–CW26) | 6 | -6% | 3 → 2 | 1 |
 | Mở rộng 19 — HoYoverse (đợt 2: HY23–HY29) | 7 | -5% | 1 → 1 | 0 |
 | Mở rộng CE1 — lá vá cho các hệ | 54 | -6% | 11 → 11 | 0 |
 | Mở rộng 27 — Hệ Minecraft & Roblox | 27 | -4% | 6 → 6 | 0 |
@@ -2950,7 +2950,7 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 31 — Hệ CS | 25 | -9% | 7 → 7 | 0 |
 | Mở rộng 23 — Hệ Hallyu | 25 | -3% | 9 → 8 | 2 |
 | Mở rộng 12 — Hệ Đấu Đồ (đợt 2: DD21–DD28) | 8 | -10% | 4 → 3 | 1 |
-| Mở rộng 24 — Hệ Naruto | 27 | -10% | 6 → 6 | 2 |
+| Mở rộng 24 — Hệ Naruto | 27 | -8% | 6 → 4 | 2 |
 | Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |
 | Mở rộng 30 — Hệ League of Legends | 27 | -9% | 10 → 10 | 0 |
 | Mở rộng 29 — Hệ Murica | 27 | -2% | 9 → 5 | 4 |
