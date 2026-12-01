@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSy
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { buildIndex } from './build-index.mjs';
 
 // tag: chèn vào tên file ứng viên (<id>-<tag><n>.webp) để không đè ảnh của manifest khác cùng id.
 const [cardsPath, researchDir, rawDir, manName = 'manifest.json', tag = ''] = process.argv.slice(2);
@@ -133,5 +134,6 @@ for (const c of cards) {
   console.log(`${c.code.padEnd(6)} ${id.padEnd(28)} ${entry.candidates.length} ảnh${entry.failed.length ? `, ${entry.failed.length} lỗi` : ''}`);
 }
 writeFileSync(manPath, JSON.stringify(manifest, null, 1));
+buildIndex(); // giữ index.json gọn cho UI khớp với manifest
 const ok = manifest.cards.filter((x) => x.candidates.length).length;
 console.log(`Xong: ${ok}/${manifest.cards.length} lá có ảnh.`);
