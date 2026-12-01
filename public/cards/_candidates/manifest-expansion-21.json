@@ -1,0 +1,1069 @@
+{
+ "cards": [
+  {
+   "id": "quang-hai-dang-lam-tho-tren-san-co",
+   "code": "BD1",
+   "name": "Quang Hải Đang Làm Thơ Trên Sân Cỏ",
+   "meme": "Câu bình luận của BLV Tạ Biên Cương [B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "quang-hai-dang-lam-tho-tren-san-co",
+    "name": "Quang Hải Đang Làm Thơ Trên Sân Cỏ",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Câu bình luận đầy chất thơ của BLV Tạ Biên Cương về các pha xử lý của Quang Hải.",
+   "candidates": [
+    {
+     "file": "quang-hai-dang-lam-tho-tren-san-co-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/20191119_Nguy%E1%BB%85n_Quang_H%E1%BA%A3i_%E2%80%93_Vi%E1%BB%87t_Nam_v_Th%C3%A1i_Lan.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:20191119_Nguyễn_Quang_Hải_–_Việt_Nam_v_Thái_Lan.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh Commons Quang Hải (áo số 19 tuyển VN) trên sân, 2019",
+     "seen": true,
+     "context": null,
+     "width": 535,
+     "height": 760,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62594,
+     "dupOf": null
+    },
+    {
+     "file": "quang-hai-dang-lam-tho-tren-san-co-2.webp",
+     "url": "https://cdn2.tuoitre.vn/plo/image/Uploaded/phamquang/2019_12_30/afc-u23-chau-a-viet-nam-8_DDIC.jpg",
+     "page": "https://plo.vn/quang-hai-cau-vong-trong-tuyet-la-khoanh-khac-rat-xuc-dong-post555657.html",
+     "license": null,
+     "note": "Ảnh báo PLO: Quang Hải (19) trượt quỳ ăn mừng giữa trời tuyết Thường Châu cùng Đức Huy",
+     "seen": true,
+     "context": null,
+     "width": 1542,
+     "height": 730,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55060,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "treo-bong-kieu-la-vang-roi",
+   "code": "BD2",
+   "name": "Treo Bóng Kiểu Lá Vàng Rơi",
+   "meme": "\"Quang Hải đã treo bóng theo kiểu lá vàng rơi, nhìn anh đá, tôi muốn làm thơ\" [B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "treo-bong-kieu-la-vang-roi",
+    "name": "Treo Bóng Kiểu Lá Vàng Rơi",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "BLV Tạ Biên Cương: 'Quang Hải đã treo bóng theo kiểu lá vàng rơi, nhìn anh đá tôi muốn làm thơ'.",
+   "candidates": [
+    {
+     "file": "treo-bong-kieu-la-vang-roi-1.webp",
+     "url": "https://i1-thethao.vnecdn.net/2022/05/30/qh-6482-1653884533.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=PcM17wQ_ZISakyfWfgxdBg",
+     "page": "https://vnexpress.net/afc-nhac-lai-ky-tich-thuong-chau-4469636.html",
+     "license": null,
+     "note": "Ảnh VnExpress: Quang Hải sút phạt treo bóng qua hàng rào Uzbekistan (Thường Châu 2018); không tìm được ảnh đúng pha 'lá vàng rơi' nên dùng cú treo bóng biểu tượng nhất của Hải",
+     "seen": true,
+     "context": null,
+     "width": 699,
+     "height": 420,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58998,
+     "dupOf": null
+    },
+    {
+     "file": "treo-bong-kieu-la-vang-roi-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/20191119_Nguy%E1%BB%85n_Quang_H%E1%BA%A3i_%E2%80%93_Vi%E1%BB%87t_Nam_v_Th%C3%A1i_Lan.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:20191119_Nguyễn_Quang_Hải_–_Việt_Nam_v_Thái_Lan.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh Commons Quang Hải (áo số 19 tuyển VN) trên sân, 2019",
+     "seen": true,
+     "context": null,
+     "width": 535,
+     "height": 760,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62594,
+     "dupOf": "quang-hai-dang-lam-tho-tren-san-co"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "sieu-pham-giua-troi-tuyet-trang-thuong-chau",
+   "code": "BD3",
+   "name": "Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu",
+   "meme": "Câu bình luận bàn thắng trên tuyết ở Thường Châu (U23 châu Á 2018) [B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "sieu-pham-giua-troi-tuyet-trang-thuong-chau",
+    "name": "Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Cú sút phạt 'cầu vồng trong tuyết' của Quang Hải ở chung kết U23 châu Á 2018 tại Thường Châu, kèm lời bình của BLV Biên Cương.",
+   "candidates": [
+    {
+     "file": "sieu-pham-giua-troi-tuyet-trang-thuong-chau-1.webp",
+     "url": "https://i1-thethao.vnecdn.net/2022/05/30/qh-6482-1653884533.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=PcM17wQ_ZISakyfWfgxdBg",
+     "page": "https://vnexpress.net/afc-nhac-lai-ky-tich-thuong-chau-4469636.html",
+     "license": null,
+     "note": "Ảnh VnExpress: Quang Hải sút phạt 'cầu vồng tuyết' qua hàng rào U23 Uzbekistan (chung kết U23 châu Á 2018). URL có chữ ký vnecdn, giữ nguyên tham số",
+     "seen": true,
+     "context": null,
+     "width": 699,
+     "height": 420,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58998,
+     "dupOf": "treo-bong-kieu-la-vang-roi"
+    },
+    {
+     "file": "sieu-pham-giua-troi-tuyet-trang-thuong-chau-2.webp",
+     "url": "https://cdn2.tuoitre.vn/plo/image/Uploaded/phamquang/2019_12_30/afc-u23-chau-a-viet-nam-8_DDIC.jpg",
+     "page": "https://plo.vn/quang-hai-cau-vong-trong-tuyet-la-khoanh-khac-rat-xuc-dong-post555657.html",
+     "license": null,
+     "note": "Ảnh báo PLO: Quang Hải (19) trượt quỳ ăn mừng giữa trời tuyết Thường Châu cùng Đức Huy",
+     "seen": true,
+     "context": null,
+     "width": 1542,
+     "height": 730,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55060,
+     "dupOf": "quang-hai-dang-lam-tho-tren-san-co"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-hinh-tranh-viet-vi",
+   "code": "BD4",
+   "name": "Đứng Hình Tránh Việt Vị",
+   "meme": "Quang Hải đứng yên tránh việt vị trận gặp UAE [B4]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "dung-hinh-tranh-viet-vi",
+    "name": "Đứng Hình Tránh Việt Vị",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Quang Hải đứng im như tượng để tránh việt vị khi Công Phượng dứt điểm, trận VN-UAE vòng loại World Cup 2022 (15/6/2021).",
+   "candidates": [
+    {
+     "file": "dung-hinh-tranh-viet-vi-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/meme3-01.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Ảnh ghép Vietcetera: Công Phượng (10) sút, Quang Hải (19) đứng nghiêm né bóng trước khung thành UAE; có logo 'meme học'",
+     "seen": true,
+     "context": null,
+     "width": 2001,
+     "height": 1124,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 88186,
+     "dupOf": null
+    },
+    {
+     "file": "dung-hinh-tranh-viet-vi-2.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/meme2--1623836742648.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Meme 2 khung 'nên anh lùi bước về sau... để thấy em rõ hơn': Quang Hải đứng yên cạnh Công Phượng (watermark Gen j Z chòy)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1244,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 66400,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "bi-bon-cau-thu-kep",
+   "code": "BD5",
+   "name": "Bị Bốn Cầu Thủ Kẹp",
+   "meme": "Ảnh Quang Hải bị 4 cầu thủ đối phương vây, thành ảnh chế [B5]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "bi-bon-cau-thu-kep",
+    "name": "Bị Bốn Cầu Thủ Kẹp",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Ảnh Quang Hải bị 4 cầu thủ Philippines vây ở bán kết lượt về AFF Cup 2018, thành ảnh chế 'Mày / Các môn khác / Hoá / Lý / Toán'.",
+   "candidates": [
+    {
+     "file": "bi-bon-cau-thu-kep-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/quanghai.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Đúng ảnh chế: Quang Hải bị 4 cầu thủ Philippines kẹp, chữ chú thích 'Mày', 'Các môn khác', 'Hoá', 'Lý', 'Toán', 'Tương lai tươi đẹp'",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 807,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 78564,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thay-park",
+   "code": "BD6",
+   "name": "Thầy Park",
+   "meme": "HLV Park Hang-seo, nhân vật trung tâm của ảnh chế đội tuyển [B1][B2]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "thay-park",
+    "name": "Thầy Park",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "HLV Park Hang-seo, người đưa bóng đá Việt Nam tới U23 châu Á 2018 và AFF Cup 2018, nhân vật trung tâm của ảnh chế.",
+   "candidates": [
+    {
+     "file": "thay-park-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Park_Hang-seo_1_%28cropped%29.JPG",
+     "page": "https://commons.wikimedia.org/wiki/File:Park_Hang-seo_1_(cropped).JPG",
+     "license": "CC BY 3.0",
+     "note": "Chân dung Commons HLV Park Hang-seo đeo kính, áo đỏ",
+     "seen": true,
+     "context": null,
+     "width": 1006,
+     "height": 1346,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 79978,
+     "dupOf": null
+    },
+    {
+     "file": "thay-park-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Vietnam_vs._Japan_AFC_Asian_Cup_2019_23.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Vietnam_vs._Japan_AFC_Asian_Cup_2019_23.jpg",
+     "license": "CC BY 4.0",
+     "note": "Ảnh Commons: HLV Park bắt tay HLV Nhật Bản tại Asian Cup 2019",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 853,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 133282,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "dung-co-dung-vao-hoc-tro-cua-toi",
+   "code": "BD7",
+   "name": "Đừng Có Đụng Vào Học Trò Của Tôi!",
+   "meme": "Câu gắn với loạt ảnh thầy Park bảo vệ học trò [B2]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "dung-co-dung-vao-hoc-tro-cua-toi",
+    "name": "Đừng Có Đụng Vào Học Trò Của Tôi!",
+    "kind": "trap",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Loạt ảnh HLV Park lao ra bảo vệ học trò khi bị chơi xấu (SEA Games 30, AFF Cup 2018 với HLV Myanmar).",
+   "candidates": [
+    {
+     "file": "dung-co-dung-vao-hoc-tro-cua-toi-1.webp",
+     "url": "https://cdn.baoquocte.vn/stores/news_dataimages/dieulinh/122019/07/21/in_social/hlv-park-hang-seo-phan-ung-manh-khi-cau-thu-viet-nam-lien-tuc-bi-choi-xau.jpg",
+     "page": "https://baoquocte.vn/ly-do-hlv-park-hang-seo-phan-ung-manh-khi-cau-thu-viet-nam-lien-tuc-bi-choi-xau-105772.html",
+     "license": null,
+     "note": "Ảnh báo Quốc tế: HLV Park chỉ tay, lao vào sân phản ứng với cầu thủ Campuchia khi học trò bị chơi xấu (SEA Games 30)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 771,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 88418,
+     "dupOf": null
+    },
+    {
+     "file": "dung-co-dung-vao-hoc-tro-cua-toi-2.webp",
+     "url": "https://assets.goal.com/images/v3/blt95d9f4d32cbbc38a/ad918878dbbd5febb662238112d58979b21b719b.jpg?format=jpg",
+     "page": "https://www.goal.com/vn/tintuc/aff-cup-vi-cong-phuong-ong-park-hang-seo-khau-chien-voi-hlv-myanmar/1d24tk5snnx4k1x9vog2j9pqg8",
+     "license": null,
+     "note": "Ảnh Goal: HLV Park (quay lưng) đối mặt HLV Myanmar Antoine Hey sau va chạm với Công Phượng, AFF Cup 2018",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 726,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 61228,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thay-park-xem-trom-var",
+   "code": "BD8",
+   "name": "Thầy Park Xem Trộm VAR",
+   "meme": "Meme thầy Park \"xem trộm\" màn hình VAR trận gặp Australia [B6]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "thay-park-xem-trom-var",
+    "name": "Thầy Park Xem Trộm VAR",
+    "kind": "trap",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "HLV Park cúi người 'nhìn lén' màn hình VAR khi trọng tài xem lại tình huống, trận VN-Australia vòng loại World Cup (7/9/2021).",
+   "candidates": [
+    {
+     "file": "thay-park-xem-trom-var-1.webp",
+     "url": "https://cdn-i.vtcnews.vn/upload/2021/09/08/park-23-09380882.png",
+     "page": "https://vtcnews.vn/bat-gap-khoanh-khac-hlv-park-nhin-len-trong-tai-check-var-bieu-cam-cute-xiu-ar635399.html",
+     "license": null,
+     "note": "Đúng khoảnh khắc: HLV Park (khoanh đỏ) cúi người ngó sang trọng tài đang xem màn hình VAR (khoanh đỏ); watermark Startalk.vn/TikTok",
+     "seen": true,
+     "context": null,
+     "width": 951,
+     "height": 531,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 36878,
+     "dupOf": null
+    },
+    {
+     "file": "thay-park-xem-trom-var-2.webp",
+     "url": "https://cdn-i.vtcnews.vn/upload/2021/09/08/park-237-09385207.png",
+     "page": "https://vtcnews.vn/bat-gap-khoanh-khac-hlv-park-nhin-len-trong-tai-check-var-bieu-cam-cute-xiu-ar635399.html",
+     "license": null,
+     "note": "Ảnh chụp VTV6 cùng trận: HLV Park và trợ lý Lee Young-jin ngồi ghế chỉ đạo (VIE 0-1 AUS)",
+     "seen": true,
+     "context": null,
+     "width": 1367,
+     "height": 753,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 22482,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "var",
+   "code": "BD9",
+   "name": "VAR",
+   "meme": "Công nghệ VAR, chủ đề ảnh chế thường gặp [B6]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "var",
+    "name": "VAR",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Công nghệ VAR, chủ đề ảnh chế thường gặp của bóng đá Việt.",
+   "candidates": [
+    {
+     "file": "var-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/VAR_by_BISO0074.jpg/960px-VAR_by_BISO0074.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:VAR_by_BISO0074.jpg",
+     "license": "CC BY 4.0",
+     "note": "Ảnh Commons: màn hình VAR bên đường biên, chữ 'VAR video assistance referee' (bản gốc 4112x6519)",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 1522,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 177686,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "kim-sang-sik-nhay-hip-hop",
+   "code": "BD10",
+   "name": "Kim Sang-sik Nhảy Hip-hop",
+   "meme": "Màn nhảy hip-hop của HLV Kim Sang-sik sau chức vô địch AFF Cup 2024 (05/01/2025) [B7]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "kim-sang-sik-nhay-hip-hop",
+    "name": "Kim Sang-sik Nhảy Hip-hop",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "HLV Kim Sang-sik nhảy hip-hop giữa sân Rajamangala sau khi VN thắng Thái Lan 3-2, vô địch ASEAN Cup 2024 (5/1/2025).",
+   "candidates": [
+    {
+     "file": "kim-sang-sik-nhay-hip-hop-1.webp",
+     "url": "https://iv1.vnecdn.net/thethao/images/web/2025/01/05/hlv-kim-mua-lac-hong-sau-khi-giup-viet-nam-vo-dich-1736095888.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=PxxCnotLjdGLSuEUFWb0ww",
+     "page": "https://e.vnexpress.net/news/sports/football/coach-kim-sang-sik-performs-hip-hop-dance-after-leading-vietnam-to-asean-cup-glory-4836053.html",
+     "license": null,
+     "note": "Thumbnail video VnExpress: HLV Kim (áo đen) nhảy giữa vòng cầu thủ cổ vũ trên sân sau chức vô địch",
+     "seen": true,
+     "context": null,
+     "width": 680,
+     "height": 383,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 65630,
+     "dupOf": null
+    },
+    {
+     "file": "kim-sang-sik-nhay-hip-hop-2.webp",
+     "url": "https://i1-thethao.vnecdn.net/2025/01/05/kim-1736095628-2112-1736096197.gif?w=380&h=228&q=100&dpr=1&fit=crop&s=XKk-FvzyHBYh6fNlqHKcYA&t=image",
+     "page": "https://e.vnexpress.net/news/sports/football/coach-kim-sang-sik-performs-hip-hop-dance-after-leading-vietnam-to-asean-cup-glory-4836053.html",
+     "license": null,
+     "note": "GIF VnExpress màn nhảy hip-hop (nhỏ, 380x228)",
+     "seen": true,
+     "context": null,
+     "width": 380,
+     "height": 228,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 34036,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "xin-cam-on-viet-nam-vo-dich",
+   "code": "BD11",
+   "name": "Xin Cảm Ơn, Việt Nam Vô Địch",
+   "meme": "HLV Kim Sang-sik nói tiếng Việt \"Xin cảm ơn, Việt Nam vô địch\" [B8]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "xin-cam-on-viet-nam-vo-dich",
+    "name": "Xin Cảm Ơn, Việt Nam Vô Địch",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "HLV Kim Sang-sik nói tiếng Việt 'Xin cảm ơn, Việt Nam vô địch' sau chức vô địch ASEAN Cup 2024.",
+   "candidates": [
+    {
+     "file": "xin-cam-on-viet-nam-vo-dich-1.webp",
+     "url": "https://i1-english.vnecdn.net/2025/01/06/xo-1736130419-3393-1736130483.jpg?w=680&h=0&q=100&dpr=1&fit=crop&s=KV1Rysy4sl5xfgoIE_jhNA",
+     "page": "https://e.vnexpress.net/news/sports/football/asean-cup-is-only-the-beginning-vietnam-head-coach-4835959.html",
+     "license": null,
+     "note": "Ảnh VnExpress: HLV Kim khoác cờ đỏ sao vàng phát biểu tại họp báo sau chung kết ASEAN Cup 2024",
+     "seen": true,
+     "context": null,
+     "width": 680,
+     "height": 472,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 50810,
+     "dupOf": null
+    },
+    {
+     "file": "xin-cam-on-viet-nam-vo-dich-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Kim_Sang_Sik_in_2024.png",
+     "page": "https://commons.wikimedia.org/wiki/File:Kim_Sang_Sik_in_2024.png",
+     "license": "CC BY-SA 3.0",
+     "note": "Ảnh Commons HLV Kim Sang-sik đeo thẻ AFF (nhỏ)",
+     "seen": true,
+     "context": null,
+     "width": 327,
+     "height": 462,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 12492,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+   "code": "BD12",
+   "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+   "meme": "Trào lưu \"tấm ảnh may mắn\" của cổ động viên [B9]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+    "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được nguồn/ảnh xác định cho trào lưu 'tấm ảnh may mắn' của CĐV; ảnh loại này thường là ảnh người hâm mộ bình thường",
+   "failed": []
+  },
+  {
+   "id": "khoanh-khac-chua-he",
+   "code": "BD13",
+   "name": "Khoảnh Khắc Chúa Hề",
+   "meme": "Bài \"Đội tuyển Việt Nam và những khoảnh khắc 'chúa hề'\" [B10]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "khoanh-khac-chua-he",
+    "name": "Khoảnh Khắc Chúa Hề",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Bài Vietcetera 'Đội tuyển Việt Nam và những khoảnh khắc chúa hề' (6/2021) tổng hợp meme biểu cảm cầu thủ.",
+   "candidates": [
+    {
+     "file": "khoanh-khac-chua-he-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/meme4-.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Meme 4 ô Quang Hải cười/khóc 'Khi tôi nhận ra ngày mai lại được xem tuyển đá' (chú thích bài: Hải 'con' vẫn là 'chúa hề'); watermark Owker",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1200,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 94018,
+     "dupOf": null
+    },
+    {
+     "file": "khoanh-khac-chua-he-2.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/meme1-.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Meme Quế Ngọc Hải chỉ tay mách trọng tài 'Cô ơi, nhỏ kia ăn hàng một mình...' (#j4f)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 950,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 57728,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "binh-luan-cuoi-dau-ruot",
+   "code": "BD14",
+   "name": "Bình Luận Cười Đau Ruột",
+   "meme": "Các câu bình luận \"cười đau ruột\" của BLV Tạ Biên Cương [B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "binh-luan-cuoi-dau-ruot",
+    "name": "Bình Luận Cười Đau Ruột",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Các câu bình luận hài hước của BLV Tạ Biên Cương được dân mạng chế meme.",
+   "candidates": [
+    {
+     "file": "binh-luan-cuoi-dau-ruot-1.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/meme7777.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Meme 'Một pha phối hợp xứng đáng để đưa vào sách giáo khoa - BLV Biên Cương' với 4 ảnh pha phối hợp thành bàn trận UAE (VL WC 2022); watermark Owker",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1100,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 104332,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thu-mon-bat-penalty",
+   "code": "BD15",
+   "name": "Thủ Môn Bắt Penalty",
+   "meme": "Hình ảnh thủ thành đội tuyển cản phá phạt đền [KĐ]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "thu-mon-bat-penalty",
+    "name": "Thủ Môn Bắt Penalty",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Khoảnh khắc thủ môn đội tuyển cản phá phạt đền (lá khái niệm).",
+   "candidates": [
+    {
+     "file": "thu-mon-bat-penalty-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Penalty_save_on_the_match_of_UEFA_league.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Penalty_save_on_the_match_of_UEFA_league.jpg",
+     "license": "CC BY-SA 3.0",
+     "note": "Ảnh Commons minh hoạ: thủ môn áo vàng bay người cản phạt đền, nhìn qua lưới",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 599,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 149824,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "loat-sut-luan-luu",
+   "code": "BD16",
+   "name": "Loạt Sút Luân Lưu",
+   "meme": "Loạt luân lưu căng thẳng, chủ đề meme quen thuộc [KĐ]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "loat-sut-luan-luu",
+    "name": "Loạt Sút Luân Lưu",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Loạt luân lưu căng thẳng (lá khái niệm).",
+   "candidates": [
+    {
+     "file": "loat-sut-luan-luu-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Penalty_kick_Lahm_Cech_Champions_League_Final_2012.jpg/960px-Penalty_kick_Lahm_Cech_Champions_League_Final_2012.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:Penalty_kick_Lahm_Cech_Champions_League_Final_2012.jpg",
+     "license": "CC BY 2.0",
+     "note": "Ảnh Commons minh hoạ: loạt luân lưu chung kết Champions League 2012 (Lahm sút, Čech bắt), hai đội đứng giữa sân (bản gốc 2560x1920)",
+     "seen": true,
+     "context": null,
+     "width": 960,
+     "height": 720,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 222320,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "di-bao-ca-dem",
+   "code": "BD17",
+   "name": "Đi Bão Cả Đêm",
+   "meme": "Cổ động viên đi bão sau trận thắng [KĐ] (N21 \"Đi Bão\" đã có)",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "di-bao-ca-dem",
+    "name": "Đi Bão Cả Đêm",
+    "kind": "spell",
+    "tags": [
+     "bong-da",
+     "hoi-ae"
+    ]
+   },
+   "origin": "CĐV đổ ra đường 'đi bão' với cờ đỏ sao vàng sau trận thắng của tuyển.",
+   "candidates": [
+    {
+     "file": "di-bao-ca-dem-1.webp",
+     "url": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiy7gbAhzY1mAsk_7Im4j5r26KjThdvUE5AwlhT5m2NcdXmh0Ccz9j44AzNB6x2sE0tQ/img-20260827-003833.jpg.webp",
+     "page": "https://tienphong.vn/nguoi-dan-ca-nuoc-do-ra-duong-mung-viet-nam-vo-dich-post1871498.tpo",
+     "license": null,
+     "note": "Ảnh Tiền Phong: biển xe máy và cờ đỏ sao vàng đi bão ban đêm ở Hà Nội; đám đông nhìn xa, không ai nổi bật (webp)",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 630,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 123634,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tran-chung-ket",
+   "code": "BD18",
+   "name": "Trận Chung Kết",
+   "meme": "Các trận chung kết AFF Cup của đội tuyển [B7]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "tran-chung-ket",
+    "name": "Trận Chung Kết",
+    "kind": "spell",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Các trận chung kết AFF Cup của đội tuyển, gần nhất là chung kết ASEAN Cup 2024 thắng Thái Lan.",
+   "candidates": [
+    {
+     "file": "tran-chung-ket-1.webp",
+     "url": "https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/2/1/coach-kim-sang-siks-viral-celebration-and-his-grand-ambitions-for-vietnam-f6250826e64b45a38e9f611d940a8d22-2937.jpg",
+     "page": "https://vietnamnet.vn/en/coach-kim-sang-sik-s-viral-celebration-and-his-grand-ambitions-for-vietnam-2367616.html",
+     "license": null,
+     "note": "Ảnh VietNamNet: HLV Kim Sang-sik, Quang Hải và toàn đội ùa vào chiếc cúp vô địch ASEAN Cup 2024, phông 'CHAMPIONS'",
+     "seen": true,
+     "context": null,
+     "width": 1382,
+     "height": 983,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 116082,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "tien-ve-kien-tao",
+   "code": "BD19",
+   "name": "Tiền Vệ Kiến Tạo",
+   "meme": "— (lá khái niệm đội hình)",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "tien-ve-kien-tao",
+    "name": "Tiền Vệ Kiến Tạo",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Lá khái niệm đội hình (tiền vệ kiến tạo).",
+   "candidates": [
+    {
+     "file": "tien-ve-kien-tao-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/IRN-VIETNAM_20190112_Asian_Cup_5.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:IRN-VIETNAM_20190112_Asian_Cup_5.jpg",
+     "license": "CC BY 4.0",
+     "note": "Ảnh Commons: đội hình xuất phát tuyển VN tại Asian Cup 2019 (Quang Hải số 19, Công Phượng số 10 hàng dưới)",
+     "seen": true,
+     "context": null,
+     "width": 1024,
+     "height": 682,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 173868,
+     "dupOf": null
+    },
+    {
+     "file": "tien-ve-kien-tao-2.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/20191119_Nguy%E1%BB%85n_Quang_H%E1%BA%A3i_%E2%80%93_Vi%E1%BB%87t_Nam_v_Th%C3%A1i_Lan.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:20191119_Nguyễn_Quang_Hải_–_Việt_Nam_v_Thái_Lan.jpg",
+     "license": "CC BY-SA 4.0",
+     "note": "Ảnh Commons Quang Hải (áo số 19 tuyển VN) trên sân, 2019",
+     "seen": true,
+     "context": null,
+     "width": 535,
+     "height": 760,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 62594,
+     "dupOf": "quang-hai-dang-lam-tho-tren-san-co"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cau-thu-ghi-ban-an-mung-kieu-ronaldo-nhung-truot-chan",
+   "code": "BD20",
+   "name": "Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân",
+   "meme": "Kiểu meme \"ăn mừng quá đà\" trong bộ \"chúa hề\" [B10]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "cau-thu-ghi-ban-an-mung-kieu-ronaldo-nhung-truot-chan",
+    "name": "Cầu Thủ Ghi Bàn Ăn Mừng Kiểu Ronaldo… Nhưng Trượt Chân",
+    "kind": "monster",
+    "tags": [
+     "bong-da",
+     "toang"
+    ]
+   },
+   "origin": null,
+   "candidates": [],
+   "skip": "Không tìm được ảnh/meme cụ thể 'ăn mừng kiểu Ronaldo nhưng trượt chân' của tuyển VN trong bài Vietcetera hay báo khác",
+   "failed": []
+  },
+  {
+   "id": "u23-thuong-chau",
+   "code": "BD-E1",
+   "name": "U23 Thường Châu",
+   "meme": "Hành trình U23 châu Á 2018 [B1][B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "u23-thuong-chau",
+    "name": "U23 Thường Châu",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Hành trình á quân U23 châu Á 2018 tại Thường Châu, chung kết đá trên tuyết.",
+   "candidates": [
+    {
+     "file": "u23-thuong-chau-1.webp",
+     "url": "https://cdn2.tuoitre.vn/zoom/1200_630/2019/12/23/u23-viet-nam-nguyen-khoi-156945540270350944815-15770807139141841998396-crop-1577080731097848623068.jpg",
+     "page": "https://tuoitre.vn/cau-vong-trong-tuyet-cua-quang-hai-la-ban-thang-bieu-tuong-u23-chau-a-20191223125932164.htm",
+     "license": null,
+     "note": "Ảnh Tuổi Trẻ: U23 Việt Nam ôm nhau ăn mừng bàn thắng trên tuyết Thường Châu",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 630,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 68500,
+     "dupOf": null
+    },
+    {
+     "file": "u23-thuong-chau-2.webp",
+     "url": "https://img.vietcetera.com/uploads/images/16-jun-2021/memee.jpg",
+     "page": "https://vietcetera.com/vn/doi-tuyen-viet-nam-va-nhung-khoanh-khac-chua-he",
+     "license": null,
+     "note": "Meme Vietcetera: Đức Huy giữa trời tuyết Thường Châu, chữ 'Tôi đang rất là nhạy cảm đấy nhé, hế!'",
+     "seen": true,
+     "context": null,
+     "width": 1200,
+     "height": 1192,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 112308,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "doi-tuyen-vo-dich-aff",
+   "code": "BD-E2",
+   "name": "Đội Tuyển Vô Địch AFF",
+   "meme": "Chức vô địch AFF Cup 2024 [B7]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "doi-tuyen-vo-dich-aff",
+    "name": "Đội Tuyển Vô Địch AFF",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Tuyển Việt Nam vô địch ASEAN (AFF) Cup 2024 sau khi thắng Thái Lan 5-3 tổng hai lượt.",
+   "candidates": [
+    {
+     "file": "doi-tuyen-vo-dich-aff-1.webp",
+     "url": "https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/2/1/coach-kim-sang-siks-viral-celebration-and-his-grand-ambitions-for-vietnam-f6250826e64b45a38e9f611d940a8d22-2937.jpg",
+     "page": "https://vietnamnet.vn/en/coach-kim-sang-sik-s-viral-celebration-and-his-grand-ambitions-for-vietnam-2367616.html",
+     "license": null,
+     "note": "Ảnh VietNamNet: HLV Kim Sang-sik, Quang Hải và toàn đội ùa vào chiếc cúp vô địch ASEAN Cup 2024, phông 'CHAMPIONS'",
+     "seen": true,
+     "context": null,
+     "width": 1382,
+     "height": 983,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 116082,
+     "dupOf": "tran-chung-ket"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "thay-park-va-cac-hoc-tro",
+   "code": "BD-E3",
+   "name": "Thầy Park Và Các Học Trò",
+   "meme": "Ảnh thầy Park hội ngộ học trò [B11]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "thay-park-va-cac-hoc-tro",
+    "name": "Thầy Park Và Các Học Trò",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Ảnh thầy Park bên các học trò tuyển Việt Nam.",
+   "candidates": [
+    {
+     "file": "thay-park-va-cac-hoc-tro-1.webp",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Newone_-_VOC_-_U23_Vi%E1%BB%87t_Nam%21.jpeg/1280px-Newone_-_VOC_-_U23_Vi%E1%BB%87t_Nam%21.jpeg",
+     "page": "https://commons.wikimedia.org/wiki/File:Newone_-_VOC_-_U23_Việt_Nam!.jpeg",
+     "license": "CC BY-SA 3.0",
+     "note": "Ảnh Commons: pano 'Chúc mừng' trước trụ sở VOC in HLV Park cùng các học trò U23 ở góc phải; cần crop phần pano. Ảnh hội ngộ thật trên Znews có vợ con cầu thủ nên không dùng",
+     "seen": true,
+     "context": null,
+     "width": 1280,
+     "height": 960,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 215042,
+     "dupOf": null
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cai-chan-trai-ma-thuat",
+   "code": "BD-E4",
+   "name": "Cái Chân Trái Ma Thuật",
+   "meme": "\"Cái chân trái ma thuật ấy đã vẽ lên một siêu phẩm…\" [B3]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "cai-chan-trai-ma-thuat",
+    "name": "Cái Chân Trái Ma Thuật",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Lời bình BLV Biên Cương về cú sút phạt chân trái 'cầu vồng tuyết' của Quang Hải ở Thường Châu 2018.",
+   "candidates": [
+    {
+     "file": "cai-chan-trai-ma-thuat-1.webp",
+     "url": "https://i1-thethao.vnecdn.net/2022/05/30/qh-6482-1653884533.jpg?w=1020&h=0&q=100&dpr=1&fit=crop&s=PcM17wQ_ZISakyfWfgxdBg",
+     "page": "https://vnexpress.net/afc-nhac-lai-ky-tich-thuong-chau-4469636.html",
+     "license": null,
+     "note": "Ảnh VnExpress: Quang Hải sút phạt 'cầu vồng tuyết' qua hàng rào U23 Uzbekistan (chung kết U23 châu Á 2018). URL có chữ ký vnecdn, giữ nguyên tham số",
+     "seen": true,
+     "context": null,
+     "width": 699,
+     "height": 420,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 58998,
+     "dupOf": "treo-bong-kieu-la-vang-roi"
+    },
+    {
+     "file": "cai-chan-trai-ma-thuat-2.webp",
+     "url": "https://cdn2.tuoitre.vn/plo/image/Uploaded/phamquang/2019_12_30/afc-u23-chau-a-viet-nam-8_DDIC.jpg",
+     "page": "https://plo.vn/quang-hai-cau-vong-trong-tuyet-la-khoanh-khac-rat-xuc-dong-post555657.html",
+     "license": null,
+     "note": "Ảnh báo PLO: Quang Hải (19) trượt quỳ ăn mừng giữa trời tuyết Thường Châu cùng Đức Huy",
+     "seen": true,
+     "context": null,
+     "width": 1542,
+     "height": 730,
+     "lowRes": true,
+     "quality": 90,
+     "bytes": 55060,
+     "dupOf": "quang-hai-dang-lam-tho-tren-san-co"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  },
+  {
+   "id": "cup-vang",
+   "code": "BD-E5",
+   "name": "Cúp Vàng",
+   "meme": "Chiếc cúp vô địch [B7]",
+   "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+   "file": "expansion-21.md",
+   "view": {
+    "id": "cup-vang",
+    "name": "Cúp Vàng",
+    "kind": "monster",
+    "tags": [
+     "bong-da"
+    ]
+   },
+   "origin": "Chiếc cúp vô địch ASEAN Cup 2024 của tuyển Việt Nam.",
+   "candidates": [
+    {
+     "file": "cup-vang-1.webp",
+     "url": "https://static-images.vnncdn.net/vps_images_publish/000001/00000Q/2025/2/1/coach-kim-sang-siks-viral-celebration-and-his-grand-ambitions-for-vietnam-f6250826e64b45a38e9f611d940a8d22-2937.jpg",
+     "page": "https://vietnamnet.vn/en/coach-kim-sang-sik-s-viral-celebration-and-his-grand-ambitions-for-vietnam-2367616.html",
+     "license": null,
+     "note": "Ảnh VietNamNet: chiếc cúp vàng ASEAN Cup 2024 ở giữa, HLV Kim và cầu thủ vây quanh",
+     "seen": true,
+     "context": null,
+     "width": 1382,
+     "height": 983,
+     "lowRes": false,
+     "quality": 90,
+     "bytes": 116082,
+     "dupOf": "tran-chung-ket"
+    }
+   ],
+   "skip": null,
+   "failed": []
+  }
+ ]
+}
