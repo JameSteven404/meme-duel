@@ -5,7 +5,8 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 E
 **Phối hợp với expansion-27 (Hệ Minecraft & Roblox của phiên ACN):**
 - 27 giữ nguyên mọi lá của nó: Steve, Chicken Jockey, Flint and Steel, Nether, MLG water bucket, Herobrine, Enderman, villager "hmm", Never dig straight down, Diamonds, Lava Chicken, nhà đất noob, totem, golem, Wither, Người Tuyết, Rồng Ender, Bàn Chế Tạo, counter Khoáng.
 - 32 **không làm lại** các meme đó. Hai hệ **dùng chung tag `minecraft`**, nên lá MC của 27 được tính là lá Minecraft bên 32 và ngược lại.
-- Creeper "Aw man" đã là CP48 (expansion-04).
+- Creeper "Aw man" đã là CP48 (expansion-04). Các lá Minecraft khác đã có: ACN7 (expansion-16) và AT20 (expansion-28).
+- Phiên ACN đã đồng ý cách chia này.
 - Đã nhắn phiên ACN đề xuất này; nếu họ muốn chia khác, file này sẽ chỉnh theo.
 
 **Ảnh:** ứng viên tải theo quy ước, ghi `manifest-expansion-32.json`.
@@ -15,7 +16,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **26 lá** (21 Main + 5 E
 ## Hệ MINECRAFT — tag `minecraft`, tag con `undead` (Nghi lễ "Cổng" + chu kỳ Ngày/Đêm + Token Khối)
 
 **Lối chơi:**
-- **Chu kỳ ngày/đêm:** hai Phép Sân "Ban Ngày" và "Ban Đêm" **tự đổi cho nhau** ở End Phase của bạn.
+- **Chu kỳ ngày/đêm:** hai Phép Duy trì "Ban Ngày" và "Ban Đêm" **tự đổi cho nhau** ở End Phase của bạn. Đây là Phép Duy trì chứ không phải Phép Sân, để không đá ô Phép Sân "Bàn Chế Tạo" của expansion-27.
   - Ban đêm, mob `undead` (zombie, skeleton, phantom) mạnh lên.
   - Ban ngày, mob đó "cháy nắng", còn quái người chơi an toàn.
 - **Token Khối** (L1 0/0, Đất, tag `minecraft`), ví dụ khối gỗ, đất, obsidian, là vật liệu xây: tế để chặn đòn ("xây hộp trốn"), hoặc làm vật tế Nghi lễ.
@@ -29,8 +30,8 @@ Khác expansion-27 (Dung hợp "chế tạo" + counter Khoáng): 32 dùng Nghi l
 |---|---|---|---|---|---|
 | MN1 | Đấm Cây | Q | L1 300/300 | Khi được triệu hồi: triệu hồi 1 Token Khối ("khối gỗ"). | Câu đùa "we're punching trees over here", việc đầu tiên khi vào game [M1] |
 | MN2 | Đêm Đầu Tiên | Phép Thường | — | Chỉ dùng khi trên sân có "Ban Đêm": triệu hồi 2 Token Khối. Tới hết lượt kế tiếp của đối thủ, quái Minecraft của bạn không bị phá bởi chiến đấu ("đào hố xây hộp đất trốn"). | Kinh nghiệm sống sót đêm đầu tiên [KĐ] |
-| MN3 | Ban Ngày | Phép Sân | — | Quái `undead` của **cả hai bên** -500 ATK ("cháy nắng"). Ở End Phase của bạn: gửi lá này về bộ, rồi kích hoạt 1 "Ban Đêm" từ bộ hoặc tay. | Mob đêm bốc cháy dưới mặt trời [KĐ] |
-| MN4 | Ban Đêm | Phép Sân | — | Quái `undead` +500 ATK. Ở End Phase của bạn: gửi lá này về bộ, rồi kích hoạt 1 "Ban Ngày" từ bộ hoặc tay. | Mob xuất hiện khi trời tối [KĐ] |
+| MN3 | Ban Ngày | Phép Duy trì | — | Quái `undead` của **cả hai bên** -500 ATK ("cháy nắng"). Ở End Phase của bạn: gửi lá này về bộ, rồi đặt ngửa 1 "Ban Đêm" từ bộ hoặc tay vào ô Phép/Bẫy. Mỗi bên chỉ có 1 lá "Ban Ngày" hoặc "Ban Đêm" ngửa trên sân. | Mob đêm bốc cháy dưới mặt trời [KĐ] |
+| MN4 | Ban Đêm | Phép Duy trì | — | Quái `undead` +500 ATK. Ở End Phase của bạn: gửi lá này về bộ, rồi đặt ngửa 1 "Ban Ngày" từ bộ hoặc tay vào ô Phép/Bẫy. Mỗi bên chỉ có 1 lá "Ban Ngày" hoặc "Ban Đêm" ngửa trên sân. | Mob xuất hiện khi trời tối [KĐ] |
 | MN5 | Zombie Gõ Cửa | Q `undead` | L3 1300/800 | 1 lần/lượt, khi trên sân có "Ban Đêm": nếu lá này ở trong mộ, triệu hồi đặc biệt nó. | Zombie đập cửa lúc nửa đêm [KĐ] |
 | MN6 | Skeleton Bắn Như Aimbot | Q `undead` | L4 1700/700 | 1 lần/lượt: gây 400 sát thương cho đối thủ. Khi trên sân có "Ban Ngày", hiệu ứng này không dùng được. | Meme skeleton bắn trúng từ rất xa [KĐ] |
 | MN7 | Phantom Vì Không Chịu Ngủ | Q `undead` | L4 1800/600 | Khi trên sân có "Ban Đêm", lá này có thể tấn công trực tiếp. | Phantom xuất hiện khi người chơi lâu không ngủ [KĐ] |
@@ -62,7 +63,7 @@ Khác expansion-27 (Dung hợp "chế tạo" + counter Khoáng): 32 dùng Nghi l
 ## Action engine cần thêm
 | Tên | Kiểu | Dùng ở | Mô tả |
 |---|---|---|---|
-| `swapFieldAtEndPhase` | action | MN3, MN4 | Gửi Phép Sân về bộ rồi kích hoạt Phép Sân cặp với nó. |
+| `swapContinuousAtEndPhase` | action | MN3, MN4 | Gửi Phép Duy trì về bộ rồi đặt ngửa lá cặp với nó. |
 | `ritualTokenLevel` | static | MN11, MN12 | Token Khối được tính là 2 sao khi tế cho Nghi lễ. |
 | `tributeOpponentTokens` | static | MN12 | Tế Token do mình tạo ra đang nằm trên sân đối thủ. |
 | `eachPlayerStandbyChoice` | trigger | MN16 | Mỗi người chơi chọn 1 trong 2 ở Standby của họ. |
@@ -71,7 +72,7 @@ Khác expansion-27 (Dung hợp "chế tạo" + counter Khoáng): 32 dùng Nghi l
 | Meme | Lý do |
 |---|---|
 | Các meme đã có ở expansion-27 (Steve, Chicken Jockey, Herobrine, Enderman, Diamonds…) | Tránh trùng; dùng chung tag `minecraft`. |
-| Tranh cãi speedrun của Dream | Lời cáo buộc về một người thật. Chỉ dùng khái niệm "speedrun". |
+| Tranh cãi speedrun của Dream (bị xác nhận gian lận năm 2020) | Lấy chuyện gian lận của người thật làm trò cười. Chỉ dùng khái niệm "speedrun". |
 | "Technoblade never dies" | Gắn với sự ra đi của một YouTuber, nhạy cảm. |
 | YouTuber Minecraft Việt (SlenderMan, Oops Hiha / Sinh Tố Team) | Có nhắc trong báo [M4] nhưng chưa xác minh meme cụ thể. Để đợt sau. |
 | Lời bài parody Minecraft ("Revenge"…) | Không dùng lời bài hát. |
