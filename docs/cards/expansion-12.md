@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 12: Meme Trung Quốc (bản nháp để duyệt)
+# Meme Duel — Mở rộng 12: Meme Trung Quốc (người dùng đã duyệt 2026-12-01)
 
 Ngày: 2026-12-01 · Phiên: card-expansion-cn · Tổng: **33 lá**
 - Hệ mới **Đấu Đồ 斗图**: 20 Main + 5 Extra.
