@@ -1716,7 +1716,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | RL5 | Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn | Q L4 | 2500 | 2550 | +2% | — | 2550 | +2% | ổn |
 | RL6 | Nhà Ráng Tạo Nội Dung | Q L4 | 2500 | 2600 | +4% | — | 2600 | +4% | ổn |
 | RL7 | Những Reels Này Không Hề Real | Q L3 | 1900 | 2000 | +5% | — | 2000 | +5% | ổn |
-| RL8 | Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | Q L4 | 2500 | 2260 | -10% | — | 2260 | -10% | ổn |
+| RL8 | Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | Q L4 | 2500 | 2125 | -15% | Phiên dedup đổi (7cbae41). −15%, ổn. | 2125 | -15% | ổn |
 | RL9 | Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước | Q L2 | 1300 | 1450 | +12% | — | 1450 | +12% | ổn |
 | RL10 | Lớp Học Trên TikTok Là Một Thứ Gì Đó | Q L4 | 2500 | 2575 | +3% | — | 2575 | +3% | ổn |
 | RL11 | Tiktok Xứng Đáng Giải Nobel Khoa Học | Q L6 | 3400 | 4013 | +18% | Quái 6 sao ra sân miễn phí từ bộ qua Lướt, rồi mỗi lượt tự Lướt 3 (+18%). ATK 2300 → 2100. Không cần bỏ vế tự ra sân: phải trúng đúng lá này khi Lướt. | 3813 | +12% | ổn |
@@ -1725,12 +1725,12 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | RL14 | Xem Tiktok Đã Giúp Tôi Có iPhone 16 | Phép normal | 500 | 500 | 0% | Không quá mạnh (0%): giống "Trúng Tủ" (xem 3 lấy 1) và đã có "1 lá có tên này/lượt". Ghép RL15 chỉ thêm 1 Giờ. Chỉ lấy được lá Reels nên không đào mảnh Phong Ấn. Giữ. | 500 | 0% | ổn |
 | RL15 | Reels Facebook Đã Khiến Tôi Sợ Hãi | Phép field | 650 | 540 | -17% | Hơi yếu (−17%) riêng lẻ; Giờ còn trả cho RL16 và RL-E3. Giữ. | 540 | -17% | yếu |
 | RL16 | Quá Đủ Reels Cho Ngày Hôm Nay | Phép quickplay | 450 | 550 | +22% | +22%: lá trả thưởng của counter, cần RL15 tích Giờ trước; chấp nhận. | 550 | +22% | mạnh |
-| RL17 | Những Video Từ Temu | Phép quickplay | 450 | 450 | 0% | Cùng khuôn "Trí Tưởng Tượng" (CP3, đã hạ còn nửa chỉ số); ổn. | 450 | 0% | ổn |
+| RL17 | Những Video Từ Temu | Phép quickplay | 450 | 275 | -39% | Phiên dedup đổi (7cbae41): hết trùng CP3. Hơi yếu (−39%) vì cấp ngẫu nhiên khó khớp Synchro/Xyz; giữ. | 275 | -39% | RẤT YẾU |
 | RL18 | Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này? | Phép normal | 500 | 340 | -32% | Lá may rủi (−32%); giữ. | 340 | -32% | RẤT YẾU |
-| RL19 | Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì | Phép normal | 500 | 550 | +10% | +10%. Cùng khuôn "Bánh Mì Trí Nhớ" (DO9). Vế "không có tên" làm lá này lách được mọi lá xét tên (Thơm Thật! DD12, Is This a JoJo Reference? JJ22, ACN20) — vô hại vì chỉ là Phép lọc bài. | 550 | +10% | ổn |
-| RL20 | Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | Bẫy normal | 550 | 225 | -59% | Lá tech (−59%), cùng khuôn "Mở Cửa, FBI Đây!" (PN16); giữ. | 225 | -59% | RẤT YẾU |
+| RL19 | Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì | Phép normal | 500 | 350 | -30% | Phiên dedup đổi (7cbae41). Hơi yếu (−30%); vế "không có tên" lách được các lá xét tên (DD12, JJ22, ACN20) nhưng chỉ trong lượt, vô hại. | 350 | -30% | yếu |
+| RL20 | Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | Bẫy normal | 550 | 160 | -71% | Phiên dedup đổi (7cbae41) và hỏi lá này có quá mạnh không: **không** (−71%). Mất 1 lần bốc = 1 lá, điều kiện hẹp (đối thủ phải tìm bài 2 lần trong lượt), bẫy dùng 1 lần. Giữ. | 160 | -71% | RẤT YẾU |
 | RL21 | Tôi Đã Hối Hận Khi Dùng Instagram | Bẫy normal | 550 | 469 | -15% | — | 469 | -15% | ổn |
-| RL22 | Đừng Dùng Instagram Việt Nam… | Bẫy counter | 500 | 550 | +10% | — | 550 | +10% | ổn |
+| RL22 | Đừng Dùng Instagram Việt Nam… | Bẫy counter | 500 | 350 | -30% | Phiên dedup thêm chi phí (7cbae41). −30%, lá tech chống tìm bài; giữ. | 350 | -30% | yếu |
 | RL-E1 | Những Meme Đến Từ Năm 2030 | Synchro L7 | 3740 | 4438 | +19% | Vừa xếp bộ vừa Lướt ra quái mỗi lượt (+19%). ATK 2500 → 2300. | 4238 | +13% | ổn |
 | RL-E2 | Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911 | Synchro L5 | 2720 | 3160 | +16% | +16%: đúng ngưỡng; giữ. | 3160 | +16% | mạnh |
 | RL-E3 | Những Meme NẶNG Nhất Internet | Synchro L9 (3 ng.liệu) | 4845 | 5210 | +8% | +8%, ổn. Chỉ cần ghi rõ trần: "+200 ATK cho mỗi Giờ Màn Hình, tối đa +1200" (đang không ghi; Giờ có thể tới 7 trước khi bị phạt = +1400, cộng RL15 +600 = 5000 ATK mà đối thủ không phản ứng được). | 5210 | +8% | ổn |
@@ -1746,7 +1746,7 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **RL5** 1600/1000 · Lướt 2 ×1.5 +450
 - **RL6** 1500/1300 · có hiệu ứng "Khi được lướt tới" +150; 1 token +300
 - **RL7** 1200/1000 · 2 token ×0.5 (phải được lướt tới) +300
-- **RL8** 1000/1800 · ATK/DEF quái vừa triệu hồi đặc biệt thành 0 ×0.8999999999999999 +360
+- **RL8** 1000/1800 · quái vừa triệu hồi đặc biệt mất chỉ số cộng thêm ×0.8999999999999999 +225
 - **RL9** 800/800 · loại bỏ từ mộ: đặt 1 lá Reels lên đỉnh bộ +250
 - **RL10** 1400/1400 · tự lên tay ×0.5 (khi được lướt tới) +200; 1 Tín chỉ hoặc Lướt 1 +175; tag chéo +100
 - **RL11** 2300/1500 · 6 sao tự ra sân từ bộ, không tế ×0.5 (khi được lướt tới) +250; Lướt 3 + 300 ATK/lá Reels (~+450 tới hết lượt) ×1.5 +713
@@ -1755,12 +1755,12 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 - **RL14** Lướt 3, hoặc lấy 1 lá Reels trong 3 lá lên tay (~88%) +400; 1 Giờ Màn Hình +100
 - **RL15** +100/Giờ cho cả hệ (~+400 × 2 quái) +640; phạt ở 7 Giờ: bỏ 1 lá + reset -100
 - **RL16** bỏ ~4 Giờ: bốc 2 +800; mất ATK cộng từ Giờ -200; không Lướt nữa lượt này -50
-- **RL17** token cùng tên/cấp, nửa chỉ số, không hiệu ứng +450
+- **RL17** trả 500 LP -125; 2 token 0/0, cấp theo xúc xắc (nguyên liệu may rủi) +400
 - **RL18** cược 800 LP theo cấp lá đỉnh bộ (~+140) +140; Lướt 1 +200
-- **RL19** bốc 2, trả 1 xuống đáy bộ +550
-- **RL20** đối thủ bỏ 1 lá ×0.5 (đối thủ tìm bài lần 2 trong lượt) +225
+- **RL19** 1 lá tạm không có tên +50; Lướt 2 +300
+- **RL20** đối thủ mất lần bốc ở Draw Phase kế (−1 lá) ×0.4 (đối thủ tìm bài lần 2 trong lượt) +160
 - **RL21** quái Reels bị phá lên đỉnh bộ rồi Lướt 1 (thường ra sân lại) ×0.7 +469
-- **RL22** lá đối thủ tìm bị đẩy xuống đáy bộ +550
+- **RL22** lá đối thủ tìm bị đẩy xuống đáy bộ +550; trả 800 LP hoặc 2 Giờ Màn Hình -200
 - **RL-E1** 2500/2000 · xếp 5 lá đỉnh bộ +300; Lướt 1, quái Reels có thể ra sân ×1.5 +638
 - **RL-E2** 2000/1600 · bị phá: quái Reels từ mộ lên đỉnh bộ + Lướt 1 ×0.8 +360
 - **RL-E3** 3000/2500 · +200/Giờ (~4 Giờ) +560; đối thủ không phản ứng khi nó tấn công +400
@@ -1804,6 +1804,6 @@ Nguồn: `docs/cards/expansion-01.md` (127 lá; Brainrot dùng tên gốc từ e
 | Mở rộng 16 — Hệ ACN | 27 | -2% | 13 → 6 | 9 |
 | Mở rộng 18 — Hệ Genshin | 26 | +1% | 6 → 3 | 5 |
 | Mở rộng 19 — Hệ HoYoverse | 27 | 0% | 7 → 5 | 8 |
-| Mở rộng 20 — Hệ Lướt Reels | 27 | 0% | 9 → 7 | 3 |
+| Mở rộng 20 — Hệ Lướt Reels | 27 | -5% | 12 → 10 | 3 |
 
 Tổng: 722 lá.

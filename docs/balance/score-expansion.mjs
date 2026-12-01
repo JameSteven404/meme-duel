@@ -1038,7 +1038,7 @@ m('RL4', 'Tôi Ghét Loại Rickroll Mới Này Trên TikTok', 2, 700, 500, [rep
 m('RL5', 'Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn', 4, 1600, 1000, [rep(LUOT20(2), 1.5)]);
 m('RL6', 'Nhà Ráng Tạo Nội Dung', 4, 1500, 1300, [OL20, P.token(1)]);
 m('RL7', 'Những Reels Này Không Hề Real', 3, 1200, 1000, [rep(P.token(2), 0.5, 'phải được lướt tới')]);
-m('RL8', 'Tôi Không Thể Tin Vào Video Trên Reels Được Nữa', 4, 1000, 1800, [rep(P.x('ATK/DEF quái vừa triệu hồi đặc biệt thành 0', 400), 0.6 * 1.5)]);
+m('RL8', 'Tôi Không Thể Tin Vào Video Trên Reels Được Nữa', 4, 1000, 1800, [rep(P.x('quái vừa triệu hồi đặc biệt mất chỉ số cộng thêm', 250), 0.6 * 1.5)], { note: 'Phiên dedup đổi (7cbae41). −15%, ổn.' });
 m('RL9', 'Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước', 2, 800, 800, [P.x('loại bỏ từ mộ: đặt 1 lá Reels lên đỉnh bộ', 250)]);
 m('RL10', 'Lớp Học Trên TikTok Là Một Thứ Gì Đó', 4, 1400, 1400, [rep(P.x('tự lên tay', 400), 0.5, 'khi được lướt tới'), P.x('1 Tín chỉ hoặc Lướt 1', 175), P.x('tag chéo', 100)]);
 m('RL11', 'Tiktok Xứng Đáng Giải Nobel Khoa Học', 6, 2300, 1500, [rep(P.x('6 sao tự ra sân từ bộ, không tế', 500), 0.5, 'khi được lướt tới'), rep(P.x('Lướt 3 + 300 ATK/lá Reels (~+450 tới hết lượt)', 475), 1.5)],
@@ -1052,13 +1052,12 @@ s('RL15', 'Reels Facebook Đã Khiến Tôi Sợ Hãi', 'spell', 'field', [P.x('
   { note: 'Hơi yếu (−17%) riêng lẻ; Giờ còn trả cho RL16 và RL-E3. Giữ.' });
 s('RL16', 'Quá Đủ Reels Cho Ngày Hôm Nay', 'spell', 'quickplay', [P.x('bỏ ~4 Giờ: bốc 2', 800), P.x('mất ATK cộng từ Giờ', -200), P.x('không Lướt nữa lượt này', -50)],
   { note: '+22%: lá trả thưởng của counter, cần RL15 tích Giờ trước; chấp nhận.' });
-s('RL17', 'Những Video Từ Temu', 'spell', 'quickplay', [P.x('token cùng tên/cấp, nửa chỉ số, không hiệu ứng', 450)], { note: 'Cùng khuôn "Trí Tưởng Tượng" (CP3, đã hạ còn nửa chỉ số); ổn.' });
+s('RL17', 'Những Video Từ Temu', 'spell', 'quickplay', [P.pay(500), P.x('2 token 0/0, cấp theo xúc xắc (nguyên liệu may rủi)', 400)], { note: 'Phiên dedup đổi (7cbae41): hết trùng CP3. Hơi yếu (−39%) vì cấp ngẫu nhiên khó khớp Synchro/Xyz; giữ.' });
 s('RL18', 'Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này?', 'spell', 'normal', [P.x('cược 800 LP theo cấp lá đỉnh bộ (~+140)', 140), LUOT20(1)], { note: 'Lá may rủi (−32%); giữ.' });
-s('RL19', 'Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì', 'spell', 'normal', [P.x('bốc 2, trả 1 xuống đáy bộ', 550)],
-  { note: '+10%. Cùng khuôn "Bánh Mì Trí Nhớ" (DO9). Vế "không có tên" làm lá này lách được mọi lá xét tên (Thơm Thật! DD12, Is This a JoJo Reference? JJ22, ACN20) — vô hại vì chỉ là Phép lọc bài.' });
-s('RL20', 'Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok', 'trap', 'normal', [rep(P.discardOpp(1), 0.5, 'đối thủ tìm bài lần 2 trong lượt')], { note: 'Lá tech (−59%), cùng khuôn "Mở Cửa, FBI Đây!" (PN16); giữ.' });
+s('RL19', 'Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì', 'spell', 'normal', [P.x('1 lá tạm không có tên', 50), LUOT20(2)], { note: 'Phiên dedup đổi (7cbae41). Hơi yếu (−30%); vế "không có tên" lách được các lá xét tên (DD12, JJ22, ACN20) nhưng chỉ trong lượt, vô hại.' });
+s('RL20', 'Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok', 'trap', 'normal', [rep(P.x('đối thủ mất lần bốc ở Draw Phase kế (−1 lá)', 400), 0.4, 'đối thủ tìm bài lần 2 trong lượt')], { note: 'Phiên dedup đổi (7cbae41) và hỏi lá này có quá mạnh không: **không** (−71%). Mất 1 lần bốc = 1 lá, điều kiện hẹp (đối thủ phải tìm bài 2 lần trong lượt), bẫy dùng 1 lần. Giữ.' });
 s('RL21', 'Tôi Đã Hối Hận Khi Dùng Instagram', 'trap', 'normal', [rep(P.x('quái Reels bị phá lên đỉnh bộ rồi Lướt 1 (thường ra sân lại)', 670), 0.7)]);
-s('RL22', 'Đừng Dùng Instagram Việt Nam…', 'trap', 'counter', [P.x('lá đối thủ tìm bị đẩy xuống đáy bộ', 550)]);
+s('RL22', 'Đừng Dùng Instagram Việt Nam…', 'trap', 'counter', [P.x('lá đối thủ tìm bị đẩy xuống đáy bộ', 550), P.x('trả 800 LP hoặc 2 Giờ Màn Hình', -200)], { note: 'Phiên dedup thêm chi phí (7cbae41). −30%, lá tech chống tìm bài; giữ.' });
 x('RL-E1', 'Những Meme Đến Từ Năm 2030', 'Synchro L7', B.synchro(7), 2500, 2000, [P.x('xếp 5 lá đỉnh bộ', 300), rep(P.x('Lướt 1, quái Reels có thể ra sân', 425), 1.5)],
   { text: 'Vừa xếp bộ vừa Lướt ra quái mỗi lượt (+19%). ATK 2500 → 2300.', atk: 2300 });
 x('RL-E2', 'Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911', 'Synchro L5', B.synchro(5), 2000, 1600, [rep(P.x('bị phá: quái Reels từ mộ lên đỉnh bộ + Lướt 1', 450), 0.8)], { note: '+16%: đúng ngưỡng; giữ.' });
