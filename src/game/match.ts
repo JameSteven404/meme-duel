@@ -3,6 +3,7 @@
 import { rankActions } from '../bot/greedy';
 import type { CardDef } from '../cards/schema';
 import { applyAction } from '../engine/apply';
+import { currentAtk, currentDef } from '../engine/continuous';
 import { legalActions } from '../engine/legal';
 import { createGame } from '../engine/setup';
 import type { Action, DeckList, GameEvent, GameState, PlayerId } from '../engine/types';
@@ -11,8 +12,9 @@ import { CARD_DB } from './decks';
 
 export type Seat = { kind: 'local' } | { kind: 'bot' } | { kind: 'remote' };
 
-/** Thứ người chơi p thấy: góc nhìn đã ẩn thông tin + các action p làm được ngay lúc này. */
-export interface MatchView { view: PlayerView; actions: Action[] }
+/** Thứ người chơi p thấy: góc nhìn đã ẩn thông tin + các action p làm được ngay lúc này.
+ *  stats: ATK/DEF hiện tại (sau hiệu ứng) của quái ngửa trên sân, theo uid; createMatch luôn điền, transport mạng nên gửi kèm (khách không có engine). */
+export interface MatchView { view: PlayerView; actions: Action[]; stats?: Record<number, { atk: number; def: number }> }
 export type Listener = (view: MatchView, events: GameEvent[]) => void;
 
 export interface MatchOptions {
@@ -24,6 +26,8 @@ export interface MatchOptions {
   firstPlayer?: PlayerId;
   /** Độ trễ trước mỗi nước của bot (ms). 0 = bot đi ngay, đồng bộ trong submit/createMatch. */
   botDelayMs?: number;
+  /** Gọi sau mỗi action với state đầy đủ (chỉ cho mô phỏng / thống kê phía chủ, không cho UI). */
+  onState?: (s: GameState, events: GameEvent[]) => void;
 }
 
 export interface Match {
@@ -54,7 +58,13 @@ export function createMatch(o: MatchOptions): Match {
   let botMoves = { turn: 0, n: 0, used: new Map<string, number>() };
   let disposed = false;
 
-  const viewOf = (p: PlayerId): MatchView => ({ view: viewFor(s, p), actions: legalActions(s, p) });
+  const stats = (): NonNullable<MatchView['stats']> => {
+    const out: NonNullable<MatchView['stats']> = {};
+    for (const u of [...s.players[0].mmz, ...s.players[1].mmz, ...s.emz])
+      if (u !== null && s.cards[u]?.faceUp) out[u] = { atk: currentAtk(s, u), def: currentDef(s, u) };
+    return out;
+  };
+  const viewOf = (p: PlayerId): MatchView => ({ view: viewFor(s, p), actions: legalActions(s, p), stats: stats() });
   const actor = (): PlayerId | null => (s.winner !== null ? null : legalActions(s, 0).length ? 0 : legalActions(s, 1).length ? 1 : null);
   const emit = (events: GameEvent[]) => {
     for (const p of [0, 1] as const) if (listeners[p].size) { const v = viewOf(p); for (const fn of listeners[p]) fn(v, events); }
@@ -63,6 +73,7 @@ export function createMatch(o: MatchOptions): Match {
   function apply(p: PlayerId, a: Action): GameEvent[] {
     const r = applyAction(s, p, a);
     s = r.state;
+    o.onState?.(s, r.events);
     emit(r.events);
     return r.events;
   }

@@ -1,4 +1,5 @@
 import { createMatch } from '../../src/game/match';
+import { simulate } from '../../src/game/sim';
 import { DECKS, CARD_DB } from '../../src/game/decks';
 import { validateCard } from '../../src/cards/validate';
 import { createGame, legalActions } from '../../src/engine/index';
@@ -96,5 +97,22 @@ describe('bot đấu bot', () => {
     const s = createGame({ decks: [deck('ai-hoi'), deck('ca-khia')], seed: 1, db: CARD_DB });
     const acts = legalActions(s, 0);
     expect(acts).toContainEqual(chooseAction(s, 0, acts));
+  });
+});
+
+describe('stats và simulate', () => {
+  test('MatchView.stats có ATK/DEF của quái ngửa trên sân', () => {
+    const m = [1, 2, 3, 4, 5, 6].map(seed => createMatch({ decks: [deck('ca-khia'), deck('toang')], seed, players: [{ kind: 'local' }, { kind: 'remote' }] }))
+      .find(x => x.viewOf(0).actions.some(a => a.type === 'normalSummon'))!;
+    const sum = m.viewOf(0).actions.find(a => a.type === 'normalSummon')!;
+    m.submit(0, sum);
+    expect(m.viewOf(1).stats![(sum as { uid: number }).uid]).toEqual({ atk: expect.any(Number), def: expect.any(Number) });
+  });
+  test('simulate trả người thắng, số lượt, lá đã lên tay; tất định', () => {
+    const r = simulate({ decks: [deck('toang'), deck('ca-khia')], seed: 4 });
+    expect(r.winner).not.toBeNull();
+    expect(r.turns).toBeGreaterThan(1);
+    expect(r.seen[0].length).toBeGreaterThanOrEqual(5);
+    expect(simulate({ decks: [deck('toang'), deck('ca-khia')], seed: 4 })).toEqual(r);
   });
 });

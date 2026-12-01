@@ -18,6 +18,7 @@ const m = createMatch({
 const off = m.subscribe(0, (mv, events) => {
   mv.view;     // PlayerView = viewFor(state, 0): đã ẩn bộ bài, tay và lá úp của đối thủ
   mv.actions;  // legalActions(state, 0): rỗng nghĩa là chưa tới lượt người 0
+  mv.stats;    // { [uid]: { atk, def } } ATK/DEF hiện tại của quái ngửa trên sân (khách không có engine nên host gửi kèm)
   events;      // GameEvent[] của action vừa rồi (lần gọi đầu: [])
 });
 
@@ -40,6 +41,20 @@ Quy tắc:
 - Sau mỗi action, **mọi** listener của cả hai bên được gọi (kể cả action do bot hay remote gửi).
 - `subscribe` gọi listener ngay một lần với trạng thái hiện tại.
 - Prompt (chọn mục tiêu, nguyên liệu, ô, phản hồi chain…) nằm ở `mv.view.prompt`; câu trả lời là các action `respond` có sẵn trong `mv.actions`. Prompt `priority` trả lời bằng `pass` hoặc `activate`.
+
+## Màn trận (`design/play.ts`)
+
+`export function startDuel({ match, me, names, db })`: vẽ trận từ bất kỳ object nào có `subscribe / submit / viewOf` của `Match` (không gọi `match.state()`). `me` là ghế của máy này, `names` theo ghế [0, 1], `db` là kho lá để vẽ. Trang đấu bot gọi nó với `createMatch`; `mountNetIfAsked(startDuel)` (design/net-lobby.ts) gọi khi URL có `?room=` / `?net`.
+
+## Mô phỏng (`sim.ts`, cho cân bằng)
+
+```ts
+import { simulate, DECKS, CARD_DB } from '../src/game';
+const r = simulate({ decks: [DECKS[0].list, DECKS[1].list], seed: 1 }); // db mặc định CARD_DB
+r.winner; r.turns; r.seen; // seen[p]: id các lá từng lên tay người p (kể cả 5 lá đầu)
+```
+
+Decklist là `{ main: string[], extra: string[] }` (id lá, main 40–60). Lá phải có trong `db`. `createMatch({ onState })` cho state đầy đủ sau mỗi action nếu cần thống kê khác.
 
 ## Cắm transport mạng
 

@@ -7,7 +7,9 @@ import { renderCard, fromCardDef, kindLabel, type CardView, type CardDefLike, ty
 import { describeCard } from '../src/cards/describe';
 import type { CardDef } from '../src/cards/schema';
 import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
-import { currentAtk, currentDef, REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
+import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
+import { mountNetIfAsked } from './net-lobby';
+import { REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
 import type { Action, CardInst, GameEvent, Phase, PlayerId } from '../src/engine';
 import type { HiddenCard, PlayerView } from '../src/engine/view';
 import {
@@ -19,8 +21,13 @@ mountNav();
 mountAmbience(document.getElementById('stage')!);
 setFxConfig({ shakeTarget: document.getElementById('stage'), speed: 1.4 });
 
-const ME: PlayerId = 0;
-const BOT: PlayerId = 1;
+// Ghế của máy này; chơi qua mạng thì khách ngồi ghế 1 (startDuel đặt lại).
+let ME: PlayerId = 0;
+let OPP: PlayerId = 1;
+let NAMES: [string, string] = ['Bạn', 'Bot'];
+let DB: Record<string, CardDef> = CARD_DB;
+/** Chế độ đấu bot (có chọn bộ, cộng thưởng ví); null khi chơi qua mạng. */
+let botGame: { seed: number } | null = null;
 const BOT_DELAY = 600;
 const $ = (id: string) => document.getElementById(id)!;
 const PHASE_VI: Record<Phase, string> = { draw: 'Rút bài', standby: 'Chờ', main1: 'Chính 1', battle: 'Chiến đấu', main2: 'Chính 2', end: 'Kết thúc' };
@@ -28,7 +35,7 @@ const PHASE_VI: Record<Phase, string> = { draw: 'Rút bài', standby: 'Chờ', m
 // ---------- dữ liệu lá ----------
 const images = new Map<string, { src: string; meme?: string }>();
 const views = new Map<string, CardView>();
-const nameOf = (id: string) => CARD_DB[id]?.name;
+const nameOf = (id: string) => DB[id]?.name;
 function cardView(def: CardDef): CardView {
   let v = views.get(def.id);
   if (!v) {
@@ -66,9 +73,9 @@ let deckBot = DECKS[2]!.id;
 const v = () => shown!.mv.view;
 const isCard = (c: CardInst | HiddenCard | undefined): c is CardInst => !!c && !('hidden' in c);
 const inst = (uid: number) => { const c = v().cards[uid]; return isCard(c) ? c : null; };
-const defOf = (uid: number) => { const c = inst(uid); return c ? (c.tokenDef ?? CARD_DB[c.defId]) : null; };
-const who = (p: PlayerId) => (p === ME ? 'Bạn' : 'Bot');
-const viText = (s: string) => s.replace(/Người chơi 1/g, 'Bạn').replace(/Người chơi 2/g, 'Bot').replace(/người chơi 1/g, 'bạn').replace(/người chơi 2/g, 'bot');
+const defOf = (uid: number) => { const c = inst(uid); return c ? (c.tokenDef ?? DB[c.defId]) : null; };
+const who = (p: PlayerId) => (p === ME ? 'Bạn' : NAMES[p]);
+const viText = (s: string) => s.replace(/[Nn]gười chơi ([12])/g, (m, n: string) => (Number(n) - 1 === ME ? (m[0] === 'N' ? 'Bạn' : 'bạn') : NAMES[(Number(n) - 1) as PlayerId]));
 
 // ---------- vẽ ----------
 function cardEl(uid: number, size: RenderOpts['size'], extra: RenderOpts = {}): HTMLElement {
@@ -133,7 +140,7 @@ function sideRows(p: PlayerId): HTMLElement[] {
   const sz = idx.map((i) => zone('z--st', '', pl.stz[i] ?? null));
   const monCols = [blank(), zone('z--field', 'Sân', pl.field), ...mz, pile(p, 'gy', 'Mộ'), pile(p, 'banished', 'Loại bỏ')];
   const stCols = [blank(), pile(p, 'extra', 'Extra'), ...sz, pile(p, 'deck', 'Bộ'), blank()];
-  if (p === BOT) monCols.reverse(), stCols.reverse();
+  if (p === OPP) monCols.reverse(), stCols.reverse();
   const tag = p === ME ? 'me' : 'opp';
   const mon = h(`<div class="row row--${tag}"></div>`);
   const st = h(`<div class="row row--${tag}"></div>`);
@@ -150,11 +157,11 @@ function renderBoard(): void {
     if (col === 3 || col === 5) {
       const u = v().emz[col === 3 ? 0 : 1];
       const z = zone('z--emz', 'EX', u);
-      if (u !== null) z.classList.add(`is-${inst(u)?.controller === BOT ? 'opp' : 'me'}`);
+      if (u !== null) z.classList.add(`is-${inst(u)?.controller === OPP ? 'opp' : 'me'}`);
       mid.append(z);
     } else mid.append(h(`<div class="z z--none"></div>`));
   }
-  board.append(...sideRows(BOT), mid, ...sideRows(ME));
+  board.append(...sideRows(OPP), mid, ...sideRows(ME));
   for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
   board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
 }
@@ -172,17 +179,17 @@ function renderHands(): void {
       return slot;
     }),
   );
-  $('hand-opp').replaceChildren(...v().players[BOT].hand.map(() => renderCard(BACK, { size: 'sm', faceDown: true })));
+  $('hand-opp').replaceChildren(...v().players[OPP].hand.map(() => renderCard(BACK, { size: 'sm', faceDown: true })));
 }
 
 function renderPlates(): void {
-  for (const p of [BOT, ME]) {
+  for (const p of [OPP, ME]) {
     const pl = v().players[p];
     const pct = Math.max(0, Math.min(100, (pl.lp / 8000) * 100));
     $(`p-${p === ME ? 'me' : 'opp'}`).innerHTML = `
       <span class="avatar">${p === ME ? ':)' : '🤖'}</span>
       <div class="plate-body">
-        <div class="plate-name">${p === ME ? 'Bạn' : 'Bot'} · ${DECKS.find((d) => d.id === (p === ME ? deckMe : deckBot))!.name}${p === v().turnPlayer ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}</div>
+        <div class="plate-name">${esc(who(p))}${botGame ? ` · ${DECKS.find((d) => d.id === (p === ME ? deckMe : deckBot))!.name}` : ''}${p === v().turnPlayer ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}</div>
         <div class="plate-lp"><small>LP</small><span class="lp-val">${pl.lp}</span></div>
         <div class="lp-bar"><i style="width:${pct}%"></i></div>
         <div class="plate-meta">Tay ${pl.hand.length} · Bộ ${pl.deck.length} · Mộ ${pl.gy.length}</div>
@@ -195,9 +202,9 @@ function renderPhase(): void {
   $('phase-turn').textContent = `Lượt ${vw.turn} · ${who(vw.turnPlayer)}`;
   $('phase-name').textContent = PHASE_VI[vw.phase];
   $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.winner !== null ? '' : 'chờ…';
-  $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === BOT);
+  $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === OPP);
   const busy = !myActions().length && vw.winner === null;
-  $('status').textContent = busy ? (vw.prompt?.player === BOT || vw.turnPlayer === BOT ? 'Bot đang nghĩ…' : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
+  $('status').textContent = busy ? (vw.prompt?.player === OPP || vw.turnPlayer === OPP ? `${who(OPP)} đang nghĩ…` : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
 }
 
 function renderChain(): void {
@@ -237,11 +244,7 @@ function render(): void {
 
 // ---------- nhận khung từ bộ điều khiển, diễn fx theo thứ tự ----------
 function onUpdate(mv: MatchView, events: GameEvent[]): void {
-  const s = match!.state();
-  const stats: Frame['stats'] = {};
-  for (const p of [ME, BOT])
-    for (const u of [...s.players[p].mmz, ...s.emz]) if (u !== null && s.cards[u]?.faceUp) stats[u] = { atk: currentAtk(s, u), def: currentDef(s, u) };
-  queue.push({ mv, events, stats });
+  queue.push({ mv, events, stats: mv.stats ?? {} });
   void drain();
 }
 
@@ -586,7 +589,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.
 $('phase-btn').onclick = () => {
   const acts = myActions();
   const next = acts.find((a) => a.type === 'nextPhase');
-  if (!next) return toast(v().turnPlayer === BOT ? 'Đang là lượt của bot.' : 'Đang chờ, chưa chuyển pha được.');
+  if (!next) return toast(v().turnPlayer === OPP ? `Đang là lượt của ${who(OPP)}.` : 'Đang chờ, chưa chuyển pha được.');
   const m = $('phase-menu');
   m.hidden = !m.hidden;
   if (m.hidden) return;
@@ -625,11 +628,17 @@ async function showResult(winner: PlayerId | 'draw'): Promise<void> {
   resultShown = true;
   const res = winner === 'draw' ? 'draw' : winner === ME ? 'win' : 'lose';
   const el = await playResultFx(res);
-  const box = h(`<div class="result-actions"><p></p><button class="btn btn--primary">Chơi lại</button><button class="btn">Đổi bộ bài</button></div>`);
-  box.querySelector('p')!.textContent = res === 'win' ? 'Bạn thắng bot!' : res === 'lose' ? 'Bot thắng. Gỡ lại không?' : 'Hoà.';
+  const box = h(`<div class="result-actions"><p></p><small></small><button class="btn btn--primary">Chơi lại</button><button class="btn">Đổi bộ bài</button></div>`);
+  box.querySelector('p')!.textContent = res === 'win' ? `Bạn thắng ${who(OPP)}!` : res === 'lose' ? `${who(OPP)} thắng. Gỡ lại không?` : 'Hoà.';
+  if (botGame) {
+    // ví tự chặn cộng 2 lần cùng matchId, ván quá ngắn không tính
+    const r = reportMatchEnd({ matchId: `bot-${botGame.seed}`, me: ME, winner, vs: 'bot', turns: v().turn });
+    box.querySelector('small')!.textContent = settlementText(r);
+  }
   const [again, change] = box.querySelectorAll('button');
-  again!.onclick = () => { el.remove(); start(); };
+  again!.onclick = () => { el.remove(); if (botGame) start(); else location.href = location.pathname; };
   change!.onclick = () => { el.remove(); backToSetup(); };
+  if (!botGame) (again!.textContent = 'Về màn chọn bộ'), change!.remove();
   el.append(box);
 }
 
@@ -648,18 +657,32 @@ function renderSetup(): void {
   }
 }
 
-function start(): void {
+/** Vào trận với một Match có sẵn (đấu bot, hoặc Match của src/net cho chơi qua mạng). Màn trận chỉ dùng subscribe/submit/viewOf,
+ *  không gọi match.state(). names theo ghế [0, 1]; db: kho lá để vẽ (CARD_DB + lá tự tạo). */
+export function startDuel(o: { match: Match; me: PlayerId; names: [string, string]; db: Record<string, CardDef> }): void {
   match?.dispose();
   queue.length = 0;
   shown = null;
   logLen = 0;
   resultShown = false;
   autoEndTurn = null;
+  ME = o.me;
+  OPP = (1 - o.me) as PlayerId;
+  NAMES = o.names;
+  if (DB !== o.db) views.clear();
+  DB = o.db;
   $('setup').hidden = true;
-  const decks = [DECKS.find((d) => d.id === deckMe)!.list, DECKS.find((d) => d.id === deckBot)!.list] as const;
-  match = createMatch({ decks: [decks[0], decks[1]], seed: Date.now() % 2147483647, players: [{ kind: 'local' }, { kind: 'bot' }], botDelayMs: BOT_DELAY });
-  void playDuelStartFx({ me: 'Bạn', opp: 'Bot' });
+  match = o.match;
+  void playDuelStartFx({ me: o.names[ME], opp: o.names[OPP] });
   match.subscribe(ME, onUpdate);
+}
+
+function start(): void {
+  const decks = [DECKS.find((d) => d.id === deckMe)!.list, DECKS.find((d) => d.id === deckBot)!.list] as const;
+  const seed = Date.now() % 2147483647;
+  botGame = { seed };
+  const m = createMatch({ decks: [decks[0], decks[1]], seed, players: [{ kind: 'local' }, { kind: 'bot' }], botDelayMs: BOT_DELAY });
+  startDuel({ match: m, me: 0, names: ['Bạn', 'Bot'], db: CARD_DB });
 }
 
 function backToSetup(): void {
@@ -674,3 +697,5 @@ function backToSetup(): void {
 
 $('start').onclick = start;
 renderSetup();
+// ?room=XXXXXX hoặc ?net: khung Tạo/Vào phòng của src/net thay cho màn chọn bộ, kết nối xong gọi startDuel
+mountNetIfAsked((o) => { botGame = null; startDuel(o); });
