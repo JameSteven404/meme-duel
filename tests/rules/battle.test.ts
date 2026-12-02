@@ -49,7 +49,7 @@ test('§4.5 tấn công quái úp: lật ngửa, tính theo DEF, hiệu ứng L�
   let s = bp({ p0: { mmz: [{ id: 'hoi-gi-noi-nay' }] }, p1: { mmz: [{ id: 'test-flip', faceDown: true }, { id: 'vo-tri' }] } });
   const [a, t] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz', 0)];
   s = attack(s, a, t);
-  expect(s.cards[t].zone).toBe('gy'); // 1900 > 1000 DEF
+  expect([s.damageStep, s.cards[t].zone]).toEqual(['afterCalc', 'mmz']);
   expect(s.chain.map(l => l.uid)).toEqual([t]); // hiệu ứng Lật lên chain dù quái đã bị phá
 });
 
@@ -84,22 +84,22 @@ test('§4.7a Damage Step (trước tính sát thương): hiệu ứng chỉ đ�
 
 // [YP] Damage Step: lá có hiệu ứng đổi ATK/DEF dùng được ở Damage Step dù còn làm thêm việc khác (vd. "Forbidden Lance": −800 ATK
 // + miễn nhiễm Phép/Bẫy). Engine đòi MỌI action đều là đổi chỉ số/vô hiệu nên "Đỉnh nóc" (+1000 ATK + xuyên thủ) bị chặn.
-it.fails('§4.7b Damage Step: Phép Nhanh +ATK kèm trao xuyên thủ (Đỉnh nóc) dùng được', () => {
+test('§4.7b Damage Step: Phép Nhanh +ATK kèm trao xuyên thủ (Đỉnh nóc) dùng được', () => {
   const s = damageStep('beforeCalc', { stz: [{ id: 'dinh-noc', set: true, setTurn: 1 }] });
   expect(canActivate(s, 1, uid(s, 1, 'stz'), 0)).toBe(true);
 });
 
 // [YP] Damage Step – "Cards and effects that modify ATK/DEF can be activated from the start of the Damage Step until before damage calculation";
 // sau khi tính sát thương chỉ còn Bẫy Phản / vô hiệu kích hoạt và hiệu ứng ghi rõ thời điểm đó.
-it.fails('§4.8 sau khi tính sát thương (After Damage Calculation) không dùng được hiệu ứng đổi ATK', () => {
+test('§4.8 sau khi tính sát thương (After Damage Calculation) không dùng được hiệu ứng đổi ATK', () => {
   const s = damageStep('afterCalc', { mmz: [{ id: 'thi' }, { id: 'r-quick-atk' }] });
   expect(canActivate(s, 1, uid(s, 1, 'mmz', 1), 0)).toBe(false);
 });
 
 // [PR] Damage Step: quái bị phá trong chiến đấu ở lại sân tới End of Damage Step rồi mới vào mộ;
 // hiệu ứng "sau khi tính sát thương" vẫn thấy nó trên sân. Engine đưa vào mộ ngay lúc tính sát thương.
-it.fails('§4.9 quái bị phá trong chiến đấu vào mộ ở cuối Damage Step, không phải ngay lúc tính sát thương', () => {
-  const s = bp({ p0: { mmz: [{ id: 'vo-tri' }] }, p1: { mmz: [{ id: 'r-zero' }], stz: [{ id: 'r-destroy-trap', set: true, setTurn: 1 }] } });
+test('§4.9 quái bị phá trong chiến đấu vào mộ ở cuối Damage Step, không phải ngay lúc tính sát thương', () => {
+  const s = bp({ p0: { mmz: [{ id: 'vo-tri' }] }, p1: { mmz: [{ id: 'r-zero' }], stz: [{ id: 'r-after-calc', set: true, setTurn: 1 }] } });
   const [a, t] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')];
   const t1 = attack(s, a, t);
   // P1 có bẫy úp nên có cửa sổ After Damage Calculation: quái bị phá phải còn trên sân ở cửa sổ đó.
@@ -107,6 +107,7 @@ it.fails('§4.9 quái bị phá trong chiến đấu vào mộ ở cuối Damage
   for (let i = 0; i < 6 && x.damageStep !== 'afterCalc' && x.prompt?.kind === 'priority'; i++) x = pass(x, x.prompt.player);
   expect(x.damageStep).toBe('afterCalc');
   expect(x.cards[t].zone).toBe('mmz');
+  expect(passAll(x).cards[t].zone).toBe('gy');
 });
 
 // [PR] Piercing: chênh lệch ATK − DEF gây cho đối thủ.

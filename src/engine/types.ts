@@ -79,7 +79,11 @@ export interface GameState {
   cards: Record<number, CardInst>; nextUid: number; chain: ChainLink[]; priority: PlayerId | null; passes: number;
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
-  attack: { attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean } | null;
+  attack: {
+    attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean;
+    endPhase?: true;
+    destroyed?: { uid: number; seq: number }[];
+  } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
   /** Triệu hồi thường/lật đang chờ cửa sổ "summoning" (chỉ Tốc độ 3). events phát khi triệu hồi thành công; negated: bị vô hiệu. */
   /** before: event đã xảy ra trước cửa sổ (nguyên liệu vào mộ), phát khi cửa sổ đóng dù thành công hay bị vô hiệu.
@@ -98,7 +102,7 @@ export interface GameState {
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; cleanup: { uid: number; seq: number; destroy?: true }[] };
 }
 
-export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number }
+export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[] }
 
 export type Action =
   | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }
@@ -106,7 +110,7 @@ export type Action =
   | { type: 'activate'; uid: number; effectIndex: number }
   | { type: 'setSpellTrap'; uid: number }
   | { type: 'attack'; attacker: number; target: number | null }
-  | { type: 'nextPhase' }
+  | { type: 'nextPhase'; to?: 'end' }
   | { type: 'pass' }
   | { type: 'respond'; promptId: number; choice: number[] }
   /** Triệu hồi Synchro/Xyz/Link bằng thủ tục gốc từ Extra Deck (uid lá trong Extra Deck); hỏi tiếp prompt 'materials' rồi 'zone'. */

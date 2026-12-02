@@ -358,7 +358,7 @@ const ACTION: Record<string, (a: Any, t: string, c: Ctx) => string> = {
 };
 
 const ACTION_KEYS = new Set([
-  'type', 'amount', 'to', 'target', 'stat', 'duration', 'side', 'token', 'position', 'count', 'static', 'condition',
+  'type', 'amount', 'to', 'target', 'chooseOnResolve', 'stat', 'duration', 'side', 'token', 'position', 'count', 'static', 'condition',
   'optional', 'chooser', 'phase', 'turn', 'max', 'filter', 'materialsFrom', 'fusion', 'ritual', 'value', 'uses', 'tributesFrom', 'from', 'then',
 ]);
 

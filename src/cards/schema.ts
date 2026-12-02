@@ -155,6 +155,9 @@ export type ActionDef = {
   amount?: Amount;
   to?: Zone;
   target?: TargetSpec;
+  /** Hỏi lựa chọn của action này khi resolve. Dùng với target.select = 'chosen'. */
+  chooseOnResolve?: true;
+  chooser?: 'self' | 'opponent';
   stat?: 'atk' | 'def';
   duration?: 'turn' | 'permanent';
   side?: 'self' | 'opponent' | 'both';

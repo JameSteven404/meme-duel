@@ -7,7 +7,8 @@ const NAMES: Record<Phase, string> = {
 };
 
 /** Đi sang pha kế tiếp. Rời End Phase khi tay > 6 thì tạo prompt discard và đứng yên; respond xong gọi lại hàm này. */
-export function advancePhase(s: GameState): GameEvent[] {
+export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
+  if (s.phase === 'main1' && to === 'end') return enter(s, 'end');
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
     const hand = s.players[tp].hand;

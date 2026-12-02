@@ -3,14 +3,14 @@ import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { candidates, defOf, isNegated, kindOf, matches } from './effects/filter';
+import { candidates, defOf, isNegated, kindOf, matches, resolutionOptions } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
 import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
 import { moveCard } from './zones';
 
-const DAMAGE_STEP_OK = ['changeStat', 'setStat', 'negate', 'negateEffect'];
+const STAT_CHANGES = ['changeStat', 'setStat', 'swapStats'];
 
 /** Phép thường/Sân/Duy trì/ignition: 1. Phép Nhanh, bẫy, quick của quái: 2. Bẫy Phản: 3. */
 export function speedOf(def: CardDef, eff: EffectDef): 1 | 2 | 3 {
@@ -41,7 +41,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
 /** Mục tiêu chọn lúc kích hoạt: target của hiệu ứng, hoặc action đầu tiên có target 'chosen' kèm filter (theo mode). */
 function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
-  const t = eff.target ?? acts.find(a => a.target?.select === 'chosen' && a.target.filter)?.target;
+  const t = eff.target ?? acts.find(a => !a.chooseOnResolve && a.target?.select === 'chosen' && a.target.filter)?.target;
   return t?.select === 'chosen' ? t : undefined;
 }
 
@@ -78,6 +78,16 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m);
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
+    if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
+      const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
+      if (!acts.some(a => a.type === 'negate' || (beforeCalc && (STAT_CHANGES.includes(a.type) || a.type === 'negateEffect')))) return false;
+    }
+    // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
+    const first = acts[0];
+    if (first?.chooseOnResolve && first.target && !first.condition) {
+      const available = resolutionOptions(s, p, uid, first).filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
+      if (available.length < minTargets(first.target)) return false;
+    }
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
     // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
@@ -103,12 +113,6 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (s.priority !== p || speed < Math.max(2, s.chain[s.chain.length - 1]?.speed ?? 2)) return false;
   } else if (p !== s.turnPlayer || s.chain.length) return false;
   if (speed === 1 && s.phase !== 'main1' && s.phase !== 'main2') return false;
-  if (s.battleStep === 'damage' && !(def.kind === 'trap' && def.subtype === 'counter')) {
-    // Damage Step: chỉ bẫy Phản, hoặc hiệu ứng mà mọi action đều là đổi chỉ số / vô hiệu.
-    const acts = eff.modes ? eff.modes.flatMap(m => m.actions) : eff.actions ?? [];
-    if (!acts.length || !acts.every(a => DAMAGE_STEP_OK.includes(a.type))) return false;
-  }
-
   if (effectIndex >= PENDULUM_BASE) {
     // Hiệu ứng Pendulum: chỉ ở ô Pendulum; ignition Tốc độ 1, quick Tốc độ 2 (speedOf).
     if (!inPendulumZone(s, uid) || isNegated(s, uid) || (eff.type !== 'ignition' && eff.type !== 'quick')) return false;

@@ -26,6 +26,8 @@ const m = (id: string, level: number, atk: number, def: number, extra: Partial<C
 export const RULE_CARDS: CardDef[] = [
   m('r-l5', 5, 2000, 1000),
   m('r-l7', 7, 2500, 2000),
+  { id: 'r-after-calc', name: 'r-after-calc', kind: 'trap', subtype: 'counter', tags: [],
+    effects: [{ type: 'activate', when: { event: 'battleDamage' }, actions: [{ type: 'heal', amount: 100 }] }] },
   m('r-zero', 4, 0, 0),
   // Phép Nhanh phá 1 quái đối thủ (dùng để lấy mục tiêu của link dưới).
   { id: 'r-destroy-quick', name: 'r-destroy-quick', kind: 'spell', subtype: 'quickplay', tags: [],

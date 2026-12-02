@@ -33,6 +33,8 @@ function leaks(view: PlayerView): string[] {
 
 describe('protocol', () => {
   it('chặn message hỏng, lạ, sai phiên bản', () => {
+    expect(parseMsg({ v: 1, t: 'action', action: { type: 'nextPhase', to: 'end' } })).not.toBeNull();
+    expect(parseMsg({ v: 1, t: 'action', action: { type: 'nextPhase', to: 'draw' } })).toBeNull();
     expect(parseMsg(null)).toBeNull();
     expect(parseMsg('xin chào')).toBeNull();
     expect(parseMsg({ v: 2, t: 'ping', at: 1 })).toBeNull();
@@ -65,11 +67,11 @@ describe('host + client qua transport trong bộ nhớ', () => {
       const p = H.match.actor()!;
       if (p === 0) {
         const acts = H.match.viewOf(0).actions;
-        H.match.submit(0, acts.find(a => a.type === 'normalSummon' || a.type === 'setSpellTrap') ?? acts[acts.length - 1]);
+        H.match.submit(0, acts.find(a => a.type === 'normalSummon' || a.type === 'setSpellTrap') ?? acts.find(a => a.type === 'nextPhase' && !a.to) ?? acts[acts.length - 1]);
       } else {
         await tick();
         const acts = G.match.viewOf(1).actions;
-        G.match.submit(1, acts.find(a => a.type === 'normalSummon' || a.type === 'attack') ?? acts[acts.length - 1]);
+        G.match.submit(1, acts.find(a => a.type === 'normalSummon' || a.type === 'attack') ?? acts.find(a => a.type === 'nextPhase' && !a.to) ?? acts[acts.length - 1]);
         await tick();
       }
       steps++;

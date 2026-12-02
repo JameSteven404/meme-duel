@@ -151,7 +151,7 @@ test('quái úp bị tấn công → lật ở Damage Step trước khi tính, f
   let s = bs({ p0: { mmz: [{ id: 'vo-tri' }], hand: ['block'] }, p1: { mmz: [{ id: 'test-flip', faceDown: true }] } });
   const [a, f] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')];
   s = attack(s, a, f);
-  // Cửa sổ trong Damage Step: quái đã ngửa (block mới có mục tiêu), chưa tính sát thương.
+  // Lá Block có mục tiêu sau khi quái lật ngửa.
   expect([s.battleStep, s.damageStep]).toEqual(['damage', 'beforeCalc']);
   expect(s.prompt).toMatchObject({ kind: 'priority', player: 0 });
   expect(s.cards[f].faceUp).toBe(true);
@@ -159,12 +159,13 @@ test('quái úp bị tấn công → lật ở Damage Step trước khi tính, f
   const r = applyAction(s, 0, { type: 'pass' });
   s = r.state;
   const types = r.events.map(e => e.type);
-  expect(types.indexOf('flipped')).toBeGreaterThan(types.indexOf('destroyedByBattle'));
-  expect(s.cards[f].zone).toBe('gy');
-  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: [a] }); // flip chọn mục tiêu sau damage calc
+  expect(types).toContain('flipped');
+  expect(types).not.toContain('destroyedByBattle');
+  expect(s.cards[f].zone).toBe('mmz');
+  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: expect.arrayContaining([a]) }); // flip chọn mục tiêu sau damage calc
   s = pick(s, 1, a);
   s = act(s, 0, { type: 'pass' });
-  expect(s.cards[a].zone).toBe('gy');
+  expect([s.cards[a].zone, s.cards[f].zone]).toEqual(['gy', 'gy']);
   expect([s.attack, s.battleStep, s.damageStep, s.prompt]).toEqual([null, 'battle', null, null]);
 });
 
@@ -227,6 +228,8 @@ test('bẫy Phản negateAttack trong Damage Step → huỷ đòn, quay về Bat
   s = attack(s, uid(s, 0, 'mmz'), null);
   expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
   s = act(s, 1, { type: 'pass' }); // bỏ qua cửa sổ tuyên bố tấn công
+  expect(s.damageStep).toBe('start');
+  s = act(s, 1, { type: 'pass' });
   expect([s.battleStep, s.damageStep]).toEqual(['damage', 'beforeCalc']);
   s = activate(s, 1, uid(s, 1, 'stz'));
   s = act(s, 0, { type: 'pass' });

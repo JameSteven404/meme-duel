@@ -29,7 +29,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   switch (a.type) {
     case 'nextPhase':
       if (p !== s.turnPlayer) throw new IllegalActionError('Chỉ người chơi lượt này mới được chuyển pha.');
-      events = requestNextPhase(s);
+      events = requestNextPhase(s, a.to);
       break;
     case 'activate':
       events = activate(s, p, a.uid, a.effectIndex);
@@ -126,6 +126,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       continueActivation(s);
       return [];
     case 'target': {
+      if (s.resolving) {
+        (s.resolving.pick ??= {}).targets = choice;
+        return resumeChain(s);
+      }
       const link = s.chain[s.chain.length - 1];
       link.targets = choice;
       link.targetSeqs = seqsOf(s, choice);

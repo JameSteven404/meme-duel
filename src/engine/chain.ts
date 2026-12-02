@@ -22,18 +22,18 @@ export const hasResponse = (s: GameState, p: PlayerId): boolean =>
   Object.values(s.cards).some(c => c.controller === p && liveEffectIndices(s, c.uid).some(i => canActivate(s, p, c.uid, i)));
 
 /** Người có lượt muốn đổi pha: đối thủ có hiệu ứng Speed ≥ 2 dùng được thì hỏi priority trước, không thì đổi pha ngay. */
-export function requestNextPhase(s: GameState): GameEvent[] {
+export function requestNextPhase(s: GameState, to?: 'end'): GameEvent[] {
   if (s.chain.length) throw new IllegalActionError('Không đổi pha khi chain chưa giải quyết xong.');
   const opp = (1 - s.turnPlayer) as PlayerId;
   s.priority = opp;
   // Hỏi trước khi xoá event: đối thủ còn phản hồi được việc vừa xảy ra (vd. quái vừa được triệu hồi).
   if (hasResponse(s, opp)) {
-    s.prompt = { id: s.nextUid++, player: opp, kind: 'priority', options: [], min: 0, max: 0, context: { nextPhase: true } };
+    s.prompt = { id: s.nextUid++, player: opp, kind: 'priority', options: [], min: 0, max: 0, context: { nextPhase: true, to } };
     return [];
   }
   s.priority = null;
   s.eventsThisStep = []; // đổi pha: event cũ hết thời điểm phản hồi
-  return advancePhase(s);
+  return advancePhase(s, to);
 }
 
 /**
@@ -42,14 +42,14 @@ export function requestNextPhase(s: GameState): GameEvent[] {
  */
 export function pass(s: GameState, p: PlayerId): GameEvent[] {
   if (s.prompt?.kind !== 'priority' || s.prompt.player !== p) throw new IllegalActionError('Người chơi này không giữ quyền ưu tiên.');
-  const responseWindow = (s.prompt.context as { response?: boolean } | undefined)?.response;
+  const window = s.prompt.context as { response?: boolean; to?: 'end' } | undefined;
   s.prompt = null;
   s.priority = null;
   s.log.push(`Người chơi ${p + 1} bỏ qua.`);
   if (!s.chain.length) {
     if (s.pendingSummon) return finishSummon(s);
-    if (responseWindow) return []; // cửa sổ phản hồi sau hành động của người có lượt: quay lại trạng thái mở
-    return s.attack ? passBattleWindow(s, p) : advancePhase(s);
+    if (window?.response) return []; // cửa sổ phản hồi sau hành động của người có lượt: quay lại trạng thái mở
+    return s.attack ? passBattleWindow(s, p) : advancePhase(s, window?.to);
   }
   s.passes++;
   const other = (1 - p) as PlayerId;

@@ -76,12 +76,30 @@ export function passBattleWindow(s: GameState, p: PlayerId): GameEvent[] {
 
 /**
  * Đi một bước của đòn tấn công sau khi cửa sổ đóng:
- * battle → (replay nếu số quái bên bị tấn công đổi) → damage/beforeCalc (lật quái úp) → calc → afterCalc → hết đòn.
+ * battle → replay nếu cần → damage/start → beforeCalc (lật quái úp) → calc → afterCalc → end.
  */
 function advanceBattle(s: GameState): GameEvent[] {
   const at = s.attack!;
   const tp = s.turnPlayer;
   const opp = (1 - tp) as PlayerId;
+  if (s.damageStep === 'end') {
+    if (at.endPhase) s.battleStep = 'end';
+    return endAttack(s);
+  }
+  if (s.damageStep === 'afterCalc') {
+    s.damageStep = 'end';
+    const events: GameEvent[] = [];
+    for (const { uid, seq } of at.destroyed ?? []) {
+      const c = s.cards[uid];
+      if (!c || c.moveSeq !== seq) continue;
+      events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone },
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone });
+      s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
+      events.push(...moveCard(s, uid, 'gy'));
+    }
+    if (events.length) events[0] = { ...events[0], stepStart: true };
+    return events;
+  }
   if (!onField(s, at.attacker, tp) || s.cards[at.attacker].position !== 'atk') return endAttack(s); // quái tấn công rời sân / đổi thế
   if (s.battleStep === 'battle') {
     const gone = at.target !== null && !onField(s, at.target, opp);
@@ -92,9 +110,13 @@ function advanceBattle(s: GameState): GameEvent[] {
       return [];
     }
     s.battleStep = 'damage';
+    s.damageStep = 'start';
+    return [];
+  }
+  if (s.damageStep === 'start') {
     s.damageStep = 'beforeCalc';
     const t = at.target !== null ? s.cards[at.target] : null;
-    if (t && !t.faceUp) {
+    if (t && onField(s, t.uid, opp) && !t.faceUp) {
       t.faceUp = true; // lật ở đầu Damage Step; event 'flipped' phát sau damage calc để hiệu ứng flip resolve sau đó
       at.flipped = true;
       s.log.push(`${name(s, t.uid)} bị lật ngửa.`);
@@ -102,8 +124,12 @@ function advanceBattle(s: GameState): GameEvent[] {
     return [];
   }
   if (s.damageStep === 'beforeCalc') {
-    s.damageStep = 'afterCalc';
+    s.damageStep = 'calc';
+    return [];
+  }
+  if (s.damageStep === 'calc') {
     const events = damageCalc(s);
+    s.damageStep = 'afterCalc';
     if (at.flipped && at.target !== null) events.push({ type: 'flipped', player: opp, card: at.target, from: 'mmz' });
     if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ của damage calc xảy ra cùng lúc
     return events;
@@ -181,12 +207,8 @@ export function damageCalc(s: GameState): GameEvent[] {
       lose.push(t);
     } else if (atk < td) events.push(...battleDamage(s, tp, td - atk));
   }
-  // Xét miễn phá trước rồi mới đưa vào mộ: hai quái bị phá cùng lúc.
-  for (const u of lose.filter(u => !survives(s, u))) {
-    const c = s.cards[u];
-    events.push({ type: 'destroyed', player: c.controller, card: u, from: c.zone }, { type: 'destroyedByBattle', player: c.controller, card: u, from: c.zone });
-    s.log.push(`${name(s, u)} bị phá huỷ trong chiến đấu.`);
-    events.push(...moveCard(s, u, 'gy'));
-  }
+  // Xét miễn phá lúc tính sát thương. Cuối Damage Step chỉ gửi lá còn cùng moveSeq.
+  at.destroyed = lose.filter(u => !survives(s, u))
+    .map(uid => ({ uid, seq: s.cards[uid].moveSeq }));
   return events;
 }

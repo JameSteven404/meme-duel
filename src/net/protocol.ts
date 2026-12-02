@@ -38,7 +38,8 @@ export function isAction(a: unknown): a is Action {
     case 'flipSummon': case 'changePosition': case 'setSpellTrap': return isInt(a.uid);
     case 'activate': return isInt(a.uid) && isInt(a.effectIndex);
     case 'attack': return isInt(a.attacker) && (a.target === null || isInt(a.target));
-    case 'nextPhase': case 'pass': return true;
+    case 'nextPhase': return a.to === undefined || a.to === 'end';
+    case 'pass': return true;
     case 'respond': return isInt(a.promptId) && intArr(a.choice);
     case 'extraSummon': return isInt(a.uid) && (a.method === 'synchro' || a.method === 'xyz' || a.method === 'xyzAlt');
     default: return false;

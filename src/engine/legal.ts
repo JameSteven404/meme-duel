@@ -82,6 +82,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     }
   }
   out.push({ type: 'nextPhase' });
+  if (s.phase === 'main1' && s.turn > 1) out.push({ type: 'nextPhase', to: 'end' });
   return out;
 }
 

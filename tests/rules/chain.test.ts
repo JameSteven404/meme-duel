@@ -165,13 +165,16 @@ it.fails('§6.3 hiệu ứng "bỏ 1 lá" cho người chơi chọn lá nào', (
 // [PR] Targeting / [YP] Target: chỉ hiệu ứng ghi "chọn mục tiêu" mới chọn lúc kích hoạt. "Bốc 2 lá, rồi bỏ 1 lá" chọn lá bỏ lúc resolve,
 // sau khi bốc, và được bỏ chính lá vừa bốc. Engine coi mọi `select: 'chosen'` kèm filter trong actions là mục tiêu chọn lúc kích hoạt
 // (activate.ts targetSpec), nên lá thật "Tuyệt đối điện ảnh" bắt chọn lá bỏ trước khi bốc.
-it.fails('§6.5 "Tuyệt đối điện ảnh" (dữ liệu thật): chọn lá bỏ sau khi bốc, được bỏ lá vừa bốc', () => {
+test('§6.5 "Tuyệt đối điện ảnh" (dữ liệu thật): chọn lá bỏ sau khi bốc, được bỏ lá vừa bốc', () => {
   let s = scenario({ db: Object.values(CARD_DB), turn: 3, phase: 'main1', p0: { hand: ['tuyet-doi-dien-anh', 'vo-tri'], deck: ['bao-thu', 'vo-tri'] } });
   s = activate(s, 0, uid(s, 0, 'hand', 0));
   expect(s.prompt?.kind).not.toBe('target'); // không hỏi lá bỏ lúc kích hoạt
   s = passAll(s);
   const drawn = s.players[0].hand.filter(u => s.cards[u].defId === 'bao-thu');
+  expect(drawn).toHaveLength(1);
   expect(s.prompt?.options).toEqual(expect.arrayContaining(drawn));
+  s = pick(s, 0, drawn[0]);
+  expect([s.cards[drawn[0]].zone, s.chain.length]).toEqual(['gy', 0]);
 });
 
 // [PR]: hiệu ứng 1 lần/lượt.

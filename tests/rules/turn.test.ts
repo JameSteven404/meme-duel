@@ -4,7 +4,7 @@
 import { legalActions } from '../../src/engine/legal';
 import { createGame } from '../../src/engine/setup';
 import { scenario, uid } from '../helpers/scenario';
-import { DB, FILLERS, fillerDeck, next, pick } from './_util';
+import { act, DB, FILLERS, fillerDeck, next, pass, pick } from './_util';
 
 const db = Object.fromEntries([...DB, ...FILLERS].map(c => [c.id, c]));
 
@@ -30,11 +30,16 @@ it.fails('§1.3 lượt 1 không có Battle Phase nên cũng không có Main Pha
 });
 
 // [PR]; [MD] nút "End Phase" ngay từ Main Phase 1 (bỏ qua Battle Phase và Main Phase 2).
-it.fails('§1.4 từ Main Phase 1 (lượt ≥ 2) có cách đi thẳng tới End Phase, không phải vào Battle Phase', () => {
-  const s = scenario({ db: DB, turn: 3, phase: 'main1', p0: { mmz: [{ id: 'vo-tri' }] } });
-  // Engine chỉ có một action 'nextPhase' (main1 → battle). Cần thêm cách chọn pha đích (vd. nextPhase { to: 'end' }).
-  const targets = legalActions(s, 0).filter(a => a.type === 'nextPhase').map(a => (a as { to?: string }).to);
-  expect(targets).toContain('end');
+test('§1.4 từ Main Phase 1 (lượt ≥ 2) có cách đi thẳng tới End Phase, không phải vào Battle Phase', () => {
+  const s = scenario({
+    db: DB, turn: 3, phase: 'main1', p0: { mmz: [{ id: 'vo-tri' }] },
+    p1: { stz: [{ id: 'r-destroy-trap', set: true, setTurn: 1 }] },
+  });
+  const end = { type: 'nextPhase', to: 'end' } as const;
+  expect(legalActions(s, 0)).toContainEqual(end);
+  const response = act(s, 0, end);
+  expect(response.prompt).toMatchObject({ kind: 'priority', player: 1 });
+  expect(pass(response, 1).phase).toBe('end');
 });
 
 // [PR] Battle Phase gồm Start Step → Battle Step → Damage Step → End Step; [YP] End Step.

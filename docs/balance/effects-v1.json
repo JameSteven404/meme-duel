@@ -168,7 +168,8 @@
                 "levelMax": 4
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -473,7 +474,8 @@
               "count": 1,
               "min": 0
             },
-            "optional": true
+            "optional": true,
+            "chooseOnResolve": true
           }
         ]
       }
@@ -551,7 +553,8 @@
                 "tag": "ai-hoi"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -657,7 +660,8 @@
               },
               "count": 1
             },
-            "chooser": "opponent"
+            "chooser": "opponent",
+            "chooseOnResolve": true
           }
         ]
       }
@@ -736,7 +740,8 @@
                 "tag": "ai-hoi"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -1315,7 +1320,8 @@
                 "pendulum": true
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -1575,7 +1581,8 @@
                 "tag": "lat-keo"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           },
           {
             "type": "search",
@@ -1593,7 +1600,8 @@
             },
             "condition": {
               "lpLowerThanOpponent": true
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -1789,7 +1797,8 @@
                 "tag": "lat-keo"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -2116,7 +2125,8 @@
                 "level": 3
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -2563,7 +2573,8 @@
                 "tag": "ca-khia"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           },
           {
             "type": "search",
@@ -2575,7 +2586,8 @@
                 "id": "ca-khia"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           },
           {
             "type": "grantStatic",
@@ -3913,7 +3925,8 @@
                 "level": 4
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -4065,7 +4078,8 @@
                 "level": 3
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -4160,7 +4174,8 @@
                 "zone": "hand"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -4272,7 +4287,8 @@
               },
               "count": 2,
               "min": 1
-            }
+            },
+            "chooseOnResolve": true
           },
           {
             "type": "grantStatic",
@@ -4308,7 +4324,8 @@
                 "tag": "hoi-ae"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -4953,7 +4970,8 @@
                 "mentions": "mat-cuoi"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -4985,7 +5003,8 @@
                 "hasArchetypeTag": true
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -5018,7 +5037,8 @@
                 "zone": "hand"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -5209,7 +5229,8 @@
             },
             "condition": {
               "roll": "tails"
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -5676,7 +5697,8 @@
                 "tag": "lat-keo"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }
@@ -6078,7 +6100,8 @@
                 "id": "swole-doge"
               },
               "count": 1
-            }
+            },
+            "chooseOnResolve": true
           }
         ]
       }

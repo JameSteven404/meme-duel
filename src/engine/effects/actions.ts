@@ -11,7 +11,7 @@ import { runRitual } from '../ritual';
 import { drawCards, isExtraDeckMonster, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
-import { defOf, matches, nomiLocked } from './filter';
+import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -74,6 +74,23 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll)) return [];
+  const spec = a.target;
+  if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
+    const targets = s.resolving.pick?.targets;
+    if (targets === undefined) {
+      const options = resolutionOptions(s, ctx.controller, ctx.source, a);
+      const max = spec.count ?? 1;
+      const min = spec.min ?? max;
+      if (options.length && options.length >= min) {
+        s.prompt = {
+          id: s.nextUid++, player: a.chooser === 'opponent' ? (1 - ctx.controller) as PlayerId : ctx.controller, kind: 'target',
+          options, min, max: Math.min(max, options.length),
+        };
+      }
+      return [];
+    }
+    ctx = { ...ctx, targets, targetSeqs: seqsOf(s, targets) };
+  }
   const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
   // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
   const targets = resolveTargets(s, ctx, a).filter(u => ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source));
@@ -264,13 +281,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) s.cards[u].negatedUntilTurn = a.duration === 'turn' ? s.turn : Number.MAX_SAFE_INTEGER;
       break;
     case 'negateAttack':
-      if (s.attack) {
+      if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {
         s.log.push('Đòn tấn công bị vô hiệu.');
         Object.assign(s, { attack: null, battleStep: 'battle', damageStep: null }); // kể cả khi đang ở Damage Step
       }
       break;
     case 'endBattlePhase':
-      if (s.phase === 'battle') Object.assign(s, { battleStep: 'end', damageStep: null, attack: null });
+      if (s.attack && (s.damageStep === 'afterCalc' || s.damageStep === 'end')) s.attack.endPhase = true;
+      else if (s.phase === 'battle') Object.assign(s, { battleStep: 'end', damageStep: null, attack: null });
       s.log.push('Kết thúc Pha Chiến đấu.');
       break;
     case 'reflectDamage':

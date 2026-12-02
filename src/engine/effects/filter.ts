@@ -1,4 +1,4 @@
-import type { CardDef, CardKind, Filter } from '../../cards/schema';
+import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
 import { currentAtk, hasStatic } from '../continuous';
 import { levelOf } from '../overlay';
 import { inPendulumZone } from '../pendulum';
@@ -53,6 +53,12 @@ export const isNegated = (s: GameState, uid: number): boolean => {
 /** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz/Link chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
 export const nomiLocked = (s: GameState, uid: number): boolean =>
   ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
+
+/** Lựa chọn khi giải quyết không bị giới hạn bởi miễn chọn làm mục tiêu. */
+export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef): number[] {
+  return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
+    && (a.type !== 'specialSummon' || !nomiLocked(s, c.uid))).map(c => c.uid);
+}
 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */
