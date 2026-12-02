@@ -16,8 +16,8 @@ export interface FxConfig {
   meme: boolean;
   /** 'auto' theo prefers-reduced-motion của máy */
   reducedMotion: 'auto' | 'always' | 'never';
-  /** phần tử bị rung khi va chạm; mặc định <body> */
-  shakeTarget: HTMLElement | null;
+  /** Phần tử rung khi va chạm. null dùng body, false chỉ diễn hiệu ứng trên lá trúng đòn và bảng LP. */
+  shakeTarget: HTMLElement | null | false;
   /** tâm sân khấu mặc định cho Fusion/Synchro/Xyz/Link/Ritual/Pendulum (thường là khung sân); mặc định giữa màn */
   stage: HTMLElement | null;
   /** 'low': ít hạt, bỏ filter trên lá, canvas 1× (máy yếu). 'auto': low khi ≤ 4 nhân CPU hoặc ≤ 4 GB RAM. */
@@ -168,7 +168,7 @@ function whiteout(ms = 260): void {
 }
 
 export function shake(power = 1): void {
-  if (reduced() || !cfg.enabled) return;
+  if (cfg.shakeTarget === false || reduced() || !cfg.enabled) return;
   if (skipping) return;
   const amp = Math.min(power, 1.6) * (cfg.meme ? 7 : 3);
   const kf: Keyframe[] = [];

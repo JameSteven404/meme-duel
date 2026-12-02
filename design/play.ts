@@ -24,7 +24,7 @@ import {
 
 mountNav();
 mountAmbience(document.getElementById('stage')!);
-setFxConfig({ shakeTarget: document.getElementById('stage'), stage: document.getElementById('stage'), speed: 1.4, quality: 'auto' });
+setFxConfig({ shakeTarget: false, stage: document.getElementById('stage'), speed: 1.4, quality: 'auto' });
 
 // Ghế của máy này; chơi qua mạng thì khách ngồi ghế 1 (startDuel đặt lại).
 let ME: PlayerId = 0;
@@ -56,8 +56,8 @@ function cardView(def: CardDef): CardView {
 const BACK = cardView(Object.values(CARD_DB)[0]!); // mặt sau: renderCard chỉ cần một lá bất kỳ
 void fetch(`${import.meta.env.BASE_URL}cards/_candidates/index.json`)
   .then((r) => (r.ok ? r.json() : {}))
-  .then((idx: Record<string, { file: string; meme?: string }>) => {
-    for (const [id, e] of Object.entries(idx)) images.set(id, { src: `${import.meta.env.BASE_URL}cards/_candidates/${e.file}`, meme: e.meme });
+  .then((idx: Record<string, { file: string | null; meme?: string }>) => {
+    for (const [id, e] of Object.entries(idx)) if (e.file) images.set(id, { src: `${import.meta.env.BASE_URL}cards/_candidates/${e.file}`, meme: e.meme });
     views.clear(); // chữ ký lá đã chứa đường dẫn ảnh
     if (shown) void scheduleRender();
     else renderSetup();
@@ -221,7 +221,7 @@ function fitBoard(): void {
 }
 let resizeRaf = 0;
 addEventListener('resize', () => {
-  resizeRaf ||= requestAnimationFrame(() => { resizeRaf = 0; if (shown) fitBoard(); fitCards(); });
+  resizeRaf ||= requestAnimationFrame(() => { resizeRaf = 0; if (shown) { fitBoard(); closeMenu(); } fitCards(); });
 });
 
 function renderBoard(): void {
@@ -291,6 +291,8 @@ function renderHands(): void {
   // tay đối thủ: chỉ cần số lá úp
   const opp = $('hand-opp');
   const want = v().players[OPP].hand.length;
+  opp.tabIndex = want ? 0 : -1;
+  opp.setAttribute('aria-label', 'Tay đối thủ, ' + want + ' lá úp');
   while (opp.children.length > want) opp.lastElementChild!.remove();
   while (opp.children.length < want) opp.append(renderCard(BACK, { size: 'sm', faceDown: true }));
 }
@@ -340,7 +342,9 @@ function renderPhase(): void {
   const btn = $('phase-btn') as HTMLButtonElement;
   btn.classList.toggle('is-opp', vw.turnPlayer === OPP);
   btn.classList.toggle('is-disabled', !next && !waitingMe);
-  btn.setAttribute('aria-disabled', String(!next && !waitingMe));
+  btn.disabled = !next && !waitingMe;
+  btn.setAttribute('aria-disabled', String(btn.disabled));
+  btn.title = waitingMe ? 'Mở lựa chọn đang chờ' : next ? 'Sang ' + nextPhase : 'Đang chờ đối thủ';
   const end = $('end-btn') as HTMLButtonElement;
   end.hidden = !next || vw.phase === 'end';
   const busy = !acts.length && vw.winner === null;
@@ -417,6 +421,7 @@ function scheduleRender(): Promise<void> {
       renderPlates();
       renderPhase();
       renderLog();
+      if (inspectedUid !== undefined) showDetail(inspectedUid);
     });
     resolve();
   }));
@@ -600,11 +605,20 @@ function openMenu(uid: number, anchor: HTMLElement): void {
     return b;
   }));
   menu.hidden = false;
-  // đọc layout một lần, sau khi đã ghi xong menu
+  const stage = $('stage').getBoundingClientRect();
   const r = anchor.getBoundingClientRect();
-  const m = menu.getBoundingClientRect();
-  menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
-  menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
+  const gap = 8;
+  const width = menu.offsetWidth, height = menu.offsetHeight;
+  const right = r.right - stage.left + gap, left = r.left - stage.left - width - gap;
+  const beside = right + width <= stage.width - gap || left >= gap;
+  const x = beside ? (right + width <= stage.width - gap ? right : left) : r.left - stage.left + (r.width - width) / 2;
+  let y = beside ? r.top - stage.top + (r.height - height) / 2 : r.top - stage.top - height - gap;
+  if (matchMedia('(max-width: 760px) and (orientation: portrait)').matches && anchor.closest('#hand-me')) {
+    const phaseTop = document.querySelector<HTMLElement>('.phase-dial')!.getBoundingClientRect().top;
+    y = Math.min(phaseTop, r.top) - stage.top - height - gap;
+  }
+  menu.style.left = Math.round(Math.max(gap, Math.min(x, stage.width - width - gap))) + 'px';
+  menu.style.top = Math.round(Math.max(gap, Math.min(y, stage.height - height - gap))) + 'px';
   menu.querySelector('button')?.focus({ preventScroll: true });
 }
 
@@ -622,13 +636,10 @@ function closeMenu(): void {
   if (selected !== null) setSelected(null);
 }
 
-let suppressClick = false; // nhấn giữ trên điện thoại vừa mở chi tiết: bỏ cú click đi kèm
 document.addEventListener('click', (e) => {
-  if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
   const t = e.target as HTMLElement;
-  if (t.closest('.detail.is-sheet')) return void closeSheet();
   if (!shown || t.closest('#menu, dialog, .phase-dial, .topbar, .log, .setup')) return;
-  $('phase-menu').hidden = true;
+  if (t.closest('#hand-opp')) { closeMenu(); showDetail(-1); return; }
   const pileEl = t.closest<HTMLElement>('[data-pile]');
   if (pileEl) return openPile(pileEl.dataset.pile!);
   const el = t.closest<HTMLElement>('.mc[data-uid]');
@@ -654,17 +665,28 @@ function ask(q: Ask): void {
   ok.textContent = q.okLabel ?? 'Xác nhận';
   const sync = () => {
     ok.disabled = chosen.length < q.min || chosen.length > q.max;
-    for (const el of $('ch-picks').children) el.classList.toggle('is-selected', chosen.includes(Number((el as HTMLElement).dataset.value)));
+    for (const el of $('ch-picks').children) {
+      const active = chosen.includes(Number((el as HTMLElement).dataset.value));
+      el.classList.toggle('is-selected', active);
+      el.setAttribute('aria-pressed', String(active));
+      (el as HTMLButtonElement).disabled = q.max > 1 && !active && chosen.length >= q.max;
+    }
   };
+  $('ch-picks').scrollLeft = 0;
   $('ch-picks').replaceChildren(
     ...q.opts.map((o) => {
       let el: HTMLElement;
       if (o.uid !== undefined) {
-        el = h(`<div class="pick-wrap" tabindex="0" role="button"></div>`);
+        el = h(`<button type="button" class="pick-wrap"></button>`);
         const choiceDef = DB[v().choiceCards?.[o.uid] ?? ''];
         el.append(choiceDef ? renderCard(cardView(choiceDef), { size: 'sm' })
           : cardEl(o.uid, 'sm', 'dlg', { position: 'atk', ...(inst(o.uid)?.controller === ME && { faceDown: false }) }));
-        if (o.label) el.append(h(`<small>${esc(o.label)}</small>`));
+        const name = (choiceDef ?? defOf(o.uid))?.name ?? 'Lá úp';
+        el.firstElementChild?.removeAttribute('role');
+        el.firstElementChild?.removeAttribute('tabindex');
+        el.append(h('<small></small>'));
+        el.lastElementChild!.textContent = o.label ? name + ' · ' + o.label : name;
+        el.setAttribute('aria-label', el.lastElementChild!.textContent);
         const uid = o.uid;
         el.onmouseenter = el.onfocus = () => dialogDetail(uid);
       } else {
@@ -676,7 +698,7 @@ function ask(q: Ask): void {
         ev.stopPropagation();
         if (o.uid !== undefined) dialogDetail(o.uid);
         if (q.max === 1) chosen = [o.value];
-        else chosen = chosen.includes(o.value) ? chosen.filter((x) => x !== o.value) : [...chosen, o.value].slice(-q.max);
+        else chosen = chosen.includes(o.value) ? chosen.filter((x) => x !== o.value) : [...chosen, o.value];
         sync();
         if (q.max === 1 && q.min === 1 && o.uid === undefined) ok.click(); // chọn chữ: một chạm là xong
       };
@@ -708,18 +730,17 @@ function ask(q: Ask): void {
 ($('choice') as HTMLDialogElement).addEventListener('cancel', (e) => e.preventDefault()); // Esc không đóng prompt bắt buộc
 
 /** Chữ hiệu ứng của lá đang rê trong hộp thoại (bảng chi tiết bên trái bị phủ khi hộp thoại mở). */
-function dialogDetail(uid: number): void {
+function dialogDetail(uid: number, box = $('ch-detail')): void {
   const choiceDef = DB[v().choiceCards?.[uid] ?? ''];
   const d = choiceDef ?? defOf(uid);
-  const box = $('ch-detail');
   if (box.dataset.uid === String(uid)) return;
   box.dataset.uid = String(uid);
   if (!d || !choiceDef && !inst(uid)?.faceUp && inst(uid)?.controller !== ME) return void box.replaceChildren();
   const cv = cardView(d);
   box.replaceChildren(h(`<b></b>`), h(`<small></small>`), h(`<p></p>`));
   box.children[0]!.textContent = cv.name;
-  box.children[1]!.textContent = `${kindLabel(cv)}${cv.kind === 'monster' ? ` · ATK ${shown!.stats[uid]?.atk ?? cv.atk} / DEF ${shown!.stats[uid]?.def ?? cv.def}` : ''}`;
-  box.children[2]!.textContent = cv.text ?? cv.flavor ?? '';
+  box.children[1]!.textContent = detailMeta(cv, uid);
+  box.children[2]!.textContent = detailText(cv);
 }
 
 function chooseTributes(uid: number, opts: Extract<Action, { type: 'normalSummon' | 'set' }>[]): void {
@@ -805,61 +826,57 @@ function openPrompt(): void {
 
 // ---------- bảng chi tiết lá (cố định bên trái) ----------
 let detailKey = '';
+let inspectedUid: number | undefined;
+
+function detailMeta(cv: CardView, uid: number): string {
+  const parts = [kindLabel(cv)];
+  if (cv.kind === 'monster') {
+    const stats = shown!.stats[uid];
+    parts.push('ATK ' + (stats?.atk ?? cv.atk ?? 0));
+    if (cv.monsterType !== 'link') parts.push('DEF ' + (stats?.def ?? cv.def ?? 0));
+    if (cv.pendulum) parts.push('Scale ' + cv.pendulumScale);
+  }
+  return parts.join(' · ');
+}
+
+function detailText(cv: CardView): string {
+  const text = [cv.pendulumText, cv.text || cv.flavor].filter(Boolean).join('\n\n');
+  return text || (cv.monsterType === 'normal' ? 'Quái thường, không có hiệu ứng.' : 'Chưa có mô tả hiệu ứng.');
+}
+
 function showDetail(uid: number): void {
   const c = inst(uid);
   const d = defOf(uid);
-  if (!c || !d || (!c.faceUp && c.controller !== ME)) return; // lá úp của đối thủ: giữ lá đang xem
+  const visible = c && d && (c.faceUp || c.controller === ME);
+  inspectedUid = uid;
+  const cv = visible ? cardView(d) : null;
   const st = shown!.stats[uid];
-  const key = `${d.id}|${st?.atk}|${st?.def}|${cardView(d).image}`;
-  const det = $('detail');
+  const key = cv ? [cv.id, st?.atk, st?.def, cv.image].join('|') : 'hidden';
   if (key === detailKey) return;
   detailKey = key;
-  const cv = cardView(d);
-  const stats = cv.kind !== 'monster' ? '' : `ATK ${st?.atk ?? cv.atk} · DEF ${st?.def ?? cv.def}`;
-  const info = h(`<div class="detail-info"><h4></h4><div class="detail-meta"></div><p class="detail-text"></p></div>`);
-  info.querySelector('h4')!.textContent = cv.name;
-  info.querySelector('.detail-meta')!.innerHTML = `${esc(kindLabel(cv))}${stats ? ` · <b>${stats}</b>` : ''}`;
-  info.querySelector('.detail-text')!.textContent = cv.text ?? cv.flavor ?? '';
-  det.replaceChildren(renderCard(cv, { size: 'lg', atk: st?.atk }), info);
+  const det = $('detail');
+  const info = h('<div class="detail-info"><h4></h4><div class="detail-meta"></div><p class="detail-text"></p></div>');
+  info.querySelector('h4')!.textContent = cv?.name ?? 'Lá úp';
+  info.querySelector('.detail-meta')!.textContent = cv ? detailMeta(cv, uid) : '';
+  info.querySelector('.detail-text')!.textContent = cv ? detailText(cv) : 'Thông tin lá bài đang ẩn.';
+  det.replaceChildren(renderCard(cv ?? BACK, { size: 'lg', faceDown: !cv, atk: st?.atk, def: st?.def }), info);
   det.hidden = false;
 }
 function resetDetail(): void {
   detailKey = '';
-  $('detail').replaceChildren(h(`<p class="detail-empty">Rê chuột (hoặc nhấn giữ) lên một lá để đọc hiệu ứng.</p>`));
+  inspectedUid = undefined;
+  $('detail').replaceChildren(h('<p class="detail-hint">Chạm hoặc rê chuột lên một lá để đọc hiệu ứng.</p>'));
 }
-let hoverUid = -1;
-document.addEventListener('mouseover', (e) => {
-  if (!shown) return;
-  const el = (e.target as HTMLElement).closest<HTMLElement>('.stage .mc[data-uid], #prompt-pile .mc[data-uid]');
-  const uid = el ? Number(el.dataset.uid) : -1;
-  if (uid === hoverUid) return;
-  hoverUid = uid;
-  if (uid >= 0) showDetail(uid);
-});
-document.addEventListener('focusin', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('.stage .mc[data-uid]');
-  if (el && shown) showDetail(Number(el.dataset.uid));
-});
 
-// nhấn giữ (cảm ứng) để mở chi tiết dạng tấm phủ trên điện thoại
-let pressTimer = 0;
-document.addEventListener('pointerdown', (e) => {
-  if (e.pointerType !== 'touch' || !shown) return;
-  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-uid]');
-  if (!el) return;
-  clearTimeout(pressTimer);
-  pressTimer = window.setTimeout(() => {
-    const uid = Number(el.dataset.uid);
-    const dlg = el.closest('dialog');
-    if (dlg) return dialogDetail(uid);
-    showDetail(uid);
-    $('detail').classList.add('is-sheet');
-    suppressClick = true;
-  }, 450);
-});
-for (const t of ['pointerup', 'pointercancel', 'pointermove'] as const)
-  document.addEventListener(t, (e) => { if (t !== 'pointermove' || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(pressTimer); });
-function closeSheet(): void { $('detail').classList.remove('is-sheet'); }
+for (const event of ['mouseover', 'focusin']) {
+  document.addEventListener(event, e => {
+    if (!shown) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('#hand-opp')) return showDetail(-1);
+    const el = target.closest<HTMLElement>('.stage .mc[data-uid]');
+    if (el) showDetail(Number(el.dataset.uid));
+  });
+}
 
 function openPile(key: string): void {
   const [p, kind] = key.split(':') as [string, PileKind];
@@ -868,22 +885,34 @@ function openPile(key: string): void {
   $('pile-title').textContent = `${names[kind]} của ${pid === ME ? 'bạn' : who(pid)}`;
   const list = v().players[pid][kind];
   const visible = list.filter((u) => inst(u));
+  const detail = $('pile-detail');
+  const actions = $('pile-actions');
+  delete detail.dataset.uid;
+  detail.replaceChildren();
+  actions.replaceChildren();
+  const inspect = (uid: number) => {
+    if (detail.dataset.uid === String(uid)) return;
+    dialogDetail(uid, detail);
+    actions.replaceChildren(...(pid === ME ? actionsFor(uid) : []).map(([label, run]) => {
+      const button = h<HTMLButtonElement>('<button class="pbtn"></button>');
+      button.textContent = label;
+      button.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); run(); };
+      return button;
+    }));
+  };
   $('pile-grid').replaceChildren(
     ...(visible.length
       ? visible.map((u) => {
           const el = cardEl(u, 'md', 'dlg', pid === ME ? { faceDown: false } : {});
-          const items = pid === ME ? actionsFor(u) : [];
-          if (items.length) {
-            el.classList.add('is-playable');
-            el.title = items[0]![0];
-            el.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); items[0]![1](); };
-          }
+          el.classList.toggle('is-playable', pid === ME && actionsFor(u).length > 0);
+          el.onmouseenter = el.onfocus = el.onclick = () => inspect(u);
           return el;
         })
       : [h(`<p>${list.length ? `${list.length} lá, không xem được.` : 'Trống.'}</p>`)]),
   );
   ($('prompt-pile') as HTMLDialogElement).showModal();
   fitCards($('prompt-pile'));
+  if (visible.length) inspect(visible[0]!);
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.onclick = () => b.closest('dialog')!.close();
 
@@ -930,9 +959,9 @@ $('resign-btn').onclick = () => {
   if (confirm('Đầu hàng ván này?')) resign();
 };
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeMenu(); $('phase-menu').hidden = true; $('log').hidden = true; closeSheet(); return; }
+  if (e.key === 'Escape') { closeMenu(); $('log').hidden = true; return; }
   const t = e.target as HTMLElement;
-  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-uid], [data-pile], .pick-wrap')) { e.preventDefault(); t.click(); }
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-uid], [data-pile], #hand-opp')) { e.preventDefault(); t.click(); }
 });
 
 // ---------- kết quả ----------

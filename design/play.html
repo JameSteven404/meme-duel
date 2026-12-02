@@ -7,14 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
-<body class="duel-page">
+<body class="duel-page play-page">
   <main class="stage" id="stage">
     <div class="board-wrap"><div class="board" id="board"></div></div>
-    <div class="hand hand--opp" id="hand-opp"></div>
+    <div class="hand hand--opp" id="hand-opp" role="button" tabindex="-1"></div>
     <div class="hand hand--me" id="hand-me"></div>
     <div class="plate plate--opp" id="p-opp"></div>
     <div class="plate plate--me" id="p-me"></div>
-    <aside class="detail" id="detail" hidden aria-live="polite"></aside>
+    <aside class="detail" id="detail" hidden aria-label="Chi tiết lá" aria-live="polite"></aside>
 
     <div class="phase-dial">
       <button class="phase-btn" id="phase-btn" title="Sang pha kế tiếp">
@@ -25,7 +25,6 @@
       <button class="pbtn" id="pendulum-btn" hidden>Triệu hồi Pendulum</button>
       <button class="pbtn" id="link-btn" hidden>Triệu hồi Link</button>
       <button class="btn btn--danger end-btn" id="end-btn" hidden title="Bỏ qua các pha còn lại">Kết thúc lượt</button>
-      <div class="phase-menu" id="phase-menu" hidden></div>
     </div>
 
     <div class="chain" id="chain" hidden></div>
@@ -61,7 +60,7 @@
   </section>
 
   <!-- prompt chung: chọn mục tiêu / nguyên liệu / ô / phản hồi chain -->
-  <dialog class="prompt prompt--choice" id="choice">
+  <dialog class="prompt prompt--choice" id="choice" aria-labelledby="ch-title" aria-describedby="ch-desc">
     <h3 id="ch-title"></h3>
     <p id="ch-desc"></p>
     <div class="pt-picks" id="ch-picks"></div>
@@ -69,9 +68,11 @@
     <div class="prompt-actions" id="ch-actions"></div>
   </dialog>
 
-  <dialog class="prompt prompt--pile" id="prompt-pile">
+  <dialog class="prompt prompt--pile" id="prompt-pile" aria-labelledby="pile-title">
     <h3 id="pile-title">Mộ</h3>
     <div class="pile-grid" id="pile-grid"></div>
+    <div class="ch-detail" id="pile-detail" aria-live="polite"></div>
+    <div id="pile-actions" class="prompt-actions"></div>
     <div class="prompt-actions"><button class="pbtn" data-close>Đóng</button></div>
   </dialog>
 
