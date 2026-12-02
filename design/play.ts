@@ -9,7 +9,8 @@ import type { CardDef } from '../src/cards/schema';
 import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
 import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
 import { mountNetIfAsked } from './net-lobby';
-import { phaseAfter, REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
+import { arrowCells } from '../src/engine/link';
+import { effectAt, phaseAfter, REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
 import type { Action, CardInst, GameEvent, Phase, PlayerId } from '../src/engine';
 import type { HiddenCard, PlayerView } from '../src/engine/view';
 import {
@@ -140,9 +141,13 @@ function pile(p: PlayerId, kind: 'gy' | 'banished' | 'deck' | 'extra', label: st
 
 function sideRows(p: PlayerId): HTMLElement[] {
   const pl = v().players[p];
-  const idx = p === ME ? [0, 1, 2, 3, 4] : [4, 3, 2, 1, 0];
+  const idx = [0, 1, 2, 3, 4];
   const blank = () => h(`<div class="z z--none"></div>`);
-  const mz = idx.map((i) => zone('z--m', '', pl.mmz[i] ?? null));
+  const mz = idx.map(i => {
+    const z = zone('z--m', '', pl.mmz[i] ?? null);
+    z.dataset.cell = `${p === 0 ? 2 : 0}:${p === 0 ? i : 4 - i}`;
+    return z;
+  });
   const sz = idx.map((i) => zone('z--st', '', pl.stz[i] ?? null));
   const monCols = [blank(), zone('z--field', 'Sân', pl.field), ...mz, pile(p, 'gy', 'Mộ'), pile(p, 'banished', 'Loại bỏ')];
   const stCols = [blank(), pile(p, 'extra', 'Extra'), ...sz, pile(p, 'deck', 'Bộ'), blank()];
@@ -155,19 +160,36 @@ function sideRows(p: PlayerId): HTMLElement[] {
   return p === ME ? [mon, st] : [st, mon];
 }
 
+function renderLinkZones(): void {
+  const zones = [...$('board').querySelectorAll<HTMLElement>('[data-cell]')];
+  const linked = new Set<string>();
+  for (const z of zones) {
+    const uid = Number(z.querySelector<HTMLElement>('.mc')?.dataset.uid);
+    const card = inst(uid);
+    const arrows = defOf(uid)?.linkArrows;
+    if (!card?.faceUp || !arrows) continue;
+    const [row, col] = z.dataset.cell!.split(':').map(Number);
+    for (const cell of arrowCells({ row, col }, card.controller, arrows)) linked.add(`${cell.row}:${cell.col}`);
+  }
+  for (const z of zones) z.classList.toggle('is-linked', linked.has(z.dataset.cell!));
+}
+
 function renderBoard(): void {
   const board = $('board');
   board.replaceChildren();
   const mid = h(`<div class="row row--mid"></div>`);
   for (let col = 0; col < 9; col++) {
     if (col === 3 || col === 5) {
-      const u = v().emz[col === 3 ? 0 : 1];
+      const i = (col === 3) === (ME === 0) ? 0 : 1;
+      const u = v().emz[i];
       const z = zone('z--emz', 'EX', u);
+      z.dataset.cell = `1:${i === 0 ? 1 : 3}`;
       if (u !== null) z.classList.add(`is-${inst(u)?.controller === OPP ? 'opp' : 'me'}`);
       mid.append(z);
     } else mid.append(h(`<div class="z z--none"></div>`));
   }
   board.append(...sideRows(OPP), mid, ...sideRows(ME));
+  renderLinkZones();
   for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
   board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
 }
@@ -209,6 +231,8 @@ function renderPhase(): void {
   $('phase-name').textContent = PHASE_VI[vw.phase];
   $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.prompt?.player === ME && myActions().length ? 'Bấm: chọn' : vw.winner !== null ? '' : 'chờ…';
   $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === OPP);
+  $('pendulum-btn').hidden = !myActions().some(a => a.type === 'pendulumSummon');
+  $('link-btn').hidden = !myActions().some(a => a.type === 'extraSummon' && a.method === 'link');
   const busy = !myActions().length && vw.winner === null;
   $('status').textContent = busy ? (vw.prompt?.player === OPP || vw.turnPlayer === OPP ? `${who(OPP)} đang nghĩ…` : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
 }
@@ -279,7 +303,7 @@ async function drain(): Promise<void> {
 
 const at = (uid: number) => document.querySelector<HTMLElement>(`.mc[data-uid="${uid}"]`);
 const SUMMON_KIND: Partial<Record<GameEvent['type'], SummonKind>> = {
-  normalSummoned: 'normal', specialSummoned: 'special', fusionSummoned: 'fusion', ritualSummoned: 'ritual', synchroSummoned: 'synchro', xyzSummoned: 'xyz',
+  normalSummoned: 'normal', specialSummoned: 'special', fusionSummoned: 'fusion', ritualSummoned: 'ritual', synchroSummoned: 'synchro', xyzSummoned: 'xyz', pendulumSummoned: 'pendulum', linkSummoned: 'link',
 };
 
 async function preFx(cur: Frame): Promise<void> {
@@ -303,7 +327,7 @@ async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
   const kinds = new Map<number, SummonKind>();
   for (const e of cur.events) {
     const k = e.card !== undefined ? SUMMON_KIND[e.type] : undefined;
-    if (k && (kinds.get(e.card!) ?? 'normal') === 'normal') kinds.set(e.card!, k);
+    if (k && (!kinds.has(e.card!) || k !== 'special')) kinds.set(e.card!, k);
   }
   for (const [uid, k] of kinds) {
     const el = at(uid);
@@ -401,6 +425,8 @@ function actionsFor(uid: number): Item[] {
   const effs = acts.filter((a): a is Extract<Action, { type: 'activate' }> => a.type === 'activate' && a.uid === uid);
   for (const a of effs) items.push([effs.length > 1 ? `Kích hoạt (hiệu ứng ${a.effectIndex + 1})` : 'Kích hoạt', () => send(a)]);
   for (const a of acts) {
+    if (a.type === 'placePendulum' && a.uid === uid)
+      items.push([`Đặt Scale ${d?.pendulumScale} bên ${a.index === 0 ? 'trái' : 'phải'}`, () => send(a)]);
     if (a.type === 'setSpellTrap' && a.uid === uid) items.push(['Úp', () => send(a)]);
     if (a.type === 'flipSummon' && a.uid === uid) items.push(['Lật lên', () => send(a)]);
     if (a.type === 'changePosition' && a.uid === uid) items.push([`Đổi sang thế ${inst(uid)?.position === 'atk' ? 'thủ' : 'công'}`, () => send(a)]);
@@ -409,7 +435,6 @@ function actionsFor(uid: number): Item[] {
   const atks = acts.filter((a): a is Extract<Action, { type: 'attack' }> => a.type === 'attack' && a.attacker === uid);
   if (atks.length === 1 && atks[0]!.target === null) items.push(['Tấn công trực tiếp', () => send(atks[0]!)]);
   else if (atks.length) items.push(['Tấn công', () => chooseAttack(uid, atks)]);
-  void d;
   return items;
 }
 
@@ -474,7 +499,8 @@ function ask(q: Ask): void {
     ...q.opts.map((o) => {
       let el: HTMLElement;
       if (o.uid !== undefined) {
-        const c = cardEl(o.uid, 'md', { position: 'atk', selected: false, ...(inst(o.uid)?.controller === ME && { faceDown: false }) });
+        const choiceDef = DB[v().choiceCards?.[o.uid] ?? ''];
+        const c = choiceDef ? renderCard(cardView(choiceDef), { size: 'md' }) : cardEl(o.uid, 'md', { position: 'atk', selected: false, ...(inst(o.uid)?.controller === ME && { faceDown: false }) });
         c.classList.remove('is-playable');
         el = h(`<div class="pick-wrap"></div>`);
         el.append(c);
@@ -540,7 +566,7 @@ function chooseAttack(uid: number, atks: Extract<Action, { type: 'attack' }>[]):
 const PROMPT_TITLE: Record<string, string> = {
   target: 'Chọn mục tiêu', cost: 'Chọn lá trả giá', mode: 'Chọn hiệu ứng', discard: 'Bỏ bớt bài', attackTarget: 'Chọn mục tiêu tấn công',
   replay: 'Mục tiêu thay đổi: tấn công lại?', tributes: 'Chọn quái để tế', fusionMonster: 'Chọn quái Fusion', ritualMonster: 'Chọn quái Nghi lễ',
-  materials: 'Chọn nguyên liệu', zone: 'Chọn ô', optionalTrigger: 'Dùng hiệu ứng?',
+  pendulumMonster: 'Chọn quái triệu hồi Pendulum', materials: 'Chọn nguyên liệu', zone: 'Chọn ô', optionalTrigger: 'Dùng hiệu ứng?',
 };
 
 /** Mở hộp thoại cho prompt engine đang hỏi người chơi. */
@@ -572,17 +598,22 @@ function openPrompt(): void {
       onCancel: () => respond([]), onOk: () => respond([pr.options[0]!]),
     });
   }
+  if (pr.kind === 'pendulumMonster') return ask({
+    title: PROMPT_TITLE.pendulumMonster!, desc: pr.min ? 'Chọn một quái, rồi chọn ô cho nó.' : 'Chọn thêm quái hoặc triệu hồi cả nhóm.',
+    opts: pr.options.map(uid => ({ value: uid, uid })), min: 1, max: 1, onOk: respond,
+    ...(pr.min === 0 && { cancel: `Triệu hồi nhóm (${v().pendingPendulum!.picks.length})`, onCancel: () => respond([]) }),
+  });
   const sets = (pr.context as { sets?: number[][] } | undefined)?.sets;
   if (pr.kind === 'materials' && sets) {
     return ask({
       title: 'Chọn tổ hợp nguyên liệu', desc: 'Mỗi dòng là một tổ hợp hợp lệ.',
-      opts: sets.slice(0, 30).map((set, i) => ({ value: i, label: set.map((u) => defOf(u)?.name ?? '?').join(' + ') })),
+      opts: sets.map((set, i) => ({ value: i, label: set.map((u) => defOf(u)?.name ?? '?').join(' + ') })),
       min: 1, max: 1, onOk: ([i]) => respond(sets[i!]!),
     });
   }
   const opts: Opt[] = pr.options.map((o) => {
-    if (pr.kind === 'mode') return { value: o, label: src?.effects[top!.effectIndex]?.modes?.[o]?.label ?? `Lựa chọn ${o + 1}` };
-    if (pr.kind === 'zone') return { value: o, label: o < 5 ? `Ô quái ${o + 1}` : `Ô Extra ${o - 4}` };
+    if (pr.kind === 'mode') return { value: o, label: (src && top ? effectAt(src, top.effectIndex)?.modes?.[o]?.label : undefined) ?? `Lựa chọn ${o + 1}` };
+    if (pr.kind === 'zone') return { value: o, label: o < 5 ? `Ô quái ${o + 1}${v().pendingExtra?.method === 'link' ? ' · mũi tên Link' : ''}` : `Ô Extra ${(o === 5) === (ME === 0) ? 'trái' : 'phải'}` };
     if (pr.kind === 'replay' && o === REPLAY_DIRECT) return { value: o, label: 'Tấn công trực tiếp' };
     if (pr.kind === 'replay' && o === REPLAY_CANCEL) return { value: o, label: 'Huỷ tấn công' };
     return { value: o, uid: o };
@@ -628,7 +659,7 @@ function openPile(key: string): void {
   $('pile-grid').replaceChildren(
     ...(visible.length
       ? visible.map((u) => {
-          const el = cardEl(u, 'md');
+          const el = cardEl(u, 'md', pid === ME ? { faceDown: false } : {});
           const items = pid === ME ? actionsFor(u) : [];
           if (items.length) el.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); items[0]![1](); };
           return el;
@@ -639,6 +670,16 @@ function openPile(key: string): void {
   fitCards($('prompt-pile'));
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) b.onclick = () => b.closest('dialog')!.close();
+
+$('pendulum-btn').onclick = () => {
+  const action = myActions().find(a => a.type === 'pendulumSummon');
+  if (action) send(action);
+};
+$('link-btn').onclick = () => {
+  const links = myActions().filter(a => a.type === 'extraSummon' && a.method === 'link');
+  ask({ title: 'Triệu hồi Link', desc: 'Chọn quái trong Extra Deck.', min: 1, max: 1, cancel: 'Huỷ',
+    opts: links.flatMap((a, i) => a.type === 'extraSummon' ? [{ value: i, uid: a.uid }] : []), onOk: ([i]) => send(links[i]!) });
+};
 
 // ---------- nút pha ----------
 $('phase-btn').onclick = () => {

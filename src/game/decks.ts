@@ -5,9 +5,8 @@ import { validateCard } from '../cards/validate';
 import type { DeckList } from '../engine/types';
 import { isExtraDeckMonster } from '../engine/zones';
 
-/** Lá qua validateCard nhưng engine chưa chạy đúng (Pendulum, Link chưa có; Nghi lễ thiếu phép Nghi lễ hợp lệ). */
+/** Quái Nghi lễ cần phép Nghi lễ hợp lệ trong kho. */
 function supported(c: CardDef, ok: Map<string, CardDef>): boolean {
-  if (c.pendulum || c.monsterType === 'link') return false;
   if (c.monsterType === 'ritual') return !!c.ritualSpell && ok.has(c.ritualSpell);
   return true;
 }
@@ -41,4 +40,5 @@ export const DECKS: SampleDeck[] = [
   { id: 'ca-khia', name: 'Cà Khịa', tag: 'ca-khia' },
   { id: 'toang', name: 'Toang', tag: 'toang' },
   { id: 'hoi-ae', name: 'Hội Anh Em', tag: 'hoi-ae' },
+  { id: 'lat-keo', name: 'Lật Kèo', tag: 'lat-keo' },
 ].map(d => ({ ...d, list: build(d.tag) }));

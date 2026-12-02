@@ -743,6 +743,16 @@ for (const d of defs) {
       ...(m.nonTuner.count ? { nonTunerMax: m.nonTuner.count } : {}),
     };
   }
+  if (m?.link) {
+    const { distinctArchetypeTags, ...link } = m.link;
+    d.linkMaterials = { ...link, ...(distinctArchetypeTags && { distinctTags: true }) };
+  }
+  for (const e of [...d.effects, ...(d.pendulumEffects ?? [])]) {
+    for (const a of [...(e.actions ?? []), ...(e.modes ?? []).flatMap(mode => mode.actions)]) {
+      if (a.target?.select === 'chosen' && (a.type === 'discard' || ['deck', 'hand', 'extra'].includes(a.target.filter?.zone)))
+        a.chooseOnResolve = true;
+    }
+  }
   if (m?.xyz) d.xyzMaterials = { count: m.xyz.count, ...(m.xyz.filter ? { filter: m.xyz.filter } : {}) };
   for (const e of d.effects) for (const a of e.actions ?? []) {
     if (a.type === 'fusionSummon' && !a.fusion) {

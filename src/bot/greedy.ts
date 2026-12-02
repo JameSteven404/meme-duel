@@ -4,6 +4,7 @@ import type { ActionDef, CardDef, EffectDef } from '../cards/schema';
 import { currentAtk, currentDef } from '../engine/continuous';
 import { REPLAY_CANCEL, REPLAY_DIRECT } from '../engine/battle';
 import type { Action, GameState, PlayerId } from '../engine/types';
+import { effectAt } from '../engine/pendulum';
 import { monstersOf } from '../engine/zones';
 
 /** Action làm hại lá bị nhắm: mục tiêu nên là lá đối thủ. */
@@ -36,7 +37,7 @@ function scoreAction(s: GameState, p: PlayerId, a: Action): number {
     case 'nextPhase': return 0;
     case 'pass': return 0;
     case 'activate': {
-      const e = def(s, a.uid).effects[a.effectIndex];
+      const e = effectAt(def(s, a.uid), a.effectIndex)!;
       // Đang được hỏi phản hồi: chỉ chain khi lá có tác dụng phá/vô hiệu; không thì pass cho nhanh.
       if (pr?.kind === 'priority' && !actionsOf(e).some(x => DISRUPT.has(x.type))) return -1;
       return 10 + effectScore(e);
@@ -51,6 +52,14 @@ function scoreAction(s: GameState, p: PlayerId, a: Action): number {
       const lost = a.tributes.reduce((n, t) => n + atkOf(s, t), 0);
       // Úp khi quái yếu hơn quái mạnh nhất của đối thủ mà DEF khá.
       return (d.atk ?? 0) < oppBest(s, p) ? 15 + ((d.def ?? 0) - lost) / 100 : 5;
+    }
+    case 'pendulumSummon': return 105;
+    case 'placePendulum': {
+      const other = s.players[p].stz[a.index === 0 ? 4 : 0];
+      const scale = def(s, a.uid).pendulumScale ?? 0;
+      if (other === null) return 65 + Math.abs(scale - 4);
+      const gap = Math.abs((def(s, other).pendulumScale ?? scale) - scale);
+      return gap > 1 ? 80 + gap : -1;
     }
     case 'extraSummon': return 60 + (def(s, a.uid).atk ?? 0) / 50;
     case 'setSpellTrap': return def(s, a.uid).kind === 'trap' || def(s, a.uid).subtype === 'quickplay' ? 12 : -1;
@@ -85,13 +94,14 @@ function respondScore(s: GameState, p: PlayerId, choice: number[]): number {
     case 'optionalTrigger': return choice.length; // luôn dùng trigger tuỳ chọn
     case 'target': {
       const link = s.chain[s.chain.length - 1];
-      const e = link && def(s, link.uid).effects[link.effectIndex];
+      const e = link && effectAt(def(s, link.uid), link.effectIndex);
       const harm = !!e && actionsOf(e).some(x => HARMFUL.has(x.type));
       // Hại: nhắm lá mạnh của đối thủ. Lợi (hồi sinh, tăng ATK…): nhắm lá mạnh của mình.
       return sum(u => (s.cards[u].controller === p) !== harm ? worth(s, u) : -worth(s, u)) + choice.length;
     }
     case 'cost': case 'discard': case 'tributes': return -sum(u => worth(s, u)); // bỏ lá ít giá trị nhất
     case 'materials': return -sum(u => worth(s, u));
+    case 'pendulumMonster': return choice.length ? 1 + sum(u => worth(s, u)) : 0;
     case 'fusionMonster': case 'ritualMonster': return sum(u => def(s, u).atk ?? 0);
     case 'replay': {
       const u = choice[0];

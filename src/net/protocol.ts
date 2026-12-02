@@ -41,7 +41,9 @@ export function isAction(a: unknown): a is Action {
     case 'nextPhase': return a.to === undefined || a.to === 'end';
     case 'pass': return true;
     case 'respond': return isInt(a.promptId) && intArr(a.choice);
-    case 'extraSummon': return isInt(a.uid) && (a.method === 'synchro' || a.method === 'xyz' || a.method === 'xyzAlt');
+    case 'placePendulum': return isInt(a.uid) && (a.index === 0 || a.index === 4);
+    case 'pendulumSummon': return true;
+    case 'extraSummon': return isInt(a.uid) && (a.method === 'synchro' || a.method === 'xyz' || a.method === 'xyzAlt' || a.method === 'link');
     default: return false;
   }
 }

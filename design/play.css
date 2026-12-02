@@ -40,3 +40,7 @@
   .deck-pick { --card-sm: 44px; }
   .topbar .play-status { display: none; }
 }
+
+.board .z.is-linked { outline: 2px dashed var(--gold); outline-offset: -2px; }
+.phase-dial > .pbtn { display: block; margin: .35rem auto 0; }
+.phase-dial > .pbtn[hidden] { display: none; }

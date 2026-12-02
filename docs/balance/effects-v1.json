@@ -745,7 +745,17 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 1,
+      "max": 1,
+      "filter": {
+        "zone": "mmz",
+        "kind": "monster",
+        "tag": "ai-hoi",
+        "levelMax": 4
+      }
+    }
   },
   {
     "id": "rep-tin-nhan",
@@ -788,7 +798,11 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2
+    }
   },
   {
     "id": "ai-hoi-bo-truong",
@@ -840,7 +854,16 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "zone": "mmz",
+        "kind": "monster",
+        "tag": "ai-hoi"
+      }
+    }
   },
   {
     "id": "khong-ai-hoi",
@@ -876,7 +899,15 @@
           "lockOppZonesInArrowColumns"
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "filter": {
+        "zone": "mmz",
+        "kind": "monster",
+        "monsterType": "effect"
+      }
+    }
   },
   {
     "id": "hoi-dong-khong-ai-hoi",
@@ -931,7 +962,14 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "include": {
+        "monsterType": "link",
+        "tag": "ai-hoi"
+      }
+    }
   },
   {
     "id": "quay-xe",
@@ -1802,7 +1840,14 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "include": {
+        "pendulum": true
+      }
+    }
   },
   {
     "id": "quay-xe-180",
@@ -1978,7 +2023,13 @@
           "linkedZonesAllowPendulumFromExtra"
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "filter": {
+        "pendulum": true
+      }
+    }
   },
   {
     "id": "thi",
@@ -5406,7 +5457,12 @@
           }
         ]
       }
-    ]
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "distinctTags": true
+    }
   },
   {
     "id": "tong-tai",

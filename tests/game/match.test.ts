@@ -9,19 +9,18 @@ import { chooseAction } from '../../src/bot/greedy';
 const deck = (id: string) => DECKS.find(d => d.id === id)!.list;
 
 describe('bộ bài mẫu', () => {
-  test('4 bộ 40 lá, toàn lá hợp lệ, createGame nhận', () => {
-    expect(DECKS.map(d => d.name)).toEqual(['Ai Hỏi', 'Cà Khịa', 'Toang', 'Hội Anh Em']);
+  test('5 bộ 40 lá, toàn lá hợp lệ, createGame nhận', () => {
+    expect(DECKS.map(d => d.name)).toEqual(['Ai Hỏi', 'Cà Khịa', 'Toang', 'Hội Anh Em', 'Lật Kèo']);
     for (const d of DECKS) {
       expect(d.list.main).toHaveLength(40);
       for (const id of [...d.list.main, ...d.list.extra]) expect(validateCard(CARD_DB[id]).ok).toBe(true);
       expect(() => createGame({ decks: [d.list, d.list], seed: 1, db: CARD_DB })).not.toThrow();
     }
   });
-  test('không có Pendulum / Link', () => {
-    for (const c of Object.values(CARD_DB)) {
-      expect(c.pendulum).toBeFalsy();
-      expect(c.monsterType).not.toBe('link');
-    }
+  test('Ai Hỏi có Link và Lật Kèo có hai Scale khác nhau', () => {
+    expect(deck('ai-hoi').extra).toContain('seen-9-gio-truoc');
+    const scales = deck('lat-keo').main.flatMap(id => CARD_DB[id].pendulumScale ?? []);
+    expect(Math.max(...scales) - Math.min(...scales)).toBeGreaterThan(1);
   });
 });
 

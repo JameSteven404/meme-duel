@@ -34,7 +34,11 @@ export function cellOf(s: GameState, uid: number): Cell | null {
 function arrowTargets(s: GameState, uid: number, arrows: LinkArrow[]): Cell[] {
   const at = cellOf(s, uid);
   if (!at) return [];
-  const k = s.cards[uid].controller === 0 ? 1 : -1;
+  return arrowCells(at, s.cards[uid].controller, arrows);
+}
+
+export function arrowCells(at: Cell, controller: PlayerId, arrows: LinkArrow[]): Cell[] {
+  const k = controller === 0 ? 1 : -1;
   return arrows.map(a => ({ row: at.row + k * DELTA[a][0], col: at.col + k * DELTA[a][1] }));
 }
 
