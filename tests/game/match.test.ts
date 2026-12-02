@@ -61,6 +61,7 @@ describe('createMatch', () => {
     }
     // bot đã đánh hết lượt 2 và trả lại cho người 0
     expect(m.state().turn).toBeGreaterThanOrEqual(3);
+    expect(m.viewOf(0).view.log.filter(l => l === 'Pha Rút bài.')).toHaveLength(m.state().turn);
     expect(m.actor()).toBe(0);
   });
 

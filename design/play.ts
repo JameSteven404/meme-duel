@@ -9,7 +9,7 @@ import type { CardDef } from '../src/cards/schema';
 import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
 import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
 import { mountNetIfAsked } from './net-lobby';
-import { REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
+import { phaseAfter, REPLAY_CANCEL, REPLAY_DIRECT } from '../src/engine';
 import type { Action, CardInst, GameEvent, Phase, PlayerId } from '../src/engine';
 import type { HiddenCard, PlayerView } from '../src/engine/view';
 import {
@@ -65,6 +65,7 @@ let match: Match | null = null;
 let shown: Frame | null = null; // khung đang vẽ (có thể trễ hơn state thật trong lúc diễn fx)
 const queue: Frame[] = [];
 let draining = false;
+let skipPhasePrompts = false;
 let autoEndTurn: number | null = null; // đang tự bấm "pha kế" tới hết lượt này
 let selected: number | null = null;
 let picks: number[] = [];
@@ -230,9 +231,10 @@ function renderChain(): void {
 let logLen = 0;
 function renderLog(): void {
   const log = v().log;
-  $('log-list').innerHTML = log.map((l) => `<li>${esc(viText(l))}</li>`).join('');
+  const lines = log.filter((line, i) => line !== 'Pha Rút bài.' || log[i - 1] !== line);
+  $('log-list').innerHTML = lines.map((l) => `<li>${esc(viText(l))}</li>`).join('');
   $('log-list').scrollTop = 1e6;
-  if (log.length > logLen && log.length) toast(viText(log[log.length - 1]!));
+  if (log.length > logLen && !log.at(-1)?.startsWith('Pha ')) toast(viText(log[log.length - 1]!));
   logLen = log.length;
 }
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -330,7 +332,7 @@ async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
     }
     if ((e.type === 'battleDamage' || e.type === 'effectDamage') && e.amount && pv) {
       const plate = $(`p-${e.player === ME ? 'me' : 'opp'}`);
-      await playDamageFx(plate, e.amount, { valueEl: plate.querySelector<HTMLElement>('.lp-val') ?? undefined, from: pv.players[e.player].lp, to: vw.players[e.player].lp });
+      await playDamageFx(plate, -e.amount, { valueEl: plate.querySelector<HTMLElement>('.lp-val') ?? undefined, from: pv.players[e.player].lp, to: vw.players[e.player].lp });
     }
   }
 }
@@ -344,12 +346,18 @@ function afterSettled(): void {
   if (!acts.length) return;
   const pr = vw.prompt;
   // chỉ còn "bỏ qua" (không có lá nào phản hồi được) hoặc xếp thứ tự trigger: tự trả lời
-  if (pr?.kind === 'priority' && acts.length === 1) return send(acts[0]!);
+  if (pr?.kind === 'priority') {
+    const phaseWindow = (pr.context as { nextPhase?: boolean } | undefined)?.nextPhase;
+    if (acts.length === 1 || (skipPhasePrompts && phaseWindow && !vw.chain.length)) return send({ type: 'pass' });
+    if (!phaseWindow) skipPhasePrompts = false;
+  }
   if (pr?.kind === 'triggerOrder') return send(acts[0]!);
   if (pr?.player === ME) return openPrompt();
   if (autoEndTurn === vw.turn) {
-    const next = acts.find((a) => a.type === 'nextPhase');
-    if (next) return void setTimeout(() => send(next), 120);
+    const next = endTurnAction(acts);
+    if (next) return void setTimeout(() => {
+      if (shown && autoEndTurn === v().turn && myActions().includes(next)) send(next);
+    }, 120);
   }
   autoEndTurn = null;
 }
@@ -362,6 +370,13 @@ function send(a: Action): void {
     toast((e as Error).message);
     console.warn('action bị từ chối:', a, e);
   }
+}
+
+const endTurnAction = (acts: Action[]) => acts.find(a => a.type === 'nextPhase' && a.to === 'end') ?? acts.find(a => a.type === 'nextPhase');
+
+function phaseLabel(to?: 'end'): string {
+  const next = phaseAfter(v(), to);
+  return next === 'battle' && v().phase === 'battle' ? 'bước cuối pha Chiến đấu' : `pha ${PHASE_VI[next]}`;
 }
 
 const myActions = (): Action[] => (shown && !queue.length ? shown.mv.actions : []);
@@ -442,7 +457,7 @@ document.addEventListener('click', (e) => {
 
 // ---------- hộp thoại chọn ----------
 interface Opt { value: number; uid?: number; label?: string }
-interface Ask { title: string; desc: string; opts: Opt[]; min: number; max: number; onOk: (choice: number[]) => void; cancel?: string; onCancel?: () => void; okLabel?: string }
+interface Ask { title: string; desc: string; opts: Opt[]; min: number; max: number; onOk: (choice: number[]) => void; quietPhase?: boolean; cancel?: string; onCancel?: () => void; okLabel?: string }
 
 function ask(q: Ask): void {
   const dlg = $('choice') as HTMLDialogElement;
@@ -459,7 +474,7 @@ function ask(q: Ask): void {
     ...q.opts.map((o) => {
       let el: HTMLElement;
       if (o.uid !== undefined) {
-        const c = cardEl(o.uid, 'md', { position: 'atk', selected: false });
+        const c = cardEl(o.uid, 'md', { position: 'atk', selected: false, ...(inst(o.uid)?.controller === ME && { faceDown: false }) });
         c.classList.remove('is-playable');
         el = h(`<div class="pick-wrap"></div>`);
         el.append(c);
@@ -486,6 +501,11 @@ function ask(q: Ask): void {
     c.textContent = q.cancel;
     c.onclick = () => { if (!c.isConnected) return; dlg.close(); q.onCancel?.(); };
     actions.push(c);
+  }
+  if (q.quietPhase) {
+    const quiet = h<HTMLButtonElement>('<button class="pbtn pbtn--ghost">Không hỏi tới khi có việc</button>');
+    quiet.onclick = () => { skipPhasePrompts = true; dlg.close(); q.onCancel?.(); };
+    actions.push(quiet);
   }
   // nút của hộp thoại cũ (đã bị thay) không được đóng hộp thoại mới
   ok.onclick = () => { if (ok.disabled || !ok.isConnected) return; dlg.close(); q.onOk(chosen); };
@@ -532,9 +552,13 @@ function openPrompt(): void {
   const respond = (choice: number[]) => send({ type: 'respond', promptId: pr.id, choice });
   if (pr.kind === 'priority') {
     const effs = acts.filter((a): a is Extract<Action, { type: 'activate' }> => a.type === 'activate');
+    const ctx = pr.context as { nextPhase?: boolean; to?: 'end' } | undefined;
+    const phaseWindow = !top && !!ctx?.nextPhase;
     const what = top ? `${who(top.controller)} vừa kích hoạt "${src?.name}".` : 'Bạn có thể phản hồi việc vừa xảy ra.';
     return ask({
-      title: 'Xâu chuỗi?', desc: `${what} Chọn lá để kích hoạt, hoặc bỏ qua.`,
+      title: phaseWindow ? `Kích hoạt trước khi sang ${phaseLabel(ctx?.to)}?` : top ? 'Xâu chuỗi?' : 'Dùng hiệu ứng?',
+      desc: phaseWindow ? 'Chọn lá để kích hoạt, hoặc bỏ qua.' : `${what} Chọn lá để kích hoạt, hoặc bỏ qua.`,
+      quietPhase: phaseWindow,
       opts: effs.map((a, i) => ({ value: i, uid: a.uid, label: effs.filter((b) => b.uid === a.uid).length > 1 ? `Hiệu ứng ${a.effectIndex + 1}` : undefined })),
       min: 1, max: 1, cancel: 'Bỏ qua', okLabel: 'Kích hoạt',
       onCancel: () => send({ type: 'pass' }), onOk: ([i]) => send(effs[i!]!),
@@ -626,12 +650,10 @@ $('phase-btn').onclick = () => {
   const m = $('phase-menu');
   m.hidden = !m.hidden;
   if (m.hidden) return;
-  const order: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
-  const nextName = PHASE_VI[order[order.indexOf(v().phase) + 1] ?? 'end'];
-  const b1 = h<HTMLButtonElement>(`<button>Sang pha ${nextName}</button>`);
+  const b1 = h<HTMLButtonElement>(`<button>Sang ${phaseLabel()}</button>`);
   b1.onclick = () => { m.hidden = true; send(next); };
   const b2 = h<HTMLButtonElement>(`<button>Kết thúc lượt</button>`);
-  b2.onclick = () => { m.hidden = true; autoEndTurn = v().turn; send(next); };
+  b2.onclick = () => { m.hidden = true; autoEndTurn = v().turn; send(endTurnAction(acts)!); };
   m.replaceChildren(...(v().phase === 'end' ? [] : [b1]), b2);
 };
 
@@ -699,6 +721,7 @@ export function startDuel(o: { match: Match; me: PlayerId; names: [string, strin
   logLen = 0;
   resultShown = false;
   autoEndTurn = null;
+  skipPhasePrompts = false;
   ME = o.me;
   OPP = (1 - o.me) as PlayerId;
   NAMES = o.names;
