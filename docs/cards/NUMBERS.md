@@ -36,4 +36,5 @@
 | 30 | League of Legends (LoL) | card-expansion-2 |
 | 31 | CS:GO / CS2 | card-expansion-3 |
 | 32 | Minecraft Ngày & Đêm (Hệ Khối phần 2, gộp với 27) | card-expansion |
+| 33 | Hệ thử nghiệm do Codex làm | codex |
 | ce1 | Lá thêm cho 9 hệ của card-expansion | card-expansion |
