@@ -17,13 +17,14 @@
     <aside class="detail" id="detail" hidden aria-live="polite"></aside>
 
     <div class="phase-dial">
-      <button class="phase-btn" id="phase-btn" aria-haspopup="true" title="Chuyển pha / kết thúc lượt">
+      <button class="phase-btn" id="phase-btn" title="Sang pha kế tiếp">
         <span class="phase-turn" id="phase-turn">Lượt 1</span>
         <b id="phase-name">Rút bài</b>
         <span class="phase-sec" id="phase-sec"></span>
       </button>
       <button class="pbtn" id="pendulum-btn" hidden>Triệu hồi Pendulum</button>
       <button class="pbtn" id="link-btn" hidden>Triệu hồi Link</button>
+      <button class="btn btn--danger end-btn" id="end-btn" hidden title="Bỏ qua các pha còn lại">Kết thúc lượt</button>
       <div class="phase-menu" id="phase-menu" hidden></div>
     </div>
 
@@ -31,7 +32,7 @@
 
     <div class="topbar">
       <button class="icon-btn" id="log-btn" title="Nhật ký trận">☰</button>
-      <button class="icon-btn" id="quit-btn" title="Bỏ trận, chọn lại bộ bài">⟲</button>
+      <button class="icon-btn" id="resign-btn" title="Đầu hàng" aria-label="Đầu hàng" hidden>🏳</button>
       <span class="play-status" id="status" aria-live="polite"></span>
     </div>
     <aside class="log" id="log" hidden>
@@ -64,6 +65,7 @@
     <h3 id="ch-title"></h3>
     <p id="ch-desc"></p>
     <div class="pt-picks" id="ch-picks"></div>
+    <div class="ch-detail" id="ch-detail" aria-live="polite"></div>
     <div class="prompt-actions" id="ch-actions"></div>
   </dialog>
 

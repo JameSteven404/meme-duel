@@ -6,15 +6,15 @@ export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards'> & { ca
 
 /** Góc nhìn của p: ẩn bộ bài cả hai bên, tay và lá úp của đối thủ. Bỏ cả seed vì seed tái tạo được thứ tự bộ. */
 export function viewFor(s: GameState, p: PlayerId): PlayerView {
-  const { db: _db, rng: _rng, seed: _seed, cards, ...rest } = structuredClone(s);
-  const out: PlayerView = { ...rest, cards: {} };
+  const { db: _db, rng: _rng, seed: _seed, cards, ...rest } = s;
+  const out: PlayerView = { ...structuredClone(rest), cards: {} };
   for (const c of Object.values(cards)) {
     // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.
     const host = c.zone === 'overlay' ? cards[hostOf(s, c.uid) ?? -1] : undefined;
     const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || !c.faceUp))
       || (host !== undefined && host.controller !== p && !host.faceUp);
-    out.cards[c.uid] = hidden ? { uid: c.uid, hidden: true } : c;
+    out.cards[c.uid] = hidden ? { uid: c.uid, hidden: true } : structuredClone(c);
   }
   // Chỉ người đang tìm trong bộ của mình được xem tên các lựa chọn, không lộ thứ tự bộ.
   if (s.prompt?.player === p && s.prompt.kind === 'target') {

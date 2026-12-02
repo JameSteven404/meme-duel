@@ -198,20 +198,28 @@ function scheduleFit(el: HTMLElement): void {
 function flushFit(): void {
   frame = 0;
   const ready: HTMLElement[] = [];
+  const widths = new Map<HTMLElement, number>();
+  // Trong trận, trải việc đo chữ của tay mở đầu qua nhiều khung.
+  const perFrame = document.body.classList.contains('duel-page') ? 2 : Infinity;
   for (const [el, tries] of [...pending]) {
     pending.delete(el);
-    if (el.isConnected && el.offsetWidth > 0) ready.push(el);
+    const width = el.isConnected ? el.offsetWidth : 0;
+    if (width) {
+      ready.push(el);
+      widths.set(el, width);
+      if (ready.length >= perFrame) break;
+    }
     else if (tries < 30) pending.set(el, tries + 1);
   }
   // đọc tên + dòng [Tộc / Loại]: một dòng, ép ngang trước (tối thiểu 0,55), thiếu nữa mới giảm cỡ chữ. Không cắt chữ ở md/lg.
   // chế độ hand (md): vẽ mặt lá ở bề rộng gốc HAND_BASE rồi scale() xuống, để mọi khối và cách ngắt dòng giống hệt lá lớn
   for (const el of ready) {
     if (!el.classList.contains('mc--md')) continue;
-    el.style.setProperty('--k', (el.offsetWidth / HAND_BASE).toFixed(5));
+    el.style.setProperty('--k', (widths.get(el)! / HAND_BASE).toFixed(5));
     el.classList.add('is-scaled');
   }
   const lines = ready.flatMap((el) => {
-    const mm = (el.classList.contains('is-scaled') ? HAND_BASE : el.offsetWidth) / 59;
+    const mm = (el.classList.contains('is-scaled') ? HAND_BASE : widths.get(el)!) / 59;
     const sm = el.classList.contains('mc--sm');
     const out: LineFit[] = [];
     const name = el.querySelector<HTMLElement>('.mc-name > span');

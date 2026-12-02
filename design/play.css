@@ -44,3 +44,70 @@
 .board .z.is-linked { outline: 2px dashed var(--gold); outline-offset: -2px; }
 .phase-dial > .pbtn { display: block; margin: .35rem auto 0; }
 .phase-dial > .pbtn[hidden] { display: none; }
+/* ---------- bảng chi tiết lá cố định bên trái (kiểu Master Duel) ---------- */
+.duel-page .detail {
+  animation: none;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(7, 18, 25, 0.88);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  scrollbar-width: thin;
+}
+.duel-page .detail .detail-info { display: block; }
+.duel-page .detail h4 { font-size: 18px; line-height: 1.25; }
+.duel-page .detail .detail-meta { font-size: 13px; }
+.duel-page .detail .detail-text { font-size: 15.5px; line-height: 1.55; color: var(--text); white-space: pre-line; }
+.detail-empty { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+/* ---------- nút pha + kết thúc lượt ---------- */
+.phase-btn { cursor: pointer; transition: transform 0.12s, filter 0.12s, opacity 0.12s; }
+.phase-btn:active { transform: scale(0.96); }
+.phase-btn.is-disabled { cursor: default; filter: saturate(0.4) brightness(0.8); }
+.phase-btn.is-disabled:hover { transform: none; }
+.end-btn { display: block; margin: 10px auto 0; padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+.end-btn[hidden] { display: none; }
+
+/* ---------- lá: hover / active rõ ràng ---------- */
+.stage .mc[data-uid] { cursor: pointer; }
+.stage .mc[data-uid]:not(.is-playable) { cursor: help; }
+.stage .mc.is-playable { cursor: pointer; }
+.hand-slot .mc:active { filter: brightness(1.15); }
+.icon-btn:disabled, .icon-btn[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+#resign-btn[hidden] { display: none; }
+
+/* ---------- nhật ký gọn ---------- */
+.log li.is-dim { color: rgba(238, 243, 241, 0.38); font-size: 12px; margin-bottom: 2px; }
+
+/* ---------- chữ hiệu ứng trong hộp thoại (bảng trái bị phủ khi hộp thoại mở) ---------- */
+.ch-detail { min-height: 0; max-height: 9.5em; overflow: auto; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); }
+.ch-detail:empty { display: none; }
+.ch-detail b { display: block; color: var(--gold-hi); font-size: 15px; }
+.ch-detail small { display: block; color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
+.ch-detail p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+.pick-wrap:focus-visible, .pick-text:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.deck-opt small { color: var(--muted); font-size: 11px; font-weight: 600; }
+
+/* ---------- điện thoại: chi tiết ẩn, nhấn giữ lá để mở dạng tấm phủ ---------- */
+@media (max-width: 900px) {
+  .duel-page .detail:not(.is-sheet) { display: none; }
+  .duel-page .detail.is-sheet {
+    display: grid;
+    position: fixed;
+    left: 8px; right: 8px; top: auto; bottom: 8px;
+    max-height: 62vh;
+    z-index: 50;
+    grid-template-columns: 38% 1fr;
+    border-color: var(--gold);
+    background: rgba(7, 18, 25, 0.97);
+    --card-lg: 100%;
+  }
+  .duel-page .detail.is-sheet .detail-info { display: block; overflow: auto; }
+  .end-btn { padding: 5px 8px; font-size: 12px; }
+}
+.prompt--choice .pt-picks { --card-sm: 72px; gap: 10px; }
+@media (max-width: 900px) { .prompt--choice .pt-picks { --card-sm: 58px; } }
+
+.stage .mc { contain: layout style; }

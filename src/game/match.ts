@@ -65,7 +65,7 @@ export function createMatch(o: MatchOptions): Match {
     return out;
   };
   const viewOf = (p: PlayerId): MatchView => ({ view: viewFor(s, p), actions: legalActions(s, p), stats: stats() });
-  const actor = (): PlayerId | null => (s.winner !== null ? null : legalActions(s, 0).length ? 0 : legalActions(s, 1).length ? 1 : null);
+  const actor = (): PlayerId | null => (s.winner !== null ? null : s.prompt?.player ?? s.turnPlayer);
   const emit = (events: GameEvent[]) => {
     for (const p of [0, 1] as const) if (listeners[p].size) { const v = viewOf(p); for (const fn of listeners[p]) fn(v, events); }
   };

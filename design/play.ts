@@ -1,12 +1,16 @@
 // Bản chơi thử: đấu bot bằng engine thật. Bố cục và style mượn của màn Trận đấu (duel.css, chỉ import, không sửa).
-// Dữ liệu lấy từ src/game (createMatch + bộ bài mẫu), vẽ lá bằng renderCard, ảnh từ public/cards/_candidates/index.json.
+// Dữ liệu lấy từ src/game (createMatch + bộ bài mẫu), vẽ lá bằng renderCard, ảnh chính thức trước, ảnh ứng viên sau.
+//
+// Hiệu năng (design/PERF.md): khung bàn dựng một lần; phần tử lá được giữ lại theo "chữ ký" trạng thái (đổi mới tạo lại,
+// vì renderCard còn phải đo chữ); mỗi khung chỉ thay ô có lá đổi; chọn lá / rê chuột chỉ đổi class, không vẽ lại.
 import { mountNav, mountAmbience, h } from './shared';
 import './duel.css';
 import './play.css';
 import { renderCard, fitCards, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
 import { describeCard } from '../src/cards/describe';
 import type { CardDef } from '../src/cards/schema';
-import { createMatch, CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
+import type { BotRequest, BotReply } from './bot-worker';
+import { CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
 import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
 import { mountNetIfAsked } from './net-lobby';
 import { arrowCells } from '../src/engine/link';
@@ -27,7 +31,7 @@ let ME: PlayerId = 0;
 let OPP: PlayerId = 1;
 let NAMES: [string, string] = ['Bạn', 'Bot'];
 let DB: Record<string, CardDef> = CARD_DB;
-/** Chế độ đấu bot (có chọn bộ, cộng thưởng ví); null khi chơi qua mạng. */
+/** Chế độ đấu bot (có chọn bộ, cộng thưởng ví, đầu hàng); null khi chơi qua mạng. */
 let botGame: { seed: number } | null = null;
 const BOT_DELAY = 600;
 const $ = (id: string) => document.getElementById(id)!;
@@ -37,39 +41,41 @@ const PHASE_VI: Record<Phase, string> = { draw: 'Rút bài', standby: 'Chờ', m
 const images = new Map<string, { src: string; meme?: string }>();
 const views = new Map<string, CardView>();
 const nameOf = (id: string) => DB[id]?.name;
-function cardView(def: CardDef): CardView {
-  let v = views.get(def.id);
-  if (!v) {
-    v = fromCardDef(def as unknown as CardDefLike, describeCard(def, nameOf));
-    const img = OFFICIAL.has(def.id) ? { src: `${import.meta.env.BASE_URL}cards/${def.id}.webp`, meme: images.get(def.id)?.meme } : images.get(def.id);
-    if (img) v = { ...v, image: img.src, meme: img.meme };
-    views.set(def.id, v);
-  }
-  return v;
-}
 // Ảnh chính thức public/cards/<id>.webp thắng ảnh ứng viên. Glob không eager: lúc build chỉ lấy danh sách tên file.
 const OFFICIAL = new Set(Object.keys(import.meta.glob('../public/cards/*.webp')).map((p) => p.split('/').pop()!.replace(/\.webp$/, '')));
+function cardView(def: CardDef): CardView {
+  let cv = views.get(def.id);
+  if (!cv) {
+    cv = fromCardDef(def as unknown as CardDefLike, describeCard(def, nameOf));
+    const img = OFFICIAL.has(def.id) ? { src: `${import.meta.env.BASE_URL}cards/${def.id}.webp`, meme: images.get(def.id)?.meme } : images.get(def.id);
+    if (img) cv = { ...cv, image: img.src, meme: img.meme };
+    views.set(def.id, cv);
+  }
+  return cv;
+}
 const BACK = cardView(Object.values(CARD_DB)[0]!); // mặt sau: renderCard chỉ cần một lá bất kỳ
 void fetch(`${import.meta.env.BASE_URL}cards/_candidates/index.json`)
   .then((r) => (r.ok ? r.json() : {}))
   .then((idx: Record<string, { file: string; meme?: string }>) => {
     for (const [id, e] of Object.entries(idx)) images.set(id, { src: `${import.meta.env.BASE_URL}cards/_candidates/${e.file}`, meme: e.meme });
-    views.clear();
-    if (shown) render();
+    views.clear(); // chữ ký lá đã chứa đường dẫn ảnh
+    if (shown) void scheduleRender();
     else renderSetup();
   })
   .catch(() => {}); // không có ảnh vẫn chơi được
 
 // ---------- trạng thái trang ----------
 interface Frame { mv: MatchView; events: GameEvent[]; stats: Record<number, { atk: number; def: number }> }
-let match: Match | null = null;
+type Duel = Pick<Match, 'dispose' | 'subscribe'> & { submit(p: PlayerId, a: Action): void };
+let duelNumber = 0;
+let match: Duel | null = null;
 let shown: Frame | null = null; // khung đang vẽ (có thể trễ hơn state thật trong lúc diễn fx)
 const queue: Frame[] = [];
 let draining = false;
 let skipPhasePrompts = false;
 let autoEndTurn: number | null = null; // đang tự bấm "pha kế" tới hết lượt này
+let autoTimer = 0;
 let selected: number | null = null;
-let picks: number[] = [];
 let resultShown = false;
 let deckMe = DECKS[0]!.id;
 let deckBot = DECKS[2]!.id;
@@ -80,84 +86,64 @@ const inst = (uid: number) => { const c = v().cards[uid]; return isCard(c) ? c :
 const defOf = (uid: number) => { const c = inst(uid); return c ? (c.tokenDef ?? DB[c.defId]) : null; };
 const who = (p: PlayerId) => (p === ME ? 'Bạn' : NAMES[p]);
 const viText = (s: string) => s.replace(/[Nn]gười chơi ([12])/g, (m, n: string) => (Number(n) - 1 === ME ? (m[0] === 'N' ? 'Bạn' : 'bạn') : NAMES[(Number(n) - 1) as PlayerId]));
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const myActions = (): Action[] => (shown && !queue.length ? shown.mv.actions : []);
 
-// ---------- vẽ ----------
-function cardEl(uid: number, size: RenderOpts['size'], extra: RenderOpts = {}): HTMLElement {
+/** Promise chạy tối đa ms; hết giờ thì bỏ qua, không để lại timer treo. */
+function withTimeout(p: Promise<unknown>, ms: number): Promise<unknown> {
+  let t = 0;
+  return Promise.race([p.catch((e) => console.error('fx lỗi:', e)), new Promise((r) => (t = window.setTimeout(r, ms)))]).finally(() => clearTimeout(t));
+}
+
+// ---------- phần tử lá: giữ lại theo chữ ký ----------
+const cache = new Map<string, HTMLElement>();
+let used = new Set<string>();
+type Slot = 'board' | 'hand' | 'chain' | 'pile' | 'dlg';
+
+/** Lá uid ở chỗ `slot`. Trạng thái nhìn thấy không đổi thì trả lại đúng phần tử cũ (khỏi tạo lại + đo chữ). */
+function cardEl(uid: number, size: RenderOpts['size'], slot: Slot = 'board', extra: RenderOpts = {}): HTMLElement {
   const c = inst(uid);
   const d = defOf(uid);
-  if (!c || !d) {
-    const el = renderCard(BACK, { size, faceDown: true, ...extra });
-    el.dataset.uid = String(uid);
-    el.setAttribute('aria-label', 'Lá úp');
-    return el;
-  }
-  const onField = c.zone === 'mmz' || c.zone === 'emz';
+  const onField = !!c && (c.zone === 'mmz' || c.zone === 'emz');
   const st = shown!.stats[uid];
-  const el = renderCard(cardView(d), {
-    size,
-    faceDown: !c.faceUp,
-    position: onField ? c.position : undefined,
-    atk: onField && c.faceUp ? st?.atk : undefined,
-    def: onField && c.faceUp ? st?.def : undefined,
-    materials: c.overlay.length || undefined,
-    counters: c.counters || undefined,
-    selected: selected === uid,
-    targetable: picks.includes(uid),
-    ...extra,
-  });
-  el.dataset.uid = String(uid);
-  el.tabIndex = 0;
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-label', `${d.name}${c.faceUp ? '' : ' (úp)'}`);
-  if (c.controller === ME && actionsFor(uid).length) el.classList.add('is-playable');
+  const playable = !!c && c.controller === ME && (slot === 'board' || slot === 'hand') && actionsFor(uid).length > 0;
+  const atk = onField && c!.faceUp ? st?.atk : undefined;
+  const df = onField && c!.faceUp ? st?.def : undefined;
+  // "dùng được" và "đang chọn" không nằm trong chữ ký: chúng đổi liên tục (đổi lượt, đang diễn fx) mà chỉ cần đổi class
+  const key = [slot, uid, size, d?.id ?? '-', c?.faceUp, onField ? c!.position : '', atk, df, c?.overlay.length, c?.counters,
+    d ? cardView(d).image : '', extra.position ?? ''].join('|');
+  if (slot !== 'dlg') used.add(key);
+  let el = slot === 'dlg' ? undefined : cache.get(key);
+  if (!el) {
+    el = !c || !d
+      ? renderCard(BACK, { size, faceDown: true, ...extra })
+      : renderCard(cardView(d), {
+          size, faceDown: !c.faceUp, position: onField ? c.position : undefined, atk, def: df,
+          materials: c.overlay.length || undefined, counters: c.counters || undefined, ...extra,
+        });
+    el.dataset.uid = String(uid);
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', d && c ? `${d.name}${c.faceUp ? '' : ' (úp)'}` : 'Lá úp');
+    if (slot !== 'dlg') cache.set(key, el);
+  }
+  el.classList.toggle('is-playable', playable);
+  el.classList.toggle('is-selected', selected === uid && slot !== 'dlg');
   return el;
 }
 
-function zone(cls: string, label: string, uid: number | null): HTMLElement {
-  const z = h(`<div class="z ${cls}"><span class="z-label">${label}</span></div>`);
-  if (uid !== null) z.append(cardEl(uid, 'sm'));
-  return z;
+/** Bỏ phần tử không còn dùng ở lần vẽ vừa rồi. */
+function sweep(): void {
+  for (const k of cache.keys()) if (!used.has(k)) cache.delete(k);
+  used = new Set();
 }
 
-function pile(p: PlayerId, kind: 'gy' | 'banished' | 'deck' | 'extra', label: string): HTMLElement {
-  const list = v().players[p][kind];
-  const z = zone(`z--pile z--${kind}`, label, null);
-  z.dataset.pile = `${p}:${kind}`;
-  z.tabIndex = 0;
-  z.setAttribute('role', 'button');
-  z.setAttribute('aria-label', `${label} ${p === ME ? 'của bạn' : 'của bot'}: ${list.length} lá`);
-  z.append(h(`<span class="z-count">${list.length}</span>`));
-  if (!list.length) return z;
-  const top = kind === 'gy' || kind === 'banished' ? list[list.length - 1]! : null;
-  const el = top !== null && inst(top) ? cardEl(top, 'sm') : renderCard(BACK, { size: 'sm', faceDown: true });
-  el.dataset.pile = z.dataset.pile;
-  delete el.dataset.uid;
-  el.classList.remove('is-playable');
-  // có quái Extra triệu hồi được: sáng viền chồng Extra (bấm vào để chọn)
-  if (p === ME && kind === 'extra' && myActions().some((a) => a.type === 'extraSummon')) el.classList.add('is-playable');
-  z.prepend(el);
-  return z;
-}
-
-function sideRows(p: PlayerId): HTMLElement[] {
-  const pl = v().players[p];
-  const idx = [0, 1, 2, 3, 4];
-  const blank = () => h(`<div class="z z--none"></div>`);
-  const mz = idx.map(i => {
-    const z = zone('z--m', '', pl.mmz[i] ?? null);
-    z.dataset.cell = `${p === 0 ? 2 : 0}:${p === 0 ? i : 4 - i}`;
-    return z;
-  });
-  const sz = idx.map((i) => zone('z--st', '', pl.stz[i] ?? null));
-  const monCols = [blank(), zone('z--field', 'Sân', pl.field), ...mz, pile(p, 'gy', 'Mộ'), pile(p, 'banished', 'Loại bỏ')];
-  const stCols = [blank(), pile(p, 'extra', 'Extra'), ...sz, pile(p, 'deck', 'Bộ'), blank()];
-  if (p === OPP) monCols.reverse(), stCols.reverse();
-  const tag = p === ME ? 'me' : 'opp';
-  const mon = h(`<div class="row row--${tag}"></div>`);
-  const st = h(`<div class="row row--${tag}"></div>`);
-  mon.append(...monCols);
-  st.append(...stCols);
-  return p === ME ? [mon, st] : [st, mon];
+/** Đặt el vào ô (thay lá cũ nếu khác); null = ô trống. */
+function place(zone: HTMLElement, el: HTMLElement | null): void {
+  const cur = zone.querySelector<HTMLElement>(':scope > .mc');
+  if (cur === el) return;
+  cur?.remove();
+  if (el) zone.prepend(el);
 }
 
 function renderLinkZones(): void {
@@ -174,103 +160,266 @@ function renderLinkZones(): void {
   for (const z of zones) z.classList.toggle('is-linked', linked.has(z.dataset.cell!));
 }
 
-function renderBoard(): void {
+// ---------- khung bàn: dựng một lần mỗi trận ----------
+const zones = new Map<string, HTMLElement>();
+const PILE_LABEL = { gy: 'Mộ', banished: 'Loại bỏ', deck: 'Bộ', extra: 'Extra' } as const;
+type PileKind = keyof typeof PILE_LABEL;
+
+function buildBoard(): void {
+  zones.clear();
+  cache.clear();
   const board = $('board');
-  board.replaceChildren();
+  const mk = (key: string | null, cls: string, label = '') => {
+    const z = h(`<div class="z ${cls}"><span class="z-label">${label}</span></div>`);
+    if (key) zones.set(key, z);
+    return z;
+  };
+  const pileZone = (p: PlayerId, kind: PileKind) => {
+    const z = mk(`${p}:${kind}`, `z--pile z--${kind}`, PILE_LABEL[kind]);
+    z.dataset.pile = `${p}:${kind}`;
+    z.tabIndex = 0;
+    z.setAttribute('role', 'button');
+    z.append(h(`<span class="z-count">0</span>`));
+    return z;
+  };
+  const sideRows = (p: PlayerId) => {
+    const idx = [0, 1, 2, 3, 4];
+    const blank = () => mk(null, 'z--none');
+    const monCols = [blank(), mk(`${p}:field`, 'z--field', 'Sân'), ...idx.map((i) => mk(`${p}:mmz:${i}`, 'z--m')), pileZone(p, 'gy'), pileZone(p, 'banished')];
+    const stCols = [blank(), pileZone(p, 'extra'), ...idx.map((i) => mk(`${p}:stz:${i}`, 'z--st')), pileZone(p, 'deck'), blank()];
+    if (p === OPP) monCols.reverse(), stCols.reverse();
+    const tag = p === ME ? 'me' : 'opp';
+    const mon = h(`<div class="row row--${tag}"></div>`);
+    const st = h(`<div class="row row--${tag}"></div>`);
+    mon.append(...monCols);
+    st.append(...stCols);
+    return p === ME ? [mon, st] : [st, mon];
+  };
   const mid = h(`<div class="row row--mid"></div>`);
-  for (let col = 0; col < 9; col++) {
-    if (col === 3 || col === 5) {
-      const i = (col === 3) === (ME === 0) ? 0 : 1;
-      const u = v().emz[i];
-      const z = zone('z--emz', 'EX', u);
-      z.dataset.cell = `1:${i === 0 ? 1 : 3}`;
-      if (u !== null) z.classList.add(`is-${inst(u)?.controller === OPP ? 'opp' : 'me'}`);
-      mid.append(z);
-    } else mid.append(h(`<div class="z z--none"></div>`));
-  }
-  board.append(...sideRows(OPP), mid, ...sideRows(ME));
-  renderLinkZones();
+  for (let col = 0; col < 9; col++) mid.append(col === 3 || col === 5 ? mk(`emz:${(col === 3) === (ME === 0) ? 0 : 1}`, 'z--emz', 'EX') : mk(null, 'z--none'));
+  board.replaceChildren(...sideRows(OPP), mid, ...sideRows(ME));
   for (const c of ['tl', 'tr', 'bl', 'br']) board.append(h(`<i class="orn orn--${c}"></i>`));
+  $('hand-me').replaceChildren();
+  $('hand-opp').replaceChildren();
+  handSlots.clear();
+  buildPlates();
+  logLen = 0;
+  $('log-list').replaceChildren();
+  for (const p of [0, 1] as const) for (let i = 0; i < 5; i++) {
+    zones.get(`${p}:mmz:${i}`)!.dataset.cell = `${p === 0 ? 2 : 0}:${p === 0 ? i : 4 - i}`;
+  }
+  zones.get('emz:0')!.dataset.cell = '1:1';
+  zones.get('emz:1')!.dataset.cell = '1:3';
+  fitBoard();
+}
+
+/** Thu sân cho vừa màn: chỉ đọc layout ở đây (lúc dựng khung và khi đổi cỡ), không đọc giữa các lần ghi. */
+function fitBoard(): void {
+  const board = $('board');
+  board.style.setProperty('--fit', '1');
   board.style.setProperty('--fit', String(Math.min(1, ($('stage').clientWidth - 16) / board.offsetWidth)));
 }
-addEventListener('resize', () => { if (shown) renderBoard(); fitCards(); });
+let resizeRaf = 0;
+addEventListener('resize', () => {
+  resizeRaf ||= requestAnimationFrame(() => { resizeRaf = 0; if (shown) fitBoard(); fitCards(); });
+});
 
+function renderBoard(): void {
+  const vw = v();
+  for (const p of [0, 1] as PlayerId[]) {
+    const pl = vw.players[p];
+    for (let i = 0; i < 5; i++) {
+      const m = pl.mmz[i] ?? null;
+      place(zones.get(`${p}:mmz:${i}`)!, m === null ? null : cardEl(m, 'sm'));
+      const s = pl.stz[i] ?? null;
+      place(zones.get(`${p}:stz:${i}`)!, s === null ? null : cardEl(s, 'sm'));
+    }
+    place(zones.get(`${p}:field`)!, pl.field === null ? null : cardEl(pl.field, 'sm'));
+    for (const kind of ['gy', 'banished', 'deck', 'extra'] as PileKind[]) renderPile(p, kind);
+  }
+  for (const i of [0, 1]) {
+    const u = vw.emz[i];
+    const z = zones.get(`emz:${i}`)!;
+    place(z, u === null ? null : cardEl(u, 'sm'));
+    z.classList.toggle('is-opp', u !== null && inst(u)?.controller === OPP);
+    z.classList.toggle('is-me', u !== null && inst(u)?.controller !== OPP);
+  }
+  renderLinkZones();
+}
+
+function renderPile(p: PlayerId, kind: PileKind): void {
+  const list = v().players[p][kind];
+  const z = zones.get(`${p}:${kind}`)!;
+  const count = z.querySelector('.z-count')!;
+  if (count.textContent !== String(list.length)) count.textContent = String(list.length);
+  z.setAttribute('aria-label', `${PILE_LABEL[kind]} ${p === ME ? 'của bạn' : `của ${who(p)}`}: ${list.length} lá`);
+  const top = kind === 'gy' || kind === 'banished' ? list[list.length - 1] : undefined;
+  const glow = p === ME && kind === 'extra' && myActions().some((a) => a.type === 'extraSummon');
+  let el: HTMLElement | null = null;
+  if (list.length) {
+    if (top !== undefined && inst(top)) el = cardEl(top, 'sm', 'pile');
+    else {
+      const key = `back|${p}|${kind}`;
+      used.add(key);
+      el = cache.get(key) ?? renderCard(BACK, { size: 'sm', faceDown: true });
+      cache.set(key, el);
+    }
+    el.dataset.pile = `${p}:${kind}`;
+    delete el.dataset.uid;
+    el.classList.toggle('is-playable', glow); // có quái Extra triệu hồi được: sáng viền chồng Extra
+  }
+  place(z, el);
+}
+
+const handSlots = new Map<number, HTMLElement>();
 function renderHands(): void {
   const hand = v().players[ME].hand;
   const n = hand.length;
-  $('hand-me').replaceChildren(
-    ...hand.map((uid, i) => {
-      const off = i - (n - 1) / 2;
-      const slot = h(`<div class="hand-slot" style="--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}"></div>`);
-      slot.append(cardEl(uid, 'md'));
-      if (selected === uid) slot.classList.add('is-up');
-      return slot;
-    }),
-  );
-  $('hand-opp').replaceChildren(...v().players[OPP].hand.map(() => renderCard(BACK, { size: 'sm', faceDown: true })));
+  const box = $('hand-me');
+  const slots = hand.map((uid, i) => {
+    let slot = handSlots.get(uid);
+    if (!slot) handSlots.set(uid, (slot = h(`<div class="hand-slot"></div>`)));
+    const off = i - (n - 1) / 2;
+    const style = `--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}`;
+    if (slot.getAttribute('style') !== style) slot.setAttribute('style', style);
+    place(slot, cardEl(uid, 'md', 'hand'));
+    slot.classList.toggle('is-up', selected === uid);
+    return slot;
+  });
+  for (const u of handSlots.keys()) if (!hand.includes(u)) handSlots.delete(u);
+  if (slots.length !== box.children.length || slots.some((s, i) => box.children[i] !== s)) box.replaceChildren(...slots);
+  // tay đối thủ: chỉ cần số lá úp
+  const opp = $('hand-opp');
+  const want = v().players[OPP].hand.length;
+  while (opp.children.length > want) opp.lastElementChild!.remove();
+  while (opp.children.length < want) opp.append(renderCard(BACK, { size: 'sm', faceDown: true }));
 }
 
+const plate: Partial<Record<'me' | 'opp', { name: HTMLElement; lp: HTMLElement; bar: HTMLElement; meta: HTMLElement }>> = {};
+function buildPlates(): void {
+  for (const p of [OPP, ME]) {
+    const k = p === ME ? 'me' : 'opp';
+    const root = $(`p-${k}`);
+    root.innerHTML = `
+      <span class="avatar">${p === ME ? ':)' : botGame ? '🤖' : ':|'}</span>
+      <div class="plate-body">
+        <div class="plate-name"></div>
+        <div class="plate-lp"><small>LP</small><span class="lp-val"></span></div>
+        <div class="lp-bar"><i></i></div>
+        <div class="plate-meta"></div>
+      </div>`;
+    plate[k] = { name: root.querySelector('.plate-name')!, lp: root.querySelector('.lp-val')!, bar: root.querySelector('.lp-bar i')!, meta: root.querySelector('.plate-meta')! };
+  }
+}
+const setText = (el: HTMLElement, s: string) => { if (el.textContent !== s) el.textContent = s; };
 function renderPlates(): void {
   for (const p of [OPP, ME]) {
     const pl = v().players[p];
-    const pct = Math.max(0, Math.min(100, (pl.lp / 8000) * 100));
-    $(`p-${p === ME ? 'me' : 'opp'}`).innerHTML = `
-      <span class="avatar">${p === ME ? ':)' : '🤖'}</span>
-      <div class="plate-body">
-        <div class="plate-name">${esc(who(p))}${botGame ? ` · ${DECKS.find((d) => d.id === (p === ME ? deckMe : deckBot))!.name}` : ''}${p === v().turnPlayer ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}</div>
-        <div class="plate-lp"><small>LP</small><span class="lp-val">${pl.lp}</span></div>
-        <div class="lp-bar"><i style="width:${pct}%"></i></div>
-        <div class="plate-meta">Tay ${pl.hand.length} · Bộ ${pl.deck.length} · Mộ ${pl.gy.length}</div>
-      </div>`;
+    const r = plate[p === ME ? 'me' : 'opp']!;
+    const deck = botGame ? ` · ${DECKS.find((d) => d.id === (p === ME ? deckMe : deckBot))!.name}` : '';
+    const name = `${who(p)}${deck}`;
+    if (r.name.dataset.v !== `${name}|${p === v().turnPlayer}`) {
+      r.name.dataset.v = `${name}|${p === v().turnPlayer}`;
+      r.name.innerHTML = `${esc(name)}${p === v().turnPlayer ? '<i class="turn-dot" title="Đang tới lượt"></i>' : ''}`;
+    }
+    setText(r.lp, String(pl.lp));
+    r.bar.style.width = `${Math.max(0, Math.min(100, (pl.lp / 8000) * 100))}%`;
+    setText(r.meta, `Tay ${pl.hand.length} · Bộ ${pl.deck.length} · Mộ ${pl.gy.length}`);
   }
 }
 
 function renderPhase(): void {
   const vw = v();
-  $('phase-turn').textContent = `Lượt ${vw.turn} · ${who(vw.turnPlayer)}`;
-  $('phase-name').textContent = PHASE_VI[vw.phase];
-  $('phase-sec').textContent = myActions().some((a) => a.type === 'nextPhase') ? 'Bấm: pha kế' : vw.prompt?.player === ME && myActions().length ? 'Bấm: chọn' : vw.winner !== null ? '' : 'chờ…';
-  $('phase-btn').classList.toggle('is-opp', vw.turnPlayer === OPP);
+  const acts = myActions();
+  const next = acts.some((a) => a.type === 'nextPhase');
+  const waitingMe = vw.prompt?.player === ME && acts.length > 0;
+  setText($('phase-turn'), `Lượt ${vw.turn} · ${who(vw.turnPlayer)}`);
+  setText($('phase-name'), PHASE_VI[vw.phase]);
+  const nextPhase = phaseLabel();
+  setText($('phase-sec'), next ? (vw.phase === 'end' ? '→ hết lượt' : `→ ${nextPhase}`) : waitingMe ? 'Bấm: chọn' : vw.winner !== null ? '' : 'chờ…');
+  const btn = $('phase-btn') as HTMLButtonElement;
+  btn.classList.toggle('is-opp', vw.turnPlayer === OPP);
+  btn.classList.toggle('is-disabled', !next && !waitingMe);
+  btn.setAttribute('aria-disabled', String(!next && !waitingMe));
+  const end = $('end-btn') as HTMLButtonElement;
+  end.hidden = !next || vw.phase === 'end';
+  const busy = !acts.length && vw.winner === null;
+  setText($('status'), busy ? (vw.prompt?.player === OPP || vw.turnPlayer === OPP ? `${who(OPP)} đang nghĩ…` : '') : waitingMe ? 'Đang chờ bạn chọn' : '');
   $('pendulum-btn').hidden = !myActions().some(a => a.type === 'pendulumSummon');
   $('link-btn').hidden = !myActions().some(a => a.type === 'extraSummon' && a.method === 'link');
-  const busy = !myActions().length && vw.winner === null;
-  $('status').textContent = busy ? (vw.prompt?.player === OPP || vw.turnPlayer === OPP ? `${who(OPP)} đang nghĩ…` : '') : vw.prompt?.player === ME ? 'Đang chờ bạn chọn' : '';
 }
 
+let chainEls: HTMLElement[] = [];
 function renderChain(): void {
-  const ch = v().chain;
-  const el = $('chain');
-  el.hidden = ch.length === 0;
+  const ch = [...v().chain].reverse();
+  const els = ch.map((l) => cardEl(l.uid, 'sm', 'chain'));
+  if (els.length === chainEls.length && els.every((e, i) => e === chainEls[i])) return; // chain không đổi
+  chainEls = els;
+  const box = $('chain');
+  box.hidden = ch.length === 0;
   if (!ch.length) return void clearChainFx();
-  el.replaceChildren(
+  box.replaceChildren(
     h(`<header>Chain ${ch.length}<small>giải quyết từ trái sang</small></header>`),
-    ...[...ch].reverse().map((l, k) => {
-      const li = h(`<div class="chain-link is-${l.controller === ME ? 'me' : 'opp'}"><span class="cl-num">${ch.length - k}</span><span class="cl-who">${who(l.controller)}</span></div>`);
-      li.prepend(cardEl(l.uid, 'sm'));
+    ...ch.map((l, k) => {
+      const li = h(`<div class="chain-link is-${l.controller === ME ? 'me' : 'opp'}"><span class="cl-num">${ch.length - k}</span><span class="cl-who">${esc(who(l.controller))}</span></div>`);
+      li.prepend(els[k]!);
       return li;
     }),
   );
 }
 
 let logLen = 0;
+const QUIET = /^(Pha |Lượt \d+|Bắt đầu ván)/; // dòng chuyển pha: mờ trong nhật ký, không bật thông báo
 function renderLog(): void {
   const log = v().log;
-  const lines = log.filter((line, i) => line !== 'Pha Rút bài.' || log[i - 1] !== line);
-  $('log-list').innerHTML = lines.map((l) => `<li>${esc(viText(l))}</li>`).join('');
-  $('log-list').scrollTop = 1e6;
-  if (log.length > logLen && !log.at(-1)?.startsWith('Pha ')) toast(viText(log[log.length - 1]!));
+  if (log.length < logLen) { logLen = 0; $('log-list').replaceChildren(); }
+  if (log.length === logLen) return;
+  const list = $('log-list');
+  const frag = document.createDocumentFragment();
+  for (let i = logLen; i < log.length; i++) {
+    const line = log[i];
+    if (line === 'Pha Rút bài.' && log[i - 1] === line) continue;
+    const li = document.createElement('li');
+    const t = viText(line);
+    li.textContent = t;
+    if (QUIET.test(t)) li.className = 'is-dim';
+    frag.append(li);
+  }
+  list.append(frag);
+  while (list.children.length > 300) list.firstElementChild!.remove();
+  if (!$('log').hidden) list.scrollTop = list.scrollHeight;
+  const last = [...log.slice(logLen)].reverse().map(viText).find((t) => !QUIET.test(t));
+  if (last) toast(last);
   logLen = log.length;
 }
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-function render(): void {
-  if (!shown) return;
-  renderBoard();
-  renderHands();
-  renderPlates();
-  renderPhase();
-  renderChain();
-  renderLog();
+// ?perf: ghi thời gian vẽ / từng fx vào window.__perf để đo (design/PERF.md)
+const PERF = new URLSearchParams(location.search).has('perf');
+const perf: Record<string, number[]> = {};
+(window as unknown as { __perf: typeof perf }).__perf = perf;
+function timeIt<T>(name: string, fn: () => T): T {
+  if (!PERF) return fn();
+  const t0 = performance.now();
+  const r = fn();
+  (perf[name] ??= []).push(performance.now() - t0); // phần đồng bộ (cái gây long task)
+  return r;
+}
+
+let nextPaint: Promise<void> | undefined;
+function scheduleRender(): Promise<void> {
+  return nextPaint ??= new Promise(resolve => requestAnimationFrame(() => {
+    nextPaint = undefined;
+    if (shown) timeIt('render', () => {
+      renderBoard();
+      renderHands();
+      renderChain();
+      sweep();
+      renderPlates();
+      renderPhase();
+      renderLog();
+    });
+    resolve();
+  }));
 }
 
 // ---------- nhận khung từ bộ điều khiển, diễn fx theo thứ tự ----------
@@ -282,26 +431,31 @@ function onUpdate(mv: MatchView, events: GameEvent[]): void {
 async function drain(): Promise<void> {
   if (draining) return;
   draining = true;
+  const duel = duelNumber;
   try {
     while (queue.length) {
       const prev = shown;
-      const next = queue[0]!;
       // phá huỷ / loại bỏ / tháo nguyên liệu: diễn trên DOM cũ (lá còn đó) rồi mới vẽ khung mới
-      if (prev) await Promise.race([preFx(next).catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 4000))]);
+      if (prev) await withTimeout(preFx(queue[0]!), 4000);
+      if (duel !== duelNumber) return;
       shown = queue.shift()!;
       closeMenu();
-      render();
       $('stage').inert = true; // khoá sân trong lúc diễn fx; drain xong mới mở
-      await Promise.race([playFx(prev, shown).catch((e) => console.error('fx lỗi:', e)), new Promise((r) => setTimeout(r, 6000))]);
+      await scheduleRender();
+      if (duel !== duelNumber) return;
+      await withTimeout(playFx(prev, shown), 6000);
+      if (duel !== duelNumber) return;
     }
   } finally {
-    draining = false;
-    $('stage').inert = false;
+    if (duel === duelNumber) {
+      draining = false;
+      $('stage').inert = false;
+    }
   }
   afterSettled();
 }
 
-const at = (uid: number) => document.querySelector<HTMLElement>(`.mc[data-uid="${uid}"]`);
+const at = (uid: number) => document.querySelector<HTMLElement>(`.stage .mc[data-uid="${uid}"]`);
 const SUMMON_KIND: Partial<Record<GameEvent['type'], SummonKind>> = {
   normalSummoned: 'normal', specialSummoned: 'special', fusionSummoned: 'fusion', ritualSummoned: 'ritual', synchroSummoned: 'synchro', xyzSummoned: 'xyz', pendulumSummoned: 'pendulum', linkSummoned: 'link',
 };
@@ -310,20 +464,21 @@ async function preFx(cur: Frame): Promise<void> {
   const gone = new Set<number>();
   for (const e of cur.events) {
     if (e.card === undefined) continue;
-    if (e.type === 'detached' && e.host !== undefined) { const el = at(e.host); if (el) await playDetachFx(el); continue; }
+    if (e.type === 'detached' && e.host !== undefined) { const el = at(e.host); if (el) await timeIt('fx:detach', () => playDetachFx(el)); continue; }
     if ((e.type !== 'destroyed' && e.type !== 'banished') || gone.has(e.card)) continue;
-    const el = document.querySelector<HTMLElement>(`.z .mc[data-uid="${e.card}"]`); // chỉ lá trên sân
+    const el = document.querySelector<HTMLElement>(`.board .z .mc[data-uid="${e.card}"]`); // chỉ lá trên sân
     if (!el) continue;
     gone.add(e.card);
-    await (e.type === 'banished' ? playBanishFx(el) : playDestroyFx(el));
+    await timeIt('fx:destroy', () => (e.type === 'banished' ? playBanishFx(el) : playDestroyFx(el)));
+    cache.forEach((x, k) => x === el && cache.delete(k)); // fx để lá ở opacity 0: đừng dùng lại phần tử này
   }
 }
 
 async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
   const pv: PlayerView | undefined = prev?.mv.view;
   const vw = cur.mv.view;
-  if (pv && pv.turn !== vw.turn) await playTurnFx(vw.turnPlayer === ME ? 'me' : 'opp', { turn: vw.turn });
-  else if (pv && pv.phase !== vw.phase && vw.phase !== 'draw' && vw.phase !== 'standby') await playPhaseFx(PHASE_VI[vw.phase]);
+  if (pv && pv.turn !== vw.turn) await timeIt('fx:turn', () => playTurnFx(vw.turnPlayer === ME ? 'me' : 'opp', { turn: vw.turn }));
+  else if (pv && pv.phase !== vw.phase && vw.phase !== 'draw' && vw.phase !== 'standby') await timeIt('fx:phase', () => playPhaseFx(PHASE_VI[vw.phase]));
   const kinds = new Map<number, SummonKind>();
   for (const e of cur.events) {
     const k = e.card !== undefined ? SUMMON_KIND[e.type] : undefined;
@@ -334,29 +489,29 @@ async function playFx(prev: Frame | null, cur: Frame): Promise<void> {
     const d = defOf(uid);
     if (!el) continue;
     const kind = k === 'normal' && (d?.level ?? 0) >= 5 ? 'tribute' : k;
-    await playSummonFx(kind, el, inst(uid)?.faceUp && d ? { card: cardView(d) } : { cutIn: false });
+    await timeIt('fx:summon', () => playSummonFx(kind, el, inst(uid)?.faceUp && d ? { card: cardView(d) } : { cutIn: false }));
   }
   const drawn: [number[], number] = [[], 0]; // lá mình rút (uid), số lá đối thủ rút
   for (const e of cur.events) if (e.type === 'drew' && pv) e.player === ME ? e.card !== undefined && drawn[0].push(e.card) : drawn[1]++;
-  const deck = (p: PlayerId) => document.querySelector<HTMLElement>(`.z--pile[data-pile="${p}:deck"]`);
+  const deck = (p: PlayerId) => zones.get(`${p}:deck`) ?? null;
   const mine = drawn[0].map(at).filter((x): x is HTMLElement => !!x);
-  if (mine.length && deck(ME)) await playDrawFx(deck(ME)!, mine);
+  if (mine.length && deck(ME)) await timeIt('fx:draw', () => playDrawFx(deck(ME)!, mine));
   const oppEls = [...$('hand-opp').children].slice(-drawn[1]) as HTMLElement[];
-  if (drawn[1] && oppEls.length && deck(OPP)) await playDrawFx(deck(OPP)!, oppEls, { faceDown: true });
+  if (drawn[1] && oppEls.length && deck(OPP)) await timeIt('fx:draw', () => playDrawFx(deck(OPP)!, oppEls, { faceDown: true }));
   for (const e of cur.events) {
     if (e.type === 'activated' && e.card !== undefined) {
       const el = at(e.card);
       const d = defOf(e.card);
-      if (el) await playActivateFx(el, { type: d?.kind === 'trap' ? (d.subtype === 'counter' ? 'counter' : 'trap') : d?.kind === 'spell' ? (d.subtype === 'quickplay' ? 'quickplay' : 'spell') : 'monster' });
+      if (el) await timeIt('fx:activate', () => playActivateFx(el, { type: d?.kind === 'trap' ? (d.subtype === 'counter' ? 'counter' : 'trap') : d?.kind === 'spell' ? (d.subtype === 'quickplay' ? 'quickplay' : 'spell') : 'monster' }));
     }
     if (e.type === 'attackDeclared' && e.card !== undefined) {
       const el = at(e.card);
       const tgt = vw.attack?.target ?? null;
-      if (el) await playAttackFx(el, tgt !== null ? at(tgt) : null, { direct: tgt === null });
+      if (el) await timeIt('fx:attack', () => playAttackFx(el, tgt !== null ? at(tgt) : $(`p-${e.player === ME ? 'opp' : 'me'}`), { direct: tgt === null }));
     }
     if ((e.type === 'battleDamage' || e.type === 'effectDamage') && e.amount && pv) {
-      const plate = $(`p-${e.player === ME ? 'me' : 'opp'}`);
-      await playDamageFx(plate, -e.amount, { valueEl: plate.querySelector<HTMLElement>('.lp-val') ?? undefined, from: pv.players[e.player].lp, to: vw.players[e.player].lp });
+      const pl = $(`p-${e.player === ME ? 'me' : 'opp'}`);
+      await timeIt('fx:damage', () => playDamageFx(pl, -e.amount!, { valueEl: pl.querySelector<HTMLElement>('.lp-val') ?? undefined, from: pv.players[e.player].lp, to: vw.players[e.player].lp }));
     }
   }
 }
@@ -379,9 +534,8 @@ function afterSettled(): void {
   if (pr?.player === ME) return openPrompt();
   if (autoEndTurn === vw.turn) {
     const next = endTurnAction(acts);
-    if (next) return void setTimeout(() => {
-      if (shown && autoEndTurn === v().turn && myActions().includes(next)) send(next);
-    }, 120);
+    clearTimeout(autoTimer);
+    if (next) return void (autoTimer = window.setTimeout(() => { if (shown && autoEndTurn === v().turn && myActions().includes(next)) send(next); }, 120));
   }
   autoEndTurn = null;
 }
@@ -403,17 +557,14 @@ function phaseLabel(to?: 'end'): string {
   return next === 'battle' && v().phase === 'battle' ? 'bước cuối pha Chiến đấu' : `pha ${PHASE_VI[next]}`;
 }
 
-const myActions = (): Action[] => (shown && !queue.length ? shown.mv.actions : []);
-
 // ---------- menu hành động của lá ----------
 type Item = [label: string, run: () => void];
 const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every((x) => b.includes(x));
 
 function actionsFor(uid: number): Item[] {
   const acts = myActions();
-  if (v().prompt && v().prompt!.kind !== 'priority') return [];
+  if (!acts.length || (v().prompt && v().prompt!.kind !== 'priority')) return [];
   const items: Item[] = [];
-  const d = defOf(uid);
   const sums = acts.filter((a): a is Extract<Action, { type: 'normalSummon' | 'set' }> => (a.type === 'normalSummon' || a.type === 'set') && a.uid === uid);
   for (const type of ['normalSummon', 'set'] as const) {
     const opts = sums.filter((a) => a.type === type);
@@ -426,7 +577,7 @@ function actionsFor(uid: number): Item[] {
   for (const a of effs) items.push([effs.length > 1 ? `Kích hoạt (hiệu ứng ${a.effectIndex + 1})` : 'Kích hoạt', () => send(a)]);
   for (const a of acts) {
     if (a.type === 'placePendulum' && a.uid === uid)
-      items.push([`Đặt Scale ${d?.pendulumScale} bên ${a.index === 0 ? 'trái' : 'phải'}`, () => send(a)]);
+      items.push([`Đặt Scale ${defOf(uid)?.pendulumScale} bên ${a.index === 0 ? 'trái' : 'phải'}`, () => send(a)]);
     if (a.type === 'setSpellTrap' && a.uid === uid) items.push(['Úp', () => send(a)]);
     if (a.type === 'flipSummon' && a.uid === uid) items.push(['Lật lên', () => send(a)]);
     if (a.type === 'changePosition' && a.uid === uid) items.push([`Đổi sang thế ${inst(uid)?.position === 'atk' ? 'thủ' : 'công'}`, () => send(a)]);
@@ -441,44 +592,52 @@ function actionsFor(uid: number): Item[] {
 function openMenu(uid: number, anchor: HTMLElement): void {
   const menu = $('menu');
   const items = actionsFor(uid);
-  menu.replaceChildren();
   if (!items.length) return void (menu.hidden = true);
-  for (const [label, run] of items) {
+  menu.replaceChildren(...items.map(([label, run]) => {
     const b = h<HTMLButtonElement>(`<button></button>`);
     b.textContent = label;
     b.onclick = () => { closeMenu(); run(); };
-    menu.append(b);
-  }
+    return b;
+  }));
   menu.hidden = false;
+  // đọc layout một lần, sau khi đã ghi xong menu
   const r = anchor.getBoundingClientRect();
   const m = menu.getBoundingClientRect();
   menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
   menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
   menu.querySelector('button')?.focus({ preventScroll: true });
 }
+
+/** Đánh dấu lá đang chọn bằng class, không vẽ lại bàn. */
+function setSelected(uid: number | null): void {
+  selected = uid;
+  for (const el of document.querySelectorAll<HTMLElement>('.stage .mc.is-selected')) el.classList.remove('is-selected');
+  for (const el of document.querySelectorAll<HTMLElement>('.hand-slot.is-up')) el.classList.remove('is-up');
+  if (uid === null) return;
+  for (const el of document.querySelectorAll<HTMLElement>(`.stage .mc[data-uid="${uid}"]`)) el.classList.add('is-selected');
+  handSlots.get(uid)?.classList.add('is-up');
+}
 function closeMenu(): void {
   $('menu').hidden = true;
-  selected = null;
+  if (selected !== null) setSelected(null);
 }
 
+let suppressClick = false; // nhấn giữ trên điện thoại vừa mở chi tiết: bỏ cú click đi kèm
 document.addEventListener('click', (e) => {
+  if (suppressClick) { suppressClick = false; e.stopPropagation(); e.preventDefault(); return; }
   const t = e.target as HTMLElement;
+  if (t.closest('.detail.is-sheet')) return void closeSheet();
   if (!shown || t.closest('#menu, dialog, .phase-dial, .topbar, .log, .setup')) return;
   $('phase-menu').hidden = true;
   const pileEl = t.closest<HTMLElement>('[data-pile]');
   if (pileEl) return openPile(pileEl.dataset.pile!);
   const el = t.closest<HTMLElement>('.mc[data-uid]');
-  if (!el) {
-    closeMenu();
-    showDetail(null);
-    return render();
-  }
+  if (!el) return closeMenu();
   const uid = Number(el.dataset.uid);
-  selected = uid;
-  detailFor(uid);
-  render();
-  openMenu(uid, document.querySelector<HTMLElement>(`.mc[data-uid="${uid}"]`) ?? el);
-});
+  showDetail(uid);
+  setSelected(uid);
+  openMenu(uid, el);
+}, true);
 
 // ---------- hộp thoại chọn ----------
 interface Opt { value: number; uid?: number; label?: string }
@@ -489,6 +648,8 @@ function ask(q: Ask): void {
   let chosen: number[] = [];
   $('ch-title').textContent = q.title;
   $('ch-desc').textContent = q.desc;
+  delete $('ch-detail').dataset.uid;
+  $('ch-detail').replaceChildren();
   const ok = h<HTMLButtonElement>(`<button class="pbtn pbtn--ok"></button>`);
   ok.textContent = q.okLabel ?? 'Xác nhận';
   const sync = () => {
@@ -499,12 +660,13 @@ function ask(q: Ask): void {
     ...q.opts.map((o) => {
       let el: HTMLElement;
       if (o.uid !== undefined) {
+        el = h(`<div class="pick-wrap" tabindex="0" role="button"></div>`);
         const choiceDef = DB[v().choiceCards?.[o.uid] ?? ''];
-        const c = choiceDef ? renderCard(cardView(choiceDef), { size: 'md' }) : cardEl(o.uid, 'md', { position: 'atk', selected: false, ...(inst(o.uid)?.controller === ME && { faceDown: false }) });
-        c.classList.remove('is-playable');
-        el = h(`<div class="pick-wrap"></div>`);
-        el.append(c);
+        el.append(choiceDef ? renderCard(cardView(choiceDef), { size: 'sm' })
+          : cardEl(o.uid, 'sm', 'dlg', { position: 'atk', ...(inst(o.uid)?.controller === ME && { faceDown: false }) }));
         if (o.label) el.append(h(`<small>${esc(o.label)}</small>`));
+        const uid = o.uid;
+        el.onmouseenter = el.onfocus = () => dialogDetail(uid);
       } else {
         el = h(`<button class="pick-text"></button>`);
         el.textContent = o.label ?? String(o.value);
@@ -512,12 +674,12 @@ function ask(q: Ask): void {
       el.dataset.value = String(o.value);
       el.onclick = (ev) => {
         ev.stopPropagation();
+        if (o.uid !== undefined) dialogDetail(o.uid);
         if (q.max === 1) chosen = [o.value];
         else chosen = chosen.includes(o.value) ? chosen.filter((x) => x !== o.value) : [...chosen, o.value].slice(-q.max);
         sync();
-        if (q.max === 1 && q.min === 1 && q.opts.length > 0 && o.uid === undefined) ok.click(); // chọn chữ: một chạm là xong
+        if (q.max === 1 && q.min === 1 && o.uid === undefined) ok.click(); // chọn chữ: một chạm là xong
       };
-      el.onmouseenter = () => o.uid !== undefined && detailFor(o.uid);
       return el;
     }),
   );
@@ -537,12 +699,28 @@ function ask(q: Ask): void {
   ok.onclick = () => { if (ok.disabled || !ok.isConnected) return; dlg.close(); q.onOk(chosen); };
   actions.push(ok);
   $('ch-actions').replaceChildren(...actions);
-  if (q.min === 0) chosen = [];
   sync();
   if (!dlg.open) dlg.showModal();
   fitCards(dlg); // lá trong dialog chỉ đo được kích thước sau khi dialog hiện
+  const first = q.opts.find((o) => o.uid !== undefined);
+  if (first) dialogDetail(first.uid!);
 }
 ($('choice') as HTMLDialogElement).addEventListener('cancel', (e) => e.preventDefault()); // Esc không đóng prompt bắt buộc
+
+/** Chữ hiệu ứng của lá đang rê trong hộp thoại (bảng chi tiết bên trái bị phủ khi hộp thoại mở). */
+function dialogDetail(uid: number): void {
+  const choiceDef = DB[v().choiceCards?.[uid] ?? ''];
+  const d = choiceDef ?? defOf(uid);
+  const box = $('ch-detail');
+  if (box.dataset.uid === String(uid)) return;
+  box.dataset.uid = String(uid);
+  if (!d || !choiceDef && !inst(uid)?.faceUp && inst(uid)?.controller !== ME) return void box.replaceChildren();
+  const cv = cardView(d);
+  box.replaceChildren(h(`<b></b>`), h(`<small></small>`), h(`<p></p>`));
+  box.children[0]!.textContent = cv.name;
+  box.children[1]!.textContent = `${kindLabel(cv)}${cv.kind === 'monster' ? ` · ATK ${shown!.stats[uid]?.atk ?? cv.atk} / DEF ${shown!.stats[uid]?.def ?? cv.def}` : ''}`;
+  box.children[2]!.textContent = cv.text ?? cv.flavor ?? '';
+}
 
 function chooseTributes(uid: number, opts: Extract<Action, { type: 'normalSummon' | 'set' }>[]): void {
   const n = opts[0]!.tributes.length;
@@ -556,7 +734,7 @@ function chooseTributes(uid: number, opts: Extract<Action, { type: 'normalSummon
 
 function chooseAttack(uid: number, atks: Extract<Action, { type: 'attack' }>[]): void {
   ask({
-    title: `Tấn công bằng "${defOf(uid)?.name}"`, desc: 'Chọn quái của bot làm mục tiêu.',
+    title: `Tấn công bằng "${defOf(uid)?.name}"`, desc: `Chọn quái của ${who(OPP)} làm mục tiêu.`,
     opts: atks.map((a) => (a.target === null ? { value: 0, label: 'Tấn công trực tiếp' } : { value: a.target, uid: a.target })),
     min: 1, max: 1, cancel: 'Huỷ',
     onOk: ([t]) => { const a = atks.find((x) => (x.target ?? 0) === t); if (a) send(a); },
@@ -625,43 +803,81 @@ function openPrompt(): void {
   });
 }
 
-// ---------- chi tiết lá ----------
-let hideTimer = 0;
-function showDetail(uid: number | null): void {
-  clearTimeout(hideTimer);
+// ---------- bảng chi tiết lá (cố định bên trái) ----------
+let detailKey = '';
+function showDetail(uid: number): void {
+  const c = inst(uid);
+  const d = defOf(uid);
+  if (!c || !d || (!c.faceUp && c.controller !== ME)) return; // lá úp của đối thủ: giữ lá đang xem
+  const st = shown!.stats[uid];
+  const key = `${d.id}|${st?.atk}|${st?.def}|${cardView(d).image}`;
   const det = $('detail');
-  const c = uid !== null ? inst(uid) : null;
-  const d = uid !== null ? defOf(uid) : null;
-  if (!c || !d || (!c.faceUp && c.controller !== ME)) return void (hideTimer = window.setTimeout(() => (det.hidden = true), 160));
-  det.hidden = false;
+  if (key === detailKey) return;
+  detailKey = key;
   const cv = cardView(d);
-  const st = shown!.stats[uid!];
   const stats = cv.kind !== 'monster' ? '' : `ATK ${st?.atk ?? cv.atk} · DEF ${st?.def ?? cv.def}`;
-  const info = h(`<div class="detail-info"><h4></h4><div class="detail-meta">${kindLabel(cv)}${stats ? ` · <b>${stats}</b>` : ''}</div><p class="detail-text"></p></div>`);
+  const info = h(`<div class="detail-info"><h4></h4><div class="detail-meta"></div><p class="detail-text"></p></div>`);
   info.querySelector('h4')!.textContent = cv.name;
+  info.querySelector('.detail-meta')!.innerHTML = `${esc(kindLabel(cv))}${stats ? ` · <b>${stats}</b>` : ''}`;
   info.querySelector('.detail-text')!.textContent = cv.text ?? cv.flavor ?? '';
   det.replaceChildren(renderCard(cv, { size: 'lg', atk: st?.atk }), info);
+  det.hidden = false;
 }
-const detailFor = (uid: number) => showDetail(uid);
+function resetDetail(): void {
+  detailKey = '';
+  $('detail').replaceChildren(h(`<p class="detail-empty">Rê chuột (hoặc nhấn giữ) lên một lá để đọc hiệu ứng.</p>`));
+}
+let hoverUid = -1;
 document.addEventListener('mouseover', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-uid]');
-  if (el && shown) detailFor(Number(el.dataset.uid));
-  else if (selected === null && shown) showDetail(null);
+  if (!shown) return;
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.stage .mc[data-uid], #prompt-pile .mc[data-uid]');
+  const uid = el ? Number(el.dataset.uid) : -1;
+  if (uid === hoverUid) return;
+  hoverUid = uid;
+  if (uid >= 0) showDetail(uid);
+});
+document.addEventListener('focusin', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.stage .mc[data-uid]');
+  if (el && shown) showDetail(Number(el.dataset.uid));
 });
 
+// nhấn giữ (cảm ứng) để mở chi tiết dạng tấm phủ trên điện thoại
+let pressTimer = 0;
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch' || !shown) return;
+  const el = (e.target as HTMLElement).closest<HTMLElement>('.mc[data-uid]');
+  if (!el) return;
+  clearTimeout(pressTimer);
+  pressTimer = window.setTimeout(() => {
+    const uid = Number(el.dataset.uid);
+    const dlg = el.closest('dialog');
+    if (dlg) return dialogDetail(uid);
+    showDetail(uid);
+    $('detail').classList.add('is-sheet');
+    suppressClick = true;
+  }, 450);
+});
+for (const t of ['pointerup', 'pointercancel', 'pointermove'] as const)
+  document.addEventListener(t, (e) => { if (t !== 'pointermove' || Math.abs(e.movementX) + Math.abs(e.movementY) > 6) clearTimeout(pressTimer); });
+function closeSheet(): void { $('detail').classList.remove('is-sheet'); }
+
 function openPile(key: string): void {
-  const [p, kind] = key.split(':') as [string, 'gy' | 'banished' | 'deck' | 'extra'];
+  const [p, kind] = key.split(':') as [string, PileKind];
   const pid = Number(p) as PlayerId;
   const names = { gy: 'Mộ', banished: 'Vùng loại bỏ', deck: 'Bộ bài', extra: 'Extra Deck' };
-  $('pile-title').textContent = `${names[kind]} của ${pid === ME ? 'bạn' : 'bot'}`;
+  $('pile-title').textContent = `${names[kind]} của ${pid === ME ? 'bạn' : who(pid)}`;
   const list = v().players[pid][kind];
   const visible = list.filter((u) => inst(u));
   $('pile-grid').replaceChildren(
     ...(visible.length
       ? visible.map((u) => {
-          const el = cardEl(u, 'md', pid === ME ? { faceDown: false } : {});
+          const el = cardEl(u, 'md', 'dlg', pid === ME ? { faceDown: false } : {});
           const items = pid === ME ? actionsFor(u) : [];
-          if (items.length) el.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); items[0]![1](); };
+          if (items.length) {
+            el.classList.add('is-playable');
+            el.title = items[0]![0];
+            el.onclick = () => { ($('prompt-pile') as HTMLDialogElement).close(); items[0]![1](); };
+          }
           return el;
         })
       : [h(`<p>${list.length ? `${list.length} lá, không xem được.` : 'Trống.'}</p>`)]),
@@ -683,19 +899,18 @@ $('link-btn').onclick = () => {
 
 // ---------- nút pha ----------
 $('phase-btn').onclick = () => {
+  if (!shown) return;
   // prompt đang chờ mà hộp thoại đã đóng: mở lại
-  if (shown && v().prompt?.player === ME && myActions().length && !($('choice') as HTMLDialogElement).open) return openPrompt();
-  const acts = myActions();
-  const next = acts.find((a) => a.type === 'nextPhase');
+  if (v().prompt?.player === ME && myActions().length && !($('choice') as HTMLDialogElement).open) return openPrompt();
+  const next = myActions().find((a) => a.type === 'nextPhase');
   if (!next) return toast(v().turnPlayer === OPP ? `Đang là lượt của ${who(OPP)}.` : 'Đang chờ, chưa chuyển pha được.');
-  const m = $('phase-menu');
-  m.hidden = !m.hidden;
-  if (m.hidden) return;
-  const b1 = h<HTMLButtonElement>(`<button>Sang ${phaseLabel()}</button>`);
-  b1.onclick = () => { m.hidden = true; send(next); };
-  const b2 = h<HTMLButtonElement>(`<button>Kết thúc lượt</button>`);
-  b2.onclick = () => { m.hidden = true; autoEndTurn = v().turn; send(endTurnAction(acts)!); };
-  m.replaceChildren(...(v().phase === 'end' ? [] : [b1]), b2);
+  send(next);
+};
+$('end-btn').onclick = () => {
+  const next = endTurnAction(myActions());
+  if (!next) return;
+  autoEndTurn = v().turn;
+  send(next);
 };
 
 let toastTimer = 0;
@@ -703,32 +918,44 @@ function toast(msg: string): void {
   const t = $('toast');
   t.textContent = msg;
   t.classList.remove('is-on');
-  void t.offsetWidth;
-  t.classList.add('is-on');
+  requestAnimationFrame(() => t.classList.add('is-on')); // bật lại animation mà không ép layout
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => t.classList.remove('is-on'), 2400);
 }
 
-$('log-btn').onclick = () => ($('log').hidden = !$('log').hidden);
+$('log-btn').onclick = () => { const l = $('log'); l.hidden = !l.hidden; if (!l.hidden) $('log-list').scrollTop = 1e6; };
 document.querySelector('[data-close-log]')!.addEventListener('click', () => ($('log').hidden = true));
-$('quit-btn').onclick = () => { if (!match || v().winner !== null || confirm('Bỏ trận này và chọn lại bộ bài?')) backToSetup(); };
+$('resign-btn').onclick = () => {
+  if (!match || !shown || v().winner !== null || resultShown) return;
+  if (confirm('Đầu hàng ván này?')) resign();
+};
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') { closeMenu(); $('phase-menu').hidden = true; $('log').hidden = true; showDetail(null); if (shown) render(); }
+  if (e.key === 'Escape') { closeMenu(); $('phase-menu').hidden = true; $('log').hidden = true; closeSheet(); return; }
   const t = e.target as HTMLElement;
-  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-uid], [data-pile]')) { e.preventDefault(); t.click(); }
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-uid], [data-pile], .pick-wrap')) { e.preventDefault(); t.click(); }
 });
 
 // ---------- kết quả ----------
-async function showResult(winner: PlayerId | 'draw'): Promise<void> {
+function resign(): void {
+  closeDuel();
+  clearTimeout(autoTimer);
+  void showResult(OPP, true);
+}
+
+async function showResult(winner: PlayerId | 'draw', resigned = false): Promise<void> {
   if (resultShown) return;
   resultShown = true;
+  ($('choice') as HTMLDialogElement).close();
+  ($('prompt-pile') as HTMLDialogElement).close();
+  $('resign-btn').hidden = true;
+  $('end-btn').hidden = true;
   const res = winner === 'draw' ? 'draw' : winner === ME ? 'win' : 'lose';
   const el = await playResultFx(res);
   const box = h(`<div class="result-actions"><p></p><small></small><button class="btn btn--primary">Chơi lại</button><button class="btn">Đổi bộ bài</button></div>`);
-  box.querySelector('p')!.textContent = res === 'win' ? `Bạn thắng ${who(OPP)}!` : res === 'lose' ? `${who(OPP)} thắng. Gỡ lại không?` : 'Hoà.';
+  box.querySelector('p')!.textContent = resigned ? 'Bạn đã đầu hàng.' : res === 'win' ? `Bạn thắng ${who(OPP)}!` : res === 'lose' ? `${who(OPP)} thắng. Gỡ lại không?` : 'Hoà.';
   if (botGame) {
-    // ví tự chặn cộng 2 lần cùng matchId, ván quá ngắn không tính
-    const r = reportMatchEnd({ matchId: `bot-${botGame.seed}`, me: ME, winner, vs: 'bot', turns: v().turn });
+    // ví tự chặn cộng 2 lần cùng matchId, ván quá ngắn hay đầu hàng thì không tính
+    const r = reportMatchEnd({ matchId: `bot-${botGame.seed}`, me: ME, winner, vs: 'bot', turns: shown ? v().turn : 0, resignedBy: resigned ? ME : undefined });
     box.querySelector('small')!.textContent = settlementText(r);
   }
   const [again, change] = box.querySelectorAll('button');
@@ -736,6 +963,7 @@ async function showResult(winner: PlayerId | 'draw'): Promise<void> {
   change!.onclick = () => { el.remove(); backToSetup(); };
   if (!botGame) (again!.textContent = 'Về màn chọn bộ'), change!.remove();
   el.append(box);
+  again!.focus();
 }
 
 // ---------- chọn bộ & vào trận ----------
@@ -745,7 +973,7 @@ function renderSetup(): void {
       ...DECKS.map((d) => {
         const b = h<HTMLButtonElement>(`<button class="deck-opt${get() === d.id ? ' is-on' : ''}" aria-pressed="${get() === d.id}"></button>`);
         const face = CARD_DB[d.list.main.find((x) => CARD_DB[x]!.kind === 'monster')!]!;
-        b.append(renderCard(cardView(face), { size: 'sm' }), h(`<b>${d.name}</b>`));
+        b.append(renderCard(cardView(face), { size: 'sm' }), h(`<b>${d.name}</b>`), h(`<small>${d.list.extra.length ? `Extra ${d.list.extra.length}` : 'Không Extra'}</small>`));
         b.onclick = () => { set(d.id); renderSetup(); };
         return b;
       }),
@@ -755,39 +983,79 @@ function renderSetup(): void {
 
 /** Vào trận với một Match có sẵn (đấu bot, hoặc Match của src/net cho chơi qua mạng). Màn trận chỉ dùng subscribe/submit/viewOf,
  *  không gọi match.state(). names theo ghế [0, 1]; db: kho lá để vẽ (CARD_DB + lá tự tạo). */
-export function startDuel(o: { match: Match; me: PlayerId; names: [string, string]; db: Record<string, CardDef> }): void {
-  match?.dispose();
-  queue.length = 0;
+export function startDuel(o: { match: Duel; me: PlayerId; names: [string, string]; db: Record<string, CardDef> }): void {
+  closeDuel();
   shown = null;
-  logLen = 0;
   resultShown = false;
   autoEndTurn = null;
   skipPhasePrompts = false;
+  clearTimeout(autoTimer);
+  chainEls = [];
+  $('chain').hidden = true;
   ME = o.me;
   OPP = (1 - o.me) as PlayerId;
   NAMES = o.names;
   if (DB !== o.db) views.clear();
   DB = o.db;
   $('setup').hidden = true;
+  $('resign-btn').hidden = !botGame;
+  buildBoard();
+  resetDetail();
+  $('detail').hidden = false;
   match = o.match;
   void playDuelStartFx({ me: o.names[ME], opp: o.names[OPP] });
   match.subscribe(ME, onUpdate);
 }
 
 function start(): void {
-  const decks = [DECKS.find((d) => d.id === deckMe)!.list, DECKS.find((d) => d.id === deckBot)!.list] as const;
   const seed = Date.now() % 2147483647;
+  const worker = new Worker(new URL('./bot-worker.ts', import.meta.url), { type: 'module' });
+  let waiting = false;
+  const duel: Duel = {
+    subscribe(_p, listener) {
+      worker.onmessage = ({ data }: MessageEvent<BotReply>) => {
+        waiting = false;
+        if ('error' in data) {
+          $('stage').inert = false;
+          if (!shown) backToSetup();
+          toast(data.error);
+        } else listener(data.view, data.events);
+      };
+      return () => { worker.onmessage = null; };
+    },
+    submit(_p, action) {
+      if (waiting) return;
+      waiting = true;
+      $('stage').inert = true;
+      worker.postMessage({ type: 'action', action } satisfies BotRequest);
+    },
+    dispose() { worker.terminate(); },
+  };
   botGame = { seed };
-  const m = createMatch({ decks: [decks[0], decks[1]], seed, players: [{ kind: 'local' }, { kind: 'bot' }], botDelayMs: BOT_DELAY });
-  startDuel({ match: m, me: 0, names: ['Bạn', 'Bot'], db: CARD_DB });
+  startDuel({ match: duel, me: 0, names: ['Bạn', 'Bot'], db: CARD_DB });
+  worker.onerror = () => { backToSetup(); toast('Không thể chạy bot. Hãy mở lại trận.'); };
+  worker.postMessage({ type: 'start', seed, delay: BOT_DELAY,
+    decks: [DECKS.find(d => d.id === deckMe)!.list, DECKS.find(d => d.id === deckBot)!.list],
+  } satisfies BotRequest);
+}
+
+function closeDuel(): void {
+  duelNumber++;
+  match?.dispose();
+  match = null;
+  queue.length = 0;
+  draining = false;
+  $('stage').inert = false;
 }
 
 function backToSetup(): void {
-  match?.dispose();
-  match = null;
+  closeDuel();
   shown = null;
-  queue.length = 0;
+  clearTimeout(autoTimer);
   ($('choice') as HTMLDialogElement).close();
+  $('resign-btn').hidden = true;
+  $('end-btn').hidden = true;
+  $('detail').hidden = true;
   $('setup').hidden = false;
   renderSetup();
 }

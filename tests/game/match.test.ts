@@ -156,3 +156,12 @@ describe('Extra Deck (bộ lá test có Fusion/Synchro/Xyz)', () => {
     expect(kinds.size).toBeGreaterThan(0);
   }, 120_000);
 });
+
+describe('ổn định: nhiều seed', () => {
+  test('25 cặp × 4 seed (3–6): ván nào cũng xong, không ném lỗi', () => {
+    for (const a of DECKS) for (const b of DECKS) for (const seed of [3, 4, 5, 6]) {
+      const r = simulate({ decks: [a.list, b.list], seed });
+      expect(r.stuck, `${a.id} vs ${b.id} seed ${seed}`).toBe(false);
+    }
+  }, 300_000);
+});
