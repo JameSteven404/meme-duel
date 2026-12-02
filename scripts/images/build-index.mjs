@@ -49,20 +49,26 @@ export function buildIndex(dir = DIR) {
   };
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
 
-  // review-index.json: dữ liệu gọn cho trang duyệt (lưới không cần tải 70+ manifest).
-  // c = [file, cờ] với cờ: l = low-res, u = chưa ai xem, r = audit-reject; d = id lá đầu tiên đã dùng cùng URL ảnh.
+  // c = [file, cờ, lá trùng ảnh]. c/d/f đánh dấu lượt Codex/Downloader/Fill.
+  // Ảnh ứng viên đã dọn bằng --clean không còn xuất hiện trong lưới duyệt.
+  const candidateFiles = new Set(readdirSync(dir));
   const firstByUrl = new Map();
-  const review = sorted.map((e) => ({
-    id: e.id, code: e.code ?? '', name: e.name ?? e.id, sys: e.system ?? '', src: e.file ?? '', m: e._m,
-    skip: (e.candidates ?? []).length ? undefined : (e.skip ?? 'chưa có ảnh'),
-    c: (e.candidates ?? []).map((c) => {
-      const owner = firstByUrl.get(c.url);
-      if (!owner && c.url) firstByUrl.set(c.url, e.id);
-      const flags = (c.lowRes ? 'l' : '') + (c.seen === false ? 'u' : '') + ((c.note ?? '').startsWith('audit-reject') ? 'r' : '');
-      const dup = owner && owner !== e.id ? owner : (c.dupOf ?? undefined);
-      return dup ? [c.file, flags, dup] : flags ? [c.file, flags] : [c.file];
-    }),
-  }));
+  const review = sorted.map((e) => {
+    const candidates = (e.candidates ?? []).filter((c) => candidateFiles.has(c.file));
+    return {
+      id: e.id, code: e.code ?? '', name: e.name ?? e.id, sys: e.system ?? '', src: e.file ?? '', m: e._m,
+      skip: candidates.length ? undefined : (e.skip ?? 'chưa có ảnh'),
+      c: candidates.map((c) => {
+        const owner = firstByUrl.get(c.url);
+        if (!owner && c.url) firstByUrl.set(c.url, e.id);
+        const note = c.note ?? '';
+        const source = /^(codex:|downloader:|fill-)/i.exec(note)?.[0][0].toLowerCase() ?? '';
+        const flags = (c.lowRes ? 'l' : '') + (c.seen === false ? 'u' : '') + (note.startsWith('audit-reject') ? 'r' : '') + source;
+        const dup = owner && owner !== e.id ? owner : (c.dupOf ?? undefined);
+        return dup ? [c.file, flags, dup] : flags ? [c.file, flags] : [c.file];
+      }),
+    };
+  });
   writeFileSync(join(dir, 'review-index.json'), JSON.stringify(review));
   return index;
 }

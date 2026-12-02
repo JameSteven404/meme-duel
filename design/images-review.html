@@ -3,68 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meme Duel · Duyệt ảnh lá</title>
-  <link rel="stylesheet" href="./base.css">
-  <style>
-    body { background: #12131a; color: #eee; }
-    main { padding: 16px; max-width: 1500px; margin: 0 auto; }
-    h1 { font-size: 34px; margin: 4px 0 8px; }
-    .help { color: var(--muted, #aaa); max-width: 960px; font-size: 14px; }
-    .bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin: 12px 0 16px; background: #1b1d27; border: 1px solid #333; border-radius: 12px; }
-    .bar select, .bar input, .tile select { font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; background: #23263a; color: #eee; border: 1px solid #444; }
-    .bar input { width: 170px; }
-    .bar .stats { color: var(--muted, #aaa); font-size: 13px; margin-right: auto; }
-    .loading { padding: 40px 0; text-align: center; color: #aaa; font-size: 18px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; }
-    .tile { display: grid; gap: 6px; padding: 8px; border-radius: 12px; background: #1b1d27; border: 2px solid #2c2f40; font-size: 12px; }
-    .tile[data-status="approved"] { border-color: #2fa36b; }
-    .tile[data-status="rejected"] { border-color: #d9472c; opacity: .55; }
-    .thumb { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #000; cursor: zoom-in; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb .none { display: grid; place-items: center; height: 100%; color: #ffb3a1; padding: 8px; text-align: center; }
-    .tile .nm { font-weight: 700; color: #fff; line-height: 1.25; }
-    .tile .sub { color: #999; }
-    .badges { display: flex; flex-wrap: wrap; gap: 4px; }
-    .badge { padding: 1px 6px; border-radius: 6px; background: #3a2a1e; color: #ffd27a; font-size: 11px; }
-    .badge.bad { background: #3d1f1f; color: #ffb3a1; }
-    .acts { display: flex; gap: 4px; flex-wrap: wrap; }
-    .acts .btn { padding: 4px 8px; font-size: 12px; }
-    .sentinel { height: 40px; }
-    dialog { max-width: min(96vw, 900px); width: 100%; background: #1b1d27; color: #eee; border: 1px solid #444; border-radius: 14px; padding: 16px; }
-    dialog::backdrop { background: rgba(0,0,0,.7); }
-    .detail { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
-    .detail .info { flex: 1 1 280px; font-size: 13px; overflow-wrap: anywhere; }
-    .detail .info a { color: var(--accent, #f5c84c); }
-    .cands { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
-    .cands button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #000; cursor: pointer; aspect-ratio: 1; }
-    .cands button[aria-pressed="true"] { border-color: #f5c84c; }
-    .cands img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  </style>
+  <title>Meme Duel · Duyệt ảnh lá bài</title>
+  <link rel="stylesheet" href="./images-review.css">
 </head>
 <body>
-  <main>
-    <h1 class="meme-title">Duyệt ảnh lá bài</h1>
-    <p class="help">Chọn một hệ ở ô lọc. Mỗi ô là ảnh đang chọn của một lá: <b>Duyệt</b> nhận ảnh, <b>Đổi</b> sang ứng viên khác, <b>Loại</b> nếu không ảnh nào hợp. Ô chọn bên dưới đổi kiểu cắt vào ô vuông. Bấm vào ảnh để xem lá đầy đủ, nguồn và mọi ứng viên. Duyệt nhanh: lướt, loại hoặc đổi lá không ổn, rồi bấm <b>Duyệt hết lá đang lọc</b> (bỏ qua ảnh trùng, chưa ai xem). Lựa chọn lưu trong trình duyệt này. Xong bấm <b>Xuất kết quả</b> và gửi lại file <code>approved.json</code>.</p>
-    <div class="bar">
-      <select id="f-group" aria-label="Lọc theo hệ hoặc file"><option>Đang tải…</option></select>
-      <select id="f-status" aria-label="Lọc theo trạng thái">
-        <option value="">Mọi trạng thái</option>
-        <option value="pending">Chưa duyệt</option>
-        <option value="approved">Đã duyệt</option>
-        <option value="rejected">Đã loại</option>
-        <option value="noimg">Không có ảnh</option>
-        <option value="flag">Có cảnh báo</option>
-      </select>
-      <input id="f-q" type="search" placeholder="Tìm tên / mã…" aria-label="Tìm theo tên hoặc mã lá">
-      <span class="stats" id="stats">Đang tải dữ liệu…</span>
-      <button class="btn" id="bulk">Duyệt hết lá đang lọc</button>
-      <button class="btn btn--primary" id="export">Xuất kết quả</button>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="loading" id="loading">Đang tải…</div>
-    <div class="sentinel" id="sentinel"></div>
+  <main class="review-main">
+    <header class="page-heading">
+      <div>
+        <h1>Duyệt ảnh lá bài</h1>
+        <p>Chọn ảnh, kiểm tra phần cắt vuông rồi xuất các quyết định thành từng đợt.</p>
+      </div>
+      <button class="btn btn--primary" id="start-review" disabled>Duyệt từng lá <span aria-hidden="true">→</span></button>
+    </header>
+
+    <section class="progress-list" aria-label="Tiến độ duyệt">
+      <div class="progress-item" id="progress-scope" hidden>
+        <div><label for="progress-group" id="group-name">Hệ đang xem</label><span id="group-count">—</span></div>
+        <progress id="progress-group" max="1" value="0"></progress>
+      </div>
+      <div class="progress-item">
+        <div><label for="progress-total">Toàn bộ kho</label><span id="total-count">—</span></div>
+        <progress id="progress-total" max="1" value="0"></progress>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Bộ lọc và xuất kết quả">
+      <div class="filters">
+        <label>Hệ / file bài <select id="f-group"><option value="">Mọi hệ</option></select></label>
+        <label>Trạng thái
+          <select id="f-status">
+            <option value="pending">Cần duyệt</option>
+            <option value="chosen">Đã chọn trong máy này</option>
+            <option value="rejected">Bạn đã loại</option>
+            <option value="missing">Chưa có ảnh phù hợp</option>
+            <option value="all">Mọi trạng thái</option>
+          </select>
+        </label>
+        <label class="search-field">Tìm lá bài <input id="f-q" type="search" placeholder="Tên hoặc mã lá"></label>
+        <label class="check"><input id="replace-mode" type="checkbox"> Đổi ảnh đã duyệt</label>
+      </div>
+      <div class="toolbar-footer">
+        <span id="stats" role="status">Đang tải kho ảnh…</span>
+        <div class="actions">
+          <button class="btn" id="bulk" title="Chọn một hệ để duyệt các gợi ý của hệ đó" disabled>Duyệt hết gợi ý độ tin cậy cao</button>
+          <button class="btn" id="export" disabled>Xuất kết quả <span class="export-count" id="export-count">0</span></button>
+        </div>
+      </div>
+    </section>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <section class="grid" id="grid" aria-label="Danh sách lá bài"></section>
+    <p class="empty" id="empty" role="status" hidden></p>
+    <div class="more" id="sentinel" hidden><button class="btn" id="load-more">Xem thêm</button></div>
   </main>
-  <dialog id="dlg"><div id="dlg-body"></div><p style="text-align:right;margin:12px 0 0"><button class="btn" id="dlg-close">Đóng</button></p></dialog>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <div class="review-shell">
+      <header class="review-header">
+        <div class="actions">
+          <button class="btn btn--ghost" id="close-review">← Danh sách</button>
+          <span class="review-position" id="review-position"></span>
+        </div>
+        <span class="review-position" id="review-progress"></span>
+      </header>
+      <div class="review-scroll" id="review-scroll">
+        <div class="review-panel">
+          <header class="review-identity">
+            <p id="review-meta" class="review-meta"></p>
+            <h2 id="review-title" tabindex="-1"></h2>
+          </header>
+          <section class="review-photos" aria-label="Ảnh lá bài">
+            <div class="media" id="review-media"></div>
+            <div class="media-controls">
+              <label for="crop">Cắt ảnh <select id="crop"></select></label>
+              <button class="btn btn--ghost btn--sm" id="show-original" aria-pressed="false">Xem ảnh gốc</button>
+              <label class="check" id="rejected-toggle" hidden><input id="show-rejected" type="checkbox"> Hiện ảnh đã loại</label>
+            </div>
+            <div class="candidate-strip" id="candidate-strip" aria-label="Các ảnh ứng viên"></div>
+          </section>
+          <section class="review-info" aria-labelledby="review-title">
+            <div class="suggestion" id="review-hint" hidden></div>
+            <div id="review-context"></div>
+            <div id="candidate-source"></div>
+          </section>
+        </div>
+      </div>
+      <footer class="review-footer">
+        <div class="actions">
+          <button class="btn" id="previous" aria-label="Lá trước">←</button>
+          <button class="btn" id="next" aria-label="Lá sau">→</button>
+          <button class="btn btn--ghost" id="skip">Bỏ qua <kbd>S</kbd></button>
+        </div>
+        <p class="shortcuts"><kbd>1–9</kbd> Chọn ảnh <span>·</span> <kbd>Enter</kbd> hoặc <kbd>A</kbd> Duyệt</p>
+        <div class="actions">
+          <button class="btn btn--ghost" id="undo-choice" hidden>Mở lại</button>
+          <button class="btn" id="reject">Loại lá <kbd>R</kbd></button>
+          <button class="btn btn--primary" id="approve">Duyệt ảnh</button>
+        </div>
+      </footer>
+      <p class="review-error" id="review-error" role="status" hidden></p>
+    </div>
+  </dialog>
   <script type="module" src="./images-review.ts"></script>
 </body>
 </html>

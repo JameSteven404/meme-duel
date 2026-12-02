@@ -1,6 +1,22 @@
 # Ảnh lá bài: ứng viên và duyệt
 
-Trang duyệt `design/images-review.html` gộp mọi `public/cards/_candidates/manifest*.json` lúc build. Lá trùng id thì file đứng sau theo thứ tự tên ghi đè.
+`node scripts/images/build-index.mjs` gộp các file `public/cards/_candidates/manifest*.json` thành chỉ mục cho game và trang `design/images-review.html`. Nếu một lá có trong nhiều manifest, dữ liệu từ file đứng sau theo thứ tự tên được dùng. GitHub Pages chạy lệnh này trước khi build.
+
+## Duyệt và gắn ảnh theo đợt
+
+- Trang mở ở **Cần duyệt**. Chọn một hệ để duyệt hàng loạt các gợi ý chắc chắn của hệ đó. Trong **Duyệt từng lá**, dùng `1`–`9` để chọn ảnh, `Enter` hoặc `A` để duyệt, `R` để loại cả lượt ứng viên của lá, `S` để bỏ qua và `←` / `→` để chuyển lá.
+- **Xuất kết quả** tạo một file theo thời điểm xuất và ghi nhớ các quyết định đã xuất trong trình duyệt. Để xuất lại một lựa chọn, dùng **Mở lại** rồi xác nhận lại ảnh. Các lựa chọn từ bản cũ chỉ ghi số thứ tự ảnh nên cần xác nhận lại khi sang trang mới.
+- Dùng **Đổi ảnh đã duyệt** để so ứng viên với ảnh chính thức hiện tại và chọn ảnh thay thế. File xuất mang SHA-256 của ảnh hiện tại để lần gắn chỉ thay đúng phiên bản đã xem.
+
+```sh
+node scripts/images/apply-approved.mjs approved-dot-1.json approved-dot-2.json
+node scripts/images/apply-approved.mjs approved-dot-1.json approved-dot-2.json --out ./thu-gan-anh
+node --test scripts/images/apply-approved.test.mjs
+```
+
+Script cần `ffmpeg` trong `PATH`. Truyền các đợt theo thứ tự xuất. Nếu lá đã có ảnh chính thức, chỉ quyết định thay thế có SHA-256 khớp mới ghi được. Một lượt loại mới liệt kê đúng tên file đã xem để các ứng viên thêm sau vẫn xuất hiện. File cũ có `rejected: [id, ...]` vẫn dùng được và lấy danh sách ứng viên từ manifest hiện tại. `--clean` dọn các ứng viên của những lá vừa gắn sau khi xử lý tất cả các đợt.
+
+`review-hints.json` lưu theo id lá. Mỗi dòng gợi ý có `file`, `confidence` (`high`, `medium` hoặc `low`), `reason` và `crop` nếu cần. Khi rà, xem ảnh gốc và bản cắt giữa, đối chiếu dòng meme trong tài liệu bài, rồi so pHash với ảnh của các lá khác. Trang bỏ qua gợi ý nếu file đã biến mất hoặc bị loại.
 
 ## Phiên mở rộng tự thêm ứng viên
 - **Ảnh:** đặt ở `public/cards/_candidates/<id>-<n>.webp`, với n = 1..3, ảnh tốt nhất là số 1. Chuẩn ảnh:

@@ -1,0 +1,495 @@
+{
+  "24-gio-truoc-khi-thi": {
+    "file": "24-gio-truoc-khi-thi-c1.webp",
+    "confidence": "medium",
+    "reason": "Khung có đúng câu Me 24 hours before the exam và nhân vật áo vàng. Ảnh dọc, phần chân mất khi cắt giữa."
+  },
+  "99-anh-em-xem-video-nay-deu": {
+    "file": "99-anh-em-xem-video-nay-deu-c1.webp",
+    "confidence": "medium",
+    "reason": "Khung video có mặt ACN rõ hơn ảnh 2. Cắt giữa giữ phần biểu cảm dùng được trên lá."
+  },
+  "a-ra-the": {
+    "file": "a-ra-the-c2.webp",
+    "confidence": "medium",
+    "reason": "Cận mặt khi nhân vật chợt hiểu, với phụ đề I get it now đọc được sau khi cắt vuông."
+  },
+  "ae-minh-cu-the-thoi-he-he": {
+    "file": "ae-minh-cu-the-thoi-he-he-c1.webp",
+    "confidence": "medium",
+    "reason": "Ba bó hẹ minh họa đúng lối chơi chữ và giữ được nguyên câu khi dùng Vừa khung.",
+    "crop": "contain"
+  },
+  "ai-khong-the-thay-the-nhung-meme": {
+    "file": "ai-khong-the-thay-the-nhung-meme-c1.webp",
+    "confidence": "medium",
+    "reason": "Khung ACN trước micro rõ mặt, sát nội dung video hơn ảnh robot minh họa chung."
+  },
+  "alchemist": {
+    "file": "alchemist-1.webp",
+    "confidence": "high",
+    "reason": "Bình dung dịch xanh sáng là biểu tượng Alchemist. Vừa khung giữ trọn cả miệng lẫn chân bình.",
+    "crop": "contain"
+  },
+  "aura-farming": {
+    "file": "aura-farming-c2.webp",
+    "confidence": "medium",
+    "reason": "Piccolo lơ lửng giữa các ngọn tháp dưới đúng chữ aura farming. Bản 432×320 còn khá nhỏ."
+  },
+  "ba-dao-tong-tai": {
+    "file": "ba-dao-tong-tai-c1.webp",
+    "confidence": "medium",
+    "reason": "Cảnh tổng tài mặc vest đưa giấy đỏ làm nổi bật nhân vật và kịch tính của phim ngắn."
+  },
+  "banh-mi-ten-lua": {
+    "file": "banh-mi-ten-lua-c3.webp",
+    "confidence": "medium",
+    "reason": "Ổ bánh mì có nhân và cánh tên lửa nhìn rõ. Vừa khung giữ đủ cánh đuôi.",
+    "crop": "contain"
+  },
+  "banh-oi": {
+    "file": "banh-oi-c1.webp",
+    "confidence": "high",
+    "reason": "Ảnh đời thường có đúng Khá Bảnh đeo kính đen, cười và làm tay trái tim, vừa khung vuông."
+  },
+  "bao-ve-do-an": {
+    "file": "bao-ve-do-an-c2.webp",
+    "confidence": "high",
+    "reason": "Ảnh chế Defend your Thesis ghép lời giảng viên với cảnh phòng thủ, cả lời và cảnh đọc được."
+  },
+  "boc-trung-sit-rit": {
+    "file": "boc-trung-sit-rit-c3.webp",
+    "confidence": "high",
+    "reason": "Mẫu Labubu đứng cạnh hộp và dòng SECRET EDITION, bố cục vuông giữ đầy đủ dấu hiệu của món hiếm."
+  },
+  "boi-thuong-gap-muoi": {
+    "file": "boi-thuong-gap-muoi-c1.webp",
+    "confidence": "low",
+    "reason": "Cảnh có tiền và vàng được đưa ra tranh cãi, nhưng chưa thấy chi tiết trả gấp mười."
+  },
+  "brainrot-tien-hoa": {
+    "file": "brainrot-tien-hoa-c1.webp",
+    "confidence": "high",
+    "reason": "Hai mức LVL 1 và LVL 9999 nối bằng mũi tên, đúng kiểu video tiến hóa. Vừa khung giữ hai nửa.",
+    "crop": "contain"
+  },
+  "bugatti-mau-gi": {
+    "file": "bugatti-mau-gi-c1.webp",
+    "confidence": "high",
+    "reason": "Ảnh có xe màu cam và đúng câu What color is your Bugatti? Vừa khung giữ nguyên cả dòng chữ.",
+    "crop": "contain"
+  },
+  "ca-map-sau-bom-giay": {
+    "file": "ca-map-sau-bom-giay-c1.webp",
+    "confidence": "medium",
+    "reason": "Ảnh ghép ghi rõ Tralalero và Bombardiro. Vừa khung giữ hai nhân vật, tên và dấu cộng.",
+    "crop": "contain"
+  },
+  "cai-tat-giua-tiec-dinh-hon": {
+    "file": "cai-tat-giua-tiec-dinh-hon-c1.webp",
+    "confidence": "low",
+    "reason": "Có đại sảnh và dáng vung tay, nhưng khung hình chưa cho thấy cú tát hay dấu hiệu rõ của lễ đính hôn."
+  },
+  "can-cu-thi-bu-sieng-nang": {
+    "file": "can-cu-thi-bu-sieng-nang-c2.webp",
+    "confidence": "medium",
+    "reason": "Tranh cổ động có cả hai vế câu nói nổi tiếng. Cần Vừa khung để giữ câu và nhân vật.",
+    "crop": "contain"
+  },
+  "canh-bao-hoc-vu": {
+    "file": "canh-bao-hoc-vu-c2.webp",
+    "confidence": "medium",
+    "reason": "Ảnh vuông có nguyên dòng academic probation, hợp cảnh báo học vụ dù chú thích dùng tiếng Anh."
+  },
+  "city-boy": {
+    "file": "city-boy-c1.webp",
+    "confidence": "high",
+    "reason": "Khung Gravity Falls có đủ hai nhân vật và dòng City Boy vẫn đọc được trong ô vuông."
+  },
+  "cloud-state-society": {
+    "file": "cloud-state-society-1.webp",
+    "confidence": "high",
+    "reason": "Bông hoa tím và mây xanh nằm trọn trong huy hiệu, đọc hình tốt ở cỡ nhỏ."
+  },
+  "club-serotonin": {
+    "file": "club-serotonin-1.webp",
+    "confidence": "high",
+    "reason": "Mặt trời vàng trên huy hiệu hồng hiện rõ, viền huy hiệu còn nguyên trong ảnh vuông."
+  },
+  "co-da-thanh-cong-choc-gian-toi": {
+    "file": "co-da-thanh-cong-choc-gian-toi-c2.webp",
+    "confidence": "medium",
+    "reason": "Ảnh chế tổng tài khoanh tay có biến thể câu gây chú ý đúng ngữ cảnh. Câu trong ảnh khác phần chọc giận của tên lá."
+  },
+  "co-dau-the-than": {
+    "file": "co-dau-the-than-c1.webp",
+    "confidence": "high",
+    "reason": "Thumbnail ghi Cô Dâu Thế Thân và có cảnh trao nhẫn. Vừa khung giữ cả tựa lẫn hai diễn viên.",
+    "crop": "contain"
+  },
+  "collector": {
+    "file": "collector-1.webp",
+    "confidence": "high",
+    "reason": "Cụm loa và các mảng màu xếp lớp đúng thẻ Collector. Vừa khung giữ bố cục đầy đủ.",
+    "crop": "contain"
+  },
+  "cosmic-stereo-club": {
+    "file": "cosmic-stereo-club-1.webp",
+    "confidence": "high",
+    "reason": "Huy hiệu loa tím có vành đai vàng chiếm gần hết ô vuông, dễ nhận hơn ảnh chụp điện thoại."
+  },
+  "cyclops": {
+    "file": "cyclops-1.webp",
+    "confidence": "high",
+    "reason": "Một mắt lớn và các dải màu xiên là đúng hình Cyclops. Cắt giữa giữ trọn con mắt và điểm sáng."
+  },
+  "di-hoc-ho": {
+    "file": "di-hoc-ho-c1.webp",
+    "confidence": "low",
+    "reason": "Câu điểm danh 80 chữ ký nhưng chỉ có 35 người đúng ý học hộ. Nguồn 200×150 và cần giữ cả dòng chữ.",
+    "crop": "contain"
+  },
+  "dinh-luat-bao-toan-tui-tien": {
+    "file": "dinh-luat-bao-toan-tui-tien-c1.webp",
+    "confidence": "low",
+    "reason": "Khung ACN và clip con ếch có chữ tiếng Việt, nhưng kích thước 320×180 khiến chữ khó đọc.",
+    "crop": "contain"
+  },
+  "dinh-luat-thu-tu-cua-newton-ma": {
+    "file": "dinh-luat-thu-tu-cua-newton-ma-c1.webp",
+    "confidence": "low",
+    "reason": "Đây là khung phản ứng cạnh nhân vật tóc xoăn. Bản 320×180 và khi cắt giữa bị mất ô ACN.",
+    "crop": "contain"
+  },
+  "do-don-day-huong": {
+    "file": "do-don-day-huong-d1.webp",
+    "confidence": "high",
+    "reason": "Biểu tượng hai mũi tên và chiếc khiên thể hiện đòn bật sang hướng khác, nét rõ và giữ nguyên trong khung."
+  },
+  "doi-trang-thay-den": {
+    "file": "doi-trang-thay-den-f1.webp",
+    "confidence": "low",
+    "reason": "Bàn cờ chỉ minh họa hai màu. Dòng lá để dành ảnh cho chủ lá tự chọn.",
+    "crop": "contain"
+  },
+  "dung-khinh-thieu-nien-ngheo": {
+    "file": "dung-khinh-thieu-nien-ngheo-c2.webp",
+    "confidence": "medium",
+    "reason": "Cận mặt nhân vật từ cảnh hoạt hình Đấu Phá Thương Khung, dễ nhìn khi cắt giữa. Phụ đề còn nhỏ."
+  },
+  "feat": {
+    "file": "feat-c2.webp",
+    "confidence": "medium",
+    "reason": "Có tên Cho Tôi Lang Thang và dòng Đen ft Ngọt. Ảnh 1 trùng bìa của lá cùng tên bài hát.",
+    "crop": "contain"
+  },
+  "full-charge-crew": {
+    "file": "full-charge-crew-1.webp",
+    "confidence": "high",
+    "reason": "Mèo tím trên nền sét cam là đúng huy hiệu Full Charge Crew, màu và đường nét rất rõ."
+  },
+  "full-hd-khong-che": {
+    "file": "full-hd-khong-che-f1.webp",
+    "confidence": "low",
+    "reason": "Ảnh chân dung rõ, nhưng trong ảnh không có chữ Full HD không che để xác nhận đúng ngữ cảnh pin."
+  },
+  "grit-collective": {
+    "file": "grit-collective-1.webp",
+    "confidence": "high",
+    "reason": "Huy hiệu xanh vàng có ngọn lửa và đường thêu rõ trên nền đen, bố cục vuông."
+  },
+  "hoi-dong-brainrot": {
+    "file": "hoi-dong-brainrot-c1.webp",
+    "confidence": "medium",
+    "reason": "Cảnh tập thể có cá mập, Ballerina và nhiều nhân vật khác. Cắt giữa giữ nhóm chính."
+  },
+  "hoi-dong-cham-thi": {
+    "file": "hoi-dong-cham-thi-c3.webp",
+    "confidence": "medium",
+    "reason": "Hội đồng đội mũ học thuật quây quanh bàn, bố cục vuông diễn đạt đúng vai trò chấm thi."
+  },
+  "hoi-dong-quan-tri": {
+    "file": "hoi-dong-quan-tri-c3.webp",
+    "confidence": "medium",
+    "reason": "Ảnh vuông cho thấy một người trình bày trước bàn họp. Bản truyện trống ở ảnh 1 gần trùng lá Ý Kiến Hay Đấy Nhưng."
+  },
+  "hon-tran": {
+    "file": "hon-tran-c2.webp",
+    "confidence": "high",
+    "reason": "Ảnh vuông bắt đúng lúc môi chạm trán, hai gương mặt nét và có khoảng trống ở mép."
+  },
+  "hon-uoc-tu-nho": {
+    "file": "hon-uoc-tu-nho-c1.webp",
+    "confidence": "low",
+    "reason": "Poster ghép các giai đoạn của cặp đôi, nhưng hôn ước từ nhỏ chưa rõ qua ảnh tĩnh.",
+    "crop": "contain"
+  },
+  "keo-dan-mat": {
+    "file": "keo-dan-mat-f1.webp",
+    "confidence": "low",
+    "reason": "Ống keo và nắp tách rời minh họa vật dụng. Ảnh chưa thể hiện trò đùa về mắt."
+  },
+  "kha-khen-ong-troi": {
+    "file": "kha-khen-ong-troi-f1.webp",
+    "confidence": "low",
+    "reason": "Có bằng khen dạng meme, nhưng dòng trao tặng còn trống và chưa xác nhận đúng ảnh pin Kha Khen Ông Trời.",
+    "crop": "contain"
+  },
+  "khoa-can-cu": {
+    "file": "khoa-can-cu-c1.webp",
+    "confidence": "high",
+    "reason": "Khung Roblox có tia đỏ chặn cửa và chỉ báo Locked 60s. Vừa khung giữ được cả hai chi tiết.",
+    "crop": "contain"
+  },
+  "khoanh-khac-cat-toc-hoan-hao-15": {
+    "file": "khoanh-khac-cat-toc-hoan-hao-15-c1.webp",
+    "confidence": "low",
+    "reason": "Có khung ACN cạnh clip Minecraft của tập #15. Bản 320×180 và cần Vừa khung để giữ ô webcam.",
+    "crop": "contain"
+  },
+  "khuc-go-mua-ba-le": {
+    "file": "khuc-go-mua-ba-le-c1.webp",
+    "confidence": "high",
+    "reason": "Ballerina và Tung Tung cùng khiêu vũ, có tên cả hai và bố cục vuông sẵn."
+  },
+  "khum-bit-noi-j": {
+    "file": "khum-bit-noi-j-f1.webp",
+    "confidence": "medium",
+    "reason": "Khung nhận giải có đúng dòng khum bít nói j, song còn dòng phụ gây nhiễu phía dưới."
+  },
+  "la-vaca-saturno-saturnita": {
+    "file": "la-vaca-saturno-saturnita-c1.webp",
+    "confidence": "high",
+    "reason": "Đầu bò, vành sao Thổ và chân người đều hiện rõ trong ảnh vuông."
+  },
+  "luong-ve": {
+    "file": "luong-ve-c1.webp",
+    "confidence": "high",
+    "reason": "Thỏ reo dưới câu Lương đã về in đỏ, chữ và nhân vật còn nguyên trong ảnh vuông."
+  },
+  "mang-thai-bo-tron": {
+    "file": "mang-thai-bo-tron-c1.webp",
+    "confidence": "medium",
+    "reason": "Trong ô vuông còn mẹ ôm con và người đàn ông áp sát, hợp đoạn trở về sau nhiều năm của trope."
+  },
+  "mastermind": {
+    "file": "mastermind-1.webp",
+    "confidence": "high",
+    "reason": "Nhân vật trùm đầu ôm quả cầu là đúng hình Mastermind. Vừa khung giữ đủ mũ và đế quả cầu.",
+    "crop": "contain"
+  },
+  "meo-cau-co": {
+    "file": "meo-cau-co-c1.webp",
+    "confidence": "high",
+    "reason": "Cận mặt Grumpy Cat với đôi mắt và vẻ cau có đặc trưng. Ảnh 1 trùng ảnh ở lá Mèo Brainrot Lai."
+  },
+  "muon-bung-chay": {
+    "file": "muon-bung-chay-c1.webp",
+    "confidence": "high",
+    "reason": "Tranh thỏ có đúng dòng Muốn bùng cháy và cảnh thỏ nằm trên lửa. Vừa khung giữ cả hai ô truyện.",
+    "crop": "contain"
+  },
+  "nguoi-phu-nu-cua-toi-ai-dam-dong": {
+    "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c2.webp",
+    "confidence": "high",
+    "reason": "Poster có đúng cụm 谁敢动我的女人 và cảnh nhóm nhân vật đối mặt. Vừa khung giữ được cả chữ lẫn cảnh.",
+    "crop": "contain"
+  },
+  "nu-chinh-trung-sinh": {
+    "file": "nu-chinh-trung-sinh-c1.webp",
+    "confidence": "high",
+    "reason": "Tiêu đề Trùng Sinh Báo Thù và nữ chính cổ trang xuất hiện cùng khung. Vừa khung giữ nguyên chữ.",
+    "crop": "contain"
+  },
+  "phan-dame": {
+    "file": "phan-dame-f1.webp",
+    "confidence": "low",
+    "reason": "Khiên và kiếm gợi phòng thủ. Hình chưa diễn đạt được việc chia sát thương giữa hai bên."
+  },
+  "phong-sat": {
+    "file": "phong-sat-c2.webp",
+    "confidence": "medium",
+    "reason": "Trên poster tổng tài có tờ 封杀令, dấu hiệu rõ của lệnh cấm cửa. Vừa khung giữ tờ lệnh gần mép.",
+    "crop": "contain"
+  },
+  "plus-ultra": {
+    "file": "plus-ultra-c2.webp",
+    "confidence": "high",
+    "reason": "Chỉ dùng đúng khẩu hiệu Plus Ultra. Chữ đen trắng rõ và nằm trọn trong ảnh vuông."
+  },
+  "quay-xe-180": {
+    "file": "quay-xe-180-c1.webp",
+    "confidence": "medium",
+    "reason": "Tranh mèo chỉ tay có chữ Quay xeee dễ nhận, hợp ý đảo chiều của lá."
+  },
+  "roboticist": {
+    "file": "roboticist-1.webp",
+    "confidence": "high",
+    "reason": "Đầu robot xanh dạng lưới với tai nghe hiện rõ. Vừa khung giữ phần anten trên cùng.",
+    "crop": "contain"
+  },
+  "server-viet-nam": {
+    "file": "server-viet-nam-c1.webp",
+    "confidence": "medium",
+    "reason": "Dòng LMHT LAG GIẬT, lỗi ping và nhân vật LoL nhìn rõ. Đây là ảnh minh họa tình trạng lag của máy chủ."
+  },
+  "shapeshifter": {
+    "file": "shapeshifter-1.webp",
+    "confidence": "high",
+    "reason": "Các gương mặt nhìn nghiêng đổi màu nối tiếp nhau, đọc được hình Shapeshifter ngay trong khung vuông."
+  },
+  "soft-hearts-club": {
+    "file": "soft-hearts-club-1.webp",
+    "confidence": "high",
+    "reason": "Huy hiệu tím kiểu kính màu có mặt cười và chi tiết trái tim, đường viền rõ trong ảnh vuông."
+  },
+  "tam-anh-may-man-cua-nguoi-ham-mo": {
+    "file": "tam-anh-may-man-cua-nguoi-ham-mo-f1.webp",
+    "confidence": "low",
+    "reason": "Góc khán đài có người giơ khăn cổ động, nhưng thiếu dấu hiệu của đúng trào lưu tấm ảnh may mắn."
+  },
+  "tan-sinh-vien": {
+    "file": "tan-sinh-vien-c1.webp",
+    "confidence": "medium",
+    "reason": "Tranh tân sinh viên đang cười với lời thoại đậu đại học, hợp bối cảnh Việt Nam của lá."
+  },
+  "tat-stream-di-ngu": {
+    "file": "tat-stream-di-ngu-c1.webp",
+    "confidence": "medium",
+    "reason": "Màn hình Stream is ending giống đoạn kết livestream. Dòng chữ vẫn đọc được khi cắt giữa."
+  },
+  "thang-ngot-le-luoi": {
+    "file": "thang-ngot-le-luoi-f1.webp",
+    "confidence": "high",
+    "reason": "Ảnh đen trắng có đúng biểu cảm lè lưỡi của Thắng, mặt và lưỡi nằm gọn trong ô vuông."
+  },
+  "thang-ngot-toc-vang": {
+    "file": "thang-ngot-toc-vang-f1.webp",
+    "confidence": "high",
+    "reason": "Ảnh chế ghép tóc vàng lên chân dung kính tròn của Thắng, sát meme trong dòng lá và vừa khung vuông."
+  },
+  "the-adventurer": {
+    "file": "the-adventurer-1.webp",
+    "confidence": "high",
+    "reason": "Hình sao xanh nhiều lớp và tên The Adventurer đều còn rõ sau khi cắt vuông."
+  },
+  "the-deep-diver": {
+    "file": "the-deep-diver-1.webp",
+    "confidence": "high",
+    "reason": "Hoa tím nhiều lớp trên nền cam và tên The Deep Diver còn rõ khi cắt giữa."
+  },
+  "the-devotee": {
+    "file": "the-devotee-1.webp",
+    "confidence": "high",
+    "reason": "Ngôi sao vàng nhiều lớp cùng tên The Devotee còn nguyên trong phần cắt vuông."
+  },
+  "the-early-adopter": {
+    "file": "the-early-adopter-1.webp",
+    "confidence": "high",
+    "reason": "Hoa vàng tám cánh và tên The Early Adopter rõ trên nền xanh. Mặt sau mới gần giống mẫu The Nomad."
+  },
+  "the-enthusiast": {
+    "file": "the-enthusiast-1.webp",
+    "confidence": "high",
+    "reason": "Kim cương hồng vàng hướng xuống và tên The Enthusiast đều còn rõ khi cắt giữa."
+  },
+  "the-fan-clubber": {
+    "file": "the-fan-clubber-1.webp",
+    "confidence": "high",
+    "reason": "Hình thoi lồng nhau trên nền cam có tên The Fan Clubber, giữ nguyên sau khi cắt giữa."
+  },
+  "the-jukeboxer": {
+    "file": "the-jukeboxer-1.webp",
+    "confidence": "high",
+    "reason": "Các vòm xanh lồng nhau và tên The Jukeboxer còn đủ trong ô vuông."
+  },
+  "the-nomad": {
+    "file": "the-nomad-1.webp",
+    "confidence": "high",
+    "reason": "Ngôi sao nhiều lớp màu vàng hồng và tên The Nomad nằm trong phần cắt vuông, dễ phân biệt với hoa của The Early Adopter."
+  },
+  "the-replayer": {
+    "file": "the-replayer-1.webp",
+    "confidence": "high",
+    "reason": "Hình cỏ bốn lá xanh cam và tên The Replayer còn nguyên sau khi cắt giữa."
+  },
+  "the-specialist": {
+    "file": "the-specialist-1.webp",
+    "confidence": "high",
+    "reason": "Thẻ xanh có hình cánh tím vàng đặc trưng và tên The Specialist, đều vừa khung vuông."
+  },
+  "the-time-traveler": {
+    "file": "the-time-traveler-1.webp",
+    "confidence": "high",
+    "reason": "Kim cương lệch màu xanh tím và tên The Time Traveler cùng nằm trọn trong crop giữa."
+  },
+  "the-voyager": {
+    "file": "the-voyager-1.webp",
+    "confidence": "high",
+    "reason": "Hình hoa cam tím xoáy có tên The Voyager, chữ vẫn nằm trong phần cắt giữa."
+  },
+  "thu-ky-moi-vao-lam": {
+    "file": "thu-ky-moi-vao-lam-c1.webp",
+    "confidence": "medium",
+    "reason": "Cảnh nữ thư ký ngồi trước hồ sơ và hàng người chờ, gợi bối cảnh ngày đầu trong công ty."
+  },
+  "thuat-toan-de-xuat": {
+    "file": "thuat-toan-de-xuat-c1.webp",
+    "confidence": "medium",
+    "reason": "Khung giao diện video dọc có nhân vật Brainrot, đúng ý feed đề xuất dù phần chữ nhỏ."
+  },
+  "thuc-tap-sinh-tap-doan": {
+    "file": "thuc-tap-sinh-tap-doan-c1.webp",
+    "confidence": "medium",
+    "reason": "Hai nhân viên trẻ ở bàn làm việc diễn đạt bối cảnh thực tập. Vừa khung giữ được cả hai.",
+    "crop": "contain"
+  },
+  "thuc-tinh-de": {
+    "file": "thuc-tinh-de-c2.webp",
+    "confidence": "high",
+    "reason": "Cảnh mèo vung búa kèm đúng chữ THỨC TỈNH ĐÊ. Vừa khung giữ hai nhân vật và bỏ được viền lá chế.",
+    "crop": "contain"
+  },
+  "toi-danh-gia-abcxyz-cua-ban": {
+    "file": "toi-danh-gia-abcxyz-cua-ban-c2.webp",
+    "confidence": "medium",
+    "reason": "Cận mặt ACN cười trước micro đỏ, nhận ra được người dẫn series khi cắt vuông."
+  },
+  "toi-danh-gia-abcxyz-cua-ban-hai": {
+    "file": "toi-danh-gia-abcxyz-cua-ban-hai-c1.webp",
+    "confidence": "low",
+    "reason": "Khung tập có ACN cạnh Minecraft, nhưng bản 320×180 khó đọc và không thấy ngữ cảnh phím số hỏng.",
+    "crop": "contain"
+  },
+  "tong-tai-giau-than-phan": {
+    "file": "tong-tai-giau-than-phan-c1.webp",
+    "confidence": "medium",
+    "reason": "Người mặc áo xám nổi giữa nhóm mặc vest, gợi thân phận đối lập của nhân vật trong trope."
+  },
+  "tro-ly-dac-biet": {
+    "file": "tro-ly-dac-biet-c1.webp",
+    "confidence": "medium",
+    "reason": "Poster trợ lý đeo kính, mặc vest và cầm hoa có nhân vật rõ, vừa vặn khi cắt giữa."
+  },
+  "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di": {
+    "file": "troi-lanh-roi-cho-nha-ho-vuong-pha-san-di-c2.webp",
+    "confidence": "high",
+    "reason": "Câu tiếng Trung về nhà họ Vương nổi rõ trên nền vàng đen. Vừa khung giữ trọn cả hai dòng.",
+    "crop": "contain"
+  },
+  "trung-tu": {
+    "file": "trung-tu-c1.webp",
+    "confidence": "high",
+    "reason": "Meme đề Văn THPT 2019 đặt câu hỏi trúng tủ, còn đủ phần đề và tranh trong ô vuông."
+  },
+  "truy-the-hoa-tang-trang": {
+    "file": "truy-the-hoa-tang-trang-c2.webp",
+    "confidence": "low",
+    "reason": "Hai gương mặt cùng trong khung, nhưng ảnh bìa không cho thấy rõ chuyện theo đuổi vợ cũ hay sự hối hận."
+  },
+  "vampire": {
+    "file": "vampire-1.webp",
+    "confidence": "high",
+    "reason": "Hai răng nanh và miệng cười nổi bật rõ, cắt giữa giữ phần nhận diện của thẻ Vampire."
+  }
+}

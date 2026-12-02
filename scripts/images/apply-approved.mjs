@@ -1,121 +1,271 @@
-// Gắn ảnh đã duyệt thành ảnh chính thức.
-// Dùng: node scripts/images/apply-approved.mjs <approved.json> [--out <dir>] [--clean]
-//   approved.json: file "Xuất kết quả" của design/images-review.html: { approved: [{ id, file, crop, ... }], rejected: [id] }
-//   --out   thư mục ghi ảnh (mặc định public/cards). Dùng thư mục tạm để chạy thử.
-//   --clean xoá ảnh ứng viên (_candidates) của các lá đã gắn. Chỉ chạy khi đã duyệt xong hẳn: ảnh vẫn còn trong lịch sử git.
-// Ghi ra: <out>/<id>.webp (vuông, cạnh ≤ 840px, không phóng to, webp q88→70 ≤ ~250KB),
-//         <out>/credits.json (id → nguồn, gộp với lần chạy trước) và <out>/CREDITS.md (sinh lại từ credits.json).
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, unlinkSync, mkdirSync } from 'node:fs';
+// Gắn các đợt duyệt ảnh theo thứ tự truyền vào.
+// Dùng: node scripts/images/apply-approved.mjs <đợt-1.json> [đợt-2.json ...] [--out <dir>] [--clean]
+import {
+  closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync,
+  renameSync, rmdirSync, statSync, unlinkSync, writeFileSync,
+} from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { buildIndex } from './build-index.mjs';
 
-const CAND = resolve(import.meta.dirname, '../../public/cards/_candidates');
-const args = process.argv.slice(2);
-const approvedPath = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--out');
-const OUT = resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : resolve(import.meta.dirname, '../../public/cards'));
-const CLEAN = args.includes('--clean');
-if (!approvedPath) throw new Error('Dùng: node scripts/images/apply-approved.mjs <approved.json> [--out <dir>] [--clean]');
+const OUTPUT = resolve(import.meta.dirname, '../../public/cards');
+const CANDIDATES = join(OUTPUT, '_candidates');
 const SIZE = 840, MAX_BYTES = 250 * 1024;
+const CARD_ID = /^[a-z0-9][a-z0-9-]*$/;
+const FILE = /^[a-z0-9][a-z0-9-]*\.webp$/;
+const SHA256 = /^[a-f0-9]{64}$/;
 
 /** Bộ lọc ffmpeg cắt về ô vuông theo kiểu người duyệt chọn. */
-export function cropFilter(crop) {
+export function cropFilter(crop = 'center') {
   const sq = "'min(iw,ih)':'min(iw,ih)'";
-  const f = {
-    center: `crop=${sq}`,
-    top: `crop=${sq}:(iw-ow)/2:0`,
-    bottom: `crop=${sq}:(iw-ow)/2:ih-oh`,
-    left: `crop=${sq}:0:(ih-oh)/2`,
-    right: `crop=${sq}:iw-ow:(ih-oh)/2`,
-    // làm tròn lên số chẵn: yuv420 làm tròn kích thước xuống, ảnh cạnh lẻ sẽ thành "pad nhỏ hơn ảnh" và lỗi.
+  const filters = {
+    center: 'crop=' + sq,
+    top: 'crop=' + sq + ':(iw-ow)/2:0',
+    bottom: 'crop=' + sq + ':(iw-ow)/2:ih-oh',
+    left: 'crop=' + sq + ':0:(ih-oh)/2',
+    right: 'crop=' + sq + ':iw-ow:(ih-oh)/2',
+    // Chẵn để bộ lọc yuv420 không làm tròn pad xuống dưới kích thước ảnh đầu vào.
     contain: "pad='ceil(max(iw,ih)/2)*2':'ceil(max(iw,ih)/2)*2':(ow-iw)/2:(oh-ih)/2:black",
-  }[crop ?? 'center'];
-  if (!f) throw new Error(`Kiểu crop lạ: ${crop}`);
-  return `${f},scale='min(${SIZE},iw)':'min(${SIZE},ih)':flags=lanczos`;
+  };
+  const mode = crop ?? 'center';
+  if (!Object.hasOwn(filters, mode)) throw new Error('Kiểu crop lạ: ' + mode);
+  return filters[mode] + ",scale='min(" + SIZE + ",iw)':'min(" + SIZE + ",ih)':flags=lanczos";
 }
-console.assert(cropFilter('top').startsWith('crop='), 'crop top');
-console.assert(cropFilter('contain').startsWith('pad='), 'contain');
 
 function toSquareWebp(src, dst, crop) {
+  const filter = cropFilter(crop);
   for (const q of [88, 84, 80, 75, 70]) {
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', cropFilter(crop),
-      '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', dst]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-frames:v', '1', '-vf', filter,
+      '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', dst], { windowsHide: true });
     if (statSync(dst).size <= MAX_BYTES) return q;
   }
   return 70;
 }
 
-// Gộp manifest giống trang duyệt để lấy thông tin nguồn.
-const byId = new Map();
-for (const f of readdirSync(CAND).filter((f) => /^manifest.*\.json$/.test(f)).sort()) {
-  try { for (const e of JSON.parse(readFileSync(join(CAND, f), 'utf8')).cards ?? []) byId.set(e.id, e); }
-  catch { console.warn(`bỏ qua ${f}: JSON hỏng`); }
+function readBatches(paths) {
+  if (!paths.length) throw new Error('Cần ít nhất một file kết quả duyệt.');
+  return paths.map((path) => {
+    const input = JSON.parse(readFileSync(path, 'utf8'));
+    if (!Array.isArray(input?.approved) || !Array.isArray(input.rejected ?? [])) {
+      throw new Error(path + ' phải có mảng approved và mảng rejected (nếu có).');
+    }
+    return { approved: input.approved, rejected: input.rejected ?? [] };
+  });
 }
 
-const input = JSON.parse(readFileSync(approvedPath, 'utf8'));
-if (!Array.isArray(input.approved)) throw new Error('approved.json thiếu mảng "approved"');
-mkdirSync(OUT, { recursive: true });
-const creditsPath = join(OUT, 'credits.json');
-const credits = existsSync(creditsPath) ? JSON.parse(readFileSync(creditsPath, 'utf8')) : {};
-const done = [], problems = [];
+function loadManifests(dir) {
+  const byId = new Map();
+  for (const file of readdirSync(dir).filter((f) => /^manifest.*\.json$/.test(f)).sort()) {
+    let cards;
+    try { cards = JSON.parse(readFileSync(join(dir, file), 'utf8')).cards ?? []; }
+    catch { console.warn('Bỏ qua ' + file + ' vì JSON hỏng.'); continue; }
+    for (const e of cards) {
+      const sources = byId.get(e.id)?.sources ?? new Map();
+      for (const c of e.candidates ?? []) sources.set(c.file, c);
+      byId.set(e.id, { ...e, sources });
+    }
+  }
+  return byId;
+}
 
-for (const a of input.approved) {
-  // approved.json là file người dùng gửi lại: kiểm tra tên trước khi đụng tới đĩa.
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(a.id ?? '') || !/^[a-z0-9][a-z0-9-]*\.webp$/.test(a.file ?? '')) { problems.push(`${a.id}: id/file không hợp lệ`); continue; }
-  const src = join(CAND, a.file);
-  if (!existsSync(src)) { problems.push(`${a.id}: thiếu ${a.file}`); continue; }
-  const e = byId.get(a.id);
-  const cand = e?.candidates?.find((c) => c.file === a.file);
+function readMap(path) {
+  if (!existsSync(path)) return new Map();
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Dữ liệu không hợp lệ ở ' + path);
+  return new Map(Object.entries(data));
+}
+
+function creditsMarkdown(credits) {
+  const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  const link = (u, t) => (u && /^https?:\/\//.test(u) ? '[' + t + '](' + u + ')' : '');
+  const rows = [...credits].sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => {
+    const links = [link(c.url, 'ảnh'), link(c.page, 'trang'), link(c.context, 'ngữ cảnh')].filter(Boolean).join(' · ');
+    return '| ' + [md(c.code), md(c.name), md(c.meme), links, md(c.license) || 'chưa rõ'].join(' | ') + ' |';
+  });
+  return [
+    '# Nguồn ảnh lá bài', '',
+    'Ảnh meme dùng cho dự án phi lợi nhuận, mã nguồn mở. Bản quyền thuộc về tác giả và chủ sở hữu gốc.',
+    'Nếu bạn là chủ sở hữu và muốn gỡ ảnh, hãy mở issue trên GitHub.', '',
+    'Sinh tự động bởi `scripts/images/apply-approved.mjs` từ `credits.json`. ' + rows.length + ' lá.', '',
+    '| Mã | Lá | Meme gốc | Nguồn | Giấy phép |', '|---|---|---|---|---|', ...rows, '',
+  ].join('\n');
+}
+
+/** Thay thế từng file bằng rename cùng ổ đĩa, giữ bản cũ để khôi phục nếu một lần ghi thất bại. */
+function install(writes, stage) {
+  const moved = [];
   try {
-    const q = toSquareWebp(src, join(OUT, `${a.id}.webp`), a.crop);
-    credits[a.id] = {
-      name: e?.name ?? a.name ?? a.id, code: e?.code ?? a.code ?? null, meme: e?.meme ?? null,
-      url: cand?.url ?? a.url ?? null, page: cand?.page ?? a.page ?? null, context: cand?.context ?? null,
-      license: cand?.license ?? a.license ?? null, crop: a.crop ?? 'center', quality: q,
-    };
-    done.push(a.id);
+    for (const [src, dest] of writes) {
+      const backup = existsSync(dest) ? join(stage, 'backup-' + moved.length) : null;
+      if (backup) copyFileSync(dest, backup);
+      renameSync(src, dest);
+      moved.push({ dest, backup });
+    }
+  } catch (error) {
+    const cleanupErrors = [];
+    for (const { dest, backup } of moved.reverse()) {
+      try { backup ? renameSync(backup, dest) : unlinkSync(dest); }
+      catch (err) { cleanupErrors.push(err); }
+    }
+    if (cleanupErrors.length) {
+      throw Object.assign(new AggregateError([error, ...cleanupErrors], 'Khôi phục chưa xong. Bản sao tạm ở ' + stage), { keepStage: true });
+    }
+    throw error;
+  }
+}
+
+function applyBatches(batches, options, stage) {
+  const { out, candidatesDir, clean } = options;
+  const manifests = loadManifests(candidatesDir);
+  const credits = readMap(join(out, 'credits.json'));
+  const rejected = readMap(join(out, 'rejected.json'));
+  const staged = new Map();
+  const done = new Set(), problems = [], skipped = [];
+  let installed = 0, rejectionChanges = 0;
+
+  for (const batch of batches) {
+    for (const a of batch.approved) {
+      const { id, file, crop, replaceIfSha256 } = a ?? {};
+      if (typeof id !== 'string' || !CARD_ID.test(id) || typeof file !== 'string' || !FILE.test(file) ||
+          (replaceIfSha256 !== undefined && (typeof replaceIfSha256 !== 'string' || !SHA256.test(replaceIfSha256)))) {
+        problems.push((id ?? '?') + ' · id, file hoặc mã kiểm ảnh không hợp lệ.');
+        continue;
+      }
+      const dest = join(out, id + '.webp');
+      const current = staged.get(dest) ?? dest;
+      const existing = existsSync(current);
+      const canWrite = replaceIfSha256
+        ? existing && createHash('sha256').update(readFileSync(current)).digest('hex') === replaceIfSha256
+        : !existing;
+      if (!canWrite) {
+        skipped.push(id);
+        continue;
+      }
+      const e = manifests.get(id), cand = e?.sources.get(file);
+      const src = join(candidatesDir, file);
+      if (!cand || !existsSync(src)) {
+        problems.push(id + ' · thiếu ứng viên của lá này (' + file + ').');
+        continue;
+      }
+      const tmp = join(stage, 'image-' + installed + '.webp');
+      try {
+        const q = toSquareWebp(src, tmp, crop);
+        staged.set(dest, tmp);
+        credits.set(id, {
+          name: e.name ?? a.name ?? id, code: e.code ?? a.code ?? null, meme: e.meme ?? null,
+          url: cand.url ?? a.url ?? null, page: cand.page ?? a.page ?? null, context: cand.context ?? null,
+          license: cand.license ?? a.license ?? null, crop: crop ?? 'center', quality: q,
+        });
+        rejected.delete(id);
+        done.add(id);
+        installed++;
+      } catch (err) {
+        problems.push(id + ' · ' + String(err.message).split(/\r?\n/)[0]);
+      }
+    }
+
+    for (const item of batch.rejected) {
+      const id = typeof item === 'string' ? item : item?.id;
+      if (typeof id !== 'string' || !CARD_ID.test(id)) {
+        problems.push('Lá loại có id không hợp lệ.');
+        continue;
+      }
+      const dest = join(out, id + '.webp');
+      if (staged.has(dest) || existsSync(dest)) {
+        skipped.push(id);
+        continue;
+      }
+      const e = manifests.get(id);
+      const files = typeof item === 'string' ? (e?.candidates ?? []).map((c) => c.file) : item.files;
+      if (!Array.isArray(files) || files.some((f) => typeof f !== 'string' || !FILE.test(f) || !e?.sources.has(f))) {
+        problems.push(id + ' · danh sách ảnh đã loại không hợp lệ.');
+        continue;
+      }
+      const before = rejected.get(id) ?? [];
+      const after = [...new Set([...before, ...files])];
+      if (after.length !== before.length) {
+        rejected.set(id, after);
+        rejectionChanges++;
+      }
+    }
+  }
+
+  let cleaned = 0;
+  if (staged.size || rejectionChanges) {
+    const metadata = [
+      ['credits.json', JSON.stringify(Object.fromEntries(credits), null, 1)],
+      ['rejected.json', JSON.stringify(Object.fromEntries(rejected), null, 1)],
+      ['CREDITS.md', creditsMarkdown(credits)],
+    ];
+    const writes = Array.from(staged, ([dest, src]) => [src, dest]);
+    for (const [file, content] of metadata) {
+      const tmp = join(stage, file);
+      writeFileSync(tmp, content);
+      writes.push([tmp, join(out, file)]);
+    }
+    install(writes, stage);
+    if (clean) {
+      for (const id of done) for (const { file } of manifests.get(id).candidates ?? []) {
+        const src = join(candidatesDir, file);
+        if (FILE.test(file) && existsSync(src)) { unlinkSync(src); cleaned++; }
+      }
+    }
+    if (out === OUTPUT && candidatesDir === CANDIDATES) buildIndex();
+  }
+  return { done: [...done], installed, rejectionChanges, skipped, cleaned, problems };
+}
+
+export function applyApproved(paths, { out = OUTPUT, candidatesDir = CANDIDATES, clean = false } = {}) {
+  const batches = readBatches(paths);
+  out = resolve(out);
+  mkdirSync(out, { recursive: true });
+  const lock = join(out, '.apply-approved.lock');
+  let fd;
+  try { fd = openSync(lock, 'wx'); }
+  catch (err) {
+    if (err.code === 'EEXIST') throw new Error('Một lượt gắn ảnh khác đang dùng ' + out + '. Thử lại sau khi lượt đó hoàn tất.');
+    throw err;
+  }
+  let stage, keepStage = false;
+  try {
+    stage = mkdtempSync(join(out, '.apply-approved-'));
+    return applyBatches(batches, { out, candidatesDir: resolve(candidatesDir), clean }, stage);
   } catch (err) {
-    try { unlinkSync(join(OUT, `${a.id}.webp`)); } catch { /* chưa có file */ } // không để lại file rỗng/hỏng
-    problems.push(`${a.id}: ${String(err.message).split(/\r?\n/)[0]}`);
+    keepStage = !!err.keepStage;
+    throw err;
+  } finally {
+    try {
+      if (stage && !keepStage) {
+        for (const file of readdirSync(stage)) unlinkSync(join(stage, file));
+        rmdirSync(stage);
+      }
+    } finally {
+      closeSync(fd);
+      unlinkSync(lock);
+    }
   }
 }
 
-writeFileSync(creditsPath, JSON.stringify(credits, null, 1));
-// Lá bị loại: ghi lại mọi ảnh ứng viên lúc loại, để build-index không đưa chúng vào game; ảnh thêm sau vẫn được dùng.
-const rejPath = join(OUT, 'rejected.json');
-const rejected = existsSync(rejPath) ? JSON.parse(readFileSync(rejPath, 'utf8')) : {};
-for (const id of input.rejected ?? []) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) continue;
-  rejected[id] = [...new Set([...(rejected[id] ?? []), ...(byId.get(id)?.candidates ?? []).map((c) => c.file)])];
-}
-for (const id of done) delete rejected[id]; // lá đã gắn ảnh thì không còn là bị loại
-writeFileSync(rejPath, JSON.stringify(rejected, null, 1));
-const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
-const link = (u, t) => (u && /^https?:\/\//.test(u) ? `[${t}](${u})` : '');
-const rows = Object.entries(credits).sort(([a], [b]) => a.localeCompare(b)).map(([id, c]) =>
-  `| ${md(c.code)} | ${md(c.name)} | ${md(c.meme)} | ${[link(c.url, 'ảnh'), link(c.page, 'trang'), link(c.context, 'ngữ cảnh')].filter(Boolean).join(' · ')} | ${md(c.license) || 'chưa rõ'} |`);
-writeFileSync(join(OUT, 'CREDITS.md'), `# Nguồn ảnh lá bài
-
-Ảnh meme dùng cho dự án phi lợi nhuận, mã nguồn mở. Bản quyền thuộc về tác giả và chủ sở hữu gốc.
-Nếu bạn là chủ sở hữu và muốn gỡ ảnh, hãy mở issue trên GitHub.
-
-Sinh tự động bởi \`scripts/images/apply-approved.mjs\` từ \`credits.json\`. ${rows.length} lá.
-
-| Mã | Lá | Meme gốc | Nguồn | Giấy phép |
-|---|---|---|---|---|
-${rows.join('\n')}
-`);
-
-if (CLEAN) {
-  let n = 0;
-  for (const id of done) for (const c of byId.get(id)?.candidates ?? []) {
-    const p = join(CAND, c.file);
-    if (/^[a-z0-9][a-z0-9-]*\.webp$/.test(c.file) && existsSync(p)) { unlinkSync(p); n++; }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const paths = [], options = {};
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--out') {
+      const dir = args[++i];
+      if (!dir || dir.startsWith('--')) throw new Error('Thiếu thư mục sau --out.');
+      options.out = dir;
+    } else if (args[i] === '--clean') options.clean = true;
+    else if (args[i].startsWith('--')) throw new Error('Tham số lạ: ' + args[i]);
+    else paths.push(args[i]);
   }
-  console.log(`--clean: đã xoá ${n} ảnh ứng viên của ${done.length} lá đã gắn.`);
+  const result = applyApproved(paths, options);
+  console.log('Đã gắn ' + result.done.length + ' lá từ ' + paths.length + ' đợt. Cập nhật loại ảnh cho ' + result.rejectionChanges + ' lượt.');
+  if (result.skipped.length) console.log('Bỏ qua ' + result.skipped.length + ' quyết định đã áp dụng hoặc ảnh chính thức đã đổi.');
+  if (options.clean) console.log('Đã dọn ' + result.cleaned + ' ảnh ứng viên.');
+  if (result.problems.length) {
+    console.error('Lỗi (' + result.problems.length + '):\n  ' + result.problems.join('\n  '));
+    process.exitCode = 1;
+  }
 }
-if (OUT === resolve(import.meta.dirname, '../../public/cards')) buildIndex();
-
-console.log(`Đã gắn ${done.length}/${input.approved.length} lá vào ${OUT}.`);
-if (problems.length) console.log(`Lỗi (${problems.length}):\n  ` + problems.join('\n  '));
-if (input.rejected?.length) console.log(`Lá bị loại cần tìm ảnh khác (${input.rejected.length}): ${input.rejected.join(', ')}`);
