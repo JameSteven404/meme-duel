@@ -1,8 +1,5 @@
 // AUDIT §1 Lượt và pha; §11 giới hạn tay.
-// Import createGame từ setup.ts, không qua src/engine/index.ts: nạp index trước apply.ts thì legal.ts gặp vòng import
-// (`own is not a function`), xem BUGS.md B-12.
-import { legalActions } from '../../src/engine/legal';
-import { createGame } from '../../src/engine/setup';
+import { createGame, legalActions } from '../../src/engine';
 import { scenario, uid } from '../helpers/scenario';
 import { act, DB, FILLERS, fillerDeck, next, pass, pick } from './_util';
 
@@ -17,14 +14,15 @@ test('§1.1 người đi trước không bốc ở lượt 1, người đi sau b
 });
 
 // [PR]: lượt nào cũng có Draw Phase → Standby Phase → Main Phase 1; lượt 1 chỉ bỏ việc bốc. [MD] lượt 1 vẫn qua "Standby Phase".
-it.fails('§1.2 lượt 1 vẫn có Standby Phase (hiệu ứng "trong Standby Phase" dùng được ở lượt 1)', () => {
+test('§1.2 lượt 1 vẫn có Standby Phase (hiệu ứng "trong Standby Phase" dùng được ở lượt 1)', () => {
   const s = createGame({ decks: [fillerDeck(), fillerDeck()], seed: 7, db });
-  expect(s.phase === 'draw' || s.phase === 'standby' || s.log.some(l => l.includes('Chuẩn bị'))).toBe(true);
+  expect([s.phase, next(s).phase, next(next(s)).phase]).toEqual(['draw', 'standby', 'main1']);
+  expect(legalActions(next(next(s)), 0)).toContainEqual({ type: 'nextPhase' });
 });
 
 // [PR] "Battle Phase … the player who goes first cannot conduct their Battle Phase on their first turn";
 // [PR] Main Phase 2 "If you do not conduct your Battle Phase, you skip Main Phase 2"; [MD] lượt 1: Main 1 → End.
-it.fails('§1.3 lượt 1 không có Battle Phase nên cũng không có Main Phase 2: Main 1 → End', () => {
+test('§1.3 lượt 1 không có Battle Phase nên cũng không có Main Phase 2: Main 1 → End', () => {
   const s = next(scenario({ db: DB, turn: 1, phase: 'main1' }));
   expect(s.phase).toBe('end');
 });
@@ -43,7 +41,7 @@ test('§1.4 từ Main Phase 1 (lượt ≥ 2) có cách đi thẳng tới End Ph
 });
 
 // [PR] Battle Phase gồm Start Step → Battle Step → Damage Step → End Step; [YP] End Step.
-it.fails('§1.5 Battle Phase có End Step trước khi sang Main Phase 2', () => {
+test('§1.5 Battle Phase có End Step trước khi sang Main Phase 2', () => {
   let s = scenario({ db: DB, turn: 3, phase: 'battle' });
   s.battleStep = 'battle';
   s = next(s);

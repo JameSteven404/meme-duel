@@ -1,9 +1,10 @@
 // AUDIT §5 Chain, §6 loại hiệu ứng, §7 Phép/Bẫy.
 import { canActivate } from '../../src/engine/activate';
+import { moveCard } from '../../src/engine/zones';
 import { IllegalActionError } from '../../src/engine/apply';
 import { CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
-import { act, activate, DB, lp, pass, passAll, pick } from './_util';
+import { act, activate, DB, lp, next, pass, passAll, pick } from './_util';
 
 const main = (spec: Parameters<typeof scenario>[0]) => scenario({ db: DB, turn: 3, phase: 'main1', ...spec });
 
@@ -123,15 +124,19 @@ test('§7.5 Phép Duy trì ở lại sân, Phép thường vào mộ', () => {
 });
 
 // [PR] Equip Spell: chọn 1 quái ngửa lúc kích hoạt, ở lại sân gắn với quái đó; quái rời sân (hoặc úp) thì Phép Trang bị bị phá.
-it.fails('§7.6 Phép Trang bị: quái được trang bị rời sân → Phép Trang bị bị phá', () => {
+test('§7.6 Phép Trang bị: quái được trang bị rời sân → Phép Trang bị bị phá', () => {
   let s = main({ p0: { hand: ['r-equip', 'r-destroy-quick'], mmz: [{ id: 'vo-tri' }] }, p1: { mmz: [{ id: 'thi' }], stz: [{ id: 'r-destroy-trap', set: true, setTurn: 1 }] } });
   const [e, m] = [uid(s, 0, 'hand', 0), uid(s, 0, 'mmz')];
   s = activate(s, 0, e);
   s = pick(s, 0, m);
   s = passAll(s);
   expect([s.cards[e].zone, s.cards[e].equippedTo]).toEqual(['stz', m]);
-  s.priority = null;
-  s = activate(s, 1, uid(s, 1, 'stz')); // không phải lượt P1: dựng tay cho gọn
+  const faceDown = structuredClone(s);
+  const lost = moveCard(faceDown, m, 'mmz', { faceUp: false, index: 1 });
+  expect(lost).toContainEqual(expect.objectContaining({ type: 'destroyed', card: e }));
+  expect(faceDown.cards[m].mods).toHaveLength(0);
+  s = next(s); // xin đổi pha: P1 có quyền dùng bẫy
+  s = activate(s, 1, uid(s, 1, 'stz'));
   s = pick(s, 1, m);
   s = passAll(s);
   expect(s.cards[e].zone).toBe('gy');
@@ -155,11 +160,14 @@ test('§6.2 Quick Effect dùng được ở lượt đối thủ; quái úp thì
 });
 
 // [PR] Discard: "bỏ 1 lá" (không ghi ngẫu nhiên) thì người bỏ tự chọn lá.
-it.fails('§6.3 hiệu ứng "bỏ 1 lá" cho người chơi chọn lá nào', () => {
+test('§6.3 hiệu ứng "bỏ 1 lá" cho người chơi chọn lá nào', () => {
   let s = main({ p0: { hand: ['r-discard', 'vo-tri', 'thi'] } });
   s = activate(s, 0, uid(s, 0, 'hand', 0));
   s = passAll(s);
   expect(s.prompt).toMatchObject({ player: 0, min: 1, max: 1 });
+  const chosen = s.players[0].hand[0];
+  s = pick(s, 0, chosen);
+  expect([s.cards[chosen].zone, s.chain.length, s.phase]).toEqual(['gy', 0, 'main1']);
 });
 
 // [PR] Targeting / [YP] Target: chỉ hiệu ứng ghi "chọn mục tiêu" mới chọn lúc kích hoạt. "Bốc 2 lá, rồi bỏ 1 lá" chọn lá bỏ lúc resolve,

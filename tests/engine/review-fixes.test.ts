@@ -43,6 +43,8 @@ test('cost lấy mất mục tiêu cuối cùng: link bị huỷ, lá vào mộ,
   const sp = uid(s, 0, 'hand');
   expect(canActivate(s, 0, sp, 0)).toBe(true);
   s = activate(s, 0, sp);
+  expect(s.prompt?.kind).toBe('cost');
+  s = pick(s, 0, uid(s, 0, 'hand'));
   expect([s.chain, s.prompt]).toEqual([[], null]);
   expect(s.cards[sp].zone).toBe('gy');
   expect(legalActions(s, 0).length).toBeGreaterThan(0);

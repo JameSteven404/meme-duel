@@ -148,10 +148,12 @@ test('(RF5) P1 bounce mục tiêu khi bị tuyên bố tấn công → prompt re
 });
 
 test('quái úp bị tấn công → lật ở Damage Step trước khi tính, flip resolve sau damage calc', () => {
-  let s = bs({ p0: { mmz: [{ id: 'vo-tri' }], hand: ['block'] }, p1: { mmz: [{ id: 'test-flip', faceDown: true }] } });
+  let s = bs({ p0: { mmz: [{ id: 'vo-tri' }], hand: ['dinh-noc'] }, p1: { mmz: [{ id: 'test-flip', faceDown: true }] } });
   const [a, f] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')];
   s = attack(s, a, f);
-  // Lá Block có mục tiêu sau khi quái lật ngửa.
+  s = act(s, 0, { type: 'pass' });
+  expect([s.damageStep, s.cards[f].faceUp]).toEqual(['start', false]);
+  s = act(s, 0, { type: 'pass' });
   expect([s.battleStep, s.damageStep]).toEqual(['damage', 'beforeCalc']);
   expect(s.prompt).toMatchObject({ kind: 'priority', player: 0 });
   expect(s.cards[f].faceUp).toBe(true);
@@ -178,7 +180,7 @@ test('trong Damage Step chỉ kích hoạt được bẫy Phản và hiệu ứn
   s.damageStep = 'beforeCalc';
   expect(canActivate(s, 1, h, 0)).toBe(false);
   s.priority = 0;
-  expect(canActivate(s, 0, uid(s, 0, 'hand'), 0)).toBe(true); // negateEffect được phép
+  expect(canActivate(s, 0, uid(s, 0, 'hand'), 0)).toBe(false); // Block chỉ vô hiệu hiệu ứng, không vô hiệu kích hoạt
 });
 
 test('to-be-continued: đòn trực tiếp sẽ làm LP về 0 → bẫy kích hoạt, Battle Phase kết thúc', () => {

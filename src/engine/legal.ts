@@ -16,8 +16,6 @@ const MAX_COMBOS = 50;
 /** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
 const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
 
-const own: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: zones nằm trong vòng import với link
-
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
     liveEffectIndices(s, c.uid).flatMap(i => (canActivate(s, p, c.uid, i) ? [{ type: 'activate' as const, uid: c.uid, effectIndex: i }] : [])));
@@ -46,7 +44,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   const out: Action[] = [...activations(s, p)];
   const pl = s.players[p];
   if (s.phase === 'main1' || s.phase === 'main2') {
-    const field = own(s, p);
+    const field = monstersOf(s, p);
     for (const u of pl.hand) {
       const def = defOf(s, u);
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
@@ -74,8 +72,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   }
   if (s.phase === 'battle' && s.turn !== 1 && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
     const opp = (1 - p) as PlayerId;
-    const targets: (number | null)[] = own(s, opp).length ? attackTargets(s, p) : [null];
-    for (const u of own(s, p)) {
+    const targets: (number | null)[] = monstersOf(s, opp).length ? attackTargets(s, p) : [null];
+    for (const u of monstersOf(s, p)) {
       const c = s.cards[u];
       if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn > 0 || hasStatic(s, u, 'cannotAttack')) continue;
       for (const target of targets) out.push({ type: 'attack', attacker: u, target });

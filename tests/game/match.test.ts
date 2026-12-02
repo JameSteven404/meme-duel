@@ -103,6 +103,7 @@ describe('bot đấu bot', () => {
 describe('stats và simulate', () => {
   test('MatchView.stats có ATK/DEF của quái ngửa trên sân', () => {
     const m = [1, 2, 3, 4, 5, 6].map(seed => createMatch({ decks: [deck('ca-khia'), deck('toang')], seed, players: [{ kind: 'local' }, { kind: 'remote' }] }))
+      .map(x => { x.submit(0, { type: 'nextPhase' }); x.submit(0, { type: 'nextPhase' }); return x; })
       .find(x => x.viewOf(0).actions.some(a => a.type === 'normalSummon'))!;
     const sum = m.viewOf(0).actions.find(a => a.type === 'normalSummon')!;
     m.submit(0, sum);

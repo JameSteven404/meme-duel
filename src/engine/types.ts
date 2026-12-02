@@ -53,6 +53,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   targetSeqs: number[];
   /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
   targetsChosen?: true;
+  equipSeq?: number;
   negated: boolean; eventCard?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
@@ -102,7 +103,7 @@ export interface GameState {
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; cleanup: { uid: number; seq: number; destroy?: true }[] };
 }
 
-export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[] }
+export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[]; discards?: Partial<Record<PlayerId, number[]>> }
 
 export type Action =
   | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }

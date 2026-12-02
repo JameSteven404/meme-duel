@@ -117,6 +117,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
   s.prompt = null;
   switch (pr.kind) {
     case 'discard': {
+      if (s.resolving) {
+        const pick = (s.resolving.pick ??= {});
+        (pick.discards ??= {})[p] = choice;
+        return resumeChain(s);
+      }
       const events = choice.flatMap(u => moveCard(s, u, 'gy'));
       s.log.push(`Người chơi ${p + 1} bỏ ${choice.length} lá.`);
       return [...events, ...advancePhase(s)];

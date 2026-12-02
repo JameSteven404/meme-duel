@@ -13,10 +13,10 @@ const emptyPlayer = (): PlayerState => ({
   pendulumSummonsThisTurn: 0,
 });
 
-/** State trống ở main1 lượt 1; createGame và helper scenario của test đều dựng từ đây. */
+/** State trống ở Draw Phase lượt 1; createGame và helper scenario của test đều dựng từ đây. */
 export function emptyGame(db: Record<string, CardDef>, seed: number): GameState {
   return {
-    seed, rng: seed, db, turn: 1, turnPlayer: 0, phase: 'main1', battleStep: null, damageStep: null,
+    seed, rng: seed, db, turn: 1, turnPlayer: 0, phase: 'draw', battleStep: null, damageStep: null,
     players: [emptyPlayer(), emptyPlayer()], emz: [null, null], cards: {}, nextUid: 1, chain: [], priority: null,
     passes: 0, pendingTriggers: [], prompt: null, attack: null, winner: null, drewFromEmpty: [false, false],
     log: [], eventsThisStep: [], pendingSummon: null,
@@ -66,6 +66,6 @@ export function createGame(input: { decks: [DeckList, DeckList]; seed: number; d
     s.players[p].extra = decks[p].extra.map(id => newCard(s, id, p, 'extra', false));
   }
   for (const p of [0, 1] as const) drawCards(s, p, 5);
-  s.log.push(`Bắt đầu ván. Người chơi ${s.turnPlayer + 1} đi trước.`);
+  s.log.push(`Bắt đầu ván. Người chơi ${s.turnPlayer + 1} đi trước.`, 'Pha Rút bài.');
   return s;
 }

@@ -4,11 +4,9 @@ import { scenario, uid } from '../helpers/scenario';
 
 const next = (s: GameState, p: PlayerId = s.turnPlayer) => applyAction(s, p, { type: 'nextPhase' }).state;
 
-test('lượt 1: main1 → main2 bỏ qua battle; lượt 2 có battle', () => {
+test('lượt 1: main1 → end bỏ qua battle và main2; lượt 2 có battle', () => {
   let s = scenario({ p1: { deck: ['vo-tri'] } });
   s = next(s);
-  expect(s.phase).toBe('main2');
-  s = next(s); // end
   expect(s.phase).toBe('end');
   s = next(s); // sang lượt 2, draw
   expect([s.turn, s.turnPlayer, s.phase]).toEqual([2, 1, 'draw']);

@@ -12,7 +12,7 @@ test('createGame: 5 lá trên tay, 35 trong bộ, lượt 1 main1, LP 8000, tấ
   for (const p of s.players) {
     expect(p.hand).toHaveLength(5); expect(p.deck).toHaveLength(35); expect(p.lp).toBe(8000);
   }
-  expect(s.turn).toBe(1); expect(s.phase).toBe('main1'); expect(s.turnPlayer).toBe(0);
+  expect(s.turn).toBe(1); expect(s.phase).toBe('draw'); expect(s.turnPlayer).toBe(0);
   const t = createGame({ decks: [deck(), deck()], seed: 123, db });
   const names = (g: typeof s) => g.players[0].hand.map(u => g.cards[u].defId);
   expect(names(t)).toEqual(names(s));

@@ -70,6 +70,8 @@ test('§3.3 quái đã tấn công không đổi thế được ở Main Phase 2
   const a = uid(s, 0, 'mmz');
   s = act(s, 0, { type: 'attack', attacker: a, target: null });
   s = next(s);
+  expect(s.battleStep).toBe('end');
+  s = next(s);
   expect(s.phase).toBe('main2');
   expect(() => act(s, 0, { type: 'changePosition', uid: a })).toThrow(IllegalActionError);
 });

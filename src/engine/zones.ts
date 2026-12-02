@@ -74,6 +74,16 @@ export function moveCard(
     if (to === 'emz') slot(s.emz, opts.index, to);
     else if (to !== 'field') slot(s.players[p][to], opts.index, to, locked);
   }
+  if ((from === 'mmz' || from === 'emz') && (!(to === 'mmz' || to === 'emz') || opts.faceUp === false)) {
+    for (const equip of Object.values(s.cards).filter(card => card.equippedTo === uid)) {
+      events.push({ type: 'destroyed', card: equip.uid, from: equip.zone, player: equip.controller }, ...moveCard(s, equip.uid, 'gy'));
+    }
+  }
+  if (c.equippedTo !== null && (to !== 'stz' || opts.faceUp === false)) {
+    const host = s.cards[c.equippedTo];
+    if (host) host.mods = host.mods.filter(m => m.source !== uid);
+    c.equippedTo = null;
+  }
   detach(s, uid);
   if (isField(from) && !isField(to)) {
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).

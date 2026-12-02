@@ -6,9 +6,15 @@ const NAMES: Record<Phase, string> = {
   draw: 'Rút bài', standby: 'Chuẩn bị', main1: 'Chính 1', battle: 'Chiến đấu', main2: 'Chính 2', end: 'Kết thúc',
 };
 
+/** Đích của nextPhase, kể cả End Step (vẫn trong Battle Phase). */
+export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'>, to?: 'end'): Phase {
+  if (s.phase === 'main1' && (s.turn === 1 || to === 'end')) return 'end';
+  if (s.phase === 'battle' && s.battleStep !== 'end') return 'battle';
+  return ORDER[(ORDER.indexOf(s.phase) + 1) % ORDER.length];
+}
+
 /** Đi sang pha kế tiếp. Rời End Phase khi tay > 6 thì tạo prompt discard và đứng yên; respond xong gọi lại hàm này. */
 export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
-  if (s.phase === 'main1' && to === 'end') return enter(s, 'end');
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
     const hand = s.players[tp].hand;
@@ -21,8 +27,11 @@ export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
     }
     return startTurn(s);
   }
-  let next = ORDER[ORDER.indexOf(s.phase) + 1];
-  if (next === 'battle' && s.turn === 1) next = 'main2'; // lượt 1 không có Battle Phase
+  const next = phaseAfter(s, to);
+  if (next === 'battle' && s.phase === 'battle') {
+    s.battleStep = 'end';
+    return [];
+  }
   return enter(s, next);
 }
 

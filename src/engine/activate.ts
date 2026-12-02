@@ -39,9 +39,12 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
 }
 
 /** Mục tiêu chọn lúc kích hoạt: target của hiệu ứng, hoặc action đầu tiên có target 'chosen' kèm filter (theo mode). */
-function targetSpec(eff: EffectDef, mode?: number): TargetSpec | undefined {
+function targetSpec(eff: EffectDef, mode: number | undefined, def: CardDef): TargetSpec | undefined {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
   const t = eff.target ?? acts.find(a => !a.chooseOnResolve && a.target?.select === 'chosen' && a.target.filter)?.target;
+  if (def.subtype === 'equip' && eff.type === 'activate') {
+    return { select: 'chosen', count: 1, filter: { zone: ['mmz', 'emz'], ...t?.filter, kind: 'monster', faceUp: true } };
+  }
   return t?.select === 'chosen' ? t : undefined;
 }
 
@@ -52,7 +55,13 @@ const summons = (eff: EffectDef, mode?: number): boolean =>
 const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
 
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
-const costSpec = (eff: EffectDef): TargetSpec | undefined => eff.cost?.find(a => a.target?.select === 'chosen')?.target;
+function costSpec(eff: EffectDef): TargetSpec | undefined {
+  for (const a of eff.cost ?? []) {
+    if (a.target?.select === 'chosen') return a.target;
+    if (a.type === 'discard' && !a.target)
+      return { select: 'chosen', count: typeof a.amount === 'number' ? a.amount : a.count ?? 1, filter: { side: 'self', zone: 'hand' } };
+  }
+}
 
 /** Số nguyên liệu cost detachMaterial cần tháo khi phải hỏi chọn (lá có nhiều hơn số đó), không thì undefined. */
 function detachChoice(s: GameState, uid: number, eff: EffectDef): number | undefined {
@@ -76,11 +85,11 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   const cost = costSpec(eff);
   if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
-    const t = targetSpec(eff, m);
+    const t = targetSpec(eff, m, defOf(s, uid));
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
-      if (!acts.some(a => a.type === 'negate' || (beforeCalc && (STAT_CHANGES.includes(a.type) || a.type === 'negateEffect')))) return false;
+      if (!acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
@@ -167,7 +176,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
   events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: activationEvent(s, uid), player: p, card: uid, from });
-  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
+  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), ...(def.subtype === 'equip' && { equipSeq: c.moveSeq }), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
   continueActivation(s);
   return events;
 }
@@ -214,7 +223,7 @@ export function continueActivation(s: GameState): void {
     const modes = modeOptions(s, p, link.uid, eff);
     return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);
   }
-  const t = targetSpec(eff, link.mode);
+  const t = targetSpec(eff, link.mode, defOf(s, link.uid));
   if (t && !link.targetsChosen) return choose('target', t);
   if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);

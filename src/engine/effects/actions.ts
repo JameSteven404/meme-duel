@@ -137,9 +137,21 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         for (const u of s.players[p].deck.slice(0, amount())) events.push(...moveCard(s, u, 'gy'));
       break;
     case 'discard': {
-      for (const p of sides(ctx, a.side, 'self')) {
-        // shortcut: không có target thì bỏ các lá cuối tay; Task 7 thay bằng prompt 'discard' cho người chơi chọn.
-        const list = a.target ? targets.filter(u => s.cards[u].zone === 'hand') : s.players[p].hand.slice(-amount());
+      const players = sides(ctx, a.side, 'self');
+      const discards = s.resolving?.pick?.discards;
+      if (!a.target && s.resolving) {
+        for (const p of players) {
+          const hand = s.players[p].hand;
+          const n = Math.min(hand.length, amount());
+          if (n > 0 && !discards?.[p]) {
+            s.prompt = { id: s.nextUid++, player: p, kind: 'discard', options: [...hand], min: n, max: n };
+            return [];
+          }
+        }
+      }
+      for (const p of players) {
+        const list = a.target ? targets.filter(u => s.cards[u].zone === 'hand')
+          : discards?.[p] ?? ctx.targets.filter(u => s.players[p].hand.includes(u));
         for (const u of list) events.push(...moveCard(s, u, 'gy'));
         if (list.length) s.log.push(`${who(p)} bỏ ${list.length} lá.`);
       }
