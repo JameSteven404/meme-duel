@@ -15,6 +15,7 @@ export const TAG: Record<string, string> = {
   'mat-cuoi': 'Mặt Cười', 'trung-lap': 'Trung Lập', 'phong-an': 'Bị Phong Ấn',
   // hệ mở rộng
   brainrot: 'Brainrot', meo: 'Mèo Meme', 'sinh-vien': 'Sinh Viên', 'tong-tai': 'Tổng Tài', doraemon: 'Túi Thần Kỳ',
+  wrapped: 'Wrapped',
   mixi: 'Bộ Tộc Mixi', ckg: 'CKG', ngot: 'Ngọt', 'do-ngot': 'Đồ Ngọt', f1: 'F1', vocaloid: 'Vocaloid', chiikawa: 'Chiikawa',
   sekai: 'Project Sekai', 'dau-do': 'Đấu Đồ', jojo: 'JoJo', '500bro': '500BRO', 'one-piece': 'One Piece', acn: 'ACN',
   vtuber: 'VTuber', genshin: 'Genshin', hoyo: 'Hoyoverse', reels: 'Lướt Reels', 'bong-da': 'Bóng Đá Việt',

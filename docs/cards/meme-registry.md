@@ -1,6 +1,6 @@
 # Meme Registry — danh mục meme đã dùng
 
-Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (80 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), `expansion-29.md` (27 lá: US…), tổng 1341 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
+Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-02 · Nguồn: `card-list-v1.md` (166 lá), `expansion-01.md` (127 lá), `expansion-02.md` (31 lá, PN1–PN31), `expansion-03.md` (39 lá: BR-21…BR-26, BR-E6, CP1–CP21, RP1–RP10, CQ1), `expansion-04.md` (40 lá: DO1–DO12, DO-E1, CP22–CP48), `expansion-05.md` (14 lá: TN1–TN15, trừ TN7 đã gỡ), `expansion-06.md` (27 lá: PT1–PT27), `expansion-07.md` (80 lá: MX…, CKG…, PT28–PT29, NG…), `expansion-08.md` (35 lá: F1-…), `expansion-09.md` (37 lá: VC…), `expansion-10.md` (31 lá: CW…), `expansion-11.md` (36 lá: PJ…), `expansion-12.md` (41 lá: DD…, CN…), `expansion-13.md` (37 lá: JJ…), `expansion-14.md` (35 lá: 5B…), `expansion-15.md` (35 lá: OP…), `expansion-16.md` (35 lá: ACN…), `expansion-17.md` (27 lá: VT…), `expansion-18.md` (32 lá: GI…), `expansion-19.md` (34 lá: HY…), `expansion-20.md` (35 lá: RL…) và `expansion-21.md` (25 lá: BD…), `expansion-23.md` (25 lá: HL…), `expansion-24.md` (27 lá: NR…), `expansion-22.md` (26 lá: PK…), `expansion-26.md` (27 lá: TB…), `expansion-27.md` (27 lá: MC…), `expansion-28.md` (26 lá: AT…), `expansion-ce1.md` (54 lá: CE1-…), `expansion-25.md` (25 lá: GS…), `expansion-30.md` (27 lá: LL…), `expansion-31.md` (25 lá: CS…), `expansion-32.md` (26 lá: MN…), `expansion-29.md` (27 lá: US…), và `expansion-33.md` (25 lá Wrapped bản nháp), tổng 1366 lá. Số file mở rộng: xem `NUMBERS.md`. Hệ CKG dùng mã CKG1…CKG20, CKG-E1…E5 (đã đổi trong file 07). Hệ mới ở file 04: DO (Túi Thần Kỳ).
 
 **Trước khi thêm lá:** tìm meme gốc, câu nói, bản dịch Anh/Việt và tên lá trong file này (cả bảng bí danh). Đã có thì không thêm, trừ khi là lá tiến hoá hoặc lá liên kết có ghi rõ trong cột "Meme gốc".
 
@@ -1381,3 +1381,28 @@ Phiên "dedup" sở hữu file này. Cập nhật lần cuối: 2026-12-01 · Ng
 | Trend TikTok 6/2023: uống ly shake tím sinh nhật Grimace rồi "nằm bất động" trong cảnh rùng rợn giả [KĐ] | US-E3 | Grimace Shake | Murica | expansion-29.md |
 | Câu "They can't stop all of us" của sự kiện Storm Area 51 [K4] | US-E4 | Họ Không Thể Cản Tất Cả Chúng Ta | Murica | expansion-29.md |
 | Đồng hồ nợ quốc gia ở New York và meme "nợ công Mỹ" [KĐ] | US-E5 | Đồng Hồ Nợ Quốc Gia | Murica | expansion-29.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Adventurer”, tìm âm thanh mới. | WR1 | The Adventurer | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Deep Diver”, đào sâu danh mục của một nghệ sĩ. | WR2 | The Deep Diver | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Devotee”, theo sát nghệ sĩ yêu thích. | WR3 | The Devotee | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Early Adopter”, nghe xu hướng từ sớm. | WR4 | The Early Adopter | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Enthusiast”, là người hâm mộ nhiệt thành. | WR5 | The Enthusiast | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Fan Clubber”, ủng hộ nghệ sĩ như thành viên fanclub. | WR6 | The Fan Clubber | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Jukeboxer”, sưu tập nhiều bài yêu thích. | WR7 | The Jukeboxer | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Nomad”, đổi gu liên tục. | WR8 | The Nomad | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Replayer”, nghe lại những bài quen thuộc. | WR9 | The Replayer | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Specialist”, chọn nhạc rất kỹ. | WR10 | The Specialist | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Time Traveler”, tìm nhạc từ những thời kỳ khác. | WR11 | The Time Traveler | Wrapped | expansion-33.md |
+| Kiểu nghe nhạc trên thẻ Your Listening Personality “The Voyager”, đi qua nhiều phong cách. | WR12 | The Voyager | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Alchemist”, pha trộn playlist. | WR13 | Alchemist | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Collector”, sưu tập playlist. | WR14 | Collector | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Cyclops”, tập trung vào một thể loại. | WR15 | Cyclops | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Shapeshifter”, đổi nghệ sĩ theo lượt nghe. | WR16 | Shapeshifter | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Mastermind”, tự sắp thứ tự phát. | WR17 | Mastermind | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Vampire”, nghe nhiều nhạc giàu cảm xúc. | WR18 | Vampire | Wrapped | expansion-33.md |
+| Nhân vật chia sẻ trong Me in 2023 “Roboticist”, để thuật toán chọn tiếp. | WR19 | Roboticist | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Cloud State Society”, huy hiệu hoa trên mây. | WR20 | Cloud State Society | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Grit Collective”, huy hiệu ngọn lửa xanh. | WR-E1 | Grit Collective | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Club Serotonin”, huy hiệu mặt trời. | WR-E2 | Club Serotonin | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Full Charge Crew”, huy hiệu mèo trên nền sét. | WR-E3 | Full Charge Crew | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Cosmic Stereo Club”, huy hiệu loa có vành đai. | WR-E4 | Cosmic Stereo Club | Wrapped | expansion-33.md |
+| Huy hiệu cộng đồng trong Wrapped Clubs “Soft Hearts Club”, huy hiệu trái tim tím. | WR-E5 | Soft Hearts Club | Wrapped | expansion-33.md |

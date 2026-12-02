@@ -1,0 +1,1416 @@
+{
+ "cards": [
+  {
+   "id": "the-adventurer",
+   "code": "WR1",
+   "name": "The Adventurer",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Adventurer”, tìm âm thanh mới.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Adventurer”, tìm âm thanh mới.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-adventurer",
+    "code": "WR1",
+    "name": "The Adventurer",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1300,
+    "def": 600,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu lá này được triệu hồi thường, thêm The Replayer từ bộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-adventurer-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheAdventurer_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 14776,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Adventurer."
+    },
+    {
+     "file": "the-adventurer-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheAdventurer_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 18296,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Adventurer."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-deep-diver",
+   "code": "WR2",
+   "name": "The Deep Diver",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Deep Diver”, đào sâu danh mục của một nghệ sĩ.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Deep Diver”, đào sâu danh mục của một nghệ sĩ.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-deep-diver",
+    "code": "WR2",
+    "name": "The Deep Diver",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1000,
+    "def": 800,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, triệu hồi đặc biệt The Nomad từ mộ ở thế thủ. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-deep-diver-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheDeepDiver_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 13516,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Deep Diver."
+    },
+    {
+     "file": "the-deep-diver-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheDeepDiver_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 17332,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Deep Diver."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-devotee",
+   "code": "WR3",
+   "name": "The Devotee",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Devotee”, theo sát nghệ sĩ yêu thích.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Devotee”, theo sát nghệ sĩ yêu thích.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-devotee",
+    "code": "WR3",
+    "name": "The Devotee",
+    "kind": "monster",
+    "tags": [
+     "wrapped",
+     "ngot"
+    ],
+    "monsterType": "effect",
+    "atk": 1650,
+    "def": 1000,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, thêm 1 quái Ngọt từ mộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-devotee-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheDevotee_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 10804,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Devotee."
+    },
+    {
+     "file": "the-devotee-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheDevotee_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 17880,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Devotee."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-early-adopter",
+   "code": "WR4",
+   "name": "The Early Adopter",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Early Adopter”, nghe xu hướng từ sớm.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Early Adopter”, nghe xu hướng từ sớm.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-early-adopter",
+    "code": "WR4",
+    "name": "The Early Adopter",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu bạn điều khiển một quái Wrapped, bạn có thể triệu hồi đặc biệt lá này từ tay ở thế thủ. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-early-adopter-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheEarlyAdopter_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 15570,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Early Adopter."
+    },
+    {
+     "file": "the-early-adopter-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheEarlyAdopter_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 16014,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Early Adopter."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-enthusiast",
+   "code": "WR5",
+   "name": "The Enthusiast",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Enthusiast”, là người hâm mộ nhiệt thành.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Enthusiast”, là người hâm mộ nhiệt thành.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-enthusiast",
+    "code": "WR5",
+    "name": "The Enthusiast",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1550,
+    "def": 1500,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 quái ngửa của bạn. Quái đó +700 ATK tới hết lượt. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-enthusiast-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheEnthusiast_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 9846,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Enthusiast."
+    },
+    {
+     "file": "the-enthusiast-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheEnthusiast_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 18532,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Enthusiast."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-fan-clubber",
+   "code": "WR6",
+   "name": "The Fan Clubber",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Fan Clubber”, ủng hộ nghệ sĩ như thành viên fanclub.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Fan Clubber”, ủng hộ nghệ sĩ như thành viên fanclub.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-fan-clubber",
+    "code": "WR6",
+    "name": "The Fan Clubber",
+    "kind": "monster",
+    "tags": [
+     "wrapped",
+     "vocaloid"
+    ],
+    "monsterType": "effect",
+    "atk": 1200,
+    "def": 800,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu lá này được triệu hồi thường, triệu hồi đặc biệt 1 quái Vocaloid từ 4 sao trở xuống từ tay ở thế thủ. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-fan-clubber-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheFan_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 11186,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Fan Clubber."
+    },
+    {
+     "file": "the-fan-clubber-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheFan_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 15844,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Fan Clubber."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-jukeboxer",
+   "code": "WR7",
+   "name": "The Jukeboxer",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Jukeboxer”, sưu tập nhiều bài yêu thích.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Jukeboxer”, sưu tập nhiều bài yêu thích.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-jukeboxer",
+    "code": "WR7",
+    "name": "The Jukeboxer",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 quái Wrapped trong mộ, trừ lá này. Thêm nó lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-jukeboxer-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheJukeboxer_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 8946,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Jukeboxer."
+    },
+    {
+     "file": "the-jukeboxer-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheJukeboxer_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 17466,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Jukeboxer."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-nomad",
+   "code": "WR8",
+   "name": "The Nomad",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Nomad”, đổi gu liên tục.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Nomad”, đổi gu liên tục.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-nomad",
+    "code": "WR8",
+    "name": "The Nomad",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1250,
+    "def": 650,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu bạn không điều khiển quái và đối thủ điều khiển quái, bạn có thể triệu hồi đặc biệt lá này từ tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-nomad-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheNomad_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 12856,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Nomad."
+    },
+    {
+     "file": "the-nomad-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheNomad_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 17264,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Nomad."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-replayer",
+   "code": "WR9",
+   "name": "The Replayer",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Replayer”, nghe lại những bài quen thuộc.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Replayer”, nghe lại những bài quen thuộc.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-replayer",
+    "code": "WR9",
+    "name": "The Replayer",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, bốc 1 lá. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-replayer-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheReplayer_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 12320,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Replayer."
+    },
+    {
+     "file": "the-replayer-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheReplayer_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 18366,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Replayer."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-specialist",
+   "code": "WR10",
+   "name": "The Specialist",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Specialist”, chọn nhạc rất kỹ.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Specialist”, chọn nhạc rất kỹ.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-specialist",
+    "code": "WR10",
+    "name": "The Specialist",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1750,
+    "def": 1050,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu lá này được triệu hồi thường, chọn 1 quái ngửa trên sân và đổi thế chiến đấu của nó. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-specialist-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheSpecialist_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 14534,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Specialist."
+    },
+    {
+     "file": "the-specialist-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheSpecialist_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 17942,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Specialist."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-time-traveler",
+   "code": "WR11",
+   "name": "The Time Traveler",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Time Traveler”, tìm nhạc từ những thời kỳ khác.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Time Traveler”, tìm nhạc từ những thời kỳ khác.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-time-traveler",
+    "code": "WR11",
+    "name": "The Time Traveler",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1600,
+    "def": 1100,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 4,
+    "text": "Nếu lá này được triệu hồi thường, thêm 1 Bẫy Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-time-traveler-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheTimeTraveler_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 11440,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Time Traveler."
+    },
+    {
+     "file": "the-time-traveler-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheTimeTraveler_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 18016,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Time Traveler."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "the-voyager",
+   "code": "WR12",
+   "name": "The Voyager",
+   "meme": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Voyager”, đi qua nhiều phong cách.",
+   "origin": "Kiểu nghe nhạc trên thẻ Your Listening Personality “The Voyager”, đi qua nhiều phong cách.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "the-voyager",
+    "code": "WR12",
+    "name": "The Voyager",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "effect",
+    "atk": 1400,
+    "def": 600,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "level": 3,
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 lá trong mộ đối thủ và loại bỏ nó. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "the-voyager-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheVoyager_1.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 14592,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt có hình biểu tượng và tên The Voyager."
+    },
+    {
+     "file": "the-voyager-2.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/MUSIC_PERSONALITY_DESKTOP_V10.hyperesources/TheVoyager_2.png",
+     "page": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "context": "https://newsroom.spotify.com/2022-11-30/get-to-know-your-music-listening-personality-from-2022-wrapped/",
+     "license": null,
+     "width": 400,
+     "height": 500,
+     "lowRes": true,
+     "bytes": 14842,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Mặt giải thích kèm mã bốn chữ của The Voyager."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "alchemist",
+   "code": "WR13",
+   "name": "Alchemist",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Alchemist”, pha trộn playlist.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Alchemist”, pha trộn playlist.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "alchemist",
+    "code": "WR13",
+    "name": "Alchemist",
+    "kind": "spell",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "normal",
+    "text": "Trộn 1 quái Wrapped từ mộ vào bộ làm chi phí. Thêm Collector từ bộ lên tay, rồi hồi 200 LP. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "alchemist-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Alchemist_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 23070,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Alchemist."
+    },
+    {
+     "file": "alchemist-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Alchemist.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 1004,
+     "height": 840,
+     "lowRes": false,
+     "bytes": 25668,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Alchemist."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "collector",
+   "code": "WR14",
+   "name": "Collector",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Collector”, sưu tập playlist.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Collector”, sưu tập playlist.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "collector",
+    "code": "WR14",
+    "name": "Collector",
+    "kind": "spell",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "normal",
+    "text": "Thêm 1 quái Wrapped từ bộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "collector-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Collector_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 31172,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Collector."
+    },
+    {
+     "file": "collector-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Collector.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 998,
+     "height": 840,
+     "lowRes": false,
+     "bytes": 30744,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Collector."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cyclops",
+   "code": "WR15",
+   "name": "Cyclops",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Cyclops”, tập trung vào một thể loại.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Cyclops”, tập trung vào một thể loại.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "cyclops",
+    "code": "WR15",
+    "name": "Cyclops",
+    "kind": "spell",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái ngửa của đối thủ. Vô hiệu hiệu ứng của nó và giảm 300 ATK tới hết lượt. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "cyclops-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Cyclops_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 27638,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Cyclops."
+    },
+    {
+     "file": "cyclops-2.webp",
+     "url": "https://wanareadstatic-5f7.kxcdn.com/ghost/2023/11/Screenshot-2023-11-29-at-17.00.24.png",
+     "page": "https://killthedj.com/spotify-wrapped-is-here/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 956,
+     "height": 1212,
+     "lowRes": false,
+     "bytes": 45762,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Cyclops."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "shapeshifter",
+   "code": "WR16",
+   "name": "Shapeshifter",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Shapeshifter”, đổi nghệ sĩ theo lượt nghe.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Shapeshifter”, đổi nghệ sĩ theo lượt nghe.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "shapeshifter",
+    "code": "WR16",
+    "name": "Shapeshifter",
+    "kind": "spell",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái ngửa. Đổi thế chiến đấu của nó, rồi chọn 1 quái Wrapped của bạn khi giải quyết để tăng 800 ATK tới hết lượt. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "shapeshifter-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/ShapeShifter_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 28312,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Shapeshifter."
+    },
+    {
+     "file": "shapeshifter-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Shapeshifter.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 1007,
+     "height": 833,
+     "lowRes": true,
+     "bytes": 29498,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Shapeshifter."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "mastermind",
+   "code": "WR17",
+   "name": "Mastermind",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Mastermind”, tự sắp thứ tự phát.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Mastermind”, tự sắp thứ tự phát.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "mastermind",
+    "code": "WR17",
+    "name": "Mastermind",
+    "kind": "trap",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "normal",
+    "text": "Khi đối thủ triệu hồi đặc biệt quái, chọn 1 quái trong lần triệu hồi đó và phá nó. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "mastermind-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Mastermind_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 37316,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Mastermind."
+    },
+    {
+     "file": "mastermind-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Mastermind.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 996,
+     "height": 845,
+     "lowRes": false,
+     "bytes": 31964,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Mastermind."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "vampire",
+   "code": "WR18",
+   "name": "Vampire",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Vampire”, nghe nhiều nhạc giàu cảm xúc.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Vampire”, nghe nhiều nhạc giàu cảm xúc.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "vampire",
+    "code": "WR18",
+    "name": "Vampire",
+    "kind": "trap",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "normal",
+    "text": "Khi quái đối thủ tuyên bố tấn công, vô hiệu đòn tấn công đó và gây 400 sát thương cho đối thủ. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "vampire-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Vampire_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 35392,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Vampire."
+    },
+    {
+     "file": "vampire-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Vampire.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 1006,
+     "height": 888,
+     "lowRes": false,
+     "bytes": 30654,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Vampire."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "roboticist",
+   "code": "WR19",
+   "name": "Roboticist",
+   "meme": "Nhân vật chia sẻ trong Me in 2023 “Roboticist”, để thuật toán chọn tiếp.",
+   "origin": "Nhân vật chia sẻ trong Me in 2023 “Roboticist”, để thuật toán chọn tiếp.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "roboticist",
+    "code": "WR19",
+    "name": "Roboticist",
+    "kind": "trap",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "normal",
+    "text": "Chọn 1 quái Wrapped trong mộ. Triệu hồi đặc biệt nó ở thế thủ, rồi hồi 400 LP. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "roboticist-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/animations/wrapped2023/PERSONALITY-V10/PERSONALITY-V10.hyperesources/Roboticist_2x.jpg",
+     "page": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 406,
+     "height": 624,
+     "lowRes": true,
+     "bytes": 35926,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Roboticist."
+    },
+    {
+     "file": "roboticist-2.webp",
+     "url": "https://kaltimtoday.co/storage/photos/17/Teknologi/Roboticist.png",
+     "page": "https://kaltimtoday.co/berikut-arti-12-karakter-kebiasaan-pendengar-spotify-wrapped-2023",
+     "context": "https://newsroom.spotify.com/2023-11-29/me-in-2023-streaming-habits-wrapped/",
+     "license": null,
+     "width": 987,
+     "height": 848,
+     "lowRes": false,
+     "bytes": 30220,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Roboticist."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cloud-state-society",
+   "code": "WR20",
+   "name": "Cloud State Society",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Cloud State Society”, huy hiệu hoa trên mây.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Cloud State Society”, huy hiệu hoa trên mây.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "cloud-state-society",
+    "code": "WR20",
+    "name": "Cloud State Society",
+    "kind": "spell",
+    "tags": [
+     "wrapped"
+    ],
+    "subtype": "field",
+    "text": "Trong End Phase của bạn, nếu bạn điều khiển quái Xyz Wrapped, thêm 1 quái Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "cloud-state-society-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-CLOUDSTATE-3D-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 140312,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Cloud State Society."
+    },
+    {
+     "file": "cloud-state-society-2.webp",
+     "url": "https://images.viwizard.com/images/resource/spotify-wrapped-your-club.jpg",
+     "page": "https://www.viwizard.com/spotify-music-tips/find-spotify-wrapped.html",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 750,
+     "height": 502,
+     "lowRes": true,
+     "bytes": 48496,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Cloud State Society."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "grit-collective",
+   "code": "WR-E1",
+   "name": "Grit Collective",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Grit Collective”, huy hiệu ngọn lửa xanh.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Grit Collective”, huy hiệu ngọn lửa xanh.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "grit-collective",
+    "code": "WR-E1",
+    "name": "Grit Collective",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "xyz",
+    "atk": 2550,
+    "def": 2200,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "rank": 4,
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn và phá 1 quái ngửa có ATK cao hơn lá này. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "grit-collective-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-GRITCOLLECTIVE-3D-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 148746,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Grit Collective."
+    },
+    {
+     "file": "grit-collective-2.webp",
+     "url": "https://cdn-rb.spidersweb.pl/2025/12/wrapped-nowosci-wiek.webp",
+     "page": "https://rozrywka.spidersweb.pl/spotify-wrapped-2025-nowosc-wiek-sluchacza-klub",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 1200,
+     "height": 675,
+     "lowRes": true,
+     "bytes": 66202,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Grit Collective."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "club-serotonin",
+   "code": "WR-E2",
+   "name": "Club Serotonin",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Club Serotonin”, huy hiệu mặt trời.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Club Serotonin”, huy hiệu mặt trời.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "club-serotonin",
+    "code": "WR-E2",
+    "name": "Club Serotonin",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "xyz",
+    "atk": 1900,
+    "def": 1500,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "rank": 3,
+    "text": "2 quái Wrapped 3 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu để bốc 1 lá. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "club-serotonin-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-CLUBSEROTONIN-3D-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 156044,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Club Serotonin."
+    },
+    {
+     "file": "club-serotonin-2.webp",
+     "url": "https://s.yimg.com/ny/api/res/1.2/FJTQJJE8O9p.RaJCfsvENg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyNDI7aD0xNTUz/https%3A/media.zenfs.com/en/usa_today_entertainment_893/db7bd9922a0220a932c4677b054101dd",
+     "page": "https://www.aol.com/articles/spotify-wrapped-yours-whats-2025-130128763.html",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 1080,
+     "height": 1350,
+     "lowRes": false,
+     "bytes": 243348,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Club Serotonin."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "full-charge-crew",
+   "code": "WR-E3",
+   "name": "Full Charge Crew",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Full Charge Crew”, huy hiệu mèo trên nền sét.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Full Charge Crew”, huy hiệu mèo trên nền sét.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "full-charge-crew",
+    "code": "WR-E3",
+    "name": "Full Charge Crew",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "xyz",
+    "atk": 2450,
+    "def": 2000,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "rank": 4,
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Lá này +1000 ATK và gây sát thương xuyên thủ tới hết lượt. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "full-charge-crew-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-FULLCHARGECREW-3D-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 137984,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Full Charge Crew."
+    },
+    {
+     "file": "full-charge-crew-2.webp",
+     "url": "https://s.yimg.com/ny/api/res/1.2/Y6.NcP1XI6lmKNvu6tlp_Q--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTEyMDA7Y2Y9d2VicA--/https%3A/media.zenfs.com/en/business_insider_articles_888/b9ad0e9eddd65cac58a675380ad0e581",
+     "page": "https://www.yahoo.com/lifestyle/articles/spotify-wrapped-2025-see-music-141014240.html",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 960,
+     "height": 1200,
+     "lowRes": false,
+     "bytes": 218702,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Full Charge Crew."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "cosmic-stereo-club",
+   "code": "WR-E4",
+   "name": "Cosmic Stereo Club",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Cosmic Stereo Club”, huy hiệu loa có vành đai.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Cosmic Stereo Club”, huy hiệu loa có vành đai.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "cosmic-stereo-club",
+    "code": "WR-E4",
+    "name": "Cosmic Stereo Club",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "xyz",
+    "atk": 2500,
+    "def": 2100,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "rank": 4,
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn 1 lá ngửa của đối thủ và trả về tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "cosmic-stereo-club-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-COSMICSTEREOCLUB-3D-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 163676,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Cosmic Stereo Club."
+    },
+    {
+     "file": "cosmic-stereo-club-2.webp",
+     "url": "https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A2%2Ccw%3A1916%2Cch%3A1078%2Cq%3A80%2Cw%3A1916/Fm4C5oEGrWKwiegkAtvjsU.jpg",
+     "page": "https://www.t3.com/tech/apps/spotify-wrapped-2025-is-here-and-its-not-just-about-you-anymore",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 1916,
+     "height": 1078,
+     "lowRes": false,
+     "bytes": 70630,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Cosmic Stereo Club."
+    }
+   ],
+   "skip": null
+  },
+  {
+   "id": "soft-hearts-club",
+   "code": "WR-E5",
+   "name": "Soft Hearts Club",
+   "meme": "Huy hiệu cộng đồng trong Wrapped Clubs “Soft Hearts Club”, huy hiệu trái tim tím.",
+   "origin": "Huy hiệu cộng đồng trong Wrapped Clubs “Soft Hearts Club”, huy hiệu trái tim tím.",
+   "system": "Wrapped",
+   "file": "expansion-33.md",
+   "view": {
+    "id": "soft-hearts-club",
+    "code": "WR-E5",
+    "name": "Soft Hearts Club",
+    "kind": "monster",
+    "tags": [
+     "wrapped"
+    ],
+    "monsterType": "xyz",
+    "atk": 1900,
+    "def": 1500,
+    "attribute": "gio",
+    "race": "Người nghe",
+    "rank": 3,
+    "text": "2 quái Wrapped 3 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Thêm 1 quái Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá."
+   },
+   "candidates": [
+    {
+     "file": "soft-hearts-club-1.webp",
+     "url": "https://newsroom.spotify.com/wp-content/themes/ftr/assets/images/wrapped2025/clubs/2025-WRAPPED-CLUB-ARTWORK-SOFTHEARTSCLUB-WORKINGFILE.png",
+     "page": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 870,
+     "height": 870,
+     "lowRes": false,
+     "bytes": 170042,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Hình biểu tượng trong bộ minh họa của Soft Hearts Club."
+    },
+    {
+     "file": "soft-hearts-club-2.webp",
+     "url": "https://pbs.twimg.com/media/G7WLSyyaMAAbeOX.jpg",
+     "page": "https://x.com/derekpopemusic",
+     "context": "https://newsroom.spotify.com/2025-12-03/wrapped-clubs-overview/",
+     "license": null,
+     "width": 675,
+     "height": 1200,
+     "lowRes": true,
+     "bytes": 77584,
+     "quality": 88,
+     "seen": true,
+     "dupOf": null,
+     "note": "codex: Màn hình kết quả Wrapped có tên và biểu tượng của Soft Hearts Club."
+    }
+   ],
+   "skip": null
+  }
+ ]
+}
