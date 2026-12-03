@@ -1,0 +1,1086 @@
+[
+  {
+    "id": "dattebayo",
+    "name": "Dattebayo!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "wind",
+    "race": "Ninja",
+    "text": "Khi được triệu hồi thường: đặt 2 Ấn lên lá này (\"Believe it!\").",
+    "tags": [
+      "naruto",
+      "jinchuriki"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "an",
+            "count": 2,
+            "fieldCounterCap": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakashi-doc-sach",
+    "name": "Kakashi Đọc Sách",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "attribute": "fire",
+    "race": "Ninja",
+    "text": "Khi ở thế thủ, lá này không bị chọn làm mục tiêu. 1 lần/lượt, khi đối thủ kích hoạt một Phép: đặt 1 Ấn (\"copy bằng Sharingan, mắt vẫn không rời sách\").",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargeted"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true,
+            "position": "def"
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "card": {
+            "kind": "spell"
+          },
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 1,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "gaara-cua-lang-cat",
+    "name": "Gaara Của Làng Cát",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000,
+    "attribute": "earth",
+    "race": "Ninja",
+    "text": "1 lần/lượt: lần đầu lá này sắp bị phá trong chiến đấu thì không bị phá (\"cát tự che chắn\"). Khi bạn trả Ấn cho một Thuật: lá này +300 DEF.",
+    "tags": [
+      "naruto",
+      "jinchuriki"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "counterSpent",
+          "by": "self",
+          "asCost": true,
+          "counter": "an",
+          "card": {
+            "kind": "spell",
+            "subtype": "quickplay",
+            "tag": "naruto"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "stat": "def",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wake-up-to-reality",
+    "name": "Wake Up To Reality",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 8,
+    "atk": 2600,
+    "def": 2200,
+    "attribute": "fire",
+    "race": "Ninja",
+    "text": "Khi được triệu hồi: tới hết lượt, quái đối thủ mất hiệu ứng (\"chẳng có gì diễn ra theo kế hoạch cả\").",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinra-tensei",
+    "name": "Shinra Tensei",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ kích hoạt trong lượt của bạn. Bỏ 4 Ấn: trả mọi Phép/Bẫy đối thủ điều khiển về tay.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "condition": {
+          "turnPlayer": "self"
+        },
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shannaro",
+    "name": "SHANNARO!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1100,
+    "attribute": "fire",
+    "race": "Ninja",
+    "text": "1 lần/lượt: bỏ 1 Ấn, chọn 1 quái thế thủ của đối thủ: phá nó (cú đấm). Khi một quái naruto khác của bạn bị phá: hồi 500 LP (ninja y tế).",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "position": "def"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "naruto",
+            "notSelf": true
+          },
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sasukeee",
+    "name": "SASUKEEE!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 900,
+    "attribute": "fire",
+    "race": "Ninja",
+    "text": "1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR10 \"NARUTOOO!\" từ bộ lên tay. Nếu bạn điều khiển \"NARUTOOO!\": lá này +800 ATK.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "narutooo"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": true
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 800,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "naruto",
+                  "zone": "mmz",
+                  "faceUp": true,
+                  "id": "narutooo"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "narutooo",
+    "name": "NARUTOOO!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 900,
+    "attribute": "wind",
+    "race": "Ninja",
+    "text": "1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR9 \"SASUKEEE!\" từ bộ lên tay. Nếu bạn điều khiển \"SASUKEEE!\": lá này +800 ATK.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "sasukeee"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": true
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 800,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "naruto",
+                  "zone": "mmz",
+                  "faceUp": true,
+                  "id": "sasukeee"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ket-an",
+    "name": "Kết Ấn",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Đặt 3 Ấn lên 1 quái naruto của bạn.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 3,
+            "fieldCounterCap": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chidori",
+    "name": "Chidori",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ 1 Ấn, chọn 1 quái naruto của bạn: tới hết lượt, nó +500 ATK, gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "piercing",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "attackPreventsOpponentTraps",
+            "duration": "turn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "naruto",
+            "zone": "mmz",
+            "faceUp": true
+          }
+        },
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ta-se-tro-thanh-hokage",
+    "name": "Ta Sẽ Trở Thành Hokage!",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Ở End Phase của bạn, nếu bạn điều khiển quái naruto: đặt 1 Ấn. Nếu trên sân bạn có từ 7 Ấn trở lên: quái naruto +500 ATK.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 1,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "kind": "monster",
+              "tag": "naruto",
+              "zone": "mmz",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "kind": "monster",
+              "tag": "naruto",
+              "zone": "mmz",
+              "faceUp": true
+            },
+            "condition": {
+              "minCounters": {
+                "name": "an",
+                "min": 7,
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "naruto",
+                  "zone": "mmz",
+                  "faceUp": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "killer-b-ya-fool",
+    "name": "Killer B: Ya Fool!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "water",
+    "race": "Ninja",
+    "text": "1 lần/lượt, khi lá này phá một quái trong chiến đấu: đặt 2 Ấn (\"rap mừng chiến thắng\").",
+    "tags": [
+      "naruto",
+      "jinchuriki"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 2,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "giai-phong-vi-thu",
+    "name": "Giải Phóng Vĩ Thú",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ 3 Ấn: Dung hợp 1 quái Vĩ Thú từ Extra Deck, dùng nguyên liệu trên sân bạn. Nguyên liệu phải có ít nhất 1 quái jinchuriki.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "filter": {
+                "tag": "vi-thu"
+              },
+              "materialZones": [
+                "mmz",
+                "emz"
+              ],
+              "requiredMaterial": {
+                "tag": "jinchuriki"
+              }
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tien-nhan-coc-jiraiya-gia-lam",
+    "name": "Tiên Nhân Cóc Jiraiya Giá Lâm!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "fire",
+    "race": "Ninja",
+    "text": "Khi được triệu hồi: thêm 1 Phép Nhanh naruto (Thuật) từ bộ lên tay.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "spell",
+                "subtype": "quickplay",
+                "tag": "naruto",
+                "side": "self",
+                "zone": "deck"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sadness-and-sorrow",
+    "name": "Sadness and Sorrow",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "1 lần/lượt, khi quái naruto của bạn bị phá: bốc 1 lá.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "kind": "monster",
+            "tag": "naruto"
+          },
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "tsukuyomi-vo-han",
+    "name": "Tsukuyomi Vô Hạn",
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Khi trên sân bạn có từ 5 Ấn trở lên: quái đối thủ không thể tấn công. Ở mỗi End Phase của bạn: bỏ 2 Ấn, hoặc phá lá này.",
+    "tags": [
+      "naruto"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "condition": {
+          "minCounters": {
+            "name": "an",
+            "min": 5,
+            "filter": {
+              "side": "self",
+              "kind": "monster",
+              "tag": "naruto",
+              "zone": "mmz",
+              "faceUp": true
+            }
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "modes": [
+          {
+            "label": "Bỏ 2 Ấn",
+            "condition": {
+              "minCounters": {
+                "name": "an",
+                "min": 2,
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "naruto",
+                  "zone": "mmz",
+                  "faceUp": true
+                }
+              }
+            },
+            "actions": [
+              {
+                "type": "removeCounter",
+                "target": {
+                  "select": "all",
+                  "filter": {
+                    "side": "self",
+                    "kind": "monster",
+                    "tag": "naruto",
+                    "zone": "mmz",
+                    "faceUp": true
+                  }
+                },
+                "counter": "an",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "label": "Phá Bẫy",
+            "actions": [
+              {
+                "type": "destroy",
+                "target": {
+                  "select": "self"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuu-vi-kurama",
+    "name": "Cửu Vĩ Kurama",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 3000,
+    "def": 2500,
+    "attribute": "fire",
+    "race": "Vĩ Thú",
+    "text": "NR10 \"NARUTOOO!\" hoặc NR1 \"Dattebayo!\" + 1 quái naruto. Khi được Dung hợp: đặt 3 Ấn. 1 lần/lượt: bỏ 2 Ấn, phá 1 lá đối thủ điều khiển.",
+    "tags": [
+      "naruto",
+      "vi-thu"
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "anyOf": [
+            {
+              "id": "narutooo"
+            },
+            {
+              "id": "dattebayo"
+            }
+          ]
+        }
+      },
+      {
+        "filter": {
+          "tag": "naruto"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 3,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhat-vi-shukaku",
+    "name": "Nhất Vĩ Shukaku",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2500,
+    "def": 3000,
+    "attribute": "earth",
+    "race": "Vĩ Thú",
+    "text": "NR4 \"Gaara Của Làng Cát\" + 1 quái naruto. Quái naruto khác của bạn không bị phá trong chiến đấu.",
+    "tags": [
+      "naruto",
+      "vi-thu"
+    ],
+    "fusionMaterials": [
+      {
+        "id": "gaara-cua-lang-cat"
+      },
+      {
+        "filter": {
+          "tag": "naruto"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "naruto",
+            "zone": "mmz",
+            "faceUp": true,
+            "notSelf": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bat-vi-gyuki",
+    "name": "Bát Vĩ Gyūki",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 2800,
+    "def": 2400,
+    "attribute": "water",
+    "race": "Vĩ Thú",
+    "text": "NR16 \"Killer B: Ya Fool!\" + 1 quái naruto. Được tấn công 2 lần mỗi Battle Phase; mỗi lần phá quái thì đặt 1 Ấn.",
+    "tags": [
+      "naruto",
+      "vi-thu"
+    ],
+    "fusionMaterials": [
+      {
+        "id": "killer-b-ya-fool"
+      },
+      {
+        "filter": {
+          "tag": "naruto"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackTwice"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "naruto",
+                "zone": "mmz",
+                "faceUp": true
+              }
+            },
+            "counter": "an",
+            "count": 1,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  }
+]

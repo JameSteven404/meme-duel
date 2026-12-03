@@ -312,3 +312,19 @@ Giữ giới hạn hai bản Comeback! và điều kiện Daesang chỉ lên t�
 | GS-E1 Bộ Ba Ao Làng | Cần GS5 làm nguyên liệu đích danh, trạng thái C4 và cây hiệu ứng liên kết Mixi, 500BRO. |
 | GS-E2 Thầy Ba Xin Pelu Đừng Phán Nữa | Khoá kích hoạt mọi hiệu ứng đối thủ theo một loại lá vừa tuyên bố. |
 | GS-E5 Rap God Fast Flow | Cho đúng một đòn bổ sung dựa vào lần kích hoạt Phép Nhanh trong lượt. |
+
+
+### 24 · Naruto (19/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| NR3 Rock Lee Tháo Tạ | Theo dõi hai đòn chỉ đánh quái và bắt buộc đổi thế, khoá đổi thế theo lượt sau lần kích hoạt. |
+| NR5 Forgive Me Sasuke, Maybe Some Other Time | Hẹn kiểm tra sân ở Standby kế tiếp của đúng người chơi, kể cả sau khi Bẫy về mộ. |
+| NR12 Rasengan | Trao hiệu ứng phá đúng quái đã đấu ở cuối Damage Step cho quái được chọn. |
+| NR14 Thuật Thế Thân (Khúc Gỗ) | Cho người chơi chọn thay việc phá bằng Token giữa lúc đang giải quyết đòn đánh hoặc hiệu ứng. |
+| NR21 Naruto Run Đúng Chuẩn | Lá đích danh CP25 Chạy Kiểu Naruto chưa dùng được trong kho game, nên chưa thể kiểm tra việc lấy lá. |
+| NR22 Talk no Jutsu: Địch Thành Bạn | Giữ quyền điều khiển tới End Phase kế tiếp của người dùng và cấm riêng việc tế hoặc dùng làm mọi loại nguyên liệu. |
+| NR-E4 Susanoo | Susanoo chưa có đường gọi trong bộ thử. NR17 chỉ gọi Vĩ Thú, trong khi nguồn không xếp Susanoo vào Vĩ Thú. |
+| NR-E5 Thập Vĩ | Ba Vĩ Thú không mang tag Jinchūriki. Cần xác định ngoại lệ cho Thập Vĩ đối với yêu cầu nguyên liệu Jinchūriki của NR17. |
+
+Dùng ATK 2500 cho Nhất Vĩ Shukaku theo phần cân bằng đã áp. Các thuộc tính Naruto, Sasuke, Gaara và Killer B theo mô tả của hệ. Các ninja còn lại giữ Lửa từ danh mục và các Vĩ Thú dùng Lửa, Đất hoặc Nước theo nhân vật tương ứng.
