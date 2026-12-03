@@ -1,8 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { DECKS, playMetaGame } from '../../scripts/bot/meta-sim';
+import { CARD_DB, DECKS, metaInputs, playMetaGame } from '../../scripts/bot/meta-sim';
 import { duration, fixtureAt, proportion, summarizeMeta } from '../../scripts/bot/meta-stats';
 
 describe('giải đấu cân bằng', () => {
+  it('bộ mẫu Phong Ấn mang đúng sáu mảnh và hai hệ ẩn chỉ xuất hiện khi đo riêng', () => {
+    const phongAn = DECKS.find(deck => deck.id === 'phong-an')!;
+    const pieces = phongAn.list.main.filter(id => CARD_DB[id].tags.includes('phong-an'));
+    expect(phongAn.list.main).toHaveLength(40);
+    expect(pieces).toHaveLength(6);
+    expect(new Set(pieces).size).toBe(6);
+
+    const hidden = ['acn', 'tong-tai'];
+    const privateInputs = metaInputs(true);
+    for (const tag of hidden) {
+      expect(metaInputs().decks.has(tag)).toBe(false);
+      const deck = privateInputs.decks.get(tag)!;
+      const themed = deck.list.main.find(id => privateInputs.cards[id].tags.includes(tag))!;
+      expect(themed).toBeDefined();
+      expect(CARD_DB[themed]).toBeUndefined();
+    }
+    expect(playMetaGame(['acn', 'tong-tai'], fixtureAt(240001, 0), 4, 3, privateInputs))
+      .toMatchObject({ end: 'limit', moves: 3 });
+  });
+
+  it('kiểm danh sách thử bằng cùng luật tạo ván và giữ bộ mẫu gốc khi thay bản sao', () => {
+    const normal = DECKS.find(deck => deck.id === 'pokemon')!.list;
+    const candidate = { ...normal, main: [...normal.main].reverse() };
+    expect(metaInputs(false, { pokemon: candidate }).decks.get('pokemon')!.list).toEqual(candidate);
+    expect(metaInputs().decks.get('pokemon')!.list).toEqual(normal);
+    expect(() => metaInputs(false, { pokemon: { ...normal, main: normal.main.slice(1) } })).toThrow('40–60');
+    expect(() => metaInputs(false, { pokemon: { main: [], extra: 1 } })).toThrow('pokemon');
+    expect(() => metaInputs(false, { 'khong-co-bo-nay': candidate })).toThrow('khong-co-bo-nay');
+  });
+
   it('chia đều bốn tổ hợp ghế và quyền đi trước cho bốn seed riêng', () => {
     const fixtures = Array.from({ length: 4 }, (_, i) => fixtureAt(100, i));
     expect(fixtures).toEqual([

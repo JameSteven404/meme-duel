@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 // Bộ bài mẫu cho bản chơi thử: chỉ gồm lá đã qua validator và chạy được trong engine.
 import raw from '../../docs/balance/effects-v1.json';
-import { HIDDEN_SYSTEMS, isHidden } from '../cards/hidden';
+import { HIDDEN_SYSTEMS, isHidden, REMOVED } from '../cards/hidden';
 import type { CardDef } from '../cards/schema';
 import { validateCard } from '../cards/validate';
 import type { DeckList } from '../engine/types';
@@ -49,8 +49,8 @@ const sampleMainSwaps: Record<string, [string, string][]> = {
 };
 
 /** 40 lá: lấy lá của hệ trước, bù bằng Trung Lập và các hệ hỗ trợ của bộ mẫu. Extra Deck lấy quái cùng hệ. */
-function build(tag: string, variety = false, supportTags: string[] = []): DeckList {
-  const all = Object.values(CARD_DB);
+function build(tag: string, variety = false, supportTags: string[] = [], db = CARD_DB): DeckList {
+  const all = Object.values(db);
   const of = (t: string) => all.filter(c => c.tags.includes(t) && !isExtraDeckMonster(c));
   // Phép Dung hợp / Nghi lễ và quái Nghi lễ đứng đầu để không bị cắt khi hệ có hơn 40 lá
   const key = (c: CardDef) => (c.monsterType === 'ritual' || c.effects.some(e => e.actions?.some(a => a.type === 'fusionSummon' || a.type === 'ritualSummon')) ? 0 : 1);
@@ -63,7 +63,7 @@ function build(tag: string, variety = false, supportTags: string[] = []): DeckLi
   const main = [...withCopies(themedMain), ...filler.flatMap(copies)].slice(0, 40);
   for (const [from, to] of sampleMainSwaps[tag] ?? []) {
     const index = main.lastIndexOf(from);
-    const card = CARD_DB[to];
+    const card = db[to];
     if (index >= 0 && card && !isExtraDeckMonster(card) && main.filter(id => id === to).length < (card.limit ?? 3)) {
       main[index] = to;
     }
@@ -86,8 +86,35 @@ const starters: Omit<SampleDeck, 'list'>[] = [
 ];
 
 const expansionDecks: ExpansionDeckSpec[] = [...EXPANSION_DECKS_13A, ...EXPANSION_DECKS_13B];
+
+function phongAnDeck(): DeckList {
+  const pieces = Object.values(CARD_DB).filter(card => card.tags.includes('phong-an')).map(card => card.id);
+  // Bốc/tìm mảnh Phong Ấn, giữ sân bằng quái 4 sao và Bẫy trong lúc chờ đủ sáu lá.
+  const support: [string, number][] = [
+    ['goi-dong-bon', 1], ['tuyet-doi-dien-anh', 1], ['sao-ke', 3], ['den-thoi-do-quen-di', 2],
+    ['popipo', 3], ['an-thit-duong-tang-truong-sinh-bat-lao', 2], ['dinh-chieu-2-dieu-thuyen', 3], ['thi-chu-ne-ra', 2],
+    ['liem', 3], ['tha-tim-bang-co-bap', 3], ['ta-da-toi', 3], ['gau-meo-rua-keo-bong', 3],
+    ['dua-ti-lam-gi-cang', 2], ['sat-thu-kem-que', 3],
+  ];
+  return { main: [...pieces, ...support.flatMap(([id, n]) => Array<string>(n).fill(id))], extra: ['gigachad', 'tong-tai'] };
+}
+
 export const DECKS: SampleDeck[] = [
   ...starters.map(d => ({ ...d, list: build(d.tag) })),
   ...expansionDecks.filter(d => !HIDDEN_SYSTEMS.has(d.tag))
     .map(({ supportTags, ...d }) => ({ ...d, list: build(d.tag, true, supportTags) })),
+  { id: 'phong-an', name: 'Phong Ấn', tag: 'phong-an', list: phongAnDeck() },
 ];
+
+/** Bộ mẫu cho giải đấu nội bộ của hai hệ đang ẩn. */
+export function hiddenSampleDecks(): { cards: Record<string, CardDef>; decks: SampleDeck[] } {
+  const removed = new Set(REMOVED.values());
+  const pool = new Map(Object.entries(CARD_DB));
+  for (const [id, card] of valid) {
+    if (!removed.has(id) && card.tags.some(tag => HIDDEN_SYSTEMS.has(tag))) pool.set(id, card);
+  }
+  const cards = Object.fromEntries([...pool].filter(([, card]) => supported(card, pool)));
+  const hidden = [{ id: 'tong-tai', name: 'Tổng Tài' }, { id: 'acn', name: 'ACN' }];
+  const decks = hidden.map(d => ({ ...d, tag: d.id, list: build(d.id, true, [], cards) }));
+  return { cards, decks };
+}

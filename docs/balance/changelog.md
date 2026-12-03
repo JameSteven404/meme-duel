@@ -149,3 +149,18 @@ Các thay đổi áp dụng cho bộ mẫu. Thử lại trên cùng 1.152 ván m
 | AI & Công Nghệ | Thả Tim Bằng Cơ Bắp | 0 → 2 | Quái 4 sao có thể dùng LP để tạo áp lực chiến đấu. Chơi trong 59,64% ván sau chỉnh. |
 
 Đề xuất thử riêng giới hạn 1 bản Đông Như Kiến trong đợt cân bằng sau khi task 23 xong. Hội Anh Em vẫn thắng 76,74% trong lượt đo cấp 3 sau giảm số bản của bộ mẫu.
+
+## Task 24 · Bộ mẫu Phong Ấn
+
+Phong Ấn có bộ mẫu đầu tiên. Mỗi số bên dưới là số bản trong bộ mới.
+
+| Số bản mỗi lá | Lá | Vai trò |
+| ---: | --- | --- |
+| 1 | Kẻ Nhảy Múa Bị Phong Ấn, Tay Phải, Tay Trái, Chân Phải, Chân Trái và Phần Giữa | Giữ đủ sáu mảnh để kiểm thắng ở Standby Phase. |
+| 1 | Gọi Đồng Bọn, Tuyệt Đối Điện Ảnh | Tìm mảnh hoặc đổi bài trên tay. |
+| 3 | Sao Kê, PoPiPo | Xem hoặc bốc bài để tiến tới sáu mảnh. |
+| 2 | Đen Thôi Đỏ Quên Đi, Ăn Thịt Đường Tăng Trường Sinh Bất Lão | Đào bài và hồi LP. |
+| 3 | Định Chiêu 2 Điêu Thuyền, Gấu Mèo Rửa Kẹo Bông | Chặn tấn công và xử lý quái. |
+| 2 | Thí Chủ Né Ra, Đùa Tí Làm Gì Căng | Đáp trả lúc bị tấn công hoặc chịu sát thương. |
+| 3 | Liêm, Thả Tim Bằng Cơ Bắp, Ta Đã Tới, Sát Thủ Kem Que | Quái 4 sao giữ sân và làm nguyên liệu Xyz. |
+| 1 | Gigachad, Tổng Tài | Hai quái Xyz hạng 4 cho đường thắng bằng chiến đấu. |

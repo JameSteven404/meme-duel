@@ -13,10 +13,11 @@ const hash = value => createHash('sha256').update(JSON.stringify(value)).digest(
 if (isMainThread) {
   await main();
 } else {
-  const { fixtureAt, playMetaGame } = await import(workerData.bundle);
+  const { fixtureAt, metaInputs, playMetaGame } = await import(workerData.bundle);
+  const inputs = metaInputs(workerData.includeHidden, workerData.overrides);
   parentPort.on('message', ({ pair, seed, start, level, maxMoves }) => {
     parentPort.postMessage(Array.from({ length: blockSize }, (_, offset) =>
-      playMetaGame(pair, fixtureAt(seed, start + offset), level, maxMoves)));
+      playMetaGame(pair, fixtureAt(seed, start + offset), level, maxMoves, inputs)));
   });
 }
 
@@ -27,9 +28,9 @@ function options() {
       seed: { type: 'string', default: '250001' }, jobs: { type: 'string', default: String(availableParallelism()) },
       'max-moves': { type: 'string', default: '2500' },
       cache: { type: 'string', default: join(tmpdir(), 'meme-duel-meta-v2', 'cache') },
-      out: { type: 'string' }, decks: { type: 'string' }, focus: { type: 'string' },
+      out: { type: 'string' }, decks: { type: 'string' }, focus: { type: 'string' }, lists: { type: 'string' },
       replay: { type: 'string' }, revision: { type: 'string' }, list: { type: 'boolean' },
-      'cache-only': { type: 'boolean' }, help: { type: 'boolean' },
+      'cache-only': { type: 'boolean' }, 'include-hidden': { type: 'boolean' }, help: { type: 'boolean' },
     },
   }).values;
 }
@@ -78,7 +79,7 @@ function selectDecks(ids, decks) {
 }
 
 function planPairs(decks, focus, cards, rules, seed, level, maxMoves) {
-  const catalogue = level === 5 ? hash(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b, 'en'))) : null;
+  const catalogue = level >= 4 ? hash(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b, 'en'))) : null;
   const digest = deck => hash([deck.list, [...new Set([...deck.list.main, ...deck.list.extra])]
     .map(id => [id, cards[id]])]);
   const versions = new Map(decks.map(deck => [deck.id, digest(deck)]));
@@ -117,7 +118,7 @@ async function readBlock(file, job) {
   return value;
 }
 
-async function runWorker(bundle, takeJob, done, cacheOnly) {
+async function runWorker(workerData, takeJob, done, cacheOnly) {
   let worker;
   try {
     let next;
@@ -129,7 +130,7 @@ async function runWorker(bundle, takeJob, done, cacheOnly) {
         continue;
       }
       if (cacheOnly) continue;
-      worker ??= new Worker(new URL(import.meta.url), { workerData: { bundle } });
+      worker ??= new Worker(new URL(import.meta.url), { workerData });
       const block = await new Promise((resolve, reject) => {
         const context = `cặp ${job.pair.join('/')}, seed ${job.seed}+${job.start}`;
         const cleanup = () => {
@@ -158,13 +159,13 @@ async function runWorker(bundle, takeJob, done, cacheOnly) {
 async function main() {
   const opt = options();
   if (opt.help) {
-    console.log('node scripts/bot/meta.mjs --level 3|5 --games 32 --seed 250001 [--jobs N] [--out report.json]\n'
+    console.log('node scripts/bot/meta.mjs --level 3|4|5 --games 32 --seed 250001 [--jobs N] [--out report.json]\n'
       + '  --list | --decks id,id,... | --focus id,id,... | --replay N (hai bộ qua --decks)\n'
+      + '  --lists FILE (id bộ → { main, extra }) --include-hidden (giải nội bộ)\n'
       + '  --max-moves 2500 --cache THU_MUC --cache-only --revision COMMIT');
     return;
   }
   const level = integer('level', opt.level, 3, 5);
-  if (level === 4) throw new Error('--level chỉ nhận 3 hoặc 5.');
   const games = integer('games', opt.games, blockSize, 2 ** 32 - blockSize);
   if (games % blockSize) throw new Error('--games phải chia hết cho 4 để cân cả ghế và quyền đi trước.');
   const seed = integer('seed', opt.seed, 0, 2 ** 32 - 1);
@@ -178,22 +179,25 @@ async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'meme-duel-meta-run-'));
   try {
     const bundle = await buildInputs(directory);
-    const { CARD_DB, DECKS, fixtureAt, playMetaGame, summarizeMeta } = await import(bundle);
-    const allDecks = [...DECKS].sort((a, b) => a.id.localeCompare(b.id, 'en'));
+    const { metaInputs, fixtureAt, playMetaGame, summarizeMeta } = await import(bundle);
+    const overrides = opt.lists ? JSON.parse(await readFile(resolve(opt.lists), 'utf8')) : undefined;
+    const workerData = { bundle, overrides, includeHidden: opt['include-hidden'] ?? false };
+    const inputs = metaInputs(workerData.includeHidden, overrides);
+    const allDecks = [...inputs.decks.values()].sort((a, b) => a.id.localeCompare(b.id, 'en'));
     const decks = selectDecks(opt.decks, allDecks);
     decks.sort((a, b) => a.id.localeCompare(b.id, 'en'));
     if (opt.list) {
-      console.log(JSON.stringify({ cards: Object.keys(CARD_DB).length, decks }, null, 2));
+      console.log(JSON.stringify({ cards: Object.keys(inputs.cards).length, decks }, null, 2));
       return;
     }
     const focus = opt.focus && new Set(selectDecks(opt.focus, decks).map(deck => deck.id));
     const rules = await ruleVersion();
-    const pairs = planPairs(decks, focus, CARD_DB, rules, seed, level, maxMoves);
+    const pairs = planPairs(decks, focus, inputs.cards, rules, seed, level, maxMoves);
     if (opt.replay !== undefined) {
       if (pairs.length !== 1) throw new Error('--replay cần đúng hai bộ qua --decks.');
       const [entry] = pairs;
       const index = integer('replay', opt.replay, 0, 2 ** 32 - 1);
-      console.log(JSON.stringify(playMetaGame(entry.pair, fixtureAt(entry.seed, index), level, maxMoves), null, 2));
+      console.log(JSON.stringify(playMetaGame(entry.pair, fixtureAt(entry.seed, index), level, maxMoves, inputs), null, 2));
       return;
     }
     if (!pairs.length) throw new Error('Cần ít nhất một cặp.');
@@ -233,7 +237,7 @@ async function main() {
     };
     try {
       const jobs = await Promise.allSettled(Array.from({ length: workers }, () =>
-        runWorker(bundle, takeJob, done, opt['cache-only']).catch(error => { stopping = true; throw error; })));
+        runWorker(workerData, takeJob, done, opt['cache-only']).catch(error => { stopping = true; throw error; })));
       const failure = jobs.find(job => job.status === 'rejected');
       if (failure) throw failure.reason;
     } finally {
@@ -241,7 +245,8 @@ async function main() {
     }
     const report = {
       inputs: { revision: opt.revision ?? null, node: process.version, rules, seed, level, games, maxMoves,
-        catalogueSize: Object.keys(CARD_DB).length, workers: simulationWorkers, hits, planned: total },
+        catalogueSize: Object.keys(inputs.cards).length, includeHidden: workerData.includeHidden,
+        workers: simulationWorkers, hits, planned: total },
       ...summarizeMeta(decks, pairs.map(({ pair, games }) => ({ pair, games: games.filter(Boolean) }))),
     };
     const brief = {
