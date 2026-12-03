@@ -23,6 +23,10 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if (n < c.control.min || n > (c.control.max ?? Infinity)) return false;
   }
   if (c.controlNone && count(s, p, c.controlNone, sourceUid) !== 0) return false;
+  if (c.turnsSinceSummon !== undefined) {
+    const turn = s.cards[sourceUid]?.summonedTurn;
+    if (turn == null || s.turn - turn !== c.turnsSinceSummon) return false;
+  }
   if (c.allOf && !c.allOf.every(part => evalCondition(s, p, part, sourceUid, roll, eventCards))) return false;
   if (c.anyOf && !c.anyOf.some(part => evalCondition(s, p, part, sourceUid, roll, eventCards))) return false;
   if (c.countersSpent) {

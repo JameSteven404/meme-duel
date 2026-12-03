@@ -29,18 +29,20 @@ const computing = new Set<number>();
 const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
   s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn) && (!m.untilBattle || s.phase === 'battle'));
 
-/**
- * Giá trị sau gốc + các set, chưa cộng add và hiệu ứng duy trì. swapStats đổi giá trị này để các phần cộng
- * (add, duy trì) áp sau khi đổi và không bị tính hai lần.
- */
-export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): number {
+/** Chỉ số gốc có tính các hiệu ứng đổi trực tiếp chỉ số gốc. */
+export function originalStat(s: GameState, uid: number, k: 'atk' | 'def'): number {
   let v = defOf(s, uid)[k] ?? 0;
-  const mods = liveMods(s, uid, k);
-  for (const m of mods) {
+  for (const m of liveMods(s, uid, k)) {
     if (m.mode === 'base') v += m.value;
     else if (m.mode === 'baseSet') v = m.value;
   }
-  for (const m of mods) if (m.mode === 'set') v = m.value;
+  return v;
+}
+
+/** Giá trị sau khi đặt chỉ số. swapStats dùng mức này để tránh cộng hiệu ứng duy trì hai lần. */
+export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): number {
+  let v = originalStat(s, uid, k);
+  for (const m of liveMods(s, uid, k)) if (m.mode === 'set') v = m.value;
   return v;
 }
 

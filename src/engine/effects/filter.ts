@@ -1,11 +1,13 @@
 import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
-import { currentAtk, hasStatic } from '../continuous';
+import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { levelOf } from '../overlay';
 import { inPendulumZone } from '../pendulum';
 import type { GameState, PlayerId } from '../types';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
+export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
+  defOf(s, uid).tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag);
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
@@ -26,8 +28,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.kind !== undefined && kindOf(s, uid) !== f.kind) return false;
   if (f.subtype !== undefined && d.subtype !== f.subtype) return false;
   if (f.pendulum !== undefined && !!d.pendulum !== f.pendulum) return false;
-  if (f.tag !== undefined && !d.tags.includes(f.tag)) return false;
-  if (f.notTag !== undefined && d.tags.includes(f.notTag)) return false;
+  if (f.tag !== undefined && !hasTag(s, uid, f.tag)) return false;
+  if (f.notTag !== undefined && hasTag(s, uid, f.notTag)) return false;
+  if (f.controlledByEffect !== undefined && (c.controlledByEffect !== f.controlledByEffect || c.controlEffectPlayer !== c.controller)) return false;
   if (f.id !== undefined && d.id !== f.id) return false;
   if (f.notId !== undefined && d.id === f.notId) return false;
   if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
@@ -44,6 +47,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
+  if (f.atkBelowSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
+    && currentAtk(s, uid) < currentAtk(s, sourceUid))) return false;
+  if (f.atkAtMostHalfOriginal && !(d.kind === 'monster' && currentAtk(s, uid) * 2 <= originalStat(s, uid, 'atk'))) return false;
   if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
   if (f.pointedToBySource) {
     const cell = cellOf(s, uid);

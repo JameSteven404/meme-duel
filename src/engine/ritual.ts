@@ -14,6 +14,7 @@ const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
 const creditSelection = (spec: RitualSpec) => ({ select: 'all' as const, filter: spec.credits?.filter });
 
 function tributeLevel(s: GameState, p: PlayerId, u: number, ritual: number): number {
+  if (defOf(s, ritual).ritualMaterial) return lv(s, ritual);
   const override = defOf(s, u).ritualTributeValue;
   return override && matches(s, p, ritual, override.filter ?? {}, u) ? override.level : lv(s, u);
 }
@@ -38,6 +39,11 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
       || !matches(s, p, monster, spec.filter ?? {})) return [];
     const need = def.level ?? 0;
     const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
+    const required = def.ritualMaterial;
+    if (required) {
+      const tributeSets = pool.filter(u => u !== monster && matches(s, p, u, required, monster) && hasZone([u])).map(u => [u]);
+      return tributeSets.length ? [{ monster, tributeSets }] : [];
+    }
     const xs = def.ritualCreditsOnly || spec.creditOnly ? [] : pool.filter(u => u !== monster);
     const tributeSets: number[][] = [];
     // Dừng mở rộng khi đã đủ sao: thêm nữa thì là tế thừa (atLeast) hoặc vượt (exact).

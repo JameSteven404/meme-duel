@@ -109,6 +109,9 @@ export function moveCard(
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
     });
     delete c.namedCounters;
+    delete c.gainedTags;
+    delete c.controlledByEffect;
+    delete c.controlEffectPlayer;
     delete c.destructionCounterTurn;
     delete c.ritualSummonedTurn;
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất

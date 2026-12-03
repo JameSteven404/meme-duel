@@ -2,7 +2,7 @@ import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { currentAtk, currentDef, hasStatic } from './continuous';
 import { replaceDestruction } from './effects/counters';
-import { defOf } from './effects/filter';
+import { defOf, hasTag } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard } from './zones';
 
@@ -162,8 +162,19 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
     : [{ type: 'attackTargeted', player: (1 - s.turnPlayer) as PlayerId, card: at.target, stepStart: true }]);
 }
 
+// Bảng khắc hệ của expansion-22. Quái đã bắt cũng nhận quy tắc qua tag Pokémon.
+const pokemonAdvantage = new Map([
+  ['fire', ['earth']], ['earth', ['water']], ['water', ['fire']], ['light', ['water', 'wind']],
+]);
+
 function battleDamage(s: GameState, p: PlayerId, n: number, source: number): GameEvent[] {
   if (n <= 0) return [];
+  const target = s.attack?.target;
+  if (s.attack && target != null) {
+    const attacker = s.attack.attacker;
+    if (defOf(s, attacker).id === defOf(s, target).id
+      && [attacker, target].some(u => hasStatic(s, u, 'noBattleDamageAgainstSameName'))) return [];
+  }
   s.players[p].lp = Math.max(0, s.players[p].lp - n);
   s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);
   return [{ type: 'battleDamage', player: p, amount: n, card: source }];
@@ -185,20 +196,30 @@ function survives(s: GameState, uid: number): boolean {
  * bị phá (trừ khi cùng 0 ATK). Công đấu thủ: ATK > DEF phá quái thủ, chỉ gây sát thương khi có piercing; ATK < DEF người tấn
  * công chịu chênh lệch. noBattleDamageInDef: quái thủ đó không để người điều khiển nó nhận sát thương chiến đấu.
  */
+function combatAtk(s: GameState, uid: number, opponent: number | null): number {
+  const atk = currentAtk(s, uid);
+  if (opponent === null || !s.cards[opponent] || !hasTag(s, uid, 'pokemon')) return atk;
+  const own = defOf(s, uid).attribute ?? '';
+  const other = defOf(s, opponent).attribute ?? '';
+  if (pokemonAdvantage.get(own)?.includes(other)) return atk + 1000;
+  if (pokemonAdvantage.get(other)?.includes(own)) return Math.max(0, atk - 500);
+  return atk;
+}
+
 export function damageCalc(s: GameState): GameEvent[] {
   const at = s.attack;
   if (!at) return [];
   const a = at.attacker;
   const tp = s.cards[a].controller;
   const opp = (1 - tp) as PlayerId;
-  const atk = currentAtk(s, a);
+  const atk = combatAtk(s, a, at.target);
   if (at.target === null) return battleDamage(s, opp, atk, a);
   const t = at.target;
   if (!onField(s, t, opp)) return []; // mục tiêu rời sân trong Damage Step: không tính
   const events: GameEvent[] = [];
   const lose: number[] = [];
   if (s.cards[t].position === 'atk') {
-    const ta = currentAtk(s, t);
+    const ta = combatAtk(s, t, a);
     if (atk > ta) { events.push(...battleDamage(s, opp, atk - ta, a)); lose.push(t); }
     else if (atk < ta) { events.push(...battleDamage(s, tp, ta - atk, t)); lose.push(a); }
     else if (atk > 0) lose.push(t, a);

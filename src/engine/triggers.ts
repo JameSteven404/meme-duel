@@ -49,6 +49,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))
+    && !(eff.oncePerDuel && s.players[t.controller].usedOncePerDuel?.includes(`${def.id}:${t.effectIndex}`))
     && evalCondition(s, t.controller, eff.condition, t.uid, undefined, t.eventCards) && modeOptions(s, t.controller, t.uid, eff, t.eventCards).length > 0;
 }
 
@@ -62,6 +63,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   const key = effectUseKey(s, t.uid, t.effectIndex, eff);
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(key);
+  if (eff.oncePerDuel) (pl.usedOncePerDuel ??= []).push(`${def.id}:${t.effectIndex}`);
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
   const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
   const events: GameEvent[] = costPending ? [] : payCost(s, t.uid, p, eff, []);

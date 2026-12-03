@@ -40,6 +40,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.host && (e.host === undefined || !matches(s, p, e.host, w.host, uid))) return false;
+  if (w.source && (e.source === undefined || !matches(s, p, e.source, w.source, uid))) return false;
   if (w.cardCount) {
     const n = cardsInEvent(e)?.length ?? 0;
     if (n < w.cardCount.min || n > (w.cardCount.max ?? Infinity)) return false;
@@ -183,6 +184,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   }
 
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
+  if (eff.oncePerDuel && s.players[p].usedOncePerDuel?.includes(`${def.id}:${effectIndex}`)) return false;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
   if (eff.when && !event) return false;
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
@@ -214,6 +216,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const pl = s.players[p];
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(effectUseKey(s, uid, effectIndex, eff));
+  if (eff.oncePerDuel) (pl.usedOncePerDuel ??= []).push(`${def.id}:${effectIndex}`);
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));

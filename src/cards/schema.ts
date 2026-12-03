@@ -42,6 +42,8 @@ export interface CardDef {
   destructionCounter?: { name: string; oncePerTurn?: true };
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
+  /** Nghi lễ phải dùng đúng một quái khớp bộ lọc, đủ toàn bộ số sao cần tế. */
+  ritualMaterial?: Filter;
   ritualAlternativeSpells?: string[];
   /** Chỉ dùng counter, hoặc đổi số sao của vật tế khi quái được gọi khớp bộ lọc. */
   ritualCreditsOnly?: true;
@@ -84,6 +86,7 @@ export interface EffectDef {
   modes?: { label: string; actions: ActionDef[] }[];
   /** true: theo tên lá. card: tính riêng từng lá trên sân. */
   oncePerTurn?: boolean | 'card';
+  oncePerDuel?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -94,6 +97,7 @@ export interface EffectDef {
 // summoning: cửa sổ "đang triệu hồi" trước khi triệu hồi thành công; chỉ Tốc độ 3 được phản ứng,
 // vô hiệu ở đây thì quái không lên sân và hiệu ứng "khi được triệu hồi" của nó không xảy ra.
 export type GameEventType =
+  | 'controlChanged'
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
   | 'attackDeclared' | 'attackTargeted' | 'attackNegated' | 'battleDamage' | 'effectDamage' | 'lpGained'
@@ -109,6 +113,7 @@ export interface EventPattern {
   event: GameEventType;
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
+  source?: Filter;
   activation?: 'card' | 'effect';
   /** battleDamage: chỉ sát thương do đánh trực tiếp. */
   direct?: true;
@@ -148,6 +153,9 @@ export interface Filter {
   atkMin?: number;
   atkMax?: number;
   atkAboveSource?: true;
+  atkBelowSource?: true;
+  atkAtMostHalfOriginal?: true;
+  controlledByEffect?: string;
   faceUp?: boolean;
   position?: 'atk' | 'def';
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
@@ -231,6 +239,8 @@ export type ActionDef = {
   max?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
+  /** takeControl: lưu nguồn và tag mới; đối thủ có thể gửi một lá trên tay để quái thoát. */
+  control?: { grantTag?: string; allowEscape?: true };
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
   static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
@@ -256,6 +266,7 @@ export interface Condition {
   allOf?: Condition[];
   anyOf?: Condition[];
   countersSpent?: { name: string; min?: number; max?: number };
+  turnsSinceSummon?: number;
   overlayAtLeast?: number;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
@@ -274,6 +285,7 @@ export interface Condition {
 export type StaticDef =
   | 'taunt' | 'cannotBeTargetedByOpponent' | 'unaffectedByTraps' | 'unaffectedByOpponent'
   | 'cannotActivateEffects'
+  | 'cannotChangeControl' | 'noBattleDamageAgainstSameName'
   | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'
   | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack' | 'cannotBeDestroyedByEffect'
   /** Thay được 1 nguyên liệu Dung hợp có `id` cụ thể; không thay nguyên liệu dạng `filter`. */

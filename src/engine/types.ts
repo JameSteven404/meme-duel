@@ -13,6 +13,9 @@ export interface CardInst {
   position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
   counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
   namedCounters?: Record<string, number>;
+  gainedTags?: string[];
+  controlledByEffect?: string;
+  controlEffectPlayer?: PlayerId;
   destructionCounterTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
@@ -38,12 +41,14 @@ export interface PlayerState {
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
   specialSummonsThisTurn: number; usedOnce: string[];
   countersSpent?: Record<string, number>;
+  usedOncePerDuel?: string[];
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
+  source?: number;
   battleOpponent?: number;
   counter?: string;
   countersBefore?: Record<string, number>;

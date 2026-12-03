@@ -282,20 +282,42 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     }
-    case 'takeControl':
+    case 'takeControl': {
       // duration 'turn': startTurn (phases.ts) trả lại quyền điều khiển khi sang lượt sau.
-      for (const u of onField) {
+      const own = ctx.controller;
+      const targets = onField.filter(u => {
         const c = s.cards[u];
-        if (c.controller === ctx.controller) continue;
+        return c.controller !== own && (c.zone === 'mmz' || c.zone === 'emz') && !hasStatic(s, u, 'cannotChangeControl');
+      });
+      if (a.control && !openMmz(s, own).length) break;
+      if (a.control?.allowEscape && targets.length && s.resolving) {
+        const opp = (1 - own) as PlayerId;
+        const hand = s.players[opp].hand;
+        const payment = s.resolving.pick?.discards?.[opp];
+        if (!payment && hand.length) {
+          s.prompt = { id: s.nextUid++, player: opp, kind: 'discard', options: [...hand], min: 0, max: 1 };
+          return [];
+        }
+        if (payment?.length) return moveCard(s, payment[0], 'gy');
+      }
+      for (const u of targets) {
+        const c = s.cards[u];
         const prev = c.controller;
-        if (c.zone === 'emz') c.controller = ctx.controller; // quái EMZ đổi chủ tại chỗ, không chiếm ô MMZ
-        else if (c.zone === 'mmz' && openMmz(s, ctx.controller).length)
-          events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
+        if (c.zone === 'emz' && !a.control) c.controller = own;
+        else if (openMmz(s, own).length)
+          events.push(...moveCard(s, u, 'mmz', { controller: own, faceUp: c.faceUp, position: c.position }));
         else continue;
         c.controlUntil = untilTurn === null ? null : { turn: untilTurn, to: prev };
-        s.log.push(`${who(ctx.controller)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
+        if (a.control) {
+          c.controlledByEffect = s.cards[ctx.source] ? defOf(s, ctx.source).id : undefined;
+          c.controlEffectPlayer = own;
+          if (a.control.grantTag) c.gainedTags = [...new Set([...(c.gainedTags ?? []), a.control.grantTag])];
+          events.push({ type: 'controlChanged', player: own, card: u, source: ctx.source });
+        }
+        s.log.push(`${who(own)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
       }
       break;
+    }
     case 'changeStat':
     case 'setStat': {
       const v = amount();
