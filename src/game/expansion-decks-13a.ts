@@ -13,4 +13,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'chiikawa', name: 'Chiikawa', tag: 'chiikawa', supportTags: ['meo'] },
   { id: 'sekai', name: 'Project Sekai', tag: 'sekai', supportTags: ['vocaloid'] },
   { id: 'dau-do', name: 'Đấu Đồ', tag: 'dau-do', supportTags: ['lat-keo'] },
+  { id: 'jojo', name: 'JoJo', tag: 'jojo', supportTags: ['hoi-ae'] },
 ];

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "rerorerorero",
+    "name": "Rerorerorero",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Dùng Stand / Stand",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "text": "1 lần/lượt: lật lá trên cùng của bộ bài. Nếu là lá jojo thì thêm lên tay; nếu không thì đặt xuống đáy bộ.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "topFilter": {
+              "tag": "jojo"
+            },
+            "topMiss": "bottom"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gogogogo",
+    "name": "ゴゴゴゴ",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "jojo"
+    ],
+    "text": "Ở mỗi Standby Phase của bạn: đặt 1 ゴ lên lá này (tối đa 5). Quái đối thủ -100 ATK cho mỗi ゴ trên sân của bạn. Mỗi lần bạn Link Summon một Link jojo: có thể bỏ 3 ゴ để bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "menacing",
+            "count": 1,
+            "max": 5
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": -100,
+              "counter": "menacing"
+            },
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "by": "self",
+          "card": {
+            "tag": "jojo"
+          }
+        },
+        "optional": true,
+        "timing": "if",
+        "condition": {
+          "minCounters": {
+            "name": "menacing",
+            "filter": {
+              "zone": "field",
+              "side": "self",
+              "id": "gogogogo",
+              "faceUp": true
+            },
+            "min": 3
+          }
+        },
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "menacing",
+            "count": 3
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jojo-pose",
+    "name": "JoJo Pose",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "jojo"
+    ],
+    "text": "Chọn 1 quái jojo của bạn: tới hết lượt, nó không bị chọn làm mục tiêu; đặt 1 ゴ. Nếu bạn điều khiển JJ20 \"Pillar Men Thức Giấc\", nó còn +500 ATK.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "jojo"
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotBeTargeted",
+            "duration": "turn"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "menacing",
+            "count": 1,
+            "max": 5
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 500,
+            "duration": "turn",
+            "stat": "atk",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "id": "pillar-men-thuc-giac"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nguoi-co-nho-minh-da-an-bao-nhieu-o-banh-mi-khong",
+    "name": "Ngươi Có Nhớ Mình Đã Ăn Bao Nhiêu Ổ Bánh Mì Không?",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "jojo"
+    ],
+    "text": "Khi quái của đối thủ tuyên bố tấn công quái nguoi-dung của bạn: quái tấn công -100 ATK cho mỗi lá trong mộ của đối thủ (tối đa -1500), tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": {
+            "tag": "nguoi-dung"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "attacker"
+            },
+            "amount": {
+              "per": "matchingCards",
+              "value": -100,
+              "filter": {
+                "zone": "gy",
+                "side": "opponent"
+              },
+              "min": -1500
+            },
+            "duration": "turn",
+            "stat": "atk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pillar-men-thuc-giac",
+    "name": "Pillar Men Thức Giấc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Dùng Stand / Stand",
+    "level": 8,
+    "atk": 2700,
+    "def": 2000,
+    "tags": [
+      "jojo"
+    ],
+    "text": "Có thể triệu hồi đặc biệt từ tay bằng cách hiến tế 1 quái và bỏ 3 ゴ. Khi được triệu hồi theo cách này: mọi quái jojo của bạn +300 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            }
+          },
+          {
+            "type": "removeCounter",
+            "counter": "menacing",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "jojo"
+              }
+            },
+            "amount": 300,
+            "duration": "turn",
+            "stat": "atk",
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dem-so-nguyen-to-de-binh-tinh",
+    "name": "Đếm Số Nguyên Tố Để Bình Tĩnh",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Đặt 2 ゴ. Nếu sau đó trên sân của bạn có đúng 2, 3 hoặc 5 ゴ (số nguyên tố): bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "menacing",
+            "count": 2,
+            "max": 5
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "minCounters": {
+                "name": "menacing",
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "id": "gogogogo",
+                  "faceUp": true
+                },
+                "min": 2,
+                "max": 3
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "minCounters": {
+                "name": "menacing",
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "id": "gogogogo",
+                  "faceUp": true
+                },
+                "min": 5,
+                "max": 5
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
