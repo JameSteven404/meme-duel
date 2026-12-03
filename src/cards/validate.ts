@@ -24,6 +24,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  loseLP: 1,
   blockTraps: 1, scheduleRevival: 1,
   blockAttacks: 1,
   setLive: 1,
@@ -35,6 +36,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  canAttackDirectly: 1, unaffectedByContinuousSpells: 1,
   cannotBeDestroyedBySpells: 1,
   canAttackTwice: 1, attackPreventsOpponentTraps: 1,
   cannotBeTargetedByOpponentTraps: 1,
@@ -194,6 +196,8 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   if (c.counterCaps !== undefined && (!isObj(c.counterCaps)
     || !Object.entries(c.counterCaps).every(([name, max]) => isCounter(name) && isStat(max))))
     err('counterCaps', 'cần tên counter và giới hạn nguyên ≥ 0');
+  if (c.faceUpGroup !== undefined && (c.kind === 'monster' || !isCounter(c.faceUpGroup)))
+    err('faceUpGroup', 'cần nhóm kebab-case cho Phép/Bẫy');
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
   if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
@@ -385,6 +389,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.allCounters !== undefined && (x.type !== 'removeCounter' || x.allCounters !== true))
       err(`${q}.allCounters`, 'chỉ nhận true cho removeCounter');
     if (x.revive !== undefined && (x.type !== 'specialSummon' || x.revive !== true)) err(`${q}.revive`, 'chỉ nhận true cho specialSummon');
+    if (x.tribute !== undefined && (x.type !== 'sendToGrave' || x.tribute !== true)) err(`${q}.tribute`, 'chỉ nhận true cho sendToGrave');
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {
       const f = x.fusion;
@@ -518,6 +523,7 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.limitAtLeast !== undefined && !isStat(f.limitAtLeast)) err(`${p}.limitAtLeast`, 'phải là số nguyên ≥ 0');
   if (f.columnsFromSource !== undefined && !isStat(f.columnsFromSource)) err(`${p}.columnsFromSource`, 'phải là số nguyên ≥ 0');
   if (f.attackRole !== undefined && f.attackRole !== 'attacker' && f.attackRole !== 'defender') err(`${p}.attackRole`, 'cần attacker hoặc defender');
   if (f.battlePartner !== undefined) checkFilter(f.battlePartner, `${p}.battlePartner`, err);
@@ -556,6 +562,13 @@ function checkFilter(f: unknown, p: string, err: Err) {
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
+  for (const k of ['freeMonsterZones', 'usedOwnEffectThisTurn'] as const)
+    if (c[k] !== undefined && !isStat(c[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
+  if (c.previousEventCard !== undefined) {
+    const previous = c.previousEventCard;
+    if (!isObj(previous) || !inSet(EVENTS, previous.event)) err(`${p}.previousEventCard`, 'cần sự kiện hợp lệ');
+    else checkFilter(previous.filter, `${p}.previousEventCard.filter`, err);
+  }
   if (c.revivalDue !== undefined && c.revivalDue !== true) err(`${p}.revivalDue`, 'phải là true');
   for (const k of ['previousTurnLostLp', 'opponentDealtBattleDamageThisTurn'] as const)
     if (c[k] !== undefined && typeof c[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');

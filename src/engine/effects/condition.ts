@@ -1,6 +1,7 @@
 import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
-import { monstersOf } from '../zones';
+import { effectUseKey } from '../activate';
+import { monstersOf, openMmz } from '../zones';
 import { defOf, matches } from './filter';
 import { counterHolders, counterTotal } from './counters';
 
@@ -12,6 +13,16 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
   if (c.revivalDue && (s.cards[sourceUid]?.zone !== 'gy' || s.cards[sourceUid].revivalTurn !== s.turn)) return false;
+  if (c.freeMonsterZones !== undefined && openMmz(s, p).length < c.freeMonsterZones) return false;
+  if (c.usedOwnEffectThisTurn !== undefined) {
+    const eff = defOf(s, sourceUid).effects[c.usedOwnEffectThisTurn];
+    if (!eff || !me.usedOnce.includes(effectUseKey(s, sourceUid, c.usedOwnEffectThisTurn, eff))) return false;
+  }
+  if (c.previousEventCard) {
+    const previous = c.previousEventCard;
+    if (!s.resolving?.previousActionEvents?.some(e => e.type === previous.event && e.card !== undefined
+      && matches(s, p, e.card, previous.filter, sourceUid))) return false;
+  }
   if (c.previousTurnLostLp !== undefined && (me.lastLpLossTurn === s.turn - 1) !== c.previousTurnLostLp) return false;
   if (c.opponentDealtBattleDamageThisTurn !== undefined
     && (opp.lastBattleDamageDealtTurn === s.turn) !== c.opponentDealtBattleDamageThisTurn) return false;

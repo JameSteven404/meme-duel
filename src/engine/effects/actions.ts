@@ -14,7 +14,7 @@ import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openM
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { countOptions, defOf, kindOf, matches, nomiLocked, resolutionOptions } from './filter';
+import { countOptions, defOf, faceUpGroupOpen, kindOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -144,13 +144,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
 
   switch (a.type) {
     case 'damage':
+    case 'loseLP':
     case 'payLP': {
       const n = amount();
       if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
       for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
         setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
         if (a.type === 'damage') events.push({ type: 'effectDamage', player: p, amount: n });
-        s.log.push(a.type === 'damage' ? `${who(p)} nhận ${n} sát thương.` : `${who(p)} trả ${n} LP.`);
+        if (a.type === 'damage') s.log.push(`${who(p)} nhận ${n} sát thương.`);
+        else s.log.push(`${who(p)} ${a.type === 'loseLP' ? 'mất' : 'trả'} ${n} LP.`);
       }
       break;
     }
@@ -276,7 +278,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'sendToGrave':
-      for (const u of targets) if (s.cards[u].zone !== 'gy') events.push(...moveCard(s, u, 'gy'));
+      for (const u of targets) {
+        const c = s.cards[u];
+        if (c.zone === 'gy' || (a.tribute && c.zone !== 'mmz' && c.zone !== 'emz')) continue;
+        if (a.tribute) events.push({ type: 'usedAsTribute', player: ctx.controller, card: u,
+          from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
+        events.push(...moveCard(s, u, 'gy'));
+      }
       break;
     case 'banish':
       for (const u of targets) {
@@ -541,7 +549,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'placeSpellTrap':
       for (const u of targets) {
-        if (defOf(s, u).kind === 'monster' || !s.players[ctx.controller].stz.includes(null)) continue;
+        if (defOf(s, u).kind === 'monster' || !s.players[ctx.controller].stz.includes(null)
+          || !faceUpGroupOpen(s, ctx.controller, u)) continue;
         const from = s.cards[u].zone;
         events.push(...moveCard(s, u, 'stz', { faceUp: true, controller: ctx.controller }));
         if (from === 'deck') shuffleDeck(s, s.cards[u].owner);

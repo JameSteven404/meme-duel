@@ -21,6 +21,8 @@ export interface CardDef {
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
   counterCaps?: Record<string, number>;
+  /** Mỗi người chỉ được điều khiển một lá ngửa trong nhóm này. */
+  faceUpGroup?: string;
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
@@ -168,6 +170,7 @@ export interface Filter {
   anyOf?: Filter[];
   tuner?: boolean;
   token?: boolean;
+  limitAtLeast?: number;
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
   attribute?: string;
@@ -236,7 +239,7 @@ export type Amount =
     };
 
 export type ActionType =
-  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce' | 'blockAttacks' | 'blockTraps' | 'scheduleRevival'
+  | 'damage' | 'heal' | 'payLP' | 'loseLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce' | 'blockAttacks' | 'blockTraps' | 'scheduleRevival'
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
@@ -279,6 +282,8 @@ export type ActionDef = {
   allCounters?: true;
   /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
   revive?: true;
+  /** sendToGrave: gửi quái khỏi sân như vật tế. */
+  tribute?: true;
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -338,6 +343,9 @@ export interface Condition {
   opponentDealtBattleDamageThisTurn?: boolean;
   attackNumber?: number;
   revivalDue?: true;
+  freeMonsterZones?: number;
+  usedOwnEffectThisTurn?: number;
+  previousEventCard?: { event: GameEventType; filter: Filter };
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
@@ -361,7 +369,8 @@ export type StaticDef =
    *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
   | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget'
   | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
-  | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells';
+  | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells'
+  | 'canAttackDirectly' | 'unaffectedByContinuousSpells';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

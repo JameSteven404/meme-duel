@@ -13,6 +13,12 @@ export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
 
+export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean {
+  const group = defOf(s, uid).faceUpGroup;
+  return !group || !Object.values(s.cards).some(c => c.uid !== uid && c.controller === p && c.faceUp
+    && (c.zone === 'stz' || c.zone === 'field') && defOf(s, c.uid).faceUpGroup === group);
+}
+
 export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
   distinctNames ? new Set(options.map(u => defOf(s, u).id)).size : options.length;
 
@@ -50,6 +56,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
   if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
+  if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.race !== undefined && d.race !== f.race) return false;

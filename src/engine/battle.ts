@@ -17,6 +17,11 @@ const fail = (msg: string): never => { throw new IllegalActionError(msg); };
 const name = (s: GameState, uid: number) => defOf(s, uid).name;
 const monsters: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: zones nằm trong vòng import với link
 
+export function canAttackDirectly(s: GameState, p: PlayerId, attacker: number): boolean {
+  return !hasStatic(s, attacker, 'cannotAttackDirectly')
+    && (monsters(s, (1 - p) as PlayerId).length === 0 || hasStatic(s, attacker, 'canAttackDirectly'));
+}
+
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
 export function attackTargets(s: GameState, p: PlayerId): number[] {
   const opp = monsters(s, (1 - p) as PlayerId).filter(u => !hasStatic(s, u, 'cannotBeAttackTarget'));
@@ -36,10 +41,9 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   if (c.attacksThisTurn >= attackLimit(s, attacker)) fail(`${name(s, attacker)} đã tấn công đủ lượt.`);
   if (s.players[p].attacksLockedTurn === s.turn) fail('Lượt này quái của bạn không thể tấn công.');
   if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
-  if (target === null && hasStatic(s, attacker, 'cannotAttackDirectly')) fail(`${name(s, attacker)} không thể tấn công trực tiếp.`);
   const opp = (1 - p) as PlayerId;
-  if (target === null ? monsters(s, opp).length > 0 : !attackTargets(s, p).includes(target))
-    fail(target === null ? 'Đối thủ còn quái, không thể tấn công trực tiếp.' : 'Mục tiêu tấn công không hợp lệ.');
+  if (target === null ? !canAttackDirectly(s, p, attacker) : !attackTargets(s, p).includes(target))
+    fail(target === null ? `${name(s, attacker)} không thể tấn công trực tiếp.` : 'Mục tiêu tấn công không hợp lệ.');
 
   s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
   c.attacksThisTurn++;
@@ -110,8 +114,8 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (!onField(s, at.attacker, tp) || s.cards[at.attacker].position !== 'atk') return endAttack(s); // quái tấn công rời sân / đổi thế
   if (s.battleStep === 'battle') {
     const gone = at.target !== null && !onField(s, at.target, opp);
-    if (gone || monsters(s, opp).length !== at.defenders) {
-      const direct = monsters(s, opp).length === 0 && !hasStatic(s, at.attacker, 'cannotAttackDirectly') ? [REPLAY_DIRECT] : [];
+    if (gone || monsters(s, opp).length !== at.defenders || (at.target === null && !canAttackDirectly(s, tp, at.attacker))) {
+      const direct = canAttackDirectly(s, tp, at.attacker) ? [REPLAY_DIRECT] : [];
       s.prompt = { id: s.nextUid++, player: tp, kind: 'replay', options: [...attackTargets(s, tp), ...direct, REPLAY_CANCEL], min: 1, max: 1 };
       s.log.push('Số quái của đối thủ thay đổi: chọn lại mục tiêu.');
       return [];

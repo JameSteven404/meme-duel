@@ -1,5 +1,5 @@
 import { canActivate } from './activate';
-import { attackLimit, attackTargets } from './battle';
+import { attackLimit, attackTargets, canAttackDirectly } from './battle';
 import { hasStatic } from './continuous';
 import { countOptions, defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
@@ -83,13 +83,12 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   }
   if (s.phase === 'battle' && s.turn !== 1 && pl.attacksLockedTurn !== s.turn
     && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
-    const opp = (1 - p) as PlayerId;
-    const targets: (number | null)[] = monstersOf(s, opp).length ? attackTargets(s, p) : [null];
+    const targets = attackTargets(s, p);
     for (const u of monstersOf(s, p)) {
       const c = s.cards[u];
       if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn >= attackLimit(s, u) || hasStatic(s, u, 'cannotAttack')) continue;
-      for (const target of targets)
-        if (target !== null || !hasStatic(s, u, 'cannotAttackDirectly')) out.push({ type: 'attack', attacker: u, target });
+      for (const target of targets) out.push({ type: 'attack', attacker: u, target });
+      if (canAttackDirectly(s, p, u)) out.push({ type: 'attack', attacker: u, target: null });
     }
   }
   out.push({ type: 'nextPhase' });

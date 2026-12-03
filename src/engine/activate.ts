@@ -5,7 +5,7 @@ import { hasStatic } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
-import { candidates, countOptions, defOf, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
+import { candidates, countOptions, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
@@ -168,6 +168,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;
+  if (eff.type === 'activate' && !faceUpGroupOpen(s, p, uid)) return false;
   if (def.kind === 'trap' && eff.type === 'activate' && s.attack && s.cards[s.attack.attacker]?.controller !== p
     && hasStatic(s, s.attack.attacker, 'attackPreventsOpponentTraps')) return false;
   if (def.kind === 'trap' && eff.type === 'activate' && s.players[p].trapsLockedTurn === s.turn) return false;

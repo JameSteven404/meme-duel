@@ -49,3 +49,14 @@ test('chọn theo tên khác nhau: hai bản của một lá không cùng tạo 
   expect(isLegal(s, 0, { type: 'respond', promptId, choice: [a, b] })).toBe(false);
   expect(legalActions(s, 0)).toContainEqual({ type: 'respond', promptId, choice: [a, c] });
 });
+
+test('quyền tấn công trực tiếp vẫn chịu lệnh cấm tấn công trực tiếp', () => {
+  const hunter: CardDef = { ...soldier, effects: [{ type: 'continuous', static: ['canAttackDirectly'] }] };
+  const s = scenario({ db: [hunter], turn: 2, phase: 'battle',
+    p0: { mmz: [{ id: hunter.id }] }, p1: { mmz: [{ id: hunter.id }] } });
+  const attacker = uid(s, 0, 'mmz'), direct = { type: 'attack', attacker, target: null } as const;
+  s.battleStep = 'start';
+  expect(legalActions(s, 0)).toContainEqual(direct);
+  s.cards[attacker].grants = [{ k: 'cannotAttackDirectly', untilTurn: s.turn }];
+  expect(legalActions(s, 0)).not.toContainEqual(direct);
+});
