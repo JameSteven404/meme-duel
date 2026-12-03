@@ -34,6 +34,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     const n = me.battleKills && Object.hasOwn(me.battleKills, tag) ? me.battleKills[tag] : 0;
     if (n < min || n > (max ?? Infinity)) return false;
   }
+  if (c.activatedTagThisTurn && !me.activatedTagsThisTurn?.includes(c.activatedTagThisTurn)) return false;
   if (c.trapTagResolvedThisTurn && !me.resolvedTrapTags?.includes(c.trapTagResolvedThisTurn)) return false;
   if (c.ownAtkAboveDef && currentAtk(s, sourceUid) <= currentDef(s, sourceUid)) return false;
   if (c.previousFusionGroups !== undefined) {

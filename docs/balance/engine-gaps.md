@@ -610,3 +610,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Hiệu ứng phá hẹn End Phase đã hỏi thế thân bằng Token của Ae mình cứ thế thôi. Hai nhánh chọn và bỏ qua đều hoàn tất tác vụ và ghi sự kiện vào pha đúng một lần. Dung Ma Ma dùng lá đã chọn để giảm ATK và tự phá khi lá ấy rời sân. 2b2t giao việc chọn cho người đang có lượt.
 - Kho hiện có **1.006/1.186 lá nạp được**, còn 180 lá mở rộng. Bộ test đạt 1.014 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 834.610 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 859 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt thứ tự kích hoạt và chuyển sát thương
+
+- Nạp 19 lá. Pitwall, Morax, Code Mì Ống và Neuro-sama xét thứ tự ngay lúc kích hoạt. Tip hỏi chính người chơi vừa kích hoạt Phép. Nhật ký ghi lựa chọn trả LP và bỏ qua vì menu hiện tại dùng nhãn theo số. Kermit chặn phần sát thương nhằm vào cả hai và bốc tối đa hai lần khi đối thủ tự mất LP do hiệu ứng của họ.
+- We Are Checking lưu mắt xích có đủ chi phí, mục tiêu và chế độ, rồi giải quyết cả hiệu ứng tại End Phase. Lựa chọn còn thiếu được hỏi ở End Phase. Quái đã rời sân thì mắt xích bị huỷ. Peanuts chuyển riêng các vế sát thương thành hồi LP.
+- Kho hiện có **1.025/1.186 lá nạp được**, còn 161 lá mở rộng. Lượt đầu phát hiện ba lỗi tương thích về sự kiện sát thương, Stonks, Ban Ngày/Ban Đêm. Lượt chạy lại đạt 1.021 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 833.301 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 859 nước. Không ghi nhận ván lỗi hoặc kẹt.

@@ -107,6 +107,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     const host = hostOf(s, uid);
     if (host === undefined || !matches(s, viewer, host, f.attachedTo, sourceUid)) return false;
   }
+  if (f.materialUsedBySource && (sourceUid === undefined || !s.cards[sourceUid]?.summonMaterials.includes(uid))) return false;
   if (f.boundBySource) {
     const source = sourceUid === undefined ? undefined : s.cards[sourceUid];
     if (source?.boundTarget?.uid !== uid || source.boundTarget.seq !== c.moveSeq) return false;
@@ -217,6 +218,7 @@ export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: 
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
     && !markedForBattleDestruction(s, c.uid)
     && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
+    && (!a.sameNameAsEvent || eventCards?.some(uid => s.cards[uid] && defOf(s, uid).id === c.defId))
     && (a.type !== 'banish' || canBanish(s, p, c.uid))
     && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a, p))).map(c => c.uid);
 }

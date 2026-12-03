@@ -52,6 +52,7 @@ export interface CardInst {
   controlUntil: { turn: number; to: PlayerId; endPhase?: true; cannotAttack?: true; materialUses?: MaterialUse[] } | null;
   materialLocks?: Partial<Record<MaterialUse, number>>;
   boundTarget?: { uid: number; seq: number };
+  declaredActivationKind?: import('../cards/schema').CardKind;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null; sourceFilter?: Filter }[];
   /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
@@ -68,6 +69,10 @@ export interface CardInst {
 export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
+  activationsByKind?: Partial<Record<import('../cards/schema').CardKind, number>>;
+  damageActivationsThisTurn?: number;
+  activatedTagsThisTurn?: string[];
+  blockedActivationKinds?: import('../cards/schema').CardKind[];
   normalSummonedThisTurn?: true;
   extraNormalSummonUsed?: true;
   skipBattleTurn?: number;
@@ -144,6 +149,13 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
   negated: boolean; suppressDraw?: true; redirectDamage?: { from: PlayerId; to: PlayerId };
+  activationRecorded?: true;
+  automaticResponses?: { source: number; seq: number; rule: import('../cards/schema').ActivationRule }[];
+  automaticResponseIndex?: number;
+  activationPayment?: boolean;
+  healDamageFor?: PlayerId;
+  deferredUntilEnd?: true;
+  activatedFromField?: true;
   eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
@@ -173,7 +185,7 @@ export interface GameState {
   privateReveals?: Partial<Record<PlayerId, { cards: Record<number, string>; message: string }>>;
   delayedActions?: DelayedAction[];
   delayedResolution?: { entry: DelayedAction; pick: ResolvePick; events: GameEvent[] };
-  pendingPhaseEntry?: 'end' | 'standby';
+  phaseResolution?: { phase: 'end' | 'standby'; entering: boolean; events: GameEvent[] };
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
   attack: {
     attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean;
@@ -213,8 +225,9 @@ export interface GameState {
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 
-export interface DelayedAction { turn: number; phase: 'end' | 'standby'; action: ActionDef; sourceSeq?: number;
-  ctx: import('./effects/actions').EffectCtx }
+export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?: number } & (
+  { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
+);
 
 export interface ResolvePick { destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;

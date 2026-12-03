@@ -1,9 +1,11 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
+import { resolveChain } from '../chain';
 import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { tryDestructionSubstitute } from '../substitution';
+import { collectLpLossTriggers } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
@@ -46,8 +48,9 @@ export const seqsOf = (s: GameState, uids: number[]): number[] => uids.map(u => 
 function scheduleAction(s: GameState, ctx: EffectCtx, delay: PhaseDelay, action: ActionDef): void {
   const ownTurn = s.turnPlayer === ctx.controller;
   const offset = delay === 'end' ? 0 : delay === 'nextEnd' ? 1
-    : delay === 'nextOwnStandby' ? (ownTurn ? 2 : 1) : (ownTurn ? 1 : 0);
-  const phase = delay === 'nextOwnStandby' ? 'standby' : 'end';
+    : delay === 'standby' ? (s.phase === 'draw' ? 0 : 1)
+      : delay === 'nextOwnStandby' ? (ownTurn ? 2 : 1) : (ownTurn ? 1 : 0);
+  const phase = delay === 'nextOwnStandby' || delay === 'standby' ? 'standby' : 'end';
   const interval = delay === 'opponentEnd' || delay === 'nextOwnStandby' ? 2 : 1;
   const turn = s.turn + offset + interval * ((action.delayOccurrence ?? 1) - 1);
   const sourceSeq = action.whileSourceRemains ? s.cards[ctx.source]?.moveSeq : undefined;
@@ -61,13 +64,20 @@ export function runDueActions(s: GameState, phase: 'end' | 'standby'): GameEvent
   for (const entry of due) {
     checkWin(s);
     if (s.winner !== null) break;
-    const { ctx, action, sourceSeq } = entry;
-    const source = s.cards[ctx.source];
-    if (sourceSeq === undefined || (source?.faceUp && source.moveSeq === sourceSeq)) {
+    const source = s.cards['link' in entry ? entry.link.uid : entry.ctx.source];
+    const continuing = s.delayedResolution?.entry === entry;
+    if (continuing || (('action' in entry || source) && (entry.sourceSeq === undefined
+      || (source?.faceUp && FIELD.includes(source.zone) && source.moveSeq === entry.sourceSeq)))) {
       const progress = (s.delayedResolution ??= { entry, pick: {}, events: [] });
-      progress.events.push(...runAction(s, ctx, action));
-      if (s.prompt) return events;
-      events.push(...progress.events);
+      if ('link' in entry) {
+        if (!s.resolving) s.chain.push(entry.link);
+        events.push(...resolveChain(s, true));
+        if (s.prompt) return events;
+      } else {
+        progress.events.push(...runAction(s, entry.ctx, entry.action));
+        if (s.prompt) return events;
+        events.push(...progress.events);
+      }
       delete s.delayedResolution;
     }
     s.delayedActions = s.delayedActions.filter(queued => queued !== entry);
@@ -182,8 +192,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const bounce = a.matchReturnedLevel ? s.resolving.previousActionEvents?.find(e => e.type === 'addedToHand'
         && e.card !== undefined && e.amount !== undefined) : undefined;
       const level = bounce?.amount ?? (reference === undefined ? null : currentLevel(s, reference));
+      const priorKind = a.differentKindFromPreviousEvent && s.resolving.previousActionEvents
+        ?.find(event => event.type === a.differentKindFromPreviousEvent)?.card;
+      const excludedKind = typeof priorKind === 'number' && s.cards[priorKind] ? defOf(s, priorKind).kind : undefined;
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
-        .filter(u => (!attachment?.fromTargetOverlay || overlay.includes(u))
+        .filter(u => (!a.differentKindFromPreviousEvent || (excludedKind && defOf(s, u).kind !== excludedKind))
+          && (!attachment?.fromTargetOverlay || overlay.includes(u))
           && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level))
           && (!a.matchReturnedLevel || (u !== bounce?.card && level !== null && currentLevel(s, u) === level)));
       const requested = spec.count ?? 1;
@@ -241,13 +255,20 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         source.cappedDamage = { turn: s.turn, amount: prior + n };
       }
       if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
+      const link = s.chain[ctx.chainIndex ?? -1];
+      if (a.type === 'damage' && link?.healDamageFor !== undefined) {
+        events.push(...gainEffectLp(s, link.healDamageFor, n));
+        break;
+      }
       for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
         if (a.type === 'damage') {
-          const redirect = ctx.chainIndex === undefined ? undefined : s.chain[ctx.chainIndex]?.redirectDamage;
+          const redirect = link?.redirectDamage;
           const recipient = redirect?.from === p ? redirect.to : p;
-          events.push(...resolveDamage(s, recipient, n, 'effect', ctx.controller));
+          events.push(...resolveDamage(s, recipient, n, 'effect', ctx.controller, ctx.source, false, a.side === 'both'));
         } else if (a.type === 'payLP' || !effectLpFrozen(s, p)) {
-          setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
+          const before = s.players[p].lp;
+          setPlayerLp(s, p, Math.max(0, before - n));
+          collectLpLossTriggers(s, p, ctx.controller, before - s.players[p].lp, a.type === 'payLP' || !!ctx.isCost);
           s.log.push(`${who(p)} ${a.type === 'loseLP' ? 'mất' : 'trả'} ${n} LP.`);
         }
       }
@@ -261,9 +282,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'swapLP': {
       if (effectLpFrozen(s, 0) || effectLpFrozen(s, 1)) break;
-      const first = s.players[0].lp;
-      setPlayerLp(s, 0, s.players[1].lp);
+      const first = s.players[0].lp, second = s.players[1].lp;
+      setPlayerLp(s, 0, second);
       setPlayerLp(s, 1, first);
+      if (first !== second) collectLpLossTriggers(s, first > second ? 0 : 1, ctx.controller, Math.abs(first - second), false);
       s.log.push('Hai bên đổi LP cho nhau.');
       break;
     }
@@ -271,7 +293,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
       break;
     case 'blockTraps':
-      if (a.blockTrapsWhileAttacking) s.players[ctx.controller].attackerTrapLockTurn = s.turn;
+      if (a.lockActivationKinds) for (const p of sides(ctx, a.side, 'opponent'))
+        (s.players[p].blockedActivationKinds ??= []).push(...a.lockActivationKinds);
+      else if (a.blockTrapsWhileAttacking) s.players[ctx.controller].attackerTrapLockTurn = s.turn;
       else for (const p of sides(ctx, a.side, 'opponent')) s.players[p].trapsLockedTurn = s.turn;
       break;
     case 'scheduleRevival':
@@ -889,6 +913,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const l of links) {
         if (!l || l.negated) continue;
         if (a.suppressChainDraw) { l.suppressDraw = true; continue; }
+        if (a.deferMonsterLink) { if (!l.negated) l.deferredUntilEnd = true; continue; }
+        if (a.healFromChainDamage) { if (!l.negated) l.healDamageFor = ctx.controller; continue; }
         l.negated = true;
         if (l.effectIndex >= 0)
           events.push({ type: 'effectNegated', player: l.controller, card: l.uid, from: s.cards[l.uid]?.zone, source: ctx.source });

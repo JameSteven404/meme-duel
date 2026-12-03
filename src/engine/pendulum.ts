@@ -1,5 +1,6 @@
 import type { CardDef, EffectDef } from '../cards/schema';
 import { givePriority } from './chain';
+import { recordActivation } from './activationRules';
 import { currentLevel, hasStatic } from './continuous';
 import { defOf, monsterEffectsAvailable } from './effects/filter';
 import { extraZones } from './link';
@@ -26,8 +27,12 @@ export function inPendulumZone(s: GameState, uid: number): boolean {
 
 /** Chỉ số hiệu ứng đang sống: ở ô Pendulum là hiệu ứng Pendulum, chỗ khác là hiệu ứng quái. */
 export function liveEffectIndices(s: GameState, uid: number): number[] {
-  if (!monsterEffectsAvailable(s, uid)) return [];
   const d = defOf(s, uid);
+  if (!monsterEffectsAvailable(s, uid)) {
+    if (d.gemini && (s.cards[uid].normalUntilTurn ?? -1) < s.turn)
+      return d.effects.flatMap((effect, index) => effect.whileOffline ? [index] : []);
+    return [];
+  }
   return inPendulumZone(s, uid) ? (d.pendulumEffects ?? []).map((_, i) => PENDULUM_BASE + i) : d.effects.map((_, i) => i);
 }
 
@@ -57,6 +62,7 @@ export function placePendulum(s: GameState, p: PlayerId, uid: number, index: 0 |
     { type: 'activateSpell', player: p, card: uid, from: 'hand', activation: 'card' });
   s.chain.push({ uid, effectIndex: -1, controller: p, speed: 1, targets: [], targetSeqs: [], negated: false,
     placementSeq: s.cards[uid].moveSeq });
+  recordActivation(s, s.chain.at(-1)!);
   givePriority(s, (1 - p) as PlayerId);
   return events;
 }

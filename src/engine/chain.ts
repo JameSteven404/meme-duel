@@ -1,4 +1,5 @@
 import { isUnaffected } from './continuous';
+import { applyActivationRules, DECLARED_KINDS } from './activationRules';
 import { recordChain } from './chainRecord';
 import { collectResolvedChainTriggers } from './triggers';
 import { canActivate } from './activate';
@@ -8,7 +9,7 @@ import { runAction, type EffectCtx } from './effects/actions';
 import { defOf } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
 import { passBattleWindow } from './battle';
-import { advancePhase } from './phases';
+import { advancePhase, resumePhaseActions } from './phases';
 import { finishSummon } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { checkWin } from './win';
@@ -67,6 +68,7 @@ export function pass(s: GameState, p: PlayerId): GameEvent[] {
 
 /** Resolve (hoặc tiếp tục resolve sau prompt Dung hợp/Nghi lễ); chain xong mà còn triệu hồi chờ thì hoàn tất nó. */
 export function resumeChain(s: GameState): GameEvent[] {
+  if (s.delayedResolution && 'link' in s.delayedResolution.entry) return resumePhaseActions(s);
   const events = resolveChain(s);
   return s.pendingSummon && !s.chain.length && s.winner === null ? [...events, ...finishSummon(s)] : events;
 }
@@ -76,10 +78,10 @@ export function resumeChain(s: GameState): GameEvent[] {
  * Lá Phép/Bẫy cần vào mộ chỉ vào mộ sau khi cả chain resolve xong (lá đã rời chỗ trong lúc đó thì bỏ qua).
  * Action nào đặt prompt (Dung hợp/Nghi lễ) thì dừng, giữ tiến độ ở s.resolving; respond gọi lại hàm này để đi tiếp.
  */
-export function resolveChain(s: GameState): GameEvent[] {
+export function resolveChain(s: GameState, deferred = false): GameEvent[] {
   const events: GameEvent[] = [];
   const resumed = !!s.resolving;
-  const r = (s.resolving ??= { action: 0, events: [], cleanup: [], chainRecord: recordChain(s) });
+  const r = (s.resolving ??= { action: 0, events: [], cleanup: [], chainRecord: deferred ? undefined : recordChain(s) });
   s.prompt = null;
   s.priority = null;
   s.passes = 0;
@@ -89,6 +91,12 @@ export function resolveChain(s: GameState): GameEvent[] {
     const def = defOf(s, link.uid);
     const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     const source = s.cards[link.uid];
+    if (!deferred && link.automaticResponses?.length) {
+      events.push(...applyActivationRules(s, link));
+      if (s.prompt) { r.events.push(...events); return events; }
+      checkWin(s);
+      if (s.winner !== null) { delete s.resolving; return events; }
+    }
     const persistentSpellTrap = def.kind !== 'monster' && STAYS.includes(def.subtype ?? '');
     const sourceLeft = persistentSpellTrap && !link.sentSourceAsCost && link.sourceSeq !== undefined
       && (!source.faceUp || !['stz', 'field'].includes(source.zone) || source.moveSeq !== link.sourceSeq);
@@ -100,9 +108,18 @@ export function resolveChain(s: GameState): GameEvent[] {
       if (!equipFailed) source.equippedTo = host.uid;
     }
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
-    else if (!equipFailed && !sourceLeft) {
+    else if (link.deferredUntilEnd) {
+      (s.delayedActions ??= []).push({
+        turn: s.turn, phase: 'end', sourceSeq: link.activatedFromField ? link.sourceSeq : undefined,
+        link: { ...link, deferredUntilEnd: undefined, automaticResponses: undefined },
+      });
+      s.log.push(`Hiệu ứng của ${def.name} được hẹn lại ở End Phase.`);
+    } else if (!equipFailed && !sourceLeft) {
       if (eff && r.action === 0 && !r.pick) {
         if (eff.summonLimit) (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
+        const declared = DECLARED_KINDS[link.mode ?? -1];
+        if (declared && eff.rememberActivationKind) source.declaredActivationKind = declared;
+        if (declared && eff.blockDeclaredActivationKind) (s.players[1 - link.controller].blockedActivationKinds ??= []).push(declared);
         if (eff.bindTargetOnResolution) {
           const target = s.cards[link.targets[0]];
           if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid))

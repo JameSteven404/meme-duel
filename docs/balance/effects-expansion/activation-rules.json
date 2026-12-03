@@ -1,0 +1,738 @@
+[
+  {
+    "id": "we-are-checking",
+    "name": "We Are Checking",
+    "tags": [
+      "f1"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi đối thủ kích hoạt hiệu ứng của quái: hiệu ứng đó không giải quyết ngay mà bị hoãn tới End Phase (\"đang kiểm tra\"). Nếu quái đó rời sân trước End Phase, hiệu ứng không áp dụng.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            },
+            "deferMonsterLink": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plan-b",
+    "name": "Plan B",
+    "tags": [
+      "f1"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Khi một lá của bạn bị vô hiệu: thêm 1 lá cùng tên từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "effectNegated",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "sameNameAsEvent": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ferrari-clown-pitwall",
+    "name": "Ferrari Clown Pitwall",
+    "tags": [
+      "f1"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Trong lượt của đối thủ, lá thứ 2 mà đối thủ kích hoạt bị vô hiệu (\"chiến thuật hề\"). Ở End Phase đầu tiên của đối thủ kể từ khi kích hoạt: phá lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "delay": "opponentEnd",
+            "whileSourceRemains": true,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "negate",
+          "opponentOnly": true,
+          "opponentsTurn": true,
+          "ordinal": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "code-mi-ong-cua-riot",
+    "name": "Code Mì Ống Của Riot",
+    "tags": [
+      "lol"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Khi lá này trên sân: lần đầu mỗi lượt một người chơi kích hoạt hiệu ứng quái, người đó tung 1 đồng xu. Sấp: hiệu ứng đó bị vô hiệu (\"bug\"). Ở Standby Phase thứ 3 kể từ khi kích hoạt: phá lá này (\"đã vá\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "delay": "standby",
+            "delayOccurrence": 3,
+            "whileSourceRemains": true,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "coinNegate",
+          "kind": "monster",
+          "ordinal": 1,
+          "countBy": "kind"
+        }
+      }
+    ]
+  },
+  {
+    "id": "neuro-sama",
+    "name": "Neuro-sama",
+    "tags": [
+      "vtuber",
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "Mỗi lượt, lần đầu đối thủ kích hoạt hiệu ứng gây sát thương: vô hiệu hiệu ứng đó (\"Filtered.\"). Lá này cũng là quái Brainrot (sinh vật AI). Liên kết VTuber × Brainrot.",
+    "effects": [
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "negate",
+          "opponentOnly": true,
+          "ordinal": 1,
+          "countBy": "damage",
+          "twiceWith": "evil-neuro"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evil-neuro",
+    "name": "Evil Neuro",
+    "tags": [
+      "vtuber",
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1700,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "2 quái, có ít nhất 1 \"Neuro-sama\". Lá này cũng được coi là quái Brainrot. Hiệu ứng \"Filtered.\" của Neuro-sama áp dụng 2 lần mỗi lượt khi lá này ở trên sân.",
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "include": {
+        "id": "neuro-sama"
+      }
+    },
+    "effects": []
+  },
+  {
+    "id": "peanuts-peanuts",
+    "name": "Peanuts Peanuts",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt hiệu ứng gây sát thương: đổi hiệu ứng đó thành hồi cho bạn đúng lượng LP đó (\"đọc biển DIE DIE DIE thành peanuts\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "damage"
+            ],
+            "from": "effect"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            },
+            "healFromChainDamage": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hop-dong-cua-morax",
+    "name": "Hợp Đồng Của Morax",
+    "tags": [
+      "genshin"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Khi kích hoạt: tuyên bố Quái, Phép hoặc Bẫy. Lần đầu mỗi lượt đối thủ kích hoạt lá thuộc loại đó lần thứ 2: họ mất 500 LP (\"phá khế ước thì chịu phạt\"; tối đa 1 lần/lượt).",
+    "effects": [
+      {
+        "type": "activate",
+        "rememberActivationKind": true,
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": []
+          },
+          {
+            "label": "Phép",
+            "actions": []
+          },
+          {
+            "label": "Bẫy",
+            "actions": []
+          }
+        ],
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "loseLP",
+          "opponentOnly": true,
+          "declaredKind": true,
+          "ordinal": 2,
+          "countBy": "kind",
+          "amount": 500
+        }
+      }
+    ]
+  },
+  {
+    "id": "ban-muon-tip-bao-nhieu",
+    "name": "Bạn Muốn Tip Bao Nhiêu?",
+    "tags": [
+      "murica"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Mỗi lần đối thủ kích hoạt Phép: họ chọn trả 500 LP (\"tip 20%\"), nếu không thì hiệu ứng đó bị vô hiệu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "payOrNegate",
+          "opponentOnly": true,
+          "kind": "spell",
+          "cardActivationsOnly": true,
+          "amount": 500
+        }
+      }
+    ]
+  },
+  {
+    "id": "kusa",
+    "name": "草 (Kusa)",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Mỗi lần đối thủ kích hoạt Phép: đặt 1 Stream (\"chat spam cỏ\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "stream",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "superchat-doc-ten",
+    "name": "Superchat Đọc Tên",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "1 lần/lượt: khi đối thủ kích hoạt hiệu ứng của quái, bạn hồi 300 LP và đặt 1 Stream.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          },
+          {
+            "type": "addCounter",
+            "counter": "stream",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-rua-lap-trinh",
+    "name": "Con Rùa Lập Trình",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "Khi \"Neuro-sama\" của bạn bị phá: triệu hồi đặc biệt lá đó từ mộ (\"sửa code\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "id": "neuro-sama"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "id": "neuro-sama",
+                "zone": "gy",
+                "side": "self"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurimanju-puhaa",
+    "name": "Kurimanju \"Puhaa!\"",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600,
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "1 lần/lượt: hồi 500 LP (\"uống một ngụm, puhaa\"). Nếu lượt này bạn đã kích hoạt một lá do-ngot, hồi 1000 thay. Liên kết Chiikawa × Vocaloid (qua do-ngot).",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self",
+            "amountWhen": {
+              "condition": {
+                "activatedTagThisTurn": "do-ngot"
+              },
+              "amount": 1000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-dong-brainrot",
+    "name": "Hội Đồng Brainrot",
+    "tags": [
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 10,
+    "atk": 3500,
+    "def": 3000,
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "text": "5 quái Brainrot. Mỗi Standby Phase của bạn: tung 1 đồng xu. Ngửa: lượt này đối thủ không thể kích hoạt Phép/Bẫy. Sấp: thêm 1 nguyên liệu bất kỳ từ bộ lên tay.",
+    "fusionMaterials": [
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "brainrot"
+        },
+        "count": 5
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "blockTraps",
+            "side": "opponent",
+            "lockActivationKinds": [
+              "spell",
+              "trap"
+            ],
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "materialUsedBySource": true
+              }
+            },
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "susan-0175",
+    "name": "Susan 0175",
+    "tags": [
+      "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 0,
+    "def": 1750,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "Chỉ số lấy theo KDA 0/17/5. Khi đang live, hoặc khi đang ở thế thủ (kể cả offline): mỗi lượt, lần đầu lá này bị phá trong chiến đấu, thay vào đó nó không bị phá, và bạn bốc 1 lá (\"chết 17 lần vẫn chơi tiếp\").",
+    "gemini": true,
+    "geminiNormalInHand": true,
+    "effects": [
+      {
+        "type": "continuous",
+        "whileOffline": true,
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "anyOf": [
+                {
+                  "live": true
+                },
+                {
+                  "position": "def"
+                }
+              ]
+            }
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "cause": "battle",
+          "oncePerTurn": true,
+          "actions": [
+            {
+              "type": "draw",
+              "amount": 1,
+              "side": "self"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-noi-that-voi-cac-ban",
+    "name": "Tôi Nói Thật Với Các Bạn",
+    "tags": [
+      "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "Đang live: 1 lần/lượt, gửi 1 lá từ tay xuống mộ, rồi thêm 1 lá khác loại (Quái/Phép/Bẫy) từ mộ lên tay (\"bẻ lái\").",
+    "gemini": true,
+    "geminiNormalInHand": true,
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "hand"
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy"
+              }
+            },
+            "differentKindFromPreviousEvent": "sentToGrave",
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thay-ba-xin-pelu-dung-phan-nua",
+    "name": "Thầy Ba Xin Pelu Đừng Phán Nữa",
+    "tags": [
+      "streamer"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "\"Susan 0175\" + \"Pelu — Nhà Tiên Tri\". 1 lần/lượt: tuyên bố Quái, Phép hoặc Bẫy; tới hết lượt này, đối thủ không thể kích hoạt hiệu ứng của lá loại đó.",
+    "fusionMaterials": [
+      {
+        "id": "susan-0175"
+      },
+      {
+        "id": "pelu-nha-tien-tri"
+      }
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "blockDeclaredActivationKind": true,
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": []
+          },
+          {
+            "label": "Phép",
+            "actions": []
+          },
+          {
+            "label": "Bẫy",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feels-good-man",
+    "name": "Feels Good Man",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1100,
+    "attribute": "fire",
+    "race": "Anh Hùng Bàn Phím",
+    "text": "1 lần/lượt: khi đối thủ mất LP do hiệu ứng của bạn, bạn hồi 500 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "afterOpponentLpLoss": {
+          "causedBy": "self",
+          "maxPerTurn": 1
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-do-khong-phai-viec-cua-toi",
+    "name": "Nhưng Đó Không Phải Việc Của Tôi",
+    "tags": [
+      "ai-hoi"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Bạn không bị ảnh hưởng bởi hiệu ứng gây sát thương cho \"cả hai người chơi\". Tối đa 2 lần mỗi lượt: khi đối thủ mất LP vì hiệu ứng của chính họ (kể cả trả LP làm chi phí), bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "damageRule": {
+          "mode": "prevent",
+          "kind": "effect",
+          "bothPlayersOnly": true
+        }
+      },
+      {
+        "type": "trigger",
+        "afterOpponentLpLoss": {
+          "causedBy": "opponent",
+          "includeCosts": true,
+          "maxPerTurn": 2
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  }
+]

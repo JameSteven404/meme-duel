@@ -96,7 +96,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Chain dừng giữa chừng (prompt Dung hợp/Nghi lễ): chưa xếp trigger. Chain xong sau khi tiếp tục: xét cả resolution như một lần,
   // để trigger `when` của link trên vẫn lỡ thời điểm khi link dưới còn resolve sau đó.
   if (s.resolving) checkWin(s);
-  else settle(s, s0.resolving ? [...s0.resolving.events, ...events] : events);
+  else settle(s, s0.resolving && !s0.phaseResolution ? [...s0.resolving.events, ...events] : events);
   // Đòn tấn công đang diễn ra và không còn gì chờ: mở cửa sổ của bước hiện tại, không ai dùng gì thì đi tiếp.
   while (s.attack && s.winner === null && !s.prompt && !s.chain.length && !s.pendingTriggers.length) {
     const ev = battleTick(s);
@@ -144,6 +144,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode':
+      if (s.resolving && (pr.context as { activationPayment?: true } | undefined)?.activationPayment) {
+        s.chain.at(-1)!.activationPayment = choice[0] === 0;
+        return resumeChain(s);
+      }
       if (s.resolving && (pr.context as { topPlacement?: true } | undefined)?.topPlacement) {
         (s.resolving.pick ??= {}).topPlacement = choice[0];
         return resumeChain(s);

@@ -139,6 +139,7 @@ export function moveCard(
     delete c.controlledByEffect;
     delete c.controlEffectPlayer;
     delete c.boundTarget;
+    delete c.declaredActivationKind;
     delete c.materialLocks;
     delete c.destructionCounterTurn;
     delete c.destructionShield;

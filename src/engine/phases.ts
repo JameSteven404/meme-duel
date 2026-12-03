@@ -22,7 +22,7 @@ export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'> &
 export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
-    const due = [...returnDueBanished(s, 'end'), ...runPhaseActions(s, 'end', false)];
+    const due = runPhaseActions(s, 'end', false, returnDueBanished(s, 'end'));
     if (due.length || s.prompt) return due;
     const hand = s.players[tp].hand;
     if (hand.length > 6) {
@@ -50,7 +50,7 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   s.log.push(`Pha ${NAMES[phase]}.`);
   const tp = s.turnPlayer;
   if (phase === 'draw') return drawCards(s, tp, 1);
-  if (phase === 'standby') return [...returnDueBanished(s, 'standby'), ...runPhaseActions(s, 'standby', true)];
+  if (phase === 'standby') return runPhaseActions(s, 'standby', true, returnDueBanished(s, 'standby'));
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
     const pl = s.players[tp];
@@ -60,28 +60,25 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
       setPlayerLp(s, tp, Math.max(0, pl.lp - loss));
       s.log.push(`Người chơi ${tp + 1} mất ${loss} LP do counter cuối lượt.`);
     }
-    return [...returning, ...runPhaseActions(s, 'end', true)];
+    return runPhaseActions(s, 'end', true, returning);
   }
   return [];
 }
 
-function runPhaseActions(s: GameState, phase: 'end' | 'standby', entering: boolean): GameEvent[] {
-  const events = runDueActions(s, phase);
-  if (s.prompt) {
-    if (entering) s.pendingPhaseEntry = phase;
-    return events;
-  }
+function runPhaseActions(s: GameState, phase: 'end' | 'standby', entering: boolean, previous: GameEvent[] = []): GameEvent[] {
+  const progress = s.phaseResolution ??= { phase, entering, events: previous };
+  progress.events.push(...runDueActions(s, phase));
+  if (s.prompt) return [];
+  const { events } = progress;
+  delete s.phaseResolution;
   if (phase === 'end') events.push(...returnDueControl(s, true));
-  if (entering) {
-    delete s.pendingPhaseEntry;
-    events.push({ type: phase === 'standby' ? 'standby' : 'endPhase', player: s.turnPlayer });
-  }
+  if (entering) events.push({ type: phase === 'standby' ? 'standby' : 'endPhase', player: s.turnPlayer });
   return events;
 }
 
 export function resumePhaseActions(s: GameState): GameEvent[] {
-  const phase = s.delayedResolution?.entry.phase;
-  return phase ? runPhaseActions(s, phase, s.pendingPhaseEntry === phase) : [];
+  const progress = s.phaseResolution;
+  return progress ? runPhaseActions(s, progress.phase, progress.entering) : [];
 }
 
 function returnDueControl(s: GameState, enteringEnd: boolean): GameEvent[] {
@@ -111,6 +108,10 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.extraNormalSummonUsed;
     delete pl.destructionSubstitute;
     delete pl.effectDrawsThisTurn;
+    delete pl.activationsByKind;
+    delete pl.damageActivationsThisTurn;
+    delete pl.activatedTagsThisTurn;
+    delete pl.blockedActivationKinds;
     delete pl.lpLostThisTurn;
     pl.previousDamageTaken = pl.damageTakenThisTurn ?? 0;
     delete pl.damageTakenThisTurn;

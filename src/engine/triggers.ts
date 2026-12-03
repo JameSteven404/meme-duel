@@ -5,7 +5,7 @@ import { matchesResolvedChain } from './chainRecord';
 import { hasStatic, graveEffectsBlocked, monsterActivationBlocked } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, matches, monsterEffectsAvailable } from './effects/filter';
+import { defOf, isNegated, kindOf, matches, monsterEffectsAvailable } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 
@@ -107,16 +107,37 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
   });
 }
 
+/** LP do một hiệu ứng hay chi phí làm mất. Không ghi một lần hồi LP hoặc bị ngăn mất LP. */
+export function collectLpLossTriggers(s: GameState, payer: PlayerId, causedBy: PlayerId, amount: number, cost: boolean): void {
+  if (amount <= 0) return;
+  for (const card of Object.values(s.cards)) {
+    if (!card.faceUp || card.controller === payer || !ON_FIELD.includes(card.zone) || isNegated(s, card.uid)) continue;
+    for (const index of liveEffectIndices(s, card.uid)) {
+      const effect = effectAt(defOf(s, card.uid), index);
+      const rule = effect?.afterOpponentLpLoss;
+      if (effect?.type !== 'trigger' || !rule || (cost && !rule.includeCosts)
+        || causedBy !== (rule.causedBy === 'self' ? card.controller : payer)
+        || attackBlocksResponse(s, card.controller)) continue;
+      s.pendingTriggers.push({ uid: card.uid, effectIndex: index, controller: card.controller,
+        optional: !!effect.optional, eventAmount: amount });
+    }
+  }
+}
+
 /** Trigger còn kích hoạt được không: lá còn, chưa dùng oncePerTurn, condition đúng, đủ mục tiêu. */
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
-  if (monsterActivationBlocked(s, t.controller, t.uid)) return false;
+  if (monsterActivationBlocked(s, t.controller, t.uid) || s.players[t.controller].blockedActivationKinds?.includes(kindOf(s, t.uid))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;
-  return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))
+  const count = eff.afterOpponentLpLoss?.maxPerTurn;
+  const used = s.players[t.controller].usedOnce;
+  const key = effectUseKey(s, t.uid, t.effectIndex, eff);
+  return !(eff.oncePerTurn && used.includes(key))
+    && (count === undefined || used.filter(entry => entry === key).length < count)
     && !(eff.oncePerDuel && s.players[t.controller].usedOncePerDuel?.includes(`${def.id}:${t.effectIndex}`))
     && evalCondition(s, t.controller, eff.condition, t.uid, undefined, t.eventCards) && modeOptions(s, t.controller, t.uid, eff, t.eventCards).length > 0;
 }
@@ -130,7 +151,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   const pl = s.players[p];
   const key = effectUseKey(s, t.uid, t.effectIndex, eff);
   pl.activationsThisTurn++;
-  if (eff.oncePerTurn) pl.usedOnce.push(key);
+  if (eff.oncePerTurn || eff.afterOpponentLpLoss) pl.usedOnce.push(key);
   if (eff.oncePerDuel) (pl.usedOncePerDuel ??= []).push(`${def.id}:${t.effectIndex}`);
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
   const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
@@ -139,6 +160,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
     { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone, activation: 'effect' });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
+    ...((c.zone === 'mmz' || c.zone === 'emz') && { sourceSeq: c.moveSeq, activatedFromField: true }),
     ...(events.some(e => e.type === 'sentToGrave' && e.card === t.uid) && { sentSourceAsCost: true }),
     eventCard: t.eventCard, eventCards: t.eventCards, eventHost: t.eventHost, eventAmount: t.eventAmount, trigger: true, costPending });
   continueActivation(s);

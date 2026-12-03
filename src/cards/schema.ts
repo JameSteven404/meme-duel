@@ -152,6 +152,7 @@ export interface EffectDef {
   faceDownOnly?: true;
   /** Một hiệu ứng duy trì có hiệu lực ở thế úp (ngoại lệ được ghi trên lá). */
   whileFaceDown?: true;
+  whileOffline?: true;
   /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
   additionalAttacks?: Amount;
   attackRule?: AttackRule;
@@ -174,6 +175,10 @@ export interface EffectDef {
   destructionSubstitute?: DestructionSubstitute;
   damageStepTrigger?: DamageStepTrigger;
   afterChain?: ResolvedChainCondition;
+  activationRule?: ActivationRule;
+  afterOpponentLpLoss?: { causedBy: 'self' | 'opponent'; includeCosts?: true; maxPerTurn: number };
+  rememberActivationKind?: true;
+  blockDeclaredActivationKind?: true;
   setAgainAtLastResponse?: true;
   bindTargetOnResolution?: true;
   stopOpponentMonsterEffectsThisTurn?: true;
@@ -276,6 +281,7 @@ export interface Filter {
   equippedBySource?: boolean;
   equippedToSource?: true;
   boundBySource?: true;
+  materialUsedBySource?: true;
   attachedTo?: Filter;
   attribute?: string;
   elementMark?: Element | boolean;
@@ -418,13 +424,27 @@ export interface DamageRule {
   /** Mặc định sửa sát thương nhận. Quy tắc cộng sát thương áp cho người gây. */
   outgoing?: true;
   opponentOnly?: true;
+  bothPlayersOnly?: true;
   value?: number;
   count?: number;
   splitCap?: number;
   preventIfDefenderFavored?: true;
 }
 
-export type PhaseDelay = 'end' | 'nextEnd' | 'nextOwnStandby' | 'opponentEnd';
+export type PhaseDelay = 'end' | 'nextEnd' | 'nextOwnStandby' | 'opponentEnd' | 'standby';
+
+export interface ActivationRule {
+  operation: 'negate' | 'coinNegate' | 'loseLP' | 'payOrNegate';
+  opponentOnly?: true;
+  opponentsTurn?: true;
+  kind?: CardKind;
+  declaredKind?: true;
+  ordinal?: number;
+  countBy?: 'kind' | 'damage';
+  twiceWith?: string;
+  cardActivationsOnly?: true;
+  amount?: number;
+}
 
 export interface TopInspection {
   take?: Filter;
@@ -437,6 +457,11 @@ export type ActionDef = {
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
   destroyNegatedSummon?: true;
   suppressChainDraw?: true;
+  deferMonsterLink?: true;
+  healFromChainDamage?: true;
+  lockActivationKinds?: CardKind[];
+  sameNameAsEvent?: true;
+  differentKindFromPreviousEvent?: GameEventType;
   skipOwnBattleTurn?: true;
   eventGroupOnly?: true;
   damageRule?: DamageRule;
@@ -625,6 +650,7 @@ export interface Condition {
   previousEventCard?: { event: GameEventType; filter: Filter };
   previousFusionGroups?: number;
   trapTagResolvedThisTurn?: string;
+  activatedTagThisTurn?: string;
   ownAtkAboveDef?: true;
   battleKills?: { tag: string; min: number; max?: number };
   attackedAfterGank?: true;

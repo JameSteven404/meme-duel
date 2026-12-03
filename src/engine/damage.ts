@@ -3,6 +3,7 @@ import { currentAtk, liveContinuous } from './continuous';
 import { pokemonHasAdvantage } from './pokemon';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { setPlayerLp } from './zones';
+import { collectLpLossTriggers } from './triggers';
 
 type Kind = NonNullable<DamageRule['kind']>;
 interface ActiveRule {
@@ -35,10 +36,10 @@ export function lethalDirectAttack(s: GameState, p: PlayerId): boolean {
   return preview.players[p].lp <= 0;
 }
 
-function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean, counterpart: PlayerId): ActiveRule[] {
+function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean, counterpart: PlayerId, bothPlayers: boolean): ActiveRule[] {
   const pl = s.players[p];
   const matches = (rule: DamageRule) => (!rule.kind || rule.kind === kind) && !!rule.outgoing === outgoing
-    && (!rule.opponentOnly || counterpart !== p);
+    && (!rule.opponentOnly || counterpart !== p) && (!rule.bothPlayersOnly || bothPlayers);
   const rules: ActiveRule[] = [];
   for (const entry of pl.damageRules ?? []) {
     if (entry.untilTurn < s.turn || !matches(entry.rule) || entry.used >= (entry.rule.count ?? Infinity)) continue;
@@ -64,24 +65,26 @@ function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean, c
 function loseDamage(s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number): GameEvent[] {
   if (amount <= 0) return [];
   s.players[p].damageTakenThisTurn = (s.players[p].damageTakenThisTurn ?? 0) + amount;
-  setPlayerLp(s, p, Math.max(0, s.players[p].lp - amount));
+  const before = s.players[p].lp;
+  setPlayerLp(s, p, Math.max(0, before - amount));
   if (kind === 'battle') {
     s.players[p].battleDamageTakenThisTurn = (s.players[p].battleDamageTakenThisTurn ?? 0) + amount;
     s.players[by].lastBattleDamageDealtTurn = s.turn;
     s.log.push(`Người chơi ${p + 1} nhận ${amount} sát thương chiến đấu.`);
     return [{ type: 'battleDamage', player: p, amount, card: source }];
   }
+  collectLpLossTriggers(s, p, by, before - s.players[p].lp, false);
   s.log.push(`Người chơi ${p + 1} nhận ${amount} sát thương.`);
   return [{ type: 'effectDamage', player: p, amount }];
 }
 
 /** Chuyển hoặc chia mỗi lần sát thương tối đa một lần. Bên nhận mới vẫn có thể giảm hoặc chặn phần được chuyển. */
 export function resolveDamage(
-  s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number, transferred = false,
+  s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number, transferred = false, bothPlayers = false,
 ): GameEvent[] {
   if (amount <= 0 || (kind === 'effect' && effectLpFrozen(s, p))) return [];
   if (kind === 'battle' && source !== undefined && by !== p && (s.cards[source]?.blockBattleDamageUntil ?? -1) >= s.turn) return [];
-  const incoming = damageRules(s, p, kind, false, by);
+  const incoming = damageRules(s, p, kind, false, by, bothPlayers);
   const target = s.attack?.target;
   const prevention = incoming.find(({ rule }) => rule.mode === 'prevent'
     || (rule.preventIfDefenderFavored && target != null && s.cards[target]?.controller === p
@@ -92,7 +95,7 @@ export function resolveDamage(
   }
   const factor = kind === 'battle' && source !== undefined && !transferred ? s.cards[source]?.battleDamageMultiplier : undefined;
   let total = factor && factor.untilTurn >= s.turn ? Math.ceil(amount * factor.value) : amount;
-  if (!transferred) for (const entry of damageRules(s, by, kind, true, p)) {
+  if (!transferred) for (const entry of damageRules(s, by, kind, true, p, bothPlayers)) {
     if (entry.rule.mode !== 'increase') continue;
     total += entry.rule.value ?? 0;
     entry.spend();
@@ -106,11 +109,11 @@ export function resolveDamage(
   if (!replacement) return loseDamage(s, p, total, kind, by, source);
   replacement.spend();
   if (replacement.rule.mode === 'healHalf') return gainEffectLp(s, p, Math.ceil(total / 2));
-  if (replacement.rule.mode === 'redirect') return resolveDamage(s, other(p), total, kind, by, source, true);
+  if (replacement.rule.mode === 'redirect') return resolveDamage(s, other(p), total, kind, by, source, true, bothPlayers);
   const own = Math.ceil(total / 2);
   const spill = replacement.limitSplit?.(total - own) ?? total - own;
   const events = loseDamage(s, p, own, kind, by, source);
-  const transferredEvents = resolveDamage(s, other(p), spill, kind, by, source, true);
+  const transferredEvents = resolveDamage(s, other(p), spill, kind, by, source, true, bothPlayers);
   const applied = transferredEvents.reduce((sum, e) => sum + (e.amount ?? 0), 0);
   replacement.recordSplit?.(applied);
   return [...events, ...transferredEvents];

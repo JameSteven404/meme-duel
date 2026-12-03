@@ -1,5 +1,6 @@
 import type { ActionDef, CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { matchesResolvedChain } from './chainRecord';
+import { recordActivation } from './activationRules';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous, monsterActivationBlocked } from './continuous';
@@ -233,7 +234,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
-  if (!eff || !monsterEffectsAvailable(s, uid)) return false;
+  if (!eff || !monsterEffectsAvailable(s, uid) || s.players[p].blockedActivationKinds?.includes(kindOf(s, uid))) return false;
   if (eff.type === 'activate' && !faceUpGroupOpen(s, p, uid)) return false;
   const attacker = s.attack ? s.cards[s.attack.attacker] : undefined;
   if (def.kind === 'trap' && eff.type === 'activate' && attacker && attacker.controller !== p
@@ -326,6 +327,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   events.push({ type: 'activated', player: p, card: uid, from, activation, stepStart: true },
     { type: activationEvent(s, uid), player: p, card: uid, from, activation });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
+    ...((from === 'mmz' || from === 'emz') && { activatedFromField: true }),
     ...(events.some(e => e.type === 'sentToGrave' && e.card === uid) && { sentSourceAsCost: true }),
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
     targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host,
@@ -382,6 +384,7 @@ export function continueActivation(s: GameState): void {
   }
   const t = targetSpec(eff, link.mode, defOf(s, link.uid));
   if (t && !link.targetsChosen) return choose('target', t);
+  recordActivation(s, link);
   if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);
 }
