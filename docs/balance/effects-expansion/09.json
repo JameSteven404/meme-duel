@@ -1,0 +1,905 @@
+[
+  {
+    "id": "miku-xoay-hanh-la",
+    "name": "Miku Xoay Hành Lá",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "pendulum": true,
+    "pendulumScale": 1,
+    "tags": [
+      "vocaloid",
+      "miku"
+    ],
+    "text": "khi được triệu hồi Pendulum: thêm 1 Phép bai-hat từ bộ lên tay.",
+    "pendulumText": "ở Standby Phase của bạn, đặt 1 Nhịp lên lá này.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "tag": "bai-hat"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ievan-polkka",
+    "name": "Ievan Polkka",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp lên lá này. 1 lần/lượt, khi bạn hết một ô nhịp (bỏ 4 Nhịp): triệu hồi đặc biệt 1 quái Vocaloid từ tay hoặc từ Extra Deck ngửa.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 4,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "side": "self",
+                    "zone": "hand",
+                    "kind": "monster",
+                    "tag": "vocaloid"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "extra",
+                    "kind": "monster",
+                    "tag": "vocaloid",
+                    "faceUp": true
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kagamine-rin",
+    "name": "Kagamine Rin",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 3,
+    "atk": 1000,
+    "def": 600,
+    "pendulum": true,
+    "pendulumScale": 8,
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "khi được triệu hồi thường hoặc triệu hồi Pendulum: thêm \"Kagamine Len\" từ bộ lên tay.",
+    "pendulumText": "quái Vocaloid từ 4 sao trở xuống của bạn +200 ATK.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "kagamine-len"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "kagamine-len"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "vocaloid",
+              "levelMax": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kagamine-len",
+    "name": "Kagamine Len",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 3,
+    "atk": 1000,
+    "def": 800,
+    "pendulum": true,
+    "pendulumScale": 8,
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "khi bạn điều khiển \"Kagamine Rin\", cả hai lá không bị phá bởi chiến đấu.",
+    "pendulumText": "1 lần/lượt, khi bạn triệu hồi Pendulum: đặt 1 Nhịp lên lá này.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "anyOf": [
+              {
+                "self": true
+              },
+              {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "id": "kagamine-rin"
+              }
+            ]
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "kagamine-rin"
+            },
+            "min": 1
+          }
+        }
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaito-va-que-kem",
+    "name": "KAITO Và Que Kem",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "pendulum": true,
+    "pendulumScale": 7,
+    "tags": [
+      "vocaloid",
+      "do-ngot"
+    ],
+    "text": "khi được triệu hồi: thêm 1 Phép do-ngot hoặc 1 Phép bai-hat từ bộ lên tay. Liên kết Vocaloid × Chiikawa (tag đồ ngọt do-ngot).",
+    "pendulumText": "1 lần/lượt, khi bạn kích hoạt một lá do-ngot: hồi 300 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "kind": "spell",
+                    "tag": "bai-hat"
+                  },
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "kind": "spell",
+                    "tag": "do-ngot"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "self",
+          "card": {
+            "tag": "do-ngot"
+          },
+          "activation": "card"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gumi-cuoi-ca-rot",
+    "name": "GUMI Cưỡi Cà Rốt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "pendulum": true,
+    "pendulumScale": 5,
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "khi được triệu hồi Pendulum cùng từ 2 quái khác: bốc 1 lá.",
+    "pendulumText": "1 lần/lượt: bỏ 2 Nhịp; bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self",
+          "cardCount": {
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hachune-miku",
+    "name": "Hachune Miku",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "pendulum": true,
+    "pendulumScale": 1,
+    "tags": [
+      "vocaloid",
+      "miku"
+    ],
+    "text": "mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được gửi xuống mộ, thêm 1 lá Miku từ bộ lên tay, trừ \"Hachune Miku\".",
+    "pendulumText": "1 lần/lượt: đặt 1 Nhịp lên một Phép bai-hat của bạn.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "miku",
+                "notId": "hachune-miku"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "stz",
+                "side": "self",
+                "faceUp": true,
+                "kind": "spell",
+                "tag": "bai-hat"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "senbonzakura",
+    "name": "Senbonzakura",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. 1 lần/lượt: bỏ 3 Nhịp; phá 1 Phép/Bẫy của đối thủ (\"ngàn cánh hoa anh đào\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tetoris",
+    "name": "Tetoris",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "text": "1 lần/lượt: khi bạn triệu hồi Pendulum từ 3 quái trở lên cùng lúc, phá 1 lá đối thủ điều khiển (\"xóa một hàng\"). Nếu đúng 4 quái: bốc thêm 1 lá (\"Tetris!\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "by": "self",
+          "cardCount": {
+            "min": 3
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "eventCardCount": {
+                "min": 4,
+                "max": 4
+              }
+            },
+            "requiresPreviousEvent": "destroyed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miku-expo-bien-que-phat-sang",
+    "name": "Miku Expo: Biển Que Phát Sáng",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "Quái Vocaloid được triệu hồi Pendulum +300 ATK (\"khán giả giơ que cổ vũ\"). 1 lần/lượt: bỏ 1 Nhịp; thêm 1 quái Pendulum Vocaloid ngửa từ Extra Deck lên tay.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "vocaloid",
+              "pendulumSummoned": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "extra",
+                "kind": "monster",
+                "tag": "vocaloid",
+                "pendulum": true,
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miku-39-cam-on-moi-nguoi",
+    "name": "Miku 39 — Cảm Ơn Mọi Người",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "atk": 0,
+    "def": 2000,
+    "rank": 4,
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "2 quái Vocaloid 4 sao. ATK bằng 400 × số lá Vocaloid trên sân và trong mộ của bạn, tối đa 4000 (\"diva mạnh dần theo khán giả\"). 1 lần/lượt: tách 1 nguyên liệu; đặt 2 Nhịp lên một lá của bạn.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 400,
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": [
+                      "mmz",
+                      "stz",
+                      "field"
+                    ],
+                    "side": "self",
+                    "tag": "vocaloid",
+                    "faceUp": true
+                  },
+                  {
+                    "zone": "gy",
+                    "side": "self",
+                    "tag": "vocaloid"
+                  }
+                ]
+              },
+              "max": 4000
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "nhip",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "vocaloid"
+      }
+    }
+  },
+  {
+    "id": "popipo",
+    "name": "PoPiPo",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Hồi 500 LP cho mỗi Phép bai-hat trên sân của bạn (\"nước ép rau\"). Nếu có từ 2 lá như vậy: bốc thêm 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "matchingCards",
+              "value": 500,
+              "filter": {
+                "zone": "stz",
+                "side": "self",
+                "faceUp": true,
+                "kind": "spell",
+                "tag": "bai-hat"
+              }
+            },
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "stz",
+                  "side": "self",
+                  "faceUp": true,
+                  "kind": "spell",
+                  "tag": "bai-hat"
+                },
+                "min": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miku-trong-fortnite",
+    "name": "Miku Trong Fortnite",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "pendulum": true,
+    "pendulumScale": 6,
+    "tags": [
+      "trung-lap",
+      "miku"
+    ],
+    "text": "khi được triệu hồi: đặt 1 Nhịp lên một lá của bạn (\"nhảy emote\").",
+    "pendulumText": "1 lần/lượt: hồi 200 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 200,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  }
+]
