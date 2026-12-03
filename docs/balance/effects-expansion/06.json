@@ -1,0 +1,559 @@
+[
+  {
+    "id": "than-ngu-dot",
+    "name": "Thần Ngu Dốt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 2,
+    "atk": 600,
+    "def": 800,
+    "tags": [
+      "meo",
+      "trieu-dinh"
+    ],
+    "text": "1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công, vô hiệu đòn tấn công và đổi lá này sang thế thủ (\"thần ngu dốt, xin bệ hạ tha tội\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "ta-on-hoang-thuong",
+    "name": "Tạ Ơn Hoàng Thượng",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "meo",
+      "trieu-dinh"
+    ],
+    "text": "Chỉ dùng được khi bạn điều khiển \"Hoàng Thượng\" hoặc một quái Synchro Mèo. Hồi 1000 LP, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "meo",
+              "monsterType": "synchro"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "than-linh-chi",
+    "name": "Thần Lĩnh Chỉ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "meo",
+      "trieu-dinh"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 lá trieu-dinh từ bộ lên tay, trừ \"Thần Lĩnh Chỉ\".",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "trieu-dinh",
+                "notId": "than-linh-chi"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-thinh-kinh",
+    "name": "Mèo Thỉnh Kinh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 900,
+    "def": 900,
+    "tuner": true,
+    "tags": [
+      "meo",
+      "trieu-dinh"
+    ],
+    "text": "Khi được triệu hồi: nếu bạn điều khiển \"Thí Chủ Né Ra\" hoặc một quái trieu-dinh khác, triệu hồi đặc biệt 1 quái trieu-dinh từ 2 sao trở xuống từ tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "anyOf": [
+                {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "trieu-dinh",
+                  "notSelf": true
+                },
+                {
+                  "zone": "stz",
+                  "side": "self",
+                  "id": "thi-chu-ne-ra",
+                  "faceUp": true
+                }
+              ]
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "trieu-dinh",
+                "levelMax": 2
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "thi-chu-ne-ra",
+    "name": "Thí Chủ Né Ra",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Khi một quái của đối thủ có ATK từ 1900 trở xuống tuyên bố tấn công: phá quái đó (\"ném gạch\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent",
+          "card": {
+            "atkMax": 1900
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nuoc-di-hay-day",
+    "name": "Nước Đi Hay Đấy",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "1 lần/lượt: khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, bạn thêm 1 lá bất kỳ từ bộ của bạn lên tay (\"học theo nước đi\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "from": "deck"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghi-am-thu-giong-hat-cua-minh-xong-dem-ra-nghe",
+    "name": "Ghi Âm Thử Giọng Hát Của Mình Xong Đem Ra Nghe",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "text": "Bạn nhận 1000 sát thương (\"ngượng chín người\"), rồi bốc 2 lá. Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self",
+            "requiresPreviousEvent": "effectDamage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dam-lam-dau-con-ha-cho-chua-luon",
+    "name": "Đấm Làm Đau Con Hả? Cho Chừa Luôn",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "toang"
+    ],
+    "text": "Khi một quái của bạn bị phá bởi chiến đấu: phá 1 Phép Sân hoặc 1 Phép/Bẫy Duy trì trên sân (\"đánh cái sàn cho chừa\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "field",
+                    "side": "any"
+                  },
+                  {
+                    "zone": "stz",
+                    "side": "any",
+                    "subtype": "continuous",
+                    "faceUp": true
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "may-noi-j-co",
+    "name": "Mày Nói J Cơ??",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1700,
+    "def": 800,
+    "tags": [
+      "meo"
+    ],
+    "text": "1 lần/lượt: khi đối thủ kích hoạt Phép chọn lá này làm mục tiêu, phá Phép đó (lá này vẫn chịu hiệu ứng).",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card",
+          "targets": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "kien-thuc-ki-quai-nay-da-duoc-tiep-thu",
+    "name": "Kiến Thức Kì Quái Này Đã Được Tiếp Thu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi: loại bỏ 1 Phép trong mộ đối thủ, rồi đặt 2 Tín chỉ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "opponent",
+                "kind": "spell"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 2,
+            "requiresPreviousEvent": "banished"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oe-oe-oe-tao-oi-ne",
+    "name": "Ọe Ọe Ọe Tao Ói Nè",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "text": "Gửi 2 lá từ tay xuống mộ, rồi bốc 2 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              },
+              "count": 2
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self",
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-cha-cha",
+    "name": "Ái Chà Chà",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 2,
+    "atk": 700,
+    "def": 700,
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "1 lần/lượt: khi đối thủ triệu hồi một quái có ATK từ 2500 trở lên, gây 500 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "by": "opponent",
+          "card": {
+            "atkMin": 2500
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-vn",
+    "name": "Mèo VN",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100,
+    "tags": [
+      "meo",
+      "hoi-ae"
+    ],
+    "text": "Lá này cũng là quái Hội AE. Khi được triệu hồi: nếu bạn điều khiển quái Hội AE khác, triệu hồi đặc biệt 1 quái Mèo từ 3 sao trở xuống từ tay. Liên kết Mèo × Hội AE.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "hoi-ae",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "meo",
+                "levelMax": 3
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  }
+]

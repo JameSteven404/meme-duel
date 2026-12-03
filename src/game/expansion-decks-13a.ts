@@ -4,4 +4,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'meo', name: 'Mèo Meme', tag: 'meo' },
   { id: 'sinh-vien', name: 'Sinh Viên', tag: 'sinh-vien' },
   { id: 'doraemon', name: 'Túi Thần Kỳ', tag: 'doraemon', supportTags: ['hoi-ae'] },
+  { id: 'trieu-dinh', name: 'Triều Đình', tag: 'trieu-dinh', supportTags: ['meo', 'hoi-ae'] },
 ];
