@@ -22,7 +22,7 @@ import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
  * - roll: kết quả coinFlip/dieRoll gần nhất, các action sau đọc qua condition.roll.
  */
 export interface EffectCtx {
-  source: number; controller: PlayerId; targets: number[]; eventCard?: number; chainIndex?: number; isCost?: boolean;
+  source: number; controller: PlayerId; targets: number[]; eventCard?: number; eventCards?: number[]; chainIndex?: number; isCost?: boolean;
   targetSeqs: number[]; roll?: number;
 }
 
@@ -250,7 +250,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'setStat': {
       const v = amount();
       for (const u of onField)
-        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode: a.type === 'setStat' ? 'set' : 'add',
+        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode: a.type === 'setStat' ? 'set' : a.base ? 'base' : 'add',
           untilTurn: a.duration === 'turn' || a.duration === 'battle' ? s.turn : null, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }) });
       break;

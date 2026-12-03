@@ -1,5 +1,6 @@
 import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
 import { currentAtk, hasStatic } from '../continuous';
+import { cellOf, pointedCells } from '../link';
 import { levelOf } from '../overlay';
 import { inPendulumZone } from '../pendulum';
 import type { GameState, PlayerId } from '../types';
@@ -41,6 +42,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
+  if (f.pointedToBySource) {
+    const cell = cellOf(s, uid);
+    if (!cell || sourceUid === undefined || !s.cards[sourceUid]
+      || !pointedCells(s, sourceUid).some(p => p.row === cell.row && p.col === cell.col)) return false;
+  }
   if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect' ? d.effects.length > 0 : d.monsterType === f.monsterType)))
     return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;

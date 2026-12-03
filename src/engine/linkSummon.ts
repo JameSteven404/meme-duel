@@ -39,6 +39,7 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
     const go = (start: number, cur: number[]) => {
       if (materialSets.length >= MAX_SETS) return;
       if (cur.length >= lm.min && sumsTo(s, cur, rating)
+          && (!lm.distinctNames || new Set(cur.map(u => defOf(s, u).id)).size === cur.length)
         && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
         && (!lm.distinctTags || tagsDistinct(s, cur))
         && extraZones(s, p, { gone: cur, arrowsOnly: true }).length) materialSets.push(cur);

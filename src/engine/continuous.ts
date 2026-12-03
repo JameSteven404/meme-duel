@@ -35,7 +35,9 @@ const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
  */
 export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): number {
   let v = defOf(s, uid)[k] ?? 0;
-  for (const m of liveMods(s, uid, k)) if (m.mode === 'set') v = m.value;
+  const mods = liveMods(s, uid, k);
+  for (const m of mods) if (m.mode === 'base') v += m.value;
+  for (const m of mods) if (m.mode === 'set') v = m.value;
   return v;
 }
 

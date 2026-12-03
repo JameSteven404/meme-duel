@@ -83,7 +83,9 @@ function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): Gam
   if (ps.special) s.cards[ps.uid].properlySummoned = true;
   // Người triệu hồi lấy từ event: quái đầu nhóm có thể đã rời chỗ trong lúc chờ.
   if (ps.special || ps.countSpecial) s.players[ps.events[0]?.player ?? s.cards[ps.uid].controller].specialSummonsThisTurn++;
-  return ps.events;
+  if (!ps.group) return ps.events;
+  const cards = ps.events.flatMap(e => e.type === 'summoned' && e.card !== undefined ? [e.card] : []);
+  return ps.events.map(e => ({ ...e, cards }));
 }
 
 /** Đóng cửa sổ "đang triệu hồi": bị vô hiệu hoặc quái đã rời chỗ thì không thành công, không phát event triệu hồi.

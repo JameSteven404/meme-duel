@@ -30,7 +30,7 @@ const STATICS: Record<StaticDef, 1> = {
   extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1, summonedWithMaterial: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -84,6 +84,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
         if (m.max !== undefined && !(isStat(m.max) && (m.max as number) >= (m.min as number))) err('linkMaterials.max', 'phải là số nguyên ≥ min');
         for (const k of ['filter', 'include'] as const) if (m[k] !== undefined) checkFilter(m[k], `linkMaterials.${k}`, err);
         if (m.distinctTags !== undefined && typeof m.distinctTags !== 'boolean') err('linkMaterials.distinctTags', 'phải là boolean');
+        if (m.distinctNames !== undefined && typeof m.distinctNames !== 'boolean') err('linkMaterials.distinctNames', 'phải là boolean');
       }
     }
     if (c.pendulum === true && !(isStat(c.pendulumScale) && (c.pendulumScale as number) <= 13))
@@ -148,6 +149,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     else if (!isObj(m)) err('xyzMaterials', 'phải là object');
     else {
       if (!(isStat(m.count) && (m.count as number) >= 1)) err('xyzMaterials.count', 'phải là số nguyên ≥ 1');
+      if (m.max !== undefined && !(isStat(m.max) && (m.max as number) >= (m.count as number))) err('xyzMaterials.max', 'phải là số nguyên ≥ count');
       if (m.filter !== undefined) checkFilter(m.filter, 'xyzMaterials.filter', err);
       if (m.alt !== undefined) {
         if (!isObj(m.alt)) err('xyzMaterials.alt', 'phải là object');
@@ -177,7 +179,9 @@ function checkEffect(e: unknown, p: string, err: Err) {
   if (!inSet(EFFECT_TYPES, e.type)) err(`${p}.type`, `loại hiệu ứng lạ: ${String(e.type)}`);
   if (e.speed !== undefined && ![1, 2, 3].includes(e.speed as number)) err(`${p}.speed`, 'phải là 1, 2 hoặc 3');
   if (e.timing !== undefined && e.timing !== 'when' && e.timing !== 'if') err(`${p}.timing`, 'phải là when hoặc if');
-  for (const k of ['optional', 'oncePerTurn', 'checkAlways'] as const)
+  if (e.oncePerTurn !== undefined && typeof e.oncePerTurn !== 'boolean' && e.oncePerTurn !== 'card')
+    err(`${p}.oncePerTurn`, 'phải là boolean hoặc card');
+  for (const k of ['optional', 'checkAlways'] as const)
     if (e[k] !== undefined && typeof e[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
   if (e.from !== undefined) {
     const zones = Array.isArray(e.from) ? e.from : [e.from];
@@ -190,6 +194,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (!inSet(EVENTS, w.event)) err(`${p}.when.event`, `sự kiện lạ: ${String(w.event)}`);
       if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
+      if (w.activation !== undefined && w.activation !== 'card' && w.activation !== 'effect') err(`${p}.when.activation`, 'chỉ nhận card hoặc effect');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
       if (w.targets !== undefined) checkFilter(w.targets, `${p}.when.targets`, err);
@@ -235,6 +240,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.to !== undefined && !inSet(ZONES, x.to)) err(`${q}.to`, 'vùng lạ');
     if (x.target !== undefined) checkTarget(x.target, `${q}.target`, err);
     if (x.stat !== undefined && x.stat !== 'atk' && x.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
+    if (x.base !== undefined && (x.base !== true || x.type !== 'changeStat')) err(`${q}.base`, 'chỉ nhận true cho changeStat');
     if (x.duration !== undefined && x.duration !== 'turn' && x.duration !== 'battle' && x.duration !== 'permanent') err(`${q}.duration`, 'không hợp lệ');
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');

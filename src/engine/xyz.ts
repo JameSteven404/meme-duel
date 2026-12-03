@@ -19,7 +19,7 @@ function codeOf(s: GameState, uid: number): number {
 
 /**
  * Mỗi quái Xyz trong Extra Deck của p cùng các tổ hợp nguyên liệu.
- * xyz: quái ngửa không phải token, có sao bằng rank, khớp filter; tổng giá trị (1, hoặc materialCountAs) bằng đúng count.
+ * xyz: quái ngửa không phải token, có sao bằng rank, khớp filter; tổng giá trị nằm trong count..max, mặc định đúng count.
  * xyzAlt: mỗi quái Xyz ngửa của p khớp alt.onTopOf, khi alt.condition đúng, là một tổ hợp 1 lá (quái mới thay ô của nó).
  */
 export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] {
@@ -31,11 +31,12 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
     const pool = field.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank && matches(s, p, u, xm.filter ?? {}));
     const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
+    const max = xm.max ?? xm.count;
     const sets: number[][] = [];
     const go = (start: number, cur: number[], sum: number) => {
       if (sets.length >= MAX_SETS) return;
-      if (sum === xm.count) { if (zonesAfter(s, p, cur).length) sets.push(cur); return; }
-      for (let i = start; i < pool.length; i++) if (sum + value(pool[i]) <= xm.count) go(i + 1, [...cur, pool[i]], sum + value(pool[i]));
+      if (sum >= xm.count && zonesAfter(s, p, cur).length) sets.push(cur);
+      for (let i = start; i < pool.length; i++) if (sum + value(pool[i]) <= max) go(i + 1, [...cur, pool[i]], sum + value(pool[i]));
     };
     go(0, [], 0);
     if (sets.length) out.push({ monster, method: 'xyz', materialSets: sets });

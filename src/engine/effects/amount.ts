@@ -19,6 +19,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'counters': n = countersOn(s.cards[ctx.source], a.counter); break;
     case 'countersOnMyField': n = counterTotal(counterHolders(s, side, ctx.source, { select: 'all' }), a.counter); break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
+    case 'eventCards': n = (ctx.eventCards ?? []).filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length; break;
     case 'matchingCards': {
       const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
       n = a.distinctNames ? new Set(cards.map(c => defOf(s, c.uid).id)).size : cards.length;

@@ -6,7 +6,7 @@ export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
 export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
 export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
 
-export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set'; untilTurn: number | null; source: number; untilBattle?: true }
+export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base'; untilTurn: number | null; source: number; untilBattle?: true }
 
 export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
@@ -40,6 +40,9 @@ export interface PlayerState {
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
+  /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
+  cards?: number[];
+  activation?: 'card' | 'effect';
   reason?: 'material' | 'cost' | 'effect' | 'battle';
   /** usedAsMaterial: kiểu triệu hồi lá này làm nguyên liệu; host = quái được triệu hồi (detached: quái Xyz bị tháo). */
   materialFor?: MaterialFor; host?: number;
@@ -58,7 +61,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
-  negated: boolean; eventCard?: number; mode?: number;
+  negated: boolean; eventCard?: number; eventCards?: number[]; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
@@ -72,7 +75,7 @@ export type Prompt = {
     | 'pendulumMonster';
   options: number[]; min: number; max: number; context?: unknown;
 };
-export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number;
+export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[];
   /** Đã trả lời "có" ở prompt optionalTrigger / đã được xếp thứ tự ở prompt triggerOrder. */
   accepted?: boolean; ordered?: boolean }
 

@@ -44,7 +44,7 @@ export interface CardDef {
   synchroMaterials?: { tuner?: Filter; nonTuner?: Filter; nonTunerMin?: number; nonTunerMax?: number };
   /** Quái Xyz: count quái cùng sao bằng rank (khớp filter). alt: triệu hồi chồng lên 1 quái Xyz khớp onTopOf khi condition đúng;
    *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. */
-  xyzMaterials?: { count: number; filter?: Filter; alt?: { onTopOf: Filter; condition?: Condition } };
+  xyzMaterials?: { count: number; max?: number; filter?: Filter; alt?: { onTopOf: Filter; condition?: Condition } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
@@ -54,7 +54,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean; distinctNames?: boolean };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -73,7 +73,8 @@ export interface EffectDef {
   target?: TargetSpec;
   actions?: ActionDef[];
   modes?: { label: string; actions: ActionDef[] }[];
-  oncePerTurn?: boolean;
+  /** true: theo tên lá. card: tính riêng từng lá trên sân. */
+  oncePerTurn?: boolean | 'card';
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -98,6 +99,7 @@ export interface EventPattern {
   event: GameEventType;
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
+  activation?: 'card' | 'effect';
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
   from?: Zone | Zone[];
@@ -132,6 +134,7 @@ export interface Filter {
   notSelf?: boolean;
   pendulum?: boolean;
   linkRatingMin?: number;
+  pointedToBySource?: boolean;
   /** 'effect' khớp mọi quái có effects.length > 0; các giá trị khác so khớp đúng monsterType. */
   monsterType?: MonsterType;
   /** Được Triệu hồi Pendulum trong lượt này. */
@@ -152,7 +155,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards' | 'eventCards';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -183,6 +186,8 @@ export type ActionDef = {
   chooseOnResolve?: true;
   chooser?: 'self' | 'opponent';
   stat?: 'atk' | 'def';
+  /** changeStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
+  base?: true;
   duration?: 'turn' | 'battle' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
   token?: { name: string; level: number; atk: number; def: number };

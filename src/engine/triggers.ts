@@ -1,4 +1,4 @@
-import { activationEvent, continueActivation, costNeedsPrompt, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
+import { activationEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
@@ -35,7 +35,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
           return;
         }
-        s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card });
+        s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: e.cards });
       });
     }
   });
@@ -46,7 +46,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   if (!s.cards[t.uid]) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
-  return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(`${def.id}:${t.effectIndex}`))
+  return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))
     && evalCondition(s, t.controller, eff.condition, t.uid) && modeOptions(s, t.controller, t.uid, eff).length > 0;
 }
 
@@ -57,16 +57,17 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   const eff = effectAt(def, t.effectIndex)!;
   const p = t.controller;
   const pl = s.players[p];
-  const key = `${def.id}:${t.effectIndex}`;
+  const key = effectUseKey(s, t.uid, t.effectIndex, eff);
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(key);
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
   const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
   const events: GameEvent[] = costPending ? [] : payCost(s, t.uid, p, eff, []);
-  events.push({ type: 'activated', player: p, card: t.uid, from: c.zone }, { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone });
+  events.push({ type: 'activated', player: p, card: t.uid, from: c.zone, activation: 'effect' },
+    { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone, activation: 'effect' });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
-    eventCard: t.eventCard, trigger: true, costPending });
+    eventCard: t.eventCard, eventCards: t.eventCards, trigger: true, costPending });
   continueActivation(s);
 }
 

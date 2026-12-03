@@ -33,6 +33,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
   if (w.targets) {
@@ -113,6 +114,13 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   });
 }
 
+/** Khoá theo tên hoặc theo lần lá vào sân. */
+export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff: EffectDef): string {
+  return eff.oncePerTurn === 'card'
+    ? `#${uid}:${s.cards[uid].moveSeq}:${effectIndex}`
+    : `${defOf(s, uid).id}:${effectIndex}`;
+}
+
 /**
  * p có kích hoạt được hiệu ứng effectIndex của lá uid lúc này không.
  * Không có priority: chỉ người đang có lượt, chain trống. Có priority: chỉ người giữ priority, speed ≥ max(2, speed link trên cùng).
@@ -154,7 +162,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     } else return false;
   }
 
-  if (eff.oncePerTurn && s.players[p].usedOnce.includes(`${def.id}:${effectIndex}`)) return false;
+  if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
   if (!evalCondition(s, p, eff.condition, uid)) return false;
   if (eff.when && !s.eventsThisStep.some(e => eventMatches(s, p, uid, eff.when!, e))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
@@ -170,7 +178,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const c = s.cards[uid];
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex)!;
-  const eventCard = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e))?.card : undefined;
+  const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
   const from = c.zone;
   s.prompt = null;
   s.priority = null;
@@ -183,13 +191,16 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   }
   const pl = s.players[p];
   pl.activationsThisTurn++;
-  if (eff.oncePerTurn) pl.usedOnce.push(`${def.id}:${effectIndex}`);
+  if (eff.oncePerTurn) pl.usedOnce.push(effectUseKey(s, uid, effectIndex, eff));
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
-  events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: activationEvent(s, uid), player: p, card: uid, from });
+  const activation = eff.type === 'activate' ? 'card' : 'effect';
+  events.push({ type: 'activated', player: p, card: uid, from, activation, stepStart: true },
+    { type: activationEvent(s, uid), player: p, card: uid, from, activation });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
-    ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
+    ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
+    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: event?.cards, costPending });
   continueActivation(s);
   return events;
 }
