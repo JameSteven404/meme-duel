@@ -220,6 +220,10 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 - 166 lá trong effects-v1.json; 56 lá biểu diễn được bằng đúng kiểu của kế hoạch 1 (không tính phần ⏭).
 - 110 lá cần ít nhất một mục mới ở trên.
 
+## Lượt 13a
+
+Đã có 272/680 định nghĩa trong 16 bản mở rộng. Có 240 lá trong kho chơi và 32 lá có tag Tổng Tài hoặc ACN được kiểm riêng khi hai hệ còn ẩn. [Bảng theo từng bản và danh sách 408 lá chờ](engine-gaps-13a.md)
+
 ## Lượt 13b
 
 ### 17 · VTuber (10/27 lá)

@@ -68,6 +68,8 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   3. Làm từng hệ, mỗi hệ có ít nhất một test chạy combo chính của hệ, rồi commit và push hệ đó trước khi sang hệ tiếp. Chạy `npm test`, `npm run typecheck`, build Pages trước mỗi commit. Chạy lại playtest 2.000 ván của task 12 sau mỗi vài hệ; không được có ván lỗi hay kẹt.
   - (2026-12-03) Hệ Tổng Tài và ACN đang tạm ẩn (`src/cards/hidden.ts`): làm hai hệ này SAU CÙNG.
   4. Ghi cuối task theo lượt 13a/13b: số lá đã chạy được / tổng, danh sách lá để lại và lý do. Task chỉ đánh [x] khi cả 13a và 13b xong.
+  - **13a · Kết quả.** 272/680 lá đã có định nghĩa engine từ đủ 16 file (`01`–`16`). Có 240 lá trong kho chơi và 32 lá thuộc hoặc liên kết với hai hệ tạm ẩn Tổng Tài, ACN. Lượt 13a có 16 bộ mẫu. [Bảng theo file và 408 lá chờ](balance/engine-gaps-13a.md)
+  - **13a · Kiểm chứng cuối.** `2163f9f` qua `npm test`, `npm run typecheck` và build Pages. Playtest hoàn tất 2.000/2.000 ván, seed `120001–122000`, 794.906 nước đi, 62 nhóm bộ bài, ván dài nhất 829 nước. Không có ván lỗi hoặc kẹt.
   - **13b · Đang thực hiện:** VTuber 10/27 (`5ad37ac`), Wrapped 25/25 (`4d46d33`), Bóng Đá Việt 20/25 (`68970db`), HoYoverse 22/34 (`cb53d2b`), Pokémon 15/26 (`abf58a9`), Hallyu 14/25 (`8145e56`), Streamer 14/25 (`c9cc862`), Naruto 19/27 (`12bb45c`, lọc tộc Vĩ Thú ở `9efa4e2`), AI & Công Nghệ 19/26 (`1a583a1`), CS 18/25. Các lá chờ và lý do nằm trong [mục 13b của engine-gaps.md](balance/engine-gaps.md#lượt-13b).
   - **13b · Playtest sau VTuber và Wrapped:** 2.000/2.000 ván, seed `120001–122000`, 702.771 nước đi, 41 nhóm bộ bài. Không thấy ván lỗi hoặc kẹt.
   - **13b · Playtest sau Bóng Đá Việt và HoYoverse:** 2.000/2.000 ván cùng dải seed, 691.814 nước đi, 44 nhóm bộ bài. Không thấy ván lỗi hoặc kẹt.
