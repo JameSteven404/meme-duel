@@ -37,6 +37,11 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   - Edge với bản Pages trên localhost, tắt cache, hiện ảnh lưới đầu tiên sau 158–840 ms trong ba lần mở. Sáu lần chuyển lá lên khung hình kế tiếp trong 7–100 ms. Đã kiểm bàn phím, bộ lọc, duyệt 25 gợi ý của hệ Wrapped, so ảnh chính thức và giao diện rộng 390 px.
   - Ba file xuất từ Edge gắn thử 27 ảnh trong thư mục tạm, gồm một ảnh thay thế. Chạy lại cả ba đợt giữ nguyên ảnh và dữ liệu nguồn. `npm test` có 653 test đạt và 1 test bỏ qua. Typecheck, 4 test script ảnh và build Pages đều đạt.
 
+- [ ] **10. Cân bằng Hệ Wrapped vừa được duyệt** (chỉ đụng `docs/balance/score-expansion.mjs`, `docs/balance/scores-expansion.md`, `docs/balance/changelog.md`, `docs/cards/expansion-33.md`). Người dùng đã duyệt hệ Wrapped (expansion-33, 25 lá) và ảnh của cả 25 lá. Làm:
+  1. Thêm 25 lá WR1–WR20, WR-E1–WR-E5 vào `score-expansion.mjs` theo đúng công thức và cách viết của các hệ khác, chạy lại để cập nhật `scores-expansion.md`.
+  2. Lá nào lệch quá ngưỡng ±15% thì sửa chỉ số hoặc hiệu ứng ngay trong `expansion-33.md` (ghi "Đã áp: …" như các hệ khác) và ghi vào `changelog.md`. Kiểm hai liên kết chéo The Devotee (Ngọt) và The Fan Clubber (Vocaloid) không làm Ngọt hoặc Vocaloid mạnh vọt lên.
+  3. Kiểm trang catalog.html hiện đủ 25 lá Wrapped có ảnh. Build Pages xanh, commit chỉ file của task, push. Ghi cuối task: số lá đã sửa và lý do.
+
 ## Để dành cho Claude (từ thứ Ba)
 
 - Review toàn bộ commit của Codex trong tuần (soát luật, chất lượng).

@@ -1,4 +1,4 @@
-# Meme Duel — Mở rộng 33 · Wrapped (bản nháp để duyệt)
+# Meme Duel — Mở rộng 33 · Wrapped (đã được duyệt 2026-12-03)
 
 25 lá gồm 20 Main và 5 Extra. Tên tiếng Anh giữ nguyên nhãn người nghe chia sẻ trong Spotify Wrapped các năm 2022, 2023 và 2025. Teaser ngày 30/11 đưa chủ đề tổng kết lượt nghe trở lại trước mùa Wrapped 2026. [Tin về teaser](https://9to5google.com/2026/11/30/spotify-confirms-wrapped-2026-drops-soon-probably-this-week/)
 
