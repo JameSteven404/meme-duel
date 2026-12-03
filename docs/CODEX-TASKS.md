@@ -171,6 +171,18 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   2. Cùng một thành phần (nút, ô, thẻ, tab, hộp thoại, lá bài, bảng LP…) phải giống hệt nhau ở mọi trang: cùng kích thước, khoảng đệm, chữ, bo góc, trạng thái. Ghi bảng kiểm kê thành phần × trang.
   3. Ảnh trước/sau từng trang. `npm test`, typecheck, build Pages xanh. Ghi cuối task những chỗ còn lệch và vì sao.
 
+- [ ] **23. Đưa nốt các lá còn chờ vào game** (luồng A; người dùng giao cho Codex thay vì để Claude làm thứ Ba; chỉ đụng `src/engine/`, `src/cards/schema.ts`, `src/game/`, `docs/balance/effects-expansion/`, `docs/balance/engine-gaps*.md`, `tests/engine/`, `tests/game/`). Còn 408 lá 13a (`docs/balance/engine-gaps-13a.md`) và các lá 13b còn thiếu (Liên Minh 5, Genshin 3, Lướt Reels 10, CE1 11…, xem ghi chú task 13). Làm:
+  0. Trước tiên kiểm ghi chú task 13: nếu cả 13a và 13b đã có kết quả kiểm chứng (test, build, playtest) thì đánh dấu task 13 [x] kèm một dòng tóm tắt; nếu chưa thì ghi rõ còn thiếu gì.
+  1. Gom các lá còn chờ theo cơ chế engine đang thiếu (vd hệ C4 Lật, counter, điều kiện theo tag…), xếp theo số lá mở khoá được. Ghi bảng vào `engine-gaps.md`.
+  2. Làm từng cơ chế một: thêm vào engine và schema đúng luật Yu-Gi-Oh, test riêng, rồi viết định nghĩa JSON cho mọi lá dùng nó. Lá nào đổi chữ hiệu ứng cho khả thi thì giữ đúng tinh thần câu meme và ghi lại; KHÔNG thêm lá hay hệ mới (kho đóng băng).
+  3. Sau mỗi đợt: `npm test`, typecheck, build Pages, và playtest bot 2.000 ván (như task 13) không ván lỗi hay kẹt. Commit và push từng đợt.
+  4. Mục tiêu 100% lá hiện trong kho chơi được (hệ Tổng Tài và ACN đang ẩn: làm sau cùng). Ghi cuối task số lá đã nạp/còn chờ theo từng hệ và lý do lá còn chờ.
+- [ ] **24. Cân bằng toàn kho sau khi đủ hiệu ứng (sau task 23)** (luồng D; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/` liên quan). Kho đóng băng: chỉ chỉnh số và chữ, không thêm/xoá lá. Làm:
+  1. Mỗi hệ có ít nhất một bộ mẫu chơi được. Cho bot cấp cao đánh vòng tròn giữa mọi bộ mẫu, đủ ván để sai số ±3%. Ghi bảng tỉ lệ thắng theo hệ và theo đi trước/đi sau vào `docs/balance/meta-v2.md`.
+  2. Tìm lá và hệ quá mạnh/quá yếu (thắng >58% hay <42%, combo thắng ngay lượt 1, vòng lặp vô hạn, khoá cứng đối thủ). Chỉnh chỉ số, chi phí, giới hạn một lần mỗi lượt, rồi chạy lại tới khi mọi hệ trong khoảng 45–55%.
+  3. Đề xuất Danh sách cấm/hạn chế nếu cần, kèm lý do. Ghi mọi thay đổi vào `docs/balance/changelog.md` theo từng lá (trước → sau, vì sao).
+  4. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
+
 ## Để dành cho Claude (từ thứ Ba)
 
 - Review toàn bộ commit của Codex trong tuần (soát luật, chất lượng).
