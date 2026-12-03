@@ -131,6 +131,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     ctx = { ...ctx, targets, targetSeqs: seqsOf(s, targets) };
   }
   const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
+  if (a.requiresTarget && !resolveTargets(s, ctx, { type: a.type, target: { select: a.requiresTarget.select } })
+    .some(uid => matches(s, ctx.controller, uid, a.requiresTarget!.filter, ctx.source) && !isUnaffected(s, uid, ctx.source))) return [];
   const untilTurn = a.duration === 'nextTurn' ? s.turn + 1
     : a.duration === 'nextOpponentTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 1 : 2)
       : a.duration === 'turn' || a.duration === 'battle' ? s.turn : null;

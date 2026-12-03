@@ -12,6 +12,7 @@ const MAX_SETS = 1000;
 
 const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
 const creditSelection = (spec: RitualSpec) => ({ select: 'all' as const, filter: spec.credits?.filter });
+const creditController = (p: PlayerId, spec: RitualSpec) => (spec.credits?.side === 'opponent' ? 1 - p : p) as PlayerId;
 
 function tributeLevel(s: GameState, p: PlayerId, u: number, ritual: number): number {
   if (defOf(s, ritual).ritualMaterial) return lv(s, ritual);
@@ -32,12 +33,14 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
       // "Lễ cúng deadline": chỉ loại bỏ quái Toang trong mộ, nên quái trong mộ cũng phải khớp spec.filter.
       && (c.zone !== 'gy' || matches(s, p, c.uid, spec.filter ?? {}))).map(c => c.uid);
   const free = freeSummonZones(s, p, false).length > 0;
-  const credits = spec.credits ? counterTotal(counterHolders(s, p, 0, creditSelection(spec)), spec.credits.name) : 0;
+  const credits = spec.credits ? Math.floor(counterTotal(
+    counterHolders(s, p, 0, creditSelection(spec), creditController(p, spec)), spec.credits.name) / (spec.credits.perLevel ?? 1)) : 0;
   return s.players[p].hand.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'ritual' || (def.ritualSpell !== spellId && !def.ritualAlternativeSpells?.includes(spellId))
       || !matches(s, p, monster, spec.filter ?? {})) return [];
     const need = def.level ?? 0;
+    const creditLevels = Math.min(credits, spec.credits?.maxHalf ? Math.floor(need / 2) : Infinity);
     const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
     const required = def.ritualMaterial;
     if (required) {
@@ -49,7 +52,7 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
     // Dừng mở rộng khi đã đủ sao: thêm nữa thì là tế thừa (atLeast) hoặc vượt (exact).
     const go = (start: number, cur: number[], sum: number) => {
       if (tributeSets.length >= MAX_SETS) return;
-      if (sum < need && need - sum <= credits && hasZone(cur)) tributeSets.push(cur);
+      if (sum < need && need - sum <= creditLevels && hasZone(cur)) tributeSets.push(cur);
       if (sum >= need) {
         const ok = spec.levelMode === 'exact' ? sum === need : cur.every(u => sum - tributeLevel(s, p, u, monster) < need);
         if (ok && hasZone(cur)) tributeSets.push(cur);
@@ -92,17 +95,22 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
   if (!pick.sent) {
     pick.sent = true;
     const paidLevels = pick.materials.reduce((sum, u) => sum + tributeLevel(s, p, u, m), 0);
-    const creditCost = lv(s, m) - paidLevels;
-    if (spec.credits && creditCost > 0) {
-      removeCounters(s, p, ctx.source, { type: 'removeCounter', counter: spec.credits.name, count: creditCost, target: creditSelection(spec) });
-      s.log.push(`Người chơi ${p + 1} bỏ ${creditCost} counter ${spec.credits.name} làm sao vật tế.`);
+    const missingLevels = lv(s, m) - paidLevels;
+    if (spec.credits && missingLevels > 0) {
+      const { name, perLevel = 1 } = spec.credits;
+      const count = missingLevels * perLevel;
+      removeCounters(s, p, ctx.source, { type: 'removeCounter', counter: name, count, target: creditSelection(spec) }, creditController(p, spec));
+      events.push({ type: 'counterSpent', player: p, card: ctx.source, counter: name, amount: count, reason: 'effect' });
+      s.log.push(`Người chơi ${p + 1} bỏ ${count} counter ${name} thay ${missingLevels} sao vật tế.`);
     }
     for (const u of pick.materials) {
-      if (s.cards[u].zone === 'gy') {
+      const from = s.cards[u].zone;
+      if (from === 'gy') {
         const owner = s.cards[u].owner;
         moveCard(s, u, 'banished', { faceUp: true });
         events.push({ type: 'banished', player: owner, card: u, from: 'gy', reason: 'material' });
       } else events.push(...moveCard(s, u, 'gy').map(e => (e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e)));
+      events.push({ type: 'usedAsMaterial', player: p, card: u, from, materialFor: 'ritual', host: m });
     }
     s.log.push(`Người chơi ${p + 1} tế ${pick.materials.length} vật tế.`);
     const zones = freeSummonZones(s, p, false);

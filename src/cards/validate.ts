@@ -391,12 +391,26 @@ function checkActions(list: unknown, p: string, err: Err) {
           err(`${q}.ritual.creditOnly`, 'phải là true và có loại counter thay vật tế');
         if (r.credits !== undefined) {
           if (!isObj(r.credits) || !isCounter(r.credits.name)) err(`${q}.ritual.credits`, 'cần tên counter');
-          else if (r.credits.filter !== undefined) checkFilter(r.credits.filter, `${q}.ritual.credits.filter`, err);
+          else {
+            const c = r.credits;
+            if (c.filter !== undefined) checkFilter(c.filter, `${q}.ritual.credits.filter`, err);
+            if (c.side !== undefined && c.side !== 'self' && c.side !== 'opponent')
+              err(`${q}.ritual.credits.side`, 'phải là self hoặc opponent');
+            if (c.perLevel !== undefined && (!isStat(c.perLevel) || c.perLevel === 0))
+              err(`${q}.ritual.credits.perLevel`, 'cần số counter nguyên dương mỗi sao');
+            if (c.maxHalf !== undefined && c.maxHalf !== true) err(`${q}.ritual.credits.maxHalf`, 'phải là true');
+          }
         }
       }
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.requiresPreviousEvent !== undefined && !inSet(EVENTS, x.requiresPreviousEvent)) err(`${q}.requiresPreviousEvent`, 'sự kiện lạ');
+    if (x.requiresTarget !== undefined) {
+      const r = x.requiresTarget;
+      if (!isObj(r) || (r.select !== 'chosen' && r.select !== 'eventCard'))
+        err(`${q}.requiresTarget`, 'cần chọn chosen hoặc eventCard');
+      else checkFilter(r.filter, `${q}.requiresTarget.filter`, err);
+    }
     if (x.requiresChosen !== undefined && x.requiresChosen !== true) err(`${q}.requiresChosen`, 'phải là true');
     if (x.attachment !== undefined) {
       const spec = x.attachment;
@@ -482,6 +496,10 @@ function checkFilter(f: unknown, p: string, err: Err) {
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
   if (f.ritualSummonedThisTurn !== undefined && typeof f.ritualSummonedThisTurn !== 'boolean') err(`${p}.ritualSummonedThisTurn`, 'phải là boolean');
   if (f.pendulumSummoned !== undefined && typeof f.pendulumSummoned !== 'boolean') err(`${p}.pendulumSummoned`, 'phải là boolean');
+  if (f.counters !== undefined) {
+    if (!isObj(f.counters) || !isCounter(f.counters.name)) err(`${p}.counters`, 'cần tên counter');
+    else checkCountRange(f.counters, `${p}.counters`, err);
+  }
   if (f.subtype !== undefined && !inSet(SPELL_SUBS, f.subtype) && !inSet(TRAP_SUBS, f.subtype)) err(`${p}.subtype`, 'không hợp lệ');
   if (f.anyOf !== undefined) {
     if (!Array.isArray(f.anyOf) || !f.anyOf.length) err(`${p}.anyOf`, 'cần ít nhất một bộ lọc');

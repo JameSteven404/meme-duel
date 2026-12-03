@@ -4,6 +4,7 @@ import { cellOf, pointedCells } from '../link';
 import { levelOf } from '../overlay';
 import { inPendulumZone } from '../pendulum';
 import type { GameState, PlayerId } from '../types';
+import { countersOn } from './counters';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
 export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
@@ -78,6 +79,10 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
+  if (f.counters) {
+    const n = countersOn(c, f.counters.name);
+    if (n < f.counters.min || n > (f.counters.max ?? Infinity)) return false;
+  }
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
   if (f.pendulumSummoned !== undefined && (c.pendulumSummonedTurn !== null) !== f.pendulumSummoned) return false;
   if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;

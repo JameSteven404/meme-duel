@@ -193,6 +193,8 @@ export interface Filter {
   pendulumSummoned?: boolean;
   summonedThisTurn?: true;
   ritualSummonedThisTurn?: boolean;
+  /** Số counter tên này trên riêng lá đang được xét. */
+  counters?: { name: string; min: number; max?: number };
 }
 
 export interface TargetSpec {
@@ -285,13 +287,16 @@ export type ActionDef = {
   condition?: Condition;
   /** Vế sau chỉ thực hiện nếu action ngay trước đó tạo sự kiện này. */
   requiresPreviousEvent?: GameEventType;
+  /** Chỉ giải quyết action nếu mục tiêu gốc vẫn hợp lệ và khớp bộ lọc này. */
+  requiresTarget?: { select: 'chosen' | 'eventCard'; filter: Filter };
   /** Chỉ xử lý nếu vẫn còn đúng lá được chọn lúc kích hoạt. */
   requiresChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
   fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
-    credits?: { name: string; filter?: Filter }; creditOnly?: true };
+    credits?: { name: string; filter?: Filter; side?: 'self' | 'opponent'; perLevel?: number; maxHalf?: true };
+    creditOnly?: true };
 };
 
 export type TopCardResult = 'hand' | 'gy' | 'bottom' | 'keep' | 'millAndDraw' | 'keepAndDraw';

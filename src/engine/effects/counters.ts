@@ -15,9 +15,9 @@ export function setCounters(c: CardInst, value: number, name?: string): void {
   else (c.namedCounters ??= {})[name] = value;
 }
 
-export function counterHolders(s: GameState, p: PlayerId, source: number, target?: TargetSpec): CardInst[] {
+export function counterHolders(s: GameState, p: PlayerId, source: number, target?: TargetSpec, controller = p): CardInst[] {
   const cards = target?.select === 'all' ? Object.values(s.cards) : [s.cards[source]];
-  return cards.filter(c => c && c.controller === p && isHolder(c) && matches(s, p, c.uid, target?.filter ?? {}, source));
+  return cards.filter(c => c && c.controller === controller && isHolder(c) && matches(s, p, c.uid, target?.filter ?? {}, source));
 }
 
 export function counterTotal(cards: CardInst[], name?: string): number {
@@ -28,8 +28,8 @@ export function canPayCounters(s: GameState, p: PlayerId, source: number, action
   return counterTotal(counterHolders(s, p, source, action.target), action.counter) >= (action.count ?? 1);
 }
 
-export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): boolean {
-  const cards = counterHolders(s, p, source, action.target);
+export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef, controller = p): boolean {
+  const cards = counterHolders(s, p, source, action.target, controller);
   let remaining = action.count ?? 1;
   if (counterTotal(cards, action.counter) < remaining) return false;
   if (action.counter) {
