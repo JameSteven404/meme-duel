@@ -25,6 +25,8 @@ Huấn luyện dùng seed từ `260001` và hai bot cấp 4 cùng thuật toán 
 
 Lượt phát triển dùng seed từ `360001`. Lượt giữ riêng dùng seed từ `460001`, cùng một bộ cho hai ghế và đổi cả ghế lẫn lượt đi trước. Khi kho có thêm lá chơi được, `inventory` kiểm tra lại độ phủ và `--split refresh` dùng seed từ `560001` để kiểm định lại sau khi học.
 
+Trên 40 ván thuộc 10 bộ ở lượt phát triển, cách giữ hai nhánh trong cùng lượt thắng 20 ván. Hồi quy từ 3.216 thế trận của 272 ván tự đấu cho cấu hình thắng 21 ván trên cùng bài kiểm. Mô phỏng toàn bộ bài ẩn của đối thủ theo bộ mẫu suy đoán chạm giới hạn bộ nhớ. Bản triển khai giữ cấu hình theo tài nguyên và cách duyệt đã dùng trong lượt giữ riêng.
+
 ## Kết quả trên tập giữ riêng
 
 Lượt kiểm dùng 731 lá trong 37 bộ mẫu và 31 bộ phụ, với seed `460001–460068`. Hoàn tất 1.360 ván, 0 ván hoà, 0 ván kẹt và 0 lỗi. SHA-256 của bundle kiểm định là `ead9d6c99b376acadb3b75c27016ddc6c3b0c186335e4e8ed5e7545c736b509c`.
@@ -116,5 +118,7 @@ Số đo trên Node 26.12.1 lấy từ các ván chạy song song, theo tổng t
 ## Giới hạn trên trang chơi
 
 Cả năm cấp chạy trong Web Worker. Ngân sách mặc định là 320 ms cho Cao Thủ và 1.700 ms cho Trùm Cuối. `play.html?botMs=900` chỉnh ngân sách cấp 4–5. Tìm kiếm đặt trần 1.750 ms để chừa thời gian chuẩn bị thế bài và trả kết quả. Khi hết thời gian, bot chọn từ các phương án đã chấm hoặc dùng nước dự phòng từ bảng điểm nhanh. Khoảng nghỉ giữa các nước trên trang chơi được tính riêng.
+
+Bản Pages với trọng số mới chạy 195 nước Trùm Cuối trên Edge 158.0.4370.45, gồm các bộ Wrapped và Genshin. P95 là 92,1 ms và nước chậm nhất là 126,6 ms. Phép đo tính từ khi Worker đến lượt bot tới khi Worker trả thế trận tiếp theo, với khoảng nghỉ hoạt ảnh đặt về 0.
 
 Đã kiểm bản Pages trên Edge 158 ở 1.440 × 900 và 390 × 844. Ô chọn có đủ năm cấp và mặc định cấp 3. Ván với cấp 5 trên desktop và cấp 4 trên điện thoại đều tải Worker, hiện đúng tên bot và trả lượt. Với `botMs=120`, P95 khoảng cách khung hình trong hai lượt đo 6,5 giây lần lượt là 16,7 và 16,8 ms. Cả hai lượt có 0 khoảng cách từ 50 ms trở lên.

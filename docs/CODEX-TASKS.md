@@ -195,6 +195,9 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   2. Nâng cấp 4–5: tìm kiếm tốt hơn (vd MCTS có xác định hoá thông tin ẩn, hoặc cắt tỉa tốt hơn), biết chuỗi hiệu ứng, biết giữ bài bẫy/phản đòn, biết đếm lethal. Giữ ngân sách nghĩ trên trình duyệt (Trùm Cuối ≤ 2 giây mỗi nước, chạy trong Web Worker).
   3. Giữ thang rõ ràng: mỗi cấp thắng cấp ngay dưới ≥ 70%, Trùm Cuối thắng người chơi kiểu "tham lam" gần tuyệt đối; cấp 1 vẫn "đần" đủ để người mới thắng. Đo lại trên mọi hệ, ghi bảng mới vào `LADDER.md`.
   4. Khi task 23 nạp thêm lá, chạy lại huấn luyện một lượt cuối. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
+  - `a2a2d49` thêm công cụ tự đấu toàn kho, mô hình bài ẩn và tìm kiếm cấp 4–5. `0df6a0f` lưu trọng số học từ 1.104 ván trên 732 lá và bảng theo hệ trong [LADDER.md](bot/LADDER.md).
+  - Tập giữ riêng dùng 731 lá và 68 bộ, hoàn tất 1.360 ván với 0 lỗi và 0 ván kẹt. Cấp 2–1 đạt 96,69%, cấp 3–2 đạt 70,59% và cấp 4–3 đạt 74,63%. Cấp 5 còn dưới mục tiêu với 55,88% trước cấp 4 và 81,99% trước cấp 3 tham lam.
+  - Edge đo 195 nước Trùm Cuối, P95 92,1 ms và tối đa 126,6 ms. Hai batch qua 901 test trên bản sao cô lập, typecheck và build Pages. Task 26 còn mở để cải thiện cấp 5 và kiểm định trên kho cuối của task 23.
 
 - [x] **27. Thử chạy game trên lõi ocgcore bản WASM** (luồng I; người dùng giao tuần này cho Codex; chỉ đụng `experiments/ocgcore/`, `docs/ocgcore/`; KHÔNG nối vào game). Repo đã đổi sang AGPL-3.0 để dùng được lõi này. Làm:
   1. Chỉ lấy mã từ nguồn chính thức (repo ygopro-core/EDOPro core trên GitHub, Emscripten SDK chính thức); ghi license, commit nguồn và cách tải vào `docs/ocgcore/SOURCES.md`. Không tải bản build hay file thực thi từ nguồn không rõ (YgoMaster, MDPro3…). Nếu cần cài công cụ build (emsdk) thì cài vào thư mục riêng trong `experiments/ocgcore/.tools/` và thêm vào .gitignore, không cài toàn máy.
