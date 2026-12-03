@@ -1,0 +1,38 @@
+import type { ActionDef } from '../cards/schema';
+import type { GameEvent, GameState, PlayerId } from './types';
+import { moveCard, openMmz } from './zones';
+
+/** Luật Mèo của Meme Duel: trở về với cùng thế và tính như vừa được Triệu hồi Đặc biệt. */
+export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: ActionDef['returnAt']): GameEvent[] {
+  const card = s.cards[uid];
+  if (card.zone !== 'mmz' && card.zone !== 'emz') return [];
+  const { controller, position, faceUp, zone } = card;
+  const events = [...moveCard(s, uid, 'banished', { faceUp: true }),
+    { type: 'banished' as const, player: controller, card: uid, from: zone }];
+  if (s.cards[uid]) {
+    const due = at === 'nextStandbyOpponent'
+      ? { phase: 'standby' as const, turn: s.turn + (s.turnPlayer === p ? 1 : 2) }
+      : { phase: 'end' as const, turn: s.turn };
+    card.temporaryBanish = { ...due, controller, position, faceUp };
+  }
+  return events;
+}
+
+export function returnBanished(s: GameState, uid: number): GameEvent[] {
+  const card = s.cards[uid];
+  const returning = card?.temporaryBanish;
+  if (!returning || card.zone !== 'banished') return [];
+  const { controller, position, faceUp } = returning;
+  const index = openMmz(s, controller)[0];
+  if (index === undefined) return moveCard(s, uid, 'gy');
+  const events = moveCard(s, uid, 'mmz', { index, controller, position, faceUp });
+  card.summonedTurn = s.turn;
+  s.players[controller].specialSummonsThisTurn++;
+  const base = { card: uid, player: controller, from: 'banished' as const };
+  return [...events, { ...base, type: 'returnedFromBanish' }, { ...base, type: 'summoned' }, { ...base, type: 'specialSummoned' }];
+}
+
+export function returnDueBanished(s: GameState, phase: 'end' | 'standby'): GameEvent[] {
+  const due = Object.values(s.cards).filter(c => c.temporaryBanish?.phase === phase && c.temporaryBanish.turn === s.turn);
+  return due.flatMap(c => returnBanished(s, c.uid));
+}

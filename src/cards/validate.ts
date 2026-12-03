@@ -15,13 +15,14 @@ const EVENTS: Record<GameEventType, 1> = {
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
   linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
+  returnedFromBanish: 1, positionChanged: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
   revealHand: 1, addCounter: 1, removeCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
-  attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1,
+  attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1, banishTemporary: 1, returnBanishedNow: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
@@ -122,6 +123,11 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     }
   }
   if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
+  if (c.destructionCounter !== undefined) {
+    const rule = c.destructionCounter;
+    if (!isObj(rule) || !isCounter(rule.name) || (rule.oncePerTurn !== undefined && rule.oncePerTurn !== true))
+      err('destructionCounter', 'cần tên counter và oncePerTurn nếu có');
+  }
   if (c.rank !== undefined && c.monsterType !== 'xyz') err('rank', 'chỉ quái Xyz mới có');
   for (const k of ['linkRating', 'linkArrows', 'linkMaterials'] as const)
     if (c[k] !== undefined && c.monsterType !== 'link') err(k, 'chỉ quái Link mới có');
@@ -248,6 +254,8 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
     if (x.type === 'coinFlip' && x.count === 0) err(`${q}.count`, 'phải tung ít nhất một đồng xu');
+    if ((x.type === 'banishTemporary' || x.returnAt !== undefined) && x.returnAt !== 'endPhase' && x.returnAt !== 'nextStandbyOpponent')
+      err(`${q}.returnAt`, 'cần hạn trở về hợp lệ');
     if (x.counter !== undefined && !isCounter(x.counter)) err(`${q}.counter`, 'phải là tên counter kebab-case');
     if (x.type === 'addCounter' && x.max !== undefined && !isStat(x.max)) err(`${q}.max`, 'phải là số nguyên ≥ 0');
     if (x.type === 'removeCounter') {
@@ -344,4 +352,9 @@ function checkCondition(c: unknown, p: string, err: Err) {
     err(`${p}.control.max`, 'phải là số nguyên ≥ min');
   if (c.turnPlayer !== undefined && c.turnPlayer !== 'self' && c.turnPlayer !== 'opponent') err(`${p}.turnPlayer`, 'không hợp lệ');
   if (c.phase !== undefined && !['draw', 'standby', 'main1', 'battle', 'main2', 'end'].includes(c.phase as string)) err(`${p}.phase`, 'không hợp lệ');
+  if (c.minCounters !== undefined) {
+    const x = c.minCounters;
+    if (!isObj(x) || !isCounter(x.name) || !isStat(x.min)) err(`${p}.minCounters`, 'cần tên counter và số nguyên ≥ 0');
+    else if (x.filter !== undefined) checkFilter(x.filter, `${p}.minCounters.filter`, err);
+  }
 }

@@ -98,6 +98,7 @@ export function moveCard(
     c.equippedTo = null;
   }
   detach(s, uid);
+  if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;
   if (isField(from) && !isField(to)) {
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
     for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
@@ -108,6 +109,7 @@ export function moveCard(
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
     });
     delete c.namedCounters;
+    delete c.destructionCounterTurn;
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
   }
   if (isField(to)) {

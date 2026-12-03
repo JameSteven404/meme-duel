@@ -8,10 +8,11 @@ import { attach, detach, hostOf } from '../overlay';
 import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
+import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { drawCards, eventOrigin, isExtraDeckMonster, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
-import { countersOn, removeCounters, setCounters } from './counters';
+import { countersOn, removeCounters, replaceDestruction, setCounters } from './counters';
 import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
@@ -161,7 +162,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'destroy':
       for (const u of onField) {
-        if (!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) continue; // cost không phải hiệu ứng
+        if ((!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) || replaceDestruction(s, u)) continue;
         const c = s.cards[u];
         events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u) });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
@@ -173,6 +174,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     case 'banish':
       for (const u of targets) if (s.cards[u].zone !== 'banished') events.push(...moveCard(s, u, 'banished', { faceUp: true }));
+      break;
+    case 'banishTemporary':
+      for (const u of targets) events.push(...banishForReturn(s, u, ctx.controller, a.returnAt));
+      break;
+    case 'returnBanishedNow':
+      for (const u of targets) events.push(...returnBanished(s, u));
       break;
     case 'bounce':
     case 'returnToDeck': {
@@ -268,8 +275,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'changePosition':
       for (const u of onField) {
         const c = s.cards[u];
-        if (c.zone !== 'mmz' || defOf(s, u).monsterType === 'link') continue; // quái Link luôn ở thế công
+        if ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).monsterType === 'link') continue;
+        const before = c.position;
         c.position = a.position ?? (c.position === 'atk' ? 'def' : 'atk');
+        if (before !== c.position) events.push({ type: 'positionChanged', card: u, player: c.controller, from: c.zone });
         if (!c.faceUp && c.position === 'atk') {
           c.faceUp = true;
           events.push({ type: 'flipped', player: c.controller, card: u, from: 'mmz' });

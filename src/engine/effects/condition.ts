@@ -1,6 +1,7 @@
 import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
 import { matches } from './filter';
+import { counterHolders, counterTotal } from './counters';
 
 const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sourceUid: number) =>
   Object.values(s.cards).filter(c => matches(s, p, c.uid, f, sourceUid)).length;
@@ -26,6 +27,10 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.roll && (roll === undefined || !c.roll.includes(roll))) return false;
   if (c.turnPlayer !== undefined && (s.turnPlayer === p) !== (c.turnPlayer === 'self')) return false;
   if (c.phase !== undefined && s.phase !== c.phase) return false;
+  if (c.minCounters) {
+    const { name, min, filter } = c.minCounters;
+    if (counterTotal(counterHolders(s, p, sourceUid, { select: 'all', filter }), name) < min) return false;
+  }
   // Nguyên liệu đã rời sân (mộ, Extra Deck, overlay): xét tại vùng hiện tại của nó nếu filter không chỉ định vùng.
   if (c.materialsInclude && !(s.cards[sourceUid]?.summonMaterials ?? []).some(u => s.cards[u] && matches(s, p, u, { zone: s.cards[u].zone, ...c.materialsInclude })))
     return false;

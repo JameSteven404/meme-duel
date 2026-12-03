@@ -1,6 +1,6 @@
 import type { ActionDef, TargetSpec } from '../../cards/schema';
 import type { CardInst, GameState, PlayerId } from '../types';
-import { matches } from './filter';
+import { defOf, isNegated, matches } from './filter';
 
 const isHolder = (c: CardInst) => c.faceUp && ['mmz', 'emz', 'stz', 'field'].includes(c.zone);
 
@@ -39,4 +39,17 @@ export function removeCounters(s: GameState, p: PlayerId, source: number, action
     remaining -= paid;
     if (!remaining) break;
   }
+}
+
+export function replaceDestruction(s: GameState, uid: number): boolean {
+  const c = s.cards[uid];
+  const rule = defOf(s, uid).destructionCounter;
+  if (!rule || !isHolder(c) || isNegated(s, uid)) return false;
+  if (rule.oncePerTurn && c.destructionCounterTurn === s.turn) return false;
+  const n = countersOn(c, rule.name);
+  if (n === 0) return false;
+  setCounters(c, n - 1, rule.name);
+  c.destructionCounterTurn = s.turn;
+  s.log.push(`${defOf(s, uid).name} bỏ 1 counter ${rule.name} thay cho việc bị phá.`);
+  return true;
 }

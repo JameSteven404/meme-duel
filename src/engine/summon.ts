@@ -133,7 +133,7 @@ export function changePosition(s: GameState, p: PlayerId, uid: number): GameEven
   c.position = c.position === 'atk' ? 'def' : 'atk';
   c.positionChangedTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} đổi ${name(s, uid)} sang thế ${c.position === 'atk' ? 'công' : 'thủ'}.`);
-  return [];
+  return [{ type: 'positionChanged', player: p, card: uid, from: c.zone }];
 }
 
 /** Úp Phép/Bẫy từ tay: Phép Sân vào Field Zone, còn lại vào ô Phép/Bẫy trống. Bẫy/Phép Nhanh úp lượt này chưa kích hoạt được (setTurn). */

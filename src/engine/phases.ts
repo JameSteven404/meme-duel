@@ -1,4 +1,5 @@
 import type { GameEvent, GameState, Phase } from './types';
+import { returnDueBanished } from './temporaryBanish';
 import { drawCards, moveCard, openMmz } from './zones';
 
 const ORDER: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
@@ -17,6 +18,8 @@ export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'>, 
 export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
+    const returning = returnDueBanished(s, 'end');
+    if (returning.length) return returning;
     const hand = s.players[tp].hand;
     if (hand.length > 6) {
       const n = hand.length - 6;
@@ -42,8 +45,8 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   s.log.push(`Pha ${NAMES[phase]}.`);
   const tp = s.turnPlayer;
   if (phase === 'draw') return drawCards(s, tp, 1);
-  if (phase === 'standby') return [{ type: 'standby', player: tp }];
-  if (phase === 'end') return [{ type: 'endPhase', player: tp }];
+  if (phase === 'standby') return [...returnDueBanished(s, 'standby'), { type: 'standby', player: tp }];
+  if (phase === 'end') return [...returnDueBanished(s, 'end'), { type: 'endPhase', player: tp }];
   return [];
 }
 

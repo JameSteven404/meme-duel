@@ -1,6 +1,7 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { currentAtk, currentDef, hasStatic } from './continuous';
+import { replaceDestruction } from './effects/counters';
 import { defOf } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard } from './zones';
@@ -174,7 +175,7 @@ function survives(s: GameState, uid: number): boolean {
     c.battleIndestructibleUsedTurn = s.turn;
     return true;
   }
-  return false;
+  return replaceDestruction(s, uid);
 }
 
 /**

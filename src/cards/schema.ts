@@ -36,6 +36,8 @@ export interface CardDef {
   fusionMaterials?: MaterialSpec[];
   /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
   contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean };
+  /** Tiêu một counter thuộc loại này thay cho lần lá bị phá. */
+  destructionCounter?: { name: string; oncePerTurn?: true };
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
   /** Quái Xyz: hạng. Quái Xyz không có level. */
@@ -91,7 +93,7 @@ export type GameEventType =
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
-  | 'contactFusionSummoned' | 'usedAsContactMaterial';
+  | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -173,7 +175,7 @@ export type ActionType =
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
-  | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap'
+  | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -193,6 +195,7 @@ export type ActionDef = {
   token?: { name: string; level: number; atk: number; def: number };
   position?: 'atk' | 'def';
   count?: number;
+  returnAt?: 'endPhase' | 'nextStandbyOpponent';
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;
   max?: number;
@@ -219,6 +222,7 @@ export interface Condition {
   roll?: number[];
   turnPlayer?: 'self' | 'opponent';
   phase?: 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
+  minCounters?: { name: string; min: number; filter?: Filter };
   /** Đúng khi một trong các nguyên liệu đã dùng để triệu hồi lá mang hiệu ứng khớp filter. */
   materialsInclude?: Filter;
 }

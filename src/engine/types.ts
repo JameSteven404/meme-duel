@@ -13,6 +13,8 @@ export interface CardInst {
   position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
   counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
   namedCounters?: Record<string, number>;
+  destructionCounterTurn?: number;
+  temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
   moveSeq: number;
