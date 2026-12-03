@@ -164,7 +164,7 @@ test('quái úp bị tấn công → lật ở Damage Step trước khi tính, f
   expect(types).toContain('flipped');
   expect(types).not.toContain('destroyedByBattle');
   expect(s.cards[f].zone).toBe('mmz');
-  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: expect.arrayContaining([a]) }); // flip chọn mục tiêu sau damage calc
+  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: [a] }); // quái đã thua không hợp lệ sau damage calc
   s = pick(s, 1, a);
   s = act(s, 0, { type: 'pass' });
   expect([s.cards[a].zone, s.cards[f].zone]).toEqual(['gy', 'gy']);

@@ -30,6 +30,9 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self && (!eff.when || eventMatches(s, c.controller, c.uid, eff.when, e))
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, event);
         if (!hit || attackBlocksResponse(s, c.controller)) return;
+        if (self && defOf(s, c.uid).kind === 'monster'
+          && ((e.type === 'sentToGrave' && c.zone !== 'gy') || (e.type === 'banished' && c.zone !== 'banished')
+            || (e.type === 'returnedToDeck' && c.zone !== 'deck') || (e.type === 'flipped' && !ON_FIELD.includes(c.zone)))) return;
         if (!c.faceUp && self && (e.type === 'summoned' || e.type === 'specialSummoned')) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
         if (eff.from !== undefined) {

@@ -10,7 +10,7 @@ import { advancePhase } from './phases';
 import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
 import { linkStep, startLink } from './linkSummon';
-import { changePosition, flipSummon, normalSummon, setSpellTrap } from './summon';
+import { changePosition, flipSummon, HAND_SUMMON, handSummon, normalSummon, setSpellTrap } from './summon';
 import { startSynchro, synchroStep } from './synchro';
 import type { Action, GameEvent, GameState, PlayerId } from './types';
 import { startXyz, xyzStep } from './xyz';
@@ -26,18 +26,21 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // CardDef là dữ liệu luật chỉ đọc. Kho bài mở rộng không cần sao chép lại ở mỗi nước đi.
   const { db, ...playState } = s0;
   const s: GameState = { ...structuredClone(playState), db };
+  if (!s0.resolving && a.type !== 'pass' && a.type !== 'respond') delete s.privateReveals;
   // Prompt priority được trả lời bằng pass hoặc activate; prompt khác bằng respond.
   const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (a.type === 'pass' || a.type === 'activate');
   if (s.prompt && a.type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
   if (!isLegal(s, p, a)) throw new IllegalActionError('Hành động không hợp lệ lúc này.');
   let events: GameEvent[];
+  const isHandSummon = a.type === 'activate' && a.effectIndex === HAND_SUMMON;
   switch (a.type) {
     case 'nextPhase':
       if (p !== s.turnPlayer) throw new IllegalActionError('Chỉ người chơi lượt này mới được chuyển pha.');
       events = requestNextPhase(s, a.to);
       break;
     case 'activate':
-      events = a.effectIndex === DEFUSE_C4 ? defuse(s, p, a.uid) : activate(s, p, a.uid, a.effectIndex);
+      if (isHandSummon) events = handSummon(s, p, a.uid);
+      else events = a.effectIndex === DEFUSE_C4 ? defuse(s, p, a.uid) : activate(s, p, a.uid, a.effectIndex);
       break;
     case 'placePendulum':
       events = placePendulum(s, p, a.uid, a.index);
@@ -79,7 +82,10 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
-  if ((a.type === 'activate' && a.effectIndex !== DEFUSE_C4) || a.type === 'placePendulum') pushLinkEvents(s, events);
+  if ((a.type === 'activate' && !isHandSummon && a.effectIndex !== DEFUSE_C4) || a.type === 'placePendulum') pushLinkEvents(s, events);
+  else if (a.type === 'respond' && events.length
+    && ((s0.pendingExtra && !s.pendingExtra) || (s0.pendingPendulum && !s.pendingPendulum) || (s0.resolving && !s.resolving)))
+    s.eventsThisStep = events;
   // nextPhase mà đối thủ được hỏi trước (chưa đổi pha): giữ event để đối thủ còn phản hồi được.
   else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
     s.eventsThisStep = events;
@@ -98,7 +104,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   }
   // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
   const opp = (1 - s.turnPlayer) as PlayerId;
-  const reacts = ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra || !!s0.pendingPendulum;
+  const reacts = isHandSummon || ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra || !!s0.pendingPendulum;
   if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && s.eventsThisStep.length) {
     s.priority = opp; // canActivate chỉ cho người giữ priority
     if (hasResponse(s, opp)) {

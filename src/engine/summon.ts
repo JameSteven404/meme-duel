@@ -1,8 +1,8 @@
 import type { ActionDef, CardDef, SpecialSummonMethod } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
-import { canPayLp, hasStatic } from './continuous';
-import { registerSpecialSummon } from './summonLimits';
+import { canPayLp, hasStatic, liveContinuous } from './continuous';
+import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
@@ -59,10 +59,59 @@ function mainPhaseOpen(s: GameState, p: PlayerId): void {
   if (s.chain.length) fail('Không làm được khi đang có chuỗi.');
 }
 
+/** Thủ tục trên tay dùng menu sẵn có, không đặt mắt xích kích hoạt. */
+export const HAND_SUMMON = -3;
+
+function handSummonCost(def: CardDef): ActionDef | undefined {
+  const cost = def.handSummon?.counterCost;
+  return cost && { type: 'removeCounter', counter: cost.name, count: cost.count, target: { select: 'all', filter: cost.filter } };
+}
+
+export function canHandSummon(s: GameState, p: PlayerId, uid: number): boolean {
+  const c = s.cards[uid];
+  if (!c || c.zone !== 'hand' || c.owner !== p || s.turnPlayer !== p || s.prompt || s.priority !== null || s.chain.length
+    || (s.phase !== 'main1' && s.phase !== 'main2')) return false;
+  const def = defOf(s, uid);
+  if (!def.handSummon || !openMmz(s, p).length || !canSpecialSummon(s, p, def, 'procedure', 'hand')
+    || !evalCondition(s, p, def.handSummon.condition, uid)) return false;
+  const cost = handSummonCost(def);
+  return !cost || canPayCounters(s, p, uid, cost);
+}
+
+export function handSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] {
+  if (!canHandSummon(s, p, uid)) fail('Không đủ điều kiện Triệu hồi đặc biệt từ tay.');
+  const before: GameEvent[] = [];
+  const cost = handSummonCost(defOf(s, uid));
+  if (cost) {
+    const amount = removeCounters(s, p, uid, cost);
+    if (amount) before.push({ type: 'counterSpent', player: p, card: uid, source: uid, counter: cost.counter, amount, reason: 'cost' });
+  }
+  before.push(...moveCard(s, uid, 'mmz', { faceUp: true, position: 'atk' }));
+  s.cards[uid].summonedTurn = s.turn;
+  s.log.push('Người chơi ' + (p + 1) + ' Triệu hồi đặc biệt ' + name(s, uid) + ' từ tay.');
+  return summonWindow(s, p, uid, [
+    { type: 'summoned', player: p, card: uid, from: 'hand' },
+    { type: 'specialSummoned', player: p, card: uid, from: 'hand' },
+  ], { special: true, specialMethod: 'procedure', before });
+}
+
+export function canUseNormalSummon(s: GameState, p: PlayerId, uid: number, set: boolean): boolean {
+  const pl = s.players[p];
+  if (defOf(s, uid).cannotNormalSummon) return false;
+  if (!pl.normalSummonUsed) return true;
+  return !set && !pl.extraNormalSummonUsed && liveContinuous(s).some(({src, eff}) =>
+    eff.extraNormalSummon && matches(s, p, uid, eff.extraNormalSummon, src));
+}
+
+function useNormalSummon(s: GameState, p: PlayerId): void {
+  if (s.players[p].normalSummonUsed) s.players[p].extraNormalSummonUsed = true;
+  else s.players[p].normalSummonUsed = true;
+}
+
 /** Normal Summon (ngửa, thế công) hoặc Set (úp, thế thủ). Dùng chung lượt Normal Summon. */
 export function canGeminiSummon(s: GameState, p: PlayerId, uid: number): boolean {
   const c = s.cards[uid];
-  return !s.players[p].normalSummonUsed && s.players[p].geminiLockedTurn !== s.turn && c?.controller === p
+  return s.players[p].geminiLockedTurn !== s.turn && c?.controller === p && canUseNormalSummon(s, p, uid, false)
     && c.faceUp && (c.zone === 'mmz' || c.zone === 'emz') && !!defOf(s, uid).gemini && !isLive(s, uid)
     && (c.normalUntilTurn ?? -1) < s.turn;
 }
@@ -70,10 +119,10 @@ export function canGeminiSummon(s: GameState, p: PlayerId, uid: number): boolean
 export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): GameEvent[] {
   mainPhaseOpen(s, p);
   const pl = s.players[p];
-  if (pl.normalSummonUsed) fail('Lượt này đã Triệu hồi thường hoặc úp quái rồi.');
   const c = s.cards[uid];
+  if (!c || !canUseNormalSummon(s, p, uid, set)) fail('Không thể Triệu hồi thường hoặc úp quái này lúc này.');
   if (!set && tributes.length === 0 && canGeminiSummon(s, p, uid)) {
-    pl.normalSummonUsed = true;
+    useNormalSummon(s, p);
     return summonWindow(s, p, uid, [
       { type: 'summoned', player: p, card: uid, from: c.zone },
       { type: 'normalSummoned', player: p, card: uid, from: c.zone },
@@ -112,7 +161,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   });
   events.push(...costEvents);
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
-  pl.normalSummonUsed = true;
+  useNormalSummon(s, p);
   events.push(...moveCard(s, uid, 'mmz', { faceUp: !set, position: set ? 'def' : 'atk' }));
   if (set) {
     s.log.push(`Người chơi ${p + 1} úp một quái.`);
@@ -134,11 +183,13 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
  * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
  */
 export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[],
-  extra: { before?: GameEvent[]; special?: true; countSpecial?: true; group?: { uid: number; seq: number }[]; gemini?: true } = {}): GameEvent[] {
+  extra: { before?: GameEvent[]; special?: true; countSpecial?: true; specialMethod?: SpecialSummonMethod; group?: { uid: number; seq: number }[]; gemini?: true } = {}): GameEvent[] {
   const opp = (1 - p) as PlayerId;
   // Nhóm (Pendulum) được triệu hồi cùng lúc: mỗi quái một event summoning, chung một bước.
   const summoning: GameEvent[] = [uid, ...(extra.group ?? []).map(m => m.uid)]
-    .map((card, i) => ({ type: 'summoning' as const, player: p, card, ...(i ? {} : { stepStart: true as const }) }));
+    .map((card, i) => ({ type: 'summoning' as const, player: p, card,
+      from: done.find(e => e.type === 'summoned' && e.card === card)?.from,
+      ...(i ? {} : { stepStart: true as const }) }));
   s.pendingSummon = { uid, seq: s.cards[uid].moveSeq, events: done, ...extra };
   s.eventsThisStep = summoning;
   s.priority = opp; // canActivate chỉ cho người giữ priority
@@ -169,8 +220,8 @@ function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): Gam
     const summoned = ps.events.filter(e => e.type === 'specialSummoned' && e.card !== undefined);
     if (summoned.length) registerSpecialSummon(s, summoned[0].player, summoned.map(e => {
       const def = defOf(s, e.card!);
-      const method = ps.countSpecial ? 'pendulum' : def.monsterType as SpecialSummonMethod;
-      return { def, method, from: e.from };
+      const method = ps.specialMethod ?? (ps.countSpecial ? 'pendulum' : def.monsterType as SpecialSummonMethod);
+      return { uid: e.card!, method, from: e.from };
     }));
   }
   if (!ps.group) return ps.events;

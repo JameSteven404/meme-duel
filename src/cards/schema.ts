@@ -25,6 +25,9 @@ export interface CardDef {
   alwaysLive?: true;
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
+  /** Triệu hồi từ tay bằng thủ tục gốc trong Pha Chính, có cửa sổ vô hiệu triệu hồi. */
+  handSummon?: { condition?: Condition; counterCost?: { name: string; count: number; filter?: Filter }; mustSummonFirst?: true };
+  cannotNormalSummon?: true;
   normalSummonLpInsteadOfTribute?: number;
   normalSummonCountersInsteadOfTribute?: { name: string; count: number; filter?: Filter };
   element?: Element;
@@ -81,7 +84,7 @@ export interface CardDef {
   /** Chỉ Dung hợp bằng hiệu ứng của lá có id này. */
   fusionSpell?: string;
   /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
-  contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean; only?: true };
+  contactFusion?: { materialZones?: Zone[]; pendulumZones?: true; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean; only?: true };
   /** Tiêu một counter thuộc loại này thay cho lần lá bị phá. */
   destructionCounter?: { name: string; oncePerTurn?: true };
   effectDestructionOnly?: true;
@@ -150,6 +153,8 @@ export interface EffectDef {
   additionalAttacks?: Amount;
   attackRule?: AttackRule;
   attackProtectionFrom?: Filter;
+  /** Cho cả hai người dùng thêm một lượt Triệu hồi thường với quái khớp bộ lọc. */
+  extraNormalSummon?: Filter;
   /** Thay đổi Level liên tục của lá khớp target.filter. */
   levelModifier?: number;
   /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
@@ -185,7 +190,7 @@ export type GameEventType =
   | 'trapResolved' | 'effectNegated';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
-export type SpecialSummonMethod = MaterialFor | 'pendulum' | 'effect';
+export type SpecialSummonMethod = MaterialFor | 'pendulum' | 'effect' | 'procedure';
 
 export interface SummonLimit {
   from?: Zone;
@@ -246,6 +251,7 @@ export interface Filter {
   limitAtLeast?: number;
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
+  attachedTo?: Filter;
   attribute?: string;
   elementMark?: Element | boolean;
   race?: string;
@@ -284,6 +290,7 @@ export interface Filter {
   pendulumSummonedThisTurn?: boolean;
   pendulumSummoned?: boolean;
   summonedThisTurn?: true;
+  specialSummonedThisTurn?: true;
   ritualSummonedThisTurn?: boolean;
   /** Số counter tên này trên riêng lá đang được xét. */
   counters?: { name: string; min: number; max?: number };
@@ -369,6 +376,8 @@ export type ActionDef = {
   type: ActionType;
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
   destroyNegatedSummon?: true;
+  skipOwnBattleTurn?: true;
+  eventGroupOnly?: true;
   damageRule?: DamageRule;
   redirectDamageLink?: true;
   freezeEffectLp?: true;
@@ -554,7 +563,7 @@ export interface Condition {
   enteredBattlePhaseThisTurn?: boolean;
   sourceAttackedThisTurn?: boolean;
   inDamageCalculation?: true;
-  summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
+  summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number; monsters?: true };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
   turnPlayer?: 'self' | 'opponent';

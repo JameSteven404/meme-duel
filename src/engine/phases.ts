@@ -11,8 +11,9 @@ const NAMES: Record<Phase, string> = {
 };
 
 /** Đích của nextPhase, kể cả End Step (vẫn trong Battle Phase). */
-export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'>, to?: 'end'): Phase {
-  if (s.phase === 'main1' && (s.turn === 1 || to === 'end')) return 'end';
+export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'> & Partial<Pick<GameState, 'players' | 'turnPlayer'>>, to?: 'end'): Phase {
+  const skip = s.turnPlayer === undefined ? undefined : s.players?.[s.turnPlayer].skipBattleTurn;
+  if (s.phase === 'main1' && (s.turn === 1 || to === 'end' || skip === s.turn)) return 'end';
   if (s.phase === 'battle' && s.battleStep !== 'end') return 'battle';
   return ORDER[(ORDER.indexOf(s.phase) + 1) % ORDER.length];
 }
@@ -72,6 +73,8 @@ function startTurn(s: GameState): GameEvent[] {
     Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [], pendulumSummonsThisTurn: 0 });
     delete pl.countersSpent;
     delete pl.normalSummonedThisTurn;
+    delete pl.extraNormalSummonUsed;
+    delete pl.effectDrawsThisTurn;
     delete pl.summonLimits;
     delete pl.specialSummonFacts;
     delete pl.resolvedTrapTags;

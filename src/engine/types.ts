@@ -1,4 +1,4 @@
-import type { ActionDef, AttackRule, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
+import type { SpecialSummonMethod, ActionDef, AttackRule, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -11,7 +11,8 @@ export interface StatMod { stat: 'atk' | 'def' | 'level'; value: number; mode: '
 
 export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
-  position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
+  position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null;
+  specialSummonedTurn?: number; positionChangedTurn: number | null;
   counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
   namedCounters?: Record<string, number>;
   gainedTags?: string[];
@@ -65,6 +66,9 @@ export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
   normalSummonedThisTurn?: true;
+  extraNormalSummonUsed?: true;
+  skipBattleTurn?: number;
+  effectDrawsThisTurn?: number;
   specialSummonsThisTurn: number; usedOnce: string[];
   summonLimits?: SummonLimit[];
   specialSummonFacts?: import('./summonLimits').SpecialSummonFact[];
@@ -177,6 +181,7 @@ export interface GameState {
   pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; destroyedBy?: number; before?: GameEvent[]; special?: true; gemini?: true;
     /** Đếm một Special Summon khi thành công nhưng không đánh dấu luật Nomi (Pendulum: cả nhóm là một lần). */
     countSpecial?: true;
+    specialMethod?: SpecialSummonMethod;
     group?: { uid: number; seq: number }[] } | null;
   /** Triệu hồi Pendulum đang chọn quái: picks đã chọn (uid + ô), current: quái đang chờ chọn ô. */
   pendingPendulum?: { player: PlayerId; picks: { uid: number; zone: number }[]; current?: number };

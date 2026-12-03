@@ -123,7 +123,7 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
   }
   events.push(...moveCard(s, m, 'mmz', { index: pick.zone!, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials, ritualSummonedTurn: s.turn });
-  registerSpecialSummon(s, p, [{ def: defOf(s, m), method: 'ritual', from: 'hand' }]);
+  registerSpecialSummon(s, p, [{ uid: m, method: 'ritual', from: 'hand' }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Nghi lễ ${defOf(s, m).name}.`);
   events.push({ type: 'summoned', player: p, card: m, from: 'hand' }, { type: 'specialSummoned', player: p, card: m, from: 'hand' },
     { type: 'ritualSummoned', player: p, card: m, from: 'hand' });

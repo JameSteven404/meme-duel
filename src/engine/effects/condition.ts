@@ -98,8 +98,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.oppActivationsThisTurnAtLeast !== undefined && opp.activationsThisTurn < c.oppActivationsThisTurnAtLeast) return false;
   if (c.oppActivationsThisTurnExactly !== undefined && opp.activationsThisTurn !== c.oppActivationsThisTurnExactly) return false;
   if (c.summonsThisTurnAtLeast) {
-    const { side, n } = c.summonsThisTurnAtLeast;
-    if ((side === 'self' ? me : opp).specialSummonsThisTurn < n) return false;
+    const { side, n, monsters } = c.summonsThisTurnAtLeast;
+    const player = side === 'self' ? me : opp;
+    if ((monsters ? player.specialSummonFacts?.length ?? 0 : player.specialSummonsThisTurn) < n) return false;
   }
   if (c.roll && (roll === undefined || !c.roll.includes(roll))) return false;
   if (c.turnPlayer !== undefined && (s.turnPlayer === p) !== (c.turnPlayer === 'self')) return false;

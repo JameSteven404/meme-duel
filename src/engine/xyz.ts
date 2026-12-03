@@ -150,7 +150,7 @@ export function runXyzEffect(s: GameState, ctx: EffectCtx, spec: XyzEffect): Gam
   const { before, summoned } = placeXyz(s, p, selected.monster, materials, z);
   const card = s.cards[selected.monster];
   card.properlySummoned = true;
-  registerSpecialSummon(s, p, [{ def: defOf(s, card.uid), method: 'xyz', from: 'extra' }]);
+  registerSpecialSummon(s, p, [{ uid: card.uid, method: 'xyz', from: 'extra' }]);
   if (spec.cannotAttack) (card.grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
   return [...before, ...summoned];
 }

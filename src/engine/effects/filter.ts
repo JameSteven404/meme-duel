@@ -3,6 +3,7 @@ import { elementMarkOf, elementOf } from '../elements';
 import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
+import { hostOf } from '../overlay';
 import { inPendulumZone } from '../pendulum';
 import { pokemonHasAdvantage } from '../pokemon';
 import { canSpecialSummon } from '../summonLimits';
@@ -101,6 +102,10 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
   if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
+  if (f.attachedTo) {
+    const host = hostOf(s, uid);
+    if (host === undefined || !matches(s, viewer, host, f.attachedTo, sourceUid)) return false;
+  }
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.elementMark !== undefined) {
@@ -159,6 +164,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
   if (f.pendulumSummoned !== undefined && (c.pendulumSummonedTurn !== null) !== f.pendulumSummoned) return false;
   if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;
+  if (f.specialSummonedThisTurn && c.specialSummonedTurn !== s.turn) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
@@ -187,12 +193,18 @@ export const isNegated = (s: GameState, uid: number): boolean => {
 export function nomiLocked(s: GameState, uid: number): boolean {
   const def = defOf(s, uid);
   if (def.xyzMaterials?.onlyAlt) return true;
-  return ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(def.monsterType ?? '') && !s.cards[uid].properlySummoned;
+  return (!!def.handSummon?.mustSummonFirst || ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(def.monsterType ?? ''))
+    && !s.cards[uid].properlySummoned;
+}
+
+function markedForBattleDestruction(s: GameState, uid: number): boolean {
+  return s.attack?.destroyed?.some(m => m.uid === uid && m.seq === s.cards[uid].moveSeq) ?? false;
 }
 
 /** Lựa chọn khi giải quyết không bị giới hạn bởi miễn chọn làm mục tiêu. */
 export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef, eventCards?: number[]): number[] {
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
+    && !markedForBattleDestruction(s, c.uid)
     && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
     && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a, p))).map(c => c.uid);
 }
@@ -210,6 +222,7 @@ export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?
   const source = sourceUid !== undefined && s.cards[sourceUid] ? defOf(s, sourceUid) : undefined;
   return Object.values(s.cards)
     .filter(c => matches(s, viewer, c.uid, f, sourceUid)
+      && !markedForBattleDestruction(s, c.uid)
       && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted')
       && !(source?.subtype === 'continuous' && hasStatic(s, c.uid, 'cannotBeTargetedByContinuous'))
       && !(c.controller !== viewer && (hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')

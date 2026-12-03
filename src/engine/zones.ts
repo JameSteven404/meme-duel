@@ -38,7 +38,7 @@ export function eventOrigin(s: GameState, uid: number): Zone | undefined {
   if (c.zone === 'stz' && s.chain.some(l => l.uid === uid && l.effectIndex === -1 && l.negated
     && (l.placementSeq ?? c.moveSeq) === c.moveSeq)) return undefined;
   const summon = s.pendingSummon;
-  if (summon?.negated && summon.countSpecial && (c.zone === 'mmz' || c.zone === 'emz')
+  if (summon?.negated && (summon.countSpecial || summon.special) && (c.zone === 'mmz' || c.zone === 'emz')
     && ((summon.uid === uid && summon.seq === c.moveSeq)
       || summon.group?.some(m => m.uid === uid && m.seq === c.moveSeq))) return undefined;
   return c.zone;
@@ -149,6 +149,7 @@ export function moveCard(
     delete c.bonusAttacks;
     delete c.lastAttackTurn;
     delete c.attackedTargets;
+    delete c.specialSummonedTurn;
     delete c.attackRules;
     delete c.nameAlias;
     delete c.cappedDamage;
@@ -210,13 +211,16 @@ export function setPlayerLp(s: GameState, p: PlayerId, lp: number): void {
 }
 
 /** Bốc từ đỉnh bộ (deck[0]). Bộ không đủ thì đánh dấu drewFromEmpty; checkWin xử lý thua. */
-export function drawCards(s: GameState, p: PlayerId, n: number): GameEvent[] {
+export function drawCards(s: GameState, p: PlayerId, n: number, source?: number): GameEvent[] {
   const events: GameEvent[] = [];
+  const player = s.players[p];
   for (let i = 0; i < n; i++) {
     const top = s.players[p].deck[0];
     if (top === undefined) { s.drewFromEmpty[p] = true; break; }
     moveCard(s, top, 'hand'); // bốc bài phát 'drew', không phát 'addedToHand'
-    events.push({ type: 'drew', player: p, card: top, from: 'deck' });
+    if (source !== undefined) player.effectDrawsThisTurn = (player.effectDrawsThisTurn ?? 0) + 1;
+    events.push({ type: 'drew', player: p, card: top, from: 'deck',
+      ...(source !== undefined && { source, reason: 'effect' as const, amount: player.effectDrawsThisTurn }) });
   }
   return events;
 }

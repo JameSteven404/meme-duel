@@ -118,7 +118,8 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
     }
     case 'all':
     case 'random': {
-      const pool = Object.values(s.cards).filter(c => matches(s, ctx.controller, c.uid, spec.filter ?? {}, ctx.source)).map(c => c.uid);
+      const choices = a.eventGroupOnly ? ctx.eventCards ?? [] : Object.values(s.cards).map(c => c.uid);
+      const pool = choices.filter(uid => matches(s, ctx.controller, uid, spec.filter ?? {}, ctx.source));
       if (spec.select === 'all') return pool;
       const out: number[] = [];
       for (let k = 0; k < (spec.count ?? 1) && pool.length; k++) {
@@ -267,7 +268,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     case 'draw':
       for (const p of sides(ctx, a.side, 'self')) {
-        const drew = drawCards(s, p, amount());
+        const drew = drawCards(s, p, amount(), ctx.isCost ? undefined : ctx.source);
         events.push(...drew);
         s.log.push(`${who(p)} bốc ${drew.length} lá.`);
       }
@@ -322,7 +323,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (result === 'hand' || result === 'gy') events.push(...moveCard(s, u, result).map(e => ({ ...e, source: ctx.source })));
       if (result === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
       if (result === 'millAndDraw') events.push(...moveCard(s, u, 'gy').map(e => ({ ...e, source: ctx.source })));
-      if (result === 'millAndDraw' || result === 'keepAndDraw') events.push(...drawCards(s, ctx.controller, 1));
+      if (result === 'millAndDraw' || result === 'keepAndDraw') events.push(...drawCards(s, ctx.controller, 1, ctx.isCost ? undefined : ctx.source));
       if (a.millAndReturnOnMatch && hit && s.cards[u]?.zone === 'gy') events.push(...moveCard(s, u, 'hand'));
       if (!hit && a.shuffleOnTopMiss) shuffleDeck(s, p);
       const after = hit ? a.afterTopMatch : a.afterTopMiss;
@@ -496,6 +497,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'specialSummon': {
       const decks = new Set<PlayerId>();
+      const summoned: { uid: number; method: 'effect'; from: Zone }[] = [];
       for (const u of targets) {
         const d = defOf(s, u);
         const from = s.cards[u].zone;
@@ -515,7 +517,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         s.cards[u].summonedTurn = s.turn;
         if (a.summonDamageMultiplier !== undefined)
           s.cards[u].battleDamageMultiplier = { value: a.summonDamageMultiplier, untilTurn: untilTurn ?? s.turn };
-        registerSpecialSummon(s, ctx.controller, [{ def: d, method: 'effect', from }]);
+        summoned.push({ uid: u, method: 'effect', from });
         if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
         else if (a.summonBonus?.negateThisTurn) s.cards[u].negatedUntilTurn = s.turn;
         if (a.summonBonus?.cannotAttack) (s.cards[u].grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
@@ -531,6 +533,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           events.push({ type: 'revived', player: ctx.controller, card: u, from });
         }
       }
+      registerSpecialSummon(s, ctx.controller, summoned);
       decks.forEach(p => shuffleDeck(s, p));
       break;
     }
@@ -559,9 +562,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           for (const k of t.initialStatics ?? []) (s.cards[u].grants ??= []).push({ k, untilTurn });
           if (t.expires) scheduleAction(s, { ...ctx, targets: [u], targetSeqs: seqsOf(s, [u]) }, t.expires,
             { type: 'destroy', target: { select: 'chosen' } });
-          registerSpecialSummon(s, p, [{ def, method: 'effect' }]);
+
           events.push({ type: 'summoned', player: p, card: u }, { type: 'specialSummoned', player: p, card: u });
         }
+        registerSpecialSummon(s, p, events.filter(e => e.type === 'specialSummoned' && e.player === p)
+          .map(e => ({ uid: e.card!, method: 'effect' })));
         s.log.push(`${who(p)} gọi token ${t.name}.`);
       }
       break;
@@ -841,6 +846,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'endBattlePhase':
+      if (a.skipOwnBattleTurn && s.phase !== 'battle') {
+        s.players[ctx.controller].skipBattleTurn = s.turn + (s.turnPlayer === ctx.controller ? 0 : 1);
+        break;
+      }
       if (s.attack && (s.damageStep === 'afterCalc' || s.damageStep === 'end')) s.attack.endPhase = true;
       else if (s.phase === 'battle') {
         s.battleStep = 'end';
@@ -935,6 +944,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'detachMaterial': {
       if (a.detachAllFromTargets) {
         for (const u of onField) events.push(...detach(s, u, [...s.cards[u].overlay]));
+        break;
+      }
+      if (a.target?.filter?.attachedTo) {
+        for (const u of targets) {
+          const host = hostOf(s, u);
+          if (host !== undefined) events.push(...detach(s, host, [u]));
+        }
+        if (ctx.isCost) for (const event of events) if (event.type === 'detached') event.reason = 'cost';
         break;
       }
       const host = s.cards[ctx.source];

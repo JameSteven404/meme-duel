@@ -30,7 +30,7 @@ export function returnBanished(s: GameState, uid: number): GameEvent[] {
   if (index === undefined || !canSpecialSummon(s, controller, def, 'effect', 'banished')) return moveCard(s, uid, 'gy');
   const events = moveCard(s, uid, 'mmz', { index, controller, position, faceUp });
   card.summonedTurn = s.turn;
-  registerSpecialSummon(s, controller, [{ def, method: 'effect', from: 'banished' }]);
+  registerSpecialSummon(s, controller, [{ uid, method: 'effect', from: 'banished' }]);
   const base = { card: uid, player: controller, from: 'banished' as const };
   return [...events, { ...base, type: 'returnedFromBanish' }, { ...base, type: 'summoned' }, { ...base, type: 'specialSummoned' }];
 }

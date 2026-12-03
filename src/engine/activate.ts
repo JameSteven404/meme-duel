@@ -247,10 +247,10 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
   if (eff.oncePerDuel && s.players[p].usedOncePerDuel?.includes(`${def.id}:${effectIndex}`)) return false;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
-  if (eff.when && !event) return false;
+  if (eff.when && (!event || (eff.when.event === "summoning" && !s.pendingSummon))) return false;
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
-  if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
+  if (eff.cost?.some(a => a.type === 'detachMaterial' && !a.target && c.overlay.length < (a.count ?? 1))) return false;
   return !attackBlocksResponse(s, p) && modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
 }
 

@@ -567,3 +567,11 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Đòn trực tiếp thêm của Is That Glock? mở sau các đòn thông thường. Multi 21 và Fnatic Manager áp phần hiệu ứng theo ATK cao hơn hoặc thấp hơn khi hai chỉ số khác nhau. Với hai quái bằng ATK, không có quái cao hơn hay thấp hơn. Sudowoodo dùng thuộc tính Đất như dòng loại quái trong thiết kế.
 - Kho hiện có **899/1.186 lá nạp được**, còn 287 lá, gồm 7 lá V1. Bộ test đạt 964 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 827.984 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 912 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt thủ tục triệu hồi và số lần trong lượt
+
+- Nạp 20 lá, gồm 4 lá V1. Tách số lần Triệu hồi Đặc biệt khỏi số quái được gọi. Hai Token của Gọi Sen tính một lần triệu hồi và hai quái. Một Con Khỉ Đột và Herobrine có thủ tục triệu hồi từ tay với cửa sổ vô hiệu trước khi thành công.
+- Phiên Chợ Đông chỉ cho dùng thêm một lần Triệu hồi thường quái tối đa 4 sao. Not Stonks chỉ đếm lá bốc bởi hiệu ứng. Lật Kèo Vương dùng đúng tên nguyên liệu từ sân hoặc Vùng Pendulum. Quạ vỗ đạo chọn một nguyên liệu từ Xyz CKG để trả phí.
+- Bấm B, Unicorn và Quạ vỗ đạo phản hồi vào cửa sổ triệu hồi khi có thủ tục gốc. Với Phép Dung hợp hoặc Nghi lễ phù hợp, chúng nối vào kích hoạt dẫn tới triệu hồi. Bài kiểm riêng cho Hachune Miku đã rời mộ, mục tiêu Lật sau tính sát thương, Standby lượt đầu và quyền chọn của đối thủ. [Luật cập nhật năm 2021 của Konami](https://www.yugioh-card.com/en/play/2021_rules_update/)
+- Kho hiện có **919/1.186 lá nạp được**, còn 267 lá, gồm 3 lá V1. Bộ test đạt 976 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 826.790 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.

@@ -6,7 +6,7 @@ import { countOptions, defOf, shareLevel } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
-import { canGeminiSummon, tributeRequirement, validTributes } from './summon';
+import { canGeminiSummon, canHandSummon, canUseNormalSummon, HAND_SUMMON, tributeRequirement, validTributes } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
 import { xyzOptions } from './xyz';
@@ -66,7 +66,11 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
           out.push({ type: 'setSpellTrap', uid: u });
         continue;
       }
-      if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
+      if (canHandSummon(s, p, u)) out.push({ type: 'activate', uid: u, effectIndex: HAND_SUMMON });
+      if (def.monsterType === 'ritual') continue;
+      const canNormal = canUseNormalSummon(s, p, u, false);
+      const canSet = canUseNormalSummon(s, p, u, true);
+      if (!canNormal && !canSet) continue;
       const n = tributeRequirement(s, u);
       const allowEmpty = def.normalSetWithoutTribute || ((def.noTributeWhen || def.normalSummonLpInsteadOfTribute
         || def.normalSummonCountersInsteadOfTribute)
@@ -74,8 +78,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       const min = allowEmpty ? 0 : n === 2 ? 1 : n;
       for (let size = min; size <= n; size++) for (const tributes of combos(field, size, Infinity)) {
         if (!openMmz(s, p, tributes).length) continue;
-        if (validTributes(s, p, u, tributes, false)) out.push({ type: 'normalSummon', uid: u, tributes });
-        if (validTributes(s, p, u, tributes, true)) out.push({ type: 'set', uid: u, tributes });
+        if (canNormal && validTributes(s, p, u, tributes, false)) out.push({ type: 'normalSummon', uid: u, tributes });
+        if (canSet && validTributes(s, p, u, tributes, true)) out.push({ type: 'set', uid: u, tributes });
       }
     }
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });

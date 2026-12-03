@@ -6,6 +6,7 @@ import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, hasName, matches, shareLevel } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { extraZones } from './link';
+import { inPendulumZone } from './pendulum';
 import { shuffle } from './rng';
 import { summonWindow } from './summon';
 import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
@@ -90,6 +91,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     if (!slots.length) return [];
     const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && !defOf(s, c.uid).cannotBeMaterial?.includes('fusion')
       && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
+        || (recipe?.pendulumZones && inPendulumZone(s, c.uid))
         || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))
       && (!contact || recipe?.destination === 'gy' || !c.token)
       && (!spec.materialFilter || matches(s, p, c.uid, spec.materialFilter, monster))
@@ -211,7 +213,7 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   const z = pick.zone!;
   events.push(...moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials });
-  registerSpecialSummon(s, p, [{ def: defOf(s, m), method: 'fusion', from: 'extra' }]);
+  registerSpecialSummon(s, p, [{ uid: m, method: 'fusion', from: 'extra' }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Dung hợp ${defOf(s, m).name}.`);
   events.push(...fusionEvents(p, m, spec.contact === true));
   const dmg = (spec.afterDamagePerMaterial ?? 0) * pick.materials.length;

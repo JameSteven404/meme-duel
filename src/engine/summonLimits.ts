@@ -1,3 +1,4 @@
+import { defOf } from './effects/filter';
 import type { CardDef, MonsterType, SpecialSummonMethod, SummonLimit, Zone } from '../cards/schema';
 import { effectAt } from './pendulum';
 import type { GameState, PlayerId } from './types';
@@ -33,10 +34,15 @@ export function violatesSummonLimit(s: GameState, p: PlayerId, rule: SummonLimit
 }
 
 export function registerSpecialSummon(
-  s: GameState, p: PlayerId, summoned: { def: CardDef; method: SpecialSummonMethod; from?: Zone }[],
+  s: GameState, p: PlayerId, summoned: { uid: number; method: SpecialSummonMethod; from?: Zone }[],
 ): void {
+  if (!summoned.length) return;
   const pl = s.players[p];
   pl.specialSummonsThisTurn++;
   const ledger = pl.specialSummonFacts ??= [];
-  for (const { def, method, from } of summoned) ledger.push({ method, from, monsterType: def.monsterType, tags: def.tags });
+  for (const { uid, method, from } of summoned) {
+    const def = defOf(s, uid);
+    s.cards[uid].specialSummonedTurn = s.turn;
+    ledger.push({ method, from, monsterType: def.monsterType, tags: def.tags });
+  }
 }
