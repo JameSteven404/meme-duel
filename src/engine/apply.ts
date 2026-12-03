@@ -138,7 +138,9 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [];
     case 'target': {
       if (s.resolving) {
-        (s.resolving.pick ??= {}).targets = choice;
+        const pick = (s.resolving.pick ??= {});
+        if ((pr.context as { attachmentHost?: true } | undefined)?.attachmentHost) pick.attachmentHost = choice[0];
+        else pick.targets = choice;
         return resumeChain(s);
       }
       const link = s.chain[s.chain.length - 1];

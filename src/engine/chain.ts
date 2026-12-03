@@ -102,11 +102,11 @@ export function resolveChain(s: GameState): GameEvent[] {
       const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
       for (; r.action < actions.length; r.action++) {
         const a = actions[r.action];
-        const actionEvents = !a.requiresPreviousEvent || r.previousActionEvents?.includes(a.requiresPreviousEvent)
+        const actionEvents = !a.requiresPreviousEvent || r.previousActionEvents?.some(e => e.type === a.requiresPreviousEvent)
           ? runAction(s, ctx, a) : [];
         events.push(...actionEvents);
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
-        r.previousActionEvents = actionEvents.map(e => e.type);
+        r.previousActionEvents = actionEvents;
         r.pick = undefined;
       }
       Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined });

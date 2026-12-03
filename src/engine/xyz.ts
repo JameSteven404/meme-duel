@@ -56,9 +56,15 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
 }
 
 type XyzEffect = NonNullable<ActionDef['xyz']>;
+interface XyzEffectOption { monster: number; materials: number[]; sets?: number[][] }
 
 /** Các lựa chọn khi một Phép/hiệu ứng gọi Xyz bằng nguyên liệu trên tay hoặc chồng hạng. */
-export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, source: number, host?: number) {
+export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, source: number, host?: number): XyzEffectOption[] {
+  if (spec.mode === 'field') return xyzOptions(s, p).flatMap(o => {
+    if (o.method !== 'xyz' || !matches(s, p, o.monster, spec.filter, source)) return [];
+    const sets = o.materialSets.filter(set => set.every(u => matches(s, p, u, spec.materialFilter ?? {}, o.monster)));
+    return sets.length ? [{ monster: o.monster, materials: [...new Set(sets.flat())], sets }] : [];
+  });
   const onTop = host === undefined ? undefined : s.cards[host];
   const rank = onTop ? defOf(s, onTop.uid).rank : undefined;
   if (spec.mode === 'rankUp' && (!rank || !onTop?.faceUp || onTop.controller !== p
@@ -68,7 +74,7 @@ export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, sou
     const def = defOf(s, monster);
     if (def.monsterType !== 'xyz' || !matches(s, p, monster, spec.filter, source)) return [];
     if (spec.mode === 'rankUp') {
-      if (def.rank !== rank! + 1) return [];
+      if (def.rank === undefined || (spec.higherRank ? def.rank <= rank! : def.rank !== rank! + 1)) return [];
       const alt = def.xyzMaterials?.alt;
       if (alt?.spell && alt.spell !== defOf(s, source).id) return [];
       if ((def.xyzMaterials?.onlyAlt || alt?.spell)
@@ -101,11 +107,13 @@ export function runXyzEffect(s: GameState, ctx: EffectCtx, spec: XyzEffect): Gam
     z = codeOf(s, materials[0]);
   } else {
     if (!pick.materials) {
-      s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: selected.materials, min: 2, max: 2 };
+      const counts = selected.sets?.map(set => set.length) ?? [2];
+      s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: selected.materials,
+        min: Math.min(...counts), max: Math.max(...counts), context: selected.sets ? { sets: selected.sets } : undefined };
       return [];
     }
     materials = pick.materials;
-    const zones = zonesAfter(s, p, []);
+    const zones = zonesAfter(s, p, spec.mode === 'field' ? materials : []);
     if (pick.zone === undefined && zones.length > 1) {
       s.prompt = { id: s.nextUid++, player: p, kind: 'zone', options: zones, min: 1, max: 1 };
       return [];

@@ -53,6 +53,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.levelMin !== undefined && !(lv !== null && lv >= f.levelMin)) return false;
   if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
   if (f.rank !== undefined && d.rank !== f.rank) return false;
+  if (f.overlayAtLeast !== undefined && c.overlay.length < f.overlayAtLeast) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
@@ -72,7 +73,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
         || (c.zone === 'hand' && d.geminiNormalInHand)) && !isLive(s, uid));
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
-      ? !offline && (d.effects.length > 0 || d.tunerFor)
+      ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand)
       : monsterType === f.monsterType))) return false;
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }

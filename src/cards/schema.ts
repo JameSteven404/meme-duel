@@ -63,6 +63,8 @@ export interface CardDef {
   xyzMaterials?: { count?: number; max?: number; filter?: Filter; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition; spell?: string } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
+  /** Lá này về tay nếu được tháo khỏi Xyz khớp bộ lọc. */
+  detachedToHand?: Filter;
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
   pendulumScale?: number;
   pendulumEffects?: EffectDef[];
@@ -92,6 +94,8 @@ export interface EffectDef {
   modes?: { label: string; actions: ActionDef[]; condition?: Condition }[];
   /** true: theo tên lá. card: tính riêng từng lá trên sân. */
   oncePerTurn?: boolean | 'card';
+  /** Các hiệu ứng có cùng nhóm dùng chung giới hạn oncePerTurn. */
+  useGroup?: string;
   oncePerDuel?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
@@ -137,6 +141,7 @@ export interface EventPattern {
   from?: Zone | Zone[];
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
   targets?: Filter;
+  targetCount?: { min: number; max: number };
 }
 
 export interface Filter {
@@ -158,6 +163,7 @@ export interface Filter {
   levelMin?: number;
   levelMax?: number;
   rank?: number;
+  overlayAtLeast?: number;
   atkMin?: number;
   atkMax?: number;
   atkAboveSource?: true;
@@ -185,7 +191,7 @@ export interface Filter {
 
 export interface TargetSpec {
   /** summonedWithMaterial: quái được triệu hồi bằng lá này làm nguyên liệu (trigger usedAsMaterial). */
-  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random' | 'summonedWithMaterial' | 'attacker' | 'battleOpponent';
+  select: 'self' | 'eventCard' | 'chainLink' | 'chainLinkTargets' | 'chosen' | 'all' | 'random' | 'summonedWithMaterial' | 'attacker' | 'battleOpponent';
   filter?: Filter;
   count?: number;
   min?: number;
@@ -199,7 +205,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -260,9 +266,9 @@ export type ActionDef = {
   max?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
-  xyz?: { mode: 'rankUp' | 'hand'; filter: Filter; materialFilter?: Filter; cannotAttack?: true };
-  /** attachMaterial: gắn vào Xyz đã chọn lúc kích hoạt, có thể lấy lá đầu bộ. */
-  attachment?: { topDeck?: true };
+  xyz?: { mode: 'rankUp' | 'hand' | 'field'; filter: Filter; materialFilter?: Filter; higherRank?: true; cannotAttack?: true };
+  /** attachMaterial: gắn vào Xyz đã chọn, Xyz của action trước hoặc Xyz chọn khi giải quyết. */
+  attachment?: { topDeck?: true; host?: Filter; fromSummoned?: true; fromTargetOverlay?: true };
   /** detachMaterial: tháo toàn bộ nguyên liệu của Xyz được chọn. */
   detachAllFromTargets?: true;
   /** takeControl: lưu nguồn và tag mới; đối thủ có thể gửi một lá trên tay để quái thoát. */
@@ -273,6 +279,8 @@ export type ActionDef = {
   condition?: Condition;
   /** Vế sau chỉ thực hiện nếu action ngay trước đó tạo sự kiện này. */
   requiresPreviousEvent?: GameEventType;
+  /** Chỉ xử lý nếu vẫn còn đúng lá được chọn lúc kích hoạt. */
+  requiresChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
   fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */

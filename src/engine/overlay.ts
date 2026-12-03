@@ -1,4 +1,5 @@
 import type { CardDef } from '../cards/schema';
+import { defOf, matches } from './effects/filter';
 import type { GameEvent, GameState } from './types';
 import { moveCard } from './zones';
 
@@ -30,8 +31,10 @@ export function detach(s: GameState, xyzUid: number, uids: number[]): GameEvent[
   const events: GameEvent[] = [];
   for (const u of uids) {
     if (!s.cards[xyzUid]?.overlay.includes(u)) continue;
-    events.push({ type: 'detached', player: s.cards[u].owner, card: u, host: xyzUid, from: 'overlay' });
-    events.push(...moveCard(s, u, 'gy'));
+    const owner = s.cards[u].owner;
+    const toHand = defOf(s, u).detachedToHand;
+    events.push({ type: 'detached', player: owner, card: u, host: xyzUid, from: 'overlay' });
+    events.push(...moveCard(s, u, toHand && matches(s, owner, xyzUid, toHand, u) ? 'hand' : 'gy'));
   }
   return events;
 }

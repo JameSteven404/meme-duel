@@ -52,10 +52,11 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     if (!e.countersBefore || !Object.hasOwn(e.countersBefore, name) || e.countersBefore[name] < min) return false;
   }
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
-  if (w.targets) {
+  if (w.targets || w.targetCount) {
     const link = s.chain.at(-1);
-    if (!ACTIVATION_EVENTS.includes(e.type) || link?.uid !== e.card
-      || !link?.targets.some(target => matches(s, p, target, w.targets!, uid))) return false;
+    if (!ACTIVATION_EVENTS.includes(e.type) || !link || link.uid !== e.card) return false;
+    const count = link.targets.filter(target => matches(s, p, target, w.targets ?? {}, uid)).length;
+    if (count < (w.targetCount?.min ?? 1) || count > (w.targetCount?.max ?? Infinity)) return false;
   }
   if (w.card === 'self') return e.card === uid;
   if (w.card) return e.card !== undefined && matches(s, p, e.card, w.card, uid);
@@ -110,7 +111,7 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon =
 
 function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
-  const spec = acts.find(a => a.type === 'xyzSummon')?.xyz;
+  const spec = acts.find(a => a.type === 'xyzSummon' && !a.condition)?.xyz;
   return spec?.mode === 'rankUp' ? options.filter(u => xyzEffectOptions(s, p, spec, uid, u).length > 0) : options;
 }
 
@@ -141,16 +142,18 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
     // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
-    if (acts.some(a => a.type === 'xyzSummon' && a.xyz?.mode === 'hand' && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
+    if (acts.some(a => a.type === 'xyzSummon' && a.xyz && !a.condition && a.xyz.mode !== 'rankUp'
+      && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
     return !t || xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m).length >= minTargets(t);
   });
 }
 
 /** Khoá theo tên hoặc theo lần lá vào sân. */
 export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff: EffectDef): string {
+  const key = eff.useGroup ?? effectIndex;
   return eff.oncePerTurn === 'card'
-    ? `#${uid}:${s.cards[uid].moveSeq}:${effectIndex}`
-    : `${defOf(s, uid).id}:${effectIndex}`;
+    ? `#${uid}:${s.cards[uid].moveSeq}:${key}`
+    : `${defOf(s, uid).id}:${key}`;
 }
 
 /**

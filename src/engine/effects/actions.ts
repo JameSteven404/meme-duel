@@ -61,6 +61,11 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
       return link && s.cards[link.uid] ? [link.uid] : [];
     }
+    case 'chainLinkTargets': {
+      const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
+      return link?.targets.filter((u, i) => s.cards[u]?.moveSeq === link.targetSeqs[i]
+        && matches(s, ctx.controller, u, spec.filter ?? {}, ctx.source)) ?? [];
+    }
     case 'all':
     case 'random': {
       const pool = Object.values(s.cards).filter(c => matches(s, ctx.controller, c.uid, spec.filter ?? {}, ctx.source)).map(c => c.uid);
@@ -85,9 +90,23 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll, ctx.eventCards)) return [];
-  const attachmentHost = a.attachment
-    ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i])
-    : undefined;
+  const attachment = a.attachment;
+  const pickedOnActivation = attachment || a.requiresChosen
+    ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]) : undefined;
+  if (a.requiresChosen && pickedOnActivation === undefined) return [];
+  const resolving = s.resolving;
+  const pick = resolving?.pick;
+  if (attachment?.host && pick?.attachmentHost === undefined) {
+    if (!resolving) return [];
+    const filter = attachment.host;
+    const options = Object.values(s.cards).filter(c => matches(s, ctx.controller, c.uid, filter, ctx.source)
+      && !isUnaffected(s, c.uid, ctx.source)).map(c => c.uid);
+    if (options.length) s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'target', options,
+      min: 1, max: 1, context: { attachmentHost: true } };
+    return [];
+  }
+  const attachmentHost = attachment?.host ? pick?.attachmentHost : attachment?.fromSummoned
+    ? resolving?.previousActionEvents?.find(e => e.type === 'xyzSummoned')?.card : pickedOnActivation;
   if (a.attachment && (attachmentHost === undefined || !['mmz', 'emz'].includes(s.cards[attachmentHost].zone)
     || !s.cards[attachmentHost].faceUp || defOf(s, attachmentHost).monsterType !== 'xyz'
     || isUnaffected(s, attachmentHost, ctx.source))) return [];
@@ -95,7 +114,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
   if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
     const targets = s.resolving.pick?.targets;
     if (targets === undefined) {
-      const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards);
+      const overlay = attachment?.fromTargetOverlay && pickedOnActivation !== undefined ? s.cards[pickedOnActivation].overlay : [];
+      const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
+        .filter(u => !attachment?.fromTargetOverlay || overlay.includes(u));
       const requested = spec.count ?? 1;
       const max = Math.min(requested, options.length);
       const min = spec.asManyAsPossible ? max : spec.min ?? requested;

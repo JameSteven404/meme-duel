@@ -43,8 +43,8 @@ const STATICS: Record<StaticDef, 1> = {
   cannotBeDestroyedByOpponentEffect: 1, cannotBeTargeted: 1, cannotChangePosition: 1, cannotAttackDirectly: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
-  summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
+  chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -172,6 +172,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   }
   if (c.materialCountAs !== undefined && !(isStat(c.materialCountAs) && (c.materialCountAs as number) >= 1))
     err('materialCountAs', 'phải là số nguyên ≥ 1');
+  if (c.detachedToHand !== undefined) checkFilter(c.detachedToHand, 'detachedToHand', err);
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
   if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
@@ -230,6 +231,8 @@ function checkEffect(e: unknown, p: string, err: Err) {
   if (e.timing !== undefined && e.timing !== 'when' && e.timing !== 'if') err(`${p}.timing`, 'phải là when hoặc if');
   if (e.oncePerTurn !== undefined && typeof e.oncePerTurn !== 'boolean' && e.oncePerTurn !== 'card')
     err(`${p}.oncePerTurn`, 'phải là boolean hoặc card');
+  if (e.useGroup !== undefined && (!e.oncePerTurn || !isCounter(e.useGroup)))
+    err(`${p}.useGroup`, 'cần nhóm kebab-case và oncePerTurn');
   if (e.oncePerDuel !== undefined && e.oncePerDuel !== true) err(`${p}.oncePerDuel`, 'phải là true');
   for (const k of ['optional', 'checkAlways'] as const)
     if (e[k] !== undefined && typeof e[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
@@ -261,6 +264,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
         if (!isObj(x) || !isCounter(x.name) || !isStat(x.min)) err(`${p}.when.minCountersBefore`, 'cần tên và số counter');
       }
       if (w.targets !== undefined) checkFilter(w.targets, `${p}.when.targets`, err);
+      if (w.targetCount !== undefined) checkCountRange(w.targetCount, `${p}.when.targetCount`, err);
       if (w.from !== undefined && !(Array.isArray(w.from) ? w.from : [w.from]).every(z => inSet(ZONES, z)))
         err(`${p}.when.from`, 'vùng lạ');
     }
@@ -383,18 +387,30 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.requiresPreviousEvent !== undefined && !inSet(EVENTS, x.requiresPreviousEvent)) err(`${q}.requiresPreviousEvent`, 'sự kiện lạ');
-    if (x.attachment !== undefined && (x.type !== 'attachMaterial' || !isObj(x.attachment)
-      || (x.attachment.topDeck !== undefined && x.attachment.topDeck !== true)))
-      err(`${q}.attachment`, 'cần object cho attachMaterial và topDeck nếu có phải là true');
+    if (x.requiresChosen !== undefined && x.requiresChosen !== true) err(`${q}.requiresChosen`, 'phải là true');
+    if (x.attachment !== undefined) {
+      const spec = x.attachment;
+      if (x.type !== 'attachMaterial' || !isObj(spec)) err(`${q}.attachment`, 'cần object cho attachMaterial');
+      else {
+        if (spec.host !== undefined) checkFilter(spec.host, `${q}.attachment.host`, err);
+        for (const k of ['topDeck', 'fromSummoned', 'fromTargetOverlay'] as const)
+          if (spec[k] !== undefined && spec[k] !== true) err(`${q}.attachment.${k}`, 'phải là true');
+        if ((spec.host && spec.fromSummoned) || (spec.topDeck && spec.fromTargetOverlay))
+          err(`${q}.attachment`, 'chọn đúng một nguồn và một cách chọn nơi nhận');
+      }
+    }
     if (x.detachAllFromTargets !== undefined && (x.type !== 'detachMaterial' || x.detachAllFromTargets !== true))
       err(`${q}.detachAllFromTargets`, 'chỉ nhận true cho detachMaterial');
     if (x.type === 'xyzSummon' || x.xyz !== undefined) {
       const spec = x.xyz;
-      if (x.type !== 'xyzSummon' || !isObj(spec) || (spec.mode !== 'rankUp' && spec.mode !== 'hand')) err(`${q}.xyz`, 'cần kiểu rankUp hoặc hand cho xyzSummon');
+      if (x.type !== 'xyzSummon' || !isObj(spec) || !['rankUp', 'hand', 'field'].includes(String(spec.mode)))
+        err(`${q}.xyz`, 'cần kiểu rankUp, hand hoặc field cho xyzSummon');
       else {
         checkFilter(spec.filter, `${q}.xyz.filter`, err);
         if (spec.materialFilter !== undefined) checkFilter(spec.materialFilter, `${q}.xyz.materialFilter`, err);
         if (spec.cannotAttack !== undefined && spec.cannotAttack !== true) err(`${q}.xyz.cannotAttack`, 'phải là true');
+        if (spec.higherRank !== undefined && (spec.mode !== 'rankUp' || spec.higherRank !== true))
+          err(`${q}.xyz.higherRank`, 'chỉ nhận true cho rankUp');
       }
     }
     if (x.token !== undefined) {
@@ -451,6 +467,7 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.overlayAtLeast !== undefined && !isStat(f.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
   if (f.live !== undefined && typeof f.live !== 'boolean') err(`${p}.live`, 'phải là boolean');
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
   if (f.ritualSummonedThisTurn !== undefined && typeof f.ritualSummonedThisTurn !== 'boolean') err(`${p}.ritualSummonedThisTurn`, 'phải là boolean');

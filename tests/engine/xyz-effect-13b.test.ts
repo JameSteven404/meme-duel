@@ -66,3 +66,25 @@ test('gắn đỉnh bộ vào Xyz được chọn và tháo hết nguyên liệu
   expect(s.cards[host].overlay).toEqual([]);
   expect([original, top].map(u => s.cards[u].zone)).toEqual(['gy', 'gy']);
 });
+
+test('Xyz bằng hiệu ứng dùng bộ nguyên liệu trên sân và nhận đúng lá từ mộ đối thủ', () => {
+  const spell: CardDef = { id: 'field-xyz', name: 'Xyz trên sân', kind: 'spell', subtype: 'normal', tags: [], effects: [{
+    type: 'activate', actions: [
+      { type: 'xyzSummon', xyz: { mode: 'field', filter: { id: debut.id } } },
+      { type: 'attachMaterial', attachment: { fromSummoned: true }, chooseOnResolve: true,
+        target: { select: 'chosen', filter: { zone: 'gy', side: 'opponent' } } },
+    ],
+  }] };
+  let s = scenario({ db: [idol, debut, spell], p0: {
+    hand: [spell.id], extra: [debut.id], mmz: [{ id: idol.id }, { id: idol.id }],
+  }, p1: { gy: [idol.id] } });
+  const boss = uid(s, 0, 'extra'), a = uid(s, 0, 'mmz'), b = uid(s, 0, 'mmz', 1), data = uid(s, 1, 'gy');
+  s = passAll(activate(s, 0, uid(s, 0, 'hand')));
+  s = pick(s, 0, boss);
+  expect(s.prompt).toMatchObject({ kind: 'materials', context: { sets: [[a, b]] } });
+  s = pick(pick(s, 0, a, b), 0, 0);
+  expect(s.prompt).toMatchObject({ kind: 'target', options: [data] });
+  s = passAll(pick(s, 0, data));
+  expect(s.cards[boss].overlay).toEqual([a, b, data]);
+  expect(s.cards[data].owner).toBe(1);
+});
