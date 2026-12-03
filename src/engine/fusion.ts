@@ -59,6 +59,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     if (def.monsterType !== 'fusion' || !matches(s, p, monster, spec.filter ?? {})) return [];
     const recipe = contact ? def.contactFusion : undefined;
     if (contact && !recipe) return [];
+    if (def.contactFusion?.only && !contact) return [];
     if (procedure && recipe?.oncePerTurn && s.players[p].usedOnce.includes(`contactFusion:${recipe.oncePerTurn}`)) return [];
     const zones = spec.materialZones ?? recipe?.materialZones ?? (contact ? ON_FIELD : ['hand', ...ON_FIELD]);
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));

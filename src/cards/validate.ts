@@ -20,7 +20,7 @@ const EVENTS: Record<GameEventType, 1> = {
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
   linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
   returnedFromBanish: 1, positionChanged: 1,
-  returnedToDeck: 1, movedToExtraFaceUp: 1,
+  returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   setLive: 1,
@@ -65,6 +65,14 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   if (!inSet(KINDS, c.kind)) err('kind', `không hợp lệ: ${String(c.kind)}`);
   if (!Array.isArray(c.tags) || !c.tags.every((t) => typeof t === 'string')) err('tags', 'phải là mảng chuỗi');
   if (c.limit !== undefined && ![1, 2, 3].includes(c.limit as number)) err('limit', 'phải là 1, 2 hoặc 3');
+  if (c.tributeRequirement !== undefined && (c.kind !== 'monster' || ![1, 2].includes(c.tributeRequirement as number)))
+    err('tributeRequirement', 'chỉ quái mới có, phải là 1 hoặc 2');
+  if (c.normalSetWithoutTribute !== undefined && (c.kind !== 'monster' || c.normalSetWithoutTribute !== true))
+    err('normalSetWithoutTribute', 'chỉ nhận true trên quái');
+  if (c.doubleTributeFor !== undefined) {
+    if (c.kind !== 'monster') err('doubleTributeFor', 'chỉ quái mới có');
+    else checkFilter(c.doubleTributeFor, 'doubleTributeFor', err);
+  }
   for (const k of ['image', 'flavor', 'text', 'pendulumText', 'attribute', 'race'] as const)
     if (c[k] !== undefined && typeof c[k] !== 'string') err(k, 'phải là chuỗi');
   for (const k of ['tuner', 'pendulum'] as const)
@@ -135,6 +143,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
         || !x.materialZones.every(z => z === 'mmz' || z === 'emz' || z === 'gy' || z === 'hand')))
         err('contactFusion.materialZones', 'chỉ nhận vùng quái, mộ và tay');
       if (x.destination !== undefined && x.destination !== 'deck' && x.destination !== 'gy') err('contactFusion.destination', 'chỉ nhận deck hoặc gy');
+      if (x.only !== undefined && x.only !== true) err('contactFusion.only', 'phải là true');
       if (x.oncePerTurn !== undefined && (typeof x.oncePerTurn !== 'string' || !x.oncePerTurn)) err('contactFusion.oncePerTurn', 'cần tên nhóm giới hạn');
       if (x.distinctNames !== undefined && typeof x.distinctNames !== 'boolean') err('contactFusion.distinctNames', 'phải là boolean');
     }
@@ -259,6 +268,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
       if (w.host !== undefined) checkFilter(w.host, `${p}.when.host`, err);
       if (w.cardCount !== undefined) checkCountRange(w.cardCount, `${p}.when.cardCount`, err);
+      if (w.amount !== undefined) checkCountRange(w.amount, `${p}.when.amount`, err);
       if (w.minCountersBefore !== undefined) {
         const x = w.minCountersBefore;
         if (!isObj(x) || !isCounter(x.name) || !isStat(x.min)) err(`${p}.when.minCountersBefore`, 'cần tên và số counter');

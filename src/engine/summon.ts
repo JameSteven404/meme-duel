@@ -1,12 +1,28 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { hasStatic } from './continuous';
-import { defOf, isLive } from './effects/filter';
+import { defOf, isLive, isNegated, matches } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { eventOrigin, moveCard, openMmz } from './zones';
 
 export function tributesNeeded(level: number): 0 | 1 | 2 {
   return level >= 7 ? 2 : level >= 5 ? 1 : 0;
+}
+
+export function tributeRequirement(s: GameState, uid: number): 0 | 1 | 2 {
+  const def = defOf(s, uid);
+  return def.tributeRequirement ?? tributesNeeded(def.level ?? 0);
+}
+
+/** Có thể chọn ít lá hơn số vật tế cần nếu một quái ngửa trên sân thay được hai. */
+export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
+  if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
+  const required = tributeRequirement(s, uid);
+  if (tributes.length === required) return true;
+  if (required !== 2 || tributes.length !== 1) return false;
+  const [material] = tributes;
+  const rule = defOf(s, material).doubleTributeFor;
+  return !!rule && s.cards[material].faceUp && !isNegated(s, material) && matches(s, p, uid, rule, material);
 }
 
 const fail = (msg: string): never => { throw new IllegalActionError(msg); };
@@ -48,12 +64,17 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   const def = s.db[c.defId];
   if (def.kind !== 'monster' || def.monsterType === 'ritual') fail(`${def.name} không thể Triệu hồi thường.`);
   if (new Set(tributes).size !== tributes.length) fail('Lá tế bị trùng.');
-  if (tributes.length !== tributesNeeded(def.level ?? 0)) fail(`${def.name} cần tế ${tributesNeeded(def.level ?? 0)} quái.`);
   tributes.forEach(t => ownFieldMonster(s, p, t));
+  if (!validTributes(s, p, uid, tributes, set)) fail(`Vật tế của ${def.name} không hợp lệ.`);
   // Normal Summon chỉ vào MMZ không bị khoá: vật tế ở EMZ không làm trống ô MMZ nào.
   if (!openMmz(s, p, tributes).length) fail('Không còn ô quái trống.');
 
-  const events = tributes.flatMap(t => moveCard(s, t, 'gy'));
+  const events = tributes.flatMap(t => {
+    const from = s.cards[t].zone;
+    const moved = moveCard(s, t, 'gy');
+    if (!set) moved.push({ type: 'usedAsTribute', player: p, card: t, host: uid, from });
+    return moved;
+  });
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
   pl.normalSummonUsed = true;
   events.push(...moveCard(s, uid, 'mmz', { faceUp: !set, position: set ? 'def' : 'atk' }));
@@ -62,9 +83,14 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
     return events;
   }
   c.summonedTurn = s.turn;
+  c.summonMaterials = [...tributes];
   s.log.push(`Người chơi ${p + 1} Triệu hồi thường ${def.name}.`);
-  return [...events, ...summonWindow(s, p, uid,
-    [{ type: 'summoned', player: p, card: uid, from: 'hand' }, { type: 'normalSummoned', player: p, card: uid, from: 'hand' }])];
+  const done: GameEvent[] = [
+    { type: 'summoned', player: p, card: uid, from: 'hand' },
+    { type: 'normalSummoned', player: p, card: uid, from: 'hand' },
+  ];
+  if (tributes.length) done.push({ type: 'tributeSummoned', player: p, card: uid, from: 'hand', amount: tributes.length });
+  return summonWindow(s, p, uid, done, { before: events });
 }
 
 /**

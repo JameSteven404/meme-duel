@@ -30,6 +30,11 @@ export interface CardDef {
   attribute?: string;
   race?: string;
   level?: number;
+  /** Ngoại lệ số vật tế khi Triệu hồi thường hoặc Úp. */
+  tributeRequirement?: 1 | 2;
+  normalSetWithoutTribute?: true;
+  /** Lá này có thể thay hai vật tế khi quái được gọi khớp bộ lọc. */
+  doubleTributeFor?: Filter;
   atk?: number;
   def?: number;
   tags: string[];
@@ -43,7 +48,7 @@ export interface CardDef {
   /** Quái Fusion: nguyên liệu Dung hợp. */
   fusionMaterials?: MaterialSpec[];
   /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
-  contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean };
+  contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean; only?: true };
   /** Tiêu một counter thuộc loại này thay cho lần lá bị phá. */
   destructionCounter?: { name: string; oncePerTurn?: true };
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
@@ -115,7 +120,7 @@ export type GameEventType =
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
   | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
-  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent';
+  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent' | 'tributeSummoned' | 'usedAsTribute';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -137,6 +142,7 @@ export interface EventPattern {
   materialFor?: MaterialFor;
   host?: Filter;
   cardCount?: { min: number; max?: number };
+  amount?: { min: number; max?: number };
   minCountersBefore?: { name: string; min: number };
   from?: Zone | Zone[];
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */

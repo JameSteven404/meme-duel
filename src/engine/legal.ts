@@ -5,7 +5,7 @@ import { defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
-import { canGeminiSummon, tributesNeeded } from './summon';
+import { canGeminiSummon, tributeRequirement, validTributes } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
 import { xyzOptions } from './xyz';
@@ -54,9 +54,13 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
         continue;
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
-      const n = tributesNeeded(def.level ?? 0);
-      for (const tributes of combos(field, n, Infinity))
-        if (openMmz(s, p, tributes).length) out.push({ type: 'normalSummon', uid: u, tributes }, { type: 'set', uid: u, tributes });
+      const n = tributeRequirement(s, u);
+      const min = def.normalSetWithoutTribute ? 0 : n === 2 ? 1 : n;
+      for (let size = min; size <= n; size++) for (const tributes of combos(field, size, Infinity)) {
+        if (!openMmz(s, p, tributes).length) continue;
+        if (validTributes(s, p, u, tributes, false)) out.push({ type: 'normalSummon', uid: u, tributes });
+        if (validTributes(s, p, u, tributes, true)) out.push({ type: 'set', uid: u, tributes });
+      }
     }
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
     for (const o of xyzOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: o.method });

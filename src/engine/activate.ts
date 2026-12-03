@@ -42,6 +42,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.host && (e.host === undefined || !matches(s, p, e.host, w.host, uid))) return false;
+  if (w.amount && (e.amount === undefined || e.amount < w.amount.min || e.amount > (w.amount.max ?? Infinity))) return false;
   if (w.source && (e.source === undefined || !matches(s, p, e.source, w.source, uid))) return false;
   if (w.cardCount) {
     const n = cardsInEvent(e)?.length ?? 0;
