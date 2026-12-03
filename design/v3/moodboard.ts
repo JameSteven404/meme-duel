@@ -1,5 +1,5 @@
 import { face, sample } from './cards';
-import license from './fonts/noto-serif-OFL.txt?url';
+import license from '../v2/fonts/inter-OFL.txt?url';
 
 const gallery = document.querySelector('#mood-cards');
 gallery?.append(...['cheems', 'block', 'tat-thong-bao'].map(id => face(sample(id))));

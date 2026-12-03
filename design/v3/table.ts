@@ -1,9 +1,10 @@
 import type { CardView } from '../../src/ui/card';
 import { cardStats, face, sample } from './cards';
 
-export type Inspect = (card: CardView, open: boolean) => void;
+export type Inspect = (card: CardView, trigger?: HTMLButtonElement) => void;
 type ZoneKind = 'monster' | 'spell' | 'extra' | 'field' | 'grave' | 'deck' | 'stash' | 'banished';
 type Zone = { id: string; kind: ZoneKind; label: string };
+type Side = 'you' | 'rival';
 export type PlacedCard = {
   card: CardView;
   faceDown?: boolean;
@@ -27,13 +28,9 @@ const BACK: CardView = { id: 'back', name: 'Lá úp', kind: 'trap', tags: [] };
 const five = (side: string, kind: 'monster' | 'spell', label: string): Zone[] =>
   Array.from({ length: 5 }, (_, i) => ({ id: side + '-' + kind + '-' + (i + 1), kind, label: label + ' ' + (i + 1) }));
 const zone = (id: string, kind: ZoneKind, label: string): Zone => ({ id, kind, label });
-const rows: { label: string; cells: readonly (Zone | 'seal' | null)[] }[] = [
-  { label: 'Hàng Phép và Bẫy của đối thủ', cells: [zone('rival-deck', 'deck', 'Bộ'), ...five('rival', 'spell', 'Phép/Bẫy'), zone('rival-stash', 'stash', 'Extra')] },
-  { label: 'Hàng Quái của đối thủ', cells: [zone('rival-grave', 'grave', 'Mộ'), ...five('rival', 'monster', 'Quái'), zone('rival-field', 'field', 'Field')] },
-  { label: 'Các vùng ở giữa sân', cells: [zone('rival-banished', 'banished', 'Loại bỏ'), null, zone('extra-left', 'extra', 'Extra Monster trái'), 'seal', zone('extra-right', 'extra', 'Extra Monster phải'), null, zone('you-banished', 'banished', 'Loại bỏ')] },
-  { label: 'Hàng Quái của bạn', cells: [zone('you-field', 'field', 'Field'), ...five('you', 'monster', 'Quái'), zone('you-grave', 'grave', 'Mộ')] },
-  { label: 'Hàng Phép và Bẫy của bạn', cells: [zone('you-stash', 'stash', 'Extra'), ...five('you', 'spell', 'Phép/Bẫy'), zone('you-deck', 'deck', 'Bộ')] },
-];
+const pileKinds = [
+  ['deck', 'Bộ bài'], ['stash', 'Extra'], ['grave', 'Mộ'], ['banished', 'Loại bỏ'], ['field', 'Sân'],
+] as const;
 
 const startingCards: Record<string, PlacedCard> = {
   'rival-spell-2': { card: BACK, faceDown: true },
@@ -58,13 +55,19 @@ export function element<T extends HTMLElement>(selector: string, root: ParentNod
   return node;
 }
 
-function bindCard(button: HTMLButtonElement, card: CardView, inspect: Inspect): void {
+function cardTrigger(card: CardView, name: string, inspect: Inspect): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'card-trigger';
   button.dataset.cardId = card.id;
+  button.setAttribute('aria-label', name);
+  button.setAttribute('aria-haspopup', 'dialog');
   button.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') inspect(card, false);
+    if (event.pointerType === 'mouse') inspect(card);
   });
-  button.addEventListener('focus', () => inspect(card, false));
-  button.addEventListener('click', () => inspect(card, true));
+  button.addEventListener('focus', () => inspect(card));
+  button.addEventListener('click', () => inspect(card, button));
+  return button;
 }
 
 export function buildTable(inspect: Inspect) {
@@ -73,7 +76,7 @@ export function buildTable(inspect: Inspect) {
   const slots = new Map<string, HTMLElement>();
   const field = new Map<string, { placed: PlacedCard; holder: HTMLElement }>();
   let handCards: readonly CardView[] = [];
-  let handButtons: HTMLButtonElement[] = [];
+  let handTiles: HTMLElement[] = [];
 
   function place(id: string, placed?: PlacedCard): HTMLElement | undefined {
     const cell = getZone(id);
@@ -94,20 +97,19 @@ export function buildTable(inspect: Inspect) {
     previous?.holder.remove();
     cell.classList.add('is-occupied');
     const { card, faceDown, defense, chain, materials, scale } = placed;
-    const token = document.createElement(faceDown ? 'div' : 'button');
+    const token = document.createElement('div');
     token.className = 'field-card';
     const art = document.createElement('span');
     art.className = 'field-art';
     art.append(face(card, { faceDown, materials }));
     token.append(art);
     token.classList.toggle('is-defense', !!defense);
-    if (token instanceof HTMLButtonElement) {
-      token.type = 'button';
-      token.setAttribute('aria-label', [
+    if (!faceDown) {
+      const name = [
         card.name, cardStats(card), defense && 'Thế phòng thủ', chain && 'Mắt xích ' + chain,
         materials && materials + ' nguyên liệu Xyz', scale !== undefined && 'Scale ' + scale,
-      ].filter(Boolean).join(', '));
-      bindCard(token, card, inspect);
+      ].filter(Boolean).join(', ');
+      token.append(cardTrigger(card, name, inspect));
     } else {
       token.setAttribute('role', 'img');
       token.setAttribute('aria-label', 'Lá úp');
@@ -115,8 +117,12 @@ export function buildTable(inspect: Inspect) {
     if (card.kind === 'monster' && !faceDown) {
       const stats = document.createElement('span');
       stats.className = 'stat-ribbon number';
-      stats.textContent = card.linkRating ? card.atk + ' / L' + card.linkRating : card.atk + ' / ' + card.def;
       stats.setAttribute('aria-hidden', 'true');
+      for (const value of ['ATK ' + (card.atk ?? 0), card.linkRating ? 'Link ' + card.linkRating : 'DEF ' + (card.def ?? 0)]) {
+        const line = document.createElement('span');
+        line.textContent = value;
+        stats.append(line);
+      }
       token.append(stats);
     }
     if (chain || scale !== undefined) {
@@ -137,41 +143,72 @@ export function buildTable(inspect: Inspect) {
     return cell;
   }
 
-  for (const { label, cells } of rows) {
-    const row = document.createElement('div');
-    row.className = 'arena-row';
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-label', label);
-    for (const cell of cells) {
-      const item = document.createElement('div');
-      row.append(item);
-      if (!cell || cell === 'seal') {
-        item.className = cell === 'seal' ? 'arena-seal' : 'arena-gap';
-        item.setAttribute('aria-hidden', 'true');
-        continue;
-      }
-      const { id, kind, label: zoneLabel } = cell;
-      item.dataset.zone = id;
-      item.className = 'zone zone--' + kind;
-      if (id.startsWith('rival')) item.classList.add('zone--rival');
-      if (id.startsWith('you')) item.classList.add('zone--you');
-      item.setAttribute('role', 'group');
-      item.setAttribute('aria-label', zoneLabel);
-      if (kind === 'extra' || kind === 'field' || id in startingPiles) {
-        const name = document.createElement('span');
-        name.className = 'zone-name';
-        name.textContent = kind === 'extra' ? 'EX' : zoneLabel;
-        item.append(name);
-      }
-      if (id in startingPiles) {
-        const number = document.createElement('strong');
-        number.className = 'pile-number number';
-        item.append(number);
-      }
-      slots.set(id, item);
+  function createZone({ id, kind, label }: Zone): HTMLElement {
+    const cell = document.createElement('div');
+    cell.dataset.zone = id;
+    cell.classList.add('zone', 'zone--' + kind);
+    cell.setAttribute('role', 'group');
+    cell.setAttribute('aria-label', label);
+    const pile = id in startingPiles;
+    if (kind === 'extra' || kind === 'field' || pile) {
+      const name = document.createElement('span');
+      name.className = 'zone-name';
+      name.textContent = kind === 'extra' ? 'Extra' : label;
+      name.setAttribute('aria-hidden', 'true');
+      cell.append(name);
     }
-    grid.append(row);
+    if (pile) {
+      const number = document.createElement('strong');
+      number.className = 'pile-number number';
+      cell.classList.add('zone--pile');
+      cell.append(number);
+    }
+    slots.set(id, cell);
+    return cell;
   }
+
+  function buildSide(side: Side, label: string): HTMLElement {
+    const half = document.createElement('div');
+    half.className = 'arena-side arena-side--' + side;
+    half.setAttribute('role', 'group');
+    half.setAttribute('aria-label', label);
+    const lines = document.createElement('div');
+    lines.className = 'arena-lines';
+    const rank = side === 'rival' ? (['spell', 'monster'] as const) : (['monster', 'spell'] as const);
+    for (const kind of rank) {
+      const row = document.createElement('div');
+      row.className = 'arena-row arena-row--' + kind;
+      row.append(...five(side, kind, kind === 'monster' ? 'Quái' : 'Phép và Bẫy').map(createZone));
+      lines.append(row);
+    }
+    const piles = document.createElement('div');
+    piles.className = 'arena-piles';
+    piles.append(...pileKinds.map(([kind, name]) => createZone(zone(side + '-' + kind, kind, name))));
+    half.append(lines, piles);
+    return half;
+  }
+
+  const divider = document.createElement('div');
+  divider.className = 'arena-divider';
+  divider.setAttribute('role', 'group');
+  divider.setAttribute('aria-label', 'Hai ô Extra Monster dùng chung');
+  const sideLabel = (side: Side, name: string, arrow: string) => {
+    const label = document.createElement('span');
+    label.className = 'side-label side-label--' + side;
+    label.setAttribute('aria-hidden', 'true');
+    const mark = document.createElement('span');
+    mark.textContent = arrow;
+    label.append(mark, name);
+    return label;
+  };
+  const seal = document.createElement('div');
+  seal.className = 'arena-seal';
+  seal.setAttribute('aria-hidden', 'true');
+  divider.append(
+    sideLabel('rival', 'Đối thủ', '↑'), createZone(zone('extra-left', 'extra', 'Extra Monster trái')), seal,
+    createZone(zone('extra-right', 'extra', 'Extra Monster phải')), sideLabel('you', 'Bạn', '↓'),
+  );
+  grid.append(buildSide('rival', 'Nửa sân đối thủ'), divider, buildSide('you', 'Nửa sân của bạn'));
 
   const rivalHand = element('#rival-hand');
   for (let i = 0; i < 4; i++) rivalHand.append(face(BACK, { faceDown: true }));
@@ -184,27 +221,26 @@ export function buildTable(inspect: Inspect) {
     getZone(id).classList.toggle('has-cards', count > 0);
   }
 
-  function displayHand(cards: readonly CardView[]): HTMLButtonElement[] {
-    if (cards.length === handCards.length && cards.every((card, i) => card === handCards[i])) return handButtons;
-    const previous = new Map(handCards.map((card, i) => [card, handButtons[i]]));
-    handButtons = cards.map((card, i) => {
+  function displayHand(cards: readonly CardView[]): HTMLElement[] {
+    if (cards.length === handCards.length && cards.every((card, i) => card === handCards[i])) return handTiles;
+    const previous = new Map(handCards.map((card, i) => [card, handTiles[i]]));
+    handTiles = cards.map((card, i) => {
       const offset = i - (cards.length - 1) / 2;
-      const button = previous.get(card) ?? document.createElement('button');
-      button.style.setProperty('--tilt', offset * 7 + 'deg');
-      button.style.setProperty('--drop', offset ** 2 * 3 + 'px');
-      if (!previous.delete(card)) {
-        button.type = 'button';
-        button.className = 'hand-card';
-        button.setAttribute('aria-label', card.name + (card === summonCard ? ', có thể triệu hồi thường' : ''));
-        if (card === summonCard) button.classList.add('is-ready');
-        button.append(face(card));
-        bindCard(button, card, inspect);
+      const tile = previous.get(card) ?? document.createElement('div');
+      // Chỉ xoay mặt lá để các nút giữ vùng nhấn riêng.
+      tile.style.setProperty('--tilt', offset * 3 + 'deg');
+      if (!previous.has(card)) {
+        tile.className = 'hand-card';
+        tile.dataset.cardId = card.id;
+        tile.classList.toggle('is-ready', card === summonCard);
+        const name = card.name + (card === summonCard ? ', dùng để thử triệu hồi thường' : '');
+        tile.append(face(card), cardTrigger(card, name, inspect));
       }
-      return button;
+      return tile;
     });
     handCards = cards;
-    hand.replaceChildren(...handButtons);
-    return handButtons;
+    hand.replaceChildren(...handTiles);
+    return handTiles;
   }
 
   function reset(): void {

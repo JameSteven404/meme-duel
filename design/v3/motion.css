@@ -1,40 +1,7 @@
-@import '../tokens/tokens.css';
-
 .motion-controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--md-space-8);
-}
-.motion-controls [aria-haspopup] { grid-column: 1 / -1; }
-.motion-button {
-  min-block-size: var(--md-hit-min);
-  padding: var(--md-space-4);
-  border: var(--md-stroke-divider) solid var(--md-color-outline);
-  border-radius: var(--md-radius-control);
-  background: var(--md-color-raised);
-  color: var(--md-color-text);
-  font: var(--md-font-label);
-  text-wrap: pretty;
-  overflow-wrap: anywhere;
-}
-.motion-button:hover:where(:not([aria-disabled='true'])) {
-  border-color: var(--md-color-accent-hover);
-}
-.motion-button:focus-visible {
-  outline: var(--md-stroke-focus) solid var(--md-color-focus);
-  outline-offset: var(--md-focus-offset);
-}
-.motion-button--primary {
-  background: var(--md-color-accent);
-  border-color: var(--md-color-accent);
-  color: var(--md-color-on-accent);
-}
-.motion-button--primary:hover:where(:not([aria-disabled='true'])) { background: var(--md-color-accent-hover); }
-.motion-button--primary:active:where(:not([aria-disabled='true'])) { background: var(--md-color-accent-pressed); }
-.motion-button[aria-pressed='true'] {
-  color: var(--md-color-accent);
-  border-color: var(--md-color-accent);
-  border-block-end-width: var(--md-stroke-focus);
 }
 
 .motion-dialog {
@@ -90,10 +57,9 @@
 }
 .motion-demo-grid button { scroll-margin-block: var(--md-space-8); }
 
-.duel-stage .scene-title, .duel-stage .player { z-index: var(--md-layer-hud); }
 .motion-skip {
   position: absolute;
-  inset: auto var(--md-space-8) var(--md-space-8) auto;
+  inset: var(--md-space-8) var(--md-space-8) auto auto;
   z-index: var(--md-layer-menu);
   padding-inline: var(--md-space-16);
   box-shadow: var(--md-shadow-menu);
@@ -214,7 +180,3 @@
 .motion-result strong { color: var(--md-color-opponent); font: var(--md-font-heading); }
 .motion-result[data-result='win'] strong { color: var(--md-color-warning); }
 .motion-result span { font: var(--md-font-body); }
-
-@media (min-width: 48rem) and (orientation: portrait) {
-  .hand { --card-md: var(--md-card-hand); bottom: var(--md-space-48); }
-}

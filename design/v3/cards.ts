@@ -63,19 +63,25 @@ export function cardDetails(card: CardView): HTMLElement {
 
 export function openCard(dialog: HTMLDialogElement, card: CardView): void {
   const body = dialog.querySelector('[data-card-detail]');
-  body?.replaceChildren(cardDetails(card));
+  const details = cardDetails(card);
+  details.querySelector('h2')!.id = 'viewed-card-title';
+  body?.replaceChildren(details);
+  body?.querySelector('img')?.setAttribute('loading', 'eager');
   if (!dialog.open) dialog.showModal();
 }
 
-export function readingButton(card: CardView, dialog: HTMLDialogElement): HTMLButtonElement {
+export function readingTile(card: CardView, dialog: HTMLDialogElement) {
+  const preview = document.createElement('div');
+  preview.className = 'wall-preview';
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'wall-card';
-  button.setAttribute('aria-label', 'Đọc ' + card.name);
+  button.setAttribute('aria-haspopup', 'dialog');
   const name = document.createElement('span');
   name.className = 'wall-name';
   name.textContent = card.name;
-  button.append(face(card), name);
+  button.append(name);
   button.addEventListener('click', () => openCard(dialog, card));
-  return button;
+  preview.append(face(card), button);
+  return { preview, button };
 }

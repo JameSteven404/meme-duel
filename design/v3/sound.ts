@@ -35,13 +35,20 @@ const tones: Record<Cue, readonly Tone[]> = {
   lose: [[0, .36, 392, 196, .21, 'triangle'], [.18, .35, 260, 130, .14, 'sine']],
 };
 
-export function createSound(button: HTMLButtonElement) {
+export function createSound(button: HTMLButtonElement, state: HTMLElement) {
   let context: AudioContext | undefined;
   let output: GainNode | undefined;
   let on = false;
   const voices = new Set<OscillatorNode>();
 
-  if (typeof AudioContext === 'undefined') button.disabled = true;
+  function unavailable(): void {
+    on = false;
+    button.setAttribute('aria-pressed', 'false');
+    state.textContent = '· Không khả dụng';
+    state.removeAttribute('aria-hidden');
+    button.disabled = true;
+  }
+  if (typeof AudioContext === 'undefined') unavailable();
 
   function play(cue: Cue): void {
     if (!on || !context || !output || context.state !== 'running') return;
@@ -75,6 +82,7 @@ export function createSound(button: HTMLButtonElement) {
     }
     on = !on;
     button.setAttribute('aria-pressed', String(on));
+    state.textContent = on ? '· Bật' : '· Tắt';
     output!.gain.setTargetAtTime(on ? .27 : 0, context.currentTime, .02);
     if (on) {
       await context.resume();
@@ -83,12 +91,7 @@ export function createSound(button: HTMLButtonElement) {
   }
 
   button.addEventListener('click', () => {
-    void toggle().catch(() => {
-      on = false;
-      button.setAttribute('aria-pressed', 'false');
-      button.title = 'Âm thanh không khả dụng';
-      button.disabled = true;
-    });
+    void toggle().catch(unavailable);
   });
   return {
     play,

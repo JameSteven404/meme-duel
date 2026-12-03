@@ -11,6 +11,7 @@ const stage = element('#stage');
 const layer = element('#effects');
 const cardDialog = element<HTMLDialogElement>('#card-dialog');
 const chainDialog = element<HTMLDialogElement>('#chain-dialog');
+const targetDialog = element<HTMLDialogElement>('#target-dialog');
 const motionDialog = element<HTMLDialogElement>('#motion-dialog');
 const opener = element<HTMLButtonElement>('[data-action=motion]');
 const chainButton = element<HTMLButtonElement>('[data-action=chain]');
@@ -18,25 +19,31 @@ const resetButton = element<HTMLButtonElement>('[data-action=reset]');
 const skipButton = element<HTMLButtonElement>('#skip-motion');
 const reading = element('#reading');
 const status = element('#duel-status');
+const log = element('#log-entries');
+const logEmpty = element('#log-empty');
 const result = element('#motion-result');
 const yourPlayer = element('#your-player');
 const rival = element('#rival-player');
 const yourHP = element('#your-life');
 const rivalHP = element('#rival-life');
-const sound = createSound(element<HTMLButtonElement>('#sound'));
+const sound = createSound(element<HTMLButtonElement>('#sound'), element('#sound-state'));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const smallScreen = matchMedia('(max-width: 940px), (max-height: 680px)');
+const showInspector = matchMedia('(min-width: 80rem) and (min-height: 31.251rem)');
 
-const phases = ['Rút', 'Chờ', 'Chính 1', 'Chiến', 'Chính 2', 'Kết'];
 const phaseButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-phase]')];
+const phases = phaseButtons.map(button => button.textContent!.trim());
 const endTurn = element<HTMLButtonElement>('#end-turn');
 const resolve = element<HTMLButtonElement>('#resolve');
+const normalSummon = element<HTMLButtonElement>('#summon-from-hand');
+const chooseTarget = element<HTMLButtonElement>('#choose-target');
+const confirmAttack = element<HTMLButtonElement>('#attack-target');
 const maxLP = 8000;
 type Side = 'you' | 'rival';
 const players = { you: { hud: yourPlayer, hp: yourHP }, rival: { hud: rival, hp: rivalHP } };
 
 let selected: CardView | undefined;
 let choice: CardView | undefined;
+let choiceButton: HTMLButtonElement | undefined;
 let turn = 5;
 let phase = 2;
 let active = true;
@@ -44,43 +51,51 @@ let life = { you: 6100, rival: 7400 };
 let chainReady = true;
 let current: MotionRun | undefined;
 
-function inspect(card: CardView, open: boolean): void {
+function inspect(card: CardView, trigger?: HTMLButtonElement): void {
   if (card !== selected) {
     selected = card;
-    if (!smallScreen.matches) reading.replaceChildren(cardDetails(card));
+    if (showInspector.matches) reading.replaceChildren(cardDetails(card));
   }
-  if (open) {
+  if (trigger) {
     choice = card;
+    choiceButton = trigger;
     highlight();
-    if (smallScreen.matches) openCard(cardDialog, card);
+    openCard(cardDialog, card);
   }
 }
 
 function highlight(): void {
-  stage.querySelectorAll<HTMLElement>('[data-card-id]').forEach(button => {
-    const chosen = button.dataset.cardId === choice?.id;
-    button.classList.toggle('is-chosen', chosen);
+  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('button[data-card-id]')];
+  if (!choiceButton?.isConnected || choiceButton.dataset.cardId !== choice?.id) {
+    choiceButton = buttons.find(button => button.dataset.cardId === choice?.id);
+  }
+  for (const button of buttons) {
+    const chosen = button === choiceButton;
+    button.parentElement?.classList.toggle('is-chosen', chosen);
     button.setAttribute('aria-pressed', String(chosen));
-  });
+  }
 }
 
 function focusCard(card: CardView): void {
   choice = card;
-  inspect(card, false);
+  choiceButton = undefined;
+  inspect(card);
   highlight();
 }
 
-const table = buildTable((card, open) => { if (!current) inspect(card, open); });
+const table = buildTable((card, trigger) => { if (!current) inspect(card, trigger); });
 const seal = element('.arena-seal', stage);
 const fieldFace = (zone: string) => element('.field-art .mc', table.getZone(zone));
+element('#target-art').append(face(attackTarget));
 
 function displayPhase(): void {
-  const turnName = 'Lượt ' + turn;
-  const name = phases[phase];
-  element('#phase-turn').textContent = turnName;
-  element('#active-phase').textContent = name;
-  element('#scene-phase').textContent = turnName + ' · ' + name;
-  phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === phase)));
+  element('#phase-turn').textContent = 'Lượt ' + turn + (active ? ' · Của bạn' : ' · Đối thủ');
+  element('#active-phase').textContent = 'Pha ' + phases[phase];
+  phaseButtons.forEach((button, index) => {
+    if (index === phase) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  endTurn.textContent = active ? 'Kết thúc lượt' : 'Về lượt của bạn';
   yourPlayer.classList.toggle('is-active', active);
   rival.classList.toggle('is-active', !active);
 }
@@ -93,11 +108,24 @@ function displayLife(): void {
   }
 }
 
+const summonZone = 'you-monster-1';
+const attackZone = 'rival-monster-2';
+const fieldHas = (zone: string, card: CardView) => table.getZone(zone).querySelector('button')?.dataset.cardId === card.id;
+const canSummon = () => active && !!stage.querySelector('.hand-card.is-ready') && !table.getZone(summonZone).classList.contains('is-occupied');
+const canAttack = () => active && fieldHas('extra-left', attacker) && fieldHas(attackZone, attackTarget);
+
 function displayActions(): void {
-  for (const button of [opener, chainButton, resetButton, ...phaseButtons, endTurn, resolve]) {
-    const needsChain = button === chainButton || button === resolve;
-    const needsDuel = button !== opener && button !== resetButton;
-    button.setAttribute('aria-disabled', String(!!current || (needsDuel && !result.hidden) || (needsChain && !chainReady)));
+  const unavailable = !!current || !result.hidden;
+  normalSummon.hidden = phase !== 2 && phase !== 4;
+  chooseTarget.hidden = phase !== 3;
+  normalSummon.setAttribute('aria-disabled', String(unavailable || !canSummon()));
+  chooseTarget.setAttribute('aria-disabled', String(unavailable || !canAttack()));
+  confirmAttack.setAttribute('aria-disabled', String(unavailable || !canAttack()));
+  table.getZone(summonZone).classList.toggle('is-summon-zone', !normalSummon.hidden && canSummon());
+  for (const button of [chainButton, resolve]) button.setAttribute('aria-disabled', String(unavailable || !chainReady));
+  for (const button of [endTurn, ...phaseButtons]) button.setAttribute('aria-disabled', String(unavailable));
+  for (const button of [opener, resetButton, ...stage.querySelectorAll('button[data-card-id]')]) {
+    button.setAttribute('aria-disabled', String(!!current));
   }
 }
 
@@ -108,12 +136,25 @@ function resetTable(): void {
   active = true;
   chainReady = true;
   result.hidden = true;
+  log.replaceChildren();
+  log.hidden = true;
+  logEmpty.hidden = false;
+  delete status.dataset.state;
   table.reset();
   displayPhase();
   displayLife();
   displayActions();
   focusCard(summonCard);
-  status.textContent = 'Lượt của bạn. Chọn một lá để đọc hiệu ứng.';
+  status.textContent = 'Bạn ở nửa dưới. Thử triệu hồi Cheems hoặc chọn một lá để đọc hiệu ứng.';
+}
+
+function recordAction(): void {
+  const entry = document.createElement('li');
+  entry.textContent = status.textContent;
+  log.prepend(entry);
+  if (log.childElementCount > 8) log.lastElementChild?.remove();
+  log.hidden = false;
+  logEmpty.hidden = true;
 }
 
 function cue(run: MotionRun, name: Cue): void {
@@ -130,10 +171,12 @@ async function action(play: (run: MotionRun) => Promise<void>, origin: HTMLEleme
   const run = new MotionRun(layer, reduced.matches || document.hidden);
   current = run;
   displayActions();
+  delete status.dataset.state;
   if (!run.instant) {
     skipButton.hidden = false;
-    stage.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    skipButton.focus({ preventScroll: true });
+    if (sample || origin === normalSummon || origin === chooseTarget || origin === chainButton) {
+      skipButton.focus();
+    }
   }
   try {
     if (sample) resetTable();
@@ -141,21 +184,28 @@ async function action(play: (run: MotionRun) => Promise<void>, origin: HTMLEleme
   } catch (error) {
     console.error(error);
     resetTable();
+    status.dataset.state = 'error';
     status.textContent = 'Cảnh mẫu gặp lỗi. Sân đã được đặt lại.';
   } finally {
     const focused = document.activeElement === skipButton;
     run.dispose();
     skipButton.hidden = true;
     current = undefined;
+    highlight();
     displayActions();
-    if (focused) origin.focus({ preventScroll: true });
+    recordAction();
+    if (focused) (origin.hidden ? endTurn : origin).focus();
   }
 }
 
 function changePhase(run: MotionRun, index: number): Promise<void> {
   phase = index;
   displayPhase();
-  status.textContent = 'Pha ' + phases[index] + ' · ' + (active ? 'lượt của bạn.' : 'lượt đối thủ.');
+  const next = !active ? 'Chọn Về lượt của bạn để tiếp tục.' :
+    index === 3 && canAttack() ? 'Chọn mục tiêu để tấn công.' :
+    (index === 2 || index === 4) && canSummon() ? 'Bạn có thể triệu hồi Cheems.' :
+    'Chọn một lá để đọc hoặc kết thúc lượt.';
+  status.textContent = 'Pha ' + phases[index] + '. ' + next;
   cue(run, 'phase');
   return fx.banner(run, run.point(seal), 'Pha ' + phases[index], 'phase', active);
 }
@@ -176,24 +226,24 @@ function pilePose(run: MotionRun, zone: string, width: number): fx.Pose {
 }
 
 function displayHand(run: MotionRun, cards: readonly CardView[]) {
-  const positions = new Map([...stage.querySelectorAll<HTMLElement>('.hand-card')].map(button =>
-    [button.dataset.cardId, run.point(button)]));
-  const buttons = table.displayHand(cards);
-  const shifts = buttons.flatMap(button => {
-    const previous = positions.get(button.dataset.cardId);
+  const positions = new Map([...stage.querySelectorAll<HTMLElement>('.hand-card')].map(tile =>
+    [tile.dataset.cardId, run.point(tile)]));
+  const tiles = table.displayHand(cards);
+  const shifts = tiles.flatMap(tile => {
+    const previous = positions.get(tile.dataset.cardId);
     if (!previous || run.instant) return [];
-    const at = run.point(button);
-    return run.play(button, [
+    const at = run.point(tile);
+    return run.play(tile, [
       { translate: (previous.x - at.x) + 'px ' + (previous.y - at.y) + 'px' },
       { translate: '0 0' },
     ], 'enter');
   });
-  return { buttons, settled: Promise.all(shifts) };
+  return { tiles, settled: Promise.all(shifts) };
 }
 
 async function draw(run: MotionRun): Promise<void> {
   const hand = displayHand(run, [...startingHand, sixSeven]);
-  const next = hand.buttons.at(-1)!;
+  const next = hand.tiles.at(-1)!;
   const to = fx.pose(run, element('.mc', next), Number.parseFloat(next.style.getPropertyValue('--tilt')));
   run.conceal(next);
   table.addToPile('you-deck', -1);
@@ -208,7 +258,7 @@ async function draw(run: MotionRun): Promise<void> {
 async function fromHand(run: MotionRun, faceDown: boolean): Promise<void> {
   const source = element('.hand-card.is-ready .mc', stage);
   const from = fx.pose(run, source, Number.parseFloat(source.parentElement!.style.getPropertyValue('--tilt')));
-  const zone = 'you-monster-1';
+  const zone = summonZone;
   const target = table.place(zone, { card: summonCard, faceDown, defense: faceDown })!;
   const to = fx.pose(run, fieldFace(zone), faceDown ? -90 : 0);
   run.conceal(source.parentElement!);
@@ -374,7 +424,6 @@ async function lp(run: MotionRun, side: Side, delta: number): Promise<void> {
     Math.abs(delta) + ' LP. Còn ' + to + ' LP.';
 }
 
-const attackZone = 'rival-monster-2';
 const damage = attacker.atk! - attackTarget.atk!;
 async function hit(run: MotionRun): Promise<void> {
   const card = fieldFace(attackZone);
@@ -495,8 +544,13 @@ bindAction(chainButton, showChain);
 bindAction(resetButton, resetTable);
 phaseButtons.forEach((button, index) => bindAction(button, () => void action(run => changePhase(run, index), button)));
 bindAction(endTurn, () => void action(changeTurn, endTurn));
-resolve.addEventListener('click', () => {
-  if (current || !chainReady) return;
+bindAction(normalSummon, () => void action(run => fromHand(run, false), normalSummon));
+bindAction(chooseTarget, () => targetDialog.showModal());
+bindAction(confirmAttack, () => {
+  targetDialog.close();
+  void action(attack, chooseTarget);
+});
+bindAction(resolve, () => {
   chainDialog.close();
   void action(resolveChain, chainButton);
 });
@@ -510,10 +564,7 @@ document.addEventListener('keydown', event => {
     skipMotion();
   }
 });
-smallScreen.addEventListener('change', () => {
-  if (!smallScreen.matches && selected) {
-    cardDialog.close();
-    reading.replaceChildren(cardDetails(selected));
-  }
+showInspector.addEventListener('change', () => {
+  if (showInspector.matches && selected) reading.replaceChildren(cardDetails(selected));
 });
 resetTable();

@@ -3,8 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a1018">
-    <title>Bảng chất liệu · Meme Duel v3</title>
+    <title>Thiết kế · Meme Duel v3</title>
     <link rel="icon" href="./art/icon.webp" type="image/webp">
     <link rel="stylesheet" href="./base.css">
     <link rel="stylesheet" href="./moodboard.css">
@@ -13,39 +12,42 @@
   <body>
     <a class="skip-link ritual-button" href="#main">Bỏ qua điều hướng</a>
     <header class="archive-nav">
-      <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
-      <nav class="archive-tabs" aria-label="Kho Lưu Truyền">
-        <a href="./">Trang chủ</a><a href="./duel.html">Sân đấu</a>
-        <a href="./deck.html">Xây bộ</a><a href="./pack.html">Mở pack</a>
-      </nav>
-      <a class="nav-link" href="./moodboard.html" aria-current="page">Chất liệu</a>
+      <div class="archive-frame archive-nav-inner">
+        <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
+        <nav class="archive-tabs" aria-label="Điều hướng chính">
+          <a href="./">Trang chủ</a>
+          <a href="./duel.html">Sân đấu</a>
+          <a href="./deck.html">Xây bộ</a>
+          <a href="./pack.html">Mở pack</a>
+          <a href="./moodboard.html" aria-current="page">Thiết kế</a>
+        </nav>
+      </div>
     </header>
-    <main id="main" class="mood-page">
-      <section class="mood-lead archive-chamber">
+    <main id="main" tabindex="-1" class="mood-page archive-frame">
+      <section class="mood-lead panel archive-chamber">
         <div>
-          <p class="label">Hố Ghim</p>
-          <h1>Bảng chất liệu</h1>
+          <h1>Thiết kế Hố Ghim</h1>
           <p>Sân đấu là phiến đá trong Kho Lưu Truyền. Gờ đồng giữ từng ô bài, ấn ghim mở ở giữa và hai đầu bàn nhận ánh lửa của hai hội.</p>
         </div>
-        <img src="./art/seal.webp" alt="Ấn ghim hình thoi bằng ngọc và đồng, bao quanh bởi vòng khắc">
+        <img src="./art/seal.webp" alt="Ấn ghim hình thoi bằng ngọc và đồng, bao quanh bởi vòng khắc" width="1500" height="1500">
       </section>
       <section class="mood-materials" aria-label="Mẫu chất liệu và khung lá">
-        <figure class="material">
+        <figure class="material panel">
           <div class="material-sample material-stone" aria-hidden="true"><i></i><i></i><i></i></div>
           <figcaption>
             <h2>Bazan khắc chìm</h2>
             <p>Hốc đá giữ rõ vị trí lá và hướng nhìn của hai người đấu.</p>
           </figcaption>
         </figure>
-        <figure class="material">
+        <figure class="material panel">
           <div class="material-sample material-foil" aria-hidden="true"><i></i></div>
           <figcaption>
             <h2>Đồng xước và ngọc</h2>
-            <p>Đồng ở gờ bàn, bạc hà báo lượt của bạn, hồng đồng báo phía đối thủ.</p>
+            <p>Đồng ở gờ bàn, bạc hà báo lượt của bạn, tím nhạt đánh dấu nửa sân đối thủ.</p>
           </figcaption>
         </figure>
-        <figure class="material">
-          <div class="material-sample material-cards" id="mood-cards" aria-label="Cheems, Block và Tắt thông báo"></div>
+        <figure class="material panel">
+          <div class="material-sample material-cards" id="mood-cards" role="img" aria-label="Cheems, Block và Tắt thông báo"></div>
           <figcaption>
             <h2>Khung lá Meme Duel</h2>
             <p>Quái, Phép và Bẫy giữ mặt lá đầy đủ. Màu khung và ảnh meme nổi trên đá tối.</p>
@@ -54,9 +56,9 @@
       </section>
       <footer class="mood-sources">
         <h2>Khung hình tham chiếu</h2>
-        <a href="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1449850/ss_f4e2257edc1cb8093f1f0b40d7daf96211405f90.jpg">Sân đá và bảng đọc · KONAMI</a>
-        <a href="https://cdn.akamai.steamstatic.com/steam/apps/256875527/movie480.webm">Trailer gameplay · KONAMI</a>
-        <a id="display-font-license" href="./fonts/noto-serif-OFL.txt" download>Noto Serif · SIL OFL</a>
+        <a class="ritual-button" href="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1449850/ss_f4e2257edc1cb8093f1f0b40d7daf96211405f90.jpg">Sân đá và bảng đọc · KONAMI</a>
+        <a class="ritual-button" href="https://cdn.akamai.steamstatic.com/steam/apps/256875527/movie480.webm">Trailer gameplay · KONAMI</a>
+        <a class="ritual-button" id="display-font-license" href="../v2/fonts/inter-OFL.txt" download>Inter · SIL OFL</a>
       </footer>
     </main>
   </body>

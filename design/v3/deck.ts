@@ -1,5 +1,5 @@
 import { isExtraDeck, type CardView } from '../../src/ui/card';
-import { readingButton, sample } from './cards';
+import { readingTile, sample } from './cards';
 
 const pool = [
   'cheems', 'hoi-gi-noi-nay', 'vo-tri', 'thi', 'toang-roi', 'mat-cuoi', 'quay-xe',
@@ -22,6 +22,8 @@ const extraDeck = document.querySelector('#extra-deck')!;
 const reset = document.querySelector<HTMLButtonElement>('#reset-deck')!;
 const status = document.querySelector('#deck-status')!;
 const empty = document.querySelector<HTMLElement>('#deck-empty')!;
+const clear = document.querySelector<HTMLButtonElement>('#clear-filters')!;
+const libraryCount = document.querySelector('#library-count')!;
 const countNodes = {
   main: document.querySelector('#main-count')!,
   extra: document.querySelector('#extra-count')!,
@@ -35,26 +37,27 @@ const fold = (name: string) => name.toLowerCase().normalize('NFD').replace(/\p{M
 function cardTile(card: CardView, amount?: number) {
   const item = document.createElement('li');
   item.className = 'wall-tile';
-  const inspect = readingButton(card, dialog);
-  item.append(inspect);
+  const { preview, button } = readingTile(card, dialog);
+  const badge = document.createElement('span');
+  badge.className = 'wall-quantity number';
+  badge.setAttribute('aria-hidden', 'true');
+  preview.append(badge);
+  item.append(preview);
 
   const change = document.createElement('button');
   change.type = 'button';
-  change.className = 'wall-change';
+  change.className = 'ritual-button wall-change';
   const adding = amount === undefined;
   change.textContent = adding ? '+ Thêm' : '− Bớt';
   change.setAttribute('aria-label', (adding ? 'Thêm ' : 'Bớt ') + card.name);
   if (!adding) {
-    const badge = document.createElement('span');
-    badge.className = 'wall-quantity number';
     badge.textContent = '×' + amount;
-    inspect.setAttribute('aria-label', 'Đọc ' + card.name + ', ' + amount + ' bản');
-    inspect.append(badge);
+    button.setAttribute('aria-description', amount + ' bản trong bộ');
     change.dataset.remove = card.id;
   }
   change.addEventListener('click', () => modify(card, adding ? 1 : -1));
   item.append(change);
-  return { item, change };
+  return { item, change, button, badge };
 }
 
 const entries = pool.map(card => ({ card, matchName: fold(card.name), ...cardTile(card) }));
@@ -88,10 +91,19 @@ function renderDeck(): void {
       list.append(message);
     }
   }
-  entries.forEach(({ card, change }) => {
-    change.setAttribute('aria-disabled', String(!canAdd(card)));
-    change.textContent = (count.get(card.id) ?? 0) >= 3 ? 'Đủ 3 bản' : '+ Thêm';
+  entries.forEach(({ card, change, button, badge }) => {
+    const amount = count.get(card.id) ?? 0;
+    badge.hidden = amount === 0;
+    badge.textContent = '×' + amount;
+    button.setAttribute('aria-description', amount + ' bản trong bộ');
+    const full = !canAdd(card);
+    const label = amount >= 3 ? 'Đủ 3 bản' : full ? 'Bộ đã đầy' : 'Thêm';
+    change.setAttribute('aria-disabled', String(full));
+    change.setAttribute('aria-label', label + ' · ' + card.name);
+    change.textContent = full ? label : '+ Thêm';
   });
+  const unchanged = count.size === initial.size && [...initial].every(([id, amount]) => count.get(id) === amount);
+  reset.setAttribute('aria-disabled', String(unchanged));
 }
 
 function modify(card: CardView, delta: 1 | -1): void {
@@ -116,12 +128,19 @@ function filterLibrary(): void {
     if (!item.hidden) shown++;
   }
   empty.hidden = shown > 0;
-  document.querySelector('#library-count')!.textContent = shown + ' lá';
+  libraryCount.textContent = shown + ' lá';
 }
 
 query.addEventListener('input', filterLibrary);
 filter.addEventListener('change', filterLibrary);
+clear.addEventListener('click', () => {
+  query.value = '';
+  filter.value = '';
+  filterLibrary();
+  query.focus();
+});
 reset.addEventListener('click', () => {
+  if (reset.getAttribute('aria-disabled') === 'true') return;
   count.clear();
   initial.forEach((amount, id) => count.set(id, amount));
   renderDeck();

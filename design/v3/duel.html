@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a1018">
     <title>Hố Ghim · Meme Duel v3</title>
     <link rel="icon" href="./art/icon.webp" type="image/webp">
     <link rel="stylesheet" href="./base.css">
@@ -14,88 +13,138 @@
   <body class="duel-page">
     <a class="skip-link ritual-button" href="#arena">Bỏ qua điều hướng</a>
     <header class="archive-nav">
-      <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
-      <nav class="archive-tabs" aria-label="Kho Lưu Truyền">
-        <a href="./">Trang chủ</a><a href="./duel.html" aria-current="page">Sân đấu</a>
-        <a href="./deck.html">Xây bộ</a><a href="./pack.html">Mở pack</a>
-      </nav>
-      <a class="nav-link" href="./moodboard.html">Chất liệu</a>
+      <div class="archive-frame archive-nav-inner">
+        <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
+        <nav class="archive-tabs" aria-label="Điều hướng chính">
+          <a href="./">Trang chủ</a><a href="./duel.html" aria-current="page">Sân đấu</a>
+          <a href="./deck.html">Xây bộ</a><a href="./pack.html">Mở pack</a>
+          <a href="./moodboard.html">Thiết kế</a>
+        </nav>
+      </div>
     </header>
-    <main class="duel-layout archive-chamber" id="arena">
-      <section class="duel-stage" id="stage" aria-labelledby="arena-title">
-        <div class="scene-title">
-          <h1 id="arena-title">Hố Ghim</h1>
-          <p id="scene-phase">Lượt 5 · Chính 1</p>
-        </div>
-        <section class="player player--rival" id="rival-player" aria-label="Đối thủ · Đội Đảo Băng">
-          <span class="player-crest" aria-hidden="true"><i></i></span>
-          <div class="player-info">
-            <p class="player-name">Đội Đảo Băng</p>
-            <p class="player-life"><span>LP</span> <strong class="number" id="rival-life">7400</strong></p>
-            <div class="life-track" aria-hidden="true"><i></i></div>
-          </div>
-        </section>
-        <div class="rival-hand" id="rival-hand" aria-label="Đối thủ có 4 lá trên tay" role="img"></div>
-        <div class="arena-plane" id="plane">
-          <div class="arena-base" aria-hidden="true"></div>
-          <div class="arena-grid" id="zones" aria-label="Các vùng trên bàn đấu"></div>
-        </div>
-        <div class="hand" id="hand" role="group" aria-label="Tay bài của bạn"></div>
-        <section class="player player--you is-active" id="your-player" aria-label="Bạn · Hội Gác Cổng">
-          <span class="player-crest" aria-hidden="true"><i></i></span>
-          <div class="player-info">
-            <p class="player-name">Hội Gác Cổng</p>
-            <p class="player-life"><span>LP</span> <strong class="number" id="your-life">6100</strong></p>
-            <div class="life-track" aria-hidden="true"><i></i></div>
-          </div>
-        </section>
-        <div class="scenery" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="effects-layer" id="effects" aria-hidden="true"></div>
-        <div class="motion-result" id="motion-result" hidden>
-          <strong id="result-title"></strong>
-          <span id="result-detail"></span>
-        </div>
-        <button type="button" class="motion-button motion-skip" id="skip-motion" hidden>Bỏ qua</button>
-      </section>
-      <aside class="duel-inspector" aria-label="Chi tiết lá bài">
-        <p class="label">Kiểm tra lá</p>
-        <div id="reading"></div>
-      </aside>
-      <aside class="duel-console" aria-label="Pha và thao tác mô phỏng">
-        <div class="phase-controls">
-          <div class="phase-wheel" aria-label="Chọn pha" role="group">
+    <div class="archive-chamber">
+      <main class="duel-layout archive-frame" id="arena" tabindex="-1">
+        <header class="duel-heading">
+          <h1>Hố Ghim</h1>
+          <p class="label">Trận đấu mẫu</p>
+        </header>
+        <section class="phase-controls panel" aria-labelledby="active-phase">
+          <div class="phase-head">
             <div class="phase-center">
-              <span id="phase-turn">Lượt 5</span>
-              <strong id="active-phase">Chính 1</strong>
+              <p class="label" id="phase-turn">Lượt 5 · Của bạn</p>
+              <h2 id="active-phase">Pha Chính 1</h2>
             </div>
-            <button type="button" data-phase="0" aria-label="Pha Rút">Rút</button>
-            <button type="button" data-phase="1" aria-label="Pha Chờ">Chờ</button>
-            <button type="button" data-phase="2" aria-label="Pha Chính 1" aria-pressed="true">C1</button>
-            <button type="button" data-phase="3" aria-label="Pha Chiến đấu">Chiến</button>
-            <button type="button" data-phase="4" aria-label="Pha Chính 2">C2</button>
-            <button type="button" data-phase="5" aria-label="Pha Kết thúc">Kết</button>
+            <button type="button" id="end-turn" class="ritual-button">Kết thúc lượt</button>
           </div>
-          <button type="button" id="end-turn" class="ritual-button ritual-button--gold">Kết thúc lượt</button>
+          <div class="match-actions" role="group" aria-label="Hành động trong trận mẫu">
+            <button type="button" id="summon-from-hand" class="ritual-button ritual-button--primary">Triệu hồi Cheems</button>
+            <button type="button" id="choose-target" class="ritual-button ritual-button--primary" aria-haspopup="dialog" hidden>Chọn mục tiêu tấn công</button>
+            <button type="button" class="ritual-button" data-action="chain" aria-haspopup="dialog">Xem chuỗi</button>
+          </div>
+          <div class="phase-wheel" aria-label="Chọn pha trong trận mẫu" role="group">
+            <button type="button" class="ritual-button" data-phase="0">Rút</button>
+            <button type="button" class="ritual-button" data-phase="1">Chờ</button>
+            <button type="button" class="ritual-button" data-phase="2" aria-current="step">Chính 1</button>
+            <button type="button" class="ritual-button" data-phase="3">Chiến đấu</button>
+            <button type="button" class="ritual-button" data-phase="4">Chính 2</button>
+            <button type="button" class="ritual-button" data-phase="5">Kết thúc</button>
+          </div>
+          <p id="duel-status" class="duel-status" role="status">Bạn ở nửa dưới. Thử triệu hồi Cheems hoặc chọn một lá để đọc hiệu ứng.</p>
+        </section>
+        <section class="duel-stage" id="stage" aria-label="Bàn đấu Hố Ghim">
+          <div class="seat seat--rival">
+            <section class="player player--rival" id="rival-player" aria-labelledby="rival-role" aria-description="4 lá trên tay">
+              <span class="player-crest" aria-hidden="true"><i></i></span>
+              <div class="player-info">
+                <h2 class="player-role" id="rival-role">Đối thủ</h2>
+                <p class="player-name">Đội Đảo Băng</p>
+                <p class="player-life"><strong class="number" id="rival-life">7400</strong> <span>LP</span></p>
+                <div class="life-track" aria-hidden="true"><i></i></div>
+              </div>
+            </section>
+            <div class="rival-cards">
+              <div class="rival-hand" id="rival-hand" aria-hidden="true"></div>
+              <p class="label" aria-hidden="true">4 lá trên tay</p>
+            </div>
+          </div>
+          <div class="arena-plane" id="plane">
+            <div class="arena-base" aria-hidden="true"></div>
+            <div class="arena-grid" id="zones"></div>
+          </div>
+          <div class="seat seat--you">
+            <section class="player player--you is-active" id="your-player" aria-labelledby="your-role">
+              <span class="player-crest" aria-hidden="true"><i></i></span>
+              <div class="player-info">
+                <h2 class="player-role" id="your-role">Bạn</h2>
+                <p class="player-name">Hội Gác Cổng</p>
+                <p class="player-life"><strong class="number" id="your-life">6100</strong> <span>LP</span></p>
+                <div class="life-track" aria-hidden="true"><i></i></div>
+              </div>
+            </section>
+            <div class="hand-group">
+              <p class="label" id="hand-label">Tay bài của bạn</p>
+              <div class="hand" id="hand" role="group" aria-labelledby="hand-label"></div>
+            </div>
+          </div>
+          <p class="arena-note" id="field-summary">Hai ô Extra Monster ở giữa dùng chung. ATK là công, DEF là thủ.</p>
+          <div class="effects-layer" id="effects" aria-hidden="true"></div>
+          <div class="motion-result" id="motion-result" hidden>
+            <strong id="result-title"></strong>
+            <span id="result-detail"></span>
+          </div>
+          <button type="button" class="motion-button motion-skip" id="skip-motion" hidden>Bỏ qua hiệu ứng</button>
+        </section>
+        <aside class="duel-inspector panel" aria-label="Chi tiết lá đang xem">
+          <p class="label">Chi tiết lá</p>
+          <div id="reading"></div>
+        </aside>
+        <div class="duel-footer">
+          <section class="duel-lab panel" aria-labelledby="lab-title">
+            <h2 id="lab-title">Bảng minh họa</h2>
+            <p>Mỗi hiệu ứng mở lại bàn mẫu từ đầu.</p>
+            <div class="motion-controls">
+              <button type="button" class="motion-button" data-action="motion" aria-haspopup="dialog">Thử hiệu ứng</button>
+              <button type="button" class="motion-button" data-action="reset">Đặt lại bàn</button>
+              <button type="button" class="motion-button" id="sound" aria-pressed="false">Âm thanh <span id="sound-state" aria-hidden="true">· Tắt</span></button>
+            </div>
+          </section>
+          <details class="duel-log panel">
+            <summary id="duel-log-toggle">Nhật ký trận mẫu</summary>
+            <p id="log-empty">Chưa có hành động.</p>
+            <ol id="log-entries" reversed hidden></ol>
+          </details>
         </div>
-        <div class="motion-controls">
-          <button type="button" class="motion-button motion-button--primary" data-action="motion" aria-haspopup="dialog">Thử hiệu ứng</button>
-          <button type="button" class="motion-button" data-action="chain" aria-haspopup="dialog">Xem chuỗi</button>
-          <button type="button" class="motion-button" data-action="reset">Đặt lại</button>
-          <button type="button" class="motion-button" id="sound" aria-pressed="false">Âm thanh</button>
-        </div>
-        <p id="duel-status" class="duel-status" role="status">Lượt của bạn. Chọn một lá để đọc hiệu ứng.</p>
-      </aside>
-    </main>
-    <dialog class="ritual-dialog reading-dialog" id="card-dialog" aria-label="Chi tiết lá bài">
-      <form method="dialog"><button class="ritual-button" aria-label="Đóng chi tiết lá bài">Đóng</button></form>
-      <div data-card-detail></div>
+      </main>
+    </div>
+    <dialog class="ritual-dialog reading-dialog" id="card-dialog" aria-labelledby="viewed-card-title">
+      <header class="dialog-header">
+        <form method="dialog"><button class="ritual-button" aria-label="Đóng chi tiết lá bài" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body" data-card-detail></div>
     </dialog>
-    <dialog class="ritual-dialog chain-dialog" id="chain-dialog" aria-labelledby="chain-title">
-      <form method="dialog"><button class="ritual-button" aria-label="Đóng chuỗi hiệu ứng">Đóng</button></form>
-      <h2 id="chain-title">Chuỗi hiệu ứng</h2>
-      <ol id="chain-cards" class="chain-cards" aria-label="Hai mắt xích"></ol>
-      <p class="effect-copy">Giải quyết mắt 2 rồi đến mắt 1.</p>
-      <button type="button" id="resolve" class="ritual-button ritual-button--gold">Giải quyết chuỗi</button>
+    <dialog class="ritual-dialog" id="chain-dialog" aria-labelledby="chain-title">
+      <header class="dialog-header">
+        <h2 id="chain-title">Chuỗi hiệu ứng</h2>
+        <form method="dialog"><button class="ritual-button" aria-label="Đóng chuỗi hiệu ứng" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <p class="effect-copy">Giải quyết mắt 2 rồi đến mắt 1.</p>
+        <ol id="chain-cards" class="chain-cards" aria-label="Hai mắt xích"></ol>
+        <button type="button" id="resolve" class="ritual-button ritual-button--primary">Giải quyết chuỗi</button>
+      </div>
+    </dialog>
+    <dialog class="ritual-dialog" id="target-dialog" aria-labelledby="target-title" aria-describedby="target-copy">
+      <header class="dialog-header">
+        <h2 id="target-title">Chọn mục tiêu tấn công</h2>
+        <form method="dialog"><button class="ritual-button" aria-label="Hủy chọn mục tiêu" autofocus>Hủy</button></form>
+      </header>
+      <div class="dialog-body">
+        <p class="effect-copy" id="target-copy">Không Ai Hỏi có thể tấn công Vô Tri trong trận mẫu này.</p>
+        <button type="button" class="ritual-button ritual-button--primary" id="attack-target">
+          <span id="target-art" aria-hidden="true"></span>
+          <span>Tấn công Vô Tri</span>
+        </button>
+      </div>
     </dialog>
     <dialog class="motion-dialog" id="motion-dialog" aria-labelledby="motion-title">
       <div class="motion-dialog-header">
