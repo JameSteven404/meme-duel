@@ -54,7 +54,7 @@ export interface CardDef {
   synchroMaterials?: { tuner?: Filter; nonTuner?: Filter; nonTunerMin?: number; nonTunerMax?: number };
   /** Quái Xyz: count quái cùng sao bằng rank (khớp filter). alt: triệu hồi chồng lên 1 quái Xyz khớp onTopOf khi condition đúng;
    *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. onlyAlt: chỉ được triệu hồi bằng thủ tục alt. */
-  xyzMaterials?: { count?: number; max?: number; filter?: Filter; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition } };
+  xyzMaterials?: { count?: number; max?: number; filter?: Filter; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition; spell?: string } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
@@ -207,7 +207,7 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
+  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   | 'sortTopCard' | 'putOnTop' | 'clearCounters'
@@ -239,6 +239,7 @@ export type ActionDef = {
   max?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
+  xyz?: { mode: 'rankUp' | 'hand'; filter: Filter; materialFilter?: Filter; cannotAttack?: true };
   /** takeControl: lưu nguồn và tag mới; đối thủ có thể gửi một lá trên tay để quái thoát. */
   control?: { grantTag?: string; allowEscape?: true };
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */

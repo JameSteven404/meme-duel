@@ -26,7 +26,7 @@ const ACTIONS: Record<ActionType, 1> = {
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
   revealHand: 1, addCounter: 1, removeCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
-  attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1, banishTemporary: 1, returnBanishedNow: 1,
+  attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1, banishTemporary: 1, returnBanishedNow: 1, xyzSummon: 1,
   sortTopCard: 1, putOnTop: 1, clearCounters: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
@@ -192,6 +192,8 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
         if (!isObj(m.alt)) err('xyzMaterials.alt', 'phải là object');
         else {
           checkFilter(m.alt.onTopOf, 'xyzMaterials.alt.onTopOf', err);
+          if (m.alt.spell !== undefined && (typeof m.alt.spell !== 'string' || !m.alt.spell))
+            err('xyzMaterials.alt.spell', 'cần id Phép dùng để chồng');
           if (m.alt.condition !== undefined) checkCondition(m.alt.condition, 'xyzMaterials.alt.condition', err);
         }
       }
@@ -350,6 +352,15 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.requiresPreviousEvent !== undefined && !inSet(EVENTS, x.requiresPreviousEvent)) err(`${q}.requiresPreviousEvent`, 'sự kiện lạ');
+    if (x.type === 'xyzSummon' || x.xyz !== undefined) {
+      const spec = x.xyz;
+      if (x.type !== 'xyzSummon' || !isObj(spec) || (spec.mode !== 'rankUp' && spec.mode !== 'hand')) err(`${q}.xyz`, 'cần kiểu rankUp hoặc hand cho xyzSummon');
+      else {
+        checkFilter(spec.filter, `${q}.xyz.filter`, err);
+        if (spec.materialFilter !== undefined) checkFilter(spec.materialFilter, `${q}.xyz.materialFilter`, err);
+        if (spec.cannotAttack !== undefined && spec.cannotAttack !== true) err(`${q}.xyz.cannotAttack`, 'phải là true');
+      }
+    }
     if (x.token !== undefined) {
       const t = x.token;
       if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))

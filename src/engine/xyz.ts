@@ -1,3 +1,5 @@
+import type { ActionDef } from '../cards/schema';
+import type { EffectCtx } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, matches } from './effects/filter';
 import { lockedMmz } from './link';
@@ -42,7 +44,7 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
       go(0, [], 0);
       if (sets.length) out.push({ monster, method: 'xyz', materialSets: sets });
     }
-    if (xm.alt && evalCondition(s, p, xm.alt.condition, monster)) {
+    if (xm.alt && !xm.alt.spell && evalCondition(s, p, xm.alt.condition, monster)) {
       // Quái mới thay ô quái cũ, nên quái cũ ở MMZ bị khoá thì không chồng được (ô khoá cấm mọi cách đưa quái vào MMZ).
       const locked = lockedMmz(s, p);
       const alt = field.filter(u => defOf(s, u).monsterType === 'xyz' && matches(s, p, u, xm.alt!.onTopOf, monster)
@@ -51,6 +53,71 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     }
     return out;
   });
+}
+
+type XyzEffect = NonNullable<ActionDef['xyz']>;
+
+/** Các lựa chọn khi một Phép/hiệu ứng gọi Xyz bằng nguyên liệu trên tay hoặc chồng hạng. */
+export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, source: number, host?: number) {
+  const onTop = host === undefined ? undefined : s.cards[host];
+  const rank = onTop ? defOf(s, onTop.uid).rank : undefined;
+  if (spec.mode === 'rankUp' && (!rank || !onTop?.faceUp || onTop.controller !== p
+    || (onTop.zone !== 'mmz' && onTop.zone !== 'emz') || !zonesAfter(s, p, [onTop.uid]).includes(codeOf(s, onTop.uid)))) return [];
+  if (spec.mode === 'hand' && !zonesAfter(s, p, []).length) return [];
+  return s.players[p].extra.flatMap(monster => {
+    const def = defOf(s, monster);
+    if (def.monsterType !== 'xyz' || !matches(s, p, monster, spec.filter, source)) return [];
+    if (spec.mode === 'rankUp') {
+      if (def.rank !== rank! + 1) return [];
+      const alt = def.xyzMaterials?.alt;
+      if (alt?.spell && alt.spell !== defOf(s, source).id) return [];
+      if ((def.xyzMaterials?.onlyAlt || alt?.spell)
+        && (!alt || !matches(s, p, onTop!.uid, alt.onTopOf, monster) || !evalCondition(s, p, alt.condition, monster))) return [];
+      return [{ monster, materials: [onTop!.uid] }];
+    }
+    if (def.xyzMaterials?.onlyAlt) return [];
+    const materials = s.players[p].hand.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank
+      && matches(s, p, u, spec.materialFilter ?? {}, monster) && matches(s, p, u, def.xyzMaterials?.filter ?? {}, monster));
+    return materials.length >= 2 ? [{ monster, materials }] : [];
+  });
+}
+
+export function runXyzEffect(s: GameState, ctx: EffectCtx, spec: XyzEffect): GameEvent[] {
+  if (!s.resolving) return [];
+  const p = ctx.controller;
+  const host = ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]);
+  const options = xyzEffectOptions(s, p, spec, ctx.source, host);
+  const pick = (s.resolving.pick ??= {});
+  if (!pick.targets) {
+    if (options.length) s.prompt = { id: s.nextUid++, player: p, kind: 'target', options: options.map(o => o.monster), min: 1, max: 1 };
+    return [];
+  }
+  const selected = options.find(o => o.monster === pick.targets![0]);
+  if (!selected) return [];
+  let z: number;
+  let materials: number[];
+  if (spec.mode === 'rankUp') {
+    materials = selected.materials;
+    z = codeOf(s, materials[0]);
+  } else {
+    if (!pick.materials) {
+      s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: selected.materials, min: 2, max: 2 };
+      return [];
+    }
+    materials = pick.materials;
+    const zones = zonesAfter(s, p, []);
+    if (pick.zone === undefined && zones.length > 1) {
+      s.prompt = { id: s.nextUid++, player: p, kind: 'zone', options: zones, min: 1, max: 1 };
+      return [];
+    }
+    z = pick.zone ?? zones[0];
+  }
+  const { before, summoned } = placeXyz(s, p, selected.monster, materials, z);
+  const card = s.cards[selected.monster];
+  card.properlySummoned = true;
+  s.players[p].specialSummonsThisTurn++;
+  if (spec.cannotAttack) (card.grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
+  return [...before, ...summoned];
 }
 
 /**
@@ -78,18 +145,23 @@ export function xyzStep(s: GameState): GameEvent[] {
   }
   const z = x.zone;
   delete s.pendingExtra;
-  // Gắn trước khi quái lên sân để ô của nguyên liệu trống; quái rời Extra Deck không làm rơi overlay (moveCard chỉ xả khi rời sân).
-  const before = x.materials.flatMap(u => [...attach(s, m, [u]),
-    { type: 'usedAsMaterial' as const, player: s.cards[u].owner, card: u, materialFor: 'xyz' as const, host: m }]);
-  s.log.push(`Người chơi ${p + 1} gắn ${x.materials.length} nguyên liệu Xyz.`);
-  moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
-  Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
-  s.log.push(`Người chơi ${p + 1} Triệu hồi Xyz ${defOf(s, m).name}.`);
-  const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },
-    { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'xyzSummoned', player: p, card: m, from: 'extra' }],
-  { before, special: true });
+  const { before, summoned } = placeXyz(s, p, m, x.materials, z);
+  const events = summonWindow(s, p, m, summoned, { before, special: true });
   if (!s.pendingSummon) s.eventsThisStep = events; // như synchroStep: đối thủ phản hồi được việc triệu hồi
   return events;
+}
+
+function placeXyz(s: GameState, p: PlayerId, m: number, materials: number[], z: number) {
+  // Gắn trước khi quái lên sân để ô của nguyên liệu trống; quái rời Extra Deck không làm rơi overlay (moveCard chỉ xả khi rời sân).
+  const before = materials.flatMap(u => [...attach(s, m, [u]),
+    { type: 'usedAsMaterial' as const, player: s.cards[u].owner, card: u, materialFor: 'xyz' as const, host: m }]);
+  s.log.push(`Người chơi ${p + 1} gắn ${materials.length} nguyên liệu Xyz.`);
+  moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
+  Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: materials });
+  s.log.push(`Người chơi ${p + 1} Triệu hồi Xyz ${defOf(s, m).name}.`);
+  const summoned: GameEvent[] = [{ type: 'summoned', player: p, card: m, from: 'extra' },
+    { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'xyzSummoned', player: p, card: m, from: 'extra' }];
+  return { before, summoned };
 }
 
 /** Action extraSummon (xyz / xyzAlt): legalActions đã kiểm người có lượt, Pha Chính, trạng thái mở và có tổ hợp. */

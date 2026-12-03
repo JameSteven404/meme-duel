@@ -8,6 +8,7 @@ import { attach, detach, hostOf } from '../overlay';
 import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
+import { runXyzEffect } from '../xyz';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
@@ -451,6 +452,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'attachMaterial':
       if (s.cards[ctx.source]?.zone === 'mmz' || s.cards[ctx.source]?.zone === 'emz') events.push(...attach(s, ctx.source, targets));
+      break;
+    case 'xyzSummon':
+      if (a.xyz) events.push(...runXyzEffect(s, ctx, a.xyz));
       break;
     case 'detachMaterial': {
       const host = s.cards[ctx.source];

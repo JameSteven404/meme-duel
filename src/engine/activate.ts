@@ -9,6 +9,7 @@ import { candidates, defOf, isNegated, kindOf, matches, resolutionOptions } from
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
+import { xyzEffectOptions } from './xyz';
 import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
 import { moveCard } from './zones';
 
@@ -106,6 +107,12 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon =
     .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u)));
 }
 
+function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
+  const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
+  const spec = acts.find(a => a.type === 'xyzSummon')?.xyz;
+  return spec?.mode === 'rankUp' ? options.filter(u => xyzEffectOptions(s, p, spec, uid, u).length > 0) : options;
+}
+
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
@@ -131,7 +138,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
     // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
-    return !t || pool(s, p, uid, t, summons(eff, m), eventCards).length >= minTargets(t);
+    if (acts.some(a => a.type === 'xyzSummon' && a.xyz?.mode === 'hand' && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
+    return !t || xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m).length >= minTargets(t);
   });
 }
 
@@ -259,7 +267,8 @@ export function continueActivation(s: GameState): void {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
-    const options = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
+    const available = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
+    const options = kind === 'target' ? xyzTargets(s, p, link.uid, available, eff, link.mode) : available;
     return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
   };
   if (link.costPending) {
