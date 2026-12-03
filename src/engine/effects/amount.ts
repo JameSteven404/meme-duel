@@ -3,7 +3,7 @@ import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import { monstersOf } from '../zones';
 import type { EffectCtx } from './actions';
-import { currentName, defOf, matches, materialGroups } from './filter';
+import { currentName, defOf, hasTag, matches, materialGroups } from './filter';
 import { counterHolders, countersOn, counterTotal } from './counters';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
@@ -22,7 +22,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'playerCounters': n = s.players[side].playerCounters?.[a.counter ?? '']?.count ?? 0; break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
     case 'targetOverlayCount': n = s.cards[ctx.targets[0] ?? ctx.eventCard ?? -1]?.overlay.length ?? 0; break;
-    case 'previousCounterSpend': n = s.resolving?.previousActionEvents
+    case 'previousCounterSpend': n = (a.anyPriorCounterSpend ? s.resolving?.spentByAction : s.resolving?.previousActionEvents)
       ?.filter(e => e.type === 'counterSpent' && (a.counter === undefined || e.counter === a.counter))
       .reduce((sum, e) => sum + (e.amount ?? 0), 0) ?? 0; break;
     case 'attackerAtk': n = s.attack && s.cards[s.attack.attacker] ? currentAtk(s, s.attack.attacker) : 0; break;
@@ -41,7 +41,8 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     }
     case 'matchingCards': {
       const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
-      n = a.distinctGroups ? materialGroups(s, cards.map(c => c.uid)).size
+      n = a.distinctTagsFrom ? a.distinctTagsFrom.filter(tag => cards.some(c => hasTag(s, c.uid, tag))).length
+        : a.distinctGroups ? materialGroups(s, cards.map(c => c.uid)).size
         : a.distinctNames ? new Set(cards.map(c => currentName(s, c.uid))).size : cards.length;
       break;
     }

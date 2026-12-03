@@ -49,6 +49,7 @@ export function graveEffectsBlocked(s: GameState, p: PlayerId): boolean {
 
 // Chặn đệ quy: condition/filter của modifier có thể hỏi ATK của lá đang được tính (vd. atkMin).
 const computing = new Set<number>();
+const checkingCap = new Set<number>();
 
 const liveMods = (s: GameState, uid: number, k: 'atk' | 'def' | 'level') =>
   s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn) && (!m.untilBattle || s.phase === 'battle'));
@@ -96,6 +97,17 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number
     } finally {
       computing.delete(uid);
     }
+  }
+  if (k === 'atk' && s.cards[uid].atkCaps?.length && !checkingCap.has(uid)) {
+    checkingCap.add(uid);
+    try {
+      for (const rule of s.cards[uid].atkCaps!) {
+        if (rule.untilTurn < s.turn) continue;
+        const eligible = Object.values(s.cards).filter(other => other.uid !== uid
+          && matches(s, s.cards[uid].controller, other.uid, rule.filter, uid));
+        if (eligible.length) v = Math.min(v, Math.max(...eligible.map(other => currentAtk(s, other.uid))));
+      }
+    } finally { checkingCap.delete(uid); }
   }
   return clamp ? Math.max(0, v) : v;
 }
@@ -165,8 +177,9 @@ export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: numb
 
 export function protectedFromOpponentAction(s: GameState, uid: number, player: PlayerId, action: ActionType): boolean {
   const card = s.cards[uid];
-  return card.controller !== player && defOf(s, uid).effects.some(effect => effect.protectedFromOpponentActions?.includes(action))
-    && liveContinuous(s).some(({ src, eff }) => src === uid && eff.protectedFromOpponentActions?.includes(action));
+  return card.controller !== player && (action === 'changePosition' || action === 'bounce' || action === 'takeControl')
+    && liveContinuous(s).some(({ src, eff }) => eff.protectedFromOpponentActions?.includes(action)
+      && (eff.target?.filter ? matches(s, s.cards[src].controller, uid, eff.target.filter, src) : src === uid));
 }
 
 /** Hiệu ứng của lá byUid có bị lá uid miễn nhiễm không. Lá luôn chịu hiệu ứng của chính nó. */
@@ -174,6 +187,8 @@ export function isUnaffected(s: GameState, uid: number, byUid: number): boolean 
   const by = s.cards[byUid];
   if (!by || !s.cards[uid] || uid === byUid) return false;
   const kind = kindOf(s, byUid);
+  if (defOf(s, uid).effects.some(effect => effect.immuneToSources) && liveContinuous(s)
+    .some(({ src, eff }) => src === uid && eff.immuneToSources && matches(s, s.cards[uid].controller, byUid, eff.immuneToSources, uid))) return true;
   return (kind === 'trap' && hasStatic(s, uid, 'unaffectedByTraps'))
     || (by.token && hasStatic(s, uid, 'unaffectedByTokens'))
     || (kind === 'spell' && (defOf(s, byUid).subtype === 'equip' || by.equippedTo !== null)

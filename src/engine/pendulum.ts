@@ -1,8 +1,8 @@
 import type { CardDef, EffectDef } from '../cards/schema';
 import { givePriority } from './chain';
 import { recordActivation } from './activationRules';
-import { currentLevel, hasStatic } from './continuous';
-import { defOf, monsterEffectsAvailable } from './effects/filter';
+import { currentLevel, hasStatic, liveContinuous } from './continuous';
+import { defOf, matches, monsterEffectsAvailable, nomiLocked } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
 import { canSpecialSummon } from './summonLimits';
@@ -79,7 +79,7 @@ type Pick = { uid: number; zone: number };
 /** Ô cho quái uid khi các ô trong picks đã được chọn. Tay: MMZ trống không bị khoá. Extra Deck: ô được trỏ tới / EMZ, mỗi người 1 EMZ. */
 function pendulumZones(s: GameState, p: PlayerId, uid: number, picks: Pick[]): number[] {
   const taken = picks.map(x => x.zone);
-  if (s.cards[uid].zone === 'hand') return openMmz(s, p).filter(i => !taken.includes(i));
+  if (s.cards[uid].zone !== 'extra') return openMmz(s, p).filter(i => !taken.includes(i));
   const emzTaken = taken.some(z => z >= 5);
   return extraZones(s, p, { arrowsOnly: true }).filter(z => !taken.includes(z) && !(z >= 5 && emzTaken));
 }
@@ -91,7 +91,12 @@ export function pendulumCandidates(s: GameState, p: PlayerId, picks: Pick[]): nu
   const pl = s.players[p];
   const hand = pl.hand.filter(u => defOf(s, u).kind === 'monster' && defOf(s, u).monsterType !== 'ritual');
   const extra = pl.extra.filter(u => s.cards[u].faceUp && defOf(s, u).pendulum);
-  return [...hand, ...extra].filter(u => {
+  const extraGrave = pl.gravePendulumTurn !== s.turn && picks.length > 0 && !picks.some(pick => s.cards[pick.uid].zone === 'gy')
+    ? liveContinuous(s).filter(({ src, eff }) => s.cards[src].controller === p && !!eff.pendulumFromGrave)
+    : [];
+  const grave = extraGrave.length ? pl.gy.filter(uid => defOf(s, uid).kind === 'monster'
+    && !nomiLocked(s, uid) && extraGrave.some(({ src, eff }) => matches(s, p, uid, eff.pendulumFromGrave!, src))) : [];
+  return [...hand, ...extra, ...grave].filter(u => {
     const lv = currentLevel(s, u);
     return lv !== null && lv > r.low && lv < r.high && !picks.some(x => x.uid === u)
       && canSpecialSummon(s, p, defOf(s, u), 'pendulum', s.cards[u].zone) && pendulumZones(s, p, u, picks).length > 0;
@@ -129,6 +134,7 @@ export function pendulumStep(s: GameState, done = false): GameEvent[] {
   const ev: GameEvent[] = [];
   for (const { uid, zone } of x.picks) {
     const from = s.cards[uid].zone;
+    if (from === 'gy') s.players[p].gravePendulumTurn = s.turn;
     moveCard(s, uid, zone < 5 ? 'mmz' : 'emz', { index: zone < 5 ? zone : zone - 5, faceUp: true, position: 'atk', controller: p });
     Object.assign(s.cards[uid], { summonedTurn: s.turn, pendulumSummonedTurn: s.turn });
     ev.push({ type: 'summoned', player: p, card: uid, from }, { type: 'specialSummoned', player: p, card: uid, from },

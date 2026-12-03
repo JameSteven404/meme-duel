@@ -2,7 +2,7 @@ import { canActivate } from './activate';
 import { activationKindBlocked } from './activationRules';
 import { legalAttackChoices, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
-import { hasStatic } from './continuous';
+import { hasStatic, liveContinuous } from './continuous';
 import { countOptions, currentName, defOf, nameActivationBlocked, shareLevel } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
@@ -18,6 +18,7 @@ const MAX_COMBOS = 50;
 /** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
 const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
 const distinctNames = (pr: GameState['prompt']) => (pr?.context as { distinctNames?: true } | undefined)?.distinctNames;
+const differentControllers = (pr: GameState['prompt']) => (pr?.context as { differentControllers?: true } | undefined)?.differentControllers;
 const sameLevel = (pr: GameState['prompt']) => (pr?.context as { sameLevel?: true } | undefined)?.sameLevel;
 
 function activations(s: GameState, p: PlayerId): Action[] {
@@ -43,9 +44,11 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     if (sets) return sets.slice(0, MAX_COMBOS).map(choice => ({ type: 'respond', promptId: pr.id, choice }));
     const opts = [...pr.options].sort((a, b) => a - b);
     const byName = distinctNames(pr), byLevel = sameLevel(pr);
-    const canAdd = byName || byLevel ? (chosen: number[], uid: number) =>
+    const byController = differentControllers(pr);
+    const canAdd = byName || byLevel || byController ? (chosen: number[], uid: number) =>
       (!byName || chosen.every(u => currentName(s, u) !== currentName(s, uid)))
-      && (!byLevel || shareLevel(s, [...chosen, uid])) : undefined;
+      && (!byLevel || shareLevel(s, [...chosen, uid]))
+      && (!byController || chosen.every(other => s.cards[other].controller !== s.cards[uid].controller)) : undefined;
     const out: Action[] = [];
     for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)
       for (const choice of combos(opts, k, MAX_COMBOS - out.length, canAdd)) out.push({ type: 'respond', promptId: pr.id, choice });
@@ -58,6 +61,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const card of Object.values(s.cards))
       if (canDefuse(s, p, card.uid)) out.push({ type: 'activate', uid: card.uid, effectIndex: DEFUSE_C4 });
     const field = monstersOf(s, p);
+    const positionLocked = pl.manualPositionLockedTurn === s.turn || liveContinuous(s)
+      .some(({ src, eff }) => eff.blockOpponentManualPosition && s.cards[src].controller !== p);
     for (const u of pl.hand) {
       const def = defOf(s, u);
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
@@ -92,7 +97,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const u of field) {
       const c = s.cards[u];
       if (canGeminiSummon(s, p, u)) out.push({ type: 'normalSummon', uid: u, tributes: [] });
-      if (c.positionChangedTurn === s.turn || pl.manualPositionLockedTurn === s.turn) continue;
+      if (c.positionChangedTurn === s.turn || positionLocked) continue;
       if (!c.faceUp) {
         if (c.setTurn !== null && c.setTurn < s.turn && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'flipSummon', uid: u });
       }
@@ -125,6 +130,7 @@ export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
       && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c))
       && countOptions(s, a.choice, distinctNames(pr)) === a.choice.length
       && (!sameLevel(pr) || shareLevel(s, a.choice))
+      && (!differentControllers(pr) || new Set(a.choice.map(uid => s.cards[uid].controller)).size === a.choice.length)
       && (materialSets(pr)?.some(set => sameSet(set, a.choice)) ?? true);
   }
   return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {

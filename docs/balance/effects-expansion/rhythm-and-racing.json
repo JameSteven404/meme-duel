@@ -1,0 +1,1375 @@
+[
+  {
+    "id": "leave-me-alone-i-know-what-i-m-doing",
+    "name": "Leave Me Alone, I Know What I'm Doing",
+    "tags": [
+      "f1"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500,
+    "attribute": "wind",
+    "race": "Tay Đua",
+    "text": "Lá này không bị ảnh hưởng bởi hiệu ứng của lá Phép/Bẫy, kể cả của bạn, trừ Phép Trang bị \"Lốp…\" và \"DRS\".",
+    "effects": [
+      {
+        "type": "continuous",
+        "immuneToSources": {
+          "anyOf": [
+            {
+              "kind": "trap"
+            },
+            {
+              "kind": "spell",
+              "notTag": "lop",
+              "notId": "drs"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "bo-dua-di-du-thuyen",
+    "name": "Bỏ Đua Đi Du Thuyền",
+    "tags": [
+      "f1"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Khi một quái F1 của bạn sắp bị phá: trả quái đó về tay thay vào đó, rồi hồi 500 LP.",
+    "destructionOffer": {
+      "target": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "tag": "f1",
+        "kind": "monster",
+        "faceUp": true
+      },
+      "heal": 500
+    },
+    "effects": [
+      {
+        "type": "activate",
+        "unavailableNormally": true
+      }
+    ]
+  },
+  {
+    "id": "vong-phan-hang",
+    "name": "Vòng Phân Hạng",
+    "tags": [
+      "f1"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 quái F1 từ bộ lên tay. Lượt này quái đó có thể được triệu hồi hiến tế chỉ với 1 vật tế (\"xuất phát từ pole\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "f1"
+              }
+            },
+            "chooseOnResolve": true,
+            "oneTributeOnSearch": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "we-look-like-a-bunch-of-wnkers",
+    "name": "We Look Like A Bunch Of W*nkers",
+    "tags": [
+      "f1"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ từ 3000 trở lên: xáo toàn bộ tay vào bộ, rồi bốc số lá bằng số lá vừa xáo cộng 1 (\"làm lại từ đầu cho đỡ quê\").",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "lpLowerThanOpponent": true,
+          "lpDiffAtLeast": 3000
+        },
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": {
+              "per": "previousEventCards",
+              "event": "returnedToDeck",
+              "value": 1,
+              "offset": 1
+            },
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "steiner-truot-bang",
+    "name": "Steiner Trượt Băng",
+    "tags": [
+      "f1"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Đối thủ không thể đổi thế quái trong lượt của họ (\"đường băng trơn\"). Quái F1 của bạn không bị đổi thế bởi hiệu ứng của đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "blockOpponentManualPosition": true,
+        "protectedFromOpponentActions": [
+          "changePosition"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "tag": "f1",
+            "kind": "monster",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bono-my-tyres-are-gone",
+    "name": "Bono, My Tyres Are Gone",
+    "tags": [
+      "f1"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "1 lần/lượt: khi một Phép Trang bị \"Lốp…\" của bạn bị phá hoặc mòn, trả lá đó về tay thay vì gửi xuống mộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "hand",
+          "oncePerTurn": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "stz",
+            "tag": "lop",
+            "subtype": "equip",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "valtteri-it-s-james",
+    "name": "Valtteri, It's James",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chọn 1 quái F1 của bạn: tới hết lượt kế tiếp của đối thủ, nó không bị phá bởi hiệu ứng, nhưng ATK của nó không thể cao hơn quái F1 có ATK cao nhất khác của bạn (\"lệnh đội\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "tag": "f1",
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "capAtkToHighestOther": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "tag": "f1",
+              "kind": "monster",
+              "faceUp": true
+            },
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain-master",
+    "name": "Rain Master",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Quái F1 +200 ATK. \"Lốp Cứng\" trên sân của bạn cũng được tính là \"Lốp Mềm\" (nhận thêm +300 ATK, không bị mòn). 1 lần/lượt: thêm 1 lá \"Lốp…\" từ mộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "tag": "f1",
+              "kind": "monster",
+              "faceUp": true
+            }
+          },
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "tag": "f1",
+              "kind": "monster",
+              "faceUp": true,
+              "carrying": {
+                "id": "lop-cung",
+                "zone": "stz",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "spell",
+                "subtype": "equip",
+                "tag": "lop"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1-2-3-miku-miku-beam",
+    "name": "1, 2, 3, Miku Miku Beam!!!",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi bạn điều khiển một lá Miku. Phá 1 quái của đối thủ có ATK không cao hơn quái Vocaloid mạnh nhất của bạn. Nếu bỏ thêm 3 Nhịp: phá tối đa 2 quái như vậy.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "miku"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "kind": "monster",
+                "atkAtMostAny": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "tag": "vocaloid",
+                  "kind": "monster",
+                  "faceUp": true
+                }
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "miku"
+            }
+          }
+        },
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "kind": "monster",
+                "atkAtMostAny": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "tag": "vocaloid",
+                  "kind": "monster",
+                  "faceUp": true
+                }
+              },
+              "count": 2,
+              "min": 1
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luka-vac-ca-ngu",
+    "name": "Luka Vác Cá Ngừ",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 2,
+    "level": 5,
+    "atk": 1800,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "pendulumText": "1 lần/lượt: bạn có thể triệu hồi Pendulum thêm 1 quái Vocaloid từ 4 sao trở xuống từ mộ trong lần triệu hồi Pendulum này.",
+    "text": "khi lá này tấn công quái thế thủ, gây sát thương xuyên giáp (\"quật cá ngừ\").",
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "pendulumFromGrave": {
+          "side": "self",
+          "zone": "gy",
+          "kind": "monster",
+          "tag": "vocaloid",
+          "levelMax": 4
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "piercing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mikudayo",
+    "name": "Mikudayo",
+    "tags": [
+      "vocaloid",
+      "miku",
+      "brainrot",
+      "do"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 0,
+    "def": 2500,
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "text": "Lật (Flip): đổi mọi quái của đối thủ sang thế thủ úp (\"nhìn thấy linh vật đáng sợ\"). Lá này cũng là quái Brainrot do: dùng được làm nguyên liệu Dung hợp tiếp xúc. Liên kết Vocaloid × Brainrot.",
+    "effects": [
+      {
+        "type": "flip",
+        "actions": [
+          {
+            "type": "changePosition",
+            "faceDown": true,
+            "position": "def",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "notMonsterType": "link"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "triple-baka",
+    "name": "Triple Baka",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Đếm số tên khác nhau trong ba nhóm \"Miku\", \"Teto\", \"Neru\" có trên sân và trong mộ của bạn. Bốc số lá bằng con số đó trừ 1; nếu đủ cả 3, bốc thêm 1 rồi bỏ 1.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "condition": {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "miku"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "teto"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "miku"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "neru"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "teto"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "neru"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "matchingCards",
+              "distinctTagsFrom": [
+                "miku",
+                "teto",
+                "neru"
+              ],
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "gy"
+                ],
+                "faceUp": true
+              },
+              "value": 1,
+              "offset": -1
+            },
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "miku"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "teto"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "neru"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "discard",
+            "side": "self",
+            "count": 1,
+            "condition": {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "miku"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "teto"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz",
+                        "stz",
+                        "gy"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "neru"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mesmerizer",
+    "name": "Mesmerizer",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi bạn điều khiển quái Vocaloid. Chọn 1 quái của đối thủ: tới hết lượt, mỗi khi nó tấn công, bạn chọn lại mục tiêu, kể cả một quái khác của đối thủ (\"bị thôi miên đánh nhầm phe\"). Nếu bạn điều khiển cả một lá Miku lẫn một lá Teto: thay vào đó chiếm quyền điều khiển nó tới End Phase.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "tag": "vocaloid",
+              "kind": "monster",
+              "faceUp": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "chooseAttacksAgainstOwner": true,
+            "condition": {
+              "anyOf": [
+                {
+                  "controlNone": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "tag": "miku",
+                    "kind": "monster",
+                    "faceUp": true
+                  }
+                },
+                {
+                  "controlNone": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "tag": "teto",
+                    "kind": "monster",
+                    "faceUp": true
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "control": {
+              "returnAtEnd": true
+            },
+            "condition": {
+              "allOf": [
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "miku"
+                    }
+                  }
+                },
+                {
+                  "control": {
+                    "min": 1,
+                    "filter": {
+                      "side": "self",
+                      "zone": [
+                        "mmz",
+                        "emz"
+                      ],
+                      "kind": "monster",
+                      "faceUp": true,
+                      "tag": "teto"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bad-apple",
+    "name": "Bad Apple!!",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái của đối thủ: tới hết lượt kế tiếp của đối thủ, nó thành quái Thường màu đen không tên, không hiệu ứng (\"chỉ còn cái bóng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "asNormal": true,
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "changeStat",
+            "identity": {
+              "nameless": true
+            },
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bo-ba-ngoc-nghech",
+    "name": "Bộ Ba Ngốc Nghếch",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 7,
+    "atk": 2600,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "text": "Một lá Miku + một lá Teto + \"Akita Neru Bấm Điện Thoại\". Dung hợp tiếp xúc (không cần phép): 1 lần/lượt, đưa các nguyên liệu trên từ sân hoặc ô Pendulum của bạn về Extra Deck ngửa (quái Pendulum) hoặc xuống mộ (quái khác) để triệu hồi đặc biệt lá này. Khi được triệu hồi: bốc 1 lá cho mỗi tên Vocaloid khác nhau trong mộ của bạn, tối đa 3. Không bị phá bởi hiệu ứng của Bẫy.",
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "miku"
+        }
+      },
+      {
+        "filter": {
+          "tag": "teto"
+        }
+      },
+      {
+        "id": "akita-neru-bam-dien-thoai"
+      }
+    ],
+    "contactFusion": {
+      "only": true,
+      "materialZones": [
+        "mmz",
+        "emz"
+      ],
+      "pendulumZones": true,
+      "destination": "gy",
+      "oncePerTurn": "bo-ba-ngoc-nghech"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "matchingCards",
+              "distinctNames": true,
+              "value": 1,
+              "max": 3,
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "vocaloid"
+              }
+            },
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "protectedFromTrapDestruction": true
+      }
+    ]
+  },
+  {
+    "id": "ngan-canh-hoa-miku",
+    "name": "Ngàn Cánh Hoa Miku",
+    "tags": [
+      "vocaloid",
+      "miku"
+    ],
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "text": "2 quái Vocaloid 4 sao. 1 lần/lượt: tách 1 nguyên liệu; phá 1 Phép/Bẫy. Nếu bạn điều khiển \"Senbonzakura\": phá thêm 1 lá.",
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "vocaloid"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "stz",
+                  "field"
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": "stz",
+                  "faceUp": true,
+                  "id": "senbonzakura"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "love-is-war",
+    "name": "Love is War",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ tối đa 4 Nhịp: 1 quái Vocaloid của bạn +500 ATK cho mỗi Nhịp đã bỏ, tới hết lượt (\"hét qua loa\"). Nếu bỏ đủ 4 Nhịp: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "tag": "vocaloid",
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "vocaloid"
+              }
+            },
+            "counterChoices": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": {
+              "per": "previousCounterSpend",
+              "counter": "nhip",
+              "value": 500
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "draw",
+            "amount": {
+              "per": "previousCounterSpend",
+              "anyPriorCounterSpend": true,
+              "counter": "nhip",
+              "groupSize": 4,
+              "value": 1,
+              "max": 1
+            },
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "matryoshka",
+    "name": "Matryoshka",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Gửi 1 quái Vocaloid từ tay xuống mộ: thêm 1 quái Vocaloid có ít sao hơn từ bộ lên tay (\"búp bê lồng nhau\"). Nếu lá vừa gửi là \"GUMI Cưỡi Cà Rốt\": được lặp lại 1 lần với lá vừa thêm.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "hand",
+            "kind": "monster",
+            "tag": "vocaloid",
+            "levelMin": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "vocaloid",
+                "levelMin": 1
+              }
+            },
+            "chooseOnResolve": true,
+            "lowerLevelThanPriorCard": true,
+            "requiresPreviousEvent": "sentToGrave"
+          },
+          {
+            "type": "sendToGrave",
+            "chooseOnResolve": true,
+            "choosePriorCardOptionally": true,
+            "usePriorMovedCard": "addedToHand",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "vocaloid"
+              },
+              "min": 0
+            },
+            "condition": {
+              "initialTarget": {
+                "id": "gumi-cuoi-ca-rot",
+                "zone": "gy"
+              }
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "vocaloid",
+                "levelMin": 1
+              }
+            },
+            "chooseOnResolve": true,
+            "lowerLevelThanPriorCard": true,
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "just-be-friends",
+    "name": "Just Be Friends",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái của bạn và 1 quái của đối thủ: tới hết lượt kế tiếp của đối thủ, hai quái đó không thể tấn công nhau. Nếu quái của đối thủ có ATK cao hơn quái của bạn: bạn bốc 1 lá (\"chỉ làm bạn thôi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          },
+          "count": 2,
+          "differentControllers": true
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "forbidChosenPairAttacks": true,
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresHigherOpponentChosen": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "servant-of-evil",
+    "name": "Servant of Evil",
+    "tags": [
+      "vocaloid"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi \"Kagamine Rin\" của bạn sắp bị phá: gửi \"Kagamine Len\" từ tay hoặc sân xuống mộ (hoặc về Extra Deck ngửa nếu Len đang là quái Pendulum trên sân) thay cho Rin (\"thế thân cho chị\"), rồi bốc 1 lá.",
+    "destructionOffer": {
+      "target": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "id": "kagamine-rin"
+      },
+      "send": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz",
+          "stz",
+          "field",
+          "hand"
+        ],
+        "id": "kagamine-len"
+      },
+      "draw": 1
+    },
+    "effects": [
+      {
+        "type": "activate",
+        "unavailableNormally": true
+      }
+    ]
+  }
+]

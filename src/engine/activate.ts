@@ -399,7 +399,8 @@ export function continueActivation(s: GameState): void {
   const p = link.controller;
   const eff = chainEffect(s, link)!;
   const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, target?: TargetSpec) => {
-    const context = target?.distinctNames || target?.sameLevel ? { distinctNames: target.distinctNames, sameLevel: target.sameLevel } : undefined;
+    const context = target?.distinctNames || target?.sameLevel || target?.differentControllers
+      ? { distinctNames: target?.distinctNames, sameLevel: target?.sameLevel, differentControllers: target?.differentControllers } : undefined;
     const player = kind === 'mode' && eff.modeChooser === 'opponent' ? (1 - p) as PlayerId : p;
     s.prompt = { id: s.nextUid++, player, kind, options, min, max, context };
   };

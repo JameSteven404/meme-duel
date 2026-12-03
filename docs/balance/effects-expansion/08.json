@@ -100,7 +100,11 @@
           }
         }
       }
-    ]
+    ],
+    "additionalNameWith": {
+      "name": "lop-mem",
+      "controllerHas": "rain-master"
+    }
   },
   {
     "id": "bwoah",

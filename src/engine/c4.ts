@@ -1,5 +1,5 @@
 import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
-import { tryDestructionSubstitute, tryParallelStandReplacement } from './substitution';
+import { tryDestructionOffer, tryDestructionSubstitute, tryParallelStandReplacement } from './substitution';
 import { canPayLp } from './continuous';
 import { countersOn, replaceDestruction, setCounters } from './effects/counters';
 import { defOf } from './effects/filter';
@@ -35,7 +35,7 @@ export function detonate(s: GameState, uid: number, source: number): GameEvent[]
   const canAsk = s.resolving || s.delayedResolution;
   const prevention = destructionPrevention(s, uid, 'effect', undefined, 'beforeStand');
   if (prevention) return prevention;
-  const substitute = (canAsk ? tryParallelStandReplacement(s, uid) : undefined)
+  const substitute = (canAsk ? tryDestructionOffer(s, uid) ?? tryParallelStandReplacement(s, uid) : undefined)
     ?? destructionPrevention(s, uid, 'effect', undefined, 'standOnly')
     ?? (canAsk ? tryDestructionSubstitute(s, uid) : undefined);
   if (s.prompt || substitute) return substitute ?? [];

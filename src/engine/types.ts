@@ -58,6 +58,10 @@ export interface CardInst {
   standReplacementTurn?: number;
   ignoresWaterTurn?: number;
   printedStatsUntil?: number;
+  singleTributeTurn?: number;
+  attackChooser?: { player: PlayerId; untilTurn: number };
+  blockedAttackPairs?: { uid: number; seq: number; untilTurn: number }[];
+  atkCaps?: { filter: import('../cards/schema').Filter; untilTurn: number }[];
   atkReductionLockedUntil?: number;
   identityChanges?: import('./identity').IdentityChange[];
   mustAttackTurn?: number;
@@ -87,6 +91,7 @@ export interface PlayerState {
   deckAdditionsThisTurn?: number;
   outsideDrawAdditionsThisTurn?: number;
   skipNextDraw?: true;
+  gravePendulumTurn?: number;
   manualPositionLockedTurn?: number;
   drawOnDestruction?: { turn: number; remaining: number; source: number };
   activationGuess?: { kind: import('../cards/schema').CardKind; untilTurn: number };
@@ -231,6 +236,7 @@ export interface GameState {
     temporaryStats?: number[];
     damageRules?: { player: PlayerId; rule: DamageRule }[];
     choosingInitialTarget?: true;
+    redirectedToOwn?: true;
     atkMultipliers?: { uid: number; seq: number; factor: number }[];
     temporaryGrants?: { uid: number; seq: number; key: StaticDef }[];
     destroyed?: { uid: number; seq: number }[];
@@ -253,10 +259,11 @@ export interface GameState {
   pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[]; inheritedCounter?: { name: string; count: number } };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
-  pendingSubstitute?: { victim: number; selected?: number | null; parallelStand?: true };
+  pendingSubstitute?: { victim: number; selected?: number | null; parallelStand?: true; replacementCard?: true };
   completedChain?: import('./chainRecord').ChainRecord;
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; previousActionEvents?: GameEvent[];
     chainRecord?: import('./chainRecord').ChainRecord;
+    spentByAction?: GameEvent[];
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 

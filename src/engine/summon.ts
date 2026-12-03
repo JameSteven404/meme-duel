@@ -41,6 +41,7 @@ export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: 
   const required = tributeRequirement(s, uid);
   if (tributes.length === required) return true;
   if (required !== 2 || tributes.length !== 1) return false;
+  if (!set && s.cards[uid].singleTributeTurn === s.turn) return true;
   const [material] = tributes;
   const rule = defOf(s, material).doubleTributeFor;
   return !!rule && s.cards[material].faceUp && !isNegated(s, material) && matches(s, p, uid, rule, material);

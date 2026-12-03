@@ -1,9 +1,10 @@
 import { hasStatic, isUnaffected } from './continuous';
 import { runAction } from './effects/actions';
+import { activationKindBlocked } from './activationRules';
 import { shuffle } from './rng';
 import { equippedStand } from './standUnion';
 import { canSummonByEffect, defOf, isNegated, matches } from './effects/filter';
-import type { GameEvent, GameState } from './types';
+import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard, openMmz } from './zones';
 
 /** Hỏi người điều khiển bị phá. Trả [] chỉ khi cần chờ prompt hoặc đã trả bằng Token. */
@@ -15,7 +16,7 @@ export function tryDestructionSubstitute(s: GameState, uid: number): GameEvent[]
   const options = monstersOf(s, controller).filter(token => token !== uid && matches(s, controller, token, grant.rule.token)
     && !hasStatic(s, token, 'cannotBeDestroyedByEffect'));
   const pending = s.pendingSubstitute;
-  if (pending?.victim === uid && !pending.parallelStand && pending.selected !== undefined) {
+  if (pending?.victim === uid && !pending.parallelStand && !pending.replacementCard && pending.selected !== undefined) {
     delete s.pendingSubstitute;
     const selected = pending.selected;
     if (selected === null || !options.includes(selected)) return;
@@ -63,5 +64,55 @@ export function tryParallelStandReplacement(s: GameState, victim: number): GameE
   s.pendingSubstitute = { victim, parallelStand: true };
   s.prompt = { id: s.nextUid++, player, kind: 'target', options, min: 0, max: 1, context: { destructionSubstitute: true } };
   s.log.push(defOf(s, stand).name + ': chọn quái cùng tên từ bộ để thay người dùng, hoặc bỏ qua.');
+  return [];
+}
+
+export function hasDestructionOffer(s: GameState, player: PlayerId): boolean {
+  const side = s.players[player];
+  return [...side.hand, ...side.stz].some(uid => uid !== null && !!defOf(s, uid).destructionOffer);
+}
+
+export function tryDestructionOffer(s: GameState, victim: number): GameEvent[] | undefined {
+  const player = s.cards[victim].controller;
+  const side = s.players[player];
+  const pending = s.pendingSubstitute;
+  if (pending && (pending.victim !== victim || !pending.replacementCard)) return;
+  const sources = [...side.stz, ...side.hand].flatMap(uid => {
+    if (uid === null || uid === victim) return [];
+    const rule = defOf(s, uid).destructionOffer;
+    if (!rule || !matches(s, player, victim, rule.target, uid) || isUnaffected(s, victim, uid)) return [];
+    const card = s.cards[uid];
+    const available = card.zone === 'hand' ? s.turnPlayer === player && side.stz.includes(null) && defOf(s, uid).subtype === 'quickplay'
+      : !card.faceUp && card.setTurn !== null && (card.setTurn < s.turn || !!card.activateSetThisTurn);
+    if (!available || isNegated(s, uid) || activationKindBlocked(s, player, defOf(s, uid).kind)) return [];
+    return [{ uid, rule }];
+  });
+  const options = new Map<number, { source: number; rule: NonNullable<import('../cards/schema').CardDef['destructionOffer']> }>();
+  for (const { uid, rule } of sources) {
+    if (!rule.send) options.set(uid, { source: uid, rule });
+    else for (const card of Object.values(s.cards))
+      if (card.uid !== uid && card.uid !== victim && matches(s, player, card.uid, rule.send, uid) && !options.has(card.uid))
+        options.set(card.uid, { source: uid, rule });
+  }
+  if (pending?.selected !== undefined) {
+    delete s.pendingSubstitute;
+    const selection = pending.selected;
+    if (selection === null || !options.has(selection)) return;
+    const { source, rule } = options.get(selection)!;
+    const events: GameEvent[] = [
+      ...moveCard(s, source, 'gy').map(event => ({ ...event, reason: 'cost' as const })),
+      ...moveCard(s, rule.send ? selection : victim, rule.send ? 'gy' : 'hand').map(event => (
+        { ...event, reason: 'effect' as const, source, causedBy: player })),
+    ];
+    if (rule.draw) events.push(...runAction(s, { source, controller: player, targets: [], targetSeqs: [] }, { type: 'draw', amount: rule.draw }));
+    if (rule.heal) events.push(...runAction(s, { source, controller: player, targets: [], targetSeqs: [] }, { type: 'heal', amount: rule.heal }));
+    s.log.push(defOf(s, source).name + ' được dùng để thay cho việc phá huỷ.');
+    return events;
+  }
+  if (!options.size) return;
+  s.pendingSubstitute = { victim, replacementCard: true };
+  s.prompt = { id: s.nextUid++, player, kind: 'target', options: [...options.keys()], min: 0, max: 1,
+    context: { destructionSubstitute: true } };
+  s.log.push('Chọn dùng hiệu ứng thế thân hoặc bỏ qua.');
   return [];
 }

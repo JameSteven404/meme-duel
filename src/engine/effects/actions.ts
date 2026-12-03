@@ -6,10 +6,10 @@ import { canEquipStand, equipStand, equippedStand } from '../standUnion';
 import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
+import { hasDestructionOffer, tryDestructionOffer, tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
 import { collectAtkGainTriggers, collectLpLossTriggers, watchesOwnAtkGain } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
-import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, protectedFromOpponentAction, setStatValue, unclampedAtk } from '../continuous';
+import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, liveContinuous, originalStat, protectedFromOpponentAction, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -99,6 +99,9 @@ function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent
 
 function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   const spec = a.target;
+  if (a.usePriorMovedCard) return (s.resolving?.previousActionEvents ?? []).flatMap(event =>
+    event.type === a.usePriorMovedCard && event.card !== undefined && s.cards[event.card]
+      && matches(s, ctx.controller, event.card, spec?.filter ?? {}, ctx.source) ? [event.card] : []);
   if (a.returnPriorBanished) return (s.resolving?.previousActionEvents ?? [])
     .flatMap(e => e.type === 'banished' && e.card !== undefined && s.cards[e.card]?.zone === 'banished' ? [e.card] : []);
   if (a.negatedBattleTargets) {
@@ -207,12 +210,18 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const priorKind = a.differentKindFromPreviousEvent && s.resolving.previousActionEvents
         ?.find(event => event.type === a.differentKindFromPreviousEvent)?.card;
       const excludedKind = typeof priorKind === 'number' && s.cards[priorKind] ? defOf(s, priorKind).kind : undefined;
+      const priorCard = a.lowerLevelThanPriorCard ? s.resolving.previousActionEvents
+        ?.find(event => event.type === 'sentToGrave' && event.card !== undefined)?.card : undefined;
+      const priorLevel = priorCard === undefined || !s.cards[priorCard] ? null : currentLevel(s, priorCard);
+      const actionCards = a.choosePriorCardOptionally ? resolveTargets(s, ctx, a) : undefined;
       const eventLevel = a.levelAtMostEvent && ctx.eventCard !== undefined && s.cards[ctx.eventCard]
         ? ctx.eventAmount ?? currentLevel(s, ctx.eventCard) : null;
       const handLevels = a.sameLevelAsOpponentHand && new Set(s.players[1 - ctx.controller].hand
         .filter(uid => defOf(s, uid).kind === 'monster').map(uid => currentLevel(s, uid)).filter(level => level !== null));
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
-        .filter(u => (!a.identity?.fromOther || u !== pickedOnActivation)
+        .filter(u => (!actionCards || actionCards.includes(u))
+          && (!a.lowerLevelThanPriorCard || (priorLevel !== null && (currentLevel(s, u) ?? Infinity) < priorLevel))
+          && (!a.identity?.fromOther || u !== pickedOnActivation)
           && (!a.levelAtMostEvent || (eventLevel !== null && (currentLevel(s, u) ?? Infinity) <= eventLevel))
           && (!handLevels || handLevels.has(currentLevel(s, u) ?? -1))
           && (!a.differentKindFromPreviousEvent || (excludedKind && defOf(s, u).kind !== excludedKind))
@@ -249,6 +258,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     });
     return [];
   }
+  if (a.choosePriorCardOptionally && !ctx.targets.length) return [];
   if (a.requiresTarget && !resolveTargets(s, ctx, { type: a.type, target: { select: a.requiresTarget.select } })
     .some(uid => matches(s, ctx.controller, uid, a.requiresTarget!.filter, ctx.source) && !isUnaffected(s, uid, ctx.source))) return [];
   const untilTurn = a.duration === 'nextTurn' ? s.turn + 1
@@ -259,6 +269,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
   const targets = resolveTargets(s, ctx, a).filter(u => (ctx.isCost || a.type === 'negate' || (!isUnaffected(s, u, ctx.source) && !protectedFromOpponentAction(s, u, ctx.controller, a.type)))
     && (!a.excludeChosen || !ctx.targets.includes(u)));
   const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
+  if (a.requiresHigherOpponentChosen) {
+    const ours = onField.find(uid => s.cards[uid].controller === ctx.controller);
+    const theirs = onField.find(uid => s.cards[uid].controller !== ctx.controller);
+    if (ours === undefined || theirs === undefined || currentAtk(s, theirs) <= currentAtk(s, ours)) return [];
+  }
   const events: GameEvent[] = [];
 
   switch (a.type) {
@@ -510,7 +525,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'destroy': {
-      const usingSubstitutes = !ctx.isCost && s.players.some(player => player.destructionSubstitute?.turn === s.turn
+      const usingSubstitutes = !ctx.isCost && s.players.some((player, p) => player.destructionSubstitute?.turn === s.turn
+        || hasDestructionOffer(s, p as PlayerId)
         || player.stz.some(uid => uid !== null && defOf(s, uid).parallelStandReplacement && s.cards[uid].equippedTo !== null));
       const processed = usingSubstitutes && destructionProgress ? ((destructionProgress.pick ??= {}).destructionProcessed ??= []) : undefined;
       for (const u of onField) {
@@ -518,11 +534,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const c = s.cards[u];
         const protectedByEffect = !ctx.isCost && (hasStatic(s, u, 'cannotBeDestroyedByEffect')
           || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'spell' && hasStatic(s, u, 'cannotBeDestroyedBySpells'))
-          || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
+          || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect'))
+          || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'trap'
+            && defOf(s, u).effects.some(effect => effect.protectedFromTrapDestruction)
+            && liveContinuous(s).some(({ src, eff }) => src === u && eff.protectedFromTrapDestruction)));
         if (protectedByEffect || replaceDestruction(s, u)) { processed?.push(u); continue; }
         const protection = destructionPrevention(s, u, 'effect', undefined, 'beforeStand');
         if (protection) { processed?.push(u); events.push(...protection); continue; }
-        const substitute = (processed ? tryParallelStandReplacement(s, u) : undefined)
+        const substitute = (processed ? tryDestructionOffer(s, u) ?? tryParallelStandReplacement(s, u) : undefined)
           ?? destructionPrevention(s, u, 'effect', undefined, 'standOnly')
           ?? (processed ? tryDestructionSubstitute(s, u) : undefined);
         if (s.prompt) break;
@@ -613,6 +632,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const from = s.cards[u].zone;
         events.push(...moveCard(s, u, a.to ?? 'hand'));
         if (from === 'deck') shuffleDeck(s, s.cards[u].owner);
+        if (a.oneTributeOnSearch && s.cards[u].zone === 'hand') s.cards[u].singleTributeTurn = s.turn;
         if (a.lockName && s.cards[u].zone === 'hand')
           (s.players[ctx.controller].nameActivationLocks ??= []).push({ name: currentName(s, u), untilTurn: untilTurn ?? s.turn });
         s.log.push(`${who(s.cards[u].owner)} thêm ${defOf(s, u).name} lên tay.`);
@@ -874,6 +894,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) {
         if (a.ignoreWaterForTurn) s.cards[u].ignoresWaterTurn = s.turn;
         if (a.stopAtkReduction) s.cards[u].atkReductionLockedUntil = untilTurn ?? s.turn;
+        if (a.capAtkToHighestOther) (s.cards[u].atkCaps ??= []).push({ filter: a.capAtkToHighestOther, untilTurn: untilTurn ?? s.turn });
         if (!a.static || (a.target?.filter && !matches(s, ctx.controller, u, a.target.filter, ctx.source))) continue;
         if (a.duration === 'attack') {
           if (s.attack) (s.attack.temporaryGrants ??= []).push({ uid: u, seq: s.cards[u].moveSeq, key: a.static });
@@ -890,6 +911,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         break;
       }
       if (a.onlyAttacker) break;
+      if (a.chooseAttacksAgainstOwner) {
+        for (const uid of onField) s.cards[uid].attackChooser = { player: ctx.controller, untilTurn: untilTurn ?? s.turn };
+        break;
+      }
+      if (a.forbidChosenPairAttacks && onField.length === 2) {
+        const [a, b] = onField;
+        (s.cards[a].blockedAttackPairs ??= []).push({ uid: b, seq: s.cards[b].moveSeq, untilTurn: untilTurn ?? s.turn });
+        (s.cards[b].blockedAttackPairs ??= []).push({ uid: a, seq: s.cards[a].moveSeq, untilTurn: untilTurn ?? s.turn });
+        break;
+      }
       if (a.mustAttack) {
         for (const uid of onField) s.cards[uid].mustAttackTurn = untilTurn ?? s.turn;
         break;

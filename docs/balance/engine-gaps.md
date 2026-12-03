@@ -645,3 +645,14 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Bài Bẫy Của Tao dùng thông tin thế úp và bên gây ra lúc rời sân để quyết định kích hoạt. Doog bảo vệ quái đang tấn công khỏi bị Bẫy chọn. Chi phí tháo nguyên liệu giữ thông tin tên lá đã tháo để Mèo Mốc xử lý phần bốc.
 - Kho hiện có **1.121/1.186 lá nạp được**, còn 65 lá mở rộng. Bộ test đạt 1.043 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 831.132 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### 23 · Đợt 21 — Nhịp, Pit Stop và thế thân
+
+| Cơ chế | Mã | Số lá |
+| --- | --- | ---: |
+| Thế thân có lựa chọn, miễn hiệu ứng theo loại, lốp mưa, giới hạn ATK | F1-4, F1-5, F1-10, F1-11, F1-12, F1-15, F1-18, CE1-F1 | 8 |
+| Nhịp, dùng thêm Pendulum từ mộ, đổi mục tiêu tấn công, giữ tên hoặc cặp mục tiêu | 12 mã Vocaloid trong `rhythm-and-racing.json` | 12 |
+
+- Servant of Evil hỏi chọn Len hoặc bỏ qua trước khi Rin bị phá. Len Pendulum trên sân chuyển lên Extra Deck ngửa. Lệnh thay thế dùng lá đã úp đủ lượt và giải quyết ngay tại lúc thay thế. Luka chỉ thêm một quái từ mộ vào nhóm Pendulum đã chọn từ tay hoặc Extra Deck.
+- Mesmerizer có thể buộc quái đánh sang một quái khác cùng phe. Bộ kiểm bot phân biệt lần chọn mục tiêu ban đầu với Replay do sân thay đổi và vẫn kiểm tra Replay không phát lại tuyên bố tấn công. Lốp bị rút khỏi kho vẫn tuân theo trạng thái trong danh mục chung.
+- Đối chiếu danh mục ghi **1.141/1.186 lá hiện đã nạp**, 45 lá còn chờ. Kết quả 1.048 test đạt, 2 test skip, typecheck và build Pages đạt. Playtest hoàn tất **2.000/2.000** ván, 834.467 nước, dài nhất 827 nước, 82 hồ sơ, không lỗi hoặc kẹt.

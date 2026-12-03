@@ -95,7 +95,8 @@ function checkStep(before: GameState, s: GameState, events: GameEvent[], stats: 
   const lp = (state: GameState) => state.players[0].lp + state.players[1].lp;
   invariant(lp(s) <= lp(before) + heal, 'Tổng LP tăng ngoài hiệu ứng hồi LP');
   for (const e of events) {
-    if (e.type === 'attackDeclared') invariant(before.prompt?.kind !== 'replay', 'Replay phát lại tuyên bố tấn công');
+    if (e.type === 'attackDeclared' && before.prompt?.kind === 'replay')
+      invariant(before.attack?.choosingInitialTarget, 'Replay phát lại tuyên bố tấn công');
     if (e.type === 'sentToGrave' && (e.from === 'mmz' || e.from === 'emz') && e.card !== undefined) {
       const old = before.cards[e.card];
       if (old?.zone === e.from && !old.faceUp)

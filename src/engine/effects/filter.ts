@@ -42,6 +42,10 @@ export function hasName(s: GameState, uid: number, id: string): boolean {
   const name = s.cards[uid].identityChanges?.length ? identityOf(s, uid).name : undefined;
   if (name) return name.key !== '' && name.key === id;
   const def = defOf(s, uid);
+  const extraName = def.additionalNameWith;
+  if (extraName?.name === id && Object.values(s.cards).some(card => card.controller === s.cards[uid].controller
+    && card.faceUp && ['mmz', 'emz', 'stz', 'field'].includes(card.zone) && card.defId === extraName.controllerHas
+    && !isNegated(s, card.uid))) return true;
   const alias = s.cards[uid].nameAlias;
   return def.id === id || currentName(s, uid) === id || !!def.aliases?.includes(id)
     || (alias?.id === id && (alias.untilTurn === null || alias.untilTurn >= s.turn));
@@ -80,6 +84,7 @@ export function shareLevel(s: GameState, uids: number[]): boolean {
 }
 
 export function targetCapacity(s: GameState, options: number[], target: TargetSpec): number {
+  if (target.differentControllers) return new Set(options.map(uid => s.cards[uid].controller)).size;
   if (!target.sameLevel || options.length < 2) return countOptions(s, options, target.distinctNames);
   const groups = new Map<number, number[]>();
   for (const uid of options) {
@@ -171,6 +176,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
+  if (f.atkAtMostAny && !Object.values(s.cards).some(other => other.uid !== uid
+    && matches(s, viewer, other.uid, f.atkAtMostAny!, sourceUid) && currentAtk(s, other.uid) >= currentAtk(s, uid))) return false;
   if (f.atkBelowAny && !Object.values(s.cards).some(other => other.uid !== uid
     && matches(s, viewer, other.uid, f.atkBelowAny!, sourceUid) && currentAtk(s, other.uid) > currentAtk(s, uid))) return false;
   if (f.atkBelowSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'

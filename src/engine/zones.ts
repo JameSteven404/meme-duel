@@ -160,6 +160,9 @@ export function moveCard(
     delete c.mustAttackTurn;
     delete c.ignoresWaterTurn;
     delete c.printedStatsUntil;
+    delete c.atkCaps;
+    delete c.attackChooser;
+    delete c.blockedAttackPairs;
     delete c.atkReductionLockedUntil;
     delete c.identityChanges;
     delete c.nameAlias;

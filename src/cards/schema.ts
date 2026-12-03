@@ -47,6 +47,8 @@ export interface CardDef {
   distinctName?: string;
   linkedTags?: string[];
   neverTags?: string[];
+  destructionOffer?: { target: Filter; send?: Filter; draw?: number; heal?: number };
+  additionalNameWith?: { name: string; controllerHas: string };
   affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
   cannotBeLinkMaterialFor?: Filter;
   baseAtkWhen?: { value: number; condition: Condition };
@@ -198,6 +200,10 @@ export interface EffectDef {
   bindTargetOnResolution?: true;
   negateBoundTarget?: true;
   protectedFromOpponentActions?: ActionType[];
+  immuneToSources?: Filter;
+  protectedFromTrapDestruction?: true;
+  blockOpponentManualPosition?: true;
+  pendulumFromGrave?: Filter;
   stopOpponentMonsterEffectsThisTurn?: true;
   stopOpponentHandMonsterEffects?: true;
   mayPreventBattleDamage?: true;
@@ -324,6 +330,7 @@ export interface Filter {
   atkAboveSource?: true;
   atkBelowSource?: true;
   atkBelowAny?: Filter;
+  atkAtMostAny?: Filter;
   atkAtMostSource?: true;
   defBelowAttackerAtk?: true;
   carrying?: Filter;
@@ -375,6 +382,7 @@ export interface TargetSpec {
   asManyAsPossible?: true;
   distinctNames?: true;
   sameLevel?: true;
+  differentControllers?: true;
 }
 
 export type Amount =
@@ -394,6 +402,8 @@ export type Amount =
       filter?: Filter;
       distinctNames?: boolean;
       distinctGroups?: true;
+      distinctTagsFrom?: string[];
+      anyPriorCounterSpend?: true;
       offset?: number;
       event?: GameEventType;
     };
@@ -521,6 +531,14 @@ export type ActionDef = {
   drawOnDestruction?: true;
   secretPair?: true;
   lockManualPosition?: true;
+  oneTributeOnSearch?: true;
+  capAtkToHighestOther?: Filter;
+  chooseAttacksAgainstOwner?: true;
+  forbidChosenPairAttacks?: true;
+  requiresHigherOpponentChosen?: true;
+  lowerLevelThanPriorCard?: true;
+  usePriorMovedCard?: GameEventType;
+  choosePriorCardOptionally?: true;
   useOnlyPrintedStats?: true;
   swapOriginalStats?: true;
   identity?: { copy?: ('name' | 'level' | 'stats' | 'effects')[]; to?: 'self' | 'activationTarget';

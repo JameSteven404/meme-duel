@@ -162,13 +162,15 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
         events.push(...actionEvents);
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
         r.previousActionEvents = actionEvents;
+        const spent = actionEvents.filter(event => event.type === 'counterSpent');
+        if (spent.length) (r.spentByAction ??= []).push(...spent);
         r.pick = undefined;
       }
       if (eff?.setAgainAtLastResponse && r.chainRecord?.links === i + 1 && source.zone === 'stz' && source.moveSeq === link.sourceSeq) {
         source.faceUp = false;
         source.setTurn = s.turn;
       }
-      Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined });
+      Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined, spentByAction: undefined });
       if (def.kind === 'trap') {
         events.push({ type: 'trapResolved', player: link.controller, card: link.uid });
         const pl = s.players[link.controller];
