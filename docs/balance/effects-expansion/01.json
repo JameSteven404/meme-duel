@@ -533,7 +533,7 @@
     "tags": [
       "brainrot"
     ],
-    "text": "Dung hợp tiếp xúc 1 quái Fusion Brainrot, được dùng nguyên liệu từ tay, sân và mộ. Không tính vào lượt Dung hợp tiếp xúc 1 lần/lượt.",
+    "text": "Tr? 700 LP: Dung h?p ti?p x?c 1 qu?i Fusion Brainrot, d?ng nguy?n li?u t? tay, s?n v? m? theo c?ng th?c c?a qu?i ??. Ph?i c? ?t nh?t 1 nguy?n li?u ? s?n c?a b?n. M?i l??t ch? k?ch ho?t 1 l? c? t?n n?y. Kh?ng t?nh v?o l??t Dung h?p ti?p x?c theo th? t?c.",
     "effects": [
       {
         "type": "activate",
@@ -549,8 +549,22 @@
                 "mmz",
                 "gy"
               ],
-              "contact": true
+              "contact": true,
+              "requiredMaterial": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "self"
+              }
             }
+          }
+        ],
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 700
           }
         ]
       }
@@ -785,12 +799,12 @@
     "attribute": "gio",
     "race": "Sinh Vật AI",
     "level": 6,
-    "atk": 2500,
+    "atk": 2200,
     "def": 1800,
     "tags": [
       "brainrot"
     ],
-    "text": "1 vat + 1 do. Khi được triệu hồi: tung 2 đồng xu. Mỗi mặt ngửa phá 1 quái của đối thủ.",
+    "text": "1 vat + 1 do, c? hai l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. Khi ???c tri?u h?i: tung 2 ??ng xu. M?i m?t ng?a ph? 1 qu?i c?a ??i th?.",
     "effects": [
       {
         "type": "trigger",
@@ -847,12 +861,22 @@
     "fusionMaterials": [
       {
         "filter": {
-          "tag": "vat"
+          "tag": "vat",
+          "zone": [
+            "mmz",
+            "emz",
+            "hand"
+          ]
         }
       },
       {
         "filter": {
-          "tag": "do"
+          "tag": "do",
+          "zone": [
+            "mmz",
+            "emz",
+            "hand"
+          ]
         }
       }
     ],
@@ -877,7 +901,7 @@
     "tags": [
       "brainrot"
     ],
-    "text": "3 quái Brainrot khác tên. ATK bằng 700 × số tên Brainrot khác nhau đang nằm trong bộ bài của bạn, tối đa 4200. Ở đây \"trong bộ bài\" vì nguyên liệu đã bị xáo vào.",
+    "text": "3 qu?i Brainrot kh?c t?n, ?t nh?t 1 l? l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. ATK b?ng 700 ? s? t?n Brainrot kh?c nhau trong b? b?i c?a b?n, t?i ?a 3300.",
     "effects": [
       {
         "type": "continuous",
@@ -894,7 +918,7 @@
                 "tag": "brainrot"
               },
               "distinctNames": true,
-              "max": 4200
+              "max": 3300
             },
             "filter": {
               "self": true
@@ -906,9 +930,19 @@
     "fusionMaterials": [
       {
         "filter": {
+          "tag": "brainrot",
+          "zone": [
+            "mmz",
+            "emz",
+            "hand"
+          ]
+        }
+      },
+      {
+        "filter": {
           "tag": "brainrot"
         },
-        "count": 3
+        "count": 2
       }
     ],
     "contactFusion": {
@@ -928,12 +962,12 @@
     "attribute": "gio",
     "race": "Sinh Vật AI",
     "level": 7,
-    "atk": 2700,
+    "atk": 2200,
     "def": 2000,
     "tags": [
       "brainrot"
     ],
-    "text": "1 quái vừa vat vừa do + 1 quái Brainrot. Khi được Dung hợp tiếp xúc: bốc 2 lá.",
+    "text": "1 qu?i v?a vat v?a do + 1 qu?i Brainrot, c? hai l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. Khi ???c Dung h?p ti?p x?c: b?c 1 l?.",
     "effects": [
       {
         "type": "trigger",
@@ -944,7 +978,7 @@
         "actions": [
           {
             "type": "draw",
-            "amount": 2,
+            "amount": 1,
             "side": "self"
           }
         ]
@@ -958,12 +992,22 @@
             {
               "tag": "do"
             }
+          ],
+          "zone": [
+            "mmz",
+            "emz",
+            "hand"
           ]
         }
       },
       {
         "filter": {
-          "tag": "brainrot"
+          "tag": "brainrot",
+          "zone": [
+            "mmz",
+            "emz",
+            "hand"
+          ]
         }
       }
     ],

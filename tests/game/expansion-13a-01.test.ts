@@ -20,10 +20,10 @@ test('Brainrot xáo hai nguyên liệu, rồi bốc bài và gây sát thương 
   expect(sample.list.extra).toContain('khi-chuoi-sieu-cap');
   expect(sample.list.main).toContain('chimpanzini-bananini');
   let s = scenario({ db: Object.values(CARD_DB), p0: {
-    mmz: [{ id: 'chimpanzini-bananini' }], gy: ['banh-mi-ten-lua'], extra: ['khi-chuoi-sieu-cap'],
+    mmz: [{ id: 'chimpanzini-bananini' }, { id: 'banh-mi-ten-lua' }], extra: ['khi-chuoi-sieu-cap'],
     deck: ['vo-tri', 'vo-tri', 'vo-tri'],
   } });
-  const [chimp, bread, fusion] = [uid(s, 0, 'mmz'), uid(s, 0, 'gy'), uid(s, 0, 'extra')];
+  const [chimp, bread, fusion] = [uid(s, 0, 'mmz'), uid(s, 0, 'mmz', 1), uid(s, 0, 'extra')];
   const summon = { type: 'extraSummon', method: 'contactFusion', uid: fusion } as const;
   expect(legalActions(s, 0)).toContainEqual(summon);
   s = act(s, 0, summon);
@@ -31,9 +31,41 @@ test('Brainrot xáo hai nguyên liệu, rồi bốc bài và gây sát thương 
   s = finish(pick(s, 0, 0));
   expect(s.players[0].mmz[0]).toBe(fusion);
   expect(s.cards[fusion].properlySummoned).toBe(true);
-  expect(s.players[0].hand).toHaveLength(3);
+  expect(s.players[0].hand).toHaveLength(2);
   expect(s.players[1].lp).toBe(7500);
   expect([s.cards[chimp].zone, s.cards[bread].zone].every(zone => zone === 'deck' || zone === 'hand')).toBe(true);
+});
+
+test('Cá Mập và Khỉ Chuối cần hai nguyên liệu đang ở sân khi Dung hợp tiếp xúc theo thủ tục', () => {
+  const s = scenario({ db: Object.values(CARD_DB), p0: {
+    mmz: [{ id: 'chimpanzini-bananini' }], gy: ['banh-mi-ten-lua'],
+    extra: ['khi-chuoi-sieu-cap', 'ca-map-sau-bom-giay'],
+  } });
+  expect(legalActions(s, 0).filter(action => action.type === 'extraSummon')).toEqual([]);
+});
+
+test('Bảy Câu Prompt cần vật liệu của mình trên sân, trả 700 LP và dùng một bản mỗi lượt', () => {
+  const db = Object.values(CARD_DB);
+  const extra = ['khi-chuoi-sieu-cap', 'khi-chuoi-sieu-cap'];
+  const hand = ['bay-cau-prompt', 'bay-cau-prompt', 'banh-mi-ten-lua', 'banh-mi-ten-lua'];
+  const empty = scenario({ db, p0: { extra, hand: [...hand, 'chimpanzini-bananini'] } });
+  expect(legalActions(empty, 0)).not.toContainEqual({ type: 'activate', uid: uid(empty, 0, 'hand'), effectIndex: 0 });
+
+  let s = scenario({ db, p0: { hand, extra, deck: ['vo-tri'],
+    mmz: [{ id: 'chimpanzini-bananini' }, { id: 'chimpanzini-bananini' }],
+  } });
+  const spell = uid(s, 0, 'hand');
+  const other = uid(s, 0, 'hand', 1);
+  const bread = uid(s, 0, 'hand', 2);
+  const chimp = uid(s, 0, 'mmz');
+  const fusion = uid(s, 0, 'extra');
+  s = passAll(act(s, 0, { type: 'activate', uid: spell, effectIndex: 0 }));
+  s = pick(s, 0, fusion);
+  s = finish(pick(s, 0, bread, chimp));
+  expect(s.players[0].lp).toBe(7300);
+  expect(s.players[0].extra).toHaveLength(1);
+  expect(s.players[0].hand).toContain(other);
+  expect(legalActions(s, 0)).not.toContainEqual({ type: 'activate', uid: other, effectIndex: 0 });
 });
 
 test('Hộp Các-tông giữ mèo đến End Phase, rồi lượt sau vẫn dùng được mèo làm Tuner', () => {

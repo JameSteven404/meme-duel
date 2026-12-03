@@ -185,3 +185,63 @@ Triều Đình dùng Tạ Ơn Hoàng Thượng với Extra Deck Synchro Mèo. B�
 | Hội Người Ổn | 0 → 1 | Synchro 6 sao với nguyên liệu linh hoạt. |
 
 - **BR-E2 Khúc Gỗ Múa Ba Lê.** Tung xu sau mọi đòn đánh → tung tối đa một lần/lượt cho mỗi bản. Đòn được cộng từng có thể tự cấp tiếp một đòn sau mặt ngửa kế tiếp. [Chữ hiệu ứng](../cards/expansion-01.md#6-hệ-brainrot--hỗn-loạn-lai-tạp-dung-hợp-tiếp-xúc)
+
+## Task 24 · Dung hợp Brainrot và bốn bộ mẫu
+
+| Lá | Trước → sau | Lý do |
+| --- | --- | --- |
+| BR-15 Bảy Câu Prompt | Từ tay, sân hoặc mộ, không tốn LP và dùng nhiều bản trong lượt → tốn 700 LP, ít nhất một nguyên liệu ở sân mình, một bản/lượt | Giảm các lượt gọi nhiều Fusion khi sân trống. Các vùng lấy nguyên liệu còn theo công thức của từng quái. |
+| BR-E1 Cá Mập Sấu Bom Giày | 2500 → 2200 ATK. Hai nguyên liệu chỉ từ sân hoặc từ tay nếu cách Dung hợp cho phép | Phải đưa quái lên sân cho thủ tục Dung hợp và giảm áp lực ngay sau khi phá quái đối thủ. |
+| BR-E3 Brainrot Hợp Thể | Tối đa 4200 → 3300 ATK. Ít nhất một nguyên liệu từ sân hoặc từ tay nếu cách Dung hợp cho phép | Giữ đường dùng mộ với hai nguyên liệu, giảm chênh lệch sức đánh từ công thức ba tên. |
+| BR-E5 Khỉ Chuối Siêu Cấp | 2700 → 2200 ATK, bốc 2 → 1. Hai nguyên liệu chỉ từ sân hoặc từ tay nếu cách Dung hợp cho phép | Giảm lợi bài khi ghép với Chimpanzini Bananini, vốn tự bốc thêm khi làm nguyên liệu. |
+| CE1-BR6 Brainrot Tiến Hoá | +500 → +300 ATK | Giảm mức tăng cho cả sân Fusion từ một Phép Duy trì. |
+| MX4 Tưởng Thế Là Kinh À | 1700 → 1800 ATK | Có thân 4 sao giữ sân trước khi đối thủ gọi quái đủ 2000 ATK để kích hiệu ứng. |
+| MX9 Tộc Trưởng Like Mạnh | 1500 → 1800 ATK | Sống lâu hơn để tận dụng nguồn hồi LP của Mixi. |
+
+### Số bản trong các bộ mẫu
+
+| Bộ | Lá | Bản trước → sau | Lý do |
+| --- | --- | ---: | --- |
+| Mixi | Alo Vũ Hả Vũ? | 2 → 1 | Giữ một đường gọi quái từ tay, thêm quái mở bàn độc lập. |
+| Mixi | Âu Mài Gót | 2 → 0 | Dùng hai vị trí cho quái 4 sao. |
+| Mixi | Refund Top 1 PGI 2018 | 1 → 0 | Dùng vị trí cho quái áp lực chiến đấu. |
+| Mixi | Tộc Trưởng Nhảy Dù | 1 → 0 | Giảm Phép hỗ trợ triệu hồi tình huống. |
+| Mixi | Tộc Trưởng Tự Ti Với Hình Ảnh | 1 → 0 | Chuyển sang Tộc Trưởng Say Hi để đặt Donate. |
+| Mixi | Tưởng Thế Là Kinh À | 2 → 3 | Tăng tần suất quái giữ sân có thể lên 2600 ATK. |
+| Mixi | Tộc Trưởng Say Hi | 2 → 3 | Tăng đường đặt Donate để dùng hiệu ứng Link. |
+| Mixi | Tộc Trưởng Like Mạnh | 2 → 3 | Giữ thân tấn công và hiệu ứng khi hồi LP. |
+| Mixi | Liêm | 0 → 2 | Thêm quái 4 sao miễn Bẫy. |
+| Mixi | Thả Tim Bằng Cơ Bắp | 0 → 1 | Thêm quái 4 sao chủ động trả LP tăng ATK. |
+| Mixi | Mod Bộ Tộc | 3 → 1 | Giữ một Link-1 mở vùng và giảm số bản trùng. |
+| Mixi | Hai Anh Em Cơm Tấm | 2 → 1 | Giữ đường Fusion liên kết chéo và dành vị trí cho Xyz. |
+| AI & Công Nghệ | Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ | 2 → 0 | Tăng mật độ quái 4 sao trong tay đầu. |
+| AI & Công Nghệ | Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả | 1 → 0 | Dùng vị trí cho quái 1800 ATK có thể ghép Xyz. |
+| AI & Công Nghệ | Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI | 2 → 1 | Giữ một lá xử lý Xyz đối thủ khi đã có Mô hình trên sân. |
+| AI & Công Nghệ | Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát | 2 → 1 | Giữ đường gắn nguyên liệu từ Phép Sân với một bản. |
+| AI & Công Nghệ | Bàn Tay Sáu Ngón | 2 → 3 | Tăng mật độ quái 4 sao hỗ trợ nguyên liệu. |
+| AI & Công Nghệ | Những Video AI Này Đang Trở Nên Mất Kiểm Soát | 2 → 3 | Tăng đường triệu hồi quái 1800 ATK có hiệu ứng xúc xắc. |
+| AI & Công Nghệ | Liêm | 1 → 3 | Thêm quái 4 sao miễn Bẫy. |
+| AI & Công Nghệ | Thả Tim Bằng Cơ Bắp | 2 → 3 | Thêm quái 4 sao để giữ sân. |
+| AI & Công Nghệ | Biết Tuốt, Máy Vẽ Sáu Ngón, Trợ Lý Ảo | 3 → 2 mỗi lá | Dành ba vị trí Extra Deck cho đường Xyz chung. |
+| F1 | Lốp Cứng | 2 → 0 | Dùng hai vị trí mở bàn bằng quái có thể triệu hồi thường. |
+| F1 | Simply Lovely | 2 → 1 | Giữ một quái 7 sao để giảm số tay đầu thiếu quái triệu hồi thường được. |
+| F1 | Blue Flags! | 1 → 0 | Dùng vị trí cho một quái 4 sao. |
+| F1 | Bwoah | 2 → 3 | Tăng khả năng có Tuner. |
+| F1 | Ghế Phơi Nắng Bên Đường Đua | 2 → 3 | Thêm nguyên liệu 4 sao cho Synchro hoặc Xyz. |
+| F1 | Honey Badger | 1 → 2 | Thêm quái 4 sao có thể xuống sân sớm. |
+| F1 | Leclerc Khóc Rồi Đua Tiếp | 1 → 2 | Thêm quái 4 sao và hỗ trợ tài nguyên của hệ. |
+| Sinh Viên | Đồ Án 10 Điểm, Thạc Sĩ Chạy Bài Báo, Sinh Viên Năm Cuối | 1 → 0 mỗi lá | Gom Phép và quái Nghi lễ vào đường Thủ Khoa. |
+| Sinh Viên | Học Đến Khi Tan Đá, Sinh Viên Nuôi Mèo, Sì Trét | 1 → 0 mỗi lá | Dùng chỗ cho quái tìm bài, chuẩn bị vật tế và Bẫy phòng thủ. |
+| Sinh Viên | Lưu Về Máy, Cảnh Tượng Thực Tế Khi Đi Học, Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi | 1 → 0 mỗi lá | Dùng chỗ cho quái 4 sao chủ động giữ sân. |
+| Sinh Viên | Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI | 1 → 0 | Tăng bản Giảng Đường để tạo Tín chỉ cho Nghi lễ. |
+| Sinh Viên | Bảo Vệ Đồ Án, Thủ Khoa | 1 → 2 mỗi lá | Tăng khả năng rút được cặp Phép và quái Nghi lễ. |
+| Sinh Viên | Tân Sinh Viên, Đi Học Hộ | 1 → 2 mỗi lá | Thêm đường tìm bài và giảm số Tín chỉ cần trả khi gọi Thủ Khoa. |
+| Sinh Viên | Cô Ơi Em Ốm | 1 → 2 | Thêm Bẫy câu lượt và đặt Tín chỉ. |
+| Sinh Viên | Giảng Đường | 1 → 3 | Tăng xác suất có Phép Sân tạo Tín chỉ. |
+| Sinh Viên | Liêm | 0 → 2 | Thêm hai quái 4 sao miễn Bẫy. |
+| Sinh Viên | Thả Tim Bằng Cơ Bắp | 0 → 1 | Thêm một quái 4 sao giữ sân hoặc ghép Xyz. |
+| Sinh Viên | Hội Đồng Chấm Thi, Đồ Án Nhóm Một Người Gánh, Lớp Trưởng | 3 → 2 mỗi lá | Giữ các đường Link/Xyz của hệ và thêm lựa chọn Xyz chung. |
+| Mixi, AI & Công Nghệ, F1, Sinh Viên | Gigachad | 0 → 2 mỗi bộ | Có quái Xyz hạng 4 bảo vệ sân khi gặp đối thủ có phá bài. |
+| Mixi, AI & Công Nghệ, F1, Sinh Viên | Tổng Tài | 0 → 1 mỗi bộ | Có quái Xyz hạng 4 chặn đòn đánh của quái đối thủ. |
+
+[Kết quả thử các thay đổi theo cặp và theo seed](meta-v2.md#task-24--thử-thay-đổi-đợt-ba)

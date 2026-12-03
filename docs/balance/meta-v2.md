@@ -231,3 +231,34 @@ Trong bài kiểm riêng, seed `0` cho hai mặt ngửa đầu tiên. Trước c
 | Truyện Tranh Mạng | 28,38% | 41/148 | 27,70% [21,13–35,41%] | 18,92% | 36,49% |
 | Bộ Tộc Mixi | 27,03% | 40/148 | 27,03% [20,52–34,70%] | 18,92% | 35,14% |
 | F1 | 23,65% | 33/148 | 22,30% [16,34–29,66%] | 24,32% | 20,27% |
+
+## Task 24 · Thử thay đổi đợt ba
+
+Thử từng cấu hình riêng với bộ mẫu đối thủ cố định ở mốc `a6bc2ad`. Cùng một cặp, seed, ghế và quyền đi trước chạy ở cả hai cấu hình. Lượt sàng lọc cấp 4 gồm 944 ván trên mười cấu hình, 0 lỗi và 0 ván chạm giới hạn. Các mẫu từ 44–48 ván mỗi cấu hình dùng để chọn hướng chỉnh. [Chỉ số và số bản đã áp](changelog.md#task-24--dung-hợp-brainrot-và-bốn-bộ-mẫu)
+
+| Bộ | Thắng trước → sau | Đổi từ thua sang thắng / ngược lại | Kết quả |
+| --- | ---: | ---: | --- |
+| Brainrot | 45/48 → 42/48 | 0 / 3 | Siết nguyên liệu, đặt chi phí và giới hạn Bảy Câu Prompt, giảm ATK và lượt bốc. |
+| Bộ Tộc Mixi | 15/44 → 25/44 | 10 / 0 | Bổ sung quái 4 sao, lựa chọn Xyz, tăng ATK hai quái Mixi. |
+| AI & Công Nghệ | 16/44 → 22/44 | 8 / 2 | Tăng quái mở bàn 4 sao và đường Xyz chung. |
+| F1 | 15/48 → 25/48 | 13 / 3 | Thêm Tuner, quái 4 sao và đường Xyz. |
+| Sinh Viên | 19/48 → 23/48 | 8 / 4 | Tăng số bản trên đường Thủ Khoa và Giảng Đường. |
+| Triều Đình | 9/48 → 21/48 | 13 / 1 | Xác nhận lại bộ Synchro đã áp ở đợt hai. |
+| Chicken Gang | 42/48 → 42/48 | 0 / 0 | Giữ cấu hình gốc sau khi thử giới hạn ba đường tạo nguyên liệu và tăng chi phí tấn công trực tiếp. |
+| Ai Hỏi | 36/48 → 36/48 | 5 / 5 | Giữ cấu hình gốc sau khi thử bộ đã tăng 37 → 53 ván thắng trên 180 thế chia cấp 3. |
+| JoJo | 30/48 → 31/48 | 4 / 3 | Giữ cấu hình gốc. |
+| Túi Thần Kỳ | 22/48 → 29/48 | 10 / 3 | Giữ cấu hình gốc. Bộ này đạt 45,95% trong vòng tròn cấp 4 sau đợt hai. |
+
+Lượt nội bộ cùng cấp, seed `240011`, thử 12 ván/cặp có ít nhất một trong hai bộ ACN, Tổng Tài. Hai bộ gặp nhau và gặp Brainrot, Hội Anh Em, Phong Ấn, Triều Đình. Hoàn tất 108/108 ván, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1.
+
+Đưa năm cấu hình đã chọn vào vòng tròn cấp 4, cùng seed `240001` và 4 ván/cặp như đợt hai. Hoàn tất **2.812/2.812 ván**. Có 8 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Đi trước thắng **46,27%** [44,43–48,11%]. Số bộ ngoài ngưỡng 42–58% giảm 27 → 25, độ lệch tuyệt đối trung bình so với 50% giảm 13,90 → 13,19 điểm. Có 7/38 bộ trong khoảng 45–55%.
+
+| Hệ đã chỉnh | Đợt hai | Đợt ba | Đi trước đợt ba | Đi sau đợt ba |
+| --- | ---: | ---: | ---: | ---: |
+| Brainrot | 145/148 · 97,97% | 137/148 · 92,57% | 95,95% | 89,19% |
+| Bộ Tộc Mixi | 40/148 · 27,03% | 78/148 · 52,70% | 43,24% | 62,16% |
+| AI & Công Nghệ | 57/148 · 38,51% | 64/148 · 43,24% | 39,19% | 47,30% |
+| F1 | 33/148 · 22,30% | 58/148 · 39,19% | 33,78% | 44,59% |
+| Sinh Viên | 48/148 · 32,43% | 60/148 · 40,54% | 32,43% | 48,65% |
+
+Trong 148 ván Brainrot, Brainrot Hợp Thể được chơi ở 86 ván, Cá Mập ở 66 ván và Khỉ Chuối ở 44 ván. Kiểm tra sau đó ưu tiên dư địa gọi lại cả ba quái giữa các lượt.

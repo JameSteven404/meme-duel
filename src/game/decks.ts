@@ -39,12 +39,43 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['man-hinh-xanh-chet-choc', 'liem'],
+    ['bao-ve-ngay-tan-the-ngay-cang-dien-ro', 'nhung-video-ai-nay-dang-tro-nen-mat-kiem-soat'],
+    ['bao-ve-ngay-tan-the-ngay-cang-dien-ro', 'tha-tim-bang-co-bap'],
+    ['chiec-xe-nay-se-khong-bay-di-dau-ca', 'liem'],
+    ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'liem'],
+    ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ban-tay-sau-ngon'],
+  ],
+  f1: [
+    ['lop-cung', 'bwoah'],
+    ['lop-cung', 'leclerc-khoc-roi-dua-tiep'],
+    ['simply-lovely', 'ghe-phoi-nang-ben-duong-dua'],
+    ['blue-flags', 'honey-badger'],
+  ],
+  mixi: [
+    ['alo-vu-ha-vu', 'toc-truong-like-manh'],
+    ['au-mai-got', 'tuong-the-la-kinh-a'],
+    ['au-mai-got', 'liem'],
+    ['toc-truong-nhay-du', 'liem'],
+    ['refund-top-1-pgi-2018', 'tha-tim-bang-co-bap'],
+    ['toc-truong-tu-ti-voi-hinh-anh', 'toc-truong-say-hi'],
   ],
   pokemon: [
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
     ['metapod-dung-harden', 'tha-tim-bang-co-bap'],
     ['metapod-dung-harden', 'anh-em-oi'],
+  ],
+  'sinh-vien': [
+    ['sinh-vien-nam-cuoi', 'giang-duong'],
+    ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'giang-duong'],
+    ['do-an-10-diem', 'thu-khoa'],
+    ['thac-si-chay-bai-bao', 'bao-ve-do-an'],
+    ['hoc-den-khi-tan-da', 'di-hoc-ho'],
+    ['sinh-vien-nuoi-meo', 'tan-sinh-vien'],
+    ['si-tret', 'co-oi-em-om'],
+    ['luu-ve-may', 'liem'],
+    ['canh-tuong-thuc-te-khi-di-hoc', 'tha-tim-bang-co-bap'],
+    ['tha-de-mo-hoi-roi-tren-sach-con-hon-nuoc-mat-roi-tren-bai-thi', 'liem'],
   ],
   'trieu-dinh': [
     ['ta-on-hoang-thuong', 'thi-chu-ne-ra', 2],
@@ -55,7 +86,16 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   ],
 };
 
+const rankFourSupport = ['gigachad', 'gigachad', 'tong-tai'];
 const sampleExtraDecks: Record<string, string[]> = {
+  'ai-tech': ['biet-tuot', 'biet-tuot', 'may-ve-sau-ngon', 'may-ve-sau-ngon', 'tro-ly-ao', 'tro-ly-ao', ...rankFourSupport],
+  f1: ['drive-to-survive', 'drive-to-survive', 'drive-to-survive', ...rankFourSupport],
+  mixi: [
+    'mod-bo-toc', 'bo-toc-mixigaming', 'bo-toc-mixigaming', 'buoi-live-24-gio', 'buoi-live-24-gio', 'hai-anh-em-com-tam',
+    'hi-anh-em-hen-mai-live', 'hi-anh-em-hen-mai-live', 'mixi-city', 'mixi-city', 'toc-truong', 'toc-truong', ...rankFourSupport,
+  ],
+  'sinh-vien': ['do-an-nhom-mot-nguoi-ganh', 'do-an-nhom-mot-nguoi-ganh', 'hoi-dong-cham-thi', 'hoi-dong-cham-thi',
+    'lop-truong', 'lop-truong', ...rankFourSupport],
   'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on'],
 };
 

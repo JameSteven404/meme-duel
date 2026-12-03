@@ -190,7 +190,7 @@
     "name": "Brainrot Tiến Hoá",
     "kind": "spell",
     "subtype": "continuous",
-    "text": "Quái Fusion Brainrot của bạn +500 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ.",
+    "text": "Quái Fusion Brainrot của bạn +300 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ.",
     "tags": [
       "brainrot"
     ],
@@ -204,7 +204,7 @@
         "modifiers": [
           {
             "stat": "atk",
-            "amount": 500,
+            "amount": 300,
             "filter": {
               "side": "self",
               "zone": "mmz",

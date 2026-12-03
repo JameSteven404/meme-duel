@@ -24,7 +24,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-BR3 | Tric Trac Baraboom | Q `do` | L3 1100/900 | Khi lá này được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: gây 300 sát thương cho đối thủ cho mỗi nguyên liệu khác cùng được xáo vào. | Nhân vật Brainrot tiếng nổ "baraboom" [KĐ] |
 | CE1-BR4 | Udin Din Din Din Dun | Tuner `vat` | L2 500/500 | Khi được triệu hồi: thêm 1 Phép Brainrot từ bộ lên tay. Lá này cũng được tính là quái `do`. | Nhân vật Brainrot lặp âm "din din" [KĐ] |
 | CE1-BR5 | Khoá Căn Cứ | Phép Duy trì | — | Quái Brainrot của bạn không thể bị đối thủ chiếm quyền điều khiển hay trả về tay. 1 lần/lượt: Dung hợp tiếp xúc của bạn được dùng thêm nguyên liệu từ vùng loại bỏ của bạn. | Nút "khoá căn cứ" trong game Brainrot trên Roblox [KĐ] *(MC20 "Trộm Brainrot Về Căn Cứ" ở expansion-27 đã lấy cảnh trộm)* |
-| CE1-BR6 | Brainrot Tiến Hoá | Phép Duy trì | — | Quái Fusion Brainrot của bạn +500 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ. | Video "tiến hoá" nhân vật Brainrot [KĐ] |
+| CE1-BR6 | Brainrot Tiến Hoá | Phép Duy trì | — | Quái Fusion Brainrot của bạn +300 ATK và không bị trả về Extra Deck bởi hiệu ứng của đối thủ. | Video "tiến hoá" nhân vật Brainrot [KĐ] |
 
 ## Mèo Meme (`meo`)
 

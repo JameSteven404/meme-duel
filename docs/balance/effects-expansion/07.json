@@ -47,7 +47,7 @@
     "attribute": "dat",
     "race": "Bộ Tộc",
     "level": 4,
-    "atk": 1700,
+    "atk": 1800,
     "def": 900,
     "tags": [
       "mixi"
@@ -197,7 +197,7 @@
     "attribute": "dat",
     "race": "Bộ Tộc",
     "level": 4,
-    "atk": 1500,
+    "atk": 1800,
     "def": 1300,
     "tags": [
       "mixi"
