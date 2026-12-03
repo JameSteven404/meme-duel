@@ -3047,6 +3047,7 @@
     "level": 4,
     "atk": 1600,
     "def": 1000,
+    "text": "Một lần mỗi lượt theo tên lá, khi lá này bị phá: triệu hồi đặc biệt 1 quái Toang từ 4 sao trở xuống, khác tên lá này, từ mộ của bạn.",
     "tags": [
       "toang",
       "mat-cuoi"
@@ -3058,6 +3059,7 @@
           "event": "destroyed",
           "card": "self"
         },
+        "oncePerTurn": true,
         "actions": [
           {
             "type": "specialSummon",
@@ -3069,7 +3071,7 @@
                 "kind": "monster",
                 "tag": "toang",
                 "levelMax": 4,
-                "notSameName": true
+                "notId": "toi-on"
               },
               "count": 1
             }

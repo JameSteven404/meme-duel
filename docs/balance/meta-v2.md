@@ -513,3 +513,33 @@ Bốn lượt đối chứng cấp 4 dùng cấu hình `3a69c10` hoặc `c1d372d
 | Murica | 34/52 → 31/52 | 3 / 6 |
 
 Lượt đầu Murica thử trả 500 LP cho Kilometer, giảm ATK hồi vào sân của Đừng Gọi Xe Cứu Thương và đổi ba vị trí Main Deck. Kết quả **33/52 → 33/52**. Lượt sau chuyển sang giảm chỉ số trên sân và thu hẹp lượt khống chế của Yeehaw. Test Genshin xác nhận Boo Tao chỉ nhận một phần thưởng khi quái và Token bị phá cùng lượt. Test Murica xác nhận Kilometer chỉ có mục tiêu trên sân của chủ lá.
+
+Mỗi bản `c1d372d` và `a194c56` hoàn tất **5.624/5.624 ván** cấp 4, seed `240001` và 8 ván/cặp. Số hệ trong 45–55% tăng **29 → 30**, độ lệch tuyệt đối trung bình từ 50% giảm **3,45 → 3,13 điểm**, và tỉ lệ thắng đi trước tăng **46,50% → 46,78%**. Ở `a194c56`, KTC Wilson 95% cho đi trước là **[45,48–48,09%]**. Số ván hết bài giảm **15 → 13**. Cả hai lượt có 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Mỗi hệ chơi 296 ván, với bán kính Wilson lớn nhất **±5,66 điểm**.
+
+| Hệ | `c1d372d` | `a194c56` | Đi trước ở `a194c56` | Đi sau ở `a194c56` |
+| --- | ---: | ---: | ---: | ---: |
+| Murica | 59,12% | 56,76% | 54,73% | 58,78% |
+| Genshin | 57,43% | 55,41% | 58,78% | 52,03% |
+| Streamer | 53,72% | 50,34% | 45,27% | 55,41% |
+| HoYoverse | 43,92% | 51,01% | 50,00% | 52,03% |
+| JoJo | 46,62% | 54,73% | 50,68% | 58,78% |
+| Project Sekai | 40,20% | 38,51% | 33,78% | 43,24% |
+| Truyện Tranh Mạng | 42,23% | 43,92% | 33,11% | 54,73% |
+
+Lượt riêng của `c1d372d` hoàn tất **2.464/2.464 ván** cấp 4, seed `240011`, 32 ván cho mỗi cặp có bộ ẩn. Có 3 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. ACN thắng **686/1.248 (54,97%)** [52,20–57,71%], đi trước 47,60% và đi sau 62,34%. Tổng Tài thắng **589/1.248 (47,20%)** [44,44–49,97%], đi trước 42,15% và đi sau 52,24%.
+
+## Task 24 · Chặn vòng lặp Toang và đo lại các bộ đầu, cuối bảng
+
+Ở cặp Liên Minh–Toang, seed ván `3713498305`, Tôi ổn :) tự hồi sinh khi bị Katarina Mains phá trong lượt 5 rồi tiếp tục tấn công và mất 100 LP mỗi lần. Trước khi chỉnh, ván có **323 thao tác**, tối đa **245** trong một lượt. Dùng cùng hai danh sách bài, cùng bot cấp 4, cùng seed và chỉ thay định nghĩa Tôi ổn :), ván có **110 thao tác**, tối đa **17** trong một lượt. Cả hai ván kết thúc bằng LP. Bản sửa loại mọi bản cùng tên khỏi mục tiêu và áp một lần mỗi lượt cho cả tên lá. Test hồi quy kiểm danh sách mục tiêu và lần kích hoạt thứ hai khi hai bản bị phá trong cùng lượt.
+
+Ở `a194c56`, Mèo Meme (41,55%), Project Sekai (38,51%), Truyện Tranh Mạng (43,92%), Ai Hỏi (56,42%), Phong Ấn (55,74%) và Murica (56,76%) nằm ngoài đích. Hai lượt sàng lọc cấp 4 sau dùng cùng thế chia trước và sau, seed `240001`. [Chi tiết điều chỉnh](changelog.md#task-24--hồi-sinh-toang-và-quái-mở-sân)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Mèo Meme | 46/96 → 53/96 | 13 / 6 |
+| Project Sekai | 45/96 → 54/96 | 13 / 4 |
+| Ai Hỏi | 55/96 → 50/96 | 7 / 12 |
+| Murica | 34/52 → 27/52 | 5 / 12 |
+| Phong Ấn | 34/52 → 28/52 | 0 / 6 |
+
+Nhóm 96 ván dùng tám thế chia trên 12 đối thủ. Nhóm 52 ván dùng bốn thế chia trên 13 đối thủ. Hai mức Murica dùng cùng đối thủ và chung mốc trước chỉnh, từ **34/52** xuống **31/52** ở `a194c56` rồi **27/52** với thay đổi mới. Project Sekai thử cả mức tăng Tenma Saki đã có từ `a194c56` cùng thay đổi Rui, Toya và hai vị trí Main Deck. Giải 40 bộ có thể tái dùng hai nhóm thế chia bằng `--include-hidden --seed 240001 --hidden-seed 240011`, với seed riêng áp dụng cho mọi cặp có ACN hoặc Tổng Tài.

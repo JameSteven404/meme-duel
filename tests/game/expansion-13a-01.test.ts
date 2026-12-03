@@ -15,6 +15,24 @@ function finish(s: GameState): GameState {
   return s;
 }
 
+test('Tôi ổn chọn tên khác và chỉ hồi sinh một lần mỗi lượt dù có hai bản', () => {
+  let s = scenario({ db: Object.values(CARD_DB), turn: 2, phase: 'battle',
+    p0: { mmz: [{ id: 'toi-on' }, { id: 'toi-on' }], gy: ['toi-on', 'cham-zn', 'thu-hai'] },
+    p1: { mmz: [{ id: 'vo-tri' }] } });
+  s.battleStep = 'start';
+  const [first, second, target] = [uid(s, 0, 'mmz'), uid(s, 0, 'mmz', 1), uid(s, 1, 'mmz')];
+  const tuner = uid(s, 0, 'gy', 1), other = uid(s, 0, 'gy', 2);
+  s = passAll(act(s, 0, { type: 'attack', attacker: first, target }));
+  expect(s.prompt).toMatchObject({ kind: 'target', options: [tuner, other] });
+  s = finish(pick(s, 0, tuner));
+  expect(s.cards[tuner].zone).toBe('mmz');
+  s = passAll(act(s, 0, { type: 'attack', attacker: second, target }));
+  expect(s.prompt).toBeNull();
+  expect(s.cards[first].zone).toBe('gy');
+  expect(s.cards[second].zone).toBe('gy');
+  expect(s.cards[other].zone).toBe('gy');
+});
+
 test('Brainrot xáo hai nguyên liệu, rồi bốc bài và gây sát thương từ chuỗi trigger', () => {
   const sample = DECKS.find(d => d.id === 'brainrot')!;
   expect(sample.list.extra).toContain('khi-chuoi-sieu-cap');

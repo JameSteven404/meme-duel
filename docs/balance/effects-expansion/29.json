@@ -5,11 +5,11 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1700,
+    "atk": 1600,
     "def": 1000,
     "attribute": "wind",
     "race": "Tự Do",
-    "text": "Khi được triệu hồi thường: thêm 1 Phép/Bẫy murica từ bộ lên tay. Lá này không thể bị chọn làm mục tiêu bởi Phép/Bẫy Duy trì.",
+    "text": "Khi được triệu hồi thường: thêm 1 Phép Murica từ bộ lên tay. Lá này không thể bị chọn làm mục tiêu bởi Phép/Bẫy Duy trì.",
     "tags": [
       "murica"
     ],
@@ -29,14 +29,7 @@
                 "side": "self",
                 "zone": "deck",
                 "tag": "murica",
-                "anyOf": [
-                  {
-                    "kind": "spell"
-                  },
-                  {
-                    "kind": "trap"
-                  }
-                ]
+                "kind": "spell"
               }
             },
             "chooseOnResolve": true

@@ -74,7 +74,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 5 | Mèo Lịch Sự | Q | L3 1000/1500 | Lật: thêm 1 quái Mèo từ bộ lên tay. | Polite Cat [S11] |
 | 6 | Mèo Chuối Khóc | Tuner | L2 600/800 | Khi bị phá: đặt 1 counter Mạng lên 1 quái Mèo của bạn. | Banana cat [S12] |
 | 7 | Mèo Trọc Bingus | Q | L4 1400/1400 | Nếu lá này được dùng làm nguyên liệu Synchro: loại bỏ tạm lá này thay vì gửi xuống mộ. | Bingus [S13] |
-| 8 | Mèo Đẩy Ly Khỏi Bàn | Q | L4 1500/1000 | 1 lần/lượt, loại bỏ tạm lá này (chi phí): gửi 1 lá Phép/Bẫy ngửa trên sân xuống mộ. | Mèo gạt đồ khỏi bàn [KĐ] |
+| 8 | Mèo Đẩy Ly Khỏi Bàn | Q | L4 1700/1000 | 1 lần/lượt, loại bỏ tạm lá này (chi phí): gửi 1 lá Phép/Bẫy ngửa trên sân xuống mộ. | Mèo gạt đồ khỏi bàn [KĐ] |
 | 9 | Mèo Chất Lỏng | Q | L3 900/1600 | Nếu bạn không có lá nào trong vùng Phép/Bẫy: triệu hồi đặc biệt lá này từ tay. | "Mèo là chất lỏng" (mèo nhét vừa mọi vật chứa) [KĐ] |
 | 10 | Mèo Ngồi Lên Laptop | Q | L2 700/700 | Nhanh: khi đối thủ kích hoạt lá hoặc hiệu ứng bốc bài, gửi lá này từ tay hoặc sân xuống mộ; vô hiệu việc bốc đó. Bộ bài chỉ được có tối đa 2 bản lá này. | Mèo nằm lên bàn phím khi chủ làm việc [KĐ] |
 | 11 | Mèo Lắc Đầu Theo Nhạc | Q | L4 1500/1500 | Quái Mèo bạn điều khiển được +200 ATK cho mỗi quái Mèo khác tên trên sân của bạn. | Vibing Cat [S11] |

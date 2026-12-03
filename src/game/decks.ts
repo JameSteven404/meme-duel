@@ -55,6 +55,9 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['ai-muon', 'nhung-do-khong-phai-viec-cua-toi'],
     ['bo-truong-tra-loi', 'muc-ngoi-cua-so'],
     ['hong-bien', 'hoi-lam-the'],
+    ['hoi-gi-noi-nay', 'muc-ngoi-cua-so'],
+    ['khum-quan-tam', 'toi-hoi'],
+    ['hoi-gi-noi-nay', 'meo-cau-co'],
   ],
   'ai-tech': [
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
@@ -164,6 +167,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo', 'meo-den-di-ngang-duong'],
     ['goi-mai-khong-them-quay-lai', 'meo-bi-quat'],
     ['meo-vn', 'pate-thuong'],
+    ['nhat-ki-meo-moc', 'meo-thinh-kinh'],
+    ['trulimero-trulicina', 'meo-xoay-vong-vong'],
+    ['happy-happy-happy', 'meo-lac-dau-theo-nhac'],
+    ['meo-cau-vong-banh-quy', 'meo-tom-cuoi-nham-hiem'],
   ],
   mixi: [
     ['alo-vu-ha-vu', 'toc-truong-like-manh'],
@@ -176,6 +183,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   murica: [
     ['tieng-thet-dai-bang-hoi', 'florida-man'],
     ['don-vi-tu-do', 'storm-area-51-ho-khong-the-can-tat-ca-chung-ta'],
+    ['bua-sang-kieu-my', 'florida-man'],
   ],
   naruto: [
     ['shinra-tensei', 'shannaro'],
@@ -212,6 +220,8 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   sekai: [
     ['kaito-sekai-xu-so-dieu-ky', 'mafuyu-mat-vo-hon'],
     ['rot-combo-o-not-cuoi', 'akito-va-the-mot-sao'],
+    ['wonderhoy', 'toya-mat-full-combo'],
+    ['nene-robo', 'shizuku-lac-duong'],
   ],
   'sinh-vien': [
     ['sinh-vien-nam-cuoi', 'giang-duong'],
@@ -370,7 +380,7 @@ function phongAnDeck(): DeckList {
   // Bốc/tìm mảnh Phong Ấn, giữ sân bằng quái 4 sao và Bẫy trong lúc chờ đủ sáu lá.
   const support: [string, number][] = [
     ['goi-dong-bon', 1], ['tuyet-doi-dien-anh', 1], ['sao-ke', 3], ['den-thoi-do-quen-di', 2],
-    ['popipo', 1], ['meo-bi-quat', 2], ['an-thit-duong-tang-truong-sinh-bat-lao', 2],
+    ['popipo', 1], ['meo-bi-quat', 1], ['popipo', 1], ['an-thit-duong-tang-truong-sinh-bat-lao', 2],
     ['dinh-chieu-2-dieu-thuyen', 3], ['thi-chu-ne-ra', 2],
     ['liem', 3], ['tha-tim-bang-co-bap', 3], ['ta-da-toi', 3], ['gau-meo-rua-keo-bong', 2], ['toi-co-the-lam-ca-ngay', 1],
     ['dua-ti-lam-gi-cang', 2], ['sat-thu-kem-que', 3],

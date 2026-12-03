@@ -45,7 +45,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-usa · Tổng: **27 lá** (22 Main +
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| US1 | 'MURICA | Q `murica` · Gió | L4 1700/1000 | Khi được triệu hồi thường: thêm 1 Phép/Bẫy `murica` từ bộ lên tay. Lá này không thể bị chọn làm mục tiêu bởi Phép/Bẫy Duy trì. | Cách viết chế giễu "America" để chỉ lòng yêu nước thái quá: đại bàng, cờ, pháo hoa [KĐ] |
+| US1 | 'MURICA | Q `murica` · Gió | L4 1600/1000 | Khi được triệu hồi thường: thêm 1 Phép `murica` từ bộ lên tay. Lá này không thể bị chọn làm mục tiêu bởi Phép/Bẫy Duy trì. | Cách viết chế giễu "America" để chỉ lòng yêu nước thái quá: đại bàng, cờ, pháo hoa [KĐ] |
 | US2 | Tiếng Thét Đại Bàng Hói | Q Tuner `murica` · Gió | L3 1200/600 | Tên lá này cũng được tính là "Diều Hâu Đuôi Đỏ". Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái `murica` từ 4 sao trở xuống từ tay. | Tiếng thét "đại bàng" trong phim thực ra là của diều hâu đuôi đỏ [S1] |
 | US3 | Đại Bàng Hói Kêu Thật (Chíp Chíp) | Q `murica` · Gió | L4 800/1600 | Nếu bạn điều khiển "Tiếng Thét Đại Bàng Hói": ATK gốc của lá này thành 2400 ("lồng tiếng lại"). Quái Synchro Gió được triệu hồi bằng lá này làm nguyên liệu +500 ATK. | Đại bàng hói thật kêu chíp chíp, nghe rất "thất vọng" [S1] |
 | US4 | What The Hell Is A Kilometer | Q `murica` · Lửa | L4 1600/1200 | 1 lần/lượt: Đổi Đơn Vị 1 quái ngửa bạn điều khiển. | "What the f*** is a kilometer", meme chống hệ mét của người Mỹ, có bản Team Fortress 2 [K1]. Giữ câu meme, đổi chữ tục thành "hell". |

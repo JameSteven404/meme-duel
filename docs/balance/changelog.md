@@ -471,3 +471,24 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Murica | Tiếng Thét Đại Bàng Hói, Đơn Vị Tự Do 2→1 mỗi lá | Florida Man, Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta 1→2 mỗi lá | Bớt đường đặt thêm quái từ tay và bớt Phép đổi kết quả giao chiến. |
 
 [Các lượt đối chứng với bot Cao Thủ](meta-v2.md#task-24--điều-chỉnh-các-hệ-còn-ngoài-khoảng)
+
+## Task 24 · Hồi sinh Toang và quái mở sân
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Toang | TG-02 Tôi ổn :) | Bộ lọc `notSameName` bị bỏ qua → loại mọi bản cùng tên bằng `notId`, một lần mỗi lượt theo tên | Chặn việc tự hồi sinh và tấn công lại sau mỗi lần bị phá. Giữ đường hồi sinh một quái Toang khác tên. |
+| Murica | US1 'MURICA | 1700 → 1600 ATK, tìm Phép/Bẫy → tìm Phép | Hạ áp lực sau triệu hồi thường và hạ số Bẫy có thể lấy lên tay trực tiếp. |
+| Project Sekai | PJ6 Toya Mất Full Combo | 1500 → 1700 ATK | Có thể đứng sân trước khi mở được chuỗi Combo. |
+| Project Sekai | PJ9 Rui Và Phát Minh Nổ Tung | 1400 → 1600 ATK | Có thêm lựa chọn mở sân trong tay thiếu quái 4 sao. |
+| Mèo Meme và Triều Đình | Mèo Đẩy Ly Khỏi Bàn | 1500 → 1700 ATK | Cho quái có thể gỡ Phép/Bẫy đủ sức tranh sân. |
+| Mèo Meme | CP18 Mèo Tom Cười Nham Hiểm | 1600 → 1750 ATK | Giúp bộ mở được nhịp tấn công trước khi dựa vào hiệu ứng né đòn. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Ai Hỏi | Hỏi gì nói nấy 3→1, Khum quan tâm 3→2 | Mực Ngồi Cửa Sổ 1→2, Tôi hỏi và Mèo Cau Có 0→1 mỗi lá | Giảm số bản Phép cùng chức năng và thêm quái có thể triển khai khi sân trống. |
+| Mèo Meme | Nhật Kí Mèo Mốc, Trulimero Trulicina, Happy Happy Happy và Mèo Cầu Vồng Bánh Quy 1→0 mỗi lá | Mèo Thỉnh Kinh, Mèo Xoay Vòng Vòng, Mèo Lắc Đầu Theo Nhạc và Mèo Tom Cười Nham Hiểm 1→2 mỗi lá | Tăng số quái giữ sân và nguyên liệu Synchro. |
+| Murica | Bữa Sáng Kiểu Mỹ 2→1 | Florida Man 2→3 | Giảm cơ hội rút Phép bốc hai lá và vẫn có quái Murica để mở sân. |
+| Phong Ấn | Mèo Bị Quát 2→1 | PoPiPo 1→2 | Giảm một quái 4 sao dùng cho Xyz, giữ thêm quái chuyển mục tiêu tấn công trong lúc tìm mảnh. |
+| Project Sekai | Wonderhoy!, Nene-Robo 3→2 và 2→1 | Toya Mất Full Combo 2→3, Shizuku Lạc Đường 2→3 | Thêm quái 4 sao vào tay đầu và đường đổi Combo lấy quái. |
+
+[Số đo đối chứng và seed Toang](meta-v2.md#task-24--chặn-vòng-lặp-toang-và-đo-lại-các-bộ-đầu-cuối-bảng)

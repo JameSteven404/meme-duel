@@ -25,7 +25,8 @@ function options() {
   return parseArgs({
     options: {
       level: { type: 'string', default: '3' }, games: { type: 'string', default: '32' },
-      seed: { type: 'string', default: '250001' }, jobs: { type: 'string', default: String(availableParallelism()) },
+      seed: { type: 'string', default: '250001' }, 'hidden-seed': { type: 'string' },
+      jobs: { type: 'string', default: String(availableParallelism()) },
       'max-moves': { type: 'string', default: '2500' },
       cache: { type: 'string', default: join(tmpdir(), 'meme-duel-meta-v2', 'cache') },
       out: { type: 'string' }, decks: { type: 'string' }, focus: { type: 'string' }, lists: { type: 'string' },
@@ -78,7 +79,7 @@ function selectDecks(ids, decks) {
   return picks;
 }
 
-function planPairs(decks, focus, cards, rules, seed, level, maxMoves) {
+function planPairs(decks, focus, cards, rules, seed, level, maxMoves, hidden) {
   // Chỉ cấp 5 lấy mẫu bài ẩn của đối thủ từ các lá ngoài hai bộ đang đấu.
   const catalogue = level === 5 ? hash(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b, 'en'))) : null;
   const digest = deck => hash([deck.list, [...new Set([...deck.list.main, ...deck.list.extra])]
@@ -88,7 +89,8 @@ function planPairs(decks, focus, cards, rules, seed, level, maxMoves) {
   for (const [i, a] of decks.entries()) for (const b of decks.slice(i + 1)) {
     if (focus && !focus.has(a.id) && !focus.has(b.id)) continue;
     const pair = [a.id, b.id];
-    const pairSeed = Number.parseInt(hash([seed, pair]).slice(0, 8), 16);
+    const includesHidden = hidden && pair.some(id => !hidden.publicIds.has(id));
+    const pairSeed = Number.parseInt(hash([includesHidden ? hidden.seed : seed, pair]).slice(0, 8), 16);
     const key = hash([rules, process.version, 'meta-fixtures-v1', pairSeed, level, maxMoves, pair, catalogue,
       versions.get(a.id), versions.get(b.id)]);
     pairs.push({ pair, seed: pairSeed, key, games: [] });
@@ -163,6 +165,7 @@ async function main() {
     console.log('node scripts/bot/meta.mjs --level 3|4|5 --games 32 --seed 250001 [--jobs N] [--out report.json]\n'
       + '  --list | --decks id,id,... | --focus id,id,... | --replay N (hai bộ qua --decks)\n'
       + '  --lists FILE (id bộ → { main, extra }) --include-hidden (giải nội bộ)\n'
+      + '  --hidden-seed N dùng seed riêng cho mọi cặp có bộ ẩn, cần --include-hidden\n'
       + '  --max-moves 2500 --cache THU_MUC --cache-only --revision COMMIT');
     return;
   }
@@ -170,6 +173,8 @@ async function main() {
   const games = integer('games', opt.games, blockSize, 2 ** 32 - blockSize);
   if (games % blockSize) throw new Error('--games phải chia hết cho 4 để cân cả ghế và quyền đi trước.');
   const seed = integer('seed', opt.seed, 0, 2 ** 32 - 1);
+  const hiddenSeed = opt['hidden-seed'] === undefined ? undefined : integer('hidden-seed', opt['hidden-seed'], 0, 2 ** 32 - 1);
+  if (hiddenSeed !== undefined && !opt['include-hidden']) throw new Error('--hidden-seed cần --include-hidden.');
   const workerCount = integer('jobs', opt.jobs, 1, availableParallelism());
   const maxMoves = integer('max-moves', opt['max-moves'], 1);
   try {
@@ -180,7 +185,7 @@ async function main() {
   const directory = await mkdtemp(join(tmpdir(), 'meme-duel-meta-run-'));
   try {
     const bundle = await buildInputs(directory);
-    const { metaInputs, fixtureAt, playMetaGame, summarizeMeta } = await import(bundle);
+    const { DECKS, metaInputs, fixtureAt, playMetaGame, summarizeMeta } = await import(bundle);
     const overrides = opt.lists ? JSON.parse(await readFile(resolve(opt.lists), 'utf8')) : undefined;
     const workerData = { bundle, overrides, includeHidden: opt['include-hidden'] ?? false };
     const inputs = metaInputs(workerData.includeHidden, overrides);
@@ -193,7 +198,8 @@ async function main() {
     }
     const focus = opt.focus && new Set(selectDecks(opt.focus, decks).map(deck => deck.id));
     const rules = await ruleVersion();
-    const pairs = planPairs(decks, focus, inputs.cards, rules, seed, level, maxMoves);
+    const hidden = hiddenSeed === undefined ? undefined : { seed: hiddenSeed, publicIds: new Set(DECKS.map(deck => deck.id)) };
+    const pairs = planPairs(decks, focus, inputs.cards, rules, seed, level, maxMoves, hidden);
     if (opt.replay !== undefined) {
       if (pairs.length !== 1) throw new Error('--replay cần đúng hai bộ qua --decks.');
       const [entry] = pairs;
@@ -245,7 +251,7 @@ async function main() {
       clearInterval(timer);
     }
     const report = {
-      inputs: { revision: opt.revision ?? null, node: process.version, rules, seed, level, games, maxMoves,
+      inputs: { revision: opt.revision ?? null, node: process.version, rules, seed, hiddenSeed, level, games, maxMoves,
         catalogueSize: Object.keys(inputs.cards).length, includeHidden: workerData.includeHidden,
         workers: simulationWorkers, hits, planned: total },
       ...summarizeMeta(decks, pairs.map(({ pair, games }) => ({ pair, games: games.filter(Boolean) }))),
