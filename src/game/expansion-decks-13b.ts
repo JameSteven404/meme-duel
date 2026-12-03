@@ -8,4 +8,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'hallyu', name: 'Hallyu', tag: 'hallyu', supportTags: ['hoi-ae'] },
   { id: 'streamer', name: 'Streamer', tag: 'streamer', supportTags: ['mixi'] },
   { id: 'naruto', name: 'Naruto', tag: 'naruto' },
+  { id: 'ai-tech', name: 'AI & Công Nghệ', tag: 'ai-tech' },
 ];

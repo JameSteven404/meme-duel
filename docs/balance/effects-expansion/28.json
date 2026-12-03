@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "la-mot-mo-hinh-ngon-ngu-lon-toi-khong-the",
+    "name": "Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "Khi được triệu hồi: thêm 1 Phép AI & Công Nghệ từ bộ lên tay.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "spell",
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ban-tay-sau-ngon",
+    "name": "Bàn Tay Sáu Ngón",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "Khi được triệu hồi: Cào dữ liệu 1 lần.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "strawberry-co-may-chu-r",
+    "name": "Strawberry Có Mấy Chữ R?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "[Ảo giác] (1 lần/lượt) Tuyên bố 1 số từ 1 đến 6, rồi đổ xúc xắc. Trùng: bốc 2 lá. Lệch: không có gì xảy ra (\"trả lời: 2\").",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "modes": [
+          {
+            "label": "1",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    1
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "2",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    2
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "3",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    3
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "4",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    4
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "5",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    5
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "label": "6",
+            "actions": [
+              {
+                "type": "dieRoll"
+              },
+              {
+                "type": "draw",
+                "amount": 2,
+                "condition": {
+                  "roll": [
+                    6
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-khong-the-thay-the-nhung-meme-nay",
+    "name": "AI Không Thể Thay Thế Những Meme Này",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1300,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "Khi lá này bị tháo khỏi Mô hình: thêm nó lên tay thay vì gửi xuống mộ (\"không thay được\").",
+    "tags": [
+      "ai-tech"
+    ],
+    "detachedToHand": {
+      "zone": "mmz",
+      "kind": "monster",
+      "monsterType": "xyz",
+      "faceUp": true,
+      "tag": "ai-tech"
+    },
+    "effects": []
+  },
+  {
+    "id": "nhung-video-ai-nay-dang-tro-nen-mat-kiem-soat",
+    "name": "Những Video AI Này Đang Trở Nên Mất Kiểm Soát",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 600,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "[Ảo giác] (1 lần/lượt) Đổ xúc xắc. 1–2: phá lá này. 3–4: bốc 1 lá. 5–6: phá 1 quái của đối thủ.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": [
+                3,
+                4
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "kind": "monster",
+                "zone": "mmz"
+              }
+            },
+            "condition": {
+              "roll": [
+                5,
+                6
+              ]
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "dung-nho-chatgpt-cuu-khoi-ca-map",
+    "name": "Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 1300,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "[Ảo giác] Khi lá này bị chọn làm mục tiêu tấn công: đổ xúc xắc. Lẻ: vô hiệu đòn tấn công đó. Chẵn: bốc 1 lá (\"lời khuyên sai\").",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "negateAttack",
+            "condition": {
+              "roll": [
+                1,
+                3,
+                5
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": [
+                2,
+                4,
+                6
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robot-gia-lap-vo-la-mot-con-ech-phat-no",
+    "name": "Robot Giả Lập Vợ Là Một \"Con Ếch\" Phát Nổ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 600,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "Khi lá này bị phá: mỗi người chơi nhận 500 sát thương. Nếu lá này bị tháo khỏi Mô hình: chỉ đối thủ nhận.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "both"
+          }
+        ],
+        "from": [
+          "gy"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self",
+          "host": {
+            "zone": "mmz",
+            "kind": "monster",
+            "monsterType": "xyz",
+            "faceUp": true,
+            "tag": "ai-tech"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500
+          }
+        ],
+        "from": [
+          "gy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghibli-hoa-moi-thu",
+    "name": "Ghibli Hoá Mọi Thứ",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ kích hoạt được khi bạn điều khiển Mô hình. Cào dữ liệu 2 lần.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vibe-coding",
+    "name": "Vibe Coding",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "[Ảo giác] Chọn 1 Mô hình của bạn, rồi đổ xúc xắc. 1: tháo hết nguyên liệu của nó (\"xoá database production\"). 2–5: gắn lá trên cùng bộ của bạn vào nó. 6: Xyz Summon 1 Mô hình hạng cao hơn, dùng nó làm nguyên liệu (giữ nguyên các nguyên liệu cũ).",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "detachMaterial",
+            "detachAllFromTargets": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "attachMaterial",
+            "attachment": {
+              "topDeck": true
+            },
+            "condition": {
+              "roll": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          {
+            "type": "xyzSummon",
+            "xyz": {
+              "mode": "rankUp",
+              "filter": {
+                "tag": "ai-tech"
+              },
+              "higherRank": true
+            },
+            "condition": {
+              "roll": [
+                6
+              ]
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "monsterType": "xyz",
+            "faceUp": true,
+            "tag": "ai-tech"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "man-hinh-xanh-chet-choc",
+    "name": "Màn Hình Xanh Chết Chóc",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Vô hiệu hiệu ứng của mọi quái ngửa trên sân, cả hai bên, tới hết lượt (\"sập toàn hệ thống\").",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "404-not-found",
+    "name": "404 Not Found",
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt lá hoặc hiệu ứng chọn 1 lá trong mộ làm mục tiêu: vô hiệu việc kích hoạt đó, rồi loại bỏ lá trong mộ đó (\"không tìm thấy trang\").",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "banish",
+            "target": {
+              "select": "chainLinkTargets",
+              "filter": {
+                "zone": "gy"
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "zone": "gy"
+          },
+          "targetCount": {
+            "min": 1,
+            "max": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat",
+    "name": "Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Mô hình của bạn +100 ATK cho mỗi nguyên liệu của chúng. (1 lần/lượt) Khi một lá của đối thủ bị gửi từ sân xuống mộ: Cào dữ liệu 1 lần.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "targetOverlayCount",
+              "value": 100
+            },
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "by": "opponent",
+          "from": [
+            "mmz",
+            "emz",
+            "stz",
+            "field"
+          ]
+        },
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai",
+    "name": "Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái Xyz của đối thủ: chuyển tối đa 2 nguyên liệu của nó sang 1 Mô hình của bạn (\"chấm 0 điểm, thu bài\"). (Sửa theo dedup 112, để khỏi trùng HL18.) Nếu bạn điều khiển lá Sinh Viên: đặt 1 Tín chỉ lên lá đó. Liên kết AI & Công Nghệ × Sinh Viên.",
+    "tags": [
+      "ai-tech",
+      "sinh-vien"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "overlay"
+              },
+              "count": 2,
+              "min": 1
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              },
+              "fromTargetOverlay": true
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "tag": "sinh-vien",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "kind": "monster",
+            "zone": "mmz",
+            "monsterType": "xyz",
+            "faceUp": true,
+            "overlayAtLeast": 1
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay",
+    "name": "Người Việt Và \"Tác Phẩm\" Phim Bằng AI Của Anh Ấy",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Xyz Summon 1 Mô hình, dùng quái trên sân của bạn làm nguyên liệu. Sau đó Cào dữ liệu 1 lần vào Mô hình đó (\"dựng phim từ clip\"). Lượt này Mô hình đó không thể tấn công.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "xyzSummon",
+            "xyz": {
+              "mode": "field",
+              "filter": {
+                "tag": "ai-tech"
+              },
+              "cannotAttack": true
+            }
+          },
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "fromSummoned": true
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bao-ve-ngay-tan-the-ngay-cang-dien-ro",
+    "name": "Bảo Vệ Ngày Tận Thế Ngày Càng Điên Rồ",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mô hình có từ 2 nguyên liệu trở lên không bị phá bởi hiệu ứng của đối thủ.",
+    "tags": [
+      "ai-tech"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "monsterType": "xyz",
+            "faceUp": true,
+            "tag": "ai-tech",
+            "overlayAtLeast": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-choi-minecraft-do-ai-tao-ra",
+    "name": "Tôi Chơi Minecraft Do AI Tạo Ra",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Cào dữ liệu 1 lần. Nếu bạn điều khiển \"Bàn Chế Tạo\" (MC12): đặt thêm 2 Khoáng lên nó. Liên kết AI & Công Nghệ × Minecraft & Roblox.",
+    "tags": [
+      "ai-tech",
+      "khoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            },
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            },
+            "counter": "khoang",
+            "count": 2
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "biet-tuot",
+    "name": "Biết Tuốt",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2300,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "2+ quái 4 sao. (1 lần/lượt) Tháo 1 nguyên liệu: bốc 1 lá; hoặc tháo 2 nguyên liệu: bốc 2 lá.",
+    "tags": [
+      "ai-tech"
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 7
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "biet-tuot-draw",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "biet-tuot-draw",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "may-ve-sau-ngon",
+    "name": "Máy Vẽ Sáu Ngón",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2200,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "2 quái 4 sao. (1 lần/lượt) Tháo 1 nguyên liệu: chọn 1 quái của đối thủ; ATK của lá này thành bằng ATK của quái đó + 100 tới hết lượt.",
+    "tags": [
+      "ai-tech"
+    ],
+    "xyzMaterials": {
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "setStat",
+            "amount": {
+              "per": "targetAtk",
+              "value": 1
+            },
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn",
+            "requiresChosen": true
+          },
+          {
+            "type": "changeStat",
+            "amount": 100,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn",
+            "requiresChosen": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "kind": "monster",
+            "zone": "mmz",
+            "faceUp": true
+          }
+        },
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tro-ly-ao",
+    "name": "Trợ Lý Ảo",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1500,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "2 quái AI & Công Nghệ. (1 lần/lượt) Gắn 1 lá từ mộ của bạn vào 1 Mô hình ở ô lá này trỏ tới.",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "ai-tech"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "ai-tech"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self"
+              }
+            },
+            "chooseOnResolve": true,
+            "attachment": {
+              "host": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true,
+                "tag": "ai-tech",
+                "pointedToBySource": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "monsterType": "xyz",
+              "faceUp": true,
+              "tag": "ai-tech",
+              "pointedToBySource": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  }
+]

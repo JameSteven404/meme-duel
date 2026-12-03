@@ -328,3 +328,18 @@ Giữ giới hạn hai bản Comeback! và điều kiện Daesang chỉ lên t�
 | NR-E5 Thập Vĩ | Ba Vĩ Thú không mang tag Jinchūriki. Cần xác định ngoại lệ cho Thập Vĩ đối với yêu cầu nguyên liệu Jinchūriki của NR17. |
 
 Dùng ATK 2500 cho Nhất Vĩ Shukaku theo phần cân bằng đã áp. Các thuộc tính Naruto, Sasuke, Gaara và Killer B theo mô tả của hệ. Các ninja còn lại giữ Lửa từ danh mục và các Vĩ Thú dùng Lửa, Đất hoặc Nước theo nhân vật tương ứng.
+
+
+### 28 · AI & Công Nghệ (19/26 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| AT4 Bỏ Qua Mọi Chỉ Dẫn Trước Đó | Chọn và tháo nguyên liệu của Xyz khác để trả chi phí có thể được miễn. Cần lá Neuro-sama trong kho game. |
+| AT9 Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả | Hai lá ACN đích danh đang tạm ẩn và chưa dùng được để kiểm tra đường tìm bài. |
+| AT10 Tôi Không Phải Là Người Máy | Đối thủ tuyên bố loại lá trong lúc giải quyết Bẫy, rồi kết quả đoán điều khiển lần phá tiếp theo. |
+| AT13 Đã Thử Tắt Đi Bật Lại Chưa? | Trả quái vừa loại bỏ vào sân ngay và phát lại hiệu ứng triệu hồi của chính quái đó. |
+| AT21 AI Sợ Thì Đi Về | Đặt Điểm lên Xyz đối thủ theo đúng nguyên liệu và điều kiện có quái ACN. Hệ ACN đang tạm ẩn. |
+| AT-E3 Ảo Giác Tự Tin | Cho chọn trả nguyên liệu và đổ lại trong lúc hiệu ứng xúc xắc đang giải quyết. |
+| AT-E4 Siêu Máy Tính Card Đồ Hoạ | Miễn đúng chi phí ở Standby của trang bị Jensen trong khi các lá ACN đang tạm ẩn. |
+
+Ghibli cào hai lần, Tác Phẩm cào một lần và Mô hình được gọi không tấn công trong lượt. Bảo Vệ dùng ngưỡng hai nguyên liệu theo bảng cân bằng đã áp. Vibe Coding dùng quy tắc chồng lên hạng cao hơn khi tung 6. Kho Mô hình hiện tại chưa có đủ đích để đi nhánh này từ mọi hạng.
