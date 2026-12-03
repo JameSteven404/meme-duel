@@ -154,10 +154,9 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
   at.replay = true;
   at.defenders = monsters(s, (1 - s.turnPlayer) as PlayerId).length;
   s.log.push(at.target === null ? `${name(s, at.attacker)} chuyển sang tấn công trực tiếp.` : `${name(s, at.attacker)} chuyển sang tấn công ${name(s, at.target)}.`);
-  // Replay là tuyên bố tấn công lại: hiệu ứng "khi đối thủ tấn công" phản hồi được.
-  const tp = s.turnPlayer;
-  return (s.eventsThisStep = [{ type: 'attackDeclared', player: tp, card: at.attacker, stepStart: true },
-    { type: 'attackTargeted', player: (1 - tp) as PlayerId, card: at.target ?? undefined }]);
+  // Replay chỉ chọn lại mục tiêu của đòn cũ, không mở lại thời điểm tuyên bố tấn công.
+  return (s.eventsThisStep = at.target === null ? []
+    : [{ type: 'attackTargeted', player: (1 - s.turnPlayer) as PlayerId, card: at.target, stepStart: true }]);
 }
 
 function battleDamage(s: GameState, p: PlayerId, n: number): GameEvent[] {

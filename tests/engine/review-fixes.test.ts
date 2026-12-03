@@ -150,7 +150,7 @@ test('LP về 0 giữa chain là thua ngay, link hồi máu bên dưới không 
   expect(s.players[1].lp).toBe(0);
 });
 
-test('replay là tuyên bố tấn công lại: bẫy "khi đối thủ tấn công" kích hoạt được', () => {
+test('B-15 · seed 120069: replay đổi mục tiêu và tiếp tục chiến đấu, không mở lại bẫy tuyên bố tấn công', () => {
   let s = scenario({ turn: 3, phase: 'battle', p0: { mmz: [{ id: 'vo-tri' }] },
     p1: { mmz: [{ id: 'oi-doi-oi' }, { id: 'bao-thu' }],
       stz: [{ id: 'ight-imma-head-out', set: true, setTurn: 2 }, { id: 'ai-muon', set: true, setTurn: 2 }] } });
@@ -162,8 +162,10 @@ test('replay là tuyên bố tấn công lại: bẫy "khi đối thủ tấn c�
   s = pass(s, 0);
   s = pass(s, 1); // P1 chưa dùng ai-muon ở lần tuyên bố đầu
   expect(s.prompt).toMatchObject({ kind: 'replay', player: 0 });
+  const trap = uid(s, 1, 'stz', 1);
   const r = run(s, 0, { type: 'respond', promptId: s.prompt!.id, choice: [b] });
-  expect(r.events.map(e => e.type)).toEqual(['attackDeclared', 'attackTargeted']);
-  expect(r.state.prompt).toMatchObject({ kind: 'priority', player: 1 });
-  expect(canActivate(r.state, 1, uid(r.state, 1, 'stz', 1), 0)).toBe(true);
+  expect(r.events.map(e => e.type)).not.toContain('attackDeclared');
+  expect(r.events).toContainEqual(expect.objectContaining({ type: 'attackTargeted', player: 1, card: b }));
+  expect(r.state.attack).toMatchObject({ target: b, destroyed: [{ uid: b, seq: s.cards[b].moveSeq }] });
+  expect(canActivate(r.state, 1, trap, 0)).toBe(false);
 });
