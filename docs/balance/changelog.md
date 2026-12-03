@@ -164,3 +164,24 @@ Phong Ấn có bộ mẫu đầu tiên. Mỗi số bên dưới là số bản t
 | 2 | Thí Chủ Né Ra, Đùa Tí Làm Gì Căng | Đáp trả lúc bị tấn công hoặc chịu sát thương. |
 | 3 | Liêm, Thả Tim Bằng Cơ Bắp, Ta Đã Tới, Sát Thủ Kem Que | Quái 4 sao giữ sân và làm nguyên liệu Xyz. |
 | 1 | Gigachad, Tổng Tài | Hai quái Xyz hạng 4 cho đường thắng bằng chiến đấu. |
+
+## Task 24 · Triều Đình và Khúc Gỗ Múa Ba Lê
+
+Triều Đình dùng Tạ Ơn Hoàng Thượng với Extra Deck Synchro Mèo. Bộ mẫu cũ có ba Tạ Ơn và Extra Deck trống. [Thử lại trên cùng thế bài](meta-v2.md#task-24--triều-đình-và-giới-hạn-đòn-đánh-của-khúc-gỗ)
+
+| Lá trong bộ mẫu Triều Đình | Bản trước → sau | Lý do |
+| --- | ---: | --- |
+| Tạ Ơn Hoàng Thượng | 3 → 1 | Giữ một lá hồi LP và bốc bài khi đã có Synchro Mèo. |
+| Sao Kê | 3 → 1 | Dành hai vị trí cho nguyên liệu Mèo. |
+| Xoá Ký Ức | 3 → 0 | Dành ba vị trí cho nguyên liệu Synchro 2 và 3 sao. |
+| Kẻ Giả Mạo Chui Ống Thông Gió | 3 → 1 | Giữ một lá đối phó hồi sinh và thêm Phép bảo vệ quái Mèo. |
+| Thí Chủ Né Ra | 0 → 2 | Bảo vệ sân và hỗ trợ điều kiện gọi thêm quái của Mèo Thỉnh Kinh. |
+| Mèo Lịch Sự | 0 → 3 | 3 sao, ghép với Mèo Thỉnh Kinh để gọi Hoàng Thượng. |
+| Mèo "Hả?" | 0 → 2 | Tuner 2 sao cho đường Synchro 5–6 sao. |
+| Hộp Các-tông | 0 → 2 | Bảo vệ quái Mèo cho lượt Synchro sau. |
+| Mèo Xoay Vô Cực | 0 → 2 | Synchro 5 sao từ Tuner 2 sao và quái Mèo 3 sao. |
+| Hoàng Thượng | 0 → 2 | Synchro 6 sao chủ lực, mở Tạ Ơn Hoàng Thượng. |
+| Mèo Chín Mạng | 0 → 1 | Đường Synchro 8 sao khi đã đủ nguyên liệu. |
+| Hội Người Ổn | 0 → 1 | Synchro 6 sao với nguyên liệu linh hoạt. |
+
+- **BR-E2 Khúc Gỗ Múa Ba Lê.** Tung xu sau mọi đòn đánh → tung tối đa một lần/lượt cho mỗi bản. Đòn được cộng từng có thể tự cấp tiếp một đòn sau mặt ngửa kế tiếp. [Chữ hiệu ứng](../cards/expansion-01.md#6-hệ-brainrot--hỗn-loạn-lai-tạp-dung-hợp-tiếp-xúc)

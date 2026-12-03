@@ -59,6 +59,23 @@ test('Hộp Các-tông giữ mèo đến End Phase, rồi lượt sau vẫn dùn
   expect(s.cards[synchro].summonMaterials).toContain(cat);
 });
 
+test('Triều Đình có thể gọi Hoàng Thượng và dùng Tạ Ơn trong bộ mẫu', () => {
+  const { list } = DECKS.find(deck => deck.id === 'trieu-dinh')!;
+  expect(list.main).toEqual(expect.arrayContaining(['meo-thinh-kinh', 'meo-lich-su', 'ta-on-hoang-thuong']));
+  expect(list.extra).toContain('hoang-thuong');
+  let s = scenario({ db: Object.values(CARD_DB), turn: 2, p0: {
+    lp: 6000, hand: ['ta-on-hoang-thuong'], mmz: [{ id: 'meo-thinh-kinh' }, { id: 'meo-lich-su' }],
+    extra: ['hoang-thuong'], deck: ['sao-ke'],
+  } });
+  const spell = uid(s, 0, 'hand');
+  const summon = { type: 'extraSummon', method: 'synchro', uid: uid(s, 0, 'extra') } as const;
+  expect(legalActions(s, 0)).not.toContainEqual({ type: 'activate', uid: spell, effectIndex: 0 });
+  s = finish(act(s, 0, summon));
+  s = finish(act(s, 0, { type: 'activate', uid: spell, effectIndex: 0 }));
+  expect(s.players[0].lp).toBe(7000);
+  expect(s.players[0].hand.map(u => s.cards[u].defId)).toEqual(['sao-ke']);
+});
+
 test('Sinh Viên gọi Thủ Khoa bằng Đi Học Hộ và bốn Tín chỉ ở Giảng Đường', () => {
   const sample = DECKS.find(d => d.id === 'sinh-vien')!;
   expect(sample.list.main).toEqual(expect.arrayContaining(['bao-ve-do-an', 'thu-khoa', 'di-hoc-ho', 'giang-duong']));

@@ -12,7 +12,7 @@
     "tags": [
       "brainrot"
     ],
-    "text": "\"Tung Tung Tung Sahur\" + 1 quái Brainrot. Không bị phá bởi chiến đấu. Sau khi tính sát thương, nếu lá này đã tấn công: tung 1 đồng xu. Ngửa: được tấn công thêm 1 lần.",
+    "text": "\"Tung Tung Tung Sahur\" + 1 quái Brainrot. Không bị phá bởi chiến đấu. 1 lần/lượt cho mỗi bản: sau khi tính sát thương của đòn tấn công do lá này thực hiện, tung 1 đồng xu. Ngửa: được tấn công thêm 1 lần.",
     "fusionMaterials": [
       {
         "id": "tung-tung-tung-sahur"
@@ -32,6 +32,7 @@
       },
       {
         "type": "trigger",
+        "oncePerTurn": "card",
         "damageStepTrigger": {
           "at": "afterCalc",
           "sourceRole": "attacker"

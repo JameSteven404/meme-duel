@@ -12,7 +12,7 @@ node scripts/bot/meta.mjs --level 5 --games 32 --seed 250001 --out meta-5.json
 
 - Mỗi cặp bộ khác nhau gặp nhau một lượt giải. Số ván mỗi cặp chia hết cho 4 để đổi đủ ghế và quyền đi trước. Bốn ván dùng bốn seed riêng. Với 37 bộ và 32 ván/cặp, mỗi hệ có 1.152 ván trước khi trừ lỗi. Ở tỉ lệ gần 50%, khoảng Wilson 95% rộng khoảng ±2,9 điểm phần trăm.
 - Số worker mặc định bằng số luồng CPU hệ điều hành cấp. Tiến trình chạy dưới mức ưu tiên thường. Bot dùng ngân sách theo số bước để seed cho kết quả lặp lại. Giới hạn mặc định là 2.500 nước mỗi ván.
-- Bộ đệm trong thư mục tạm lưu từng nhóm 4 ván. Dùng cùng `--cache`, cấp bot và seed khi chạy lại. Ở cấp 3, khi đổi lá hoặc bộ mẫu, các cặp liên quan được đo lại. Đổi luật hoặc bot làm mới toàn bộ lượt đo. Cấp 5 lấy mẫu bài ẩn từ kho công khai, nên thay định nghĩa lá nào trong kho cũng làm mới lượt đo cấp 5.
+- Bộ đệm trong thư mục tạm lưu từng nhóm 4 ván. Dùng cùng `--cache`, cấp bot và seed khi chạy lại. Ở cấp 3 và 4, khi đổi lá hoặc bộ mẫu, các cặp liên quan được đo lại. Đổi luật hoặc bot làm mới toàn bộ lượt đo. Cấp 5 lấy mẫu bài ẩn từ kho đang đo, nên thay định nghĩa lá nào trong kho cũng làm mới lượt đo cấp 5.
 - `--focus pokemon,brainrot` lấy các cặp có ít nhất một trong hai hệ. `--decks pokemon,brainrot` chỉ lấy cặp đó. Thêm `--replay 0` để tái hiện ván số 0 với cùng cấp, seed và giới hạn nước. `--cache-only` tổng hợp nhóm đã lưu trong khi lượt giải đang chạy.
 - Sau task 23, giải công khai có 38 bộ mẫu, gồm bộ **Phong Ấn** với sáu mảnh giới hạn một bản. `--level 4` dùng bot Cao Thủ. `--include-hidden` đưa hai bộ **Tổng Tài** và **ACN** vào giải nội bộ. `--lists FILE` nhận object JSON dạng `{ "pokemon": { "main": [...], "extra": [...] } }` để thử thay bộ trên cùng seed. Danh sách thay thế qua luật kiểm bộ của engine.
 - Tỉ lệ thắng tính trên ván kết thúc, kể cả hoà. Ván lỗi và ván chạm giới hạn được đếm riêng. Tỉ lệ theo hệ, cặp, quyền đi trước và theo lá dùng khoảng Wilson 95%. Độ dài trung bình theo lượt hoặc nước dùng khoảng 95% dựa trên sai số chuẩn.
@@ -175,3 +175,59 @@ Nguồn `176eba5`, mã luật `a107faa60792`, Node `26.12.1` và seed `240001`. 
 | Ai Hỏi | 90/432 | 20,83% [17,27–24,91%] | 21,30% | 20,37% |
 | Bộ Tộc Mixi | 79/432 | 18,29% [14,93–22,21%] | 17,59% | 18,98% |
 | Sinh Viên | 72/432 | 16,67% [13,45–20,47%] | 16,67% | 16,67% |
+
+## Task 24 · Triều Đình và giới hạn đòn đánh của Khúc Gỗ
+
+Xem lại ba ván đứng thế trận dài nhất của mốc cấp 3. Chicken Gang–Ngọt (seed `3966102849`), Chicken Gang–Triều Đình (`281312998`) và Sekai–Triều Đình (`3032898152`) đều còn chuyển pha và rút bài. Ba ván kết thúc do hết bài ở lượt 68, 69 và 66. Lượt dài nhất trong từng ván lần lượt có 21, 16 và 14 nước.
+
+Triều Đình dùng 9 vị trí Main Deck để mở đường Synchro Mèo và giữ một bản Tạ Ơn Hoàng Thượng. Trong 180 thế bài cấp 3 đối chiếu theo cặp, bộ cũ thắng **86/180** (47,78%) và bộ sửa thắng **99/180** (55,00%). Dùng 15 đối thủ, 12 ván/cặp, seed gốc `241131` và cùng thứ tự ghế cho hai cấu hình. Kết quả sàng lọc gồm 39 ván đổi từ thua sang thắng và 26 ván đổi chiều ngược lại. [Số bản và lý do theo lá](changelog.md#task-24--triều-đình-và-khúc-gỗ-múa-ba-lê)
+
+Trong bài kiểm riêng, seed `0` cho hai mặt ngửa đầu tiên. Trước chỉnh, đòn thứ hai của Khúc Gỗ lại tung xu và mở đòn thứ ba. Sau chỉnh, hiệu ứng chỉ tung một lần trong lượt của mỗi bản Khúc Gỗ. Đòn thứ hai vẫn thực hiện được khi lần tung đầu ra ngửa.
+
+### Vòng tròn bot Cao Thủ · cấp 4
+
+Đo trước từ `a6bc2ad` và đo lại sau hai thay đổi ở trên. Node `26.12.1`, luật `75cb23e5148d`, seed `240001`. Mỗi lượt hoàn tất **2.812/2.812 ván** giữa 38 bộ, 4 ván/cặp. Mỗi hệ có 148 ván, 74 ván mỗi quyền đi. Sai số Wilson lớn nhất khoảng ±8 điểm phần trăm theo hệ.
+
+- Triều Đình tăng **21/148 → 45/148**. Brainrot vẫn thắng **145/148**. Cả hai lượt có 8/38 bộ trong khoảng 45–55%.
+- Đi trước thắng **46,91%** [45,07–48,75%] ở cả hai lượt. Sau chỉnh có 11 ván hết bài, 0 hòa, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1.
+
+| Hệ | Trước | Thắng / ván sau | Sau [KTC 95%] | Đi trước sau chỉnh | Đi sau sau chỉnh |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Brainrot | 97,97% | 145/148 | 97,97% [94,21–99,31%] | 97,30% | 98,65% |
+| Ai Hỏi | 76,35% | 113/148 | 76,35% [68,89–82,48%] | 75,68% | 77,03% |
+| Toang | 75,00% | 111/148 | 75,00% [67,45–81,28%] | 70,27% | 79,73% |
+| Hội Anh Em | 72,30% | 107/148 | 72,30% [64,59–78,87%] | 72,97% | 71,62% |
+| Đấu Đồ | 71,62% | 106/148 | 71,62% [63,88–78,27%] | 68,92% | 74,32% |
+| Murica | 70,95% | 106/148 | 71,62% [63,88–78,27%] | 68,92% | 74,32% |
+| Chicken Gang | 68,24% | 101/148 | 68,24% [60,36–75,20%] | 63,51% | 72,97% |
+| Wrapped | 68,24% | 101/148 | 68,24% [60,36–75,20%] | 64,86% | 71,62% |
+| Lật Kèo | 66,89% | 99/148 | 66,89% [58,97–73,96%] | 62,16% | 71,62% |
+| Streamer | 64,19% | 95/148 | 64,19% [56,20–71,46%] | 54,05% | 74,32% |
+| Genshin | 60,81% | 90/148 | 60,81% [52,77–68,31%] | 55,41% | 66,22% |
+| Cà Khịa | 57,43% | 84/148 | 56,76% [48,70–64,47%] | 47,30% | 66,22% |
+| Liên Minh | 57,43% | 84/148 | 56,76% [48,70–64,47%] | 52,70% | 60,81% |
+| Bóng Đá Việt | 55,41% | 81/148 | 54,73% [46,69–62,53%] | 51,35% | 58,11% |
+| Project Sekai | 52,03% | 76/148 | 51,35% [43,37–59,27%] | 44,59% | 58,11% |
+| JoJo | 50,68% | 75/148 | 50,68% [42,71–58,61%] | 48,65% | 52,70% |
+| One Piece | 51,35% | 75/148 | 50,68% [42,71–58,61%] | 51,35% | 50,00% |
+| Hallyu | 50,68% | 74/148 | 50,00% [42,05–57,95%] | 47,30% | 52,70% |
+| Phong Ấn | 48,65% | 72/148 | 48,65% [40,73–56,63%] | 43,24% | 54,05% |
+| Túi Thần Kỳ | 46,62% | 68/148 | 45,95% [38,12–53,98%] | 37,84% | 54,05% |
+| Ngọt | 45,95% | 67/148 | 45,27% [37,47–53,31%] | 45,95% | 44,59% |
+| Lướt Reels | 45,95% | 66/148 | 44,59% [36,82–52,64%] | 41,89% | 47,30% |
+| HoYoverse | 41,89% | 61/148 | 41,22% [33,61–49,27%] | 40,54% | 41,89% |
+| Minecraft & Roblox | 41,89% | 60/148 | 40,54% [32,97–48,59%] | 37,84% | 43,24% |
+| Mèo Meme | 41,89% | 60/148 | 40,54% [32,97–48,59%] | 40,54% | 40,54% |
+| Pokémon | 40,54% | 60/148 | 40,54% [32,97–48,59%] | 35,14% | 45,95% |
+| CS | 41,22% | 59/148 | 39,86% [32,33–47,91%] | 36,49% | 43,24% |
+| AI & Công Nghệ | 39,19% | 57/148 | 38,51% [31,06–46,55%] | 37,84% | 39,19% |
+| Chiikawa | 38,51% | 57/148 | 38,51% [31,06–46,55%] | 40,54% | 36,49% |
+| VTuber | 38,51% | 56/148 | 37,84% [30,43–45,87%] | 32,43% | 43,24% |
+| Naruto | 33,11% | 49/148 | 33,11% [26,04–41,03%] | 33,78% | 32,43% |
+| Sinh Viên | 33,11% | 48/148 | 32,43% [25,42–40,34%] | 28,38% | 36,49% |
+| 500BRO | 31,08% | 45/148 | 30,41% [23,57–38,23%] | 36,49% | 24,32% |
+| Triều Đình | 14,19% | 45/148 | 30,41% [23,57–38,23%] | 27,03% | 33,78% |
+| Vocaloid | 31,08% | 45/148 | 30,41% [23,57–38,23%] | 27,03% | 33,78% |
+| Truyện Tranh Mạng | 28,38% | 41/148 | 27,70% [21,13–35,41%] | 18,92% | 36,49% |
+| Bộ Tộc Mixi | 27,03% | 40/148 | 27,03% [20,52–34,70%] | 18,92% | 35,14% |
+| F1 | 23,65% | 33/148 | 22,30% [16,34–29,66%] | 24,32% | 20,27% |

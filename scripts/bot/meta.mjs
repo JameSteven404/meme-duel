@@ -79,7 +79,8 @@ function selectDecks(ids, decks) {
 }
 
 function planPairs(decks, focus, cards, rules, seed, level, maxMoves) {
-  const catalogue = level >= 4 ? hash(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b, 'en'))) : null;
+  // Chỉ cấp 5 lấy mẫu bài ẩn của đối thủ từ các lá ngoài hai bộ đang đấu.
+  const catalogue = level === 5 ? hash(Object.entries(cards).sort(([a], [b]) => a.localeCompare(b, 'en'))) : null;
   const digest = deck => hash([deck.list, [...new Set([...deck.list.main, ...deck.list.extra])]
     .map(id => [id, cards[id]])]);
   const versions = new Map(decks.map(deck => [deck.id, digest(deck)]));

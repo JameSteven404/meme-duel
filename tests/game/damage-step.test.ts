@@ -36,6 +36,20 @@ test('Zoro Ngủ Trưa chỉ đổi thế và tăng ATK khi Damage Step kết th
   expect(currentAtk(s,zoro)).toBe(2100);
 });
 
+test('Khúc Gỗ Múa Ba Lê chỉ tung xu một lần dù đã nhận thêm một đòn đánh', () => {
+  let s = scenario({ db: library, turn: 2, p0: { mmz: [{ id: 'khuc-go-mua-ba-le' }] } });
+  // Seed 0 cho hai lần tung đầu đều ngửa.
+  s.rng = 0;
+  const strike = { type: 'attack', attacker: uid(s, 0, 'mmz'), target: null } as const;
+  s = battle(s);
+  s = passAll(act(s, 0, strike));
+  expect(legalActions(s, 0)).toContainEqual(strike);
+  s = passAll(act(s, 0, strike));
+  expect(s.players[1].lp).toBe(3000);
+  expect(s.log.filter(line => line.startsWith('Tung đồng xu:'))).toHaveLength(1);
+  expect(legalActions(s, 0)).not.toContainEqual(strike);
+});
+
 test('Xô Nước Thả cho phản hồi trước khi nhận sát thương rồi Đào đúng một lần', () => {
   let s=scenario({db:library,turn:2,p0:{mmz:[{id:'vo-tri'}]},
     p1:{field:'ban-che-tao',stz:[{id:'xo-nuoc-tha',set:true,setTurn:1}]}});

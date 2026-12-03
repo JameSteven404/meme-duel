@@ -34,7 +34,7 @@ export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...visible]
 const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 
 /** Đổi một vài vị trí trong bộ mẫu để quái chủ lực có thêm đường lên sân. */
-const sampleMainSwaps: Record<string, [string, string][]> = {
+const sampleMainSwaps: Record<string, [from: string, to: string, count?: number][]> = {
   'ai-tech': [
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
@@ -46,6 +46,17 @@ const sampleMainSwaps: Record<string, [string, string][]> = {
     ['metapod-dung-harden', 'tha-tim-bang-co-bap'],
     ['metapod-dung-harden', 'anh-em-oi'],
   ],
+  'trieu-dinh': [
+    ['ta-on-hoang-thuong', 'thi-chu-ne-ra', 2],
+    ['sao-ke', 'meo-lich-su', 2],
+    ['xoa-ky-uc', 'meo-lich-su'],
+    ['xoa-ky-uc', 'meo-ha', 2],
+    ['ke-gia-mao-chui-ong-thong-gio', 'hop-cac-tong', 2],
+  ],
+};
+
+const sampleExtraDecks: Record<string, string[]> = {
+  'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on'],
 };
 
 /** 40 lá: lấy lá của hệ trước, bù bằng Trung Lập và các hệ hỗ trợ của bộ mẫu. Extra Deck lấy quái cùng hệ. */
@@ -61,17 +72,20 @@ function build(tag: string, variety = false, supportTags: string[] = [], db = CA
     : cards.flatMap(copies);
   const filler = [...new Set(['trung-lap', ...supportTags].flatMap(of))].filter(c => !c.tags.includes(tag));
   const main = [...withCopies(themedMain), ...filler.flatMap(copies)].slice(0, 40);
-  for (const [from, to] of sampleMainSwaps[tag] ?? []) {
-    const index = main.lastIndexOf(from);
+  for (const [from, to, count = 1] of sampleMainSwaps[tag] ?? []) {
     const card = db[to];
-    if (index >= 0 && card && !isExtraDeckMonster(card) && main.filter(id => id === to).length < (card.limit ?? 3)) {
+    if (!card || isExtraDeckMonster(card)) continue;
+    const room = (card.limit ?? 3) - main.filter(id => id === to).length;
+    for (let n = 0; n < Math.min(count, room); n++) {
+      const index = main.lastIndexOf(from);
+      if (index < 0) break;
       main[index] = to;
     }
   }
   const extraCandidates = withCopies(themedExtra);
   const extra = extraCandidates.filter((id, index) =>
     tag !== 'hoi-ae' || id !== 'dong-nhu-kien' || index === extraCandidates.indexOf(id)).slice(0, 15);
-  return { main, extra };
+  return { main, extra: sampleExtraDecks[tag] ?? extra };
 }
 
 export interface SampleDeck { id: string; name: string; tag: string; list: DeckList }
