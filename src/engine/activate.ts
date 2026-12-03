@@ -1,11 +1,12 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { canPayLp, currentLevel, hasStatic, graveEffectsBlocked } from './continuous';
+import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
 import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions, targetCapacity } from './effects/filter';
+import { canUseMaterial } from './materials';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
@@ -36,6 +37,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.formerController && (e.formerController === undefined || (e.formerController === p) !== (w.formerController === 'self'))) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.respondingToSelf && s.chain.at(-2)?.controller !== p) return false;
   if (w.flipMethod !== undefined && w.flipMethod !== e.flipMethod) return false;
@@ -126,11 +128,13 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec & { tribute?
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
   return candidates(s, p, t.filter ?? {}, uid, forSummon, forCost)
     .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u))
-      && (!t.tribute || (!defOf(s, u).cannotBeTributed && ['mmz', 'emz'].includes(s.cards[u].zone))));
+      && (!t.tribute || (canUseMaterial(s, u, 'tribute') && ['mmz', 'emz'].includes(s.cards[u].zone))));
 }
 
 function legalEffectTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
+  if (acts.some(a => a.type === 'banish' && !a.condition && (!a.target || a.target.select === 'chosen')))
+    options = options.filter(u => canBanish(s, p, u));
   const spec = acts.find(a => a.type === 'xyzSummon' && !a.condition)?.xyz;
   if (spec?.mode === 'rankUp') return options.filter(u => xyzEffectOptions(s, p, spec, uid, u).length > 0);
   const search = acts.find(a => a.type === 'search' && a.sameLevelAsChosen);

@@ -2,7 +2,8 @@ import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
+import { canUseMaterial, restrictMaterials } from '../materials';
+import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -79,6 +80,8 @@ function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent
 
 function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   const spec = a.target;
+  if (a.returnPriorBanished) return (s.resolving?.previousActionEvents ?? [])
+    .flatMap(e => e.type === 'banished' && e.card !== undefined && s.cards[e.card]?.zone === 'banished' ? [e.card] : []);
   if (a.negatedBattleTargets) {
     const negated = s.resolving?.previousActionEvents?.find(e => e.type === 'attackNegated');
     return [negated?.card, negated?.battleOpponent].filter((uid): uid is number => uid !== undefined && !!s.cards[uid]);
@@ -167,10 +170,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     if (targets === undefined) {
       const overlay = attachment?.fromTargetOverlay && pickedOnActivation !== undefined ? s.cards[pickedOnActivation].overlay : [];
       const reference = a.sameLevelAsChosen ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]) : undefined;
-      const level = reference === undefined ? null : currentLevel(s, reference);
+      const bounce = a.matchReturnedLevel ? s.resolving.previousActionEvents?.find(e => e.type === 'addedToHand'
+        && e.card !== undefined && e.amount !== undefined) : undefined;
+      const level = bounce?.amount ?? (reference === undefined ? null : currentLevel(s, reference));
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
         .filter(u => (!attachment?.fromTargetOverlay || overlay.includes(u))
-          && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level)));
+          && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level))
+          && (!a.matchReturnedLevel || (u !== bounce?.card && level !== null && currentLevel(s, u) === level)));
       const requested = spec.count ?? 1;
       const room = a.type === 'specialSummon' && options.every(u => s.cards[u].zone !== 'extra')
         ? openMmz(s, ctx.controller).length : Infinity;
@@ -446,7 +452,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const shuffled = new Set<PlayerId>();
       for (const u of targets) {
         const c = s.cards[u];
-        if (c.zone === 'gy' || (a.tribute && ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).cannotBeTributed))) continue;
+        if (c.zone === 'gy' || (a.tribute && ((c.zone !== 'mmz' && c.zone !== 'emz') || !canUseMaterial(s, u, 'tribute')))) continue;
         if (a.tribute) events.push({ type: 'usedAsTribute', player: ctx.controller, card: u,
           from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
         if (a.target?.select === 'chosen' && c.zone === 'deck') shuffled.add(c.owner);
@@ -457,14 +463,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'banish':
       for (const u of targets) {
+        if (!canBanish(s, ctx.controller, u)) continue;
         const { zone: from, controller } = s.cards[u];
         if (from === 'banished') continue;
         events.push(...moveCard(s, u, 'banished', { faceUp: true }));
-        if (s.cards[u]?.zone === 'banished') events.push({ type: 'banished', player: controller, card: u, from });
+        if (s.cards[u]?.zone === 'banished') events.push({ type: 'banished', player: controller, card: u, from, source: ctx.source });
       }
       break;
     case 'banishTemporary':
-      for (const u of targets) events.push(...banishForReturn(s, u, ctx.controller, a.returnAt));
+      for (const u of targets) {
+        const perspective = a.returnStandbySide === 'self' ? (1 - ctx.controller) as PlayerId : ctx.controller;
+        const reward = a.onReturn && { controller: ctx.controller, source: ctx.source, action: a.onReturn };
+        events.push(...banishForReturn(s, u, perspective, a.returnAt, reward).map(event => ({ ...event, source: ctx.source })));
+      }
       break;
     case 'returnBanishedNow':
       for (const u of targets) events.push(...returnBanished(s, u));
@@ -476,8 +487,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const d = defOf(s, u);
         const to: Zone = isExtraDeckMonster(d) ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
         if (to === 'extra' && s.cards[u].controller !== ctx.controller && hasStatic(s, u, 'cannotReturnToExtraByOpponent')) continue;
-        const { owner, zone: from } = s.cards[u];
-        events.push(...moveCard(s, u, to));
+        const { owner, zone: from, controller: formerController } = s.cards[u];
+        const level = a.matchReturnedLevel ? currentLevel(s, u) : null;
+        const moved = moveCard(s, u, to);
+        events.push(...moved.map(e => e.type === 'addedToHand' ? { ...e, formerController, ...(level !== null && { amount: level }) } : e));
         if (to === 'deck' && s.cards[u]?.zone === 'deck') {
           shuffled.add(owner);
           events.push({ type: 'returnedToDeck', player: owner, card: u, from });
@@ -596,13 +609,17 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         else if (openMmz(s, own).length)
           events.push(...moveCard(s, u, 'mmz', { controller: own, faceUp: c.faceUp, position: c.position }));
         else continue;
-        c.controlUntil = untilTurn === null ? null : { turn: untilTurn, to: prev };
+        c.controlUntil = untilTurn === null ? null : { turn: untilTurn, to: prev,
+          endPhase: a.control?.returnAtEnd, cannotAttack: a.control?.cannotAttack, materialUses: a.control?.materialUses };
         if (a.control) {
           c.controlledByEffect = s.cards[ctx.source] ? defOf(s, ctx.source).id : undefined;
           c.controlEffectPlayer = own;
           if (a.control.grantTag) c.gainedTags = [...new Set([...(c.gainedTags ?? []), a.control.grantTag])];
-          events.push({ type: 'controlChanged', player: own, card: u, source: ctx.source });
         }
+        events.push({ type: 'controlChanged', player: own, formerController: prev, card: u, source: ctx.source });
+        if (a.control?.loseOpponentLpFromAtk) events.push(...runAction(s, ctx, {
+          type: 'loseLP', side: 'opponent', amount: Math.ceil(currentAtk(s, u) * a.control.loseOpponentLpFromAtk),
+        }));
         s.log.push(`${who(own)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
       }
       break;
@@ -622,6 +639,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           const def = defOf(s, u);
           if (!s.cards[u].faceUp || levelOf(def) === null || (def.ignoresLevelChanges && !isNegated(s, u))) continue;
         }
+        if (a.materialRestriction) restrictMaterials(s, u, a.materialRestriction);
         const mods = s.cards[u].mods;
         const prior = a.statGainCap === undefined ? 0 : mods
           .filter(m => m.stat === stat && m.source === ctx.source && m.mode === mode && m.untilTurn === untilTurn)

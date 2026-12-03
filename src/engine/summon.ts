@@ -1,4 +1,5 @@
 import type { ActionDef, CardDef, SpecialSummonMethod } from '../cards/schema';
+import { canUseMaterial } from './materials';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { canPayLp, hasStatic, liveContinuous } from './continuous';
@@ -27,7 +28,7 @@ function counterTributeCost(def: CardDef): ActionDef | undefined {
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
   if (tributes.some(u => {
     const material = defOf(s, u);
-    return material.cannotBeTributed || material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
+    return !canUseMaterial(s, u, 'tribute') || material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
   })) return false;
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
   const alternative = defOf(s, uid).noTributeWhen;

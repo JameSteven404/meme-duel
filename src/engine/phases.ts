@@ -22,7 +22,7 @@ export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'> &
 export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
-    const due = [...returnDueBanished(s, 'end'), ...runDueActions(s, 'end')];
+    const due = [...returnDueBanished(s, 'end'), ...runDueActions(s, 'end'), ...returnDueControl(s, true)];
     if (due.length) return due;
     const hand = s.players[tp].hand;
     if (hand.length > 6) {
@@ -60,9 +60,23 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
       setPlayerLp(s, tp, Math.max(0, pl.lp - loss));
       s.log.push(`Người chơi ${tp + 1} mất ${loss} LP do counter cuối lượt.`);
     }
-    return [...returning, ...runDueActions(s, 'end'), { type: 'endPhase', player: tp }];
+    return [...returning, ...runDueActions(s, 'end'), ...returnDueControl(s, true), { type: 'endPhase', player: tp }];
   }
   return [];
+}
+
+function returnDueControl(s: GameState, enteringEnd: boolean): GameEvent[] {
+  const events: GameEvent[] = [];
+  for (const card of Object.values(s.cards)) {
+    const back = card.controlUntil;
+    if (!back || (enteringEnd ? !back.endPhase || back.turn > s.turn : back.turn >= s.turn)) continue;
+    card.controlUntil = null;
+    if (card.zone === 'emz') card.controller = back.to;
+    else if (card.zone === 'mmz') events.push(...(openMmz(s, back.to).length
+      ? moveCard(s, card.uid, 'mmz', { controller: back.to, faceUp: card.faceUp, position: card.position })
+      : moveCard(s, card.uid, 'gy')));
+  }
+  return events;
 }
 
 function startTurn(s: GameState): GameEvent[] {
@@ -87,22 +101,13 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.continuousDamageUses;
     if (pl.damageRules) pl.damageRules = pl.damageRules.filter(entry => entry.untilTurn >= s.turn);
   }
-  const events: GameEvent[] = [];
   for (const c of Object.values(s.cards)) {
     c.attacksThisTurn = 0;
     delete c.attackedTargets;
     if (c.attackRules) c.attackRules = c.attackRules.filter(entry => entry.untilTurn === null || entry.untilTurn >= s.turn);
     c.mods = c.mods.filter(m => m.untilTurn === null || m.untilTurn >= s.turn);
-    const back = c.controlUntil;
-    if (back && back.turn < s.turn) {
-      c.controlUntil = null;
-      // Trả quyền điều khiển; bên kia hết ô quái thì lá vào mộ.
-      if (c.zone === 'emz') { c.controller = back.to; continue; } // EMZ: trả quyền tại chỗ
-      events.push(...(openMmz(s, back.to).length
-        ? moveCard(s, c.uid, 'mmz', { controller: back.to, faceUp: c.faceUp, position: c.position })
-        : moveCard(s, c.uid, 'gy')));
-    }
+
   }
   s.log.push(`Lượt ${s.turn}: Người chơi ${s.turnPlayer + 1}.`);
-  return [...events, ...enter(s, 'draw')];
+  return [...returnDueControl(s, false), ...enter(s, 'draw')];
 }

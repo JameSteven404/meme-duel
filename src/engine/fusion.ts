@@ -5,6 +5,7 @@ import type { EffectCtx } from './effects/actions';
 import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, hasName, matches, shareLevel } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
+import { canUseMaterial } from './materials';
 import { extraZones } from './link';
 import { inPendulumZone } from './pendulum';
 import { shuffle } from './rng';
@@ -89,7 +90,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     const zones = spec.materialZones ?? recipe?.materialZones ?? (contact ? ON_FIELD : ['hand', ...ON_FIELD]);
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));
     if (!slots.length) return [];
-    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && !defOf(s, c.uid).cannotBeMaterial?.includes('fusion')
+    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && canUseMaterial(s, c.uid, 'fusion')
       && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
         || (recipe?.pendulumZones && inPendulumZone(s, c.uid))
         || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))

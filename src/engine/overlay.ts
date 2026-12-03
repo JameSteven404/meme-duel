@@ -1,4 +1,5 @@
 import type { CardDef } from '../cards/schema';
+import { canUseMaterial } from './materials';
 import { defOf, matches } from './effects/filter';
 import type { GameEvent, GameState } from './types';
 import { moveCard } from './zones';
@@ -13,7 +14,7 @@ export const hostOf = (s: GameState, uid: number): number | undefined =>
 
 export function canUseXyzMaterial(s: GameState, xyzUid: number, uid: number): boolean {
   const def = defOf(s, uid);
-  if (def.cannotBeMaterial?.includes('xyz')) return false;
+  if (!canUseMaterial(s, uid, 'xyz')) return false;
   const rule = def.xyzMaterialOnlyFor;
   return rule ? defOf(s, xyzUid).monsterType === 'xyz' && matches(s, s.cards[uid].controller, xyzUid, rule, uid) : !s.cards[uid].token;
 }

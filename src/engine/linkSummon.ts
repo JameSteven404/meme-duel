@@ -1,3 +1,4 @@
+import { canUseMaterial } from './materials';
 import { defOf, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
@@ -29,7 +30,7 @@ const tagsDistinct = (s: GameState, set: number[]): boolean => {
  */
 export function linkOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
   const field = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial
-    && !defOf(s, u).cannotBeMaterial?.includes('link'));
+    && canUseMaterial(s, u, 'link'));
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const lm = def.linkMaterials;

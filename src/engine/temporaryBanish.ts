@@ -1,11 +1,13 @@
 import type { ActionDef } from '../cards/schema';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { moveCard, openMmz } from './zones';
+import { runAction } from './effects/actions';
 import { defOf } from './effects/filter';
 import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 
 /** Luật Mèo của Meme Duel: trở về với cùng thế và tính như vừa được Triệu hồi Đặc biệt. */
-export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: ActionDef['returnAt']): GameEvent[] {
+export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: ActionDef['returnAt'],
+  reward?: NonNullable<import('./types').CardInst['temporaryBanish']>['reward']): GameEvent[] {
   const card = s.cards[uid];
   if (card.zone !== 'mmz' && card.zone !== 'emz') return [];
   const { controller, position, faceUp, zone } = card;
@@ -15,7 +17,7 @@ export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: Acti
     const due = at === 'nextStandbyOpponent'
       ? { phase: 'standby' as const, turn: s.turn + (s.turnPlayer === p ? 1 : 2) }
       : { phase: 'end' as const, turn: s.turn };
-    card.temporaryBanish = { ...due, controller, position, faceUp };
+    card.temporaryBanish = { ...due, controller, position, faceUp, reward };
   }
   return events;
 }
@@ -24,7 +26,7 @@ export function returnBanished(s: GameState, uid: number): GameEvent[] {
   const card = s.cards[uid];
   const returning = card?.temporaryBanish;
   if (!returning || card.zone !== 'banished') return [];
-  const { controller, position, faceUp } = returning;
+  const { controller, position, faceUp, reward } = returning;
   const index = openMmz(s, controller)[0];
   const def = defOf(s, uid);
   if (index === undefined || !canSpecialSummon(s, controller, def, 'effect', 'banished')) return moveCard(s, uid, 'gy');
@@ -32,7 +34,9 @@ export function returnBanished(s: GameState, uid: number): GameEvent[] {
   card.summonedTurn = s.turn;
   registerSpecialSummon(s, controller, [{ uid, method: 'effect', from: 'banished' }]);
   const base = { card: uid, player: controller, from: 'banished' as const };
-  return [...events, { ...base, type: 'returnedFromBanish' }, { ...base, type: 'summoned' }, { ...base, type: 'specialSummoned' }];
+  events.push({ ...base, type: 'returnedFromBanish' }, { ...base, type: 'summoned' }, { ...base, type: 'specialSummoned' });
+  if (reward) events.push(...runAction(s, { source: reward.source, controller: reward.controller, targets: [], targetSeqs: [] }, reward.action));
+  return events;
 }
 
 export function returnDueBanished(s: GameState, phase: 'end' | 'standby'): GameEvent[] {

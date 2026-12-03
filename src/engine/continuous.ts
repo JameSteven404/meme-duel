@@ -25,12 +25,18 @@ export function liveContinuous(s: GameState): { src: number; effectIndex: number
   return out;
 }
 
+export function canBanish(s: GameState, p: PlayerId, uid: number): boolean {
+  const c = s.cards[uid];
+  return c.zone !== 'gy' || c.owner === p || !liveContinuous(s).some(({ src, eff }) =>
+    eff.protectGraveFromBanish && s.cards[src].controller === c.owner);
+}
+
 export function handProtectedFromDiscard(s: GameState, p: PlayerId): boolean {
   return liveContinuous(s).some(({ src, eff }) => s.cards[src].controller === p && eff.protectHandFromDiscard);
 }
 
 export function graveEffectsBlocked(s: GameState, p: PlayerId): boolean {
-  return liveContinuous(s).some(({ src, eff }) => s.cards[src].controller !== p
+  return (s.players[p].graveLockedUntil ?? -1) >= s.turn || liveContinuous(s).some(({ src, eff }) => s.cards[src].controller !== p
     && eff.static?.includes('oppCannotActivateFromGY'));
 }
 
@@ -134,6 +140,7 @@ export function additionalAttacks(s: GameState, uid: number): number {
 export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: number): boolean {
   const c = s.cards[uid];
   if (!c) return false;
+  if (k === 'cannotAttack' && c.controlUntil?.cannotAttack) return true;
   if (s.players[c.controller].staticAuras?.some(aura => aura.rule === k && aura.untilTurn >= s.turn
     && matches(s, c.controller, uid, aura.filter))) return true;
   if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn)

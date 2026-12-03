@@ -1,6 +1,6 @@
 import type { ActionDef, CardDef, CardKind, Filter, TargetSpec } from '../../cards/schema';
 import { elementMarkOf, elementOf } from '../elements';
-import { currentAtk, hasStatic, originalStat } from '../continuous';
+import { canBanish, currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { hostOf } from '../overlay';
@@ -106,6 +106,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     const host = hostOf(s, uid);
     if (host === undefined || !matches(s, viewer, host, f.attachedTo, sourceUid)) return false;
   }
+  if (f.equippedToSource && c.equippedTo !== sourceUid) return false;
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.elementMark !== undefined) {
@@ -152,10 +153,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
       ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand || d.noTributeWhen
-        || d.synchroLevels || d.xyzLevel || d.materialCountAs)
+        || d.synchroLevels || d.xyzLevel || d.materialCountAs || d.handSummon || d.banishAsSynchroMaterial)
       : monsterType === f.monsterType))) return false;
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }
+  if (f.owner && (f.owner === 'self') !== (c.owner === viewer)) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.counters) {
     const n = countersOn(c, f.counters.name);
@@ -206,6 +208,7 @@ export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: 
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
     && !markedForBattleDestruction(s, c.uid)
     && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
+    && (a.type !== 'banish' || canBanish(s, p, c.uid))
     && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a, p))).map(c => c.uid);
 }
 

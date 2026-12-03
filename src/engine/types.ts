@@ -1,4 +1,4 @@
-import type { SpecialSummonMethod, ActionDef, AttackRule, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
+import type { SpecialSummonMethod, ActionDef, AttackRule, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, MaterialUse, StaticDef, SummonLimit, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -43,12 +43,14 @@ export interface CardInst {
   activatedTurn?: number;
   revivalTurn?: number;
   normalUntilTurn?: number;
-  temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
+  temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean;
+    reward?: { controller: PlayerId; source: number; action: ActionDef } };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
   moveSeq: number;
   /** takeControl tạm thời: trả quyền điều khiển cho `to` khi sang lượt sau `turn`. */
-  controlUntil: { turn: number; to: PlayerId } | null;
+  controlUntil: { turn: number; to: PlayerId; endPhase?: true; cannotAttack?: true; materialUses?: MaterialUse[] } | null;
+  materialLocks?: Partial<Record<MaterialUse, number>>;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null; sourceFilter?: Filter }[];
   /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
@@ -69,6 +71,7 @@ export interface PlayerState {
   extraNormalSummonUsed?: true;
   skipBattleTurn?: number;
   effectDrawsThisTurn?: number;
+  graveLockedUntil?: number;
   specialSummonsThisTurn: number; usedOnce: string[];
   summonLimits?: SummonLimit[];
   specialSummonFacts?: import('./summonLimits').SpecialSummonFact[];
@@ -102,6 +105,7 @@ export interface PlayerState {
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   source?: number;
+  formerController?: PlayerId;
   reaction?: ElementReaction;
   battleOpponent?: number;
   tokenDestroyed?: true;

@@ -575,3 +575,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Bấm B, Unicorn và Quạ vỗ đạo phản hồi vào cửa sổ triệu hồi khi có thủ tục gốc. Với Phép Dung hợp hoặc Nghi lễ phù hợp, chúng nối vào kích hoạt dẫn tới triệu hồi. Bài kiểm riêng cho Hachune Miku đã rời mộ, mục tiêu Lật sau tính sát thương, Standby lượt đầu và quyền chọn của đối thủ. [Luật cập nhật năm 2021 của Konami](https://www.yugioh-card.com/en/play/2021_rules_update/)
 - Kho hiện có **919/1.186 lá nạp được**, còn 267 lá, gồm 3 lá V1. Bộ test đạt 976 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 826.790 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt chiếm quyền, khóa nguyên liệu và vùng bài
+
+- Nạp 17 lá, gồm Trà Xanh và Phòng Trọ 8 Mét Vuông của V1. Lá bị chiếm bởi Trà Xanh trở về tại End Phase. Phép kiểm nguyên liệu dùng chung cho Dung hợp, Nghi lễ, Synchro, Xyz, Link và Hiến tế. Lá Reels khóa nguyên liệu của các quái đối thủ đã triệu hồi đặc biệt trong lượt, kể cả ở nhiều lần triệu hồi.
+- Phòng Trọ chặn đối thủ loại bỏ lá trong mộ chủ sân. Oda Nghỉ Tuần chặn cả hai bên kích hoạt và triệu hồi từ mộ tới hết lượt đối thủ kế tiếp. Box Box giữ Level ở thời điểm trả bài. Đây Là Nether chỉ Đào khi quái về đúng Standby. Bóng Rung trả quái trước khi tính mất LP ở End Phase.
+- Kho hiện có **936/1.186 lá nạp được**, còn 250 lá, gồm 1 lá V1. Bộ test đạt 984 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 814.655 nước đi, 77 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 846 nước. Không ghi nhận ván lỗi hoặc kẹt.

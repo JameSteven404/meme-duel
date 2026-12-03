@@ -20,6 +20,7 @@ function blocked(rule: SummonLimit, fact: SpecialSummonFact): boolean {
 
 export function canSpecialSummon(s: GameState, p: PlayerId, def: CardDef, method: SpecialSummonMethod, from?: Zone): boolean {
   const fact = { method, from, monsterType: def.monsterType, tags: def.tags };
+  if (from === 'gy' && (s.players[p].graveLockedUntil ?? -1) >= s.turn) return false;
   if (s.players[p].summonLimits?.some(rule => blocked(rule, fact))) return false;
   return !s.chain.some(link => {
     if (link.controller !== p || link.negated || !s.cards[link.uid]) return false;

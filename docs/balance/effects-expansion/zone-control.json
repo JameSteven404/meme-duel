@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "tra-xanh",
+    "name": "Trà xanh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "tags": [],
+    "text": "Khi được triệu hồi thường: chiếm quyền điều khiển 1 quái từ 4 sao trở xuống của đối thủ cho tới End Phase. Quái đó không thể tấn công và không thể dùng làm nguyên liệu.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "control": {
+              "returnAtEnd": true,
+              "cannotAttack": true,
+              "materialUses": [
+                "fusion",
+                "ritual",
+                "synchro",
+                "xyz",
+                "link"
+              ]
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "levelMax": 4
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "phong-tro-8-met-vuong",
+    "name": "Phòng trọ 8 mét vuông",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "toang"
+    ],
+    "text": "Quái Toang +300 ATK. Đối thủ không thể loại bỏ lá trong mộ của bạn.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "protectGraveFromBanish": true,
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "tag": "toang",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meme-ma-se-khien-cho-kenh-ban-bay-mau-dung-theo-nghia-den",
+    "name": "Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen)",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "reels"
+    ],
+    "text": "Khi đối thủ triệu hồi đặc biệt từ 2 quái trở lên trong cùng lượt: tới hết lượt kế tiếp, các quái đó không thể làm nguyên liệu (\"bay màu\"). (Sửa theo dedup 111, để khỏi trùng LK-20.)",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent"
+        },
+        "condition": {
+          "summonsThisTurnAtLeast": {
+            "kind": "special",
+            "side": "opponent",
+            "n": 2,
+            "monsters": true
+          }
+        },
+        "lockMaterialsOfRecentSummons": {
+          "use": [
+            "fusion",
+            "ritual",
+            "synchro",
+            "xyz",
+            "link"
+          ],
+          "throughNextTurn": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "burger-king-foot-lettuce",
+    "name": "Burger King Foot Lettuce",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "murica"
+    ],
+    "text": "Chọn 1 quái của đối thủ: −800 ATK tới hết lượt, và không thể dùng làm nguyên liệu Synchro/Xyz/Link/Dung hợp hay để Hiến tế tới hết lượt kế tiếp (\"không ai muốn đụng vào\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -800,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "materialRestriction": {
+              "use": [
+                "synchro",
+                "xyz",
+                "link",
+                "fusion",
+                "tribute"
+              ],
+              "throughNextTurn": true
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "talk-no-jutsu-dich-thanh-ban",
+    "name": "Talk no Jutsu: Địch Thành Bạn",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "naruto",
+      "ca-khia"
+    ],
+    "text": "Bỏ 2 Ấn, chọn 1 quái thế thủ của đối thủ: chiếm quyền điều khiển nó tới End Phase lượt kế tiếp của bạn (\"nói một hồi, địch thành bạn\"). Quái đó không thể bị hiến tế, và không thể làm nguyên liệu. Liên kết Naruto × Cà Khịa (CP26).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOwnTurn",
+            "control": {
+              "returnAtEnd": true,
+              "materialUses": [
+                "fusion",
+                "ritual",
+                "synchro",
+                "xyz",
+                "link",
+                "tribute"
+              ]
+            }
+          }
+        ],
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "position": "def"
+          }
+        },
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "an",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "side": "self",
+                "faceUp": true,
+                "tag": "naruto"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trom-brainrot-ve-can-cu",
+    "name": "Trộm Brainrot Về Căn Cứ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "khoi",
+      "brainrot",
+      "roblox"
+    ],
+    "text": "Chọn 1: chiếm quyền 1 quái Brainrot của đối thủ tới End Phase (nó không thể bị hiến tế và không thể làm nguyên liệu); hoặc thêm 1 quái Brainrot từ mộ của bạn lên tay. Nếu bạn điều khiển quái Roblox: có thể chọn cả hai. Liên kết Khối × Brainrot.",
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Chiếm quyền quái",
+            "actions": [
+              {
+                "type": "takeControl",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "kind": "monster",
+                    "side": "opponent",
+                    "faceUp": true,
+                    "tag": "brainrot"
+                  }
+                },
+                "duration": "turn",
+                "control": {
+                  "returnAtEnd": true,
+                  "materialUses": [
+                    "fusion",
+                    "ritual",
+                    "synchro",
+                    "xyz",
+                    "link",
+                    "tribute"
+                  ]
+                },
+                "chooseOnResolve": true
+              }
+            ],
+            "condition": {
+              "allOf": [
+                {
+                  "freeMonsterZones": 1
+                },
+                {
+                  "control": {
+                    "filter": {
+                      "zone": [
+                        "mmz",
+                        "emz"
+                      ],
+                      "kind": "monster",
+                      "side": "opponent",
+                      "faceUp": true,
+                      "tag": "brainrot"
+                    },
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "label": "Lấy quái từ mộ",
+            "actions": [
+              {
+                "type": "bounce",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "gy",
+                    "tag": "brainrot",
+                    "kind": "monster"
+                  }
+                },
+                "chooseOnResolve": true
+              }
+            ],
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "gy",
+                  "tag": "brainrot",
+                  "kind": "monster"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "label": "Dùng cả hai",
+            "actions": [
+              {
+                "type": "takeControl",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "kind": "monster",
+                    "side": "opponent",
+                    "faceUp": true,
+                    "tag": "brainrot"
+                  }
+                },
+                "duration": "turn",
+                "control": {
+                  "returnAtEnd": true,
+                  "materialUses": [
+                    "fusion",
+                    "ritual",
+                    "synchro",
+                    "xyz",
+                    "link",
+                    "tribute"
+                  ]
+                },
+                "chooseOnResolve": true
+              },
+              {
+                "type": "bounce",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "gy",
+                    "tag": "brainrot",
+                    "kind": "monster"
+                  }
+                },
+                "chooseOnResolve": true
+              }
+            ],
+            "condition": {
+              "allOf": [
+                {
+                  "control": {
+                    "filter": {
+                      "zone": [
+                        "mmz",
+                        "emz"
+                      ],
+                      "kind": "monster",
+                      "side": "self",
+                      "faceUp": true,
+                      "tag": "roblox"
+                    },
+                    "min": 1
+                  }
+                },
+                {
+                  "allOf": [
+                    {
+                      "freeMonsterZones": 1
+                    },
+                    {
+                      "control": {
+                        "filter": {
+                          "zone": [
+                            "mmz",
+                            "emz"
+                          ],
+                          "kind": "monster",
+                          "side": "opponent",
+                          "faceUp": true,
+                          "tag": "brainrot"
+                        },
+                        "min": 1
+                      }
+                    }
+                  ]
+                },
+                {
+                  "control": {
+                    "filter": {
+                      "side": "self",
+                      "zone": "gy",
+                      "tag": "brainrot",
+                      "kind": "monster"
+                    },
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "florida-man",
+    "name": "Florida Man",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Tự Do",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "murica"
+    ],
+    "text": "Ở Standby Phase của bạn: tung 1 xúc xắc (\"tiêu đề báo hôm nay\"). 1: lá này bị phá, bạn nhận 1 Hoá Đơn (\"tiền bảo lãnh\"). 2: gây 500 sát thương cho đối thủ. 3: chiếm quyền 1 quái từ 4 sao trở xuống của đối thủ tới End Phase; quái đó không thể bị Hiến tế hay dùng làm nguyên liệu. 4: lá này +1000 ATK tới hết lượt (\"vật cá sấu\"). 5: phá 1 Phép/Bẫy trên sân (\"ném cá sấu qua cửa drive-thru\"). 6: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "dieRoll",
+            "count": 1
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            },
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                2
+              ]
+            }
+          },
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "side": "opponent",
+                "faceUp": true,
+                "levelMax": 4
+              }
+            },
+            "duration": "turn",
+            "control": {
+              "returnAtEnd": true,
+              "materialUses": [
+                "fusion",
+                "ritual",
+                "synchro",
+                "xyz",
+                "link",
+                "tribute"
+              ]
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                3
+              ]
+            }
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1000,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn",
+            "condition": {
+              "roll": [
+                4
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "kind": "spell"
+                  },
+                  {
+                    "kind": "trap"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                5
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": [
+                6
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oda-nghi-tuan",
+    "name": "Oda Nghỉ Tuần",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "one-piece",
+      "ai-hoi"
+    ],
+    "text": "Tới hết lượt kế tiếp của đối thủ (\"tuần này không có chương\"): không người chơi nào có thể triệu hồi đặc biệt từ mộ hoặc kích hoạt hiệu ứng của lá trong mộ. Lá này cũng là lá Ai Hỏi (khoá). Liên kết One Piece × Ai Hỏi.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "lockGraveUntilNextOpponentEnd": true
+      }
+    ]
+  },
+  {
+    "id": "meo-xoay-u-i-a",
+    "name": "Mèo Xoay Ú Ì Á",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Hoàng Thượng",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tuner": true,
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi được triệu hồi: loại bỏ tạm 1 quái Mèo ngửa khác của bạn.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "chosen"
+            },
+            "returnAt": "endPhase"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "meo",
+            "notSelf": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "meo-troc-bingus",
+    "name": "Mèo Trọc Bingus",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "meo"
+    ],
+    "text": "Nếu lá này được dùng làm nguyên liệu Synchro: loại bỏ tạm lá này thay vì gửi xuống mộ.",
+    "banishAsSynchroMaterial": true,
+    "effects": []
+  },
+  {
+    "id": "day-la-nether",
+    "name": "Đây Là… Nether",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "text": "Loại bỏ tạm thời 1 quái Khối của bạn (\"qua cổng\"). Ở Standby Phase kế tiếp của bạn, nó quay lại sân, và bạn Đào 1 (\"vàng và thạch anh Nether\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "chosen"
+            },
+            "returnAt": "nextStandbyOpponent",
+            "returnStandbySide": "self",
+            "onReturn": {
+              "type": "addCounter",
+              "counter": "khoang",
+              "count": 1,
+              "max": 10,
+              "target": {
+                "select": "all",
+                "filter": {
+                  "side": "self",
+                  "zone": "field",
+                  "id": "ban-che-tao",
+                  "faceUp": true
+                }
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "khoi"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "da-thu-tat-di-bat-lai-chua",
+    "name": "Đã Thử Tắt Đi Bật Lại Chưa?",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-tech"
+    ],
+    "text": "Chọn 1 quái của bạn: loại bỏ nó, rồi đưa nó trở lại sân ngay. Các hiệu ứng \"khi được triệu hồi\" của nó kích hoạt lại. Nếu đó là Mô hình: nó trở lại không có nguyên liệu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "chosen"
+            },
+            "returnAt": "endPhase"
+          },
+          {
+            "type": "returnBanishedNow",
+            "returnPriorBanished": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gia-quan-bang-me-cau-goi-ve-an-com",
+    "name": "Giả Quân Bằng, Mẹ Cậu Gọi Về Ăn Cơm 贾君鹏，你妈妈喊你回家吃饭",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Mỗi người chơi chọn 1 quái ngửa từ 6 sao trở xuống mình điều khiển, không phải quái Extra Deck, và trả nó về tay (\"ai về nhà nấy ăn cơm\"). Sau đó bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "side": "self",
+                "faceUp": true,
+                "levelMax": 6,
+                "anyOf": [
+                  {
+                    "monsterType": "normal"
+                  },
+                  {
+                    "monsterType": "effect"
+                  },
+                  {
+                    "monsterType": "ritual"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "side": "opponent",
+                "faceUp": true,
+                "levelMax": 6,
+                "anyOf": [
+                  {
+                    "monsterType": "normal"
+                  },
+                  {
+                    "monsterType": "effect"
+                  },
+                  {
+                    "monsterType": "ritual"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "chooser": "opponent"
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nigerundayo",
+    "name": "NIGERUNDAYO!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Người Dùng Stand",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "text": "1 lần/lượt, Quick: khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công, rồi trả lá này (cùng Stand đang gắn) về tay (\"chạy thôi!\").",
+    "effects": [
+      {
+        "type": "quick",
+        "oncePerTurn": true,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "stz",
+                "faceUp": true,
+                "equippedToSource": true,
+                "tag": "stand"
+              }
+            }
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "box-box",
+    "name": "Box, Box",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "f1"
+    ],
+    "text": "Trả 1 quái F1 của bạn về tay (\"vào pit\"), rồi triệu hồi đặc biệt từ tay 1 quái F1 khác có cùng số sao.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen"
+            },
+            "matchReturnedLevel": true
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "f1"
+              }
+            },
+            "chooseOnResolve": true,
+            "matchReturnedLevel": true,
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "f1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dai-su-huynh-su-phu-bi-yeu-quai-bat-di-roi",
+    "name": "Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi! 大师兄，师父被妖怪抓走了",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "dau-do",
+      "tay-du",
+      "hoi-ae"
+    ],
+    "text": "Khi một quái của bạn bị đối thủ chiếm quyền điều khiển, trả về tay hoặc loại bỏ: triệu hồi đặc biệt 1 quái Hội AE từ 4 sao trở xuống từ bộ (\"gọi đại sư huynh\"). Liên kết Tây Du × Hội AE.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "when": {
+          "event": "controlChanged",
+          "by": "opponent",
+          "formerController": "self",
+          "source": {
+            "side": "opponent"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      },
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "when": {
+          "from": [
+            "mmz",
+            "emz"
+          ],
+          "source": {
+            "side": "opponent"
+          },
+          "card": {
+            "kind": "monster"
+          },
+          "event": "addedToHand",
+          "formerController": "self"
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      },
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "when": {
+          "from": [
+            "mmz",
+            "emz"
+          ],
+          "source": {
+            "side": "opponent"
+          },
+          "card": {
+            "kind": "monster"
+          },
+          "event": "banished",
+          "by": "self"
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "bong-rung-ba-lan-roi-vo",
+    "name": "Bóng Rung Ba Lần Rồi Vỡ",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Khi đối thủ chiếm quyền điều khiển quái của bạn: ở End Phase lượt đó, quái đó trở về sân của bạn (\"bóng vỡ, Pokémon chạy về\"), rồi đối thủ mất LP bằng một nửa ATK của nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "eventCard"
+            },
+            "delay": "end",
+            "control": {
+              "loseOpponentLpFromAtk": 0.5
+            },
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "side": "opponent"
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "controlChanged",
+          "by": "opponent",
+          "formerController": "self",
+          "source": {
+            "side": "opponent"
+          }
+        }
+      }
+    ]
+  }
+]

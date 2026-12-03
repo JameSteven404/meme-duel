@@ -1,4 +1,6 @@
-import { defOf, matches } from './effects/filter';
+import { banishForReturn } from './temporaryBanish';
+import { canUseMaterial } from './materials';
+import { defOf, isNegated, matches } from './effects/filter';
 import { extraZones } from './link';
 import { currentLevel } from './continuous';
 import { summonWindow } from './summon';
@@ -20,7 +22,7 @@ const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p
  */
 export function synchroOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
   const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor
-    && !defOf(s, u).cannotBeMaterial?.includes('synchro') && (currentLevel(s, u) ?? 0) > 0);
+    && canUseMaterial(s, u, 'synchro') && (currentLevel(s, u) ?? 0) > 0);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'synchro' || !def.level || !canSpecialSummon(s, p, def, 'synchro', 'extra')) return [];
@@ -79,10 +81,13 @@ export function synchroStep(s: GameState): GameEvent[] {
     x.events = [];
     for (const u of x.materials) {
       const owner = s.cards[u].owner;
-      x.events.push(...moveCard(s, u, 'gy').map(e => (e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e)),
+      const moved = defOf(s, u).banishAsSynchroMaterial && !isNegated(s, u)
+        ? banishForReturn(s, u, p, 'endPhase')
+        : moveCard(s, u, 'gy');
+      x.events.push(...moved.map(e => (e.type === 'sentToGrave' || e.type === 'banished' ? { ...e, reason: 'material' as const } : e)),
         { type: 'usedAsMaterial', player: owner, card: u, materialFor: 'synchro', host: m });
     }
-    s.log.push(`Người chơi ${p + 1} gửi ${x.materials.length} nguyên liệu Synchro vào mộ.`);
+    s.log.push(`Người chơi ${p + 1} gửi ${x.materials.length} nguyên liệu Synchro khỏi sân.`);
     const zones = freeSummonZones(s, p, true);
     if (zones.length > 1) {
       s.prompt = { id: s.nextUid++, player: p, kind: 'zone', options: zones.map(zoneCode), min: 1, max: 1 };

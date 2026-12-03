@@ -1,5 +1,7 @@
+import { isUnaffected } from './continuous';
 import { canActivate } from './activate';
 import { IllegalActionError } from './apply';
+import { restrictMaterials } from './materials';
 import { runAction, type EffectCtx } from './effects/actions';
 import { defOf } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
@@ -97,8 +99,18 @@ export function resolveChain(s: GameState): GameEvent[] {
     }
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
     else if (!equipFailed && !sourceLeft) {
-      if (eff?.summonLimit && r.action === 0 && !r.pick)
-        (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
+      if (eff && r.action === 0 && !r.pick) {
+        if (eff.summonLimit) (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
+        if (eff.lockGraveUntilNextOpponentEnd) {
+          const until = s.turn + (s.turnPlayer === link.controller ? 1 : 2);
+          for (const player of s.players) player.graveLockedUntil = Math.max(player.graveLockedUntil ?? -1, until);
+        }
+        if (eff.lockMaterialsOfRecentSummons) for (const card of Object.values(s.cards)) {
+          if (card.controller !== link.controller && card.specialSummonedTurn === s.turn
+            && (card.zone === 'mmz' || card.zone === 'emz') && !isUnaffected(s, card.uid, link.uid))
+            restrictMaterials(s, card.uid, eff.lockMaterialsOfRecentSummons);
+        }
+      }
       const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
         eventCard: link.eventCard, eventCards: link.eventCards, eventHost: link.eventHost, eventAmount: link.eventAmount,
         chainIndex: i, roll: r.roll };

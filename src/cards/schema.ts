@@ -28,6 +28,7 @@ export interface CardDef {
   /** Triệu hồi từ tay bằng thủ tục gốc trong Pha Chính, có cửa sổ vô hiệu triệu hồi. */
   handSummon?: { condition?: Condition; counterCost?: { name: string; count: number; filter?: Filter }; mustSummonFirst?: true };
   cannotNormalSummon?: true;
+  banishAsSynchroMaterial?: true;
   normalSummonLpInsteadOfTribute?: number;
   normalSummonCountersInsteadOfTribute?: { name: string; count: number; filter?: Filter };
   element?: Element;
@@ -165,6 +166,9 @@ export interface EffectDef {
   activationCounterAmount?: string;
   damageRule?: DamageRule;
   protectHandFromDiscard?: true;
+  protectGraveFromBanish?: true;
+  lockMaterialsOfRecentSummons?: MaterialRestriction;
+  lockGraveUntilNextOpponentEnd?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -190,6 +194,8 @@ export type GameEventType =
   | 'trapResolved' | 'effectNegated';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+export type MaterialUse = MaterialFor | 'tribute';
+export interface MaterialRestriction { use: MaterialUse[]; throughNextTurn?: true }
 export type SpecialSummonMethod = MaterialFor | 'pendulum' | 'effect' | 'procedure';
 
 export interface SummonLimit {
@@ -217,6 +223,7 @@ export interface EventPattern {
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
   asEffect?: true;
+  formerController?: 'self' | 'opponent';
   /** attackDeclared, battleDamage: chỉ đòn đánh trực tiếp hoặc sát thương do đòn đó. */
   direct?: true;
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
@@ -251,6 +258,7 @@ export interface Filter {
   limitAtLeast?: number;
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
+  equippedToSource?: true;
   attachedTo?: Filter;
   attribute?: string;
   elementMark?: Element | boolean;
@@ -270,6 +278,7 @@ export interface Filter {
   faceUp?: boolean;
   live?: boolean;
   position?: 'atk' | 'def';
+  owner?: 'self' | 'opponent';
   attackRole?: 'attacker' | 'defender';
   battlePartner?: Filter;
   advantageAgainstBattlePartner?: true;
@@ -476,6 +485,10 @@ export type ActionDef = {
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
+  returnStandbySide?: 'self' | 'opponent';
+  onReturn?: ActionDef;
+  returnPriorBanished?: true;
+  matchReturnedLevel?: true;
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;
   max?: number;
@@ -491,7 +504,8 @@ export type ActionDef = {
   /** detachMaterial: tháo toàn bộ nguyên liệu của Xyz được chọn. */
   detachAllFromTargets?: true;
   /** takeControl: lưu nguồn và tag mới; đối thủ có thể gửi một lá trên tay để quái thoát. */
-  control?: { grantTag?: string; allowEscape?: true };
+  control?: { grantTag?: string; allowEscape?: true; returnAtEnd?: true; cannotAttack?: true; materialUses?: MaterialUse[]; loseOpponentLpFromAtk?: number };
+  materialRestriction?: MaterialRestriction;
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
   static?: StaticDef;
   /** Giới hạn nguồn bị miễn nhiễm khi trao unaffectedByOpponent. */
