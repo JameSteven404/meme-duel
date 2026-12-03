@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef } from '../cards/schema';
 import { givePriority } from './chain';
 import { hasStatic } from './continuous';
-import { defOf } from './effects/filter';
+import { defOf, monsterEffectsAvailable } from './effects/filter';
 import { extraZones } from './link';
 import { levelOf } from './overlay';
 import { summonWindow } from './summon';
@@ -26,6 +26,7 @@ export function inPendulumZone(s: GameState, uid: number): boolean {
 
 /** Chỉ số hiệu ứng đang sống: ở ô Pendulum là hiệu ứng Pendulum, chỗ khác là hiệu ứng quái. */
 export function liveEffectIndices(s: GameState, uid: number): number[] {
+  if (!monsterEffectsAvailable(s, uid)) return [];
   const d = defOf(s, uid);
   return inPendulumZone(s, uid) ? (d.pendulumEffects ?? []).map((_, i) => PENDULUM_BASE + i) : d.effects.map((_, i) => i);
 }

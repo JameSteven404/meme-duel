@@ -17,6 +17,8 @@ export interface CardInst {
   controlledByEffect?: string;
   controlEffectPlayer?: PlayerId;
   destructionCounterTurn?: number;
+  geminiLive?: true;
+  normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
@@ -42,6 +44,7 @@ export interface PlayerState {
   specialSummonsThisTurn: number; usedOnce: string[];
   countersSpent?: Record<string, number>;
   usedOncePerDuel?: string[];
+  geminiLockedTurn?: number;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }
@@ -109,7 +112,7 @@ export interface GameState {
   /** before: event đã xảy ra trước cửa sổ (nguyên liệu vào mộ), phát khi cửa sổ đóng dù thành công hay bị vô hiệu.
    *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn.
    *  group: các quái khác được triệu hồi cùng lúc (Pendulum); vô hiệu thì phá cả nhóm. */
-  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true;
+  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true; gemini?: true;
     /** Đếm một Special Summon khi thành công nhưng không đánh dấu luật Nomi (Pendulum: cả nhóm là một lần). */
     countSpecial?: true;
     group?: { uid: number; seq: number }[] } | null;

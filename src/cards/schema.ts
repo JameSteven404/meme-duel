@@ -12,6 +12,10 @@ export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' 
 export type LinkArrow = 'topLeft' | 'top' | 'topRight' | 'left' | 'right' | 'bottomLeft' | 'bottom' | 'bottomRight';
 
 export interface CardDef {
+  /** Gemini được triệu hồi thường lần nữa để bật hiệu ứng. */
+  gemini?: true;
+  /** Lá có trạng thái live liên tục khi ngửa trên sân. */
+  alwaysLive?: true;
   id: string;
   name: string;
   kind: CardKind;
@@ -83,7 +87,7 @@ export interface EffectDef {
   cost?: ActionDef[];
   target?: TargetSpec;
   actions?: ActionDef[];
-  modes?: { label: string; actions: ActionDef[] }[];
+  modes?: { label: string; actions: ActionDef[]; condition?: Condition }[];
   /** true: theo tên lá. card: tính riêng từng lá trên sân. */
   oncePerTurn?: boolean | 'card';
   oncePerDuel?: true;
@@ -157,6 +161,7 @@ export interface Filter {
   atkAtMostHalfOriginal?: true;
   controlledByEffect?: string;
   faceUp?: boolean;
+  live?: boolean;
   position?: 'atk' | 'def';
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
@@ -207,7 +212,7 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon'
+  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon' | 'setLive'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   | 'sortTopCard' | 'putOnTop' | 'clearCounters'
@@ -230,7 +235,15 @@ export type ActionDef = {
   token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true };
   topFilter?: Filter;
-  topMiss?: 'gy' | 'bottom';
+  topMatch?: TopCardResult;
+  topMiss?: TopCardResult;
+  /** setLive: bật/tắt live. Khi tắt, có thể cấm bật thêm quái trong lượt này. */
+  live?: boolean;
+  lockLiveAfter?: true;
+  /** negateEffect: trong hạn này quái cũng được coi là quái Thường. */
+  asNormal?: true;
+  /** changeStat: thiết lập trần cộng dồn của nguồn cho cùng chỉ số và thời hạn. */
+  statGainCap?: number;
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -258,6 +271,8 @@ export type ActionDef = {
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
     credits?: { name: string; filter?: Filter }; creditOnly?: true };
 };
+
+export type TopCardResult = 'hand' | 'gy' | 'bottom' | 'keep' | 'millAndDraw' | 'keepAndDraw';
 
 export interface Condition {
   lpLowerThanOpponent?: boolean;

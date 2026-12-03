@@ -22,6 +22,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  setLive: 1,
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
@@ -169,6 +170,10 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   }
   if (c.materialCountAs !== undefined && !(isStat(c.materialCountAs) && (c.materialCountAs as number) >= 1))
     err('materialCountAs', 'phải là số nguyên ≥ 1');
+  if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
+    err('gemini', 'cần true và quái hiệu ứng');
+  if (c.alwaysLive !== undefined && (c.alwaysLive !== true || c.kind !== 'monster' || c.gemini))
+    err('alwaysLive', 'cần true và quái không phải Gemini');
   if (c.synchroMaterials !== undefined) {
     const m = c.synchroMaterials;
     if (c.monsterType !== 'synchro') err('synchroMaterials', 'chỉ quái Synchro mới có');
@@ -261,6 +266,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
     else e.modes.forEach((m, i) => {
       if (!isObj(m) || typeof m.label !== 'string') return err(`${p}.modes[${i}]`, 'cần label và actions');
       checkActions(m.actions, `${p}.modes[${i}].actions`, err);
+      if (m.condition !== undefined) checkCondition(m.condition, `${p}.modes[${i}].condition`, err);
     });
   }
   if (e.static !== undefined) {
@@ -291,6 +297,10 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.to !== undefined && !inSet(ZONES, x.to)) err(`${q}.to`, 'vùng lạ');
     if (x.target !== undefined) checkTarget(x.target, `${q}.target`, err);
     if (x.stat !== undefined && x.stat !== 'atk' && x.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
+    if (x.statGainCap !== undefined && (x.type !== 'changeStat' || !isStat(x.statGainCap)))
+      err(`${q}.statGainCap`, 'cần số nguyên ≥ 0 cho changeStat');
+    if (x.asNormal !== undefined && (x.type !== 'negateEffect' || x.asNormal !== true))
+      err(`${q}.asNormal`, 'chỉ nhận true cho negateEffect');
     if (x.base !== undefined && (x.base !== true || (x.type !== 'changeStat' && x.type !== 'setStat')))
       err(`${q}.base`, 'chỉ nhận true cho changeStat hoặc setStat');
     if (x.damageOnDestroy !== undefined && (x.type !== 'destroy' || typeof x.damageOnDestroy !== 'number'
@@ -313,7 +323,15 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
     if (x.type === 'coinFlip' && x.count === 0) err(`${q}.count`, 'phải tung ít nhất một đồng xu');
     if (x.topFilter !== undefined || x.type === 'sortTopCard') checkFilter(x.topFilter, `${q}.topFilter`, err);
-    if (x.topMiss !== undefined && x.topMiss !== 'gy' && x.topMiss !== 'bottom') err(`${q}.topMiss`, 'phải là gy hoặc bottom');
+    for (const key of ['topMatch', 'topMiss'] as const) {
+      if (x[key] !== undefined && (x.type !== 'sortTopCard'
+        || !['hand', 'gy', 'bottom', 'keep', 'millAndDraw', 'keepAndDraw'].includes(String(x[key]))))
+        err(`${q}.${key}`, 'cần cách xử lý lá đầu bộ hợp lệ');
+    }
+    if ((x.type === 'setLive' || x.live !== undefined) && (x.type !== 'setLive' || typeof x.live !== 'boolean'))
+      err(`${q}.live`, 'cần boolean cho setLive');
+    if (x.lockLiveAfter !== undefined && (x.type !== 'setLive' || x.live !== false || x.lockLiveAfter !== true))
+      err(`${q}.lockLiveAfter`, 'chỉ nhận true khi tắt live');
     if ((x.type === 'banishTemporary' || x.returnAt !== undefined) && x.returnAt !== 'endPhase' && x.returnAt !== 'nextStandbyOpponent')
       err(`${q}.returnAt`, 'cần hạn trở về hợp lệ');
     if (x.counter !== undefined && !isCounter(x.counter)) err(`${q}.counter`, 'phải là tên counter kebab-case');
@@ -421,6 +439,7 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.live !== undefined && typeof f.live !== 'boolean') err(`${p}.live`, 'phải là boolean');
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
   if (f.ritualSummonedThisTurn !== undefined && typeof f.ritualSummonedThisTurn !== 'boolean') err(`${p}.ritualSummonedThisTurn`, 'phải là boolean');
   if (f.pendulumSummoned !== undefined && typeof f.pendulumSummoned !== 'boolean') err(`${p}.pendulumSummoned`, 'phải là boolean');

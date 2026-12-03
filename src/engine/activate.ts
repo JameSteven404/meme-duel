@@ -5,7 +5,7 @@ import { hasStatic } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
-import { candidates, defOf, isNegated, kindOf, matches, resolutionOptions } from './effects/filter';
+import { candidates, defOf, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
@@ -119,6 +119,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   const cost = costSpec(eff);
   if (cost && pool(s, p, uid, cost, false, undefined, true).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
+    if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
     const t = targetSpec(eff, m, defOf(s, uid));
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
@@ -128,7 +129,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
-    if (first?.type === 'sortTopCard' && !first.condition && !s.players[p].deck.length) return false;
+    if (first?.type === 'sortTopCard' && !first.condition && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;
+    if (acts.some(a => a.type === 'setLive' && a.live && s.players[p].geminiLockedTurn === s.turn)) return false;
     if (first?.chooseOnResolve && first.target && !first.condition) {
       const available = resolutionOptions(s, p, uid, first, eventCards)
         .filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
@@ -159,7 +161,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (!c || s.winner !== null || c.controller !== p) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
-  if (!eff) return false;
+  if (!eff || !monsterEffectsAvailable(s, uid)) return false;
   const speed = speedOf(def, eff);
 
   if (s.prompt && s.prompt.kind !== 'priority') return false;

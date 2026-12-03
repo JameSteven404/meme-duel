@@ -98,6 +98,7 @@ export function moveCard(
     c.equippedTo = null;
   }
   detach(s, uid);
+  if (!isField(to) || opts.faceUp === false) delete c.geminiLive;
   if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;
   if (isField(from) && !isField(to)) {
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
@@ -114,6 +115,7 @@ export function moveCard(
     delete c.controlEffectPlayer;
     delete c.destructionCounterTurn;
     delete c.ritualSummonedTurn;
+    delete c.normalUntilTurn;
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
   }
   if (isField(to)) {

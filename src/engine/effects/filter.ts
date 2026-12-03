@@ -12,6 +12,15 @@ export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
 
+export function isLive(s: GameState, uid: number): boolean {
+  const c = s.cards[uid];
+  return !!c?.faceUp && (c.zone === 'mmz' || c.zone === 'emz') && (c.normalUntilTurn ?? -1) < s.turn
+    && !!(c.geminiLive || defOf(s, uid).alwaysLive);
+}
+
+export const monsterEffectsAvailable = (s: GameState, uid: number): boolean =>
+  (s.cards[uid].normalUntilTurn ?? -1) < s.turn && (!defOf(s, uid).gemini || isLive(s, uid));
+
 /** Lá có khớp filter không, nhìn từ phía viewer ("self" = viewer). Không xét luật chọn mục tiêu. */
 export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, sourceUid?: number): boolean {
   const c = s.cards[uid];
@@ -27,6 +36,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   }
   if (f.kind !== undefined && kindOf(s, uid) !== f.kind) return false;
   if (f.subtype !== undefined && d.subtype !== f.subtype) return false;
+  if (f.live !== undefined && isLive(s, uid) !== f.live) return false;
   if (f.pendulum !== undefined && !!d.pendulum !== f.pendulum) return false;
   if (f.tag !== undefined && !hasTag(s, uid, f.tag)) return false;
   if (f.notTag !== undefined && hasTag(s, uid, f.notTag)) return false;
@@ -56,10 +66,15 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (!cell || sourceUid === undefined || !s.cards[sourceUid]
       || !pointedCells(s, sourceUid).some(p => p.row === cell.row && p.col === cell.col)) return false;
   }
-  if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
-    ? d.effects.length > 0 || d.tunerFor : d.monsterType === f.monsterType)))
-    return false;
-  if (f.notMonsterType !== undefined && d.monsterType === f.notMonsterType) return false;
+  if (f.monsterType !== undefined || f.notMonsterType !== undefined) {
+    const offline = (c.normalUntilTurn ?? -1) >= s.turn
+      || (d.gemini && (c.zone === 'mmz' || c.zone === 'emz' || c.zone === 'gy') && !isLive(s, uid));
+    const monsterType = offline ? 'normal' : d.monsterType;
+    if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
+      ? !offline && (d.effects.length > 0 || d.tunerFor)
+      : monsterType === f.monsterType))) return false;
+    if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
+  }
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
   if (f.pendulumSummoned !== undefined && (c.pendulumSummonedTurn !== null) !== f.pendulumSummoned) return false;

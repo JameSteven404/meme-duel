@@ -158,13 +158,28 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         for (const u of s.players[p].deck.slice(0, amount())) events.push(...moveCard(s, u, 'gy'));
       break;
     case 'sortTopCard': {
-      const deck = s.players[ctx.controller].deck;
+      const p = sides(ctx, a.side, 'self')[0];
+      const deck = s.players[p].deck;
       const u = deck[0];
       if (u === undefined) break;
-      s.log.push(`${who(ctx.controller)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
-      if (matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source)) events.push(...moveCard(s, u, 'hand'));
-      else if (a.topMiss === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
-      else events.push(...moveCard(s, u, 'gy'));
+      s.log.push(`${who(p)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
+      const result = matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source) ? a.topMatch ?? 'hand' : a.topMiss ?? 'gy';
+      if (result === 'hand' || result === 'gy') events.push(...moveCard(s, u, result));
+      if (result === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
+      if (result === 'millAndDraw') events.push(...moveCard(s, u, 'gy'));
+      if (result === 'millAndDraw' || result === 'keepAndDraw') events.push(...drawCards(s, ctx.controller, 1));
+      break;
+    }
+    case 'setLive': {
+      if (a.live && s.players[ctx.controller].geminiLockedTurn === s.turn) break;
+      for (const u of onField) {
+        const c = s.cards[u];
+        if (!c.faceUp || (c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).alwaysLive) continue;
+        if (a.live) c.geminiLive = true;
+        else delete c.geminiLive;
+        s.log.push(`${defOf(s, u).name} ${a.live ? 'bật live' : 'tắt live'}.`);
+      }
+      if (a.lockLiveAfter) s.players[ctx.controller].geminiLockedTurn = s.turn;
       break;
     }
     case 'putOnTop':
@@ -329,10 +344,18 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'setStat': {
       const v = amount();
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
-      for (const u of onField)
-        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode,
+      const stat = a.stat ?? 'atk';
+      for (const u of onField) {
+        const mods = s.cards[u].mods;
+        const prior = a.statGainCap === undefined ? 0 : mods
+          .filter(m => m.stat === stat && m.source === ctx.source && m.mode === mode && m.untilTurn === untilTurn)
+          .reduce((sum, m) => sum + Math.max(0, m.value), 0);
+        const value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
+        if (!value && a.statGainCap !== undefined) continue;
+        mods.push({ stat, value, mode,
           untilTurn, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }) });
+      }
       break;
     }
     case 'swapStats':
@@ -396,7 +419,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'negateEffect':
-      for (const u of onField) s.cards[u].negatedUntilTurn = untilTurn ?? Number.MAX_SAFE_INTEGER;
+      for (const u of onField) {
+        const c = s.cards[u];
+        c.negatedUntilTurn = untilTurn ?? Number.MAX_SAFE_INTEGER;
+        if (a.asNormal && defOf(s, u).kind === 'monster') c.normalUntilTurn = c.negatedUntilTurn;
+      }
       break;
     case 'negateAttack':
       if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {

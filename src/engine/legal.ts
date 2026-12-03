@@ -5,7 +5,7 @@ import { defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
-import { tributesNeeded } from './summon';
+import { canGeminiSummon, tributesNeeded } from './summon';
 import { synchroOptions } from './synchro';
 import type { Action, GameState, PlayerId } from './types';
 import { xyzOptions } from './xyz';
@@ -66,6 +66,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       out.push({ type: 'pendulumSummon' });
     for (const u of field) {
       const c = s.cards[u];
+      if (canGeminiSummon(s, p, u)) out.push({ type: 'normalSummon', uid: u, tributes: [] });
       if (c.positionChangedTurn === s.turn) continue;
       if (!c.faceUp) { if (c.setTurn !== null && c.setTurn < s.turn) out.push({ type: 'flipSummon', uid: u }); }
       else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0 && defOf(s, u).monsterType !== 'link'

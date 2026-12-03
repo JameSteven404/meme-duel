@@ -3,7 +3,7 @@ import { givePriority } from './chain';
 import { hasStatic } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated } from './effects/filter';
+import { defOf, isNegated, monsterEffectsAvailable } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 
@@ -45,7 +45,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
 /** Trigger còn kích hoạt được không: lá còn, chưa dùng oncePerTurn, condition đúng, đủ mục tiêu. */
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
-  if (!c || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
+  if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))

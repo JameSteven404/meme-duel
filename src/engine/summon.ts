@@ -1,7 +1,7 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { hasStatic } from './continuous';
-import { defOf } from './effects/filter';
+import { defOf, isLive } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { eventOrigin, moveCard, openMmz } from './zones';
 
@@ -25,11 +25,25 @@ function mainPhaseOpen(s: GameState, p: PlayerId): void {
 }
 
 /** Normal Summon (ngửa, thế công) hoặc Set (úp, thế thủ). Dùng chung lượt Normal Summon. */
+export function canGeminiSummon(s: GameState, p: PlayerId, uid: number): boolean {
+  const c = s.cards[uid];
+  return !s.players[p].normalSummonUsed && s.players[p].geminiLockedTurn !== s.turn && c?.controller === p
+    && c.faceUp && (c.zone === 'mmz' || c.zone === 'emz') && !!defOf(s, uid).gemini && !isLive(s, uid)
+    && (c.normalUntilTurn ?? -1) < s.turn;
+}
+
 export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): GameEvent[] {
   mainPhaseOpen(s, p);
   const pl = s.players[p];
   if (pl.normalSummonUsed) fail('Lượt này đã Triệu hồi thường hoặc úp quái rồi.');
   const c = s.cards[uid];
+  if (!set && tributes.length === 0 && canGeminiSummon(s, p, uid)) {
+    pl.normalSummonUsed = true;
+    return summonWindow(s, p, uid, [
+      { type: 'summoned', player: p, card: uid, from: c.zone },
+      { type: 'normalSummoned', player: p, card: uid, from: c.zone },
+    ], { gemini: true });
+  }
   if (!c || c.zone !== 'hand' || c.owner !== p) fail('Lá này không nằm trên tay bạn.');
   const def = s.db[c.defId];
   if (def.kind !== 'monster' || def.monsterType === 'ritual') fail(`${def.name} không thể Triệu hồi thường.`);
@@ -58,7 +72,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
  * Đối thủ có hiệu ứng Tốc độ 3 dùng được thì hỏi priority; triệu hồi thành công khi chain xong (finishSummon), không thì thành công ngay.
  */
 export function summonWindow(s: GameState, p: PlayerId, uid: number, done: GameEvent[],
-  extra: { before?: GameEvent[]; special?: true; countSpecial?: true; group?: { uid: number; seq: number }[] } = {}): GameEvent[] {
+  extra: { before?: GameEvent[]; special?: true; countSpecial?: true; group?: { uid: number; seq: number }[]; gemini?: true } = {}): GameEvent[] {
   const opp = (1 - p) as PlayerId;
   // Nhóm (Pendulum) được triệu hồi cùng lúc: mỗi quái một event summoning, chung một bước.
   const summoning: GameEvent[] = [uid, ...(extra.group ?? []).map(m => m.uid)]
@@ -81,6 +95,11 @@ const oneStep = (ev: GameEvent[]): GameEvent[] => ev.map((e, i) => (i ? e : { ..
 
 /** Triệu hồi thành công: thủ tục gốc từ Extra Deck thì đánh dấu luật Nomi và đếm Special Summon. */
 function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): GameEvent[] {
+  if (ps.gemini) {
+    s.cards[ps.uid].geminiLive = true;
+    s.cards[ps.uid].summonedTurn = s.turn;
+    s.log.push(`${name(s, ps.uid)} được Triệu hồi thường thêm lần nữa và bật live.`);
+  }
   if (ps.special) s.cards[ps.uid].properlySummoned = true;
   // Người triệu hồi lấy từ event: quái đầu nhóm có thể đã rời chỗ trong lúc chờ.
   if (ps.special || ps.countSpecial) s.players[ps.events[0]?.player ?? s.cards[ps.uid].controller].specialSummonsThisTurn++;
