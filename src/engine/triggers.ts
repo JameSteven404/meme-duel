@@ -1,6 +1,7 @@
 import type { DamageTiming } from '../cards/schema';
 import { activationEvent, attackBlocksResponse, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
+import { activationKindBlocked } from './activationRules';
 import { matchesResolvedChain } from './chainRecord';
 import { hasStatic, graveEffectsBlocked, monsterActivationBlocked } from './continuous';
 import { runAction } from './effects/actions';
@@ -129,7 +130,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
-  if (monsterActivationBlocked(s, t.controller, t.uid) || s.players[t.controller].blockedActivationKinds?.includes(kindOf(s, t.uid))) return false;
+  if (monsterActivationBlocked(s, t.controller, t.uid) || activationKindBlocked(s, t.controller, kindOf(s, t.uid))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;

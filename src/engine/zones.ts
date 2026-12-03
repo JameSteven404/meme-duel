@@ -121,6 +121,7 @@ export function moveCard(
   if (from === 'overlay' && c.token && to !== 'overlay') { delete s.cards[uid]; return events; }
   if (from === 'gy' && to !== 'gy') delete c.revivalTurn;
   delete c.destroyedByBattleTurn;
+  delete c.destroyedTurn;
   if (!isField(to) || opts.faceUp === false) delete c.geminiLive;
   if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;
   if (isField(from) && (!isField(to) || opts.resetFieldState)) {
@@ -154,6 +155,7 @@ export function moveCard(
     delete c.attackedTargets;
     delete c.specialSummonedTurn;
     delete c.attackRules;
+    delete c.mustAttackTurn;
     delete c.nameAlias;
     delete c.cappedDamage;
     delete c.blockBattleDamageUntil;

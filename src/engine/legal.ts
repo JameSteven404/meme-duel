@@ -1,4 +1,5 @@
 import { canActivate } from './activate';
+import { activationKindBlocked } from './activationRules';
 import { legalAttackChoices, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
@@ -60,7 +61,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const u of pl.hand) {
       const def = defOf(s, u);
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
-      if (def.pendulum && !pl.blockedActivationKinds?.includes('spell')) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
+      if (def.pendulum && !activationKindBlocked(s, p, 'spell')) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
       if (def.kind !== 'monster') {
         if ((s.cards[u].settingLockedUntil ?? -1) < s.turn && (def.subtype === 'field' || pl.stz.includes(null)))
           out.push({ type: 'setSpellTrap', uid: u });
@@ -105,8 +106,12 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       for (const target of legalAttackChoices(s, p, u)) out.push({ type: 'attack', attacker: u, target });
     }
   }
-  out.push({ type: 'nextPhase' });
-  if (s.phase === 'main1' && s.turn > 1) out.push({ type: 'nextPhase', to: 'end' });
+  const battleStep = s.phase === 'battle' && (s.battleStep === 'start' || s.battleStep === 'battle');
+  const mustAttack = (battleStep || (s.phase === 'main1' && s.turn > 1 && pl.skipBattleTurn !== s.turn && !pl.skippedBattleTurns?.includes(s.turn)))
+    && mayDeclareAttack(s, p) && monstersOf(s, p).some(uid => s.cards[uid].mustAttackTurn === s.turn
+      && !s.cards[uid].attacksThisTurn && legalAttackChoices(s, p, uid).length > 0);
+  if (!battleStep || !mustAttack) out.push({ type: 'nextPhase' });
+  if (s.phase === 'main1' && s.turn > 1 && !mustAttack) out.push({ type: 'nextPhase', to: 'end' });
   return out;
 }
 

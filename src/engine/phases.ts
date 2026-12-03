@@ -12,8 +12,9 @@ const NAMES: Record<Phase, string> = {
 
 /** Đích của nextPhase, kể cả End Step (vẫn trong Battle Phase). */
 export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'> & Partial<Pick<GameState, 'players' | 'turnPlayer'>>, to?: 'end'): Phase {
-  const skip = s.turnPlayer === undefined ? undefined : s.players?.[s.turnPlayer].skipBattleTurn;
-  if (s.phase === 'main1' && (s.turn === 1 || to === 'end' || skip === s.turn)) return 'end';
+  const player = s.turnPlayer === undefined ? undefined : s.players?.[s.turnPlayer];
+  if (s.phase === 'main1' && (s.turn === 1 || to === 'end' || player?.skipBattleTurn === s.turn
+    || player?.skippedBattleTurns?.includes(s.turn))) return 'end';
   if (s.phase === 'battle' && s.battleStep !== 'end') return 'battle';
   return ORDER[(ORDER.indexOf(s.phase) + 1) % ORDER.length];
 }
@@ -111,6 +112,10 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.activationsByKind;
     delete pl.damageActivationsThisTurn;
     delete pl.activatedTagsThisTurn;
+    delete pl.activatedCardsThisTurn;
+    delete pl.battleActivationLocks;
+    if (pl.activationGuess && pl.activationGuess.untilTurn < s.turn) delete pl.activationGuess;
+    if (pl.skippedBattleTurns) pl.skippedBattleTurns = pl.skippedBattleTurns.filter(turn => turn >= s.turn);
     delete pl.blockedActivationKinds;
     delete pl.lpLostThisTurn;
     pl.previousDamageTaken = pl.damageTakenThisTurn ?? 0;

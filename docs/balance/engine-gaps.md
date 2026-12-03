@@ -617,3 +617,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - We Are Checking lưu mắt xích có đủ chi phí, mục tiêu và chế độ, rồi giải quyết cả hiệu ứng tại End Phase. Lựa chọn còn thiếu được hỏi ở End Phase. Quái đã rời sân thì mắt xích bị huỷ. Peanuts chuyển riêng các vế sát thương thành hồi LP.
 - Kho hiện có **1.025/1.186 lá nạp được**, còn 161 lá mở rộng. Lượt đầu phát hiện ba lỗi tương thích về sự kiện sát thương, Stonks, Ban Ngày/Ban Đêm. Lượt chạy lại đạt 1.021 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 833.301 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 859 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt Stand và dừng thời gian
+
+- Nạp 27 lá mã JJ. Stand dùng chung giới hạn gắn từ tay một lần mỗi lượt, mỗi Người dùng mang tối đa một Stand. Link Stand dùng đúng Người dùng cùng Stand đang gắn và gửi cả hai làm nguyên liệu. ORA và Star Platinum xét lượt tấn công thứ hai. Dojyaaa~n cho chọn quái cùng tên từ bộ để đổi Người dùng, hoặc dùng luật Stand thế thân khi bỏ qua.
+- Toki wo Tomare khoá kích hoạt tới hết Battle Phase, giữ trần 4.000 sát thương chiến đấu trong lượt và đặt lịch bỏ Battle Phase kế tiếp của người dùng. Khi Killer Queen gắn vào Kira, chọn tối đa hai lá trong cùng lần đặt Bom để giữ giới hạn mỗi lượt. Bites the Dust triệu hồi lại quái đã bị phá trong lượt và trả các quái đối thủ vừa triệu hồi về đúng vùng.
+- Kho hiện có **1.052/1.186 lá nạp được**, còn 134 lá mở rộng. Bộ test đạt 1.027 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 830.049 nước đi, 80 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 840 nước. Không ghi nhận ván lỗi hoặc kẹt.

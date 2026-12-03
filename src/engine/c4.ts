@@ -1,5 +1,5 @@
 import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
-import { tryDestructionSubstitute } from './substitution';
+import { tryDestructionSubstitute, tryParallelStandReplacement } from './substitution';
 import { canPayLp } from './continuous';
 import { countersOn, replaceDestruction, setCounters } from './effects/counters';
 import { defOf } from './effects/filter';
@@ -32,9 +32,12 @@ export function defuse(s: GameState, p: PlayerId, uid: number): GameEvent[] {
 export function detonate(s: GameState, uid: number, source: number): GameEvent[] {
   const card = s.cards[uid];
   if (countersOn(card, 'c4') < 3 || replaceDestruction(s, uid)) return [];
-  const prevention = destructionPrevention(s, uid, 'effect');
+  const canAsk = s.resolving || s.delayedResolution;
+  const prevention = destructionPrevention(s, uid, 'effect', undefined, 'beforeStand');
   if (prevention) return prevention;
-  const substitute = s.resolving || s.delayedResolution ? tryDestructionSubstitute(s, uid) : undefined;
+  const substitute = (canAsk ? tryParallelStandReplacement(s, uid) : undefined)
+    ?? destructionPrevention(s, uid, 'effect', undefined, 'standOnly')
+    ?? (canAsk ? tryDestructionSubstitute(s, uid) : undefined);
   if (s.prompt || substitute) return substitute ?? [];
   const destination = destructionDestination(s, uid, 'effect');
   const destroyed: GameEvent = { type: 'destroyed', player: card.controller, card: uid,

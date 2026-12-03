@@ -23,6 +23,7 @@ export interface CardDef {
   geminiNormalInHand?: true;
   /** Lá có trạng thái live liên tục khi ngửa trên sân. */
   alwaysLive?: true;
+  parallelStandReplacement?: true;
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
   oneTributeWhen?: Condition;
@@ -124,7 +125,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; equippedStandPair?: true; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -153,6 +154,8 @@ export interface EffectDef {
   /** Một hiệu ứng duy trì có hiệu lực ở thế úp (ngoại lệ được ghi trên lá). */
   whileFaceDown?: true;
   whileOffline?: true;
+  standProcedure?: 'equip' | 'unequip';
+  banishBattleVictim?: true;
   /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
   additionalAttacks?: Amount;
   attackRule?: AttackRule;
@@ -178,6 +181,8 @@ export interface EffectDef {
   activationRule?: ActivationRule;
   afterOpponentLpLoss?: { causedBy: 'self' | 'opponent'; includeCosts?: true; maxPerTurn: number };
   rememberActivationKind?: true;
+  predictOpponentKind?: true;
+  cannotBeNegatedWhen?: Condition;
   blockDeclaredActivationKind?: true;
   setAgainAtLastResponse?: true;
   bindTargetOnResolution?: true;
@@ -225,12 +230,13 @@ export interface EventPattern {
   event: GameEventType;
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
+  nameInGrave?: 'self' | 'opponent';
   source?: Filter;
   reactions?: ElementReaction[];
   activation?: 'card' | 'effect';
   flipMethod?: 'summon' | 'battle' | 'effect';
   /** Kiểm tra các hành động đã khai báo trong mắt xích đang được đáp. */
-  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true; statChangeOnly?: true; destruction?: { min: number; filter?: Filter } };
+  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true; statChangeOnly?: true; affectsResponder?: true; opponentLock?: true; destruction?: { min: number; filter?: Filter } };
   /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
   countMatches?: true;
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
@@ -280,6 +286,9 @@ export interface Filter {
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
   equippedToSource?: true;
+  carryingStand?: boolean;
+  pointedToBy?: Filter;
+  destroyedThisTurn?: true;
   boundBySource?: true;
   materialUsedBySource?: true;
   attachedTo?: Filter;
@@ -305,6 +314,7 @@ export interface Filter {
   position?: 'atk' | 'def';
   owner?: 'self' | 'opponent';
   attackRole?: 'attacker' | 'defender';
+  attacksThisTurnExactly?: number;
   battlePartner?: Filter;
   battlePartnerAtkAbove?: true;
   advantageAgainstBattlePartner?: true;
@@ -415,6 +425,7 @@ export interface DestructionReplacement {
   oncePerTurn?: true;
   battleOpponent?: Filter;
   fromHand?: true;
+  destroySourceInstead?: true;
   actions?: ActionDef[];
 }
 
@@ -425,6 +436,7 @@ export interface DamageRule {
   outgoing?: true;
   opponentOnly?: true;
   bothPlayersOnly?: true;
+  totalCap?: number;
   value?: number;
   count?: number;
   splitCap?: number;
@@ -460,8 +472,16 @@ export type ActionDef = {
   deferMonsterLink?: true;
   healFromChainDamage?: true;
   lockActivationKinds?: CardKind[];
+  lockUntilBattleEnds?: true;
+  skipNextOwnBattle?: true;
   sameNameAsEvent?: true;
   differentKindFromPreviousEvent?: GameEventType;
+  equipStand?: 'targetHost' | 'targetStand' | 'previousSummon';
+  afterEquipping?: ActionDef;
+  mustAttack?: true;
+  summonFromEquippedStand?: true;
+  bounceWithEquippedStand?: true;
+  banishFaceDown?: true;
   skipOwnBattleTurn?: true;
   eventGroupOnly?: true;
   damageRule?: DamageRule;
@@ -645,12 +665,16 @@ export interface Condition {
   attackNumber?: number;
   revivalDue?: true;
   freeMonsterZones?: number;
+  freeSpellTrapZones?: number;
   deckCountAtLeast?: number;
   usedOwnEffectThisTurn?: number;
   previousEventCard?: { event: GameEventType; filter: Filter };
   previousFusionGroups?: number;
   trapTagResolvedThisTurn?: string;
   activatedTagThisTurn?: string;
+  activatedCardThisDuel?: { id: string; value?: boolean };
+  activatedCardThisTurn?: string;
+  lowerAtkThanOtherMonster?: true;
   ownAtkAboveDef?: true;
   battleKills?: { tag: string; min: number; max?: number };
   attackedAfterGank?: true;
@@ -676,6 +700,9 @@ export interface Condition {
   eventCardCount?: { min: number; max?: number };
   /** Đúng khi một trong các nguyên liệu đã dùng để triệu hồi lá mang hiệu ứng khớp filter. */
   materialsInclude?: Filter;
+  sourceEquipped?: true;
+  fieldSinceBeforeTurn?: true;
+  battleStart?: true;
 }
 
 export type StaticDef =

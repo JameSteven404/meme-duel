@@ -1,6 +1,6 @@
 import type { Filter } from '../cards/schema';
 import { canUseMaterial } from './materials';
-import { defOf, matches, materialGroups } from './effects/filter';
+import { defOf, hasTag, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
 import { canSpecialSummon } from './summonLimits';
@@ -44,12 +44,20 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
     if (def.monsterType !== 'link' || !def.linkRating || !lm || !canSpecialSummon(s, p, def, 'link', 'extra')) return [];
     const rating = def.linkRating;
     const max = Math.min(lm.max ?? rating, rating); // mỗi lá tính ít nhất 1
-    const pool = field.filter(u => matches(s, p, u, lm.filter ?? {}, monster));
+    const actual = field.filter(u => matches(s, p, u, lm.filter ?? {}, monster));
+    const equips = !lm.equippedStandPair ? [] : s.players[p].stz.filter((uid): uid is number => {
+      const equip = uid === null ? undefined : s.cards[uid];
+      return !!equip?.faceUp && equip.equippedTo !== null && actual.includes(equip.equippedTo)
+        && hasTag(s, equip.uid, 'stand') && canUseMaterial(s, equip.uid, 'link');
+    });
+    const pool = [...actual, ...equips];
     const materialSets: number[][] = [];
     const go = (start: number, cur: number[]) => {
       if (materialSets.length >= MAX_SETS) return;
       if (cur.length >= lm.min && sumsTo(s, cur, rating)
           && (!lm.distinctNames || new Set(cur.map(u => defOf(s, u).id)).size === cur.length)
+        && (!lm.equippedStandPair || cur.filter(u => equips.includes(u)).length === 1
+          && cur.some(u => equips.includes(u) && cur.includes(s.cards[u].equippedTo!)))
         && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
         && (!lm.includeEach || includesRequired(s, p, cur, lm.includeEach, monster))
         && (!lm.distinctTags || tagsDistinct(s, cur))
@@ -80,7 +88,9 @@ export function linkStep(s: GameState): GameEvent[] {
   }
   if (!x.events) {
     x.events = [];
-    for (const u of x.materials) {
+    // Gửi Trang bị được tính nguyên liệu trước người dùng, tránh tự phá Trang bị khi quái rời sân.
+    const ordered = [...x.materials.filter(u => s.cards[u].zone === 'stz'), ...x.materials.filter(u => s.cards[u].zone !== 'stz')];
+    for (const u of ordered) {
       const owner = s.cards[u].owner;
       const countersBefore = s.cards[u].namedCounters;
       // Pendulum ngửa vào Extra Deck (moveCard tự đổi), không phát sentToGrave.

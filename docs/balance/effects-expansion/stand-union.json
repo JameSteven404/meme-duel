@@ -1,0 +1,2083 @@
+[
+  {
+    "id": "kono-dio-da",
+    "name": "Kono Dio Da!",
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Lật: triệu hồi đặc biệt 1 quái stand từ bộ, rồi trang bị nó cho lá này (\"bất ngờ chưa, là ta, Dio đây!\").",
+    "effects": [
+      {
+        "type": "flip",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "carryingStand": false
+            }
+          },
+          "freeSpellTrapZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "monster",
+                "tag": "stand"
+              }
+            }
+          },
+          {
+            "type": "equipMonster",
+            "equipStand": "previousSummon",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oh-you-re-approaching-me",
+    "name": "Oh? You're Approaching Me?",
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi quái của đối thủ tuyên bố tấn công lá này: có thể trang bị 1 quái stand từ tay cho lá này (bỏ qua giới hạn 1 lần/lượt của Luật Union). Sau đó quái tấn công -500 ATK tới hết Damage Step.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": "self"
+        },
+        "optional": true,
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "carryingStand": false
+            }
+          },
+          "freeSpellTrapZones": 1
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "hand",
+            "side": "self",
+            "kind": "monster",
+            "tag": "stand"
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetStand",
+            "target": {
+              "select": "chosen"
+            },
+            "afterEquipping": {
+              "type": "changeStat",
+              "stat": "atk",
+              "amount": -500,
+              "target": {
+                "select": "attacker"
+              },
+              "duration": "attack"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i-giorno-giovanna-have-a-dream",
+    "name": "I, Giorno Giovanna, Have a Dream",
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái stand từ mộ, rồi trang bị nó cho lá này. Lá này +300 ATK khi đang ở ô mũi tên của một Link jojo chỉ tới.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "carryingStand": false
+            }
+          },
+          "freeSpellTrapZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "kind": "monster",
+                "tag": "stand"
+              }
+            }
+          },
+          {
+            "type": "equipMonster",
+            "equipStand": "previousSummon",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "pointedToBy": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "self",
+                "tag": "jojo",
+                "monsterType": "link"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wryyyyy",
+    "name": "WRYYYYY",
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2000,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi lá này đang mang Stand: nó không bị phá bởi hiệu ứng của đối thủ, và ở mỗi Standby Phase của bạn, đặt thêm 1 ゴ.",
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "carryingStand": true
+            }
+          }
+        },
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "carryingStand": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "menacing",
+            "count": 1,
+            "max": 5,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ora-ora-ora",
+    "name": "ORA ORA ORA",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi trang bị: người dùng +500 ATK, và được tấn công quái tối đa 2 lần mỗi Battle Phase. Lần tấn công thứ hai người dùng -500 ATK.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromEquippedStand": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        }
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "attackRule": {
+          "monsterAttacks": 2,
+          "maximum": 2
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "equippedBySource": true
+            }
+          },
+          {
+            "stat": "atk",
+            "amount": -500,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "equippedBySource": true,
+              "attackRole": "attacker",
+              "attacksThisTurnExactly": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muda-muda-muda",
+    "name": "MUDA MUDA MUDA",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1100,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi trang bị: người dùng +400 ATK. Khi người dùng tấn công: đối thủ không thể kích hoạt lá hay hiệu ứng tới hết Damage Step (\"vô ích, vô ích!\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromEquippedStand": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        }
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 400,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "static": [
+          "attackPreventsOpponentResponses"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "za-hando",
+    "name": "ZA HANDO!",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi trang bị: 1 lần/lượt, chọn 1 lá đối thủ điều khiển: trả về tay (\"xoá khoảng cách\"). Lượt dùng hiệu ứng này, người dùng không thể tấn công trực tiếp.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromEquippedStand": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        }
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotAttackDirectly",
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "equippedBySource": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "killer-queen-da-cham-vao-la-do",
+    "name": "Killer Queen Đã Chạm Vào Lá Đó",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1100,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi trang bị: 1 lần/lượt, đặt 1 counter Bom lên 1 lá đối thủ điều khiển. Quick, 1 lần/lượt: phá mọi lá có counter Bom.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromEquippedStand": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        }
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "oncePerTurn": "card",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "bomb",
+            "count": 1,
+            "condition": {
+              "controlNone": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "equippedBySource": true,
+                "id": "my-name-is-yoshikage-kira"
+              }
+            },
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "counters": {
+                  "name": "bomb",
+                  "min": 0,
+                  "max": 0
+                }
+              },
+              "count": 1,
+              "min": 1
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "bomb",
+            "count": 1,
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "equippedBySource": true,
+                  "id": "my-name-is-yoshikage-kira"
+                }
+              }
+            },
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "counters": {
+                  "name": "bomb",
+                  "min": 0,
+                  "max": 0
+                }
+              },
+              "count": 2,
+              "min": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "quick",
+        "from": "stz",
+        "oncePerTurn": "card",
+        "condition": {
+          "sourceEquipped": true,
+          "minCounters": {
+            "name": "bomb",
+            "min": 1,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz",
+                "stz",
+                "field"
+              ]
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "counters": {
+                  "name": "bomb",
+                  "min": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arrivederci",
+    "name": "Arrivederci",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "Khi trang bị: người dùng +300 ATK; khi người dùng phá một quái trong chiến đấu, loại bỏ quái đó thay vì gửi xuống mộ (\"tạm biệt\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromEquippedStand": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        }
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "banishBattleVictim": true
+      }
+    ]
+  },
+  {
+    "id": "roundabout",
+    "name": "Roundabout",
+    "tags": [
+      "jojo",
+      "lat-keo"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ kích hoạt khi LP bạn thấp hơn đối thủ: thêm 1 Q4 \"To be continued\" từ bộ hoặc mộ lên tay. Nếu trận này bạn đã kích hoạt Q4, thay vào đó đặt 2 ゴ và bốc 1 lá. Liên kết JoJo × Lật Kèo.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "lpLowerThanOpponent": true,
+          "anyOf": [
+            {
+              "activatedCardThisDuel": {
+                "id": "to-be-continued"
+              }
+            },
+            {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "zone": [
+                    "deck",
+                    "gy"
+                  ],
+                  "side": "self",
+                  "id": "to-be-continued"
+                }
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "deck",
+                  "gy"
+                ],
+                "side": "self",
+                "id": "to-be-continued"
+              }
+            },
+            "condition": {
+              "activatedCardThisDuel": {
+                "id": "to-be-continued",
+                "value": false
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "menacing",
+            "count": 2,
+            "max": 5,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            },
+            "condition": {
+              "activatedCardThisDuel": {
+                "id": "to-be-continued"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1,
+            "condition": {
+              "activatedCardThisDuel": {
+                "id": "to-be-continued"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-this-a-jojo-reference",
+    "name": "Is This a JoJo Reference?",
+    "tags": [
+      "jojo",
+      "ai-hoi"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt một lá trùng tên với một lá đang ở mộ của họ (\"lại reference à?\"): vô hiệu việc kích hoạt đó, rồi loại bỏ lá đó. Liên kết JoJo × Ai Hỏi.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "nameInGrave": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "banish",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daga-kotowaru",
+    "name": "Daga Kotowaru",
+    "tags": [
+      "jojo",
+      "ai-hoi"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt hiệu ứng buộc bạn bỏ bài, gửi lá xuống mộ, hoặc chiếm quyền điều khiển quái của bạn: vô hiệu hiệu ứng đó, rồi bốc 1 lá (\"nhưng ta từ chối\"). Liên kết JoJo × Ai Hỏi.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "discard",
+              "sendToGrave",
+              "mill",
+              "takeControl"
+            ],
+            "from": "effect",
+            "affectsResponder": true
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yare-yare-star-platinum",
+    "name": "Yare Yare… Star Platinum",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 2000,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "1 người dùng + Stand gắn trên nó. Chỉ tấn công được khi có quái nguoi-dung ở ô mũi tên của nó chỉ tới. Được tấn công quái tối đa 2 lần mỗi Battle Phase; lần thứ hai -500 ATK (\"ORA ORA ORA!\").",
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "jojo"
+      },
+      "equippedStandPair": true
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "controlNone": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        },
+        "static": [
+          "cannotAttack"
+        ]
+      },
+      {
+        "type": "continuous",
+        "attackRule": {
+          "monsterAttacks": 2,
+          "maximum": 2
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": -500,
+            "filter": {
+              "self": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "attackRole": "attacker",
+              "attacksThisTurnExactly": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "za-warudo",
+    "name": "ZA WARUDO",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2500,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "1 người dùng + Stand gắn trên nó + 1 quái jojo. Chỉ tấn công được khi có quái nguoi-dung ở ô mũi tên của nó chỉ tới. Mỗi trận 1 lần, Quick: khi đối thủ vào Battle Phase, bỏ qua Battle Phase đó (\"ZA WARUDO!\").",
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "jojo"
+      },
+      "equippedStandPair": true
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "controlNone": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        },
+        "static": [
+          "cannotAttack"
+        ]
+      },
+      {
+        "type": "quick",
+        "oncePerDuel": true,
+        "condition": {
+          "turnPlayer": "opponent",
+          "battleStart": true
+        },
+        "actions": [
+          {
+            "type": "endBattlePhase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "killer-queen-daisan-no-bakudan-bites-the-dust",
+    "name": "Killer Queen Daisan no Bakudan: Bites the Dust",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2300,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottom"
+    ],
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "1 người dùng + Stand gắn trên nó + 1 quái jojo. Mỗi trận 1 lần, ở End Phase của lượt đối thủ, nếu lá này đã ở trên sân từ đầu lượt đó: hiến tế 1 quái nguoi-dung ở ô mũi tên của nó chỉ tới. Sau đó \"tua lại\": triệu hồi đặc biệt tối đa 3 quái của bạn bị phá trong lượt này từ mộ; các quái đối thủ triệu hồi trong lượt này về tay, hoặc về Extra Deck.",
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "jojo"
+      },
+      "equippedStandPair": true
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "endPhase",
+          "by": "opponent"
+        },
+        "oncePerDuel": true,
+        "optional": true,
+        "condition": {
+          "fieldSinceBeforeTurn": true
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "tribute": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "self",
+                "kind": "monster",
+                "tag": "nguoi-dung",
+                "faceUp": true,
+                "pointedToBySource": true
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "kind": "monster",
+                "destroyedThisTurn": true
+              },
+              "count": 3,
+              "min": 0
+            }
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "opponent",
+                "summonedThisTurn": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-experience-requiem",
+    "name": "Gold Experience Requiem",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "2+ quái, có ít nhất 1 Link jojo. 1 lần/lượt, Quick: khi đối thủ kích hoạt lá hay hiệu ứng chọn lá này, hoặc chọn quái ở ô mũi tên của nó chỉ tới, làm mục tiêu: vô hiệu việc đó, rồi xáo lá đó vào bộ (\"ngươi sẽ không bao giờ chạm tới sự thật\").",
+    "linkMaterials": {
+      "min": 2,
+      "include": {
+        "tag": "jojo",
+        "monsterType": "link"
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "oncePerTurn": "card",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "anyOf": [
+              {
+                "self": true
+              },
+              {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "pointedToBySource": true
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "my-name-is-yoshikage-kira",
+    "name": "My Name Is Yoshikage Kira",
+    "tags": [
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "Nếu lượt trước bạn không tấn công (\"tôi chỉ muốn một cuộc sống yên bình\"): ở Standby Phase của bạn, bốc 1 lá. Khi lá này mang JJ12 \"Killer Queen Đã Chạm Vào Lá Đó\": counter Bom được đặt lên tối đa 2 lá mỗi lượt.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "condition": {
+          "noAttackLastOwnTurn": true
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kars-da-ngung-suy-nghi",
+    "name": "Kars Đã Ngừng Suy Nghĩ",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái của đối thủ có ATK cao nhất sân: loại bỏ nó, úp mặt (\"bay vào vũ trụ… và rồi hắn ngừng suy nghĩ\"). Chỉ kích hoạt được khi LP bạn thấp hơn đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "opponent",
+            "faceUp": true,
+            "highestAtkIn": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "banishFaceDown": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ichiban-yori-no-2",
+    "name": "Ichiban Yori No.2",
+    "tags": [
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "Nếu bạn điều khiển quái khác có ATK cao hơn lá này: lá này +700 ATK, và đối thủ không thể chọn nó làm mục tiêu (\"thà làm số 2 còn hơn số 1\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "lowerAtkThanOtherMonster": true
+        },
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 700,
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "day-la-mui-vi-cua-ke-noi-doi",
+    "name": "Đây Là Mùi Vị Của Kẻ Nói Dối",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Xem tất cả lá úp trên sân đối thủ. Phá 1 lá Bẫy trong số đó. Nếu không có Bẫy nào, đối thủ bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": false
+              }
+            },
+            "reveal": {
+              "audience": "self"
+            }
+          },
+          {
+            "type": "draw",
+            "side": "opponent",
+            "amount": 1,
+            "condition": {
+              "controlNone": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": false,
+                "kind": "trap"
+              }
+            }
+          },
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": false,
+                "kind": "trap"
+              }
+            },
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "zone": [
+                    "mmz",
+                    "emz",
+                    "stz",
+                    "field"
+                  ],
+                  "side": "opponent",
+                  "faceUp": false,
+                  "kind": "trap"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "may-vua-noi-gi-ve-toc-tao",
+    "name": "Mày Vừa Nói Gì Về Tóc Tao?",
+    "tags": [
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "Khi lá này bị đối thủ chọn làm mục tiêu bằng hiệu ứng: lá này +1000 ATK tới hết lượt kế tiếp, và lượt này phải tấn công nếu có thể.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "targetedByEffect",
+          "by": "opponent",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1000,
+            "target": {
+              "select": "self"
+            },
+            "duration": "nextTurn"
+          },
+          {
+            "type": "gainAttack",
+            "mustAttack": true,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "made-in-heaven",
+    "name": "Made in Heaven",
+    "tags": [],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 2800,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "2+ quái, có ít nhất 1 Link jojo. Chỉ tấn công được khi có quái nguoi-dung ở ô mũi tên của nó chỉ tới. Mỗi trận 1 lần, ở Standby Phase của bạn (\"thời gian tăng tốc\"): bốc 2 lá và đặt 2 ゴ. Lượt đó bạn không thể Link Summon.",
+    "linkMaterials": {
+      "min": 2,
+      "include": {
+        "tag": "jojo",
+        "monsterType": "link"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "controlNone": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        },
+        "static": [
+          "cannotAttack"
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "oncePerDuel": true,
+        "optional": true,
+        "summonLimit": {
+          "method": "link"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 2
+          },
+          {
+            "type": "addCounter",
+            "counter": "menacing",
+            "count": 2,
+            "max": 5,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "gogogogo",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cau-tiep-theo-cua-nguoi-la",
+    "name": "Câu Tiếp Theo Của Ngươi Là…",
+    "tags": [
+      "jojo",
+      "nguoi-dung"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "light",
+    "race": "Người Dùng Stand / Stand",
+    "text": "1 lần/lượt: tuyên bố Quái, Phép hoặc Bẫy. Lá đầu tiên đối thủ kích hoạt tới hết lượt kế tiếp, nếu đúng loại đã đoán, thì bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "predictOpponentKind": true,
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": []
+          },
+          {
+            "label": "Phép",
+            "actions": []
+          },
+          {
+            "label": "Bẫy",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toki-wo-tomare",
+    "name": "Toki wo Tomare",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ kích hoạt được trong Main Phase 1, khi bạn điều khiển JJ-E3 \"ZA WARUDO\". Tới hết Battle Phase lượt này, đối thủ không thể kích hoạt lá hay hiệu ứng (\"thời gian, hãy dừng lại\"). Lượt này đối thủ nhận tối đa 4000 sát thương chiến đấu. Bạn bỏ qua Battle Phase của lượt kế tiếp. Mỗi trận 1 lần.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerDuel": true,
+        "condition": {
+          "phase": "main1",
+          "control": {
+            "min": 1,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "self",
+              "id": "za-warudo",
+              "faceUp": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "blockTraps",
+            "lockActivationKinds": [
+              "monster",
+              "spell",
+              "trap"
+            ],
+            "lockUntilBattleEnds": true,
+            "side": "opponent"
+          },
+          {
+            "type": "reflectDamage",
+            "side": "opponent",
+            "duration": "turn",
+            "damageRule": {
+              "mode": "prevent",
+              "kind": "battle",
+              "totalCap": 4000
+            }
+          },
+          {
+            "type": "endBattlePhase",
+            "skipNextOwnBattle": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "road-roller-da",
+    "name": "ROAD ROLLER DA!",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ kích hoạt khi bạn điều khiển quái nguoi-dung đang mang Stand. Chọn 1 quái của đối thủ: phá nó. Nếu kích hoạt ở lượt bạn đã dùng \"Toki wo Tomare\", lá này không thể bị vô hiệu.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "self",
+              "tag": "nguoi-dung",
+              "faceUp": true,
+              "carryingStand": true
+            }
+          }
+        },
+        "cannotBeNegatedWhen": {
+          "activatedCardThisTurn": "toki-wo-tomare"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ta-vua-trai-qua-chuyen-gi-khong-the-giai-thich-noi",
+    "name": "Ta Vừa Trải Qua Chuyện Gì… Không Thể Giải Thích Nổi",
+    "tags": [
+      "jojo"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt lá hay hiệu ứng khiến bạn bỏ qua Phase, hoặc khiến bạn không thể kích hoạt lá hay hiệu ứng: vô hiệu việc đó và phá lá đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "endBattlePhase",
+              "blockTraps"
+            ],
+            "from": "effect",
+            "opponentLock": true
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dojyaaa-n",
+    "name": "Dojyaaa~n",
+    "tags": [
+      "jojo",
+      "stand"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1800,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "Khi trang bị: người dùng +400 ATK. 1 lần/lượt, khi người dùng sắp bị phá: có thể thay vào đó gửi người dùng xuống mộ, rồi triệu hồi đặc biệt 1 quái cùng tên từ bộ và gắn lá này lên nó (\"ta từ thế giới song song tới\").",
+    "parallelStandReplacement": true,
+    "effects": [
+      {
+        "type": "ignition",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "standProcedure": "equip",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "kind": "monster",
+            "tag": "nguoi-dung",
+            "faceUp": true,
+            "carryingStand": false
+          }
+        },
+        "actions": [
+          {
+            "type": "equipMonster",
+            "equipStand": "targetHost",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "from": "stz",
+        "standProcedure": "unequip",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "summonFromEquippedStand": true,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "sourceEquipped": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "equippedBySource": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "destroySourceInstead": true
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 400,
+            "filter": {
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "equippedBySource": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

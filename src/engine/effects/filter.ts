@@ -4,6 +4,7 @@ import { canBanish, currentAtk, currentDef, hasStatic, originalStat } from '../c
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { hostOf } from '../overlay';
+import { equippedStand } from '../standUnion';
 import { inPendulumZone } from '../pendulum';
 import { pokemonHasAdvantage } from '../pokemon';
 import { canSpecialSummon } from '../summonLimits';
@@ -113,6 +114,13 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (source?.boundTarget?.uid !== uid || source.boundTarget.seq !== c.moveSeq) return false;
   }
   if (f.equippedToSource && c.equippedTo !== sourceUid) return false;
+  if (f.carryingStand !== undefined && (equippedStand(s, uid) !== undefined) !== f.carryingStand) return false;
+  if (f.pointedToBy) {
+    const cell = cellOf(s, uid);
+    if (cell === null || !Object.values(s.cards).some(link => link.uid !== uid && link.faceUp
+      && matches(s, viewer, link.uid, f.pointedToBy!, sourceUid)
+      && pointedCells(s, link.uid).some(point => point.row === cell.row && point.col === cell.col))) return false;
+  }
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.elementMark !== undefined) {
@@ -178,9 +186,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.specialSummoned && c.specialSummonedTurn === undefined) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
+  if (f.attacksThisTurnExactly !== undefined && c.attacksThisTurn !== f.attacksThisTurnExactly) return false;
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
   if (f.exceptAttackTarget && s.attack?.target === uid) return false;
   if (f.attackedPreviousTurn && c.lastAttackTurn !== s.turn - 1) return false;
+  if (f.destroyedThisTurn && c.destroyedTurn !== s.turn) return false;
   if (f.destroyedByBattleThisTurn && c.destroyedByBattleTurn !== s.turn) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
   if (f.battlePartner || f.advantageAgainstBattlePartner || f.battlePartnerAtkAbove) {

@@ -53,6 +53,10 @@ export interface CardInst {
   materialLocks?: Partial<Record<MaterialUse, number>>;
   boundTarget?: { uid: number; seq: number };
   declaredActivationKind?: import('../cards/schema').CardKind;
+  standProcedureTurn?: number;
+  standReplacementTurn?: number;
+  mustAttackTurn?: number;
+  destroyedTurn?: number;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null; sourceFilter?: Filter }[];
   /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
@@ -72,7 +76,13 @@ export interface PlayerState {
   activationsByKind?: Partial<Record<import('../cards/schema').CardKind, number>>;
   damageActivationsThisTurn?: number;
   activatedTagsThisTurn?: string[];
+  activatedCardsThisDuel?: string[];
+  activatedCardsThisTurn?: string[];
+  activationGuess?: { kind: import('../cards/schema').CardKind; untilTurn: number };
+  battleActivationLocks?: import('../cards/schema').CardKind[];
+  skippedBattleTurns?: number[];
   blockedActivationKinds?: import('../cards/schema').CardKind[];
+  standFromHandTurn?: number;
   normalSummonedThisTurn?: true;
   extraNormalSummonUsed?: true;
   skipBattleTurn?: number;
@@ -94,7 +104,7 @@ export interface PlayerState {
   lastBattleDamageDealtTurn?: number;
   battleDamageTakenThisTurn?: number;
   effectLpFrozenUntil?: number;
-  damageRules?: { rule: DamageRule; untilTurn: number; used: number; transferred: number }[];
+  damageRules?: { rule: DamageRule; untilTurn: number; used: number; transferred: number; damageApplied?: number }[];
   continuousDamageUses?: Record<string, number>;
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
@@ -153,6 +163,8 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   automaticResponses?: { source: number; seq: number; rule: import('../cards/schema').ActivationRule }[];
   automaticResponseIndex?: number;
   activationPayment?: boolean;
+  activationGuessReward?: PlayerId;
+  cannotBeNegated?: true;
   healDamageFor?: PlayerId;
   deferredUntilEnd?: true;
   activatedFromField?: true;
@@ -218,7 +230,7 @@ export interface GameState {
   pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
-  pendingSubstitute?: { victim: number; selected?: number | null };
+  pendingSubstitute?: { victim: number; selected?: number | null; parallelStand?: true };
   completedChain?: import('./chainRecord').ChainRecord;
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; previousActionEvents?: GameEvent[];
     chainRecord?: import('./chainRecord').ChainRecord;

@@ -1,10 +1,11 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { resolveChain } from '../chain';
+import { canEquipStand, equipStand, equippedStand } from '../standUnion';
 import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { tryDestructionSubstitute } from '../substitution';
+import { tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
 import { collectLpLossTriggers } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
@@ -293,8 +294,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
       break;
     case 'blockTraps':
-      if (a.lockActivationKinds) for (const p of sides(ctx, a.side, 'opponent'))
-        (s.players[p].blockedActivationKinds ??= []).push(...a.lockActivationKinds);
+      if (a.lockActivationKinds) for (const p of sides(ctx, a.side, 'opponent')) {
+        const pl = s.players[p];
+        const kinds = a.lockUntilBattleEnds ? (pl.battleActivationLocks ??= []) : (pl.blockedActivationKinds ??= []);
+        kinds.push(...a.lockActivationKinds);
+      }
       else if (a.blockTrapsWhileAttacking) s.players[ctx.controller].attackerTrapLockTurn = s.turn;
       else for (const p of sides(ctx, a.side, 'opponent')) s.players[p].trapsLockedTurn = s.turn;
       break;
@@ -465,7 +469,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'destroy': {
-      const usingSubstitutes = !ctx.isCost && s.players.some(p => p.destructionSubstitute?.turn === s.turn);
+      const usingSubstitutes = !ctx.isCost && s.players.some(player => player.destructionSubstitute?.turn === s.turn
+        || player.stz.some(uid => uid !== null && defOf(s, uid).parallelStandReplacement && s.cards[uid].equippedTo !== null));
       const processed = usingSubstitutes && destructionProgress ? ((destructionProgress.pick ??= {}).destructionProcessed ??= []) : undefined;
       for (const u of onField) {
         if (processed?.includes(u)) continue;
@@ -474,9 +479,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'spell' && hasStatic(s, u, 'cannotBeDestroyedBySpells'))
           || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
         if (protectedByEffect || replaceDestruction(s, u)) { processed?.push(u); continue; }
-        const protection = destructionPrevention(s, u, 'effect');
+        const protection = destructionPrevention(s, u, 'effect', undefined, 'beforeStand');
         if (protection) { processed?.push(u); events.push(...protection); continue; }
-        const substitute = processed ? tryDestructionSubstitute(s, u) : undefined;
+        const substitute = (processed ? tryParallelStandReplacement(s, u) : undefined)
+          ?? destructionPrevention(s, u, 'effect', undefined, 'standOnly')
+          ?? (processed ? tryDestructionSubstitute(s, u) : undefined);
         if (s.prompt) break;
         processed?.push(u);
         if (substitute) { events.push(...substitute); continue; }
@@ -518,7 +525,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (!canBanish(s, ctx.controller, u)) continue;
         const { zone: from, controller } = s.cards[u];
         if (from === 'banished') continue;
-        events.push(...moveCard(s, u, 'banished', { faceUp: true }));
+        events.push(...moveCard(s, u, 'banished', { faceUp: !a.banishFaceDown }));
         if (s.cards[u]?.zone === 'banished') events.push({ type: 'banished', player: controller, card: u, from, source: ctx.source });
       }
       break;
@@ -541,6 +548,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (to === 'extra' && s.cards[u].controller !== ctx.controller && hasStatic(s, u, 'cannotReturnToExtraByOpponent')) continue;
         const { owner, zone: from, controller: formerController } = s.cards[u];
         const level = a.matchReturnedLevel ? currentLevel(s, u) : null;
+        const stand = a.bounceWithEquippedStand ? equippedStand(s, u) : undefined;
+        if (stand !== undefined) events.push(...moveCard(s, stand, 'hand'));
         const moved = moveCard(s, u, to);
         events.push(...moved.map(e => e.type === 'addedToHand' ? { ...e, formerController, ...(level !== null && { amount: level }) } : e));
         if (to === 'deck' && s.cards[u]?.zone === 'deck') {
@@ -575,7 +584,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         const z = a.chooseSummonZone && pick?.zone !== undefined ? zones.find(i => i === pick.zone) : zones[0];
         const fromPendulum = a.summonFromPendulumZone && inPendulumZone(s, u);
-        if ((FIELD.includes(from) && !fromPendulum) || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
+        const fromStand = a.summonFromEquippedStand && from === 'stz' && s.cards[u].equippedTo !== null;
+        if ((FIELD.includes(from) && !fromPendulum && !fromStand) || (a.summonFromEquippedStand && !fromStand)
+          || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const faceUp = !a.summonSet;
         const position = d.monsterType === 'link' ? 'atk' : (a.revive || !faceUp) ? 'def' : a.position ?? 'atk';
@@ -786,6 +797,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         break;
       }
       if (a.onlyAttacker) break;
+      if (a.mustAttack) {
+        for (const uid of onField) s.cards[uid].mustAttackTurn = s.turn;
+        break;
+      }
       for (const u of onField) {
         const c = s.cards[u];
         const prior = c.bonusAttacks?.turn === s.turn ? c.bonusAttacks.count : 0;
@@ -801,6 +816,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'equipMonster': {
+      if (a.equipStand) {
+        const stand = a.equipStand === 'targetHost' ? ctx.source : a.equipStand === 'previousSummon'
+          ? resolving?.previousActionEvents?.find(event => event.type === 'specialSummoned')?.card : targets[0];
+        const rider = a.equipStand === 'targetHost' ? onField[0] : ctx.source;
+        if (stand !== undefined && rider !== undefined && canEquipStand(s, ctx.controller, stand, rider)) {
+          events.push(...equipStand(s, ctx.controller, stand, rider));
+          if (a.afterEquipping) events.push(...runAction(s, ctx, a.afterEquipping));
+        }
+        break;
+      }
       const host = onField.find(u => s.cards[u].faceUp && (s.cards[u].zone === 'mmz' || s.cards[u].zone === 'emz'));
       const source = s.cards[ctx.source];
       if (host === undefined || host === source.uid || !['hand', 'mmz', 'emz'].includes(source.zone)
@@ -912,6 +937,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         : s.chain.filter(l => targets.includes(l.uid));
       for (const l of links) {
         if (!l || l.negated) continue;
+        if (l.cannotBeNegated && !a.deferMonsterLink && !a.healFromChainDamage) continue;
         if (a.suppressChainDraw) { l.suppressDraw = true; continue; }
         if (a.deferMonsterLink) { if (!l.negated) l.deferredUntilEnd = true; continue; }
         if (a.healFromChainDamage) { if (!l.negated) l.healDamageFor = ctx.controller; continue; }
@@ -943,6 +969,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'endBattlePhase':
+      if (a.skipNextOwnBattle) {
+        (s.players[ctx.controller].skippedBattleTurns ??= []).push(s.turn + (s.turnPlayer === ctx.controller ? 2 : 1));
+        break;
+      }
       if (a.skipOwnBattleTurn && s.phase !== 'battle') {
         s.players[ctx.controller].skipBattleTurn = s.turn + (s.turnPlayer === ctx.controller ? 0 : 1);
         break;

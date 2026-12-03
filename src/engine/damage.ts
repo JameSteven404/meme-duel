@@ -11,6 +11,8 @@ interface ActiveRule {
   spend: () => void;
   limitSplit?: (amount: number) => number;
   recordSplit?: (amount: number) => void;
+  limitDamage?: (amount: number) => number;
+  recordDamage?: (amount: number) => void;
 }
 
 export const effectLpFrozen = (s: GameState, p: PlayerId): boolean =>
@@ -45,7 +47,11 @@ function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean, c
     if (entry.untilTurn < s.turn || !matches(entry.rule) || entry.used >= (entry.rule.count ?? Infinity)) continue;
     rules.push({ rule: entry.rule, spend: () => { entry.used++; },
       limitSplit: amount => Math.max(0, Math.min(amount, (entry.rule.splitCap ?? Infinity) - entry.transferred)),
-      recordSplit: amount => { entry.transferred += amount; } });
+      recordSplit: amount => { entry.transferred += amount; },
+      ...(entry.rule.totalCap !== undefined && {
+        limitDamage: (amount: number) => Math.max(0, Math.min(amount, entry.rule.totalCap! - (entry.damageApplied ?? 0))),
+        recordDamage: (amount: number) => { entry.damageApplied = (entry.damageApplied ?? 0) + amount; },
+      }) });
   }
   for (const entry of s.attack?.damageRules ?? [])
     if (entry.player === p && matches(entry.rule))
@@ -86,7 +92,7 @@ export function resolveDamage(
   if (kind === 'battle' && source !== undefined && by !== p && (s.cards[source]?.blockBattleDamageUntil ?? -1) >= s.turn) return [];
   const incoming = damageRules(s, p, kind, false, by, bothPlayers);
   const target = s.attack?.target;
-  const prevention = incoming.find(({ rule }) => rule.mode === 'prevent'
+  const prevention = incoming.find(({ rule }) => (rule.mode === 'prevent' && rule.totalCap === undefined)
     || (rule.preventIfDefenderFavored && target != null && s.cards[target]?.controller === p
       && pokemonHasAdvantage(s, target, s.attack!.attacker)));
   if (prevention) {
@@ -106,13 +112,18 @@ export function resolveDamage(
   }
   const replacement = transferred ? undefined : incoming.find(entry =>
     entry.rule.mode === 'redirect' || entry.rule.mode === 'split' || entry.rule.mode === 'healHalf');
-  if (!replacement) return loseDamage(s, p, total, kind, by, source);
+  const receive = (raw: number): GameEvent[] => {
+    const final = incoming.reduce((amount, rule) => rule.limitDamage?.(amount) ?? amount, raw);
+    for (const rule of incoming) rule.recordDamage?.(final);
+    return loseDamage(s, p, final, kind, by, source);
+  };
+  if (!replacement) return receive(total);
   replacement.spend();
   if (replacement.rule.mode === 'healHalf') return gainEffectLp(s, p, Math.ceil(total / 2));
   if (replacement.rule.mode === 'redirect') return resolveDamage(s, other(p), total, kind, by, source, true, bothPlayers);
   const own = Math.ceil(total / 2);
   const spill = replacement.limitSplit?.(total - own) ?? total - own;
-  const events = loseDamage(s, p, own, kind, by, source);
+  const events = receive(own);
   const transferredEvents = resolveDamage(s, other(p), spill, kind, by, source, true, bothPlayers);
   const applied = transferredEvents.reduce((sum, e) => sum + (e.amount ?? 0), 0);
   replacement.recordSplit?.(applied);

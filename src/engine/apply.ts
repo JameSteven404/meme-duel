@@ -1,4 +1,4 @@
-import { activate, continueActivation, payCost, pushLinkEvents } from './activate';
+import { activate, canActivate, continueActivation, payCost, pushLinkEvents } from './activate';
 import { battleTick, declareAttack, respondReplay } from './battle';
 import { DEFUSE_C4, defuse } from './c4';
 import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
@@ -7,7 +7,7 @@ import { defOf } from './effects/filter';
 import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase, resumePhaseActions } from './phases';
-import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
+import { effectAt, liveEffectIndices, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
 import { linkStep, startLink } from './linkSummon';
 import { changePosition, flipSummon, HAND_SUMMON, handSummon, normalSummon, setSpellTrap } from './summon';
@@ -108,9 +108,15 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
   const opp = (1 - s.turnPlayer) as PlayerId;
   const reacts = isHandSummon || ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra || !!s0.pendingPendulum;
-  if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && (s.eventsThisStep.length || s.completedChain)) {
+  const battleEntry = s0.phase !== 'battle' && s.phase === 'battle';
+  if ((battleEntry || (reacts && (s.eventsThisStep.length || s.completedChain)))
+    && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length) {
     s.priority = opp; // canActivate chỉ cho người giữ priority
-    if (hasResponse(s, opp)) {
+    const eligible = battleEntry && !reacts
+      ? Object.values(s.cards).some(card => card.controller === opp && liveEffectIndices(s, card.uid)
+        .some(index => effectAt(defOf(s, card.uid), index)?.condition?.battleStart && canActivate(s, opp, card.uid, index)))
+      : hasResponse(s, opp);
+    if (eligible) {
       givePriority(s, opp);
       s.prompt!.context = { response: true };
     } else s.priority = null;

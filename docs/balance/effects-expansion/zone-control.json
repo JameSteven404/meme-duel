@@ -884,6 +884,7 @@
           },
           {
             "type": "bounce",
+            "bounceWithEquippedStand": true,
             "target": {
               "select": "all",
               "filter": {

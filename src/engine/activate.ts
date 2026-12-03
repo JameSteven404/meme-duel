@@ -1,10 +1,11 @@
 import type { ActionDef, CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { matchesResolvedChain } from './chainRecord';
-import { recordActivation } from './activationRules';
+import { activationKindBlocked, recordActivation } from './activationRules';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous, monsterActivationBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
+import { canUseStandProcedure } from './standUnion';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
 import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions, targetCapacity } from './effects/filter';
@@ -52,10 +53,24 @@ export function pushLinkEvents(s: GameState, events: GameEvent[]): void {
   s.eventsThisStep = [...s.eventsThisStep.filter(e => !ACTIVATION_EVENTS.includes(e.type)), ...events];
 }
 
+function actionMayAffectPlayer(s: GameState, link: ChainLink, action: ActionDef, player: PlayerId): boolean {
+  if (action.type === 'discard' || action.type === 'mill' || action.type === 'loseLP') {
+    const side = action.side ?? 'self';
+    return side === 'both' || (side === 'self' ? link.controller === player : link.controller !== player);
+  }
+  if (action.target?.select === 'chosen' && !action.chooseOnResolve)
+    return link.targets.some(uid => s.cards[uid]?.controller === player);
+  const side = action.target?.filter?.side;
+  return side === undefined || side === 'any' || (side === 'self' ? link.controller === player : link.controller !== player);
+}
+
 export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPattern, e: GameEvent): boolean {
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.nameInGrave && (e.card === undefined || !s.cards[e.card]
+    || !s.players[w.nameInGrave === 'self' ? p : 1 - p].gy.some(uid => uid !== e.card
+      && defOf(s, uid).id === defOf(s, e.card!).id))) return false;
   if (w.formerController && (e.formerController === undefined || (e.formerController === p) !== (w.formerController === 'self'))) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.respondingToSelf && s.chain.at(-2)?.controller !== p) return false;
@@ -70,8 +85,12 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
       .filter(target => matches(s, p, target, rule.destruction!.filter ?? {}, uid)).length < rule.destruction.min) return false;
     const checked = [...(rule.from === 'effect' ? [] : effect?.cost ?? []),
       ...(rule.from === 'cost' ? [] : actions ?? [])];
-    if (!checked.some(action => rule.types.includes(action.type)
+    const attachedLock = rule.opponentLock && link.controller !== p && (effect?.stopOpponentMonsterEffectsThisTurn
+      || effect?.stopOpponentHandMonsterEffects || effect?.blockDeclaredActivationKind);
+    if (!attachedLock && !checked.some(action => rule.types.includes(action.type)
       && (!rule.statChangeOnly || !action.changeLevel)
+      && (!rule.affectsResponder || actionMayAffectPlayer(s, link, action, p))
+      && (!rule.opponentLock || (action.type === 'endBattlePhase' ? !action.skipNextOwnBattle && !action.skipOwnBattleTurn : link.controller !== p))
       && (rule.counter === undefined || rule.counter === action.counter)
       && (!rule.damageToResponder || (action.side ?? 'opponent') !== 'self'))) return false;
   }
@@ -234,8 +253,9 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
-  if (!eff || !monsterEffectsAvailable(s, uid) || s.players[p].blockedActivationKinds?.includes(kindOf(s, uid))) return false;
+  if (!eff || !monsterEffectsAvailable(s, uid) || activationKindBlocked(s, p, kindOf(s, uid))) return false;
   if (eff.type === 'activate' && !faceUpGroupOpen(s, p, uid)) return false;
+  if (eff.standProcedure && !canUseStandProcedure(s, uid, eff.standProcedure)) return false;
   const attacker = s.attack ? s.cards[s.attack.attacker] : undefined;
   if (def.kind === 'trap' && eff.type === 'activate' && attacker && attacker.controller !== p
     && (attacker.zone === 'mmz' || attacker.zone === 'emz')
@@ -317,6 +337,10 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
     if (eff.type === 'activate') c.activatedTurn = s.turn;
   }
   const pl = s.players[p];
+  if (eff.standProcedure) {
+    c.standProcedureTurn = s.turn;
+    if (eff.standProcedure === 'equip' && from === 'hand') pl.standFromHandTurn = s.turn;
+  }
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(effectUseKey(s, uid, effectIndex, eff));
   if (eff.oncePerDuel) (pl.usedOncePerDuel ??= []).push(`${def.id}:${effectIndex}`);

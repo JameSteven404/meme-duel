@@ -1,12 +1,19 @@
 import type { ActivationRule, CardKind } from '../cards/schema';
 import { canPayLp, liveContinuous } from './continuous';
 import { runAction } from './effects/actions';
+import { evalCondition } from './effects/condition';
 import { defOf, isNegated, kindOf } from './effects/filter';
 import { effectAt, PENDULUM_BASE } from './pendulum';
 import { nextRandom } from './rng';
 import type { ChainLink, GameEvent, GameState } from './types';
 
 export const DECLARED_KINDS: readonly CardKind[] = ['monster', 'spell', 'trap'];
+
+export function activationKindBlocked(s: GameState, player: 0 | 1, kind: CardKind): boolean {
+  const state = s.players[player];
+  return !!state.blockedActivationKinds?.includes(kind)
+    || ((s.phase === 'main1' || s.phase === 'battle') && !!state.battleActivationLocks?.includes(kind));
+}
 const FIELD = ['mmz', 'emz', 'stz', 'field'];
 
 export function recordActivation(s: GameState, link: ChainLink): void {
@@ -18,6 +25,16 @@ export function recordActivation(s: GameState, link: ChainLink): void {
   const placedScale = link.effectIndex < 0 || link.effectIndex >= PENDULUM_BASE;
   const kind = placedScale ? 'spell' : kindOf(s, link.uid);
   const pl = s.players[link.controller];
+  for (const names of [pl.activatedCardsThisDuel ??= [], pl.activatedCardsThisTurn ??= []])
+    if (!names.includes(def.id)) names.push(def.id);
+  const opponent = (1 - link.controller) as 0 | 1;
+  const guess = s.players[opponent].activationGuess;
+  if (guess) {
+    if (guess.untilTurn >= s.turn && guess.kind === kind) link.activationGuessReward = opponent;
+    delete s.players[opponent].activationGuess;
+  }
+  if (effect?.cannotBeNegatedWhen && evalCondition(s, link.controller, effect.cannotBeNegatedWhen, link.uid))
+    link.cannotBeNegated = true;
   const counts = pl.activationsByKind ??= {};
   counts[kind] = (counts[kind] ?? 0) + 1;
   const actions = link.mode === undefined ? effect?.actions : effect?.modes?.[link.mode]?.actions;
@@ -30,7 +47,7 @@ export function recordActivation(s: GameState, link: ChainLink): void {
 
   for (const { src, eff } of liveContinuous(s)) {
     const rule = eff.activationRule;
-    if (!rule) continue;
+    if (!rule || (link.cannotBeNegated && rule.operation !== 'loseLP')) continue;
     const source = s.cards[src];
     if ((rule.opponentOnly && source.controller === link.controller)
       || (rule.opponentsTurn && source.controller === s.turnPlayer)

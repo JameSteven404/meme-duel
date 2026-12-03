@@ -13,7 +13,7 @@ import { advancePhase, resumePhaseActions } from './phases';
 import { finishSummon } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { checkWin } from './win';
-import { moveCard } from './zones';
+import { drawCards, moveCard } from './zones';
 
 /** Lá Phép/Bẫy ở lại sân sau khi resolve; còn lại vào mộ. */
 const STAYS = ['continuous', 'field', 'equip'];
@@ -91,6 +91,10 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
     const def = defOf(s, link.uid);
     const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     const source = s.cards[link.uid];
+    if (link.activationGuessReward !== undefined) {
+      events.push(...drawCards(s, link.activationGuessReward, 1));
+      delete link.activationGuessReward;
+    }
     if (!deferred && link.automaticResponses?.length) {
       events.push(...applyActivationRules(s, link));
       if (s.prompt) { r.events.push(...events); return events; }
@@ -119,6 +123,8 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
         if (eff.summonLimit) (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
         const declared = DECLARED_KINDS[link.mode ?? -1];
         if (declared && eff.rememberActivationKind) source.declaredActivationKind = declared;
+        if (declared && eff.predictOpponentKind)
+          s.players[link.controller].activationGuess = { kind: declared, untilTurn: s.turn + 1 };
         if (declared && eff.blockDeclaredActivationKind) (s.players[1 - link.controller].blockedActivationKinds ??= []).push(declared);
         if (eff.bindTargetOnResolution) {
           const target = s.cards[link.targets[0]];

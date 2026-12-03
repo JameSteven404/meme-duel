@@ -8,6 +8,8 @@ import { monstersOf, openMmz } from '../zones';
 import { defOf, matches, materialGroups } from './filter';
 import { counterHolders, counterTotal } from './counters';
 
+const comparingAtk = new Set<number>();
+
 const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sourceUid: number) =>
   Object.values(s.cards).filter(c => matches(s, p, c.uid, f, sourceUid)).length;
 
@@ -21,6 +23,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.lastChainLink && s.resolving?.chainRecord?.links !== s.chain.length) return false;
   if (c.respondedTarget && !s.chain.at(-2)?.targets.some(uid => matches(s, p, uid, c.respondedTarget!, sourceUid))) return false;
   if (c.takingBattleDamage && (s.damageStep !== 'beforeCalc' || !willTakeBattleDamage(s, p))) return false;
+  if (c.sourceEquipped && (s.cards[sourceUid]?.equippedTo == null || s.cards[sourceUid].zone !== 'stz')) return false;
+  if (c.fieldSinceBeforeTurn && (!s.cards[sourceUid] || (s.cards[sourceUid].summonedTurn ?? -1) >= s.turn)) return false;
+  if (c.battleStart && (s.phase !== 'battle' || s.battleStep !== 'start' || s.attack)) return false;
   if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
   if (c.noAttacksThisTurn && me.battleDeclarations) return false;
   if (c.opponentNoAttacksThisTurn && opp.battleDeclarations) return false;
@@ -34,6 +39,19 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     const n = me.battleKills && Object.hasOwn(me.battleKills, tag) ? me.battleKills[tag] : 0;
     if (n < min || n > (max ?? Infinity)) return false;
   }
+  if (c.activatedCardThisTurn && !me.activatedCardsThisTurn?.includes(c.activatedCardThisTurn)) return false;
+  if (c.activatedCardThisDuel) {
+    const { id, value } = c.activatedCardThisDuel;
+    if (!!me.activatedCardsThisDuel?.includes(id) !== (value ?? true)) return false;
+  }
+  if (c.lowerAtkThanOtherMonster) {
+    if (comparingAtk.has(sourceUid)) return false;
+    comparingAtk.add(sourceUid);
+    try {
+      const atk = currentAtk(s, sourceUid);
+      if (!monstersOf(s, p).some(uid => uid !== sourceUid && s.cards[uid].faceUp && currentAtk(s, uid) > atk)) return false;
+    } finally { comparingAtk.delete(sourceUid); }
+  }
   if (c.activatedTagThisTurn && !me.activatedTagsThisTurn?.includes(c.activatedTagThisTurn)) return false;
   if (c.trapTagResolvedThisTurn && !me.resolvedTrapTags?.includes(c.trapTagResolvedThisTurn)) return false;
   if (c.ownAtkAboveDef && currentAtk(s, sourceUid) <= currentDef(s, sourceUid)) return false;
@@ -43,6 +61,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   }
   if (c.revivalDue && (s.cards[sourceUid]?.zone !== 'gy' || s.cards[sourceUid].revivalTurn !== s.turn)) return false;
   if (c.deckCountAtLeast !== undefined && me.deck.length < c.deckCountAtLeast) return false;
+  if (c.freeSpellTrapZones !== undefined && me.stz.filter(uid => uid === null).length < c.freeSpellTrapZones) return false;
   if (c.freeMonsterZones !== undefined && openMmz(s, p).length < c.freeMonsterZones) return false;
   if (c.usedOwnEffectThisTurn !== undefined) {
     const eff = defOf(s, sourceUid).effects[c.usedOwnEffectThisTurn];

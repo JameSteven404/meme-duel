@@ -1,5 +1,5 @@
 import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
-import { tryDestructionSubstitute } from './substitution';
+import { tryDestructionSubstitute, tryParallelStandReplacement } from './substitution';
 import { resolveDamage } from './damage';
 import { pokemonHasAdvantage } from './pokemon';
 import { IllegalActionError } from './apply';
@@ -180,7 +180,10 @@ function advanceBattle(s: GameState): GameEvent[] {
     const substitutions = (at.substitutions ??= { processed: [], saved: [], events: [] });
     for (const { uid, seq } of at.destroyed ?? []) {
       if (substitutions.processed.includes(uid) || s.cards[uid]?.moveSeq !== seq) continue;
-      const substitute = tryDestructionSubstitute(s, uid);
+      const opponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
+      const substitute = tryParallelStandReplacement(s, uid)
+        ?? destructionPrevention(s, uid, 'battle', opponent, 'standOnly')
+        ?? tryDestructionSubstitute(s, uid);
       if (s.prompt) return [];
       substitutions.processed.push(uid);
       if (substitute) { substitutions.saved.push(uid); substitutions.events.push(...substitute); }
@@ -341,7 +344,7 @@ function survives(s: GameState, uid: number, other: number, events: GameEvent[])
     return true;
   }
   if (replaceDestruction(s, uid, 'battle')) return true;
-  const protection = destructionPrevention(s, uid, 'battle', other);
+  const protection = destructionPrevention(s, uid, 'battle', other, 'beforeStand');
   if (!protection) return false;
   events.push(...protection);
   return true;
