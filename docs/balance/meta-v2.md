@@ -301,3 +301,79 @@ Giữ cấu hình của Toang (33/48 → 33/48), Wrapped (36/48 → 35/48) và S
 | --- | ---: | --- |
 | Brainrot Hợp Thể | 1 | Có mặt trong 86/148 ván của Brainrot sau đợt ba. Lượt chỉnh sau đó thay cả điều kiện, ATK và số bản. Nên đo riêng 1 và 2 bản với cùng điều kiện Dung hợp để định lượng tác động ở bộ người chơi tự xây. |
 | Đông Như Kiến | 1 | Có mặt trong 126/148 ván Hội Anh Em ở lượt đầu cấp 4 dù bộ mẫu đã dùng một bản. So sánh 1 với 3 bản để đo sức mạnh của lần gọi thêm. |
+
+Vòng tròn cấp 4 trên `0632936`, seed `240001` và 4 ván/cặp, hoàn tất **2.812/2.812 ván**. Đi trước thắng **44,59%** [42,77–46,44%]. Có 6 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Độ lệch tuyệt đối trung bình giảm 13,19 → 9,32 điểm. Số hệ trong khoảng 45–55% tăng 7 → 11. Số hệ ngoài 42–58% giảm 25 → 21, cặp lệch quá 65/35 giảm 515 → 470.
+
+| Hệ | Đợt ba | Nhịp triển khai | Đi trước sau chỉnh | Đi sau sau chỉnh |
+| --- | ---: | ---: | ---: | ---: |
+| Brainrot | 137/148 · 92,57% | 83/148 · 56,08% | 51,35% | 60,81% |
+| Ai Hỏi | 113/148 · 76,35% | 86/148 · 58,11% | 55,41% | 60,81% |
+| Minecraft & Roblox | 54/148 · 36,49% | 80/148 · 54,05% | 51,35% | 56,76% |
+| Vocaloid | 42/148 · 28,38% | 78/148 · 52,70% | 48,65% | 56,76% |
+| VTuber | 53/148 · 35,81% | 73/148 · 49,32% | 43,24% | 55,41% |
+| Naruto | 46/148 · 31,08% | 69/148 · 46,62% | 45,95% | 47,30% |
+| Triều Đình | 37/148 · 25,00% | 55/148 · 37,16% | 29,73% | 44,59% |
+| Toang | 113/148 · 76,35% | 115/148 · 77,70% | 71,62% | 83,78% |
+| Đấu Đồ | 108/148 · 72,97% | 107/148 · 72,30% | 70,27% | 74,32% |
+| Chicken Gang | 101/148 · 68,24% | 103/148 · 69,59% | 62,16% | 77,03% |
+
+Lượt mở rộng trên cùng hai mốc `0c2893c` và `0632936` dùng 8 ván/cặp, hoàn tất **5.624/5.624 ván** ở mỗi mốc. Ở `0632936`, đi trước thắng **45,55%** [44,26–46,86%], 12 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Mỗi hàng có 296 ván, chia đều hai vị trí, với khoảng Wilson 95% chung rộng nhất khoảng ±5,7 điểm. Có 10/38 hệ nằm trong khoảng 45–55% và 18/38 hệ còn ngoài 42–58%. Độ lệch tuyệt đối trung bình giảm 12,89 → 9,14 điểm.
+
+| Hệ | `0c2893c` | `0632936` [KTC 95%] | Đi trước | Đi sau |
+| --- | ---: | ---: | ---: | ---: |
+| Toang | 76,35% | 76,69% [71,55–81,15%] | 74,32% | 79,05% |
+| Đấu Đồ | 74,32% | 71,96% [66,59–76,77%] | 67,57% | 76,35% |
+| Chicken Gang | 70,95% | 71,62% [66,23–76,46%] | 64,86% | 78,38% |
+| Wrapped | 67,57% | 68,24% [62,74–73,28%] | 64,86% | 71,62% |
+| Hội Anh Em | 69,93% | 63,18% [57,54–68,47%] | 60,81% | 65,54% |
+| Murica | 67,57% | 61,49% [55,83–66,85%] | 55,41% | 67,57% |
+| Lật Kèo | 68,24% | 59,80% [54,12–65,22%] | 53,38% | 66,22% |
+| Streamer | 61,15% | 59,80% [54,12–65,22%] | 53,38% | 66,22% |
+| Ai Hỏi | 71,62% | 58,45% [52,76–63,92%] | 54,73% | 62,16% |
+| Minecraft & Roblox | 37,84% | 58,11% [52,42–63,59%] | 54,05% | 62,16% |
+| Bóng Đá Việt | 55,74% | 56,42% [50,72–61,95%] | 52,03% | 60,81% |
+| Genshin | 60,14% | 56,42% [50,72–61,95%] | 56,76% | 56,08% |
+| Vocaloid | 29,39% | 55,41% [49,71–60,96%] | 50,00% | 60,81% |
+| Brainrot | 92,23% | 54,73% [49,03–60,30%] | 54,73% | 54,73% |
+| VTuber | 39,53% | 51,01% [45,34–56,66%] | 43,92% | 58,11% |
+| JoJo | 53,38% | 50,34% [44,67–55,99%] | 45,27% | 55,41% |
+| Bộ Tộc Mixi | 52,36% | 49,32% [43,67–54,99%] | 42,57% | 56,08% |
+| Cà Khịa | 51,01% | 48,99% [43,34–54,66%] | 38,51% | 59,46% |
+| CS | 42,91% | 48,31% [42,68–53,99%] | 43,24% | 53,38% |
+| Liên Minh | 51,35% | 47,30% [41,68–52,98%] | 44,59% | 50,00% |
+| Naruto | 33,78% | 46,62% [41,02–52,31%] | 45,95% | 47,30% |
+| HoYoverse | 42,57% | 45,95% [40,36–51,64%] | 42,57% | 49,32% |
+| Phong Ấn | 47,64% | 45,61% [40,03–51,30%] | 35,81% | 55,41% |
+| Project Sekai | 51,01% | 44,93% [39,37–50,63%] | 41,89% | 47,97% |
+| Hallyu | 47,64% | 44,26% [38,71–49,95%] | 41,89% | 46,62% |
+| Chiikawa | 37,50% | 43,92% [38,38–49,61%] | 37,16% | 50,68% |
+| One Piece | 46,96% | 43,58% [38,05–49,28%] | 42,57% | 44,59% |
+| 500BRO | 27,36% | 42,91% [37,39–48,60%] | 34,46% | 51,35% |
+| Ngọt | 43,58% | 42,23% [36,74–47,92%] | 39,86% | 44,59% |
+| Lướt Reels | 42,91% | 42,23% [36,74–47,92%] | 39,19% | 45,27% |
+| Túi Thần Kỳ | 43,24% | 39,19% [33,80–44,85%] | 29,05% | 49,32% |
+| Sinh Viên | 40,54% | 37,84% [32,50–43,49%] | 33,11% | 42,57% |
+| Triều Đình | 24,66% | 37,84% [32,50–43,49%] | 32,43% | 43,24% |
+| AI & Công Nghệ | 42,23% | 37,50% [32,18–43,14%] | 35,14% | 39,86% |
+| Pokémon | 35,14% | 35,47% [30,24–41,08%] | 30,41% | 40,54% |
+| F1 | 40,20% | 35,14% [29,92–40,73%] | 34,46% | 35,81% |
+| Mèo Meme | 36,49% | 33,78% [28,63–39,35%] | 34,46% | 33,11% |
+| Truyện Tranh Mạng | 22,97% | 33,45% [28,31–39,00%] | 25,68% | 41,22% |
+
+Giải nội bộ cùng commit dùng seed `240011` và tám ván cho mỗi cặp có ACN hoặc Tổng Tài, hoàn tất **616/616 ván**. Có 312 ván mỗi hệ. ACN thắng **56,41%** [50,86–61,80%], đi trước 48,08% và đi sau 64,74%. Tổng Tài thắng **36,22%** [31,08–41,69%], đi trước 32,69% và đi sau 39,74%. Lượt đo có 0 lỗi và 0 ván thắng lượt 1.
+
+## Task 24 · Vòng chỉnh sau mốc 0632936
+
+Bộ nội bộ Tổng Tài thêm quái 4 sao và giảm quái cần vật tế trong tay đầu. Trên 40 thế chia đối chứng cấp 4 với 10 đối thủ, seed gốc `246001`, tỉ lệ thắng tăng **14/40 → 20/40**. Có tám ván đổi từ thua sang thắng và hai ván đổi theo chiều ngược lại. [Thay đổi số bản](changelog.md#task-24--bộ-mẫu-nội-bộ-tổng-tài)
+
+Lượt thử với 12 đối thủ ở cấp 4, seed gốc `245011`, hoàn tất 480/480 ván. Mỗi cấu hình dùng 48 thế chia đối chứng trước và sau. [Chi tiết Toang và Chicken Gang](changelog.md#task-24--toang-và-chicken-gang)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại | Cấu hình |
+| --- | ---: | ---: | --- |
+| Toang | 41/48 → 32/48 | 2 / 11 | Đổi bảy vị trí ở Main Deck, giảm bản sao Synchro và giảm Lễ cúng deadline còn một bản. |
+| Chicken Gang | 31/48 → 20/48 | 1 / 12 | Jett cần thêm quái CKG trên sân, Sangtraan Đại Ca cần ba nguyên liệu. |
+| Wrapped | 27/48 → 26/48 | 2 / 3 | Thử tăng nguyên liệu Grit Collective và giảm số bản Cosmic Stereo Club. Giữ cấu hình hiện hành. |
+| Triều Đình | 10/48 → 10/48 | 2 / 2 | Thử tăng ATK hai quái và hồi LP của Tạ Ơn. Giữ cấu hình hiện hành. |
+| Genshin | 28/48 → 28/48 | 0 / 0 | Thử một lần/lượt cho Musou No Hitotachi. Giữ cấu hình hiện hành. |
+
+Vòng tròn của đợt này ở cấp 4, seed `240001` và 4 ván/cặp, hoàn tất **2.812/2.812 ván**. Có 9 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Đi trước thắng **45,13%** [43,30–46,97%]. So với lượt đo 4 ván/cặp trước đó, Toang **77,70% → 67,57%** (đi trước 70,27%, đi sau 64,86%) và Chicken Gang **69,59% → 45,95%** (40,54%, 51,35%). Số hệ trong khoảng 45–55% tăng **11 → 14** và độ lệch tuyệt đối trung bình giảm **9,32 → 8,57 điểm**. Đấu Đồ (73,65%), Wrapped (67,57%) và Hội Anh Em (66,89%) vẫn vượt 58%.

@@ -302,3 +302,42 @@ Giảm số bản các đường triển khai nhanh ở Ai Hỏi, Hội Anh Em, 
 | Truyện Tranh Mạng | Thỏ Bảy Màu — Timeline Của Tôi Có Gì? 3→2, Xuất Bản Sách 3→1, Crossover Hai Fanpage 3→2, Ai Rồi Cũng Khác 2→1 | Thỏ Bảy Màu Làm Giang Hồ 2→3, Quỳnh Aka 2→3, Vàng Và Xám 2→3, Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ 2→3, Thả Tim Bằng Cơ Bắp 0→1 | Mèo Mốc Và Đồng Bọn 3→2, Thỏ Bảy Màu Và Én Xanh 3→2, Chị Đậu Đỏ Và Anh Đậu Xanh 3→2, Gigachad 0→2, Tổng tài 0→1 |
 | Vocaloid | Ievan Polkka 2→1, World is Mine 1→0, Melt 1→0, Binks' Sake 1→0, Mesmerizer 1→0 | Miku Xoay Hành Lá 2→3, Kagamine Rin 2→3, KAITO Và Que Kem 2→3, Rolling Girl 1→3 | Gigachad 0→2, Tổng tài 0→1 |
 | VTuber | Ra Mắt 3D 2→0, Heart Heart Heart 2→0 | A 2→3, Doog 2→3, WAH! 1→2, Unicorn 1→2 | Gigachad 0→2, Tổng tài 0→1 |
+
+## Task 24 · Bộ mẫu nội bộ Tổng Tài
+
+| Lá | Bản trước → sau | Lý do |
+| --- | ---: | --- |
+| Mẹ Chồng Cầm Năm Tỷ Rời Xa Con Trai Tôi | 2 → 1 | Giảm số quái cần vật tế trong tay đầu. |
+| Mang Thai Bỏ Trốn | 1 → 0 | Dùng vị trí cho Bẫy có thể phá quái đang tấn công. |
+| Hôn Ước Từ Nhỏ | 1 → 0 | Dùng vị trí cho quái mở bàn có ATK 1800. |
+| Trời Lạnh Rồi, Cho Nhà Họ Vương Phá Sản Đi | 2 → 1 | Giảm số quái 8 sao cần hai vật tế trên tay. |
+| Nữ Nhân, Cô Đã Thu Hút Sự Chú Ý Của Tôi | 2 → 1 | Giữ một quái chiếm quyền điều khiển và tăng khả năng có vật tế. |
+| Lâu Đài Tình Ái | 1 → 0 | Thêm quái có thể xuống sân trước khi có lượt triệu hồi hiến tế. |
+| Nữ Chính Trùng Sinh | 2 → 3 | Thêm quái 4 sao có thể trở lại sân để làm vật tế. |
+| Cái Tát Giữa Tiệc Đính Hôn | 2 → 3 | Thêm cách bảo vệ quái Tổng Tài đang chờ làm vật tế. |
+| Siêu Bá Khí | 1 → 2 | Thêm quái 4 sao đổi thế của đối thủ khi được triệu hồi. |
+| Liêm | 0 → 2 | Thêm quái 4 sao miễn Bẫy và có thể làm vật tế. |
+| Thả Tim Bằng Cơ Bắp | 0 → 1 | Thêm quái 4 sao tấn công hoặc làm vật tế. |
+| Gigachad, Tổng Tài | 0 → 2 và 0 → 1 | Có đường Xyz hạng 4 khi rút hai quái 4 sao. |
+
+## Task 24 · Toang và Chicken Gang
+
+| Lá | Trước → sau | Lý do |
+| --- | --- | --- |
+| CE1-CKG1 Jett Trần Dance | Sinh Token ở mọi lần triệu hồi → cần một quái CKG ngửa khác và 1 lần/lượt theo tên | Một mình Jett từng đưa lên sân đủ hai nguyên liệu 4 sao cho Xyz. Chặn đường mở này khi sân trống. |
+| CKG-E3 Sangtraan Đại Ca | Ít nhất 2 → 3 quái CKG 4 sao làm nguyên liệu | Lá +300 ATK mỗi nguyên liệu, nên tăng số quái phải đưa lên sân trước khi gọi. |
+
+| Lá trong bộ mẫu Toang | Bản trước → sau | Lý do |
+| --- | ---: | --- |
+| Lễ cúng deadline | 3 → 1 | Giảm khả năng mở Nghi lễ bằng vật tế từ mộ ngay khi đã có quái lớn. |
+| Hồi sinh sau deadline, Cột sống của team | 3 → 2 mỗi lá | Hạ mật độ quái Nghi lễ và giữ hai đường gọi quái. |
+| Deadline, Tôi ổn | 3 → 2 mỗi lá | Giảm số bản quái chủ động hồi sinh hoặc ghép nguyên liệu vào lượt đầu. |
+| Vô tri | 3 → 2 | Giảm số thân 2000 ATK có thể xuống sân bằng một lần triệu hồi thường. |
+| Phòng trọ 8 mét vuông | 0 → 1 | Bổ sung Phép Sân hỗ trợ lối chơi mộ. |
+| Coffin Dance, Quá là mệt mỏi | 0 → 1 mỗi lá | Thêm lựa chọn phòng thủ và hồi LP. |
+| Mất ngủ | 0 → 1 | Cho bộ một đường gửi bài qua Bẫy. |
+| Thần Chết Học Sinh Tiểu Học, Task Failed Successfully, Nam Phụ Tốt Bụng Luôn Thua | 0 → 1 mỗi lá | Thêm quái Toang có thể xuống sân sớm để bộ vẫn hoạt động khi thiếu cặp Nghi lễ. |
+| Toang Toàn Tập | 3 → 1 | Giữ một Synchro 8 sao có thể hồi sinh quái từ mộ. |
+| Chằm Zn Cuối Tuần, Đi làm như đi đày, Ổn mà, Thắt Lưng Và Dép Lào | 3 → 2 mỗi lá | Giảm số bản trùng trong Extra Deck và giữ các bậc Synchro khác nhau. |
+
+[Thử lại hai bộ bằng bot Cao Thủ](meta-v2.md#task-24--vòng-chỉnh-sau-mốc-0632936)

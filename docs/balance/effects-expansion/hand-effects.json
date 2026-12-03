@@ -807,7 +807,7 @@
     "race": "Streamer",
     "text": "2+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chọn 1 quái của đối thủ có ATK thấp hơn lá này; ATK của quái đó còn một nửa tới hết lượt.",
     "xyzMaterials": {
-      "count": 2,
+      "count": 3,
       "max": 6,
       "filter": {
         "tag": "ckg"

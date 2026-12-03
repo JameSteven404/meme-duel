@@ -74,7 +74,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| CE1-CKG1 | Jett Trần Dance | Q | L4 1600/1100 | Khi được triệu hồi: triệu hồi 1 Token Gà Chiên. Nếu bạn điều khiển quái Xyz CKG, lá này có thể tấn công 2 lần. | Clip nhảy kiểu nhân vật Jett: https://www.pinterest.com/pin/984036587336823154/ |
+| CE1-CKG1 | Jett Trần Dance | Q | L4 1600/1100 | 1 lần/lượt theo tên lá: khi được triệu hồi, nếu bạn điều khiển một quái CKG ngửa khác, triệu hồi 1 Token Gà Chiên. Nếu bạn điều khiển quái Xyz CKG, lá này có thể tấn công 2 lần. | Clip nhảy kiểu nhân vật Jett: https://www.pinterest.com/pin/984036587336823154/ |
 | CE1-CKG2 | Hẳn Là Tin | Bẫy Thường | — | Khi đối thủ thêm lá lên tay bằng hiệu ứng: gắn lá trên cùng bộ của bạn vào 1 quái Xyz CKG của bạn làm nguyên liệu; nếu bạn không điều khiển quái Xyz CKG nào, triệu hồi 1 Token Gà Chiên. | Ảnh "Hẳn là tin": https://www.pinterest.com/pin/1031113277171306622/ |
 | CE1-CKG3 | Bạn Đã Đoán Đúng | Phép Nhanh | — | Tuyên bố 1 loại lá (Quái/Phép/Bẫy), rồi xem 1 lá úp của đối thủ. Nếu đúng loại đã tuyên bố: phá lá đó, và bạn hồi 500 LP. | Ảnh "Bạn đã đoán đúng": https://www.pinterest.com/pin/1031113277171306629/ |
 | CE1-CKG4 | Gánh Team Valorant | Q | L4 1800/900 | Nếu bạn điều khiển từ 2 quái CKG khác, lá này không bị phá bởi hiệu ứng. Bẫy CKG của bạn ("Remind Sau Lưng Anh Kìa..", "Bạn Có Thấy Sangtraan…") được kích hoạt từ tay khi lá này ở trên sân. (Vá hai bẫy đang yếu.) | Stream Valorant của nhóm [KĐ] |

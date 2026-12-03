@@ -137,6 +137,23 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['canh-tuong-thuc-te-khi-di-hoc', 'tha-tim-bang-co-bap'],
     ['tha-de-mo-hoi-roi-tren-sach-con-hon-nuoc-mat-roi-tren-bai-thi', 'liem'],
   ],
+  toang: [
+    ['le-cung-deadline', 'phong-tro-8-met-vuong'],
+    ['le-cung-deadline', 'coffin-dance'],
+    ['hoi-sinh-sau-deadline', 'than-chet-hoc-sinh-tieu-hoc'],
+    ['cot-song-cua-team', 'qua-la-met-moi'],
+    ['deadline', 'mat-ngu'],
+    ['toi-on', 'task-failed-successfully'],
+    ['vo-tri', 'nam-phu-tot-bung-luon-thua'],
+  ],
+  'tong-tai': [
+    ['me-chong-cam-nam-ty-roi-xa-con-trai-toi', 'nu-chinh-trung-sinh'],
+    ['mang-thai-bo-tron', 'cai-tat-giua-tiec-dinh-hon'],
+    ['hon-uoc-tu-nho', 'sieu-ba-khi'],
+    ['troi-lanh-roi-cho-nha-ho-vuong-pha-san-di', 'liem'],
+    ['nu-nhan-co-da-thu-hut-su-chu-y-cua-toi', 'liem'],
+    ['lau-dai-tinh-ai', 'tha-tim-bang-co-bap'],
+  ],
   'trieu-dinh': [
     ['ta-on-hoang-thuong', 'thi-chu-ne-ra', 2],
     ['sao-ke', 'meo-lich-su', 2],
@@ -170,7 +187,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
 };
 
 const rankFourSupport = ['gigachad', 'gigachad', 'tong-tai'];
-const useRankFourSupport = new Set(['500bro', 'chiikawa', 'naruto', 'truyen-tranh', 'vocaloid', 'vtuber']);
+const useRankFourSupport = new Set(['500bro', 'chiikawa', 'naruto', 'tong-tai', 'truyen-tranh', 'vocaloid', 'vtuber']);
 const sampleExtraDecks: Record<string, string[]> = {
   acn: ['dinh-luat-thu-tu-cua-newton-ma-toi-khong-giai-thich-duoc', 'khoanh-khac-cat-toc-hoan-hao-15',
     'khoanh-khac-cat-toc-hoan-hao-15', 'megalive', ...rankFourSupport],
@@ -186,6 +203,8 @@ const sampleExtraDecks: Record<string, string[]> = {
   ],
   'sinh-vien': ['do-an-nhom-mot-nguoi-ganh', 'do-an-nhom-mot-nguoi-ganh', 'hoi-dong-cham-thi', 'hoi-dong-cham-thi',
     'lop-truong', 'lop-truong', ...rankFourSupport],
+  toang: ['cham-zn-cuoi-tuan', 'cham-zn-cuoi-tuan', 'di-lam-nhu-di-day', 'di-lam-nhu-di-day', 'on-ma', 'on-ma',
+    'that-lung-va-dep-lao', 'that-lung-va-dep-lao', 'toang-toan-tap'],
   'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on',
     'gigachad', 'tong-tai'],
 };

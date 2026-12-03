@@ -81,9 +81,24 @@ test('CE1 Mixi: dùng Donate gọi Đô Đốc và loại bỏ lá úp', () => {
   expect(countersOn(s.cards[studio], 'donate')).toBe(0);
 });
 
-test('CE1 CKG: Jett sinh Gà Chiên, Chuồng Gà cộng LP và Token làm nguyên liệu cho Gà Chiên Vàng', () => {
+test('CE1 CKG: Jett triệu hồi một mình không sinh Gà Chiên', () => {
+  const s = scenario({ db, p0: { hand: ['jett-tran-dance'] } });
+  const summoned = passAll(act(s, 0, { type: 'normalSummon', uid: uid(s, 0, 'hand'), tributes: [] }));
+  expect(summoned.players[0].mmz.filter(uid => uid !== null)).toHaveLength(1);
+});
+
+test('Sangtraan Đại Ca cần ít nhất ba quái CKG 4 sao', () => {
+  const extra = ['sangtraan-dai-ca'];
+  const two = [{ id: 'jett-tran-dance' }, { id: 'ganh-team-valorant' }];
+  const recognize = (s: ReturnType<typeof scenario>) => legalActions(s, 0)
+    .some(a => a.type === 'extraSummon' && a.uid === uid(s, 0, 'extra'));
+  expect(recognize(scenario({ db, p0: { mmz: two, extra } }))).toBe(false);
+  expect(recognize(scenario({ db, p0: { mmz: [...two, { id: 'angseng' }], extra } }))).toBe(true);
+});
+
+test('CE1 CKG: Jett sinh Gà Chiên khi có quái CKG khác, Chuồng Gà cộng LP và Token làm nguyên liệu', () => {
   let s = scenario({ db, turn: 2, p0: { hand: ['jett-tran-dance'], stz: [{ id: 'chuong-ga' }],
-    mmz: [{ id: 'toc-truong-cosplay-do-doc' }], extra: ['ga-chien-vang'] } });
+    mmz: [{ id: 'toc-truong-cosplay-do-doc' }, { id: 'angseng' }], extra: ['ga-chien-vang'] } });
   const [mixi, gold] = [uid(s, 0, 'mmz'), uid(s, 0, 'extra')];
   s = passAll(act(s, 0, { type: 'normalSummon', uid: uid(s, 0, 'hand'), tributes: [] }));
   const token = s.players[0].mmz.find(u => u !== null && s.cards[u].token)!;

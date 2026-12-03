@@ -1279,7 +1279,7 @@
     "def": 1100,
     "attribute": "lua",
     "race": "Streamer",
-    "text": "Khi được triệu hồi: triệu hồi 1 Token Gà Chiên. Nếu bạn điều khiển quái Xyz CKG, lá này có thể tấn công 2 lần.",
+    "text": "1 l?n/l??t theo t?n l?: khi ???c tri?u h?i, n?u b?n ?i?u khi?n m?t qu?i CKG ng?a kh?c, tri?u h?i 1 Token G? Chi?n. N?u b?n ?i?u khi?n qu?i Xyz CKG, l? n?y c? th? t?n c?ng 2 l?n.",
     "tags": [
       "ckg"
     ],
@@ -1317,7 +1317,24 @@
               ]
             }
           }
-        ]
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "ckg",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
       },
       {
         "type": "continuous",
