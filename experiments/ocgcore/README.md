@@ -14,9 +14,10 @@ Mở địa chỉ localhost mà Vite in ra. Trang tự chạy seed `27` trong We
 ```sh
 node experiments/ocgcore/verify-browser.mjs
 node experiments/ocgcore/bench.mjs
+npx vitest run --config experiments/ocgcore/vitest.config.mjs
 npx tsc -p experiments/ocgcore/tsconfig.json
 ```
 
 Benchmark mặc định dùng một worker cho mỗi CPU logic theo Node và chạy 100 ván mỗi worker. Truyền số ván mỗi worker làm đối số thứ nhất để đổi cỡ mẫu. Seed bắt đầu từ `270001` và mỗi worker nhận một dải riêng, có nhịp nghỉ ngắn để nhường CPU.
 
-Xem [nguồn, giấy phép và phiên bản](../../docs/ocgcore/SOURCES.md).
+Xem [nguồn, giấy phép và phiên bản](../../docs/ocgcore/SOURCES.md) và [báo cáo kết quả](../../docs/ocgcore/REPORT.md).
