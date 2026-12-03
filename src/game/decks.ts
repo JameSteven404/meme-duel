@@ -103,6 +103,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['toi-da-dung-het-suc-manh-hong-hoang', 'toi-kho-qua-roi'],
     ['cau-co-ap-luc-toi-co-ap-luc', 'nam-thang'],
     ['di-lam-thi-co-ban-tan-lam-thi-khong-co-ban', 'dat-muc-tieu-nho-truoc-da-vi-du-kiem-mot-tram-trieu'],
+    ['kim-quan-truong-cuoi-ha-ha', 'dai-su-huynh-su-phu-bi-yeu-quai-bat-di-roi'],
   ],
   doraemon: [
     ['buoi-hoa-nhac-cua-chaien', 'tha-tim-bang-co-bap', 2],
@@ -201,6 +202,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['dot', 'thang-ngot'],
     ['thang-ngot-sybau', 'feat'],
     ['album-3-2019', 'album-ngot-2016'],
+    ['feat', 'album-3-2019'],
   ],
   'one-piece': [
     ['going-merry-ve-voi-bien', 'toi-se-tro-thanh-vua-hai-tac'],

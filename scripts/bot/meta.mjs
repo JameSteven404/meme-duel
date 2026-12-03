@@ -28,6 +28,7 @@ function options() {
       seed: { type: 'string', default: '250001' }, 'hidden-seed': { type: 'string' },
       jobs: { type: 'string', default: String(availableParallelism()) },
       'max-moves': { type: 'string', default: '2500' },
+      'worker-timeout-ms': { type: 'string', default: '600000' },
       cache: { type: 'string', default: join(tmpdir(), 'meme-duel-meta-v2', 'cache') },
       out: { type: 'string' }, decks: { type: 'string' }, focus: { type: 'string' }, lists: { type: 'string' },
       replay: { type: 'string' }, revision: { type: 'string' }, list: { type: 'boolean' },
@@ -121,7 +122,7 @@ async function readBlock(file, job) {
   return value;
 }
 
-async function runWorker(workerData, takeJob, done, cacheOnly) {
+async function runWorker(workerData, takeJob, done, cacheOnly, workerTimeoutMs) {
   let worker;
   try {
     let next;
@@ -145,7 +146,7 @@ async function runWorker(workerData, takeJob, done, cacheOnly) {
         const onError = error => { cleanup(); reject(error); };
         const onExit = code => onError(new Error(`Worker thoát (${code}), ${context}.`));
         const onMessage = value => { cleanup(); resolve(value); };
-        const watchdog = setTimeout(() => onError(new Error(`Worker quá 10 phút, ${context}.`)), 600_000);
+        const watchdog = setTimeout(() => onError(new Error(`Worker quá ${workerTimeoutMs} ms, ${context}.`)), workerTimeoutMs);
         worker.once('error', onError);
         worker.once('exit', onExit);
         worker.once('message', onMessage);
@@ -166,7 +167,8 @@ async function main() {
       + '  --list | --decks id,id,... | --focus id,id,... | --replay N (hai bộ qua --decks)\n'
       + '  --lists FILE (id bộ → { main, extra }) --include-hidden (giải nội bộ)\n'
       + '  --hidden-seed N dùng seed riêng cho mọi cặp có bộ ẩn, cần --include-hidden\n'
-      + '  --max-moves 2500 --cache THU_MUC --cache-only --revision COMMIT');
+      + '  --max-moves 2500 --worker-timeout-ms 600000 (mỗi nhóm 4 ván)\n'
+      + '  --cache THU_MUC --cache-only --revision COMMIT');
     return;
   }
   const level = integer('level', opt.level, 3, 5);
@@ -177,6 +179,7 @@ async function main() {
   if (hiddenSeed !== undefined && !opt['include-hidden']) throw new Error('--hidden-seed cần --include-hidden.');
   const workerCount = integer('jobs', opt.jobs, 1, availableParallelism());
   const maxMoves = integer('max-moves', opt['max-moves'], 1);
+  const workerTimeoutMs = integer('worker-timeout-ms', opt['worker-timeout-ms'], 1, 2 ** 31 - 1);
   try {
     setPriority(0, constants.priority.PRIORITY_BELOW_NORMAL);
   } catch (error) {
@@ -244,14 +247,14 @@ async function main() {
     };
     try {
       const jobs = await Promise.allSettled(Array.from({ length: workers }, () =>
-        runWorker(workerData, takeJob, done, opt['cache-only']).catch(error => { stopping = true; throw error; })));
+        runWorker(workerData, takeJob, done, opt['cache-only'], workerTimeoutMs).catch(error => { stopping = true; throw error; })));
       const failure = jobs.find(job => job.status === 'rejected');
       if (failure) throw failure.reason;
     } finally {
       clearInterval(timer);
     }
     const report = {
-      inputs: { revision: opt.revision ?? null, node: process.version, rules, seed, hiddenSeed, level, games, maxMoves,
+      inputs: { revision: opt.revision ?? null, node: process.version, rules, seed, hiddenSeed, level, games, maxMoves, workerTimeoutMs,
         catalogueSize: Object.keys(inputs.cards).length, includeHidden: workerData.includeHidden,
         workers: simulationWorkers, hits, planned: total },
       ...summarizeMeta(decks, pairs.map(({ pair, games }) => ({ pair, games: games.filter(Boolean) }))),

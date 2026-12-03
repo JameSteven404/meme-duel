@@ -547,3 +547,12 @@ Bộ Sinh Viên giảm Lớp Học Trên TikTok Là Một Thứ Gì Đó **1→0
 | Triều Đình | Đỉnh Chiều 2 Điêu Thuyền 3→2, Thí Chủ Né Ra 2→1 | Keo Dán Mắt, Hộp Các Tông 1→2 mỗi lá | Giảm mật độ bẫy ngăn hành động của đối thủ và thêm lại hai lá hỗ trợ của hệ. |
 
 [Test vòng lặp và tỉ lệ đối chứng](meta-v2.md#task-24--vòng-lặp-neuro-sama-và-hai-hệ-ngoài-khoảng)
+
+## Task 24 · Đổi một vị trí cho Đấu Đồ và Ngọt
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Đấu Đồ | Kim Quản Trưởng Cười Ha Ha 2→1 | Đại Sư Huynh, Sư Phụ Bị Yêu Quái Bắt Đi Rồi! 1→2 | Giảm số lần có thể đặt nguyên liệu Pendulum vào Extra Deck ngay khi mở sân. |
+| Ngọt | Feat. 3→2 | Album “3” (2019) 1→2 | Giảm mật độ Phép triển khai Nhạc Công và thêm một lựa chọn Album. |
+
+[Kết quả 20 ván mỗi cặp và đối chứng Main Deck](meta-v2.md#task-24--đợt-đo-sâu-và-hai-vị-trí-main-deck)

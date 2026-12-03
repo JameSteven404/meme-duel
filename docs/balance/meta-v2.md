@@ -608,3 +608,21 @@ Hai đối chứng dùng seed `240001` ở cấp 4, tám thế chia trên 14 đ�
 | --- | ---: | ---: | ---: |
 | Cà Khịa | 56/112 → 63/112 | 11 / 4 | 27/56 → 29/56 |
 | Triều Đình | 66/120 → 55/120 | 0 / 11 | 34/60 → 28/60 |
+
+## Task 24 · Đợt đo sâu và hai vị trí Main Deck
+
+Mốc `d625f74` có **40/40** hệ trong 45–55% sau **9.360/9.360 ván**. Mốc **12.480/12.480 ván** còn 39/40 hệ trong khoảng. Đấu Đồ thắng **346/624 (55,45%)**. Mốc 20 ván/cặp hoàn tất **15.600/15.600 ván**, có 38/40 hệ trong khoảng. Đấu Đồ thắng **435/780 (55,77%)**, Ngọt thắng **437/780 (56,03%)** và Hallyu ở **351/780 (45,00%)**. Đi trước thắng **46,62%** [45,83–47,40%]. Có 35 ván hết bài, 0 lỗi, 0 ván vượt giới hạn thao tác và 0 ván thắng lượt 1.
+
+Đối chứng một vị trí Main Deck trên `d625f74`, seed `240001` và tám thế chia mỗi đối thủ. Chọn thay đổi cho hai bộ trên ngưỡng. [Hai vị trí được chọn](changelog.md#task-24--đổi-một-vị-trí-cho-đấu-đồ-và-ngọt)
+
+| Bộ mẫu | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Đấu Đồ, 15 đối thủ | 60/120 → 57/120 | 3 / 6 |
+| Ngọt, 15 đối thủ | 62/120 → 56/120 | 2 / 8 |
+| Hallyu, 15 đối thủ | 57/120 → 57/120 | 1 / 1 |
+
+Kiểm lại số bản Extra Deck trên cùng mốc `d625f74` sau khi sửa bộ lọc ATK của Đông như kiến. Giữ nguyên Main Deck và dùng tám thế chia trên 15 đối thủ. Với một và ba bản, Đông như kiến cho **66/120 → 68/120** thắng, hai ván đổi sang thắng. Brainrot Hợp Thể cho **68/120** ở cả hai mức và 0 ván đổi kết quả. Đề xuất thử trần một bản Đông như kiến trong giải riêng và giữ một bản trong bộ mẫu. Mức tăng hai ván trong đối chứng hiện tại hỗ trợ bước thử đó. Brainrot Hợp Thể tiếp tục được theo dõi qua bộ mẫu.
+
+Ván Lật Kèo–Triều Đình seed `1070024118` có 20 lượt thiếu hành động làm đổi thế trận. Chạy lại cho thấy Lật Kèo vẫn có thể triệu hồi từ Extra Deck và Triều Đình có thể lật quái. Triều Đình hết bài ở lượt 68. Công cụ đo nhận `--worker-timeout-ms` cho thời gian chờ một nhóm bốn ván. Có thể tăng ngưỡng khi chạy lại một cặp mất nhiều thời gian tìm nước đi bằng cùng seed và cùng cấu hình bot.
+
+Một worker dừng sau 10 phút khi xử lý nhóm bốn ván JoJo–Project Sekai ở `d625f74`. Khi chạy riêng từng seed, ván `578092164` mất nhiều thời gian ở khâu bot cấp 4 chấm nước đi. Ván kết thúc do hết bài ở lượt **64**, với **656 thao tác**, tối đa **17** trong một lượt. Ba seed còn lại của nhóm kết thúc do LP. Lượt cô lập hoàn tất cả **28/28 ván** của cặp với cùng luật và giới hạn 2.500 thao tác mỗi ván.
