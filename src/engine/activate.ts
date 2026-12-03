@@ -5,8 +5,9 @@ import { canPayLp, hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
-import { candidates, countOptions, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
+import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions, targetCapacity } from './effects/filter';
 import { fusionOptions } from './fusion';
+import { violatesSummonLimit } from './summonLimits';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
 import { xyzEffectOptions } from './xyz';
@@ -134,11 +135,12 @@ function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], e
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
+  if (eff.summonLimit && violatesSummonLimit(s, p, eff.summonLimit)) return [];
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && evalCondition(s, p, a.condition, uid)
     && !canPayLp(s, p, a.amount))) return [];
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
-  if (cost && countOptions(s, pool(s, p, uid, cost, false, undefined, true), cost.distinctNames) < minTargets(cost)) return [];
+  if (cost && targetCapacity(s, pool(s, p, uid, cost, false, undefined, true), cost) < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
     const t = targetSpec(eff, m, defOf(s, uid));
@@ -159,7 +161,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (first?.chooseOnResolve && first.target && !first.condition) {
       const available = resolutionOptions(s, p, uid, first, eventCards)
         .filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
-      if (countOptions(s, available, first.target.distinctNames) < minTargets(first.target)) return false;
+      if (targetCapacity(s, available, first.target) < minTargets(first.target)) return false;
     }
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}, false, uid).length)) return false;
@@ -167,8 +169,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
     if (acts.some(a => a.type === 'xyzSummon' && a.xyz && !a.condition && a.xyz.mode !== 'rankUp'
       && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
-    return !t || countOptions(s, xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m),
-      t.distinctNames) >= minTargets(t);
+    return !t || targetCapacity(s, xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m),
+      t) >= minTargets(t);
   });
 }
 
@@ -195,6 +197,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (def.kind === 'trap' && eff.type === 'activate' && s.attack && s.cards[s.attack.attacker]?.controller !== p
     && hasStatic(s, s.attack.attacker, 'attackPreventsOpponentTraps')) return false;
   if (def.kind === 'trap' && eff.type === 'activate' && s.players[p].trapsLockedTurn === s.turn) return false;
+  if (['stz', 'field'].includes(c.zone) && hasStatic(s, uid, 'cannotActivateEffects')) return false;
   const speed = speedOf(def, eff);
 
   if (s.prompt && s.prompt.kind !== 'priority') return false;
@@ -306,14 +309,15 @@ export function continueActivation(s: GameState): void {
   const link = s.chain[s.chain.length - 1];
   const p = link.controller;
   const eff = effectAt(defOf(s, link.uid), link.effectIndex)!;
-  const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, distinctNames?: true) => {
-    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max, context: distinctNames ? { distinctNames: true } : undefined };
+  const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, target?: TargetSpec) => {
+    const context = target?.distinctNames || target?.sameLevel ? { distinctNames: target.distinctNames, sameLevel: target.sameLevel } : undefined;
+    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max, context };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec & { tribute?: true }) => {
     const available = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
     const options = kind === 'target' ? xyzTargets(s, p, link.uid, available, eff, link.mode) : available;
-    const count = countOptions(s, options, t.distinctNames);
-    return count < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), Math.min(count, t.count ?? 1), t.distinctNames);
+    const count = targetCapacity(s, options, t);
+    return count < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), Math.min(count, t.count ?? 1), t);
   };
   if (link.costPending) {
     const cost = costSpec(eff);

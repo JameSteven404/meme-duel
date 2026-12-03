@@ -261,7 +261,7 @@ function survives(s: GameState, uid: number): boolean {
     c.battleIndestructibleUsedTurn = s.turn;
     return true;
   }
-  return replaceDestruction(s, uid);
+  return replaceDestruction(s, uid, 'battle');
 }
 
 /**

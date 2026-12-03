@@ -1,0 +1,660 @@
+[
+  {
+    "id": "goi-sen",
+    "name": "Gọi Sen",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "meo"
+    ],
+    "text": "Triệu hồi 2 Token Con Sen. Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Synchro.",
+    "effects": [
+      {
+        "type": "activate",
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "synchro"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 2
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "id": "con-sen",
+              "name": "Con Sen",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "dat",
+              "race": "Con Sen",
+              "tuner": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ],
+              "requiresFullCount": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tap-hop-anh-em",
+    "name": "Tập hợp anh em",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Triệu hồi đặc biệt tối đa 2 quái Hội AE cùng số sao từ tay. Lượt này bạn chỉ được triệu hồi đặc biệt từ Extra Deck quái Xyz.",
+    "effects": [
+      {
+        "type": "activate",
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "xyz"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "levelMin": 1
+              },
+              "count": 2,
+              "min": 1,
+              "sameLevel": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "concert-quoc-gia",
+    "name": "Concert quốc gia",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển từ 2 quái Hội AE trở lên: triệu hồi token \"Khán Giả\" (L3 0/0, Đất, không thể tấn công) vào mọi ô quái còn trống của bạn. Không thể tế token này để triệu hồi hiến tế, và không thể dùng nó làm nguyên liệu Link. Lượt này, bạn chỉ có thể triệu hồi từ Extra Deck quái Xyz.",
+    "effects": [
+      {
+        "type": "activate",
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "xyz"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1,
+          "control": {
+            "filter": {
+              "zone": "mmz",
+              "side": "self",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "hoi-ae"
+            },
+            "min": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 5,
+            "token": {
+              "name": "Khán Giả",
+              "id": "khan-gia",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "attribute": "dat",
+              "cannotBeTributed": true,
+              "cannotBeLinkMaterial": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dieu-nhay-hop-the",
+    "name": "Điệu Nhảy Hợp Thể",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Dung hợp 1 quái Fusion bằng 2 nguyên liệu cùng sao từ tay hoặc sân, của bất kỳ hệ nào, miễn đúng nguyên liệu ghi trên lá Fusion. Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Fusion. Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "fusion"
+          }
+        },
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "sameLevelPair": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meltdown",
+    "name": "Meltdown",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\". Gửi \"Kagamine Rin\" xuống mộ (chi phí): phá tối đa 2 quái của đối thủ. Lượt này bạn không thể triệu hồi Pendulum.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "summonLimit": {
+          "method": "pendulum"
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "side": "self",
+                "kind": "monster",
+                "faceUp": true,
+                "id": "kagamine-rin"
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "side": "opponent",
+            "kind": "monster"
+          },
+          "count": 2,
+          "min": 1
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiec-ngu-pyjama",
+    "name": "Tiệc Ngủ Pyjama",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Triệu hồi đặc biệt tối đa 2 quái Chiikawa khác tên, từ 2 sao trở xuống, từ mộ ở thế thủ. Lượt này chúng không thể tấn công, và bạn chỉ được triệu hồi đặc biệt từ Extra Deck quái Link Chiikawa.",
+    "effects": [
+      {
+        "type": "activate",
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "link",
+            "tag": "chiikawa"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "kind": "monster",
+                "tag": "chiikawa",
+                "levelMax": 2
+              },
+              "count": 2,
+              "min": 1,
+              "distinctNames": true
+            },
+            "position": "def",
+            "duration": "turn",
+            "summonedStatics": {
+              "values": [
+                "cannotAttack"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storm-area-51-ho-khong-the-can-tat-ca-chung-ta",
+    "name": "Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "murica",
+      "naruto"
+    ],
+    "text": "Triệu hồi đặc biệt tối đa 2 quái murica từ 4 sao trở xuống từ tay ở thế thủ. Nếu \"Chạy Kiểu Naruto\" (CP25) hoặc \"Naruto Run Đúng Chuẩn\" (NR21) ở trên sân hoặc trong mộ của bạn: có thể triệu hồi thêm 1 quái từ mộ, và lượt này các quái đó không thể bị chọn làm mục tiêu bởi Bẫy. Rồi nhận 1 Hoá Đơn. Lượt này bạn chỉ có thể triệu hồi từ Extra Deck quái Synchro murica. Liên kết Murica × Naruto run.",
+    "effects": [
+      {
+        "type": "activate",
+        "summonLimit": {
+          "from": "extra",
+          "except": {
+            "monsterType": "synchro",
+            "tag": "murica"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self",
+                "kind": "monster",
+                "tag": "murica",
+                "levelMax": 4
+              },
+              "count": 2,
+              "min": 1
+            },
+            "chooseOnResolve": true,
+            "position": "def",
+            "duration": "turn",
+            "summonedStatics": {
+              "values": [
+                "cannotBeTargetedByOpponentTraps"
+              ],
+              "condition": {
+                "control": {
+                  "min": 1,
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "stz",
+                      "field",
+                      "gy"
+                    ],
+                    "anyOf": [
+                      {
+                        "id": "chay-kieu-naruto"
+                      },
+                      {
+                        "id": "naruto-run-dung-chuan"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "kind": "monster"
+              },
+              "min": 0,
+              "count": 1
+            },
+            "chooseOnResolve": true,
+            "position": "def",
+            "duration": "turn",
+            "summonedStatics": {
+              "values": [
+                "cannotBeTargetedByOpponentTraps"
+              ]
+            },
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "stz",
+                    "field",
+                    "gy"
+                  ],
+                  "anyOf": [
+                    {
+                      "id": "chay-kieu-naruto"
+                    },
+                    {
+                      "id": "naruto-run-dung-chuan"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-hoi",
+    "name": "Ai hỏi?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Khi được triệu hồi: chọn 1 lá úp của đối thủ; lá đó không thể kích hoạt cho tới hết lượt kế tiếp.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotActivateEffects",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": false
+              }
+            },
+            "duration": "nextTurn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "faceUp": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mat-cuoi",
+    "name": "Mặt cười :)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "tuner": true,
+    "tags": [
+      "mat-cuoi"
+    ],
+    "text": "1 lần/lượt, khi được triệu hồi: thêm 1 lá nhắc tới mat-cuoi từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "anyOf": [
+                  {
+                    "id": "thi"
+                  },
+                  {
+                    "id": "on-ma"
+                  },
+                  {
+                    "id": "hoi-nguoi-on"
+                  },
+                  {
+                    "id": "ech-buon"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "thi-mat-cuoi",
+    "name": "Thì? :)",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 2500,
+    "def": 2000,
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "tags": [
+      "ca-khia",
+      "mat-cuoi"
+    ],
+    "text": "\"Thì?\" + \"Mặt cười :)\". Quái đối thủ phải tấn công lá này. 1 lần/lượt: không bị phá bởi hiệu ứng.",
+    "fusionMaterials": [
+      {
+        "id": "thi"
+      },
+      {
+        "id": "mat-cuoi"
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt",
+          "cannotBeDestroyedOncePerTurn"
+        ]
+      }
+    ],
+    "effectDestructionOnly": true
+  },
+  {
+    "id": "coffin-dance",
+    "name": "Coffin dance",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "text": "Khi một quái của đối thủ bị phá: loại bỏ nó, rồi bạn hồi LP bằng ATK gốc của nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "kind": "monster",
+                "side": "opponent"
+              }
+            }
+          },
+          {
+            "type": "heal",
+            "amount": {
+              "per": "printedTargetAtk",
+              "value": 1
+            },
+            "requiresPreviousEvent": "banished"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "san-khau-lat-keo",
+    "name": "Sân khấu lật kèo",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "static": [
+          "extraPendulumSummon"
+        ]
+      },
+      {
+        "type": "continuous",
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "tag": "lat-keo",
+            "zone": "mmz",
+            "faceUp": true,
+            "pendulumSummonedThisTurn": true
+          }
+        },
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ]
+      }
+    ],
+    "text": "1 lần/lượt, nếu LP bạn thấp hơn đối thủ: bạn có thể triệu hồi Pendulum thêm 1 lần. Quái Lật Kèo được triệu hồi Pendulum không bị phá bởi chiến đấu ở lượt đó."
+  },
+  {
+    "id": "thanh-lat-keo",
+    "name": "Thánh lật kèo",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "top",
+      "right"
+    ],
+    "atk": 2600,
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [],
+    "linkMaterials": {
+      "min": 2,
+      "filter": {
+        "pendulum": true
+      }
+    },
+    "text": "2+ quái Pendulum. Ô mà lá này chỉ tới có thể dùng làm vùng triệu hồi Pendulum từ Extra Deck."
+  }
+]

@@ -2,11 +2,12 @@ import type { ActionDef, MaterialSpec } from '../cards/schema';
 import { hasStatic } from './continuous';
 import type { EffectCtx } from './effects/actions';
 import { canPayCounters, removeCounters } from './effects/counters';
-import { defOf, hasName, matches } from './effects/filter';
+import { defOf, hasName, matches, shareLevel } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { extraZones } from './link';
 import { shuffle } from './rng';
 import { summonWindow } from './summon';
+import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 import { freeSummonZones, moveCard, setPlayerLp, zoneCode } from './zones';
 
 export type FusionSpec = NonNullable<ActionDef['fusion']>;
@@ -76,7 +77,8 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
   const owned = Object.values(s.cards).filter(c => c.controller === p && defOf(s, c.uid).kind === 'monster');
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
-    if (def.monsterType !== 'fusion' || !matches(s, p, monster, spec.filter ?? {})) return [];
+    if (def.monsterType !== 'fusion' || !canSpecialSummon(s, p, def, 'fusion', 'extra')
+      || !matches(s, p, monster, spec.filter ?? {})) return [];
     if (def.fusionSpell && (contact || !s.cards[source] || !hasName(s, source, def.fusionSpell))) return [];
     const recipe = contact ? def.contactFusion : undefined;
     if (contact && !recipe) return [];
@@ -94,7 +96,8 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     const withPayment = canSubstitute && !def.cannotUseFusionCounters && slots.length > 1;
     const sizes = withPayment ? [slots.length - 1, slots.length] : [slots.length];
     const materialSets = sizes.flatMap(size => combos(pool, size, Infinity)).filter(set =>
-      (!recipe?.distinctNames || new Set(set.map(u => defOf(s, u).id)).size === set.length)
+      (!spec.sameLevelPair || (set.length === 2 && shareLevel(s, set)))
+      && (!recipe?.distinctNames || new Set(set.map(u => defOf(s, u).id)).size === set.length)
       && (!spec.requiredMaterial || set.some(u => matches(s, p, u, spec.requiredMaterial!, monster)))
       && (contact || set.filter(u => isSubstitute(s, u)).length <= 1)
       && (set.length === slots.length ? assignable(s, p, set, slots, contact, monster)
@@ -207,7 +210,7 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   const z = pick.zone!;
   events.push(...moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials });
-  s.players[p].specialSummonsThisTurn++;
+  registerSpecialSummon(s, p, [{ def: defOf(s, m), method: 'fusion', from: 'extra' }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Dung hợp ${defOf(s, m).name}.`);
   events.push(...fusionEvents(p, m, spec.contact === true));
   const dmg = (spec.afterDamagePerMaterial ?? 0) * pick.materials.length;

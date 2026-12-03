@@ -84,6 +84,7 @@ export interface CardDef {
   contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean; only?: true };
   /** Tiêu một counter thuộc loại này thay cho lần lá bị phá. */
   destructionCounter?: { name: string; oncePerTurn?: true };
+  effectDestructionOnly?: true;
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
   /** Nghi lễ phải dùng đúng một quái khớp bộ lọc, đủ toàn bộ số sao cần tế. */
@@ -151,6 +152,8 @@ export interface EffectDef {
   /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
   suppliesElementMark?: Element;
   oncePerDuel?: true;
+  /** Giới hạn Triệu hồi Đặc biệt trên cả lượt có dùng hiệu ứng này. */
+  summonLimit?: SummonLimit;
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -176,6 +179,13 @@ export type GameEventType =
   | 'trapResolved' | 'effectNegated';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+export type SpecialSummonMethod = MaterialFor | 'pendulum' | 'effect';
+
+export interface SummonLimit {
+  from?: Zone;
+  method?: SpecialSummonMethod;
+  except?: { monsterType?: MonsterType; tag?: string };
+}
 
 export interface EventPattern {
   event: GameEventType;
@@ -279,6 +289,7 @@ export interface TargetSpec {
   /** Chọn đủ số còn lại khi resolve, tối đa count. */
   asManyAsPossible?: true;
   distinctNames?: true;
+  sameLevel?: true;
 }
 
 export type Amount =
@@ -382,6 +393,7 @@ export type ActionDef = {
   ignoreSummoningConditions?: true;
   /** specialSummon: áp lên quái vừa được gọi, trước khi xếp trigger. */
   summonBonus?: { atk?: number; negate?: true; negateThisTurn?: true; cannotAttack?: true };
+  summonedStatics?: { values: StaticDef[]; condition?: Condition };
   /** addCounter/clearCounters: đếm trên người chơi. Có thể phát sinh mất LP định kỳ. */
   playerCounter?: { endLpPerCounter?: number };
   /** setStat: nhân chỉ số hiện tại và làm tròn xuống bội số đã chọn. */
@@ -422,7 +434,7 @@ export type ActionDef = {
   /** Mục tiêu của action này bỏ qua các lá đã được chọn lúc kích hoạt. */
   excludeChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
-  fusion?: { filter?: Filter; materialZones?: Zone[]; materialFilter?: Filter; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true;
+  fusion?: { filter?: Filter; materialZones?: Zone[]; materialFilter?: Filter; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true; sameLevelPair?: true;
     counterAsMaterial?: { name: string; count: number; filter: Filter } };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;

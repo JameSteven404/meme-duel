@@ -7,6 +7,7 @@ import { attach, canUseXyzMaterial } from './overlay';
 import { currentLevel } from './continuous';
 import { combos } from './fusion';
 import { summonWindow } from './summon';
+import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 import { zonesAfter } from './synchro';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard, zoneCode } from './zones';
@@ -44,7 +45,7 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const xm = def.xyzMaterials;
-    if (def.monsterType !== 'xyz' || !def.rank || !xm) return [];
+    if (def.monsterType !== 'xyz' || !def.rank || !xm || !canSpecialSummon(s, p, def, 'xyz', 'extra')) return [];
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
     if (!xm.onlyAlt && xm.count !== undefined) {
       const pool = field.filter(u => canUseXyzMaterial(s, monster, u) && hasXyzLevel(s, p, u, monster) && matches(s, p, u, xm.filter ?? {}));
@@ -92,7 +93,8 @@ export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, sou
   if (spec.mode === 'hand' && !zonesAfter(s, p, []).length) return [];
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
-    if (def.monsterType !== 'xyz' || !matches(s, p, monster, spec.filter, source)) return [];
+    if (def.monsterType !== 'xyz' || !canSpecialSummon(s, p, def, 'xyz', 'extra')
+      || !matches(s, p, monster, spec.filter, source)) return [];
     if (spec.mode === 'rankUp') {
       if (!canUseXyzMaterial(s, monster, onTop!.uid)
         || def.rank === undefined || (spec.higherRank ? def.rank <= rank! : def.rank !== rank! + 1)) return [];
@@ -148,7 +150,7 @@ export function runXyzEffect(s: GameState, ctx: EffectCtx, spec: XyzEffect): Gam
   const { before, summoned } = placeXyz(s, p, selected.monster, materials, z);
   const card = s.cards[selected.monster];
   card.properlySummoned = true;
-  s.players[p].specialSummonsThisTurn++;
+  registerSpecialSummon(s, p, [{ def: defOf(s, card.uid), method: 'xyz', from: 'extra' }]);
   if (spec.cannotAttack) (card.grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
   return [...before, ...summoned];
 }

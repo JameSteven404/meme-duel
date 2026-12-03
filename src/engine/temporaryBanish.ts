@@ -1,6 +1,8 @@
 import type { ActionDef } from '../cards/schema';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { moveCard, openMmz } from './zones';
+import { defOf } from './effects/filter';
+import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 
 /** Luật Mèo của Meme Duel: trở về với cùng thế và tính như vừa được Triệu hồi Đặc biệt. */
 export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: ActionDef['returnAt']): GameEvent[] {
@@ -24,10 +26,11 @@ export function returnBanished(s: GameState, uid: number): GameEvent[] {
   if (!returning || card.zone !== 'banished') return [];
   const { controller, position, faceUp } = returning;
   const index = openMmz(s, controller)[0];
-  if (index === undefined) return moveCard(s, uid, 'gy');
+  const def = defOf(s, uid);
+  if (index === undefined || !canSpecialSummon(s, controller, def, 'effect', 'banished')) return moveCard(s, uid, 'gy');
   const events = moveCard(s, uid, 'mmz', { index, controller, position, faceUp });
   card.summonedTurn = s.turn;
-  s.players[controller].specialSummonsThisTurn++;
+  registerSpecialSummon(s, controller, [{ def, method: 'effect', from: 'banished' }]);
   const base = { card: uid, player: controller, from: 'banished' as const };
   return [...events, { ...base, type: 'returnedFromBanish' }, { ...base, type: 'summoned' }, { ...base, type: 'specialSummoned' }];
 }

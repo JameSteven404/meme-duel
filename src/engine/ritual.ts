@@ -3,6 +3,7 @@ import { currentLevel } from './continuous';
 import type { EffectCtx } from './effects/actions';
 import { counterHolders, counterTotal, removeCounters } from './effects/counters';
 import { defOf, matches } from './effects/filter';
+import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { freeSummonZones, moveCard, openMmz, zoneCode } from './zones';
 
@@ -41,7 +42,7 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
   return s.players[p].hand.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'ritual' || (def.ritualSpell !== spellId && !def.ritualAlternativeSpells?.includes(spellId))
-      || !matches(s, p, monster, spec.filter ?? {})) return [];
+      || !canSpecialSummon(s, p, def, 'ritual', 'hand') || !matches(s, p, monster, spec.filter ?? {})) return [];
     const need = def.level ?? 0;
     const creditLevels = Math.min(credits, spec.credits?.maxHalf ? Math.floor(need / 2) : Infinity);
     const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
@@ -122,7 +123,7 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
   }
   events.push(...moveCard(s, m, 'mmz', { index: pick.zone!, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials, ritualSummonedTurn: s.turn });
-  s.players[p].specialSummonsThisTurn++;
+  registerSpecialSummon(s, p, [{ def: defOf(s, m), method: 'ritual', from: 'hand' }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Nghi lễ ${defOf(s, m).name}.`);
   events.push({ type: 'summoned', player: p, card: m, from: 'hand' }, { type: 'specialSummoned', player: p, card: m, from: 'hand' },
     { type: 'ritualSummoned', player: p, card: m, from: 'hand' });

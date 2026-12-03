@@ -1,6 +1,7 @@
 import { defOf, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
+import { canSpecialSummon } from './summonLimits';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard } from './zones';
 
@@ -32,7 +33,7 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const lm = def.linkMaterials;
-    if (def.monsterType !== 'link' || !def.linkRating || !lm) return [];
+    if (def.monsterType !== 'link' || !def.linkRating || !lm || !canSpecialSummon(s, p, def, 'link', 'extra')) return [];
     const rating = def.linkRating;
     const max = Math.min(lm.max ?? rating, rating); // mỗi lá tính ít nhất 1
     const pool = field.filter(u => matches(s, p, u, lm.filter ?? {}, monster));

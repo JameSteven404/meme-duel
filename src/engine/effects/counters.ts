@@ -54,13 +54,14 @@ export function removeCounters(s: GameState, p: PlayerId, source: number, action
   return count;
 }
 
-export function replaceDestruction(s: GameState, uid: number): boolean {
+export function replaceDestruction(s: GameState, uid: number, cause: 'effect' | 'battle' = 'effect'): boolean {
   const c = s.cards[uid];
   if (c.destructionShield) {
     delete c.destructionShield;
     return true;
   }
-  if (c.destructionPreventedTurn !== s.turn && hasStatic(s, uid, 'cannotBeDestroyedOncePerTurn')) {
+  if (c.destructionPreventedTurn !== s.turn && (cause === 'effect' || !defOf(s, uid).effectDestructionOnly)
+    && hasStatic(s, uid, 'cannotBeDestroyedOncePerTurn')) {
     c.destructionPreventedTurn = s.turn;
     return true;
   }

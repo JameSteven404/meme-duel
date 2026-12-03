@@ -13,13 +13,14 @@ import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
 import { scrollDeck } from '../scroll';
+import { canSpecialSummon, registerSpecialSummon } from '../summonLimits';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { checkWin } from '../win';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz, setPlayerLp, turnFaceDown } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, isNegated, kindOf, matches, resolutionOptions } from './filter';
+import { canSummonByEffect, defOf, faceUpGroupOpen, isNegated, kindOf, matches, resolutionOptions, targetCapacity } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -154,13 +155,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
         .filter(u => !attachment?.fromTargetOverlay || overlay.includes(u));
       const requested = spec.count ?? 1;
-      const available = countOptions(s, options, spec.distinctNames);
+      const room = a.type === 'specialSummon' && options.every(u => s.cards[u].zone !== 'extra')
+        ? openMmz(s, ctx.controller).length : Infinity;
+      const available = Math.min(room, targetCapacity(s, options, spec));
       const max = Math.min(requested, available);
       const min = spec.asManyAsPossible ? max : spec.min ?? requested;
       if (available && available >= min) {
         s.prompt = {
           id: s.nextUid++, player: a.chooser === 'opponent' ? (1 - ctx.controller) as PlayerId : ctx.controller, kind: 'target',
-          options, min, max, context: spec.distinctNames ? { distinctNames: true } : undefined,
+          options, min, max, context: spec.distinctNames || spec.sameLevel ? { distinctNames: spec.distinctNames, sameLevel: spec.sameLevel } : undefined,
         };
       }
       return [];
@@ -437,22 +440,23 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'specialSummon': {
       const decks = new Set<PlayerId>();
       for (const u of targets) {
-        const pl = s.players[ctx.controller];
         const d = defOf(s, u);
         const from = s.cards[u].zone;
         if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
         const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
-        if (FIELD.includes(from) || z === undefined || !canSummonByEffect(s, u, a)) continue;
+        if (FIELD.includes(from) || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const faceUp = !a.summonSet;
         const position = d.monsterType === 'link' ? 'atk' : (a.revive || !faceUp) ? 'def' : a.position ?? 'atk';
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
-        pl.specialSummonsThisTurn++;
+        registerSpecialSummon(s, ctx.controller, [{ def: d, method: 'effect', from }]);
         if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
         else if (a.summonBonus?.negateThisTurn) s.cards[u].negatedUntilTurn = s.turn;
         if (a.summonBonus?.cannotAttack) (s.cards[u].grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
+        if (a.summonedStatics && evalCondition(s, ctx.controller, a.summonedStatics.condition, ctx.source))
+          for (const k of a.summonedStatics.values) (s.cards[u].grants ??= []).push({ k, untilTurn });
         if (a.summonBonus?.atk !== undefined)
           s.cards[u].mods.push({ stat: 'atk', value: a.summonBonus.atk, mode: 'add', untilTurn, source: ctx.source });
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
@@ -479,6 +483,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         xyzMaterialOnlyFor: t.xyzMaterialOnlyFor };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
+        if (!canSpecialSummon(s, p, def, 'effect')) continue;
         const controlled = t.limitOnField === undefined ? 0
           : monstersOf(s, p).filter(u => s.cards[u].token && defOf(s, u).id === def.id).length;
         const count = Math.min(a.count ?? 1, (t.limitOnField ?? Infinity) - controlled, openMmz(s, p).length);
@@ -490,7 +495,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           for (const k of t.initialStatics ?? []) (s.cards[u].grants ??= []).push({ k, untilTurn });
           if (t.expires) scheduleAction(s, { ...ctx, targets: [u], targetSeqs: seqsOf(s, [u]) }, t.expires,
             { type: 'destroy', target: { select: 'chosen' } });
-          pl.specialSummonsThisTurn++;
+          registerSpecialSummon(s, p, [{ def, method: 'effect' }]);
           events.push({ type: 'summoned', player: p, card: u }, { type: 'specialSummoned', player: p, card: u });
         }
         s.log.push(`${who(p)} gọi token ${t.name}.`);

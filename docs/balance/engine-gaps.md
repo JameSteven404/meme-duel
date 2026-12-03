@@ -532,3 +532,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - **Tam Thái Tử (5B23)** gọi Token thế thủ ngửa theo luật Token. Token vẫn làm nguyên liệu Dung hợp, không thể dùng để hiến tế và được hẹn phá cuối lượt sau. **Tăng 2 Để Hôm Sau (5B22)** chỉ chọn quái 500BRO còn trong mộ từ lần bị phá do chiến đấu trong lượt. [Luật Monster Tokens của Konami](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=27)
 - Sau đợt này có **804/1.186 lá đang hiện nạp được**, gồm đủ **27/27** lá 500BRO đang hiện. Còn 382 lá trên toàn kho hiện. Bộ test đạt 934 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
 - Bốn dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 820.898 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 858 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt giới hạn Triệu hồi Đặc biệt
+
+- Nạp 13 lá, gồm sáu lá mở rộng và bảy lá bộ gốc. Giới hạn từ Extra Deck dùng cùng phép kiểm cho Dung hợp, Synchro, Xyz, Link, Pendulum và Triệu hồi bằng hiệu ứng. Kiểm cả lần triệu hồi đã thành công trước khi lá đặt giới hạn được dùng, cùng các lần triệu hồi sau đó trong lượt.
+- Tập Hợp Anh Em chỉ chấp nhận lựa chọn quái cùng Level. Điệu Nhảy Hợp Thể lọc đúng hai nguyên liệu cùng Level trong các công thức Dung hợp hợp lệ. Ai Hỏi? khóa đúng lá úp đã chọn tới hết lượt kế tiếp.
+- Kiểm kê trên bản sao `a6c0ec6` có các tệp của đợt này cho kết quả **817/1.186 lá đang hiện**, còn 369 lá và 17 lá V1 trong số đó. Bộ test đạt 938 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
+- Tám dải seed liền nhau từ `120001–122000` hoàn tất **2.000/2.000 ván**, 824.147 nước đi, đủ 75 nhóm bộ bài và sáu kiểu triệu hồi. Ván dài nhất 858 nước. Không ghi nhận ván lỗi hoặc kẹt.

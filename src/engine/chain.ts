@@ -97,6 +97,8 @@ export function resolveChain(s: GameState): GameEvent[] {
     }
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
     else if (!equipFailed && !sourceLeft) {
+      if (eff?.summonLimit && r.action === 0 && !r.pick)
+        (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
       const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
         eventCard: link.eventCard, eventCards: link.eventCards, eventHost: link.eventHost, eventAmount: link.eventAmount,
         chainIndex: i, roll: r.roll };

@@ -2,7 +2,7 @@ import { canActivate } from './activate';
 import { attackLimit, attackTargets, canAttackDirectly, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
-import { countOptions, defOf } from './effects/filter';
+import { countOptions, defOf, shareLevel } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
@@ -17,6 +17,7 @@ const MAX_COMBOS = 50;
 /** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
 const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
 const distinctNames = (pr: GameState['prompt']) => (pr?.context as { distinctNames?: true } | undefined)?.distinctNames;
+const sameLevel = (pr: GameState['prompt']) => (pr?.context as { sameLevel?: true } | undefined)?.sameLevel;
 
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
@@ -40,8 +41,10 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     const sets = materialSets(pr);
     if (sets) return sets.slice(0, MAX_COMBOS).map(choice => ({ type: 'respond', promptId: pr.id, choice }));
     const opts = [...pr.options].sort((a, b) => a - b);
-    const canAdd = distinctNames(pr) ? (chosen: number[], uid: number) =>
-      chosen.every(u => defOf(s, u).id !== defOf(s, uid).id) : undefined;
+    const byName = distinctNames(pr), byLevel = sameLevel(pr);
+    const canAdd = byName || byLevel ? (chosen: number[], uid: number) =>
+      (!byName || chosen.every(u => defOf(s, u).id !== defOf(s, uid).id))
+      && (!byLevel || shareLevel(s, [...chosen, uid])) : undefined;
     const out: Action[] = [];
     for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)
       for (const choice of combos(opts, k, MAX_COMBOS - out.length, canAdd)) out.push({ type: 'respond', promptId: pr.id, choice });
@@ -115,6 +118,7 @@ export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
     return !!pr && pr.kind !== 'priority' && pr.player === p && pr.id === a.promptId && a.choice.length >= pr.min
       && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c))
       && countOptions(s, a.choice, distinctNames(pr)) === a.choice.length
+      && (!sameLevel(pr) || shareLevel(s, a.choice))
       && (materialSets(pr)?.some(set => sameSet(set, a.choice)) ?? true);
   }
   return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {

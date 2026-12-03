@@ -4,6 +4,7 @@ import { currentLevel, hasStatic } from './continuous';
 import { defOf, monsterEffectsAvailable } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
+import { canSpecialSummon } from './summonLimits';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { moveCard, openMmz } from './zones';
 
@@ -83,7 +84,8 @@ export function pendulumCandidates(s: GameState, p: PlayerId, picks: Pick[]): nu
   const extra = pl.extra.filter(u => s.cards[u].faceUp && defOf(s, u).pendulum);
   return [...hand, ...extra].filter(u => {
     const lv = currentLevel(s, u);
-    return lv !== null && lv > r.low && lv < r.high && !picks.some(x => x.uid === u) && pendulumZones(s, p, u, picks).length > 0;
+    return lv !== null && lv > r.low && lv < r.high && !picks.some(x => x.uid === u)
+      && canSpecialSummon(s, p, defOf(s, u), 'pendulum', s.cards[u].zone) && pendulumZones(s, p, u, picks).length > 0;
   });
 }
 

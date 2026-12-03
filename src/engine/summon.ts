@@ -1,7 +1,8 @@
-import type { ActionDef, CardDef } from '../cards/schema';
+import type { ActionDef, CardDef, SpecialSummonMethod } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { canPayLp, hasStatic } from './continuous';
+import { registerSpecialSummon } from './summonLimits';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
@@ -162,8 +163,14 @@ function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): Gam
     s.log.push(`${name(s, ps.uid)} được Triệu hồi thường thêm lần nữa và bật live.`);
   }
   if (ps.special) s.cards[ps.uid].properlySummoned = true;
-  // Người triệu hồi lấy từ event: quái đầu nhóm có thể đã rời chỗ trong lúc chờ.
-  if (ps.special || ps.countSpecial) s.players[ps.events[0]?.player ?? s.cards[ps.uid].controller].specialSummonsThisTurn++;
+  if (ps.special || ps.countSpecial) {
+    const summoned = ps.events.filter(e => e.type === 'specialSummoned' && e.card !== undefined);
+    if (summoned.length) registerSpecialSummon(s, summoned[0].player, summoned.map(e => {
+      const def = defOf(s, e.card!);
+      const method = ps.countSpecial ? 'pendulum' : def.monsterType as SpecialSummonMethod;
+      return { def, method, from: e.from };
+    }));
+  }
   if (!ps.group) return ps.events;
   const cards = ps.events.flatMap(e => e.type === 'summoned' && e.card !== undefined ? [e.card] : []);
   return ps.events.map(e => ({ ...e, cards }));

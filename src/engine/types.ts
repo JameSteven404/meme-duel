@@ -1,4 +1,4 @@
-import type { ActionDef, CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
+import type { ActionDef, CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -58,6 +58,8 @@ export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
   specialSummonsThisTurn: number; usedOnce: string[];
+  summonLimits?: SummonLimit[];
+  specialSummonFacts?: import('./summonLimits').SpecialSummonFact[];
   countersSpent?: Record<string, number>;
   usedOncePerDuel?: string[];
   geminiLockedTurn?: number;

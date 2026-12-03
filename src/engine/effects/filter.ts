@@ -1,9 +1,10 @@
-import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
+import type { ActionDef, CardDef, CardKind, Filter, TargetSpec } from '../../cards/schema';
 import { elementMarkOf, elementOf } from '../elements';
 import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { inPendulumZone } from '../pendulum';
+import { canSpecialSummon } from '../summonLimits';
 import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
 
@@ -35,6 +36,25 @@ export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean
 
 export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
   distinctNames ? new Set(options.map(u => defOf(s, u).id)).size : options.length;
+
+/** Cùng Level khác với hai lá cùng loại Xyz/Link: chúng không có Level. */
+export function shareLevel(s: GameState, uids: number[]): boolean {
+  const level = uids.length ? currentLevel(s, uids[0]) : null;
+  return uids.length < 2 || (level !== null && uids.every(uid => currentLevel(s, uid) === level));
+}
+
+export function targetCapacity(s: GameState, options: number[], target: TargetSpec): number {
+  if (!target.sameLevel || options.length < 2) return countOptions(s, options, target.distinctNames);
+  const groups = new Map<number, number[]>();
+  for (const uid of options) {
+    const level = currentLevel(s, uid);
+    if (level === null) continue;
+    const group = groups.get(level) ?? [];
+    group.push(uid);
+    groups.set(level, group);
+  }
+  return Math.max(1, ...[...groups.values()].map(group => countOptions(s, group, target.distinctNames)));
+}
 
 export function materialGroups(s: GameState, uids: number[]): Set<string> {
   const groups = new Set<string>();
@@ -164,11 +184,12 @@ export function nomiLocked(s: GameState, uid: number): boolean {
 export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef, eventCards?: number[]): number[] {
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
     && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
-    && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a))).map(c => c.uid);
+    && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a, p))).map(c => c.uid);
 }
 
 /** Quái ở mộ hoặc bị loại bỏ vẫn phải từng được triệu hồi đúng cách. */
-export function canSummonByEffect(s: GameState, uid: number, a: ActionDef): boolean {
+export function canSummonByEffect(s: GameState, uid: number, a: ActionDef, controller: PlayerId): boolean {
+  if (!canSpecialSummon(s, controller, defOf(s, uid), 'effect', s.cards[uid].zone)) return false;
   if (a.summonSet && defOf(s, uid).monsterType === 'link') return false;
   return !nomiLocked(s, uid) || (!!a.ignoreSummoningConditions && ['hand', 'deck', 'extra'].includes(s.cards[uid].zone));
 }
@@ -183,6 +204,6 @@ export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?
       && !(source?.subtype === 'continuous' && hasStatic(s, c.uid, 'cannotBeTargetedByContinuous'))
       && !(c.controller !== viewer && (hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')
         || (source?.kind === 'trap' && hasStatic(s, c.uid, 'cannotBeTargetedByOpponentTraps'))))))
-      && !(forSummon && nomiLocked(s, c.uid)))
+      && !(forSummon && (nomiLocked(s, c.uid) || !canSpecialSummon(s, viewer, defOf(s, c.uid), 'effect', c.zone))))
     .map(c => c.uid);
 }

@@ -2,6 +2,7 @@ import { defOf, matches } from './effects/filter';
 import { extraZones } from './link';
 import { currentLevel } from './continuous';
 import { summonWindow } from './summon';
+import { canSpecialSummon } from './summonLimits';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { freeSummonZones, monstersOf, moveCard, zoneCode } from './zones';
 
@@ -22,7 +23,7 @@ export function synchroOptions(s: GameState, p: PlayerId): { monster: number; ma
     && !defOf(s, u).cannotBeMaterial?.includes('synchro') && (currentLevel(s, u) ?? 0) > 0);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
-    if (def.monsterType !== 'synchro' || !def.level) return [];
+    if (def.monsterType !== 'synchro' || !def.level || !canSpecialSummon(s, p, def, 'synchro', 'extra')) return [];
     const sm = def.synchroMaterials ?? {};
     const min = sm.nonTunerMin ?? 1, max = sm.nonTunerMax ?? Infinity;
     const levels = (u: number) => {

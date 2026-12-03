@@ -20,7 +20,7 @@ export function scrollDeck(s: GameState, ctx: EffectCtx, action: ActionDef): Gam
     && defOf(s, u).effects.some(effect => effect.type === 'trigger' && effect.when?.event === 'scrolledTo'));
   const alternatives = action.scrollAlternative ? revealed.filter(u => hasTag(s, u, action.scrollTag ?? 'reels')
     && (action.scrollAlternative === 'hand' || (defOf(s, u).kind === 'monster'
-      && openMmz(s, ctx.controller).length && canSummonByEffect(s, u, { type: 'specialSummon' })))) : [];
+      && openMmz(s, ctx.controller).length && canSummonByEffect(s, u, { type: 'specialSummon' }, ctx.controller)))) : [];
   if (progress.alternate === undefined && triggers.length && alternatives.length) {
     s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode', options: [0, 1], min: 1, max: 1,
       context: { scrollMode: true } };
