@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "design-lint": "node scripts/design-lint/run.mjs",
     "design-qa": "node scripts/design-qa/run.mjs"
   },
   "devDependencies": {
