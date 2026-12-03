@@ -47,3 +47,22 @@ test('hiệu ứng Xyz dùng hai quái trên tay, chọn quái Extra và ô qua 
   expect(s.cards[boss].overlay).toEqual([a, b]);
   expect(s.cards[other].zone).toBe('hand');
 });
+
+test('gắn đỉnh bộ vào Xyz được chọn và tháo hết nguyên liệu của nó', () => {
+  const target = { select: 'chosen' as const, filter: { zone: 'mmz' as const, monsterType: 'xyz' as const } };
+  const attach: CardDef = { id: 'stack', name: 'Gắn', kind: 'spell', subtype: 'normal', tags: [],
+    effects: [{ type: 'activate', target, actions: [{ type: 'attachMaterial', attachment: { topDeck: true } }] }] };
+  const detach: CardDef = { id: 'unstack', name: 'Tháo', kind: 'spell', subtype: 'normal', tags: [],
+    effects: [{ type: 'activate', target, actions: [{ type: 'detachMaterial', detachAllFromTargets: true }] }] };
+  let s = scenario({ db: [idol, debut, attach, detach], p0: {
+    mmz: [{ id: debut.id, overlay: [idol.id] }], hand: [attach.id, detach.id], deck: [idol.id, idol.id],
+  } });
+  const [stack, unstack] = s.players[0].hand, [top, bottom] = s.players[0].deck, host = uid(s, 0, 'mmz');
+  const original = s.cards[host].overlay[0];
+  s = passAll(pick(activate(s, 0, stack), 0, host));
+  expect(s.cards[host].overlay).toEqual([original, top]);
+  expect(s.players[0].deck).toEqual([bottom]);
+  s = passAll(pick(activate(s, 0, unstack), 0, host));
+  expect(s.cards[host].overlay).toEqual([]);
+  expect([original, top].map(u => s.cards[u].zone)).toEqual(['gy', 'gy']);
+});

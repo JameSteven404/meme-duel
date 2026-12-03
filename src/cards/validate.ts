@@ -30,6 +30,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  cannotBeTargetedByOpponentTraps: 1,
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
   cannotActivateEffects: 1,
   cannotChangeControl: 1, noBattleDamageAgainstSameName: 1,
@@ -352,6 +353,11 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
     if (x.requiresPreviousEvent !== undefined && !inSet(EVENTS, x.requiresPreviousEvent)) err(`${q}.requiresPreviousEvent`, 'sự kiện lạ');
+    if (x.attachment !== undefined && (x.type !== 'attachMaterial' || !isObj(x.attachment)
+      || (x.attachment.topDeck !== undefined && x.attachment.topDeck !== true)))
+      err(`${q}.attachment`, 'cần object cho attachMaterial và topDeck nếu có phải là true');
+    if (x.detachAllFromTargets !== undefined && (x.type !== 'detachMaterial' || x.detachAllFromTargets !== true))
+      err(`${q}.detachAllFromTargets`, 'chỉ nhận true cho detachMaterial');
     if (x.type === 'xyzSummon' || x.xyz !== undefined) {
       const spec = x.xyz;
       if (x.type !== 'xyzSummon' || !isObj(spec) || (spec.mode !== 'rankUp' && spec.mode !== 'hand')) err(`${q}.xyz`, 'cần kiểu rankUp hoặc hand cho xyzSummon');

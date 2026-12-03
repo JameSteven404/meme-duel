@@ -240,6 +240,10 @@ export type ActionDef = {
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
   xyz?: { mode: 'rankUp' | 'hand'; filter: Filter; materialFilter?: Filter; cannotAttack?: true };
+  /** attachMaterial: gắn vào Xyz đã chọn lúc kích hoạt, có thể lấy lá đầu bộ. */
+  attachment?: { topDeck?: true };
+  /** detachMaterial: tháo toàn bộ nguyên liệu của Xyz được chọn. */
+  detachAllFromTargets?: true;
   /** takeControl: lưu nguồn và tag mới; đối thủ có thể gửi một lá trên tay để quái thoát. */
   control?: { grantTag?: string; allowEscape?: true };
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
@@ -284,7 +288,7 @@ export interface Condition {
 }
 
 export type StaticDef =
-  | 'taunt' | 'cannotBeTargetedByOpponent' | 'unaffectedByTraps' | 'unaffectedByOpponent'
+  | 'taunt' | 'cannotBeTargetedByOpponent' | 'cannotBeTargetedByOpponentTraps' | 'unaffectedByTraps' | 'unaffectedByOpponent'
   | 'cannotActivateEffects'
   | 'cannotChangeControl' | 'noBattleDamageAgainstSameName'
   | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'

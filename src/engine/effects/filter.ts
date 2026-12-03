@@ -94,10 +94,12 @@ export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */
 export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number, forSummon = false, forCost = false): number[] {
+  const sourceIsTrap = sourceUid !== undefined && s.cards[sourceUid] !== undefined && defOf(s, sourceUid).kind === 'trap';
   return Object.values(s.cards)
     .filter(c => matches(s, viewer, c.uid, f, sourceUid)
       && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted')
-      && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent'))))
+      && !(c.controller !== viewer && (hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')
+        || (sourceIsTrap && hasStatic(s, c.uid, 'cannotBeTargetedByOpponentTraps'))))))
       && !(forSummon && nomiLocked(s, c.uid)))
     .map(c => c.uid);
 }

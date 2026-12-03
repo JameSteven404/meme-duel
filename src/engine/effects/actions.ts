@@ -85,6 +85,12 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll, ctx.eventCards)) return [];
+  const attachmentHost = a.attachment
+    ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i])
+    : undefined;
+  if (a.attachment && (attachmentHost === undefined || !['mmz', 'emz'].includes(s.cards[attachmentHost].zone)
+    || !s.cards[attachmentHost].faceUp || defOf(s, attachmentHost).monsterType !== 'xyz'
+    || isUnaffected(s, attachmentHost, ctx.source))) return [];
   const spec = a.target;
   if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
     const targets = s.resolving.pick?.targets;
@@ -450,13 +456,21 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (afterZonePrompt) return events;
       break;
     }
-    case 'attachMaterial':
-      if (s.cards[ctx.source]?.zone === 'mmz' || s.cards[ctx.source]?.zone === 'emz') events.push(...attach(s, ctx.source, targets));
+    case 'attachMaterial': {
+      const host = attachmentHost ?? ctx.source;
+      const top = s.players[ctx.controller].deck[0];
+      if (s.cards[host]?.zone === 'mmz' || s.cards[host]?.zone === 'emz')
+        events.push(...attach(s, host, a.attachment?.topDeck ? (top === undefined ? [] : [top]) : targets));
       break;
+    }
     case 'xyzSummon':
       if (a.xyz) events.push(...runXyzEffect(s, ctx, a.xyz));
       break;
     case 'detachMaterial': {
+      if (a.detachAllFromTargets) {
+        for (const u of onField) events.push(...detach(s, u, [...s.cards[u].overlay]));
+        break;
+      }
       const host = s.cards[ctx.source];
       if (!host) break;
       // Cost: người chơi đã chọn nguyên liệu ở prompt 'cost' (activate.ts). Không chọn thì tháo các nguyên liệu gắn sớm nhất.
