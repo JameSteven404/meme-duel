@@ -82,7 +82,7 @@ export function playMetaGame(
       }
     },
   });
-  const bots = seats.map(p => botSeat(level, p, CARD_DB, { milliseconds: null }));
+  const bots = seats.map(p => botSeat(level, p, CARD_DB, { milliseconds: null, ownDeck: decks[p] }));
   const swap = (seat: PlayerId) => swapped ? 1 - seat : seat;
   let error: string | undefined;
   try {

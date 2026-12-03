@@ -121,3 +121,17 @@ Mục v1.1 được sinh từ `build.mjs` (trường `why`). Các đợt mở r�
 
 - **WR3 The Devotee × Ngọt (+4%).** Concert Ngọt có thể gọi WR3 từ tay nếu đã có Token Kẹo Con, và WR3 có thể làm nguyên liệu Dung hợp Ngọt. Để lấy lại Thắng Ngọt đã ở mộ hoặc chính WR3, đường Xyz hạng 4 vẫn cần thêm một quái 4 sao. Mỗi lượt hiệu ứng chỉ trả một lá về tay, nên muốn lấy thêm Token từ Thắng Ngọt phải triệu hồi lại lá này. [Hệ Ngọt](../cards/expansion-07.md)
 - **WR6 The Fan Clubber × Vocaloid (+4%).** Tốn lượt triệu hồi thường và cần quái Vocaloid ≤4 sao trên tay. Gọi Kagamine Rin theo cách này bỏ qua hiệu ứng tìm Len vốn cần triệu hồi thường hoặc Pendulum. Có thể gọi KAITO để tìm Phép hoặc Miku Trong Fortnite để đặt 1 Nhịp, nhưng WR6 chỉ có 3 sao nên vẫn thiếu cặp 4 sao để gọi Xyz Vocaloid. Gọi bản WR6 thứ hai có thể ghép Xyz Wrapped hạng 3, song bản được gọi đặc biệt không kích hiệu ứng gọi tiếp. [Hệ Vocaloid](../cards/expansion-09.md)
+
+## Meta v2 · Bộ mẫu Pokémon
+
+Thay bốn vị trí trong Main Deck. Tỉ lệ thắng trên cùng 1.152 ván cấp 3 tăng từ 12,59% lên 29,51%. Bộ mẫu giữ đường Nghi lễ Tiến Hoá và thêm quái có thể đánh hoặc làm nguyên liệu ngay. [Bảng trước và sau](meta-v2.md#đợt-1--bộ-mẫu-pokémon)
+
+| Lá | Số bản trước → sau | Lý do và số đo |
+| --- | ---: | --- |
+| Giáo Sư Oak Cháu Là Trai Hay Gái | 3 → 1 | Một bản đủ cho hiệu ứng mỗi ván một lần. Tần suất chơi ít nhất một bản giảm từ 72,74% xuống 38,63%. |
+| Metapod Dùng Harden | 3 → 1 | Giữ một quái thủ. Metapod không thể tấn công và trước đó xuất hiện trên sân trong 65,10% ván. |
+| Liêm | 0 → 2 | Hai quái 4 sao có 1.800 ATK, miễn nhiễm Bẫy. Chơi trong 70,31% ván sau chỉnh. |
+| Thả Tim Bằng Cơ Bắp | 0 → 1 | Thêm quái 4 sao có thể trả 500 LP để tăng sức tấn công. Chơi trong 40,89% ván sau chỉnh. |
+| Anh Em Ơi | 0 → 1 | Quái 4 sao hỗ trợ Biệt Đội Rùa Kính Râm, vốn có cả tag Hội Anh Em. Chơi trong 36,89% ván sau chỉnh. |
+
+Thử riêng Gyarados Nổi Giận 2.200 → 2.500 ATK cho 55/432 ván thắng ở cả hai cấu hình. Giữ 2.200 ATK theo mốc gốc.

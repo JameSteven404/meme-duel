@@ -79,4 +79,25 @@ Trên cùng ảnh chụp dữ liệu, lượt thử gồm Brainrot, Hội Anh Em
 node scripts/bot/meta.mjs --level 5 --seed 250001 --decks brainrot,hoi-ae --replay 0
 ```
 
-Để tái hiện mốc cũ, dùng `scripts/bot/meta.mjs`, `meta-sim.ts` và `meta-stats.ts` của task 25 trên nguồn ở `24d1429`. Cần chạy lại cấp 5 sau khi sửa mô hình bài ẩn. Mẫu kết thúc hiện tại quá nhỏ để xác nhận mục tiêu cân bằng.
+Để tái hiện mốc cũ, lấy `scripts/bot/meta.mjs`, `meta-sim.ts` và `meta-stats.ts` từ `c86d775` trên nguồn ở `24d1429`.
+
+Chạy lại trên bot từ `a2a2d49`, với danh sách bộ của chính bot truyền qua `ownDeck` như trang chơi. Cả hai lượt trước và sau khi đổi Pokémon đều kết thúc 12/12 ván, gồm ba cặp giữa Brainrot, Hội Anh Em và Pokémon. Pokémon thắng 0/8 [0–32,44%] trước và 1/8 [2,24–47,09%] sau. Hai mẫu cấp 5 còn nhỏ và khoảng tin cậy rộng.
+
+## Đợt 1 · Bộ mẫu Pokémon
+
+Cùng engine, bot cấp 3 và lịch seed của mốc gốc. Đổi 4 vị trí trong bộ mẫu Pokémon. 630 cặp còn lại có kết quả giống hệt mốc gốc. Đã dùng lại 20.556/21.312 ván từ bộ đệm, gồm 20.160 ván của 630 cặp đó và 396 ván của thử nghiệm trước. Cả 21.312 ván kết thúc, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng ở lượt 1. [Số liệu sau chỉnh](meta-v2-pokemon.json)
+
+| Chỉ số | Trước | Sau |
+| --- | ---: | ---: |
+| Pokémon thắng trên 1.152 ván | 145 · 12,59% [10,79–14,63%] | 340 · 29,51% [26,95–32,21%] |
+| Pokémon đi trước · 576 ván | 12,67% [10,20–15,64%] | 27,08% [23,61–30,86%] |
+| Pokémon đi sau · 576 ván | 12,50% [10,05–15,45%] | 31,94% [28,27–35,86%] |
+| Pokémon · 720 ván ngoài lượt chọn cấu hình | 90 · 12,50% [10,28–15,12%] | 213 · 29,58% [26,36–33,02%] |
+| Pokémon · lượt trung bình | 15,55 [14,93–16,16] | 13,72 [13,20–14,23] |
+| Toàn giải đi trước thắng | 47,94% [47,27–48,61%] | 47,80% [47,13–48,48%] |
+| Cặp của Pokémon vượt 65/35 | 32/36 | 27/36 |
+| Toàn giải · cặp vượt 65/35 | 490/666 | 485/666 |
+| Toàn giải · cận dưới KTC của bên mạnh hơn vượt 65% | 250/666 | 242/666 |
+| Hệ trong khoảng 45–55% | 10/37 | 10/37 |
+
+Các số đo theo lá dùng để giải thích thay đổi cả bộ. Chúng chịu ảnh hưởng của bài đi kèm, cặp đấu và thời điểm rút. [Số bản trước và sau theo lá](changelog.md#meta-v2--bộ-mẫu-pokémon)
