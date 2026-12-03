@@ -82,14 +82,17 @@ function creditsMarkdown(credits) {
   const link = (u, t) => (u && /^https?:\/\//.test(u) ? '[' + t + '](' + u + ')' : '');
   const rows = [...credits].sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => {
     const links = [link(c.url, 'ảnh'), link(c.page, 'trang'), link(c.context, 'ngữ cảnh')].filter(Boolean).join(' · ');
-    return '| ' + [md(c.code), md(c.name), md(c.meme), links, md(c.license) || 'chưa rõ'].join(' | ') + ' |';
+    const license = md(c.license) || 'chưa rõ';
+    const attribution = [md(c.author), link(c.license_url, license) || license].filter(Boolean).join(' · ');
+    return '| ' + [md(c.code), md(c.name), md(c.meme), links, attribution].join(' | ') + ' |';
   });
   return [
     '# Nguồn ảnh lá bài', '',
     'Ảnh meme dùng cho dự án phi lợi nhuận, mã nguồn mở. Bản quyền thuộc về tác giả và chủ sở hữu gốc.',
     'Nếu bạn là chủ sở hữu và muốn gỡ ảnh, hãy mở issue trên GitHub.', '',
+    'Ảnh WebP đã được chỉnh khung và đổi kích thước khi cần.', '',
     'Sinh tự động bởi `scripts/images/apply-approved.mjs` từ `credits.json`. ' + rows.length + ' lá.', '',
-    '| Mã | Lá | Meme gốc | Nguồn | Giấy phép |', '|---|---|---|---|---|', ...rows, '',
+    '| Mã | Lá | Meme gốc | Nguồn | Tác giả và giấy phép |', '|---|---|---|---|---|', ...rows, '',
   ].join('\n');
 }
 
@@ -156,6 +159,7 @@ function applyBatches(batches, options, stage) {
         credits.set(id, {
           name: e.name ?? a.name ?? id, code: e.code ?? a.code ?? null, meme: e.meme ?? null,
           url: cand.url ?? a.url ?? null, page: cand.page ?? a.page ?? null, context: cand.context ?? null,
+          author: cand.author ?? null, license_url: cand.license_url ?? null,
           license: cand.license ?? a.license ?? null, crop: crop ?? 'center', quality: q,
         });
         rejected.delete(id);
