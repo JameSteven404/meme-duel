@@ -170,7 +170,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nhat-ki-meo-moc', 'meo-thinh-kinh'],
     ['trulimero-trulicina', 'meo-xoay-vong-vong'],
     ['happy-happy-happy', 'meo-lac-dau-theo-nhac'],
-    ['meo-cau-vong-banh-quy', 'meo-tom-cuoi-nham-hiem'],
   ],
   mixi: [
     ['alo-vu-ha-vu', 'toc-truong-like-manh'],
@@ -252,7 +251,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['luong-ve', 'mat-ngu'],
     ['chet-chum', 'ong-cua-boi-roi'],
     ['toi-on', 'ban-cung-phong-cung-chin-roi'],
-    ['deadline', 'doomer'],
   ],
   'tong-tai': [
     ['me-chong-cam-nam-ty-roi-xa-con-trai-toi', 'nu-chinh-trung-sinh'],
@@ -285,6 +283,8 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['toi-ghi-nhan-su-no-luc-cua-em', 'tha-tim-bang-co-bap'],
     ['crossover-hai-fanpage', 'toi-ghi-nhan-su-no-luc-cua-em'],
     ['noi-lai-xem-nao', 'tha-tim-bang-co-bap'],
+    ['en-quen-nao', 'hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi'],
+    ['toi-ghi-nhan-su-no-luc-cua-em', 'nhat-ki-meo-moc'],
   ],
   vocaloid: [
     ['binks-sake', 'kagamine-rin'],
@@ -303,6 +303,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['the-early-adopter', 'the-adventurer'],
     ['the-specialist', 'the-replayer'],
     ['collector', 'alchemist'],
+    ['the-replayer', 'the-early-adopter'],
   ],
 };
 

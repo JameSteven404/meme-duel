@@ -879,6 +879,7 @@
       "right"
     ],
     "atk": 2400,
+    "text": "2+ quái Hiệu ứng. Khi lá này ở Vùng Quái Phụ: đối thủ không thể dùng các ô Vùng Quái Chính cùng cột với mũi tên trái hoặc phải của lá này (tối đa 2 ô).",
     "tags": [
       "ai-hoi"
     ],
@@ -895,6 +896,15 @@
     "effects": [
       {
         "type": "continuous",
+        "condition": {
+          "control": {
+            "filter": {
+              "self": true,
+              "zone": "emz"
+            },
+            "min": 1
+          }
+        },
         "static": [
           "lockOppZonesInArrowColumns"
         ]

@@ -543,3 +543,39 @@ Lượt riêng của `c1d372d` hoàn tất **2.464/2.464 ván** cấp 4, seed `2
 | Phong Ấn | 34/52 → 28/52 | 0 / 6 |
 
 Nhóm 96 ván dùng tám thế chia trên 12 đối thủ. Nhóm 52 ván dùng bốn thế chia trên 13 đối thủ. Hai mức Murica dùng cùng đối thủ và chung mốc trước chỉnh, từ **34/52** xuống **31/52** ở `a194c56` rồi **27/52** với thay đổi mới. Project Sekai thử cả mức tăng Tenma Saki đã có từ `a194c56` cùng thay đổi Rui, Toya và hai vị trí Main Deck. Giải 40 bộ có thể tái dùng hai nhóm thế chia bằng `--include-hidden --seed 240001 --hidden-seed 240011`, với seed riêng áp dụng cho mọi cặp có ACN hoặc Tổng Tài.
+
+Ở `587fccc`, vòng tròn công khai hoàn tất **5.624/5.624 ván** cấp 4, seed `240001` và 8 ván/cặp. Số hệ đạt 45–55% tăng **30 → 33** và độ lệch tuyệt đối trung bình giảm **3,13 → 2,76 điểm**. Đi trước thắng **46,66%** [45,36–47,96%]. Có 12 ván hết bài, 0 lỗi, 0 ván chạm giới hạn, 0 ván thắng lượt 1 và 0 ván có ít nhất 100 thao tác trong một lượt. Bản trước đó có ván lên tới 245 thao tác trong một lượt do vòng lặp Toang.
+
+| Hệ | `a194c56` | `587fccc` | Đi trước ở `587fccc` | Đi sau ở `587fccc` |
+| --- | ---: | ---: | ---: | ---: |
+| Ai Hỏi | 56,42% | 51,35% | 47,97% | 54,73% |
+| Mèo Meme | 41,55% | 58,45% | 58,11% | 58,78% |
+| Murica | 56,76% | 50,68% | 45,95% | 55,41% |
+| Phong Ấn | 55,74% | 51,35% | 44,59% | 58,11% |
+| Project Sekai | 38,51% | 51,69% | 48,65% | 54,73% |
+| Toang | 49,66% | 44,26% | 42,57% | 45,95% |
+| Truyện Tranh Mạng | 43,92% | 42,91% | 33,11% | 52,70% |
+| Wrapped | 45,27% | 44,26% | 40,54% | 47,97% |
+| Sinh Viên | 46,62% | 44,59% | 41,89% | 47,30% |
+
+Lượt nội bộ của `587fccc` hoàn tất **2.464/2.464** ván, seed `240011`, 32 ván cho mỗi cặp có bộ ẩn. Có 3 ván hết bài và 0 lỗi, ván chạm giới hạn hoặc thắng lượt 1. ACN thắng **680/1.248 (54,49%)** [51,71–57,23%], đi trước 46,15% và đi sau 62,82%. Tổng Tài thắng **577/1.248 (46,23%)** [43,48–49,01%], đi trước 41,35% và đi sau 51,12%.
+
+## Task 24 · Không Ai Hỏi và năm ô quái chính
+
+Trước khi chỉnh, ba bản Không Ai Hỏi ở ba cột giữa khóa cả năm ô quái chính của đối thủ. Test tái hiện bản thứ ba vào sân qua triệu hồi Link hợp lệ. Hiệu ứng giờ chỉ có tác dụng khi lá ở Vùng Quái Phụ. Hai test xác nhận đối thủ có thể triệu hồi thường khi cả ba bản nằm ở Vùng Quái Chính và vẫn mất đúng hai ô nếu một bản ở Vùng Quái Phụ.
+
+Ván Đấu Đồ–Phong Ấn với seed `2394459490` có 21 lượt liên tiếp của Đấu Đồ thiếu thao tác làm đổi thế trận. Bản `a194c56` khi chạy lại vẫn liệt kê triệu hồi thường, đặt và kích hoạt Phép hợp lệ trong pha chính ở lượt 19, 35 và 53. Bot chuyển pha với 500 LP và ván kết thúc khi Đấu Đồ hết bài ở lượt 55.
+
+Đối chứng cấp 4 trên `a194c56` dùng tám thế chia cùng seed `240001` trên 14 đối thủ mỗi hệ, **672/672 ván** tính cả trước và sau. Truyện Tranh Mạng tăng **44/112 → 55/112**, với 13 ván đổi sang thắng và 2 ván đổi sang thua. Số ván thắng khi đi trước tăng **14/56 → 22/56**. Chọn cấu hình Truyện Tranh Mạng. Genshin và Minecraft & Roblox cùng **57/112 → 52/112** với cách đổi một vị trí Main Deck, giữ cấu hình `587fccc` vì cả hai đang trong khoảng 45–55%. [Thay đổi từng lá](changelog.md#task-24--giới-hạn-khóa-ô-và-đầu-ván-truyện-tranh)
+
+Thử tiếp ở `587fccc` với 13 hoặc 14 đối thủ, tám thế chia mỗi cặp và cùng seed `240001`. Cả **656/656 ván** trước và sau đều kết thúc.
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Mèo Meme | 63/112 → 59/112 | 4 / 8 |
+| Toang | 50/112 → 56/112 | 8 / 2 |
+| Wrapped | 45/104 → 57/104 | 13 / 1 |
+
+Mèo Meme giảm ATK và số bản Mèo Tom Cười Nham Hiểm sau khi lên 58,45% ở vòng tròn. Toang dùng lại một bản Deadline sau khi loại vòng lặp hồi sinh. Wrapped dùng thêm The Early Adopter để mở sân trước hai Xyz yêu cầu ba nguyên liệu.
+
+Mốc 12 ván/cặp của `587fccc` hoàn tất **8.436/8.436 ván**, 444 mỗi hệ. Có **34/38** hệ trong 45–55%, độ lệch tuyệt đối trung bình **2,49 điểm**, đi trước thắng **46,95%** [45,89–48,02%], 19 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Mèo Meme 58,11%, Truyện Tranh Mạng và Wrapped 44,82%, Sinh Viên 44,14%. Toang ở 46,85% trước khi thêm bản Deadline.

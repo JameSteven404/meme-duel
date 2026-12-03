@@ -492,3 +492,21 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Project Sekai | Wonderhoy!, Nene-Robo 3→2 và 2→1 | Toya Mất Full Combo 2→3, Shizuku Lạc Đường 2→3 | Thêm quái 4 sao vào tay đầu và đường đổi Combo lấy quái. |
 
 [Số đo đối chứng và seed Toang](meta-v2.md#task-24--chặn-vòng-lặp-toang-và-đo-lại-các-bộ-đầu-cuối-bảng)
+
+## Task 24 · Giới hạn khóa ô và đầu ván Truyện Tranh
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Ai Hỏi | E4 Không Ai Hỏi | Khoá cột từ cả Vùng Quái Chính và Vùng Quái Phụ → chỉ từ Vùng Quái Phụ | Ba bản ở ba cột giữa có thể cộng dồn và chặn cả năm ô quái chính của đối thủ. Giữ tối đa hai ô khóa từ vùng phụ. |
+| Truyện Tranh Mạng | TB1 Thỏ Bảy Màu | 1400 → 1600 ATK | Tăng khả năng tranh sân ngay trong lượt tìm Bẫy. |
+| Truyện Tranh Mạng | TB16 Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới | 800 → 1100 ATK | Cho quái có thêm cơ hội sống tới lượt nhận ATK ở Standby Phase. |
+| Mèo Meme | CP18 Mèo Tom Cười Nham Hiểm | 1750 → 1650 ATK | Giảm sức ép ngay lúc triệu hồi, sau khi bộ Mèo lên 58,45%. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Truyện Tranh Mạng | Én Quên Não, Tôi Ghi Nhận Sự Nỗ Lực Của Em 2→1 mỗi lá | Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới, Nhật Kí Mèo Mốc 2→3 mỗi lá | Tăng số quái có thể đặt xuống khi sân trống, giữ một bản Tuner và Bẫy bốc bài. |
+| Mèo Meme | Mèo Tom Cười Nham Hiểm 2→1 | Mèo Cầu Vồng Bánh Quy 0→1 | Hạ mật độ quái có thể cứu đồng đội khi đối thủ tấn công. |
+| Toang | Doomer 1→0 | Deadline 1→2 | Thêm một lá làm chậm quái đối thủ sau khi đã hạ khả năng hồi sinh. |
+| Wrapped | The Replayer 3→2 | The Early Adopter 1→2 | Tăng cơ hội mở sân với quái tìm bài của Wrapped. |
+
+[Kịch bản khóa ô, tỉ lệ thắng và số liệu đối chứng](meta-v2.md#task-24--không-ai-hỏi-và-năm-ô-quái-chính)
