@@ -23,6 +23,8 @@ export interface CardDef {
   counterCaps?: Record<string, number>;
   /** Mỗi người chỉ được điều khiển một lá ngửa trong nhóm này. */
   faceUpGroup?: string;
+  /** Fanpage hoặc nhóm nguyên liệu của lá. */
+  materialGroup?: string;
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
@@ -86,7 +88,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean; distinctNames?: boolean };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -128,7 +130,8 @@ export type GameEventType =
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
   | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
-  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent' | 'tributeSummoned' | 'usedAsTribute' | 'revived';
+  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent' | 'tributeSummoned' | 'usedAsTribute' | 'revived'
+  | 'trapResolved' | 'effectNegated';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -236,6 +239,8 @@ export type Amount =
       min?: number;
       filter?: Filter;
       distinctNames?: boolean;
+      distinctGroups?: true;
+      offset?: number;
     };
 
 export type ActionType =
@@ -282,6 +287,7 @@ export type ActionDef = {
   allCounters?: true;
   /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
   revive?: true;
+  ignoreSummoningConditions?: true;
   /** sendToGrave: gửi quái khỏi sân như vật tế. */
   tribute?: true;
   position?: 'atk' | 'def';
@@ -346,6 +352,9 @@ export interface Condition {
   freeMonsterZones?: number;
   usedOwnEffectThisTurn?: number;
   previousEventCard?: { event: GameEventType; filter: Filter };
+  previousFusionGroups?: number;
+  trapTagResolvedThisTurn?: string;
+  ownAtkAboveDef?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];

@@ -1,4 +1,4 @@
-import { defOf, matches } from './effects/filter';
+import { defOf, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
@@ -42,6 +42,7 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
           && (!lm.distinctNames || new Set(cur.map(u => defOf(s, u).id)).size === cur.length)
         && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
         && (!lm.distinctTags || tagsDistinct(s, cur))
+        && (!lm.distinctGroups || materialGroups(s, cur).size === cur.length)
         && extraZones(s, p, { gone: cur, arrowsOnly: true }).length) materialSets.push(cur);
       if (cur.length >= max) return;
       for (let i = start; i < pool.length; i++) go(i + 1, [...cur, pool[i]]);

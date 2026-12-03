@@ -3,7 +3,7 @@ import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import { monstersOf } from '../zones';
 import type { EffectCtx } from './actions';
-import { defOf, matches } from './filter';
+import { defOf, matches, materialGroups } from './filter';
 import { counterHolders, countersOn, counterTotal } from './counters';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
@@ -33,7 +33,8 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'eventCards': n = (ctx.eventCards ?? []).filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length; break;
     case 'matchingCards': {
       const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
-      n = a.distinctNames ? new Set(cards.map(c => defOf(s, c.uid).id)).size : cards.length;
+      n = a.distinctGroups ? materialGroups(s, cards.map(c => c.uid)).size
+        : a.distinctNames ? new Set(cards.map(c => defOf(s, c.uid).id)).size : cards.length;
       break;
     }
     case 'targetAtk': {
@@ -47,6 +48,6 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       break;
     }
   }
-  const v = (a.groupSize === undefined ? n : Math.floor(n / a.groupSize)) * a.value;
+  const v = (a.groupSize === undefined ? n : Math.floor(n / a.groupSize)) * a.value + (a.offset ?? 0);
   return Math.max(a.min ?? -Infinity, Math.min(a.max ?? Infinity, a.half ? Math.ceil(v / 2) : v));
 }

@@ -33,7 +33,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           const zones = Array.isArray(eff.from) ? eff.from : [eff.from];
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
-        if (s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return; // một lần cho mỗi bước
+        if (e.type !== 'trapResolved' && s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return;
         const optional = eff.type === 'trigger' && !!eff.optional;
         if (optional && eff.timing !== 'if' && i < lastEventIndex) {
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
@@ -75,6 +75,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
     { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone, activation: 'effect' });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
+    ...(events.some(e => e.type === 'sentToGrave' && e.card === t.uid) && { sentSourceAsCost: true }),
     eventCard: t.eventCard, eventCards: t.eventCards, trigger: true, costPending });
   continueActivation(s);
 }

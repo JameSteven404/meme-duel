@@ -86,7 +86,7 @@ export function resolveChain(s: GameState): GameEvent[] {
     const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     const source = s.cards[link.uid];
     const persistentSpellTrap = def.kind !== 'monster' && STAYS.includes(def.subtype ?? '');
-    const sourceLeft = persistentSpellTrap && link.sourceSeq !== undefined
+    const sourceLeft = persistentSpellTrap && !link.sentSourceAsCost && link.sourceSeq !== undefined
       && (!source.faceUp || !['stz', 'field'].includes(source.zone) || source.moveSeq !== link.sourceSeq);
     let equipFailed = false;
     if (link.equipSeq !== undefined && !link.negated) {
@@ -110,6 +110,11 @@ export function resolveChain(s: GameState): GameEvent[] {
         r.pick = undefined;
       }
       Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined });
+      if (def.kind === 'trap') {
+        events.push({ type: 'trapResolved', player: link.controller, card: link.uid });
+        const pl = s.players[link.controller];
+        pl.resolvedTrapTags = [...new Set([...(pl.resolvedTrapTags ?? []), ...def.tags])];
+      }
     }
     s.chain.pop();
     checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve

@@ -50,6 +50,7 @@ export interface PlayerState {
   lastBattleDamageDealtTurn?: number;
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
+  resolvedTrapTags?: string[];
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }
@@ -78,6 +79,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
   targetsChosen?: true;
   sourceSeq?: number;
+  sentSourceAsCost?: true;
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;

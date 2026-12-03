@@ -1,8 +1,9 @@
 import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
 import { effectUseKey } from '../activate';
+import { currentAtk, currentDef } from '../continuous';
 import { monstersOf, openMmz } from '../zones';
-import { defOf, matches } from './filter';
+import { defOf, matches, materialGroups } from './filter';
 import { counterHolders, counterTotal } from './counters';
 
 const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sourceUid: number) =>
@@ -12,6 +13,12 @@ const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sour
 export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefined, sourceUid: number, roll?: number, eventCards?: number[]): boolean {
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
+  if (c.trapTagResolvedThisTurn && !me.resolvedTrapTags?.includes(c.trapTagResolvedThisTurn)) return false;
+  if (c.ownAtkAboveDef && currentAtk(s, sourceUid) <= currentDef(s, sourceUid)) return false;
+  if (c.previousFusionGroups !== undefined) {
+    const host = s.resolving?.previousActionEvents?.find(e => e.type === 'fusionSummoned')?.card;
+    if (host === undefined || materialGroups(s, s.cards[host]?.summonMaterials ?? []).size < c.previousFusionGroups) return false;
+  }
   if (c.revivalDue && (s.cards[sourceUid]?.zone !== 'gy' || s.cards[sourceUid].revivalTurn !== s.turn)) return false;
   if (c.freeMonsterZones !== undefined && openMmz(s, p).length < c.freeMonsterZones) return false;
   if (c.usedOwnEffectThisTurn !== undefined) {

@@ -22,6 +22,15 @@ export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean
 export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
   distinctNames ? new Set(options.map(u => defOf(s, u).id)).size : options.length;
 
+export function materialGroups(s: GameState, uids: number[]): Set<string> {
+  const groups = new Set<string>();
+  for (const uid of uids) {
+    const group = s.cards[uid] && defOf(s, uid).materialGroup;
+    if (group) groups.add(group);
+  }
+  return groups;
+}
+
 export function isLive(s: GameState, uid: number): boolean {
   const c = s.cards[uid];
   return !!c?.faceUp && (c.zone === 'mmz' || c.zone === 'emz') && (c.normalUntilTurn ?? -1) < s.turn
@@ -132,7 +141,12 @@ export function nomiLocked(s: GameState, uid: number): boolean {
 export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef, eventCards?: number[]): number[] {
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
     && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
-    && (a.type !== 'specialSummon' || !nomiLocked(s, c.uid))).map(c => c.uid);
+    && (a.type !== 'specialSummon' || canSummonByEffect(s, c.uid, a))).map(c => c.uid);
+}
+
+/** Quái ở mộ hoặc bị loại bỏ vẫn phải từng được triệu hồi đúng cách. */
+export function canSummonByEffect(s: GameState, uid: number, a: ActionDef): boolean {
+  return !nomiLocked(s, uid) || (!!a.ignoreSummoningConditions && ['hand', 'deck', 'extra'].includes(s.cards[uid].zone));
 }
 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.

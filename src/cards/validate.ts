@@ -10,6 +10,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  trapResolved: 1, effectNegated: 1,
   revived: 1,
   counterSpent: 1,
   counterPlaced: 1,
@@ -117,6 +118,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
         for (const k of ['filter', 'include'] as const) if (m[k] !== undefined) checkFilter(m[k], `linkMaterials.${k}`, err);
         if (m.distinctTags !== undefined && typeof m.distinctTags !== 'boolean') err('linkMaterials.distinctTags', 'phải là boolean');
         if (m.distinctNames !== undefined && typeof m.distinctNames !== 'boolean') err('linkMaterials.distinctNames', 'phải là boolean');
+        if (m.distinctGroups !== undefined && m.distinctGroups !== true) err('linkMaterials.distinctGroups', 'phải là true');
       }
     }
     if (c.pendulum === true && !(isStat(c.pendulumScale) && (c.pendulumScale as number) <= 13))
@@ -198,6 +200,7 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     err('counterCaps', 'cần tên counter và giới hạn nguyên ≥ 0');
   if (c.faceUpGroup !== undefined && (c.kind === 'monster' || !isCounter(c.faceUpGroup)))
     err('faceUpGroup', 'cần nhóm kebab-case cho Phép/Bẫy');
+  if (c.materialGroup !== undefined && !isCounter(c.materialGroup)) err('materialGroup', 'cần nhóm kebab-case');
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
   if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
@@ -389,6 +392,8 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.allCounters !== undefined && (x.type !== 'removeCounter' || x.allCounters !== true))
       err(`${q}.allCounters`, 'chỉ nhận true cho removeCounter');
     if (x.revive !== undefined && (x.type !== 'specialSummon' || x.revive !== true)) err(`${q}.revive`, 'chỉ nhận true cho specialSummon');
+    if (x.ignoreSummoningConditions !== undefined && (x.type !== 'specialSummon' || x.ignoreSummoningConditions !== true))
+      err(`${q}.ignoreSummoningConditions`, 'chỉ nhận true cho specialSummon');
     if (x.tribute !== undefined && (x.type !== 'sendToGrave' || x.tribute !== true)) err(`${q}.tribute`, 'chỉ nhận true cho sendToGrave');
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {
@@ -519,6 +524,9 @@ function checkAmount(a: unknown, p: string, err: Err) {
   if (a.filter !== undefined) checkFilter(a.filter, `${p}.filter`, err);
   if (a.per === 'matchingCards' && a.filter === undefined) err(`${p}.filter`, 'cần bộ lọc cho matchingCards');
   if (a.distinctNames !== undefined && typeof a.distinctNames !== 'boolean') err(`${p}.distinctNames`, 'phải là boolean');
+  if (a.distinctGroups !== undefined && (a.distinctGroups !== true || a.per !== 'matchingCards'))
+    err(`${p}.distinctGroups`, 'chỉ nhận true cho matchingCards');
+  if (a.offset !== undefined && !isNum(a.offset)) err(`${p}.offset`, 'phải là số hữu hạn');
 }
 
 function checkFilter(f: unknown, p: string, err: Err) {
@@ -570,6 +578,10 @@ function checkCondition(c: unknown, p: string, err: Err) {
     else checkFilter(previous.filter, `${p}.previousEventCard.filter`, err);
   }
   if (c.revivalDue !== undefined && c.revivalDue !== true) err(`${p}.revivalDue`, 'phải là true');
+  if (c.ownAtkAboveDef !== undefined && c.ownAtkAboveDef !== true) err(`${p}.ownAtkAboveDef`, 'phải là true');
+  if (c.previousFusionGroups !== undefined && !isStat(c.previousFusionGroups)) err(`${p}.previousFusionGroups`, 'phải là số nguyên ≥ 0');
+  if (c.trapTagResolvedThisTurn !== undefined && !isCounter(c.trapTagResolvedThisTurn))
+    err(`${p}.trapTagResolvedThisTurn`, 'cần tag kebab-case');
   for (const k of ['previousTurnLostLp', 'opponentDealtBattleDamageThisTurn'] as const)
     if (c[k] !== undefined && typeof c[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
   for (const k of ['oppActivationsThisTurnExactly', 'attackNumber'] as const)

@@ -14,7 +14,7 @@ import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openM
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { countOptions, defOf, faceUpGroupOpen, kindOf, matches, nomiLocked, resolutionOptions } from './filter';
+import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, kindOf, matches, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -334,7 +334,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
         const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
-        if (FIELD.includes(from) || z === undefined || nomiLocked(s, u)) continue;
+        if (FIELD.includes(from) || z === undefined || !canSummonByEffect(s, u, a)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const position = d.monsterType === 'link' ? 'atk' : a.revive ? 'def' : a.position ?? 'atk';
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position, controller: ctx.controller }));
@@ -507,6 +507,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const c = s.cards[u];
         c.negatedUntilTurn = untilTurn ?? Number.MAX_SAFE_INTEGER;
         if (a.asNormal && defOf(s, u).kind === 'monster') c.normalUntilTurn = c.negatedUntilTurn;
+        events.push({ type: 'effectNegated', player: c.controller, card: u, from: c.zone, source: ctx.source });
       }
       break;
     case 'negateAttack':

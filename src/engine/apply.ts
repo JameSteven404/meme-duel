@@ -156,6 +156,7 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       const link = s.chain[s.chain.length - 1];
       link.costPending = false;
       const events = payCost(s, link.uid, p, effectAt(defOf(s, link.uid), link.effectIndex)!, choice);
+      if (events.some(e => e.type === 'sentToGrave' && e.card === link.uid)) link.sentSourceAsCost = true;
       continueActivation(s);
       return events;
     }
