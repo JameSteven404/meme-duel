@@ -1,0 +1,322 @@
+[
+  {
+    "id": "doraemon-luc-tui",
+    "name": "Doraemon Lục Túi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Nhóm Bạn Phố",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "doraemon"
+    ],
+    "text": "1 lần/lượt: lật lá trên cùng bộ. Nếu đó là Phép Bảo Bối: thêm lên tay. Nếu không: gửi xuống mộ (\"lấy nhầm đồ\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "topFilter": {
+              "kind": "spell",
+              "tag": "bao-boi"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nobita-ngu-trong-0-93-giay",
+    "name": "Nobita Ngủ Trong 0,93 Giây",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Nhóm Bạn Phố",
+    "level": 1,
+    "atk": 0,
+    "def": 600,
+    "tags": [
+      "doraemon"
+    ],
+    "text": "1 lần/lượt: khi lá này ở thế thủ, lá này không bị phá bởi chiến đấu. Ở End Phase của bạn, nếu lá này ở thế thủ: hồi 300 LP.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banh-mi-tri-nho",
+    "name": "Bánh Mì Trí Nhớ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "doraemon",
+      "bao-boi"
+    ],
+    "text": "Bốc 2 lá, rồi đặt 1 lá từ tay lên đầu bộ (\"ăn vào thì nhớ, đi vệ sinh là quên\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          },
+          {
+            "type": "putOnTop",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "co-may-thoi-gian",
+    "name": "Cỗ Máy Thời Gian",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "doraemon",
+      "bao-boi"
+    ],
+    "text": "Xáo tối đa 3 lá từ mộ của bạn vào bộ, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self"
+              },
+              "count": 3,
+              "min": 1
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhom-ban-pho-nobita",
+    "name": "Nhóm Bạn Phố Nobita",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "nuoc",
+    "race": "Nhóm Bạn Phố",
+    "atk": 2200,
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "tags": [
+      "doraemon"
+    ],
+    "text": "3 quái tag doraemon. Khi được triệu hồi Link: thêm 1 Phép Bảo Bối từ bộ hoặc mộ lên tay. Quái tag doraemon ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng của đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "deck",
+                  "gy"
+                ],
+                "side": "self",
+                "tag": "bao-boi",
+                "kind": "spell"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "doraemon",
+            "pointedToBySource": true
+          }
+        }
+      }
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "doraemon"
+      }
+    }
+  },
+  {
+    "id": "den-do-den-xanh",
+    "name": "Đèn Đỏ Đèn Xanh",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Mỗi lượt, lần đầu một quái của đối thủ tuyên bố tấn công: tung 1 đồng xu. Sấp: vô hiệu đòn tấn công và đổi quái đó sang thế thủ (\"cử động lúc đèn đỏ\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "negateAttack",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "eventCard"
+            },
+            "position": "def",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vit-dau-dau",
+    "name": "Vịt Đau Đầu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 600,
+    "def": 800,
+    "tuner": true,
+    "tags": [
+      "toang"
+    ],
+    "text": "Khi bị phá: đối thủ bỏ 1 lá ngẫu nhiên trên tay (\"cơn đau đầu bùng nổ\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "side": "opponent",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
