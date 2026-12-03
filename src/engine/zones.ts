@@ -88,7 +88,7 @@ export function turnFaceDown(s: GameState, uid: number): GameEvent[] {
 
 export function moveCard(
   s: GameState, uid: number, to: Zone,
-  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true } = {},
+  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true; resetFieldState?: boolean } = {},
 ): GameEvent[] {
   const c = s.cards[uid];
   const events: GameEvent[] = [];
@@ -123,11 +123,11 @@ export function moveCard(
   delete c.destroyedByBattleTurn;
   if (!isField(to) || opts.faceUp === false) delete c.geminiLive;
   if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;
-  if (isField(from) && !isField(to)) {
+  if (isField(from) && (!isField(to) || opts.resetFieldState)) {
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
     for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
     c.overlay = [];
-    if (origin !== undefined) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin });
+    if (origin !== undefined && !isField(to)) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],

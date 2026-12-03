@@ -1,0 +1,867 @@
+[
+  {
+    "id": "may-lam-gi-trong-dam-lay-cua-tao",
+    "name": "Mày Làm Gì Trong Đầm Lầy Của Tao?!",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [],
+    "text": "Quái của đối thủ được triệu hồi đặc biệt bị -400 ATK. Đối thủ không thể kích hoạt Phép Sân.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "blockOpponentFieldSpells": true,
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": -400,
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "opponent",
+              "specialSummoned": true,
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brr-brr-patapim",
+    "name": "Brr Brr Patapim",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "level": 3,
+    "atk": 1000,
+    "def": 1700,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Lần đầu mỗi lượt lá này bị phá: xáo lá này vào bộ thay vì gửi xuống mộ, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "deck",
+          "oncePerTurn": true,
+          "actions": [
+            {
+              "type": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "chan-tinh-co-nhieu-lop",
+    "name": "Chằn Tinh Có Nhiều Lớp",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [],
+    "text": "Nếu bạn điều khiển \"Mày Làm Gì Trong Đầm Lầy Của Tao?!\": có thể triệu hồi hiến tế lá này chỉ với 1 vật tế. Mỗi lượt, lần đầu lá này sắp bị phá: thay vào đó, lá này -700 ATK (\"bóc một lớp hành\").",
+    "oneTributeWhen": {
+      "control": {
+        "filter": {
+          "side": "self",
+          "zone": "field",
+          "faceUp": true,
+          "id": "may-lam-gi-trong-dam-lay-cua-tao"
+        },
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "prevent",
+          "oncePerTurn": true,
+          "actions": [
+            {
+              "type": "changeStat",
+              "stat": "atk",
+              "amount": -700,
+              "target": {
+                "select": "self"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "lai-that-bai-roi",
+    "name": "Lại Thất Bại Rồi!",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "text": "1 lần/lượt: khi một quái Toang của bạn bị phá bởi chiến đấu, trả quái đó về tay thay vì gửi xuống mộ (\"bay xa tít tắp\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "hand",
+          "oncePerTurn": true,
+          "cause": "battle"
+        },
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "faceUp": true,
+            "tag": "toang"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "may-toi-so-roi-a",
+    "name": "Mày Tới Số Rồi À!!!",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Chỉ trang bị cho quái Mixi. Quái được trang bị +700 ATK (\"cây chổi\"). Khi quái được trang bị phá một quái của đối thủ bằng chiến đấu: loại bỏ quái đó thay vì gửi xuống mộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "tag": "mixi"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "banished",
+          "cause": "battle",
+          "battleOpponent": {
+            "equippedBySource": true
+          }
+        },
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "opponent"
+          }
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 700,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rolling-girl",
+    "name": "Rolling Girl",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000,
+    "tags": [
+      "vocaloid",
+      "toang"
+    ],
+    "pendulum": true,
+    "pendulumScale": 4,
+    "text": "khi bị phá: đặt lá này vào ô Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "pendulumText": "ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonFromPendulumZone": true
+          }
+        ],
+        "from": "stz",
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "pendulum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-kho-qua-roi",
+    "name": "Tôi Khó Quá Rồi 我太难了",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 2,
+    "atk": 300,
+    "def": 600,
+    "tags": [
+      "dau-do"
+    ],
+    "pendulum": true,
+    "pendulumScale": 2,
+    "text": "khi bị phá: đặt lá này vào Vùng Pendulum thay vì gửi vào Extra Deck.",
+    "pendulumText": "(Nhanh, 1 lần/lượt): khi một quái Đấu Đồ của bạn bị phá: thêm 1 quái Pendulum Đấu Đồ ngửa từ Extra Deck lên tay.",
+    "pendulumEffects": [
+      {
+        "type": "quick",
+        "from": "stz",
+        "oncePerTurn": true,
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "dau-do"
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "extra",
+                "faceUp": true,
+                "pendulum": true,
+                "tag": "dau-do",
+                "levelMin": 1,
+                "anyOf": [
+                  {
+                    "monsterType": "normal"
+                  },
+                  {
+                    "monsterType": "effect"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "pendulum"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mafuyu-mat-vo-hon",
+    "name": "Mafuyu Mắt Vô Hồn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Ca Sĩ",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000,
+    "tags": [
+      "sekai",
+      "niigo",
+      "toang"
+    ],
+    "text": "Lá này không bị phá bởi chiến đấu. Mỗi lần lẽ ra bị phá, đặt 1 counter Gánh Nặng lên lá này. Khi có 3 counter: phá lá này, rồi triệu hồi đặc biệt 1 quái Synchro niigo từ Extra Deck, bỏ qua điều kiện triệu hồi (quái này không tính là được triệu hồi đúng cách, nên không thể hồi sinh từ mộ). Lá này cũng là quái Toang. Liên kết Sekai × Toang: cùng ý \"Tôi ổn :)\" (TG-02) nhưng không dùng câu đó.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ]
+      },
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "prevent",
+          "cause": "effect",
+          "actions": [
+            {
+              "type": "addCounter",
+              "target": {
+                "select": "self"
+              },
+              "counter": "ganh-nang",
+              "count": 1,
+              "max": 3
+            }
+          ]
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "self": true,
+              "counters": {
+                "name": "ganh-nang",
+                "min": 0,
+                "max": 2
+              }
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "counterPlaced",
+          "card": "self",
+          "counter": "ganh-nang"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "monsterType": "synchro",
+                "side": "self",
+                "zone": "extra",
+                "tag": "niigo"
+              }
+            },
+            "chooseOnResolve": true,
+            "ignoreSummoningConditions": true,
+            "requiresPreviousEvent": "destroyed"
+          }
+        ],
+        "condition": {
+          "minCounters": {
+            "filter": {
+              "self": true
+            },
+            "name": "ganh-nang",
+            "min": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "main-dancer-nhay-khong-lech-nhip",
+    "name": "Main Dancer Nhảy Không Lệch Nhịp",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 4,
+    "atk": 1700,
+    "def": 700,
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Quái Xyz Hallyu có lá này làm nguyên liệu: mỗi lượt, lần đầu sắp bị phá bởi chiến đấu thì không bị phá.",
+    "protectOverlayHostFromBattle": {
+      "tag": "hallyu",
+      "monsterType": "xyz"
+    },
+    "effects": []
+  },
+  {
+    "id": "fan-cung-cam-que-co-vu",
+    "name": "Fan Cứng Cầm Que Cổ Vũ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Idol",
+    "level": 2,
+    "atk": 400,
+    "def": 400,
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Khi một quái Xyz Hallyu của bạn sắp bị phá: gửi lá này từ tay hoặc sân xuống mộ thay thế (\"đỡ đạn cho idol\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "prevent",
+          "fromHand": true,
+          "actions": [
+            {
+              "type": "sendToGrave",
+              "target": {
+                "select": "self"
+              }
+            }
+          ]
+        },
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "faceUp": true,
+            "tag": "hallyu",
+            "monsterType": "xyz"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "thi-online-treo-thoi-khoa-bieu",
+    "name": "Thi Online Treo Thời Khoá Biểu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Sinh Viên",
+    "level": 2,
+    "atk": 500,
+    "def": 1500,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi lá này bị tấn công lúc đang úp: lật lá này lên và đặt 1 Tín chỉ. Lá này không bị phá bởi lần chiến đấu đó.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "flipUp",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "tin-chi",
+            "count": 1
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "attack"
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "self": true,
+              "faceUp": false
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ban-cung-phong-cung-chin-roi",
+    "name": "Bạn Cùng Phòng Cũng Chín Rồi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Sinh Viên",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "sinh-vien",
+      "toang"
+    ],
+    "text": "Nếu bạn điều khiển 1 quái Sinh Viên khác, cả hai không bị phá bởi chiến đấu. Lá này cũng là quái Toang. Liên kết Sinh Viên × Toang.",
+    "effects": [
+      {
+        "type": "continuous",
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "self",
+              "faceUp": true,
+              "notSelf": true,
+              "tag": "sinh-vien"
+            },
+            "min": 1,
+            "max": 1
+          }
+        },
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "faceUp": true,
+            "tag": "sinh-vien"
+          }
+        },
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thua-doi",
+    "name": "Thua Đời",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Dân Quay Xe",
+    "level": 3,
+    "atk": 800,
+    "def": 1200,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 7,
+    "text": "khi bị phá bởi chiến đấu, gây sát thương cho đối thủ bằng một nửa ATK của quái đã phá lá này.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "half": true
+            },
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chung-ta-song-trong-mot-xa-hoi",
+    "name": "Chúng Ta Sống Trong Một Xã Hội",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "text": "1 lần/lượt: khi một quái Toang của bạn bị phá bởi chiến đấu hoặc bởi hiệu ứng của đối thủ, gây 500 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "self",
+          "card": {
+            "tag": "toang",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ],
+        "oncePerTurn": true,
+        "useGroup": "society"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "asEffect": true,
+          "source": {
+            "side": "opponent"
+          },
+          "card": {
+            "tag": "toang",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ],
+        "oncePerTurn": true,
+        "useGroup": "society"
+      }
+    ]
+  },
+  {
+    "id": "shoey",
+    "name": "Shoey",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "f1"
+    ],
+    "text": "Chỉ dùng khi ở lượt này quái F1 của bạn đã phá một quái trong chiến đấu: hồi 1000 LP, rồi bốc 1 lá (\"ăn mừng kiểu uống từ giày\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "condition": {
+          "battleKills": {
+            "tag": "f1",
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "grimace-shake",
+    "name": "Grimace Shake",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "wind",
+    "race": "Tự Do",
+    "level": 4,
+    "atk": 1400,
+    "def": 800,
+    "tags": [
+      "murica"
+    ],
+    "text": "1 Tuner + 1 quái không Tuner. Khi được Synchro Summon: thêm 1 Phép murica từ mộ lên tay. Khi lá này bị phá: đổi 1 quái của đối thủ sang thế thủ úp (\"uống xong nằm bất động\").",
+    "synchroMaterials": {
+      "nonTunerMin": 1,
+      "nonTunerMax": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "spell",
+                "tag": "murica"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen"
+            },
+            "position": "def",
+            "faceDown": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "opponent",
+            "faceUp": true,
+            "notMonsterType": "link"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mon-an-yeu-thich-cua-toi-la-banh-mi-phap-an-voi-bo-thuc-vat",
+    "name": "Món Ăn Yêu Thích Của Tôi Là Bánh Mì Pháp Ăn Với Bơ Thực Vật",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Ca Sĩ Ảo",
+    "level": 4,
+    "atk": 1500,
+    "def": 1100,
+    "tags": [
+      "vocaloid",
+      "teto"
+    ],
+    "pendulum": true,
+    "pendulumScale": 3,
+    "text": "khi bị phá: thêm 1 lá có tên chứa \"Teto\" từ bộ lên tay.",
+    "pendulumText": "1 lần/lượt: nếu bạn điều khiển quái Vocaloid, đặt 1 Nhịp lên lá này.",
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "self",
+              "faceUp": true,
+              "tag": "vocaloid"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "nhip",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "teto"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  }
+]

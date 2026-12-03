@@ -25,10 +25,12 @@ export interface CardDef {
   alwaysLive?: true;
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
+  oneTributeWhen?: Condition;
   /** Triệu hồi từ tay bằng thủ tục gốc trong Pha Chính, có cửa sổ vô hiệu triệu hồi. */
   handSummon?: { condition?: Condition; counterCost?: { name: string; count: number; filter?: Filter }; mustSummonFirst?: true };
   cannotNormalSummon?: true;
   banishAsSynchroMaterial?: true;
+  protectOverlayHostFromBattle?: Filter;
   normalSummonLpInsteadOfTribute?: number;
   normalSummonCountersInsteadOfTribute?: { name: string; count: number; filter?: Filter };
   element?: Element;
@@ -167,6 +169,8 @@ export interface EffectDef {
   damageRule?: DamageRule;
   protectHandFromDiscard?: true;
   protectGraveFromBanish?: true;
+  blockOpponentFieldSpells?: true;
+  destructionReplacement?: DestructionReplacement;
   lockMaterialsOfRecentSummons?: MaterialRestriction;
   lockGraveUntilNextOpponentEnd?: true;
   static?: StaticDef[];
@@ -300,6 +304,7 @@ export interface Filter {
   pendulumSummoned?: boolean;
   summonedThisTurn?: true;
   specialSummonedThisTurn?: true;
+  specialSummoned?: true;
   ritualSummonedThisTurn?: boolean;
   /** Số counter tên này trên riêng lá đang được xét. */
   counters?: { name: string; min: number; max?: number };
@@ -360,6 +365,15 @@ export interface AttackRule {
   extraDirect?: true;
   maximum?: number;
   forbidDirect?: true;
+}
+
+export interface DestructionReplacement {
+  mode: 'prevent' | 'hand' | 'deck' | 'banished' | 'pendulum';
+  cause?: 'effect' | 'battle';
+  oncePerTurn?: true;
+  battleOpponent?: Filter;
+  fromHand?: true;
+  actions?: ActionDef[];
 }
 
 export interface DamageRule {
@@ -488,6 +502,7 @@ export type ActionDef = {
   returnStandbySide?: 'self' | 'opponent';
   onReturn?: ActionDef;
   returnPriorBanished?: true;
+  summonFromPendulumZone?: true;
   matchReturnedLevel?: true;
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;

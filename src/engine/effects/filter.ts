@@ -153,7 +153,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
       ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand || d.noTributeWhen
-        || d.synchroLevels || d.xyzLevel || d.materialCountAs || d.handSummon || d.banishAsSynchroMaterial)
+        || d.synchroLevels || d.xyzLevel || d.materialCountAs || d.handSummon || d.banishAsSynchroMaterial || d.protectOverlayHostFromBattle)
       : monsterType === f.monsterType))) return false;
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }
@@ -167,6 +167,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.pendulumSummoned !== undefined && (c.pendulumSummonedTurn !== null) !== f.pendulumSummoned) return false;
   if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;
   if (f.specialSummonedThisTurn && c.specialSummonedTurn !== s.turn) return false;
+  if (f.specialSummoned && c.specialSummonedTurn === undefined) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;

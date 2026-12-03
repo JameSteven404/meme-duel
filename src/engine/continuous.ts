@@ -141,6 +141,7 @@ export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: numb
   const c = s.cards[uid];
   if (!c) return false;
   if (k === 'cannotAttack' && c.controlUntil?.cannotAttack) return true;
+  if (s.attack?.temporaryGrants?.some(grant => grant.uid === uid && grant.seq === c.moveSeq && grant.key === k)) return true;
   if (s.players[c.controller].staticAuras?.some(aura => aura.rule === k && aura.untilTurn >= s.turn
     && matches(s, c.controller, uid, aura.filter))) return true;
   if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn)

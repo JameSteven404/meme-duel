@@ -16,6 +16,7 @@ export function tributesNeeded(level: number): 0 | 1 | 2 {
 
 export function tributeRequirement(s: GameState, uid: number): 0 | 1 | 2 {
   const def = defOf(s, uid);
+  if (def.oneTributeWhen && evalCondition(s, s.cards[uid].controller, def.oneTributeWhen, uid)) return 1;
   return def.tributeRequirement ?? tributesNeeded(def.level ?? 0);
 }
 

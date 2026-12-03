@@ -175,6 +175,7 @@ export interface GameState {
     temporaryStats?: number[];
     damageRules?: { player: PlayerId; rule: DamageRule }[];
     atkMultipliers?: { uid: number; seq: number; factor: number }[];
+    temporaryGrants?: { uid: number; seq: number; key: StaticDef }[];
     destroyed?: { uid: number; seq: number }[];
   } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];

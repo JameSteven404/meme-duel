@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked } from './continuous';
+import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
@@ -237,6 +237,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (!from.includes(c.zone) || (['field', 'stz'].includes(c.zone) && (!c.faceUp || isNegated(s, uid)))) return false;
   } else {
     if (eff.type !== 'activate') return false;
+    if (def.subtype === 'field' && liveContinuous(s).some(({ src, eff }) =>
+      eff.blockOpponentFieldSpells && s.cards[src].controller !== p)) return false;
     if (c.zone === 'hand') {
       if (def.kind === 'trap' && !hasStatic(s, uid, 'activateTrapFromHand')) return false;
       if (def.subtype === 'quickplay' && p !== s.turnPlayer) return false;

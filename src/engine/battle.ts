@@ -1,3 +1,4 @@
+import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
 import { resolveDamage } from './damage';
 import { pokemonHasAdvantage } from './pokemon';
 import { IllegalActionError } from './apply';
@@ -5,10 +6,10 @@ import { givePriority, hasResponse } from './chain';
 import { additionalAttacks, currentAtk, currentDef, hasStatic, liveContinuous } from './continuous';
 import { runAction } from './effects/actions';
 import { replaceDestruction } from './effects/counters';
-import { defOf, hasTag, matches } from './effects/filter';
+import { defOf, hasTag, isNegated, matches } from './effects/filter';
 import { announceVaporize, applyElement, elementOf } from './elements';
 import type { GameEvent, GameState, PlayerId } from './types';
-import { monstersOf, moveCard } from './zones';
+import { monstersOf } from './zones';
 
 export function attackLimit(s: GameState, uid: number): number {
   const bonus = s.cards[uid]?.bonusAttacks;
@@ -175,14 +176,18 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (s.damageStep === 'afterCalc') {
     s.damageStep = 'end';
     const events: GameEvent[] = [];
-    const fighters = [at.attacker, at.target].flatMap(u => {
+    const fighters = (at.destroyed?.length ? [at.attacker, at.target] : []).flatMap(u => {
       const card = u === null ? undefined : s.cards[u];
-      return card ? [{ uid: card.uid, controller: card.controller, tags: new Set([...defOf(s, card.uid).tags, ...(card.gainedTags ?? [])]) }] : [];
+      const other = u === at.attacker ? at.target : at.attacker;
+      return card ? [{ uid: card.uid, controller: card.controller, atk: combatAtk(s, card.uid, other), tags: new Set([...defOf(s, card.uid).tags, ...(card.gainedTags ?? [])]) }] : [];
     });
-    for (const { uid, seq } of at.destroyed ?? []) {
+    const destroyed = (at.destroyed ?? []).filter(({ uid, seq }) => s.cards[uid]?.moveSeq === seq).map(({ uid, seq }) => {
+      const opponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
+      return { uid, seq, opponent, redirect: destructionDestination(s, uid, 'battle', opponent) };
+    });
+    for (const { uid, seq, opponent: battleOpponent, redirect } of destroyed) {
       const c = s.cards[uid];
       if (!c || c.moveSeq !== seq) continue;
-      const battleOpponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
       const winner = fighters.find(f => f.uid === battleOpponent && f.controller !== c.controller);
       if (winner) {
         const kills = s.players[winner.controller].battleKills ??= {};
@@ -191,9 +196,9 @@ function advanceBattle(s: GameState): GameEvent[] {
       const tokenDestroyed = c.token ? true as const : undefined;
       const countersBefore = c.namedCounters ? { ...c.namedCounters } : undefined;
       events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed, countersBefore },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, tokenDestroyed, countersBefore });
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, amount: winner?.atk, tokenDestroyed, countersBefore });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
-      events.push(...moveCard(s, uid, 'gy'));
+      events.push(...moveDestroyed(s, uid, redirect));
       if (s.cards[uid]) s.cards[uid].destroyedByBattleTurn = s.turn;
     }
     const overload = at.overloaded;
@@ -302,14 +307,22 @@ function battleDamage(s: GameState, p: PlayerId, n: number, source: number): Gam
 }
 
 /** Quái có bị phá bởi chiến đấu không; bản OncePerTurn dùng lượt miễn phá (ghi battleIndestructibleUsedTurn). */
-function survives(s: GameState, uid: number): boolean {
+function survives(s: GameState, uid: number, other: number, events: GameEvent[]): boolean {
   if (hasStatic(s, uid, 'cannotBeDestroyedByBattle')) return true;
   const c = s.cards[uid];
-  if (hasStatic(s, uid, 'cannotBeDestroyedByBattleOncePerTurn') && c.battleIndestructibleUsedTurn !== s.turn) {
+  const protectsHost = !isNegated(s, uid) && c.overlay.some(material => {
+    const filter = defOf(s, material).protectOverlayHostFromBattle;
+    return filter && matches(s, c.controller, uid, filter, material);
+  });
+  if ((protectsHost || hasStatic(s, uid, 'cannotBeDestroyedByBattleOncePerTurn')) && c.battleIndestructibleUsedTurn !== s.turn) {
     c.battleIndestructibleUsedTurn = s.turn;
     return true;
   }
-  return replaceDestruction(s, uid, 'battle');
+  if (replaceDestruction(s, uid, 'battle')) return true;
+  const protection = destructionPrevention(s, uid, 'battle', other);
+  if (!protection) return false;
+  events.push(...protection);
+  return true;
 }
 
 /**
@@ -354,7 +367,7 @@ export function damageCalc(s: GameState): GameEvent[] {
     } else if (atk < td) events.push(...battleDamage(s, tp, td - atk, t));
   }
   // Xét miễn phá lúc tính sát thương. Cuối Damage Step chỉ gửi lá còn cùng moveSeq.
-  at.destroyed = lose.filter(u => !survives(s, u))
+  at.destroyed = lose.filter(u => !survives(s, u, u === a ? t : a, events))
     .map(uid => ({ uid, seq: s.cards[uid].moveSeq }));
   return events;
 }

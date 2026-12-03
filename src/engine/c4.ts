@@ -1,8 +1,9 @@
+import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
 import { canPayLp } from './continuous';
 import { countersOn, replaceDestruction, setCounters } from './effects/counters';
 import { defOf } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
-import { eventOrigin, moveCard, setPlayerLp } from './zones';
+import { eventOrigin, setPlayerLp } from './zones';
 
 // Dùng menu hành động hiện có của lá mang C4, nhưng gỡ C4 là thao tác luật, không phải hiệu ứng lá bài.
 export const DEFUSE_C4 = -2;
@@ -30,9 +31,12 @@ export function defuse(s: GameState, p: PlayerId, uid: number): GameEvent[] {
 export function detonate(s: GameState, uid: number, source: number): GameEvent[] {
   const card = s.cards[uid];
   if (countersOn(card, 'c4') < 3 || replaceDestruction(s, uid)) return [];
+  const prevention = destructionPrevention(s, uid, 'effect');
+  if (prevention) return prevention;
+  const destination = destructionDestination(s, uid, 'effect');
   const destroyed: GameEvent = { type: 'destroyed', player: card.controller, card: uid,
     from: eventOrigin(s, uid), source, countersBefore: { ...card.namedCounters },
     ...(card.token && { tokenDestroyed: true }) };
   s.log.push(`C4 phát nổ, phá huỷ ${defOf(s, uid).name}.`);
-  return [destroyed, ...moveCard(s, uid, 'gy')];
+  return [destroyed, ...moveDestroyed(s, uid, destination)];
 }

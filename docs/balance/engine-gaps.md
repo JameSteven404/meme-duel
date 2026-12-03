@@ -582,3 +582,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Phòng Trọ chặn đối thủ loại bỏ lá trong mộ chủ sân. Oda Nghỉ Tuần chặn cả hai bên kích hoạt và triệu hồi từ mộ tới hết lượt đối thủ kế tiếp. Box Box giữ Level ở thời điểm trả bài. Đây Là Nether chỉ Đào khi quái về đúng Standby. Bóng Rung trả quái trước khi tính mất LP ở End Phase.
 - Kho hiện có **936/1.186 lá nạp được**, còn 250 lá, gồm 1 lá V1. Bộ test đạt 984 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 814.655 nước đi, 77 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 846 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt thay thế khi bị phá
+
+- Nạp 17 lá. Engine xử lý riêng việc ngăn phá và đổi nơi đến của lá đã bị phá. Patapim về bộ rồi cho bốc. Chằn Tinh hạ ATK để giữ mình lần đầu trong lượt. Rolling Girl và Tôi Khó Quá Rồi chuyển vào Vùng Pendulum khi còn ô. Fan Cứng có thể thế thân từ tay. Nguyên liệu Main Dancer bảo vệ Xyz Hallyu một lần mỗi lượt.
+- Thi Online chỉ được miễn phá trong đòn vừa lật. Mafuyu tích đủ 3 Gánh Nặng trước khi phá mình và gọi Synchro niigo. Lá được gọi theo cách này vẫn phải tuân theo điều kiện hồi sinh. Bạn Cùng Phòng bảo vệ hai quái khi trên sân có đúng một quái Sinh Viên khác.
+- Kho hiện có **953/1.186 lá nạp được**, còn 233 lá, gồm 1 lá V1. Bộ test đạt 991 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 832.376 nước đi, 78 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 855 nước. Không ghi nhận ván lỗi hoặc kẹt.

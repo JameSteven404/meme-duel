@@ -1,6 +1,7 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
+import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
@@ -11,7 +12,7 @@ import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
 import { attach, detach, hostOf, levelOf } from '../overlay';
 import { extraZones } from '../link';
-import { PENDULUM_ZONES } from '../pendulum';
+import { inPendulumZone, PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
 import { scrollDeck } from '../scroll';
@@ -437,6 +438,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'spell' && hasStatic(s, u, 'cannotBeDestroyedBySpells'))
           || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
         if (protectedByEffect || replaceDestruction(s, u)) continue;
+        const protection = destructionPrevention(s, u, 'effect');
+        if (protection) { events.push(...protection); continue; }
+        const destination = destructionDestination(s, u, 'effect');
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
           ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
         events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u), source: ctx.source,
@@ -444,7 +448,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           ...(c.namedCounters && { countersBefore: { ...c.namedCounters } }),
           reason: ctx.isCost ? 'cost' : 'effect' });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
-        events.push(...moveCard(s, u, 'gy'));
+        events.push(...moveDestroyed(s, u, destination));
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       break;
@@ -522,7 +526,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           return [];
         }
         const z = a.chooseSummonZone && pick?.zone !== undefined ? zones.find(i => i === pick.zone) : zones[0];
-        if (FIELD.includes(from) || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
+        const fromPendulum = a.summonFromPendulumZone && inPendulumZone(s, u);
+        if ((FIELD.includes(from) && !fromPendulum) || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const faceUp = !a.summonSet;
         const position = d.monsterType === 'link' ? 'atk' : (a.revive || !faceUp) ? 'def' : a.position ?? 'atk';
@@ -716,9 +721,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         break;
       }
       // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
-      for (const u of onField)
-        if (a.static && (!a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source)))
-          (s.cards[u].grants ??= []).push({ k: a.static, untilTurn, ...(a.staticSourceFilter && { sourceFilter: a.staticSourceFilter }) });
+      for (const u of onField) {
+        if (!a.static || (a.target?.filter && !matches(s, ctx.controller, u, a.target.filter, ctx.source))) continue;
+        if (a.duration === 'attack') {
+          if (s.attack) (s.attack.temporaryGrants ??= []).push({ uid: u, seq: s.cards[u].moveSeq, key: a.static });
+        } else (s.cards[u].grants ??= []).push({ k: a.static, untilTurn, ...(a.staticSourceFilter && { sourceFilter: a.staticSourceFilter }) });
+      }
       break;
     case 'gainAttack':
       if (a.onlyAttacker && onField.length === 1)
