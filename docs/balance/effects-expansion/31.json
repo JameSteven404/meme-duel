@@ -1,0 +1,1017 @@
+[
+  {
+    "id": "rank-bac-doan-ket",
+    "name": "Rank Bạc Đoàn Kết",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái CS từ 4 sao trở xuống từ tay (\"đông thì vui\").",
+    "tags": [
+      "cs",
+      "phe-t"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "side": "self",
+                "zone": "hand",
+                "tag": "cs",
+                "levelMax": 4
+              }
+            },
+            "position": "atk",
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thang-ban-cam-p90-chay-thang",
+    "name": "Thằng Bạn Cầm P90 Chạy Thẳng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1400,
+    "def": 300,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Mỗi Battle Phase, lá này được tấn công 2 lần; ở lần thứ 2 nó -500 ATK (\"không cần ngắm\").",
+    "tags": [
+      "cs",
+      "phe-t"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackTwice"
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": -500,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "attackNumber": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tactical-crouch",
+    "name": "Tactical Crouch",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1900,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "1 lần/lượt: đổi lá này sang thế thủ; tới hết lượt kế tiếp, nó +500 DEF.",
+    "tags": [
+      "cs",
+      "phe-ct"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def"
+          },
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "self"
+            },
+            "stat": "def",
+            "duration": "nextTurn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "side": "self",
+              "zone": "mmz",
+              "tag": "cs",
+              "faceUp": true,
+              "self": true,
+              "position": "atk"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ok-let-s-go",
+    "name": "Ok Let's Go",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Khi được triệu hồi: quái CS của bạn +300 ATK tới hết lượt.",
+    "tags": [
+      "cs",
+      "phe-t"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "side": "self",
+                "zone": "mmz",
+                "tag": "cs",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bot-dung-im-o-spawn",
+    "name": "Bot Đứng Im Ở Spawn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "1 lần/lượt, nếu lá này đang ở mộ: bỏ 2 Tiền; triệu hồi đặc biệt lá này (\"add bot\"). Lá này không thể tấn công.",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "position": "atk"
+          }
+        ],
+        "from": "gy",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smurf-o-rank-bac",
+    "name": "Smurf Ở Rank Bạc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1900,
+    "def": 600,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Khi được triệu hồi: nếu đối thủ điều khiển nhiều quái hơn bạn, lá này +1000 ATK tới hết lượt.",
+    "tags": [
+      "cs",
+      "phe-t"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ],
+        "condition": {
+          "opponentHasMoreMonsters": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "di-bo-bang-shift",
+    "name": "Đi Bộ Bằng Shift",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 800,
+    "def": 1800,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Khi lá này ở thế thủ và bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công (\"đi không ra tiếng\").",
+    "tags": [
+      "cs",
+      "phe-ct"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true,
+            "position": "def"
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "global-elite",
+    "name": "Global Elite",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1800,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "Có thể triệu hồi thường lá này mà không cần tế nếu bạn có từ 4 Tiền.",
+    "tags": [
+      "cs"
+    ],
+    "noTributeWhen": {
+      "minCounters": {
+        "name": "money",
+        "min": 4,
+        "filter": {
+          "side": "self",
+          "faceUp": true,
+          "anyOf": [
+            {
+              "id": "dust-2",
+              "zone": "field"
+            },
+            {
+              "kind": "monster",
+              "side": "self",
+              "zone": "mmz",
+              "tag": "cs",
+              "faceUp": true,
+              "monsterType": "link"
+            }
+          ]
+        }
+      }
+    },
+    "effects": []
+  },
+  {
+    "id": "dust-2",
+    "name": "Dust 2",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Ở mỗi Standby Phase của bạn: đặt 1 Tiền lên lá này, hoặc 2 Tiền nếu lượt trước bạn mất LP (\"tiền thua round\"). Quái CS +200 ATK.",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "tag": "cs",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "money",
+            "count": 1,
+            "fieldCounterCap": 10,
+            "condition": {
+              "previousTurnLostLp": false
+            }
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "money",
+            "count": 2,
+            "fieldCounterCap": 10,
+            "condition": {
+              "previousTurnLostLp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "eco-round",
+    "name": "Eco Round",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Lượt này quái của bạn không thể tấn công. Đặt 3 Tiền, rồi bốc 1 lá.",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "blockAttacks"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "count": 3,
+            "fieldCounterCap": 10,
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "counterPlaced"
+          }
+        ],
+        "condition": {
+          "allOf": [
+            {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "faceUp": true,
+                  "anyOf": [
+                    {
+                      "id": "dust-2",
+                      "zone": "field"
+                    },
+                    {
+                      "kind": "monster",
+                      "side": "self",
+                      "zone": "mmz",
+                      "tag": "cs",
+                      "faceUp": true,
+                      "monsterType": "link"
+                    }
+                  ]
+                },
+                "min": 1
+              }
+            },
+            {
+              "minCounters": {
+                "name": "money",
+                "min": 0,
+                "max": 9,
+                "filter": {
+                  "side": "self",
+                  "faceUp": true,
+                  "anyOf": [
+                    {
+                      "id": "dust-2",
+                      "zone": "field"
+                    },
+                    {
+                      "kind": "monster",
+                      "side": "self",
+                      "zone": "mmz",
+                      "tag": "cs",
+                      "faceUp": true,
+                      "monsterType": "link"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "headshot",
+    "name": "Headshot!",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ 2 Tiền: phá 1 quái của đối thủ đang tấn công, hoặc đang bị tấn công bởi quái CS của bạn.",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "anyOf": [
+                  {
+                    "attackRole": "attacker"
+                  },
+                  {
+                    "attackRole": "defender",
+                    "battlePartner": {
+                      "kind": "monster",
+                      "side": "self",
+                      "zone": "mmz",
+                      "tag": "cs",
+                      "faceUp": true
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fire-in-the-hole",
+    "name": "Fire In The Hole!",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ 2 Tiền: gây 800 sát thương cho đối thủ.",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 800
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vac-ban",
+    "name": "VAC Ban",
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt hiệu ứng lần thứ 3 trong cùng một lượt: vô hiệu việc kích hoạt đó và loại bỏ lá đó (\"hack lộ quá rồi\").",
+    "tags": [
+      "cs"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "banish",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "condition": {
+          "oppActivationsThisTurnExactly": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "doi-hinh-5-nguoi",
+    "name": "Đội Hình 5 Người",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1800,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "2 quái CS. Khi được Link Summon: đặt 2 Tiền lên lá này.",
+    "linkRating": 2,
+    "linkArrows": [
+      "left",
+      "right"
+    ],
+    "tags": [
+      "cs"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "cs"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "money",
+            "count": 2,
+            "fieldCounterCap": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "counter-terrorists-win",
+    "name": "Counter-Terrorists Win",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2300,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "2+ quái, có ít nhất 1 quái phe-ct. Quái CS ở ô lá này trỏ tới không bị phá bởi chiến đấu. Ở End Phase của đối thủ, nếu lượt đó đối thủ không gây được sát thương chiến đấu cho bạn: gây 800 sát thương cho đối thủ (\"hết giờ\").",
+    "linkRating": 3,
+    "linkArrows": [
+      "bottomLeft",
+      "bottom",
+      "bottomRight"
+    ],
+    "tags": [
+      "cs"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 3,
+      "include": {
+        "tag": "phe-ct"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "side": "self",
+            "zone": "mmz",
+            "tag": "cs",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 800
+          }
+        ],
+        "condition": {
+          "opponentDealtBattleDamageThisTurn": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "terrorists-win",
+    "name": "Terrorists Win",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2400,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "2+ quái, có ít nhất 1 quái phe-t. Khi lá này gây sát thương chiến đấu cho đối thủ: bỏ toàn bộ Tiền của bạn; gây thêm 200 sát thương cho mỗi Tiền đã bỏ.",
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "top",
+      "right"
+    ],
+    "tags": [
+      "cs"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 3,
+      "include": {
+        "tag": "phe-t"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "allCounters": true
+          },
+          {
+            "type": "damage",
+            "amount": {
+              "per": "previousCounterSpend",
+              "counter": "money",
+              "value": 200
+            },
+            "requiresPreviousEvent": "counterSpent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s1mple-goat",
+    "name": "s1mple — GOAT",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 3000,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "3+ quái CS. 1 lần/lượt: bỏ 2 Tiền; phá 1 lá đối thủ điều khiển. Khi bạn chỉ điều khiển duy nhất lá này: nó +1000 ATK.",
+    "linkRating": 4,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "cs"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 4,
+      "filter": {
+        "tag": "cs"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "side": "self",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counter": "money",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 1000,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "zone": "mmz"
+                },
+                "min": 1,
+                "max": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spinbot-360-do",
+    "name": "Spinbot 360 Độ",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 800,
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "text": "1 \"Bot Đứng Im Ở Spawn\". Khi lá này bị phá: đối thủ bỏ 1 lá ngẫu nhiên trên tay (\"bị report\").",
+    "linkRating": 1,
+    "linkArrows": [
+      "top"
+    ],
+    "tags": [
+      "cs"
+    ],
+    "linkMaterials": {
+      "min": 1,
+      "max": 1,
+      "filter": {
+        "id": "bot-dung-im-o-spawn"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            },
+            "side": "opponent"
+          }
+        ],
+        "from": "gy"
+      }
+    ]
+  }
+]

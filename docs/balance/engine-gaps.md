@@ -343,3 +343,17 @@ Dùng ATK 2500 cho Nhất Vĩ Shukaku theo phần cân bằng đã áp. Các thu
 | AT-E4 Siêu Máy Tính Card Đồ Hoạ | Miễn đúng chi phí ở Standby của trang bị Jensen trong khi các lá ACN đang tạm ẩn. |
 
 Ghibli cào hai lần, Tác Phẩm cào một lần và Mô hình được gọi không tấn công trong lượt. Bảo Vệ dùng ngưỡng hai nguyên liệu theo bảng cân bằng đã áp. Vibe Coding dùng quy tắc chồng lên hạng cao hơn khi tung 6. Kho Mô hình hiện tại chưa có đủ đích để đi nhánh này từ mọi hạng.
+
+
+### 31 · CS (18/25 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| CS4 Một Phát Deagle | Phá quái thế thủ ngay ở đầu Damage Step theo tương quan DEF và ATK. |
+| CS9 kennyS No-Scope | Triệu hồi đặc biệt không qua Chain từ tay bằng cách trả Tiền. |
+| CS13 Full Buy, CS14 Skin Dao Giá Bằng Một Căn Nhà | Trang bị CS14 mang tag Tổng Tài nên đang bị ẩn. CS13 cần trang bị CS có thể lấy được trong game. |
+| CS15 Mở Case: Knife Pls | Cho chọn trong ba lá đỉnh bộ rồi xáo đúng phần còn lại. |
+| CS18 Ninja Defuse | Nhận biết cả hiệu ứng đặt và bỏ C4 trước khi giải quyết để vô hiệu đúng link trong chain. |
+| CS20 Fnatic Manager Here, Please Delete This | So hai mục tiêu cùng lúc và trao bảo vệ đúng quái có ATK cao hơn, kèm xử lý ATK hoà. |
+
+Tiền nằm trên Dust 2 và quái Link CS, trần 10 trên toàn sân. Global Elite vẫn có thể Triệu hồi Hiến tế theo thủ tục thường khi đủ điều kiện. VAC Ban chỉ phản hồi lần kích hoạt thứ ba theo chữ hiệu ứng.

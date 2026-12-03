@@ -9,4 +9,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'streamer', name: 'Streamer', tag: 'streamer', supportTags: ['mixi'] },
   { id: 'naruto', name: 'Naruto', tag: 'naruto' },
   { id: 'ai-tech', name: 'AI & Công Nghệ', tag: 'ai-tech' },
+  { id: 'cs', name: 'CS', tag: 'cs' },
 ];
