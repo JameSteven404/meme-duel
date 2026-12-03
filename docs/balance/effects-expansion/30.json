@@ -1,0 +1,1330 @@
+[
+  {
+    "id": "khe-nut-trieu-hoi",
+    "name": "Khe Nứt Triệu Hồi",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Ở Standby Phase của bạn: triệu hồi 1 Token Lính lên sân của bạn. 1 lần/lượt: tế 1 Token Lính của bạn để đặt 1 Vàng lên lá này (\"tự farm\").",
+    "tags": [
+      "lol"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "token-linh",
+              "name": "Lính",
+              "level": 1,
+              "atk": 300,
+              "def": 300,
+              "attribute": "earth",
+              "race": "Lính",
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true,
+              "noDirectAttackByDefault": true,
+              "tributeSummonFor": {
+                "tag": "lol"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "vang",
+            "count": 1
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "side": "self",
+                "id": "token-linh"
+              }
+            },
+            "tribute": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "tokenDestroyed": true,
+          "battleOpponent": {
+            "side": "self",
+            "tag": "lol"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "vang",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "captain-teemo-reporting-for-duty",
+    "name": "Captain Teemo Reporting For Duty!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 800,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Lần đầu mỗi lượt một quái của đối thủ tuyên bố tấn công: gây 300 sát thương cho đối thủ (\"dẫm nấm\"). Nếu bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công (\"tàng hình trong bụi\").",
+    "tags": [
+      "lol",
+      "top"
+    ],
+    "materialGroup": "lol-top",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "yasuo-0-10-power-spike",
+    "name": "Yasuo 0/10 Power Spike",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1900,
+    "def": 1000,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Lá này +200 ATK cho mỗi quái LoL trong mộ của bạn, tối đa +2000 (\"0/10 vẫn là power spike\").",
+    "tags": [
+      "lol",
+      "mid"
+    ],
+    "materialGroup": "lol-mid",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "lol"
+              },
+              "value": 200,
+              "max": 2000
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "what-was-that",
+    "name": "What Was That?!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Faker. Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, vô hiệu hiệu ứng đó, rồi gây 500 sát thương cho đối thủ (\"pha né không tưởng\").",
+    "tags": [
+      "lol",
+      "mid"
+    ],
+    "materialGroup": "lol-mid",
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "self": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "all-chat-toxic",
+    "name": "All Chat Toxic",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi khi đối thủ kích hoạt một lá: gây 100 sát thương cho đối thủ (\"flame trong all chat\"), tối đa 500 sát thương mỗi lượt từ lá này. Lá này cũng là lá Cà Khịa. Liên kết LoL × Cà Khịa.",
+    "tags": [
+      "lol",
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 100,
+            "damageCapFromSource": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "demacia",
+    "name": "Demacia!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Garen. Khi lá này tấn công: gây 200 sát thương cho đối thủ cho mỗi quái khác của họ (\"xoay trúng cả đám\").",
+    "tags": [
+      "lol",
+      "top"
+    ],
+    "materialGroup": "lol-top",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "exceptAttackTarget": true
+              },
+              "value": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezreal-mains",
+    "name": "Ezreal Mains",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Khi lá này tuyên bố tấn công: gây 300 sát thương cho đối thủ (\"Q ra chiêu\"). Nhanh (1 lần/lượt): khi lá này bị chọn làm mục tiêu tấn công, trả lá này về tay (\"E né\").",
+    "tags": [
+      "lol",
+      "adc"
+    ],
+    "materialGroup": "lol-adc",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      },
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "when": {
+          "event": "attackTargeted",
+          "card": "self",
+          "by": "self"
+        }
+      }
+    ]
+  },
+  {
+    "id": "do-doran",
+    "name": "Đồ Doran",
+    "kind": "spell",
+    "subtype": "equip",
+    "text": "Trang bị cho 1 quái LoL: +500 ATK. Khi quái đó gây sát thương chiến đấu: hồi 300 LP (\"đồ khởi đầu\").",
+    "tags": [
+      "lol"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "tag": "lol",
+            "faceUp": true
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": {
+            "equippedBySource": true
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rengar-nhay-tu-bui",
+    "name": "Rengar Nhảy Từ Bụi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 800,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Khi lá này tấn công nhờ Gank: +800 ATK thay vì +500. Khi lá này phá quái bằng chiến đấu: đổi lá này về thế úp (\"lặn lại vào bụi\").",
+    "tags": [
+      "lol",
+      "jungle"
+    ],
+    "materialGroup": "lol-jungle",
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "gank",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "faceDownOnly": true,
+        "oncePerTurn": true,
+        "useGroup": "gank",
+        "playerUseGroup": true,
+        "condition": {
+          "phase": "battle",
+          "turnPlayer": "self",
+          "battleOpen": true
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 800,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "gankedThisTurn": true,
+              "attackNumber": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true,
+            "side": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def",
+            "faceDown": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "server-viet-nam",
+    "name": "Server Việt Nam",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi Battle Phase, đối thủ chỉ được tuyên bố tối đa 2 đòn tấn công (\"lag 999ms, bấm mãi không ra đòn\"). Lá này cũng là lá Giới Streamer. Liên kết LoL × Giới Streamer (expansion-25).",
+    "tags": [
+      "lol",
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "limitOpponentAttacksToTwo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gg-ez",
+    "name": "gg ez",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi một quái LoL của bạn phá quái đối thủ bằng chiến đấu: gây 500 sát thương cho đối thủ. Nếu đó là lần phá thứ 2 trở lên trong lượt: gây 1000 thay.",
+    "tags": [
+      "lol"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "condition": {
+              "battleKills": {
+                "tag": "lol",
+                "min": 1,
+                "max": 1
+              }
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 1000,
+            "condition": {
+              "battleKills": {
+                "tag": "lol",
+                "min": 2
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "side": "self",
+            "tag": "lol"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cuop-baron-bang-q",
+    "name": "Cướp Baron Bằng Q",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi bạn điều khiển quái LoL. Phá 1 quái của đối thủ có từ 2500 ATK trở lên. Tới hết lượt kế tiếp của bạn, quái LoL của bạn +500 ATK (\"bùa Baron\").",
+    "tags": [
+      "lol"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true,
+                "atkMin": 2500
+              }
+            }
+          },
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "lol",
+                "faceUp": true
+              }
+            },
+            "duration": "nextOwnTurn"
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "tag": "lol",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lee-sin-da-nguoc",
+    "name": "Lee Sin Đá Ngược",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Nếu lượt này lá này đã tấn công nhờ Gank: 1 lần/lượt, trả 1 quái của đối thủ về tay chủ của nó (\"insec\").",
+    "tags": [
+      "lol",
+      "jungle"
+    ],
+    "materialGroup": "lol-jungle",
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "gank",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "faceDownOnly": true,
+        "oncePerTurn": true,
+        "useGroup": "gank",
+        "playerUseGroup": true,
+        "condition": {
+          "phase": "battle",
+          "turnPlayer": "self",
+          "battleOpen": true
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "gankedThisTurn": true,
+              "attackNumber": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "attackedAfterGank": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "penta-kill",
+    "name": "PENTA KILL",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ dùng nếu lượt này quái LoL của bạn đã phá từ 3 quái của đối thủ bằng chiến đấu. Phá mọi quái của đối thủ.",
+    "tags": [
+      "lol"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          }
+        ],
+        "condition": {
+          "battleKills": {
+            "tag": "lol",
+            "min": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "darius-up-ro",
+    "name": "Darius Úp Rổ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2400,
+    "def": 1600,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Khi lá này phá quái bằng chiến đấu: được tấn công thêm 1 lần lượt này, tối đa 2 lần thêm (\"dunk reset\").",
+    "tags": [
+      "lol",
+      "top"
+    ],
+    "tributeRequirement": 2,
+    "materialGroup": "lol-top",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true,
+            "side": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "amount": 1,
+            "target": {
+              "select": "self"
+            },
+            "max": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "katarina-mains",
+    "name": "Katarina Mains",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Khi một quái của đối thủ bị phá: có thể trả lá này về tay, rồi triệu hồi đặc biệt nó lại ngay (\"reset dao\"). Lá được gọi lại không thể tấn công lượt đó.",
+    "tags": [
+      "lol",
+      "mid"
+    ],
+    "materialGroup": "lol-mid",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            },
+            "requiresPreviousEvent": "addedToHand"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "cannotAttack",
+            "duration": "turn",
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ],
+        "timing": "if",
+        "optional": true
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "tokenDestroyed": true
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            },
+            "requiresPreviousEvent": "addedToHand"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "cannotAttack",
+            "duration": "turn",
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ],
+        "timing": "if",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "yuumi-bam-dong-doi",
+    "name": "Yuumi Bám Đồng Đội",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Lá này cũng là quái Mèo. Có thể trang bị lá này từ tay hoặc sân cho 1 quái LoL như một Phép Trang bị: quái đó +500 ATK. Khi quái đó rời sân: trả lá này về tay (\"nhảy khỏi đồng đội\"). Liên kết LoL × Mèo.",
+    "tags": [
+      "lol",
+      "support",
+      "meo"
+    ],
+    "equipReturnsToHand": true,
+    "materialGroup": "lol-support",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "equipMonster",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "lol",
+                "faceUp": true,
+                "notSelf": true
+              }
+            }
+          }
+        ],
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "faker-quy-vuong-bat-tu",
+    "name": "Faker, Quỷ Vương Bất Tử",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2600,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "3 quái LoL, trong đó có 1 quái mid. Lá này không bị phá bởi hiệu ứng. Lần đầu mỗi lượt lẽ ra bị phá bởi chiến đấu thì không bị phá.",
+    "linkRating": 3,
+    "linkArrows": [
+      "bottomLeft",
+      "top",
+      "bottomRight"
+    ],
+    "tags": [
+      "lol"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "kind": "monster",
+        "tag": "lol"
+      },
+      "include": {
+        "tag": "mid"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect",
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doi-hinh-nam-vai",
+    "name": "Đội Hình Năm Vai",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 3500,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "5 quái LoL có đủ cả 5 vai. Quái LoL lá này trỏ tới +500 ATK. 1 lần/lượt: bỏ 3 Vàng; phá 1 lá đối thủ điều khiển.",
+    "linkRating": 5,
+    "linkArrows": [
+      "left",
+      "bottomLeft",
+      "bottom",
+      "bottomRight",
+      "right"
+    ],
+    "tags": [
+      "lol"
+    ],
+    "linkMaterials": {
+      "min": 5,
+      "max": 5,
+      "filter": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "kind": "monster",
+        "tag": "lol"
+      },
+      "distinctGroups": true
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "tag": "lol",
+              "faceUp": true,
+              "pointedToBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "khe-nut-trieu-hoi",
+                "faceUp": true
+              }
+            },
+            "counter": "vang",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rong-ngan-tuoi",
+    "name": "Rồng Ngàn Tuổi",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1800,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "2 quái LoL, trong đó có 1 quái jungle. Khi được triệu hồi: đặt 2 Vàng. Quái LoL của bạn gây sát thương chiến đấu: gây thêm 300 sát thương (\"bùa Rồng\").",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottom",
+      "topRight"
+    ],
+    "tags": [
+      "lol"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "kind": "monster",
+        "tag": "lol"
+      },
+      "include": {
+        "tag": "jungle"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "khe-nut-trieu-hoi",
+                "faceUp": true
+              }
+            },
+            "counter": "vang",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": {
+            "side": "self",
+            "tag": "lol"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baron-nashor",
+    "name": "Baron Nashor",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 3000,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "3+ quái LoL. Khi được triệu hồi: triệu hồi Token Lính lên sân bạn tới khi đủ 3; Token Lính của bạn +500 ATK và được tấn công trực tiếp (\"lính Baron đẩy trụ\"). Lá này không thể tấn công ở lượt nó được triệu hồi.",
+    "linkRating": 4,
+    "linkArrows": [
+      "bottomLeft",
+      "bottom",
+      "bottomRight",
+      "top"
+    ],
+    "tags": [
+      "lol"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "filter": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "kind": "monster",
+        "tag": "lol"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 3,
+            "token": {
+              "id": "token-linh",
+              "name": "Lính",
+              "level": 1,
+              "atk": 300,
+              "def": 300,
+              "attribute": "earth",
+              "race": "Lính",
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true,
+              "noDirectAttackByDefault": true,
+              "tributeSummonFor": {
+                "tag": "lol"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "zone": "mmz",
+              "side": "self",
+              "id": "token-linh"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackDirectly"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "zone": "mmz",
+            "side": "self",
+            "id": "token-linh"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "condition": {
+          "turnsSinceSummon": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "cup-summoner",
+    "name": "Cúp Summoner",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 3000,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "4 quái LoL khác vai. Khi được triệu hồi: bốc 1 lá cho mỗi vai khác nhau trong mộ của bạn, tối đa 3. Nếu bạn điều khiển \"Faker, Quỷ Vương Bất Tử\": lá này không thể bị chọn làm mục tiêu.",
+    "linkRating": 4,
+    "linkArrows": [
+      "left",
+      "top",
+      "right",
+      "bottom"
+    ],
+    "tags": [
+      "lol"
+    ],
+    "linkMaterials": {
+      "min": 4,
+      "max": 4,
+      "filter": {
+        "side": "self",
+        "zone": [
+          "mmz",
+          "emz"
+        ],
+        "kind": "monster",
+        "tag": "lol"
+      },
+      "distinctGroups": true
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "lol"
+              },
+              "value": 1,
+              "distinctGroups": true,
+              "max": 3
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargeted"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "tag": "lol",
+              "faceUp": true,
+              "id": "faker-quy-vuong-bat-tu"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  }
+]

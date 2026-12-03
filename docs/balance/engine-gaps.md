@@ -420,3 +420,16 @@ Xuất Bản Sách dùng hai Like thay một sao và tối đa nửa số sao c�
 | US-E3 Grimace Shake | Đặt quái ngửa sang thế thủ úp, gỡ Trang bị và xử lý các trạng thái phụ thuộc vào việc ngửa. |
 
 Hoá Đơn lưu trên từng người chơi và tính lãi khi vào End Phase. Đồng Hồ Nợ Quốc Gia chặn khoản lãi này khi hiệu ứng còn hiệu lực. Bản Đổi Đơn Vị lấy ATK hiện tại và làm tròn xuống bội số 100. Chuối giữ Level 1 ngoài thủ tục Synchro Murica.
+
+
+### 30 · Liên Minh (22/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| LL5 ff 15 | Cần đếm số quái thực sự gửi được và ngăn mọi sát thương từ một người chơi đến hết lượt. |
+| LL6 Report Jungle | Cần triệu hồi từ Deck ở thế úp và lấy lại lượng sát thương từ đúng sự kiện chiến đấu. |
+| LL8 Kéo Trượt Rồi | Cần ép cả bên chọn một mục tiêu tấn công và kiểm ở End Phase xem mục tiêu ấy đã bị phá chưa. |
+| LL12 Code Mì Ống Của Riot | Cần áp đồng xu cho lần kích hoạt đầu của từng bên và theo dõi ba Standby kể từ lúc kích hoạt. |
+| LL17 Mua Mắt Đi! | Cần cho riêng người điều khiển xem quái úp liên tục và bỏ phần ATK cộng cho quái vừa lật trong Battle Phase. |
+
+Darius dùng hai vật tế theo combo Farm rồi tế. Đồ Doran lấy hiệu ứng ở dòng LL11, dòng đó không ghi số Vàng phải trả.
