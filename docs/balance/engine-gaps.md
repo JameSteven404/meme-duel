@@ -297,3 +297,18 @@ Pikachu Gigantamax mang thuộc tính Ánh sáng như Pikachu. Mewtwo và Dragon
 | HL19 Ăn Mì Gói Rồi Hãy Về?, HL20 Nắm Cổ Tay Kéo Đi | Hẹn bốc bài theo số lần đối thủ tấn công, hoặc đổi mục tiêu của một đòn đang diễn ra và giảm 500 ATK. |
 
 Giữ giới hạn hai bản Comeback! và điều kiện Daesang chỉ lên từ All-Kill. Đường đi từ hạng 4 đến hạng 7 cần dùng lại Comeback! hoặc bắt đầu ở hạng cao hơn.
+
+
+### 25 · Streamer (14/25 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| GS2 Lee Sin Solo Tryndamere, GS3 Susan 0175, GS4 Tú Ơi Cứu Anh Ba | So ATK trong đúng Damage Step, bốc khi thay phá lần đầu, hoặc giữ bảo vệ cho đúng đòn hiện tại. |
+| GS5 Tôi Nói Thật Với Các Bạn | Loại của lá gửi xuống mộ trở thành điều kiện chọn lá lấy lại. |
+| GS9 Lót Chuột Pelu — Biết Chọn Ai Đây? | Đối thủ chọn phần thưởng của hiệu ứng Trang bị và lượt tăng ATK kết thúc cùng Pha Chiến đấu. |
+| GS14 Nước Mắt MSI 2019 | So ATK gốc của hai quái trong sự kiện phá bởi chiến đấu. |
+| GS15 Để Tôi Kể Cho Các Ông Nghe | Chọn trong ba lá đỉnh bộ và tự xếp thứ tự các lá còn lại xuống đáy. |
+| GS19 Sà Bì Chưởng | Đếm End Phase tính từ lúc kích hoạt chính lá Duy trì, kể cả khi lá đã được úp sẵn. |
+| GS-E1 Bộ Ba Ao Làng | Cần GS5 làm nguyên liệu đích danh, trạng thái C4 và cây hiệu ứng liên kết Mixi, 500BRO. |
+| GS-E2 Thầy Ba Xin Pelu Đừng Phán Nữa | Khoá kích hoạt mọi hiệu ứng đối thủ theo một loại lá vừa tuyên bố. |
+| GS-E5 Rap God Fast Flow | Cho đúng một đòn bổ sung dựa vào lần kích hoạt Phép Nhanh trong lượt. |

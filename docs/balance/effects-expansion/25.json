@@ -1,0 +1,696 @@
+[
+  {
+    "id": "vo-tay-vo-tay-vo-tay",
+    "name": "Vỗ Tay, Vỗ Tay, Vỗ Tay!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "Đang live: 1 lần/lượt, khi một quái của đối thủ bị phá: gây 100 sát thương cho đối thủ 3 lần liên tiếp (tổng 300).",
+    "tags": [
+      "streamer"
+    ],
+    "gemini": true,
+    "geminiNormalInHand": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "kind": "monster"
+          },
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 100
+          },
+          {
+            "type": "damage",
+            "amount": 100
+          },
+          {
+            "type": "damage",
+            "amount": 100
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "chao-em-anh-dung-day-tu-chieu",
+    "name": "Chào Em, Anh Đứng Đây Từ Chiều",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mọi quái Streamer bạn điều khiển +500 ATK.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "kind": "monster",
+              "tag": "streamer",
+              "side": "self",
+              "zone": "mmz",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pelu-nha-tien-tri",
+    "name": "Pelu — Nhà Tiên Tri",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1700,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "Đang live: 1 lần/lượt, tuyên bố Quái, Phép hoặc Bẫy; đối thủ lật lá trên cùng bộ bài của họ. Nếu bạn đoán sai, bạn bốc 1 lá. Nếu đoán đúng, không có gì xảy ra (\"đoán đâu trật đó\"). Lá đã lật được đặt lại trên cùng bộ.",
+    "tags": [
+      "streamer"
+    ],
+    "gemini": true,
+    "geminiNormalInHand": true,
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "side": "opponent",
+                "topFilter": {
+                  "kind": "monster"
+                },
+                "topMatch": "keep",
+                "topMiss": "keepAndDraw"
+              }
+            ]
+          },
+          {
+            "label": "Phép",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "side": "opponent",
+                "topFilter": {
+                  "kind": "spell"
+                },
+                "topMatch": "keep",
+                "topMiss": "keepAndDraw"
+              }
+            ]
+          },
+          {
+            "label": "Bẫy",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "side": "opponent",
+                "topFilter": {
+                  "kind": "trap"
+                },
+                "topMatch": "keep",
+                "topMiss": "keepAndDraw"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chi-can-khong-boc-vao-damwon",
+    "name": "Chỉ Cần Không Bốc Vào Damwon",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ bài của bạn. Nếu đúng loại đã tuyên bố (lời nguyền ứng nghiệm), gửi nó xuống mộ và bạn bốc 1 lá. Nếu không, thêm nó lên tay. Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "monster"
+                },
+                "topMatch": "millAndDraw",
+                "topMiss": "hand"
+              }
+            ]
+          },
+          {
+            "label": "Phép",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "spell"
+                },
+                "topMatch": "millAndDraw",
+                "topMiss": "hand"
+              }
+            ]
+          },
+          {
+            "label": "Bẫy",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "trap"
+                },
+                "topMatch": "millAndDraw",
+                "topMiss": "hand"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rap-god",
+    "name": "Rap God",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "Đang live: mỗi lần bạn kích hoạt Phép Nhanh, lá này +300 ATK tới hết lượt (tối đa +900).",
+    "tags": [
+      "streamer"
+    ],
+    "gemini": true,
+    "geminiNormalInHand": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "card": {
+            "subtype": "quickplay"
+          },
+          "by": "self",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn",
+            "statGainCap": 900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thu-tuong-thach-trai-cay",
+    "name": "Thú Tượng Thạch Trái Cây",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái của đối thủ: tới hết lượt, ATK của nó thành 0 và nó không thể đổi thế.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setStat",
+            "amount": 0,
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotChangePosition",
+            "duration": "turn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "phan-chia-tieng-cuoi",
+    "name": "Phân Chia Tiếng Cười",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Bạn và đối thủ mỗi người hồi 800 LP, rồi bạn bốc 1 lá.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 800,
+            "side": "both"
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ban-nang-vo-dung",
+    "name": "Bản Năng Vô Dụng",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chỉ kích hoạt được nếu bạn điều khiển quái Streamer. Trả 500 LP (chi phí). Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu hiệu ứng đó. Quái đó được coi là quái Thường tới hết lượt kế tiếp (\"offline\").",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "chainLink"
+            },
+            "asNormal": true,
+            "duration": "nextTurn"
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "tag": "streamer",
+              "side": "self",
+              "zone": "mmz",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        },
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ],
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        }
+      }
+    ]
+  },
+  {
+    "id": "da-len-song",
+    "name": "Đã Lên Sóng!",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái Streamer ngửa của bạn: nó được coi là đang live (như được triệu hồi thêm một lần).",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setLive",
+            "live": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "streamer",
+            "side": "self",
+            "zone": "mmz",
+            "faceUp": true,
+            "live": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tat-stream-di-ngu",
+    "name": "Tắt Stream Đi Ngủ",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chọn 1 quái Streamer đang live của bạn: nó trở lại offline. Bốc 2 lá. Lượt này bạn không thể bật live quái nào nữa. Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setLive",
+            "live": false,
+            "lockLiveAfter": true
+          },
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "streamer",
+            "side": "self",
+            "zone": "mmz",
+            "faceUp": true,
+            "live": true,
+            "notId": "collab-van-mau"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "van-mau-streamer",
+    "name": "Văn Mẫu Streamer",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 quái Streamer từ bộ lên tay. Nếu bạn điều khiển quái Streamer đang live, thay vào đó có thể thêm 1 Phép hoặc Bẫy streamer.",
+    "tags": [
+      "streamer"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Thêm quái Streamer",
+            "actions": [
+              {
+                "type": "search",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "streamer",
+                    "kind": "monster"
+                  }
+                },
+                "chooseOnResolve": true
+              }
+            ]
+          },
+          {
+            "label": "Thêm Phép/Bẫy Streamer",
+            "condition": {
+              "control": {
+                "filter": {
+                  "kind": "monster",
+                  "tag": "streamer",
+                  "side": "self",
+                  "zone": "mmz",
+                  "faceUp": true,
+                  "live": true
+                },
+                "min": 1
+              }
+            },
+            "actions": [
+              {
+                "type": "search",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "streamer",
+                    "anyOf": [
+                      {
+                        "kind": "spell"
+                      },
+                      {
+                        "kind": "trap"
+                      }
+                    ]
+                  }
+                },
+                "chooseOnResolve": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "refund-top-1-pgi-2018",
+    "name": "Refund Top 1 PGI 2018",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái streamer hoặc mixi của bạn: lượt này nó +1000 ATK, và khi nó tấn công quái thế thủ thì gây sát thương xuyên giáp. Liên kết Streamer × Mixi.",
+    "tags": [
+      "streamer",
+      "mixi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "piercing",
+            "duration": "turn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "anyOf": [
+              {
+                "tag": "streamer"
+              },
+              {
+                "tag": "mixi"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hai-anh-em-com-tam",
+    "name": "Hai Anh Em Cơm Tấm",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2700,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "1 quái Streamer của PewPew (\"Vỗ Tay, Vỗ Tay, Vỗ Tay!\" hoặc \"Lee Sin Solo Tryndamere\") + 1 quái mixi. Mỗi lần bạn hồi LP: lá này +300 ATK tới hết lượt. Khi lá này rời sân: hồi 1000 LP. Liên kết Streamer × Mixi.",
+    "tags": [
+      "streamer",
+      "mixi"
+    ],
+    "contactFusion": {
+      "destination": "gy"
+    },
+    "fusionMaterials": [
+      {
+        "filter": {
+          "anyOf": [
+            {
+              "id": "vo-tay-vo-tay-vo-tay"
+            },
+            {
+              "id": "lee-sin-solo-tryndamere"
+            }
+          ]
+        }
+      },
+      {
+        "filter": {
+          "tag": "mixi"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000
+          }
+        ],
+        "from": [
+          "gy",
+          "banished",
+          "extra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "collab-van-mau",
+    "name": "Collab Văn Mẫu",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 2800,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Streamer",
+    "text": "3 quái Streamer khác tên. Lá này luôn được coi là đang live. +200 ATK cho mỗi quái Streamer khác tên trong mộ của bạn (tối đa +1000). 1 lần/lượt: bật live 1 quái Streamer của bạn.",
+    "tags": [
+      "streamer"
+    ],
+    "alwaysLive": true,
+    "contactFusion": {
+      "destination": "gy",
+      "distinctNames": true
+    },
+    "fusionMaterials": [
+      {
+        "count": 3,
+        "filter": {
+          "tag": "streamer"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "kind": "monster",
+                "tag": "streamer",
+                "side": "self",
+                "zone": "gy"
+              },
+              "value": 200,
+              "max": 1000,
+              "distinctNames": true
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "setLive",
+            "live": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "streamer",
+            "side": "self",
+            "zone": "mmz",
+            "faceUp": true,
+            "live": false
+          }
+        }
+      }
+    ]
+  }
+]

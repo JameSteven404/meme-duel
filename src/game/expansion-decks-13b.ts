@@ -6,4 +6,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'hoyo', name: 'HoYoverse', tag: 'hoyo' },
   { id: 'pokemon', name: 'Pokémon', tag: 'pokemon' },
   { id: 'hallyu', name: 'Hallyu', tag: 'hallyu', supportTags: ['hoi-ae'] },
+  { id: 'streamer', name: 'Streamer', tag: 'streamer', supportTags: ['mixi'] },
 ];
