@@ -177,11 +177,22 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   2. Làm từng cơ chế một: thêm vào engine và schema đúng luật Yu-Gi-Oh, test riêng, rồi viết định nghĩa JSON cho mọi lá dùng nó. Lá nào đổi chữ hiệu ứng cho khả thi thì giữ đúng tinh thần câu meme và ghi lại; KHÔNG thêm lá hay hệ mới (kho đóng băng).
   3. Sau mỗi đợt: `npm test`, typecheck, build Pages, và playtest bot 2.000 ván (như task 13) không ván lỗi hay kẹt. Commit và push từng đợt.
   4. Mục tiêu 100% lá hiện trong kho chơi được (hệ Tổng Tài và ACN đang ẩn: làm sau cùng). Ghi cuối task số lá đã nạp/còn chờ theo từng hệ và lý do lá còn chờ.
-- [ ] **24. Cân bằng toàn kho sau khi đủ hiệu ứng (sau task 23)** (luồng D; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/` liên quan). Kho đóng băng: chỉ chỉnh số và chữ, không thêm/xoá lá. Làm:
+- [ ] **24. Cân bằng toàn kho sau khi đủ hiệu ứng (sau task 23; lượt cuối, dùng công cụ và bảng của task 25)** (luồng D; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/` liên quan). Kho đóng băng: chỉ chỉnh số và chữ, không thêm/xoá lá. Làm:
   1. Mỗi hệ có ít nhất một bộ mẫu chơi được. Cho bot cấp cao đánh vòng tròn giữa mọi bộ mẫu, đủ ván để sai số ±3%. Ghi bảng tỉ lệ thắng theo hệ và theo đi trước/đi sau vào `docs/balance/meta-v2.md`.
   2. Tìm lá và hệ quá mạnh/quá yếu (thắng >58% hay <42%, combo thắng ngay lượt 1, vòng lặp vô hạn, khoá cứng đối thủ). Chỉnh chỉ số, chi phí, giới hạn một lần mỗi lượt, rồi chạy lại tới khi mọi hệ trong khoảng 45–55%.
   3. Đề xuất Danh sách cấm/hạn chế nếu cần, kèm lý do. Ghi mọi thay đổi vào `docs/balance/changelog.md` theo từng lá (trước → sau, vì sao).
   4. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
+
+- [ ] **25. Cân bằng kỹ, chạy NGAY trên các lá đã chơi được** (luồng D; người dùng: "tăng tốc lên, cân bằng kỹ"; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `docs/balance/effects-expansion/*.json` phần số, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/balance/`). Kho đóng băng: không thêm/xoá lá. Task 23 đang nạp thêm lá song song: chỉ sửa SỐ trong file JSON, không đụng định nghĩa đang được 23 sửa; pull --rebase thường xuyên. Làm:
+  1. **Công cụ đo:** giải đấu vòng tròn giữa bộ mẫu mọi hệ, chạy song song bằng worker theo số nhân CPU, có seed cố định, lưu kết quả để chạy lại chỉ cặp đã đổi. Đo: tỉ lệ thắng theo hệ, theo cặp đấu, đi trước/đi sau, độ dài ván, và theo từng lá (tỉ lệ được chơi, tỉ lệ thắng khi rút được / khi chơi ra). Mỗi số có khoảng tin cậy 95%; đủ ván để sai số ≤ ±3% theo hệ.
+  2. **Cân kỹ:** mọi hệ 45–55%; không cặp đấu nào lệch quá 65/35 trừ khi ghi rõ là khắc chế có chủ đích; đi trước không quá 55%; không combo thắng lượt 1, không vòng lặp vô hạn, không khoá cứng. Ưu tiên chỉnh lá gây lệch nhất theo số liệu từng lá, mỗi lần đổi ít, chạy lại để xác nhận. Kiểm bằng cả bot cấp 3 và cấp 5 để bảo đảm không chỉ cân với một kiểu chơi.
+  3. Ghi `docs/balance/meta-v2.md` (bảng trước/sau) và `changelog.md` theo từng lá (trước → sau, vì sao, số liệu). Đề xuất danh sách cấm/hạn chế nếu cần.
+  4. `npm test`, typecheck, build Pages xanh; commit và push theo đợt. Ghi cuối task cách chạy lại để task 24 dùng sau khi 23 xong.
+- [ ] **26. Huấn luyện bot mạnh hơn** (luồng D; chỉ đụng `src/bot/`, `scripts/bot-train/`, `tests/bot/`, `docs/bot/`; không sửa engine, không sửa `scripts/bot/` của task 25, gọi engine qua API có sẵn). Bot hiện có 5 cấp (`docs/bot/LADDER.md`), nhưng huấn luyện trước khi có hiệu ứng các hệ mở rộng. Làm:
+  1. Huấn luyện lại trọng số bằng tự đấu (self-play) trên toàn bộ lá đã chơi được, gồm các hệ mới; dùng bộ mẫu mọi hệ chứ không chỉ v1. Đánh giá bằng tập ván giữ riêng, có seed.
+  2. Nâng cấp 4–5: tìm kiếm tốt hơn (vd MCTS có xác định hoá thông tin ẩn, hoặc cắt tỉa tốt hơn), biết chuỗi hiệu ứng, biết giữ bài bẫy/phản đòn, biết đếm lethal. Giữ ngân sách nghĩ trên trình duyệt (Trùm Cuối ≤ 2 giây mỗi nước, chạy trong Web Worker).
+  3. Giữ thang rõ ràng: mỗi cấp thắng cấp ngay dưới ≥ 70%, Trùm Cuối thắng người chơi kiểu "tham lam" gần tuyệt đối; cấp 1 vẫn "đần" đủ để người mới thắng. Đo lại trên mọi hệ, ghi bảng mới vào `LADDER.md`.
+  4. Khi task 23 nạp thêm lá, chạy lại huấn luyện một lượt cuối. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
 
 ## Để dành cho Claude (từ thứ Ba)
 
