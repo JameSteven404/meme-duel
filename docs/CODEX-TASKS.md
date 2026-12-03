@@ -10,6 +10,7 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
 - Không commit code làm dở làm đỏ test. Push lên `main` khi task xanh.
 - Không thêm dependency nếu không thật cần. Không dùng asset, hình ảnh hay client của Master Duel/MDPro3/YgoMaster.
 - Làm xong một task thì đánh dấu `[x]` trong file này kèm commit hash.
+- **Quy chuẩn giao diện (từ 2026-12-03):** khi `docs/design/STANDARDS.md` đã có, mọi task giao diện PHẢI theo nó và chỉ dùng token trong `design/tokens/`; không viết số px, màu, bo góc, bóng, thời lượng chuyển động "tuỳ hứng". Người dùng muốn quy cách chặt như Apple làm với sản phẩm của họ: mọi trang, mọi thành phần đồng bộ.
 
 ## Hàng đợi (làm theo thứ tự)
 
@@ -126,6 +127,16 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   2. Đi từng màn ở 1920/1440/1280/768/390 px (điện thoại dọc và ngang): căn lề, khoảng cách, thang chữ, màu, icon, ảnh nét, vùng chạm. Chạy `npm run design-qa` của task 18 (nếu đã có) tới khi 0 lỗi mức cao.
   3. Khả năng tiếp cận: chơi được hoàn toàn bằng bàn phím, nhãn cho trình đọc màn hình, tương phản AA, không dựa mỗi màu để truyền nghĩa.
   4. Ghi cuối task: bảng trước/sau và danh sách những gì cần người dùng chốt trước khi áp v3 vào trang chơi thật.
+
+- [ ] **21. Bộ quy chuẩn thiết kế chặt kiểu Apple** (luồng H; chỉ đụng `docs/design/STANDARDS.md`, `design/tokens/`, `scripts/design-lint/`, `tests/design-lint/`, `package.json` phần scripts/devDependencies). Người dùng: "kiểm cả về quy cách, khoảng cách quy định, quy chuẩn thiết kế; phải chặt như Apple làm với sản phẩm của họ, mọi thứ đồng đều, ở bất kỳ sản phẩm nào cũng đồng bộ". Làm:
+  1. Nghiên cứu cách Apple Human Interface Guidelines (và Material 3, Fluent 2 để đối chiếu) quy định: lưới và lề, thang khoảng cách, thang chữ (Dynamic Type), độ dày nét, bo góc liên tục, độ sâu và vật liệu, màu ngữ nghĩa, biểu tượng (kích thước, nét, căn quang học), vùng chạm, chuyển động, ngôn từ giao diện. Ghi điều học được kèm nguồn.
+  2. Viết `STANDARDS.md` làm luật DUY NHẤT cho mọi trang Meme Duel (game, kho bài, gacha, xây bộ, duyệt ảnh, v2/v3 và trang sau này). Phải có số cụ thể: lưới cột và lề theo từng độ rộng; thang khoảng cách (vd 4/8/12/16/24/32/48/64) và khi nào dùng bậc nào; thang chữ có cỡ, độ đậm, line-height, letter-spacing cho từng vai trò; bo góc theo kích thước thành phần (bo lồng nhau: bán kính trong = ngoài − khoảng đệm); độ dày viền; bóng/độ cao theo tầng; bảng màu ngữ nghĩa có tỉ lệ tương phản; kích thước icon và nét; vùng chạm tối thiểu; kích thước lá bài theo ngữ cảnh; thời lượng và easing chuẩn; quy tắc chữ tiếng Việt (viết hoa, dấu câu, cách đặt nhãn nút). Mỗi luật có ví dụ đúng/sai bằng hình.
+  3. Tạo `design/tokens/` (CSS custom properties, một nguồn duy nhất, nhập lại token v2 nếu hợp) và trang `design/tokens/index.html` hiển thị trực quan mọi token.
+  4. Viết `npm run design-lint`: quét mọi CSS/TS giao diện trong repo, báo mọi giá trị px, màu, bo góc, bóng, z-index, thời lượng không đến từ token hoặc lệch thang. Báo theo file, có test. Chạy trên toàn repo, ghi số vi phạm theo trang vào cuối `STANDARDS.md`. KHÔNG sửa trang khác trong task này (task 16–20 đang chạy); việc sửa thuộc task 22.
+- [ ] **22. Đồng bộ mọi trang theo quy chuẩn (sau task 20 và 13b)** (luồng H; được đụng mọi file giao diện `design/**`, `src/ui/**`). Làm:
+  1. Chuyển mọi trang sang token của `design/tokens/`, sửa tới khi `npm run design-lint` báo 0 vi phạm và `npm run design-qa` (task 18) 0 lỗi mức cao, ở 1920/1440/1280/768/390 px.
+  2. Cùng một thành phần (nút, ô, thẻ, tab, hộp thoại, lá bài, bảng LP…) phải giống hệt nhau ở mọi trang: cùng kích thước, khoảng đệm, chữ, bo góc, trạng thái. Ghi bảng kiểm kê thành phần × trang.
+  3. Ảnh trước/sau từng trang. `npm test`, typecheck, build Pages xanh. Ghi cuối task những chỗ còn lệch và vì sao.
 
 ## Để dành cho Claude (từ thứ Ba)
 
