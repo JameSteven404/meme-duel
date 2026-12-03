@@ -33,7 +33,7 @@
 }
 .portal-link {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: var(--md-space-64) minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--md-space-12);
   padding: var(--md-space-16);
@@ -52,7 +52,7 @@
   display: flex;
   justify-content: center;
   inline-size: var(--md-space-64);
-  --card-md: var(--md-space-32);
+  --card-sm: var(--md-space-32);
 }
 .portal-cards .mc:first-child { rotate: -8deg; }
 .portal-cards .mc:last-child { rotate: 8deg; }
@@ -259,6 +259,7 @@
 }
 @media (max-height: 31.25rem) and (orientation: landscape) {
   .home-hero, .room-heading { padding-block: var(--md-space-16); }
-  .pack-scene { padding-block: var(--md-space-16); gap: var(--md-space-8); }
-  .sealed-pack { inline-size: min(100%, var(--md-card-catalog-compact), 28svh); }
+  .pack-room .room-heading, .pack-scene { padding-block: var(--md-space-12); }
+  .pack-scene { gap: var(--md-space-8); }
+  .sealed-pack { inline-size: min(100%, var(--md-card-hand), 28svh); }
 }
