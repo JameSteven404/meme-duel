@@ -42,6 +42,15 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   2. Lá nào lệch quá ngưỡng ±15% thì sửa chỉ số hoặc hiệu ứng ngay trong `expansion-33.md` (ghi "Đã áp: …" như các hệ khác) và ghi vào `changelog.md`. Kiểm hai liên kết chéo The Devotee (Ngọt) và The Fan Clubber (Vocaloid) không làm Ngọt hoặc Vocaloid mạnh vọt lên.
   3. Kiểm trang catalog.html hiện đủ 25 lá Wrapped có ảnh. Build Pages xanh, commit chỉ file của task, push. Ghi cuối task: số lá đã sửa và lý do.
 
+- [ ] **11. Ảnh cho 16 lá còn thiếu và sửa cách đếm của trang duyệt** (luồng B; chỉ đụng `public/cards/_candidates/`, `scripts/images/`, `design/images-review.*`). Sau đợt duyệt 2026-12-03, kho có 1.351/1.367 lá có ảnh chính thức, nhưng trang duyệt ghi "Đã duyệt 1367/1367" và mục Cần duyệt trống. Làm:
+  1. Sửa trang duyệt để lá chưa có ảnh chính thức mà mọi ứng viên đã bị loại hiện ở một trạng thái riêng, ví dụ "Cần ảnh mới", không tính là đã duyệt. Thanh tiến độ đếm theo số lá có ảnh chính thức.
+  2. Liệt kê 16 lá thiếu ảnh. Với mỗi lá, tìm 2–3 ứng viên MỚI, khác các ảnh đã loại trong `public/cards/rejected.json`, bằng bộ tải `H:\nghịch ngợm linh tinh\media-downloader` (xem README ở đó) hoặc cách của task 6. Theo chuẩn ảnh trong `scripts/images/README.md` và luật nội dung trong `CONTRIBUTING.md`. Ghi manifest mới và chạy build-index để ứng viên hiện ở mục Cần duyệt. KHÔNG gắn ảnh chính thức.
+  3. Chạy lượt gợi ý như task 9 cho các ứng viên mới và cập nhật `review-hints.json`. Build Pages xanh, commit chỉ file của task, push. Ghi cuối task: lá nào còn trống và vì sao.
+- [ ] **12. Cho bot đánh hàng loạt để bắt lỗi luật** (luồng A; chỉ đụng `src/engine/`, `src/bot/`, `src/game/`, `tests/`, `docs/rules/BUGS.md`, thêm script trong `scripts/` nếu cần). Làm:
+  1. Viết hoặc dùng lại `simulate` (`src/game/`) để cho bot đánh với bot ít nhất 2.000 ván với seed cố định. Chọn ngẫu nhiên bộ bài và hành động trong `legalActions`, phủ mọi hệ kể cả Extra Deck và Wrapped. Mỗi bước kiểm bất biến: không ném lỗi, không lặp vô hạn (giới hạn số bước), số lá được bảo toàn qua các vùng, LP và vùng hợp lệ, prompt luôn có cách trả lời, hành động legal không bị engine từ chối.
+  2. Mỗi lỗi tìm được: ghi seed tái hiện, rút thành test nhỏ, sửa ở gốc trong engine theo luật Master Duel, ghi vào `docs/rules/BUGS.md` với mã B-13 trở đi. Lỗi ngoài khả năng sửa an toàn thì ghi lại và để dành cho Claude.
+  3. Chạy `npm test`, `npm run typecheck` và build Pages, tất cả phải xanh. Commit theo từng nhóm lỗi, push. Ghi cuối task: số ván, số lỗi tìm và sửa, lỗi còn để lại.
+
 ## Để dành cho Claude (từ thứ Ba)
 
 - Review toàn bộ commit của Codex trong tuần (soát luật, chất lượng).
