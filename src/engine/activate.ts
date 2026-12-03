@@ -4,11 +4,12 @@ import { activationKindBlocked, recordActivation } from './activationRules';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous, monsterActivationBlocked } from './continuous';
+import { newestOpponentDamage, handResponsePermit } from './responseLinks';
 import { runAction, seqsOf } from './effects/actions';
 import { canUseStandProcedure } from './standUnion';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
-import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, nameActivationBlocked, resolutionOptions, targetCapacity } from './effects/filter';
+import { candidates, currentName, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, nameActivationBlocked, resolutionOptions, targetCapacity } from './effects/filter';
 import { canUseMaterial } from './materials';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
@@ -50,12 +51,14 @@ function announcedDestructionTargets(s: GameState, link: ChainLink, actions: rea
 /** Thêm event của link mới: giữ event gốc của thời điểm (vd. attackDeclared), bỏ event kích hoạt của link cũ
  *  để phản hồi "khi kích hoạt" chỉ nối được vào link ngay dưới. */
 export function pushLinkEvents(s: GameState, events: GameEvent[]): void {
-  s.eventsThisStep = [...s.eventsThisStep.filter(e => !ACTIVATION_EVENTS.includes(e.type)), ...events];
+  s.eventsThisStep = [...s.eventsThisStep.filter(e => !ACTIVATION_EVENTS.includes(e.type) && e.type !== 'targetedByEffect'), ...events];
 }
 
 function actionMayAffectPlayer(s: GameState, link: ChainLink, action: ActionDef, player: PlayerId): boolean {
-  if (action.type === 'discard' || action.type === 'mill' || action.type === 'loseLP') {
-    const side = action.side ?? 'self';
+  if (action.type === 'discard' && action.target?.select === 'chosen' && !action.chooseOnResolve)
+    return link.targets.some(uid => s.cards[uid]?.controller === player);
+  if (['discard', 'mill', 'loseLP', 'damage'].includes(action.type)) {
+    const side = action.side ?? (action.type === 'damage' ? 'opponent' : 'self');
     return side === 'both' || (side === 'self' ? link.controller === player : link.controller !== player);
   }
   if (action.target?.select === 'chosen' && !action.chooseOnResolve)
@@ -70,6 +73,8 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     && (w.outsideDraw ? e.outsideDrawAdditionNumber : e.deckAdditionNumber) !== w.deckAdditionNumber) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.firstDamageActivation && s.players[e.player].damageActivationsThisTurn !== 1) return false;
+  if (w.destructionReplacement && !e.destructionReplacement) return false;
   if (w.linkUpgrade && !e.linkUpgrade) return false;
   if (w.leftFaceDown && !e.leftFaceDown) return false;
   if (w.cardOwner && e.card !== undefined) {
@@ -248,6 +253,13 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
 }
 
 /** Khoá theo tên hoặc theo lần lá vào sân. */
+export function copiedSpellTargets(s: GameState, p: PlayerId, uid: number, effect: EffectDef, mode: number) {
+  const spec = targetSpec(effect, mode, defOf(s, uid));
+  if (!spec) return;
+  const options = legalEffectTargets(s, p, uid, pool(s, p, uid, spec, summons(effect, mode)), effect, mode);
+  return { ...spec, options, min: minTargets(spec), max: Math.min(spec.count ?? 1, targetCapacity(s, options, spec)) };
+}
+
 export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff: EffectDef): string {
   if (eff.playerUseGroup) return `player:${eff.useGroup}`;
   const key = eff.useGroup ?? effectIndex;
@@ -302,9 +314,10 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (def.subtype === 'field' && liveContinuous(s).some(({ src, eff }) =>
       eff.blockOpponentFieldSpells && s.cards[src].controller !== p)) return false;
     if (c.zone === 'hand') {
-      if (def.kind === 'trap' && !hasStatic(s, uid, 'activateTrapFromHand')
+      const permit = handResponsePermit(s, p, uid);
+      if (def.kind === 'trap' && !permit && !hasStatic(s, uid, 'activateTrapFromHand')
         && !(Array.isArray(eff.from) ? eff.from.includes('hand') : eff.from === 'hand')) return false;
-      if (def.subtype === 'quickplay' && p !== s.turnPlayer) return false;
+      if (def.subtype === 'quickplay' && p !== s.turnPlayer && !permit) return false;
       if (def.subtype !== 'field' && !s.players[p].stz.includes(null)) return false;
     } else if (c.zone === 'stz' || c.zone === 'field') {
       if (c.faceUp) return false;
@@ -318,6 +331,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (monsterActivationBlocked(s, p, uid)) return false;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
   if (eff.when && (!event || (eff.when.event === 'summoning' && !s.pendingSummon))) return false;
+  if (eff.afterResolvedDamageByOpponent && !newestOpponentDamage(s, p)) return false;
   if (eff.afterChain && (!s.completedChain || !matchesResolvedChain(s.completedChain, p, eff.afterChain))) return false;
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
@@ -337,9 +351,14 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex)!;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
-  const eventAmount = eff.activationCounterAmount ? countersOn(c, eff.activationCounterAmount)
+  const eventAmount = eff.afterResolvedDamageByOpponent ? newestOpponentDamage(s, p)
+    : eff.activationCounterAmount ? countersOn(c, eff.activationCounterAmount)
     : eff.afterChain?.countOpponentLinks ? s.completedChain?.byPlayer[1 - p] : event?.amount;
   const from = c.zone;
+  if (from === 'hand') {
+    const permit = handResponsePermit(s, p, uid);
+    if (permit) permit.handResponseUsed = true;
+  }
   s.prompt = null;
   s.priority = null;
   s.passes = 0; // kích hoạt mới thì đếm pass liên tiếp lại từ đầu
@@ -426,6 +445,7 @@ export function continueActivation(s: GameState): void {
   }
   const t = targetSpec(eff, link.mode, defOf(s, link.uid));
   if (t && !link.targetsChosen) return choose('target', t);
+  if (eff.declareTargetName && link.targets[0] !== undefined) link.declaredTargetName = currentName(s, link.targets[0]);
   recordActivation(s, link);
   if (link.trigger && s.pendingTriggers.length) return; // buildTriggerChain xếp tiếp trigger còn lại
   givePriority(s, (1 - p) as PlayerId);

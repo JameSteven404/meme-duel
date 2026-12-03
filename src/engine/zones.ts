@@ -1,3 +1,4 @@
+import { searchRecipient } from './responseLinks';
 import { resolveDamage } from './damage';
 import type { CardDef } from '../cards/schema';
 import { lockedMmz } from './link';
@@ -52,7 +53,7 @@ function detach(s: GameState, uid: number): void {
   const pl = s.players[c.controller];
   if (c.zone === 'field') { if (pl.field === uid) pl.field = null; return; }
   if (c.zone === 'mmz' || c.zone === 'stz') { pl[c.zone] = pl[c.zone].map(x => (x === uid ? null : x)); return; }
-  const arr = s.players[c.owner][c.zone];
+  const arr = s.players[c.zone === 'hand' ? c.controller : c.owner][c.zone];
   const i = arr.indexOf(uid);
   if (i >= 0) arr.splice(i, 1);
 }
@@ -141,6 +142,8 @@ export function moveCard(
     delete c.controlledByEffect;
     delete c.controlEffectPlayer;
     delete c.boundTarget;
+    delete c.sealedName;
+    delete c.controlEffectSource;
     delete c.boundNegators;
     delete c.declaredActivationKind;
     delete c.materialLocks;
@@ -195,7 +198,8 @@ export function moveCard(
   } else if (to === 'overlay') {
     c.faceUp = true; // người gọi tự thêm uid vào overlay của quái Xyz
   } else {
-    const arr = s.players[c.owner][to];
+    c.controller = to === 'hand' && from === 'deck' && s.resolving ? searchRecipient(s, uid) : c.owner;
+    const arr = s.players[c.controller][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
     else arr.push(uid);
     c.faceUp = to === 'extra' ? pendulumUp || (!!def.pendulum && opts.faceUp === true) : opts.faceUp ?? to !== 'deck';
@@ -225,8 +229,8 @@ export function moveCard(
   if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin,
     ...(countersBefore && { countersBefore }) });
   if (to === 'hand') {
-    const player = s.players[c.owner];
-    const addition: GameEvent = { type: 'addedToHand', player: c.owner, card: uid, from };
+    const player = s.players[c.controller];
+    const addition: GameEvent = { type: 'addedToHand', player: c.controller, card: uid, from };
     if (from === 'deck') {
       player.deckAdditionsThisTurn = (player.deckAdditionsThisTurn ?? 0) + 1;
       addition.deckAdditionNumber = player.deckAdditionsThisTurn;

@@ -51,7 +51,7 @@ export interface CardInst {
   revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean;
-    spellTrap?: { zone: 'stz' | 'field'; slot: number; host?: { uid: number; seq: number } };
+    spellTrap?: { zone: 'stz' | 'field'; slot: number; setTurn?: number | null; host?: { uid: number; seq: number } };
     reward?: { controller: PlayerId; source: number; action: ActionDef } };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
@@ -60,6 +60,8 @@ export interface CardInst {
   controlUntil: { turn: number; to: PlayerId; endPhase?: true; cannotAttack?: true; materialUses?: MaterialUse[] } | null;
   materialLocks?: Partial<Record<MaterialUse, number>>;
   boundTarget?: { uid: number; seq: number };
+  sealedName?: string;
+  controlEffectSource?: number;
   boundNegators?: number[];
   declaredActivationKind?: import('../cards/schema').CardKind;
   standProcedureTurn?: number;
@@ -104,6 +106,7 @@ export interface PlayerState {
   gravePendulumTurn?: number;
   contactHandTurn?: number;
   extraBattle?: { turn: number; tag: string };
+  attackTargetLock?: { target: number; seq: number; source: number; sourceSeq: number; turn: number; won?: true };
   manualPositionLockedTurn?: number;
   drawOnDestruction?: { turn: number; remaining: number; source: number };
   activationGuess?: { kind: import('../cards/schema').CardKind; untilTurn: number };
@@ -170,6 +173,7 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   tokenDestroyed?: true;
   counter?: string;
   cry?: true;
+  destructionReplacement?: true;
   counterReachedZero?: true;
   countersBefore?: Record<string, number>;
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
@@ -188,6 +192,13 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
 export interface ChainLink { uid: number; effectIndex: number; controller: PlayerId; speed: 1 | 2 | 3; targets: number[];
   /** moveSeq của từng target lúc chọn (seqsOf); EffectCtx.targetSeqs lấy từ đây. */
   targetSeqs: number[];
+  declaredTargetName?: string;
+  resolutionFollowers?: { source: number; player: PlayerId; kind: 'draw' | 'bottom' | 'return' }[];
+  mirrorLossesFor?: PlayerId;
+  echoTarget?: { uid: number; seq: number };
+  searchTaker?: PlayerId;
+  handResponseUsed?: true;
+  effectDamage?: [number, number];
   /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
   targetsChosen?: true;
   sourceSeq?: number;
@@ -279,6 +290,7 @@ export interface GameState {
   completedChain?: import('./chainRecord').ChainRecord;
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; previousActionEvents?: GameEvent[];
     chainRecord?: import('./chainRecord').ChainRecord;
+    spellCopy?: import('./spellCopy').SpellCopyProgress;
     spentByAction?: GameEvent[];
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
@@ -287,7 +299,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
   { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
 );
 
-export interface ResolvePick { chosenDie?: number; unitChoices?: Record<number, number>; materialStandbys?: number; attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { counterKind?: number; expiration?: { entries: { action: ActionDef; ctx: import('./effects/actions').EffectCtx }[] }; chosenDie?: number; unitChoices?: Record<number, number>; materialStandbys?: number; attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }

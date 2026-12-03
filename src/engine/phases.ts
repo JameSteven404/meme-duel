@@ -1,7 +1,7 @@
 import type { GameEvent, GameState, Phase } from './types';
 import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
-import { runDueActions } from './effects/actions';
+import { runAction, runDueActions } from './effects/actions';
 import { applyEndPhaseBurns } from './elements';
 import { returnDueBanished } from './temporaryBanish';
 import { drawCards, monstersOf, moveCard, openMmz, setPlayerLp } from './zones';
@@ -66,6 +66,12 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   }
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
+    for (const controller of [0, 1] as const) {
+      const hook = s.players[controller].attackTargetLock;
+      if (hook?.turn !== s.turn || hook.won || s.cards[hook.source]?.moveSeq !== hook.sourceSeq) continue;
+      returning.push(...runAction(s, { source: hook.source, controller, targets: [], targetSeqs: [] },
+        { type: 'changePosition', target: { select: 'self' }, position: 'def' }));
+    }
     const pl = s.players[tp];
     applyEndPhaseBurns(s);
     const loss = Object.values(pl.playerCounters ?? {}).reduce((sum, rule) => sum + rule.count * (rule.endLpPerCounter ?? 0), 0);
@@ -100,6 +106,7 @@ function returnDueControl(s: GameState, enteringEnd: boolean): GameEvent[] {
     const back = card.controlUntil;
     if (!back || (enteringEnd ? !back.endPhase || back.turn > s.turn : back.turn >= s.turn)) continue;
     card.controlUntil = null;
+    delete card.controlEffectSource;
     if (card.zone === 'emz') card.controller = back.to;
     else if (card.zone === 'mmz') events.push(...(openMmz(s, back.to).length
       ? moveCard(s, card.uid, 'mmz', { controller: back.to, faceUp: card.faceUp, position: card.position })

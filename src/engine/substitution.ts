@@ -101,9 +101,10 @@ export function tryDestructionOffer(s: GameState, victim: number): GameEvent[] |
     const { source, rule } = options.get(selection)!;
     const events: GameEvent[] = [
       ...moveCard(s, source, 'gy').map(event => ({ ...event, reason: 'cost' as const })),
-      ...moveCard(s, rule.send ? selection : victim, rule.send ? 'gy' : 'hand').map(event => (
+      ...moveCard(s, rule.send ? selection : victim, rule.send ? 'gy' : rule.deckTop ? 'deck' : 'hand').map(event => (
         { ...event, reason: 'effect' as const, source, causedBy: player })),
     ];
+    if (rule.deckTop) events.push({ type: 'returnedToDeck', player, card: victim, source, destructionReplacement: true });
     if (rule.draw) events.push(...runAction(s, { source, controller: player, targets: [], targetSeqs: [] }, { type: 'draw', amount: rule.draw }));
     if (rule.heal) events.push(...runAction(s, { source, controller: player, targets: [], targetSeqs: [] }, { type: 'heal', amount: rule.heal }));
     s.log.push(defOf(s, source).name + ' được dùng để thay cho việc phá huỷ.');

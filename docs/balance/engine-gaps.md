@@ -669,3 +669,16 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Brainrot Lây Lan giữ đúng lần di chuyển của quái đã buộc và trả nguyên liệu về bộ chủ lá. Kimera chuyển sang sân đối thủ với chủ lá cũ. Link lưu Dũng Cảm trước khi gửi nguyên liệu và Đậu Đỏ giữ số Standby Phase đã trải qua từ lần vào sân.
 - Mèo Brainrot Lai trả lá tạm loại về vùng hợp lệ. Phép Trang bị chỉ trở lại khi vật chủ cũ còn hợp lệ. Đòn Nhìn Gì dùng Damage Step trong Main 1, không đếm thành tuyên bố tấn công thường. Rơi Vào Lava xác định nhánh theo trang bị có mặt lúc giải quyết.
 - Lượt kiểm kê đạt **1.167/1.186 lá hiện**, còn 19 lá. Kết quả 1.056 test đạt, 2 test skip, typecheck và build Pages đạt. Playtest hoàn tất **2.000/2.000** ván, 833.687 nước, dài nhất 834 nước, 82 hồ sơ, không lỗi hoặc kẹt.
+
+### 23 · Đợt 23 — Phản ứng theo mắt xích và đủ lá hiện
+
+| Cơ chế | Mã | Số lá |
+| --- | --- | ---: |
+| Phản ứng vào đúng mắt xích, đổi mục tiêu, bốc hoặc trả lá sau khi giải quyết | PN25, CP2, PT13, PT28, PT29, PT31, CN5, VT6, TB2, TB3 | 10 |
+| Xong chuỗi và quyền kích hoạt từ tay, thay thế phá huỷ, sao chép Phép | DD12, RL21, TB-E1, CE1-SV4 | 4 |
+| Chuyển quyền điều khiển, hết hạn, khóa tên, mục tiêu tấn công và cầu nối ACN | DO4, CP47, PT10, LL8, AT9 | 5 |
+
+- Lá chuyển sang tay người chơi khác giữ nguyên chủ gốc. Khi lá đó rời tay vào mộ, bộ bài hoặc vùng loại bỏ, engine dùng vùng của chủ gốc. Thơm Thật chọn lại chế độ và mục tiêu của Phép được sao chép, áp dụng phần hiệu ứng rồi loại bỏ lá gốc. Riêng Bót Biến Chế Nhạo nhại phần sát thương thực nhận, tối đa 1.000.
+- Quyền kích hoạt từ tay của Thỏ và Sinh Viên có hiệu lực cho một mắt xích sau khi xác nhận lá mở quyền. Với Reels, thay thế xảy ra lúc quái sắp bị phá và Lướt được xếp sau đó. AT9 đã có bộ lọc tìm hai mã ACN theo tên.
+- Ván 121706 bắt được lỗi khi trả một lá Pendulum bị loại tạm sau khi ô cũ đã bị lấp. Engine trả vào Vùng Pendulum hợp lệ còn trống và gửi xuống mộ khi cả hai ô đã kín. Chạy lại riêng seed đạt 390 nước và tăng phạm vi test cho cả hai tình huống.
+- Kiểm kê đủ **1.186/1.186 lá hiện**, còn 0 lá chờ. Kết quả cuối của đợt đạt 1.067 test, 2 test skip, typecheck và build Pages. Playtest hoàn tất **2.000/2.000** ván, 836.854 nước, dài nhất 840 nước, 82 hồ sơ, không lỗi hoặc kẹt.

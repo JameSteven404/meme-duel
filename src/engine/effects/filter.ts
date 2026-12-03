@@ -1,4 +1,6 @@
 import type { ActionDef, CardDef, CardKind, Filter, TargetSpec } from '../../cards/schema';
+import { copyableSpell } from '../spellCopy';
+import { counterKinds, hasDuration } from '../timedCards';
 import { elementMarkOf, elementOf } from '../elements';
 import { canBanish, currentAtk, currentDef, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
@@ -76,7 +78,9 @@ export const kindOf = (s: GameState, uid: number): CardKind =>
   inPendulumZone(s, uid) || (s.cards[uid].zone === 'stz' && s.cards[uid].equippedTo !== null) ? 'spell' : defOf(s, uid).kind;
 
 export function nameActivationBlocked(s: GameState, player: PlayerId, uid: number): boolean {
-  return !!s.players[player].nameActivationLocks?.some(lock => lock.untilTurn >= s.turn && hasName(s, uid, lock.name));
+  return !!s.players[player].nameActivationLocks?.some(lock => lock.untilTurn >= s.turn && hasName(s, uid, lock.name))
+    || s.players[1 - player].stz.some(source => source !== null && s.cards[source].faceUp && s.cards[source].sealedName !== undefined
+      && !isNegated(s, source) && hasName(s, uid, s.cards[source].sealedName!));
 }
 
 export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean {
@@ -154,6 +158,12 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.token !== undefined && c.token !== f.token) return false;
   if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
   if (f.activatedEffectThisTurn && c.effectActivatedTurn !== s.turn) return false;
+  if (f.copyableNormalSpell && !copyableSpell(s, viewer, uid)) return false;
+  if (f.hasCountersOrDuration && !hasDuration(s, uid) && !counterKinds(c).length) return false;
+  if (f.hasDuration && !hasDuration(s, uid)) return false;
+  if (f.hasAnyCounter && !counterKinds(c).length) return false;
+  if (f.transferableSpell && (d.kind !== 'spell' || (d.subtype !== 'continuous' && d.subtype !== 'equip')
+    || Object.values(s.cards).some(card => card.controlEffectSource === uid && ['mmz', 'emz'].includes(card.zone)))) return false;
   if (f.equippedWithSpell !== undefined && Object.values(s.cards).some(equip => equip.zone === 'stz'
     && equip.equippedTo === uid && defOf(s, equip.uid).subtype === 'equip') !== f.equippedWithSpell) return false;
   if (f.attachedTo) {

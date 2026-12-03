@@ -7,6 +7,7 @@ export interface ChainRecord {
   lastBy: PlayerId;
   lastTags: string[];
   byPlayer: [number, number];
+  damageByOpponent?: [number, number];
 }
 
 /** Giữ thông tin lúc bắt đầu giải quyết, trước khi bỏ mắt xích khỏi chuỗi. */

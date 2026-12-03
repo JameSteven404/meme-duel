@@ -85,6 +85,8 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
   if ((a.type === 'activate' && !isHandSummon && a.effectIndex !== DEFUSE_C4) || a.type === 'placePendulum') pushLinkEvents(s, events);
+  else if (a.type === 'respond' && s0.prompt?.kind === 'target' && !s0.resolving
+    && events.some(event => event.type === 'targetedByEffect')) s.eventsThisStep.push(...events);
   else if (a.type === 'respond' && events.length
     && ((s0.pendingExtra && !s.pendingExtra) || (s0.pendingPendulum && !s.pendingPendulum) || (s0.resolving && !s.resolving)
       || (s0.delayedResolution && !s.delayedResolution)))
@@ -171,7 +173,15 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode': {
-      const special = pr.context as { chosenDie?: true; unitChoice?: number } | undefined;
+      const special = pr.context as { chosenDie?: true; unitChoice?: number; copiedSpellMode?: true; counterKind?: true } | undefined;
+      if (s.resolving?.spellCopy && special?.copiedSpellMode) {
+        s.resolving.spellCopy.mode = choice[0];
+        return resumeChain(s);
+      }
+      if (s.resolving && special?.counterKind) {
+        (s.resolving.pick ??= {}).counterKind = choice[0];
+        return resumeChain(s);
+      }
       if (s.resolving && special?.chosenDie) {
         (s.resolving.pick ??= {}).chosenDie = choice[0];
         return resumeChain(s);
@@ -224,8 +234,9 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       if (s.resolving) {
         const pick = (s.resolving.pick ??= {});
         const context = pr.context as { attachmentHost?: true; scrollChoice?: true; scrollOrder?: true;
-          inspectionChoice?: true; inspectionOrder?: true } | undefined;
-        if (pick.topInspection && context?.inspectionChoice) pick.topInspection.selected = choice[0] ?? null;
+          inspectionChoice?: true; inspectionOrder?: true; copiedSpellTargets?: true } | undefined;
+        if (s.resolving.spellCopy && context?.copiedSpellTargets) s.resolving.spellCopy.targets = choice;
+        else if (pick.topInspection && context?.inspectionChoice) pick.topInspection.selected = choice[0] ?? null;
         else if (pick.topInspection && context?.inspectionOrder) pick.topInspection.order = choice;
         else if (pick.scroll && context?.scrollChoice) pick.scroll.chosen = choice[0] ?? null;
         else if (pick.scroll && context?.scrollOrder) pick.scroll.order = choice;

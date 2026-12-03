@@ -51,6 +51,8 @@ export function attackTargets(s: GameState, p: PlayerId, attacker?: number): num
       return (filter ? matches(s, controller, u, filter, src) : u === src)
         && matches(s, controller, attacker!, eff.attackProtectionFrom!, u);
     }));
+  const lock = s.players[p].attackTargetLock;
+  if (lock?.turn === s.turn) return opp.filter(uid => lock.target === uid && lock.seq === s.cards[uid].moveSeq);
   const taunt = opp.filter(u => s.cards[u].faceUp && hasStatic(s, u, 'taunt'));
   return taunt.length ? taunt : opp;
 }
@@ -95,7 +97,7 @@ export function legalAttackChoices(s: GameState, p: PlayerId, attacker: number):
     && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === extra.uid && pair.seq === s.cards[extra.uid].moveSeq)
     && !choices.includes(extra.uid)) choices.push(extra.uid);
   const extraDirect = count === base && rules.some(rule => rule.extraDirect);
-  if (!rules.some(rule => rule.forbidDirect)
+  if (s.players[p].attackTargetLock?.turn !== s.turn && !rules.some(rule => rule.forbidDirect)
     && (extraDirect ? !hasStatic(s, attacker, 'cannotAttackDirectly') : count < base && canAttackDirectly(s, p, attacker)))
     choices.push(null);
   return choices;
@@ -264,7 +266,7 @@ function advanceBattle(s: GameState): GameEvent[] {
         { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, battleComparison, amount: winner?.atk, tokenDestroyed, countersBefore,
           ...((c.token || c.owner !== c.controller) && { cardOwner: c.owner }) });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
-      events.push(...moveDestroyed(s, uid, redirect));
+      events.push(...moveDestroyed(s, uid, redirect, winner?.controller));
       if (s.cards[uid]) s.cards[uid].destroyedByBattleTurn = s.turn;
     }
     const overload = at.overloaded;

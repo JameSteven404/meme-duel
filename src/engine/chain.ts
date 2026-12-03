@@ -1,5 +1,6 @@
 import { isUnaffected } from './continuous';
 import { applyActivationRules, DECLARED_KINDS } from './activationRules';
+import { chainResolutionSteps } from './responseLinks';
 import { recordChain } from './chainRecord';
 import { collectResolvedChainTriggers } from './triggers';
 import { canActivate } from './activate';
@@ -126,6 +127,7 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
         if (declared && eff.predictOpponentKind)
           s.players[link.controller].activationGuess = { kind: declared, untilTurn: s.turn + 1 };
         if (declared && eff.blockDeclaredActivationKind) (s.players[1 - link.controller].blockedActivationKinds ??= []).push(declared);
+        if (eff.declareTargetName && link.declaredTargetName) source.sealedName = link.declaredTargetName;
         if (eff.bindTargetOnResolution || eff.negateBoundTarget) {
           const target = s.cards[link.targets[0]];
           if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid)) {
@@ -156,13 +158,18 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
         eventCard: link.eventCard, eventCards: link.eventCards, eventHost: link.eventHost, eventAmount: link.eventAmount,
         chainIndex: i, roll: r.roll };
       const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
-      for (; r.action < actions.length; r.action++) {
-        const a = actions[r.action];
+      const steps = chainResolutionSteps(s, link, ctx, actions);
+      for (; r.action < steps.length; r.action++) {
+        const { action: a, context, original, combinePrevious } = steps[r.action];
+        context.roll = ctx.roll;
         const actionEvents = !a.requiresPreviousEvent || r.previousActionEvents?.some(e => e.type === a.requiresPreviousEvent)
-          ? runAction(s, ctx, a) : [];
+          ? runAction(s, context, a) : [];
+        ctx.roll = context.roll;
         events.push(...actionEvents);
+        if (original) for (const event of actionEvents) if (event.type === 'effectDamage')
+          (link.effectDamage ??= [0, 0])[event.player] += event.amount ?? 0;
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
-        r.previousActionEvents = actionEvents;
+        r.previousActionEvents = combinePrevious ? [...r.previousActionEvents ?? [], ...actionEvents] : actionEvents;
         const spent = actionEvents.filter(event => event.type === 'counterSpent');
         if (spent.length) (r.spentByAction ??= []).push(...spent);
         r.pick = undefined;
@@ -170,6 +177,11 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
       if (eff?.setAgainAtLastResponse && r.chainRecord?.links === i + 1 && source.zone === 'stz' && source.moveSeq === link.sourceSeq) {
         source.faceUp = false;
         source.setTurn = s.turn;
+      }
+      if (r.chainRecord && link.effectDamage) {
+        const opponent = (1 - link.controller) as PlayerId;
+        const amount = link.effectDamage[opponent];
+        if (amount) (r.chainRecord.damageByOpponent ??= [0, 0])[opponent] = amount;
       }
       Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined, spentByAction: undefined });
       if (def.kind === 'trap') {

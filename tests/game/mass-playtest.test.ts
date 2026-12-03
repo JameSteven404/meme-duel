@@ -52,7 +52,7 @@ function checkState(s: GameState, initial: Record<number, CardInst>): void {
     if (zone === 'hand' || zone === 'deck') invariant(!isExtraDeckMonster(d), `${d.id} Extra Deck nằm ở ${zone}`);
     if (zone === 'extra') invariant(isExtraDeckMonster(d) || (d.pendulum && c.faceUp), `${d.id} Main Deck nằm sai ở Extra Deck`);
     if (player !== undefined) {
-      const holder = monsterZone || zone === 'stz' || zone === 'field' ? c.controller : c.owner;
+      const holder = monsterZone || zone === 'stz' || zone === 'field' || zone === 'hand' ? c.controller : c.owner;
       invariant(holder === player, `${d.id} nằm vùng ${zone} của sai người`);
     }
     if (c.overlay.length) invariant(d.monsterType === 'xyz' && monsterZone, `${d.id} giữ nguyên liệu ngoài quái Xyz trên sân`);

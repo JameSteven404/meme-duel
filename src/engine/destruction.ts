@@ -71,9 +71,11 @@ export function destructionDestination(s: GameState, uid: number, cause: Cause, 
   return rule && { source: rule.src, controller, rule: { mode: 'banished' } };
 }
 
-export function moveDestroyed(s: GameState, uid: number, match?: MatchedRule): GameEvent[] {
+export function moveDestroyed(s: GameState, uid: number, match?: MatchedRule, by?: PlayerId): GameEvent[] {
   const mode = match?.rule.mode;
   const original = s.cards[uid];
+  const hook = by === undefined ? undefined : s.players[by].attackTargetLock;
+  if (hook?.turn === s.turn && hook.target === uid && hook.seq === original.moveSeq) hook.won = true;
   const owner = original.owner, controller = original.controller, from = original.zone;
   const destination = mode === 'pendulum' ? 'stz' : mode === 'hand' || mode === 'deck' || mode === 'banished' ? mode : 'gy';
   const events = moveCard(s, uid, destination, { index: match?.pendulumSlot, faceUp: destination !== 'deck', resetFieldState: destination === 'stz' });

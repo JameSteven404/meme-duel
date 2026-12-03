@@ -72,7 +72,7 @@ function handSummonCost(def: CardDef): ActionDef | undefined {
 
 export function canHandSummon(s: GameState, p: PlayerId, uid: number): boolean {
   const c = s.cards[uid];
-  if (!c || c.zone !== 'hand' || c.owner !== p || s.turnPlayer !== p || s.prompt || s.priority !== null || s.chain.length
+  if (!c || c.zone !== 'hand' || c.controller !== p || s.turnPlayer !== p || s.prompt || s.priority !== null || s.chain.length
     || (s.phase !== 'main1' && s.phase !== 'main2')) return false;
   const def = defOf(s, uid);
   if (!def.handSummon || !openMmz(s, p).length || !canSpecialSummon(s, p, def, 'procedure', 'hand')
@@ -131,7 +131,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
       { type: 'normalSummoned', player: p, card: uid, from: c.zone },
     ], { gemini: true });
   }
-  if (!c || c.zone !== 'hand' || c.owner !== p) fail('Lá này không nằm trên tay bạn.');
+  if (!c || c.zone !== 'hand' || c.controller !== p) fail('Lá này không nằm trên tay bạn.');
   const def = s.db[c.defId];
   if (def.kind !== 'monster' || def.monsterType === 'ritual') fail(`${def.name} không thể Triệu hồi thường.`);
   if (new Set(tributes).size !== tributes.length) fail('Lá tế bị trùng.');
@@ -289,7 +289,7 @@ export function changePosition(s: GameState, p: PlayerId, uid: number): GameEven
 export function setSpellTrap(s: GameState, p: PlayerId, uid: number): GameEvent[] {
   mainPhaseOpen(s, p);
   const c = s.cards[uid];
-  if (!c || c.zone !== 'hand' || c.owner !== p) fail('Lá này không nằm trên tay bạn.');
+  if (!c || c.zone !== 'hand' || c.controller !== p) fail('Lá này không nằm trên tay bạn.');
   if ((c.settingLockedUntil ?? -1) >= s.turn) fail('Lá này không thể úp trong lượt hiện tại.');
   const def = s.db[c.defId];
   if (def.kind === 'monster') fail('Chỉ úp được lá Phép/Bẫy.');

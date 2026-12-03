@@ -1,5 +1,6 @@
 import type { ActionDef } from '../cards/schema';
 import type { GameEvent, GameState, PlayerId } from './types';
+import { PENDULUM_ZONES } from './pendulum';
 import { moveCard, openMmz } from './zones';
 import { runAction } from './effects/actions';
 import { defOf } from './effects/filter';
@@ -13,7 +14,7 @@ export function banishForReturn(s: GameState, uid: number, p: PlayerId, at: Acti
   if (zone !== 'mmz' && zone !== 'emz' && !(allowSpellTrap && (zone === 'stz' || zone === 'field'))) return [];
   const host = card.equippedTo === null ? undefined : s.cards[card.equippedTo];
   const spellTrap = zone === 'stz' || zone === 'field' ? {
-    zone, slot: s.players[controller].stz.indexOf(uid), host: host && { uid: host.uid, seq: host.moveSeq },
+    zone, slot: s.players[controller].stz.indexOf(uid), setTurn: card.setTurn, host: host && { uid: host.uid, seq: host.moveSeq },
   } as const : undefined;
   const events = [...moveCard(s, uid, 'banished', { faceUp: true }),
     { type: 'banished' as const, player: controller, card: uid, from: zone }];
@@ -33,12 +34,15 @@ export function returnBanished(s: GameState, uid: number): GameEvent[] {
   const { controller, position, faceUp, reward, spellTrap } = returning;
   if (spellTrap) {
     const pl = s.players[controller];
-    const index = pl.stz[spellTrap.slot] === null ? spellTrap.slot : pl.stz.indexOf(null);
+    const scaleOnly = !spellTrap.host && defOf(s, uid).pendulum;
+    const alternate = scaleOnly ? PENDULUM_ZONES.find(slot => pl.stz[slot] === null) : pl.stz.indexOf(null);
+    const index = pl.stz[spellTrap.slot] === null ? spellTrap.slot : alternate;
     const host = spellTrap.host && s.cards[spellTrap.host.uid];
-    if ((spellTrap.zone === 'field' ? pl.field !== null : index < 0)
+    if ((spellTrap.zone === 'field' ? pl.field !== null : index === undefined || index < 0)
       || (spellTrap.host && (!host?.faceUp || host.moveSeq !== spellTrap.host.seq))) return moveCard(s, uid, 'gy');
     const events = moveCard(s, uid, spellTrap.zone, { index, controller, faceUp });
     if (host) s.cards[uid].equippedTo = host.uid;
+    if (!faceUp && spellTrap.setTurn !== undefined) s.cards[uid].setTurn = spellTrap.setTurn;
     return [...events, { type: 'returnedFromBanish', card: uid, player: controller, from: 'banished' }];
   }
   const index = openMmz(s, controller)[0];

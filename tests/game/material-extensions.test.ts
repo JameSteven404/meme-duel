@@ -3,6 +3,8 @@ import { validateCard } from '../../src/cards/validate';
 import { currentAtk } from '../../src/engine/continuous';
 import { contactFusionOptions } from '../../src/engine/fusion';
 import { attach } from '../../src/engine/overlay';
+import { banishForReturn, returnDueBanished } from '../../src/engine/temporaryBanish';
+import { moveCard } from '../../src/engine/zones';
 import { viewFor } from '../../src/engine/view';
 import { linkOptions } from '../../src/engine/linkSummon';
 import { CARD_DB } from '../../src/game/decks';
@@ -106,6 +108,24 @@ test('cắm mắt cho đúng người điều khiển thấy quái úp đối th
   const own = uid(s, 0, 'mmz'), enemy = uid(s, 1, 'mmz');
   expect(viewFor(s, 0).cards[enemy]).toMatchObject({ defId: 'vo-tri', faceUp: false });
   expect(viewFor(s, 1).cards[own]).toEqual({ uid: own, hidden: true });
+});
+
+
+test('lá Pendulum bị loại tạm chỉ trở về một Vùng Pendulum hợp lệ', () => {
+  const scales = library.filter(c => c.pendulum && c.monsterType === 'effect').slice(0, 3);
+  const s = scenario({ db: library, turn: 2, p0: {
+    stz: [{ id: scales[0].id }], hand: [scales[1].id, scales[2].id],
+  } });
+  const prior = uid(s, 0, 'stz'), occupy = uid(s, 0, 'hand'), other = uid(s, 0, 'hand', 1);
+  banishForReturn(s, prior, 0, 'endPhase', undefined, true);
+  moveCard(s, occupy, 'stz', { index: 0, faceUp: true });
+  const blocked = structuredClone(s);
+  moveCard(blocked, other, 'stz', { index: 4, faceUp: true });
+  returnDueBanished(s, 'end');
+  returnDueBanished(blocked, 'end');
+  expect(s.players[0].stz[4]).toBe(prior);
+  expect(blocked.cards[prior].zone).toBe('gy');
+  expect(blocked.players[0].stz.slice(1, 4)).toEqual([null, null, null]);
 });
 
 test('mọi lá từ đợt nguyên liệu và phản ứng trận đấu đều nạp đúng định nghĩa', () => {

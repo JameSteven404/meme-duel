@@ -1167,7 +1167,8 @@
                     "subtype": "field"
                   }
                 ],
-                "side": "opponent"
+                "side": "opponent",
+                "faceUp": true
               }
             },
             "drawIfRestricting": true
@@ -1190,7 +1191,8 @@
                     "subtype": "field"
                   }
                 ],
-                "side": "opponent"
+                "side": "opponent",
+                "faceUp": true
               },
               "min": 0
             },
@@ -1296,7 +1298,8 @@
                     "subtype": "field"
                   }
                 ],
-                "side": "opponent"
+                "side": "opponent",
+                "faceUp": true
               },
               "min": 0
             },
@@ -1320,7 +1323,8 @@
                     "subtype": "field"
                   }
                 ],
-                "side": "opponent"
+                "side": "opponent",
+                "faceUp": true
               },
               "min": 0
             },

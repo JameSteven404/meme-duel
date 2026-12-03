@@ -1,0 +1,828 @@
+[
+  {
+    "id": "chong-rickroll",
+    "name": "Chống Rickroll",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Hiệu ứng của \"Rickroll\" (Q6) không áp dụng lên bạn. Khi đối thủ kích hoạt Bẫy Thường: gửi lá này xuống mộ để vô hiệu Bẫy đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "ignoresNamedEffects": "rickroll"
+      },
+      {
+        "type": "quick",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ],
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card",
+          "card": {
+            "subtype": "normal"
+          }
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bot-bien-che-nhao",
+    "name": "BọT bIểN cHế NhẠo",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Ngay sau khi một hiệu ứng do đối thủ kích hoạt gây sát thương cho bạn được giải quyết (không tính trả LP làm chi phí): áp dụng lại hiệu ứng đó lên chính đối thủ, tối đa 1000 sát thương (\"nhại lại\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "max": 1000
+            }
+          }
+        ],
+        "afterResolvedDamageByOpponent": true
+      }
+    ]
+  },
+  {
+    "id": "cua-may-la-cua-tao",
+    "name": "\"Của Mày Là Của Tao\"",
+    "tags": [
+      "doraemon"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500,
+    "attribute": "water",
+    "race": "Nhóm Bạn Phố",
+    "text": "Khi được triệu hồi: chiếm quyền điều khiển 1 Phép Duy trì hoặc Phép Trang bị ngửa của đối thủ (Phép Trang bị thì chuyển sang 1 quái của bạn). Không chọn được lá đang chiếm quyền điều khiển một quái.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen"
+            },
+            "transferSpell": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "stz",
+            "faceUp": true,
+            "kind": "spell",
+            "transferableSpell": true
+          }
+        },
+        "condition": {
+          "freeSpellTrapZones": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "vai-tieng-sau",
+    "name": "Vài Tiếng Sau…",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 lá trên sân có counter hoặc có thời hạn: đặt thêm 2 counter lên nó, hoặc cho nó hết hạn ngay (áp dụng như khi tới hạn).",
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Đặt thêm 2 counter",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "emz",
+                      "stz",
+                      "field"
+                    ],
+                    "hasAnyCounter": true
+                  }
+                },
+                "addCountersOfExistingType": true,
+                "count": 2
+              }
+            ]
+          },
+          {
+            "label": "Cho hết hạn ngay",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "emz",
+                      "stz",
+                      "field"
+                    ],
+                    "hasDuration": true
+                  }
+                },
+                "forceExpiration": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hieu-roi-dung-noi-nua",
+    "name": "Hiểu Rồi! Đừng Nói Nữa",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Khi kích hoạt: tuyên bố tên 1 lá đang nằm trong mộ đối thủ hoặc đang ngửa trên sân đối thủ. Khi lá này còn trên sân, đối thủ không thể kích hoạt lá có tên đó (\"khoá mõm\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "declareTargetName": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "anyOf": [
+              {
+                "zone": "gy"
+              },
+              {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uong-mieng-nuoc-di-roi-sua-tiep",
+    "name": "Uống Miếng Nước Đi Rồi Sủa Tiếp",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Lần đầu mỗi lượt đối thủ kích hoạt hiệu ứng gây sát thương: 1 quái Cà Khịa của bạn +1000 ATK tới hết lượt kế tiếp của bạn, rồi bạn bốc 1 lá (\"uống nước xong sủa tiếp\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 1000,
+            "duration": "nextOwnTurn"
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "damage"
+            ],
+            "from": "effect"
+          },
+          "firstDamageActivation": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "ca-khia"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "thoi-cho-ban-tang-xin",
+    "name": "Thôi, Cho Bần Tăng Xin",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: thay vào đó, lá đó được thêm lên tay bạn nếu bạn có lá cùng loại (Quái, Phép hoặc Bẫy) với lá đó trên sân. Không áp dụng với lá có giới hạn 1 bản/bộ hoặc lá của bộ Bị Phong Ấn.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "interceptSearch"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "search",
+              "sortTopCard",
+              "scrollDeck"
+            ],
+            "from": "effect"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nghe-noi-ma-va-ca-mo-hoi",
+    "name": "Nghe Nói Mà Vã Cả Mồ Hôi",
+    "tags": [
+      "toang"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1300,
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "text": "1 lần/lượt: khi đối thủ kích hoạt hiệu ứng gây sát thương, bạn bốc 1 lá sau khi hiệu ứng đó giải quyết.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "draw"
+          }
+        ],
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "damage"
+            ],
+            "from": "effect"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "o-ke-toi-nghe-them-di",
+    "name": "Ồ, Kể Tôi Nghe Thêm Đi",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi đối thủ kích hoạt một Phép: để nó giải quyết, rồi đối thủ chọn 1 lá trên tay đặt xuống đáy bộ (\"ồ, kể tiếp đi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "bottom"
+          }
+        ],
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        }
+      }
+    ]
+  },
+  {
+    "id": "thom-that",
+    "name": "Thơm Thật! 真香",
+    "tags": [
+      "dau-do"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 Phép Thường trong mộ đối thủ, trừ lá có giới hạn 1 bản/bộ: áp dụng hiệu ứng của nó như thể bạn vừa kích hoạt, rồi loại bỏ lá đó (\"thề không ăn, ăn rồi thì… thơm thật\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen"
+            },
+            "copyNormalSpell": true
+          }
+        ],
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "gy",
+            "kind": "spell",
+            "subtype": "normal",
+            "limitAtLeast": 2,
+            "copyableNormalSpell": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "than-thiep-lam-khong-duoc-a",
+    "name": "Thần Thiếp Làm Không Được A! 臣妾做不到啊",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt hiệu ứng buộc bạn bỏ bài, gửi bài từ bộ xuống mộ, hoặc mất LP: hiệu ứng đó cũng áp dụng lên chính đối thủ (\"thần thiếp không làm được thì nương nương làm cùng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "mirror"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "discard",
+              "mill",
+              "loseLP",
+              "damage"
+            ],
+            "from": "effect",
+            "affectsResponder": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "elite",
+    "name": "Elite",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 3,
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "(1 lần/lượt): khi lá này bị chọn làm mục tiêu tấn công hoặc mục tiêu của hiệu ứng, chuyển mục tiêu sang 1 quái VTuber khác của bạn (\"Tứ Thiên Vương của Miko\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "redirectAttack",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ],
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "useGroup": "tu-thien-vuong",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "vtuber",
+            "notSelf": true
+          }
+        }
+      },
+      {
+        "type": "quick",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "redirectTarget"
+          }
+        ],
+        "when": {
+          "event": "targetedByEffect",
+          "by": "opponent",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "useGroup": "tu-thien-vuong",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "vtuber",
+            "notSelf": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-da-hoi-han-khi-dung-instagram",
+    "name": "Tôi Đã Hối Hận Khi Dùng Instagram",
+    "tags": [
+      "reels"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi một quái Reels của bạn bị phá: đặt nó lên đỉnh bộ của bạn thay vì gửi xuống mộ, rồi Lướt 1.",
+    "destructionOffer": {
+      "target": {
+        "tag": "reels",
+        "zone": "mmz"
+      },
+      "deckTop": true
+    },
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "unavailableNormally": true
+      },
+      {
+        "type": "trigger",
+        "from": "gy",
+        "when": {
+          "event": "returnedToDeck",
+          "by": "self",
+          "source": {
+            "self": true
+          },
+          "destructionReplacement": true
+        },
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nghe-loi-tho-kiep-nay-coi-nhu-bo",
+    "name": "Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ",
+    "tags": [
+      "truyen-tranh",
+      "cau-che"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt một hiệu ứng chọn quái của bạn làm mục tiêu: hiệu ứng vẫn giải quyết, nhưng đối thủ cũng phải chọn 1 quái của chính họ chịu cùng hiệu ứng đó (\"nghe lời thỏ thì coi như bỏ\"). Đặt 1 Like.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "echo"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "kind": "spell",
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "like",
+            "count": 1
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "noi-lai-xem-nao",
+    "name": "Nói Lại Xem Nào",
+    "tags": [
+      "truyen-tranh",
+      "cau-che"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt một Phép hoặc Bẫy: để nó giải quyết, sau đó trả lá đó về tay chủ thay vì gửi xuống mộ, và tới hết lượt kế tiếp đối thủ không thể kích hoạt lá cùng tên (\"nói lại đi\"). Đặt 1 Like.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "respondedLink": "return"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "kind": "spell",
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "like",
+            "count": 1
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "activation": "card",
+          "card": {
+            "anyOf": [
+              {
+                "kind": "spell"
+              },
+              {
+                "kind": "trap"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tho-bay-mau-va-en-xanh",
+    "name": "Thỏ Bảy Màu Và Én Xanh",
+    "tags": [
+      "truyen-tranh",
+      "tho-bay-mau"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2300,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "\"Thỏ Bảy Màu\" + \"Én Quên Não\". 1 lần/lượt, khi đối thủ kích hoạt hiệu ứng: bạn có thể kích hoạt 1 Bẫy cau-che từ tay (\"đối đáp sticker\"). Khi bị phá: thêm 1 trong 2 nguyên liệu từ mộ lên tay.",
+    "fusionMaterials": [
+      {
+        "id": "tho-bay-mau"
+      },
+      {
+        "id": "en-quen-nao"
+      }
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "actions": [],
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "handResponseOnActivation": {
+          "kind": "trap",
+          "tag": "cau-che"
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "anyOf": [
+                  {
+                    "id": "tho-bay-mau"
+                  },
+                  {
+                    "id": "en-quen-nao"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chiec-xe-nay-se-khong-bay-di-dau-ca",
+    "name": "Chiếc Xe Này Sẽ Không Bay Đi Đâu Cả",
+    "tags": [
+      "ai-tech"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "Khi được triệu hồi: thêm \"Hãy Dừng Những Cái Meme Xe Tesla Này Lại!\" (ACN20) hoặc \"Jensen Huang Thực Sự Có Con Card Khỏe Nhất Hành Tinh\" (ACN22) từ bộ lên tay. Liên kết AI & Công Nghệ × ACN.",
+    "linkedTags": [
+      "acn"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "anyOf": [
+                  {
+                    "id": "hay-dung-nhung-cai-meme-xe-tesla-nay-lai"
+                  },
+                  {
+                    "id": "jensen-huang-thuc-su-co-con-card-khoe-nhat-hanh-tinh"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keo-truot-roi",
+    "name": "Kéo Trượt Rồi",
+    "tags": [
+      "lol"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600,
+    "attribute": "dark",
+    "race": "Tướng",
+    "text": "Blitzcrank. 1 lần/lượt: chọn 1 quái của đối thủ. Tới hết lượt, quái của bạn chỉ được tấn công quái đó, và nó không thể kích hoạt hiệu ứng (\"kéo trúng\"). Nếu lượt đó bạn không phá được quái đó: lá này đổi sang thế thủ (\"kéo trượt\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "lockAttacksToTarget": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "co-oi-cho-em-chep-kip",
+    "name": "Cô Ơi Cho Em Chép Kịp",
+    "tags": [
+      "sinh-vien"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Khi đối thủ kích hoạt Phép: bạn được kích hoạt ngay 1 Phép Nhanh Sinh Viên từ tay trong cùng chuỗi (\"chép theo\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "handResponseOnActivation": {
+          "kind": "spell",
+          "tag": "sinh-vien"
+        }
+      }
+    ]
+  }
+]

@@ -47,7 +47,7 @@ export interface CardDef {
   distinctName?: string;
   linkedTags?: string[];
   neverTags?: string[];
-  destructionOffer?: { target: Filter; send?: Filter; draw?: number; heal?: number };
+  destructionOffer?: { target: Filter; send?: Filter; draw?: number; heal?: number; deckTop?: true };
   additionalNameWith?: { name: string; controllerHas: string };
   affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
   cannotBeLinkMaterialFor?: Filter;
@@ -208,6 +208,10 @@ export interface EffectDef {
   setAgainAtLastResponse?: true;
   bindTargetOnResolution?: true;
   contactBorrowBound?: string;
+  declareTargetName?: true;
+  ignoresNamedEffects?: string;
+  afterResolvedDamageByOpponent?: true;
+  handResponseOnActivation?: { kind: 'trap' | 'spell'; tag: string };
   negateBoundTarget?: true;
   protectedFromOpponentActions?: ActionType[];
   immuneToSources?: Filter;
@@ -289,6 +293,8 @@ export interface EventPattern {
   winnerBelowLoser?: 'level' | 'originalAtk';
   cry?: true;
   counterReachedZero?: true;
+  firstDamageActivation?: true;
+  destructionReplacement?: true;
   /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
   tokenDestroyed?: true;
@@ -356,6 +362,11 @@ export interface Filter {
   attackRole?: 'attacker' | 'defender';
   attacksThisTurnExactly?: number;
   activatedEffectThisTurn?: true;
+  transferableSpell?: true;
+  copyableNormalSpell?: true;
+  hasCountersOrDuration?: true;
+  hasDuration?: true;
+  hasAnyCounter?: true;
   equippedWithSpell?: boolean;
   battlePartner?: Filter;
   battlePartnerAtkAbove?: true;
@@ -549,6 +560,14 @@ export type ActionDef = {
   destroyEquipment?: true;
   chooseUnitPerTarget?: true;
   drawIfRestricting?: true;
+  respondedLink?: 'draw' | 'bottom' | 'return' | 'mirror' | 'echo' | 'interceptSearch' | 'redirectTarget';
+  returnLinkedSource?: true;
+  copyNormalSpell?: true;
+  forceExpiration?: true;
+  addCountersOfExistingType?: true;
+  lockAttacksToTarget?: true;
+  toDeckBottom?: true;
+  transferSpell?: true;
   chooseAtkUpToDouble?: true;
   lockName?: true;
   banishHandUntilEnd?: true;
