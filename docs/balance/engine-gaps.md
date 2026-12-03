@@ -378,3 +378,14 @@ Tiền nằm trên Dust 2 và quái Link CS, trần 10 trên toàn sân. Global 
 | MC22 Obby | Hỏi đối thủ trả LP ở cửa sổ tấn công, nếu họ từ chối thì vô hiệu đúng đòn đó. |
 
 Bàn Chế Tạo giữ tối đa 10 Khoáng. Tổ hợp Dung hợp có thể dùng ít hơn một lá nếu trả 3 Khoáng. Wither cần đủ bốn quái thực, có Lửa hoặc Bóng tối, và loại Token cùng Noob Vàng. Gà Dung Nham mang Lửa theo dòng combo đã ghi.
+
+
+### 32 · Khối · Ngày và đêm (23/26 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| MN9 Rơi Vào Lava Mất Hết Đồ | Giữ danh sách các Trang bị gắn vào đúng quái tấn công trước khi phá quái, rồi loại bỏ các lá đó khỏi mộ. |
+| MN16 2b2t — Server Không Luật Lệ | Hỏi người đang có Standby Phase chọn phá lá của mình hay mất LP, gồm cả lượt đối thủ của người điều khiển. |
+| MN17 Mạch Redstone | Giải quyết hiệu ứng Phép Duy trì sau khi chính nguồn đã rời sân để trả chi phí. |
+
+Dùng chung Token Khối Đất và Bàn Chế Tạo của 27. Thay phiên Ban Ngày và Ban Đêm bằng cách đặt ngửa, nên lượt đổi tự động không tính là kích hoạt lá Phép.
