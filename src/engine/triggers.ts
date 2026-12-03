@@ -29,7 +29,10 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
         if (!hit) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
-        if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
+        if (eff.from !== undefined) {
+          const zones = Array.isArray(eff.from) ? eff.from : [eff.from];
+          if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
+        } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         if (s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return; // một lần cho mỗi bước
         const optional = eff.type === 'trigger' && !!eff.optional;
         if (optional && eff.timing !== 'if' && i < lastEventIndex) {
@@ -48,6 +51,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
+  if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))
     && !(eff.oncePerDuel && s.players[t.controller].usedOncePerDuel?.includes(`${def.id}:${t.effectIndex}`))
     && evalCondition(s, t.controller, eff.condition, t.uid, undefined, t.eventCards) && modeOptions(s, t.controller, t.uid, eff, t.eventCards).length > 0;
