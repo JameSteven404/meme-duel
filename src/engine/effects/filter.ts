@@ -56,6 +56,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.notMonsterType !== undefined && d.monsterType === f.notMonsterType) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
+  if (f.pendulumSummoned !== undefined && (c.pendulumSummonedTurn !== null) !== f.pendulumSummoned) return false;
   if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
@@ -86,9 +87,11 @@ export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: 
 
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */
-export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number, forSummon = false): number[] {
+export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number, forSummon = false, forCost = false): number[] {
   return Object.values(s.cards)
-    .filter(c => matches(s, viewer, c.uid, f, sourceUid) && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent'))
+    .filter(c => matches(s, viewer, c.uid, f, sourceUid)
+      && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted')
+      && !(c.controller !== viewer && hasStatic(s, c.uid, 'cannotBeTargetedByOpponent'))))
       && !(forSummon && nomiLocked(s, c.uid)))
     .map(c => c.uid);
 }

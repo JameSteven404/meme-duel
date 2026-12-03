@@ -18,6 +18,7 @@ const EVENTS: Record<GameEventType, 1> = {
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
   linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
   returnedFromBanish: 1, positionChanged: 1,
+  returnedToDeck: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
@@ -25,6 +26,7 @@ const ACTIONS: Record<ActionType, 1> = {
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
   revealHand: 1, addCounter: 1, removeCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
   attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1, banishTemporary: 1, returnBanishedNow: 1,
+  sortTopCard: 1, putOnTop: 1, clearCounters: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
@@ -32,6 +34,7 @@ const STATICS: Record<StaticDef, 1> = {
   cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
   oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
   extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1, cannotBeAttackTarget: 1,
+  cannotBeDestroyedByOpponentEffect: 1, cannotBeTargeted: 1, cannotChangePosition: 1, cannotAttackDirectly: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
@@ -131,6 +134,8 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     }
   }
   if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
+  if (c.cannotBeLinkMaterial !== undefined && (c.kind !== 'monster' || c.cannotBeLinkMaterial !== true))
+    err('cannotBeLinkMaterial', 'chỉ nhận true trên quái');
   if (c.ritualAlternativeSpells !== undefined && (c.monsterType !== 'ritual' || !Array.isArray(c.ritualAlternativeSpells)
     || !c.ritualAlternativeSpells.every(x => typeof x === 'string' && x))) err('ritualAlternativeSpells', 'cần các id Phép cho quái Ritual');
   if (c.ritualCreditsOnly !== undefined && (c.monsterType !== 'ritual' || c.ritualCreditsOnly !== true))
@@ -227,6 +232,11 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
       if (w.host !== undefined) checkFilter(w.host, `${p}.when.host`, err);
+      if (w.cardCount !== undefined) checkCountRange(w.cardCount, `${p}.when.cardCount`, err);
+      if (w.minCountersBefore !== undefined) {
+        const x = w.minCountersBefore;
+        if (!isObj(x) || !isCounter(x.name) || !isStat(x.min)) err(`${p}.when.minCountersBefore`, 'cần tên và số counter');
+      }
       if (w.targets !== undefined) checkFilter(w.targets, `${p}.when.targets`, err);
       if (w.from !== undefined && !(Array.isArray(w.from) ? w.from : [w.from]).every(z => inSet(ZONES, z)))
         err(`${p}.when.from`, 'vùng lạ');
@@ -275,13 +285,16 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.damageOnDestroy !== undefined && (x.type !== 'destroy' || typeof x.damageOnDestroy !== 'number'
       || !Number.isFinite(x.damageOnDestroy) || x.damageOnDestroy < 0))
       err(`${q}.damageOnDestroy`, 'cần hệ số không âm cho destroy');
-    if (x.duration !== undefined && x.duration !== 'turn' && x.duration !== 'battle' && x.duration !== 'permanent') err(`${q}.duration`, 'không hợp lệ');
+    if (x.duration !== undefined && !['turn', 'battle', 'permanent', 'nextTurn', 'nextOpponentTurn'].includes(x.duration as string))
+      err(`${q}.duration`, 'không hợp lệ');
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
     if (x.static !== undefined && !inSet(STATICS, x.static)) err(`${q}.static`, `static lạ: ${String(x.static)}`);
     if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
     if (x.type === 'coinFlip' && x.count === 0) err(`${q}.count`, 'phải tung ít nhất một đồng xu');
+    if (x.topFilter !== undefined || x.type === 'sortTopCard') checkFilter(x.topFilter, `${q}.topFilter`, err);
+    if (x.topMiss !== undefined && x.topMiss !== 'gy' && x.topMiss !== 'bottom') err(`${q}.topMiss`, 'phải là gy hoặc bottom');
     if ((x.type === 'banishTemporary' || x.returnAt !== undefined) && x.returnAt !== 'endPhase' && x.returnAt !== 'nextStandbyOpponent')
       err(`${q}.returnAt`, 'cần hạn trở về hợp lệ');
     if (x.counter !== undefined && !isCounter(x.counter)) err(`${q}.counter`, 'phải là tên counter kebab-case');
@@ -328,6 +341,16 @@ function checkActions(list: unknown, p: string, err: Err) {
       else {
         if (t.tuner !== undefined && typeof t.tuner !== 'boolean') err(`${q}.token.tuner`, 'phải là boolean');
         if (t.tags !== undefined && (!Array.isArray(t.tags) || !t.tags.every(v => typeof v === 'string'))) err(`${q}.token.tags`, 'phải là mảng chuỗi');
+        if (t.id !== undefined && !isCounter(t.id)) err(`${q}.token.id`, 'phải là kebab-case');
+        if (t.limitOnField !== undefined && (!isCounter(t.id) || !isStat(t.limitOnField) || t.limitOnField === 0))
+          err(`${q}.token.limitOnField`, 'phải có id và giới hạn nguyên dương');
+        if (t.cannotBeLinkMaterial !== undefined && t.cannotBeLinkMaterial !== true) err(`${q}.token.cannotBeLinkMaterial`, 'phải là true');
+        for (const k of ['attribute', 'race'] as const)
+          if (t[k] !== undefined && typeof t[k] !== 'string') err(`${q}.token.${k}`, 'phải là chuỗi');
+        if (t.effects !== undefined) {
+          if (!Array.isArray(t.effects)) err(`${q}.token.effects`, 'phải là mảng');
+          else t.effects.forEach((e, j) => checkEffect(e, `${q}.token.effects[${j}]`, err));
+        }
       }
     }
   });
@@ -345,12 +368,19 @@ function checkTarget(t: unknown, p: string, err: Err) {
 
 const isCounter = (name: unknown) => typeof name === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name);
 
+function checkCountRange(x: unknown, p: string, err: Err): void {
+  if (!isObj(x) || !isStat(x.min) || (x.max !== undefined && (!isStat(x.max) || Number(x.max) < Number(x.min))))
+    err(p, 'cần số nguyên min và max ≥ min nếu có');
+}
+
 function checkAmount(a: unknown, p: string, err: Err) {
   if (isNum(a)) return;
   if (!isObj(a) || !inSet(PERS, a.per) || !isNum(a.value)) return err(p, 'phải là số hoặc { per, value }');
   if (a.counter !== undefined && !isCounter(a.counter)) err(`${p}.counter`, 'phải là tên counter kebab-case');
   if (a.groupSize !== undefined && (!isStat(a.groupSize) || a.groupSize === 0)) err(`${p}.groupSize`, 'phải là số nguyên ≥ 1');
   if (a.max !== undefined && !isStat(a.max)) err(`${p}.max`, 'phải là số nguyên ≥ 0');
+  if (a.min !== undefined && (!isNum(a.min) || (a.max !== undefined && Number(a.min) > Number(a.max))))
+    err(`${p}.min`, 'phải là số ≤ max nếu có');
   if (a.filter !== undefined) checkFilter(a.filter, `${p}.filter`, err);
   if (a.per === 'matchingCards' && a.filter === undefined) err(`${p}.filter`, 'cần bộ lọc cho matchingCards');
   if (a.distinctNames !== undefined && typeof a.distinctNames !== 'boolean') err(`${p}.distinctNames`, 'phải là boolean');
@@ -360,6 +390,7 @@ function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
   if (f.ritualSummonedThisTurn !== undefined && typeof f.ritualSummonedThisTurn !== 'boolean') err(`${p}.ritualSummonedThisTurn`, 'phải là boolean');
+  if (f.pendulumSummoned !== undefined && typeof f.pendulumSummoned !== 'boolean') err(`${p}.pendulumSummoned`, 'phải là boolean');
   if (f.subtype !== undefined && !inSet(SPELL_SUBS, f.subtype) && !inSet(TRAP_SUBS, f.subtype)) err(`${p}.subtype`, 'không hợp lệ');
   if (f.anyOf !== undefined) {
     if (!Array.isArray(f.anyOf) || !f.anyOf.length) err(`${p}.anyOf`, 'cần ít nhất một bộ lọc');
@@ -411,11 +442,18 @@ function checkCondition(c: unknown, p: string, err: Err) {
   if (c.roll !== undefined && !(Array.isArray(c.roll) && c.roll.every(isStat))) err(`${p}.roll`, 'phải là mảng số');
   if (isObj(c.control) && c.control.max !== undefined && (!isStat(c.control.max) || Number(c.control.max) < Number(c.control.min)))
     err(`${p}.control.max`, 'phải là số nguyên ≥ min');
+  if (isObj(c.control) && c.control.distinctNames !== undefined && c.control.distinctNames !== true)
+    err(`${p}.control.distinctNames`, 'phải là true');
+  if (c.lpHigherThanOpponent !== undefined && c.lpHigherThanOpponent !== true) err(`${p}.lpHigherThanOpponent`, 'phải là true');
   if (c.turnPlayer !== undefined && c.turnPlayer !== 'self' && c.turnPlayer !== 'opponent') err(`${p}.turnPlayer`, 'không hợp lệ');
   if (c.phase !== undefined && !['draw', 'standby', 'main1', 'battle', 'main2', 'end'].includes(c.phase as string)) err(`${p}.phase`, 'không hợp lệ');
   if (c.minCounters !== undefined) {
     const x = c.minCounters;
     if (!isObj(x) || !isCounter(x.name) || !isStat(x.min)) err(`${p}.minCounters`, 'cần tên counter và số nguyên ≥ 0');
-    else if (x.filter !== undefined) checkFilter(x.filter, `${p}.minCounters.filter`, err);
+    else {
+      checkCountRange(x, `${p}.minCounters`, err);
+      if (x.filter !== undefined) checkFilter(x.filter, `${p}.minCounters.filter`, err);
+    }
   }
+  if (c.eventCardCount !== undefined) checkCountRange(c.eventCardCount, `${p}.eventCardCount`, err);
 }

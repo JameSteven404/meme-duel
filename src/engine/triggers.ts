@@ -49,7 +49,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))
-    && evalCondition(s, t.controller, eff.condition, t.uid) && modeOptions(s, t.controller, t.uid, eff, t.eventCards).length > 0;
+    && evalCondition(s, t.controller, eff.condition, t.uid, undefined, t.eventCards) && modeOptions(s, t.controller, t.uid, eff, t.eventCards).length > 0;
 }
 
 /** Đặt trigger lên chain: trả cost, thêm link rồi hỏi mode/mục tiêu. */

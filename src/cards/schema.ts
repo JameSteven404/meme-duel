@@ -58,6 +58,7 @@ export interface CardDef {
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
   pendulumScale?: number;
   pendulumEffects?: EffectDef[];
+  cannotBeLinkMaterial?: true;
   /** Quái Link: không có level/def, số mũi tên bằng linkRating. */
   linkRating?: number;
   linkArrows?: LinkArrow[];
@@ -99,7 +100,8 @@ export type GameEventType =
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
-  | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced';
+  | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
+  | 'returnedToDeck';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -117,6 +119,8 @@ export interface EventPattern {
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
   host?: Filter;
+  cardCount?: { min: number; max?: number };
+  minCountersBefore?: { name: string; min: number };
   from?: Zone | Zone[];
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
   targets?: Filter;
@@ -157,6 +161,7 @@ export interface Filter {
   notMonsterType?: MonsterType;
   /** Được Triệu hồi Pendulum trong lượt này. */
   pendulumSummonedThisTurn?: boolean;
+  pendulumSummoned?: boolean;
   summonedThisTurn?: true;
   ritualSummonedThisTurn?: boolean;
 }
@@ -184,6 +189,7 @@ export type Amount =
       counter?: string;
       groupSize?: number;
       max?: number;
+      min?: number;
       filter?: Filter;
       distinctNames?: boolean;
     };
@@ -196,6 +202,7 @@ export type ActionType =
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
+  | 'sortTopCard' | 'putOnTop' | 'clearCounters'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -210,9 +217,12 @@ export type ActionDef = {
   stat?: 'atk' | 'def';
   /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
-  duration?: 'turn' | 'battle' | 'permanent';
+  duration?: 'turn' | 'battle' | 'nextTurn' | 'nextOpponentTurn' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
-  token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[] };
+  token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[];
+    id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true };
+  topFilter?: Filter;
+  topMiss?: 'gy' | 'bottom';
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -236,11 +246,12 @@ export type ActionDef = {
 
 export interface Condition {
   lpLowerThanOpponent?: boolean;
+  lpHigherThanOpponent?: true;
   lpAtLeastOpponent?: true;
   lpAtMost?: number;
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
-  control?: { filter: Filter; min: number; max?: number };
+  control?: { filter: Filter; min: number; max?: number; distinctNames?: true };
   controlNone?: Filter;
   allOf?: Condition[];
   anyOf?: Condition[];
@@ -254,7 +265,8 @@ export interface Condition {
   roll?: number[];
   turnPlayer?: 'self' | 'opponent';
   phase?: 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
-  minCounters?: { name: string; min: number; filter?: Filter };
+  minCounters?: { name: string; min: number; max?: number; filter?: Filter };
+  eventCardCount?: { min: number; max?: number };
   /** Đúng khi một trong các nguyên liệu đã dùng để triệu hồi lá mang hiệu ứng khớp filter. */
   materialsInclude?: Filter;
 }
@@ -268,7 +280,8 @@ export type StaticDef =
   | 'fusionSubstitute'
   /** extraPendulumSummon: thêm 1 lần Triệu hồi Pendulum mỗi lượt. rightScaleIs7: Thang của lá này tính là 7 khi ở Vùng Pendulum phải.
    *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
-  | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget';
+  | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget'
+  | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

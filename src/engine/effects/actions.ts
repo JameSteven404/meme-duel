@@ -9,7 +9,7 @@ import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
-import { drawCards, eventOrigin, isExtraDeckMonster, moveCard, openMmz } from '../zones';
+import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { countersOn, removeCounters, replaceDestruction, setCounters } from './counters';
@@ -83,7 +83,7 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
-  if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll)) return [];
+  if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll, ctx.eventCards)) return [];
   const spec = a.target;
   if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
     const targets = s.resolving.pick?.targets;
@@ -103,6 +103,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     ctx = { ...ctx, targets, targetSeqs: seqsOf(s, targets) };
   }
   const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
+  const untilTurn = a.duration === 'nextTurn' ? s.turn + 1
+    : a.duration === 'nextOpponentTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 1 : 2)
+      : a.duration === 'turn' || a.duration === 'battle' ? s.turn : null;
   // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
   const targets = resolveTargets(s, ctx, a).filter(u => ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source));
   const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
@@ -147,6 +150,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'self'))
         for (const u of s.players[p].deck.slice(0, amount())) events.push(...moveCard(s, u, 'gy'));
       break;
+    case 'sortTopCard': {
+      const deck = s.players[ctx.controller].deck;
+      const u = deck[0];
+      if (u === undefined) break;
+      s.log.push(`${who(ctx.controller)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
+      if (matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source)) events.push(...moveCard(s, u, 'hand'));
+      else if (a.topMiss === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
+      else events.push(...moveCard(s, u, 'gy'));
+      break;
+    }
+    case 'putOnTop':
+      for (const u of targets) events.push(...moveCard(s, u, 'deck'));
+      break;
     case 'discard': {
       const players = sides(ctx, a.side, 'self');
       const discards = s.resolving?.pick?.discards;
@@ -170,8 +186,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'destroy':
       for (const u of onField) {
-        if ((!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) || replaceDestruction(s, u)) continue;
         const c = s.cards[u];
+        const protectedByEffect = !ctx.isCost && (hasStatic(s, u, 'cannotBeDestroyedByEffect')
+          || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
+        if (protectedByEffect || replaceDestruction(s, u)) continue;
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
           ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
         events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u) });
@@ -184,7 +202,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of targets) if (s.cards[u].zone !== 'gy') events.push(...moveCard(s, u, 'gy'));
       break;
     case 'banish':
-      for (const u of targets) if (s.cards[u].zone !== 'banished') events.push(...moveCard(s, u, 'banished', { faceUp: true }));
+      for (const u of targets) {
+        const { zone: from, controller } = s.cards[u];
+        if (from === 'banished') continue;
+        events.push(...moveCard(s, u, 'banished', { faceUp: true }));
+        if (s.cards[u]?.zone === 'banished') events.push({ type: 'banished', player: controller, card: u, from });
+      }
       break;
     case 'banishTemporary':
       for (const u of targets) events.push(...banishForReturn(s, u, ctx.controller, a.returnAt));
@@ -198,8 +221,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of targets) {
         const d = defOf(s, u);
         const to: Zone = isExtraDeckMonster(d) ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
-        if (to === 'deck') shuffled.add(s.cards[u].owner);
+        const { owner, zone: from } = s.cards[u];
         events.push(...moveCard(s, u, to));
+        if (to === 'deck' && s.cards[u]?.zone === 'deck') {
+          shuffled.add(owner);
+          events.push({ type: 'returnedToDeck', player: owner, card: u, from });
+        }
       }
       shuffled.forEach(p => shuffleDeck(s, p));
       break;
@@ -236,11 +263,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'summonToken': {
       if (!a.token) break;
       const t = a.token;
-      const def: CardDef = { id: 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def,
-        tuner: t.tuner, tags: [...(t.tags ?? [])], effects: [] };
+      const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def,
+        tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
+        effects: t.effects ?? [], cannotBeLinkMaterial: t.cannotBeLinkMaterial };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
-        for (let k = 0; k < (a.count ?? 1) && openMmz(s, p).length; k++) {
+        const controlled = t.limitOnField === undefined ? 0
+          : monstersOf(s, p).filter(u => s.cards[u].token && defOf(s, u).id === def.id).length;
+        const count = Math.min(a.count ?? 1, (t.limitOnField ?? Infinity) - controlled);
+        for (let k = 0; k < count && openMmz(s, p).length; k++) {
           const u = newCard(s, 'token', p, 'mmz', true);
           Object.assign(s.cards[u], { token: true, tokenDef: def, position: a.position ?? 'atk', summonedTurn: s.turn });
           pl.mmz[openMmz(s, p)[0]] = u;
@@ -261,7 +292,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         else if (c.zone === 'mmz' && openMmz(s, ctx.controller).length)
           events.push(...moveCard(s, u, 'mmz', { controller: ctx.controller, faceUp: c.faceUp, position: c.position }));
         else continue;
-        c.controlUntil = a.duration === 'turn' ? { turn: s.turn, to: prev } : null;
+        c.controlUntil = untilTurn === null ? null : { turn: untilTurn, to: prev };
         s.log.push(`${who(ctx.controller)} chiếm quyền điều khiển ${defOf(s, u).name}.`);
       }
       break;
@@ -271,7 +302,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       for (const u of onField)
         s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode,
-          untilTurn: a.duration === 'turn' || a.duration === 'battle' ? s.turn : null, source: ctx.source,
+          untilTurn, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }) });
       break;
     }
@@ -280,7 +311,6 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) {
         if (defOf(s, u).monsterType === 'link') continue; // quái Link không có DEF, không hoán đổi được
         const [atk, def] = [setStatValue(s, u, 'atk'), setStatValue(s, u, 'def')];
-        const untilTurn = a.duration === 'turn' ? s.turn : null;
         s.cards[u].mods.push({ stat: 'atk', value: def, mode: 'set', untilTurn, source: ctx.source },
           { stat: 'def', value: atk, mode: 'set', untilTurn, source: ctx.source });
       }
@@ -288,7 +318,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'changePosition':
       for (const u of onField) {
         const c = s.cards[u];
-        if ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).monsterType === 'link') continue;
+        if ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).monsterType === 'link' || hasStatic(s, u, 'cannotChangePosition')) continue;
         const before = c.position;
         c.position = a.position ?? (c.position === 'atk' ? 'def' : 'atk');
         if (before !== c.position) events.push({ type: 'positionChanged', card: u, player: c.controller, from: c.zone });
@@ -302,7 +332,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
       for (const u of onField)
         if (a.static && (!a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source)))
-          (s.cards[u].grants ??= []).push({ k: a.static, untilTurn: a.duration === 'turn' ? s.turn : null });
+          (s.cards[u].grants ??= []).push({ k: a.static, untilTurn });
       break;
     case 'addCounter': {
       const holders = a.target ? onField : [ctx.source];
@@ -321,6 +351,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'removeCounter':
       removeCounters(s, ctx.controller, ctx.source, a);
       break;
+    case 'clearCounters':
+      for (const u of a.target ? onField : [ctx.source])
+        if (s.cards[u]?.faceUp && FIELD.includes(s.cards[u].zone)) setCounters(s.cards[u], 0, a.counter);
+      break;
     case 'negate': {
       // Chỉ đánh dấu; chain bỏ qua link bị vô hiệu, finishSummon (summon.ts) bỏ việc triệu hồi bị vô hiệu.
       const links = !a.target || a.target.select === 'chainLink'
@@ -333,7 +367,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'negateEffect':
-      for (const u of onField) s.cards[u].negatedUntilTurn = a.duration === 'turn' ? s.turn : Number.MAX_SAFE_INTEGER;
+      for (const u of onField) s.cards[u].negatedUntilTurn = untilTurn ?? Number.MAX_SAFE_INTEGER;
       break;
     case 'negateAttack':
       if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {

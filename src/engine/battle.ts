@@ -32,6 +32,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
   if (c.attacksThisTurn > 0) fail(`${name(s, attacker)} đã tấn công lượt này.`);
   if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
+  if (target === null && hasStatic(s, attacker, 'cannotAttackDirectly')) fail(`${name(s, attacker)} không thể tấn công trực tiếp.`);
   const opp = (1 - p) as PlayerId;
   if (target === null ? monsters(s, opp).length > 0 : !attackTargets(s, p).includes(target))
     fail(target === null ? 'Đối thủ còn quái, không thể tấn công trực tiếp.' : 'Mục tiêu tấn công không hợp lệ.');
@@ -106,7 +107,7 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (s.battleStep === 'battle') {
     const gone = at.target !== null && !onField(s, at.target, opp);
     if (gone || monsters(s, opp).length !== at.defenders) {
-      const direct = monsters(s, opp).length === 0 ? [REPLAY_DIRECT] : [];
+      const direct = monsters(s, opp).length === 0 && !hasStatic(s, at.attacker, 'cannotAttackDirectly') ? [REPLAY_DIRECT] : [];
       s.prompt = { id: s.nextUid++, player: tp, kind: 'replay', options: [...attackTargets(s, tp), ...direct, REPLAY_CANCEL], min: 1, max: 1 };
       s.log.push('Số quái của đối thủ thay đổi: chọn lại mục tiêu.');
       return [];

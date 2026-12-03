@@ -27,7 +27,7 @@ const tagsDistinct = (s: GameState, set: number[]): boolean => {
  * ít nhất một lá khớp include, thoả distinctTags, tổng bằng đúng Link Rating, và còn ô sau khi nguyên liệu rời sân.
  */
 export function linkOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp);
+  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const lm = def.linkMaterials;
@@ -70,9 +70,11 @@ export function linkStep(s: GameState): GameEvent[] {
     x.events = [];
     for (const u of x.materials) {
       const owner = s.cards[u].owner;
+      const countersBefore = s.cards[u].namedCounters;
       // Pendulum ngửa vào Extra Deck (moveCard tự đổi), không phát sentToGrave.
       x.events.push(...moveCard(s, u, 'gy').map(e => (e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e)),
-        { type: 'usedAsMaterial', player: owner, card: u, materialFor: 'link', host: m });
+        { type: 'usedAsMaterial', player: owner, card: u, materialFor: 'link', host: m,
+          ...(countersBefore && { countersBefore: { ...countersBefore } }) });
     }
     s.log.push(`Người chơi ${p + 1} dùng ${x.materials.length} nguyên liệu Link.`);
     const zones = extraZones(s, p, { arrowsOnly: true });

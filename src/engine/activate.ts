@@ -40,6 +40,14 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.host && (e.host === undefined || !matches(s, p, e.host, w.host, uid))) return false;
+  if (w.cardCount) {
+    const n = cardsInEvent(e)?.length ?? 0;
+    if (n < w.cardCount.min || n > (w.cardCount.max ?? Infinity)) return false;
+  }
+  if (w.minCountersBefore) {
+    const { name, min } = w.minCountersBefore;
+    if (!e.countersBefore || !Object.hasOwn(e.countersBefore, name) || e.countersBefore[name] < min) return false;
+  }
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
   if (w.targets) {
     const link = s.chain.at(-1);
@@ -91,9 +99,9 @@ export const costNeedsPrompt = (s: GameState, uid: number, eff: EffectDef): bool
   !!costSpec(eff) || detachChoice(s, uid, eff) !== undefined;
 
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
-function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false, eventCards?: number[]): number[] {
+function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false, eventCards?: number[], forCost = false): number[] {
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
-  return candidates(s, p, t.filter ?? {}, uid, forSummon)
+  return candidates(s, p, t.filter ?? {}, uid, forSummon, forCost)
     .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u)));
 }
 
@@ -101,7 +109,7 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon =
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
-  if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
+  if (cost && pool(s, p, uid, cost, false, undefined, true).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     const t = targetSpec(eff, m, defOf(s, uid));
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
@@ -112,6 +120,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
+    if (first?.type === 'sortTopCard' && !first.condition && !s.players[p].deck.length) return false;
     if (first?.chooseOnResolve && first.target && !first.condition) {
       const available = resolutionOptions(s, p, uid, first, eventCards)
         .filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
@@ -174,9 +183,9 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   }
 
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
-  if (!evalCondition(s, p, eff.condition, uid)) return false;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
   if (eff.when && !event) return false;
+  if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp
@@ -247,7 +256,7 @@ export function continueActivation(s: GameState): void {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
-    const options = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards);
+    const options = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
     return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
   };
   if (link.costPending) {

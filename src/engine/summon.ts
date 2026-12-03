@@ -1,5 +1,6 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
+import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { eventOrigin, moveCard, openMmz } from './zones';
@@ -130,6 +131,7 @@ export function changePosition(s: GameState, p: PlayerId, uid: number): GameEven
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
   if (c.attacksThisTurn > 0) fail('Quái đã tấn công lượt này không đổi thế được.');
   if (defOf(s, uid).monsterType === 'link') fail('Quái Link luôn ở thế công.');
+  if (hasStatic(s, uid, 'cannotChangePosition')) fail('Quái này không thể đổi thế.');
   c.position = c.position === 'atk' ? 'def' : 'atk';
   c.positionChangedTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} đổi ${name(s, uid)} sang thế ${c.position === 'atk' ? 'công' : 'thủ'}.`);

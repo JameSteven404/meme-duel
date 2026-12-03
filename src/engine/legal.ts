@@ -68,7 +68,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       const c = s.cards[u];
       if (c.positionChangedTurn === s.turn) continue;
       if (!c.faceUp) { if (c.setTurn !== null && c.setTurn < s.turn) out.push({ type: 'flipSummon', uid: u }); }
-      else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0 && defOf(s, u).monsterType !== 'link') out.push({ type: 'changePosition', uid: u });
+      else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0 && defOf(s, u).monsterType !== 'link'
+        && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'changePosition', uid: u });
     }
   }
   if (s.phase === 'battle' && s.turn !== 1 && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
@@ -77,7 +78,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const u of monstersOf(s, p)) {
       const c = s.cards[u];
       if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn > 0 || hasStatic(s, u, 'cannotAttack')) continue;
-      for (const target of targets) out.push({ type: 'attack', attacker: u, target });
+      for (const target of targets)
+        if (target !== null || !hasStatic(s, u, 'cannotAttackDirectly')) out.push({ type: 'attack', attacker: u, target });
     }
   }
   out.push({ type: 'nextPhase' });

@@ -46,6 +46,7 @@ export interface PlayerState {
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   battleOpponent?: number;
   counter?: string;
+  countersBefore?: Record<string, number>;
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
   cards?: number[];
   activation?: 'card' | 'effect';

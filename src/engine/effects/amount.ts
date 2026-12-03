@@ -39,5 +39,5 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     }
   }
   const v = (a.groupSize === undefined ? n : Math.floor(n / a.groupSize)) * a.value;
-  return Math.min(a.max ?? Infinity, a.half ? Math.ceil(v / 2) : v); // làm tròn lên như luật gốc
+  return Math.max(a.min ?? -Infinity, Math.min(a.max ?? Infinity, a.half ? Math.ceil(v / 2) : v));
 }
