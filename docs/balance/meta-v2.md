@@ -585,3 +585,11 @@ Mốc 12 ván/cặp của `587fccc` hoàn tất **8.436/8.436 ván**, 444 mỗi 
 Sáu test hồi quy dùng kho bài đang chơi được. Trước khi chỉnh, Thì? cộng nhầm **2.000 ATK** cho Mặt cười và các quái khác. Đông như kiến nhận cả **500 ATK** từ Swole Doge. Gét gô, Anh em ơi và Tẻn tẻn hiện sai lựa chọn số sao, còn Gọi đồng bọn hiện cả quái Trung lập hoặc thiếu tag hệ. Sau khi chỉnh, test xác nhận tăng ATK chỉ áp cho lá mang hiệu ứng và bộ lọc giới hạn đúng sao hoặc tag khi chọn quái. Đối chiếu dữ liệu của 40 bộ xác nhận chỉ bảy bộ cần chạy lại vì thay đổi danh sách hoặc định nghĩa lá. [Thay đổi từng lá](changelog.md#task-24--phạm-vi-tăng-atk-và-điều-kiện-chọn-quái)
 
 Đối chứng Sinh Viên ở `587fccc`, tám thế chia với 14 đối thủ từ seed `240001`, hoàn tất **224/224 ván** trước và sau. Thắng **54/112 → 59/112** với sáu ván đổi sang thắng và một ván đổi sang thua. Khi đi trước, thắng **29/56 → 32/56**.
+
+Vòng tròn cấp 4 của `5038d0b` hoàn tất **6.240/6.240 ván** giữa 40 bộ mẫu, tám ván/cặp với seed `240001` cho cặp công khai và `240011` cho cặp có ACN hoặc Tổng Tài. Có **39/40** hệ trong 45–55%. Cà Khịa còn **138/312 (44,23%)**, đi trước 36,54% và đi sau 51,92%. Triều Đình đứng đầu ở 54,81%. Đi trước thắng **46,89%** [45,66–48,13%]. Có 12 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Biên Wilson 95% lớn nhất theo hệ còn **±5,55 điểm**.
+
+## Task 24 · Vòng lặp Toya và Combo
+
+Seed `1462520727` của cặp Túi Thần Kỳ–Project Sekai ở `587fccc` có **198 thao tác** trong lượt 20. Toya Mất Full Combo tấn công Liêm và bị phá, hiệu ứng Sân xóa Combo, rồi Toya hồi sinh và đặt lại hai Combo. Chuỗi lặp nhiều lần trong cùng lượt, mỗi đòn làm chủ Toya mất 100 LP.
+
+Chạy lại cùng seed, bot cấp 4 và hai danh sách bài, chỉ thay định nghĩa Toya. Số thao tác giảm **471 → 423**, tối đa trong một lượt giảm **198 → 23**. Trước khi sửa, Project Sekai thắng do LP ở lượt 22. Sau khi sửa, Túi Thần Kỳ thắng vì đối thủ hết bài ở lượt 32. Test hồi quy cho Toya hồi sinh sau lần bị phá đầu tiên và ở lại mộ sau lần thứ hai trong cùng lượt.

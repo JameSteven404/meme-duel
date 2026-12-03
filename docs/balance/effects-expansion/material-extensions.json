@@ -694,10 +694,11 @@
     "def": 1500,
     "attribute": "light",
     "race": "Ca Sĩ",
-    "text": "Khi Combo của bạn bị đặt về 0: triệu hồi đặc biệt lá này từ tay hoặc mộ, rồi đặt 2 Combo (\"chơi lại từ đầu\").",
+    "text": "Một lần mỗi lượt theo tên lá, khi Combo của bạn bị đặt về 0, triệu hồi đặc biệt lá này từ tay hoặc mộ rồi đặt 2 Combo.",
     "effects": [
       {
         "type": "trigger",
+        "oncePerTurn": true,
         "from": [
           "hand",
           "gy"
@@ -722,6 +723,7 @@
             "type": "addCounter",
             "counter": "combo",
             "count": 2,
+            "requiresPreviousEvent": "specialSummoned",
             "target": {
               "select": "chosen",
               "filter": {

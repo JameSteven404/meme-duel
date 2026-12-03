@@ -526,3 +526,11 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 Bộ Sinh Viên giảm Lớp Học Trên TikTok Là Một Thứ Gì Đó **1→0** và tăng Trúng Tủ **2→3**. Ưu tiên quái 1800 ATK có thể lấy bài Sinh Viên khi triệu hồi sau khi bộ dừng ở 44,14% trong vòng 12 ván/cặp.
 
 [Kết quả test hồi quy và đối chứng Sinh Viên](meta-v2.md#task-24--bộ-lọc-khi-tăng-chỉ-số-và-gọi-quái)
+
+## Task 24 · Giới hạn hồi sinh Toya
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Project Sekai | PJ6 Toya Mất Full Combo | Mỗi lần Combo về 0 → một lần mỗi lượt theo tên, chỉ đặt Combo sau khi triệu hồi thành công | Chặn vòng Toya bị phá, xóa Combo, hồi sinh, đặt lại Combo rồi tấn công trong cùng lượt. |
+
+[Seed, diễn biến và số thao tác trước và sau](meta-v2.md#task-24--vòng-lặp-toya-và-combo)

@@ -1,8 +1,28 @@
 import { hasStatic } from '../../src/engine/continuous';
-import { countersOn } from '../../src/engine/effects/counters';
+import { countersOn, setCounters } from '../../src/engine/effects/counters';
 import { CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick } from '../rules/_util';
+
+test('Toya chỉ trở lại một lần khi liên tục mất Combo vì bị phá trong chiến đấu', () => {
+  let s = scenario({ db: Object.values(CARD_DB), turn: 2, phase: 'battle', p0: {
+    field: 'event-cay-rank-xuyen-dem', mmz: [{ id: 'toya-mat-full-combo' }],
+  }, p1: { mmz: [{ id: 'liem' }] } });
+  s.battleStep = 'start';
+  const [toya, enemy, field] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz'), uid(s, 0, 'field')];
+  setCounters(s.cards[field], 2, 'combo');
+  const attack = () => passAll(act(s, 0, { type: 'attack', attacker: toya, target: enemy }));
+
+  s = attack();
+  if (s.prompt?.kind === 'target') s = passAll(pick(s, 0, field));
+  expect(s.cards[toya].zone).toBe('mmz');
+  expect(countersOn(s.cards[field], 'combo')).toBe(2);
+
+  s = attack();
+  if (s.prompt?.kind === 'target') s = passAll(pick(s, 0, field));
+  expect(s.cards[toya].zone).toBe('gy');
+  expect(countersOn(s.cards[field], 'combo')).toBe(0);
+});
 
 test('KAITO đưa Wonderlands×Showtime lên sân, thu hồi nguyên liệu và đặt Combo', () => {
   let s = scenario({ db: Object.values(CARD_DB), p0: {
