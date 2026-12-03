@@ -50,6 +50,70 @@
     ]
   },
   {
+    "id": "huss-huss-huss",
+    "name": "Huss Huss Huss",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Mọi quái Hội AE của bạn +300 ATK tới hết lượt. Nếu bạn điều khiển \"Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi\": lá đó cũng +300 ATK tới hết lượt và được tấn công 2 lần trong lượt này (\"remix lên là quẩy\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "hoi-ae"
+              }
+            },
+            "amount": 300,
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi"
+              }
+            },
+            "amount": 300,
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi"
+              }
+            },
+            "static": "canAttackTwice",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "i-got-so-mad",
     "name": "I Got So Mad",
     "kind": "spell",
@@ -101,6 +165,39 @@
                 0
               ]
             }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "son-tung-cung-phai-xuong-duong-marketing-nhac",
+    "name": "Sơn Tùng Cũng Phải Xuống Đường Marketing Nhạc",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Chọn 1 quái trong bộ và cho đối thủ xem (\"ra phố cho fan nghe trước bài mới\"). Xáo bộ, đặt lá đó lên trên cùng bộ, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "putOnTop",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true,
+            "revealAndShuffle": true
+          },
+          {
+            "type": "draw"
           }
         ]
       }

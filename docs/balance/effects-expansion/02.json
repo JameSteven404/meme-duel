@@ -35,6 +35,40 @@
     ]
   },
   {
+    "id": "keo-dan-mat",
+    "name": "Keo Dán Mắt",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Chọn 1 quái mặt ngửa: quái đó không thể tấn công tới hết lượt kế tiếp.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "any",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotAttack",
+            "duration": "nextTurn"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "dien-thoai-cuc-gach-bat-tu",
     "name": "Điện Thoại Cục Gạch Bất Tử",
     "kind": "monster",
@@ -85,6 +119,60 @@
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "id": "that-lung-va-dep-lao",
+    "name": "Thắt Lưng Và Dép Lào",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 7,
+    "atk": 2600,
+    "def": 1800,
+    "tags": [
+      "ca-khia",
+      "toang"
+    ],
+    "text": "1 quái Cà Khịa + 1 quái Toang. Lá này mang tag Cà Khịa và Toang nên phép Dung hợp của hai hệ gọi được. Khi được Dung hợp: phá 1 quái của đối thủ và gây sát thương cho đối thủ bằng một nửa ATK của quái đó. Liên kết Cà Khịa × Toang.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "damageOnDestroy": 0.5
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "tag": "toang"
+        }
       }
     ]
   },

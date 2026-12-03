@@ -231,6 +231,46 @@
     }
   },
   {
+    "id": "pikachu-ngac-nhien",
+    "name": "Pikachu Ngạc Nhiên",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Khi lá này bị phá bởi chiến đấu: quái đã phá nó -1000 ATK, rồi bạn bốc 1 lá (\"hậu quả tới, ai ngờ\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "battleOpponent"
+            },
+            "amount": -1000,
+            "duration": "permanent",
+            "stat": "atk"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "minh-wumbo-ban-wumbo",
     "name": "Mình Wumbo, Bạn Wumbo",
     "kind": "spell",

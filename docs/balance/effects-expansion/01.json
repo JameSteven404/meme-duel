@@ -2827,6 +2827,44 @@
     ]
   },
   {
+    "id": "npc",
+    "name": "NPC",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 1,
+    "atk": 100,
+    "def": 100,
+    "tuner": true,
+    "tags": [
+      "toang"
+    ],
+    "text": "Mỗi ván 1 lần: nếu bạn không điều khiển quái, triệu hồi đặc biệt lá này từ mộ.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "gy",
+        "oncePerDuel": true,
+        "condition": {
+          "controlNone": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ban-nhau-thieu-mot-nguoi",
     "name": "Bàn Nhậu Thiếu Một Người",
     "kind": "monster",

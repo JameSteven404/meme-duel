@@ -372,6 +372,43 @@
     }
   },
   {
+    "id": "noi-the-thi-chiu",
+    "name": "Nói Thế Thì Chịu",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Chỉ dùng được khi LP bạn từ 3000 trở xuống. Gửi toàn bộ bài trên tay xuống mộ, rồi bốc 3 lá (\"chịu thua… để làm lại\"). Mỗi trận chỉ kích hoạt được 1 lá có tên này. Bộ bài chỉ được có 1 bản lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerDuel": true,
+        "condition": {
+          "lpAtMost": 3000
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 3,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "limit": 1
+  },
+  {
     "id": "kien-thuc-ki-quai-nay-da-duoc-tiep-thu",
     "name": "Kiến Thức Kì Quái Này Đã Được Tiếp Thu",
     "kind": "monster",

@@ -302,6 +302,65 @@
     ]
   },
   {
+    "id": "city-khong-city-city-city",
+    "name": "City Không City? City不City",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "pendulum": true,
+    "pendulumScale": 6,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "khi được Pendulum Summon cùng từ 2 quái khác: lượt này lá này được tấn công 2 lần.",
+    "pendulumText": "quái Đấu Đồ được Pendulum Summon lượt này +300 ATK (\"rất city\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self",
+          "cardCount": {
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "canAttackTwice",
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "dau-do",
+              "pendulumSummonedThisTurn": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "kho-bieu-cam",
     "name": "Kho Biểu Cảm 表情包",
     "kind": "monster",

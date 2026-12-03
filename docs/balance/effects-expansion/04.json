@@ -234,6 +234,49 @@
     }
   },
   {
+    "id": "chay-kieu-naruto",
+    "name": "Chạy Kiểu Naruto",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "1 quái của bạn +1000 ATK tới hết lượt. Lượt này đối thủ không thể chọn nó làm mục tiêu bằng Bẫy.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 1000,
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotBeTargetedByOpponentTraps",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "den-do-den-xanh",
     "name": "Đèn Đỏ Đèn Xanh",
     "kind": "spell",
@@ -314,6 +357,40 @@
                 "side": "opponent"
               }
             }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oi-khong",
+    "name": "Ôi Không…",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Khi quái đối thủ tuyên bố tấn công trực tiếp: phá quái đó, rồi bạn nhận 1000 sát thương (\"nổ banh\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 1000,
+            "side": "self",
+            "requiresPreviousEvent": "destroyed"
           }
         ]
       }
