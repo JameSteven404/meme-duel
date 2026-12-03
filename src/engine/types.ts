@@ -56,6 +56,8 @@ export interface CardInst {
   standProcedureTurn?: number;
   standReplacementTurn?: number;
   ignoresWaterTurn?: number;
+  printedStatsUntil?: number;
+  atkReductionLockedUntil?: number;
   mustAttackTurn?: number;
   destroyedTurn?: number;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
@@ -79,6 +81,12 @@ export interface PlayerState {
   activatedTagsThisTurn?: string[];
   activatedCardsThisDuel?: string[];
   activatedCardsThisTurn?: string[];
+  nameActivationLocks?: { name: string; untilTurn: number }[];
+  deckAdditionsThisTurn?: number;
+  outsideDrawAdditionsThisTurn?: number;
+  skipNextDraw?: true;
+  manualPositionLockedTurn?: number;
+  drawOnDestruction?: { turn: number; remaining: number; source: number };
   activationGuess?: { kind: import('../cards/schema').CardKind; untilTurn: number };
   battleActivationLocks?: import('../cards/schema').CardKind[];
   skippedBattleTurns?: number[];
@@ -131,6 +139,8 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   source?: number;
   causedBy?: PlayerId;
   linkUpgrade?: true;
+  deckAdditionNumber?: number;
+  outsideDrawAdditionNumber?: number;
   formerController?: PlayerId;
   previousMoveSeq?: number;
   reaction?: ElementReaction;
@@ -199,6 +209,7 @@ export interface GameState {
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
   visitedBattlePhase?: true;
   privateReveals?: Partial<Record<PlayerId, { cards: Record<number, string>; message: string }>>;
+  secretPair?: { source: number; first?: number; second?: number };
   delayedActions?: DelayedAction[];
   delayedResolution?: { entry: DelayedAction; pick: ResolvePick; events: GameEvent[] };
   phaseResolution?: { phase: 'end' | 'standby'; entering: boolean; events: GameEvent[] };
@@ -246,7 +257,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
   { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
 );
 
-export interface ResolvePick { destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }

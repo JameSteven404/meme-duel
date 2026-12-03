@@ -8,7 +8,7 @@ import { runAction, seqsOf } from './effects/actions';
 import { canUseStandProcedure } from './standUnion';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
-import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions, targetCapacity } from './effects/filter';
+import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, nameActivationBlocked, resolutionOptions, targetCapacity } from './effects/filter';
 import { canUseMaterial } from './materials';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
@@ -65,7 +65,9 @@ function actionMayAffectPlayer(s: GameState, link: ChainLink, action: ActionDef,
 }
 
 export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPattern, e: GameEvent): boolean {
-  if (e.type !== w.event) return false;
+  if (e.type !== w.event && !(w.countDrawAsAddition && w.event === 'addedToHand' && e.type === 'drew')) return false;
+  if (w.deckAdditionNumber !== undefined
+    && (w.outsideDraw ? e.outsideDrawAdditionNumber : e.deckAdditionNumber) !== w.deckAdditionNumber) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.linkUpgrade && !e.linkUpgrade) return false;
@@ -251,7 +253,7 @@ export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff
  */
 export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex: number): boolean {
   const c = s.cards[uid];
-  if (!c || s.winner !== null || c.controller !== p || (c.activationLockedUntil ?? -1) >= s.turn
+  if (!c || s.winner !== null || c.controller !== p || nameActivationBlocked(s, p, uid) || (c.activationLockedUntil ?? -1) >= s.turn
     || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
@@ -404,6 +406,7 @@ export function continueActivation(s: GameState): void {
     const n = detachChoice(s, link.uid, eff)!;
     return ask('cost', [...s.cards[link.uid].overlay], n, n); // chọn nguyên liệu cần tháo
   }
+  if (eff.modeAfterTarget && eff.target && !link.targetsChosen) return choose('target', eff.target);
   if (eff.modes && link.mode === undefined) {
     const modes = modeOptions(s, p, link.uid, eff, link.eventCards);
     return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);

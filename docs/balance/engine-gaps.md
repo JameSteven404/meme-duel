@@ -631,3 +631,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Luật Sợ nước tắt phần thưởng của Trái Ác Quỷ và trừ 500 ATK trong Damage Step khi đấu quái Nước. Gắn trái thứ hai gây phá. Nika nhận nguyên Truy nã từ lá dùng nâng cấp và cho chọn từng chữ số của mức ATK. Bài kiểm nâng cấp dùng Gear Fourth dựng trong fixture vì mã OP-E2 nằm trong danh sách loại. Đường triệu hồi Nika bằng bốn thành viên dùng được trong kho chơi.
 - Kho hiện có **1.070/1.186 lá nạp được**, còn 116 lá mở rộng. Bộ test đạt 1.033 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 825.389 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt tay bài, khóa tên và chỉ số
+
+- Nạp 24 định nghĩa mới. Mở Cửa, FBI Đây! xác định đúng lá thứ hai từ bộ lên tay và trả lá đã loại bỏ úp ở End Phase. Hình Phạt Thâu Đêm đếm riêng ngoài Draw Phase. Chết Xã Hội, Rơi Não và Khai Phá Giả áp khóa theo tên. Lá Sangtraan hỏi kín từng người và chỉ bốc khi hai câu trả lời trùng nhau.
+- Đưa lại Cocogoat Tăng Ca và Skin Dao Giá Bằng Một Căn Nhà vào kho chơi theo hệ chính. Tag Tổng Tài của hai lá vẫn có hiệu lực trong luật. Trí Tưởng Tượng làm tròn xuống khi chia đôi chỉ số của Token. Khi đối thủ chọn cho xem Phép/Bẫy úp của Video Này Rất Meme, lá được công khai thông tin. Nếu là quái, nó chuyển sang thủ ngửa.
+- Kho hiện có **1.096/1.186 lá nạp được**, còn 90 lá mở rộng. Bộ test đạt 1.038 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 824.993 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.

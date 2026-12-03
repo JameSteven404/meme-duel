@@ -28,7 +28,7 @@ import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openM
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { canPayCounters, counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { canSummonByEffect, defOf, faceUpGroupOpen, hasTag, isNegated, kindOf, matches, resolutionOptions, targetCapacity } from './filter';
+import { canSummonByEffect, currentName, defOf, faceUpGroupOpen, hasTag, isNegated, kindOf, matches, resolutionOptions, targetCapacity } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -142,12 +142,16 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
       const choices = a.eventGroupOnly ? ctx.eventCards ?? [] : Object.values(s.cards).map(c => c.uid);
       const pool = choices.filter(uid => matches(s, ctx.controller, uid, spec.filter ?? {}, ctx.source));
       if (spec.select === 'all') return pool;
+      const progress = s.resolving ?? s.delayedResolution;
+      if (progress?.pick?.randomTargets) return [...progress.pick.randomTargets];
       const out: number[] = [];
-      for (let k = 0; k < (spec.count ?? 1) && pool.length; k++) {
+      const count = a.halfRandomPerSide ? Math.floor(pool.length / 2) : spec.count ?? 1;
+      for (let k = 0; k < count && pool.length; k++) {
         const [r, n] = nextRandom(s.rng);
         s.rng = n;
         out.push(...pool.splice(Math.floor(r * pool.length), 1));
       }
+      if (progress) (progress.pick ??= {}).randomTargets = [...out];
       return out;
     }
   }
@@ -161,6 +165,7 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
+  if (a.condition?.initialTarget && !ctx.targets.some(uid => matches(s, ctx.controller, uid, a.condition!.initialTarget!, ctx.source))) return [];
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll, ctx.eventCards)) return [];
   const attachment = a.attachment;
   const pickedOnActivation = attachment || a.requiresChosen
@@ -196,8 +201,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const priorKind = a.differentKindFromPreviousEvent && s.resolving.previousActionEvents
         ?.find(event => event.type === a.differentKindFromPreviousEvent)?.card;
       const excludedKind = typeof priorKind === 'number' && s.cards[priorKind] ? defOf(s, priorKind).kind : undefined;
+      const handLevels = a.sameLevelAsOpponentHand && new Set(s.players[1 - ctx.controller].hand
+        .filter(uid => defOf(s, uid).kind === 'monster').map(uid => currentLevel(s, uid)).filter(level => level !== null));
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
-        .filter(u => (!a.differentKindFromPreviousEvent || (excludedKind && defOf(s, u).kind !== excludedKind))
+        .filter(u => (!handLevels || handLevels.has(currentLevel(s, u) ?? -1))
+          && (!a.differentKindFromPreviousEvent || (excludedKind && defOf(s, u).kind !== excludedKind))
           && (!attachment?.fromTargetOverlay || overlay.includes(u))
           && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level))
           && (!a.matchReturnedLevel || (u !== bounce?.card && level !== null && currentLevel(s, u) === level)));
@@ -294,7 +302,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
       break;
     case 'blockTraps':
-      if (a.lockActivationKinds) for (const p of sides(ctx, a.side, 'opponent')) {
+      if (a.lockManualPosition) for (const p of sides(ctx, a.side, 'opponent')) s.players[p].manualPositionLockedTurn = s.turn;
+      else if (a.skipNextDraw) for (const p of sides(ctx, a.side, 'opponent')) s.players[p].skipNextDraw = true;
+      else if (a.lockName) for (const uid of targets) {
+        const p = s.cards[uid].controller;
+        (s.players[p].nameActivationLocks ??= []).push({ name: currentName(s, uid), untilTurn: untilTurn ?? s.turn });
+      } else if (a.lockActivationKinds) for (const p of sides(ctx, a.side, 'opponent')) {
         const pl = s.players[p];
         const kinds = a.lockUntilBattleEnds ? (pl.battleActivationLocks ??= []) : (pl.blockedActivationKinds ??= []);
         kinds.push(...a.lockActivationKinds);
@@ -310,6 +323,22 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'draw':
+      if (a.drawOnDestruction) {
+        s.players[ctx.controller].drawOnDestruction = { turn: s.turn, remaining: amount(), source: ctx.source };
+        break;
+      }
+      if (a.secretPair) {
+        const pair = s.secretPair ??= { source: ctx.source };
+        if (pair.first === undefined || pair.second === undefined) {
+          const player = pair.first === undefined ? ctx.controller : (1 - ctx.controller) as PlayerId;
+          s.log.push(defOf(s, pair.source).name + ': chọn kín. Lựa chọn 1 Có, lựa chọn 2 Không.');
+          s.prompt = { id: s.nextUid++, player, kind: 'mode', options: [0, 1], min: 1, max: 1, context: { secretPair: true } };
+          return [];
+        }
+        delete s.secretPair;
+        s.log.push(pair.first === pair.second ? 'Hai người đã chọn giống nhau.' : 'Hai người đã chọn khác nhau.');
+        if (pair.first !== pair.second) break;
+      }
       if (s.chain[ctx.chainIndex ?? -1]?.suppressDraw) break;
       for (const p of sides(ctx, a.side, 'self')) {
         const drew = drawCards(s, p, amount(), ctx.isCost ? undefined : ctx.source);
@@ -447,13 +476,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'discard': {
-      const recipients = a.target ? [...new Set(targets.map(uid => s.cards[uid].controller))] : sides(ctx, a.side, 'self');
+      const gap = s.players[0].hand.length - s.players[1].hand.length;
+      const recipients: PlayerId[] = a.balanceHandSizes ? gap === 0 ? [] : [gap > 0 ? 0 : 1]
+        : a.target ? [...new Set(targets.map(uid => s.cards[uid].controller))] : sides(ctx, a.side, 'self');
       const players = recipients.filter(p => ctx.isCost || p === ctx.controller || !handProtectedFromDiscard(s, p));
       const discards = s.resolving?.pick?.discards;
       if (!a.target && s.resolving) {
         for (const p of players) {
           const hand = s.players[p].hand;
-          const n = Math.min(hand.length, amount());
+          const n = Math.min(hand.length, amount(), a.balanceHandSizes ? Math.abs(gap) : Infinity);
           if (n > 0 && !discards?.[p]) {
             s.prompt = { id: s.nextUid++, player: p, kind: 'discard', options: [...hand], min: n, max: n };
             return [];
@@ -528,7 +559,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const { zone: from, controller } = s.cards[u];
         if (from === 'banished') continue;
         events.push(...moveCard(s, u, 'banished', { faceUp: !a.banishFaceDown }));
-        if (s.cards[u]?.zone === 'banished') events.push({ type: 'banished', player: controller, card: u, from, source: ctx.source });
+        if (s.cards[u]?.zone === 'banished') {
+          events.push({ type: 'banished', player: controller, card: u, from, source: ctx.source });
+          if (a.banishHandUntilEnd && from === 'hand') scheduleAction(s,
+            { ...ctx, targets: [u], targetSeqs: seqsOf(s, [u]), chainIndex: undefined },
+            'end', { type: 'bounce', target: { select: 'chosen' } });
+        }
       }
       break;
     case 'banishTemporary':
@@ -567,6 +603,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const from = s.cards[u].zone;
         events.push(...moveCard(s, u, a.to ?? 'hand'));
         if (from === 'deck') shuffleDeck(s, s.cards[u].owner);
+        if (a.lockName && s.cards[u].zone === 'hand')
+          (s.players[ctx.controller].nameActivationLocks ??= []).push({ name: currentName(s, u), untilTurn: untilTurn ?? s.turn });
         s.log.push(`${who(s.cards[u].owner)} thêm ${defOf(s, u).name} lên tay.`);
       }
       break;
@@ -625,9 +663,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'summonToken': {
       if (!a.token) break;
       const t = a.token;
-      const level = t.level === 'roll' ? ctx.roll : t.level;
-      if (level === undefined) break;
-      const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: t.atk, def: t.def,
+      const donor = a.tokenCopiesHalf ? targets[0] : undefined;
+      if (a.tokenCopiesHalf && donor === undefined) break;
+      const level = donor !== undefined ? currentLevel(s, donor) : t.level === 'roll' ? ctx.roll : t.level;
+      if (level === undefined || level === null) break;
+      const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: donor === undefined ? t.atk : Math.floor(currentAtk(s, donor) / 2),
+        def: donor === undefined ? t.def : Math.floor(currentDef(s, donor) / 2),
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
         effects: t.effects ?? [], cannotBeLinkMaterial: t.xyzMaterialOnlyFor && !t.cannotBeLinkMaterialFor ? true : t.cannotBeLinkMaterial,
         cannotBeLinkMaterialFor: t.cannotBeLinkMaterialFor,
@@ -717,6 +758,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         v = selection.value;
       }
+      if (a.restorePrintedStats || a.useOnlyPrintedStats) {
+        for (const uid of onField) {
+          if (a.restorePrintedStats) s.cards[uid].mods = s.cards[uid].mods.filter(mod => mod.stat === 'level');
+          if (a.useOnlyPrintedStats) s.cards[uid].printedStatsUntil = untilTurn ?? s.turn;
+        }
+        break;
+      }
       const keepTrack = watchesOwnAtkGain(s);
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       const stat = a.changeLevel === true ? 'level' : a.stat ?? 'atk';
@@ -743,10 +791,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           if (!s.attack) continue;
           (s.attack.temporaryStats ??= []).push(u);
         }
+        const preventsDrop = stat === 'atk' && (s.cards[u].atkReductionLockedUntil ?? -1) >= s.turn;
+        if (preventsDrop && (mode === 'add' || mode === 'base' ? value < 0 : value < setStatValue(s, u, 'atk'))) continue;
         const atkBefore = keepTrack && stat === 'atk' ? currentAtk(s, u) : undefined;
         mods.push({ stat, value, mode,
           untilTurn, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }), ...(a.duration === 'attack' && { untilAttack: true }) });
+        if (a.stopAtkReduction) s.cards[u].atkReductionLockedUntil = untilTurn ?? s.turn;
         if (atkBefore !== undefined && currentAtk(s, u) > atkBefore) collectAtkGainTriggers(s, u);
       }
       break;
@@ -806,6 +857,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
       for (const u of onField) {
         if (a.ignoreWaterForTurn) s.cards[u].ignoresWaterTurn = s.turn;
+        if (a.stopAtkReduction) s.cards[u].atkReductionLockedUntil = untilTurn ?? s.turn;
         if (!a.static || (a.target?.filter && !matches(s, ctx.controller, u, a.target.filter, ctx.source))) continue;
         if (a.duration === 'attack') {
           if (s.attack) (s.attack.temporaryGrants ??= []).push({ uid: u, seq: s.cards[u].moveSeq, key: a.static });

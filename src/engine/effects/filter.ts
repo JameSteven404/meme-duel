@@ -40,12 +40,16 @@ export function hasTag(s: GameState, uid: number, tag: string): boolean {
     if (elementOf(s, uid) === tag) return true;
     if (def.element === tag) return false;
   }
-  return def.tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag) || !!activeAffiliation(s, uid)?.tags.includes(tag);
+  return def.tags.includes(tag) || !!def.linkedTags?.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag) || !!activeAffiliation(s, uid)?.tags.includes(tag);
 }
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind =>
   inPendulumZone(s, uid) || (s.cards[uid].zone === 'stz' && s.cards[uid].equippedTo !== null) ? 'spell' : defOf(s, uid).kind;
+
+export function nameActivationBlocked(s: GameState, player: PlayerId, uid: number): boolean {
+  return !!s.players[player].nameActivationLocks?.some(lock => lock.untilTurn >= s.turn && hasName(s, uid, lock.name));
+}
 
 export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean {
   const group = defOf(s, uid).faceUpGroup;

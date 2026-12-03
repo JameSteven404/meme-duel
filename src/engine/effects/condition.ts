@@ -2,7 +2,7 @@ import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
 import { willTakeBattleDamage } from '../battle';
 import { effectUseKey } from '../activate';
-import { currentAtk, currentDef } from '../continuous';
+import { canPayLp, currentAtk, currentDef } from '../continuous';
 import { lethalDirectAttack } from '../damage';
 import { monstersOf, openMmz } from '../zones';
 import { currentName, defOf, matches, materialGroups } from './filter';
@@ -88,6 +88,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.lpHigherThanOpponent && me.lp <= opp.lp) return false;
   if (c.lpAtLeastOpponent && me.lp < opp.lp) return false;
   if (c.lpAtMost !== undefined && me.lp > c.lpAtMost) return false;
+  if (c.distinctOverlayNamesAtLeast !== undefined && new Set((s.cards[sourceUid]?.overlay ?? [])
+    .filter(uid => !!s.cards[uid]).map(uid => currentName(s, uid))).size < c.distinctOverlayNamesAtLeast) return false;
+  if (c.opponentCanPayLp !== undefined && !canPayLp(s, (1 - p) as PlayerId, c.opponentCanPayLp)) return false;
   if (c.opponentLpAtMost !== undefined && opp.lp > c.opponentLpAtMost) return false;
   if (c.lpAtMostHalfOpponent && !(me.lp * 2 <= opp.lp)) return false;
   if (c.lpDiffAtLeast !== undefined && Math.abs(me.lp - opp.lp) < c.lpDiffAtLeast) return false;

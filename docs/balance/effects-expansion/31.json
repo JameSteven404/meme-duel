@@ -1021,8 +1021,7 @@
     "subtype": "equip",
     "text": "Quái được trang bị +500 ATK, hoặc +1000 ATK nếu nó là quái Tổng Tài. Khi bạn có từ 5 Tiền, lá này không bị phá bởi hiệu ứng của đối thủ. Liên kết CS × Tổng Tài.",
     "tags": [
-      "cs",
-      "tong-tai"
+      "cs"
     ],
     "effects": [
       {
@@ -1083,6 +1082,9 @@
           }
         }
       }
+    ],
+    "linkedTags": [
+      "tong-tai"
     ]
   },
   {

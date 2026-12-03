@@ -1940,8 +1940,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "Ganyu, thư ký của Thất Tinh. Lá này cũng là quái Tổng Tài (\"thư ký\"). Khi lá này bị tế để triệu hồi hiến tế: thêm 1 Phép/Bẫy từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ (\"bàn giao việc trước khi tan ca\"). Khi bị chọn làm mục tiêu tấn công: đặt Dấu Băng lên quái tấn công. Liên kết Genshin × Tổng Tài.",
     "tags": [
-      "genshin",
-      "tong-tai"
+      "genshin"
     ],
     "element": "cryo",
     "effects": [
@@ -1991,6 +1990,9 @@
           }
         ]
       }
+    ],
+    "linkedTags": [
+      "tong-tai"
     ]
   }
 ]

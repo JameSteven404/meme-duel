@@ -6,7 +6,7 @@ import { matchesResolvedChain } from './chainRecord';
 import { hasStatic, graveEffectsBlocked, monsterActivationBlocked } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, kindOf, matches, monsterEffectsAvailable } from './effects/filter';
+import { defOf, isNegated, kindOf, matches, monsterEffectsAvailable, nameActivationBlocked } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 
@@ -147,7 +147,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
-  if (monsterActivationBlocked(s, t.controller, t.uid) || activationKindBlocked(s, t.controller, kindOf(s, t.uid))) return false;
+  if (monsterActivationBlocked(s, t.controller, t.uid) || nameActivationBlocked(s, t.controller, t.uid) || activationKindBlocked(s, t.controller, kindOf(s, t.uid))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;

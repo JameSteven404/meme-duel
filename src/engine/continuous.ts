@@ -76,6 +76,7 @@ export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): numbe
 }
 
 function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number {
+  if ((s.cards[uid].printedStatsUntil ?? -1) >= s.turn) return defOf(s, uid)[k] ?? 0;
   let v = setStatValue(s, uid, k);
   if (k === 'atk' && (s.cards[uid].zone === 'mmz' || s.cards[uid].zone === 'emz') && hasTag(s, uid, 'one-piece'))
     v += 100 * (s.cards[uid].namedCounters?.['truy-na'] ?? 0);
@@ -88,7 +89,8 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number
         const p = s.cards[src].controller;
         for (const m of eff.modifiers ?? [])
           if (m.stat === k && matches(s, p, uid, m.filter, src) && evalCondition(s, p, m.condition, src) && !isUnaffected(s, uid, src))
-            v += evalAmount(s, p, m.amount, { source: src, controller: p,
+            v += m.amountFromLpGap ? Math.min(m.amountFromLpGap.max, Math.floor(Math.max(0, s.players[1 - p].lp - s.players[p].lp) * m.amountFromLpGap.multiplier))
+              : evalAmount(s, p, m.amount, { source: src, controller: p,
               targets: typeof m.amount !== 'number' && m.amount.per === 'targetOverlayCount' ? [uid] : [], targetSeqs: [] });
       }
     } finally {

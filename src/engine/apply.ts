@@ -136,7 +136,17 @@ function settle(s: GameState, events: GameEvent[]): void {
     counters.push(...runAction(s, { source: grant.source, controller: card.controller, targets: [card.uid], targetSeqs: [card.moveSeq] },
       { type: 'addCounter', counter: grant.counter, count: grant.count, target: { select: 'chosen' } }));
   }
-  events.push(...counters);
+  const rewards: GameEvent[] = [];
+  for (const p of [0, 1] as const) {
+    const rule = s.players[p].drawOnDestruction;
+    if (!rule || rule.turn !== s.turn || rule.remaining <= 0) continue;
+    const destroyed = events.filter(event => event.type === 'destroyed' && (event.from === 'mmz' || event.from === 'emz'));
+    const count = Math.min(rule.remaining, destroyed.length);
+    if (count <= 0) continue;
+    rule.remaining -= count;
+    rewards.push(...runAction(s, { source: rule.source, controller: p, targets: [], targetSeqs: [] }, { type: 'draw', amount: count }));
+  }
+  events.push(...counters, ...rewards);
   checkWin(s);
   collectTriggers(s, events, lastStepStart(events));
   buildTriggerChain(s);
@@ -161,6 +171,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode':
+      if (s.resolving && s.secretPair && (pr.context as { secretPair?: true } | undefined)?.secretPair) {
+        if (s.secretPair.first === undefined) s.secretPair.first = choice[0];
+        else s.secretPair.second = choice[0];
+        return resumeChain(s);
+      }
       if (s.resolving?.pick?.numberChoice && (pr.context as { numberChoice?: true } | undefined)?.numberChoice) {
         const number = s.resolving.pick.numberChoice;
         number.value += choice[0] * number.place;

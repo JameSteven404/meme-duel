@@ -3,7 +3,7 @@ import { activationKindBlocked } from './activationRules';
 import { legalAttackChoices, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
-import { countOptions, currentName, defOf, shareLevel } from './effects/filter';
+import { countOptions, currentName, defOf, nameActivationBlocked, shareLevel } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
@@ -61,7 +61,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const u of pl.hand) {
       const def = defOf(s, u);
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
-      if (def.pendulum && !activationKindBlocked(s, p, 'spell')) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
+      if (def.pendulum && !activationKindBlocked(s, p, 'spell') && !nameActivationBlocked(s, p, u)) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
       if (def.kind !== 'monster') {
         if ((s.cards[u].settingLockedUntil ?? -1) < s.turn && (def.subtype === 'field' || pl.stz.includes(null)))
           out.push({ type: 'setSpellTrap', uid: u });
@@ -92,7 +92,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const u of field) {
       const c = s.cards[u];
       if (canGeminiSummon(s, p, u)) out.push({ type: 'normalSummon', uid: u, tributes: [] });
-      if (c.positionChangedTurn === s.turn) continue;
+      if (c.positionChangedTurn === s.turn || pl.manualPositionLockedTurn === s.turn) continue;
       if (!c.faceUp) {
         if (c.setTurn !== null && c.setTurn < s.turn && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'flipSummon', uid: u });
       }

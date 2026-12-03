@@ -45,6 +45,7 @@ export interface CardDef {
   /** Tên đích danh khác được tính khi hiệu ứng lọc lá theo tên. */
   aliases?: string[];
   distinctName?: string;
+  linkedTags?: string[];
   affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
   cannotBeLinkMaterialFor?: Filter;
   baseAtkWhen?: { value: number; condition: Condition };
@@ -148,6 +149,7 @@ export interface EffectDef {
   actions?: ActionDef[];
   modes?: { label: string; actions: ActionDef[]; condition?: Condition }[];
   modeChooser?: 'opponent';
+  modeAfterTarget?: true;
   /** true: theo tên lá. card: tính riêng từng lá trên sân. */
   oncePerTurn?: boolean | 'card';
   /** Các hiệu ứng có cùng nhóm dùng chung giới hạn oncePerTurn. */
@@ -238,6 +240,9 @@ export interface EventPattern {
   card?: 'self' | Filter;
   nameInGrave?: 'self' | 'opponent';
   linkUpgrade?: true;
+  deckAdditionNumber?: number;
+  outsideDraw?: true;
+  countDrawAsAddition?: true;
   causedByOpponent?: true;
   source?: Filter;
   reactions?: ElementReaction[];
@@ -496,6 +501,19 @@ export type ActionDef = {
   ignoreWaterForTurn?: true;
   summonAtEventLinkArrow?: true;
   chooseAtkUpToDouble?: true;
+  lockName?: true;
+  banishHandUntilEnd?: true;
+  skipNextDraw?: true;
+  balanceHandSizes?: true;
+  halfRandomPerSide?: true;
+  sameLevelAsOpponentHand?: true;
+  restorePrintedStats?: true;
+  stopAtkReduction?: true;
+  drawOnDestruction?: true;
+  secretPair?: true;
+  lockManualPosition?: true;
+  useOnlyPrintedStats?: true;
+  tokenCopiesHalf?: true;
   onNextMonster?: Filter;
   skipOwnBattleTurn?: true;
   eventGroupOnly?: true;
@@ -653,6 +671,7 @@ export interface Condition {
   lpAtLeastOpponent?: true;
   lpAtMost?: number;
   opponentLpAtMost?: number;
+  opponentCanPayLp?: number;
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
   control?: { filter: Filter; min: number; max?: number; distinctNames?: true };
@@ -664,6 +683,7 @@ export interface Condition {
   turnsSinceActivation?: number;
   ownTurnsSinceSet?: number;
   overlayAtLeast?: number;
+  distinctOverlayNamesAtLeast?: number;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;
@@ -683,6 +703,7 @@ export interface Condition {
   freeSpellTrapZones?: number;
   deckCountAtLeast?: number;
   usedOwnEffectThisTurn?: number;
+  initialTarget?: Filter;
   previousEventCard?: { event: GameEventType; filter: Filter };
   previousFusionGroups?: number;
   trapTagResolvedThisTurn?: string;
@@ -744,4 +765,5 @@ export interface StatModifier {
   amount: Amount;
   filter: Filter;
   condition?: Condition;
+  amountFromLpGap?: { multiplier: number; max: number };
 }

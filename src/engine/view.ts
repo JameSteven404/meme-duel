@@ -2,11 +2,11 @@ import { hostOf } from './overlay';
 import type { CardInst, GameState, PlayerId } from './types';
 
 export interface HiddenCard { uid: number; hidden: true }
-export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards' | 'privateReveals'> & { cards: Record<number, CardInst | HiddenCard>; choiceCards?: Record<number, string> };
+export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards' | 'privateReveals' | 'secretPair'> & { cards: Record<number, CardInst | HiddenCard>; choiceCards?: Record<number, string> };
 
 /** Góc nhìn của p: ẩn bộ bài cả hai bên, tay và lá úp của đối thủ. Bỏ cả seed vì seed tái tạo được thứ tự bộ. */
 export function viewFor(s: GameState, p: PlayerId): PlayerView {
-  const { db: _db, rng: _rng, seed: _seed, cards, privateReveals, ...rest } = s;
+  const { db: _db, rng: _rng, seed: _seed, cards, privateReveals, secretPair: _secretPair, ...rest } = s;
   const out: PlayerView = { ...structuredClone(rest), cards: {} };
   const context = out.prompt?.context as { deckOrder?: true; inspectionChoice?: true } | undefined;
   if (out.prompt && out.prompt.player !== p && (context?.deckOrder || context?.inspectionChoice)) out.prompt.options = [];

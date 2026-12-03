@@ -50,7 +50,14 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   s.damageStep = null;
   s.log.push(`Pha ${NAMES[phase]}.`);
   const tp = s.turnPlayer;
-  if (phase === 'draw') return drawCards(s, tp, 1);
+  if (phase === 'draw') {
+    if (s.players[tp].skipNextDraw) {
+      delete s.players[tp].skipNextDraw;
+      s.log.push('Người chơi ' + (tp + 1) + ' bỏ lần bốc ở Draw Phase.');
+      return [];
+    }
+    return drawCards(s, tp, 1);
+  }
   if (phase === 'standby') return runPhaseActions(s, 'standby', true, returnDueBanished(s, 'standby'));
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
@@ -109,6 +116,9 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.extraNormalSummonUsed;
     delete pl.destructionSubstitute;
     delete pl.effectDrawsThisTurn;
+    delete pl.deckAdditionsThisTurn;
+    delete pl.outsideDrawAdditionsThisTurn;
+    if (pl.nameActivationLocks) pl.nameActivationLocks = pl.nameActivationLocks.filter(rule => rule.untilTurn >= s.turn);
     delete pl.activationsByKind;
     delete pl.damageActivationsThisTurn;
     delete pl.activatedTagsThisTurn;

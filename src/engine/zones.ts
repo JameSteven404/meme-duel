@@ -158,6 +158,8 @@ export function moveCard(
     delete c.attackRules;
     delete c.mustAttackTurn;
     delete c.ignoresWaterTurn;
+    delete c.printedStatsUntil;
+    delete c.atkReductionLockedUntil;
     delete c.nameAlias;
     delete c.cappedDamage;
     delete c.blockBattleDamageUntil;
@@ -206,7 +208,19 @@ export function moveCard(
   if ((to === 'mmz' || to === 'emz') && from !== 'mmz' && from !== 'emz') c.monsterEntrySeq = c.moveSeq;
   if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin,
     ...(countersBefore && { countersBefore }) });
-  if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });
+  if (to === 'hand') {
+    const player = s.players[c.owner];
+    const addition: GameEvent = { type: 'addedToHand', player: c.owner, card: uid, from };
+    if (from === 'deck') {
+      player.deckAdditionsThisTurn = (player.deckAdditionsThisTurn ?? 0) + 1;
+      addition.deckAdditionNumber = player.deckAdditionsThisTurn;
+      if (s.phase !== 'draw') {
+        player.outsideDrawAdditionsThisTurn = (player.outsideDrawAdditionsThisTurn ?? 0) + 1;
+        addition.outsideDrawAdditionNumber = player.outsideDrawAdditionsThisTurn;
+      }
+    }
+    events.push(addition);
+  }
   return events;
 }
 
@@ -227,9 +241,11 @@ export function drawCards(s: GameState, p: PlayerId, n: number, source?: number)
   for (let i = 0; i < n; i++) {
     const top = s.players[p].deck[0];
     if (top === undefined) { s.drewFromEmpty[p] = true; break; }
-    moveCard(s, top, 'hand'); // bốc bài phát 'drew', không phát 'addedToHand'
+    const add = moveCard(s, top, 'hand').find(event => event.type === 'addedToHand');
     if (source !== undefined) player.effectDrawsThisTurn = (player.effectDrawsThisTurn ?? 0) + 1;
     events.push({ type: 'drew', player: p, card: top, from: 'deck',
+      ...(add?.deckAdditionNumber !== undefined && { deckAdditionNumber: add.deckAdditionNumber }),
+      ...(add?.outsideDrawAdditionNumber !== undefined && { outsideDrawAdditionNumber: add.outsideDrawAdditionNumber }),
       ...(source !== undefined && { source, reason: 'effect' as const, amount: player.effectDrawsThisTurn }) });
   }
   return events;
