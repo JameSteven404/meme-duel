@@ -1,0 +1,454 @@
+[
+  {
+    "id": "ky-su-duong-dua",
+    "name": "Kỹ Sư Đường Đua",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "level": 2,
+    "atk": 600,
+    "def": 400,
+    "tuner": true,
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 lá \"Lốp…\" hoặc \"Box, Box\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "lop-mem"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "lop-cung"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "box-box"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lop-cung",
+    "name": "Lốp Cứng",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [
+      "f1",
+      "lop"
+    ],
+    "text": "Chỉ trang bị cho quái F1. Quái được trang bị +300 ATK và không bị phá bởi hiệu ứng của đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "f1"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "equippedBySource": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bwoah",
+    "name": "Bwoah",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tuner": true,
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu: bạn bốc 1 lá, rồi hiệu ứng đó vẫn áp dụng bình thường (\"bwoah, kệ\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ghe-phoi-nang-ben-duong-dua",
+    "name": "Ghế Phơi Nắng Bên Đường Đua",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "level": 4,
+    "atk": 1200,
+    "def": 2000,
+    "tags": [
+      "f1",
+      "toang"
+    ],
+    "text": "Lần đầu mỗi lượt lá này bị tấn công khi đang ở thế thủ: hồi 300 LP (\"xe hỏng thì ra ghế ngồi\"). Lá này cũng là quái Toang. Liên kết F1 × Toang.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "f1",
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-it-hammer-time",
+    "name": "Is It Hammer Time?",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "f1"
+    ],
+    "text": "Chỉ dùng trong Battle Phase. 1 quái F1 +1500 ATK tới hết lượt (\"vắt kiệt lốp\").",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "phase": "battle"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "any",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "f1"
+              }
+            },
+            "chooseOnResolve": true,
+            "stat": "atk",
+            "amount": 1500,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "simply-lovely",
+    "name": "Simply Lovely",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "level": 7,
+    "atk": 2700,
+    "def": 2000,
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi lá này phá một quái trong chiến đấu: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toto-dap-ban",
+    "name": "Toto Đập Bàn",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi quái F1 của bạn bị phá: phá 1 Phép/Bẫy của đối thủ (\"đập tai nghe\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "f1"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-plan",
+    "name": "El Plan",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi kích hoạt: đặt 1 counter Plan lên lá này. Ở mỗi Standby Phase của bạn: đặt 1 counter Plan lên lá này. Khi lá này có 2 counter Plan: gửi lá này xuống mộ, thêm 1 quái F1 từ bộ lên tay, rồi quái F1 của bạn +500 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "plan",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "plan",
+            "count": 1
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "minCounters": {
+                "name": "plan",
+                "min": 2,
+                "filter": {
+                  "self": true
+                }
+              }
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "f1"
+              }
+            },
+            "chooseOnResolve": true,
+            "requiresPreviousEvent": "sentToGrave"
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "f1"
+              }
+            },
+            "amount": 500,
+            "duration": "turn",
+            "stat": "atk",
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drive-to-survive",
+    "name": "Drive To Survive",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "level": 7,
+    "atk": 2600,
+    "def": 2200,
+    "tags": [
+      "f1"
+    ],
+    "text": "1 Tuner + 1+ quái F1. Khi được triệu hồi Synchro: thêm 1 lá F1 từ mộ lên tay. Lượt này quái F1 khác của bạn không bị phá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "tag": "f1"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "f1",
+                "notSelf": true
+              }
+            },
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "f1",
+                "notSelf": true
+              }
+            },
+            "static": "cannotBeDestroyedByEffect",
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "f1"
+      }
+    }
+  }
+]

@@ -8,4 +8,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'mixi', name: 'Bộ Tộc Mixi', tag: 'mixi', supportTags: ['hoi-ae'] },
   { id: 'ckg', name: 'Chicken Gang', tag: 'ckg', supportTags: ['hoi-ae'] },
   { id: 'ngot', name: 'Ngọt', tag: 'ngot', supportTags: ['sinh-vien'] },
+  { id: 'f1', name: 'F1', tag: 'f1', supportTags: ['toang'] },
 ];
