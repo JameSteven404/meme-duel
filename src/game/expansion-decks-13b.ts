@@ -4,4 +4,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'wrapped', name: 'Wrapped', tag: 'wrapped' },
   { id: 'bong-da', name: 'Bóng Đá Việt', tag: 'bong-da' },
   { id: 'hoyo', name: 'HoYoverse', tag: 'hoyo' },
+  { id: 'pokemon', name: 'Pokémon', tag: 'pokemon' },
 ];

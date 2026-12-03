@@ -269,3 +269,17 @@ Lượt playtest sau VTuber và Wrapped hoàn tất 2.000/2.000 ván ở seed `1
 | HY-E4 Ẩm Nguyệt | Theo dõi từng quái đã bị tấn công trong lượt để giới hạn mỗi mục tiêu một lần. |
 
 HY-E5 có dữ liệu hiệu ứng và công thức nguyên liệu theo bảng. Bộ riêng các lá HoYoverse hiện có thiếu tổ hợp đúng 6 sao với Bangboo và các quái `zzz` không phải Tuner.
+
+### 22 · Pokémon (15/26 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| PK2 Who's That Pokémon? | Úp quái bằng hiệu ứng rồi hỏi đối thủ đoán thuộc tính trước khi cho xem. |
+| PK3 Ash Mãi Mãi 10 Tuổi, PK15 Kẹo Hiếm | Thay đổi số sao và miễn thay đổi số sao trong mọi thủ tục triệu hồi. |
+| PK6 It's Super Effective!, PK7 It's Not Very Effective… | Nhân ATK có điều kiện và giảm hoặc chặn sát thương của đúng đòn đang giải quyết. |
+| PK10 Sudowoodo Giả Làm Cây | Bảo vệ quái đang úp và tự lật để chặn đòn trước tính sát thương. |
+| PK12 Bóng Rung Ba Lần Rồi Vỡ, PK19 Slowpoke Phản Ứng Chậm | Hẹn trả quái hoặc gây sát thương theo đúng quái liên quan và pha đã ấn định. |
+| PK14 Bấm B Huỷ Tiến Hoá | Cần làm rõ cách vô hiệu Nghi lễ vốn diễn ra trong lúc giải quyết hiệu ứng. |
+| PK18 Ditto Biến Hình, PK-E2 Hệ Eevee | Đổi tên, chỉ số, thuộc tính hoặc hiệu ứng theo lá được chọn hay nguyên liệu. |
+
+Pikachu Gigantamax mang thuộc tính Ánh sáng như Pikachu. Mewtwo và Dragonite dùng Gió vì bảng Extra Deck không ghi thuộc tính và bảng khắc hệ không quy định hệ Tâm linh hay Rồng riêng.

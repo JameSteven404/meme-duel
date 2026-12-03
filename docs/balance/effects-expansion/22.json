@@ -1,0 +1,691 @@
+[
+  {
+    "id": "pikachu-khong-chiu-vao-bong",
+    "name": "Pikachu Không Chịu Vào Bóng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Pokémon",
+    "text": "Hiệu ứng không thể chiếm quyền điều khiển lá này, kể cả Poké Ball. Mỗi khi bạn kích hoạt \"Poké Ball\": lá này +500 ATK tới hết lượt (\"đi bộ cạnh Ash\"). (Khác CP1 Pikachu Ngạc Nhiên.)",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotChangeControl"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "self",
+          "activation": "card",
+          "card": {
+            "id": "poke-ball"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magikarp-dung-splash",
+    "name": "Magikarp Dùng Splash!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "attribute": "water",
+    "race": "Pokémon",
+    "text": "Lá này không thể tấn công. Không có gì xảy ra (\"But nothing happened!\"). Khi làm vật tế cho \"Gyarados Nổi Giận\": tính đủ sao.",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gyarados-noi-gian",
+    "name": "Gyarados Nổi Giận",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "level": 7,
+    "atk": 2200,
+    "def": 1800,
+    "attribute": "water",
+    "race": "Pokémon",
+    "text": "Tiến hoá từ: \"Magikarp Dùng Splash!\". Khi được triệu hồi Nghi lễ: phá 1 Phép/Bẫy của đối thủ (\"cá chép hóa rồng\").",
+    "tags": [
+      "pokemon"
+    ],
+    "ritualSpell": "tien-hoa",
+    "ritualMaterial": {
+      "id": "magikarp-dung-splash"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snorlax-chan-duong",
+    "name": "Snorlax Chặn Đường",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 1000,
+    "def": 3000,
+    "attribute": "wind",
+    "race": "Pokémon",
+    "text": "Nếu đối thủ điều khiển từ 2 quái: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này ở thế thủ: đối thủ không thể tấn công trực tiếp, và chỉ được tấn công lá này.",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 2
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true,
+            "zone": "mmz",
+            "position": "def"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gotta-catch-em-all",
+    "name": "Gotta Catch 'Em All",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi khi bạn bắt được quái bằng \"Poké Ball\": bốc 1 lá. Quái bạn đã bắt được +300 ATK.",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "controlChanged",
+          "by": "self",
+          "source": {
+            "id": "poke-ball"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "controlledByEffect": "poke-ball"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "poke-ball",
+    "name": "Poké Ball",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chọn 1 quái của đối thủ từ 7 sao trở xuống, không phải quái Xyz hoặc Link, có ATK hiện tại từ một nửa ATK gốc trở xuống hoặc từ 1000 trở xuống. Đối thủ có thể gửi 1 lá trên tay xuống mộ để nó \"thoát bóng\". Nếu không: chiếm quyền điều khiển quái đó vĩnh viễn; nó được coi là quái Pokémon (\"Gotcha!\").",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "takeControl",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "levelMax": 7,
+                "anyOf": [
+                  {
+                    "atkAtMostHalfOriginal": true
+                  },
+                  {
+                    "atkMax": 1000
+                  }
+                ]
+              }
+            },
+            "control": {
+              "grantTag": "pokemon",
+              "allowEscape": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tien-hoa",
+    "name": "Tiến Hoá",
+    "kind": "spell",
+    "subtype": "ritual",
+    "text": "Triệu hồi Nghi lễ 1 quái Nghi lễ Pokémon từ tay, bằng cách tế từ tay hoặc sân quái có tên ghi trong dòng \"Tiến hoá từ\" của nó, bất kể số sao (\"What? … is evolving!\").",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "ritual": {
+              "levelMode": "atLeast",
+              "filter": {
+                "tag": "pokemon"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "charizard-khong-them-nghe-loi",
+    "name": "Charizard Không Thèm Nghe Lời",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "level": 8,
+    "atk": 2600,
+    "def": 2000,
+    "attribute": "fire",
+    "race": "Pokémon",
+    "text": "Tiến hoá từ: một quái Pokémon Lửa. Khi lá này tuyên bố tấn công: tung 1 đồng xu. Sấp: vô hiệu đòn tấn công và đổi lá này sang thế thủ (\"lăn ra ngủ\"). Trong Battle Phase, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ.",
+    "tags": [
+      "pokemon"
+    ],
+    "ritualSpell": "tien-hoa",
+    "ritualMaterial": {
+      "kind": "monster",
+      "tag": "pokemon",
+      "attribute": "fire"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "negateAttack",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByOpponent"
+        ],
+        "condition": {
+          "phase": "battle"
+        }
+      }
+    ]
+  },
+  {
+    "id": "biet-doi-rua-kinh-ram",
+    "name": "Biệt Đội Rùa Kính Râm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 1000,
+    "attribute": "water",
+    "race": "Pokémon",
+    "text": "Lá này cũng là quái Hội Anh Em. Lá này +300 ATK cho mỗi quái Pokémon Nước hoặc quái Hội Anh Em khác bạn điều khiển. Liên kết Pokémon × Hội Anh Em.",
+    "tags": [
+      "pokemon",
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notSelf": true,
+                "anyOf": [
+                  {
+                    "tag": "pokemon",
+                    "attribute": "water"
+                  },
+                  {
+                    "tag": "hoi-ae"
+                  }
+                ]
+              },
+              "value": 300
+            },
+            "filter": {
+              "zone": "mmz",
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metapod-dung-harden",
+    "name": "Metapod Dùng Harden",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 2000,
+    "attribute": "wind",
+    "race": "Pokémon",
+    "text": "Lá này không thể tấn công. 1 lần/lượt: lá này +500 DEF (\"Harden\"). Khi chiến đấu với một \"Metapod Dùng Harden\" khác: không ai nhận sát thương.",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack",
+          "noBattleDamageAgainstSameName"
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "stat": "def",
+            "duration": "permanent",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "giao-su-oak-chau-la-trai-hay-gai",
+    "name": "Giáo Sư Oak: Cháu Là Trai Hay Gái?",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi ván chỉ kích hoạt được 1 lá có tên này. Thêm 1 quái Pokémon 3 sao thuộc tính Lửa, Nước hoặc Đất từ bộ lên tay (\"chọn Pokémon khởi đầu\").",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "pokemon",
+                "zone": "deck",
+                "side": "self",
+                "levelMin": 3,
+                "levelMax": 3,
+                "anyOf": [
+                  {
+                    "attribute": "fire"
+                  },
+                  {
+                    "attribute": "earth"
+                  },
+                  {
+                    "attribute": "water"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerDuel": true
+      }
+    ]
+  },
+  {
+    "id": "eevee",
+    "name": "Eevee",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Pokémon",
+    "text": "Khi được triệu hồi thường: thêm 1 lá có tên đúng là \"Tiến Hoá\" hoặc \"Kẹo Hiếm\" từ bộ lên tay.",
+    "tags": [
+      "pokemon"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "anyOf": [
+                  {
+                    "id": "tien-hoa"
+                  },
+                  {
+                    "id": "keo-hiem"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pikachu-gigantamax",
+    "name": "Pikachu Gigantamax",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 3000,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Pokémon",
+    "text": "2 quái Pokémon 4 sao. 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái của đối thủ có ATK thấp hơn lá này. Ở End Phase lượt thứ 3 kể từ khi được triệu hồi: trả lá này về Extra Deck (\"hết 3 lượt khổng lồ\").",
+    "tags": [
+      "pokemon"
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "pokemon"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "atkBelowSource": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase"
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "condition": {
+          "turnsSinceSummon": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "mewtwo",
+    "name": "Mewtwo",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2800,
+    "attribute": "wind",
+    "race": "Pokémon",
+    "text": "3 quái Pokémon. Lá này không thể bị chiếm quyền điều khiển. 1 lần/lượt: vô hiệu hiệu ứng của 1 quái đối thủ tới hết lượt (\"siêu năng lực\").",
+    "linkRating": 3,
+    "linkArrows": [
+      "bottomLeft",
+      "bottom",
+      "bottomRight"
+    ],
+    "tags": [
+      "pokemon"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "pokemon"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotChangeControl"
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "dragonite-dua-thu",
+    "name": "Dragonite Đưa Thư",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1800,
+    "attribute": "wind",
+    "race": "Pokémon",
+    "text": "2 quái Pokémon. 1 lần/lượt: cả hai người chơi bốc 1 lá (\"giao thư\"). Nếu bạn điều khiển quái đã bắt bằng Poké Ball: chỉ bạn bốc.",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottom",
+      "topRight"
+    ],
+    "tags": [
+      "pokemon"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "pokemon"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "opponent",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "controlledByEffect": "poke-ball"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  }
+]
