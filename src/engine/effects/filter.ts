@@ -54,6 +54,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.notMonsterType !== undefined && d.monsterType === f.notMonsterType) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
+  if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.self && uid !== sourceUid) return false;
   if (f.notSelf && uid === sourceUid) return false;

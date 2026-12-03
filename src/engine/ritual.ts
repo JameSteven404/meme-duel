@@ -1,5 +1,6 @@
 import type { ActionDef } from '../cards/schema';
 import type { EffectCtx } from './effects/actions';
+import { counterHolders, counterTotal, removeCounters } from './effects/counters';
 import { defOf, matches } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { freeSummonZones, moveCard, openMmz, zoneCode } from './zones';
@@ -10,6 +11,12 @@ export type RitualSpec = NonNullable<ActionDef['ritual']>;
 const MAX_SETS = 1000;
 
 const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
+const creditSelection = (spec: RitualSpec) => ({ select: 'all' as const, filter: spec.credits?.filter });
+
+function tributeLevel(s: GameState, p: PlayerId, u: number, ritual: number): number {
+  const override = defOf(s, u).ritualTributeValue;
+  return override && matches(s, p, ritual, override.filter ?? {}, u) ? override.level : lv(s, u);
+}
 
 /**
  * Quái Ritual trên tay p có ritualSpell === spellId, khớp spec.filter, cùng các tổ hợp vật tế hợp lệ.
@@ -24,21 +31,25 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
       // "Lễ cúng deadline": chỉ loại bỏ quái Toang trong mộ, nên quái trong mộ cũng phải khớp spec.filter.
       && (c.zone !== 'gy' || matches(s, p, c.uid, spec.filter ?? {}))).map(c => c.uid);
   const free = freeSummonZones(s, p, false).length > 0;
+  const credits = spec.credits ? counterTotal(counterHolders(s, p, 0, creditSelection(spec)), spec.credits.name) : 0;
   return s.players[p].hand.flatMap(monster => {
     const def = defOf(s, monster);
-    if (def.monsterType !== 'ritual' || def.ritualSpell !== spellId || !matches(s, p, monster, spec.filter ?? {})) return [];
+    if (def.monsterType !== 'ritual' || (def.ritualSpell !== spellId && !def.ritualAlternativeSpells?.includes(spellId))
+      || !matches(s, p, monster, spec.filter ?? {})) return [];
     const need = def.level ?? 0;
-    const xs = pool.filter(u => u !== monster);
+    const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
+    const xs = def.ritualCreditsOnly || spec.creditOnly ? [] : pool.filter(u => u !== monster);
     const tributeSets: number[][] = [];
     // Dừng mở rộng khi đã đủ sao: thêm nữa thì là tế thừa (atLeast) hoặc vượt (exact).
     const go = (start: number, cur: number[], sum: number) => {
       if (tributeSets.length >= MAX_SETS) return;
+      if (sum < need && need - sum <= credits && hasZone(cur)) tributeSets.push(cur);
       if (sum >= need) {
-        const ok = spec.levelMode === 'exact' ? sum === need : cur.every(u => sum - lv(s, u) < need);
-        if (ok && (free || openMmz(s, p, cur).length > 0)) tributeSets.push(cur);
+        const ok = spec.levelMode === 'exact' ? sum === need : cur.every(u => sum - tributeLevel(s, p, u, monster) < need);
+        if (ok && hasZone(cur)) tributeSets.push(cur);
         return;
       }
-      for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]], sum + lv(s, xs[i]));
+      for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]], sum + tributeLevel(s, p, xs[i], monster));
     };
     go(0, [], 0);
     return tributeSets.length ? [{ monster, tributeSets }] : [];
@@ -74,6 +85,12 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
   const events: GameEvent[] = [];
   if (!pick.sent) {
     pick.sent = true;
+    const paidLevels = pick.materials.reduce((sum, u) => sum + tributeLevel(s, p, u, m), 0);
+    const creditCost = lv(s, m) - paidLevels;
+    if (spec.credits && creditCost > 0) {
+      removeCounters(s, p, ctx.source, { type: 'removeCounter', counter: spec.credits.name, count: creditCost, target: creditSelection(spec) });
+      s.log.push(`Người chơi ${p + 1} bỏ ${creditCost} counter ${spec.credits.name} làm sao vật tế.`);
+    }
     for (const u of pick.materials) {
       if (s.cards[u].zone === 'gy') {
         const owner = s.cards[u].owner;
@@ -87,7 +104,7 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
     pick.zone = zoneCode(zones[0]);
   }
   events.push(...moveCard(s, m, 'mmz', { index: pick.zone!, faceUp: true, position: 'atk', controller: p }));
-  Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn });
+  Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials, ritualSummonedTurn: s.turn });
   s.players[p].specialSummonsThisTurn++;
   s.log.push(`Người chơi ${p + 1} Triệu hồi Nghi lễ ${defOf(s, m).name}.`);
   events.push({ type: 'summoned', player: p, card: m, from: 'hand' }, { type: 'specialSummoned', player: p, card: m, from: 'hand' },

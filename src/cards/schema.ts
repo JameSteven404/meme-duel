@@ -40,6 +40,10 @@ export interface CardDef {
   destructionCounter?: { name: string; oncePerTurn?: true };
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
+  ritualAlternativeSpells?: string[];
+  /** Chỉ dùng counter, hoặc đổi số sao của vật tế khi quái được gọi khớp bộ lọc. */
+  ritualCreditsOnly?: true;
+  ritualTributeValue?: { level: number; filter?: Filter };
   /** Quái Xyz: hạng. Quái Xyz không có level. */
   rank?: number;
   /** Quái Synchro: 1 Tuner (khớp tuner) + nonTunerMin..nonTunerMax quái không phải Tuner (khớp nonTuner). Mặc định min 1, max không giới hạn. */
@@ -143,6 +147,7 @@ export interface Filter {
   notMonsterType?: MonsterType;
   /** Được Triệu hồi Pendulum trong lượt này. */
   pendulumSummonedThisTurn?: boolean;
+  ritualSummonedThisTurn?: boolean;
 }
 
 export interface TargetSpec {
@@ -161,7 +166,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards' | 'eventCards';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -212,7 +217,8 @@ export type ActionDef = {
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
   fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
-  ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean };
+  ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
+    credits?: { name: string; filter?: Filter }; creditOnly?: true };
 };
 
 export interface Condition {
@@ -242,7 +248,7 @@ export type StaticDef =
   | 'fusionSubstitute'
   /** extraPendulumSummon: thêm 1 lần Triệu hồi Pendulum mỗi lượt. rightScaleIs7: Thang của lá này tính là 7 khi ở Vùng Pendulum phải.
    *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
-  | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns';
+  | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

@@ -29,10 +29,10 @@ const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
   cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
   oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
-  extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1,
+  extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1, cannotBeAttackTarget: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1, summonedWithMaterial: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -124,6 +124,16 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     }
   }
   if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
+  if (c.ritualAlternativeSpells !== undefined && (c.monsterType !== 'ritual' || !Array.isArray(c.ritualAlternativeSpells)
+    || !c.ritualAlternativeSpells.every(x => typeof x === 'string' && x))) err('ritualAlternativeSpells', 'cần các id Phép cho quái Ritual');
+  if (c.ritualCreditsOnly !== undefined && (c.monsterType !== 'ritual' || c.ritualCreditsOnly !== true))
+    err('ritualCreditsOnly', 'chỉ quái Ritual mới có và phải là true');
+  if (c.ritualTributeValue !== undefined) {
+    const x = c.ritualTributeValue;
+    if (c.kind !== 'monster' || !isObj(x) || !isStat(x.level) || !x.level || Number(x.level) > 12)
+      err('ritualTributeValue', 'cần quái và giá trị 1–12 sao');
+    else if (x.filter !== undefined) checkFilter(x.filter, 'ritualTributeValue.filter', err);
+  }
   if (c.destructionCounter !== undefined) {
     const rule = c.destructionCounter;
     if (!isObj(rule) || !isCounter(rule.name) || (rule.oncePerTurn !== undefined && rule.oncePerTurn !== true))
@@ -284,6 +294,12 @@ function checkActions(list: unknown, p: string, err: Err) {
         if (r.filter !== undefined) checkFilter(r.filter, `${q}.ritual.filter`, err);
         if (!zonesOk(r.tributeZones)) err(`${q}.ritual.tributeZones`, 'vùng lạ');
         if (r.banishFromGy !== undefined && typeof r.banishFromGy !== 'boolean') err(`${q}.ritual.banishFromGy`, 'phải là boolean');
+        if (r.creditOnly !== undefined && (r.creditOnly !== true || r.credits === undefined))
+          err(`${q}.ritual.creditOnly`, 'phải là true và có loại counter thay vật tế');
+        if (r.credits !== undefined) {
+          if (!isObj(r.credits) || !isCounter(r.credits.name)) err(`${q}.ritual.credits`, 'cần tên counter');
+          else if (r.credits.filter !== undefined) checkFilter(r.credits.filter, `${q}.ritual.credits.filter`, err);
+        }
       }
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
@@ -322,6 +338,7 @@ function checkAmount(a: unknown, p: string, err: Err) {
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
+  if (f.ritualSummonedThisTurn !== undefined && typeof f.ritualSummonedThisTurn !== 'boolean') err(`${p}.ritualSummonedThisTurn`, 'phải là boolean');
   if (f.subtype !== undefined && !inSet(SPELL_SUBS, f.subtype) && !inSet(TRAP_SUBS, f.subtype)) err(`${p}.subtype`, 'không hợp lệ');
   if (f.anyOf !== undefined) {
     if (!Array.isArray(f.anyOf) || !f.anyOf.length) err(`${p}.anyOf`, 'cần ít nhất một bộ lọc');

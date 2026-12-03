@@ -110,6 +110,7 @@ export function moveCard(
     });
     delete c.namedCounters;
     delete c.destructionCounterTurn;
+    delete c.ritualSummonedTurn;
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
   }
   if (isField(to)) {

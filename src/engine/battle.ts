@@ -16,7 +16,7 @@ const monsters: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: 
 
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
 export function attackTargets(s: GameState, p: PlayerId): number[] {
-  const opp = monsters(s, (1 - p) as PlayerId);
+  const opp = monsters(s, (1 - p) as PlayerId).filter(u => !hasStatic(s, u, 'cannotBeAttackTarget'));
   const taunt = opp.filter(u => s.cards[u].faceUp && hasStatic(s, u, 'taunt'));
   return taunt.length ? taunt : opp;
 }

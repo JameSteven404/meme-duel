@@ -28,6 +28,7 @@ export interface CardInst {
   overlay: number[];
   /** Lượt được Triệu hồi Pendulum gần nhất; reset khi rời sân. */
   pendulumSummonedTurn: number | null;
+  ritualSummonedTurn?: number;
   /** uid nguyên liệu của lần triệu hồi Link/Synchro/Xyz/Fusion gần nhất; reset khi rời sân. */
   summonMaterials: number[];
 }
