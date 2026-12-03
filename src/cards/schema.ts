@@ -111,7 +111,7 @@ export type GameEventType =
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
   | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
-  | 'returnedToDeck' | 'movedToExtraFaceUp';
+  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -121,11 +121,13 @@ export interface EventPattern {
   card?: 'self' | Filter;
   source?: Filter;
   activation?: 'card' | 'effect';
+  /** Chỉ sự kiện phát sinh khi trả chi phí. */
+  asCost?: true;
   /** attackDeclared, battleDamage: chỉ đòn đánh trực tiếp hoặc sát thương do đòn đó. */
   direct?: true;
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
   battleOpponent?: Filter;
-  /** counterPlaced: chỉ counter loại này. */
+  /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
@@ -248,6 +250,8 @@ export type ActionDef = {
   asNormal?: true;
   /** changeStat: thiết lập trần cộng dồn của nguồn cho cùng chỉ số và thời hạn. */
   statGainCap?: number;
+  /** addCounter: giới hạn tổng counter này trên sân người điều khiển lá nhận. */
+  fieldCounterCap?: number;
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -270,7 +274,7 @@ export type ActionDef = {
   /** Vế sau chỉ thực hiện nếu action ngay trước đó tạo sự kiện này. */
   requiresPreviousEvent?: GameEventType;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
-  fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number; contact?: true };
+  fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
     credits?: { name: string; filter?: Filter }; creditOnly?: true };
@@ -317,7 +321,8 @@ export type StaticDef =
   /** extraPendulumSummon: thêm 1 lần Triệu hồi Pendulum mỗi lượt. rightScaleIs7: Thang của lá này tính là 7 khi ở Vùng Pendulum phải.
    *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
   | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget'
-  | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly';
+  | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
+  | 'canAttackTwice' | 'attackPreventsOpponentTraps';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

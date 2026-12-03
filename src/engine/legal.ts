@@ -1,5 +1,5 @@
 import { canActivate } from './activate';
-import { attackTargets } from './battle';
+import { attackLimit, attackTargets } from './battle';
 import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
@@ -78,7 +78,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     const targets: (number | null)[] = monstersOf(s, opp).length ? attackTargets(s, p) : [null];
     for (const u of monstersOf(s, p)) {
       const c = s.cards[u];
-      if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn > 0 || hasStatic(s, u, 'cannotAttack')) continue;
+      if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn >= attackLimit(s, u) || hasStatic(s, u, 'cannotAttack')) continue;
       for (const target of targets)
         if (target !== null || !hasStatic(s, u, 'cannotAttackDirectly')) out.push({ type: 'attack', attacker: u, target });
     }

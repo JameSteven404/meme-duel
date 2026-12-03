@@ -6,6 +6,9 @@ import { defOf, hasTag } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard } from './zones';
 
+export const attackLimit = (s: GameState, uid: number): number => hasStatic(s, uid, 'canAttackTwice') ? 2 : 1;
+
+
 /** Lựa chọn đặc biệt trong prompt replay (uid luôn ≥ 1). */
 export const REPLAY_DIRECT = 0;
 export const REPLAY_CANCEL = -1;
@@ -30,7 +33,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
     fail('Chỉ tấn công được ở Battle Step của Pha Chiến đấu.');
   const c = s.cards[attacker];
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
-  if (c.attacksThisTurn > 0) fail(`${name(s, attacker)} đã tấn công lượt này.`);
+  if (c.attacksThisTurn >= attackLimit(s, attacker)) fail(`${name(s, attacker)} đã tấn công đủ lượt.`);
   if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
   if (target === null && hasStatic(s, attacker, 'cannotAttackDirectly')) fail(`${name(s, attacker)} không thể tấn công trực tiếp.`);
   const opp = (1 - p) as PlayerId;

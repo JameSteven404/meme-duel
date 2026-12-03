@@ -36,6 +36,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
+  if (w.asCost && e.reason !== 'cost') return false;
   if (w.direct && s.attack?.target !== null) return false;
   if (w.counter && w.counter !== e.counter) return false;
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
@@ -162,6 +163,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;
+  if (def.kind === 'trap' && eff.type === 'activate' && s.attack && s.cards[s.attack.attacker]?.controller !== p
+    && hasStatic(s, s.attack.attacker, 'attackPreventsOpponentTraps')) return false;
   const speed = speedOf(def, eff);
 
   if (s.prompt && s.prompt.kind !== 'priority') return false;

@@ -10,6 +10,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  counterSpent: 1,
   counterPlaced: 1,
   controlChanged: 1,
   summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
@@ -31,6 +32,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  canAttackTwice: 1, attackPreventsOpponentTraps: 1,
   cannotBeTargetedByOpponentTraps: 1,
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
   cannotActivateEffects: 1,
@@ -243,10 +245,12 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.activation !== undefined && w.activation !== 'card' && w.activation !== 'effect') err(`${p}.when.activation`, 'chỉ nhận card hoặc effect');
+      if (w.asCost !== undefined && w.asCost !== true) err(`${p}.when.asCost`, 'phải là true');
       if (w.direct !== undefined && (w.direct !== true || (w.event !== 'attackDeclared' && w.event !== 'battleDamage')))
         err(`${p}.when.direct`, 'chỉ nhận true cho attackDeclared hoặc battleDamage');
       if (w.battleOpponent !== undefined) checkFilter(w.battleOpponent, `${p}.when.battleOpponent`, err);
-      if (w.counter !== undefined && (w.event !== 'counterPlaced' || !isCounter(w.counter))) err(`${p}.when.counter`, 'cần tên counter cho counterPlaced');
+      if (w.counter !== undefined && ((w.event !== 'counterPlaced' && w.event !== 'counterSpent') || !isCounter(w.counter)))
+        err(`${p}.when.counter`, 'cần tên counter cho counterPlaced hoặc counterSpent');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
       if (w.source !== undefined) checkFilter(w.source, `${p}.when.source`, err);
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
@@ -341,6 +345,8 @@ function checkActions(list: unknown, p: string, err: Err) {
       err(`${q}.returnAt`, 'cần hạn trở về hợp lệ');
     if (x.counter !== undefined && !isCounter(x.counter)) err(`${q}.counter`, 'phải là tên counter kebab-case');
     if (x.type === 'addCounter' && x.max !== undefined && !isStat(x.max)) err(`${q}.max`, 'phải là số nguyên ≥ 0');
+    if (x.fieldCounterCap !== undefined && (x.type !== 'addCounter' || !isStat(x.fieldCounterCap)))
+      err(`${q}.fieldCounterCap`, 'cần số nguyên ≥ 0 cho addCounter');
     if (x.type === 'removeCounter') {
       if (x.amount !== undefined || !isStat(x.count) || x.count === 0) err(`${q}.count`, 'phải là số nguyên ≥ 1');
       if (isObj(x.target) && x.target.select !== 'all' && x.target.select !== 'self') err(`${q}.target`, 'chỉ hỗ trợ self và all');
@@ -351,6 +357,7 @@ function checkActions(list: unknown, p: string, err: Err) {
       if (!isObj(f)) err(`${q}.fusion`, 'phải là object');
       else {
         if (f.filter !== undefined) checkFilter(f.filter, `${q}.fusion.filter`, err);
+        if (f.requiredMaterial !== undefined) checkFilter(f.requiredMaterial, `${q}.fusion.requiredMaterial`, err);
         if (!zonesOk(f.materialZones)) err(`${q}.fusion.materialZones`, 'vùng lạ');
         if (f.contact !== undefined && f.contact !== true) err(`${q}.fusion.contact`, 'phải là true');
         if (f.afterDamagePerMaterial !== undefined && !isStat(f.afterDamagePerMaterial))

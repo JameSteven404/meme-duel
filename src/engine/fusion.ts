@@ -68,6 +68,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
       && slots.some(m => fits(s, p, c.uid, m, contact))).map(c => c.uid);
     const materialSets = combos(pool, slots.length, Infinity).filter(set =>
       (!recipe?.distinctNames || new Set(set.map(u => defOf(s, u).id)).size === set.length)
+      && (!spec.requiredMaterial || set.some(u => matches(s, p, u, spec.requiredMaterial!, monster)))
       && (contact || set.filter(u => isSubstitute(s, u)).length <= 1) && assignable(s, p, set, slots, contact)
       && (free || extraZones(s, p, { gone: set, arrowsOnly: false }).length > 0));
     return materialSets.length ? [{ monster, materialSets }] : [];

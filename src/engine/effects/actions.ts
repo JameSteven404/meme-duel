@@ -13,7 +13,7 @@ import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
-import { countersOn, removeCounters, replaceDestruction, setCounters } from './counters';
+import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
 import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
@@ -417,7 +417,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const c = s.cards[u];
         if (!c?.faceUp || !FIELD.includes(c.zone)) continue;
         const before = countersOn(c, a.counter);
-        const added = Math.min(delta, Math.max(0, (a.max ?? Infinity) - before));
+        const fieldRoom = a.fieldCounterCap === undefined ? Infinity : a.fieldCounterCap
+          - counterTotal(counterHolders(s, c.controller, ctx.source, { select: 'all' }), a.counter);
+        const added = Math.max(0, Math.min(delta, (a.max ?? Infinity) - before, fieldRoom));
         if (!added) continue;
         setCounters(c, before + added, a.counter);
         events.push({ type: 'counterPlaced', player: ctx.controller, card: u, amount: added, counter: a.counter });
@@ -425,7 +427,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'removeCounter':
-      removeCounters(s, ctx.controller, ctx.source, a);
+      if (removeCounters(s, ctx.controller, ctx.source, a))
+        events.push({ type: 'counterSpent', player: ctx.controller, card: ctx.source, counter: a.counter,
+          amount: a.count ?? 1, reason: ctx.isCost ? 'cost' : 'effect' });
       break;
     case 'clearCounters':
       for (const u of a.target ? onField : [ctx.source])
@@ -527,7 +531,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       // Cost: người chơi đã chọn nguyên liệu ở prompt 'cost' (activate.ts). Không chọn thì tháo các nguyên liệu gắn sớm nhất.
       const picked = targets.filter(u => host.overlay.includes(u));
       const list = a.target ? picked : ctx.isCost && picked.length ? picked.slice(0, amount()) : host.overlay.slice(0, amount());
-      events.push(...detach(s, ctx.source, list));
+      events.push(...detach(s, ctx.source, list).map(e => ctx.isCost && e.type === 'detached' ? { ...e, reason: 'cost' as const } : e));
       break;
     }
     case 'placeInPendulumZone':

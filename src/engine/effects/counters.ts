@@ -28,10 +28,10 @@ export function canPayCounters(s: GameState, p: PlayerId, source: number, action
   return counterTotal(counterHolders(s, p, source, action.target), action.counter) >= (action.count ?? 1);
 }
 
-export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): void {
+export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): boolean {
   const cards = counterHolders(s, p, source, action.target);
   let remaining = action.count ?? 1;
-  if (counterTotal(cards, action.counter) < remaining) return;
+  if (counterTotal(cards, action.counter) < remaining) return false;
   if (action.counter) {
     const spent = (s.players[p].countersSpent ??= {});
     const old = Object.hasOwn(spent, action.counter) ? spent[action.counter] : 0;
@@ -44,6 +44,7 @@ export function removeCounters(s: GameState, p: PlayerId, source: number, action
     remaining -= paid;
     if (!remaining) break;
   }
+  return true;
 }
 
 export function replaceDestruction(s: GameState, uid: number): boolean {
