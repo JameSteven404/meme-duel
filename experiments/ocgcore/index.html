@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Meme Duel · Thử nghiệm ocgcore</title>
+  </head>
+  <body>
+    <main>
+      <h1>Thử nghiệm ocgcore WASM</h1>
+      <p id="status" role="status">Đang chạy ván mẫu trong Web Worker…</p>
+      <dl id="result" hidden>
+        <dt>Bộ thắng</dt><dd id="winner"></dd>
+        <dt>LP cuối ván</dt><dd id="lp"></dd>
+        <dt>Số lượt</dt><dd id="turns"></dd>
+        <dt>Seed</dt><dd id="seed"></dd>
+        <dt>Thời gian nạp và khởi tạo WASM</dt><dd id="load"></dd>
+        <dt>Thời gian chạy ván mẫu</dt><dd id="duration"></dd>
+        <dt>Thời gian trung vị · 60 ván tiếp theo</dt><dd id="median"></dd>
+      </dl>
+    </main>
+    <script type="module" src="./browser.ts"></script>
+  </body>
+</html>
