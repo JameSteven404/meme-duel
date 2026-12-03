@@ -12,10 +12,26 @@ import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
+function activeAffiliation(s: GameState, uid: number) {
+  const card = s.cards[uid];
+  const rule = defOf(s, uid).affiliationWhileControlling;
+  if (!rule || !card.faceUp || !['mmz', 'emz'].includes(card.zone)) return;
+  return Object.values(s.cards).some(companion => companion.controller === card.controller && companion.faceUp
+    && (companion.zone === 'mmz' || companion.zone === 'emz') && companion.defId === rule.id
+    && !isNegated(s, companion.uid)) ? rule : undefined;
+}
+
+export function currentName(s: GameState, uid: number): string {
+  const alias = s.cards[uid].nameAlias;
+  if (alias && (alias.untilTurn === null || alias.untilTurn >= s.turn)) return alias.id;
+  const def = defOf(s, uid);
+  return activeAffiliation(s, uid)?.name ?? def.distinctName ?? def.id;
+}
+
 export function hasName(s: GameState, uid: number, id: string): boolean {
   const def = defOf(s, uid);
   const alias = s.cards[uid].nameAlias;
-  return def.id === id || !!def.aliases?.includes(id)
+  return def.id === id || currentName(s, uid) === id || !!def.aliases?.includes(id)
     || (alias?.id === id && (alias.untilTurn === null || alias.untilTurn >= s.turn));
 }
 export function hasTag(s: GameState, uid: number, tag: string): boolean {
@@ -24,7 +40,7 @@ export function hasTag(s: GameState, uid: number, tag: string): boolean {
     if (elementOf(s, uid) === tag) return true;
     if (def.element === tag) return false;
   }
-  return def.tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag);
+  return def.tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag) || !!activeAffiliation(s, uid)?.tags.includes(tag);
 }
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
@@ -38,7 +54,7 @@ export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean
 }
 
 export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
-  distinctNames ? new Set(options.map(u => defOf(s, u).id)).size : options.length;
+  distinctNames ? new Set(options.map(u => currentName(s, u))).size : options.length;
 
 /** Cùng Level khác với hai lá cùng loại Xyz/Link: chúng không có Level. */
 export function shareLevel(s: GameState, uids: number[]): boolean {
@@ -202,6 +218,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   }
   if (f.self && uid !== sourceUid) return false;
   if (f.notSelf && uid === sourceUid) return false;
+  if (f.nameMissingOnField && Object.values(s.cards).some(card => card.controller === viewer && card.faceUp
+    && (card.zone === 'mmz' || card.zone === 'emz') && currentName(s, card.uid) === currentName(s, uid))) return false;
   return true;
 }
 

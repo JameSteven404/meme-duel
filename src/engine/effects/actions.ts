@@ -6,7 +6,7 @@ import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
-import { collectLpLossTriggers } from '../triggers';
+import { collectAtkGainTriggers, collectLpLossTriggers, watchesOwnAtkGain } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
@@ -15,7 +15,7 @@ import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
 import { attach, detach, hostOf, levelOf } from '../overlay';
-import { extraZones } from '../link';
+import { extraZones, pointedCells } from '../link';
 import { inPendulumZone, PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
@@ -126,7 +126,7 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
     }
     case 'summonedWithMaterial': {
       const host = ctx.eventHost ?? (ctx.eventCard === undefined ? undefined : hostOf(s, ctx.eventCard));
-      return host !== undefined && s.cards[host] ? [host] : [];
+      return host !== undefined && s.cards[host] && matches(s, ctx.controller, host, spec.filter ?? {}, ctx.source) ? [host] : [];
     }
     case 'chainLink': {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
@@ -495,7 +495,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           ...(c.namedCounters && { countersBefore: { ...c.namedCounters } }),
           reason: ctx.isCost ? 'cost' : 'effect' });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
-        events.push(...moveDestroyed(s, u, destination));
+        events.push(...moveDestroyed(s, u, destination).map(event => event.type === 'sentToGrave' && event.card === u
+          ? { ...event, causedBy: ctx.controller, source: ctx.source, reason: ctx.isCost ? 'cost' as const : 'effect' as const } : event));
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       if (a.forbidSpecialSummons && !s.prompt) for (const player of s.players)
@@ -510,7 +511,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (a.tribute) events.push({ type: 'usedAsTribute', player: ctx.controller, card: u,
           from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
         if (a.target?.select === 'chosen' && c.zone === 'deck') shuffled.add(c.owner);
-        events.push(...moveCard(s, u, 'gy'));
+        events.push(...moveCard(s, u, 'gy').map(event => event.type === 'sentToGrave' && event.card === u
+          ? { ...event, causedBy: ctx.controller, source: ctx.source, reason: ctx.isCost ? 'cost' as const : 'effect' as const } : event));
         const moved = s.cards[u];
         if (a.afterSendStandby && moved && (moved.zone === 'gy' || (moved.zone === 'extra' && moved.faceUp))) {
           scheduleAction(s, { ...ctx, targets: [u], targetSeqs: [moved.moveSeq], chainIndex: undefined },
@@ -577,7 +579,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const from = s.cards[u].zone;
         if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
-        const zones = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum }) : openMmz(s, ctx.controller);
+        let zones = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum }) : openMmz(s, ctx.controller);
+        if (a.summonAtEventLinkArrow) {
+          const link = ctx.eventCard;
+          const arrows = link === undefined || !s.cards[link] ? [] : pointedCells(s, link);
+          zones = zones.filter(index => arrows.some(cell => cell.row === (ctx.controller === 0 ? 2 : 0)
+            && cell.col === (ctx.controller === 0 ? index : 4 - index)));
+        }
         if (a.chooseSummonZone && resolving && targets.length === 1 && zones.length > 1 && pick?.zone === undefined) {
           s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'zone', options: zones, min: 1, max: 1 };
           return [];
@@ -621,7 +629,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (level === undefined) break;
       const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: t.atk, def: t.def,
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
-        effects: t.effects ?? [], cannotBeLinkMaterial: t.xyzMaterialOnlyFor ? true : t.cannotBeLinkMaterial,
+        effects: t.effects ?? [], cannotBeLinkMaterial: t.xyzMaterialOnlyFor && !t.cannotBeLinkMaterialFor ? true : t.cannotBeLinkMaterial,
+        cannotBeLinkMaterialFor: t.cannotBeLinkMaterialFor,
         tributeSummonFor: t.tributeSummonFor, cannotBeTributed: t.cannotBeTributed, cannotBeMaterial: t.cannotBeMaterial,
         noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage,
         xyzMaterialOnlyFor: t.xyzMaterialOnlyFor };
@@ -695,7 +704,20 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           .push({ uid: u, seq: s.cards[u].moveSeq, factor: a.combatAtkMultiplier });
         break;
       }
-      const v = amount();
+      let v = amount();
+      if (a.chooseAtkUpToDouble && resolving && onField.length === 1) {
+        const max = Math.max(0, originalStat(s, onField[0], 'atk') * 2);
+        const selection = (resolving.pick ??= {}).numberChoice ??= { value: 0, place: max ? 10 ** Math.floor(Math.log10(max)) : 0 };
+        if (selection.place > 0) {
+          const upper = Math.min(9, Math.floor((max - selection.value) / selection.place));
+          s.log.push('Chọn chữ số ở hàng ' + selection.place + ' (lựa chọn 1 = 0).');
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode',
+            options: Array.from({ length: upper + 1 }, (_, number) => number), min: 1, max: 1, context: { numberChoice: true } };
+          return [];
+        }
+        v = selection.value;
+      }
+      const keepTrack = watchesOwnAtkGain(s);
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       const stat = a.changeLevel === true ? 'level' : a.stat ?? 'atk';
       for (const u of onField) {
@@ -721,9 +743,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           if (!s.attack) continue;
           (s.attack.temporaryStats ??= []).push(u);
         }
+        const atkBefore = keepTrack && stat === 'atk' ? currentAtk(s, u) : undefined;
         mods.push({ stat, value, mode,
           untilTurn, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }), ...(a.duration === 'attack' && { untilAttack: true }) });
+        if (atkBefore !== undefined && currentAtk(s, u) > atkBefore) collectAtkGainTriggers(s, u);
       }
       break;
     }
@@ -781,6 +805,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
       for (const u of onField) {
+        if (a.ignoreWaterForTurn) s.cards[u].ignoresWaterTurn = s.turn;
         if (!a.static || (a.target?.filter && !matches(s, ctx.controller, u, a.target.filter, ctx.source))) continue;
         if (a.duration === 'attack') {
           if (s.attack) (s.attack.temporaryGrants ??= []).push({ uid: u, seq: s.cards[u].moveSeq, key: a.static });
@@ -844,6 +869,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.players[ctx.controller].doubleBattleDamageTurn = s.turn;
       break;
     case 'addCounter': {
+      if (a.onNextMonster && a.counter) {
+        s.players[ctx.controller].nextMonsterCounter = { filter: a.onNextMonster, count: amount(), counter: a.counter, source: ctx.source };
+        break;
+      }
       const pending = pick?.detonationQueue;
       if (pending) {
         finishDetonations(pending);

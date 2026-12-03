@@ -68,22 +68,6 @@
         ]
       },
       {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
-            }
-          }
-        ]
-      },
-      {
         "type": "trigger",
         "when": {
           "event": "battleDamage",
@@ -116,7 +100,8 @@
           }
         ]
       }
-    ]
+    ],
+    "distinctName": "luffy"
   },
   {
     "id": "nami-mat-beri",
@@ -184,22 +169,6 @@
             "chooseOnResolve": true,
             "counter": "truy-na",
             "count": 1
-          }
-        ]
-      },
-      {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
-            }
           }
         ]
       },
@@ -290,22 +259,6 @@
         ]
       },
       {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
-            }
-          }
-        ]
-      },
-      {
         "type": "trigger",
         "when": {
           "event": "battleDamage",
@@ -375,22 +328,6 @@
             "counter": "truy-na",
             "count": 1,
             "requiresPreviousEvent": "specialSummoned"
-          }
-        ]
-      },
-      {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
-            }
           }
         ]
       },
@@ -477,22 +414,6 @@
             "count": 2,
             "target": {
               "select": "chosen"
-            }
-          }
-        ]
-      },
-      {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
             }
           }
         ]
@@ -684,22 +605,6 @@
               "min": 0
             },
             "chooseOnResolve": true
-          }
-        ]
-      },
-      {
-        "type": "continuous",
-        "modifiers": [
-          {
-            "stat": "atk",
-            "amount": {
-              "per": "counters",
-              "value": 100,
-              "counter": "truy-na"
-            },
-            "filter": {
-              "self": true
-            }
           }
         ]
       },

@@ -3,7 +3,7 @@ import { activationKindBlocked } from './activationRules';
 import { legalAttackChoices, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
-import { countOptions, defOf, shareLevel } from './effects/filter';
+import { countOptions, currentName, defOf, shareLevel } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
@@ -44,7 +44,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     const opts = [...pr.options].sort((a, b) => a - b);
     const byName = distinctNames(pr), byLevel = sameLevel(pr);
     const canAdd = byName || byLevel ? (chosen: number[], uid: number) =>
-      (!byName || chosen.every(u => defOf(s, u).id !== defOf(s, uid).id))
+      (!byName || chosen.every(u => currentName(s, u) !== currentName(s, uid)))
       && (!byLevel || shareLevel(s, [...chosen, uid])) : undefined;
     const out: Action[] = [];
     for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)

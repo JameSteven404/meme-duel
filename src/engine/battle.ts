@@ -109,7 +109,8 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
   if (!mayDeclareAttack(s, p)) fail('Người chơi không thể tuyên bố thêm đòn tấn công.');
   const opp = (1 - p) as PlayerId;
-  if (!legalAttackChoices(s, p, attacker).includes(target))
+  const choices = legalAttackChoices(s, p, attacker);
+  if (!choices.includes(target))
     fail(target === null ? `${name(s, attacker)} không thể tấn công trực tiếp.` : 'Mục tiêu tấn công không hợp lệ.');
 
   s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
@@ -122,12 +123,26 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
     s.attack.forcedDoubleDamage = true;
     delete s.players[p].doubleBattleDamageTurn;
   }
+  if (defOf(s, attacker).effects.some(effect => effect.chooseAttackTargetByOpponent)
+    && liveContinuous(s).some(({ src, eff }) => src === attacker && eff.chooseAttackTargetByOpponent)) {
+    s.attack.choosingInitialTarget = true;
+    s.prompt = { id: s.nextUid++, player: opp, kind: 'replay', options: choices.map(uid => uid ?? REPLAY_DIRECT), min: 1, max: 1 };
+    s.log.push(name(s, attacker) + ' để đối thủ chọn đích tấn công.');
+    return [];
+  }
+  return finishAttackDeclaration(s);
+}
+
+function finishAttackDeclaration(s: GameState): GameEvent[] {
+  const { attacker, target, forcedDoubleDamage } = s.attack!;
+  const p = s.turnPlayer;
+  const opp = (1 - p) as PlayerId;
   s.log.push(target === null
     ? `${name(s, attacker)} tấn công trực tiếp Người chơi ${opp + 1}.`
     : `${name(s, attacker)} tấn công ${s.cards[target].faceUp ? name(s, target) : 'một quái úp'}.`);
   const element = elementOf(s, attacker);
   const reactions = element && target !== null ? applyElement(s, attacker, target, element) : [];
-  if (s.attack.forcedDoubleDamage && !reactions.some(e => e.reaction === 'vaporize'))
+  if (forcedDoubleDamage && !reactions.some(e => e.reaction === 'vaporize'))
     reactions.push(...announceVaporize(s, attacker));
   return [{ type: 'attackDeclared', player: p, card: attacker, stepStart: true },
     { type: 'attackTargeted', player: opp, card: target ?? undefined }, ...reactions];
@@ -298,6 +313,12 @@ export function redirectAttack(s: GameState, uid: number, allowFaceDown = false)
 /** Trả lời prompt replay: chọn mục tiêu mới, REPLAY_DIRECT hoặc REPLAY_CANCEL (quái vẫn tính là đã tấn công). */
 export function respondReplay(s: GameState, choice: number): GameEvent[] {
   const at = s.attack!;
+  if (at.choosingInitialTarget) {
+    delete at.choosingInitialTarget;
+    at.target = choice === REPLAY_DIRECT ? null : choice;
+    recordTarget(s, at.attacker, at.target);
+    return (s.eventsThisStep = finishAttackDeclaration(s));
+  }
   if (choice === REPLAY_CANCEL) {
     s.log.push(`${name(s, at.attacker)} không tấn công nữa.`);
     endAttack(s);

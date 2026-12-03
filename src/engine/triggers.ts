@@ -108,6 +108,23 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
   });
 }
 
+export function watchesOwnAtkGain(s: GameState): boolean {
+  return Object.values(s.cards).some(card => card.faceUp && ON_FIELD.includes(card.zone)
+    && defOf(s, card.uid).effects.some(effect => effect.afterOwnAtkGain));
+}
+
+export function collectAtkGainTriggers(s: GameState, target: number): void {
+  const controller = s.cards[target].controller;
+  for (const card of Object.values(s.cards)) {
+    if (!card.faceUp || card.controller !== controller || !ON_FIELD.includes(card.zone) || isNegated(s, card.uid)) continue;
+    for (const index of liveEffectIndices(s, card.uid)) {
+      const effect = effectAt(defOf(s, card.uid), index);
+      if (effect?.type === 'trigger' && effect.afterOwnAtkGain)
+        s.pendingTriggers.push({ uid: card.uid, effectIndex: index, controller, optional: !!effect.optional, eventCard: target });
+    }
+  }
+}
+
 /** LP do một hiệu ứng hay chi phí làm mất. Không ghi một lần hồi LP hoặc bị ngăn mất LP. */
 export function collectLpLossTriggers(s: GameState, payer: PlayerId, causedBy: PlayerId, amount: number, cost: boolean): void {
   if (amount <= 0) return;

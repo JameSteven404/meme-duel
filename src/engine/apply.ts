@@ -2,8 +2,8 @@ import { activate, canActivate, continueActivation, payCost, pushLinkEvents } fr
 import { battleTick, declareAttack, respondReplay } from './battle';
 import { DEFUSE_C4, defuse } from './c4';
 import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
-import { seqsOf } from './effects/actions';
-import { defOf } from './effects/filter';
+import { runAction, seqsOf } from './effects/actions';
+import { defOf, matches } from './effects/filter';
 import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase, resumePhaseActions } from './phases';
@@ -126,6 +126,17 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
 
 /** checkWin, rồi xếp trigger của các event vừa xảy ra lên chain. */
 function settle(s: GameState, events: GameEvent[]): void {
+  const counters: GameEvent[] = [];
+  for (const event of events) {
+    if ((event.type !== 'summoned' && event.type !== 'controlChanged') || event.card === undefined || !s.cards[event.card]) continue;
+    const card = s.cards[event.card];
+    const grant = s.players[card.controller].nextMonsterCounter;
+    if (!grant || !matches(s, card.controller, card.uid, grant.filter, grant.source)) continue;
+    delete s.players[card.controller].nextMonsterCounter;
+    counters.push(...runAction(s, { source: grant.source, controller: card.controller, targets: [card.uid], targetSeqs: [card.moveSeq] },
+      { type: 'addCounter', counter: grant.counter, count: grant.count, target: { select: 'chosen' } }));
+  }
+  events.push(...counters);
   checkWin(s);
   collectTriggers(s, events, lastStepStart(events));
   buildTriggerChain(s);
@@ -150,6 +161,12 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode':
+      if (s.resolving?.pick?.numberChoice && (pr.context as { numberChoice?: true } | undefined)?.numberChoice) {
+        const number = s.resolving.pick.numberChoice;
+        number.value += choice[0] * number.place;
+        number.place = Math.floor(number.place / 10);
+        return resumeChain(s);
+      }
       if (s.resolving && (pr.context as { activationPayment?: true } | undefined)?.activationPayment) {
         s.chain.at(-1)!.activationPayment = choice[0] === 0;
         return resumeChain(s);

@@ -94,6 +94,7 @@ export function moveCard(
   const events: GameEvent[] = [];
   const from = c.zone;
   const origin = opts.negatedPlacement ? undefined : eventOrigin(s, uid);
+  const equipHost = c.equippedTo;
   const countersBefore = to === 'gy' && c.namedCounters ? { ...c.namedCounters } : undefined;
   const def = c.tokenDef ?? s.db[c.defId];
   if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(def)) to = 'extra';
@@ -128,7 +129,7 @@ export function moveCard(
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
     for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
     c.overlay = [];
-    if (origin !== undefined && !isField(to)) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin, previousMoveSeq: c.moveSeq });
+    if (origin !== undefined && !isField(to)) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin, previousMoveSeq: c.moveSeq, ...(equipHost !== null && { host: equipHost }) });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
@@ -156,6 +157,7 @@ export function moveCard(
     delete c.specialSummonedTurn;
     delete c.attackRules;
     delete c.mustAttackTurn;
+    delete c.ignoresWaterTurn;
     delete c.nameAlias;
     delete c.cappedDamage;
     delete c.blockBattleDamageUntil;

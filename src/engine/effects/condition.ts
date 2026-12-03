@@ -5,7 +5,7 @@ import { effectUseKey } from '../activate';
 import { currentAtk, currentDef } from '../continuous';
 import { lethalDirectAttack } from '../damage';
 import { monstersOf, openMmz } from '../zones';
-import { defOf, matches, materialGroups } from './filter';
+import { currentName, defOf, matches, materialGroups } from './filter';
 import { counterHolders, counterTotal } from './counters';
 
 const comparingAtk = new Set<number>();
@@ -93,7 +93,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.lpDiffAtLeast !== undefined && Math.abs(me.lp - opp.lp) < c.lpDiffAtLeast) return false;
   if (c.control) {
     const n = c.control.distinctNames
-      ? new Set(Object.values(s.cards).filter(x => matches(s, p, x.uid, c.control!.filter, sourceUid)).map(x => defOf(s, x.uid).id)).size
+      ? new Set(Object.values(s.cards).filter(x => matches(s, p, x.uid, c.control!.filter, sourceUid)).map(x => currentName(s, x.uid))).size
       : count(s, p, c.control.filter, sourceUid);
     if (n < c.control.min || n > (c.control.max ?? Infinity)) return false;
   }

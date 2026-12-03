@@ -44,6 +44,9 @@ export interface CardDef {
   materialGroup?: string;
   /** Tên đích danh khác được tính khi hiệu ứng lọc lá theo tên. */
   aliases?: string[];
+  distinctName?: string;
+  affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
+  cannotBeLinkMaterialFor?: Filter;
   baseAtkWhen?: { value: number; condition: Condition };
   synchroLevels?: { values: number[]; filter?: Filter };
   xyzLevel?: { value: number; alternative?: number; replace?: true; filter?: Filter };
@@ -125,7 +128,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; equippedStandPair?: true; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; equippedStandPair?: true; upgrade?: { id: string; counter: string; min: number }; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -156,6 +159,9 @@ export interface EffectDef {
   whileOffline?: true;
   standProcedure?: 'equip' | 'unequip';
   banishBattleVictim?: true;
+  chooseAttackTargetByOpponent?: true;
+  afterOwnAtkGain?: true;
+  staticSourceFilter?: Filter;
   /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
   additionalAttacks?: Amount;
   attackRule?: AttackRule;
@@ -231,6 +237,8 @@ export interface EventPattern {
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
   nameInGrave?: 'self' | 'opponent';
+  linkUpgrade?: true;
+  causedByOpponent?: true;
   source?: Filter;
   reactions?: ElementReaction[];
   activation?: 'card' | 'effect';
@@ -291,6 +299,7 @@ export interface Filter {
   destroyedThisTurn?: true;
   boundBySource?: true;
   materialUsedBySource?: true;
+  nameMissingOnField?: true;
   attachedTo?: Filter;
   attribute?: string;
   elementMark?: Element | boolean;
@@ -455,6 +464,8 @@ export interface ActivationRule {
   countBy?: 'kind' | 'damage';
   twiceWith?: string;
   cardActivationsOnly?: true;
+  targetedSelf?: true;
+  negateOnHeads?: true;
   amount?: number;
 }
 
@@ -482,6 +493,10 @@ export type ActionDef = {
   summonFromEquippedStand?: true;
   bounceWithEquippedStand?: true;
   banishFaceDown?: true;
+  ignoreWaterForTurn?: true;
+  summonAtEventLinkArrow?: true;
+  chooseAtkUpToDouble?: true;
+  onNextMonster?: Filter;
   skipOwnBattleTurn?: true;
   eventGroupOnly?: true;
   damageRule?: DamageRule;
@@ -530,7 +545,7 @@ export type ActionDef = {
   token?: { name: string; level: number | 'roll'; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
     tributeSummonFor?: Filter; cannotBeTributed?: true; cannotBeMaterial?: MaterialFor[]; expires?: PhaseDelay;
-    requiresFullCount?: true; initialStatics?: StaticDef[];
+    requiresFullCount?: true; initialStatics?: StaticDef[]; cannotBeLinkMaterialFor?: Filter;
     noDirectAttackByDefault?: true; leavesFieldDamage?: number; xyzMaterialOnlyFor?: Filter };
   topFilter?: Filter;
   topMatch?: TopCardResult;

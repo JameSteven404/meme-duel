@@ -1,0 +1,1734 @@
+[
+  {
+    "id": "toi-se-tro-thanh-vua-hai-tac",
+    "name": "Tôi Sẽ Trở Thành Vua Hải Tặc!",
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "luffy"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Khi được triệu hồi thường: thêm 1 quái mu-rom khác tên với mọi quái bạn điều khiển từ bộ lên tay (\"Cậu vào băng tôi đi!\"). Khi lá này phá quái đối thủ trong chiến đấu: đặt 1 Truy nã lên lá này.",
+    "distinctName": "luffy",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "mu-rom",
+                "nameMissingOnField": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nothing-happened",
+    "name": "Nothing Happened",
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "1 lần/lượt, khi một quái mu-rom khác của bạn sắp bị phá: lá này -1000 ATK/DEF vĩnh viễn để thay (\"gánh hết đau của thuyền trưởng\"). Nếu bạn điều khiển CP29 \"Kiếm Sĩ Lạc Đường\": CP29 cũng được tính là quái mu-rom tên \"Zoro\". Liên kết One Piece × Trung lập (CP29).",
+    "distinctName": "zoro",
+    "effects": [
+      {
+        "type": "continuous",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "tag": "mu-rom",
+            "faceUp": true,
+            "notSelf": true
+          }
+        },
+        "destructionReplacement": {
+          "mode": "prevent",
+          "oncePerTurn": true,
+          "actions": [
+            {
+              "type": "changeStat",
+              "stat": "atk",
+              "amount": -1000,
+              "target": {
+                "select": "self"
+              },
+              "duration": "permanent"
+            },
+            {
+              "type": "changeStat",
+              "stat": "def",
+              "amount": -1000,
+              "target": {
+                "select": "self"
+              },
+              "duration": "permanent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kiem-si-lac-duong",
+    "name": "Kiếm Sĩ Lạc Đường",
+    "tags": [],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2300,
+    "def": 1200,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "Khi lá này tuyên bố tấn công: đối thủ chọn mục tiêu tấn công thay bạn (có thể là tấn công trực tiếp nếu họ không có quái).",
+    "affiliationWhileControlling": {
+      "id": "nothing-happened",
+      "tags": [
+        "mu-rom"
+      ],
+      "name": "zoro"
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "chooseAttackTargetByOpponent": true
+      }
+    ]
+  },
+  {
+    "id": "usopp-thuyen-truong-cua-8000-quan",
+    "name": "Usopp, Thuyền Trưởng Của 8000 Quân",
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "hoi-ae"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1100,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Khi được triệu hồi: gọi 2 \"Token 8000 Quân (Bốc Phét)\" (Hải Tặc, Gió, L3 0/0, không thể tấn công, cũng là quái hoi-ae). Khi một Token này bị chọn làm mục tiêu tấn công: phá Token đó và vô hiệu đòn tấn công (\"quân chạy hết rồi\"). Token không dùng được làm nguyên liệu Link one-piece, nhưng dùng được làm nguyên liệu Xyz cho Hội Anh Em. Liên kết One Piece × Hội Anh Em.",
+    "distinctName": "usopp",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "id": "token-8000-quan",
+              "name": "Token 8000 Quân (Bốc Phét)",
+              "level": 3,
+              "atk": 0,
+              "def": 0,
+              "race": "Hải Tặc",
+              "attribute": "wind",
+              "tags": [
+                "hoi-ae"
+              ],
+              "initialStatics": [
+                "cannotAttack"
+              ],
+              "xyzMaterialOnlyFor": {
+                "tag": "hoi-ae"
+              },
+              "cannotBeLinkMaterialFor": {
+                "tag": "one-piece"
+              },
+              "effects": [
+                {
+                  "type": "trigger",
+                  "timing": "if",
+                  "when": {
+                    "event": "attackTargeted",
+                    "by": "self",
+                    "card": "self"
+                  },
+                  "actions": [
+                    {
+                      "type": "destroy",
+                      "target": {
+                        "select": "self"
+                      }
+                    },
+                    {
+                      "type": "negateAttack"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chopper-khen-toi-cung-chang-vui-dau-do-ngoc",
+    "name": "Chopper: Khen Tôi Cũng Chẳng Vui Đâu, Đồ Ngốc!",
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 400,
+    "def": 600,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Mỗi khi một quái của bạn được tăng ATK bởi hiệu ứng (\"được khen\"): hồi 300 LP (miệng chối nhưng nhảy múa). 1 lần/lượt: thêm 1 quái mu-rom từ mộ lên tay, trừ \"Chopper…\" (\"bác sĩ của băng\").",
+    "distinctName": "chopper",
+    "effects": [
+      {
+        "type": "trigger",
+        "afterOwnAtkGain": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "mu-rom",
+                "notSelf": true,
+                "notId": "chopper-khen-toi-cung-chang-vui-dau-do-ngoc"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "super",
+    "name": "SUPER!",
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Lá này là \"Franky\". Mỗi khi bạn Link Summon một quái one-piece: lá này +300 ATK. 1 lần/lượt: đổi mọi quái của bạn sang thế công, rồi chúng +300 ATK tới hết lượt (\"tạo dáng SUPERRR\").",
+    "distinctName": "franky",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "linkSummoned",
+          "by": "self",
+          "card": {
+            "tag": "one-piece"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent"
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "atk",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true
+              }
+            }
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-muon-song",
+    "name": "Tôi Muốn Sống!",
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1400,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Lá này là \"Robin\". Nếu lá này bị đưa xuống mộ bởi hiệu ứng của đối thủ: các quái mu-rom khác của bạn +500 ATK tới hết lượt kế tiếp (\"cả băng tuyên chiến với Chính phủ\"). Khi bạn Link Summon một quái one-piece: có thể triệu hồi đặc biệt lá này từ mộ vào ô quái Link đó trỏ tới.",
+    "distinctName": "robin",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self",
+          "asEffect": true,
+          "causedByOpponent": true
+        },
+        "from": "gy",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "mu-rom",
+                "faceUp": true,
+                "notSelf": true
+              }
+            },
+            "duration": "nextTurn"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "linkSummoned",
+          "by": "self",
+          "card": {
+            "tag": "one-piece",
+            "monsterType": "link"
+          }
+        },
+        "from": "gy",
+        "optional": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonAtEventLinkArrow": true,
+            "chooseSummonZone": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "buggy-song-sot-truoc-ba-do-doc",
+    "name": "Buggy Sống Sót Trước Ba Đô Đốc",
+    "tags": [
+      "one-piece",
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Lá này là \"Buggy\", không phải quái mu-rom. Khi lá này bị chọn làm mục tiêu bởi hiệu ứng: tung đồng xu; nếu ngửa, vô hiệu hiệu ứng đó (\"may mắn hú hồn\"). Mỗi khi một quái của đối thủ bị phá theo bất kỳ cách nào: đặt 1 Truy nã lên lá này (\"lên Tứ Hoàng nhờ hiểu lầm\"). Liên kết One Piece × Brainrot (tung đồng xu).",
+    "distinctName": "buggy",
+    "effects": [
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "coinNegate",
+          "targetedSelf": true,
+          "negateOnHeads": true
+        }
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "tokenDestroyed": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rau-den-viet-luan",
+    "name": "Râu Đen Viết Luận",
+    "tags": [
+      "one-piece",
+      "sinh-vien"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "Lá này là \"Râu Đen\", không phải quái mu-rom. Zehahaha: 1 lần/lượt: gửi 1 lá trên tay xuống mộ; bốc 1 lá, rồi đặt 1 Tín chỉ lên một lá sinh-vien của bạn (\"viết xong một trang luận văn\"). Nếu đối thủ điều khiển quái mang Trái Ác Quỷ: lá này +500 ATK (\"thèm trái của người khác\"). Liên kết One Piece × Sinh Viên.",
+    "distinctName": "rau-den",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "hand"
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "sentToGrave"
+          },
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "tag": "sinh-vien",
+                "faceUp": true
+              }
+            },
+            "requiresPreviousEvent": "drew"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "side": "opponent",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "carrying": {
+                "tag": "trai-ac-quy",
+                "zone": "stz",
+                "faceUp": true
+              }
+            }
+          }
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-one-piece-is-real",
+    "name": "The One Piece Is Real!",
+    "tags": [
+      "one-piece"
+    ],
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Quái mu-rom +100 ATK. Mỗi khi quái one-piece của bạn phá quái đối thủ trong chiến đấu: đặt 1 Truy nã lên quái đó. Khi kích hoạt lá này: thêm 1 Phép trai-ac-quy từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "spell",
+                "tag": "trai-ac-quy"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 100,
+            "filter": {
+              "kind": "monster",
+              "tag": "mu-rom",
+              "faceUp": true,
+              "zone": [
+                "mmz",
+                "emz"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "tag": "one-piece",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "battleOpponent"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "an-trai-ac-quy-la-mat-kha-nang-boi",
+    "name": "Ăn Trái Ác Quỷ Là Mất Khả Năng Bơi",
+    "tags": [
+      "one-piece",
+      "trai-ac-quy"
+    ],
+    "kind": "spell",
+    "subtype": "equip",
+    "text": "Gắn cho 1 quái one-piece. Quái được gắn +300 ATK và không bị ảnh hưởng bởi Bẫy của đối thủ. Sợ nước. Khi lá này bị đưa khỏi sân: đặt 1 Truy nã lên quái từng được gắn.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "tag": "one-piece"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "carrying": {
+                  "tag": "trai-ac-quy",
+                  "zone": "stz",
+                  "faceUp": true,
+                  "notSelf": true
+                }
+              }
+            }
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            },
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "carrying": {
+                  "tag": "trai-ac-quy",
+                  "zone": "stz",
+                  "faceUp": true,
+                  "notSelf": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "equippedBySource": true
+          }
+        },
+        "static": [
+          "unaffectedByOpponent"
+        ],
+        "staticSourceFilter": {
+          "kind": "trap"
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "summonedWithMaterial",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sao-khong-tha-noi-ma-chill",
+    "name": "Sao Không Thả Nổi Mà Chill?",
+    "tags": [
+      "one-piece"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Tới hết lượt: quái mang Trái Ác Quỷ của bạn bỏ qua luật Sợ nước và không bị phá bởi chiến đấu. Nếu bạn không điều khiển quái nào mang Trái Ác Quỷ: thay vào đó thêm 1 Phép trai-ac-quy từ mộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "anyOf": [
+            {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "kind": "monster",
+                  "faceUp": true,
+                  "carrying": {
+                    "tag": "trai-ac-quy",
+                    "zone": "stz",
+                    "faceUp": true
+                  }
+                }
+              }
+            },
+            {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": "gy",
+                  "kind": "spell",
+                  "tag": "trai-ac-quy"
+                }
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "spell",
+                "tag": "trai-ac-quy"
+              }
+            },
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true,
+                "carrying": {
+                  "tag": "trai-ac-quy",
+                  "zone": "stz",
+                  "faceUp": true
+                }
+              }
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "ignoreWaterForTurn": true,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true,
+                "carrying": {
+                  "tag": "trai-ac-quy",
+                  "zone": "stz",
+                  "faceUp": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benh-khong-the-vao-hon-dao-nay",
+    "name": "Bệnh \"Không Thể Vào Hòn Đảo Này\"",
+    "tags": [
+      "one-piece"
+    ],
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ kích hoạt một Phép Sân: vô hiệu việc kích hoạt và phá lá đó (\"bệnh tái phát, không lên đảo được\"). Nếu bạn điều khiển một lá Usopp: bốc 1.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card",
+          "card": {
+            "subtype": "field"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "id": "usopp",
+                  "faceUp": true
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "binks-sake",
+    "name": "Binks' Sake",
+    "tags": [
+      "one-piece",
+      "vocaloid",
+      "bai-hat"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Lá này cũng là Phép bài hát của Vocaloid: ở Standby Phase của bạn, đặt 1 Nhịp lên lá này. Mỗi khi bạn hết một ô nhịp (bỏ 4 Nhịp): hồi 300 LP cho mỗi thành viên (tên mu-rom khác nhau) bạn điều khiển. Nếu bạn điều khiển \"Brook\" (OP9): Brook không bị phá bởi hiệu ứng của đối thủ (\"tiếng đàn của bộ xương\"). Liên kết One Piece × Vocaloid.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "nhip",
+            "count": 4,
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "matchingCards",
+              "value": 300,
+              "distinctNames": true,
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "mu-rom",
+                "faceUp": true
+              }
+            },
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "id": "yohohoho-skull-joke",
+            "faceUp": true
+          }
+        },
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robin-say-you-want-to-live",
+    "name": "Robin, SAY YOU WANT TO LIVE!!!",
+    "tags": [
+      "one-piece"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Triệu hồi đặc biệt \"Tôi Muốn Sống!\" (Robin) từ mộ. Tới hết lượt, mọi quái mu-rom của bạn +300 ATK (\"cả băng tuyên chiến với thế giới\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "gy",
+            "id": "toi-muon-song"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "mu-rom",
+                "faceUp": true
+              }
+            },
+            "duration": "turn",
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear-5-mat-loi",
+    "name": "Gear 5 Mắt Lồi",
+    "tags": [
+      "one-piece",
+      "luffy"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi bạn điều khiển \"Gear 5: Nika Cười Ha Ha Ha\". Chọn 1 quái của đối thủ: tới hết lượt, nó thành hình hoạt hình: không thể tấn công, hiệu ứng bị vô hiệu, và ATK thành 0 (\"mắt lồi, lưỡi thè, chân cao su\").",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "min": 1,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "id": "gear-5-nika-cuoi-ha-ha-ha",
+              "faceUp": true
+            }
+          }
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "negateEffect",
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 0,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear-5-nika-cuoi-ha-ha-ha",
+    "name": "Gear 5: Nika Cười Ha Ha Ha",
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "luffy"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 4,
+    "atk": 3000,
+    "linkArrows": [
+      "left",
+      "bottomLeft",
+      "bottomRight",
+      "right"
+    ],
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "4 quái mu-rom khác tên, trong đó có 1 lá luffy. Nâng cấp: hoặc 1 \"Gear Fourth: Boundman\" có từ 5 Truy nã. Khi được Link Summon bằng Nâng cấp: đổi mọi quái của đối thủ sang thế thủ (\"tiếng trống giải phóng\"). 1 lần/lượt: chọn 1 quái của đối thủ, đổi ATK của nó thành bất kỳ số nào từ 0 tới gấp đôi ATK gốc, tới hết lượt (\"biến thực tại thành cao su hoạt hình\"). Khi lá này tấn công, đối thủ không thể kích hoạt hiệu ứng tới hết Damage Step.",
+    "distinctName": "luffy",
+    "linkMaterials": {
+      "min": 4,
+      "max": 4,
+      "filter": {
+        "tag": "mu-rom"
+      },
+      "distinctNames": true,
+      "include": {
+        "tag": "luffy"
+      },
+      "upgrade": {
+        "id": "gear-fourth-boundman",
+        "counter": "truy-na",
+        "min": 5
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self",
+          "linkUpgrade": true
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "chooseAtkUpToDouble": true,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "attackPreventsOpponentResponses"
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bow-down-to-shanks",
+    "name": "Bow Down to Shanks",
+    "tags": [
+      "one-piece"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 3,
+    "atk": 2500,
+    "linkArrows": [
+      "topLeft",
+      "bottom",
+      "topRight"
+    ],
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "text": "3 quái one-piece, trong đó có ít nhất 1 quái không phải mu-rom. Quái từ 4 sao trở xuống của đối thủ không thể tấn công (\"Haki Bá Vương thường trực\"). 1 lần/ván: gửi lá này xuống mộ; thêm \"Tôi Sẽ Trở Thành Vua Hải Tặc!\" từ bộ hoặc mộ lên tay, và đặt 3 Truy nã lên lá luffy bạn điều khiển tiếp theo (\"trao mũ rơm, đặt cược vào thế hệ mới\").",
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "one-piece"
+      },
+      "include": {
+        "notTag": "mu-rom"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "levelMax": 4,
+            "faceUp": true
+          }
+        },
+        "static": [
+          "cannotAttack"
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerDuel": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "deck",
+                  "gy"
+                ],
+                "id": "toi-se-tro-thanh-vua-hai-tac"
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 3,
+            "target": {
+              "select": "self"
+            },
+            "onNextMonster": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "tag": "luffy",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

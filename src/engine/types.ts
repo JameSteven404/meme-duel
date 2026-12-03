@@ -55,6 +55,7 @@ export interface CardInst {
   declaredActivationKind?: import('../cards/schema').CardKind;
   standProcedureTurn?: number;
   standReplacementTurn?: number;
+  ignoresWaterTurn?: number;
   mustAttackTurn?: number;
   destroyedTurn?: number;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
@@ -86,6 +87,7 @@ export interface PlayerState {
   normalSummonedThisTurn?: true;
   extraNormalSummonUsed?: true;
   skipBattleTurn?: number;
+  nextMonsterCounter?: { filter: import('../cards/schema').Filter; counter: string; count: number; source: number };
   effectDrawsThisTurn?: number;
   graveLockedUntil?: number;
   monsterEffectsLockedTurn?: number;
@@ -127,6 +129,8 @@ export interface PlayerState {
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   source?: number;
+  causedBy?: PlayerId;
+  linkUpgrade?: true;
   formerController?: PlayerId;
   previousMoveSeq?: number;
   reaction?: ElementReaction;
@@ -208,6 +212,7 @@ export interface GameState {
     overloaded?: { uid: number; seq: number };
     temporaryStats?: number[];
     damageRules?: { player: PlayerId; rule: DamageRule }[];
+    choosingInitialTarget?: true;
     atkMultipliers?: { uid: number; seq: number; factor: number }[];
     temporaryGrants?: { uid: number; seq: number; key: StaticDef }[];
     destroyed?: { uid: number; seq: number }[];
@@ -227,7 +232,7 @@ export interface GameState {
   /** Triệu hồi Pendulum đang chọn quái: picks đã chọn (uid + ô), current: quái đang chờ chọn ô. */
   pendingPendulum?: { player: PlayerId; picks: { uid: number; zone: number }[]; current?: number };
   /** Triệu hồi Synchro/Xyz/Link bằng thủ tục gốc đang hỏi prompt 'materials'/'zone' (không có chain). events: event nguyên liệu chờ phát. */
-  pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
+  pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[]; inheritedCounter?: { name: string; count: number } };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
   pendingSubstitute?: { victim: number; selected?: number | null; parallelStand?: true };
@@ -242,6 +247,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
 );
 
 export interface ResolvePick { destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+  numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }
 

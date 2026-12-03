@@ -3,7 +3,7 @@ import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import { monstersOf } from '../zones';
 import type { EffectCtx } from './actions';
-import { defOf, matches, materialGroups } from './filter';
+import { currentName, defOf, matches, materialGroups } from './filter';
 import { counterHolders, countersOn, counterTotal } from './counters';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
@@ -42,7 +42,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'matchingCards': {
       const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
       n = a.distinctGroups ? materialGroups(s, cards.map(c => c.uid)).size
-        : a.distinctNames ? new Set(cards.map(c => defOf(s, c.uid).id)).size : cards.length;
+        : a.distinctNames ? new Set(cards.map(c => currentName(s, c.uid))).size : cards.length;
       break;
     }
     case 'targetAtk': {

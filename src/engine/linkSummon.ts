@@ -1,7 +1,8 @@
 import type { Filter } from '../cards/schema';
 import { canUseMaterial } from './materials';
-import { defOf, hasTag, matches, materialGroups } from './effects/filter';
+import { currentName, defOf, hasTag, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
+import { countersOn, setCounters } from './effects/counters';
 import { summonWindow } from './summon';
 import { canSpecialSummon } from './summonLimits';
 import type { GameEvent, GameState, PlayerId } from './types';
@@ -44,7 +45,10 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
     if (def.monsterType !== 'link' || !def.linkRating || !lm || !canSpecialSummon(s, p, def, 'link', 'extra')) return [];
     const rating = def.linkRating;
     const max = Math.min(lm.max ?? rating, rating); // mỗi lá tính ít nhất 1
-    const actual = field.filter(u => matches(s, p, u, lm.filter ?? {}, monster));
+    const actual = field.filter(u => {
+      const restriction = defOf(s, u).cannotBeLinkMaterialFor;
+      return matches(s, p, u, lm.filter ?? {}, monster) && (!restriction || !matches(s, p, monster, restriction, u));
+    });
     const equips = !lm.equippedStandPair ? [] : s.players[p].stz.filter((uid): uid is number => {
       const equip = uid === null ? undefined : s.cards[uid];
       return !!equip?.faceUp && equip.equippedTo !== null && actual.includes(equip.equippedTo)
@@ -52,10 +56,15 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
     });
     const pool = [...actual, ...equips];
     const materialSets: number[][] = [];
+    if (lm.upgrade) for (const uid of field) {
+      const { id, counter, min } = lm.upgrade;
+      if (defOf(s, uid).id === id && countersOn(s.cards[uid], counter) >= min
+        && extraZones(s, p, { gone: [uid], arrowsOnly: true }).length) materialSets.push([uid]);
+    }
     const go = (start: number, cur: number[]) => {
       if (materialSets.length >= MAX_SETS) return;
       if (cur.length >= lm.min && sumsTo(s, cur, rating)
-          && (!lm.distinctNames || new Set(cur.map(u => defOf(s, u).id)).size === cur.length)
+          && (!lm.distinctNames || new Set(cur.map(u => currentName(s, u))).size === cur.length)
         && (!lm.equippedStandPair || cur.filter(u => equips.includes(u)).length === 1
           && cur.some(u => equips.includes(u) && cur.includes(s.cards[u].equippedTo!)))
         && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
@@ -88,6 +97,12 @@ export function linkStep(s: GameState): GameEvent[] {
   }
   if (!x.events) {
     x.events = [];
+    const upgrade = defOf(s, m).linkMaterials?.upgrade;
+    const first = s.cards[x.materials[0]];
+    if (upgrade && x.materials.length === 1 && first.defId === upgrade.id) {
+      const count = countersOn(first, upgrade.counter);
+      if (count >= upgrade.min) x.inheritedCounter = { name: upgrade.counter, count };
+    }
     // Gửi Trang bị được tính nguyên liệu trước người dùng, tránh tự phá Trang bị khi quái rời sân.
     const ordered = [...x.materials.filter(u => s.cards[u].zone === 'stz'), ...x.materials.filter(u => s.cards[u].zone !== 'stz')];
     for (const u of ordered) {
@@ -110,9 +125,10 @@ export function linkStep(s: GameState): GameEvent[] {
   delete s.pendingExtra;
   moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
   Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
+  if (x.inheritedCounter) setCounters(s.cards[m], x.inheritedCounter.count, x.inheritedCounter.name);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Link ${defOf(s, m).name}.`);
   const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },
-    { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'linkSummoned', player: p, card: m, from: 'extra' }],
+    { type: 'specialSummoned', player: p, card: m, from: 'extra' }, { type: 'linkSummoned', player: p, card: m, from: 'extra', ...(x.inheritedCounter && { linkUpgrade: true }) }],
   { before: x.events, special: true });
   if (!s.pendingSummon) s.eventsThisStep = events; // như synchroStep: đối thủ phản hồi được việc triệu hồi
   return events;

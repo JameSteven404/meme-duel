@@ -1,8 +1,9 @@
 import type { EffectDef, StaticDef } from '../cards/schema';
 import { evalAmount } from './effects/amount';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, kindOf, matches } from './effects/filter';
+import { defOf, hasTag, isNegated, kindOf, matches } from './effects/filter';
 import { levelOf } from './overlay';
+import { afraidOfWater, fruitSuppressed } from './devilFruit';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameState, PlayerId } from './types';
 
@@ -15,7 +16,7 @@ const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
 export function liveContinuous(s: GameState): { src: number; effectIndex: number; eff: EffectDef }[] {
   const out: { src: number; effectIndex: number; eff: EffectDef }[] = [];
   for (const c of Object.values(s.cards)) {
-    if (!ON_FIELD.includes(c.zone) || isNegated(s, c.uid)) continue;
+    if (!ON_FIELD.includes(c.zone) || isNegated(s, c.uid) || fruitSuppressed(s, c.uid)) continue;
     for (const i of liveEffectIndices(s, c.uid)) {
       const eff = effectAt(defOf(s, c.uid), i)!;
       if (eff.type === 'continuous' && c.faceUp !== !!eff.whileFaceDown
@@ -76,6 +77,9 @@ export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): numbe
 
 function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number {
   let v = setStatValue(s, uid, k);
+  if (k === 'atk' && (s.cards[uid].zone === 'mmz' || s.cards[uid].zone === 'emz') && hasTag(s, uid, 'one-piece'))
+    v += 100 * (s.cards[uid].namedCounters?.['truy-na'] ?? 0);
+  if (k === 'atk' && afraidOfWater(s, uid)) v -= 500;
   for (const m of liveMods(s, uid, k)) if (m.mode === 'add') v += m.value;
   if (!computing.has(uid)) {
     computing.add(uid);
@@ -152,7 +156,8 @@ export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: numb
     && matches(s, c.controller, uid, aura.filter))) return true;
   if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn)
     && (!g.sourceFilter || (source !== undefined && matches(s, c.controller, source, g.sourceFilter, uid))))) return true;
-  return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k) &&
+  return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k)
+    && (!eff.staticSourceFilter || (source !== undefined && matches(s, c.controller, source, eff.staticSourceFilter, uid))) &&
     (eff.target?.filter ? matches(s, s.cards[src].controller, uid, eff.target.filter, src) : src === uid));
 }
 

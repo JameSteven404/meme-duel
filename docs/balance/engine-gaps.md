@@ -624,3 +624,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Toki wo Tomare khoá kích hoạt tới hết Battle Phase, giữ trần 4.000 sát thương chiến đấu trong lượt và đặt lịch bỏ Battle Phase kế tiếp của người dùng. Khi Killer Queen gắn vào Kira, chọn tối đa hai lá trong cùng lần đặt Bom để giữ giới hạn mỗi lượt. Bites the Dust triệu hồi lại quái đã bị phá trong lượt và trả các quái đối thủ vừa triệu hồi về đúng vùng.
 - Kho hiện có **1.052/1.186 lá nạp được**, còn 134 lá mở rộng. Bộ test đạt 1.027 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 830.049 nước đi, 80 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 840 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt Truy nã, Trái Ác Quỷ và mũi tên One Piece
+
+- Nạp 18 lá, gồm các lá One Piece còn chờ và Kiếm Sĩ Lạc Đường. Truy nã cộng ATK thống nhất. Thành viên được đếm theo tên nhân vật, kể cả Kiếm Sĩ Lạc Đường khi có Nothing Happened. Kiếm Sĩ Lạc Đường trao việc chọn đích tấn công cho đối thủ.
+- Luật Sợ nước tắt phần thưởng của Trái Ác Quỷ và trừ 500 ATK trong Damage Step khi đấu quái Nước. Gắn trái thứ hai gây phá. Nika nhận nguyên Truy nã từ lá dùng nâng cấp và cho chọn từng chữ số của mức ATK. Bài kiểm nâng cấp dùng Gear Fourth dựng trong fixture vì mã OP-E2 nằm trong danh sách loại. Đường triệu hồi Nika bằng bốn thành viên dùng được trong kho chơi.
+- Kho hiện có **1.070/1.186 lá nạp được**, còn 116 lá mở rộng. Bộ test đạt 1.033 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 825.389 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.

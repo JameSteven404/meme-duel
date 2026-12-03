@@ -52,6 +52,7 @@ export function recordActivation(s: GameState, link: ChainLink): void {
     if ((rule.opponentOnly && source.controller === link.controller)
       || (rule.opponentsTurn && source.controller === s.turnPlayer)
       || (rule.kind && rule.kind !== kind)
+      || (rule.targetedSelf && !link.targets.includes(src))
       || (rule.declaredKind && source.declaredActivationKind !== kind)
       || (rule.cardActivationsOnly && link.effectIndex !== -1 && effect?.type !== 'activate')) continue;
     if (s.chain.some(open => open.uid === src && (open.effectIndex === -1
@@ -103,7 +104,7 @@ export function applyActivationRules(s: GameState, link: ChainLink): GameEvent[]
       const [roll, next] = nextRandom(s.rng);
       s.rng = next;
       s.log.push(`Người chơi ${link.controller + 1} tung đồng xu: ${roll < 0.5 ? 'ngửa' : 'sấp'}.`);
-      if (roll < 0.5) continue;
+      if ((roll < 0.5) !== !!rule.negateOnHeads) continue;
     }
     link.negated = true;
     events.push({ type: 'effectNegated', player: link.controller, card: link.uid, from: s.cards[link.uid]?.zone, source });

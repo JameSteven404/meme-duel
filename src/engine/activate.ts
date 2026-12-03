@@ -68,6 +68,8 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (e.type !== w.event) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.linkUpgrade && !e.linkUpgrade) return false;
+  if (w.causedByOpponent && (e.causedBy === undefined || p === e.causedBy)) return false;
   if (w.nameInGrave && (e.card === undefined || !s.cards[e.card]
     || !s.players[w.nameInGrave === 'self' ? p : 1 - p].gy.some(uid => uid !== e.card
       && defOf(s, uid).id === defOf(s, e.card!).id))) return false;
