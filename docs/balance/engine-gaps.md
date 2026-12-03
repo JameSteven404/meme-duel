@@ -650,7 +650,7 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 
 | Cơ chế | Mã | Số lá |
 | --- | --- | ---: |
-| Thế thân có lựa chọn, miễn hiệu ứng theo loại, lốp mưa, giới hạn ATK | F1-4, F1-5, F1-10, F1-11, F1-12, F1-15, F1-18, CE1-F1 | 8 |
+| Thế thân có lựa chọn, miễn hiệu ứng theo loại, lốp mưa, giới hạn ATK | F1-10, F1-12, F1-21, F1-22, F1-26, F1-29, CE1-F1-2, CE1-F1-4 | 8 |
 | Nhịp, dùng thêm Pendulum từ mộ, đổi mục tiêu tấn công, giữ tên hoặc cặp mục tiêu | 12 mã Vocaloid trong `rhythm-and-racing.json` | 12 |
 
 - Servant of Evil hỏi chọn Len hoặc bỏ qua trước khi Rin bị phá. Len Pendulum trên sân chuyển lên Extra Deck ngửa. Lệnh thay thế dùng lá đã úp đủ lượt và giải quyết ngay tại lúc thay thế. Luka chỉ thêm một quái từ mộ vào nhóm Pendulum đã chọn từ tay hoặc Extra Deck.
