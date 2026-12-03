@@ -1,0 +1,4 @@
+/* The legacy demo starts a live countdown as soon as it loads. Keep the ring
+   visible and stable, and hide only the changing seconds in screenshots. */
+#phase-btn { --p: 1 !important; }
+#phase-sec { visibility: hidden !important; }
