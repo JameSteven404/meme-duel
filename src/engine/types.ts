@@ -54,6 +54,8 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
   targetsChosen?: true;
   equipSeq?: number;
+  /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
+  placementSeq?: number;
   negated: boolean; eventCard?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
@@ -100,7 +102,8 @@ export interface GameState {
   pendingExtra?: { uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' | 'link'; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
-  resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; cleanup: { uid: number; seq: number; destroy?: true }[] };
+  resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[];
+    cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 
 export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[]; discards?: Partial<Record<PlayerId, number[]>> }

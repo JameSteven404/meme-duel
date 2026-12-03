@@ -53,7 +53,8 @@ export function placePendulum(s: GameState, p: PlayerId, uid: number, index: 0 |
   s.players[p].activationsThisTurn++;
   s.log.push(`Người chơi ${p + 1} kích hoạt ${defOf(s, uid).name} vào Vùng Pendulum.`);
   events.push({ type: 'activated', player: p, card: uid, from: 'hand', stepStart: true }, { type: 'activateSpell', player: p, card: uid, from: 'hand' });
-  s.chain.push({ uid, effectIndex: -1, controller: p, speed: 1, targets: [], targetSeqs: [], negated: false });
+  s.chain.push({ uid, effectIndex: -1, controller: p, speed: 1, targets: [], targetSeqs: [], negated: false,
+    placementSeq: s.cards[uid].moveSeq });
   givePriority(s, (1 - p) as PlayerId);
   return events;
 }

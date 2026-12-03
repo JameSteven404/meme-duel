@@ -131,22 +131,25 @@ test('san-khau khi LP thấp hơn: triệu hồi Pendulum 2 lần; quái Lật K
   expect(hasStatic(next, mf, 'cannotBeDestroyedByBattle')).toBe(false);
 });
 
-test('P1 úp y-kien-hay vô hiệu lần triệu hồi Pendulum 2 quái → cả hai bị phá; Pendulum vào Extra Deck ngửa, quái thường vào mộ', () => {
+test.each([false, true])('B-16 · seed 1: nhóm Pendulum bị vô hiệu → cả nhóm vào mộ (gọi Pendulum từ Extra: %s)', fromExtra => {
   let s = scenario({ turn: 3, p0: { stz: [{ id: 'quay-xe' }, null, null, null, { id: 'toi-cong-chuyen' }],
-    hand: ['vo-tri', 'mission-failed'], deck: ['vo-tri', 'vo-tri'] },
+    hand: fromExtra ? ['vo-tri'] : ['vo-tri', 'mission-failed'], extraFaceUp: fromExtra ? ['mission-failed'] : [],
+    deck: ['vo-tri', 'vo-tri'] },
   p1: { stz: [null, { id: 'y-kien-hay', set: true, setTurn: 2 }] } });
-  const [vt, mf] = [uid(s, 0, 'hand', 0), uid(s, 0, 'hand', 1)];
+  const vt = uid(s, 0, 'hand');
+  const mf = fromExtra ? uid(s, 0, 'extra') : uid(s, 0, 'hand', 1);
   const ykh = uid(s, 1, 'stz', 1);
   s = act(s, 0, summon);
   s = pick(s, vt);
   s = pick(s, 0);
   s = pick(s, mf);
-  s = pick(s, 1);
+  s = pick(s, fromExtra ? 5 : 1);
   expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
   s = act(s, 1, { type: 'activate', uid: ykh, effectIndex: 0 });
   s = passAll(s);
   expect(s.cards[vt].zone).toBe('gy');
-  expect(s.cards[mf]).toMatchObject({ zone: 'extra', faceUp: true });
+  expect(s.cards[mf].zone).toBe('gy');
+  expect(all.some(e => e.type === 'leftField' && (e.card === mf || e.card === vt))).toBe(false);
   expect(all.filter(e => e.type === 'destroyed').map(e => e.card)).toEqual(expect.arrayContaining([vt, mf]));
   expect(all.some(e => e.type === 'pendulumSummoned')).toBe(false);
   expect(s.players[0]).toMatchObject({ pendulumSummonsThisTurn: 1, specialSummonsThisTurn: 0 }); // bị vô hiệu: lượt Pendulum đã dùng, nhưng không tính Special Summon

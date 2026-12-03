@@ -8,7 +8,7 @@ import { attach, detach, hostOf } from '../overlay';
 import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
-import { drawCards, isExtraDeckMonster, moveCard, openMmz } from '../zones';
+import { drawCards, eventOrigin, isExtraDeckMonster, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
@@ -161,7 +161,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) {
         if (!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) continue; // cost không phải hiệu ứng
         const c = s.cards[u];
-        events.push({ type: 'destroyed', player: c.controller, card: u, from: c.zone });
+        events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u) });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
         events.push(...moveCard(s, u, 'gy'));
       }

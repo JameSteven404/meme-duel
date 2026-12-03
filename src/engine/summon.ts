@@ -2,7 +2,7 @@ import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { defOf } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
-import { moveCard, openMmz } from './zones';
+import { eventOrigin, moveCard, openMmz } from './zones';
 
 export function tributesNeeded(level: number): 0 | 1 | 2 {
   return level >= 7 ? 2 : level >= 5 ? 1 : 0;
@@ -90,21 +90,22 @@ function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): Gam
  *  Event trước cửa sổ (nguyên liệu) vẫn phát để trigger của chúng chạy. */
 export function finishSummon(s: GameState): GameEvent[] {
   const ps = s.pendingSummon!;
-  s.pendingSummon = null;
   const before = ps.before ?? [];
   const here = [{ uid: ps.uid, seq: ps.seq }, ...(ps.group ?? [])].filter(m => s.cards[m.uid]?.moveSeq === m.seq).map(m => m.uid);
   if (ps.negated || !here.length) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
-    // Triệu hồi nhóm (Pendulum) bị vô hiệu: phá mọi quái của lần triệu hồi còn trên sân, cùng bước với hành động cuối của chain.
+    // Triệu hồi nhóm (Pendulum) bị vô hiệu: phá các lá đang giữ chỗ, cùng bước với hành động cuối của chain.
     if (ps.negated && ps.group) for (const u of here) {
-      before.push({ type: 'destroyed', player: s.cards[u].controller, card: u, from: s.cards[u].zone });
+      before.push({ type: 'destroyed', player: s.cards[u].controller, card: u, from: eventOrigin(s, u) });
       s.log.push(`${name(s, u)} bị phá huỷ.`);
       before.push(...moveCard(s, u, 'gy'));
     }
+    s.pendingSummon = null;
     // Chỉ tới đây sau khi chain resolve: không mở bước mới, để hành động cuối của chain (phá quái) vẫn là bước cuối.
     return before;
   }
   // Quái trong nhóm đã rời chỗ thì không được triệu hồi; các quái còn lại vẫn thành công.
+  s.pendingSummon = null;
   return oneStep([...before, ...succeed(s, { ...ps, events: ps.events.filter(e => e.card === undefined || here.includes(e.card)) })]);
 }
 

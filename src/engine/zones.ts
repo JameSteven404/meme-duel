@@ -31,6 +31,18 @@ export const zoneCode = (z: { zone: 'mmz' | 'emz'; index: number }): number => (
 type FieldZone = 'mmz' | 'emz' | 'stz' | 'field';
 const isField = (z: Zone): z is FieldZone => z === 'mmz' || z === 'emz' || z === 'stz' || z === 'field';
 
+/** Pendulum giữ chỗ trong lúc chờ phản hồi. Nếu bị vô hiệu khi vào sân, lá không có vùng đi cho event. */
+export function eventOrigin(s: GameState, uid: number): Zone | undefined {
+  const c = s.cards[uid];
+  if (c.zone === 'stz' && s.chain.some(l => l.uid === uid && l.effectIndex === -1 && l.negated
+    && (l.placementSeq ?? c.moveSeq) === c.moveSeq)) return undefined;
+  const summon = s.pendingSummon;
+  if (summon?.negated && summon.countSpecial && (c.zone === 'mmz' || c.zone === 'emz')
+    && ((summon.uid === uid && summon.seq === c.moveSeq)
+      || summon.group?.some(m => m.uid === uid && m.seq === c.moveSeq))) return undefined;
+  return c.zone;
+}
+
 /** Gỡ uid khỏi vùng hiện tại của nó. */
 function detach(s: GameState, uid: number): void {
   const c = s.cards[uid];
@@ -56,15 +68,16 @@ function slot(arr: (number | null)[], index: number | undefined, zone: Zone, loc
 
 export function moveCard(
   s: GameState, uid: number, to: Zone,
-  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId } = {},
+  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true } = {},
 ): GameEvent[] {
   const c = s.cards[uid];
   const events: GameEvent[] = [];
   const from = c.zone;
+  const origin = opts.negatedPlacement ? undefined : eventOrigin(s, uid);
   const def = c.tokenDef ?? s.db[c.defId];
   if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(def)) to = 'extra';
-  // Pendulum ngửa trên sân sắp vào mộ thì vào Extra Deck ngửa, không phát sentToGrave.
-  const pendulumUp = to === 'gy' && isField(from) && c.faceUp && !!def.pendulum && !c.token;
+  // Pendulum trên sân sắp vào mộ thì vào Extra Deck ngửa, kể cả khi đang úp.
+  const pendulumUp = to === 'gy' && origin !== undefined && isField(origin) && !!def.pendulum && !c.token;
   if (pendulumUp) to = 'extra';
   // Ô bị khoá tính trước khi gỡ lá (lá khoá đang rời sân vẫn giữ khoá cho chính lần di chuyển này).
   const locked = to === 'mmz' ? lockedMmz(s, opts.controller ?? c.controller) : [];
@@ -89,7 +102,7 @@ export function moveCard(
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
     for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
     c.overlay = [];
-    events.push({ type: 'leftField', player: c.controller, card: uid, from });
+    if (origin !== undefined) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
@@ -122,7 +135,7 @@ export function moveCard(
   }
   if (from !== to) c.moveSeq++;
   c.zone = to;
-  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from });
+  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin });
   if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });
   return events;
 }

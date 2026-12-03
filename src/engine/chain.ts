@@ -108,18 +108,19 @@ export function resolveChain(s: GameState): GameEvent[] {
     checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve
     if (s.winner !== null) { delete s.resolving; return events; }
     const c = s.cards[link.uid];
-    // Lá Pendulum (kind monster) ở lại ô; việc đặt nó bị vô hiệu thì nó bị phá (về Extra Deck ngửa, zones.ts).
+    // Lá Pendulum (kind monster) ở lại ô nếu phát động thành công. Nếu bị vô hiệu, lá chưa vào sân.
     if (equipFailed && c.zone === 'stz' && c.moveSeq === link.equipSeq) r.cleanup.push({ uid: c.uid, seq: c.moveSeq, destroy: true });
     else if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
       r.cleanup.push({ uid: link.uid, seq: c.moveSeq });
-    else if (link.effectIndex === -1 && link.negated && c.zone === 'stz') r.cleanup.push({ uid: link.uid, seq: c.moveSeq, destroy: true });
+    else if (link.effectIndex === -1 && link.negated && c.zone === 'stz' && c.moveSeq === (link.placementSeq ?? c.moveSeq))
+      r.cleanup.push({ uid: link.uid, seq: c.moveSeq, negatedPlacement: true });
   }
-  for (const { uid, seq, destroy } of r.cleanup) {
+  for (const { uid, seq, destroy, negatedPlacement } of r.cleanup) {
     const c = s.cards[uid];
     if (c.moveSeq !== seq) continue;
     const ev: GameEvent[] = destroy ? [{ type: 'destroyed', player: c.controller, card: uid, from: c.zone }] : [];
     if (destroy) s.log.push(`${defOf(s, uid).name} bị phá huỷ.`);
-    events.push(...[...ev, ...moveCard(s, uid, 'gy')].map(e => ({ ...e, cleanup: true as const })));
+    events.push(...[...ev, ...moveCard(s, uid, 'gy', { negatedPlacement })].map(e => ({ ...e, cleanup: true as const })));
   }
   // Tiếp tục sau prompt: applyAction không ghi event của respond, nên ghi ở đây cả phần đã phát trước khi dừng.
   if (resumed) s.eventsThisStep = [...r.events, ...events];

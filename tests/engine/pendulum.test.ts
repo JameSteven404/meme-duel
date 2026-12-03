@@ -72,7 +72,7 @@ test('hiệu ứng Pendulum của toi-biet: chỉ dùng ở ô Pendulum, 1 lần
   expect(legalActions(m, 0).some(x => x.type === 'activate' && x.effectIndex === PENDULUM_BASE)).toBe(false);
 });
 
-describe('Review Focus 3: Pendulum ngửa rời sân vào Extra Deck ngửa', () => {
+describe('Pendulum rời sân về Extra Deck ngửa', () => {
   test('quay-xe ngửa bị phá trong chiến đấu → Extra Deck ngửa, có destroyed, không sentToGrave; trigger đặt lại vào ô Pendulum', () => {
     const s0 = scenario({ turn: 3, phase: 'battle', p0: { mmz: [{ id: 'quay-xe' }] }, p1: { mmz: [{ id: 'vo-tri' }] } });
     s0.battleStep = 'start';
@@ -91,13 +91,23 @@ describe('Review Focus 3: Pendulum ngửa rời sân vào Extra Deck ngửa', ()
     expect(s.cards[qx]).toMatchObject({ zone: 'stz', faceUp: true });
   });
 
-  // Bị đánh trong chiến đấu thì quái úp bị lật ngửa trước (Damage Step) nên sẽ về Extra Deck; ở đây phá bằng hiệu ứng khi còn úp.
-  test('mission-failed úp bị phá → vào mộ', () => {
+  test('mission-failed úp bị phá → vào Extra Deck ngửa', () => {
     const s = scenario({ p1: { mmz: [{ id: 'mission-failed', faceDown: true }], deck: ['vo-tri'] } });
     const mf = uid(s, 1, 'mmz');
     const ev = runAction(s, { source: mf, controller: 0, targets: [mf], targetSeqs: [s.cards[mf].moveSeq] }, { type: 'destroy' });
-    expect(s.cards[mf].zone).toBe('gy');
-    expect(types(ev)).toContain('sentToGrave');
+    expect(s.cards[mf]).toMatchObject({ zone: 'extra', faceUp: true });
+    expect(s.players[1].extra).toContain(mf);
+    expect(s.players[1].gy).not.toContain(mf);
+    expect(types(ev)).toContain('destroyed');
+    expect(types(ev)).not.toContain('sentToGrave');
+  });
+
+  test('B-14 · seed 120001: dùng Pendulum úp làm vật tế thì lá đó về Extra Deck ngửa', () => {
+    const s = scenario({ p0: { hand: ['toi-cong-chuyen'], mmz: [{ id: 'mission-failed', faceDown: true }] } });
+    const tribute = uid(s, 0, 'mmz');
+    const r = run(s, 0, { type: 'normalSummon', uid: uid(s, 0, 'hand'), tributes: [tribute] });
+    expect(r.state.cards[tribute]).toMatchObject({ zone: 'extra', faceUp: true });
+    expect(r.events.some(e => e.type === 'sentToGrave' && e.card === tribute)).toBe(false);
   });
 
   test('lá trong ô Pendulum bị destroy → Extra Deck ngửa; banish → vùng loại bỏ', () => {
@@ -113,22 +123,25 @@ describe('Review Focus 3: Pendulum ngửa rời sân vào Extra Deck ngửa', ()
   });
 });
 
-test('Review Focus 4: "Ai hỏi" vô hiệu việc đặt quay-xe → Extra Deck ngửa, ô trống, không có Scale', () => {
+test('B-16 · seed 1: "Ai hỏi" vô hiệu và phá quay-xe khi đặt vào ô Pendulum → vào mộ', () => {
   let s = scenario({ turn: 3, p0: { hand: ['quay-xe'], stz: [null, null, null, null, { id: 'toi-cong-chuyen' }] },
     p1: { stz: [null, { id: 'ai-hoi-trap', set: true, setTurn: 2 }] } });
   const qx = uid(s, 0, 'hand');
   s = act(s, 0, { type: 'placePendulum', uid: qx, index: 0 });
   expect(s.prompt).toMatchObject({ kind: 'priority', player: 1 });
   s = act(s, 1, { type: 'activate', uid: uid(s, 1, 'stz', 1), effectIndex: 0 });
-  s = pass(s);
-  if (s.prompt?.kind === 'optionalTrigger') s = pick(s); // quay-xe bị phá: không dùng trigger đặt lại
+  const r = run(s, 0, { type: 'pass' });
+  s = r.state;
+  if (s.prompt?.kind === 'optionalTrigger') s = pick(s);
   expect(s.chain).toEqual([]);
-  expect(s.cards[qx]).toMatchObject({ zone: 'extra', faceUp: true });
+  expect(s.cards[qx].zone).toBe('gy');
+  expect(r.events.filter(e => e.card === qx).map(e => e.type)).toEqual(['destroyed', 'sentToGrave']);
+  expect(r.events.find(e => e.type === 'destroyed' && e.card === qx)?.from).toBeUndefined();
   expect(s.players[0].stz[0]).toBeNull();
   expect(pendulumRange(s, 0)).toBeNull();
 });
 
-test('vô hiệu việc đặt lá Pendulum mà không phá: cuối chain lá vẫn bị phá, về Extra Deck ngửa', () => {
+test('B-16 · seed 1: chỉ vô hiệu việc đặt lá Pendulum thì đưa lá vào mộ', () => {
   const chi = { id: 'test-chi-vo-hieu', name: 'Chỉ vô hiệu', kind: 'trap' as const, subtype: 'counter' as const, tags: [],
     effects: [{ type: 'activate' as const, when: { event: 'activateSpell' as const, by: 'opponent' as const },
       actions: [{ type: 'negate' as const, target: { select: 'chainLink' as const } }] }] };
@@ -137,8 +150,8 @@ test('vô hiệu việc đặt lá Pendulum mà không phá: cuối chain lá v�
   s = act(s, 0, { type: 'placePendulum', uid: tb, index: 4 });
   s = act(s, 1, { type: 'activate', uid: uid(s, 1, 'stz', 0), effectIndex: 0 });
   const r = run(s, 0, { type: 'pass' });
-  expect(r.events.some(e => e.type === 'destroyed' && e.card === tb)).toBe(true);
-  expect(r.state.cards[tb]).toMatchObject({ zone: 'extra', faceUp: true });
+  expect(r.events.filter(e => e.card === tb).map(e => e.type)).toEqual(['sentToGrave']);
+  expect(r.state.cards[tb].zone).toBe('gy');
   expect(r.state.players[0].stz[4]).toBeNull();
 });
 
