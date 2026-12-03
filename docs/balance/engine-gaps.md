@@ -406,3 +406,17 @@ Dùng chung Token Khối Đất và Bàn Chế Tạo của 27. Thay phiên Ban N
 | TB-E5 Mèo Mốc Và Đồng Bọn | Giữ danh tính nguyên liệu vừa tháo để trả chi phí và kiểm tra đúng tag Mèo. |
 
 Xuất Bản Sách dùng hai Like thay một sao và tối đa nửa số sao cần. Gọi Vốn có thể lách yêu cầu Phép Nghi lễ cho quái trên tay. Quái ở mộ vẫn phải từng được Triệu hồi Nghi lễ đúng cách.
+
+
+### 29 · Murica (18/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| US6 Florida Man, US16 Burger King Foot Lettuce, US17 Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta | Các nhánh cấm Hiến tế, cấm dùng làm nguyên liệu hoặc khoá Extra Deck theo hệ cần kiểm tra ở mọi thủ tục triệu hồi. |
+| US9 FREEDOM!, US-E1 Đại Bàng Tự Do | FREEDOM! phải nhận ra đúng Phép/Bẫy đang cấm triệu hồi, tấn công hoặc kích hoạt để thưởng bốc bài. |
+| US10 Đơn Vị Tự Do | Mỗi mục tiêu cần được chọn riêng hệ số nhân hoặc chia trong cùng một hiệu ứng. |
+| US12 Mọi Thứ Đều To Hơn Ở Texas | Tăng Level hiệu lực của mọi quái Murica được điều khiển và dùng con số đó trong mọi luật liên quan. |
+| US22 Bạn Muốn Tip Bao Nhiêu? | Hỏi đối thủ trả LP trong cửa sổ phản hồi rồi vô hiệu đúng hiệu ứng Phép nếu họ từ chối. |
+| US-E3 Grimace Shake | Đặt quái ngửa sang thế thủ úp, gỡ Trang bị và xử lý các trạng thái phụ thuộc vào việc ngửa. |
+
+Hoá Đơn lưu trên từng người chơi và tính lãi khi vào End Phase. Đồng Hồ Nợ Quốc Gia chặn khoản lãi này khi hiệu ứng còn hiệu lực. Bản Đổi Đơn Vị lấy ATK hiện tại và làm tròn xuống bội số 100. Chuối giữ Level 1 ngoài thủ tục Synchro Murica.

@@ -12,4 +12,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'cs', name: 'CS', tag: 'cs' },
   { id: 'khoi', name: 'Minecraft & Roblox', tag: 'khoi' },
   { id: 'truyen-tranh', name: 'Truyện Tranh Mạng', tag: 'truyen-tranh' },
+  { id: 'murica', name: 'Murica', tag: 'murica' },
 ];

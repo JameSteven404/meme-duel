@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "murica",
+    "name": "'MURICA",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Tự Do",
+    "text": "Khi được triệu hồi thường: thêm 1 Phép/Bẫy murica từ bộ lên tay. Lá này không thể bị chọn làm mục tiêu bởi Phép/Bẫy Duy trì.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "murica",
+                "anyOf": [
+                  {
+                    "kind": "spell"
+                  },
+                  {
+                    "kind": "trap"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByContinuous"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tieng-thet-dai-bang-hoi",
+    "name": "Tiếng Thét Đại Bàng Hói",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Tự Do",
+    "text": "Tên lá này cũng được tính là \"Diều Hâu Đuôi Đỏ\". Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái murica từ 4 sao trở xuống từ tay.",
+    "tags": [
+      "murica"
+    ],
+    "aliases": [
+      "dieu-hau-duoi-do"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "murica",
+                "levelMax": 4
+              }
+            },
+            "position": "atk",
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dai-bang-hoi-keu-that-chip-chip",
+    "name": "Đại Bàng Hói Kêu Thật (Chíp Chíp)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 800,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Tự Do",
+    "text": "Nếu bạn điều khiển \"Tiếng Thét Đại Bàng Hói\": ATK gốc của lá này thành 2400 (\"lồng tiếng lại\"). Quái Synchro Gió được triệu hồi bằng lá này làm nguyên liệu +500 ATK.",
+    "tags": [
+      "murica"
+    ],
+    "baseAtkWhen": {
+      "value": 2400,
+      "condition": {
+        "control": {
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "tag": "murica",
+            "id": "tieng-thet-dai-bang-hoi",
+            "faceUp": true
+          },
+          "min": 1
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "synchro",
+          "host": {
+            "zone": "mmz",
+            "monsterType": "synchro",
+            "attribute": "wind"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "summonedWithMaterial"
+            }
+          }
+        ],
+        "from": "gy"
+      }
+    ]
+  },
+  {
+    "id": "what-the-hell-is-a-kilometer",
+    "name": "What The Hell Is A Kilometer",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "fire",
+    "race": "Tự Do",
+    "text": "(1 lần/lượt) Đổi Đơn Vị 1 quái trên sân.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "modes": [
+          {
+            "label": "Dặm → km",
+            "actions": [
+              {
+                "type": "setStat",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "kind": "monster",
+                    "zone": "mmz",
+                    "faceUp": true
+                  }
+                },
+                "scaleStat": {
+                  "multiplier": 1.6,
+                  "roundDownTo": 100
+                },
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Km → dặm",
+            "actions": [
+              {
+                "type": "setStat",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "kind": "monster",
+                    "zone": "mmz",
+                    "faceUp": true
+                  }
+                },
+                "scaleStat": {
+                  "multiplier": 0.625,
+                  "roundDownTo": 100
+                },
+                "duration": "turn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-chuoi-de-so-sanh",
+    "name": "Dùng Chuối Để So Sánh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 200,
+    "def": 200,
+    "tuner": true,
+    "attribute": "earth",
+    "race": "Tự Do",
+    "text": "Khi dùng làm nguyên liệu Synchro cho quái Synchro murica: Level lá này có thể tính là 1, 2, 3 hoặc 4 (\"đo gì cũng bằng chuối\"). (1 lần/lượt) Loại bỏ lá này khỏi mộ: Đổi Đơn Vị 1 quái trên sân.",
+    "tags": [
+      "murica"
+    ],
+    "synchroLevels": {
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "filter": {
+        "tag": "murica"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "gy",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "modes": [
+          {
+            "label": "Dặm → km",
+            "actions": [
+              {
+                "type": "setStat",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "kind": "monster",
+                    "zone": "mmz",
+                    "faceUp": true
+                  }
+                },
+                "scaleStat": {
+                  "multiplier": 1.6,
+                  "roundDownTo": 100
+                },
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Km → dặm",
+            "actions": [
+              {
+                "type": "setStat",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "kind": "monster",
+                    "zone": "mmz",
+                    "faceUp": true
+                  }
+                },
+                "scaleStat": {
+                  "multiplier": 0.625,
+                  "roundDownTo": 100
+                },
+                "duration": "turn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yeehaw",
+    "name": "Yeehaw! 🤠",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1300,
+    "attribute": "earth",
+    "race": "Tự Do",
+    "text": "(1 lần/lượt) Chọn 1 quái của đối thủ: đổi nó sang thế thủ; nó không thể đổi tư thế tới hết lượt kế tiếp của đối thủ (\"quăng thòng lọng\").",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotChangePosition",
+            "duration": "nextOpponentTurn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "kind": "monster",
+            "zone": "mmz",
+            "faceUp": true,
+            "notMonsterType": "link"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uncle-sam-i-want-you",
+    "name": "Uncle Sam: I WANT YOU",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "earth",
+    "race": "Tự Do",
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái từ 4 sao trở xuống từ mộ của bất kỳ người chơi nào lên sân bạn ở thế thủ, hiệu ứng của nó bị vô hiệu (\"gọi nhập ngũ\"); nhận 1 Hoá Đơn.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "kind": "monster",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true,
+            "position": "def",
+            "summonBonus": {
+              "negate": true
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            },
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ngay-4-thang-7",
+    "name": "Ngày 4 Tháng 7",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "(1 lần/lượt) Khi bạn Synchro Summon quái murica: gây 300 sát thương cho đối thủ (\"pháo hoa\"). (1 lần/lượt) Khi Phép/Bẫy của đối thủ bị phá bởi hiệu ứng lá murica của bạn: bốc 1 lá.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "tag": "murica"
+          },
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "anyOf": [
+              {
+                "kind": "spell"
+              },
+              {
+                "kind": "trap"
+              }
+            ]
+          },
+          "by": "opponent",
+          "source": {
+            "side": "self",
+            "tag": "murica"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "hoa-don-vien-phi",
+    "name": "Hoá Đơn Viện Phí",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Hồi 3000 LP. Rồi nhận 4 Hoá Đơn.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 3000
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 4,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bua-sang-kieu-my",
+    "name": "Bữa Sáng Kiểu Mỹ",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Bốc 2 lá. Rồi nhận 2 Hoá Đơn (\"cholesterol\"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 2,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "quet-the-o-walmart",
+    "name": "Quẹt Thẻ Ở Walmart",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 lá murica bất kỳ từ bộ lên tay. Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "murica"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "quan-dui-co-my",
+    "name": "Quần Đùi Cờ Mỹ",
+    "kind": "spell",
+    "subtype": "equip",
+    "text": "Trang bị cho 1 quái: +500 ATK. Nếu quái được trang bị là \"Kẻ Nhảy Múa Bị Phong Ấn\" hoặc lá \"…của Kẻ Nhảy Múa\": nó không bị phá bởi chiến đấu. Khi lá này vào mộ: thêm 1 lá có \"Kẻ Nhảy Múa\" trong tên từ mộ lên tay, rồi nhận 2 Hoá Đơn. Liên kết Murica × Phong Ấn (X1).",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "equippedBySource": true,
+            "anyOf": [
+              {
+                "id": "ke-nhay-mua-bi-phong-an"
+              },
+              {
+                "id": "tay-phai-cua-ke-nhay-mua"
+              },
+              {
+                "id": "tay-trai-cua-ke-nhay-mua"
+              },
+              {
+                "id": "chan-phai-cua-ke-nhay-mua"
+              },
+              {
+                "id": "chan-trai-cua-ke-nhay-mua"
+              },
+              {
+                "id": "phan-giua-cua-ke-nhay-mua"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "anyOf": [
+                  {
+                    "id": "ke-nhay-mua-bi-phong-an"
+                  },
+                  {
+                    "id": "tay-phai-cua-ke-nhay-mua"
+                  },
+                  {
+                    "id": "tay-trai-cua-ke-nhay-mua"
+                  },
+                  {
+                    "id": "chan-phai-cua-ke-nhay-mua"
+                  },
+                  {
+                    "id": "chan-trai-cua-ke-nhay-mua"
+                  },
+                  {
+                    "id": "phan-giua-cua-ke-nhay-mua"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 2,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            },
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ],
+        "from": "gy"
+      }
+    ]
+  },
+  {
+    "id": "dao-no-la-stonks",
+    "name": "Đảo Nợ Là Stonks",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi bộ bài chỉ được có 1 lá tên này. Xoá mọi Hoá Đơn của bạn. Nếu bạn điều khiển \"Stonks\" (Q18): đặt lên nó 1 counter cho mỗi Hoá Đơn bị xoá (tối đa 4). Nếu không: hồi 200 LP cho mỗi Hoá Đơn bị xoá. Liên kết Murica × Stonks.",
+    "tags": [
+      "murica"
+    ],
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Chuyển nợ sang Stonks",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "faceUp": true,
+                  "id": "stonks"
+                },
+                "min": 1
+              }
+            },
+            "actions": [
+              {
+                "type": "clearCounters",
+                "counter": "hoa-don",
+                "playerCounter": {}
+              },
+              {
+                "type": "addCounter",
+                "amount": {
+                  "per": "previousCounterSpend",
+                  "counter": "hoa-don",
+                  "value": 1,
+                  "max": 4
+                },
+                "target": {
+                  "select": "all",
+                  "filter": {
+                    "side": "self",
+                    "zone": "mmz",
+                    "faceUp": true,
+                    "id": "stonks"
+                  }
+                },
+                "requiresPreviousEvent": "counterSpent"
+              }
+            ]
+          },
+          {
+            "label": "Xóa nợ và hồi LP",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "faceUp": true,
+                "id": "stonks"
+              }
+            },
+            "actions": [
+              {
+                "type": "clearCounters",
+                "counter": "hoa-don",
+                "playerCounter": {}
+              },
+              {
+                "type": "heal",
+                "amount": {
+                  "per": "previousCounterSpend",
+                  "counter": "hoa-don",
+                  "value": 200
+                },
+                "requiresPreviousEvent": "counterSpent"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cho-toi-gap-quan-ly",
+    "name": "Cho Tôi Gặp Quản Lý!",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chi phí: nhận 1 Hoá Đơn (\"phí làm phiền quản lý\"). Khi đối thủ kích hoạt hiệu ứng lá: vô hiệu kích hoạt đó.",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-goi-xe-cuu-thuong",
+    "name": "Đừng Gọi Xe Cứu Thương!",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi quái murica của bạn bị phá: triệu hồi đặc biệt nó từ mộ; nó +800 ATK tới hết lượt (\"tôi ổn mà\"). Rồi nhận 1 Hoá Đơn (\"xe cứu thương 3000 đô\").",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "zone": "gy"
+              }
+            },
+            "position": "atk",
+            "duration": "turn",
+            "summonBonus": {
+              "atk": 800
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            },
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ],
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "side": "self",
+            "zone": "gy",
+            "kind": "monster",
+            "tag": "murica"
+          }
+        }
+      },
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "zone": "gy"
+              }
+            },
+            "position": "atk",
+            "duration": "turn",
+            "summonBonus": {
+              "atk": 800
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            },
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ],
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "self",
+          "card": {
+            "side": "self",
+            "zone": "gy",
+            "kind": "monster",
+            "tag": "murica"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "touchdown-super-bowl",
+    "name": "Touchdown! Super Bowl",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2400,
+    "def": 2000,
+    "attribute": "earth",
+    "race": "Tự Do",
+    "text": "1 Tuner + 1+ quái không Tuner. Xuyên giáp. Khi lá này gây sát thương chiến đấu: gây thêm 300 sát thương (\"touchdown\"), rồi tung đồng xu, ngửa thì thêm 100 (\"extra point\"). (1 lần/lượt, Nhanh, trong lượt đối thủ) Kết thúc Battle Phase; mỗi người chơi bốc 1 lá; bạn nhận 2 Hoá Đơn (\"giờ nghỉ giữa hiệp, quảng cáo 7 triệu đô\").",
+    "tags": [
+      "murica"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "piercing"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          },
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "damage",
+            "amount": 100,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "endBattlePhase"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "both"
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 2,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "condition": {
+          "phase": "battle",
+          "turnPlayer": "opponent"
+        }
+      }
+    ],
+    "synchroMaterials": {}
+  },
+  {
+    "id": "ho-khong-the-can-tat-ca-chung-ta",
+    "name": "Họ Không Thể Cản Tất Cả Chúng Ta",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2300,
+    "attribute": "wind",
+    "race": "Tự Do",
+    "text": "3 quái, có ít nhất 1 quái murica. Quái ở ô lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. Nếu \"Chạy Kiểu Naruto\" (CP25) hoặc \"Naruto Run Đúng Chuẩn\" (NR21) ở trong mộ của bạn: lá này +1000 ATK và không thể bị phá bởi hiệu ứng. Liên kết Murica × Naruto run.",
+    "linkRating": 3,
+    "linkArrows": [
+      "bottomLeft",
+      "bottom",
+      "bottomRight"
+    ],
+    "tags": [
+      "murica",
+      "naruto"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "include": {
+        "tag": "murica"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "zone": "mmz",
+            "faceUp": true,
+            "kind": "monster",
+            "pointedToBySource": true
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 1000,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "gyCount": {
+                "filter": {
+                  "side": "self",
+                  "anyOf": [
+                    {
+                      "id": "chay-kieu-naruto"
+                    },
+                    {
+                      "id": "naruto-run-dung-chuan"
+                    }
+                  ]
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "condition": {
+          "gyCount": {
+            "filter": {
+              "side": "self",
+              "anyOf": [
+                {
+                  "id": "chay-kieu-naruto"
+                },
+                {
+                  "id": "naruto-run-dung-chuan"
+                }
+              ]
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dong-ho-no-quoc-gia",
+    "name": "Đồng Hồ Nợ Quốc Gia",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 10,
+    "atk": 2000,
+    "def": 2500,
+    "attribute": "dark",
+    "race": "Tự Do",
+    "text": "1 Tuner + 2+ quái murica không Tuner. ATK lá này = 2000 + 300 × số Hoá Đơn của bạn (tối đa +3000, tức 10 Hoá Đơn). Khi lá này ở sân, bạn không mất LP vì Hoá Đơn (\"cứ in thêm tiền\"). Khi lá này rời sân: bạn mất 500 LP cho mỗi Hoá Đơn, tối đa 3000 LP (\"vỡ nợ\").",
+    "tags": [
+      "murica"
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "murica"
+      },
+      "nonTunerMin": 2
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "playerCounters",
+              "counter": "hoa-don",
+              "value": 300,
+              "max": 3000
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "ignorePlayerCounterInterest"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "loseLP",
+            "amount": {
+              "per": "playerCounters",
+              "counter": "hoa-don",
+              "value": 500,
+              "max": 3000
+            }
+          }
+        ],
+        "from": [
+          "gy",
+          "banished",
+          "extra"
+        ]
+      }
+    ]
+  }
+]
