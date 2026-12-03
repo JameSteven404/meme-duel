@@ -1,0 +1,883 @@
+[
+  {
+    "id": "trung-tu",
+    "name": "Trúng Tủ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 800,
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi: xem 3 lá trên cùng bộ. Thêm 1 lá Sinh Viên trong số đó lên tay, xáo phần còn lại vào bộ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "reorderTop",
+            "count": 3,
+            "inspectTop": {
+              "take": {
+                "tag": "sinh-vien"
+              },
+              "rest": "shuffle"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chan-ly-chi-co-mot",
+    "name": "Chân Lý Chỉ Có Một",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Xem 1 lá úp của đối thủ. Nếu đó là Bẫy, phá nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": false
+          }
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "chosen"
+            },
+            "reveal": {
+              "audience": "self",
+              "filter": {
+                "kind": "trap"
+              },
+              "onMatch": {
+                "type": "destroy",
+                "target": {
+                  "select": "chosen"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sangtraan-phan-xet-ban",
+    "name": "Sangtraan Phán Xét Bạn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "lua",
+    "race": "Streamer",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi được triệu hồi: xem 1 lá úp của đối thủ. Nếu đó là Phép: phá lá đó.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "chosen"
+            },
+            "reveal": {
+              "audience": "self",
+              "filter": {
+                "kind": "spell"
+              },
+              "onMatch": {
+                "type": "destroy",
+                "target": {
+                  "select": "chosen"
+                }
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ban-da-doan-dung",
+    "name": "Bạn Đã Đoán Đúng",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Tuyên bố 1 loại lá (Quái/Phép/Bẫy), rồi xem 1 lá úp của đối thủ. Nếu đúng loại đã tuyên bố: phá lá đó, và bạn hồi 500 LP.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": false
+          }
+        },
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": [
+              {
+                "type": "revealHand",
+                "target": {
+                  "select": "chosen"
+                },
+                "reveal": {
+                  "audience": "self",
+                  "filter": {
+                    "kind": "monster"
+                  },
+                  "onMatch": {
+                    "type": "destroy",
+                    "target": {
+                      "select": "chosen"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "heal",
+                "amount": 500,
+                "requiresPreviousEvent": "destroyed"
+              }
+            ]
+          },
+          {
+            "label": "Phép",
+            "actions": [
+              {
+                "type": "revealHand",
+                "target": {
+                  "select": "chosen"
+                },
+                "reveal": {
+                  "audience": "self",
+                  "filter": {
+                    "kind": "spell"
+                  },
+                  "onMatch": {
+                    "type": "destroy",
+                    "target": {
+                      "select": "chosen"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "heal",
+                "amount": 500,
+                "requiresPreviousEvent": "destroyed"
+              }
+            ]
+          },
+          {
+            "label": "Bẫy",
+            "actions": [
+              {
+                "type": "revealHand",
+                "target": {
+                  "select": "chosen"
+                },
+                "reveal": {
+                  "audience": "self",
+                  "filter": {
+                    "kind": "trap"
+                  },
+                  "onMatch": {
+                    "type": "destroy",
+                    "target": {
+                      "select": "chosen"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "heal",
+                "amount": 500,
+                "requiresPreviousEvent": "destroyed"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "akita-neru-bam-dien-thoai",
+    "name": "Akita Neru Bấm Điện Thoại",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ Ảo",
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "Nhanh (1 lần/lượt): nhìn 1 lá ngẫu nhiên trên tay đối thủ (\"lướt điện thoại hóng chuyện\"). Nếu đó là Bẫy: lượt này đối thủ không thể Úp lá đó.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "hand",
+              "side": "opponent"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            },
+            "reveal": {
+              "audience": "self",
+              "filter": {
+                "kind": "trap"
+              },
+              "lock": "setting"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-ngon-ngu-instagram-de-hieu-ma-khong-can-noi-ra",
+    "name": "Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "attribute": "gio",
+    "race": "Content",
+    "tags": [
+      "reels"
+    ],
+    "text": "Khi được triệu hồi: xem 1 lá ngẫu nhiên trên tay đối thủ. Nếu đó là Phép/Bẫy: đối thủ không thể kích hoạt lá đó tới hết lượt kế tiếp (\"hiểu mà không cần nói\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            },
+            "reveal": {
+              "audience": "self",
+              "filter": {
+                "anyOf": [
+                  {
+                    "kind": "trap"
+                  },
+                  {
+                    "kind": "spell"
+                  }
+                ]
+              },
+              "lock": "activation"
+            },
+            "duration": "nextTurn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khoe-profile-trong-mot-buc-anh",
+    "name": "Khoe Profile Trong Một Bức Ảnh",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Cho đối thủ xem 1 quái trên tay (\"khoe năm sinh, chiều cao, cung hoàng đạo\"). Thêm 1 quái cùng số sao với quái đó từ bộ lên tay, trừ các lá của bộ Bị Phong Ấn và lá có giới hạn 1 bản/bộ (\"tìm người hợp\"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "hand",
+            "side": "self",
+            "kind": "monster",
+            "levelMin": 1
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "chosen"
+            },
+            "reveal": {
+              "audience": "both"
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "sameLevelAsChosen": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "monster",
+                "notTag": "phong-an",
+                "limitAtLeast": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "an-mi-goi-roi-hay-ve",
+    "name": "Ăn Mì Gói Rồi Hãy Về? 라면 먹고 갈래?",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Cho đối thủ xem 1 quái Hallyu trên tay bạn (\"lời mời\"). Ở End Phase của lượt kế tiếp của đối thủ: nếu lượt đó họ không tấn công, bạn bốc 2 lá (\"đồng ý ở lại\"); nếu họ có tấn công, bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "hand",
+            "side": "self",
+            "kind": "monster",
+            "levelMin": 1,
+            "tag": "hallyu"
+          }
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "chosen"
+            },
+            "reveal": {
+              "audience": "both"
+            }
+          },
+          {
+            "type": "draw",
+            "count": 1,
+            "delay": "opponentEnd",
+            "amountWhen": {
+              "condition": {
+                "opponentNoAttacksThisTurn": true
+              },
+              "amount": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-khong-phai-la-nguoi-may",
+    "name": "Tôi Không Phải Là Người Máy",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ai-tech"
+    ],
+    "text": "Khi đối thủ triệu hồi đặc biệt 1 quái: đối thủ tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ của họ. Sai: phá quái vừa triệu hồi. Đúng: lá này không có hiệu ứng (\"chọn hết ô có đèn giao thông\").",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "modeChooser": "opponent",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "cardCount": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        "target": {
+          "select": "chosen",
+          "fromEventCards": true,
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent"
+          }
+        },
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "monster"
+                },
+                "side": "opponent",
+                "topMatch": "keep",
+                "topMiss": "keep",
+                "afterTopMiss": {
+                  "type": "destroy",
+                  "target": {
+                    "select": "chosen"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Phép",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "spell"
+                },
+                "side": "opponent",
+                "topMatch": "keep",
+                "topMiss": "keep",
+                "afterTopMiss": {
+                  "type": "destroy",
+                  "target": {
+                    "select": "chosen"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Bẫy",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "trap"
+                },
+                "side": "opponent",
+                "topMatch": "keep",
+                "topMiss": "keep",
+                "afterTopMiss": {
+                  "type": "destroy",
+                  "target": {
+                    "select": "chosen"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keo-duong-dalgona",
+    "name": "Kẹo Đường Dalgona",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Tuyên bố Quái, Phép hoặc Bẫy, rồi lật lá trên cùng bộ. Đoán đúng: thêm lá đó lên tay. Đoán sai: xáo lá đó vào bộ và bạn mất 500 LP (\"vỡ hình\"). Dù đúng hay sai, sau đó bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "deckCountAtLeast": 2
+        },
+        "modes": [
+          {
+            "label": "Quái",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "monster"
+                },
+                "topMatch": "hand",
+                "topMiss": "keep",
+                "shuffleOnTopMiss": true,
+                "afterTopMiss": {
+                  "type": "loseLP",
+                  "amount": 500
+                }
+              },
+              {
+                "type": "draw",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "label": "Phép",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "spell"
+                },
+                "topMatch": "hand",
+                "topMiss": "keep",
+                "shuffleOnTopMiss": true,
+                "afterTopMiss": {
+                  "type": "loseLP",
+                  "amount": 500
+                }
+              },
+              {
+                "type": "draw",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "label": "Bẫy",
+            "actions": [
+              {
+                "type": "sortTopCard",
+                "topFilter": {
+                  "kind": "trap"
+                },
+                "topMatch": "hand",
+                "topMiss": "keep",
+                "shuffleOnTopMiss": true,
+                "afterTopMiss": {
+                  "type": "loseLP",
+                  "amount": 500
+                }
+              },
+              {
+                "type": "draw",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ke-dien-nao-da-lam-ra-nhung-game-tiktok-nay",
+    "name": "Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này?",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "reels"
+    ],
+    "text": "Mỗi người chơi lật lá trên cùng bộ của mình. Người lật được quái có cấp cao hơn thắng; người kia mất 800 LP. Lá bạn lật được tính là \"được lướt tới\". Sau đó đặt cả hai lá xuống đáy bộ của chủ chúng.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "compareTopLevels": true,
+            "amount": 800,
+            "topFilter": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-bao-gio-dao-thang-xuong",
+    "name": "Đừng Bao Giờ Đào Thẳng Xuống",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "text": "Đào 4. Rồi lật lá trên cùng bộ của bạn: nếu là Bẫy, bạn mất 1000 LP (\"rơi xuống dung nham\"). Đặt lá đó xuống đáy bộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "deckCountAtLeast": 1
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "khoang",
+            "count": 4,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "ban-che-tao"
+              }
+            }
+          },
+          {
+            "type": "sortTopCard",
+            "topFilter": {
+              "kind": "trap"
+            },
+            "topMatch": "bottom",
+            "topMiss": "bottom",
+            "afterTopMatch": {
+              "type": "loseLP",
+              "amount": 1000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de-toi-ke-cho-cac-ong-nghe",
+    "name": "Để Tôi Kể Cho Các Ông Nghe",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200,
+    "attribute": "anh-sang",
+    "race": "Streamer",
+    "tags": [
+      "streamer"
+    ],
+    "text": "Đang live: 1 lần/lượt, xem 3 lá trên cùng bộ bài của bạn; thêm 1 Phép streamer trong số đó lên tay, rồi đặt các lá còn lại xuống đáy bộ theo thứ tự tuỳ ý.",
+    "gemini": true,
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "reorderTop",
+            "count": 3,
+            "inspectTop": {
+              "take": {
+                "kind": "spell",
+                "tag": "streamer"
+              },
+              "rest": "bottom"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banh-mi-kep-pho-mai-le-hoi-vip",
+    "name": "Bánh Mì Kẹp Phô Mai Lễ Hội VIP",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "text": "Gửi lá trên cùng của bộ bài xuống mộ. Nếu đó là quái Toang: thêm chính lá đó từ mộ lên tay. Nếu không: hồi 500 LP (\"ít ra còn có bánh mì\"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "deckCountAtLeast": 1
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "topFilter": {
+              "kind": "monster",
+              "tag": "toang"
+            },
+            "topMatch": "gy",
+            "topMiss": "gy",
+            "millAndReturnOnMatch": true,
+            "afterTopMiss": {
+              "type": "heal",
+              "amount": 500
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nho-co",
+    "name": "Nhổ Cỏ",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "1 lần/lượt (Main Phase): gửi lá trên cùng bộ xuống mộ, rồi đặt 1 Cỏ lên lá này; đặt 2 nếu lá vừa gửi là lá Chiikawa. Bỏ 3 Cỏ: thêm 1 quái Chiikawa từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "condition": {
+          "deckCountAtLeast": 1
+        },
+        "actions": [
+          {
+            "type": "mill",
+            "count": 1
+          },
+          {
+            "type": "addCounter",
+            "counter": "co",
+            "target": {
+              "select": "self"
+            },
+            "count": 1,
+            "amountWhen": {
+              "condition": {
+                "previousEventCard": {
+                  "event": "sentToGrave",
+                  "filter": {
+                    "tag": "chiikawa"
+                  }
+                }
+              },
+              "amount": 2
+            },
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "co",
+            "count": 3,
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "monster",
+                "tag": "chiikawa"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mo-case-knife-pls",
+    "name": "Mở Case: Knife Pls",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "cs"
+    ],
+    "text": "Lật 3 lá trên cùng bộ. Thêm 1 Phép Trang bị trong số đó lên tay; xáo các lá còn lại vào bộ (\"lại ra skin xám\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reorderTop",
+            "count": 3,
+            "inspectTop": {
+              "take": {
+                "kind": "spell",
+                "subtype": "equip"
+              },
+              "rest": "shuffle",
+              "public": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

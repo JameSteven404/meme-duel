@@ -234,6 +234,7 @@ export function setSpellTrap(s: GameState, p: PlayerId, uid: number): GameEvent[
   mainPhaseOpen(s, p);
   const c = s.cards[uid];
   if (!c || c.zone !== 'hand' || c.owner !== p) fail('Lá này không nằm trên tay bạn.');
+  if ((c.settingLockedUntil ?? -1) >= s.turn) fail('Lá này không thể úp trong lượt hiện tại.');
   const def = s.db[c.defId];
   if (def.kind === 'monster') fail('Chỉ úp được lá Phép/Bẫy.');
   const field = def.subtype === 'field';

@@ -145,8 +145,11 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'target': {
       if (s.resolving) {
         const pick = (s.resolving.pick ??= {});
-        const context = pr.context as { attachmentHost?: true; scrollChoice?: true; scrollOrder?: true } | undefined;
-        if (pick.scroll && context?.scrollChoice) pick.scroll.chosen = choice[0] ?? null;
+        const context = pr.context as { attachmentHost?: true; scrollChoice?: true; scrollOrder?: true;
+          inspectionChoice?: true; inspectionOrder?: true } | undefined;
+        if (pick.topInspection && context?.inspectionChoice) pick.topInspection.selected = choice[0] ?? null;
+        else if (pick.topInspection && context?.inspectionOrder) pick.topInspection.order = choice;
+        else if (pick.scroll && context?.scrollChoice) pick.scroll.chosen = choice[0] ?? null;
         else if (pick.scroll && context?.scrollOrder) pick.scroll.order = choice;
         else if (context?.attachmentHost) pick.attachmentHost = choice[0];
         else pick.targets = choice;

@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { canPayLp, hasStatic, graveEffectsBlocked } from './continuous';
+import { canPayLp, currentLevel, hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
@@ -128,10 +128,14 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec & { tribute?
       && (!t.tribute || (!defOf(s, u).cannotBeTributed && ['mmz', 'emz'].includes(s.cards[u].zone))));
 }
 
-function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
+function legalEffectTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
   const spec = acts.find(a => a.type === 'xyzSummon' && !a.condition)?.xyz;
-  return spec?.mode === 'rankUp' ? options.filter(u => xyzEffectOptions(s, p, spec, uid, u).length > 0) : options;
+  if (spec?.mode === 'rankUp') return options.filter(u => xyzEffectOptions(s, p, spec, uid, u).length > 0);
+  const search = acts.find(a => a.type === 'search' && a.sameLevelAsChosen);
+  if (!search) return options;
+  const levels = new Set(resolutionOptions(s, p, uid, search).map(u => currentLevel(s, u)).filter(level => level !== null));
+  return options.filter(u => { const level = currentLevel(s, u); return level !== null && levels.has(level); });
 }
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
@@ -157,6 +161,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
+    if (first?.compareTopLevels && s.players.some(player => !player.deck.length)) return false;
     if (first && ['sortTopCard', 'reorderTop', 'scrollDeck'].includes(first.type) && !first.condition
       && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;
     if (acts.some(a => a.type === 'setLive' && a.live && s.players[p].geminiLockedTurn === s.turn)) return false;
@@ -171,7 +176,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
     if (acts.some(a => a.type === 'xyzSummon' && a.xyz && !a.condition && a.xyz.mode !== 'rankUp'
       && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
-    return !t || targetCapacity(s, xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m),
+    return !t || targetCapacity(s, legalEffectTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m),
       t) >= minTargets(t);
   });
 }
@@ -191,7 +196,8 @@ export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff
  */
 export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex: number): boolean {
   const c = s.cards[uid];
-  if (!c || s.winner !== null || c.controller !== p || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
+  if (!c || s.winner !== null || c.controller !== p || (c.activationLockedUntil ?? -1) >= s.turn
+    || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;
@@ -313,11 +319,12 @@ export function continueActivation(s: GameState): void {
   const eff = effectAt(defOf(s, link.uid), link.effectIndex)!;
   const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, target?: TargetSpec) => {
     const context = target?.distinctNames || target?.sameLevel ? { distinctNames: target.distinctNames, sameLevel: target.sameLevel } : undefined;
-    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max, context };
+    const player = kind === 'mode' && eff.modeChooser === 'opponent' ? (1 - p) as PlayerId : p;
+    s.prompt = { id: s.nextUid++, player, kind, options, min, max, context };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec & { tribute?: true }) => {
     const available = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
-    const options = kind === 'target' ? xyzTargets(s, p, link.uid, available, eff, link.mode) : available;
+    const options = kind === 'target' ? legalEffectTargets(s, p, link.uid, available, eff, link.mode) : available;
     const count = targetCapacity(s, options, t);
     return count < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), Math.min(count, t.count ?? 1), t);
   };

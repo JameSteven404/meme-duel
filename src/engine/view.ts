@@ -2,14 +2,20 @@ import { hostOf } from './overlay';
 import type { CardInst, GameState, PlayerId } from './types';
 
 export interface HiddenCard { uid: number; hidden: true }
-export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards'> & { cards: Record<number, CardInst | HiddenCard>; choiceCards?: Record<number, string> };
+export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards' | 'privateReveals'> & { cards: Record<number, CardInst | HiddenCard>; choiceCards?: Record<number, string> };
 
 /** Góc nhìn của p: ẩn bộ bài cả hai bên, tay và lá úp của đối thủ. Bỏ cả seed vì seed tái tạo được thứ tự bộ. */
 export function viewFor(s: GameState, p: PlayerId): PlayerView {
-  const { db: _db, rng: _rng, seed: _seed, cards, ...rest } = s;
+  const { db: _db, rng: _rng, seed: _seed, cards, privateReveals, ...rest } = s;
   const out: PlayerView = { ...structuredClone(rest), cards: {} };
-  if (out.prompt && out.prompt.player !== p && (out.prompt.context as { deckOrder?: true } | undefined)?.deckOrder)
-    out.prompt.options = [];
+  const context = out.prompt?.context as { deckOrder?: true; inspectionChoice?: true } | undefined;
+  if (out.prompt && out.prompt.player !== p && (context?.deckOrder || context?.inspectionChoice)) out.prompt.options = [];
+  if (out.resolving?.pick?.topInspection) delete out.resolving.pick.topInspection;
+  const peek = privateReveals?.[p];
+  if (peek) {
+    out.choiceCards = { ...peek.cards };
+    out.log.push(peek.message);
+  }
   for (const c of Object.values(cards)) {
     // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.

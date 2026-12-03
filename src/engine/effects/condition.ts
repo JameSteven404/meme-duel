@@ -35,6 +35,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if (host === undefined || materialGroups(s, s.cards[host]?.summonMaterials ?? []).size < c.previousFusionGroups) return false;
   }
   if (c.revivalDue && (s.cards[sourceUid]?.zone !== 'gy' || s.cards[sourceUid].revivalTurn !== s.turn)) return false;
+  if (c.deckCountAtLeast !== undefined && me.deck.length < c.deckCountAtLeast) return false;
   if (c.freeMonsterZones !== undefined && openMmz(s, p).length < c.freeMonsterZones) return false;
   if (c.usedOwnEffectThisTurn !== undefined) {
     const eff = defOf(s, sourceUid).effects[c.usedOwnEffectThisTurn];

@@ -183,6 +183,10 @@ export function moveCard(
     if (to !== 'gy' && to !== 'banished') c.properlySummoned = false; // về Extra Deck, tay hoặc bộ bài
   }
   if (from !== to) {
+    if (!['hand', 'stz', 'field'].includes(to)) {
+      delete c.activationLockedUntil;
+      delete c.settingLockedUntil;
+    }
     c.moveSeq++;
     delete c.contactMaterialTurn;
   }

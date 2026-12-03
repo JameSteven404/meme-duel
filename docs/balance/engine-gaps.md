@@ -546,3 +546,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Bing Chilling giữ LP trước thay đổi do hiệu ứng, cả khi Thiêu Đốt tới hạn. Chi phí LP, Hoá Đơn theo luật của hệ và sát thương chiến đấu tiếp tục đi qua luồng riêng. Hai lá khắc hệ Pokémon dùng thuộc tính cùng bộ quy tắc với tính sát thương. Đồng bộ thuộc tính Nước của Slowpoke với dữ liệu Pokémon hiện có.
 - Kho hiện có **831/1.186 lá nạp được**, còn 355 lá, gồm 12 lá V1. Bộ test đạt 945 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 826.245 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 930 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt xem, lật và chọn bài
+
+- Nạp 16 lá. Trung Tự, Để Tôi Kể Cho Các Ông Nghe và Mở Case chọn trong ba lá đầu. Lá còn lại được xáo hoặc đưa xuống đáy theo quy tắc từng lá. Test kiểm người xem nhận đúng danh tính bài, còn đối thủ không thấy tên hoặc danh sách lựa chọn của lần xem riêng.
+- Khoe Profile giới hạn tìm kiếm bằng Level của lá đã công khai. Tôi Không Phải Là Người Máy trao quyền tuyên bố loại lá cho đối thủ và xét đúng quái vừa được triệu hồi. Các hiệu ứng nhìn lá trên tay có thể khóa lần úp hoặc lần kích hoạt của chính lá nhìn thấy.
+- Kho hiện có **847/1.186 lá nạp được**, còn 339 lá, trong đó 12 lá V1. Bộ test đạt 951 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 817.071 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 916 nước. Không ghi nhận ván lỗi hoặc kẹt.

@@ -62,7 +62,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       // Lá Pendulum: kích hoạt vào ô Pendulum trống (không úp vào ô Phép/Bẫy); vẫn Triệu hồi thường được như quái.
       if (def.pendulum) for (const index of PENDULUM_ZONES) if (pl.stz[index] === null) out.push({ type: 'placePendulum', uid: u, index });
       if (def.kind !== 'monster') {
-        if (def.subtype === 'field' || pl.stz.includes(null)) out.push({ type: 'setSpellTrap', uid: u });
+        if ((s.cards[u].settingLockedUntil ?? -1) < s.turn && (def.subtype === 'field' || pl.stz.includes(null)))
+          out.push({ type: 'setSpellTrap', uid: u });
         continue;
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;

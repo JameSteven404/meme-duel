@@ -2,7 +2,7 @@ import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { currentAtk, currentDef, currentLevel, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -14,6 +14,7 @@ import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
 import { scrollDeck } from '../scroll';
+import { inspectTop, revealCards } from '../cardReveals';
 import { canSpecialSummon, registerSpecialSummon } from '../summonLimits';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { checkWin } from '../win';
@@ -153,8 +154,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     const targets = s.resolving.pick?.targets;
     if (targets === undefined) {
       const overlay = attachment?.fromTargetOverlay && pickedOnActivation !== undefined ? s.cards[pickedOnActivation].overlay : [];
+      const reference = a.sameLevelAsChosen ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]) : undefined;
+      const level = reference === undefined ? null : currentLevel(s, reference);
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
-        .filter(u => !attachment?.fromTargetOverlay || overlay.includes(u));
+        .filter(u => (!attachment?.fromTargetOverlay || overlay.includes(u))
+          && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level)));
       const requested = spec.count ?? 1;
       const room = a.type === 'specialSummon' && options.every(u => s.cards[u].zone !== 'extra')
         ? openMmz(s, ctx.controller).length : Infinity;
@@ -171,7 +175,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     ctx = { ...ctx, targets, targetSeqs: seqsOf(s, targets) };
   }
-  const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
+  const amount = () => {
+    const override = a.amountWhen && evalCondition(s, ctx.controller, a.amountWhen.condition, ctx.source, ctx.roll, ctx.eventCards);
+    return evalAmount(s, ctx.controller, override ? a.amountWhen!.amount : a.amount ?? a.count ?? 1, ctx);
+  };
   if (a.delay && !ctx.isCost) {
     const targets = resolveTargets(s, ctx, a);
     if (a.target && !targets.length) return [];
@@ -258,6 +265,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         for (const u of s.players[p].deck.slice(0, amount())) events.push(...moveCard(s, u, 'gy'));
       break;
     case 'sortTopCard': {
+      if (a.compareTopLevels) {
+        const top = s.players.map(p => p.deck[0]);
+        if (top.some(uid => uid === undefined)) break;
+        revealCards(s, top, 'both');
+        const levels = top.map(uid => defOf(s, uid).kind === 'monster' ? currentLevel(s, uid) ?? 0 : 0);
+        if (levels[0] !== levels[1]) {
+          const loser = levels[0] < levels[1] ? 0 : 1;
+          events.push(...runAction(s, ctx, { type: 'loseLP', amount: a.amount, side: loser === ctx.controller ? 'self' : 'opponent' }));
+        }
+        for (const p of [0, 1] as const) moveCard(s, top[p], 'deck', { index: s.players[p].deck.length - 1 });
+        events.push({ type: 'scrolledTo', player: ctx.controller, card: top[ctx.controller], source: ctx.source, from: 'deck' });
+        break;
+      }
       const p = sides(ctx, a.side, 'self')[0];
       const deck = s.players[p].deck;
       const u = deck[0];
@@ -281,9 +301,17 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (result === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
       if (result === 'millAndDraw') events.push(...moveCard(s, u, 'gy').map(e => ({ ...e, source: ctx.source })));
       if (result === 'millAndDraw' || result === 'keepAndDraw') events.push(...drawCards(s, ctx.controller, 1));
+      if (a.millAndReturnOnMatch && hit && s.cards[u]?.zone === 'gy') events.push(...moveCard(s, u, 'hand'));
+      if (!hit && a.shuffleOnTopMiss) shuffleDeck(s, p);
+      const after = hit ? a.afterTopMatch : a.afterTopMiss;
+      if (after) events.push(...runAction(s, { ...ctx, eventCard: u }, after));
       break;
     }
     case 'reorderTop': {
+      if (a.inspectTop) {
+        events.push(...inspectTop(s, ctx, a.inspectTop, a.count ?? 1));
+        break;
+      }
       const p = sides(ctx, a.side, 'self')[0];
       const deck = s.players[p].deck;
       const top = deck.slice(0, a.count ?? 1);
@@ -768,10 +796,23 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     }
-    case 'revealHand':
-      for (const p of sides(ctx, a.side, 'opponent'))
-        s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);
+    case 'revealHand': {
+      if (!a.reveal) {
+        for (const p of sides(ctx, a.side, 'opponent'))
+          s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);
+        break;
+      }
+      const eligible = targets.filter(u => !a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source));
+      revealCards(s, eligible, a.reveal.audience === 'both' ? 'both' : ctx.controller);
+      const matched = eligible.filter(u => matches(s, ctx.controller, u, a.reveal!.filter ?? {}, ctx.source));
+      if (!matched.length) break;
+      for (const u of matched) {
+        if (a.reveal.lock === 'setting') s.cards[u].settingLockedUntil = untilTurn ?? s.turn;
+        if (a.reveal.lock === 'activation') s.cards[u].activationLockedUntil = untilTurn ?? s.turn;
+      }
+      if (a.reveal.onMatch) events.push(...runAction(s, { ...ctx, targets: matched, targetSeqs: seqsOf(s, matched) }, a.reveal.onMatch));
       break;
+    }
     case 'coinFlip': {
       let heads = 0;
       const flips = a.count ?? 1;

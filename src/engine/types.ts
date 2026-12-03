@@ -25,6 +25,8 @@ export interface CardInst {
   geminiLive?: true;
   gankedTurn?: number;
   activateSetThisTurn?: true;
+  settingLockedUntil?: number;
+  activationLockedUntil?: number;
   bonusAttacks?: { turn: number; count: number };
   cappedDamage?: { turn: number; amount: number };
   blockBattleDamageUntil?: number;
@@ -142,6 +144,7 @@ export interface GameState {
   cards: Record<number, CardInst>; nextUid: number; chain: ChainLink[]; priority: PlayerId | null; passes: number;
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
   visitedBattlePhase?: true;
+  privateReveals?: Partial<Record<PlayerId, { cards: Record<number, string>; message: string }>>;
   delayedActions?: { turn: number; phase: 'end' | 'standby'; action: ActionDef; sourceSeq?: number;
     ctx: import('./effects/actions').EffectCtx }[];
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
@@ -175,7 +178,7 @@ export interface GameState {
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 
-export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }
 

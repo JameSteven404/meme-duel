@@ -137,6 +137,7 @@ export interface EffectDef {
   target?: TargetSpec;
   actions?: ActionDef[];
   modes?: { label: string; actions: ActionDef[]; condition?: Condition }[];
+  modeChooser?: 'opponent';
   /** true: theo tên lá. card: tính riêng từng lá trên sân. */
   oncePerTurn?: boolean | 'card';
   /** Các hiệu ứng có cùng nhóm dùng chung giới hạn oncePerTurn. */
@@ -341,6 +342,12 @@ export interface DamageRule {
 
 export type PhaseDelay = 'end' | 'nextEnd' | 'nextOwnStandby' | 'opponentEnd';
 
+export interface TopInspection {
+  take?: Filter;
+  rest: 'shuffle' | 'bottom';
+  public?: true;
+}
+
 export type ActionDef = {
   type: ActionType;
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
@@ -355,6 +362,15 @@ export type ActionDef = {
   whileSourceRemains?: true;
   dueCondition?: Condition;
   snapshotAmount?: true;
+  amountWhen?: { condition: Condition; amount: Amount };
+  sameLevelAsChosen?: true;
+  reveal?: { audience: 'self' | 'both'; filter?: Filter; onMatch?: ActionDef; lock?: 'setting' | 'activation' };
+  inspectTop?: TopInspection;
+  compareTopLevels?: true;
+  afterTopMatch?: ActionDef;
+  afterTopMiss?: ActionDef;
+  shuffleOnTopMiss?: true;
+  millAndReturnOnMatch?: true;
   amount?: Amount;
   to?: Zone;
   target?: TargetSpec;
@@ -490,6 +506,7 @@ export interface Condition {
   attackNumber?: number;
   revivalDue?: true;
   freeMonsterZones?: number;
+  deckCountAtLeast?: number;
   usedOwnEffectThisTurn?: number;
   previousEventCard?: { event: GameEventType; filter: Filter };
   previousFusionGroups?: number;
