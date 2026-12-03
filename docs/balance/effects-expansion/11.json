@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "hoshino-ichika",
+    "name": "Hoshino Ichika",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "sekai",
+      "leoneed"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Virtual Singer leoneed từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "leoneed",
+                "tuner": true,
+                "anyOf": [
+                  {
+                    "tag": "virtual-singer"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tenma-saki",
+    "name": "Tenma Saki",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000,
+    "tags": [
+      "sekai",
+      "leoneed"
+    ],
+    "text": "1 lần/lượt: khi bạn triệu hồi Synchro một quái leoneed: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "leoneed"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airi-khong-bo-cuoc",
+    "name": "Airi Không Bỏ Cuộc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 3,
+    "atk": 1100,
+    "def": 900,
+    "tags": [
+      "sekai",
+      "mmj"
+    ],
+    "text": "Khi bị phá: triệu hồi đặc biệt 1 quái mmj từ 4 sao trở xuống từ bộ, trừ \"Airi Không Bỏ Cuộc\".",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "mmj",
+                "levelMax": 4,
+                "notId": "airi-khong-bo-cuoc"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
+    "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 4,
+    "atk": 1800,
+    "def": 800,
+    "tags": [
+      "sekai",
+      "wxs"
+    ],
+    "text": "Quái của đối thủ phải tấn công lá này nếu có thể (\"ồn đến mức ai cũng nhìn\"). 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công, đặt 1 Combo.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wonderhoy",
+    "name": "Wonderhoy!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "sekai",
+      "wxs"
+    ],
+    "text": "Emu. Khi được triệu hồi: đặt 2 Combo. Nếu bạn điều khiển \"Tenma Tsukasa, Ngôi Sao Tương Lai!\": thêm 1 lá wxs từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 2
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "wxs"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "id": "tenma-tsukasa-ngoi-sao-tuong-lai"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rui-va-phat-minh-no-tung",
+    "name": "Rui Và Phát Minh Nổ Tung",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "sekai",
+      "wxs"
+    ],
+    "text": "1 lần/lượt: gửi 1 lá từ tay hoặc sân của bạn xuống mộ (chi phí, không tính là bị phá); phá 1 lá đối thủ điều khiển (\"thử phát minh mới\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "hand",
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nene-robo",
+    "name": "Nene-Robo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 2,
+    "atk": 0,
+    "def": 1800,
+    "tags": [
+      "sekai",
+      "wxs"
+    ],
+    "text": "Khi lá này ngửa trên sân: lần đầu mỗi lượt một quái wxs sắp bị phá bởi chiến đấu, nó không bị phá.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "wxs"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "kanade-khong-ngu",
+    "name": "Kanade Không Ngủ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 4,
+    "atk": 1300,
+    "def": 1700,
+    "tags": [
+      "sekai",
+      "niigo",
+      "sinh-vien"
+    ],
+    "text": "Ở End Phase của bạn: đặt 1 Combo (\"thức trắng viết nhạc\"), và lá này -300 DEF. Nếu bạn điều khiển quái Sinh Viên: còn đặt 1 Tín chỉ lên một lá có thể nhận Tín chỉ. Liên kết Sekai × Sinh Viên.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": -300,
+            "duration": "permanent",
+            "stat": "def"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 1,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "sinh-vien"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miku-sekai-lop-hoc",
+    "name": "Miku Sekai Lớp Học",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "tuner": true,
+    "tags": [
+      "sekai",
+      "leoneed",
+      "vocaloid",
+      "virtual-singer",
+      "miku"
+    ],
+    "text": "Khi được triệu hồi: đặt 1 Combo. Khi làm nguyên liệu Synchro cho quái leoneed: bốc 1 lá. (Khác VC1: không có Pendulum, chạy bằng Combo.)",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "synchro",
+          "host": {
+            "tag": "leoneed"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "miku-sekai-duong-pho",
+    "name": "Miku Sekai Đường Phố",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "tuner": true,
+    "tags": [
+      "sekai",
+      "vbs",
+      "vocaloid",
+      "virtual-singer",
+      "miku"
+    ],
+    "text": "Khi được triệu hồi: 1 quái vbs của bạn +500 ATK tới hết lượt. Nếu đang Full Combo: +1000 thay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "vbs"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 500,
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 500,
+            "duration": "turn",
+            "stat": "atk",
+            "condition": {
+              "minCounters": {
+                "name": "combo",
+                "min": 5,
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "faceUp": true,
+                  "id": "event-cay-rank-xuyen-dem"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kaito-sekai-xu-so-dieu-ky",
+    "name": "KAITO Sekai Xứ Sở Diệu Kỳ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "tuner": true,
+    "tags": [
+      "sekai",
+      "wxs",
+      "vocaloid",
+      "virtual-singer"
+    ],
+    "text": "1 lần/lượt: hồi 500 LP. Khi làm nguyên liệu Synchro: thêm 1 quái wxs từ mộ lên tay. (Khác VC8 \"KAITO Và Que Kem\".)",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "synchro"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "wxs"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "event-cay-rank-xuyen-dem",
+    "name": "Event: Cày Rank Xuyên Đêm",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "sekai"
+    ],
+    "text": "Mỗi khi bạn kích hoạt lá hoặc hiệu ứng Sekai: đặt 1 Combo lên lá này. Khi quái Sekai của bạn bị phá bởi chiến đấu: bỏ hết Combo (\"rớt combo\"). Full Combo (từ 5 Combo): quái Sekai +500 ATK. 1 lần/lượt: bỏ 7 Combo; bốc 2 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "self",
+          "card": {
+            "tag": "sekai",
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "self",
+          "card": {
+            "tag": "sekai"
+          }
+        },
+        "actions": [
+          {
+            "type": "clearCounters",
+            "counter": "combo"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "sekai"
+            },
+            "condition": {
+              "minCounters": {
+                "name": "combo",
+                "min": 5,
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "faceUp": true,
+                  "id": "event-cay-rank-xuyen-dem"
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "combo",
+            "count": 7
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leo-need-ready-steady",
+    "name": "Leo/need: Ready Steady",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "sekai",
+      "leoneed"
+    ],
+    "text": "\"Miku Sekai Lớp Học\" + 1+ quái leoneed không phải Tuner. Khi được triệu hồi Synchro: thêm 1 lá leoneed hoặc 1 Phép Sekai từ bộ lên tay. Khi lá này trên sân, quái leoneed khác không bị phá bởi hiệu ứng.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "leoneed"
+                  },
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "kind": "spell",
+                    "tag": "sekai"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "leoneed",
+            "notSelf": true
+          }
+        }
+      }
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "id": "miku-sekai-lop-hoc"
+      },
+      "nonTuner": {
+        "tag": "leoneed"
+      }
+    }
+  },
+  {
+    "id": "more-more-jump-than-tuong-dung-day",
+    "name": "MORE MORE JUMP!: Thần Tượng Đứng Dậy",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 7,
+    "atk": 2400,
+    "def": 2400,
+    "tags": [
+      "sekai",
+      "mmj"
+    ],
+    "text": "\"Miku Sekai Sân Khấu\" + 1+ quái mmj không phải Tuner. 1 lần/lượt: khi một quái mmj khác của bạn bị phá, hồi 1000 LP rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "mmj",
+            "notSelf": true
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "id": "miku-sekai-san-khau"
+      },
+      "nonTuner": {
+        "tag": "mmj"
+      }
+    }
+  },
+  {
+    "id": "wonderlands-showtime-show-phai-tiep-tuc",
+    "name": "Wonderlands×Showtime: Show Phải Tiếp Tục",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 7,
+    "atk": 2500,
+    "def": 2200,
+    "tags": [
+      "sekai",
+      "wxs"
+    ],
+    "text": "\"KAITO Sekai Xứ Sở Diệu Kỳ\" + 1+ quái wxs không phải Tuner. 1 lần/lượt: chọn 1 quái của đối thủ; tới hết lượt kế tiếp của đối thủ, nó không thể tấn công (\"ngồi xem show\"), rồi đặt 1 Combo.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "static": "cannotAttack",
+            "duration": "nextOpponentTurn"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "id": "kaito-sekai-xu-so-dieu-ky"
+      },
+      "nonTuner": {
+        "tag": "wxs"
+      }
+    }
+  },
+  {
+    "id": "25-ji-nightcord-de-bai-hat-cuu-roi",
+    "name": "25-ji, Nightcord de.: Bài Hát Cứu Rỗi",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "anh-sang",
+    "race": "Ca Sĩ",
+    "level": 8,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+      "sekai",
+      "niigo"
+    ],
+    "text": "\"Miku Sekai Trống Rỗng\" + 1+ quái niigo không phải Tuner. Nhanh (1 lần/lượt): vô hiệu hiệu ứng của 1 quái đối thủ. Nếu đang Full Combo: phá quái đó luôn.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "destroy",
+            "condition": {
+              "minCounters": {
+                "name": "combo",
+                "min": 5,
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "faceUp": true,
+                  "id": "event-cay-rank-xuyen-dem"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "id": "miku-sekai-trong-rong"
+      },
+      "nonTuner": {
+        "tag": "niigo"
+      }
+    }
+  },
+  {
+    "id": "honami-cham-ca-nhom",
+    "name": "Honami Chăm Cả Nhóm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1400,
+    "tags": [
+      "trung-lap",
+      "leoneed"
+    ],
+    "text": "Khi được triệu hồi: hồi 500 LP. Nếu bạn đang có từ 3 Combo: đặt thêm 1 Combo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1,
+            "condition": {
+              "minCounters": {
+                "name": "combo",
+                "min": 3,
+                "filter": {
+                  "zone": "field",
+                  "side": "self",
+                  "faceUp": true,
+                  "id": "event-cay-rank-xuyen-dem"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "haruka-idol-hoan-hao",
+    "name": "Haruka, Idol Hoàn Hảo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1400,
+    "tags": [
+      "trung-lap",
+      "mmj"
+    ],
+    "text": "Mỗi khi đối thủ kích hoạt hiệu ứng chọn quái mmj của bạn làm mục tiêu: đặt 1 Combo (\"fan theo dõi từng bước\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "mmj"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "an-shiraishi",
+    "name": "An Shiraishi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "tags": [
+      "trung-lap",
+      "vbs"
+    ],
+    "text": "Khi lá này gây sát thương chiến đấu: đặt 2 Combo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "faceUp": true,
+                "id": "event-cay-rank-xuyen-dem"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "combo",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  }
+]
