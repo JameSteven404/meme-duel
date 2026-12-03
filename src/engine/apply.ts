@@ -135,6 +135,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode':
+      if (s.resolving && (pr.context as { counterChoice?: true } | undefined)?.counterChoice) {
+        (s.resolving.pick ??= {}).counterChoice = choice[0];
+        return resumeChain(s);
+      }
       if (s.resolving?.pick?.scroll && (pr.context as { scrollMode?: true } | undefined)?.scrollMode) {
         s.resolving.pick.scroll.alternate = choice[0] === 1;
         return resumeChain(s);

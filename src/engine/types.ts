@@ -60,6 +60,7 @@ export interface CardInst {
 export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
+  normalSummonedThisTurn?: true;
   specialSummonsThisTurn: number; usedOnce: string[];
   summonLimits?: SummonLimit[];
   specialSummonFacts?: import('./summonLimits').SpecialSummonFact[];
@@ -74,6 +75,7 @@ export interface PlayerState {
   continuousDamageUses?: Record<string, number>;
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
+  attackerTrapLockTurn?: number;
   resolvedTrapTags?: string[];
   battleDeclarations?: number;
   battleKills?: Record<string, number>;
@@ -178,7 +180,7 @@ export interface GameState {
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 
-export interface ResolvePick { topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }
 

@@ -65,7 +65,7 @@ export function replaceDestruction(s: GameState, uid: number, cause: 'effect' | 
     c.destructionPreventedTurn = s.turn;
     return true;
   }
-  const rule = defOf(s, uid).destructionCounter;
+  const rule = defOf(s, uid).destructionCounter ?? (countersOn(c, 'mang') > 0 ? { name: 'mang' } : undefined);
   if (!rule || !isHolder(c) || isNegated(s, uid)) return false;
   if (rule.oncePerTurn && c.destructionCounterTurn === s.turn) return false;
   const n = countersOn(c, rule.name);

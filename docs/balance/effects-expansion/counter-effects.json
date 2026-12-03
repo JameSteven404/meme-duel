@@ -1,0 +1,1636 @@
+[
+  {
+    "id": "van-nay-tui-ganh",
+    "name": "Ván này tui gánh",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Mỗi lần bạn nhận sát thương, đặt 1 counter lên lá này (tối đa 5). Gửi lá này xuống mộ: gây 300 sát thương cho mỗi counter.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "effectDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "ganh",
+            "count": 1,
+            "target": {
+              "select": "self"
+            },
+            "max": 5
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "ganh",
+            "count": 1,
+            "target": {
+              "select": "self"
+            },
+            "max": 5
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "activationCounterAmount": "ganh",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "condition": {
+          "minCounters": {
+            "name": "ganh",
+            "min": 1,
+            "filter": {
+              "self": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 300
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stonks",
+    "name": "Stonks",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Mỗi Standby Phase của bạn: đặt 1 counter. Gửi xuống mộ: bốc 1 lá cho mỗi 2 counter (tối đa 2).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "stonks",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self",
+          "minCountersBefore": {
+            "name": "stonks",
+            "min": 2
+          },
+          "counterAmountBefore": "stonks"
+        },
+        "from": "gy",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "groupSize": 2,
+              "max": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoang-thuong-ngu-trua",
+    "name": "Hoàng Thượng Ngủ Trưa",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1600,
+    "def": 1800,
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi lá này ở thế thủ, đối thủ không thể chọn nó làm mục tiêu tấn công. 1 lần/lượt, bỏ 1 counter Mạng trên sân của bạn (chi phí): thêm 1 quái Mèo từ mộ lên tay.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "meo"
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "gy",
+            "kind": "monster",
+            "tag": "meo"
+          }
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pate-thuong",
+    "name": "Pate Thưởng",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi kích hoạt: đặt 1 counter Mạng lên 1 quái Mèo của bạn. 1 lần/lượt: đặt thêm 1 counter Mạng lên 1 quái Mèo của bạn. Mỗi quái Mèo giữ tối đa 1 counter Mạng (trừ \"Mèo Chín Mạng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "meo"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "chosen"
+            },
+            "max": 1,
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "notId": "meo-chin-mang"
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "chosen"
+            },
+            "max": 9,
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "id": "meo-chin-mang"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "meo"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "chosen"
+            },
+            "max": 1,
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "notId": "meo-chin-mang"
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "chosen"
+            },
+            "max": 9,
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "id": "meo-chin-mang"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qua-mon",
+    "name": "Qua Môn",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi quái Nghi lễ Sinh Viên bị chọn làm mục tiêu bởi hiệu ứng: vô hiệu hiệu ứng đó, rồi đặt 2 Tín chỉ.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "sinh-vien",
+            "monsterType": "ritual"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 2,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "can-cu-thi-bu-sieng-nang",
+    "name": "Cần Cù Thì Bù Siêng Năng",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Đặt 1 Tín chỉ. Nếu bạn đã triệu hồi thường ở lượt này: bốc 1 lá (\"có làm thì mới có ăn\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "count": 1,
+            "condition": {
+              "normalSummonedThisTurn": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canh-tuong-thuc-te-khi-di-hoc",
+    "name": "Cảnh Tượng Thực Tế Khi Đi Học",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Tín chỉ lên lá này; đặt 2 Tín chỉ nếu đối thủ điều khiển nhiều quái hơn bạn (\"bị rắn vây quanh\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1,
+            "target": {
+              "select": "self"
+            },
+            "amountWhen": {
+              "condition": {
+                "opponentHasMoreMonsters": true
+              },
+              "amount": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "si-tret",
+    "name": "Sì Trét",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 800,
+    "def": 1400,
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Mỗi lần bạn bỏ Tín chỉ: hồi 300 LP cho mỗi Tín chỉ đã bỏ (\"truyền nước\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "counterSpent",
+          "by": "self",
+          "counter": "tin-chi",
+          "sumAmounts": true
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 300
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nem-dep",
+    "name": "Ném Dép",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Chọn 1 quái của đối thủ: quái đó -1000 ATK tới hết lượt. Sau đó, nếu bạn có từ 3 Donate trở lên, bạn có thể bỏ 3 Donate để loại bỏ quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -1000,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "removeCounter",
+            "counter": "donate",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "tag": "mixi",
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "counterChoices": [
+              0,
+              3
+            ]
+          },
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen"
+            },
+            "requiresPreviousEvent": "counterSpent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "going-merry-ve-voi-bien",
+    "name": "Going Merry Về Với Biển",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "one-piece",
+      "toang"
+    ],
+    "text": "Mỗi khi một quái mu-rom của bạn bị phá: đặt 1 counter Ký ức lên lá này. Khởi động, khi lá này có từ 3 Ký ức: gửi lá này xuống mộ. Khi lá này bị gửi xuống mộ có từ 3 Ký ức trở lên: triệu hồi đặc biệt tối đa 2 quái mu-rom khác tên từ mộ (\"con tàu đưa cả băng về lần cuối\"). Liên kết One Piece × Toang.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "tag": "mu-rom",
+            "kind": "monster"
+          },
+          "countMatches": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "ky-uc",
+            "count": 1,
+            "target": {
+              "select": "self"
+            },
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "condition": {
+          "minCounters": {
+            "name": "ky-uc",
+            "min": 3,
+            "filter": {
+              "self": true
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self",
+          "minCountersBefore": {
+            "name": "ky-uc",
+            "min": 3
+          }
+        },
+        "from": "gy",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "mu-rom"
+              },
+              "count": 2,
+              "min": 1,
+              "distinctNames": true
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naruto-run-dung-chuan",
+    "name": "Naruto Run Đúng Chuẩn",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "naruto",
+      "trung-lap"
+    ],
+    "text": "Thêm 1 CP25 \"Chạy Kiểu Naruto\" từ bộ hoặc mộ lên tay. Nếu bạn điều khiển quái naruto: đặt thêm 1 Ấn. Liên kết Naruto × Trung lập (CP25).",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "deck",
+                  "gy"
+                ],
+                "id": "chay-kieu-naruto"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "counter": "an",
+            "count": 1,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "naruto"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "naruto"
+                },
+                "min": 1
+              }
+            },
+            "fieldCounterCap": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tha-de-mo-hoi-roi-tren-sach-con-hon-nuoc-mat-roi-tren-bai-thi",
+    "name": "Thà Để Mồ Hôi Rơi Trên Sách Còn Hơn Nước Mắt Rơi Trên Bài Thi",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "mixi",
+      "sinh-vien"
+    ],
+    "text": "Chọn 1: đặt 2 Tín chỉ; hoặc, nếu bạn điều khiển quái Mixi, bốc 1 lá. Liên kết Mixi × Sinh Viên.",
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Đặt 2 Tín chỉ",
+            "actions": [
+              {
+                "type": "addCounter",
+                "counter": "tin-chi",
+                "count": 2,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "tag": "sinh-vien"
+                  }
+                },
+                "chooseOnResolve": true
+              }
+            ]
+          },
+          {
+            "label": "Bốc 1 lá",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "mixi"
+                },
+                "min": 1
+              }
+            },
+            "actions": [
+              {
+                "type": "draw",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trulimero-trulicina",
+    "name": "Trulimero Trulicina",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "tags": [
+      "brainrot",
+      "meo",
+      "vat"
+    ],
+    "text": "Lá này cũng là quái Mèo. Khi lá này bị loại bỏ tạm rồi quay lại: đặt 1 counter Mạng lên 1 quái Brainrot hoặc Mèo của bạn. Liên kết Brainrot × Mèo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "returnedFromBanish",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 1,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "brainrot"
+                  },
+                  {
+                    "tag": "meo"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noi-quyen",
+    "name": "Nội Quyển 内卷",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "dau-do",
+      "sinh-vien"
+    ],
+    "text": "Mỗi lần đối thủ thêm lá từ bộ lên tay ngoài Draw Phase: đặt 1 Tín chỉ lên lá này (tối đa 5). Bỏ 3 Tín chỉ: mỗi người chơi xáo 1 lá trên tay vào bộ (\"cạnh tranh mà chẳng ai hơn ai\"). Liên kết Đấu Đồ × Sinh Viên.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "from": "deck",
+          "countMatches": true
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "phase": "standby"
+            },
+            {
+              "phase": "main1"
+            },
+            {
+              "phase": "battle"
+            },
+            {
+              "phase": "main2"
+            },
+            {
+              "phase": "end"
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1,
+            "target": {
+              "select": "self"
+            },
+            "max": 5,
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "tin-chi",
+            "count": 3,
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              }
+            }
+          },
+          {
+            "type": "returnToDeck",
+            "chooseOnResolve": true,
+            "chooser": "opponent",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kizaru-oi-dang-so-qua",
+    "name": "Kizaru \"Ôi, Đáng Sợ Quá~\"",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2300,
+    "def": 1800,
+    "attribute": "light",
+    "race": "Hải Tặc",
+    "tags": [
+      "one-piece",
+      "hai-quan"
+    ],
+    "text": "Lá này là Hải Quân, không phải quái mu-rom; thuộc tính Ánh sáng. Khi được triệu hồi: mọi quái của đối thủ mang Truy nã -500 ATK tới hết lượt (\"nhanh như ánh sáng\"). Khi lá này phá quái mang Truy nã trong chiến đấu: bốc 1 lá cho mỗi 2 Truy nã trên quái đó (\"lĩnh tiền thưởng\"). Dùng được trong bất kỳ bộ nào để khắc chế đối thủ chơi One Piece.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -500,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "counters": {
+                  "name": "truy-na",
+                  "min": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          },
+          "minCountersBefore": {
+            "name": "truy-na",
+            "min": 2
+          },
+          "counterAmountBefore": "truy-na"
+        },
+        "from": [
+          "mmz",
+          "emz",
+          "gy"
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "groupSize": 2
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "counter": "truy-na",
+              "value": 100
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thang-doi",
+    "name": "Thắng Đời",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "pendulum": true,
+    "pendulumScale": 2,
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "nếu bạn điều khiển \"Thua Đời\", lá này có thể tấn công 2 lần.",
+    "pendulumText": "nếu LP bạn thấp hơn đối thủ, quái Lật Kèo +300 ATK.",
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "lat-keo"
+            }
+          }
+        ],
+        "condition": {
+          "lpLowerThanOpponent": true
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackTwice"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "thua-doi"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "bay-mau",
+    "name": "Bay Màu",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "text": "Gửi 2 quái Toang khác tên từ bộ xuống mộ. Lượt này bạn không thể tấn công.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "noAttacksThisTurn": true
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "toang"
+              },
+              "count": 2,
+              "distinctNames": true
+            }
+          },
+          {
+            "type": "blockAttacks",
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thuat-thuyet-giao",
+    "name": "Thuật Thuyết Giáo",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Chọn 1 quái của đối thủ: đổi nó sang thế thủ. Tới hết lượt kế tiếp của đối thủ, nó không thể tấn công hay đổi thế (\"bị cảm hoá\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOpponentTurn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotChangePosition",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOpponentTurn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ta-chon-nguoi",
+    "name": "Ta Chọn Ngươi!",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Triệu hồi đặc biệt 1 quái từ 4 sao trở xuống từ tay. Lượt này nó không thể tấn công.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "levelMax": 4
+              }
+            },
+            "duration": "turn",
+            "summonedStatics": {
+              "values": [
+                "cannotAttack"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xeko-khoe-do-choi-moi",
+    "name": "Xeko Khoe Đồ Chơi Mới",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "nuoc",
+    "race": "Nhóm Bạn Phố",
+    "tags": [
+      "doraemon"
+    ],
+    "text": "Nếu bạn điều khiển \"Của Mày Là Của Tao\", đối thủ không thể chọn lá này làm mục tiêu tấn công. Khi được triệu hồi: bạn có thể triệu hồi đặc biệt \"Của Mày Là Của Tao\" từ tay (\"gọi đại ca tới\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "cua-may-la-cua-tao"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "optional": true,
+        "timing": "if",
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "id": "cua-may-la-cua-tao"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dau-thang-nao-choc-dan-em-cua-tao",
+    "name": "Đâu, Thằng Nào Chọc Đàn Em Của Tao?",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi quái CKG của bạn bị chọn làm mục tiêu tấn công: triệu hồi đặc biệt 1 quái CKG từ tay, rồi chuyển mục tiêu tấn công sang quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": {
+            "tag": "ckg",
+            "kind": "monster"
+          }
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "redirectToSummoned": true,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "ckg"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbaloni-luliloli",
+    "name": "Burbaloni Luliloli",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 400,
+    "def": 1800,
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Khi lá này ở thế thủ, đối thủ không thể chọn quái Brainrot khác của bạn làm mục tiêu tấn công.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        },
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "notSelf": true,
+            "tag": "brainrot"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hon-me-sau-bua-toi-le-ta-on",
+    "name": "Hôn Mê Sau Bữa Tối Lễ Tạ Ơn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 2000,
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "tags": [
+      "toang"
+    ],
+    "text": "Lá này không thể tấn công ở lượt được triệu hồi. Khi lá này ở thế thủ và bị tấn công: quái đã tấn công lá này không thể tấn công ở lượt kế tiếp của đối thủ (\"ăn no quá lây cơn buồn ngủ\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "condition": {
+          "turnsSinceSummon": 0
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "attacker"
+            },
+            "duration": "nextOpponentTurn",
+            "delay": "opponentEnd"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xe-lu-song-sinh",
+    "name": "Xe Lu Song Sinh",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "vocaloid"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển \"Kagamine Rin\" hoặc \"Kagamine Len\". Phá mọi quái thế thủ của đối thủ (\"cán bằng xe lu\"). Lượt này Rin và Len không thể tấn công. Liên kết với JJ \"ROAD ROLLER DA!\" của Hệ JoJo (expansion-13): câu gốc là của Dio, lá này chỉ dùng hình xe lu của Rin/Len.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "anyOf": [
+                {
+                  "id": "kagamine-rin"
+                },
+                {
+                  "id": "kagamine-len"
+                }
+              ]
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "position": "def"
+              }
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "kagamine-rin"
+                  },
+                  {
+                    "id": "kagamine-len"
+                  }
+                ]
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-bao",
+    "name": "Đi Bão",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Lượt này, mọi quái Hội AE +200 ATK. Nếu bạn điều khiển từ 4 quái trở lên, 1 quái Hội AE được tấn công trực tiếp.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 200,
+            "duration": "turn",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "hoi-ae"
+              }
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "canAttackDirectly",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "hoi-ae"
+              }
+            },
+            "duration": "turn",
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster"
+                },
+                "min": 4
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "im-lang-khong-phai-toi-hien-ma-la-ban-chua-du-tu-cach-de-lam-phien-den-toi",
+    "name": "Im Lặng Không Phải Tôi Hiền Mà Là Bạn Chưa Đủ Tư Cách Để Làm Phiền Đến Tôi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Khi bạn điều khiển quái khác: đối thủ không thể chọn lá này làm mục tiêu tấn công (\"chưa đủ tư cách\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ta-da-toi",
+    "name": "Ta Đã Tới",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 600,
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Khi được triệu hồi thường: lượt này, khi quái của bạn tấn công, đối thủ không thể kích hoạt Bẫy.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "blockTraps",
+            "blockTrapsWhileAttacking": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-bi-ngu-dung-bat-toi-lam-gi",
+    "name": "Tôi Bị Ngu, Đừng Bắt Tôi Làm Gì",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 0,
+    "def": 1800,
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "tags": [
+      "toang"
+    ],
+    "text": "Lá này không thể tấn công. Khi lá này mặt ngửa trên sân: hiệu ứng của đối thủ không thể bắt bạn bỏ bài từ tay.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "protectHandFromDiscard": true
+      }
+    ]
+  }
+]

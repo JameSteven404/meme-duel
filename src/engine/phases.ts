@@ -71,6 +71,7 @@ function startTurn(s: GameState): GameEvent[] {
   for (const pl of s.players) {
     Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [], pendulumSummonsThisTurn: 0 });
     delete pl.countersSpent;
+    delete pl.normalSummonedThisTurn;
     delete pl.summonLimits;
     delete pl.specialSummonFacts;
     delete pl.resolvedTrapTags;

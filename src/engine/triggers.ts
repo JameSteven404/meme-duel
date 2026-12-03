@@ -37,7 +37,8 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         const existing = s.pendingTriggers.find(t => t.uid === c.uid && t.effectIndex === k);
-        const amount = eff.when?.countMatches ? 1 : e.amount;
+        const amount = eff.when?.countMatches ? 1 : eff.when?.counterAmountBefore
+          ? e.countersBefore?.[eff.when.counterAmountBefore] ?? 0 : e.amount;
         if (existing && (eff.when?.countMatches || eff.when?.sumAmounts)) {
           existing.eventAmount = (existing.eventAmount ?? 0) + (amount ?? 0);
           return;

@@ -553,3 +553,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Khoe Profile giới hạn tìm kiếm bằng Level của lá đã công khai. Tôi Không Phải Là Người Máy trao quyền tuyên bố loại lá cho đối thủ và xét đúng quái vừa được triệu hồi. Các hiệu ứng nhìn lá trên tay có thể khóa lần úp hoặc lần kích hoạt của chính lá nhìn thấy.
 - Kho hiện có **847/1.186 lá nạp được**, còn 339 lá, trong đó 12 lá V1. Bộ test đạt 951 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 817.071 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 916 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt counter và sự kiện trên sân
+
+- Nạp 28 lá. Hiệu ứng đọc đúng số counter tại lúc kích hoạt hoặc lúc lá rời sân. Các lá có thể giới hạn số counter Mạng trên quái và bảo vệ quái bằng cách trừ một counter. Ném Dép cho chọn dùng hoặc giữ 3 Donate sau khi hiệu ứng được giải quyết.
+- Bổ sung theo dõi lần triệu hồi thành công trong lượt, giữ bài trên tay trước hiệu ứng bắt bỏ của đối thủ và chặn kích hoạt Bẫy khi quái đang tấn công có hiệu ứng tương ứng. Test fuzz bắt được trường hợp Token tấn công biến mất giữa trận đánh. Phép xét quyền kích hoạt kiểm tra quái vẫn còn trên sân trước khi đọc hiệu ứng.
+- Kho hiện có **875/1.186 lá nạp được**, còn 311 lá, gồm 10 lá V1. Bộ test đạt 956 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` chạy lại sau bản sửa, hoàn tất **2.000/2.000 ván**, 822.173 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 987 nước. Không ghi nhận ván lỗi hoặc kẹt.

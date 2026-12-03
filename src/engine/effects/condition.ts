@@ -52,6 +52,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     < c.battleDamageTaken.min) return false;
   if (c.opponentDealtBattleDamageThisTurn !== undefined
     && (opp.lastBattleDamageDealtTurn === s.turn) !== c.opponentDealtBattleDamageThisTurn) return false;
+  if (c.normalSummonedThisTurn && !me.normalSummonedThisTurn) return false;
   if (c.opponentHasMoreMonsters && monstersOf(s, p).length >= monstersOf(s, (1 - p) as PlayerId).length) return false;
   if (c.attackNumber !== undefined && (s.attack?.attacker !== sourceUid || s.cards[sourceUid]?.attacksThisTurn !== c.attackNumber)) return false;
   if (c.lpLowerThanOpponent && !(me.lp < opp.lp)) return false;

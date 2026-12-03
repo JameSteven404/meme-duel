@@ -155,7 +155,9 @@ export interface EffectDef {
   oncePerDuel?: true;
   /** Giới hạn Triệu hồi Đặc biệt trên cả lượt có dùng hiệu ứng này. */
   summonLimit?: SummonLimit;
+  activationCounterAmount?: string;
   damageRule?: DamageRule;
+  protectHandFromDiscard?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -203,6 +205,7 @@ export interface EventPattern {
   countMatches?: true;
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
   sumAmounts?: true;
+  counterAmountBefore?: string;
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
   asEffect?: true;
@@ -422,6 +425,8 @@ export type ActionDef = {
   /** addCounter: giới hạn tổng counter này trên sân người điều khiển lá nhận. */
   fieldCounterCap?: number;
   allCounters?: true;
+  counterChoices?: number[];
+  blockTrapsWhileAttacking?: true;
   /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
   revive?: true;
   ignoreSummoningConditions?: true;
@@ -499,6 +504,7 @@ export interface Condition {
   oppActivationsThisTurnAtLeast?: number;
   oppActivationsThisTurnExactly?: number;
   opponentHasMoreMonsters?: true;
+  normalSummonedThisTurn?: true;
   previousTurnLostLp?: boolean;
   opponentDealtBattleDamageThisTurn?: boolean;
   battleDamageTaken?: { side: 'self' | 'opponent'; min: number };

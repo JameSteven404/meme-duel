@@ -4,7 +4,7 @@ import { givePriority } from './chain';
 import { canPayLp, currentLevel, hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { canPayCounters } from './effects/counters';
+import { canPayCounters, countersOn } from './effects/counters';
 import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions, targetCapacity } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
@@ -202,8 +202,11 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   const eff = effectAt(def, effectIndex);
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;
   if (eff.type === 'activate' && !faceUpGroupOpen(s, p, uid)) return false;
-  if (def.kind === 'trap' && eff.type === 'activate' && s.attack && s.cards[s.attack.attacker]?.controller !== p
-    && hasStatic(s, s.attack.attacker, 'attackPreventsOpponentTraps')) return false;
+  const attacker = s.attack ? s.cards[s.attack.attacker] : undefined;
+  if (def.kind === 'trap' && eff.type === 'activate' && attacker && attacker.controller !== p
+    && (attacker.zone === 'mmz' || attacker.zone === 'emz')
+    && (hasStatic(s, attacker.uid, 'attackPreventsOpponentTraps')
+      || s.players[attacker.controller].attackerTrapLockTurn === s.turn)) return false;
   if (def.kind === 'trap' && eff.type === 'activate' && s.players[p].trapsLockedTurn === s.turn) return false;
   if (['stz', 'field'].includes(c.zone) && hasStatic(s, uid, 'cannotActivateEffects')) return false;
   const speed = speedOf(def, eff);
@@ -262,6 +265,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex)!;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
+  const eventAmount = eff.activationCounterAmount ? countersOn(c, eff.activationCounterAmount) : event?.amount;
   const from = c.zone;
   s.prompt = null;
   s.priority = null;
@@ -287,7 +291,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
     ...(events.some(e => e.type === 'sentToGrave' && e.card === uid) && { sentSourceAsCost: true }),
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
     targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host,
-    eventAmount: event?.amount, costPending });
+    eventAmount, costPending });
   continueActivation(s);
   return events;
 }

@@ -25,6 +25,10 @@ export function liveContinuous(s: GameState): { src: number; effectIndex: number
   return out;
 }
 
+export function handProtectedFromDiscard(s: GameState, p: PlayerId): boolean {
+  return liveContinuous(s).some(({ src, eff }) => s.cards[src].controller === p && eff.protectHandFromDiscard);
+}
+
 export function graveEffectsBlocked(s: GameState, p: PlayerId): boolean {
   return liveContinuous(s).some(({ src, eff }) => s.cards[src].controller !== p
     && eff.static?.includes('oppCannotActivateFromGY'));

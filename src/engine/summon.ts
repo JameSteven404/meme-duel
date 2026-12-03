@@ -163,6 +163,8 @@ function succeed(s: GameState, ps: NonNullable<GameState['pendingSummon']>): Gam
     s.log.push(`${name(s, ps.uid)} được Triệu hồi thường thêm lần nữa và bật live.`);
   }
   if (ps.special) s.cards[ps.uid].properlySummoned = true;
+  const normal = ps.events.find(e => e.type === 'normalSummoned');
+  if (normal) s.players[normal.player].normalSummonedThisTurn = true;
   if (ps.special || ps.countSpecial) {
     const summoned = ps.events.filter(e => e.type === 'specialSummoned' && e.card !== undefined);
     if (summoned.length) registerSpecialSummon(s, summoned[0].player, summoned.map(e => {

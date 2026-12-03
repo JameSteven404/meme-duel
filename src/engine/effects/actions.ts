@@ -2,7 +2,7 @@ import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { currentAtk, currentDef, currentLevel, hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -21,8 +21,8 @@ import { checkWin } from '../win';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz, setPlayerLp, turnFaceDown } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
-import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { canSummonByEffect, defOf, faceUpGroupOpen, isNegated, kindOf, matches, resolutionOptions, targetCapacity } from './filter';
+import { canPayCounters, counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
+import { canSummonByEffect, defOf, faceUpGroupOpen, hasTag, isNegated, kindOf, matches, resolutionOptions, targetCapacity } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -244,7 +244,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
       break;
     case 'blockTraps':
-      for (const p of sides(ctx, a.side, 'opponent')) s.players[p].trapsLockedTurn = s.turn;
+      if (a.blockTrapsWhileAttacking) s.players[ctx.controller].attackerTrapLockTurn = s.turn;
+      else for (const p of sides(ctx, a.side, 'opponent')) s.players[p].trapsLockedTurn = s.turn;
       break;
     case 'scheduleRevival':
       for (const u of targets) {
@@ -380,7 +381,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'discard': {
-      const players = sides(ctx, a.side, 'self');
+      const recipients = a.target ? [...new Set(targets.map(uid => s.cards[uid].controller))] : sides(ctx, a.side, 'self');
+      const players = recipients.filter(p => ctx.isCost || p === ctx.controller || !handProtectedFromDiscard(s, p));
       const discards = s.resolving?.pick?.discards;
       if (!a.target && s.resolving) {
         for (const p of players) {
@@ -393,7 +395,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
       }
       for (const p of players) {
-        const list = a.target ? targets.filter(u => s.cards[u].zone === 'hand')
+        const list = a.target ? targets.filter(u => s.cards[u].zone === 'hand' && s.cards[u].controller === p)
           : discards?.[p] ?? ctx.targets.filter(u => s.players[p].hand.includes(u));
         for (const u of list) events.push(...moveCard(s, u, 'gy'));
         if (list.length) s.log.push(`${who(p)} bỏ ${list.length} lá.`);
@@ -418,15 +420,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       break;
-    case 'sendToGrave':
+    case 'sendToGrave': {
+      const shuffled = new Set<PlayerId>();
       for (const u of targets) {
         const c = s.cards[u];
         if (c.zone === 'gy' || (a.tribute && ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).cannotBeTributed))) continue;
         if (a.tribute) events.push({ type: 'usedAsTribute', player: ctx.controller, card: u,
           from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
+        if (a.target?.select === 'chosen' && c.zone === 'deck') shuffled.add(c.owner);
         events.push(...moveCard(s, u, 'gy'));
       }
+      shuffled.forEach(p => shuffleDeck(s, p));
       break;
+    }
     case 'banish':
       for (const u of targets) {
         const { zone: from, controller } = s.cards[u];
@@ -701,8 +707,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const before = countersOn(c, a.counter);
         const fieldRoom = a.fieldCounterCap === undefined ? Infinity : a.fieldCounterCap
           - counterTotal(counterHolders(s, c.controller, ctx.source, { select: 'all' }), a.counter);
-        const storage = a.counter && Object.hasOwn(defOf(s, u).counterCaps ?? {}, a.counter)
-          ? defOf(s, u).counterCaps![a.counter] : Infinity;
+        const def = defOf(s, u);
+        const catLimit = a.counter === 'mang' && hasTag(s, u, 'meo') ? (def.id === 'meo-chin-mang' ? 9 : 1) : Infinity;
+        const storage = a.counter && Object.hasOwn(def.counterCaps ?? {}, a.counter) ? def.counterCaps![a.counter] : catLimit;
         const added = Math.max(0, Math.min(delta, (a.max ?? Infinity) - before, storage - before, fieldRoom));
         if (!added) continue;
         setCounters(c, before + added, a.counter);
@@ -716,7 +723,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'removeCounter': {
-      const paid = removeCounters(s, ctx.controller, ctx.source, a);
+      const choices = a.counterChoices;
+      const selected = pick?.counterChoice;
+      if (choices && selected === undefined && resolving && !ctx.isCost) {
+        const options = choices.filter(count => count === 0 || canPayCounters(s, ctx.controller, ctx.source, { ...a, count }));
+        if (options.some(count => count > 0)) s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode',
+          options, min: 1, max: 1, context: { counterChoice: true } };
+        break;
+      }
+      if (selected === 0) break;
+      const paid = removeCounters(s, ctx.controller, ctx.source, selected === undefined ? a : { ...a, count: selected });
       if (paid)
         events.push({ type: 'counterSpent', player: ctx.controller, card: ctx.source, counter: a.counter,
           amount: paid, reason: ctx.isCost ? 'cost' : 'effect' });

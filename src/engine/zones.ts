@@ -94,6 +94,7 @@ export function moveCard(
   const events: GameEvent[] = [];
   const from = c.zone;
   const origin = opts.negatedPlacement ? undefined : eventOrigin(s, uid);
+  const countersBefore = to === 'gy' && c.namedCounters ? { ...c.namedCounters } : undefined;
   const def = c.tokenDef ?? s.db[c.defId];
   if ((to === 'hand' || to === 'deck') && isExtraDeckMonster(def)) to = 'extra';
   // Pendulum trên sân sắp vào mộ thì vào Extra Deck ngửa, kể cả khi đang úp.
@@ -191,7 +192,8 @@ export function moveCard(
     delete c.contactMaterialTurn;
   }
   c.zone = to;
-  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin });
+  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin,
+    ...(countersBefore && { countersBefore }) });
   if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });
   return events;
 }
