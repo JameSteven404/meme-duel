@@ -5,9 +5,9 @@
     "reason": "Khung có đúng câu Me 24 hours before the exam và nhân vật áo vàng. Ảnh dọc, phần chân mất khi cắt giữa."
   },
   "99-anh-em-xem-video-nay-deu": {
-    "file": "99-anh-em-xem-video-nay-deu-c1.webp",
+    "file": "99-anh-em-xem-video-nay-deu-c3.webp",
     "confidence": "medium",
-    "reason": "Khung video có mặt ACN rõ hơn ảnh 2. Cắt giữa giữ phần biểu cảm dùng được trên lá."
+    "reason": "Khung 4:38 có ACN ở đúng đoạn fan cứng, cắt giữa giữ rõ mặt. Câu chữ xuất hiện ở nhịp sau."
   },
   "a-ra-the": {
     "file": "a-ra-the-c2.webp",
@@ -122,10 +122,9 @@
     "reason": "Ảnh chế tổng tài khoanh tay có biến thể câu gây chú ý đúng ngữ cảnh. Câu trong ảnh khác phần chọc giận của tên lá."
   },
   "co-dau-the-than": {
-    "file": "co-dau-the-than-c1.webp",
-    "confidence": "high",
-    "reason": "Thumbnail ghi Cô Dâu Thế Thân và có cảnh trao nhẫn. Vừa khung giữ cả tựa lẫn hai diễn viên.",
-    "crop": "contain"
+    "file": "co-dau-the-than-c3.webp",
+    "confidence": "medium",
+    "reason": "Cảnh cưới từ phim thế thân hiện đại, váy cưới và chú rể vẫn thấy được khi cắt giữa."
   },
   "collector": {
     "file": "collector-1.webp",
@@ -150,16 +149,15 @@
     "crop": "contain"
   },
   "dinh-luat-bao-toan-tui-tien": {
-    "file": "dinh-luat-bao-toan-tui-tien-c1.webp",
-    "confidence": "low",
-    "reason": "Khung ACN và clip con ếch có chữ tiếng Việt, nhưng kích thước 320×180 khiến chữ khó đọc.",
+    "file": "dinh-luat-bao-toan-tui-tien-c3.webp",
+    "confidence": "high",
+    "reason": "Khung gốc có đúng câu đùa ở bình luận. Chọn Vừa khung để giữ trọn dòng chữ sát mép phải.",
     "crop": "contain"
   },
   "dinh-luat-thu-tu-cua-newton-ma": {
-    "file": "dinh-luat-thu-tu-cua-newton-ma-c1.webp",
-    "confidence": "low",
-    "reason": "Đây là khung phản ứng cạnh nhân vật tóc xoăn. Bản 320×180 và khi cắt giữa bị mất ô ACN.",
-    "crop": "contain"
+    "file": "dinh-luat-thu-tu-cua-newton-ma-c2.webp",
+    "confidence": "high",
+    "reason": "Đúng trò bút và chổi bám tường trong video. Cắt giữa giữ được cả bút và cán chổi."
   },
   "do-don-day-huong": {
     "file": "do-don-day-huong-d1.webp",
@@ -219,10 +217,9 @@
     "reason": "Ảnh vuông bắt đúng lúc môi chạm trán, hai gương mặt nét và có khoảng trống ở mép."
   },
   "hon-uoc-tu-nho": {
-    "file": "hon-uoc-tu-nho-c1.webp",
-    "confidence": "low",
-    "reason": "Poster ghép các giai đoạn của cặp đôi, nhưng hôn ước từ nhỏ chưa rõ qua ảnh tĩnh.",
-    "crop": "contain"
+    "file": "hon-uoc-tu-nho-c3.webp",
+    "confidence": "medium",
+    "reason": "Phim mở đầu bằng hôn ước định từ nhỏ. Poster Intense Love giữ cả hai gương mặt khi cắt giữa."
   },
   "keo-dan-mat": {
     "file": "keo-dan-mat-f1.webp",
@@ -242,10 +239,10 @@
     "crop": "contain"
   },
   "khoanh-khac-cat-toc-hoan-hao-15": {
-    "file": "khoanh-khac-cat-toc-hoan-hao-15-c1.webp",
+    "file": "khoanh-khac-cat-toc-hoan-hao-15-c3.webp",
     "confidence": "low",
-    "reason": "Có khung ACN cạnh clip Minecraft của tập #15. Bản 320×180 và cần Vừa khung để giữ ô webcam.",
-    "crop": "contain"
+    "reason": "ACN vuốt tóc trong đúng tập #15. Khung hình gợi cách dịch haircut qua động tác và cần tiêu đề để hiểu trọn câu đùa.",
+    "crop": "left"
   },
   "khuc-go-mua-ba-le": {
     "file": "khuc-go-mua-ba-le-c1.webp",
@@ -268,9 +265,10 @@
     "reason": "Thỏ reo dưới câu Lương đã về in đỏ, chữ và nhân vật còn nguyên trong ảnh vuông."
   },
   "mang-thai-bo-tron": {
-    "file": "mang-thai-bo-tron-c1.webp",
-    "confidence": "medium",
-    "reason": "Trong ô vuông còn mẹ ôm con và người đàn ông áp sát, hợp đoạn trở về sau nhiều năm của trope."
+    "file": "mang-thai-bo-tron-c3.webp",
+    "confidence": "high",
+    "reason": "Poster có ngay tình huống người vợ trốn đi khi mang thai trong tựa phim. Chọn Vừa khung để giữ trọn tựa.",
+    "crop": "contain"
   },
   "mastermind": {
     "file": "mastermind-1.webp",
@@ -290,15 +288,15 @@
     "crop": "contain"
   },
   "nguoi-phu-nu-cua-toi-ai-dam-dong": {
-    "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c2.webp",
-    "confidence": "high",
-    "reason": "Poster có đúng cụm 谁敢动我的女人 và cảnh nhóm nhân vật đối mặt. Vừa khung giữ được cả chữ lẫn cảnh.",
+    "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c3.webp",
+    "confidence": "medium",
+    "reason": "Poster cho thấy nam chính che chở nữ chính. Tiêu đề clip ghi biến thể của đúng câu thoại. Chọn Vừa khung để giữ cả chữ và hai nhân vật.",
     "crop": "contain"
   },
   "nu-chinh-trung-sinh": {
-    "file": "nu-chinh-trung-sinh-c1.webp",
-    "confidence": "high",
-    "reason": "Tiêu đề Trùng Sinh Báo Thù và nữ chính cổ trang xuất hiện cùng khung. Vừa khung giữ nguyên chữ.",
+    "file": "nu-chinh-trung-sinh-c3.webp",
+    "confidence": "medium",
+    "reason": "Nữ chính ở tiền cảnh và tựa nêu rõ cô sống lại để báo thù. Chọn Vừa khung để đọc trọn tựa.",
     "crop": "contain"
   },
   "phan-dame": {
@@ -307,9 +305,9 @@
     "reason": "Khiên và kiếm gợi phòng thủ. Hình chưa diễn đạt được việc chia sát thương giữa hai bên."
   },
   "phong-sat": {
-    "file": "phong-sat-c2.webp",
-    "confidence": "medium",
-    "reason": "Trên poster tổng tài có tờ 封杀令, dấu hiệu rõ của lệnh cấm cửa. Vừa khung giữ tờ lệnh gần mép.",
+    "file": "phong-sat-c3.webp",
+    "confidence": "low",
+    "reason": "Trong phim, nữ giám đốc bị cấm cửa toàn ngành sau khi rời công ty. Poster cần đọc cùng tóm tắt phim để ra ý phong sát.",
     "crop": "contain"
   },
   "plus-ultra": {
@@ -344,9 +342,9 @@
     "reason": "Huy hiệu tím kiểu kính màu có mặt cười và chi tiết trái tim, đường viền rõ trong ảnh vuông."
   },
   "tam-anh-may-man-cua-nguoi-ham-mo": {
-    "file": "tam-anh-may-man-cua-nguoi-ham-mo-f1.webp",
+    "file": "tam-anh-may-man-cua-nguoi-ham-mo-c1.webp",
     "confidence": "low",
-    "reason": "Góc khán đài có người giơ khăn cổ động, nhưng thiếu dấu hiệu của đúng trào lưu tấm ảnh may mắn."
+    "reason": "Tuấn Anh ký tặng người hâm mộ ở đúng buổi tuyển Việt Nam về từ Bali. Ảnh VTV tái hiện bối cảnh của bài PLO."
   },
   "tan-sinh-vien": {
     "file": "tan-sinh-vien-c1.webp",
@@ -429,9 +427,9 @@
     "reason": "Hình hoa cam tím xoáy có tên The Voyager, chữ vẫn nằm trong phần cắt giữa."
   },
   "thu-ky-moi-vao-lam": {
-    "file": "thu-ky-moi-vao-lam-c1.webp",
+    "file": "thu-ky-moi-vao-lam-c3.webp",
     "confidence": "medium",
-    "reason": "Cảnh nữ thư ký ngồi trước hồ sơ và hàng người chờ, gợi bối cảnh ngày đầu trong công ty."
+    "reason": "Khung nữ chính trong văn phòng đủ nét, cắt giữa giữ trọn mặt. Cảnh phỏng vấn thư ký được ghi ở tóm tắt phim."
   },
   "thuat-toan-de-xuat": {
     "file": "thuat-toan-de-xuat-c1.webp",
@@ -456,10 +454,9 @@
     "reason": "Cận mặt ACN cười trước micro đỏ, nhận ra được người dẫn series khi cắt vuông."
   },
   "toi-danh-gia-abcxyz-cua-ban-hai": {
-    "file": "toi-danh-gia-abcxyz-cua-ban-hai-c1.webp",
+    "file": "toi-danh-gia-abcxyz-cua-ban-hai-c3.webp",
     "confidence": "low",
-    "reason": "Khung tập có ACN cạnh Minecraft, nhưng bản 320×180 khó đọc và không thấy ngữ cảnh phím số hỏng.",
-    "crop": "contain"
+    "reason": "Ảnh bàn phím thật có phím số 4 bị mất. Chi tiết minh hoạ đúng lý do viết số bằng chữ trong tựa tập."
   },
   "tong-tai-giau-than-phan": {
     "file": "tong-tai-giau-than-phan-c1.webp",
@@ -483,9 +480,10 @@
     "reason": "Meme đề Văn THPT 2019 đặt câu hỏi trúng tủ, còn đủ phần đề và tranh trong ô vuông."
   },
   "truy-the-hoa-tang-trang": {
-    "file": "truy-the-hoa-tang-trang-c2.webp",
-    "confidence": "low",
-    "reason": "Hai gương mặt cùng trong khung, nhưng ảnh bìa không cho thấy rõ chuyện theo đuổi vợ cũ hay sự hối hận."
+    "file": "truy-the-hoa-tang-trang-c3.webp",
+    "confidence": "medium",
+    "reason": "Tiêu đề phim nói rõ tổng tài quỳ xin tái hợp với vợ cũ. Chọn Vừa khung để giữ cả chữ và hai nhân vật.",
+    "crop": "contain"
   },
   "vampire": {
     "file": "vampire-1.webp",

@@ -1,0 +1,1119 @@
+{
+  "cards": [
+    {
+      "id": "99-anh-em-xem-video-nay-deu",
+      "code": "ACN2",
+      "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+      "meme": "Câu trong [V-AC1] 4:37: https://www.youtube.com/watch?v=XelHlPJAY_0",
+      "system": "ACN",
+      "file": "expansion-16.md",
+      "view": {
+        "id": "99-anh-em-xem-video-nay-deu",
+        "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+        "kind": "monster",
+        "tags": [
+          "acn"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "99-anh-em-xem-video-nay-deu-c3.webp",
+          "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=278s",
+          "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 4:38 ngay khi clip fan cứng bắt đầu, thấy ACN đeo tai nghe ở phần hình chính.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "99-anh-em-xem-video-nay-deu-c4.webp",
+          "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=285s",
+          "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 4:45, nhân vật mặc vest bước vào ngay sau câu hỏi fan cứng trong đoạn chế.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "99-anh-em-xem-video-nay-deu-c1.webp",
+          "url": "https://i.ytimg.com/vi/XelHlPJAY_0/hq2.jpg",
+          "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "context": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "license": null,
+          "note": "codex: ACN đeo tai nghe ở bàn stream; khung hình khác trong chính video có câu fan cứng.",
+          "width": 480,
+          "height": 360,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 17208
+        },
+        {
+          "file": "99-anh-em-xem-video-nay-deu-c2.webp",
+          "url": "https://www.youtube.com/watch?v=XelHlPJAY_0&t=295s",
+          "page": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "context": "https://www.youtube.com/watch?v=XelHlPJAY_0",
+          "license": null,
+          "note": "codex: Đoạn ACN đang xem lại clip về fan cứng ngay sau câu trong kịch bản.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 7504
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "co-dau-the-than",
+      "code": "TT-11",
+      "name": "Cô Dâu Thế Thân",
+      "meme": "Trope \"cô dâu thế thân\" [S19]",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "co-dau-the-than",
+        "name": "Cô Dâu Thế Thân",
+        "kind": "monster",
+        "tags": []
+      },
+      "origin": "Trope \"cô dâu thế thân\"",
+      "candidates": [
+        {
+          "file": "co-dau-the-than-c3.webp",
+          "url": "http://k.sinaimg.cn/n/sinacn10110/45/w1629h816/20181226/4824-hqtwzec5006158.png/w700d1q75cms.jpg",
+          "page": "https://k.sina.cn/article_6391432803_17cf5866300100cb5t.html",
+          "context": null,
+          "license": null,
+          "note": "codex: Ảnh quảng bá phim Thế Giá Tân Nương (2019), cảnh cô dâu thế chỗ chị xuất hiện với chú rể.",
+          "width": 700,
+          "height": 351,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "co-dau-the-than-c4.webp",
+          "url": "https://4gtvimg2.4gtv.tv/4gtv-Image/Production/VOD_M/202308140003/VOD-poster.jpg",
+          "page": "https://www.4gtv.tv/drama/202308140003/6",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster phim Thế Giá Tân Nương (2023) trên 4gTV, hai nhân vật trong hỉ phục đỏ.",
+          "width": 600,
+          "height": 848,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "co-dau-the-than-c1.webp",
+          "url": "https://i.ytimg.com/vi/vEplNKPeHhM/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=vEplNKPeHhM",
+          "context": "https://www.youtube.com/watch?v=vEplNKPeHhM",
+          "license": null,
+          "note": "codex: Cặp đôi trong lễ cưới bên cạnh tựa phim « Cô Dâu Thế Thân ».",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 63280
+        },
+        {
+          "file": "co-dau-the-than-c2.webp",
+          "url": "https://i.ytimg.com/vi/gKdJdq-dGFI/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=gKdJdq-dGFI",
+          "context": "https://www.youtube.com/watch?v=gKdJdq-dGFI",
+          "license": null,
+          "note": "codex: Poster phim cùng trope cô dâu thay thế, với hai nhân vật trong cổ trang và tựa tiếng Việt.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 122494
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "dinh-luat-bao-toan-tui-tien",
+      "code": "ACN14",
+      "name": "Định Luật Bảo Toàn Túi Tiền",
+      "meme": "Video \"Định luật bảo toàn túi tiền...\": https://www.youtube.com/watch?v=gAV-gqv6l3o",
+      "system": "ACN",
+      "file": "expansion-16.md",
+      "view": {
+        "id": "dinh-luat-bao-toan-tui-tien",
+        "name": "Định Luật Bảo Toàn Túi Tiền",
+        "kind": "spell",
+        "tags": [
+          "acn"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "dinh-luat-bao-toan-tui-tien-c3.webp",
+          "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=37s",
+          "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 0:37 từ video gốc, ngay bình luận đặt tên cho câu đùa. Đã che tên tài khoản và ảnh đại diện.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "dinh-luat-bao-toan-tui-tien-c4.webp",
+          "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=31s",
+          "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 0:31, ACN đang bình luận về mức cược ngay trước câu đùa bảo toàn túi tiền.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "dinh-luat-bao-toan-tui-tien-c1.webp",
+          "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=250s",
+          "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "context": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "license": null,
+          "note": "codex: ACN xem meme con rùa và bài tính trong chính tập Định Luật Bảo Toàn Túi Tiền.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 6160
+        },
+        {
+          "file": "dinh-luat-bao-toan-tui-tien-c2.webp",
+          "url": "https://www.youtube.com/watch?v=gAV-gqv6l3o&t=280s",
+          "page": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "context": "https://www.youtube.com/watch?v=gAV-gqv6l3o",
+          "license": null,
+          "note": "codex: Khung hoạt hình kèm lời bình của ACN trong cùng tập, khác ảnh cận mặt đã bị loại.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 6538
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "dinh-luat-thu-tu-cua-newton-ma",
+      "code": "ACN-E4",
+      "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+      "meme": "Video \"Newton's fourth law, which I cannot explain:\": https://www.youtube.com/watch?v=vMy7yhfu2oI",
+      "system": "ACN",
+      "file": "expansion-16.md",
+      "view": {
+        "id": "dinh-luat-thu-tu-cua-newton-ma",
+        "name": "Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được",
+        "kind": "monster",
+        "tags": [
+          "acn"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "dinh-luat-thu-tu-cua-newton-ma-c2.webp",
+          "url": "https://www.youtube.com/watch?v=vMy7yhfu2oI&t=175s",
+          "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 2:55 từ video ACN gốc, hai bút và cả cây chổi bám trên tường.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "dinh-luat-thu-tu-cua-newton-ma-c3.webp",
+          "url": "https://www.youtube.com/watch?v=vMy7yhfu2oI&t=167s",
+          "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 2:47, ACN thử lại mẹo chà bút vào tường tại phòng của mình.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "dinh-luat-thu-tu-cua-newton-ma-c1.webp",
+          "url": "https://www.youtube.com/watch?v=vMy7yhfu2oI&t=25s",
+          "page": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+          "context": "https://www.youtube.com/watch?v=vMy7yhfu2oI",
+          "license": null,
+          "note": "codex: ACN phản ứng với đoạn hoạt hình trong tập nói về định luật thứ tư.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 6702
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "hon-uoc-tu-nho",
+      "code": "TT-20",
+      "name": "Hôn Ước Từ Nhỏ",
+      "meme": "Trope \"hôn ước từ nhỏ\" [KĐ]",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "hon-uoc-tu-nho",
+        "name": "Hôn Ước Từ Nhỏ",
+        "kind": "spell",
+        "tags": []
+      },
+      "origin": "Trope \"hôn ước từ nhỏ\"",
+      "candidates": [
+        {
+          "file": "hon-uoc-tu-nho-c3.webp",
+          "url": "https://pic1.iqiyipic.com/image/20250619/b7/27/a_100616443_m_600_zh-CN_m1_440_608.webp",
+          "page": "https://www.iq.com/wiki/zh_cn/album/%E9%9F%AB%E8%89%B2%E8%BF%87%E6%B5%93-2020-1obcoxnlgtl",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster Intense Love. Hai gia đình định hôn ước cho Tô Căng Bắc và Chu Thời Uẩn từ nhỏ.",
+          "width": 440,
+          "height": 608,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "hon-uoc-tu-nho-c4.webp",
+          "url": "https://p6-novel.byteimg.com/novel-pic/8264a993d50a1f5be0abd67cf7857de8~tplv-shrink%3A640%3A0.image",
+          "page": "https://hongguoduanju.com/query/duyafeilinzirong777302772707",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster 冤家路甜. Nữ chính từng được gia đình hứa hôn với Kỳ Mộ từ nhỏ.",
+          "width": 600,
+          "height": 800,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "hon-uoc-tu-nho-c1.webp",
+          "url": "https://i.ytimg.com/vi/lGFKlH22fTM/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=lGFKlH22fTM",
+          "context": "https://www.youtube.com/watch?v=lGFKlH22fTM",
+          "license": null,
+          "note": "codex: Cặp đôi trong phim ngắn giả làm người yêu để trốn hôn ước do gia đình định từ nhỏ.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 111060
+        },
+        {
+          "file": "hon-uoc-tu-nho-c2.webp",
+          "url": "https://i.ytimg.com/vi/Fi-dyjZ4HXE/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=Fi-dyjZ4HXE",
+          "context": "https://www.youtube.com/watch?v=Fi-dyjZ4HXE",
+          "license": null,
+          "note": "codex: Hai nhân vật trên bìa phim về hôn ước từ thời niên thiếu.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 81242
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "khoanh-khac-cat-toc-hoan-hao-15",
+      "code": "ACN-E2",
+      "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+      "meme": "Tập #15 của \"Những khoảnh khắc cắt hoàn hảo\" bị YouTube tự dịch thành \"Perfect **haircut** moments #15\": https://www.youtube.com/watch?v=ghpTZm64-mQ",
+      "system": "ACN",
+      "file": "expansion-16.md",
+      "view": {
+        "id": "khoanh-khac-cat-toc-hoan-hao-15",
+        "name": "Khoảnh Khắc Cắt Tóc Hoàn Hảo #15",
+        "kind": "monster",
+        "tags": [
+          "acn"
+        ]
+      },
+      "origin": "Video ACN 'Những khoảnh khắc cắt hoàn hảo #15' bị YouTube dịch tiêu đề thành 'Perfect haircut moments'",
+      "candidates": [
+        {
+          "file": "khoanh-khac-cat-toc-hoan-hao-15-c3.webp",
+          "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=246s",
+          "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 4:06 của đúng tập #15, ACN vừa cười vừa vuốt tóc, gợi chữ haircut trong lỗi dịch.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "khoanh-khac-cat-toc-hoan-hao-15-c4.webp",
+          "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=294s",
+          "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 4:54 của tập #15, ACN xem cảnh robot chơi cờ ca-rô được cắt bất ngờ.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "khoanh-khac-cat-toc-hoan-hao-15-c1.webp",
+          "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=20s",
+          "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "context": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "license": null,
+          "note": "codex: ACN xem đoạn Minecraft với caption « I am not falling for this » ở tập cắt hoàn hảo số 15.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 5314
+        },
+        {
+          "file": "khoanh-khac-cat-toc-hoan-hao-15-c2.webp",
+          "url": "https://www.youtube.com/watch?v=ghpTZm64-mQ&t=40s",
+          "page": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "context": "https://www.youtube.com/watch?v=ghpTZm64-mQ",
+          "license": null,
+          "note": "codex: Đoạn cắt từ hành lang sang khu vườn trong clip Minecraft của tập số 15.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 5686
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "mang-thai-bo-tron",
+      "code": "CE1-TT4",
+      "name": "Mang Thai Bỏ Trốn",
+      "meme": "Trope phim ngắn \"mang thai bỏ trốn\" [KĐ]",
+      "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+      "file": "expansion-ce1.md",
+      "view": {
+        "id": "mang-thai-bo-tron",
+        "name": "Mang Thai Bỏ Trốn",
+        "kind": "spell",
+        "tags": [
+          "tong-tai"
+        ]
+      },
+      "origin": "Trope 带球跑 (mang thai bỏ trốn) của phim ngắn tổng tài.",
+      "candidates": [
+        {
+          "file": "mang-thai-bo-tron-c3.webp",
+          "url": "https://v-mps.crazymaplestudios.com/images/3acd7380-388a-11ef-a6eb-0925fdddfb71.jpg",
+          "page": "https://www.reelshort.com/movie/spoiled-ceo-s-wife-flees-while-pregnant-664c32942d7652552306d5d9",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster chính thức của Spoiled CEO’s Wife Flees While Pregnant, ghi rõ tình huống người vợ rời đi khi mang thai.",
+          "width": 1080,
+          "height": 1440,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "mang-thai-bo-tron-c4.webp",
+          "url": "https://pic5.iqiyipic.com/image/20260528/a7/93/a_100824631_m_600_zh-CN_m2_440_608.webp",
+          "page": "https://www.iq.com/wiki/zh_cn/album/%E4%B8%80%E8%83%8E%E5%A4%9A%E5%AE%9D-%E5%86%B7%E9%9D%A2%E8%80%81%E6%9D%BF%E6%8B%A5%E6%88%91%E5%85%A5%E6%80%80-2026-147523c5fjl",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster 一胎多宝，冷面老板拥我入怀 trên iQIYI. Nguồn phát hành xếp phim vào trope 带球跑.",
+          "width": 440,
+          "height": 608,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "mang-thai-bo-tron-c1.webp",
+          "url": "https://i.ytimg.com/vi/8p1SUPNNH6o/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=8p1SUPNNH6o",
+          "context": "https://www.youtube.com/watch?v=8p1SUPNNH6o",
+          "license": null,
+          "note": "codex: Mẹ che chở con trước nam chính trong phim ngắn cô bỏ trốn khi mang thai.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 61934
+        },
+        {
+          "file": "mang-thai-bo-tron-c2.webp",
+          "url": "https://i.ytimg.com/vi/_0xkVZDKPNU/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=_0xkVZDKPNU",
+          "context": "https://www.youtube.com/watch?v=_0xkVZDKPNU",
+          "license": null,
+          "note": "codex: Poster lần tái ngộ bên con gái sau năm năm giấu chuyện mang thai.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 80488
+        },
+        {
+          "file": "mang-thai-bo-tron-f1.webp",
+          "url": "https://i.ytimg.com/vi/UIeI3wB0vhA/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=UIeI3wB0vhA",
+          "license": null,
+          "note": "fill-related: thumbnail 'I ran away with the baby in my belly, but my CEO husband caught me at the airport': nữ chính đeo khẩu trang bỏ chạy ở sân bay, tổng tài nắm tay giữ lại. Lưu ý: ảnh có vẻ dựng bằng AI (chữ biển báo méo) nhưng sạch, đúng trope.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=pregnant+and+ran+away+from+CEO+short+drama",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "dupOf": null
+        },
+        {
+          "file": "mang-thai-bo-tron-f2.webp",
+          "url": "https://i.ytimg.com/vi/hokjww9jxy8/hqdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=hokjww9jxy8",
+          "license": null,
+          "note": "fill-related: thumbnail phim ngắn 《怀孕后他慌了》, nữ chính cầm que thử thai, tổng tài ôm sau; chỉ 480x360 (viền đen trên dưới), có thể dựng AI.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=总裁+怀孕",
+          "width": 480,
+          "height": 360,
+          "lowRes": true,
+          "dupOf": null
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+      "code": "CE1-TT2",
+      "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+      "meme": "Câu thoại tổng tài kinh điển [KĐ]",
+      "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+      "file": "expansion-ce1.md",
+      "view": {
+        "id": "nguoi-phu-nu-cua-toi-ai-dam-dong",
+        "name": "Người Phụ Nữ Của Tôi, Ai Dám Động?",
+        "kind": "trap",
+        "tags": [
+          "tong-tai"
+        ]
+      },
+      "origin": "Câu thoại kinh điển của tổng tài: 我的女人谁敢动 / 我的人谁敢动.",
+      "candidates": [
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c3.webp",
+          "url": "https://i.ytimg.com/vi/gsqwzO0F7us/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=gsqwzO0F7us",
+          "context": null,
+          "license": null,
+          "note": "codex: Thumbnail của Phong Mang, nam chính che chở nữ chính. Tiêu đề clip ghi «做我的女人，谁敢动你？».",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c4.webp",
+          "url": "https://www.youtube.com/watch?v=DXn313jx0VA&t=10s",
+          "page": "https://www.youtube.com/watch?v=DXn313jx0VA",
+          "context": null,
+          "license": null,
+          "note": "codex: Khung 0:10 của đoạn trích chính thức do Tencent đăng, nam chính nói sẽ bảo vệ Lạc Phi Phi.",
+          "width": 1920,
+          "height": 1080,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c1.webp",
+          "url": "https://puui.qpic.cn/vpic_cover/z3360z3qmwa/z3360z3qmwa_vt.jpg/720",
+          "page": "https://v.qq.com/x/page/z3360z3qmwa.html",
+          "context": "https://v.qq.com/x/page/z3360z3qmwa.html",
+          "license": null,
+          "note": "codex: Hai khung phim ghép từ đoạn thoại « Người của ta, ngươi cũng dám động? ».",
+          "width": 720,
+          "height": 1280,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 81448
+        },
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-c2.webp",
+          "url": "https://i.ytimg.com/vi/Ken2AVNb0Sc/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=Ken2AVNb0Sc",
+          "context": "https://www.youtube.com/watch?v=Ken2AVNb0Sc",
+          "license": null,
+          "note": "codex: Poster in nguyên câu « Ai dám động vào người phụ nữ của tôi? » bên nam chính.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 81018
+        },
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-f1.webp",
+          "url": "https://i.ytimg.com/vi/Ds15AyA9PLA/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=Ds15AyA9PLA",
+          "license": null,
+          "note": "fill-exact: thumbnail phim ngắn 《陆太太的限时婚约》 có dòng chữ '我陆霆骁的人,谁敢動?' (người của tôi, ai dám động); tổng tài bế nữ chính ngất ở giữa ảnh.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=我的女人你也敢动",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "dupOf": null
+        },
+        {
+          "file": "nguoi-phu-nu-cua-toi-ai-dam-dong-f2.webp",
+          "url": "https://i.ytimg.com/vi/P8oLp4QgTZE/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=P8oLp4QgTZE",
+          "license": null,
+          "note": "fill-related: poster phim ngắn 《下山归来，谁敢动我的女人》 (ai dám động người phụ nữ của tôi), nam chính ngồi giữa vây quanh là các cô gái; chữ tiêu đề lớn bên trái.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=我的女人你也敢动",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "dupOf": null
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "nu-chinh-trung-sinh",
+      "code": "TT-10",
+      "name": "Nữ Chính Trùng Sinh",
+      "meme": "Phim ngắn \"trùng sinh\" [S20]",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "nu-chinh-trung-sinh",
+        "name": "Nữ Chính Trùng Sinh",
+        "kind": "monster",
+        "tags": [
+          "lat-keo"
+        ]
+      },
+      "origin": "Phim ngắn \"trùng sinh\"",
+      "candidates": [
+        {
+          "file": "nu-chinh-trung-sinh-c3.webp",
+          "url": "https://v-mps.crazymaplestudios.com/images/73d19630-9847-11ef-a2d6-41216ff1602c.jpg",
+          "page": "https://www.reelshort.com/movie/reborn-to-revenge-rampantly-6704fb7ff688b25e4d07839e",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster Reborn to Revenge Rampantly, nữ chính đứng tiền cảnh trong câu chuyện sống lại để báo thù.",
+          "width": 1080,
+          "height": 1440,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "nu-chinh-trung-sinh-c4.webp",
+          "url": "https://v-mps.crazymaplestudios.com/images/bdae6320-44d5-11ef-8f0e-d52ec280f1a7.jpg",
+          "page": "https://www.reelshort.com/movie/reborn-at-the-pinnacle-of-showbiz-660a2419b312b9b8040f32b6",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster Reborn At The Pinnacle Of Showbiz, nữ chính áo đỏ trở lại giới giải trí sau khi sống lại.",
+          "width": 1080,
+          "height": 1440,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "nu-chinh-trung-sinh-c1.webp",
+          "url": "https://i.ytimg.com/vi/qgccoHgfCJs/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=qgccoHgfCJs",
+          "context": "https://www.youtube.com/watch?v=qgccoHgfCJs",
+          "license": null,
+          "note": "codex: Poster nữ chính cổ trang kèm chữ « Trùng sinh báo thù ».",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 122354
+        },
+        {
+          "file": "nu-chinh-trung-sinh-c2.webp",
+          "url": "https://i.ytimg.com/vi/Hz6wIQe02t4/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=Hz6wIQe02t4",
+          "context": "https://www.youtube.com/watch?v=Hz6wIQe02t4",
+          "license": null,
+          "note": "codex: Khung minh hoạ nữ chính và tiêu đề kể kế hoạch trả thù sau khi trùng sinh.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 76748
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "phong-sat",
+      "code": "TT-19",
+      "name": "Phong Sát",
+      "meme": "Trope \"phong sát\" (tổng tài cấm cửa đối thủ khỏi ngành) [KĐ]",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "phong-sat",
+        "name": "Phong Sát",
+        "kind": "trap",
+        "tags": []
+      },
+      "origin": "Trope \"phong sát\" (tổng tài cấm cửa đối thủ khỏi ngành)",
+      "candidates": [
+        {
+          "file": "phong-sat-c3.webp",
+          "url": "https://cdn.duanjubaike.org/cover/2026/11/01M80MNNCFSTXPHJVZT68G0YPA.jpg",
+          "page": "https://duanjubaike.org/zh-Hans/drama/110250",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster 总裁变保洁：我带八百黑卡客户跑路, nữ giám đốc bị công ty cũ cấm cửa toàn ngành khi rời đi.",
+          "width": 640,
+          "height": 915,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "phong-sat-c4.webp",
+          "url": "https://www.soduanju.com/imgcache/f5e9c6f724f3f8d750d2943b1f8f6513166ab0a04da2b837d29edb212adec1e1.jpg",
+          "page": "https://www.soduanju.com/duanju/xueluowuhui.html",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster 雪落无悔. Tổng giám đốc tuyên bố phong sát Lin Bạch toàn ngành trong phim.",
+          "width": 1200,
+          "height": 1600,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "phong-sat-c1.webp",
+          "url": "https://i.ytimg.com/vi/G0I5d3UNukE/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=G0I5d3UNukE",
+          "context": "https://www.youtube.com/watch?v=G0I5d3UNukE",
+          "license": null,
+          "note": "codex: Khung hình nữ chính trong video về tổng tài phong sát vợ cũ.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 21532
+        },
+        {
+          "file": "phong-sat-c2.webp",
+          "url": "https://i.ytimg.com/vi/YzQZAMoOK8Y/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=YzQZAMoOK8Y",
+          "context": "https://www.youtube.com/watch?v=YzQZAMoOK8Y",
+          "license": null,
+          "note": "codex: Poster phim ngắn về doanh nghiệp bị phong sát nguồn hàng, có tờ lệnh cấm phía sau.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 100630
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+      "code": "BD12",
+      "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+      "meme": "Trào lưu \"tấm ảnh may mắn\" của cổ động viên [B9]",
+      "system": "Hệ BÓNG ĐÁ VIỆT — tag `bong-da` (Xyz hạng 4 + counter Bàn Thắng)",
+      "file": "expansion-21.md",
+      "view": {
+        "id": "tam-anh-may-man-cua-nguoi-ham-mo",
+        "name": "Tấm Ảnh May Mắn Của Người Hâm Mộ",
+        "kind": "spell",
+        "tags": [
+          "bong-da"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "tam-anh-may-man-cua-nguoi-ham-mo-c1.webp",
+          "url": "https://cdn-images.vtv.vn/2019/10/16/10-1571235854273592637377.jpg",
+          "page": "https://suckhoe.vtv.vn/bong-da-trong-nuoc/dt-viet-nam-ve-nuoc-trong-su-chao-don-cua-nguoi-ham-mo-20191016213251682.htm",
+          "context": "https://plo.vn/nhung-tam-anh-may-man-cua-nguoi-ham-mo-bong-da-viet-nam-post545687.html",
+          "license": null,
+          "note": "codex: Tiền vệ Tuấn Anh ký tặng người hâm mộ khi tuyển Việt Nam về từ Bali. Ảnh VTV cùng chuyến về nhắc trong bài PLO. Đã làm mờ mặt người xung quanh.",
+          "width": 660,
+          "height": 480,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "tam-anh-may-man-cua-nguoi-ham-mo-c2.webp",
+          "url": "https://cdn-images.vtv.vn/2019/10/16/2-1571235854297697126408.jpg",
+          "page": "https://suckhoe.vtv.vn/bong-da-trong-nuoc/dt-viet-nam-ve-nuoc-trong-su-chao-don-cua-nguoi-ham-mo-20191016213251682.htm",
+          "context": "https://plo.vn/nhung-tam-anh-may-man-cua-nguoi-ham-mo-bong-da-viet-nam-post545687.html",
+          "license": null,
+          "note": "codex: Đội trưởng Quế Ngọc Hải trước các máy ảnh ở Tân Sơn Nhất trong cùng buổi về nước. Ảnh VTV, đã làm mờ mặt người xung quanh.",
+          "width": 660,
+          "height": 419,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "tam-anh-may-man-cua-nguoi-ham-mo-f1.webp",
+          "url": "https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?w=1200",
+          "page": "https://www.pexels.com/photo/1884574/",
+          "license": null,
+          "note": "fill-concept: CĐV quàng khăn đứng trên khán đài nhìn xuống sân bóng, chụp từ sau lưng (không lộ mặt)",
+          "seen": true,
+          "context": null,
+          "width": 1200,
+          "height": 800,
+          "lowRes": true,
+          "dupOf": null
+        },
+        {
+          "file": "tam-anh-may-man-cua-nguoi-ham-mo-f2.webp",
+          "url": "https://images.pexels.com/photos/14460275/pexels-photo-14460275.jpeg?w=1200",
+          "page": "https://www.pexels.com/photo/14460275/",
+          "license": null,
+          "note": "fill-concept: khán đài sân vận động chật kín cổ động viên dưới đèn đêm",
+          "seen": true,
+          "context": null,
+          "width": 1200,
+          "height": 900,
+          "lowRes": false,
+          "dupOf": null
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "thu-ky-moi-vao-lam",
+      "code": "CE1-TT1",
+      "name": "Thư Ký Mới Vào Làm",
+      "meme": "Trope nữ chính mới vào làm thư ký [KĐ]",
+      "system": "Tổng Tài (`tong-tai`) — thêm Tuner",
+      "file": "expansion-ce1.md",
+      "view": {
+        "id": "thu-ky-moi-vao-lam",
+        "name": "Thư Ký Mới Vào Làm",
+        "kind": "monster",
+        "tags": [
+          "tong-tai"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "thu-ky-moi-vao-lam-c3.webp",
+          "url": "https://i.ytimg.com/vi/dtX73-yBVPI/maxres1.jpg",
+          "page": "https://www.youtube.com/watch?v=dtX73-yBVPI",
+          "context": null,
+          "license": null,
+          "note": "codex: Ảnh tĩnh nữ chính ở văn phòng trong phim mở đầu bằng buổi phỏng vấn thư ký cho CEO.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "thu-ky-moi-vao-lam-c4.webp",
+          "url": "https://v-mps.crazymaplestudios.com/images/6fe4a6e0-0022-11f1-84ad-6b5693b490dc.jpg",
+          "page": "https://www.reelshort.com/full-episodes/from-probation-to-proposal-triplets-with-the-ceo-697c598e014726f8fc076e70/1",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster From Probation to Proposal của ReelShort. Nữ chính vào làm thư ký cho CEO sau một lần gặp tình cờ.",
+          "width": 1080,
+          "height": 1440,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "thu-ky-moi-vao-lam-c1.webp",
+          "url": "https://i.ytimg.com/vi/zi8oNj24uus/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=zi8oNj24uus",
+          "context": "https://www.youtube.com/watch?v=zi8oNj24uus",
+          "license": null,
+          "note": "codex: Nữ chính sơ mi trắng ngồi đối diện tổng tài trong buổi tuyển thư ký.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 79400
+        },
+        {
+          "file": "thu-ky-moi-vao-lam-c2.webp",
+          "url": "https://cdn1-production-images-kly.akamaized.net/eqDV_Vg2xtkA9RXwOQ_kAfxF3gY=/1280x720/smart/filters:quality(75):strip_icc():format(webp)/kly-media-production/medias/3157099/original/092545100_1592549858-What_s_Wrong_with_Secretary_KimLandscape.jpg",
+          "page": "https://www.liputan6.com/showbiz/read/4368564/sinopsis-drakor-whats-wrong-with-secretary-kim-kisah-cinta-bos-park-seo-joon-dan-park-min-young",
+          "context": "https://www.liputan6.com/showbiz/read/4368564/sinopsis-drakor-whats-wrong-with-secretary-kim-kisah-cinta-bos-park-seo-joon-dan-park-min-young",
+          "license": null,
+          "note": "codex: Hai nhân vật công sở trong phim Thư ký Kim sao thế; dùng hình tượng thư ký của tổng giám đốc.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 32268
+        },
+        {
+          "file": "thu-ky-moi-vao-lam-f1.webp",
+          "url": "https://i.ytimg.com/vi/ZjR-V5HitWA/maxres1.jpg",
+          "page": "https://www.youtube.com/watch?v=ZjR-V5HitWA",
+          "license": null,
+          "note": "fill-related: khung phim ngắn (cảnh thật, không phải thumbnail) cô nhân viên mới cười cầm thẻ ra vào tạm, phụ đề 'you still have your temporary pass', sếp đứng sau; phim 'poor secretary first day...'.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=CEO+new+secretary+first+day+short+drama",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "dupOf": null
+        },
+        {
+          "file": "thu-ky-moi-vao-lam-f2.webp",
+          "url": "https://i.ytimg.com/vi/czprnbHst_Q/maxres3.jpg",
+          "page": "https://www.youtube.com/watch?v=czprnbHst_Q",
+          "license": null,
+          "note": "fill-related: khung phim dọc (viền mờ hai bên) cô thư ký áo sơ mi sọc ở văn phòng, phụ đề 'I'm working overtime'; phim 'On Day 1, the CEO Summoned Her'.",
+          "seen": true,
+          "context": "https://www.youtube.com/results?search_query=CEO+new+secretary+first+day+short+drama",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "dupOf": null
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+      "code": "ACN25",
+      "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+      "meme": "Tiêu đề viết số bằng chữ vì phím số hỏng: https://www.youtube.com/watch?v=qRgkYXpw1Zw (698 nghìn)",
+      "system": "ACN",
+      "file": "expansion-16.md",
+      "view": {
+        "id": "toi-danh-gia-abcxyz-cua-ban-hai",
+        "name": "Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt)",
+        "kind": "spell",
+        "tags": [
+          "acn"
+        ]
+      },
+      "origin": null,
+      "candidates": [
+        {
+          "file": "toi-danh-gia-abcxyz-cua-ban-hai-c3.webp",
+          "url": "https://h30434.www3.hp.com/t5/image/serverpage/image-id/353945iE6D609BCADDCBCD5?v=v2",
+          "page": "https://h30434.www3.hp.com/t5/Notebook-Hardware-and-Upgrade-Questions/Pavilion-15-laptop-replacement-keys/td-p/8876045",
+          "context": null,
+          "license": null,
+          "note": "codex: Ảnh bàn phím số bị mất phím 4, minh hoạ cụ thể lý do tập ACN viết số bằng chữ.",
+          "width": 3000,
+          "height": 4000,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "toi-danh-gia-abcxyz-cua-ban-hai-c4.webp",
+          "url": "https://i.ytimg.com/vi/qRgkYXpw1Zw/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+          "context": null,
+          "license": null,
+          "note": "codex: Thumbnail chính thức của tập Hai Mươi Hai. Tiêu đề video ghi lý do phím số bị liệt.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "toi-danh-gia-abcxyz-cua-ban-hai-c1.webp",
+          "url": "https://www.youtube.com/watch?v=qRgkYXpw1Zw&t=10s",
+          "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+          "context": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+          "license": null,
+          "note": "codex: Đoạn ACN chấm meme Minecraft có Steve trong đúng tập viết số bằng chữ.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 6432
+        },
+        {
+          "file": "toi-danh-gia-abcxyz-cua-ban-hai-c2.webp",
+          "url": "https://www.youtube.com/watch?v=qRgkYXpw1Zw&t=35s",
+          "page": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+          "context": "https://www.youtube.com/watch?v=qRgkYXpw1Zw",
+          "license": null,
+          "note": "codex: ACN phản ứng với hình vẽ chế Einstein trong tập Hai Mươi Hai.",
+          "width": 320,
+          "height": 180,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 7650
+        }
+      ],
+      "skip": null
+    },
+    {
+      "id": "truy-the-hoa-tang-trang",
+      "code": "TT-E5",
+      "name": "Truy Thê Hoả Táng Tràng",
+      "meme": "Trope \"truy thê hoả táng tràng\" (theo đuổi lại vợ cũ sau khi hối hận) [KĐ]",
+      "system": "9. Hệ TỔNG TÀI — Bá đạo, mua cả sân đối thủ (Triệu hồi Hiến tế)",
+      "file": "expansion-01.md",
+      "view": {
+        "id": "truy-the-hoa-tang-trang",
+        "name": "Truy Thê Hoả Táng Tràng",
+        "kind": "monster",
+        "tags": []
+      },
+      "origin": "Trope \"truy thê hoả táng tràng\" (theo đuổi lại vợ cũ sau khi hối hận)",
+      "candidates": [
+        {
+          "file": "truy-the-hoa-tang-trang-c3.webp",
+          "url": "https://i.ytimg.com/vi/EjhATHR3244/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=EjhATHR3244",
+          "context": null,
+          "license": null,
+          "note": "codex: Thumbnail phim ngắn CEO tìm gặp lại vợ cũ. Tiêu đề video ghi anh quỳ xin tái hợp.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "truy-the-hoa-tang-trang-c4.webp",
+          "url": "https://m.media-amazon.com/images/M/MV5BNzM4NjQzMWQtYTllNS00ZmQyLTk1OTUtNmUwYjk4MDliN2NkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+          "page": "https://m.imdb.com/title/tt38177765/",
+          "context": null,
+          "license": null,
+          "note": "codex: Poster 封总今天挂男科没. Cốt truyện ghi tổng tài dần hối hận và theo đuổi lại vợ cũ.",
+          "width": 1000,
+          "height": 1423,
+          "lowRes": false,
+          "seen": true,
+          "dupOf": null
+        },
+        {
+          "file": "truy-the-hoa-tang-trang-c1.webp",
+          "url": "https://i.ytimg.com/vi/TwmcQBs6elM/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=TwmcQBs6elM",
+          "context": "https://www.youtube.com/watch?v=TwmcQBs6elM",
+          "license": null,
+          "note": "codex: Nam chính cúi về phía vợ cũ trong phim có tình tiết tìm lại cô sau ly hôn.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 37482
+        },
+        {
+          "file": "truy-the-hoa-tang-trang-c2.webp",
+          "url": "https://i.ytimg.com/vi/bln3SmBsfHM/maxresdefault.jpg",
+          "page": "https://www.youtube.com/watch?v=bln3SmBsfHM",
+          "context": "https://www.youtube.com/watch?v=bln3SmBsfHM",
+          "license": null,
+          "note": "codex: Nam chính đưa dây chuyền để xin vợ quay lại trong phim ngắn về cuộc ly hôn.",
+          "width": 1280,
+          "height": 720,
+          "lowRes": true,
+          "seen": true,
+          "dupOf": null,
+          "quality": 88,
+          "bytes": 74550
+        }
+      ],
+      "skip": null
+    }
+  ]
+}

@@ -63,7 +63,7 @@ progress::-moz-progress-bar { background: #dfb969; border-radius: 9px; }
 .tile-hint { margin: 3px 0 0; color: var(--review-muted); font-size: 12px; }
 .status--pending { color: #f2ce80; }
 .status--official, .status--chosen, .confidence--high { color: #8de5cb; }
-.status--rejected, .confidence--low { color: #ffb5ad; }
+.status--missing, .confidence--low { color: #ffb5ad; }
 .confidence--medium { color: #f2ce80; }
 
 #review { inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: none; border-radius: 0; background: var(--review-bg); color: var(--review-ink); }

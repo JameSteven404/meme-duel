@@ -16,7 +16,7 @@
       <button class="btn btn--primary" id="start-review" disabled>Duyệt từng lá <span aria-hidden="true">→</span></button>
     </header>
 
-    <section class="progress-list" aria-label="Tiến độ duyệt">
+    <section class="progress-list" aria-label="Tiến độ gắn ảnh chính thức">
       <div class="progress-item" id="progress-scope" hidden>
         <div><label for="progress-group" id="group-name">Hệ đang xem</label><span id="group-count">—</span></div>
         <progress id="progress-group" max="1" value="0"></progress>
@@ -34,8 +34,8 @@
           <select id="f-status">
             <option value="pending">Cần duyệt</option>
             <option value="chosen">Đã chọn trong máy này</option>
-            <option value="rejected">Bạn đã loại</option>
-            <option value="missing">Chưa có ảnh phù hợp</option>
+            <option value="missing">Cần ảnh mới</option>
+            <option value="rejected">Bạn đã loại ảnh</option>
             <option value="all">Mọi trạng thái</option>
           </select>
         </label>

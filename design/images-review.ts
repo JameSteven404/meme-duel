@@ -2,7 +2,7 @@ import { h, mountNav } from './shared';
 import { CARDS, IMAGES, CROPS, loadContext, loadReview, searchKey } from './images-review.data';
 import type { Candidate, Crop, Entry, Hint } from './images-review.data';
 
-type Status = 'pending' | 'official' | 'chosen' | 'rejected' | 'missing';
+type Status = 'pending' | 'official' | 'chosen' | 'missing';
 type Draft = { file: string; crop: Crop };
 type Approval = Draft & { kind: 'approve'; replaceIfSha256?: string };
 type Rejection = { kind: 'reject'; files: string[] };
@@ -10,7 +10,7 @@ type Decision = (Approval | Rejection) & { exported?: true };
 
 const STATUS: Record<Status, string> = {
   pending: 'Cần duyệt', official: 'Đã gắn chính thức', chosen: 'Đã chọn trong máy này',
-  rejected: 'Bạn đã loại', missing: 'Chưa có ảnh phù hợp',
+  missing: 'Cần ảnh mới',
 };
 const CONFIDENCE: Record<Hint['confidence'], string> = { high: 'Chắc chắn', medium: 'Khá chắc', low: 'Cần xem kỹ' };
 const POSITION: Record<Crop, string> = {
@@ -103,7 +103,7 @@ function statusOf(e: Entry): Status {
   const saved = decisions.get(e.id);
   if (saved?.kind === 'approve' && !saved.replaceIfSha256 && e.candidates.some((c) => c.file === saved.file)) return 'chosen';
   if (e.candidates.some((c) => !c.audit && !rejectedImage(e, c))) return 'pending';
-  return e.rejected.length || saved?.kind === 'reject' ? 'rejected' : 'missing';
+  return 'missing';
 }
 
 const visibleCandidates = (e: Entry, show = false) => show ? e.candidates : e.candidates.filter((c) => !rejectedImage(e, c));
@@ -176,8 +176,12 @@ function scope(): Entry[] {
 function filtered(): Entry[] {
   const query = searchKey(fQ.value.trim());
   const selected = fStatus.value;
-  return scope().filter((e) => e.official === replaceMode.checked && e.search.includes(query) &&
-    (replaceMode.checked || selected === 'all' || statusOf(e) === selected));
+  return scope().filter((e) => {
+    if (e.official !== replaceMode.checked || !e.search.includes(query)) return false;
+    if (replaceMode.checked || selected === 'all') return true;
+    if (selected === 'rejected') return e.rejected.length > 0 || decisions.get(e.id)?.kind === 'reject';
+    return statusOf(e) === selected;
+  });
 }
 
 function drawMore(): void {
@@ -199,17 +203,10 @@ function renderGrid(): void {
 }
 
 function progress(es: Entry[]): [number, number] {
-  let reviewed = 0, total = 0;
-  for (const e of es) {
-    const status = statusOf(e);
-    if (status === 'missing') continue;
-    total++;
-    if (status !== 'pending') reviewed++;
-  }
-  return [reviewed, total];
+  return [es.filter((e) => e.official).length, es.length];
 }
 
-const progressLabel = ([done, total]: [number, number]) => 'Đã duyệt ' + done + '/' + total;
+const progressLabel = ([done, total]: [number, number]) => 'Đã gắn ảnh ' + done + '/' + total;
 
 function setProgress(key: 'group' | 'total', value: [number, number]): void {
   const bar = $<HTMLProgressElement>('progress-' + key);

@@ -5,6 +5,7 @@
 ## Duyệt và gắn ảnh theo đợt
 
 - Trang mở ở **Cần duyệt**. Chọn một hệ để duyệt hàng loạt các gợi ý chắc chắn của hệ đó. Trong **Duyệt từng lá**, dùng `1`–`9` để chọn ảnh, `Enter` hoặc `A` để duyệt, `R` để loại cả lượt ứng viên của lá, `S` để bỏ qua và `←` / `→` để chuyển lá.
+- **Cần ảnh mới** hiện các lá chưa có ảnh chính thức và đã hết ứng viên để duyệt. **Bạn đã loại ảnh** lọc theo lịch sử loại, kể cả khi lá đã nhận ứng viên mới. Thanh tiến độ hiển thị số lá đã gắn ảnh chính thức trên tổng số lá của hệ hoặc toàn kho.
 - **Xuất kết quả** tạo một file theo thời điểm xuất và ghi nhớ các quyết định đã xuất trong trình duyệt. Để xuất lại một lựa chọn, dùng **Mở lại** rồi xác nhận lại ảnh. Các lựa chọn từ bản cũ chỉ ghi số thứ tự ảnh nên cần xác nhận lại khi sang trang mới.
 - Dùng **Đổi ảnh đã duyệt** để so ứng viên với ảnh chính thức hiện tại và chọn ảnh thay thế. File xuất mang SHA-256 của ảnh hiện tại để lần gắn chỉ thay đúng phiên bản đã xem.
 
