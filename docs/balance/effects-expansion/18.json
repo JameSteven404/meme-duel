@@ -1476,7 +1476,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "Bạn không thể trả LP để làm chi phí (\"không có Mora\"). 1 lần/lượt: xem 3 lá trên cùng bộ của bạn, rồi xếp lại theo thứ tự tùy ý (\"chiêm tinh\").",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "element": "hydro",
     "effects": [
@@ -1510,7 +1510,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "Mỗi ván 1 lần: khi lá này bị phá, triệu hồi đặc biệt nó lại ở thế thủ (\"quên là mình đã chết\").",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "element": "cryo",
     "effects": [
@@ -1548,7 +1548,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "Lá này không bị ảnh hưởng bởi Phép Trang bị của đối thủ. Nếu mọi quái của đối thủ đều đang có Dấu nguyên tố, lá này được tấn công trực tiếp (\"bay qua đầu\").",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "element": "anemo",
     "effects": [
@@ -1586,7 +1586,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "Khi được triệu hồi: chọn 1 nguyên tố; lá này mang tag nguyên tố đó. Khi làm nguyên liệu Xyz cho quái Genshin, lá này được tính là 4 sao.",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "xyzLevel": {
       "value": 4,
@@ -1710,7 +1710,7 @@
     "race": "Lữ Khách Teyvat",
     "text": "1 lần/lượt: đổi tag nguyên tố của lá này sang một nguyên tố khác tới hết lượt (\"chạm Tượng Thất Thiên\").",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "element": "anemo",
     "effects": [
@@ -1877,7 +1877,7 @@
     "subtype": "field",
     "text": "Quái Genshin +200 ATK. 1 lần/lượt: trả 1000 LP; thêm 1 quái Genshin 4 sao từ bộ lên tay (\"Ningguang giàu nhất Liyue\").",
     "tags": [
-      "trung-lap"
+      "genshin"
     ],
     "effects": [
       {
@@ -1923,6 +1923,71 @@
           {
             "type": "payLP",
             "amount": 1000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cocogoat-tang-ca",
+    "name": "Cocogoat Tăng Ca",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Ganyu, thư ký của Thất Tinh. Lá này cũng là quái Tổng Tài (\"thư ký\"). Khi lá này bị tế để triệu hồi hiến tế: thêm 1 Phép/Bẫy từ mộ lên tay, trừ lá có giới hạn 1 bản/bộ (\"bàn giao việc trước khi tan ca\"). Khi bị chọn làm mục tiêu tấn công: đặt Dấu Băng lên quái tấn công. Liên kết Genshin × Tổng Tài.",
+    "tags": [
+      "genshin",
+      "tong-tai"
+    ],
+    "element": "cryo",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsTribute",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "limitAtLeast": 2,
+                "anyOf": [
+                  {
+                    "kind": "spell"
+                  },
+                  {
+                    "kind": "trap"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "markElement",
+            "target": {
+              "select": "attacker"
+            },
+            "element": "cryo"
           }
         ]
       }

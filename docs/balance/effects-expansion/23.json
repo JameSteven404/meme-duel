@@ -629,5 +629,44 @@
         "optional": true
       }
     ]
+  },
+  {
+    "id": "maknae-on-top",
+    "name": "Maknae On Top",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "Khi lá này bị tháo khỏi một quái Xyz Hallyu để làm chi phí: thêm lá này từ mộ lên tay (\"em út luôn quay lại\").",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self",
+          "by": "self",
+          "asCost": true,
+          "host": {
+            "tag": "hallyu",
+            "monsterType": "xyz"
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "gy"
+      }
+    ]
   }
 ]

@@ -1013,5 +1013,76 @@
         "from": "gy"
       }
     ]
+  },
+  {
+    "id": "skin-dao-gia-bang-mot-can-nha",
+    "name": "Skin Dao Giá Bằng Một Căn Nhà",
+    "kind": "spell",
+    "subtype": "equip",
+    "text": "Quái được trang bị +500 ATK, hoặc +1000 ATK nếu nó là quái Tổng Tài. Khi bạn có từ 5 Tiền, lá này không bị phá bởi hiệu ứng của đối thủ. Liên kết CS × Tổng Tài.",
+    "tags": [
+      "cs",
+      "tong-tai"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true,
+              "tag": "tong-tai"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByOpponentEffect"
+        ],
+        "condition": {
+          "minCounters": {
+            "name": "money",
+            "min": 5,
+            "filter": {
+              "side": "self",
+              "faceUp": true,
+              "anyOf": [
+                {
+                  "id": "dust-2",
+                  "zone": "field"
+                },
+                {
+                  "side": "self",
+                  "zone": "mmz",
+                  "faceUp": true,
+                  "tag": "cs",
+                  "monsterType": "link"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
   }
 ]

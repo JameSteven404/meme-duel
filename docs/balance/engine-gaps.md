@@ -288,12 +288,12 @@ HY-E5 có dữ liệu hiệu ứng và công thức nguyên liệu theo bảng. 
 
 Pikachu Gigantamax mang thuộc tính Ánh sáng như Pikachu. Mewtwo và Dragonite dùng Gió vì bảng Extra Deck không ghi thuộc tính và bảng khắc hệ không quy định hệ Tâm linh hay Rồng riêng.
 
-### 23 · Hallyu (14/25 lá)
+### 23 · Hallyu (15/25 lá)
 
 | Lá chờ | Cơ chế còn thiếu |
 |---|---|
 | HL2 Visual Của Nhóm | Giới hạn mục tiêu tấn công theo tag Hallyu và tư thế công của lá bảo vệ. |
-| HL3 Maknae On Top, HL4 Main Vocal Lên Nốt Cao | Phân biệt tháo nguyên liệu để trả chi phí và cho chọn nguyên liệu trả từ một Xyz khác. |
+| HL4 Main Vocal Lên Nốt Cao | Cần cho chọn nguyên liệu trả chi phí từ một Xyz khác. |
 | HL5 Main Dancer Nhảy Không Lệch Nhịp, HL8 Fan Cứng Cầm Que Cổ Vũ | Thay lần phá đầu tiên khi nguyên liệu còn gắn và chọn lá đỡ phá từ tay hay sân. |
 | HL6 Bias Wrecker, HL7 Oppa, Saranghae ♡ | Dùng tên và số sao của lá vừa trả tay để lọc bộ bài và đổi số sao riêng khi dùng làm nguyên liệu Xyz Hallyu. |
 | HL10 Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Cần làm rõ ý nghĩa tế đúng một Xyz so với Triệu hồi Hiến tế thông thường của quái 6 sao. Lá liên kết Tổng Tài đang tạm ẩn. |
@@ -349,13 +349,13 @@ Dùng ATK 2500 cho Nhất Vĩ Shukaku theo phần cân bằng đã áp. Các thu
 Ghibli cào hai lần, Tác Phẩm cào một lần và Mô hình được gọi không tấn công trong lượt. Bảo Vệ dùng ngưỡng hai nguyên liệu theo bảng cân bằng đã áp. Vibe Coding dùng quy tắc chồng lên hạng cao hơn khi tung 6. Kho Mô hình hiện tại chưa có đủ đích để đi nhánh này từ mọi hạng.
 
 
-### 31 · CS (18/25 lá)
+### 31 · CS (19/25 định nghĩa, 18 lá chơi được)
 
 | Lá chờ | Cơ chế còn thiếu |
 |---|---|
 | CS4 Một Phát Deagle | Phá quái thế thủ ngay ở đầu Damage Step theo tương quan DEF và ATK. |
 | CS9 kennyS No-Scope | Triệu hồi đặc biệt không qua Chain từ tay bằng cách trả Tiền. |
-| CS13 Full Buy, CS14 Skin Dao Giá Bằng Một Căn Nhà | Trang bị CS14 mang tag Tổng Tài nên đang bị ẩn. CS13 cần trang bị CS có thể lấy được trong game. |
+| CS13 Full Buy | Trang bị CS14 đã có định nghĩa nhưng đang ẩn theo tag Tổng Tài. CS13 cần Trang bị CS có thể lấy được trong game. |
 | CS15 Mở Case: Knife Pls | Cho chọn trong ba lá đỉnh bộ rồi xáo đúng phần còn lại. |
 | CS18 Ninja Defuse | Nhận biết cả hiệu ứng đặt và bỏ C4 trước khi giải quyết để vô hiệu đúng link trong chain. |
 | CS20 Fnatic Manager Here, Please Delete This | So hai mục tiêu cùng lúc và trao bảo vệ đúng quái có ATK cao hơn, kèm xử lý ATK hoà. |
@@ -380,13 +380,12 @@ Tiền nằm trên Dust 2 và quái Link CS, trần 10 trên toàn sân. Global 
 Bàn Chế Tạo giữ tối đa 10 Khoáng. Tổ hợp Dung hợp có thể dùng ít hơn một lá nếu trả 3 Khoáng. Wither cần đủ bốn quái thực, có Lửa hoặc Bóng tối, và loại Token cùng Noob Vàng. Gà Dung Nham mang Lửa theo dòng combo đã ghi.
 
 
-### 32 · Khối · Ngày và đêm (23/26 lá)
+### 32 · Khối · Ngày và đêm (24/26 lá)
 
 | Lá chờ | Cơ chế còn thiếu |
 |---|---|
 | MN9 Rơi Vào Lava Mất Hết Đồ | Giữ danh sách các Trang bị gắn vào đúng quái tấn công trước khi phá quái, rồi loại bỏ các lá đó khỏi mộ. |
 | MN16 2b2t — Server Không Luật Lệ | Hỏi người đang có Standby Phase chọn phá lá của mình hay mất LP, gồm cả lượt đối thủ của người điều khiển. |
-| MN17 Mạch Redstone | Giải quyết hiệu ứng Phép Duy trì sau khi chính nguồn đã rời sân để trả chi phí. |
 
 Dùng chung Token Khối Đất và Bàn Chế Tạo của 27. Thay phiên Ban Ngày và Ban Đêm bằng cách đặt ngửa, nên lượt đổi tự động không tính là kích hoạt lá Phép.
 
@@ -435,16 +434,15 @@ Hoá Đơn lưu trên từng người chơi và tính lãi khi vào End Phase. �
 Darius dùng hai vật tế theo combo Farm rồi tế. Đồ Doran lấy hiệu ứng ở dòng LL11, dòng đó không ghi số Vàng phải trả.
 
 
-### 18 · Genshin (28/32 lá)
+### 18 · Genshin (29/32 định nghĩa, 28 lá chơi được)
 
 | Lá chờ | Cơ chế còn thiếu |
 |---|---|
 | GI6 Hợp Đồng Của Morax | Cần lưu loại lá đã tuyên bố cho mỗi bản Hợp Đồng và đếm đúng lần kích hoạt thứ hai của loại đó. |
 | GI10 Nahida Biết Hết Lore | Cần cho riêng một người xem toàn bộ tay đối thủ trước khi đặt Dấu Thảo. |
 | GI20 Genshin Không Phải Bản Sao Zelda | Cần lựa chọn quái mình theo cấp của quái vừa triệu hồi và lấy ATK của đúng quái trong sự kiện. |
-| GI21 Cocogoat Tăng Ca | Lá liên kết Tổng Tài được xử lý ở đợt cuối của 13b cùng các dữ liệu đang tạm ẩn. |
 
-Cầu Nguyện gắn trùng theo tên nguyên liệu Xyz. Dấu từ hai nguyên tố khác nhau bị tiêu thụ, nếu cặp có trong bảng thì áp phản ứng tương ứng. Nếu Phong và Nham gặp nhau, dùng phản ứng của nguyên tố vừa gắn. Quá Tải phá sau tính sát thương của đòn đang diễn ra, hoặc phá ngay nếu không có đòn tương ứng. Slime chọn nguyên tố khi được triệu hồi, nên định nghĩa không gán thuộc tính cố định.
+Cầu Nguyện gắn trùng theo tên nguyên liệu Xyz. Dấu từ hai nguyên tố khác nhau bị tiêu thụ, nếu cặp có trong bảng thì áp phản ứng tương ứng. Nếu Phong và Nham gặp nhau, dùng phản ứng của nguyên tố vừa gắn. Quá Tải phá sau tính sát thương của đòn đang diễn ra, hoặc phá ngay nếu không có đòn tương ứng. Slime chọn nguyên tố khi được triệu hồi, nên định nghĩa không gán thuộc tính cố định. GI21 có định nghĩa và đang ẩn theo tag Tổng Tài.
 
 
 ### 20 · Lướt Reels (25/35 lá)
@@ -462,3 +460,22 @@ Cầu Nguyện gắn trùng theo tên nguyên liệu Xyz. Dấu từ hai nguyên
 | RL26 Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó | Cần hỏi đối thủ lật lá úp hoặc trả LP, gồm cả xử lý Phép/Bẫy lộ mặt. |
 
 Lá được chọn để dùng hiệu ứng ở lại trên đỉnh bộ nếu hiệu ứng đó không di chuyển nó. Bài kiểm Synchro dùng Tuner 2 sao, Nhà Ráng Tạo 4 sao và Clip Ngắn 1 sao để gọi quái 7 sao. Dòng combo ví dụ cho quái 5 sao cần đổi cấp trước khi gọi.
+
+
+### ce1 · Bổ sung chín hệ (43/54 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| CE1-BR5 Khoá Căn Cứ | Cần mở nhóm nguyên liệu từ vùng loại bỏ cho đúng một lần Dung hợp tiếp xúc và khóa đồng thời trả về tay cùng chiếm quyền. |
+| CE1-MM-E1 Mèo Chonky Ngồi Lên Ghế Sếp | Cần thay sự kiện bị phá bằng loại bỏ tạm, gồm cả chiến đấu, rồi giữ lịch trả về đúng bản lá. |
+| CE1-SV4 Cô Ơi Cho Em Chép Kịp | Cần đưa một Phép Nhanh từ tay vào chính chain đang giải quyết theo thời điểm đặc biệt của lá này. |
+| CE1-TT4 Mang Thai Bỏ Trốn | Cần theo dõi đúng lá đã về tay qua hai Standby của chủ và xác nhận lá chưa đổi vùng trước khi gọi lại. |
+| CE1-MX2 Tộc Trưởng Nhảy Dù | Cần chọn ô quái khi giải quyết Phép Nhanh và giảm riêng sát thương của lá vừa gọi. |
+| CE1-CKG3 Bạn Đã Đoán Đúng | Cần xem riêng một lá úp trong lúc giải quyết và so loại với lựa chọn đã tuyên bố. |
+| CE1-F1-2 Valtteri, It's James | Cần trần ATK động theo mức ATK cao nhất của các quái F1 khác. |
+| CE1-F1-4 Rain Master | Cần để Lốp Cứng đồng thời có hiệu ứng Lốp Mềm mà bỏ giới hạn mòn của nó. |
+| CE1-F1-E1 Đội Đua Hai Tay Đua | Cần chụp ô được mũi tên Link trỏ tới tại thời điểm quái bị phá. |
+| CE1-VT2 Peanuts Peanuts | Cần thay đúng lượng sát thương khi giải quyết chain bằng hồi LP mà vẫn giữ các vế còn lại. |
+| CE1-VT-E1 Evil Neuro | Cần mở đúng lượt dùng thứ hai cho Filtered. của Neuro-sama, lá gốc còn chờ ở expansion-17. |
+
+Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài được kiểm bằng kịch bản riêng khi hệ còn ẩn. Gánh Team Valorant nhận đúng hai tên Bẫy. CKG18 còn chờ định nghĩa trong hệ CKG gốc. Pit Stop xóa counter Vòng ở các Trang bị Lốp, hiệu ứng tự sinh Vòng của Lốp còn chờ trong hệ F1 gốc.

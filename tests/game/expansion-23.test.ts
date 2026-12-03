@@ -43,3 +43,12 @@ test('Hallyu: Fan Cứng gắn hai lá mộ, Lightstick bảo vệ Xyz khỏi ch
   expect(candidates(s, 1, filter, trap)).toEqual([]);
   expect(candidates(s, 1, filter)).toEqual([host]);
 });
+
+test('Hallyu: Maknae về tay khi Lên Top 1 tháo lá đó làm chi phí', () => {
+  let s = scenario({ db, turn: 2, p0: { mmz: [{ id: top, overlay: ['maknae-on-top'] }] },
+    p1: { stz: [{ id: 'mat-tri-nho-tap-cuoi', set: true, setTurn: 2 }] } });
+  const host = uid(s, 0, 'mmz'), trap = uid(s, 1, 'stz'), material = s.cards[host].overlay[0];
+  s = passAll(pick(activate(s, 0, host), 0, trap));
+  expect(s.cards[trap].zone).toBe('gy');
+  expect(s.players[0].hand).toContain(material);
+});

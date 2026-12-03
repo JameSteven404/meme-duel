@@ -1323,5 +1323,92 @@
         "tag": "minecraft"
       }
     }
+  },
+  {
+    "id": "mach-redstone",
+    "name": "Mạch Redstone",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi lần bạn kích hoạt một Phép Duy trì khác: Đào 1. Việc \"Ban Ngày\"/\"Ban Đêm\" tự đổi chỗ ở End Phase không tính là kích hoạt. Gửi lá này xuống mộ và bỏ 3 Khoáng: phá 1 lá trên sân (\"máy redstone\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "self",
+          "activation": "card",
+          "card": {
+            "kind": "spell",
+            "subtype": "continuous",
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "ban-che-tao",
+                "faceUp": true
+              }
+            },
+            "counter": "khoang",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "ban-che-tao",
+                "faceUp": true
+              }
+            },
+            "counter": "khoang",
+            "count": 3
+          }
+        ]
+      }
+    ]
   }
 ]

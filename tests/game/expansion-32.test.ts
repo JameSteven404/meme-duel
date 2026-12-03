@@ -7,6 +7,19 @@ import { act, activate, passAll, pick } from '../rules/_util';
 const db = Object.values(CARD_DB).filter(c => c.tags.includes('khoi'));
 const spider = 'phantom-vi-khong-chiu-ngu';
 
+test('Ngày và đêm: Mạch Redstone Đào khi kích hoạt Ban Ngày rồi tự xuống mộ để phá lá', () => {
+  let s = scenario({ db, turn: 2, p0: { field: 'ban-che-tao', stz: [{ id: 'mach-redstone' }], hand: ['ban-ngay'] },
+    p1: { mmz: [{ id: spider }] } });
+  const table = uid(s, 0, 'field'), circuit = uid(s, 0, 'stz'), target = uid(s, 1, 'mmz');
+  s.cards[table].namedCounters = { khoang: 2 };
+  s = passAll(activate(s, 0, uid(s, 0, 'hand')));
+  expect(s.cards[table].namedCounters?.khoang).toBe(3);
+  s = passAll(pick(activate(s, 0, circuit, 2), 0, target));
+  expect(s.cards[circuit].zone).toBe('gy');
+  expect(s.cards[target].zone).toBe('gy');
+  expect(s.cards[table].namedCounters?.khoang ?? 0).toBe(0);
+});
+
 test('Ngày và đêm: Alex tìm Ban Ngày, tới End Phase đổi sang Ban Đêm mà không kích hoạt Phép', () => {
   let s = scenario({ db, turn: 2, p0: { hand: ['alex', 'ban-dem'], deck: ['ban-ngay'], mmz: [{ id: spider }] } });
   const [alex, night] = s.players[0].hand, day = uid(s, 0, 'deck'), ghost = uid(s, 0, 'mmz');
