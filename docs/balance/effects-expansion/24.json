@@ -672,7 +672,8 @@
             "type": "fusionSummon",
             "fusion": {
               "filter": {
-                "tag": "vi-thu"
+                "tag": "naruto",
+                "race": "Vĩ Thú"
               },
               "materialZones": [
                 "mmz",
@@ -886,8 +887,7 @@
     "race": "Vĩ Thú",
     "text": "NR10 \"NARUTOOO!\" hoặc NR1 \"Dattebayo!\" + 1 quái naruto. Khi được Dung hợp: đặt 3 Ấn. 1 lần/lượt: bỏ 2 Ấn, phá 1 lá đối thủ điều khiển.",
     "tags": [
-      "naruto",
-      "vi-thu"
+      "naruto"
     ],
     "fusionMaterials": [
       {
@@ -987,8 +987,7 @@
     "race": "Vĩ Thú",
     "text": "NR4 \"Gaara Của Làng Cát\" + 1 quái naruto. Quái naruto khác của bạn không bị phá trong chiến đấu.",
     "tags": [
-      "naruto",
-      "vi-thu"
+      "naruto"
     ],
     "fusionMaterials": [
       {
@@ -1032,8 +1031,7 @@
     "race": "Vĩ Thú",
     "text": "NR16 \"Killer B: Ya Fool!\" + 1 quái naruto. Được tấn công 2 lần mỗi Battle Phase; mỗi lần phá quái thì đặt 1 Ấn.",
     "tags": [
-      "naruto",
-      "vi-thu"
+      "naruto"
     ],
     "fusionMaterials": [
       {
