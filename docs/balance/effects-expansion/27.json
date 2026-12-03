@@ -1,0 +1,1076 @@
+[
+  {
+    "id": "toi-la-steve",
+    "name": "Tôi… Là Steve",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1200,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "Khi được triệu hồi: thêm \"Bàn Chế Tạo\" hoặc 1 Phép Khối từ bộ lên tay. Nếu bạn điều khiển \"Tôi Chơi Minecraft Trong Elden Ring\" (ACN7): lá này +500 ATK.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "spell",
+                "anyOf": [
+                  {
+                    "id": "ban-che-tao"
+                  },
+                  {
+                    "tag": "khoi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "kind": "monster",
+                  "side": "self",
+                  "zone": "mmz",
+                  "id": "toi-choi-minecraft-trong-elden-ring",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chicken-jockey",
+    "name": "Chicken Jockey!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Khối từ 2 sao trở xuống từ tay (\"zombie bé cưỡi gà\"). Khi lá này tuyên bố tấn công: đối thủ không thể kích hoạt Bẫy tới hết Damage Step (\"cả rạp đứng dậy hô\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "side": "self",
+                "zone": "hand",
+                "tag": "khoi",
+                "levelMax": 2
+              }
+            },
+            "position": "atk",
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "attackPreventsOpponentTraps"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "da-lua-va-thep",
+    "name": "Đá Lửa Và Thép!",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Phá 1 Phép/Bẫy úp trên sân (\"đốt\"). Nếu bạn điều khiển \"Tôi… Là Steve\": gây thêm 300 sát thương cho đối thủ.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": false
+              }
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 300,
+            "requiresPreviousEvent": "destroyed",
+            "condition": {
+              "control": {
+                "filter": {
+                  "kind": "monster",
+                  "side": "self",
+                  "zone": "mmz",
+                  "tag": "khoi",
+                  "id": "toi-la-steve"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiiiii",
+    "name": "Xìiiii…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 600,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "(1 lần/lượt) Có thể phá lá này (\"nổ\"): phá 1 quái của đối thủ ở cùng cột hoặc cột kề bên, rồi mỗi người chơi nhận 500 sát thương. Nếu \"Ôi Không…\" (CP48) ở trong mộ bạn: không ai nhận sát thương.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "columnsFromSource": 1
+              }
+            },
+            "requiresPreviousEvent": "destroyed"
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "both",
+            "requiresPreviousEvent": "destroyed",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "gy",
+                "id": "oi-khong"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "dung-nhin-vao-mat-enderman",
+    "name": "Đừng Nhìn Vào Mắt Enderman",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2000,
+    "def": 1000,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "(1 lần/lượt, chọn 1) Khi quái của đối thủ tuyên bố tấn công lá này: trả quái đó về tay (\"dịch chuyển đi\"); hoặc trả 1 Phép/Bẫy ngửa của đối thủ về tay (\"nhặt khối\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "attacker"
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "enderman",
+        "timing": "when",
+        "optional": true
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "enderman"
+      }
+    ]
+  },
+  {
+    "id": "hum-dan-lang",
+    "name": "Hừm. (Dân Làng)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 800,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "(1 lần/lượt) Bỏ 2 Khoáng: thêm 1 lá Khối từ bộ lên tay (\"đổi ngọc lục bảo\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "khoi"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            },
+            "counter": "khoang",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kim-cuong",
+    "name": "KIM CƯƠNG!!",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Đào 2. Nếu \"Bàn Chế Tạo\" có từ 6 Khoáng trở lên: bốc 1 lá.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            },
+            "counter": "khoang",
+            "count": 2
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "minCounters": {
+                "name": "khoang",
+                "min": 6,
+                "filter": {
+                  "side": "self",
+                  "zone": "field",
+                  "faceUp": true,
+                  "id": "ban-che-tao"
+                }
+              }
+            }
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "faceUp": true,
+              "id": "ban-che-tao"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ban-che-tao",
+    "name": "Bàn Chế Tạo",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Giữ Khoáng (tối đa 10). (1 lần/lượt) Dung hợp 1 quái Fusion Khối từ Extra Deck, dùng nguyên liệu từ tay hoặc sân của bạn; có thể bỏ 3 Khoáng thay cho 1 nguyên liệu. (1 lần/lượt) Bỏ 1 Khoáng: triệu hồi 1 Token \"Khối Đất\".",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "materialZones": [
+                "hand",
+                "mmz",
+                "emz"
+              ],
+              "filter": {
+                "tag": "khoi"
+              },
+              "counterAsMaterial": {
+                "name": "khoang",
+                "count": 3,
+                "filter": {
+                  "side": "self",
+                  "zone": "field",
+                  "faceUp": true,
+                  "id": "ban-che-tao"
+                }
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-khoi-dat",
+              "name": "Khối Đất",
+              "level": 1,
+              "atk": 0,
+              "def": 800,
+              "attribute": "earth",
+              "race": "Khối",
+              "tags": [
+                "khoi"
+              ],
+              "cannotBeLinkMaterial": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ]
+            },
+            "count": 1,
+            "position": "def"
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            },
+            "counter": "khoang",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "counterCaps": {
+      "khoang": 10
+    }
+  },
+  {
+    "id": "ga-dung-nham",
+    "name": "Gà Dung Nham",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 400,
+    "attribute": "fire",
+    "race": "Khối",
+    "text": "Khi được triệu hồi: gây 300 sát thương cho đối thủ. Lá này có thể dùng làm nguyên liệu Dung hợp thay cho 1 quái Lửa.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          }
+        ]
+      }
+    ],
+    "fusionSubstituteForAttribute": "fire"
+  },
+  {
+    "id": "nha-dat-cua-noob",
+    "name": "Nhà Đất Của Noob",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "(1 lần/lượt) Triệu hồi 1 Token \"Khối Đất\" (\"nhà xấu nhưng chắc\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-khoi-dat",
+              "name": "Khối Đất",
+              "level": 1,
+              "atk": 0,
+              "def": 800,
+              "attribute": "earth",
+              "race": "Khối",
+              "tags": [
+                "khoi"
+              ],
+              "cannotBeLinkMaterial": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ]
+            },
+            "count": 1,
+            "position": "def"
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "toc-thit-xong-khoi",
+    "name": "Tóc Thịt Xông Khói",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 600,
+    "attribute": "light",
+    "race": "Khối",
+    "text": "[Hồi sinh]. Khi được triệu hồi: triệu hồi 1 Token \"Khối Đất\" (\"người chơi mới ra mắt\").",
+    "tags": [
+      "khoi",
+      "roblox"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "scheduleRevival",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "gy"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "revive": true
+          }
+        ],
+        "from": "gy",
+        "condition": {
+          "revivalDue": true
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-khoi-dat",
+              "name": "Khối Đất",
+              "level": 1,
+              "atk": 0,
+              "def": 800,
+              "attribute": "earth",
+              "race": "Khối",
+              "tags": [
+                "khoi"
+              ],
+              "cannotBeLinkMaterial": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ]
+            },
+            "count": 1,
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grow-a-garden",
+    "name": "Grow a Garden",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Ở mỗi Standby Phase của bạn: đặt 1 Hạt Giống lên lá này. Bỏ 3 Hạt Giống: hồi 1000 LP và bốc 1 lá (\"thu hoạch\").",
+    "tags": [
+      "khoi",
+      "roblox"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "hat-giong",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "hat-giong",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "admin-abuse",
+    "name": "Admin Abuse",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Tới hết lượt: quái Roblox của bạn +500 ATK, và đối thủ không thể kích hoạt Bẫy. Mỗi trận chỉ kích hoạt được 1 lá có tên này.",
+    "tags": [
+      "khoi",
+      "roblox"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "side": "self",
+                "zone": "mmz",
+                "tag": "roblox",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "blockTraps",
+            "side": "opponent"
+          }
+        ],
+        "oncePerDuel": true
+      }
+    ]
+  },
+  {
+    "id": "golem-sat",
+    "name": "Golem Sắt",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2200,
+    "def": 2200,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "3 quái Khối (được dùng Token). Quái khác của bạn không bị phá bởi chiến đấu khi lá này ở thế công (\"bảo vệ dân làng\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "side": "self",
+            "zone": "mmz",
+            "notSelf": true
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "side": "self",
+              "zone": "mmz",
+              "tag": "khoi",
+              "self": true,
+              "position": "atk"
+            },
+            "min": 1
+          }
+        }
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "count": 3,
+        "filter": {
+          "tag": "khoi"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wither",
+    "name": "Wither",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 10,
+    "atk": 3200,
+    "def": 2800,
+    "attribute": "dark",
+    "race": "Khối",
+    "text": "4 quái Khối, trong đó có ít nhất 1 quái Bóng tối hoặc Lửa; không dùng được Token, \"Noob Vàng\" hay Khoáng để thay nguyên liệu. Khi được Dung hợp: phá mọi quái khác trên sân (\"nổ khi sinh ra\"). Lá này không bị phá bởi hiệu ứng Phép.",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "zone": "mmz",
+                "notSelf": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedBySpells"
+        ]
+      }
+    ],
+    "cannotUseFusionCounters": true,
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "khoi",
+          "token": false,
+          "notId": "noob-vang",
+          "anyOf": [
+            {
+              "attribute": "dark"
+            },
+            {
+              "attribute": "fire"
+            }
+          ]
+        }
+      },
+      {
+        "count": 3,
+        "filter": {
+          "tag": "khoi",
+          "token": false,
+          "notId": "noob-vang"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nguoi-tuyet",
+    "name": "Người Tuyết",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "2 Token \"Khối Đất\". (1 lần/lượt) 1 quái của đối thủ −500 ATK tới hết lượt (\"ném cầu tuyết\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": -500,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "count": 2,
+        "filter": {
+          "id": "token-khoi-dat",
+          "token": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "rong-ender",
+    "name": "Rồng Ender",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 8,
+    "atk": 3000,
+    "def": 2500,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "\"Tôi… Là Steve\" + 2 quái Khối. Khi được Dung hợp: Đào 3. Khi lá này bị phá: bốc 2 lá (\"trứng rồng, cuộn credits\").",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            },
+            "counter": "khoang",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "from": "gy"
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "toi-la-steve"
+      },
+      {
+        "count": 2,
+        "filter": {
+          "tag": "khoi"
+        }
+      }
+    ]
+  },
+  {
+    "id": "server-47-trieu-nguoi",
+    "name": "Server 47 Triệu Người",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1500,
+    "attribute": "light",
+    "race": "Khối",
+    "text": "2 quái Roblox. Quái Roblox ở ô lá này trỏ tới không thể bị chọn làm mục tiêu tấn công khi bạn còn quái khác. (1 lần/lượt) Khi quái Roblox của bạn được [Hồi sinh]: ATK của nó trở về chỉ số gốc.",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "khoi",
+      "roblox"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "side": "self",
+            "zone": "mmz",
+            "tag": "roblox",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "side": "self",
+              "zone": "mmz"
+            },
+            "min": 2
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "revived",
+          "card": {
+            "kind": "monster",
+            "side": "self",
+            "zone": "mmz",
+            "tag": "roblox",
+            "faceUp": true
+          },
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "amount": {
+              "per": "printedTargetAtk",
+              "value": 1
+            },
+            "target": {
+              "select": "eventCard"
+            },
+            "base": true
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "roblox"
+      }
+    }
+  }
+]

@@ -10,4 +10,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'naruto', name: 'Naruto', tag: 'naruto' },
   { id: 'ai-tech', name: 'AI & Công Nghệ', tag: 'ai-tech' },
   { id: 'cs', name: 'CS', tag: 'cs' },
+  { id: 'khoi', name: 'Minecraft & Roblox', tag: 'khoi' },
 ];

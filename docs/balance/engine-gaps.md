@@ -357,3 +357,20 @@ Ghibli cào hai lần, Tác Phẩm cào một lần và Mô hình được gọi
 | CS20 Fnatic Manager Here, Please Delete This | So hai mục tiêu cùng lúc và trao bảo vệ đúng quái có ATK cao hơn, kèm xử lý ATK hoà. |
 
 Tiền nằm trên Dust 2 và quái Link CS, trần 10 trên toàn sân. Global Elite vẫn có thể Triệu hồi Hiến tế theo thủ tục thường khi đủ điều kiện. VAC Ban chỉ phản hồi lần kích hoạt thứ ba theo chữ hiệu ứng.
+
+
+### 27 · Khối · Minecraft & Roblox (18/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| MC4 Đây Là… Nether | Hẹn trả quái ở Standby kế tiếp của chính người dùng và Đào khi đúng lá đó trở về. |
+| MC5 Xô Nước… THẢ! | Đưa sát thương của đúng đòn đang tính về 0 trước khi trừ LP. |
+| MC7 Đã Xoá Herobrine | Triệu hồi đặc biệt không qua Chain từ tay và cấm Triệu hồi Thường cho riêng lá này. |
+| MC10 Đừng Bao Giờ Đào Thẳng Xuống | Lật lá đầu bộ, trừ LP theo loại lá rồi đưa chính lá đó xuống đáy. |
+| MC15 Vật Tổ Bất Tử | Dùng Phép Trang bị thay cho lần phá đầu tiên của quái được trang bị và hồi LP sau thay thế. |
+| MC16 Oof | Đếm từng quái bị phá trong một bước chiến đấu và gây mất LP cho đúng chủ của từng lá. |
+| MC17 Noob Vàng | Dùng một bản Noob như hai nguyên liệu Dung hợp khác nhau trong cùng tổ hợp. |
+| MC20 Trộm Brainrot Về Căn Cứ | Cấm mọi cách tế và dùng quái bị cướp làm nguyên liệu, đồng thời cho chọn cả hai nhánh khi đủ điều kiện. |
+| MC22 Obby | Hỏi đối thủ trả LP ở cửa sổ tấn công, nếu họ từ chối thì vô hiệu đúng đòn đó. |
+
+Bàn Chế Tạo giữ tối đa 10 Khoáng. Tổ hợp Dung hợp có thể dùng ít hơn một lá nếu trả 3 Khoáng. Wither cần đủ bốn quái thực, có Lửa hoặc Bóng tối, và loại Token cùng Noob Vàng. Gà Dung Nham mang Lửa theo dòng combo đã ghi.
