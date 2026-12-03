@@ -1,8 +1,9 @@
 import { CARD_DB, DECKS } from '../../src/game/decks';
 import { legalActions } from '../../src/engine/legal';
+import { hasStatic } from '../../src/engine/continuous';
 import type { GameState } from '../../src/engine/types';
 import { scenario, uid } from '../helpers/scenario';
-import { act, pass, pick } from '../rules/_util';
+import { act, pass, passAll, pick } from '../rules/_util';
 
 /** Bỏ qua phản hồi, hoặc chọn cả thứ tự trigger bắt buộc đã được xếp. */
 function finish(s: GameState): GameState {
@@ -56,4 +57,23 @@ test('Hộp Các-tông giữ mèo đến End Phase, rồi lượt sau vẫn dùn
   s = finish(act(s, 0, summon));
   expect(s.cards[synchro].properlySummoned).toBe(true);
   expect(s.cards[synchro].summonMaterials).toContain(cat);
+});
+
+test('Sinh Viên gọi Thủ Khoa bằng Đi Học Hộ và bốn Tín chỉ ở Giảng Đường', () => {
+  const sample = DECKS.find(d => d.id === 'sinh-vien')!;
+  expect(sample.list.main).toEqual(expect.arrayContaining(['bao-ve-do-an', 'thu-khoa', 'di-hoc-ho', 'giang-duong']));
+  let s = scenario({ db: Object.values(CARD_DB), p0: {
+    field: 'giang-duong', hand: ['bao-ve-do-an', 'thu-khoa', 'di-hoc-ho'],
+  } });
+  const [spell, student, helper] = s.players[0].hand;
+  const campus = uid(s, 0, 'field');
+  s.cards[campus].namedCounters = { 'tin-chi': 4 };
+  s = passAll(act(s, 0, { type: 'activate', uid: spell, effectIndex: 0 }));
+  expect(s.prompt?.kind).toBe('ritualMonster');
+  s = pick(s, 0, student);
+  s = pick(s, 0, helper);
+  s = finish(pick(s, 0, 0));
+  expect(s.cards[student].summonMaterials).toEqual([helper]);
+  expect(s.cards[campus].namedCounters?.['tin-chi']).toBe(1);
+  expect(hasStatic(s, student, 'unaffectedByOpponent')).toBe(true);
 });

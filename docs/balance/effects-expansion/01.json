@@ -1578,5 +1578,970 @@
     "destructionCounter": {
       "name": "mang"
     }
+  },
+  {
+    "id": "tan-sinh-vien",
+    "name": "Tân Sinh Viên",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 2,
+    "atk": 600,
+    "def": 400,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi thường: thêm 1 \"Giảng Đường\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "giang-duong"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sinh-vien-cay-dem",
+    "name": "Sinh Viên Cày Đêm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Ở End Phase của bạn: đặt 1 Tín chỉ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoc-den-khi-tan-da",
+    "name": "Học Đến Khi Tan Đá",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi: đặt 2 Tín chỉ. Lượt này lá này không thể tấn công.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 2
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "cannotAttack",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-hoc-ho",
+    "name": "Đi Học Hộ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi bị tế để gọi quái Nghi lễ Sinh Viên, lá này được tính là 4 sao.",
+    "effects": [],
+    "ritualTributeValue": {
+      "level": 4,
+      "filter": {
+        "tag": "sinh-vien"
+      }
+    }
+  },
+  {
+    "id": "hoc-lech-tu",
+    "name": "Học Lệch Tủ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi bị phá: thêm 1 Phép Nghi lễ Sinh Viên từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "subtype": "ritual",
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoc-nhom-toan-buon-chuyen",
+    "name": "Học Nhóm Toàn Buôn Chuyện",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100,
+    "tags": [
+      "sinh-vien",
+      "hoi-ae"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái Sinh Viên hoặc Hội AE 3 sao từ tay. Liên kết Sinh Viên × Hội AE (cùng gọi được Xyz hạng 3).",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "levelMin": 3,
+                "levelMax": 3,
+                "anyOf": [
+                  {
+                    "tag": "hoi-ae"
+                  },
+                  {
+                    "tag": "sinh-vien"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "giang-duong",
+    "name": "Giảng Đường",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "1 lần/lượt: khi bạn triệu hồi quái Sinh Viên, đặt 1 Tín chỉ lên lá này. Khi gọi quái Nghi lễ Sinh Viên, bạn có thể bỏ Tín chỉ trên sân thay vật tế: mỗi Tín chỉ tính là 1 sao.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "by": "self",
+          "card": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "sinh-vien"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bao-ve-do-an",
+    "name": "Bảo Vệ Đồ Án",
+    "kind": "spell",
+    "subtype": "ritual",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Gọi 1 quái Nghi lễ Sinh Viên bằng cách tế quái từ tay hoặc sân, hoặc bỏ Tín chỉ, sao cho tổng sao bằng hoặc lớn hơn sao của quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "ritual": {
+              "levelMode": "atLeast",
+              "filter": {
+                "tag": "sinh-vien"
+              },
+              "credits": {
+                "name": "tin-chi",
+                "filter": {
+                  "zone": [
+                    "mmz",
+                    "stz",
+                    "field"
+                  ],
+                  "side": "self",
+                  "faceUp": true,
+                  "anyOf": [
+                    {
+                      "tag": "sinh-vien"
+                    },
+                    {
+                      "id": "giang-duong"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nop-bai-luc-23-59",
+    "name": "Nộp Bài Lúc 23:59",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Chỉ dùng ở End Phase của đối thủ: gọi 1 quái Nghi lễ Sinh Viên từ 6 sao trở xuống. Chỉ được bỏ Tín chỉ, không được tế quái. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Bộ bài chỉ được có tối đa 2 bản lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "condition": {
+          "turnPlayer": "opponent",
+          "phase": "end"
+        },
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "ritual": {
+              "levelMode": "atLeast",
+              "filter": {
+                "tag": "sinh-vien",
+                "levelMax": 6
+              },
+              "credits": {
+                "name": "tin-chi",
+                "filter": {
+                  "zone": [
+                    "mmz",
+                    "stz",
+                    "field"
+                  ],
+                  "side": "self",
+                  "faceUp": true,
+                  "anyOf": [
+                    {
+                      "tag": "sinh-vien"
+                    },
+                    {
+                      "id": "giang-duong"
+                    }
+                  ]
+                }
+              },
+              "tributeZones": []
+            }
+          }
+        ]
+      }
+    ],
+    "limit": 2
+  },
+  {
+    "id": "hoc-lai",
+    "name": "Học Lại",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Bỏ 2 Tín chỉ (chi phí): thêm 1 quái Sinh Viên từ mộ lên tay, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "tin-chi",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phao-thi",
+    "name": "Phao Thi",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Quái được trang bị +800 ATK. Khi đối thủ kích hoạt Bẫy: phá lá này (\"bị bắt\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 800,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "co-oi-em-om",
+    "name": "Cô Ơi Em Ốm",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi quái Sinh Viên bị chọn làm mục tiêu tấn công: vô hiệu đòn tấn công, rồi đặt 1 Tín chỉ.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": {
+            "tag": "sinh-vien"
+          }
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "count": 1,
+            "requiresPreviousEvent": "attackNegated"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tach-mon",
+    "name": "Tạch Môn",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi quái Sinh Viên của bạn bị phá: triệu hồi đặc biệt 1 quái Sinh Viên từ 4 sao trở xuống từ bộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "tag": "sinh-vien",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "sinh-vien",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thu-khoa",
+    "name": "Thủ Khoa",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 8,
+    "atk": 3000,
+    "def": 2500,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Gọi bằng một Phép Nghi lễ Sinh Viên. Ở lượt lá này được gọi bằng Nghi lễ, lá này không bị ảnh hưởng bởi hiệu ứng của đối thủ. 1 lần/lượt, bỏ 3 Tín chỉ (chi phí): phá 1 lá.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByOpponent"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "sinh-vien",
+              "self": true,
+              "ritualSummonedThisTurn": true
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "tin-chi",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "any"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "bao-ve-do-an",
+    "ritualAlternativeSpells": [
+      "nop-bai-luc-23-59"
+    ]
+  },
+  {
+    "id": "do-an-10-diem",
+    "name": "Đồ Án 10 Điểm",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được gọi bằng Nghi lễ: đặt Tín chỉ bằng số quái đã tế. Đối thủ không thể chọn quái Sinh Viên khác làm mục tiêu tấn công.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "amount": {
+              "per": "summonMaterials",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "sinh-vien",
+            "notSelf": true
+          }
+        }
+      }
+    ],
+    "ritualSpell": "bao-ve-do-an",
+    "ritualAlternativeSpells": [
+      "nop-bai-luc-23-59"
+    ]
+  },
+  {
+    "id": "thac-si-chay-bai-bao",
+    "name": "Thạc Sĩ Chạy Bài Báo",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 7,
+    "atk": 2600,
+    "def": 2300,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Nhanh (1 lần/lượt): bỏ 2 Tín chỉ để vô hiệu 1 Phép hoặc Bẫy đối thủ vừa kích hoạt.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "tin-chi",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "anyOf": [
+              {
+                "kind": "spell"
+              },
+              {
+                "kind": "trap"
+              }
+            ]
+          },
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "bao-ve-do-an",
+    "ritualAlternativeSpells": [
+      "nop-bai-luc-23-59"
+    ]
+  },
+  {
+    "id": "sinh-vien-nam-cuoi",
+    "name": "Sinh Viên Năm Cuối",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 4,
+    "atk": 1800,
+    "def": 1800,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Có thể gọi lá này chỉ bằng cách bỏ Tín chỉ. Khi được gọi bằng Nghi lễ: thêm 1 Phép Nghi lễ Sinh Viên từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "subtype": "ritual",
+                "tag": "sinh-vien"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "bao-ve-do-an",
+    "ritualAlternativeSpells": [
+      "nop-bai-luc-23-59"
+    ],
+    "ritualCreditsOnly": true
+  },
+  {
+    "id": "hoi-dong-cham-thi",
+    "name": "Hội Đồng Chấm Thi",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "atk": 2300,
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "2+ quái, có ít nhất 1 quái Sinh Viên. Khi được triệu hồi Link: đặt Tín chỉ bằng số nguyên liệu Sinh Viên đã dùng. Quái Nghi lễ ở ô mũi tên chỉ tới không bị phá bởi chiến đấu.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "tag": "sinh-vien"
+                  },
+                  {
+                    "id": "giang-duong"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "tin-chi",
+            "amount": {
+              "per": "summonMaterials",
+              "value": 1,
+              "filter": {
+                "tag": "sinh-vien"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "any",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "monsterType": "ritual",
+            "pointedToBySource": true
+          }
+        }
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "include": {
+        "tag": "sinh-vien"
+      }
+    }
   }
 ]

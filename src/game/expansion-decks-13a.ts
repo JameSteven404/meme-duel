@@ -2,4 +2,5 @@
 export const EXPANSION_DECKS_13A = [
   { id: 'brainrot', name: 'Brainrot', tag: 'brainrot' },
   { id: 'meo', name: 'Mèo Meme', tag: 'meo' },
+  { id: 'sinh-vien', name: 'Sinh Viên', tag: 'sinh-vien' },
 ];
