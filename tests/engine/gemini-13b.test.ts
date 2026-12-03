@@ -48,6 +48,14 @@ test('hiệu ứng bật Gemini mà không tiêu lượt Triệu hồi thường
   expect(s.players[0].normalSummonUsed).toBe(false);
 });
 
+test('bộ bài có thể khai báo Gemini là quái Thường cả trên tay', () => {
+  const variant: CardDef = { ...gemini, geminiNormalInHand: true };
+  const s = scenario({ db: [variant], p0: { hand: [variant.id] } });
+  const card = uid(s, 0, 'hand');
+  expect(matches(s, 0, card, { monsterType: 'normal' })).toBe(true);
+  expect(matches(s, 0, card, { monsterType: 'effect' })).toBe(false);
+});
+
 test('hiệu ứng tạm coi quái đang live là Thường rồi khôi phục hiệu ứng sau hạn', () => {
   const spell: CardDef = { id: 'offline', name: 'Offline', kind: 'spell', subtype: 'normal', tags: [], effects: [{
     type: 'activate', target: { select: 'chosen', filter: { zone: 'mmz', side: 'opponent', live: true } },

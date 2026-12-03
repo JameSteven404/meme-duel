@@ -14,6 +14,8 @@ export type LinkArrow = 'topLeft' | 'top' | 'topRight' | 'left' | 'right' | 'bot
 export interface CardDef {
   /** Gemini được triệu hồi thường lần nữa để bật hiệu ứng. */
   gemini?: true;
+  /** Quy tắc riêng của bộ bài: Gemini cũng được coi là quái Thường trên tay. */
+  geminiNormalInHand?: true;
   /** Lá có trạng thái live liên tục khi ngửa trên sân. */
   alwaysLive?: true;
   id: string;

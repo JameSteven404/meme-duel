@@ -172,6 +172,8 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     err('materialCountAs', 'phải là số nguyên ≥ 1');
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
+  if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
+    err('geminiNormalInHand', 'chỉ nhận true cho Gemini');
   if (c.alwaysLive !== undefined && (c.alwaysLive !== true || c.kind !== 'monster' || c.gemini))
     err('alwaysLive', 'cần true và quái không phải Gemini');
   if (c.synchroMaterials !== undefined) {

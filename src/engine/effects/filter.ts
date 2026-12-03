@@ -68,7 +68,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   }
   if (f.monsterType !== undefined || f.notMonsterType !== undefined) {
     const offline = (c.normalUntilTurn ?? -1) >= s.turn
-      || (d.gemini && (c.zone === 'mmz' || c.zone === 'emz' || c.zone === 'gy') && !isLive(s, uid));
+      || (d.gemini && (c.zone === 'mmz' || c.zone === 'emz' || c.zone === 'gy'
+        || (c.zone === 'hand' && d.geminiNormalInHand)) && !isLive(s, uid));
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
       ? !offline && (d.effects.length > 0 || d.tunerFor)
