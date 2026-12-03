@@ -1,6 +1,8 @@
 import type { CardDef } from '../../src/cards/schema';
 import { validateCard } from '../../src/cards/validate';
 import { canActivate } from '../../src/engine/activate';
+import { applyAction } from '../../src/engine/apply';
+import { legalActions } from '../../src/engine/legal';
 import { CARDS } from '../fixtures/cards';
 import { scenario, uid } from '../helpers/scenario';
 
@@ -24,6 +26,24 @@ test('validator chấp nhận from là một vùng hoặc mảng vùng, từ ch�
 test('hiệu ứng from: hand kích hoạt được khi lá ở trên tay', () => {
   const s = scenario({ db, phase: 'main1', p0: { hand: ['test-hand-quick'] } });
   expect(canActivate(s, 0, uid(s, 0, 'hand', 0), 0)).toBe(true);
+});
+
+// B-13: seed 120002 (The Early Adopter), seed 120008 (Plot twist, STZ đầy).
+test.each([0, 5])('hiệu ứng quái trên tay giữ lá ở tay cho đến khi resolve (%i ô Phép/Bẫy đã dùng)', occupied => {
+  const stz = Array.from({ length: occupied }, () => ({ id: 'khau-nghiep', set: true }));
+  const s = scenario({ db, p0: { hand: ['test-hand-quick'], stz } });
+  const monster = uid(s, 0, 'hand');
+  const activate = { type: 'activate', uid: monster, effectIndex: 0 } as const;
+  expect(legalActions(s, 0)).toContainEqual(activate);
+  const activated = applyAction(s, 0, activate);
+  expect(activated.events).toContainEqual(expect.objectContaining({ type: 'activateMonsterEffect', card: monster, from: 'hand' }));
+  expect(activated.state.cards[monster].zone).toBe('hand');
+  expect(activated.state.players[0].stz).toEqual(s.players[0].stz);
+
+  const replied = applyAction(activated.state, 1, { type: 'pass' }).state;
+  const resolved = applyAction(replied, 0, { type: 'pass' });
+  expect(resolved.state.cards[monster].zone).toBe('mmz');
+  expect(resolved.events).toContainEqual({ type: 'specialSummoned', player: 0, card: monster, from: 'hand' });
 });
 
 test('hiệu ứng from: hand KHÔNG kích hoạt được khi lá đã ở trên sân (không lặp vô hạn)', () => {

@@ -167,8 +167,10 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   s.passes = 0; // kích hoạt mới thì đếm pass liên tiếp lại từ đầu
 
   const events: GameEvent[] = [];
-  if (from === 'hand') events.push(...moveCard(s, uid, def.subtype === 'field' ? 'field' : 'stz', { faceUp: true }));
-  else if (def.kind !== 'monster') c.faceUp = true;
+  if (def.kind !== 'monster') {
+    if (from === 'hand') events.push(...moveCard(s, uid, def.subtype === 'field' ? 'field' : 'stz', { faceUp: true }));
+    else c.faceUp = true;
+  }
   const pl = s.players[p];
   pl.activationsThisTurn++;
   if (eff.oncePerTurn) pl.usedOnce.push(`${def.id}:${effectIndex}`);
