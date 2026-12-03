@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="./assets/duel-mark.svg">
+  <title>Xây bộ · Meme Duel v2</title>
+  <link rel="license" href="./fonts/inter-OFL.txt">
+  <link rel="license" href="./fonts/space-OFL.txt">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Tới nội dung</a>
+  <header class="masthead">
+    <div class="page-shell masthead-inner">
+      <a class="brand" href="./index.html" aria-label="Meme Duel, trang chủ">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-word">Meme <b>Duel</b></span>
+      </a>
+      <nav class="navigation" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./duel.html">Sân đấu</a>
+        <a href="./card.html">Lá bài</a>
+        <a href="./deck.html" aria-current="page">Xây bộ</a>
+        <a href="./pack.html">Mở pack</a>
+      </nav>
+      <span class="context">Nguyên mẫu v2</span>
+    </div>
+  </header>
+  <main class="page-shell site-main" id="main">
+    <div class="page-heading">
+      <h1>Xây bộ</h1>
+      <p class="muted">Ai Hỏi · Bộ mẫu thiên về Link và vô hiệu hiệu ứng đối thủ.</p>
+    </div>
+    <div class="deck-layout">
+      <div>
+        <section class="deck-section panel" aria-labelledby="main-deck">
+          <div class="deck-heading">
+            <h2 id="main-deck">Main Deck</h2>
+            <span class="numeric">40 lá · 14 tên</span>
+          </div>
+          <fieldset class="deck-filters">
+            <legend>Lọc theo loại</legend>
+            <input type="radio" id="all-cards" name="card-type" checked><label for="all-cards">Tất cả</label>
+            <input type="radio" id="only-monsters" name="card-type"><label for="only-monsters">Quái</label>
+            <input type="radio" id="only-spells" name="card-type"><label for="only-spells">Phép</label>
+            <input type="radio" id="only-traps" name="card-type"><label for="only-traps">Bẫy</label>
+          </fieldset>
+          <ul class="deck-grid" aria-label="Lá Main Deck">
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Ai hỏi?</b><span class="arc-card-mark" aria-hidden="true">4★</span></div>
+                <img class="arc-card-art" src="/cards/ai-hoi.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Seen không rep</b><span class="arc-card-mark" aria-hidden="true">3★</span></div>
+                <img class="arc-card-art" src="/cards/seen-khong-rep.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <a class="arc-card" href="./card.html">
+                <div class="arc-card-head"><b>Bộ trưởng trả lời?</b><span class="arc-card-mark" aria-hidden="true">6★</span></div>
+                <img class="arc-card-art" src="/cards/ai-hoi-bo-truong.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>2 bản</span></div>
+              </a>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Hỏi chấm</b><span class="arc-card-mark" aria-hidden="true">2★</span></div>
+                <img class="arc-card-art" src="/cards/hoi-cham.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Ủa alo?</b><span class="arc-card-mark" aria-hidden="true">4★</span></div>
+                <img class="arc-card-art" src="/cards/ua-alo.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Khum quan tâm</b><span class="arc-card-mark" aria-hidden="true">4★</span></div>
+                <img class="arc-card-art" src="/cards/khum-quan-tam.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Đang soạn tin…</b><span class="arc-card-mark" aria-hidden="true">1★</span></div>
+                <img class="arc-card-art" src="/cards/dang-soan-tin.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>2 bản</span></div>
+              </article>
+            </li>
+            <li class="is-monster">
+              <article class="arc-card">
+                <div class="arc-card-head"><b>Cạn lời</b><span class="arc-card-mark" aria-hidden="true">4★</span></div>
+                <img class="arc-card-art" src="/cards/can-loi.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-trap">
+              <article class="arc-card arc-card--trap">
+                <div class="arc-card-head"><b>Bơ đẹp</b></div>
+                <img class="arc-card-art" src="/cards/bo-dep.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-trap">
+              <article class="arc-card arc-card--trap">
+                <div class="arc-card-head"><b>Ai mượn?</b></div>
+                <img class="arc-card-art" src="/cards/ai-muon.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-trap">
+              <article class="arc-card arc-card--trap">
+                <div class="arc-card-head"><b>Tắt thông báo</b></div>
+                <img class="arc-card-art" src="/cards/tat-thong-bao.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-spell">
+              <article class="arc-card arc-card--spell">
+                <div class="arc-card-head"><b>Block</b></div>
+                <img class="arc-card-art" src="/cards/block.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-spell">
+              <article class="arc-card arc-card--spell">
+                <div class="arc-card-head"><b>Hóng biến</b></div>
+                <img class="arc-card-art" src="/cards/hong-bien.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+            <li class="is-spell">
+              <article class="arc-card arc-card--spell">
+                <div class="arc-card-head"><b>Phòng chat bị khoá</b></div>
+                <img class="arc-card-art" src="/cards/phong-chat-bi-khoa.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>3 bản</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+        <section class="deck-section panel" aria-labelledby="extra-deck">
+          <div class="deck-heading">
+            <h2 id="extra-deck">Extra Deck</h2>
+            <span class="numeric">3 / 15 lá</span>
+          </div>
+          <ul class="deck-grid">
+            <li>
+              <article class="arc-card arc-card--extra">
+                <div class="arc-card-head"><b>Seen 9 giờ trước</b></div>
+                <img class="arc-card-art" src="/cards/seen-9-gio-truoc.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>1 bản · Link-1</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="arc-card arc-card--extra">
+                <div class="arc-card-head"><b>Rep tin nhắn</b></div>
+                <img class="arc-card-art" src="/cards/rep-tin-nhan.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>1 bản · Link-2</span></div>
+              </article>
+            </li>
+            <li>
+              <article class="arc-card arc-card--extra">
+                <div class="arc-card-head"><b>Không Ai Hỏi</b></div>
+                <img class="arc-card-art" src="/cards/khong-ai-hoi.webp" alt="" width="840" height="840" decoding="async">
+                <div class="arc-card-foot"><span>1 bản · Link-3</span></div>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <aside class="deck-sidebar panel" aria-labelledby="deck-summary">
+        <h2 id="deck-summary">Thành phần</h2>
+        <dl class="numeric">
+          <div><dt>Quái</dt><dd>22</dd></div>
+          <div><dt>Phép</dt><dd>9</dd></div>
+          <div><dt>Bẫy</dt><dd>9</dd></div>
+          <div><dt>Link</dt><dd>3</dd></div>
+        </dl>
+        <a class="v2-button" href="./card.html">Xem lá mẫu <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>

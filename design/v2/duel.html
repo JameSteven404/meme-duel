@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="./assets/duel-mark.svg">
+  <title>Hố Ghim · Meme Duel v2</title>
+  <link rel="license" href="./fonts/inter-OFL.txt">
+  <link rel="license" href="./fonts/space-OFL.txt">
+  <link rel="stylesheet" href="./duel.css">
+</head>
+<body class="duel-page">
+  <a class="skip-link" href="#main">Tới nội dung</a>
+  <header class="masthead">
+    <div class="page-shell masthead-inner">
+      <a class="brand" href="./index.html" aria-label="Meme Duel, trang chủ">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-word">Meme <b>Duel</b></span>
+      </a>
+      <nav class="navigation" aria-label="Điều hướng chính">
+        <a href="./index.html">Trang chủ</a>
+        <a href="./duel.html" aria-current="page">Sân đấu</a>
+        <a href="./card.html">Lá bài</a>
+        <a href="./deck.html">Xây bộ</a>
+        <a href="./pack.html">Mở pack</a>
+      </nav>
+      <span class="context">Nguyên mẫu v2</span>
+    </div>
+  </header>
+  <main class="page-shell site-main" id="main">
+    <div class="page-heading duel-title">
+      <h1>Hố Ghim</h1>
+      <p>Ai Hỏi gặp Toang · Tình huống lượt 5</p>
+    </div>
+    <div class="arena-shell">
+      <section class="duel-table" aria-label="Bàn đấu">
+        <div class="player player--opponent">
+          <p><strong>Đối thủ</strong><small>Toang · 4 lá trên tay</small></p>
+          <div class="life"><span>LP</span> 4300</div>
+        </div>
+        <div class="battlefield">
+          <ul class="lane" aria-label="Phép và bẫy của đối thủ">
+            <li class="slot pile"><b>Bộ</b><span>32</span></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot card-back slot--target" aria-label="Lá úp hợp lệ"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                      <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+                    </svg></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot card-back slot--target" aria-label="Lá úp hợp lệ"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                      <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+                    </svg></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot pile"><b>Extra</b><span>8</span></li>
+          </ul>
+          <ul class="lane" aria-label="Quái của đối thủ">
+            <li class="slot pile"><b>Mộ</b><span>3</span></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot"><div class="field-card">
+              <img src="/cards/toang-roi.webp" alt="Toang rồi" width="840" height="840" decoding="async">
+              <span>800</span>
+            </div></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot slot--empty slot--opponent" aria-hidden="true"></li>
+            <li class="slot pile"><b>Loại</b><span>0</span></li>
+          </ul>
+          <ul class="lane lane--shared" aria-label="Hai ô quái Extra">
+            <li class="slot pile"><b>EX</b></li>
+            <li class="field-emblem" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+        </svg></li>
+            <li class="slot pile"><b>EX</b></li>
+          </ul>
+          <ul class="lane" aria-label="Quái của bạn">
+            <li class="slot pile"><b>Sân</b></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot"><div class="field-card">
+              <img src="/cards/seen-khong-rep.webp" alt="Seen không rep" width="840" height="840" decoding="async">
+              <span>1000</span>
+            </div></li>
+            <li class="slot"><div class="field-card field-card--selected">
+              <img src="/cards/ai-hoi.webp" alt="Ai hỏi?" width="840" height="840" decoding="async">
+              <span>1700</span>
+            </div></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot pile"><b>Mộ</b><span>2</span></li>
+          </ul>
+          <ul class="lane" aria-label="Phép và bẫy của bạn">
+            <li class="slot pile"><b>Extra</b><span>12</span></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot"><div class="field-card field-card--spell">
+              <img src="/cards/che-do-khong-lam-phien.webp" alt="Chế độ không làm phiền" width="840" height="840" decoding="async">
+              <span>Phép</span>
+            </div></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot card-back" aria-label="Lá úp"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                      <path d="M17 4H12L4 12v13h5V14l6-6h2M19 32h5l8-8V11h-5v11l-6 6h-2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                      <path d="m18 11 7 7-7 7-7-7 7-7Z" fill="currentColor"/>
+                    </svg></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot pile"><b>Bộ</b><span>30</span></li>
+          </ul>
+        </div>
+        <div class="player">
+          <p><strong>Bạn</strong><small>Ai Hỏi</small><span class="turn">· Lượt của bạn</span></p>
+          <div class="life"><span>LP</span> 6100</div>
+        </div>
+        <ol class="phase-list" aria-label="Pha hiện tại">
+          <li>Rút</li><li>Chờ</li><li aria-current="step">Chính 1</li><li>Chiến</li><li>Chính 2</li><li>Kết</li>
+        </ol>
+        <div class="hand-strip panel">
+          <p>Tay bài</p>
+          <ul class="hand-row" aria-label="5 lá trên tay">
+            <li><img src="/cards/hoi-cham.webp" alt="Hỏi chấm" width="840" height="840" decoding="async"></li>
+            <li><img src="/cards/toi-hoi.webp" alt="Tôi hỏi" width="840" height="840" decoding="async"></li>
+            <li><img src="/cards/bo-dep.webp" alt="Bơ đẹp" width="840" height="840" decoding="async"></li>
+            <li><img src="/cards/hong-bien.webp" alt="Hóng biến" width="840" height="840" decoding="async"></li>
+            <li><img src="/cards/ua-alo.webp" alt="Ủa alo?" width="840" height="840" decoding="async"></li>
+          </ul>
+          <button class="v2-button v2-button--primary" type="button" popovertarget="choose-target">Chọn mục tiêu <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m6-4h6m-3-3v6"/></svg></button>
+          <section class="preview-popover preview-popover--choice" id="choose-target" popover aria-labelledby="target-title">
+            <div class="popover-header">
+              <h2 id="target-title">Ai hỏi?</h2>
+              <button class="v2-button" type="button" popovertarget="choose-target" popovertargetaction="hide">Đóng</button>
+            </div>
+            <fieldset class="target-list">
+              <legend>Chọn 1 lá úp của đối thủ</legend>
+              <label><input autofocus type="radio" name="target" value="2"> Ô Phép/Bẫy số 2</label>
+              <label><input type="radio" name="target" value="4"> Ô Phép/Bẫy số 4</label>
+            </fieldset>
+          </section>
+        </div>
+      </section>
+      <aside class="inspector panel" aria-labelledby="inspector-title">
+        <p class="eyebrow">Lá đang chọn</p>
+        <h2 id="inspector-title">Ai hỏi?</h2>
+        <img src="/cards/ai-hoi.webp" alt="" width="840" height="840" decoding="async">
+        <p class="muted">Quái hiệu ứng · Cấp 4</p>
+        <p class="stats numeric"><span>ATK 1700</span><span>DEF 1000</span></p>
+        <p>Khi được triệu hồi, chọn 1 lá úp của đối thủ. Lá đó không thể kích hoạt cho tới hết lượt kế tiếp.</p>
+      </aside>
+      <aside class="battle-log panel" aria-labelledby="log-title">
+        <h2 id="log-title">Nhật ký</h2>
+        <ol>
+          <li><span>Lượt 5 · Chính 1</span><strong>Ai hỏi? chờ mục tiêu</strong><p>Bạn vừa triệu hồi thường lá “Ai hỏi?”.</p></li>
+          <li><span>Lượt 5 · Rút</span><p>Bạn rút 1 lá.</p></li>
+          <li><span>Lượt 4 · Kết</span><p>Đối thủ kết thúc lượt.</p></li>
+        </ol>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>

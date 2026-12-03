@@ -49,3 +49,22 @@ Hai bộ chữ có bản tiếng Việt và giấy phép SIL OFL 1.1. Các tệp
 - Phản hồi hover/focus 120 ms, mở lớp 200 ms, lộ lá 320 ms. Easing chung cubic-bezier(.2, .75, .3, 1). Với chế độ giảm chuyển động, thời lượng bằng 0. Tín hiệu có dạng và chữ để trạng thái vẫn rõ khi chuyển cảnh tắt.
 - Biểu tượng nét đơn trong viewBox 24 × 24, kích thước 20 và 24 px, hit area dùng token 44 px. Dấu hiệu nhận diện hai khung mở lồng quanh điểm ghim. Biểu tượng mang nghĩa có nhãn đi kèm.
 - Ảnh bài giữ tỉ lệ nguồn, cắt vào khung vuông khi phù hợp. Chỉ mở lớn các nguồn đủ 2× so với ô ảnh. Sân, biểu trưng và hình vỏ pack dùng vector tự vẽ. Họa tiết dừng tại lớp nền để nền của chữ và điều khiển vẫn dễ đo.
+
+## Kiểm nguyên mẫu trên Edge
+
+Edge 158.0.4370.45 mở bản build Pages ở 1920 × 1080, 1440 × 900, 1280 × 800 và 390 × 844 CSS px, với DPR 2 ở màn hình cảm ứng 390. Đã xem lại ảnh chụp của 5 màn chính, 2 trạng thái mở và 3 moodboard. Cả 8 trang còn co được ở 320 CSS px.
+
+| Màn hoặc trạng thái | Ảnh theo chiều rộng |
+| --- | --- |
+| Trang chủ | [1920](../../design/shots/v2/index-1920.webp) · [1440](../../design/shots/v2/index-1440.webp) · [1280](../../design/shots/v2/index-1280.webp) · [390](../../design/shots/v2/index-390.webp) |
+| Sân Hố Ghim | [1920](../../design/shots/v2/duel-1920.webp) · [1440](../../design/shots/v2/duel-1440.webp) · [1280](../../design/shots/v2/duel-1280.webp) · [390](../../design/shots/v2/duel-390.webp) |
+| Chọn mục tiêu | [1920](../../design/shots/v2/duel-target-1920.webp) · [1440](../../design/shots/v2/duel-target-1440.webp) · [1280](../../design/shots/v2/duel-target-1280.webp) · [390](../../design/shots/v2/duel-target-390.webp) |
+| Chi tiết lá | [1920](../../design/shots/v2/card-1920.webp) · [1440](../../design/shots/v2/card-1440.webp) · [1280](../../design/shots/v2/card-1280.webp) · [390](../../design/shots/v2/card-390.webp) |
+| Xây bộ | [1920](../../design/shots/v2/deck-1920.webp) · [1440](../../design/shots/v2/deck-1440.webp) · [1280](../../design/shots/v2/deck-1280.webp) · [390](../../design/shots/v2/deck-390.webp) |
+| Mở pack | [1920](../../design/shots/v2/pack-1920.webp) · [1440](../../design/shots/v2/pack-1440.webp) · [1280](../../design/shots/v2/pack-1280.webp) · [390](../../design/shots/v2/pack-390.webp) |
+| Kết quả pack | [1920](../../design/shots/v2/pack-opened-1920.webp) · [1440](../../design/shots/v2/pack-opened-1440.webp) · [1280](../../design/shots/v2/pack-opened-1280.webp) · [390](../../design/shots/v2/pack-opened-390.webp) |
+
+- Ở 390, cả 5 lá trên tay nằm cùng hàng từ y=646,3 đến 694,3. Ảnh lá trong từng hàng xây bộ canh nhau đến pixel đo ở cả bốn viewport.
+- Đã chọn ô Phép/Bẫy và đóng bằng Esc, lọc ra ba tên Phép rồi đặt lại 14 tên, mở pack tám lá, đọc tỉ lệ và đóng pack ở cả bốn viewport. Ở 390, nút Đóng vẫn thấy sau khi cuộn đến cuối pack. Đã kiểm Tab tới liên kết bỏ qua điều hướng và tiêu đề trong cây trợ năng.
+- Trong 40 trạng thái chụp có 0 tràn ngang toàn trang, 0 lỗi tải và 0 ngoại lệ JavaScript được ghi nhận. Ảnh lá nhỏ nhất theo tỷ lệ nguồn / kích thước vẽ trong mẫu đo đạt 2,14×. Ảnh chi tiết lớn là 840 × 840 cho ô 348 × 348 CSS px ở 1920, DPR 2. Chế độ giảm chuyển động đưa thời lượng chuyển cảnh về 0.
+- Năm màn dùng dữ liệu mẫu. Mốc 60 fps cho trận thật cần đo sau khi nối engine và bot.

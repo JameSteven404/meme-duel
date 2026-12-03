@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 540" fill="none">
+  <defs>
+    <linearGradient id="foil" x1="36" y1="80" x2="381" y2="434" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#516676"/><stop offset=".17" stop-color="#23403f"/>
+      <stop offset=".34" stop-color="#0d222e"/><stop offset=".59" stop-color="#1d4d47"/>
+      <stop offset=".76" stop-color="#10212c"/><stop offset="1" stop-color="#6f6589"/>
+    </linearGradient>
+    <linearGradient id="seal" x2="412" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#416d68"/><stop offset=".22" stop-color="#8bcdc2"/>
+      <stop offset=".42" stop-color="#284e53"/><stop offset=".71" stop-color="#5ec7aa"/>
+      <stop offset="1" stop-color="#5d577f"/>
+    </linearGradient>
+    <linearGradient id="etch" x1="0" y1="60" x2="361" y2="473" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b3ffe3"/><stop offset="1" stop-color="#b6a2fc"/>
+    </linearGradient>
+    <pattern id="ridges" width="8" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0v32" stroke="#111d2b" stroke-opacity=".42" stroke-width="2"/>
+      <path d="M2 0v32" stroke="#d2fdf3" stroke-opacity=".34"/>
+    </pattern>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#92e4cd" opacity=".24"/></pattern>
+  </defs>
+  <path d="M33 16h346l13 30-13 55 13 353-16 67H37l-16-67 12-353-12-55z" fill="url(#foil)" stroke="url(#etch)" stroke-width="2"/>
+  <path d="M33 16h346l13 30-11 20H32L21 46zm-8 454h362l-11 51H37z" fill="url(#seal)"/>
+  <path d="M33 16h346l13 30-11 20H32L21 46zm-8 454h362l-11 51H37z" fill="url(#ridges)"/>
+  <path d="M33 85h346l7 370H27z" fill="url(#dots)" opacity=".6"/>
+  <path d="M52 92h308v348H52z" stroke="url(#etch)" opacity=".44"/>
+  <path d="M55 124v-29h31m240 0h31v29M55 409v29h31m240 0h31v-29" stroke="url(#etch)" stroke-width="3"/>
+  <circle cx="206" cy="242" r="104" stroke="#a3f9dc" stroke-dasharray="2 7" opacity=".7"/>
+  <circle cx="206" cy="242" r="90" stroke="#a3f9dc" opacity=".42"/>
+  <path d="M195 166h-37l-33 35v78h24v-67l29-30h17m22 134h37l33-35v-78h-24v67l-29 30h-17" stroke="url(#etch)" stroke-width="4"/>
+  <path d="m206 202 40 40-40 40-40-40 40-40Z" fill="#b3ffe3" opacity=".89"/>
+  <path d="M18 143 395 62M18 163 395 82M14 438l382-80m-382 97 382-80" stroke="#a3e4d6" stroke-opacity=".12"/>
+</svg>

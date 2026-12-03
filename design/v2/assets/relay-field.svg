@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0v32" stroke="#65f4cd" stroke-opacity=".13"/>
+      <path d="M14 0h4M0 14v4" stroke="#65f4cd" stroke-opacity=".27"/>
+    </pattern>
+    <radialGradient id="pool">
+      <stop stop-color="#249d86" stop-opacity=".48"/>
+      <stop offset=".51" stop-color="#196584" stop-opacity=".31"/>
+      <stop offset="1" stop-color="#121829" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="under">
+      <stop stop-color="#54e7bc" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#54e7bc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="190" x2="870" y1="612" y2="109" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#59ffd0"/>
+      <stop offset=".55" stop-color="#2d6c82"/>
+      <stop offset="1" stop-color="#bca6ff"/>
+    </linearGradient>
+    <radialGradient id="mask">
+      <stop offset=".38" stop-color="#fff"/>
+      <stop offset=".91" stop-color="#000"/>
+    </radialGradient>
+    <mask id="fade"><rect width="1000" height="760" fill="url(#mask)"/></mask>
+  </defs>
+  <ellipse cx="510" cy="369" rx="455" ry="355" fill="url(#pool)"/>
+  <rect x="21" y="12" width="960" height="726" fill="url(#grid)" mask="url(#fade)"/>
+  <g stroke="url(#orbit)">
+    <circle cx="505" cy="374" r="288" stroke-width="1.2" opacity=".52"/>
+    <circle cx="505" cy="374" r="270" stroke-width="2" stroke-dasharray="1 9" opacity=".57"/>
+    <circle cx="505" cy="374" r="236" opacity=".65"/>
+    <path d="M221 335a288 288 0 0 1 191-233m375 299a288 288 0 0 1-180 246" stroke-width="3" stroke-linecap="round"/>
+    <path d="M274 374a231 231 0 0 1 148-216m295 306a231 231 0 0 1-186 139" stroke-width="2" opacity=".63"/>
+    <path d="m72 423 54-54h75l53-54m522 165 58-58h60l49-49M150 203h81l55-55m451 451 54-54h65l45-45" stroke-opacity=".52"/>
+    <path d="M505 89v567M216 373h580M291 160l428 428m0-428L291 588" opacity=".22"/>
+    <path d="M301 192h-23v30m454-30h23v30M301 563h-23v-30m454 30h23v-30" stroke-width="2" opacity=".72"/>
+  </g>
+  <ellipse cx="507" cy="587" rx="384" ry="124" fill="url(#under)"/>
+  <g stroke="#70f0ca">
+    <ellipse cx="505" cy="594" rx="325" ry="74" opacity=".35"/>
+    <ellipse cx="505" cy="594" rx="293" ry="55" opacity=".28"/>
+    <path d="M183 608c51 37 183 60 321 60 134 0 270-25 321-60" opacity=".66"/>
+    <path d="M212 185v18m-9-9h18M784 139v24m-12-12h24M895 324v16m-8-8h16M125 497v18m-9-9h18M828 641v18m-9-9h18" opacity=".69"/>
+  </g>
+  <g fill="#adfae4">
+    <circle cx="158" cy="271" r="2.5"/><circle cx="219" cy="570" r="1.5"/><circle cx="812" cy="250" r="2.5"/>
+    <circle cx="834" cy="419" r="3"/><circle cx="377" cy="94" r="2"/><circle cx="939" cy="508" r="1.6"/>
+    <path d="m133 348 5 5-5 5-5-5zm685-92 4 4-4 4-4-4zm-39 313 5 5-5 5-5-5z"/>
+  </g>
+</svg>
