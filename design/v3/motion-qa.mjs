@@ -55,7 +55,7 @@ try {
   assert.equal(await page.locator('[data-zone=you-monster-1] [data-card-id=cheems]').count(), 1);
   assert.equal(await page.locator('[data-zone=you-monster-5] [data-card-id=sau-bay]').count(), 1);
 
-  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await page.evaluate(() => { document.documentElement.style.fontSize = 'calc(2 * var(--md-font-size-body))'; });
   await opener.click();
   const lines = await page.locator('.motion-dialog-header').evaluate(header => {
     const range = document.createRange();

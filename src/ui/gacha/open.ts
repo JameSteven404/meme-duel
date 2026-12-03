@@ -1,3 +1,4 @@
+import { measuredLength, motionEase, motionTime, playOnDocument, themeColor } from '../../../design/tokens/runtime';
 import './open.css';
 import { renderCard, fitCards } from '../card';
 import type { GachaCard, Rarity } from './catalog';
@@ -35,19 +36,19 @@ function sparks(layer: HTMLElement, at: HTMLElement, colors: string[], n: number
     const p = document.createElement('i');
     p.className = 'go-spark';
     const size = 3 + Math.random() * 6;
-    p.style.cssText = `left:${x0}px;top:${y0}px;width:${size}px;height:${size * (Math.random() < 0.5 ? 1 : 2.4)}px;background:${colors[i % colors.length]}`;
+    p.style.cssText = `left:${measuredLength(x0)};top:${measuredLength(y0)};width:${measuredLength(size)};height:${measuredLength(size * (Math.random() < 0.5 ? 1 : 2.4))};background:${colors[i % colors.length]}`;
     layer.append(p);
     const a = Math.random() * Math.PI * 2;
     const d = spread * (0.4 + Math.random() * 0.8);
-    p.animate(
+    playOnDocument(p,
       [{ transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d + 40}px)) scale(.4) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
-      { duration: 700 + Math.random() * 600, easing: 'cubic-bezier(.1,.8,.3,1)', fill: 'forwards' },
+        { transform: `translate(calc(-50% + ${measuredLength(Math.cos(a) * d)}), calc(-50% + ${measuredLength(Math.sin(a) * d + 40)})) scale(.4) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+      { duration: motionTime('event'), easing: motionEase('enter'), fill: 'forwards' },
     ).finished.then(() => p.remove());
   }
 }
-const GOLD = ['#fff7d6', '#ffd36a', '#f0a92a', '#fff'];
-const RAINBOW = ['#ff4d6d', '#ffd166', '#06d6a0', '#4cc9f0', '#b5179e', '#fff'];
+const GOLD = [themeColor('text'), themeColor('warning'), themeColor('warning'), themeColor('text')];
+const RAINBOW = [themeColor('danger'), themeColor('warning'), themeColor('success'), themeColor('info'), themeColor('opponent'), themeColor('text')];
 
 export function renderBack(r: Rarity): HTMLElement {
   const el = document.createElement('div');
@@ -64,32 +65,32 @@ export function renderBack(r: Rarity): HTMLElement {
 export function playOpening(pack: PackDef, featured: GachaCard | undefined, pulls: Pull[], canAgain: () => boolean): Promise<'again' | 'done'> {
   return new Promise((resolve) => {
     const best = Math.max(...pulls.map((p) => RANK[p.card.rarity]));
-    const root = document.createElement('div');
+    const root = document.createElement('dialog');
     root.className = 'go';
-    root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', `Mở ${pack.name}`);
     root.innerHTML = `
-      <div class="go-head"><b class="meme-title" style="font-size:22px">${esc(pack.name)}</b><button class="btn btn--ghost" data-act="skip">Bỏ qua ⏭</button></div>
+      <div class="go-head"><b class="meme-title" style="font-size:var(--md-font-size-title)">${esc(pack.name)}</b><button class="btn btn--ghost" data-act="skip">Bỏ qua ⏭</button></div>
       <div class="go-stage"></div>
-      <div class="go-foot"><p class="go-hint">Vuốt ngang mép trên gói để xé · hoặc bấm vào gói</p></div>
+      <div class="go-foot"><p class="go-hint">Vuốt ngang mép trên gói hoặc bấm Mở pack.</p><button class="btn btn--primary" data-act="tear">Mở pack</button></div>
       <i class="go-flash"></i>`;
     document.body.append(root);
+    root.showModal();
     const stage = root.querySelector<HTMLElement>('.go-stage')!;
     const foot = root.querySelector<HTMLElement>('.go-foot')!;
-    const flash = (o = 0.9, ms = 450) => root.querySelector('.go-flash')!.animate([{ opacity: o }, { opacity: 0 }], { duration: ms, easing: 'ease-out' });
+    const flash = (o = 0.9, ms = motionTime('event')) => playOnDocument(root.querySelector('.go-flash')!, [{ opacity: o }, { opacity: 0 }], { duration: ms, easing: motionEase('enter') });
     let skipped = false;
 
     // ── 1. Gói + hào quang (có 35% "nâng cấp" muộn để tạo hồi hộp) ──
     const gp = renderPack(pack, featured);
     stage.append(gp);
-    gp.animate([{ transform: 'translateY(40px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 450, easing: 'cubic-bezier(.2,1.3,.5,1)' });
+    playOnDocument(gp, [{ transform: 'translateY(var(--md-space-32)) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: motionTime('event'), easing: motionEase('enter') });
     const aura = (lv: number) => {
       gp.classList.toggle('gp--aura-gold', lv === 2);
       gp.classList.toggle('gp--aura-rainbow', lv === 3);
     };
     const late = best >= 2 && Math.random() < 0.35;
     aura(late ? best - 1 : best);
-    if (late) setTimeout(() => { if (!torn) { aura(best); flash(0.5, 350); gp.animate([{ transform: 'scale(1.08)' }, { transform: 'none' }], 350); } }, 1100);
+    if (late) setTimeout(() => { if (!torn) { aura(best); flash(0.5, motionTime('reveal')); playOnDocument(gp, [{ transform: 'scale(1.08)' }, { transform: 'none' }], { duration: motionTime('reveal') }); } }, 2 * motionTime('event'));
 
     // ── 2. Xé: kéo ngang ≥55% bề rộng, hoặc bấm ──
     let torn = false;
@@ -110,13 +111,13 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
       torn = true;
       gp.style.setProperty('--tear', '1');
       const top = gp.querySelector<HTMLElement>('.gp-top')!;
-      top.animate([{ transform: 'none' }, { transform: 'translate(60%, -160%) rotate(28deg)', opacity: 0 }], { duration: 500, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards' });
+      playOnDocument(top, [{ transform: 'none' }, { transform: 'translate(60%, -160%) rotate(28deg)', opacity: 0 }], { duration: motionTime('event'), easing: motionEase('enter'), fill: 'forwards' });
       gp.classList.add('is-torn');
       flash(best === 3 ? 1 : 0.6);
-      if (!skipped) sparks(root, top, best === 3 ? RAINBOW : best === 2 ? GOLD : ['#fff', '#cfe9ee', '#9fd8e0'], best >= 2 ? 40 : 18, 220);
-      await wait(skipped ? 0 : 380);
-      gp.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(55%) scale(.9)', opacity: 0 }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
-      await wait(skipped ? 0 : 300);
+      if (!skipped) sparks(root, top, best === 3 ? RAINBOW : best === 2 ? GOLD : [themeColor('text'), themeColor('text'), themeColor('info')], best >= 2 ? 40 : 18, 220);
+      await wait(skipped ? 0 : motionTime('reveal'));
+      playOnDocument(gp, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(55%) scale(.9)', opacity: 0 }], { duration: motionTime('event'), easing: motionEase('exit'), fill: 'forwards' });
+      await wait(skipped ? 0 : motionTime('exit'));
       deal();
     }
 
@@ -155,8 +156,8 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
         const r = c.getBoundingClientRect();
         const dx = gr.left + gr.width / 2 - (r.left + r.width / 2);
         const dy = gr.top + gr.height / 2 - (r.top + r.height / 2);
-        c.animate([{ transform: `translate(${dx}px, ${dy}px) scale(.3) rotate(${(i - 3.5) * 8}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-          { duration: skipped || reduce() ? 1 : 520, delay: skipped ? 0 : i * 70, easing: 'cubic-bezier(.2,1.2,.4,1)', fill: 'backwards' });
+        playOnDocument(c, [{ transform: `translate(${measuredLength(dx)}, ${measuredLength(dy)}) scale(.3) rotate(${(i - 3.5) * 8}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: skipped ? 0 : motionTime('event'), delay: skipped ? 0 : i * motionTime('press'), easing: motionEase('enter'), fill: 'backwards' });
       });
       setFoot(`<p class="go-hint">Lưng vàng = SR · xanh tím = UR. Bấm từng lá để lật.</p><button class="btn btn--primary" data-act="all">Lật tất cả</button>`);
       if (skipped) flipAll(true);
@@ -171,19 +172,19 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
       const p = pulls[i]!;
       if (p.card.rarity === 'UR' && !fast && !reduce()) {
         c.classList.add('is-charging');
-        await wait(650);
+        await wait(motionTime('event'));
         c.classList.remove('is-charging');
-        flash(0.85, 600);
-        c.querySelector('.gf-burst')?.animate(
+        flash(0.85, motionTime('event'));
+        playOnDocument(c.querySelector('.gf-burst')!,
           [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(0)' }, { opacity: 1, offset: .3 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.2) rotate(40deg)' }],
-          { duration: 1300, easing: 'ease-out' });
+          { duration: motionTime('event'), easing: motionEase('enter') });
       }
       c.classList.add('is-flipped');
       fitCards(c);
       c.setAttribute('aria-label', `${p.card.name}, ${p.card.rarity}`);
-      if (p.finish !== 'base' && !fast && !reduce()) setTimeout(() => c.classList.add('is-spin'), p.card.rarity === 'UR' ? 1100 : 550);
-      if (!fast && RANK[p.card.rarity] >= 2) setTimeout(() => sparks(root, c, p.card.rarity === 'UR' ? RAINBOW : GOLD, p.card.rarity === 'UR' ? 36 : 20), p.card.rarity === 'UR' ? 500 : 250);
-      if (p.card.rarity === 'UR' && !fast) { await wait(reduce() ? 300 : 900); await spotlight(p); }
+      if (p.finish !== 'base' && !fast && !reduce()) setTimeout(() => c.classList.add('is-spin'), p.card.rarity === 'UR' ? 2 * motionTime('event') : motionTime('event'));
+      if (!fast && RANK[p.card.rarity] >= 2) setTimeout(() => sparks(root, c, p.card.rarity === 'UR' ? RAINBOW : GOLD, p.card.rarity === 'UR' ? 36 : 20), p.card.rarity === 'UR' ? motionTime('event') : motionTime('enter'));
+      if (p.card.rarity === 'UR' && !fast) { await wait(motionTime('event')); await spotlight(p); }
       if (flipped.size === pulls.length) done();
     }
 
@@ -202,7 +203,7 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
         sparks(ov, ov.querySelector('.go-spot-card')!, RAINBOW, 50, 320);
         const close = () => {
           clearTimeout(t);
-          ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.then(() => { ov.remove(); res(); });
+          playOnDocument(ov, [{ opacity: 1 }, { opacity: 0 }], { duration: motionTime('exit'), fill: 'forwards' }).finished.then(() => { ov.remove(); res(); });
         };
         const t = setTimeout(close, skipped ? 0 : 4500);
         ov.addEventListener('click', close, { once: true });
@@ -215,7 +216,7 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
         const ur = pulls[i]!.card.rarity === 'UR';
         const f = flip(i, fast && !ur);
         if (ur && !fast) await f;
-        else if (!fast) await wait(120);
+        else if (!fast) await wait(motionTime('feedback'));
       }
     }
 
@@ -227,12 +228,29 @@ export function playOpening(pack: PackDef, featured: GachaCard | undefined, pull
     }
     function setFoot(html: string) { foot.innerHTML = html; }
 
+    function skip() {
+      skipped = true;
+      if (!torn) void tear();
+      else if (cells.length) void flipAll(true);
+    }
+
+    function finish(choice: 'again' | 'done') {
+      root.close();
+      root.remove();
+      resolve(choice);
+    }
+
     root.addEventListener('click', (e) => {
       const act = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
-      if (act === 'all') flipAll();
-      if (act === 'skip') { skipped = true; if (!torn) tear(); else if (cells.length) flipAll(true); }
-      if (act === 'done' || act === 'again') { root.remove(); resolve(act); }
+      if (act === 'tear') void tear();
+      if (act === 'all') void flipAll();
+      if (act === 'skip') skip();
+      if (act === 'done' || act === 'again') finish(act);
     });
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && flipped.size === pulls.length) { root.remove(); resolve('done'); } });
+    root.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      if (flipped.size === pulls.length) finish('done');
+      else skip();
+    });
   });
 }

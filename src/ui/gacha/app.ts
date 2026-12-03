@@ -1,3 +1,4 @@
+import { motionEase, motionTime, playOnDocument } from '../../../design/tokens/runtime';
 // Ứng dụng gacha (prototype): cửa hàng pack, bộ sưu tập, chế tạo, xem finish. Gắn vào 1 phần tử gốc.
 import './gacha.css';
 import { TAGS, fitCards } from '../card';
@@ -38,8 +39,8 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
       <h1 class="meme-title">Cửa hàng Meme</h1>
       <div class="ga-wallet" aria-live="polite"></div>
     </header>
-    <main class="ga">
-      <nav class="ga-tabs" role="tablist"></nav>
+    <main class="ga md-frame">
+      <nav class="ga-tabs" aria-label="Các mục mở pack"></nav>
       <section data-tab="shop"></section>
       <section data-tab="coll" hidden></section>
       <section data-tab="craft" hidden></section>
@@ -51,7 +52,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
   const TABS: [string, string][] = [['shop', 'Pack'], ['coll', 'Bộ sưu tập'], ['craft', 'Chế tạo'], ['finish', 'Finish']];
   let tab = 'shop';
   const tabs = root.querySelector<HTMLElement>('.ga-tabs')!;
-  tabs.innerHTML = TABS.map(([k, l]) => `<button role="tab" data-t="${k}">${l}</button>`).join('');
+  tabs.innerHTML = TABS.map(([k, l]) => `<button type="button" data-t="${k}">${l}</button>`).join('');
   tabs.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-t]')?.dataset.t;
     if (t) { tab = t; try { localStorage.setItem('meme-duel:gacha:tab', t); } catch { /* bỏ qua */ } render(); }
@@ -76,7 +77,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
 
   function render() {
     renderWallet();
-    for (const b of tabs.querySelectorAll<HTMLElement>('button')) b.classList.toggle('is-on', b.dataset.t === tab), b.setAttribute('aria-selected', String(b.dataset.t === tab));
+    for (const b of tabs.querySelectorAll<HTMLElement>('button')) b.classList.toggle('is-on', b.dataset.t === tab), b.setAttribute('aria-pressed', String(b.dataset.t === tab));
     for (const [k] of TABS) sec(k).hidden = k !== tab;
     ({ shop: renderShop, coll: renderColl, craft: renderCraft, finish: renderShow } as Record<string, () => void>)[tab]?.();
   }
@@ -88,7 +89,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     const sinceSR = G.PITY_SR - s.pity.sinceSR;
     const starter = s.starter ? '' : `
       <div class="ga-starter panel">
-        <b class="meme-title" style="font-size:20px">Chọn bộ khởi đầu</b>
+        <b class="meme-title" style="font-size:var(--md-font-size-title)">Chọn bộ khởi đầu</b>
         <p class="ga-note">Người mới nhận miễn phí 1 bộ 40 lá của 1 hệ (lá N, R, SR; không có UR) để xây bộ và vào trận ngay. Chỉ chọn được 1 lần.</p>
         <div class="btns"><select aria-label="Hệ khởi đầu">${PACKS.filter((p) => p.id.startsWith('he:')).map((p) => `<option value="${p.id.slice(3)}">${esc(p.name.replace(/^Hệ /, ''))}</option>`).join('')}</select>
         <button class="btn btn--primary btn--sm" data-starter>Nhận bộ này</button></div>
@@ -103,7 +104,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
       </div>
       <p class="ga-note">Mỗi pack ${G.PACK_PRICE} Like, ${G.PACK_SIZE} lá. Lá 8 chắc chắn từ R. Bảo hiểm: SR+ chắc chắn sau <b>${Math.max(1, sinceSR)}</b> pack nữa, UR chắc chắn sau <b>${Math.max(1, sinceUR)}</b> pack nữa (đếm chung mọi pack). <a href="#" data-act="rates">Xem tỉ lệ</a></p>
       <div class="ga-packs" data-g="all"></div>
-      <div class="ga-filters" style="margin-top:22px"><h2 style="margin:0">Theo hệ</h2>
+      <div class="ga-filters" style="margin-top:var(--md-space-24)"><h2 style="margin:0">Theo hệ</h2>
         <input type="search" data-k="packq" placeholder="Tìm hệ…" aria-label="Tìm pack theo hệ" value="${esc(packQ)}"></div>
       <div class="ga-packs" data-g="he"></div>`;
     const q = packQ.trim().toLowerCase();
@@ -125,6 +126,14 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
   }
   let packQ = '';
 
+  function returnToShop(p: G.PackDef, action: 'open' | 'ten') {
+    render();
+    const shop = sec('shop');
+    const next = shop.querySelector<HTMLButtonElement>(`[data-${action}="${CSS.escape(p.id)}"]:enabled`)
+      ?? shop.querySelector<HTMLInputElement>('[data-k="packq"]');
+    next?.focus();
+  }
+
   async function openOne(p: G.PackDef) {
     const pulls = G.openPack(s, p, catalog);
     if (!pulls) return toast('Không đủ Like. Đấu thêm vài trận nhé!');
@@ -132,7 +141,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     renderWallet();
     const next = await playOpening(p, featured(p), pulls, () => s.likes >= G.PACK_PRICE);
     if (next === 'again') return openOne(p);
-    render();
+    returnToShop(p, 'open');
   }
 
   function openTen(p: G.PackDef) {
@@ -140,10 +149,10 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     for (let i = 0; i < 10; i++) { const r = G.openPack(s, p, catalog); if (!r) break; all.push(...r); }
     persist();
     all.sort((a, b) => RANK[b.card.rarity] - RANK[a.card.rarity] || FRANK[b.finish] - FRANK[a.finish]);
-    const ov = document.createElement('div');
+    const ov = document.createElement('dialog');
     ov.className = 'ga-ten';
-    ov.setAttribute('role', 'dialog');
-    ov.innerHTML = `<div class="ga-filters"><b class="meme-title" style="font-size:22px">10 × ${esc(p.name)}</b>
+    ov.setAttribute('aria-labelledby', 'ga-ten-title');
+    ov.innerHTML = `<div class="ga-filters"><h2 id="ga-ten-title" style="margin:0">10 × ${esc(p.name)}</h2>
       <span class="ga-note" style="margin:0">${RARITIES.slice().reverse().map((r) => `${all.filter((x) => x.card.rarity === r).length} ${r}`).join(' · ')} · ${all.filter((x) => x.isNew).length} lá mới</span>
       <button class="btn btn--primary" style="margin-left:auto">Xong</button></div><div class="ga-grid"></div>`;
     const grid = ov.querySelector('.ga-grid')!;
@@ -152,25 +161,31 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
       cell.className = 'ga-cell';
       cell.append(renderFinishCard(x.card, x.finish, 'md'));
       if (x.isNew) cell.insertAdjacentHTML('beforeend', '<span class="ga-n"><b>MỚI</b></span>');
-      cell.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: Math.min(i, 40) * 25, fill: 'backwards' });
+      playOnDocument(cell, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], {
+        duration: motionTime('reveal'), delay: Math.min(i, 40) * motionTime('press') / 4,
+        easing: motionEase('enter'), fill: 'backwards',
+      });
       grid.append(cell);
     });
     enableTilt(ov);
-    ov.querySelector('button')!.addEventListener('click', () => { ov.remove(); render(); });
+    ov.querySelector('button')!.addEventListener('click', () => ov.close());
+    ov.addEventListener('close', () => { ov.remove(); returnToShop(p, 'ten'); }, { once: true });
     document.body.append(ov);
+    ov.showModal();
     fitCards(ov);
   }
 
   function showRates() {
     const d = document.createElement('dialog');
-    d.innerHTML = `<h3>Tỉ lệ mỗi ô</h3>
+    d.setAttribute('aria-labelledby', 'ga-rates-title');
+    d.innerHTML = `<h2 id="ga-rates-title">Tỉ lệ mỗi ô</h2>
       <table class="ga-rates"><tr><th></th>${RARITIES.slice().reverse().map((r) => `<th>${r}</th>`).join('')}</tr>
       <tr><td>Lá 1–7</td>${(['UR', 'SR', 'R', 'N'] as Rarity[]).map((r) => `<td>${(G.SLOT_RATES.normal[r] * 100).toFixed(1)}%</td>`).join('')}</tr>
       <tr><td>Lá 8</td>${(['UR', 'SR', 'R', 'N'] as Rarity[]).map((r) => `<td>${(G.SLOT_RATES.last[r] * 100).toFixed(1)}%</td>`).join('')}</tr></table>
-      <h3 style="margin-top:14px">Finish</h3>
+      <h3 style="margin-top:var(--md-space-12)">Finish</h3>
       <table class="ga-rates"><tr><th></th>${G.FINISHES.slice(1).map((f) => `<th>${G.FINISH_LABEL[f]}</th>`).join('')}</tr>
       ${RARITIES.map((r) => `<tr><td>${r}</td>${G.FINISHES.slice(1).map((f) => `<td>${G.FINISH_RATES[r][f] ? (G.FINISH_RATES[r][f]! * 100).toFixed(1) + '%' : '—'}</td>`).join('')}</tr>`).join('')}</table>
-      <p class="ga-note" style="margin-top:10px">Pack theo hệ không đủ bậc nào thì rơi xuống bậc thấp hơn gần nhất. Bảo hiểm: ${G.PITY_SR} pack không SR → lá 8 thành SR; ${G.PITY_UR} pack không UR → lá 8 thành UR.</p>
+      <p class="ga-note" style="margin-top:var(--md-space-8)">Pack theo hệ không đủ bậc nào thì rơi xuống bậc thấp hơn gần nhất. Bảo hiểm: ${G.PITY_SR} pack không SR → lá 8 thành SR; ${G.PITY_UR} pack không UR → lá 8 thành UR.</p>
       <form method="dialog"><button class="btn">Đóng</button></form>`;
     document.body.append(d);
     d.addEventListener('close', () => d.remove());
@@ -247,7 +262,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
         <select data-k="tag" aria-label="Hệ"><option value="">Mọi hệ</option>${tags.map((t) => `<option value="${t}" ${f.tag === t ? 'selected' : ''}>${esc(tagName(t))}</option>`).join('')}<option value="-" ${f.tag === '-' ? 'selected' : ''}>Trung lập</option></select>
         <select data-k="set" aria-label="Đợt"><option value="">Mọi đợt</option>${sets.map((x) => `<option ${f.set === x ? 'selected' : ''}>${x}</option>`).join('')}</select>
         <select data-k="own" aria-label="Sở hữu"><option value="">Tất cả</option><option value="have" ${f.own === 'have' ? 'selected' : ''}>Đã có</option><option value="miss" ${f.own === 'miss' ? 'selected' : ''}>Chưa có</option><option value="extra" ${f.own === 'extra' ? 'selected' : ''}>Dư (>3)</option></select>
-        <span style="margin-left:auto;display:flex;gap:6px">
+        <span style="margin-left:auto;display:flex;gap:var(--md-space-4)">
           <button class="btn btn--sm" data-act="export">Xuất bộ sưu tập</button>
           <label class="btn btn--sm">Nhập…<input type="file" accept="application/json,.json" hidden></label>
           <button class="btn btn--sm btn--ghost" data-act="reset">Chơi lại từ đầu</button>
@@ -314,7 +329,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
     const own = s.cards[c.id] ?? {};
     d.innerHTML = `<form method="dialog" class="x"><button class="btn btn--sm btn--ghost" aria-label="Đóng">✕</button></form>
       <div class="wrap"><div class="pic"></div><div class="side">
-        <b class="meme-title" style="font-size:22px">${esc(c.name)}</b>
+        <b class="meme-title" style="font-size:var(--md-font-size-title)">${esc(c.name)}</b>
         <div>${c.code} · <b>${c.rarity}</b> · đợt ${c.set}</div>
         <div class="ga-note" style="margin:0">Vì sao ${c.rarity}: ${esc(c.why)}</div>
         ${c.meme ? `<div class="ga-note" style="margin:0">Meme gốc: ${esc(c.meme)}</div>` : ''}
@@ -350,7 +365,7 @@ export function mountGachaApp(root: HTMLElement, catalog: GachaCard[], names?: M
       <p class="ga-note">Phá lá thừa để lấy Bụi, dùng Bụi tạo đúng lá bạn cần. Lá tạo ra cũng có thể trúng finish như mở pack.</p>
       <table class="ga-rates"><tr><th>Bậc</th><th>Phá được</th><th>Tạo tốn</th></tr>
       ${RARITIES.map((r) => `<tr><td><b>${r}</b></td><td>${G.DUST_FROM[r]}</td><td>${G.DUST_COST[r]}</td></tr>`).join('')}</table>
-      <p class="ga-note" style="margin-top:8px">Bản có finish phá được nhiều hơn: Bóng ×1,5 · Hoàng Gia ×3 · Vàng Kim ×5 · Khung Meme ×8.</p>
+      <p class="ga-note" style="margin-top:var(--md-space-8)">Bản có finish phá được nhiều hơn: Bóng ×1,5 · Hoàng Gia ×3 · Vàng Kim ×5 · Khung Meme ×8.</p>
       <button class="btn btn--danger" data-act="extras" ${extra ? '' : 'disabled'}>Phá ${extra} bản dư quá 3 (giữ bản có finish)</button>
       </div><div><p class="ga-note">Lá còn thiếu (chưa đủ ${G.MAX_COPIES} bản). Bấm để tạo.</p></div></div>`;
     const list = catalog.filter((c) => G.copies(s, c.id) < G.MAX_COPIES)

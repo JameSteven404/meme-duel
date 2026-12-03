@@ -92,31 +92,31 @@
   inset: var(--md-space-4);
   border: var(--md-stroke-divider) solid var(--md-color-divider);
   border-radius: calc(var(--md-radius-panel) - var(--md-space-4));
-  transform: perspective(70rem) rotateX(9deg);
+  transform: perspective(calc(var(--md-space-64) * 17.5)) rotateX(9deg);
   pointer-events: none;
 }
-.arena-grid { display: grid; gap: var(--zone-gap); }
+.arena-grid { display: grid; gap: var(--zone-gap, var(--md-space-16)); }
 .arena-side {
   --side: var(--md-color-accent);
   display: grid;
-  gap: var(--zone-gap);
-  padding: var(--zone-gap);
+  gap: var(--zone-gap, var(--md-space-16));
+  padding: var(--zone-gap, var(--md-space-16));
   border-radius: calc(var(--md-radius-panel) - var(--md-space-8));
-  background: color-mix(in srgb, var(--side) 20%, var(--md-color-field));
+  background: var(--md-color-field-you);
 }
-.arena-side--rival { --side: var(--md-color-opponent); }
-.arena-lines { display: grid; gap: var(--zone-gap); }
+.arena-side--rival { --side: var(--md-color-opponent); background: var(--md-color-field-rival); }
+.arena-lines { display: grid; gap: var(--zone-gap, var(--md-space-16)); }
 .arena-row, .arena-piles, .arena-divider {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--zone-gap);
+  gap: var(--zone-gap, var(--md-space-16));
 }
 .arena-row--monster { min-block-size: calc(var(--field-slot) + var(--md-space-32)); }
 .arena-row--spell { min-block-size: var(--field-slot); }
 .arena-divider {
   position: relative;
   isolation: isolate;
-  padding: var(--zone-gap);
+  padding: var(--zone-gap, var(--md-space-16));
   align-items: center;
   min-block-size: var(--field-slot);
 }
@@ -162,7 +162,8 @@
   border: var(--md-stroke-divider) solid var(--md-color-outline);
   rotate: 45deg;
 }
-.zone--spell { background: color-mix(in srgb, var(--side) 6%, var(--md-color-field)); }
+.zone--spell { background: var(--md-color-field-spell-you); }
+.arena-side--rival .zone--spell { background: var(--md-color-field-spell-rival); }
 .zone--extra {
   border-style: dashed;
   border-color: var(--md-color-outline);
@@ -184,7 +185,7 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
-.pile-number { color: var(--side); font: var(--md-font-label); font-variant-numeric: tabular-nums; }
+.pile-number { color: var(--side, var(--md-color-accent)); font: var(--md-font-label); font-variant-numeric: tabular-nums; }
 .zone.is-summon-zone {
   border-style: dashed;
   border-color: var(--md-color-accent);
@@ -290,12 +291,12 @@
   gap: var(--md-space-8);
   padding: var(--md-space-8) var(--md-space-12);
   border: var(--md-stroke-divider) solid var(--md-color-outline);
-  border-inline-start: var(--md-stroke-focus) solid var(--side);
+  border-inline-start: var(--md-stroke-focus) solid var(--side, var(--md-color-surface));
   border-radius: var(--md-radius-control);
   background: var(--md-color-surface);
 }
 .player--rival { --side: var(--md-color-opponent); }
-.player.is-active { border-color: var(--side); }
+.player.is-active { border-color: var(--md-color-text); }
 .player-info {
   min-inline-size: 0;
   flex: 1;
@@ -305,7 +306,7 @@
   align-items: baseline;
   column-gap: var(--md-space-4);
 }
-.player-role { grid-area: role; color: var(--side); font: var(--md-font-label); }
+.player-role { grid-area: role; color: var(--side, var(--md-color-accent)); font: var(--md-font-label); }
 .player-name { grid-area: name; color: var(--md-color-muted); font: var(--md-font-caption); }
 .player-life { grid-area: life; color: var(--md-color-muted); font: var(--md-font-label); }
 .player-life strong { color: var(--md-color-text); font: var(--md-font-score); font-variant-numeric: tabular-nums; }
@@ -326,7 +327,7 @@
 }
 .player--rival .player-crest i { clip-path: polygon(0 6%, 100% 6%, 70% 39%, 97% 59%, 49% 100%, 18% 55%, 40% 42%); }
 .life-track { grid-area: track; block-size: var(--md-stroke-focus); margin-block-start: var(--md-space-4); background: var(--md-color-divider); }
-.life-track i { display: block; block-size: 100%; background: var(--side); transform: scaleX(var(--remaining)); transform-origin: left; }
+.life-track i { display: block; block-size: 100%; background: var(--side, var(--md-color-surface)); transform: scaleX(var(--remaining)); transform-origin: left; }
 
 .rival-cards {
   display: flex;
@@ -425,7 +426,7 @@
 #attack-target { justify-content: flex-start; text-align: start; --card-md: var(--md-card-thumbnail); }
 .effects-layer { position: absolute; inset: 0; pointer-events: none; }
 
-@media (max-width: 47.999rem) {
+@container style(--md-grid-columns: 4) {
   .duel-stage { grid-template-areas: 'rival you' 'board board' 'hand hand' 'note note'; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .seat { display: contents; }
   .player--rival { grid-area: rival; }
@@ -435,13 +436,7 @@
   .rival-cards { display: none; }
   .hand-group { grid-area: hand; }
 }
-@container (width < 20rem) {
-  .duel-stage {
-    grid-template-areas: 'rival' 'you' 'board' 'hand' 'note';
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (min-width: 48rem) {
+@container not style(--md-grid-columns: 4) {
   .duel-layout {
     grid-template-areas: 'scene heading' 'scene phase' 'extras extras';
     grid-template-columns: minmax(0, 1fr) var(--md-grid-control-min);
@@ -451,13 +446,13 @@
   .hand { --card-md: var(--md-card-hand); }
   .rival-hand { --card-md: var(--md-space-32); }
 }
-@media (min-width: 48rem) and (max-height: 31.25rem) {
+@media (min-aspect-ratio: 2/1) { @container not style(--md-grid-columns: 4) {
   .duel-layout { grid-template-columns: minmax(0, 1fr) min(40%, calc(var(--md-grid-control-min) + var(--md-space-64))); }
   .phase-wheel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .arena-plane { --field-card: var(--md-card-field-compact); }
   .hand { --card-md: var(--md-card-hand-compact); }
-}
-@media (min-width: 80rem) and (min-height: 31.251rem) {
+} }
+@media (max-aspect-ratio: 2/1) { @container style(--md-grid-columns: 12) {
   .duel-layout {
     grid-template-areas: 'reading scene heading' 'reading scene phase' 'extras extras extras';
     grid-template-columns: calc(var(--md-card-detail) + 2 * (var(--md-space-16) + var(--md-stroke-divider))) minmax(0, 1fr) var(--md-grid-control-min);
@@ -483,4 +478,4 @@
   .zone--banished { grid-area: banished; }
   .zone--field { grid-area: field; }
   .arena-divider { padding: var(--md-space-8); }
-}
+} }

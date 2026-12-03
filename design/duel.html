@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Trận đấu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
 <body class="duel-page">
   <main class="stage" id="stage">
+    <h1 class="md-sr-only">Trận đấu mẫu</h1>
     <!-- sân nghiêng phối cảnh -->
     <div class="board-wrap"><div class="board" id="board"></div></div>
 
@@ -28,7 +27,7 @@
       <button class="phase-btn" id="phase-btn" aria-haspopup="true" title="Bấm để chuyển pha hoặc kết thúc lượt">
         <span class="phase-turn" id="phase-turn">Lượt 5</span>
         <b id="phase-name">Chính 1</b>
-        <span class="phase-sec" id="phase-sec">120</span>
+        <span class="phase-sec" id="phase-sec">120 giây</span>
       </button>
       <div class="phase-menu" id="phase-menu" hidden></div>
     </div>
@@ -57,7 +56,7 @@
     <div class="action-menu" id="menu" hidden></div>
   </main>
 
-  <dialog class="prompt prompt--target" id="prompt-target">
+  <dialog class="prompt prompt--target" id="prompt-target" aria-labelledby="pt-title" aria-describedby="pt-desc">
     <h3 id="pt-title">Chọn mục tiêu</h3>
     <p id="pt-desc"></p>
     <div class="pt-picks" id="pt-picks"></div>
@@ -67,11 +66,11 @@
     </div>
   </dialog>
 
-  <dialog class="prompt" id="prompt-yesno">
+  <dialog class="prompt" id="prompt-yesno" aria-labelledby="yn-title" aria-describedby="yn-desc">
     <div class="yn-body">
       <div id="yn-card"></div>
       <div>
-        <h3>Xâu chuỗi?</h3>
+        <h3 id="yn-title">Xâu chuỗi?</h3>
         <p id="yn-desc"></p>
         <div class="countdown"><i id="yn-bar"></i></div>
         <small><span id="yn-sec">15</span> giây · hết giờ tự bỏ qua</small>
@@ -83,7 +82,7 @@
     </div>
   </dialog>
 
-  <dialog class="prompt prompt--pile" id="prompt-pile">
+  <dialog class="prompt prompt--pile" id="prompt-pile" aria-labelledby="pile-title">
     <h3 id="pile-title">Mộ</h3>
     <div class="pile-grid" id="pile-grid"></div>
     <div class="prompt-actions"><button class="pbtn" data-close>Đóng</button></div>

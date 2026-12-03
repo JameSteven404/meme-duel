@@ -1,3 +1,4 @@
+import { themeColor } from '../../../design/tokens/runtime';
 // Hạt tự viết trên một canvas phủ màn hình. Chỉ chạy requestAnimationFrame khi còn hạt.
 
 export interface BurstOpts {
@@ -45,7 +46,7 @@ function ensure(host: HTMLElement): void {
 export function burst(host: HTMLElement, x: number, y: number, o: BurstOpts = {}): void {
   ensure(host);
   dprCap = o.dpr ?? 2;
-  const n = Math.min(o.n ?? 16, MAX_PARTS - parts.length), colors = o.colors ?? ['#fff'], life = o.life ?? 0.7, sp = o.speed ?? 260;
+  const n = Math.min(o.n ?? 16, MAX_PARTS - parts.length), colors = o.colors ?? [themeColor('text')], life = o.life ?? 0.7, sp = o.speed ?? 260;
   for (let i = 0; i < n; i++) {
     const a = o.angle != null ? o.angle + (Math.random() - 0.5) * (o.spread ?? 0.6) : Math.random() * Math.PI * 2;
     const v = sp * (0.4 + Math.random() * 0.8);

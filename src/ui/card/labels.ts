@@ -1,13 +1,13 @@
 import type { CardView, MonsterType } from './types';
 
 export const ATTRIBUTES: Record<string, { label: string; color: string }> = {
-  light: { label: 'Sáng', color: '#e8b923' },
-  dark: { label: 'Tối', color: '#5b2d91' },
-  fire: { label: 'Lửa', color: '#e2452b' },
-  water: { label: 'Nước', color: '#2f86d6' },
-  earth: { label: 'Đất', color: '#8a6a3a' },
-  wind: { label: 'Gió', color: '#2fa36b' },
-  divine: { label: 'Thần', color: '#b8892a' },
+  light: { label: 'Sáng', color: 'var(--md-color-warning)' },
+  dark: { label: 'Tối', color: 'var(--md-color-info)' },
+  fire: { label: 'Lửa', color: 'var(--md-color-danger)' },
+  water: { label: 'Nước', color: 'var(--md-color-info)' },
+  earth: { label: 'Đất', color: 'var(--md-color-subtle)' },
+  wind: { label: 'Gió', color: 'var(--md-color-success)' },
+  divine: { label: 'Thần', color: 'var(--md-color-warning)' },
 };
 // slug tiếng Việt trong dữ liệu engine (docs/balance/effects-v1.json)
 Object.assign(ATTRIBUTES, {
@@ -48,13 +48,13 @@ export const TRAP_SUB: Record<string, string> = {
 
 /** Hệ (tag) → nhãn + màu chip. */
 export const TAGS: Record<string, { label: string; color: string }> = {
-  'ai-hoi': { label: 'Ai Hỏi', color: '#e8b923' },
-  'lat-keo': { label: 'Lật Kèo', color: '#7a3fc0' },
-  'ca-khia': { label: 'Cà Khịa', color: '#e2452b' },
-  toang: { label: 'Toang', color: '#2f86d6' },
-  'hoi-ae': { label: 'Hội AE', color: '#8a6a3a' },
-  'mat-cuoi': { label: ':)', color: '#2fa36b' },
-  'phong-an': { label: 'Phong Ấn', color: '#b8892a' },
+  'ai-hoi': { label: 'Ai Hỏi', color: 'var(--md-color-warning)' },
+  'lat-keo': { label: 'Lật Kèo', color: 'var(--md-color-opponent)' },
+  'ca-khia': { label: 'Cà Khịa', color: 'var(--md-color-danger)' },
+  toang: { label: 'Toang', color: 'var(--md-color-info)' },
+  'hoi-ae': { label: 'Hội AE', color: 'var(--md-color-subtle)' },
+  'mat-cuoi': { label: ':)', color: 'var(--md-color-success)' },
+  'phong-an': { label: 'Phong Ấn', color: 'var(--md-color-warning)' },
 };
 
 /** Nhận id "token", nhóm id "token-…" của engine và id riêng có cờ token. */

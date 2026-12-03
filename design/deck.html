@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Xây bộ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="deck">
+  <main class="deck md-frame">
+    <h1 class="page-heading">Xây bộ bài</h1>
     <aside class="filters panel">
       <input id="q" placeholder="Tìm tên lá…" aria-label="Tìm tên lá">
       <h3>Hệ</h3>
@@ -45,7 +44,7 @@
       <div class="meter" id="m-main"></div>
       <div class="meter" id="m-extra"></div>
       <p class="deck-msg" id="deck-msg" aria-live="polite"></p>
-      <ul class="decklist" id="list"></ul>
+      <div class="decklist" id="list"></div>
       <div class="deck-actions">
         <button class="btn btn--primary btn--sm" id="save">Lưu</button>
         <button class="btn btn--sm">Xuất JSON</button>

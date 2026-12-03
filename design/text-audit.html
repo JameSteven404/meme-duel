@@ -5,23 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Meme Duel · Kiểm chữ toàn kho</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    main { width: min(100% - 32px, 1088px); margin: 0 auto; padding: 24px 0 40px; }
-    h1.meme-title { font-size: clamp(28px, 5vw, 42px); }
-    #sum { display: block; color: var(--gold-hi); font-weight: 800; }
-    #worst { padding-left: 22px; overflow-wrap: anywhere; }
-    summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; color: var(--gold-hi); }
-    .report { max-width: 100%; overflow: auto; max-height: 60vh; border: 1px solid var(--line-soft); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #101f29; }
-    td, th { padding: 6px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; overflow-wrap: anywhere; }
-    #board { position: fixed; width: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }
+    main { padding-block: var(--md-space-24); }
+    h1.meme-title { font-size: var(--md-font-size-page); }
+    #sum { display: block; color: var(--md-color-accent-hover); font-weight: var(--md-font-weight-page); }
+    #worst { padding-left: var(--md-space-24); overflow-wrap: anywhere; }
+    summary { min-height: var(--md-hit-min); display: list-item; align-content: center; cursor: pointer; color: var(--md-color-accent-hover); }
+    .report { max-width: 100%; overflow: auto; max-height: 60vh; border: var(--md-stroke-divider) solid var(--md-color-divider); border-radius: var(--md-radius-control); }
+    table { width: 100%; border-collapse: collapse; font-size: var(--md-font-size-caption); background: var(--md-color-surface); }
+    td, th { padding: var(--md-space-4) var(--md-space-8); border-bottom: var(--md-stroke-divider) solid var(--md-color-divider); text-align: left; overflow-wrap: anywhere; }
+    #board { --card-lg: var(--md-card-audit-width); position: fixed; width: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }
   </style>
 </head>
 <body>
-  <main>
+  <main class="md-frame">
     <h1 class="meme-title">Kiểm chữ toàn kho</h1>
     <p>Đo từng lá đang có trong Kho bài ở cỡ chi tiết 300 CSS px sau khi nạp phông. Kiểm tên, tộc/loại, hai vùng hiệu ứng, chỉ số và mã lá.</p>
     <output id="sum" aria-live="polite">Đang đo…</output>

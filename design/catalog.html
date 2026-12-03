@@ -5,21 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Kho bài</title>
   <meta name="description" content="Toàn bộ lá và hệ của Meme Duel, đọc thẳng từ các file bài trong docs/.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="cat">
+  <main class="cat md-frame">
     <header class="cat-head">
       <h1 class="meme-title">Kho bài</h1>
       <div class="cat-stats" id="stats" aria-live="polite"></div>
     </header>
-
-    <section aria-labelledby="sys-h">
-      <h2 id="sys-h">Các hệ <small>bấm để lọc</small></h2>
-      <div class="sys-grid" id="systems"></div>
-    </section>
 
     <section aria-labelledby="cards-h">
       <div class="cat-bar">
@@ -34,9 +26,13 @@
           <option value="trap">Bẫy</option>
         </select>
         <select id="f-rar" aria-label="Lọc theo độ hiếm"><option value="">Mọi độ hiếm</option></select>
-        <button class="btn btn--sm btn--ghost" id="reset" type="button">Bỏ lọc</button>
+        <button class="btn" id="reset" type="button">Bỏ lọc</button>
         <span class="cat-count" id="count" aria-live="polite"></span>
       </div>
+      <details class="cat-systems md-panel">
+        <summary class="md-label">Xem danh sách hệ</summary>
+        <div class="sys-grid" id="systems"></div>
+      </details>
       <div class="card-grid" id="cards"></div>
       <p class="cat-empty" id="empty" hidden>Không có lá nào khớp. <button class="btn btn--sm" type="button" id="reset2">Bỏ lọc</button></p>
     </section>
@@ -51,10 +47,10 @@
     <div class="d-body">
       <div id="d-card"></div>
       <div class="d-info">
-        <h3 id="d-name"></h3>
+        <h2 id="d-name"></h2>
         <div class="d-meta" id="d-meta"></div>
         <p class="d-pend" id="d-pend" hidden></p>
-        <p class="d-text" id="d-text"></p>
+        <p class="d-text md-effect" id="d-text"></p>
         <p class="d-meme" id="d-meme" hidden></p>
         <p class="d-src" id="d-src"></p>
       </div>

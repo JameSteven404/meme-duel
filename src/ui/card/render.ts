@@ -21,7 +21,7 @@ function attribute(c: CardView): string {
     return '<span class="mc-attr mc-attr--' + c.kind + '"><b>' + (c.kind === 'spell' ? 'Phép' : 'Bẫy') + '</b></span>';
   }
   const key = c.attribute ?? '';
-  const attr = Object.hasOwn(ATTRIBUTES, key) ? ATTRIBUTES[key]! : { label: '?', color: '#565b68' };
+  const attr = Object.hasOwn(ATTRIBUTES, key) ? ATTRIBUTES[key]! : { label: '?', color: 'var(--md-color-info)' };
   return '<span class="mc-attr" style="--attr:' + attr.color + '" title="Thuộc tính ' + attr.label + '"><b>' + attr.label + '</b></span>';
 }
 

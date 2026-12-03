@@ -4,32 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Kiểm tra khung lá</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
   <style>
-    main { padding: 16px; max-width: 1400px; margin: 0 auto; }
-    .summary { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 18px; }
-    .stat { padding: 10px 14px; min-width: 130px; }
-    .stat b { display: block; font: 400 30px var(--font-meme); }
-    .stat.is-bad b { color: var(--danger); }
-    .stat.is-ok b { color: var(--ok); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 18px; --card-lg: 240px; }
-    .case { display: grid; gap: 6px; justify-items: center; padding: 10px; }
-    .case.is-fail { border-color: var(--danger); }
-    .case.is-warn { border-color: #e8b923; }
-    .case ul { margin: 0; padding-left: 18px; font-size: 12px; width: 100%; }
-    .case li.fail { color: var(--danger); }
-    .case li.warn { color: #e8b923; }
-    .case small { color: var(--muted); }
-    .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: flex-end; --card-md: 110px; --card-sm: 56px; }
+    main { padding-block: var(--md-space-24); }
+    .summary { display: flex; flex-wrap: wrap; gap: var(--md-space-8); margin: var(--md-space-12) 0 var(--md-space-16); }
+    .stat { padding: var(--md-space-8) var(--md-space-12); min-width: var(--md-card-catalog); }
+    .stat b { display: block; font: var(--md-font-heading); }
+    .stat.is-bad b { color: var(--md-color-danger); }
+    .stat.is-ok b { color: var(--md-color-success); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: var(--md-space-8); align-items: center; margin-bottom: var(--md-space-12); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--md-space-64) * 6.875)), 1fr)); gap: var(--md-space-16); --card-lg: var(--md-card-detail); }
+    .case { display: grid; gap: var(--md-space-4); justify-items: center; padding: var(--md-space-8); }
+    .case.is-fail { border-color: var(--md-color-danger); }
+    .case.is-warn { border-color: var(--md-color-warning); }
+    .case ul { margin: 0; padding-left: var(--md-space-16); font-size: var(--md-font-size-caption); width: 100%; }
+    .case li.fail { color: var(--md-color-danger); }
+    .case li.warn { color: var(--md-color-warning); }
+    .case small { color: var(--md-color-muted); }
+    .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--md-space-8); align-items: flex-end; --card-md: var(--md-grid-pair-min); --card-sm: calc(var(--md-space-16) * 3.5); }
   </style>
 </head>
 <body>
-  <main>
-    <h1 class="meme-title" style="font-size:36px">Kiểm tra khung lá</h1>
-    <p style="color:var(--muted);margin:0">Vẽ toàn bộ lá trong <code>docs/balance/effects-v1.json</code> (chữ hiệu ứng sinh bằng <code>describeCard()</code>, câu đùa quái thường lấy từ <code>docs/card-list-v1.md</code>) ở 3 cỡ và tự đo lỗi. Kết quả máy đọc được ở <code>window.__qa</code>.</p>
+  <main class="md-frame">
+    <h1 class="meme-title" style="font-size:var(--md-font-size-page)">Kiểm tra khung lá</h1>
+    <p style="color:var(--md-color-muted);margin:0">Vẽ toàn bộ lá trong <code>docs/balance/effects-v1.json</code> (chữ hiệu ứng sinh bằng <code>describeCard()</code>, câu đùa quái thường lấy từ <code>docs/card-list-v1.md</code>) ở 3 cỡ và tự đo lỗi. Kết quả máy đọc được ở <code>window.__qa</code>.</p>
     <div class="summary" id="summary" aria-live="polite"></div>
     <div class="toolbar">
       <label class="check"><input type="checkbox" id="only-issues" checked> Chỉ hiện lá có lỗi/cảnh báo</label>

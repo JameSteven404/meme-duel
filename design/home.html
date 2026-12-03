@@ -4,11 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Trang chủ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="home">
+  <main class="home md-frame">
     <div>
       <h1 class="home-title meme-title">Meme<span>Duel</span></h1>
       <p class="home-tag">Đấu bài đúng luật gốc, mỗi lá là một meme. Rủ bạn vào bằng mã phòng, không cần tài khoản.</p>
@@ -17,7 +15,7 @@
         <div class="room-box panel" id="room" hidden>
           <span>Mã phòng</span><span class="room-code" id="code">K7Q2XM</span>
           <button class="btn btn--sm" id="copy" aria-live="polite">Chép mã</button>
-          <small style="color:var(--muted);flex-basis:100%">Đang chờ bạn bè vào… gửi mã này cho họ.</small>
+          <small style="color:var(--md-color-muted);flex-basis:100%">Đang chờ bạn bè vào… gửi mã này cho họ.</small>
         </div>
         <form class="join" id="join-form" novalidate>
           <input id="join-code" maxlength="6" placeholder="Nhập mã 6 ký tự" aria-label="Mã phòng" aria-describedby="join-msg" autocomplete="off" spellcheck="false" inputmode="text">
@@ -34,7 +32,7 @@
   </main>
 
   <dialog id="rules-dlg">
-    <h3 style="color:var(--accent);font-size:24px">Luật chơi tóm tắt</h3>
+    <h3 style="color:var(--accent, var(--md-color-accent));font-size:var(--md-font-size-score)">Luật chơi tóm tắt</h3>
     <ol class="rules-list">
       <li>Mỗi người 8000 LP, bộ chính 40–60 lá, Extra 0–15 lá, tối đa 3 bản mỗi lá.</li>
       <li>Bốc 5 lá đầu ván. Người đi trước không bốc và không tấn công ở lượt 1.</li>
@@ -44,7 +42,7 @@
       <li>Chain giải quyết từ lá kích hoạt sau cùng ngược về đầu.</li>
       <li>Thắng khi LP đối thủ về 0, đối thủ hết bài để bốc, hoặc gom đủ 5 mảnh Kẻ Nhảy Múa.</li>
     </ol>
-    <div class="prompt-actions" style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" onclick="this.closest('dialog').close()">Hiểu rồi</button></div>
+    <div class="prompt-actions" style="display:flex;justify-content:flex-end;margin-top:var(--md-space-12)"><button class="btn" onclick="this.closest('dialog').close()">Hiểu rồi</button></div>
   </dialog>
   <script type="module" src="./home.ts"></script>
 </body>

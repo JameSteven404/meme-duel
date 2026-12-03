@@ -1,177 +1,68 @@
-/* Token chung cho mọi màn hình. Bảng màu "xanh đêm + vàng kim": nền xanh navy/xanh rêu đậm,
-   viền và nút chính vàng kim, bên mình xanh ngọc, đối thủ đỏ cam. Khung lá bài giữ màu riêng. */
+@import './tokens/components.css';
+
 :root {
-  --bg: #0b1a24;
-  --bg-2: #102631;
-  --panel: rgba(16, 38, 49, 0.92);
-  --panel-2: #1a3845;
-  --line: rgba(217, 178, 95, 0.28);
-  --line-soft: rgba(255, 255, 255, 0.1);
-  --text: #eef3f1;
-  --muted: #8fa9ad;
-  --gold: #d9b25f;
-  --gold-hi: #f6dc94;
-  --gold-lo: #8a6a2a;
-  --accent: var(--gold);
-  --accent-ink: #1a1406;
-  --me: #4fd6d0;
-  --opp: #ff6a4d;
-  --ok: #4fd6d0;
-  --danger: #ff6a4d;
-  --ink: #061016;
-  --radius: 12px;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  --frame-gold: linear-gradient(180deg, var(--gold-hi), var(--gold) 45%, var(--gold-lo));
-  --font-meme: 'Anton', Impact, 'Arial Black', sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --card-sm: 64px;
-  --card-md: 120px;
-  --card-lg: 300px;
-  color-scheme: dark;
+  --bg: var(--md-color-page);
+  --bg-2: var(--md-color-field);
+  --panel: var(--md-color-surface);
+  --panel-2: var(--md-color-raised);
+  --line: var(--md-color-divider);
+  --line-soft: var(--md-color-divider);
+  --text: var(--md-color-text);
+  --muted: var(--md-color-muted);
+  --gold: var(--md-color-accent);
+  --gold-hi: var(--md-color-accent-hover);
+  --gold-lo: var(--md-color-accent-pressed);
+  --accent: var(--md-color-accent);
+  --accent-ink: var(--md-color-on-accent);
+  --me: var(--md-color-accent);
+  --opp: var(--md-color-opponent);
+  --ok: var(--md-color-success);
+  --danger: var(--md-color-danger);
+  --ink: var(--md-color-on-accent);
+  --radius: var(--md-radius-panel);
+  --shadow: var(--md-shadow-raised);
+  --frame-gold: var(--md-color-accent);
+  --font-meme: var(--md-font-ui);
+  --font-body: var(--md-font-ui);
+  --card-sm: var(--md-card-field-compact);
+  --card-md: var(--md-card-catalog-compact);
+  --card-lg: var(--md-card-detail);
 }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { margin: 0; }
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79, 214, 208, 0.12), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 110%, rgba(217, 178, 95, 0.1), transparent 70%),
-    linear-gradient(#0b1a24, #0d2029 50%, #081419);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.45;
-}
-a { color: var(--gold); }
-h1, h2, h3 { font-family: var(--font-meme); font-weight: 400; letter-spacing: 0.03em; margin: 0 0 0.4em; }
-/* tiêu đề lớn: chữ trắng viền đen kiểu caption meme, đổ bóng vàng kim */
-.meme-title {
-  font-family: var(--font-meme);
-  color: #fff;
-  -webkit-text-stroke: 3px #061016;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 0 var(--gold-lo), 0 10px 30px rgba(0, 0, 0, 0.6);
-  text-transform: uppercase;
+@container not style(--md-grid-columns: 4) {
+  :is(main, .stage, dialog) {
+    --card-sm: var(--md-card-field);
+    --card-md: var(--md-card-catalog);
+  }
 }
 
 .topnav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
-  padding: 8px 16px;
-  background: rgba(4, 12, 16, 0.7);
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  gap: var(--md-space-8);
+  min-block-size: var(--md-hit-min);
+  padding: var(--md-space-8) var(--md-grid-margin);
+  background: var(--md-color-surface);
+  border-block-end: var(--md-stroke-divider) solid var(--md-color-divider);
 }
-.topnav b { font-family: var(--font-meme); font-weight: 400; color: var(--gold); font-size: 16px; }
-.topnav a { color: var(--muted); text-decoration: none; }
-.topnav a.is-active { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); }
+.topnav b { color: var(--md-color-accent); font: var(--md-font-title); }
 
-/* nút: nền tối viền vàng; nút chính: vàng kim, chữ đậm tối */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 16px;
-  font: 700 14px var(--font-body);
-  color: var(--text);
-  text-decoration: none;
-  background: linear-gradient(180deg, #1d3d4a, #132c37);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-  transition: border-color 0.12s, filter 0.12s, transform 0.08s;
-}
-.btn:hover { border-color: var(--gold); filter: brightness(1.12); }
-.btn:active { transform: translateY(1px); }
-.btn--primary {
-  color: var(--accent-ink);
-  background: var(--frame-gold);
-  border-color: var(--gold-hi);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(217, 178, 95, 0.3);
-}
-.btn--danger { color: #fff; background: linear-gradient(180deg, #ff8a6e, #d9472c); border-color: #ffb3a1; }
-.btn--ghost { background: transparent; box-shadow: none; }
-.btn--sm { padding: 5px 11px; font-size: 12px; }
-
-/* khung panel: viền vàng mảnh + viền trong sáng nhẹ */
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), var(--shadow);
-}
+.btn--danger { color: var(--md-color-danger); border-color: currentColor; }
+.btn--ghost { background: transparent; }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 11px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 999px;
-  border: 1px solid var(--line-soft);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-  cursor: pointer;
+  justify-content: center;
+  gap: var(--md-space-4);
+  padding: var(--md-space-4) var(--md-space-8);
+  border: var(--md-stroke-divider) solid var(--md-color-divider);
+  border-radius: var(--md-radius-pill);
+  background: var(--md-color-raised);
+  color: var(--md-color-text);
+  font: var(--md-font-caption);
 }
-.chip:hover { border-color: var(--gold); }
-.chip.is-on { background: var(--chip, var(--gold)); border-color: rgba(255, 255, 255, 0.6); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
-
-input, select, textarea {
-  font: inherit;
-  color: var(--text);
-  background: rgba(4, 14, 19, 0.6);
-  border: 1px solid var(--line-soft);
-  border-radius: 8px;
-  padding: 7px 10px;
-}
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 178, 95, 0.18); }
-label { font-size: 13px; color: var(--muted); }
-
-dialog {
-  color: var(--text);
-  background: linear-gradient(160deg, rgba(20, 46, 58, 0.98), rgba(9, 24, 31, 0.98));
-  border: 1px solid var(--gold);
-  border-radius: 16px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 24px 60px rgba(0, 0, 0, 0.6);
-  padding: 18px 20px;
-  max-width: min(560px, calc(100vw - 32px));
-}
-dialog::backdrop { background: rgba(2, 8, 11, 0.6); backdrop-filter: blur(2px); }
-
-/* ---- môi trường nền: bong bóng chat meme trôi mờ (thay cho tượng/đồ trang trí quanh sân) ---- */
-.amb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.bub {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  padding: 0.35em 0.8em;
-  font: 700 var(--fs, 16px) var(--font-body);
-  white-space: nowrap;
-  color: rgba(238, 243, 241, 0.75);
-  border-radius: 1em;
-  background: rgba(79, 214, 208, 0.1);
-  border: 1px solid rgba(79, 214, 208, 0.22);
-  opacity: var(--o, 0.35);
-  filter: blur(var(--b, 0px));
-  animation: bub-float var(--t, 30s) ease-in-out infinite alternate;
-  animation-delay: var(--d, 0s);
-}
-.bub::after {
-  content: '';
-  position: absolute;
-  left: 1em;
-  bottom: -0.45em;
-  border: 0.25em solid transparent;
-  border-top-color: rgba(79, 214, 208, 0.22);
-}
-.bub.is-gold { background: rgba(217, 178, 95, 0.1); border-color: rgba(217, 178, 95, 0.3); }
-.bub.is-gold::after { border-top-color: rgba(217, 178, 95, 0.3); }
-@keyframes bub-float { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 20px), var(--dy, -40px)); } }
-@media (prefers-reduced-motion: reduce) { .bub { animation: none; } }
+button.chip { min-block-size: var(--md-hit-min); min-inline-size: var(--md-hit-min); }
+button.chip:hover { border-color: var(--md-color-accent); }
+.chip.is-on { border-color: var(--md-color-accent); color: var(--md-color-accent); }

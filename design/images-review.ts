@@ -153,10 +153,11 @@ function tile(e: Entry): HTMLElement {
   const count = visible.length ? '<span class="badge badge--dark">' + visible.length + ' ứng viên</span>' : '';
   const img = src ? '<img alt="" loading="lazy" decoding="async" src="' + esc(src) + '">' : '';
   const el = h('<article class="tile" data-status="' + status + '">' +
-    '<button class="thumb" aria-label="' + esc('Xem ảnh lá ' + e.name) + '">' +
+    '<div class="thumb-wrap"><button class="thumb" aria-label="' + esc((img ? '' : STATUS[status] + ' · ') + 'Xem ảnh lá ' + e.name) + '">' +
     (img && pick?.crop === 'contain' && !e.official ? '<span class="photo-fit">' + img + '</span>' : img) +
-    (img ? '<span class="thumb-labels">' + badge + count + '</span>' : '<span class="photo-empty">' + STATUS[status] + '</span>') +
-    '</button><div class="tile-copy"><p class="tile-meta">' + esc([e.code, e.sys].filter(Boolean).join(' · ')) +
+    (img ? '' : '<span class="photo-empty">' + STATUS[status] + '</span>') + '</button>' +
+    (img ? '<span class="thumb-labels">' + badge + count + '</span>' : '') +
+    '</div><div class="tile-copy"><p class="tile-meta">' + esc([e.code, e.sys].filter(Boolean).join(' · ')) +
     '</p><p class="tile-name">' + esc(e.name) + '</p><p class="tile-meta">' + statusLabel(status) + savedLabel(e) + '</p>' +
     (hint && !e.official ? '<p class="tile-hint" title="' + esc(hint.reason) + '">' + hintLabel(hint, visible.findIndex((c) => c.file === hint.file) + 1) + '</p>' : '') +
     '</div></article>');
@@ -253,7 +254,7 @@ function updateStats(): void {
 
 new IntersectionObserver((xs) => {
   if (xs.some((x) => x.isIntersecting) && drawn < shown.length) drawMore();
-}, { rootMargin: '550px' }).observe(sentinel);
+}, { rootMargin: '100%' }).observe(sentinel);
 button('load-more').onclick = drawMore;
 let searchTimer = 0;
 fGroup.onchange = fStatus.onchange = renderGrid;

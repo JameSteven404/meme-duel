@@ -4,13 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Chơi thử</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
 </head>
 <body class="duel-page play-page">
-  <main class="stage" id="stage">
+  <main class="stage" id="stage" inert>
     <div class="board-wrap"><div class="board" id="board"></div></div>
-    <div class="hand hand--opp" id="hand-opp" role="button" tabindex="-1"></div>
+    <div class="hand hand--opp" id="hand-opp" role="button" aria-label="Tay bài của đối thủ" tabindex="-1"></div>
     <div class="hand hand--me" id="hand-me"></div>
     <div class="plate plate--opp" id="p-opp"></div>
     <div class="plate plate--me" id="p-me"></div>
@@ -44,21 +42,27 @@
   </main>
 
   <!-- chọn bộ bài -->
-  <section class="setup" id="setup">
+  <section class="setup" id="setup" aria-labelledby="setup-title" data-skip-target>
     <div class="setup-box panel">
-      <h1 class="meme-title">Chơi thử <span>với bot</span></h1>
-      <p>Bản demo: đấu bot trên trình duyệt, theo luật Master Rule. Bạn đi trước.</p>
-      <h3>Bộ của bạn</h3>
-      <div class="deck-pick" id="pick-me"></div>
-      <h3>Bộ của bot</h3>
-      <div class="deck-pick" id="pick-bot"></div>
+      <h1 id="setup-title">Chơi thử với bot</h1>
+      <p>Chọn hai bộ bài và độ khó để vào trận.</p>
+      <div class="setup-decks">
+        <section aria-labelledby="pick-me-title">
+          <h2 id="pick-me-title">Bộ của bạn</h2>
+          <div class="deck-pick" id="pick-me"></div>
+        </section>
+        <section aria-labelledby="pick-bot-title">
+          <h2 id="pick-bot-title">Bộ của bot</h2>
+          <div class="deck-pick" id="pick-bot"></div>
+        </section>
+      </div>
       <div class="bot-level">
         <label for="bot-level">Độ khó của bot</label>
         <select id="bot-level"></select>
       </div>
       <div class="setup-actions">
         <button class="btn btn--primary" id="start">Vào trận</button>
-        <a class="btn btn--ghost" href="./home.html">Về trang chủ</a>
+        <a class="btn" href="./home.html">Về trang chủ</a>
       </div>
     </div>
   </section>

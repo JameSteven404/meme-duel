@@ -4,62 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Meme Duel · Hoạt ảnh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    body { --card-sm: clamp(36px, 4.4vw, 70px); --slot: calc(var(--card-sm) * 86 / 59 + 8px); }
-    .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 16px; padding: 16px; max-width: 1500px; margin: 0 auto; }
-    .ctrl { display: grid; gap: 14px; align-content: start; }
-    .ctrl h1 { font-size: 34px; margin: 0; }
-    .ctrl p { margin: 0; color: var(--muted); font-size: 13px; }
-    .ctrl fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px 12px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .ctrl legend { font-family: var(--font-meme); color: var(--gold); letter-spacing: .04em; padding: 0 4px; }
-    .ctrl button { font: 600 13px var(--font-body); color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
-    .ctrl button:hover { border-color: var(--gold); }
-    .ctrl button.is-main { background: var(--gold); color: var(--accent-ink); border-color: var(--gold-hi); }
-    .ctrl label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-    .ctrl select { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
-    .ctrl button:disabled { opacity: .5; cursor: wait; }
+    body { --card-sm: clamp(var(--md-space-32), 4.4vw, calc(var(--md-space-16) * 4.375)); --slot: calc(var(--card-sm) * 86 / 59 + var(--md-space-8)); }
+    .wrap { display: grid; grid-template-columns: minmax(var(--md-grid-control-min), 3fr) minmax(0, 9fr); align-items: start; gap: var(--md-grid-gap); padding-block: var(--md-space-24); }
+    .ctrl { display: grid; gap: var(--md-space-12); align-content: start; }
+    .ctrl h1 { font-size: var(--md-font-size-page); margin: 0; }
+    .ctrl p { margin: 0; color: var(--md-color-muted); font-size: var(--md-font-size-caption); }
+    .ctrl fieldset { border: var(--md-stroke-divider) solid var(--md-color-divider); border-radius: var(--md-radius-panel); padding: var(--md-space-12); margin: 0; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: var(--md-space-8); }
+    .ctrl legend { font-family: var(--md-font-ui); color: var(--md-color-accent); letter-spacing: var(--md-track-caption); padding: 0 var(--md-space-4); }
+    .ctrl label { display: flex; align-items: center; flex-wrap: wrap; min-block-size: var(--md-hit-min); gap: var(--md-space-8); }
 
-    .arena { position: relative; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 16px 8px 20px; border-radius: 18px; border: 2px solid var(--gold-lo);
-      box-shadow: inset 0 0 0 1px rgba(246, 220, 148, .25), inset 0 0 80px rgba(0, 0, 0, .7), 0 20px 50px rgba(0, 0, 0, .5);
+    .arena { position: sticky; top: var(--md-space-16); display: grid; justify-items: center; align-content: center; gap: var(--md-space-8); padding: var(--md-space-16) var(--md-space-8) var(--md-space-16); border-radius: var(--md-radius-panel); border: var(--md-stroke-focus) solid var(--md-color-accent-pressed);
+      box-shadow: var(--md-shadow-none);
       background:
-        radial-gradient(circle at 50% 50%, transparent 0 13%, rgba(217, 178, 95, .22) 13.3% 13.8%, transparent 14% 19%, rgba(217, 178, 95, .12) 19.2% 19.5%, transparent 20%),
-        radial-gradient(ellipse at 50% 50%, rgba(79, 214, 208, .16), transparent 60%),
-        repeating-linear-gradient(60deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 26px), repeating-linear-gradient(-60deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 26px),
-        linear-gradient(180deg, #2a1416 0%, #142a33 46%, #142a33 54%, #0e2a36 100%);
-      overflow: hidden; min-height: min(92vh, 860px); }
-    .arena::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, rgba(246, 220, 148, .35), transparent); }
-    .row { display: grid; grid-template-columns: repeat(5, var(--slot)); gap: 6px; }
-    .slot { width: var(--slot); height: var(--slot); display: grid; place-items: center; border: 1.5px solid rgba(217, 178, 95, .28); border-radius: 10px; background: radial-gradient(circle, rgba(255, 255, 255, .05), rgba(0, 0, 0, .25)); box-shadow: inset 0 0 12px rgba(0, 0, 0, .5); }
-    .slot.st { border-color: rgba(47, 224, 192, .22); }
-    .slot.emz { border-color: rgba(61, 155, 255, .35); }
-    .slot.scale { border-color: rgba(79, 240, 208, .5); }
+        radial-gradient(circle at 50% 50%, transparent 0 13%, var(--md-color-warning) 13.3% 13.8%, transparent 14% 19%, transparent 19.2% 19.5%, transparent 20%),
+        radial-gradient(ellipse at 50% 50%, transparent, transparent 60%),
+        repeating-linear-gradient(60deg, transparent 0 var(--md-stroke-divider), transparent var(--md-stroke-divider) var(--md-space-24)), repeating-linear-gradient(-60deg, transparent 0 var(--md-stroke-divider), transparent var(--md-stroke-divider) var(--md-space-24)),
+        linear-gradient(180deg, var(--md-color-surface) 0%, var(--md-color-field) 46%, var(--md-color-field) 54%, var(--md-color-field) 100%);
+      overflow: hidden; min-height: min(92vh, calc(var(--md-space-64) * 13.4375)); }
+    .arena::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: var(--md-stroke-focus); background: linear-gradient(90deg, transparent, var(--md-color-warning), transparent); }
+    .row { display: grid; grid-template-columns: repeat(5, var(--slot)); gap: var(--md-space-4); }
+    .slot { width: var(--slot); height: var(--slot); display: grid; place-items: center; border: var(--md-stroke-icon-small) solid var(--md-color-divider); border-radius: var(--md-radius-control); background: radial-gradient(circle, transparent, var(--md-color-scrim)); box-shadow: var(--md-shadow-none); }
+    .slot.st { border-color: var(--md-color-divider); }
+    .slot.emz { border-color: var(--md-color-divider); }
+    .slot.scale { border-color: var(--md-color-divider); }
     .slot.ghosty { border-color: transparent; }
     .side--opp .mc { transform: rotate(180deg); }
     .side--opp .mc.mc--def { transform: rotate(90deg); }
-    .side { display: grid; gap: 6px; }
-    .bar { display: flex; justify-content: space-between; align-items: center; width: calc(var(--slot) * 5 + 24px); }
-    .plate { display: flex; align-items: baseline; gap: 6px; padding: 4px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
-    .plate b { font-family: var(--font-meme); font-weight: 400; font-size: 26px; letter-spacing: .03em; }
-    .plate small { color: var(--muted); }
-    .plate--me b { color: var(--me); } .plate--opp b { color: var(--opp); }
-    .deck { width: calc(var(--card-sm) * .8); aspect-ratio: 59/86; border-radius: 4px; border: 2px solid var(--gold); display: grid; place-items: center;
-      background: repeating-linear-gradient(45deg, #2a1b48 0 6px, #1b1033 6px 12px); font: 400 12px var(--font-meme); color: var(--gold); }
-    .hand { display: flex; justify-content: center; gap: 4px; min-height: calc(var(--card-sm) * 1.46); --card-sm: clamp(36px, 4.4vw, 70px); }
+    .side { display: grid; gap: var(--md-space-4); }
+    .bar { display: flex; justify-content: space-between; align-items: center; width: calc(var(--slot) * 5 + var(--md-space-24)); }
+    .plate { display: flex; align-items: baseline; gap: var(--md-space-4); padding: var(--md-space-4) var(--md-space-12); border-radius: var(--md-radius-control); background: var(--panel, var(--md-color-surface)); border: var(--md-stroke-divider) solid var(--md-color-divider); }
+    .plate b { font: var(--md-font-score); font-variant-numeric: tabular-nums; }
+    .plate small { color: var(--md-color-muted); }
+    .plate--me b { color: var(--md-color-accent); } .plate--opp b { color: var(--md-color-opponent); }
+    .deck { width: calc(var(--card-sm) * .8); aspect-ratio: 59/86; border-radius: var(--md-radius-small); border: var(--md-stroke-focus) solid var(--md-color-accent); display: grid; place-items: center;
+      background: repeating-linear-gradient(45deg, var(--md-color-raised) 0 calc(var(--md-space-4) * 1.5), var(--md-color-raised) calc(var(--md-space-4) * 1.5) var(--md-space-12)); font: var(--md-font-caption); color: var(--md-color-accent); }
+    .hand { display: flex; justify-content: center; gap: var(--md-space-4); min-height: calc(var(--card-sm) * 1.46); --card-sm: clamp(var(--md-space-32), 4.4vw, calc(var(--md-space-16) * 4.375)); }
     .mid { position: relative; }
 
-    @media (max-width: 860px) {
-      .wrap { grid-template-columns: 1fr; padding: 8px; }
-      .arena { position: sticky; top: 0; z-index: 2; order: -1; padding: 10px 4px 12px; gap: 6px; min-height: 0; }
-      .row { gap: 3px; } .bar { width: calc(var(--slot) * 5 + 12px); }
-      .plate b { font-size: 20px; }
-      body { --card-sm: clamp(30px, 8.6vw, 44px); }
+    @container style(--md-grid-columns: 4) {
+      .wrap { grid-template-columns: minmax(0, 1fr); }
+      .arena { top: 0; z-index: var(--md-layer-board); order: -1; padding: var(--md-space-8) var(--md-space-4) var(--md-space-12); gap: var(--md-space-4); min-height: 0; }
+      .row { gap: var(--md-space-4); } .bar { width: calc(var(--slot) * 5 + var(--md-space-12)); }
+      body { --card-sm: clamp(var(--md-space-32), 8.6vw, var(--md-hit-min)); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <main class="wrap md-frame">
     <section class="ctrl">
       <div>
         <h1 class="meme-title">Hoạt ảnh</h1>
@@ -73,7 +65,7 @@
         <label>Tốc độ <select id="opt-speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option><option>3</option></select></label>
         <label>Giảm chuyển động <select id="opt-rm"><option value="auto">theo máy</option><option value="always">luôn</option><option value="never">không</option></select></label>
         <label>Chất lượng <select id="opt-q"><option value="auto">tự động</option><option value="high">cao</option><option value="low">thấp (máy yếu)</option></select></label>
-        <small id="fps" style="flex-basis:100%;color:var(--muted);font-variant-numeric:tabular-nums"></small>
+        <small id="fps" style="flex-basis:100%;color:var(--md-color-muted);font-variant-numeric:tabular-nums"></small>
       </fieldset>
       <fieldset id="g-summon"><legend>Triệu hồi</legend></fieldset>
       <fieldset id="g-cut"><legend>Cut-in (≥ 7 sao, Extra)</legend></fieldset>
@@ -96,7 +88,7 @@
       <div class="bar"><div class="plate plate--me" id="lp-me"><small>BẠN</small><b id="lpv-me">8000</b></div><div class="deck" id="deck-me">33</div></div>
       <div class="hand" id="hand"></div>
     </section>
-  </div>
+  </main>
   <script type="module" src="./demo.ts"></script>
 </body>
 </html>

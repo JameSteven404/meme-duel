@@ -27,8 +27,8 @@ const filter = { q: '', tags: new Set<string>(), kind: '', summon: '', own: true
 
 const KINDS: [string, string][] = [['monster', 'Quái'], ['spell', 'Phép'], ['trap', 'Bẫy'], ['extra', 'Extra Deck']];
 const FRAME_COLOR: Record<string, string> = {
-  normal: '#d9b65e', effect: '#cf6f2e', fusion: '#9563b4', ritual: '#5d86cc', synchro: '#f1f1f1',
-  xyz: '#3a3a40', link: '#2d63ad', spell: '#1f9a86', trap: '#b4508c',
+  normal: 'var(--md-color-warning)', effect: 'var(--md-color-danger)', fusion: 'var(--md-color-opponent)', ritual: 'var(--md-color-info)', synchro: 'var(--md-color-text)',
+  xyz: 'var(--md-color-raised)', link: 'var(--md-color-info)', spell: 'var(--md-color-subtle)', trap: 'var(--md-color-danger)',
 };
 const $ = (id: string) => document.getElementById(id)!;
 
@@ -156,7 +156,8 @@ function render(): void {
   const list = $('list');
   list.replaceChildren();
   for (const [title, extra] of [['Bộ chính', false], ['Extra Deck', true]] as const) {
-    list.append(h(`<h4>${title}</h4>`));
+    const group = h<HTMLUListElement>(`<ul aria-label="${title}"></ul>`);
+    list.append(h(`<h2>${title}</h2>`), group);
     for (const c of CARDS.filter((x) => isExtraDeck(x) === extra && (deck.get(x.id) ?? 0) > 0)) {
       const li = h(`<li><i style="background:${FRAME_COLOR[frameOf(c)]}"></i><span tabindex="0"></span><b>×${deck.get(c.id)}</b>
         <button type="button" class="row-btn">−</button><button type="button" class="row-btn">+</button></li>`);
@@ -168,7 +169,7 @@ function render(): void {
       plus!.setAttribute('aria-label', `Thêm 1 ${c.name}`);
       minus!.onclick = () => add(c, -1);
       plus!.onclick = () => add(c, 1);
-      list.append(li);
+      group.append(li);
     }
   }
 }

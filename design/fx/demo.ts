@@ -162,7 +162,7 @@ const DEMOS: Demo[] = [
 function pause(ms = 350): Promise<void> { return new Promise((r) => setTimeout(r, ms)); }
 function closeOnClick(el: HTMLElement): Promise<void> {
   const hint = Object.assign(document.createElement('div'), { textContent: 'bấm để đóng' });
-  hint.style.cssText = 'position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#fff;font:600 14px var(--font-body);opacity:.75';
+  hint.style.cssText = 'position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:var(--md-color-text);font:var(--md-font-label);opacity:.75';
   el.append(hint);
   return new Promise((r) => el.addEventListener('click', () => { el.remove(); r(); }, { once: true }));
 }
@@ -171,7 +171,7 @@ let busy = false;
 for (const [group, label, run, main] of DEMOS) {
   const b = document.createElement('button');
   b.textContent = label;
-  if (main) b.className = 'is-main';
+  b.className = main ? 'btn btn--primary' : 'btn';
   b.onclick = async () => {
     if (busy) return;
     busy = true;

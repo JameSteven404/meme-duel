@@ -1,5 +1,7 @@
+import { playOnDocument, timeInMilliseconds, type MotionTime } from '../../../design/tokens/runtime';
+export type { MotionTime } from '../../../design/tokens/runtime';
+
 export type Point = Readonly<{ x: number; y: number }>;
-export type MotionTime = 'press' | 'feedback' | 'exit' | 'enter' | 'reveal' | 'event';
 type MotionEase = 'enter' | 'exit' | 'linear';
 type Timing = { time: MotionTime; delay?: MotionTime; ease?: MotionEase };
 
@@ -22,7 +24,7 @@ export class MotionRun {
   time(name: MotionTime): number {
     const value = textToken(this.rootStyle, 'time-' + name);
     // CSS minifiers may serialize a duration such as 320ms as .32s.
-    return Number.parseFloat(value) * (value.endsWith('ms') ? 1 : 1000);
+    return timeInMilliseconds(value);
   }
 
   length(name: string): number {
@@ -69,7 +71,7 @@ export class MotionRun {
   async play(node: HTMLElement, frames: Keyframe[], time: MotionTime | Timing): Promise<void> {
     if (this.instant) return;
     const options = typeof time === 'string' ? { time } : time;
-    const animation = node.animate(frames, {
+    const animation = playOnDocument(node, frames, {
       duration: this.time(options.time),
       delay: options.delay ? this.time(options.delay) : 0,
       easing: textToken(this.rootStyle, 'ease-' + (options.ease ?? 'enter')),

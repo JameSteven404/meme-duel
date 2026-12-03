@@ -1,8 +1,9 @@
+import { measuredLength } from './tokens/runtime';
 // Mockup màn Trận đấu, bố cục tham khảo kiểu Master Duel (sân nghiêng, tay bài to ở dưới,
 // chi tiết lá bên trái, nút pha tròn bên phải, LP ở hai góc). State giả, thao tác giả.
 // Khi nối engine: thay `state` bằng góc nhìn đã lọc từ engine, `actionsFor()` lấy từ legalActions,
 // và mở prompt theo `state.prompt` thay vì nút "Mockup".
-import { mountNav, mountAmbience, h } from './shared';
+import { mountNav, h, cardAction } from './shared';
 import './duel.css';
 import { renderCard, kindLabel, type CardView, type RenderOpts } from '../src/ui/card';
 import { byId, CARDS } from './data/sample-cards';
@@ -13,7 +14,6 @@ import {
 } from '../src/ui/fx';
 
 mountNav();
-mountAmbience(document.getElementById('stage')!);
 setFxConfig({ shakeTarget: document.getElementById('stage') }); // rung cả sân, không rung thanh điều hướng
 
 type Who = 'me' | 'opp';
@@ -99,9 +99,7 @@ function card(loc: string, s: Slot, size: RenderOpts['size'], extra: RenderOpts 
   // gợi ý lá dùng được ngay (kiểu viền xanh của Master Duel): chỉ lá của mình, đúng lượt, không đang chọn mục tiêu
   if (!targeting && loc.startsWith('me:') && state.turnOwner === 'me' && actionsFor(loc).length) el.classList.add('is-playable');
   el.dataset.loc = loc;
-  el.tabIndex = 0;
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-label', s.faceDown && loc.startsWith('opp') ? 'Lá úp của đối thủ' : `${byId(s.id).name}${s.faceDown ? ' (úp)' : ''}`);
+  el.append(cardAction(s.faceDown && loc.startsWith('opp') ? 'Lá úp của đối thủ' : `${byId(s.id).name}${s.faceDown ? ' (úp)' : ''}`));
   return el;
 }
 
@@ -116,9 +114,7 @@ function pile(who: Who, kind: 'gy' | 'banished' | 'deck' | 'extra', label: strin
   const n = kind === 'deck' ? side.deck : side[kind].length;
   const z = zone(`z--pile z--${kind}`, label);
   z.dataset.pile = `${who}:${kind}`;
-  z.tabIndex = 0;
-  z.setAttribute('role', 'button');
-  z.setAttribute('aria-label', `${label} ${who === 'me' ? 'của bạn' : 'đối thủ'}: ${n} lá`);
+  z.append(cardAction(`${label} ${who === 'me' ? 'của bạn' : 'đối thủ'}: ${n} lá`));
   z.append(h(`<span class="z-count">${n}</span>`));
   if (n === 0) return z;
   const top = kind === 'gy' || kind === 'banished' ? side[kind][n - 1] : null;
@@ -180,7 +176,7 @@ function renderHands(): void {
   me.replaceChildren(
     ...state.me.hand.map((id, i) => {
       const off = i - (n - 1) / 2;
-      const slot = h(`<div class="hand-slot" style="--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}"></div>`);
+      const slot = h(`<div class="hand-slot" style="--r:${off * 3.5}deg;--y:${measuredLength(Math.abs(off) * 7)};--hand-order:${i + 1}"></div>`);
       slot.append(card(`me:hand:${i}`, { id }, 'md'));
       if (selected === `me:hand:${i}`) slot.classList.add('is-up');
       return slot;
@@ -375,8 +371,8 @@ function openMenu(loc: string, anchor: HTMLElement): void {
   menu.hidden = false;
   const r = anchor.getBoundingClientRect();
   const m = menu.getBoundingClientRect();
-  menu.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8))}px`;
-  menu.style.top = `${Math.max(46, r.top - m.height - 10)}px`;
+  menu.style.left = `${measuredLength(Math.max(8, Math.min(r.left + r.width / 2 - m.width / 2, innerWidth - m.width - 8)))}`;
+  menu.style.top = `${measuredLength(Math.max(46, r.top - m.height - 10))}`;
   menu.querySelector('button')?.focus({ preventScroll: true });
 }
 function closeMenu(): void {
@@ -606,14 +602,24 @@ function openPile(key: string): void {
       ? [h(`<p>Không xem được: ${kind === 'deck' ? `còn ${state[who].deck} lá, thứ tự bị giấu.` : `${state[who].extra.length} lá úp.`}</p>`)]
       : state[who][kind as 'gy'].map((id) => renderCard(byId(id), { size: 'md' }))),
   );
-  ($('prompt-pile') as HTMLDialogElement).showModal();
+  const dialog = $('prompt-pile') as HTMLDialogElement;
+  const trigger = document.activeElement;
+  dialog.addEventListener('close', () => {
+    const next = trigger instanceof HTMLElement && trigger.isConnected
+      ? trigger : $('board').querySelector<HTMLButtonElement>(`[data-pile="${key}"] button`);
+    next?.focus({ preventScroll: true });
+  }, { once: true });
+  dialog.showModal();
 }
 
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-close]')) {
   b.onclick = () => {
-    b.closest('dialog')!.close();
-    targeting = null;
-    render();
+    const dialog = b.closest('dialog')!;
+    dialog.close();
+    if (dialog.id === 'prompt-target') {
+      targeting = null;
+      render();
+    }
   };
 }
 
@@ -671,7 +677,7 @@ setInterval(() => {
   const btn = $('phase-btn');
   btn.style.setProperty('--p', String(sec / 120));
   btn.classList.toggle('is-low', sec <= 20);
-  $('phase-sec').textContent = `${sec}s`;
+  $('phase-sec').textContent = `${sec} giây`;
 }, 1000);
 
 // ---------- thanh trên ----------
@@ -693,6 +699,7 @@ document.querySelector('.design-bar')!.addEventListener('click', (e) => {
 // ---------- bàn phím ----------
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    if (document.querySelector('dialog:modal')) return;
     // Esc: đóng lớp trên cùng trước (menu → menu pha → nhật ký → bỏ chọn)
     if (!$('menu').hidden) closeMenu();
     else if (!$('phase-menu').hidden) $('phase-menu').hidden = true;
@@ -703,11 +710,6 @@ document.addEventListener('keydown', (e) => {
     } else showDetail(null);
     render();
     return;
-  }
-  const t = e.target as HTMLElement;
-  if ((e.key === 'Enter' || e.key === ' ') && t.matches('.mc[data-loc], [data-pile]')) {
-    e.preventDefault();
-    t.click();
   }
 });
 document.addEventListener('focusin', (e) => {

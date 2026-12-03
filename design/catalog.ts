@@ -118,10 +118,17 @@ const cardEls = new Map<CatCard, HTMLElement>();
 const grid = $('cards');
 for (const c of cards) {
   const r = rarity(c);
-  const item = h<HTMLButtonElement>(`<button type="button" class="cat-card">${r ? `<span class="rar rar--${r}">${r}</span>` : ''}</button>`);
-  item.prepend(renderCard(c, { size: 'md' }));
-  item.setAttribute('aria-label', `${c.name}, ${kindLabel(c)}${r ? `, độ hiếm ${r}` : ''}. Mở chi tiết.`);
-  item.onclick = () => openDetail(c);
+  const item = h<HTMLElement>(`<article class="cat-card"><button type="button" class="cat-card-action">${r ? `<span class="rar rar--${r}">${r}</span>` : ''}</button></article>`);
+  const action = item.querySelector('button')!;
+  const face = renderCard(c, { size: 'md' });
+  face.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('span');
+  name.className = 'cat-card-name';
+  name.textContent = c.name;
+  item.prepend(face);
+  action.prepend(name);
+  action.title = kindLabel(c);
+  action.onclick = () => openDetail(c);
   cardEls.set(c, item);
   grid.append(item);
 }
@@ -212,7 +219,9 @@ void loadCardImages().then((map) => {
     if (n.image === c.image && n.meme === c.meme) continue;
     c.image = n.image;
     c.meme = n.meme;
-    el.querySelector('.mc')!.replaceWith(renderCard(c, { size: 'md' }));
+    const face = renderCard(c, { size: 'md' });
+    face.setAttribute('aria-hidden', 'true');
+    el.querySelector('.mc')!.replaceWith(face);
   }
 });
 Object.assign(window, { __catalog: { cards: cards.length, systems: systems.length, problems, overridden } });

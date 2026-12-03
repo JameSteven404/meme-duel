@@ -3,7 +3,8 @@
 //
 // Hiệu năng (design/PERF.md): khung bàn dựng một lần; phần tử lá được giữ lại theo "chữ ký" trạng thái (đổi mới tạo lại,
 // vì renderCard còn phải đo chữ); mỗi khung chỉ thay ô có lá đổi; chọn lá / rê chuột chỉ đổi class, không vẽ lại.
-import { mountNav, mountAmbience, h } from './shared';
+import { mountNav, h, cardAction } from './shared';
+import { measuredLength } from './tokens/runtime';
 import './duel.css';
 import './play.css';
 import { renderCard, fitCards, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
@@ -24,7 +25,6 @@ import {
 } from '../src/ui/fx';
 
 mountNav();
-mountAmbience(document.getElementById('stage')!);
 setFxConfig({ shakeTarget: false, stage: document.getElementById('stage'), speed: 1.4, quality: 'auto' });
 
 // Ghế của máy này; chơi qua mạng thì khách ngồi ghế 1 (startDuel đặt lại).
@@ -123,9 +123,9 @@ function cardEl(uid: number, size: RenderOpts['size'], slot: Slot = 'board', ext
           materials: c.overlay.length || undefined, counters: c.counters || undefined, ...extra,
         });
     el.dataset.uid = String(uid);
-    el.tabIndex = 0;
-    el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', d && c ? `${d.name}${c.faceUp ? '' : ' (úp)'}` : 'Lá úp');
+    if (slot === 'board' || slot === 'hand') {
+      el.append(cardAction(d && c ? `${d.name}${c.faceUp ? '' : ' (úp)'}` : 'Lá úp'));
+    }
     if (slot !== 'dlg') cache.set(key, el);
   }
   el.classList.toggle('is-playable', playable);
@@ -178,9 +178,7 @@ function buildBoard(): void {
   const pileZone = (p: PlayerId, kind: PileKind) => {
     const z = mk(`${p}:${kind}`, `z--pile z--${kind}`, PILE_LABEL[kind]);
     z.dataset.pile = `${p}:${kind}`;
-    z.tabIndex = 0;
-    z.setAttribute('role', 'button');
-    z.append(h(`<span class="z-count">0</span>`));
+    z.append(h(`<span class="z-count">0</span>`), cardAction(PILE_LABEL[kind]));
     return z;
   };
   const sideRows = (p: PlayerId) => {
@@ -253,7 +251,7 @@ function renderPile(p: PlayerId, kind: PileKind): void {
   const z = zones.get(`${p}:${kind}`)!;
   const count = z.querySelector('.z-count')!;
   if (count.textContent !== String(list.length)) count.textContent = String(list.length);
-  z.setAttribute('aria-label', `${PILE_LABEL[kind]} ${p === ME ? 'của bạn' : `của ${who(p)}`}: ${list.length} lá`);
+  z.querySelector('button')!.setAttribute('aria-label', `${PILE_LABEL[kind]} ${p === ME ? 'của bạn' : `của ${who(p)}`}: ${list.length} lá`);
   const top = kind === 'gy' || kind === 'banished' ? list[list.length - 1] : undefined;
   const glow = p === ME && kind === 'extra' && myActions().some((a) => a.type === 'extraSummon');
   let el: HTMLElement | null = null;
@@ -281,7 +279,7 @@ function renderHands(): void {
     let slot = handSlots.get(uid);
     if (!slot) handSlots.set(uid, (slot = h(`<div class="hand-slot"></div>`)));
     const off = i - (n - 1) / 2;
-    const style = `--r:${off * 3.5}deg;--y:${Math.abs(off) * 7}px;z-index:${i + 1}`;
+    const style = `--r:${off * 3.5}deg;--y:${measuredLength(Math.abs(off) * 7)};--hand-order:${i + 1}`;
     if (slot.getAttribute('style') !== style) slot.setAttribute('style', style);
     place(slot, cardEl(uid, 'md', 'hand'));
     slot.classList.toggle('is-up', selected === uid);
@@ -906,7 +904,10 @@ function openPile(key: string): void {
       ? visible.map((u) => {
           const el = cardEl(u, 'md', 'dlg', pid === ME ? { faceDown: false } : {});
           el.classList.toggle('is-playable', pid === ME && actionsFor(u).length > 0);
-          el.onmouseenter = el.onfocus = el.onclick = () => inspect(u);
+          const action = cardAction(el.querySelector('.mc-name span')?.textContent ?? 'Xem lá úp');
+          action.onfocus = () => inspect(u);
+          el.append(action);
+          el.onmouseenter = el.onclick = () => inspect(u);
           return el;
         })
       : [h(`<p>${list.length ? `${list.length} lá, không xem được.` : 'Trống.'}</p>`)]),
@@ -1028,6 +1029,8 @@ export function startDuel(o: { match: Duel; me: PlayerId; names: [string, string
   if (DB !== o.db) views.clear();
   DB = o.db;
   $('setup').hidden = true;
+  $('stage').tabIndex = -1;
+  $('stage').focus({ preventScroll: true });
   $('resign-btn').hidden = !botGame;
   buildBoard();
   resetDetail();
@@ -1091,7 +1094,9 @@ function backToSetup(): void {
   $('end-btn').hidden = true;
   $('detail').hidden = true;
   $('setup').hidden = false;
+  $('stage').inert = true;
   renderSetup();
+  $('start').focus({ preventScroll: true });
 }
 
 $('start').onclick = start;

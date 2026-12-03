@@ -43,7 +43,7 @@
 .material-stone i {
   inline-size: 25%;
   aspect-ratio: 1.3;
-  transform: perspective(20rem) rotateX(24deg);
+  transform: perspective(calc(var(--md-space-64) * 5)) rotateX(24deg);
   border: var(--md-stroke-divider) solid var(--md-color-outline);
   border-radius: var(--md-radius-small);
   background: linear-gradient(140deg, var(--md-color-page), var(--md-color-field));
@@ -73,6 +73,6 @@
 .mood-sources { display: flex; flex-wrap: wrap; align-items: center; gap: var(--md-space-8) var(--md-space-16); }
 .mood-sources h2 { flex-basis: 100%; }
 
-@media (max-width: 47.999rem) {
+@container style(--md-grid-columns: 4) {
   .mood-lead img { inline-size: min(55%, var(--md-card-detail)); }
 }

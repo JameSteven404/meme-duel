@@ -50,8 +50,8 @@ const cosLook = (c: CosmeticDef) => c.kind === 'sleeve'
   : c.kind === 'frame' ? `<span class="look look--frame" style="--look:${c.look}"><i>🙂</i></span>`
   : c.kind === 'field' ? `<span class="look look--field" style="--look:${c.look}"><i></i><i></i></span>`
   : `<span class="look look--avatar" style="--look:${c.look}"></span>`;
-root.innerHTML = `<main class="ec">
-  <header class="ec-bar"><h1 class="meme-title">Ví Meme</h1><a class="ec-back" href="../">← Trang chủ</a><div class="ec-coins" aria-live="polite"></div></header>
+root.innerHTML = `<main class="ec md-frame">
+  <header class="ec-bar"><h1 class="meme-title">Ví Meme</h1><a class="ec-back md-tab" href="../">Trang chủ</a><div class="ec-coins" aria-live="polite"></div></header>
   <div class="panel ec-sim"><span>Giả lập kết quả trận (qua hook thật, ván 6 lượt):</span>
     <button class="btn btn--sm" data-sim="checkin">Điểm danh</button>
     <button class="btn btn--sm" data-sim="win-bot">Thắng bot</button>
@@ -61,7 +61,7 @@ root.innerHTML = `<main class="ec">
     <button class="btn btn--sm" data-sim="day">Qua ngày mới ⏭</button>
     <button class="btn btn--sm btn--ghost" data-sim="reset">Xoá ví</button>
   </div>
-  <nav class="ec-tabs" role="tablist"></nav>
+  <nav class="ec-tabs" aria-label="Các mục trong ví"></nav>
   <section class="ec-body"></section>
 </main>`;
 
@@ -85,7 +85,7 @@ function render() {
   root.querySelector('.ec-coins')!.innerHTML = (['like', 'dust', 'flex'] as Currency[])
     .map((c) => `<span class="ec-coin" title="${CURRENCY[c].name}">${CURRENCY[c].icon} ${s.bal[c].toLocaleString('vi')} <small>${CURRENCY[c].name}</small></span>`).join('');
   root.querySelector('.ec-tabs')!.innerHTML = TABS
-    .map(([id, name]) => `<button role="tab" aria-selected="${id === tab}" class="${id === tab ? 'is-on' : ''}" data-tab="${id}">${name}</button>`).join('');
+    .map(([id, name]) => `<button type="button" aria-pressed="${id === tab}" class="md-tab" data-tab="${id}">${name}</button>`).join('');
   body.innerHTML = { missions: missionsView, pass: passView, shop: shopView, wallet: walletView }[tab]();
   persist();
 }
@@ -95,7 +95,7 @@ function missionCard(slot: W.MissionSlot) {
   const done = slot.n >= def.goal;
   return `<div class="panel ec-mission ${done ? 'is-done' : ''} ${slot.claimed ? 'is-claimed' : ''}">
     <b>${esc(def.text)}</b>
-    <div class="ec-bar-p" style="--p:${(slot.n / def.goal) * 100}%" role="progressbar" aria-valuenow="${slot.n}" aria-valuemax="${def.goal}"></div>
+    <div class="ec-bar-p" style="--p:${(slot.n / def.goal) * 100}%" role="progressbar" aria-label="${esc(def.text)}" aria-valuenow="${Math.min(slot.n, def.goal)}" aria-valuemax="${def.goal}"></div>
     <div class="ec-row"><span>${slot.n}/${def.goal} · <span class="ec-reward">${fmtReward(def.reward)}</span></span>
     ${slot.claimed ? '<span>Đã nhận ✓</span>' : `<button class="btn btn--sm ${done ? 'btn--primary' : ''}" data-claim="${slot.id}" ${done ? '' : 'disabled'}>Nhận</button>`}</div>
   </div>`;
@@ -128,7 +128,7 @@ function passView() {
       <span>${fmtReward(r)}</span>
       ${open ? `<button class="btn btn--sm btn--primary" data-pass="${l}">Nhận</button>` : claimed ? '✓' : ''}</div>`;
   }).join('');
-  return `<div class="panel ec-pass-head"><div class="ec-row"><b class="meme-title" style="font-size:22px">Mùa ${s.pass.season + 1} · Cấp ${lv}/${PASS.levels}</b>
+  return `<div class="panel ec-pass-head"><div class="ec-row"><b class="meme-title" style="font-size:var(--md-font-size-title)">Mùa ${s.pass.season + 1} · Cấp ${lv}/${PASS.levels}</b>
     <span>Hết mùa: ${ends}</span></div>
     <div class="ec-bar-p" style="--p:${lv >= PASS.levels ? 100 : (into / PASS.xpPerLevel) * 100}%"></div>
     <p class="ec-note" style="margin:0">${lv >= PASS.levels ? 'Đã max cấp, đỉnh nóc!' : `${into}/${PASS.xpPerLevel} XP tới cấp ${lv + 1}`}. XP: thắng 40, thua 20, nhiệm vụ ngày 50, tuần 150. Miễn phí hoàn toàn, chỉ một nhánh.</p>
@@ -158,7 +158,7 @@ function shopView() {
       body.querySelector(`[data-packslot="${p.id}"]`)?.prepend(renderPack(p, packMount.get(p.id)));
     }
   });
-  return `<h2>Pack</h2><p class="ec-note">Mở bằng màn của phiên gacha; Like trừ qua ví. Bảo hiểm: SR chắc chắn sau ${Math.max(0, G.PITY_SR - pity.sinceSR)} pack, UR sau ${Math.max(0, G.PITY_UR - pity.sinceUR)} pack. Chế lá bằng Bụi ở <a href="../gacha/" style="color:var(--gold-hi)">màn Bộ sưu tập</a>.</p>
+  return `<h2>Pack</h2><p class="ec-note">Mở bằng màn của phiên gacha; Like trừ qua ví. Bảo hiểm: SR chắc chắn sau ${Math.max(0, G.PITY_SR - pity.sinceSR)} pack, UR sau ${Math.max(0, G.PITY_UR - pity.sinceUR)} pack. Chế lá bằng Bụi ở <a href="../gacha/" style="color:var(--md-color-accent)">màn Bộ sưu tập</a>.</p>
     <div class="ec-packs">${packs}</div>
     <h2>Đồ trang trí</h2><p class="ec-note">Chỉ mua bằng Điểm Flex 💅. Không ảnh hưởng sức mạnh bộ bài.</p>
     <div class="ec-grid">${cos}</div>`;
@@ -173,7 +173,7 @@ function walletView() {
     <small>${CURRENCY[cur].name}</small><span class="ec-note" style="margin:0">+${sum(cur, 1).toLocaleString('vi')} / −${sum(cur, -1).toLocaleString('vi')} trong sổ</span></div>`;
   return `<div class="ec-stats">${(['like', 'dust', 'flex'] as Currency[]).map(stat).join('')}</div>
     <div class="panel ec-exch"><div><b>Đổi Bụi dư sang Điểm Flex</b>
-      <p class="ec-note" style="margin:4px 0 0">${DUST_TO_FLEX.rate} ✨ = 1 💅, mỗi lô ${DUST_TO_FLEX.step} 💅. Chỉ đổi một chiều. Nên để dành Bụi chế lá cho tới khi đủ bộ.</p></div>
+      <p class="ec-note" style="margin:var(--md-space-4) 0 0">${DUST_TO_FLEX.rate} ✨ = 1 💅, mỗi lô ${DUST_TO_FLEX.step} 💅. Chỉ đổi một chiều. Nên để dành Bụi chế lá cho tới khi đủ bộ.</p></div>
       <div class="ec-io"><button class="btn btn--sm" data-ex="${DUST_TO_FLEX.step}" ${maxEx < DUST_TO_FLEX.step ? 'disabled' : ''}>Đổi ${DUST_TO_FLEX.step} 💅 · ${DUST_TO_FLEX.step * DUST_TO_FLEX.rate} ✨</button>
       <button class="btn btn--sm btn--ghost" data-ex="${maxEx}" ${maxEx < DUST_TO_FLEX.step * 2 ? 'disabled' : ''}>Đổi hết (${maxEx} 💅)</button></div></div>
     <h2>Lịch sử giao dịch</h2><p class="ec-note">Giữ ${s.ledger.length} dòng gần nhất (tối đa 300). Dữ liệu nằm trong trình duyệt này; tự sửa được nên đây là luật danh dự.</p>
@@ -217,6 +217,11 @@ root.addEventListener('click', async (e) => {
       persist();
       again = await playOpening(p, featured(p), more, () => s.bal.like >= G.PACK_PRICE);
     }
+    render();
+    const next = root.querySelector<HTMLButtonElement>(`[data-buy="${CSS.escape(p.id)}"]:enabled`)
+      ?? root.querySelector<HTMLButtonElement>('[data-tab="shop"]');
+    next?.focus();
+    return;
   } else if (d.io === 'export') {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([W.exportSave(s)], { type: 'application/json' }));

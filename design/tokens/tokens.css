@@ -26,6 +26,44 @@
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 
+/* Noto Serif, SIL OFL 1.1. Subset Latin và tiếng Việt từ Google Fonts. */
+@font-face {
+  font-family: "Meme Card Serif";
+  src: url("../../src/ui/card/fonts/noto-serif-normal-vietnamese.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Meme Card Serif";
+  src: url("../../src/ui/card/fonts/noto-serif-normal-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Meme Card Serif";
+  src: url("../../src/ui/card/fonts/noto-serif-italic-vietnamese.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: "Meme Card Serif";
+  src: url("../../src/ui/card/fonts/noto-serif-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
   --md-space-0: 0;
@@ -55,15 +93,39 @@
 
   --md-font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --md-font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --md-font-caption: 500 .75rem/1rem var(--md-font-ui);
-  --md-font-label: 600 .875rem/1.25rem var(--md-font-ui);
-  --md-font-body: 400 1rem/1.5rem var(--md-font-ui);
+  --md-font-size-caption: .75rem;
+  --md-font-size-label: .875rem;
+  --md-font-size-body: 1rem;
+  --md-font-size-lead: 1.125rem;
+  --md-font-size-title: 1.25rem;
+  --md-font-size-heading: 1.75rem;
+  --md-font-size-page: 2.25rem;
+  --md-font-size-score: 1.5rem;
+  --md-font-line-caption: 1rem;
+  --md-font-line-label: 1.25rem;
+  --md-font-line-body: 1.5rem;
+  --md-font-line-lead: 1.75rem;
+  --md-font-line-title: 1.75rem;
+  --md-font-line-heading: 2.25rem;
+  --md-font-line-page: 2.75rem;
+  --md-font-line-score: 2rem;
+  --md-font-weight-caption: 500;
+  --md-font-weight-label: 600;
+  --md-font-weight-body: 400;
+  --md-font-weight-lead: var(--md-font-weight-body);
+  --md-font-weight-title: var(--md-font-weight-label);
+  --md-font-weight-heading: 650;
+  --md-font-weight-page: 700;
+  --md-font-weight-score: var(--md-font-weight-page);
+  --md-font-caption: var(--md-font-weight-caption) var(--md-font-size-caption)/var(--md-font-line-caption) var(--md-font-ui);
+  --md-font-label: var(--md-font-weight-label) var(--md-font-size-label)/var(--md-font-line-label) var(--md-font-ui);
+  --md-font-body: var(--md-font-weight-body) var(--md-font-size-body)/var(--md-font-line-body) var(--md-font-ui);
   --md-font-effect: var(--md-font-body);
-  --md-font-lead: 400 1.125rem/1.75rem var(--md-font-ui);
-  --md-font-title: 600 1.25rem/1.75rem var(--md-font-ui);
-  --md-font-heading: 650 1.75rem/2.25rem var(--md-font-ui);
-  --md-font-page: 700 2.25rem/2.75rem var(--md-font-ui);
-  --md-font-score: 700 1.5rem/2rem var(--md-font-ui);
+  --md-font-lead: var(--md-font-weight-lead) var(--md-font-size-lead)/var(--md-font-line-lead) var(--md-font-ui);
+  --md-font-title: var(--md-font-weight-title) var(--md-font-size-title)/var(--md-font-line-title) var(--md-font-ui);
+  --md-font-heading: var(--md-font-weight-heading) var(--md-font-size-heading)/var(--md-font-line-heading) var(--md-font-ui);
+  --md-font-page: var(--md-font-weight-page) var(--md-font-size-page)/var(--md-font-line-page) var(--md-font-ui);
+  --md-font-score: var(--md-font-weight-score) var(--md-font-size-score)/var(--md-font-line-score) var(--md-font-ui);
   --md-track-default: 0;
   --md-track-caption: .02em;
   --md-track-title: -.01em;
@@ -74,6 +136,10 @@
   --md-color-surface: #101822;
   --md-color-raised: #16232f;
   --md-color-field: #102027;
+  --md-color-field-you: color-mix(in srgb, var(--md-color-accent) 20%, var(--md-color-field));
+  --md-color-field-rival: color-mix(in srgb, var(--md-color-opponent) 20%, var(--md-color-field));
+  --md-color-field-spell-you: color-mix(in srgb, var(--md-color-accent) 6%, var(--md-color-field));
+  --md-color-field-spell-rival: color-mix(in srgb, var(--md-color-opponent) 6%, var(--md-color-field));
   --md-color-text: #eff7f5;
   --md-color-muted: #b2c5c9;
   --md-color-subtle: #91a8b2;
@@ -99,6 +165,8 @@
   --md-radius-pill: 999px;
   --md-corner-smooth: squircle;
   --md-stroke-divider: 1px;
+  /* Đơn vị tọa độ trích từ DOM và Canvas. */
+  --md-measure-css-pixel: 1px;
   --md-stroke-focus: 2px;
   --md-stroke-icon-small: 1.5px;
   --md-stroke-icon: var(--md-stroke-focus);
@@ -106,6 +174,7 @@
   --md-shadow-none: none;
   --md-shadow-raised: 0 4px 12px rgb(0 0 0 / .28);
   --md-shadow-menu: 0 12px 32px rgb(0 0 0 / .4);
+  --md-shadow-fx-glow: drop-shadow(0 4px 12px rgb(0 0 0 / .28));
   --md-shadow-modal: 0 24px 56px rgb(0 0 0 / .48);
   --md-layer-base: 0;
   --md-layer-board: 10;
@@ -130,6 +199,7 @@
   --md-card-catalog: 8rem;
   --md-card-detail: 15rem;
   --md-card-full: 21rem;
+  --md-card-audit-width: 300px;
 
   --md-time-instant: 0ms;
   --md-time-press: 80ms;
@@ -161,7 +231,8 @@
     --md-grid-margin: var(--md-space-32);
     --md-grid-lead-span: 7;
     --md-grid-visual-span: 5;
-    --md-font-page: 700 3rem/3.5rem var(--md-font-ui);
+    --md-font-size-page: 3rem;
+    --md-font-line-page: 3.5rem;
   }
 }
 
@@ -178,4 +249,293 @@
     --md-time-reveal: var(--md-time-instant);
     --md-time-event: var(--md-time-instant);
   }
+}
+
+/* Màu in và tỷ lệ chữ bên trong khung vật lý 59:86. */
+:root {
+  --md-color-card-frame-frame: #cf834a;
+  --md-color-card-frame-frame2: #935126;
+  --md-color-card-frame-edge: #4a2a16;
+  --md-color-card-frame-rim: #1d1815;
+  --md-color-card-frame-box: #fff3db;
+  --md-color-card-frame-box2: #ead6b4;
+  --md-color-card-frame-ink: #1c1510;
+  --md-color-card-frame-name-ink: #19110c;
+  --md-color-card-frame-name-fill: rgba(255, 242, 206, 0.27);
+  --md-color-card-frame-number-ink: #fff7e6;
+  --md-color-card-frame-frame-2: #dbb665;
+  --md-color-card-frame-frame2-2: #a17b39;
+  --md-color-card-frame-edge-2: #5f461d;
+  --md-color-card-frame-frame-3: #ae82c9;
+  --md-color-card-frame-frame2-3: #65427e;
+  --md-color-card-frame-edge-3: #3e2952;
+  --md-color-card-frame-box-2: #f9eeff;
+  --md-color-card-frame-box2-2: #e4d3ed;
+  --md-color-card-frame-frame-4: #81a9df;
+  --md-color-card-frame-frame2-4: #355b99;
+  --md-color-card-frame-edge-4: #172d55;
+  --md-color-card-frame-box-3: #edf5ff;
+  --md-color-card-frame-box2-3: #d6e2f1;
+  --md-color-card-frame-frame-5: #efeff0;
+  --md-color-card-frame-frame2-5: #9aa9b3;
+  --md-color-card-frame-edge-5: #4f5a63;
+  --md-color-card-frame-box-4: #fcfafa;
+  --md-color-card-frame-box2-4: #e7e9e7;
+  --md-color-card-frame-frame-6: #515867;
+  --md-color-card-frame-frame2-6: #151c27;
+  --md-color-card-frame-box-5: #eef0f4;
+  --md-color-card-frame-box2-5: #dce0e8;
+  --md-color-card-frame-frame-7: #4685c2;
+  --md-color-card-frame-frame2-7: #1e4167;
+  --md-color-card-frame-edge-6: #0d2641;
+  --md-color-card-frame-box-6: #e5f3fd;
+  --md-color-card-frame-box2-6: #ccdfee;
+  --md-color-card-frame-frame-8: #aeb9ba;
+  --md-color-card-frame-frame2-8: #68767c;
+  --md-color-card-frame-edge-7: #38474f;
+  --md-color-card-frame-box-7: #f3f6f4;
+  --md-color-card-frame-box2-7: #dee6e2;
+  --md-color-card-frame-frame-9: #317f6c;
+  --md-color-card-frame-frame2-9: #155446;
+  --md-color-card-frame-edge-8: #10332d;
+  --md-color-card-frame-box-8: #e5f4ed;
+  --md-color-card-frame-box2-8: #cce5db;
+  --md-color-card-frame-frame-10: #9c537b;
+  --md-color-card-frame-frame2-10: #6c3158;
+  --md-color-card-frame-edge-9: #422039;
+  --md-color-card-frame-box-9: #fbe8f4;
+  --md-color-card-frame-box2-9: #efd4e4;
+  --md-color-card-frame-name-ink-2: #fff7e9;
+  --md-color-card-frame-name-fill-2: rgba(13, 12, 21, 0.48);
+  --md-color-card-frame-box-10: #e9f7ee;
+  --md-color-card-frame-box2-10: #d7ede2;
+  --md-color-card-frame-number-ink-2: #160f09;
+  --md-font-card-name-weight: 750;
+  --md-font-card-name-line-height: 1.12;
+  --md-layer-card-attr-z-index: 2;
+  --md-radius-card-attr-border-radius: 50%;
+  --md-color-card-attr-attr: #626c78;
+  --md-color-card-attr-color: #fffaf0;
+  --md-track-card-attr-letter-spacing: -0.02em;
+  --md-color-card-attr-attr-2: #39a889;
+  --md-color-card-attr-attr-3: #b05e8f;
+  --md-color-card-star-background: linear-gradient(155deg, #f29746, #a8361f 78%);
+  --md-color-card-star-background-2: #ffdf86;
+  --md-color-card-line-background: linear-gradient(155deg, #687485, #222735 78%);
+  --md-color-card-line-color: #fdf9ee;
+  --md-shadow-card-line-text-shadow: 0 0.06em 0.08em #172821;
+  --md-font-card-st-ico-size: 0.78em;
+  --md-color-card-art-background: #141b21;
+  --md-color-card-ph-color: #fff8ec;
+  --md-layer-card-arr-z-index: 1;
+  --md-color-card-arr-background: linear-gradient(140deg, #b2c4cc, #56778b);
+  --md-color-card-arr-background-2: #18334b;
+  --md-color-card-arr-background-3: #ffe3aa;
+  --md-color-card-arr-background-4: linear-gradient(155deg, #fc8260, #c12b19);
+  --md-color-card-pend-background: linear-gradient(180deg, #f0faf5, #d5ebe2);
+  --md-color-card-scale-color: #fffdf5;
+  --md-color-card-scale-scale-gem: #79bfff;
+  --md-color-card-scale-background-2: linear-gradient(180deg, #2b6196, #173a61);
+  --md-color-card-scale-scale-gem-2: #ff8583;
+  --md-color-card-scale-background-3: linear-gradient(180deg, #a83e41, #672c38);
+  --md-font-card-copy-weight: 450;
+  --md-color-card-rule-background: #4b392a;
+  --md-font-card-stats-weight: 800;
+  --md-font-card-stats-size-2: 1em;
+  --md-track-card-link-rating-letter-spacing: 0.025em;
+  --md-color-card-frame-color-2: #166435;
+  --md-color-card-frame-color-3: #9d2623;
+  --md-color-card-foot-color: #130e0a;
+  --md-color-card-frame-background-2: #07131a;
+  --md-color-card-back-background: radial-gradient(circle at center, #284652 0 23%, #111e2b 23% 25%, #a68a4b 25% 26%, transparent 26%),
+    repeating-conic-gradient(from 11.25deg at center, #182e3b 0 11.25deg, #0f222e 11.25deg 22.5deg);
+  --md-track-card-back-letter-spacing: 0.035em;
+  --md-color-card-back-color: #ffe4a0;
+  --md-shadow-card-back-text-shadow: 0 0.07em #3a3023;
+  --md-layer-card-badge-z-index: 3;
+  --md-card-card-badge-min-width: 18px;
+  --md-card-card-badge-padding: 2px 4px;
+  --md-card-card-badge-border: 1px solid #161616;
+  --md-radius-card-badge-border-radius: 999px;
+  --md-color-card-badge-background: #ffdb7c;
+  --md-color-card-badge-color: #211607;
+  --md-color-card-badge-background-2: #9af0ce;
+  --md-shadow-card-frame-box-shadow-2: 0 0 0 2px #fff, 0 0 0 4px #f6bc59, 0 0 14px 3px #f6bc5980;
+  --md-shadow-card-frame-box-shadow-3: 0 0 0 2px #fff, 0 0 0 4px #58cdff, 0 0 12px 2px #58cdff66;
+  --md-color-card-negated-color: #95202b;
+  --md-color-card-negated-background: #fff6e6;
+  --md-shadow-card-frame-box-shadow-4: 0 2px 4px #0009;
+  --md-color-card-lv-background: #141b22e8;
+  --md-color-card-lv-color: #ffd57e;
+  --md-color-card-lv-color-2: #ffdf99;
+  --md-color-card-field-scale-color: #c5ffeb;
+  --md-color-card-mini-background: #101a22;
+  --md-color-card-mini-color: #fff9e9;
+  --md-color-card-mini-def-color: #bcd7f5;
+  --md-font-card-mini-size: 0.75em;
+  --md-track-card-mini-letter-spacing: 0.06em;
+  --md-color-card-mini-color-2: #cef4e7;
+  --md-color-card-mini-color-3: #f6d3e6;
+  --md-color-card-mini-color-4: #8ff0aa;
+  --md-color-card-mini-color-5: #ff9a92;
+}
+.mc {
+  --md-radius-card-frame-border-radius: calc(2.3 * var(--u));
+  --md-color-card-frame-background: var(--rim);
+  --md-color-card-frame-color: var(--ink);
+  --md-font-card-frame-font: 400 var(--u)/1 var(--serif);
+  --md-shadow-card-frame-box-shadow: 0 calc(1.2 * var(--u)) calc(2.3 * var(--u)) #0007;
+}
+.mc-face {
+  --md-color-card-face-background: radial-gradient(ellipse 150% 90% at 4% 0, #fff4 0%, transparent 64%),
+    linear-gradient(155deg, var(--frame), var(--frame2));
+  --md-shadow-card-face-box-shadow: inset 0 0 0 var(--rim-w) var(--rim),
+    inset 0 0 0 calc(var(--rim-w) + 0.3 * var(--u)) #ffefd84d,
+    inset 0 0 0 calc(var(--rim-w) + 0.55 * var(--u)) #0003;
+}
+.mc--pend .mc-face {
+  --md-color-card-face-background-2: radial-gradient(ellipse 150% 73% at 4% 0, #fff3, transparent 65%),
+    linear-gradient(180deg, var(--frame), var(--frame2) 61%, #3b9b86 64%, #24594d);
+}
+.mc-name {
+  --md-color-card-name-background: linear-gradient(180deg, #fff2, transparent 42%), var(--name-fill);
+  --md-shadow-card-name-box-shadow: inset calc(0.54 * var(--u)) calc(0.54 * var(--u)) 0 #fff5,
+    inset calc(-0.54 * var(--u)) calc(-0.54 * var(--u)) 0 #24161373;
+}
+.mc-name span {
+  --md-color-card-name-color: var(--name-ink);
+  --md-font-card-name-size: calc(3.655 * var(--u) * var(--font-k, 1));
+}
+.mc-attr {
+  --md-color-card-attr-background: radial-gradient(ellipse at 32% 23%, #fff3, transparent 45%),
+    linear-gradient(155deg, color-mix(in srgb, var(--attr) 46%, #17191d), color-mix(in srgb, var(--attr) 42%, #0a0b0c));
+  --md-shadow-card-attr-box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #222126, inset 0 0 0 calc(0.43 * var(--u)) #e1d3aa;
+  --md-font-card-attr-font: 800 calc(1.42 * var(--u))/1 var(--sans);
+}
+.mc-line {
+  --md-card-card-line-gap: calc(var(--gap) * var(--u));
+}
+.mc-star {
+  --md-shadow-card-star-box-shadow: inset 0 0 0 calc(0.16 * var(--u)) #703519;
+}
+.mc-line--rank .mc-star {
+  --md-shadow-card-line-box-shadow: inset 0 0 0 calc(0.2 * var(--u)) #171c26;
+}
+.mc-line--st span {
+  --md-font-card-line-size: calc(2.843 * var(--u));
+}
+.mc-st-ico {
+  --md-font-card-st-ico-family: var(--sans);
+}
+.mc-art-frame {
+  --md-color-card-art-frame-background: linear-gradient(135deg, #fff7, transparent 60%), var(--edge);
+  --md-shadow-card-art-frame-box-shadow: 0 calc(0.14 * var(--u)) calc(0.42 * var(--u)) #18120c87;
+}
+.mc-ph {
+  --md-card-card-ph-gap: calc(1.1 * var(--u));
+  --md-card-card-ph-padding: 0 calc(3 * var(--u));
+  --md-color-card-ph-background: repeating-linear-gradient(135deg, #fff1 0 1px, transparent 1px 8px),
+    radial-gradient(ellipse at 20% 20%, var(--sys), #142028 84%);
+}
+.mc-ph b {
+  --md-font-card-ph-font: 750 calc(3.8 * var(--u))/1.25 var(--serif);
+}
+.mc-ph small {
+  --md-font-card-ph-font-2: 600 calc(1.9 * var(--u))/1.2 var(--sans);
+}
+.mc-setno {
+  --md-color-card-setno-color: var(--number-ink);
+  --md-font-card-setno-size: calc(0.95 / 0.714 * var(--u));
+}
+.mc-setno span, .mc-foot span {
+  --md-font-card-setno-font: 700 calc(1em * var(--font-k, 1))/1 var(--serif);
+}
+.mc-pend {
+  --md-shadow-card-pend-box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #23564b;
+}
+.mc-scale {
+  --md-card-card-scale-gap: calc(0.65 * var(--u));
+  --md-shadow-card-scale-box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #0c282a80;
+  --md-font-card-scale-size: calc(2.52 * var(--u));
+}
+.mc-scale i {
+  --md-color-card-scale-background: linear-gradient(155deg, #fffd 35%, #fff6 36% 63%, #121a2f42 64%), var(--scale-gem);
+}
+.mc-text {
+  --md-color-card-text-background: linear-gradient(180deg, var(--box), var(--box2));
+  --md-shadow-card-text-box-shadow: inset 0 0 0 calc(0.22 * var(--u)) var(--edge);
+}
+.mc-type {
+  --md-font-card-type-size: calc(1.933 * var(--u) * var(--font-k, 1));
+}
+.mc-copy {
+  --md-card-card-copy-padding: calc(var(--headroom) * var(--u)) calc(0.25 * var(--u)) 0;
+}
+.mc-copy p {
+  --md-font-card-copy-size: calc(var(--fs, var(--fs-base, 1.83)) * var(--u));
+  --md-font-card-copy-line-height: var(--lh, 1.2);
+}
+.mc-stats {
+  --md-card-card-stats-gap: calc(2.15 * var(--u));
+  --md-font-card-stats-size: calc(1.933 * var(--u));
+}
+.mc-foot {
+  --md-font-card-foot-size: calc(0.8 / 0.714 * var(--u));
+}
+.mc-back {
+  --md-radius-card-back-border-radius: calc(2.1 * var(--u));
+  --md-shadow-card-back-box-shadow: inset 0 0 0 calc(1.6 * var(--u)) #93763e, inset 0 0 0 calc(2.08 * var(--u)) #d6bb78;
+}
+.mc-back span {
+  --md-font-card-back-font: 850 calc(9.2 * var(--u))/0.94 var(--serif);
+}
+.mc-badge {
+  --md-font-card-badge-font: 800 11px/1 var(--sans);
+}
+.mc-negated {
+  --md-card-card-negated-padding: calc(0.7 * var(--u)) calc(1.6 * var(--u));
+  --md-card-card-negated-border: calc(0.55 * var(--u)) solid #a72a32;
+  --md-font-card-negated-font: 800 calc(5.6 * var(--u))/1.14 var(--sans);
+}
+.mc--sm .mc-art {
+  --md-shadow-card-art-box-shadow: 0 0 0 calc(0.5 * var(--u)) #111a20;
+}
+.mc--sm .mc-attr {
+  --md-font-card-attr-size: calc(3.7 * var(--u));
+}
+.mc--sm .mc-lv, .mc--sm .mc-field-scale {
+  --md-card-card-lv-padding: calc(1.1 * var(--u)) calc(1.55 * var(--u));
+  --md-radius-card-lv-border-bottom-right-radius: calc(2 * var(--u));
+  --md-font-card-lv-font: 800 calc(6.0 * var(--u))/1 var(--sans);
+}
+.mc--sm .mc-field-scale {
+  --md-radius-card-field-scale-border-radius: 0 calc(2 * var(--u)) 0 0;
+  --md-font-card-field-scale-size: calc(5.7 * var(--u));
+}
+.mc--sm .mc-mini {
+  --md-card-card-mini-gap: calc(0.8 * var(--u));
+  --md-radius-card-mini-border-radius: calc(1.5 * var(--u));
+  --md-shadow-card-mini-box-shadow: inset 0 0 0 calc(0.5 * var(--u)) #fff3;
+  --md-font-card-mini-font: 800 calc(7.5 * var(--u))/1 var(--sans);
+}
+.mc-mini-atk {
+  --md-font-card-mini-atk-size: calc(10.5 * var(--u));
+}
+.mc-mini--st span {
+  --md-font-card-mini-size-2: calc(8 * var(--u));
+}
+.mc-mini--st small {
+  --md-font-card-mini-size-3: calc(5.5 * var(--u));
+}
+.mc--sm .mc-ph {
+  --md-card-card-ph-padding-inline: calc(2 * var(--u));
+}
+.mc--sm .mc-ph b {
+  --md-font-card-ph-size: calc(6.25 * var(--u));
+}
+.mc--sm .mc-back span {
+  --md-font-card-back-size: calc(11.2 * var(--u));
+}
+.mc--sm .mc-negated {
+  --md-font-card-negated-size: calc(8.2 * var(--u));
 }
