@@ -2068,7 +2068,7 @@
             "stat": "atk",
             "amount": 2000,
             "filter": {
-              "select": "self"
+              "self": true
             },
             "condition": {
               "control": {
@@ -2155,6 +2155,7 @@
   {
     "id": "get-go",
     "name": "Gét gô",
+    "text": "Khi được triệu hồi thường: bạn có thể triệu hồi đặc biệt 1 quái Cà Khịa đúng 3 sao từ tay.",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "lua",
@@ -2183,7 +2184,8 @@
                 "zone": "hand",
                 "kind": "monster",
                 "tag": "ca-khia",
-                "level": 3
+                "levelMin": 3,
+                "levelMax": 3
               },
               "count": 1
             },
@@ -3957,6 +3959,7 @@
   {
     "id": "anh-em-oi",
     "name": "Anh em ơi",
+    "text": "Khi được triệu hồi thường: bạn có thể triệu hồi đặc biệt 1 quái Hội Anh Em đúng 4 sao từ tay.",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "dat",
@@ -3985,7 +3988,8 @@
                 "zone": "hand",
                 "kind": "monster",
                 "tag": "hoi-ae",
-                "level": 4
+                "levelMin": 4,
+                "levelMax": 4
               },
               "count": 1
             },
@@ -4111,6 +4115,7 @@
   {
     "id": "ten-ten",
     "name": "Tẻn tẻn",
+    "text": "Khi được triệu hồi: thêm 1 quái Hội Anh Em đúng 3 sao từ bộ lên tay.",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "dat",
@@ -4138,7 +4143,8 @@
                 "zone": "deck",
                 "kind": "monster",
                 "tag": "hoi-ae",
-                "level": 3
+                "levelMin": 3,
+                "levelMax": 3
               },
               "count": 1
             },
@@ -4687,7 +4693,7 @@
               "value": 300
             },
             "filter": {
-              "select": "self"
+              "self": true
             }
           }
         ]
@@ -5045,6 +5051,7 @@
     "name": "Gọi đồng bọn",
     "kind": "spell",
     "subtype": "normal",
+    "text": "Thêm 1 quái có tag hệ từ 4 sao trở xuống từ bộ lên tay. Bộ bài chỉ được có tối đa 1 bản lá này.",
     "tags": [
       "trung-lap"
     ],
@@ -5063,7 +5070,48 @@
                 "zone": "deck",
                 "kind": "monster",
                 "levelMax": 4,
-                "hasArchetypeTag": true
+                "anyOf": [
+                  { "tag": "500bro" },
+                  { "tag": "acn" },
+                  { "tag": "ai-hoi" },
+                  { "tag": "ai-tech" },
+                  { "tag": "bong-da" },
+                  { "tag": "brainrot" },
+                  { "tag": "ca-khia" },
+                  { "tag": "chiikawa" },
+                  { "tag": "ckg" },
+                  { "tag": "cs" },
+                  { "tag": "dau-do" },
+                  { "tag": "doraemon" },
+                  { "tag": "f1" },
+                  { "tag": "genshin" },
+                  { "tag": "hallyu" },
+                  { "tag": "hoi-ae" },
+                  { "tag": "hoyo" },
+                  { "tag": "jojo" },
+                  { "tag": "khoi" },
+                  { "tag": "lat-keo" },
+                  { "tag": "lol" },
+                  { "tag": "meo" },
+                  { "tag": "mixi" },
+                  { "tag": "murica" },
+                  { "tag": "naruto" },
+                  { "tag": "ngot" },
+                  { "tag": "one-piece" },
+                  { "tag": "phong-an" },
+                  { "tag": "pokemon" },
+                  { "tag": "reels" },
+                  { "tag": "sekai" },
+                  { "tag": "sinh-vien" },
+                  { "tag": "streamer" },
+                  { "tag": "toang" },
+                  { "tag": "tong-tai" },
+                  { "tag": "trieu-dinh" },
+                  { "tag": "truyen-tranh" },
+                  { "tag": "vocaloid" },
+                  { "tag": "vtuber" },
+                  { "tag": "wrapped" }
+                ]
               },
               "count": 1
             },
@@ -6118,7 +6166,7 @@
             "stat": "atk",
             "amount": 500,
             "filter": {
-              "select": "self"
+              "self": true
             },
             "condition": {
               "control": {

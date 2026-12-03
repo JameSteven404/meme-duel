@@ -579,3 +579,9 @@ Thử tiếp ở `587fccc` với 13 hoặc 14 đối thủ, tám thế chia mỗ
 Mèo Meme giảm ATK và số bản Mèo Tom Cười Nham Hiểm sau khi lên 58,45% ở vòng tròn. Toang dùng lại một bản Deadline sau khi loại vòng lặp hồi sinh. Wrapped dùng thêm The Early Adopter để mở sân trước hai Xyz yêu cầu ba nguyên liệu.
 
 Mốc 12 ván/cặp của `587fccc` hoàn tất **8.436/8.436 ván**, 444 mỗi hệ. Có **34/38** hệ trong 45–55%, độ lệch tuyệt đối trung bình **2,49 điểm**, đi trước thắng **46,95%** [45,89–48,02%], 19 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Mèo Meme 58,11%, Truyện Tranh Mạng và Wrapped 44,82%, Sinh Viên 44,14%. Toang ở 46,85% trước khi thêm bản Deadline.
+
+## Task 24 · Bộ lọc khi tăng chỉ số và gọi quái
+
+Sáu test hồi quy dùng kho bài đang chơi được. Trước khi chỉnh, Thì? cộng nhầm **2.000 ATK** cho Mặt cười và các quái khác. Đông như kiến nhận cả **500 ATK** từ Swole Doge. Gét gô, Anh em ơi và Tẻn tẻn hiện sai lựa chọn số sao, còn Gọi đồng bọn hiện cả quái Trung lập hoặc thiếu tag hệ. Sau khi chỉnh, test xác nhận tăng ATK chỉ áp cho lá mang hiệu ứng và bộ lọc giới hạn đúng sao hoặc tag khi chọn quái. Đối chiếu dữ liệu của 40 bộ xác nhận chỉ bảy bộ cần chạy lại vì thay đổi danh sách hoặc định nghĩa lá. [Thay đổi từng lá](changelog.md#task-24--phạm-vi-tăng-atk-và-điều-kiện-chọn-quái)
+
+Đối chứng Sinh Viên ở `587fccc`, tám thế chia với 14 đối thủ từ seed `240001`, hoàn tất **224/224 ván** trước và sau. Thắng **54/112 → 59/112** với sáu ván đổi sang thắng và một ván đổi sang thua. Khi đi trước, thắng **29/56 → 32/56**.

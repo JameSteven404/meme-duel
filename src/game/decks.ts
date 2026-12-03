@@ -237,6 +237,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['co-oi-cho-em-chep-kip', 'iq-cang-cuc'],
     ['tach-mon', 'trung-tu'],
     ['kien-thuc-ki-quai-nay-da-duoc-tiep-thu', 'hoc-lai'],
+    ['lop-hoc-tren-tiktok-la-mot-thu-gi-do', 'trung-tu'],
   ],
   toang: [
     ['le-cung-deadline', 'phong-tro-8-met-vuong'],

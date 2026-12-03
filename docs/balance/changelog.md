@@ -510,3 +510,19 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Wrapped | The Replayer 3→2 | The Early Adopter 1→2 | Tăng cơ hội mở sân với quái tìm bài của Wrapped. |
 
 [Kịch bản khóa ô, tỉ lệ thắng và số liệu đối chứng](meta-v2.md#task-24--không-ai-hỏi-và-năm-ô-quái-chính)
+
+## Task 24 · Phạm vi tăng ATK và điều kiện chọn quái
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Cà Khịa | Thì? | +2000 ATK áp cho quái hai bên → chỉ áp cho lá này | Bộ lọc cũ dùng cú pháp chọn mục tiêu trong phần tăng chỉ số. Sửa đúng phạm vi khi điều khiển quái Mặt cười. |
+| Cà Khịa | Gét gô | Gọi được quái Cà Khịa khác số sao → chỉ quái Cà Khịa 3 sao | Bộ lọc mới thực thi điều kiện số sao của lá. |
+| Hội Anh Em | Đông như kiến | +300 ATK mỗi nguyên liệu áp cho quái hai bên → chỉ áp cho lá này | Ngăn cộng chéo chỉ số giữa sân hai người chơi và giữa nhiều bản cùng tên. |
+| Hội Anh Em | Swole Doge | +500 ATK áp cho quái hai bên → chỉ áp cho lá này | Giữ thưởng cho cặp Swole Doge và Cheems đúng trên lá nhận thưởng. |
+| Hội Anh Em | Anh em ơi | Gọi được quái Hội Anh Em khác số sao → chỉ quái Hội Anh Em 4 sao | Ngăn dùng nhầm quái 3 sao làm bước triển khai sau triệu hồi thường. |
+| Hội Anh Em | Tẻn tẻn | Tìm được quái Hội Anh Em khác số sao → chỉ quái Hội Anh Em 3 sao | Thu hẹp bộ lọc về đúng nhóm được ghi trên lá. |
+| Trung lập | Gọi đồng bọn | Tìm mọi quái từ 4 sao trở xuống → yêu cầu ít nhất một tag trong 40 hệ hiện có | Loại quái Trung lập và quái thiếu tag hệ khỏi mục tiêu. |
+
+Bộ Sinh Viên giảm Lớp Học Trên TikTok Là Một Thứ Gì Đó **1→0** và tăng Trúng Tủ **2→3**. Ưu tiên quái 1800 ATK có thể lấy bài Sinh Viên khi triệu hồi sau khi bộ dừng ở 44,14% trong vòng 12 ván/cặp.
+
+[Kết quả test hồi quy và đối chứng Sinh Viên](meta-v2.md#task-24--bộ-lọc-khi-tăng-chỉ-số-và-gọi-quái)
