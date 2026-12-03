@@ -18,6 +18,8 @@ export interface CardDef {
   geminiNormalInHand?: true;
   /** Lá có trạng thái live liên tục khi ngửa trên sân. */
   alwaysLive?: true;
+  /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
+  noTributeWhen?: Condition;
   id: string;
   name: string;
   kind: CardKind;
@@ -179,6 +181,8 @@ export interface Filter {
   faceUp?: boolean;
   live?: boolean;
   position?: 'atk' | 'def';
+  attackRole?: 'attacker' | 'defender';
+  battlePartner?: Filter;
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
   notSelf?: boolean;
@@ -207,13 +211,14 @@ export interface TargetSpec {
   fromEventCards?: true;
   /** Chọn đủ số còn lại khi resolve, tối đa count. */
   asManyAsPossible?: true;
+  distinctNames?: true;
 }
 
 export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -226,7 +231,7 @@ export type Amount =
     };
 
 export type ActionType =
-  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce'
+  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce' | 'blockAttacks'
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
@@ -266,6 +271,7 @@ export type ActionDef = {
   statGainCap?: number;
   /** addCounter: giới hạn tổng counter này trên sân người điều khiển lá nhận. */
   fieldCounterCap?: number;
+  allCounters?: true;
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -318,6 +324,11 @@ export interface Condition {
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;
+  oppActivationsThisTurnExactly?: number;
+  opponentHasMoreMonsters?: true;
+  previousTurnLostLp?: boolean;
+  opponentDealtBattleDamageThisTurn?: boolean;
+  attackNumber?: number;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];

@@ -1,5 +1,6 @@
 import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
+import { monstersOf } from '../zones';
 import { defOf, matches } from './filter';
 import { counterHolders, counterTotal } from './counters';
 
@@ -10,6 +11,11 @@ const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sour
 export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefined, sourceUid: number, roll?: number, eventCards?: number[]): boolean {
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
+  if (c.previousTurnLostLp !== undefined && (me.lastLpLossTurn === s.turn - 1) !== c.previousTurnLostLp) return false;
+  if (c.opponentDealtBattleDamageThisTurn !== undefined
+    && (opp.lastBattleDamageDealtTurn === s.turn) !== c.opponentDealtBattleDamageThisTurn) return false;
+  if (c.opponentHasMoreMonsters && monstersOf(s, p).length >= monstersOf(s, (1 - p) as PlayerId).length) return false;
+  if (c.attackNumber !== undefined && (s.attack?.attacker !== sourceUid || s.cards[sourceUid]?.attacksThisTurn !== c.attackNumber)) return false;
   if (c.lpLowerThanOpponent && !(me.lp < opp.lp)) return false;
   if (c.lpHigherThanOpponent && me.lp <= opp.lp) return false;
   if (c.lpAtLeastOpponent && me.lp < opp.lp) return false;
@@ -39,6 +45,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.gyCount && count(s, p, { zone: 'gy', ...c.gyCount.filter }, sourceUid) < c.gyCount.min) return false;
   if (c.handHasAll && !c.handHasAll.every(id => me.hand.some(u => s.cards[u].defId === id))) return false;
   if (c.oppActivationsThisTurnAtLeast !== undefined && opp.activationsThisTurn < c.oppActivationsThisTurnAtLeast) return false;
+  if (c.oppActivationsThisTurnExactly !== undefined && opp.activationsThisTurn !== c.oppActivationsThisTurnExactly) return false;
   if (c.summonsThisTurnAtLeast) {
     const { side, n } = c.summonsThisTurnAtLeast;
     if ((side === 'self' ? me : opp).specialSummonsThisTurn < n) return false;

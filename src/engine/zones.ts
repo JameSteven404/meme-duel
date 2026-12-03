@@ -149,6 +149,13 @@ export function moveCard(
   return events;
 }
 
+/** Đổi LP, đồng thời ghi lượt gần nhất đã mất LP. */
+export function setPlayerLp(s: GameState, p: PlayerId, lp: number): void {
+  const pl = s.players[p];
+  if (lp < pl.lp) pl.lastLpLossTurn = s.turn;
+  pl.lp = lp;
+}
+
 /** Bốc từ đỉnh bộ (deck[0]). Bộ không đủ thì đánh dấu drewFromEmpty; checkWin xử lý thua. */
 export function drawCards(s: GameState, p: PlayerId, n: number): GameEvent[] {
   const events: GameEvent[] = [];

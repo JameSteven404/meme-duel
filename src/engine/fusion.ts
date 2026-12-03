@@ -6,17 +6,18 @@ import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { extraZones } from './link';
 import { shuffle } from './rng';
 import { summonWindow } from './summon';
-import { freeSummonZones, moveCard, zoneCode } from './zones';
+import { freeSummonZones, moveCard, setPlayerLp, zoneCode } from './zones';
 
 export type FusionSpec = NonNullable<ActionDef['fusion']>;
 
 /** Tổ hợp k phần tử (giữ thứ tự mảng vào), dừng khi đủ `limit`. */
-export function combos(xs: number[], k: number, limit: number): number[][] {
+export function combos(xs: number[], k: number, limit: number, canAdd?: (chosen: number[], u: number) => boolean): number[][] {
   const out: number[][] = [];
   const go = (start: number, cur: number[]) => {
     if (out.length >= limit) return;
     if (cur.length === k) { out.push(cur); return; }
-    for (let i = start; i < xs.length; i++) go(i + 1, [...cur, xs[i]]);
+    for (let i = start; i < xs.length; i++)
+      if (!canAdd || canAdd(cur, xs[i])) go(i + 1, [...cur, xs[i]]);
   };
   go(0, []);
   return out;
@@ -177,7 +178,7 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   const dmg = (spec.afterDamagePerMaterial ?? 0) * pick.materials.length;
   if (dmg > 0) {
     const opp = (1 - p) as PlayerId;
-    s.players[opp].lp = Math.max(0, s.players[opp].lp - dmg);
+    setPlayerLp(s, opp, Math.max(0, s.players[opp].lp - dmg));
     events.push({ type: 'effectDamage', player: opp, amount: dmg });
     s.log.push(`Người chơi ${opp + 1} nhận ${dmg} sát thương.`);
   }

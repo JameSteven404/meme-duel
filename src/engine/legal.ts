@@ -1,7 +1,7 @@
 import { canActivate } from './activate';
 import { attackLimit, attackTargets } from './battle';
 import { hasStatic } from './continuous';
-import { defOf } from './effects/filter';
+import { countOptions, defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
@@ -15,6 +15,7 @@ const MAX_COMBOS = 50;
 
 /** Prompt 'materials': chỉ các tổ hợp hợp lệ (fusion.ts) mới là câu trả lời đúng. */
 const materialSets = (pr: GameState['prompt']) => (pr?.context as { sets?: number[][] } | undefined)?.sets;
+const distinctNames = (pr: GameState['prompt']) => (pr?.context as { distinctNames?: true } | undefined)?.distinctNames;
 
 function activations(s: GameState, p: PlayerId): Action[] {
   return Object.values(s.cards).filter(c => c.controller === p).flatMap(c =>
@@ -35,9 +36,11 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     const sets = materialSets(pr);
     if (sets) return sets.slice(0, MAX_COMBOS).map(choice => ({ type: 'respond', promptId: pr.id, choice }));
     const opts = [...pr.options].sort((a, b) => a - b);
+    const canAdd = distinctNames(pr) ? (chosen: number[], uid: number) =>
+      chosen.every(u => defOf(s, u).id !== defOf(s, uid).id) : undefined;
     const out: Action[] = [];
     for (let k = pr.min; k <= pr.max && out.length < MAX_COMBOS; k++)
-      for (const choice of combos(opts, k, MAX_COMBOS - out.length)) out.push({ type: 'respond', promptId: pr.id, choice });
+      for (const choice of combos(opts, k, MAX_COMBOS - out.length, canAdd)) out.push({ type: 'respond', promptId: pr.id, choice });
     return out;
   }
   if (p !== s.turnPlayer || s.chain.length) return [];
@@ -55,7 +58,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
       const n = tributeRequirement(s, u);
-      const min = def.normalSetWithoutTribute ? 0 : n === 2 ? 1 : n;
+      const allowEmpty = def.normalSetWithoutTribute || (def.noTributeWhen && validTributes(s, p, u, [], false));
+      const min = allowEmpty ? 0 : n === 2 ? 1 : n;
       for (let size = min; size <= n; size++) for (const tributes of combos(field, size, Infinity)) {
         if (!openMmz(s, p, tributes).length) continue;
         if (validTributes(s, p, u, tributes, false)) out.push({ type: 'normalSummon', uid: u, tributes });
@@ -77,7 +81,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
         && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'changePosition', uid: u });
     }
   }
-  if (s.phase === 'battle' && s.turn !== 1 && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
+  if (s.phase === 'battle' && s.turn !== 1 && pl.attacksLockedTurn !== s.turn
+    && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
     const opp = (1 - p) as PlayerId;
     const targets: (number | null)[] = monstersOf(s, opp).length ? attackTargets(s, p) : [null];
     for (const u of monstersOf(s, p)) {
@@ -100,6 +105,7 @@ export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
     const pr = s.prompt;
     return !!pr && pr.kind !== 'priority' && pr.player === p && pr.id === a.promptId && a.choice.length >= pr.min
       && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c))
+      && countOptions(s, a.choice, distinctNames(pr)) === a.choice.length
       && (materialSets(pr)?.some(set => sameSet(set, a.choice)) ?? true);
   }
   return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {

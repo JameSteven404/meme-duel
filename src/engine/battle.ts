@@ -4,7 +4,7 @@ import { currentAtk, currentDef, hasStatic } from './continuous';
 import { replaceDestruction } from './effects/counters';
 import { defOf, hasTag } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
-import { monstersOf, moveCard } from './zones';
+import { monstersOf, moveCard, setPlayerLp } from './zones';
 
 export const attackLimit = (s: GameState, uid: number): number => hasStatic(s, uid, 'canAttackTwice') ? 2 : 1;
 
@@ -34,6 +34,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   const c = s.cards[attacker];
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
   if (c.attacksThisTurn >= attackLimit(s, attacker)) fail(`${name(s, attacker)} đã tấn công đủ lượt.`);
+  if (s.players[p].attacksLockedTurn === s.turn) fail('Lượt này quái của bạn không thể tấn công.');
   if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
   if (target === null && hasStatic(s, attacker, 'cannotAttackDirectly')) fail(`${name(s, attacker)} không thể tấn công trực tiếp.`);
   const opp = (1 - p) as PlayerId;
@@ -178,7 +179,8 @@ function battleDamage(s: GameState, p: PlayerId, n: number, source: number): Gam
     if (defOf(s, attacker).id === defOf(s, target).id
       && [attacker, target].some(u => hasStatic(s, u, 'noBattleDamageAgainstSameName'))) return [];
   }
-  s.players[p].lp = Math.max(0, s.players[p].lp - n);
+  setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
+  s.players[s.cards[source].controller].lastBattleDamageDealtTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);
   return [{ type: 'battleDamage', player: p, amount: n, card: source }];
 }

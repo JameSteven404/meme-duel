@@ -20,6 +20,9 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'countersOnMyField': n = counterTotal(counterHolders(s, side, ctx.source, { select: 'all' }), a.counter); break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
     case 'targetOverlayCount': n = s.cards[ctx.targets[0] ?? ctx.eventCard ?? -1]?.overlay.length ?? 0; break;
+    case 'previousCounterSpend': n = s.resolving?.previousActionEvents
+      ?.filter(e => e.type === 'counterSpent' && (a.counter === undefined || e.counter === a.counter))
+      .reduce((sum, e) => sum + (e.amount ?? 0), 0) ?? 0; break;
     case 'attackerAtk': n = s.attack && s.cards[s.attack.attacker] ? currentAtk(s, s.attack.attacker) : 0; break;
     case 'summonMaterials': {
       const materials = s.cards[ctx.source]?.summonMaterials ?? [];

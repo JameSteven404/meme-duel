@@ -23,6 +23,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  blockAttacks: 1,
   setLive: 1,
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
@@ -44,7 +45,7 @@ const STATICS: Record<StaticDef, 1> = {
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -188,6 +189,10 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     err('geminiNormalInHand', 'chỉ nhận true cho Gemini');
   if (c.alwaysLive !== undefined && (c.alwaysLive !== true || c.kind !== 'monster' || c.gemini))
     err('alwaysLive', 'cần true và quái không phải Gemini');
+  if (c.noTributeWhen !== undefined) {
+    if (c.kind !== 'monster' || !isStat(c.level) || Number(c.level) < 5) err('noTributeWhen', 'cần quái có từ 5 sao');
+    checkCondition(c.noTributeWhen, 'noTributeWhen', err);
+  }
   if (c.synchroMaterials !== undefined) {
     const m = c.synchroMaterials;
     if (c.monsterType !== 'synchro') err('synchroMaterials', 'chỉ quái Synchro mới có');
@@ -362,9 +367,12 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.fieldCounterCap !== undefined && (x.type !== 'addCounter' || !isStat(x.fieldCounterCap)))
       err(`${q}.fieldCounterCap`, 'cần số nguyên ≥ 0 cho addCounter');
     if (x.type === 'removeCounter') {
-      if (x.amount !== undefined || !isStat(x.count) || x.count === 0) err(`${q}.count`, 'phải là số nguyên ≥ 1');
+      if (x.amount !== undefined || (x.allCounters === true ? x.count !== undefined : !isStat(x.count) || x.count === 0))
+        err(`${q}.count`, 'chọn số nguyên ≥ 1 hoặc tháo toàn bộ counter');
       if (isObj(x.target) && x.target.select !== 'all' && x.target.select !== 'self') err(`${q}.target`, 'chỉ hỗ trợ self và all');
     }
+    if (x.allCounters !== undefined && (x.type !== 'removeCounter' || x.allCounters !== true))
+      err(`${q}.allCounters`, 'chỉ nhận true cho removeCounter');
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {
       const f = x.fusion;
@@ -463,6 +471,7 @@ function checkTarget(t: unknown, p: string, err: Err) {
   if (!isObj(t)) return err(p, 'phải là object');
   if (!inSet(SELECTS, t.select)) err(`${p}.select`, `không hợp lệ: ${String(t.select)}`);
   if (t.fromEventCards !== undefined && (t.fromEventCards !== true || t.select !== 'chosen')) err(`${p}.fromEventCards`, 'chỉ nhận true cho chosen');
+  if (t.distinctNames !== undefined && (t.distinctNames !== true || t.select !== 'chosen')) err(`${p}.distinctNames`, 'chỉ nhận true cho chosen');
   if (t.filter !== undefined) checkFilter(t.filter, `${p}.filter`, err);
   for (const k of ['count', 'min'] as const) if (t[k] !== undefined && !isStat(t[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
   if (t.asManyAsPossible !== undefined && (t.asManyAsPossible !== true || t.select !== 'chosen' || t.min !== undefined))
@@ -491,6 +500,8 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.attackRole !== undefined && f.attackRole !== 'attacker' && f.attackRole !== 'defender') err(`${p}.attackRole`, 'cần attacker hoặc defender');
+  if (f.battlePartner !== undefined) checkFilter(f.battlePartner, `${p}.battlePartner`, err);
   if (f.overlayAtLeast !== undefined && !isStat(f.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
   if (f.live !== undefined && typeof f.live !== 'boolean') err(`${p}.live`, 'phải là boolean');
   if (f.kind !== undefined && !inSet(KINDS, f.kind)) err(`${p}.kind`, 'không hợp lệ');
@@ -526,6 +537,11 @@ function checkFilter(f: unknown, p: string, err: Err) {
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
+  for (const k of ['previousTurnLostLp', 'opponentDealtBattleDamageThisTurn'] as const)
+    if (c[k] !== undefined && typeof c[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
+  for (const k of ['oppActivationsThisTurnExactly', 'attackNumber'] as const)
+    if (c[k] !== undefined && !isStat(c[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
+  if (c.opponentHasMoreMonsters !== undefined && c.opponentHasMoreMonsters !== true) err(`${p}.opponentHasMoreMonsters`, 'phải là true');
   if (c.lpAtLeastOpponent !== undefined && c.lpAtLeastOpponent !== true) err(`${p}.lpAtLeastOpponent`, 'phải là true');
   if (c.lpAtMost !== undefined && !isStat(c.lpAtMost)) err(`${p}.lpAtMost`, 'phải là số nguyên ≥ 0');
   for (const k of ['allOf', 'anyOf'] as const) {

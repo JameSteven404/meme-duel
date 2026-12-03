@@ -10,11 +10,11 @@ import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
-import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz } from '../zones';
+import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz, setPlayerLp } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
+import { countOptions, defOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -118,12 +118,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
         .filter(u => !attachment?.fromTargetOverlay || overlay.includes(u));
       const requested = spec.count ?? 1;
-      const max = Math.min(requested, options.length);
+      const available = countOptions(s, options, spec.distinctNames);
+      const max = Math.min(requested, available);
       const min = spec.asManyAsPossible ? max : spec.min ?? requested;
-      if (options.length && options.length >= min) {
+      if (available && available >= min) {
         s.prompt = {
           id: s.nextUid++, player: a.chooser === 'opponent' ? (1 - ctx.controller) as PlayerId : ctx.controller, kind: 'target',
-          options, min, max,
+          options, min, max, context: spec.distinctNames ? { distinctNames: true } : undefined,
         };
       }
       return [];
@@ -147,7 +148,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const n = amount();
       if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
       for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
-        s.players[p].lp = Math.max(0, s.players[p].lp - n);
+        setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
         if (a.type === 'damage') events.push({ type: 'effectDamage', player: p, amount: n });
         s.log.push(a.type === 'damage' ? `${who(p)} nhận ${n} sát thương.` : `${who(p)} trả ${n} LP.`);
       }
@@ -164,11 +165,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'swapLP': {
-      const [x, y] = s.players;
-      [x.lp, y.lp] = [y.lp, x.lp];
+      const first = s.players[0].lp;
+      setPlayerLp(s, 0, s.players[1].lp);
+      setPlayerLp(s, 1, first);
       s.log.push('Hai bên đổi LP cho nhau.');
       break;
     }
+    case 'blockAttacks':
+      for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
+      break;
     case 'draw':
       for (const p of sides(ctx, a.side, 'self')) {
         const drew = drawCards(s, p, amount());
@@ -449,11 +454,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     }
-    case 'removeCounter':
-      if (removeCounters(s, ctx.controller, ctx.source, a))
+    case 'removeCounter': {
+      const paid = removeCounters(s, ctx.controller, ctx.source, a);
+      if (paid)
         events.push({ type: 'counterSpent', player: ctx.controller, card: ctx.source, counter: a.counter,
-          amount: a.count ?? 1, reason: ctx.isCost ? 'cost' : 'effect' });
+          amount: paid, reason: ctx.isCost ? 'cost' : 'effect' });
       break;
+    }
     case 'clearCounters':
       for (const u of a.target ? onField : [ctx.source])
         if (s.cards[u]?.faceUp && FIELD.includes(s.cards[u].zone)) setCounters(s.cards[u], 0, a.counter);

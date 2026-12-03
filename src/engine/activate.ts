@@ -5,7 +5,7 @@ import { hasStatic } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
-import { candidates, defOf, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
+import { candidates, countOptions, defOf, isNegated, kindOf, matches, monsterEffectsAvailable, resolutionOptions } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
@@ -120,7 +120,7 @@ function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], e
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
-  if (cost && pool(s, p, uid, cost, false, undefined, true).length < minTargets(cost)) return [];
+  if (cost && countOptions(s, pool(s, p, uid, cost, false, undefined, true), cost.distinctNames) < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
     const t = targetSpec(eff, m, defOf(s, uid));
@@ -137,7 +137,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (first?.chooseOnResolve && first.target && !first.condition) {
       const available = resolutionOptions(s, p, uid, first, eventCards)
         .filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
-      if (available.length < minTargets(first.target)) return false;
+      if (countOptions(s, available, first.target.distinctNames) < minTargets(first.target)) return false;
     }
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
@@ -145,7 +145,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
     if (acts.some(a => a.type === 'xyzSummon' && a.xyz && !a.condition && a.xyz.mode !== 'rankUp'
       && !xyzEffectOptions(s, p, a.xyz, uid).length)) return false;
-    return !t || xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m).length >= minTargets(t);
+    return !t || countOptions(s, xyzTargets(s, p, uid, pool(s, p, uid, t, summons(eff, m), eventCards), eff, m),
+      t.distinctNames) >= minTargets(t);
   });
 }
 
@@ -272,13 +273,14 @@ export function continueActivation(s: GameState): void {
   const link = s.chain[s.chain.length - 1];
   const p = link.controller;
   const eff = effectAt(defOf(s, link.uid), link.effectIndex)!;
-  const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number) => {
-    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
+  const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, distinctNames?: true) => {
+    s.prompt = { id: s.nextUid++, player: p, kind, options, min, max, context: distinctNames ? { distinctNames: true } : undefined };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
     const available = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
     const options = kind === 'target' ? xyzTargets(s, p, link.uid, available, eff, link.mode) : available;
-    return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
+    const count = countOptions(s, options, t.distinctNames);
+    return count < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), Math.min(count, t.count ?? 1), t.distinctNames);
   };
   if (link.costPending) {
     const cost = costSpec(eff);

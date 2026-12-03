@@ -13,6 +13,9 @@ export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
 
+export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
+  distinctNames ? new Set(options.map(u => defOf(s, u).id)).size : options.length;
+
 export function isLive(s: GameState, uid: number): boolean {
   const c = s.cards[uid];
   return !!c?.faceUp && (c.zone === 'mmz' || c.zone === 'emz') && (c.normalUntilTurn ?? -1) < s.turn
@@ -74,7 +77,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
         || (c.zone === 'hand' && d.geminiNormalInHand)) && !isLive(s, uid));
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
-      ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand)
+      ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand || d.noTributeWhen)
       : monsterType === f.monsterType))) return false;
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }
@@ -88,6 +91,13 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
+  if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
+  if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
+  if (f.battlePartner) {
+    const a = s.attack;
+    const other = a?.attacker === uid ? a.target : a?.target === uid ? a.attacker : null;
+    if (other === null || !matches(s, viewer, other, f.battlePartner, sourceUid)) return false;
+  }
   if (f.self && uid !== sourceUid) return false;
   if (f.notSelf && uid === sourceUid) return false;
   return true;

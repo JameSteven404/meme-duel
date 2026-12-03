@@ -45,6 +45,9 @@ export interface PlayerState {
   countersSpent?: Record<string, number>;
   usedOncePerDuel?: string[];
   geminiLockedTurn?: number;
+  lastLpLossTurn?: number;
+  lastBattleDamageDealtTurn?: number;
+  attacksLockedTurn?: number;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }

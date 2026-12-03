@@ -1,6 +1,7 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { hasStatic } from './continuous';
+import { evalCondition } from './effects/condition';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { eventOrigin, moveCard, openMmz } from './zones';
@@ -17,6 +18,8 @@ export function tributeRequirement(s: GameState, uid: number): 0 | 1 | 2 {
 /** Có thể chọn ít lá hơn số vật tế cần nếu một quái ngửa trên sân thay được hai. */
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
+  const alternative = defOf(s, uid).noTributeWhen;
+  if (!set && !tributes.length && alternative && evalCondition(s, p, alternative, uid)) return true;
   const required = tributeRequirement(s, uid);
   if (tributes.length === required) return true;
   if (required !== 2 || tributes.length !== 1) return false;
