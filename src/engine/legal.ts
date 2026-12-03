@@ -2,7 +2,7 @@ import { canActivate } from './activate';
 import { attackTargets } from './battle';
 import { hasStatic } from './continuous';
 import { defOf } from './effects/filter';
-import { combos } from './fusion';
+import { combos, contactFusionOptions } from './fusion';
 import { linkOptions } from './linkSummon';
 import { liveEffectIndices, pendulumCandidates, pendulumRange, pendulumSummonsAllowed, PENDULUM_ZONES } from './pendulum';
 import { tributesNeeded } from './summon';
@@ -61,6 +61,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
     for (const o of synchroOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'synchro' });
     for (const o of xyzOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: o.method });
     for (const o of linkOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'link' });
+    for (const o of contactFusionOptions(s, p)) out.push({ type: 'extraSummon', uid: o.monster, method: 'contactFusion' });
     if (pendulumRange(s, p) && pl.pendulumSummonsThisTurn < pendulumSummonsAllowed(s, p) && pendulumCandidates(s, p, []).length)
       out.push({ type: 'pendulumSummon' });
     for (const u of field) {

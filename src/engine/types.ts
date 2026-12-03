@@ -99,7 +99,7 @@ export interface GameState {
   /** Triệu hồi Pendulum đang chọn quái: picks đã chọn (uid + ô), current: quái đang chờ chọn ô. */
   pendingPendulum?: { player: PlayerId; picks: { uid: number; zone: number }[]; current?: number };
   /** Triệu hồi Synchro/Xyz/Link bằng thủ tục gốc đang hỏi prompt 'materials'/'zone' (không có chain). events: event nguyên liệu chờ phát. */
-  pendingExtra?: { uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' | 'link'; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
+  pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[];
@@ -109,6 +109,8 @@ export interface GameState {
 export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[]; discards?: Partial<Record<PlayerId, number[]>> }
 
 export type Action =
+type ExtraSummonMethod = 'synchro' | 'xyz' | 'xyzAlt' | 'link' | 'contactFusion';
+
   | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }
   | { type: 'flipSummon' | 'changePosition'; uid: number }
   | { type: 'activate'; uid: number; effectIndex: number }
@@ -118,7 +120,7 @@ export type Action =
   | { type: 'pass' }
   | { type: 'respond'; promptId: number; choice: number[] }
   /** Triệu hồi Synchro/Xyz/Link bằng thủ tục gốc từ Extra Deck (uid lá trong Extra Deck); hỏi tiếp prompt 'materials' rồi 'zone'. */
-  | { type: 'extraSummon'; uid: number; method: 'synchro' | 'xyz' | 'xyzAlt' | 'link' }
+  | { type: 'extraSummon'; uid: number; method: ExtraSummonMethod }
   /** Kích hoạt lá Pendulum trên tay vào Vùng Pendulum (stz[0] hoặc stz[4]). */
   | { type: 'placePendulum'; uid: number; index: 0 | 4 }
   | { type: 'pendulumSummon' };

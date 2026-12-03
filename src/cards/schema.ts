@@ -31,6 +31,8 @@ export interface CardDef {
   effects: EffectDef[];
   /** Quái Fusion: nguyên liệu Dung hợp. */
   fusionMaterials?: MaterialSpec[];
+  /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
+  contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean };
   /** Quái Ritual: id của phép Nghi lễ dùng để gọi lá này. */
   ritualSpell?: string;
   /** Quái Xyz: hạng. Quái Xyz không có level. */
@@ -84,7 +86,8 @@ export type GameEventType =
   | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
-  | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned';
+  | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
+  | 'contactFusionSummoned' | 'usedAsContactMaterial';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -169,7 +172,7 @@ export type ActionDef = {
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
   condition?: Condition;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
-  fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number };
+  fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean };
 };

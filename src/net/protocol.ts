@@ -43,7 +43,7 @@ export function isAction(a: unknown): a is Action {
     case 'respond': return isInt(a.promptId) && intArr(a.choice);
     case 'placePendulum': return isInt(a.uid) && (a.index === 0 || a.index === 4);
     case 'pendulumSummon': return true;
-    case 'extraSummon': return isInt(a.uid) && (a.method === 'synchro' || a.method === 'xyz' || a.method === 'xyzAlt' || a.method === 'link');
+    case 'extraSummon': return isInt(a.uid) && (a.method === 'synchro' || a.method === 'xyz' || a.method === 'xyzAlt' || a.method === 'link' || a.method === 'contactFusion');
     default: return false;
   }
 }

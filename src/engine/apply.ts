@@ -3,6 +3,7 @@ import { battleTick, declareAttack, respondReplay } from './battle';
 import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
+import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase } from './phases';
 import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
@@ -57,7 +58,10 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = declareAttack(s, p, a.attacker, a.target);
       break;
     case 'extraSummon':
-      events = a.method === 'synchro' ? startSynchro(s, p, a.uid) : a.method === 'link' ? startLink(s, p, a.uid) : startXyz(s, p, a.uid, a.method);
+      if (a.method === 'contactFusion') events = startContactFusion(s, p, a.uid);
+      else if (a.method === 'synchro') events = startSynchro(s, p, a.uid);
+      else if (a.method === 'link') events = startLink(s, p, a.uid);
+      else events = startXyz(s, p, a.uid, a.method);
       break;
     case 'pendulumSummon':
       events = startPendulumSummon(s, p);
@@ -168,6 +172,7 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
         if (pr.kind === 'materials') s.pendingExtra.materials = choice;
         else s.pendingExtra.zone = choice[0];
         const m = s.pendingExtra.method;
+        if (m === 'contactFusion') return contactFusionStep(s);
         return m === 'synchro' ? synchroStep(s) : m === 'link' ? linkStep(s) : xyzStep(s);
       }
       const pick = (s.resolving!.pick ??= {});

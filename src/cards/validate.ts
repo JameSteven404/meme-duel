@@ -14,7 +14,7 @@ const EVENTS: Record<GameEventType, 1> = {
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
-  linkSummoned: 1, pendulumSummoned: 1,
+  linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
@@ -107,6 +107,18 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
       if (m.filter !== undefined) checkFilter(m.filter, `${q}.filter`, err);
       if (m.count !== undefined && !(isStat(m.count) && (m.count as number) >= 1)) err(`${q}.count`, 'phải là số nguyên ≥ 1');
     });
+  }
+  if (c.contactFusion !== undefined) {
+    const x = c.contactFusion;
+    if (c.monsterType !== 'fusion' || !isObj(x)) err('contactFusion', 'chỉ quái Fusion mới có, phải là object');
+    else {
+      if (x.materialZones !== undefined && (!Array.isArray(x.materialZones) || !x.materialZones.length
+        || !x.materialZones.every(z => z === 'mmz' || z === 'emz' || z === 'gy' || z === 'hand')))
+        err('contactFusion.materialZones', 'chỉ nhận vùng quái, mộ và tay');
+      if (x.destination !== undefined && x.destination !== 'deck' && x.destination !== 'gy') err('contactFusion.destination', 'chỉ nhận deck hoặc gy');
+      if (x.oncePerTurn !== undefined && (typeof x.oncePerTurn !== 'string' || !x.oncePerTurn)) err('contactFusion.oncePerTurn', 'cần tên nhóm giới hạn');
+      if (x.distinctNames !== undefined && typeof x.distinctNames !== 'boolean') err('contactFusion.distinctNames', 'phải là boolean');
+    }
   }
   if (c.ritualSpell !== undefined && c.monsterType !== 'ritual') err('ritualSpell', 'chỉ quái Ritual mới có');
   if (c.rank !== undefined && c.monsterType !== 'xyz') err('rank', 'chỉ quái Xyz mới có');
@@ -239,6 +251,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.type === 'ritualSummon' && x.ritual === undefined) err(`${q}.ritual`, 'ritualSummon cần ritual');
     if (x.ritual !== undefined) {
+        if (f.contact !== undefined && f.contact !== true) err(`${q}.fusion.contact`, 'phải là true');
       const r = x.ritual;
       if (!isObj(r)) err(`${q}.ritual`, 'phải là object');
       else {
