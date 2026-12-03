@@ -1,0 +1,119 @@
+@import '../base.css';
+
+.mood {
+  --mood-bg: var(--surface);
+  --mood-ink: var(--ink);
+  --mood-accent: var(--accent);
+  --mood-secondary: var(--violet);
+  --mood-rule: var(--line);
+  --mood-art: #132d37;
+  --mood-text: var(--muted);
+}
+
+.mood--print {
+  --mood-bg: #faead1;
+  --mood-ink: #2b2017;
+  --mood-accent: #972d21;
+  --mood-secondary: #39513e;
+  --mood-rule: #705c46;
+  --mood-art: #ddc5a2;
+  --mood-text: #4b3429;
+}
+
+.mood--broadcast {
+  --mood-bg: #251315;
+  --mood-ink: #ffe4d1;
+  --mood-accent: #ffb38e;
+  --mood-secondary: #ff8792;
+  --mood-rule: #a37370;
+  --mood-art: #4a222a;
+  --mood-text: #e7baa7;
+}
+
+.mood-main { padding-block: var(--space-8) var(--space-16); }
+.mood-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-block-size: 27rem;
+  border: var(--hairline) solid var(--mood-rule);
+  border-radius: var(--radius-xl);
+  background: var(--mood-bg);
+  color: var(--mood-ink);
+  overflow: hidden;
+}
+.mood-copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: clamp(var(--space-6), 4.5vw, var(--space-20));
+}
+.mood-copy .eyebrow { color: var(--mood-accent); }
+.mood-copy h1 { max-inline-size: 10ch; font-size: clamp(2.5rem, 5.6vw, 6rem); }
+.mood-copy > p:last-child { max-inline-size: 39ch; color: var(--mood-text); }
+
+.mood-art {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background-color: var(--mood-art);
+  color: var(--mood-accent);
+  background-image:
+    radial-gradient(ellipse at center, transparent 30%, var(--mood-bg) 104%),
+    repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, currentColor 17%, transparent) 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, color-mix(in srgb, currentColor 17%, transparent) 23px 24px);
+}
+.mood-art svg { inline-size: min(74%, 31rem); block-size: auto; }
+.mood--print .mood-art {
+  background-image: radial-gradient(color-mix(in srgb, currentColor 34%, transparent) 1px, transparent 1px);
+  background-size: var(--space-1) var(--space-1);
+}
+.mood--print .mood-copy h1 { font-family: Georgia, 'Times New Roman', serif; }
+.mood--broadcast .mood-art {
+  background-image: repeating-linear-gradient(180deg, transparent 0 3px, rgb(0 0 0 / .2) 3px 4px);
+}
+.mood--broadcast .mood-hero { border-radius: var(--radius-sm); }
+
+.mood-kit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+}
+.mood-specimen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: var(--hairline) solid var(--mood-rule);
+  border-radius: var(--radius);
+  background: var(--mood-bg);
+  color: var(--mood-ink);
+}
+.mood-specimen h2 { font-size: var(--text-h3); }
+.mood-specimen p { color: var(--mood-text); font-size: var(--text-sm); }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); }
+.swatch { min-block-size: var(--space-10); border: var(--hairline) solid var(--mood-rule); border-radius: var(--radius-sm); }
+.swatch--base { background: var(--mood-bg); }
+.swatch--ink { background: var(--mood-ink); }
+.swatch--accent { background: var(--mood-accent); }
+.swatch--secondary { background: var(--mood-secondary); }
+.type-sample { font: 700 var(--text-h2) / var(--line-heading) var(--font-display); }
+.signal-sample {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--touch);
+  color: var(--mood-accent);
+  font-weight: 700;
+}
+.signal-sample svg { inline-size: var(--icon-lg); }
+
+@media (max-width: 48rem) {
+  .mood-main { padding-block-start: var(--space-4); }
+  .mood-hero, .mood-kit { grid-template-columns: minmax(0, 1fr); }
+  .mood-copy h1 { max-inline-size: none; }
+  .mood-art { min-block-size: 14rem; }
+  .mood-art svg { max-block-size: 14rem; }
+}
