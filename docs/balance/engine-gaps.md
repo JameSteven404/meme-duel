@@ -283,3 +283,17 @@ HY-E5 có dữ liệu hiệu ứng và công thức nguyên liệu theo bảng. 
 | PK18 Ditto Biến Hình, PK-E2 Hệ Eevee | Đổi tên, chỉ số, thuộc tính hoặc hiệu ứng theo lá được chọn hay nguyên liệu. |
 
 Pikachu Gigantamax mang thuộc tính Ánh sáng như Pikachu. Mewtwo và Dragonite dùng Gió vì bảng Extra Deck không ghi thuộc tính và bảng khắc hệ không quy định hệ Tâm linh hay Rồng riêng.
+
+### 23 · Hallyu (14/25 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| HL2 Visual Của Nhóm | Giới hạn mục tiêu tấn công theo tag Hallyu và tư thế công của lá bảo vệ. |
+| HL3 Maknae On Top, HL4 Main Vocal Lên Nốt Cao | Phân biệt tháo nguyên liệu để trả chi phí và cho chọn nguyên liệu trả từ một Xyz khác. |
+| HL5 Main Dancer Nhảy Không Lệch Nhịp, HL8 Fan Cứng Cầm Que Cổ Vũ | Thay lần phá đầu tiên khi nguyên liệu còn gắn và chọn lá đỡ phá từ tay hay sân. |
+| HL6 Bias Wrecker, HL7 Oppa, Saranghae ♡ | Dùng tên và số sao của lá vừa trả tay để lọc bộ bài và đổi số sao riêng khi dùng làm nguyên liệu Xyz Hallyu. |
+| HL10 Con Trai Chủ Tịch Giả Làm Nhân Viên Mới | Cần làm rõ ý nghĩa tế đúng một Xyz so với Triệu hồi Hiến tế thông thường của quái 6 sao. Lá liên kết Tổng Tài đang tạm ẩn. |
+| HL16 Oppa Gangnam Style | Ghi từng quái bị tấn công để mỗi quái chỉ được chọn một lần và cấm tấn công trực tiếp. |
+| HL19 Ăn Mì Gói Rồi Hãy Về?, HL20 Nắm Cổ Tay Kéo Đi | Hẹn bốc bài theo số lần đối thủ tấn công, hoặc đổi mục tiêu của một đòn đang diễn ra và giảm 500 ATK. |
+
+Giữ giới hạn hai bản Comeback! và điều kiện Daesang chỉ lên từ All-Kill. Đường đi từ hạng 4 đến hạng 7 cần dùng lại Comeback! hoặc bắt đầu ở hạng cao hơn.

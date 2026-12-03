@@ -5,4 +5,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'bong-da', name: 'Bóng Đá Việt', tag: 'bong-da' },
   { id: 'hoyo', name: 'HoYoverse', tag: 'hoyo' },
   { id: 'pokemon', name: 'Pokémon', tag: 'pokemon' },
+  { id: 'hallyu', name: 'Hallyu', tag: 'hallyu', supportTags: ['hoi-ae'] },
 ];

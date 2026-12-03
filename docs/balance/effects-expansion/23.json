@@ -1,0 +1,633 @@
+[
+  {
+    "id": "thuc-tap-sinh-7-nam-chua-duoc-debut",
+    "name": "Thực Tập Sinh 7 Năm Chưa Được Debut",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Hallyu từ 4 sao trở xuống từ tay.",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "hallyu",
+                "zone": "hand",
+                "side": "self",
+                "levelMax": 4
+              }
+            },
+            "position": "atk",
+            "chooseOnResolve": true
+          }
+        ],
+        "timing": "if"
+      }
+    ]
+  },
+  {
+    "id": "nam-phu-tot-bung-luon-thua",
+    "name": "Nam Phụ Tốt Bụng Luôn Thua",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "Khi bị phá bởi chiến đấu: bốc 1 lá (\"hội chứng nam phụ\"). Lá này cũng là quái Toang. Liên kết Hallyu × Toang.",
+    "tags": [
+      "hallyu",
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "from": [
+          "gy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lightstick",
+    "name": "Lightstick",
+    "kind": "spell",
+    "subtype": "equip",
+    "text": "Chỉ trang bị cho quái Hallyu: +500 ATK. Nếu quái được trang bị là Xyz: nó không thể bị chọn làm mục tiêu bởi Bẫy của đối thủ.",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "tag": "hallyu"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponentTraps"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "equippedBySource": true,
+            "monsterType": "xyz"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "comeback",
+    "name": "Comeback!",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Bộ bài chỉ được có tối đa 2 bản lá này. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Chọn 1 quái Xyz Hallyu bạn điều khiển: triệu hồi đặc biệt từ Extra Deck 1 quái Xyz Hallyu có hạng cao hơn đúng 1, chồng lên quái đó (chuyển cả nguyên liệu sang quái mới). Việc này coi như Xyz Summon. Lượt này quái mới không thể tấn công.",
+    "tags": [
+      "hallyu"
+    ],
+    "limit": 2,
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "xyzSummon",
+            "xyz": {
+              "mode": "rankUp",
+              "filter": {
+                "tag": "hallyu"
+              },
+              "cannotAttack": true
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "hallyu",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "monsterType": "xyz",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "showcase-debut",
+    "name": "Showcase Debut",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Xyz Summon 1 quái Xyz Hallyu hạng 4, dùng làm nguyên liệu 2 quái Hallyu 4 sao trên tay bạn.",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "xyzSummon",
+            "xyz": {
+              "mode": "hand",
+              "filter": {
+                "tag": "hallyu",
+                "rank": 4
+              },
+              "materialFilter": {
+                "kind": "monster",
+                "tag": "hallyu",
+                "zone": "hand",
+                "side": "self",
+                "levelMin": 4,
+                "levelMax": 4
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "dang-fancam-duoi-moi-bai-viet",
+    "name": "Đăng Fancam Dưới Mọi Bài Viết",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "1 lần/lượt: khi đối thủ kích hoạt Phép: gắn lá trên cùng bộ của bạn vào một quái Xyz Hallyu làm nguyên liệu (\"spam fancam\").",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "attachment": {
+              "topDeck": true
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "hallyu",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "monsterType": "xyz",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fan-cung-di-vote-den-3-gio-sang",
+    "name": "Fan Cứng Đi Vote Đến 3 Giờ Sáng",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Gắn tối đa 2 quái Hallyu từ mộ của bạn vào một quái Xyz Hallyu làm nguyên liệu.",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "hallyu",
+                "zone": "gy",
+                "side": "self"
+              },
+              "count": 2,
+              "min": 1
+            },
+            "attachment": {},
+            "chooseOnResolve": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "hallyu",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "monsterType": "xyz",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "xe-tai-tu-dau-lao-ra",
+    "name": "Xe Tải Từ Đâu Lao Ra",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi đối thủ triệu hồi đặc biệt một quái có từ 2000 ATK trở lên: phá quái đó (\"đúng lúc hạnh phúc nhất\"), rồi mỗi người chơi bốc 1 lá. (Theo dedup-report #119 và balance: khác #19 Phong Sát.)",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "both",
+            "requiresPreviousEvent": "destroyed"
+          }
+        ],
+        "when": {
+          "event": "specialSummoned",
+          "card": {
+            "kind": "monster",
+            "atkMin": 2000
+          },
+          "by": "opponent"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mat-tri-nho-tap-cuoi",
+    "name": "Mất Trí Nhớ Tập Cuối",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái Xyz của đối thủ: tháo toàn bộ nguyên liệu của nó (\"quên hết mọi thứ\").",
+    "tags": [
+      "hallyu"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "detachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "monsterType": "xyz",
+                "faceUp": true
+              }
+            },
+            "detachAllFromTargets": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhom-tan-binh-debut",
+    "name": "Nhóm Tân Binh Debut",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2200,
+    "def": 1800,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "2 quái Hallyu 4 sao. Tháo 1 nguyên liệu: thêm 1 quái Hallyu từ bộ lên tay.",
+    "tags": [
+      "hallyu"
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "hallyu"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "hallyu",
+                "zone": "deck",
+                "side": "self"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "len-top-1-show-am-nhac",
+    "name": "Lên Top 1 Show Âm Nhạc",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 5,
+    "atk": 2500,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "2 quái 5 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy đối thủ điều khiển.",
+    "tags": [
+      "hallyu"
+    ],
+    "xyzMaterials": {
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "all-kill-bang-xep-hang",
+    "name": "All-Kill Bảng Xếp Hạng",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 6,
+    "atk": 2800,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "2 quái 6 sao. 1 lần/lượt: tháo 1 nguyên liệu; mọi quái của đối thủ -500 ATK tới hết lượt. Nếu lá này có từ 4 nguyên liệu: nó không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ.",
+    "tags": [
+      "hallyu"
+    ],
+    "xyzMaterials": {
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": -500,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true
+          }
+        },
+        "condition": {
+          "overlayAtLeast": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "daesang-dai-thuong",
+    "name": "Daesang — Đại Thưởng",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 7,
+    "atk": 3200,
+    "def": 2500,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "2 quái 7 sao. Chỉ triệu hồi được bằng \"Comeback!\" chồng lên \"All-Kill Bảng Xếp Hạng\". Tháo 2 nguyên liệu: phá tối đa 2 lá đối thủ điều khiển.",
+    "tags": [
+      "hallyu"
+    ],
+    "xyzMaterials": {
+      "onlyAlt": true,
+      "alt": {
+        "spell": "comeback",
+        "onTopOf": {
+          "id": "all-kill-bang-xep-hang"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              },
+              "count": 2,
+              "min": 1
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loi-nguyen-nam-thu-7",
+    "name": "Lời Nguyền Năm Thứ 7",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2000,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "2+ quái Hallyu 4 sao. Khi lá này bị gửi xuống mộ: triệu hồi đặc biệt tối đa 2 quái Hallyu 4 sao từ mộ (\"tan rã, ai cũng solo debut\").",
+    "tags": [
+      "hallyu"
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "hallyu"
+      },
+      "max": 7
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "hallyu",
+                "zone": "gy",
+                "side": "self",
+                "levelMin": 4,
+                "levelMax": 4
+              },
+              "count": 2,
+              "min": 1
+            },
+            "position": "atk",
+            "chooseOnResolve": true
+          }
+        ],
+        "from": [
+          "gy"
+        ],
+        "timing": "if",
+        "optional": true
+      }
+    ]
+  }
+]
