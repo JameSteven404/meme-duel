@@ -31,7 +31,7 @@ Khi duyệt, mở Ảnh gốc A và ảnh sân v3 ở hai cửa sổ cùng cỡ.
 
 ## Kiểm trên bản Pages
 
-Đã mở bản build trên Edge 158.0.4370.45 ở 1920 × 1080, 1440 × 900, 1280 × 800, 390 × 844 dọc và 844 × 390 ngang. Cả năm viewport đều dùng DPR 2. Đã xem ảnh của từng màn và các trạng thái chuỗi, đọc bài, mở pack. Những lỗi thấy trên ảnh đã được sửa gồm dấu tiếng Việt bị tách ở tiêu đề, lá tay che bảng LP dọc và nút giải quyết chuỗi, mở pack xuống dưới khung nhìn ngang. Bản đo có 0 tràn ngang, 0 lỗi JavaScript và 0 phản hồi HTTP lỗi từ v3. Tỉ lệ nhỏ nhất giữa ảnh nguồn và kích cỡ ô ảnh mẫu là 2,05× trên các màn được đo.
+Ảnh cuối và số đo dưới đây lấy từ bản build `8968885` trên `main`, với bộ dựng khung lá đã cập nhật. Đã mở Edge 158.0.4370.45 ở 1920 × 1080, 1440 × 900, 1280 × 800, 390 × 844 dọc và 844 × 390 ngang. Cả năm viewport đều dùng DPR 2. Đã xem ảnh của từng màn và các trạng thái chuỗi, đọc bài, mở pack. Những lỗi thấy trên ảnh đã được sửa gồm dấu tiếng Việt bị tách ở tiêu đề, lá tay che bảng LP dọc và nút giải quyết chuỗi, mở pack xuống dưới khung nhìn ngang. Bản đo có 0 tràn ngang, 0 lỗi JavaScript và 0 phản hồi HTTP lỗi từ v3. Trong các ảnh lá đã tải ở trạng thái đầu, tỉ lệ nhỏ nhất giữa ảnh nguồn và kích cỡ ô ảnh là 3,26×.
 
 | Màn hoặc trạng thái | 1920 | 1440 | 1280 | 390 dọc | 844 ngang |
 | --- | --- | --- | --- | --- | --- |
@@ -48,15 +48,15 @@ Khi duyệt, mở Ảnh gốc A và ảnh sân v3 ở hai cửa sổ cùng cỡ.
 - [Ảnh đối chiếu bố cục](../../design/shots/v3/layout-comparison.webp) đặt sơ đồ từ số đo của ảnh A cạnh hình v3 chụp trong Edge. [Ảnh A tại Steam CDN](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1449850/ss_f4e2257edc1cb8093f1f0b40d7daf96211405f90.jpg)
 - Đã kiểm phím Tab tới liên kết bỏ qua điều hướng, rê chuột nhấc lá Quay xe, tên truy cập của 26 nút sân đấu, bố cục bổ sung ở 320 px và chế độ giảm chuyển động. DevTools ghi nhận AudioContext chuyển sang `running` và tạo dao động khi bật âm thanh.
 
-Đo nhịp khung qua `requestAnimationFrame` trong khoảng 4,6 giây mỗi lượt, ở CPU 1× và DPR 2. Ép chế độ chuyển động thường trong hồ sơ thử để cả ba hiệu ứng chạy. Sau khi gộp vòng sáng và mảnh sáng thành một lớp Canvas và chuyển thanh LP sang transform, lượt 1920 tăng từ 49,39 lên 58,70 FPS. P95 là 16,8 ms ở cả năm cỡ. Mỗi lượt ghi 0 tác vụ JavaScript từ 50 ms.
+Đo nhịp khung qua `requestAnimationFrame` trong 4,6 giây mỗi lượt, ở CPU 1× và DPR 2. Ép chế độ chuyển động thường trong hồ sơ thử để cả ba hiệu ứng chạy. Ở bản tách, gộp vòng sáng và mảnh sáng thành một lớp Canvas và chuyển thanh LP sang transform đưa lượt 1920 từ 49,39 lên 58,70 FPS. Lượt đo cuối trên `main` đạt 60,00 FPS trung bình và P95 16,8 ms ở cả năm cỡ. Mỗi lượt ghi 0 tác vụ JavaScript từ 50 ms.
 
 | Viewport CSS | FPS trung bình | Khung trên 25 ms |
 | --- | ---: | ---: |
-| 1920 × 1080 | 58,70 | 4 |
-| 1440 × 900 | 59,78 | 1 |
+| 1920 × 1080 | 60,00 | 0 |
+| 1440 × 900 | 60,00 | 0 |
 | 1280 × 800 | 60,00 | 0 |
-| 390 × 844 | 59,78 | 1 |
-| 844 × 390 | 58,70 | 3 |
+| 390 × 844 | 60,00 | 0 |
+| 844 × 390 | 60,00 | 0 |
 
 ## Tự chấm
 
