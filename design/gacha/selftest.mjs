@@ -1,4 +1,4 @@
-// Tự kiểm logic gacha (không đụng tests/ của engine). Chạy: node design/gacha/selftest.mjs
+// Tự kiểm logic gacha (không đụng tests/ của engine). Chạy: npx tsx design/gacha/selftest.mjs
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { buildCatalog, systemNames } from '../../src/ui/gacha/catalog.ts';
@@ -9,8 +9,9 @@ const r = (f) => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
 const FILES = [['v1', 'docs/card-list-v1.md'], ...readdirSync(new URL('../../docs/cards/', import.meta.url))
   .filter((f) => /^expansion-.+\.md$/.test(f)).sort().map((f) => [f.replace(/^expansion-(.+)\.md$/, 'exp-$1'), 'docs/cards/' + f])];
 const cat = buildCatalog(FILES.map(([set, f]) => ({ set, md: r(f) })));
-// kho đã đóng băng ~1340 lá; cho xê dịch vài lá khi phiên bài gộp/tách
-assert.ok(cat.length > 1300, 'đọc đủ toàn kho: ' + cat.length);
+// kho đã đóng băng ~1340 lá (~1283 khi ẩn Tổng Tài, ACN); cho xê dịch vài lá khi phiên bài gộp/tách
+assert.ok(cat.length > 1250, // trừ các hệ đang ẩn
+   'đọc đủ toàn kho: ' + cat.length);
 assert.equal(new Set(cat.map((c) => c.id)).size, cat.length, 'id không trùng');
 const names = systemNames(FILES.map(([, f]) => r(f)));
 const packs = G.packsFor(cat, names);
@@ -66,7 +67,7 @@ for (let i = 0; i < 5; i++) G.earnMission(e);
 assert.equal(e.day.missions, 3);
 
 // bộ khởi đầu: đủ 40 lá Main, không UR, nhận 1 lần
-for (const tag of ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot', 'meo', 'sinh-vien', 'tong-tai']) {
+for (const tag of ['ai-hoi', 'lat-keo', 'ca-khia', 'toang', 'hoi-ae', 'brainrot', 'meo', 'sinh-vien']) { // tong-tai đang ẩn (src/cards/hidden.ts)
   const d = G.starterDeck(cat, tag);
   const byId = new Map(cat.map((c) => [c.id, c]));
   const ex = (c) => ['fusion', 'synchro', 'xyz', 'link'].includes(c.monsterType ?? '');

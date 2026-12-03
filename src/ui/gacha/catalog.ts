@@ -3,6 +3,7 @@
 // design/gacha/gen-rarity.mjs dùng cùng file này (Node chạy thẳng .ts) để sinh bảng độ hiếm trong DESIGN.md.
 // shortcut: đọc bảng Markdown thay cho dữ liệu CardDef của engine; khi src/cards có đủ 402 lá thì đổi sang đó.
 // File này cố ý không import tương đối (chỉ `import type`) để Node chạy được không cần bundler.
+import { isHidden } from '../../cards/hidden';
 import type { CardView, LinkArrow } from '../card/types';
 
 export type Rarity = 'N' | 'R' | 'SR' | 'UR';
@@ -295,7 +296,7 @@ export function buildCatalog(files: { set: string; md: string }[], scoresMd: str
     for (let n = 2; byId.has(id) && byId.get(id)!.code !== raw.code; n++) id = `${raw.id}-${n}`;
     byId.set(id, rate({ ...raw, id }, scores));
   }
-  const cards = [...byId.values()];
+  const cards = [...byId.values()].filter((c) => !isHidden(c));
   // Mỗi hệ có ít nhất 1 UR, để pack hệ và bảo hiểm UR luôn có lá UR thật: nâng lá điểm cao nhất (hoà thì lá Extra, ATK cao).
   const tags = new Set(cards.map((c) => c.tags[0]).filter((t): t is string => !!t && t !== 'phong-an'));
   for (const t of tags) {

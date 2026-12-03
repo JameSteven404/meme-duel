@@ -4,6 +4,7 @@
 // Bộ đọc cố chịu được các kiểu đó; dòng nào không đọc được thì ghi vào `problems` để báo, không bỏ im lặng.
 import type { CardView, LinkArrow } from '../../src/ui/card';
 import { splitEffect } from './card-text';
+import { isHidden } from '../../src/cards/hidden';
 
 export interface CatSystem {
   key: string;
@@ -219,7 +220,7 @@ export function parseCatalog(files: { file: string; md: string }[]): Catalog {
       problems.push({ file, line: 0, text: '', why: 'không tìm thấy bảng lá nào (cần cột Tên | Loại | Chỉ số)' });
   }
   // hệ không còn lá nào (vd. mục "Hệ X: thêm 7 lá" gộp vào hệ cũ) thì bỏ
-  const cards = [...byName.values()];
+  const cards = [...byName.values()].filter((c) => !isHidden(c));
   const used = new Set(cards.map((c) => c.system));
   return { systems: [...systems.values()].filter((s) => used.has(s.key)), cards, problems, overridden };
 }

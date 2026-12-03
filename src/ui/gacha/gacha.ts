@@ -1,5 +1,6 @@
 // Logic gacha thuần (không DOM): pack, tỉ lệ, bảo hiểm, finish, ví, bộ sưu tập, chế tạo.
 // Số liệu và lý do: docs/gacha/DESIGN.md. Không có thanh toán tiền thật: mọi tiền tệ chỉ nhận qua chơi.
+import { HIDDEN_SYSTEMS } from '../../cards/hidden';
 import type { GachaCard, Rarity } from './catalog';
 
 // ─────────── Hằng số (DESIGN.md mục 3–5) ───────────
@@ -53,7 +54,7 @@ const ARCHS: [string, string, number][] = [
 ];
 export const PACKS: PackDef[] = [
   ...SETS.map(([set, name, blurb, hue]) => ({ id: `set:${set}`, name, blurb, hue, filter: (c: GachaCard) => c.set === set })),
-  ...ARCHS.map(([tag, name, hue]) => ({ id: `he:${tag}`, name: `Hệ ${name}`, blurb: `Chỉ lá mang tag ${name}`, hue, filter: (c: GachaCard) => c.tags.includes(tag) })),
+  ...ARCHS.filter(([tag]) => !HIDDEN_SYSTEMS.has(tag)).map(([tag, name, hue]) => ({ id: `he:${tag}`, name: `Hệ ${name}`, blurb: `Chỉ lá mang tag ${name}`, hue, filter: (c: GachaCard) => c.tags.includes(tag) })),
 ];
 
 /** Pack cho toàn kho: 1 gói Tổng Hợp + 1 gói cho mỗi hệ đủ lớn (≥ 12 lá), hệ đông lá đứng trước. `PACKS` ở trên giữ cho mã cũ (economy). */
