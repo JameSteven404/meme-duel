@@ -148,9 +148,12 @@ export function moveCard(
     delete c.gankedTurn;
     delete c.bonusAttacks;
     delete c.lastAttackTurn;
+    delete c.attackedTargets;
+    delete c.attackRules;
     delete c.nameAlias;
     delete c.cappedDamage;
     delete c.blockBattleDamageUntil;
+    delete c.battleDamageMultiplier;
     if (c.token && (to !== 'overlay' || !def.xyzMaterialOnlyFor)) {
       if (def.leavesFieldDamage) {
         events.push(...resolveDamage(s, c.owner, def.leavesFieldDamage, 'effect', c.owner));
@@ -192,6 +195,7 @@ export function moveCard(
     delete c.contactMaterialTurn;
   }
   c.zone = to;
+  if ((to === 'mmz' || to === 'emz') && from !== 'mmz' && from !== 'emz') c.monsterEntrySeq = c.moveSeq;
   if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin,
     ...(countersBefore && { countersBefore }) });
   if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });

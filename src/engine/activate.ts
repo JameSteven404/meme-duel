@@ -37,6 +37,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
+  if (w.respondingToSelf && s.chain.at(-2)?.controller !== p) return false;
   if (w.flipMethod !== undefined && w.flipMethod !== e.flipMethod) return false;
   if (w.linkAction) {
     const link = s.chain.at(-1);

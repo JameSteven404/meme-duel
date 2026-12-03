@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "oppa-gangnam-style",
+    "name": "Oppa Gangnam Style",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Chọn 1 quái Xyz Hallyu của bạn: tới hết lượt, nó +300 ATK và được tấn công mỗi quái của đối thủ 1 lần, nhưng không thể tấn công trực tiếp (\"điệu nhảy cưỡi ngựa\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 300,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "gainAttack",
+            "attackRule": {
+              "oncePerMonster": true,
+              "forbidDirect": true
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "hallyu",
+            "monsterType": "xyz"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rock-lee-thao-ta",
+    "name": "Rock Lee Tháo Tạ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "fire",
+    "race": "Ninja / Vĩ Thú",
+    "level": 4,
+    "atk": 1300,
+    "def": 1000,
+    "tags": [
+      "naruto"
+    ],
+    "text": "1 lần/lượt: trả 1500 LP. Tới hết lượt, lá này +1500 ATK và được tấn công quái 2 lần. Ở End Phase lượt đó: đổi lá này sang thế thủ, và lượt kế tiếp nó không thể đổi thế.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1500
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1500,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "gainAttack",
+            "attackRule": {
+              "monsterAttacks": 2
+            },
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "self"
+            },
+            "delay": "end"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotChangePosition",
+            "target": {
+              "select": "self"
+            },
+            "duration": "nextTurn",
+            "delay": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-dien-3-gio-sang",
+    "name": "Cơn Điên 3 Giờ Sáng",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "meo"
+    ],
+    "text": "Lượt này, mọi quái Mèo được tấn công quái 2 lần, nhưng không được tấn công trực tiếp.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "gainAttack",
+            "attackRule": {
+              "monsterAttacks": 2,
+              "forbidDirect": true
+            },
+            "attackRuleAura": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "meo"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "smooth-operator",
+    "name": "Smooth Operator",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Tay Đua",
+    "level": 4,
+    "atk": 1700,
+    "def": 1100,
+    "tags": [
+      "f1"
+    ],
+    "text": "Nếu đối thủ chỉ điều khiển quái ở thế thủ, lá này có thể tấn công trực tiếp.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackDirectly"
+        ],
+        "condition": {
+          "controlNone": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "position": "atk"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "is-that-glock",
+    "name": "Is That Glock?",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "f1"
+    ],
+    "text": "Chỉ dùng khi LP đối thủ từ 1000 trở xuống: 1 quái F1 được tấn công trực tiếp thêm 1 lần ở lượt này (\"vượt ở khúc cua cuối\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "gainAttack",
+            "attackRule": {
+              "extraDirect": true
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          }
+        ],
+        "condition": {
+          "opponentLpAtMost": 1000
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "f1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "multi-21",
+    "name": "Multi 21",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "f1"
+    ],
+    "text": "Chọn 2 quái F1 của bạn. Quái có ATK thấp hơn không thể tấn công lượt này; quái có ATK cao hơn được cộng thêm ATK bằng ATK của quái kia tới hết lượt, nhưng lượt này nó chỉ được tấn công 1 lần (\"lệnh đội… mà ai nghe\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "pickByAtk": "lower"
+          },
+          {
+            "type": "gainAttack",
+            "attackRule": {
+              "maximum": 1
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "pickByAtk": "higher"
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": {
+              "per": "targetAtk",
+              "chosenAtk": "lowest",
+              "value": 1
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "pickByAtk": "higher"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "f1"
+          },
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "fnatic-manager-here-please-delete-this",
+    "name": "Fnatic Manager Here, Please Delete This",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "cs"
+    ],
+    "text": "Chọn 2 quái CS của bạn: tới hết lượt kế tiếp, đối thủ không thể chọn quái có ATK cao hơn trong hai quái đó làm mục tiêu tấn công hoặc mục tiêu hiệu ứng (\"đứng trên vai đồng đội vào góc không ai ngắm tới\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeTargetedByOpponent",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextTurn",
+            "pickByAtk": "higher"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeAttackTarget",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextTurn",
+            "pickByAtk": "higher"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "cs"
+          },
+          "count": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "blue-flags",
+    "name": "Blue Flags!",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "f1"
+    ],
+    "text": "Đối thủ không thể chọn quái F1 có ATK cao nhất của bạn làm mục tiêu tấn công nếu quái tấn công có ATK thấp hơn nó (\"cờ xanh, nhường đường\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "f1",
+            "highestAtkIn": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "f1"
+            }
+          }
+        },
+        "attackProtectionFrom": {
+          "atkBelowSource": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "anh-the-dep-trai-nhat-don",
+    "name": "Ảnh Thẻ Đẹp Trai Nhất Đồn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1700,
+    "def": 1100,
+    "tags": [],
+    "text": "Quái của đối thủ có ATK thấp hơn hoặc bằng lá này không thể tấn công lá này (\"đẹp quá không nỡ đánh\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "attackProtectionFrom": {
+          "atkAtMostSource": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "world-is-mine",
+    "name": "World is Mine",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. Quái Vocaloid có ATK cao nhất của bạn (\"công chúa số một\") không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "vocaloid",
+            "highestAtkIn": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "vocaloid"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "melt",
+    "name": "Melt",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "vocaloid",
+      "bai-hat"
+    ],
+    "text": "Ở Standby Phase của bạn: đặt 1 Nhịp. Khi quái của đối thủ tấn công một lá Miku: quái tấn công -500 ATK tới hết lượt (\"tan chảy\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "attackRole": "defender",
+              "anyOf": [
+                {
+                  "tag": "miku"
+                },
+                {
+                  "id": "miku-39-cam-on-moi-nguoi"
+                },
+                {
+                  "id": "miku-trong-fortnite"
+                }
+              ]
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -500,
+            "target": {
+              "select": "attacker"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gp2-engine-gp2",
+    "name": "GP2 Engine, GP2!",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi quái đối thủ tuyên bố tấn công quái F1: ATK của quái tấn công thành một nửa ATK gốc của nó tới hết Damage Step (\"động cơ GP2\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 0,
+            "target": {
+              "select": "attacker"
+            },
+            "scaleStat": {
+              "multiplier": 0.5,
+              "roundDownTo": 1,
+              "fromOriginal": true
+            },
+            "duration": "attack"
+          }
+        ],
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "f1",
+              "attackRole": "defender"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dung-hinh-tranh-viet-vi",
+    "name": "Đứng Hình Tránh Việt Vị",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "bong-da"
+    ],
+    "text": "Chọn 1 quái của bạn. Tới hết lượt, quái đó không thể bị chọn làm mục tiêu và không bị phá. Quái đó không được tấn công tới hết lượt kế tiếp của bạn (\"đứng im 5 giây\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeTargeted",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOwnTurn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sudowoodo-gia-lam-cay",
+    "name": "Sudowoodo Giả Làm Cây",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Pokémon",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Khi ở thế úp, lá này không bị phá bởi hiệu ứng (\"chỉ là cái cây\"). Khi bị tấn công lúc đang úp: lật ngửa và vô hiệu đòn tấn công đó (\"cây biết chạy\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "whileFaceDown": true
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "faceUp": false,
+              "self": true
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "flipUp",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "negateAttack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nam-co-tay-keo-di",
+    "name": "Nắm Cổ Tay Kéo Đi",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Khi quái đối thủ tuyên bố tấn công: chuyển mục tiêu tấn công sang 1 quái Hallyu khác của bạn đang ở thế thủ; quái tấn công -800 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "redirectAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "allowFaceDownRedirect": true
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -800,
+            "target": {
+              "select": "attacker"
+            },
+            "duration": "turn"
+          }
+        ],
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "tag": "hallyu",
+            "position": "def",
+            "exceptAttackTarget": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "chien-thang-bua-toi-ga",
+    "name": "Chiến Thắng Bữa Tối Gà",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "fire",
+    "race": "Streamer",
+    "rank": 4,
+    "atk": 2800,
+    "def": 1800,
+    "tags": [
+      "ckg"
+    ],
+    "text": "3+ quái CKG 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công.",
+    "xyzMaterials": {
+      "count": 3,
+      "max": 6,
+      "filter": {
+        "tag": "ckg"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "canAttackDirectly",
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "gainAttack",
+            "onlyAttacker": true,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thuong-phuong-bao-kiem",
+    "name": "Thượng Phương Bảo Kiếm",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [],
+    "text": "Khi quái được trang bị tuyên bố tấn công một quái: phá quái bị tấn công ngay, trước khi tính sát thương (\"tiền trảm hậu tấu\"). Sau đó gửi lá này xuống mộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "by": "self",
+          "card": {
+            "equippedBySource": true
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "opponent",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "attackRole": "defender"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "battleOpponent"
+            }
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-chim-toi-chim",
+    "name": "Tỏi Chim, Tỏi Chim 蒜鸟蒜鸟",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Khi quái đối thủ tuyên bố tấn công một quái: vô hiệu đòn tấn công đó, rồi trả cả hai quái về tay (\"thôi bỏ đi, ai về nhà nấy\"). Quái Extra Deck bị trả về thì về Extra Deck.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "bounce",
+            "negatedBattleTargets": true
+          }
+        ],
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster",
+              "attackRole": "defender"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cau-co-ap-luc-toi-co-ap-luc",
+    "name": "Cậu Có Áp Lực, Tôi Có Áp Lực 你有壓力，我有壓力",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1800,
+    "def": 600,
+    "tags": [
+      "dau-do"
+    ],
+    "pendulum": true,
+    "pendulumScale": 6,
+    "text": "khi lá này bị tấn công: mỗi người chơi nhận 500 sát thương (\"ai cũng có áp lực\").",
+    "pendulumText": "(1 lần/lượt): khi đối thủ nối chuỗi lên lá của bạn: đối thủ mất 300 LP.",
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "from": "stz",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "respondingToSelf": true
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300,
+            "side": "opponent"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "both"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toc-truong-nhay-du",
+    "name": "Tộc Trưởng Nhảy Dù",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Bỏ 1 Donate: triệu hồi đặc biệt 1 quái Mixi từ tay vào bất kỳ ô quái nào (\"nhảy dù\"); lượt này quái đó được tấn công trực tiếp, nhưng chỉ gây một nửa sát thương.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "mixi"
+              }
+            },
+            "chooseOnResolve": true,
+            "chooseSummonZone": true,
+            "summonedStatics": {
+              "values": [
+                "canAttackDirectly"
+              ]
+            },
+            "summonDamageMultiplier": 0.5,
+            "duration": "turn"
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "donate",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "tag": "mixi",
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "quay-xe-180",
+    "name": "Quay xe 180°",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 8,
+    "atk": 2700,
+    "def": 2200,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 1,
+        "filter": {
+          "pendulum": true
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "swapStats",
+            "swapAtkWithSource": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "pendulum": true
+      },
+      "nonTunerMin": 1
+    },
+    "text": "1 Tuner + 1+ quái Pendulum. 1 lần/lượt: hoán đổi ATK hiện tại của lá này với 1 quái của đối thủ."
+  },
+  {
+    "id": "toi-biet-nhung-khong-the-chung-minh",
+    "name": "Tôi biết nhưng không thể chứng minh",
+    "kind": "monster",
+    "monsterType": "normal",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "lat-keo"
+    ],
+    "pendulum": true,
+    "pendulumScale": 5,
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "topFilter": {},
+            "side": "opponent",
+            "privateTopPlacement": true
+          }
+        ]
+      }
+    ],
+    "effects": [],
+    "pendulumText": "(1 lần/lượt): xem lá trên cùng bộ bài của đối thủ, rồi đặt lại trên cùng hoặc dưới đáy."
+  },
+  {
+    "id": "ight-imma-head-out",
+    "name": "Ight imma head out",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Trả 1 quái của bạn về tay. Lượt này đối thủ không thể chọn quái của bạn làm mục tiêu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeTargetedByOpponent",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn",
+            "temporaryStaticAura": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mazespin",
+    "name": "Mazespin",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Tay Đua",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi lá này tuyên bố tấn công: tung 1 đồng xu. Sấp: vô hiệu đòn tấn công, và lá này đổi sang thế thủ (\"xoay vòng\"). Ngửa: lá này +800 ATK tới hết Damage Step.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 1
+          },
+          {
+            "type": "negateAttack",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 800,
+            "target": {
+              "select": "self"
+            },
+            "duration": "attack",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

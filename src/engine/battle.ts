@@ -2,10 +2,10 @@ import { resolveDamage } from './damage';
 import { pokemonHasAdvantage } from './pokemon';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
-import { additionalAttacks, currentAtk, currentDef, hasStatic } from './continuous';
+import { additionalAttacks, currentAtk, currentDef, hasStatic, liveContinuous } from './continuous';
 import { runAction } from './effects/actions';
 import { replaceDestruction } from './effects/counters';
-import { defOf, hasTag } from './effects/filter';
+import { defOf, hasTag, matches } from './effects/filter';
 import { announceVaporize, applyElement, elementOf } from './elements';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard } from './zones';
@@ -38,13 +38,64 @@ export function mayDeclareAttack(s: GameState, p: PlayerId): boolean {
 }
 
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
-export function attackTargets(s: GameState, p: PlayerId): number[] {
-  const opp = monsters(s, (1 - p) as PlayerId).filter(u => !hasStatic(s, u, 'cannotBeAttackTarget'));
+export function attackTargets(s: GameState, p: PlayerId, attacker?: number): number[] {
+  const protectedBy = attacker === undefined ? [] : liveContinuous(s).filter(({ src, eff }) =>
+    s.cards[src].controller !== p && eff.attackProtectionFrom);
+  const opp = monsters(s, (1 - p) as PlayerId).filter(u => !hasStatic(s, u, 'cannotBeAttackTarget')
+    && !protectedBy.some(({ src, eff }) => {
+      const filter = eff.target?.filter;
+      const controller = s.cards[src].controller;
+      return (filter ? matches(s, controller, u, filter, src) : u === src)
+        && matches(s, controller, attacker!, eff.attackProtectionFrom!, u);
+    }));
   const taunt = opp.filter(u => s.cards[u].faceUp && hasStatic(s, u, 'taunt'));
   return taunt.length ? taunt : opp;
 }
 
 const onField = (s: GameState, uid: number, p: PlayerId) => (s.cards[uid]?.zone === 'mmz' || s.cards[uid]?.zone === 'emz') && s.cards[uid].controller === p;
+
+function rulesFor(s: GameState, uid: number) {
+  const c = s.cards[uid];
+  const result = (c.attackRules ?? []).filter(r => r.untilTurn === null || r.untilTurn >= s.turn).map(r => r.rule);
+  for (const aura of s.players[c.controller].attackAuras ?? [])
+    if (aura.untilTurn >= s.turn && matches(s, c.controller, uid, aura.filter)) result.push(aura.rule);
+  for (const { src, eff } of liveContinuous(s)) {
+    if (!eff.attackRule) continue;
+    const target = eff.target?.filter;
+    if (target ? matches(s, s.cards[src].controller, uid, target, src) : src === uid) result.push(eff.attackRule);
+  }
+  return result;
+}
+
+export function legalAttackChoices(s: GameState, p: PlayerId, attacker: number): (number | null)[] {
+  const c = s.cards[attacker];
+  if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk' || hasStatic(s, attacker, 'cannotAttack')) return [];
+  const only = s.players[p].onlyAttacker;
+  if (only?.turn === s.turn && (only.uid !== attacker || only.seq !== c.moveSeq)) return [];
+  const count = c.attacksThisTurn - (s.attack?.attacker === attacker ? 1 : 0);
+  const rules = rulesFor(s, attacker);
+  const ceiling = Math.min(Infinity, ...rules.map(rule => rule.maximum ?? Infinity));
+  if (count >= ceiling) return [];
+  const base = attackLimit(s, attacker);
+  const each = rules.some(rule => rule.oncePerMonster);
+  const history = (c.attackedTargets ?? []).slice(0, count);
+  const inspected = (uid: number) => history.some(target => target?.uid === uid && target.entry === (s.cards[uid].monsterEntrySeq ?? 0));
+  const maxMonsters = Math.max(base, ...rules.map(rule => rule.monsterAttacks ?? 0));
+  const canHitMonster = count < base || (!history.includes(null) && (each || count < maxMonsters));
+  const choices: (number | null)[] = canHitMonster ? attackTargets(s, p, attacker).filter(uid => !each || !inspected(uid)) : [];
+  const extraDirect = count === base && rules.some(rule => rule.extraDirect);
+  if (!rules.some(rule => rule.forbidDirect)
+    && (extraDirect ? !hasStatic(s, attacker, 'cannotAttackDirectly') : count < base && canAttackDirectly(s, p, attacker)))
+    choices.push(null);
+  return choices;
+}
+
+function recordTarget(s: GameState, attacker: number, target: number | null): void {
+  const c = s.cards[attacker];
+  if (!c) return;
+  const choice = target === null ? null : { uid: target, entry: s.cards[target].monsterEntrySeq ?? 0 };
+  (c.attackedTargets ??= [])[c.attacksThisTurn - 1] = choice;
+}
 
 /** Tuyên bố tấn công. Cửa sổ priority sau đó do applyAction mở (battleTick). */
 export function declareAttack(s: GameState, p: PlayerId, attacker: number, target: number | null): GameEvent[] {
@@ -53,15 +104,14 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
     fail('Chỉ tấn công được ở Battle Step của Pha Chiến đấu.');
   const c = s.cards[attacker];
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
-  if (c.attacksThisTurn >= attackLimit(s, attacker)) fail(`${name(s, attacker)} đã tấn công đủ lượt.`);
   if (!mayDeclareAttack(s, p)) fail('Người chơi không thể tuyên bố thêm đòn tấn công.');
-  if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
   const opp = (1 - p) as PlayerId;
-  if (target === null ? !canAttackDirectly(s, p, attacker) : !attackTargets(s, p).includes(target))
+  if (!legalAttackChoices(s, p, attacker).includes(target))
     fail(target === null ? `${name(s, attacker)} không thể tấn công trực tiếp.` : 'Mục tiêu tấn công không hợp lệ.');
 
   s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
   c.attacksThisTurn++;
+  recordTarget(s, attacker, target);
   c.lastAttackTurn = s.turn;
   s.players[p].battleDeclarations = (s.players[p].battleDeclarations ?? 0) + 1;
   s.attack = { attacker, target, defenders: monsters(s, opp).length };
@@ -158,9 +208,9 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (!onField(s, at.attacker, tp) || s.cards[at.attacker].position !== 'atk') return endAttack(s); // quái tấn công rời sân / đổi thế
   if (s.battleStep === 'battle') {
     const gone = at.target !== null && !onField(s, at.target, opp);
-    if (gone || monsters(s, opp).length !== at.defenders || (at.target === null && !canAttackDirectly(s, tp, at.attacker))) {
-      const direct = canAttackDirectly(s, tp, at.attacker) ? [REPLAY_DIRECT] : [];
-      s.prompt = { id: s.nextUid++, player: tp, kind: 'replay', options: [...attackTargets(s, tp), ...direct, REPLAY_CANCEL], min: 1, max: 1 };
+    const choices = legalAttackChoices(s, tp, at.attacker);
+    if (gone || monsters(s, opp).length !== at.defenders || (!at.forcedTarget && !choices.includes(at.target))) {
+      s.prompt = { id: s.nextUid++, player: tp, kind: 'replay', options: [...choices.map(uid => uid ?? REPLAY_DIRECT), REPLAY_CANCEL], min: 1, max: 1 };
       s.log.push('Số quái của đối thủ thay đổi: chọn lại mục tiêu.');
       return [];
     }
@@ -207,6 +257,8 @@ export function redirectAttack(s: GameState, uid: number, allowFaceDown = false)
   const target = s.cards[uid];
   if (!attack || s.damageStep || uid === attack.target || (!allowFaceDown && !target?.faceUp) || !onField(s, uid, (1 - s.turnPlayer) as PlayerId)) return [];
   attack.target = uid;
+  attack.forcedTarget = true;
+  recordTarget(s, attack.attacker, uid);
   attack.defenders = monsters(s, target.controller).length;
   delete attack.vaporized;
   delete attack.overloaded;
@@ -227,6 +279,8 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
     delete at.overloaded;
   }
   at.target = target;
+  delete at.forcedTarget;
+  recordTarget(s, at.attacker, target);
   at.replay = true;
   at.defenders = monsters(s, (1 - s.turnPlayer) as PlayerId).length;
   s.log.push(at.target === null ? `${name(s, at.attacker)} chuyển sang tấn công trực tiếp.` : `${name(s, at.attacker)} chuyển sang tấn công ${name(s, at.target)}.`);

@@ -1,5 +1,5 @@
 import { canActivate } from './activate';
-import { attackLimit, attackTargets, canAttackDirectly, mayDeclareAttack } from './battle';
+import { legalAttackChoices, mayDeclareAttack } from './battle';
 import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
 import { countOptions, defOf, shareLevel } from './effects/filter';
@@ -97,12 +97,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   }
   if (s.phase === 'battle' && s.turn !== 1 && mayDeclareAttack(s, p)
     && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
-    const targets = attackTargets(s, p);
     for (const u of monstersOf(s, p)) {
-      const c = s.cards[u];
-      if (!c.faceUp || c.position !== 'atk' || c.attacksThisTurn >= attackLimit(s, u) || hasStatic(s, u, 'cannotAttack')) continue;
-      for (const target of targets) out.push({ type: 'attack', attacker: u, target });
-      if (canAttackDirectly(s, p, u)) out.push({ type: 'attack', attacker: u, target: null });
+      for (const target of legalAttackChoices(s, p, u)) out.push({ type: 'attack', attacker: u, target });
     }
   }
   out.push({ type: 'nextPhase' });

@@ -2,7 +2,7 @@ import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
-import { currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -79,7 +79,18 @@ function sides(ctx: EffectCtx, side: ActionDef['side'], dflt: 'self' | 'opponent
 
 function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   const spec = a.target;
-  const chosen = () => ctx.targets.filter((u, i) => s.cards[u] !== undefined && s.cards[u].moveSeq === ctx.targetSeqs[i]);
+  if (a.negatedBattleTargets) {
+    const negated = s.resolving?.previousActionEvents?.find(e => e.type === 'attackNegated');
+    return [negated?.card, negated?.battleOpponent].filter((uid): uid is number => uid !== undefined && !!s.cards[uid]);
+  }
+  const chosen = () => {
+    const cards = ctx.targets.filter((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]);
+    if (!a.pickByAtk) return cards;
+    if (cards.length !== 2 || cards.some(u => !['mmz', 'emz'].includes(s.cards[u].zone))) return [];
+    const [first, second] = cards;
+    const delta = currentAtk(s, first) - currentAtk(s, second);
+    return delta === 0 ? [] : [(delta > 0) === (a.pickByAtk === 'higher') ? first : second];
+  };
   if (!spec || spec.select === 'chosen') return chosen();
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] && (!spec.filter || matches(s, ctx.controller, ctx.source, spec.filter, ctx.source)) ? [ctx.source] : [];
@@ -283,6 +294,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const deck = s.players[p].deck;
       const u = deck[0];
       if (u === undefined) break;
+      if (a.privateTopPlacement && resolving) {
+        if (pick?.topPlacement === undefined) {
+          revealCards(s, [u], ctx.controller);
+          if (s.privateReveals?.[ctx.controller])
+            s.privateReveals[ctx.controller]!.message += ' Lựa chọn 1: giữ trên cùng. Lựa chọn 2: đưa xuống đáy.';
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode', options: [0, 1], min: 1, max: 1,
+            context: { topPlacement: true } };
+        } else if (pick.topPlacement === 1) moveCard(s, u, 'deck', { index: deck.length - 1 });
+        break;
+      }
       if (!pick?.targets) s.log.push(`${who(p)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
       const hit = matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source);
       if (hit && a.topDuplicateHost) {
@@ -338,7 +359,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         events.push({ type: 'repeatSummonEffects', player: s.cards[u].controller, card: u, from: s.cards[u].zone });
       break;
     case 'redirectAttack':
-      if (onField.length) events.push(...redirectAttack(s, onField[0]));
+      if (onField.length) events.push(...redirectAttack(s, onField[0], !!a.allowFaceDownRedirect));
       break;
     case 'addNameAlias':
       if (a.alias) for (const u of onField) s.cards[u].nameAlias = { id: a.alias, untilTurn };
@@ -480,13 +501,20 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const from = s.cards[u].zone;
         if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
-        const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
+        const zones = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum }) : openMmz(s, ctx.controller);
+        if (a.chooseSummonZone && resolving && targets.length === 1 && zones.length > 1 && pick?.zone === undefined) {
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'zone', options: zones, min: 1, max: 1 };
+          return [];
+        }
+        const z = a.chooseSummonZone && pick?.zone !== undefined ? zones.find(i => i === pick.zone) : zones[0];
         if (FIELD.includes(from) || z === undefined || !canSummonByEffect(s, u, a, ctx.controller)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const faceUp = !a.summonSet;
         const position = d.monsterType === 'link' ? 'atk' : (a.revive || !faceUp) ? 'def' : a.position ?? 'atk';
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
+        if (a.summonDamageMultiplier !== undefined)
+          s.cards[u].battleDamageMultiplier = { value: a.summonDamageMultiplier, untilTurn: untilTurn ?? s.turn };
         registerSpecialSummon(s, ctx.controller, [{ def: d, method: 'effect', from }]);
         if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
         else if (a.summonBonus?.negateThisTurn) s.cards[u].negatedUntilTurn = s.turn;
@@ -596,8 +624,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const scale = a.scaleStat;
         let value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
         if (scale && stat !== 'level') {
-          const current = stat === 'atk' ? currentAtk(s, u) : currentDef(s, u);
-          const rounded = Math.floor(current * scale.multiplier / scale.roundDownTo) * scale.roundDownTo;
+          const current = stat === 'atk' ? (scale.fromOriginal ? unclampedAtk(s, u) : currentAtk(s, u)) : currentDef(s, u);
+          const basis = scale.fromOriginal ? originalStat(s, u, stat) : current;
+          const rounded = Math.floor(basis * scale.multiplier / scale.roundDownTo) * scale.roundDownTo;
           value = rounded - current + setStatValue(s, u, stat);
         }
         if (!value && a.statGainCap !== undefined) continue;
@@ -612,6 +641,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'swapStats':
+      if (a.swapAtkWithSource) {
+        const source = s.cards[ctx.source];
+        const other = onField[0];
+        if (!source || (source.zone !== 'mmz' && source.zone !== 'emz') || other === undefined) break;
+        const left = unclampedAtk(s, source.uid), right = unclampedAtk(s, other);
+        const changes: [number, number][] = [[source.uid, Math.max(0, right) - left], [other, Math.max(0, left) - right]];
+        for (const [u, value] of changes) if (value)
+          s.cards[u].mods.push({ stat: 'atk', value, mode: 'add', untilTurn, source: ctx.source });
+        break;
+      }
       // Đổi giá trị gốc+set; phần add và hiệu ứng duy trì vẫn áp lên stat của nó sau khi đổi (không tính hai lần).
       for (const u of onField) {
         if (defOf(s, u).monsterType === 'link') continue; // quái Link không có DEF, không hoán đổi được
@@ -649,12 +688,25 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'grantStatic':
+      if (a.temporaryStaticAura && a.static && a.target?.filter) {
+        (s.players[ctx.controller].staticAuras ??= []).push({ rule: a.static, filter: a.target.filter, untilTurn: untilTurn ?? s.turn });
+        break;
+      }
       // target.filter (vd. tag) xét lại lúc resolve: "nếu là quái Cà Khịa thì...".
       for (const u of onField)
         if (a.static && (!a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source)))
           (s.cards[u].grants ??= []).push({ k: a.static, untilTurn, ...(a.staticSourceFilter && { sourceFilter: a.staticSourceFilter }) });
       break;
     case 'gainAttack':
+      if (a.onlyAttacker && onField.length === 1)
+        s.players[ctx.controller].onlyAttacker = { uid: onField[0], seq: s.cards[onField[0]].moveSeq, turn: s.turn };
+      if (a.attackRule) {
+        if (a.attackRuleAura) (s.players[ctx.controller].attackAuras ??= []).push({
+          rule: a.attackRule, filter: a.attackRuleAura, untilTurn: untilTurn ?? s.turn });
+        else for (const u of onField) (s.cards[u].attackRules ??= []).push({ rule: a.attackRule, untilTurn });
+        break;
+      }
+      if (a.onlyAttacker) break;
       for (const u of onField) {
         const c = s.cards[u];
         const prior = c.bonusAttacks?.turn === s.turn ? c.bonusAttacks.count : 0;
@@ -783,7 +835,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     case 'negateAttack':
       if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {
-        events.push({ type: 'attackNegated', player: s.turnPlayer, card: s.attack.attacker });
+        events.push({ type: 'attackNegated', player: s.turnPlayer, card: s.attack.attacker, battleOpponent: s.attack.target ?? undefined });
         s.log.push('Đòn tấn công bị vô hiệu.');
         endAttack(s);
       }

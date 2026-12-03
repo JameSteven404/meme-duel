@@ -1,4 +1,4 @@
-import type { ActionDef, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
+import type { ActionDef, AttackRule, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -30,8 +30,12 @@ export interface CardInst {
   bonusAttacks?: { turn: number; count: number };
   cappedDamage?: { turn: number; amount: number };
   blockBattleDamageUntil?: number;
+  battleDamageMultiplier?: { value: number; untilTurn: number };
   contactMaterialTurn?: number;
   lastAttackTurn?: number;
+  monsterEntrySeq?: number;
+  attackedTargets?: ({ uid: number; entry: number } | null)[];
+  attackRules?: { rule: AttackRule; untilTurn: number | null }[];
   destroyedByBattleTurn?: number;
   nameAlias?: { id: string; untilTurn: number | null };
   c4LockedTurn?: number;
@@ -76,6 +80,9 @@ export interface PlayerState {
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
   attackerTrapLockTurn?: number;
+  onlyAttacker?: { uid: number; seq: number; turn: number };
+  attackAuras?: { rule: AttackRule; filter: Filter; untilTurn: number }[];
+  staticAuras?: { rule: StaticDef; filter: Filter; untilTurn: number }[];
   resolvedTrapTags?: string[];
   battleDeclarations?: number;
   battleKills?: Record<string, number>;
@@ -155,6 +162,7 @@ export interface GameState {
     endPhase?: true;
     vaporized?: true;
     forcedDoubleDamage?: true;
+    forcedTarget?: true;
     overloaded?: { uid: number; seq: number };
     temporaryStats?: number[];
     damageRules?: { player: PlayerId; rule: DamageRule }[];
@@ -180,7 +188,7 @@ export interface GameState {
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 
-export interface ResolvePick { counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }
 

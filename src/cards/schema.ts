@@ -148,6 +148,8 @@ export interface EffectDef {
   whileFaceDown?: true;
   /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
   additionalAttacks?: Amount;
+  attackRule?: AttackRule;
+  attackProtectionFrom?: Filter;
   /** Thay đổi Level liên tục của lá khớp target.filter. */
   levelModifier?: number;
   /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
@@ -206,6 +208,7 @@ export interface EventPattern {
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
   sumAmounts?: true;
   counterAmountBefore?: string;
+  respondingToSelf?: true;
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
   asEffect?: true;
@@ -254,6 +257,8 @@ export interface Filter {
   atkMax?: number;
   atkAboveSource?: true;
   atkBelowSource?: true;
+  atkAtMostSource?: true;
+  highestAtkIn?: Filter;
   atkAtMostHalfOriginal?: true;
   controlledByEffect?: string;
   faceUp?: boolean;
@@ -302,6 +307,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
+      chosenAtk?: 'lowest' | 'highest';
       per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend' | 'eventAmount' | 'previousEventCards';
       side?: 'self' | 'opponent';
       value: number;
@@ -331,6 +337,14 @@ export type ActionType =
   | 'grantContactMaterial' | 'repeatSummonEffects' | 'redirectAttack' | 'addNameAlias'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
+
+export interface AttackRule {
+  monsterAttacks?: number;
+  oncePerMonster?: true;
+  extraDirect?: true;
+  maximum?: number;
+  forbidDirect?: true;
+}
 
 export interface DamageRule {
   kind?: 'battle' | 'effect';
@@ -427,6 +441,17 @@ export type ActionDef = {
   allCounters?: true;
   counterChoices?: number[];
   blockTrapsWhileAttacking?: true;
+  attackRule?: AttackRule;
+  attackRuleAura?: Filter;
+  onlyAttacker?: true;
+  chooseSummonZone?: true;
+  summonDamageMultiplier?: number;
+  allowFaceDownRedirect?: true;
+  negatedBattleTargets?: true;
+  swapAtkWithSource?: true;
+  temporaryStaticAura?: true;
+  privateTopPlacement?: true;
+  pickByAtk?: 'lower' | 'higher';
   /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
   revive?: true;
   ignoreSummoningConditions?: true;
@@ -436,7 +461,7 @@ export type ActionDef = {
   /** addCounter/clearCounters: đếm trên người chơi. Có thể phát sinh mất LP định kỳ. */
   playerCounter?: { endLpPerCounter?: number };
   /** setStat: nhân chỉ số hiện tại và làm tròn xuống bội số đã chọn. */
-  scaleStat?: { multiplier: number; roundDownTo: number };
+  scaleStat?: { multiplier: number; roundDownTo: number; fromOriginal?: true };
   /** sendToGrave: gửi quái khỏi sân như vật tế. */
   tribute?: true;
   position?: 'atk' | 'def';
@@ -488,6 +513,7 @@ export interface Condition {
   lpHigherThanOpponent?: true;
   lpAtLeastOpponent?: true;
   lpAtMost?: number;
+  opponentLpAtMost?: number;
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
   control?: { filter: Filter; min: number; max?: number; distinctNames?: true };

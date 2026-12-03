@@ -62,7 +62,7 @@ export function setStatValue(s: GameState, uid: number, k: 'atk' | 'def'): numbe
   return v;
 }
 
-function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
+function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number {
   let v = setStatValue(s, uid, k);
   for (const m of liveMods(s, uid, k)) if (m.mode === 'add') v += m.value;
   if (!computing.has(uid)) {
@@ -79,11 +79,12 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
       computing.delete(uid);
     }
   }
-  return Math.max(0, v);
+  return clamp ? Math.max(0, v) : v;
 }
 
 /** ATK hiện tại: gốc → các set theo thứ tự → cộng các add → cộng modifiers của hiệu ứng duy trì → kẹp ở 0. */
 export const currentAtk = (s: GameState, uid: number): number => stat(s, uid, 'atk');
+export const unclampedAtk = (s: GameState, uid: number): number => stat(s, uid, 'atk', false);
 export const currentDef = (s: GameState, uid: number): number => stat(s, uid, 'def');
 
 const computingLevel = new Set<number>();
@@ -133,6 +134,8 @@ export function additionalAttacks(s: GameState, uid: number): number {
 export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: number): boolean {
   const c = s.cards[uid];
   if (!c) return false;
+  if (s.players[c.controller].staticAuras?.some(aura => aura.rule === k && aura.untilTurn >= s.turn
+    && matches(s, c.controller, uid, aura.filter))) return true;
   if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn)
     && (!g.sourceFilter || (source !== undefined && matches(s, c.controller, source, g.sourceFilter, uid))))) return true;
   return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k) &&

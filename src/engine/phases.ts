@@ -76,6 +76,9 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.specialSummonFacts;
     delete pl.resolvedTrapTags;
     delete pl.battleDeclarations;
+    delete pl.onlyAttacker;
+    if (pl.attackAuras) pl.attackAuras = pl.attackAuras.filter(rule => rule.untilTurn >= s.turn);
+    if (pl.staticAuras) pl.staticAuras = pl.staticAuras.filter(rule => rule.untilTurn >= s.turn);
     delete pl.battleKills;
     delete pl.battleDamageTakenThisTurn;
     delete pl.continuousDamageUses;
@@ -84,6 +87,8 @@ function startTurn(s: GameState): GameEvent[] {
   const events: GameEvent[] = [];
   for (const c of Object.values(s.cards)) {
     c.attacksThisTurn = 0;
+    delete c.attackedTargets;
+    if (c.attackRules) c.attackRules = c.attackRules.filter(entry => entry.untilTurn === null || entry.untilTurn >= s.turn);
     c.mods = c.mods.filter(m => m.untilTurn === null || m.untilTurn >= s.turn);
     const back = c.controlUntil;
     if (back && back.turn < s.turn) {

@@ -46,6 +46,11 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       break;
     }
     case 'targetAtk': {
+      if (a.chosenAtk && ctx.targets.length) {
+        const values = ctx.targets.filter((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]).map(u => currentAtk(s, u));
+        n = values.length ? (a.chosenAtk === 'lowest' ? Math.min(...values) : Math.max(...values)) : 0;
+        break;
+      }
       const t = ctx.targets[0] ?? ctx.eventCard;
       n = t !== undefined && s.cards[t] ? currentAtk(s, t) : 0;
       break;

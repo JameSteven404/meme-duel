@@ -88,7 +88,8 @@ export function resolveDamage(
     prevention.spend();
     return [];
   }
-  let total = amount;
+  const factor = kind === 'battle' && source !== undefined && !transferred ? s.cards[source]?.battleDamageMultiplier : undefined;
+  let total = factor && factor.untilTurn >= s.turn ? Math.ceil(amount * factor.value) : amount;
   if (!transferred) for (const entry of damageRules(s, by, kind, true)) {
     if (entry.rule.mode !== 'increase') continue;
     total += entry.rule.value ?? 0;

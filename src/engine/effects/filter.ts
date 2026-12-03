@@ -120,6 +120,14 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
   if (f.atkBelowSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) < currentAtk(s, sourceUid))) return false;
+  if (f.atkAtMostSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
+    && currentAtk(s, uid) <= currentAtk(s, sourceUid))) return false;
+  if (f.highestAtkIn) {
+    if (!matches(s, viewer, uid, f.highestAtkIn, sourceUid)) return false;
+    const atk = currentAtk(s, uid);
+    if (Object.values(s.cards).some(other => other.uid !== uid && matches(s, viewer, other.uid, f.highestAtkIn!, sourceUid)
+      && currentAtk(s, other.uid) > atk)) return false;
+  }
   if (f.atkAtMostHalfOriginal && !(d.kind === 'monster' && currentAtk(s, uid) * 2 <= originalStat(s, uid, 'atk'))) return false;
   if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
   if (f.columnsFromSource !== undefined) {

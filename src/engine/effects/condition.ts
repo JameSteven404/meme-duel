@@ -59,6 +59,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.lpHigherThanOpponent && me.lp <= opp.lp) return false;
   if (c.lpAtLeastOpponent && me.lp < opp.lp) return false;
   if (c.lpAtMost !== undefined && me.lp > c.lpAtMost) return false;
+  if (c.opponentLpAtMost !== undefined && opp.lp > c.opponentLpAtMost) return false;
   if (c.lpAtMostHalfOpponent && !(me.lp * 2 <= opp.lp)) return false;
   if (c.lpDiffAtLeast !== undefined && Math.abs(me.lp - opp.lp) < c.lpDiffAtLeast) return false;
   if (c.control) {

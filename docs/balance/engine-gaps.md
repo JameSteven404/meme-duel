@@ -560,3 +560,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Bổ sung theo dõi lần triệu hồi thành công trong lượt, giữ bài trên tay trước hiệu ứng bắt bỏ của đối thủ và chặn kích hoạt Bẫy khi quái đang tấn công có hiệu ứng tương ứng. Test fuzz bắt được trường hợp Token tấn công biến mất giữa trận đánh. Phép xét quyền kích hoạt kiểm tra quái vẫn còn trên sân trước khi đọc hiệu ứng.
 - Kho hiện có **875/1.186 lá nạp được**, còn 311 lá, gồm 10 lá V1. Bộ test đạt 956 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` chạy lại sau bản sửa, hoàn tất **2.000/2.000 ván**, 822.173 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 987 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt quy tắc tấn công
+
+- Nạp 24 lá, gồm 3 lá V1. Oppa Gangnam Style nhớ từng quái đã đánh trong lần quái đó có mặt trên sân. Rock Lee có đòn thứ hai chỉ đánh quái và chuyển sang thế thủ cuối lượt. Bẫy Tỏi Chim trả đúng hai quái trong đòn bị vô hiệu. Tộc Trưởng Nhảy Dù cho chọn ô quái trống và tính một nửa sát thương.
+- Đòn trực tiếp thêm của Is That Glock? mở sau các đòn thông thường. Multi 21 và Fnatic Manager áp phần hiệu ứng theo ATK cao hơn hoặc thấp hơn khi hai chỉ số khác nhau. Với hai quái bằng ATK, không có quái cao hơn hay thấp hơn. Sudowoodo dùng thuộc tính Đất như dòng loại quái trong thiết kế.
+- Kho hiện có **899/1.186 lá nạp được**, còn 287 lá, gồm 7 lá V1. Bộ test đạt 964 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 827.984 nước đi, 76 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 912 nước. Không ghi nhận ván lỗi hoặc kẹt.
