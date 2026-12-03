@@ -3,29 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a24">
+  <link rel="icon" href="data:,">
   <title>Meme Duel · Bảng khung lá</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    main { padding: 16px; max-width: 1500px; margin: 0 auto; }
-    .frame-row { display: grid; grid-template-columns: 120px auto auto 1fr; align-items: end; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .frame-row h3 { font: 700 14px var(--font-body); color: var(--gold-hi); margin: 0; align-self: center; }
-    .frame-row h3 small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
-    .sm { --card-sm: 64px; }
-    .md { --card-md: 130px; }
-    .lg { --card-lg: 320px; }
-    @media (max-width: 760px) {
-      .frame-row { grid-template-columns: auto auto; }
-      .frame-row h3 { grid-column: 1 / -1; }
-      .lg { --card-lg: 260px; grid-column: 1 / -1; }
-    }
+    main { width: min(100% - 32px, 1344px); margin: 0 auto; padding: 24px 0 40px; }
+    h1.meme-title { font-size: clamp(28px, 5vw, 42px); }
+    .views { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .views a { display: grid; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .views [aria-current] { color: var(--text); border-color: var(--gold); }
+    .frame-group { margin-top: 24px; }
+    .frame-group h2, #sheet h2 { color: var(--gold-hi); font: 800 18px var(--font-body); margin: 0 0 12px; }
+    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+    .frame-case { margin: 0; min-width: 0; border: 1px solid var(--line-soft); border-radius: 12px; background: #101f29; padding: 12px; }
+    .frame-case figcaption { margin: 0 0 12px; font: 800 15px/1.35 var(--font-body); color: var(--text); }
+    .frame-case figcaption > small { display: block; margin-top: 3px; font: 400 12px/1.4 var(--font-body); color: var(--muted); overflow-wrap: anywhere; }
+    .sample-demo { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; justify-content: center; }
+    .sample-demo .mc--def { margin: calc((var(--w) * 27 / 59) / 2) 0; }
+    .sample-demo .field { --card-sm: 64px; flex: 0 0 100px; }
+    .sample-demo .hand { --card-md: 120px; flex: 0 0 120px; }
+    .sample-demo > div { display: grid; justify-items: center; gap: 8px; }
+    .sample-demo span.caption { color: var(--muted); font-size: 12px; }
+    .sample-demo .detail { --card-lg: min(300px, calc(100vw - 64px)); flex-basis: 100%; }
+    .sample-demo .detail:has(.mc--def) { --card-lg: min(200px, calc((100vw - 64px) * 59 / 86)); }
+    #sheet { padding: 12px; background: #0d1b24; }
+    #sheet .samples { grid-template-columns: repeat(auto-fit, minmax(min(100%, 316px), 1fr)); gap: 12px; }
+    #sheet .frame-case { padding: 8px; }
+    #sheet .sample-demo .detail { --card-lg: min(300px, calc(100vw - 76px)); }
+    #sheet .sample-demo .detail:has(.mc--def) { --card-lg: min(200px, calc((100vw - 76px) * 59 / 86)); }
+    #scales { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 3vw, 32px); flex-wrap: wrap; }
+    #scales figure { display: grid; justify-items: center; gap: 12px; padding: 12px; margin: 0; }
+    #scales figcaption { font-weight: 800; font-size: 13px; text-align: center; }
+    #scales .full { --card-lg: min(360px, calc(100vw - 56px), calc(max(300px, 100svh - 176px) * 59 / 86)); }
+    #scales .tilt { --card-lg: min(300px, calc(100vw - 72px)); padding: 20px 12px; }
+    #scales .tilt .mc { transform: perspective(650px) rotateX(13deg) rotateY(-17deg); }
+    #bench { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; --card-md: 76px; --card-sm: 48px; }
+    #bench-result { display: block; margin: 12px 0; min-height: 1.4em; color: var(--gold-hi); }
   </style>
 </head>
 <body>
   <main>
-    <h1 class="meme-title" style="font-size:36px">Bảng khung lá</h1>
-    <p style="color:var(--muted)">Mỗi loại khung một lá thật có ảnh, ở cỡ trên sân (sm), tay bài (md) và phóng to (lg). Dùng để soát khung sau mỗi lần sửa <code>src/ui/card</code>.</p>
+    <h1 class="meme-title">Bảng khung lá</h1>
+    <nav aria-label="Chế độ xem" class="views" id="views"></nav>
     <div id="rows"></div>
   </main>
   <script type="module" src="./frames.ts"></script>

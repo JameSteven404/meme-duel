@@ -18,6 +18,8 @@ export interface CardView {
   /** spell: normal|continuous|equip|field|quickplay|ritual · trap: normal|continuous|counter */
   subtype?: string;
   monsterType?: MonsterType;
+  /** Token có khung riêng, kể cả khi dữ liệu triệu hồi dùng id riêng. */
+  token?: boolean;
   tuner?: boolean;
   pendulum?: boolean;
   attribute?: Attribute | string;
@@ -34,6 +36,8 @@ export interface CardView {
   tags: string[];
   /** Đường dẫn ảnh meme (public/cards/...) hoặc URL. Trống = ô ảnh tạm. */
   image?: string;
+  /** Cùng ảnh và cùng tỉ lệ cắt. width/height là số pixel thật của từng nguồn. */
+  imageSources?: readonly { src: string; width: number; height: number }[];
   flavor?: string;
   /** Mã lá theo registry (AH-01, BR-E2…): in nhỏ dưới ảnh. Không có thì dùng id. */
   code?: string;

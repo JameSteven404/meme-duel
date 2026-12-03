@@ -57,15 +57,17 @@ export const TAGS: Record<string, { label: string; color: string }> = {
   'phong-an': { label: 'Phong Ấn', color: '#b8892a' },
 };
 
-/** Khung màu: monsterType cho quái, 'spell' / 'trap' cho phép bẫy. */
-export function frameOf(c: CardView): string {
-  return c.kind === 'monster' ? (c.monsterType ?? 'effect') : c.kind;
+/** Nhận id "token", nhóm id "token-…" của engine và id riêng có cờ token. */
+export function frameOf(c: CardView): MonsterType | 'token' | 'spell' | 'trap' {
+  if (c.kind !== 'monster') return c.kind;
+  return c.token || c.id === 'token' || c.id.startsWith('token-') ? 'token' : c.monsterType ?? 'effect';
 }
 
 /** "Phép Nhanh ⚡", "Quái Xyz"… dùng cho bộ lọc, nhật ký. */
 export function kindLabel(c: CardView): string {
   if (c.kind === 'spell') return `Phép ${SPELL_SUB[c.subtype ?? 'normal'] ?? ''}`.trim();
   if (c.kind === 'trap') return `Bẫy ${TRAP_SUB[c.subtype ?? 'normal'] ?? ''}`.trim();
+  if (frameOf(c) === 'token') return 'Token';
   return `Quái ${MONSTER_TYPES[c.monsterType ?? 'effect']}${c.pendulum ? ' Pendulum' : ''}`;
 }
 

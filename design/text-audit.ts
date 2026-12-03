@@ -1,97 +1,125 @@
-/// <reference types="vite/client" />
-// Kiểm chữ toàn kho: vẽ MỌI lá trong docs/ (cùng nguồn với trang Kho bài) ở cỡ phóng to, chờ fitCards co xong,
-// rồi liệt kê lá phải dùng tới bậc chặt / dưới cỡ tối thiểu, tên hoặc dòng loại phải giảm cỡ (ép ngang dưới 0,55),
-// và mọi chỗ còn bị che. Kết quả: bảng trên trang, bản markdown (chép vào design/text-overflow-report.md), window.__textAudit.
 import { mountNav } from './shared';
-import { renderCard, textOverflows, MIN_SCALE_X } from '../src/ui/card';
-import { EFF_STEPS } from '../src/ui/card/spec';
-import { parseCatalog } from './data/catalog-md';
+import { MIN_SCALE_X, renderCard, textOverflows, whenCardsFit } from '../src/ui/card';
+import { CARD_W, EFF_STEPS, SPEC } from '../src/ui/card/spec';
+import { catalog, longest } from './frames.cases';
 
 mountNav();
 
-const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
-const files = Object.entries(mdFiles)
-  .map(([p, md]) => ({ file: p.replace('../', ''), md }))
-  .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true })));
-const { cards } = parseCatalog(files);
-
+const WIDTH = 300;
+const UNIT = WIDTH / CARD_W;
+const TOL = 0.5;
+const { cards, problems } = catalog;
 const board = document.getElementById('board')!;
-const els = cards.map((c) => {
-  const el = renderCard(c, { size: 'lg' });
-  board.append(el);
-  return { c, el };
-});
+const summary = document.getElementById('sum')!;
+const sample = document.getElementById('worst')!;
+const ctx = document.createElement('canvas').getContext('2d')!;
 
-type Row = { name: string; file: string; code: string; what: string; detail: string; chars: number };
-const rows: Row[] = [];
+interface Row { name: string; code: string; file: string; part: string; detail: string; chars: number }
+const fitted: Row[] = [];
 const hidden: Row[] = [];
+const min = { nameScale: 1, effectMm: 1.83, pendMm: 1.5, titleFont: 1 };
+const runs = new Map<string, number>();
 
-await document.fonts.ready;
-// fitCards chạy theo khung hình; đợi tới khi không còn lá nào đổi cỡ
-await new Promise((r) => setTimeout(r, 1500));
-for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r));
-
-const minFs = EFF_STEPS.at(-1)!;
-for (const { c, el } of els) {
-  const base = { name: c.name, file: c.file.replace(/^docs\//, ''), code: c.code ?? '' };
-  const line = (sel: string, label: string, text: string) => {
-    const n = el.querySelector<HTMLElement>(sel);
-    if (!n) return;
-    const sx = parseFloat(n.style.getPropertyValue('--sx') || '1');
-    const shrunk = !!n.style.fontSize;
-    if (n.classList.contains('is-2line')) rows.push({ ...base, what: label, detail: `xuống 2 dòng, cỡ 62 %, ép ngang ${Math.round(sx * 100)} %`, chars: text.length });
-    else if (shrunk) rows.push({ ...base, what: label, detail: `ép ngang ${MIN_SCALE_X} vẫn chưa vừa, phải giảm cỡ còn ${Math.round((parseFloat(n.style.fontSize) / parseFloat(n.dataset.base!)) * 100)} %`, chars: text.length });
-    else if (sx < 0.7) rows.push({ ...base, what: `${label} (gần ngưỡng)`, detail: `ép ngang ${Math.round(sx * 100)} %`, chars: text.length });
-  };
-  line('.mc-name > span', 'tên', c.name);
-  // tên (kể cả 2 dòng) phải nằm trong thanh tên, chừa chỗ cho vòng thuộc tính
-  const nb = el.querySelector('.mc-name')!.getBoundingClientRect();
-  const ns = el.querySelector('.mc-name > span')!.getBoundingClientRect();
-  if (ns.top < nb.top || ns.bottom > nb.bottom || ns.right > el.querySelector('.mc-attr')!.getBoundingClientRect().left + 0.5)
-    hidden.push({ ...base, what: 'tên', detail: 'tràn thanh tên', chars: c.name.length });
-  line('.mc-type', 'dòng loại', el.querySelector('.mc-type')?.textContent ?? '');
-  for (const [sel, label, text] of [['.mc-eff', 'hiệu ứng', c.text ?? c.flavor ?? ''], ['.mc-pend p', 'hiệu ứng Pendulum', c.pendulumText ?? '']] as const) {
-    const p = el.querySelector<HTMLElement>(sel);
-    if (!p) continue;
-    const fit = p.dataset.fit;
-    if (fit) rows.push({ ...base, what: label, detail: fit === 'below-min' ? `dưới cỡ tối thiểu: ${p.style.getPropertyValue('--fs')} mm (tối thiểu ${minFs})` : `cỡ tối thiểu ${minFs} mm + bậc chặt ${fit.slice(-1)}/3 (dòng sát, chữ hẹp)`, chars: text.length });
-    if (textOverflows(p)) hidden.push({ ...base, what: label, detail: 'CHỮ BỊ CHE', chars: text.length });
-  }
-  const stats = el.querySelector<HTMLElement>('.mc-stats');
-  const text = el.querySelector<HTMLElement>('.mc-text');
-  if (stats && text && stats.getBoundingClientRect().left < text.getBoundingClientRect().left) hidden.push({ ...base, what: 'ATK/DEF', detail: 'tràn trái ô chữ', chars: stats.textContent!.length });
+/** Đo phần mực vượt đỉnh chữ hoa theo chính phông của đoạn văn. */
+function ascenderOverhang(el: HTMLElement): number {
+  const css = getComputedStyle(el);
+  ctx.font = css.fontStyle + ' ' + css.fontWeight + ' ' + css.fontSize + ' ' + css.fontFamily;
+  const prefix = ctx.font + '|';
+  const key = prefix + el.textContent;
+  const cached = runs.get(key);
+  if (cached !== undefined) return cached;
+  const cap = ctx.measureText('H').actualBoundingBoxAscent;
+  const asc = ctx.measureText(el.textContent!.replace(/\n/g, ' ')).actualBoundingBoxAscent;
+  const value = Math.max(0, asc - cap);
+  runs.set(key, value);
+  return value;
 }
 
-const order = (r: Row) => (r.detail.startsWith('dưới') ? 0 : r.what.includes('gần') ? 3 : r.detail.includes('bậc chặt') ? 1 : 2);
-rows.sort((a, b) => order(a) - order(b) || b.chars - a.chars);
-const esc = (s: string) => s.replace(/\|/g, '\\|');
-const table = (list: Row[]) =>
-  ['| Lá | Mã | File | Phần | Ký tự | Tình trạng |', '|---|---|---|---|---:|---|', ...list.map((r) => `| ${esc(r.name)} | ${r.code} | ${r.file} | ${r.what} | ${r.chars} | ${r.detail} |`)].join('\n');
-const count = (f: (r: Row) => boolean) => rows.filter(f).length;
-const md = `# Báo cáo chữ dài trên lá
+function inspect(c: typeof cards[number], card: HTMLElement): void {
+  const base = { name: c.name, code: c.code, file: c.file };
+  const q = (sel: string) => card.querySelector<HTMLElement>(sel);
+  const rect = card.getBoundingClientRect();
+  const check = (bad: boolean, part: string, detail: string, chars: number): void => {
+    if (bad) hidden.push({ ...base, part, detail, chars });
+  };
 
-Sinh bởi \`design/text-audit.html\`: vẽ toàn bộ ${cards.length} lá trong \`docs/card-list-v1.md\` + \`docs/cards/expansion-*.md\` (cùng nguồn với trang Kho bài) ở cỡ phóng to (300 px), sau khi phông đã tải và \`fitCards()\` co xong.
+  const title = q('.mc-name span')!;
+  const name = title.getBoundingClientRect();
+  const sx = Number(title.style.getPropertyValue('--sx') || '1');
+  const font = Number(title.style.getPropertyValue('--font-k') || '1');
+  const two = title.classList.contains('is-2line');
+  min.nameScale = Math.min(min.nameScale, sx);
+  min.titleFont = Math.min(min.titleFont, font);
+  if (two || sx < 0.9 || font < 1) fitted.push({
+    ...base, part: 'Tên', detail: (two ? 'Hai dòng · ' : '') + 'rộng ' + Math.round(sx * 100)
+      + '% · cỡ ' + Math.round(font * 100) + '%', chars: c.name.length,
+  });
+  check(sx < MIN_SCALE_X, 'Tên', 'Ép ngang dưới ngưỡng', c.name.length);
+  check(name.right > rect.left + SPEC.nameText.right * UNIT + TOL
+    || name.top - ascenderOverhang(title) < rect.top + SPEC.name[1] * UNIT - TOL
+    || name.bottom > rect.top + SPEC.name[3] * UNIT + TOL, 'Tên', 'Vượt thanh tên hoặc chạm ô thuộc tính', c.name.length);
 
-Quy tắc co (src/ui/card/render.ts):
-- Tên, dòng [Tộc / Loại]: một dòng; ép ngang tới ${MIN_SCALE_X}, chưa vừa mới giảm cỡ chữ. Không cắt chữ ở cỡ md/lg. Tên phải giảm dưới 80 % thì xuống 2 dòng (cỡ 62 %) cho đọc được trên điện thoại.
-- Chữ hiệu ứng: bậc ${EFF_STEPS.join(' → ')} mm → bậc chặt (dòng sát, chữ hẹp) → giảm tiếp dưới cỡ tối thiểu. Không bao giờ bị che.
+  const lengths: [string, string, string][] = [
+    ['.mc-eff', 'Hiệu ứng', c.text ?? c.flavor ?? ''],
+    ['.mc-copy--pend p', 'Hiệu ứng Pendulum', c.pendulumText ?? ''],
+  ];
+  for (const [sel, part, content] of lengths) {
+    const el = q(sel);
+    if (!el || !content) continue;
+    const size = parseFloat(getComputedStyle(el).fontSize) / UNIT;
+    if (sel === '.mc-eff') min.effectMm = Math.min(min.effectMm, size);
+    else min.pendMm = Math.min(min.pendMm, size);
+    if (el.dataset.fit || size < EFF_STEPS[EFF_STEPS.length - 2]! - 0.01) fitted.push({
+      ...base, part, detail: size.toFixed(2) + ' mm' + (el.dataset.fit === 'condensed' ? ' · mặt chữ hẹp' : ''),
+      chars: content.length,
+    });
+    check(textOverflows(el), part, 'Vượt vùng xuống dòng', content.length);
+    check(ascenderOverhang(el) > SPEC.effectHeadroom * UNIT + TOL, part, 'Dấu vượt lề trên', content.length);
+  }
+  for (const [sel, part, left, right] of [
+    ['.mc-type', 'Dòng tộc/loại', SPEC.textIn.left, SPEC.textIn.right],
+    ['.mc-stats', 'ATK/DEF/LINK', SPEC.textIn.left, SPEC.stats.right],
+    ['.mc-setno span', 'Mã dưới ảnh', SPEC.setno.left, SPEC.setno.right],
+    ['.mc-id', 'Mã ở chân lá', SPEC.foot.left, SPEC.foot.idLimit],
+  ] as const) {
+    const el = q(sel);
+    if (!el?.getClientRects().length) continue;
+    const r = el.getBoundingClientRect();
+    check(r.left < rect.left + left * UNIT - TOL || r.right > rect.left + right * UNIT + TOL,
+      part, 'Vượt lề ngang', el.textContent!.length);
+  }
+}
 
-## Tóm tắt
+for (let start = 0; start < cards.length; start += 96) {
+  const batch = cards.slice(start, start + 96).map((c) => ({ c, el: renderCard(c, { mode: 'detail' }) }));
+  board.replaceChildren(...batch.map(({ el }) => el));
+  await whenCardsFit(board);
+  for (const { c, el } of batch) inspect(c, el);
+}
+board.replaceChildren();
 
-- Chữ bị che (phải là 0): **${hidden.length}**
-- Hiệu ứng dưới cỡ tối thiểu ${minFs} mm: **${count((r) => r.detail.startsWith('dưới'))}**
-- Hiệu ứng phải dùng bậc chặt: **${count((r) => r.detail.includes('bậc chặt'))}**
-- Tên xuống 2 dòng ở md/lg (ép ${MIN_SCALE_X} vẫn phải giảm cỡ dưới 80 %): **${count((r) => r.detail.startsWith('xuống 2 dòng'))}**
-- Tên / dòng loại phải giảm cỡ 80–100 % (ép ngang ${MIN_SCALE_X} chưa đủ): **${count((r) => r.detail.includes('giảm cỡ'))}**
-- Tên / dòng loại ép ngang dưới 70 % (gần ngưỡng, chưa phải sửa): **${count((r) => r.what.includes('gần'))}**
-
-Tên meme dài được giữ nguyên (người dùng đã chốt); bảng này để theo dõi cỡ chữ, không phải danh sách bắt buộc rút gọn. Chữ hiệu ứng "dưới cỡ tối thiểu" / "bậc chặt" (nếu có) thì nên rút gọn.
-
-## Chi tiết
-
-${table(rows)}
-${hidden.length ? `\n## Chữ bị che\n\n${table(hidden)}\n` : ''}`;
-
-document.getElementById('md')!.textContent = md;
-document.getElementById('sum')!.textContent = `${cards.length} lá · bị che ${hidden.length} · dưới tối thiểu ${count((r) => r.detail.startsWith('dưới'))} · bậc chặt ${count((r) => r.detail.includes('bậc chặt'))} · tên 2 dòng ${count((r) => r.detail.startsWith('xuống 2 dòng'))} · giảm cỡ ${count((r) => r.detail.includes('giảm cỡ'))}`;
-Object.assign(window, { __textAudit: { total: cards.length, rows, hidden, md } });
+const items = ([
+  ['Tên dài nhất', 'name'], ['Hiệu ứng dài nhất', 'text'], ['Hiệu ứng Pendulum dài nhất', 'pendulumText'],
+] as const).map(([label, prop]) => {
+  const card = longest(cards, prop);
+  return { label, name: card.name, code: card.code, chars: card[prop]?.length ?? 0 };
+});
+for (const { label, name, code, chars } of items) {
+  const li = document.createElement('li');
+  li.textContent = label + ' · ' + name + ' (' + code + '), ' + chars + ' ký tự';
+  sample.append(li);
+}
+fitted.sort((a, b) => b.chars - a.chars);
+summary.textContent = cards.length.toLocaleString('vi') + ' lá · ' + hidden.length + ' mục tràn · cỡ nhỏ nhất '
+  + min.effectMm.toFixed(2) + ' mm (hiệu ứng) / ' + min.pendMm.toFixed(2) + ' mm (Pendulum)';
+const tbody = document.querySelector('tbody')!;
+for (const row of [...hidden, ...fitted]) {
+  const tr = tbody.insertRow();
+  for (const value of [row.name, row.code, row.part, row.detail]) tr.insertCell().textContent = value;
+}
+const report = document.getElementById('report') as HTMLDetailsElement;
+report.hidden = !tbody.rows.length;
+report.open = hidden.length > 0;
+Object.assign(window, {
+  __textAudit: { total: cards.length, width: WIDTH, hidden, fitted, min, longest: items, problems, dpr: devicePixelRatio },
+});

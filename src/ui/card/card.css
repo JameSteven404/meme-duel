@@ -1,608 +1,555 @@
-/* Khung lá Meme Duel — vẽ lại bằng CSS theo bố cục của thể loại (lá 59 × 86 mm).
-   Không dùng ảnh khung, texture, logo hay biểu tượng thuộc tính gốc.
-
-   MỌI SỐ ĐO lấy từ design/CARD-SPEC.md (bản máy đọc: src/ui/card/spec.ts). Không tự ước lượng:
-   đổi số ở spec trước, rồi chép sang đây, rồi chạy design/card-qa.html (lệch > 0,5 px là hỏng).
-
-   Đơn vị gốc: --u = 1 mm của lá = bề rộng / 59. Toạ độ viết dạng "calc(<số trong bảng> * var(--u))".
-   Cạnh hộp (tên, ảnh, ô chữ, ô Pendulum, vạch kẻ) làm tròn theo px bằng round() từ toạ độ TUYỆT ĐỐI,
-   nên các hộp cùng cạnh trong bảng sẽ trùng đúng từng px, không có nửa px nhoè.
-   Chữ đặt theo đỉnh chữ hoa / đường chân chữ nhờ text-box (cap alphabetic), cỡ chữ = chiều cao chữ hoa / 0,714. */
-
+/* Khung Meme Duel. Bề rộng / 59 cho 1 mm thiết kế. Số đo: docs/design/CARD-FRAME.md.
+   Giữ toạ độ gốc ở CSS px lẻ để Edge raster hoá ở mật độ thật của màn hình. */
 .mc {
   --w: var(--card-md, 120px);
   --u: calc(var(--w) / 59);
-  /* cạnh trái/phải chung của thanh tên, ô chữ, ô Pendulum (3,12 / 55,88) */
-  --bx1: round(calc(3.12 * var(--u)), 1px);
-  --bx2: round(calc(55.88 * var(--u)), 1px);
-  --frame: #c8702f;
-  --frame2: #8e4517;
-  --edge: #3a1f0c;
-  --rim: #1b1712;
-  --box: #f1e4c4;
-  --box2: #e4d2a8;
-  --ink: #17110a;
-  --name-ink: #120c06;
-  --pend-frame: #1f9a86;
-  --pend-frame2: #0d5f52;
-  --serif: var(--font-card, 'Noto Serif', Georgia, 'Times New Roman', serif);
+  --x1: calc(3.12 * var(--u));
+  --x2: calc(55.88 * var(--u));
+  --art-x1: 6.93;
+  --art-y1: 15.64;
+  --art-x2: 52.07;
+  --art-y2: 60.78;
+  --art-height: calc((var(--art-y2) - var(--art-y1)) * var(--u));
+  --frame: #cf834a;
+  --frame2: #935126;
+  --edge: #4a2a16;
+  --rim: #1d1815;
+  --rim-w: calc(1.9 * var(--u));
+  --box: #fff3db;
+  --box2: #ead6b4;
+  --ink: #1c1510;
+  --name-ink: #19110c;
+  --name-fill: rgba(255, 242, 206, 0.27);
+  --number-ink: #fff7e6;
+  --serif: "Meme Card Serif", Georgia, "Times New Roman", serif;
   --sans: var(--font-body, system-ui, sans-serif);
   position: relative;
   flex: none;
   box-sizing: border-box;
   width: var(--w);
-  height: round(calc(var(--w) * 86 / 59), 1px);
-  font-size: var(--u);
+  height: calc(var(--w) * 86 / 59);
   border-radius: calc(2.3 * var(--u));
   background: var(--rim);
   color: var(--ink);
-  font-family: var(--serif);
-  line-height: 1;
-  box-shadow: 0 calc(1.2 * var(--u)) calc(2.6 * var(--u)) rgba(0, 0, 0, 0.45), 0 calc(0.3 * var(--u)) calc(0.6 * var(--u)) rgba(0, 0, 0, 0.35);
+  font: 400 var(--u)/1 var(--serif);
+  box-shadow: 0 calc(1.2 * var(--u)) calc(2.3 * var(--u)) #0007;
   user-select: none;
-  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  transition: transform 150ms, box-shadow 150ms, opacity 150ms;
 }
-.mc--sm { --w: var(--card-sm, 64px); }
+.mc--sm { --w: var(--card-sm, 64px); --rim-w: calc(0.8 * var(--u)); }
 .mc--md { --w: var(--card-md, 120px); }
 .mc--lg { --w: var(--card-lg, 300px); }
 .mc--def { transform: rotate(-90deg); }
 
-/* ---- màu khung theo quy ước ---- */
-.mc--normal  { --frame: #e4c35f; --frame2: #a77d22; --edge: #4d3608; }
-.mc--effect  { --frame: #cf7432; --frame2: #8a4214; --edge: #3f1c06; }
-.mc--fusion  { --frame: #a26fc6; --frame2: #5f347f; --edge: #2c1240; }
-.mc--ritual  { --frame: #6a99db; --frame2: #2b5aa3; --edge: #0f2850; }
-.mc--synchro { --frame: #fbfbfb; --frame2: #b6bcc7; --edge: #5a606b; }
-.mc--xyz     { --frame: #403f46; --frame2: #0d0d10; --edge: #000; --name-ink: #fff; }
-.mc--link    { --frame: #3d7fcf; --frame2: #164382; --edge: #081e40; }
-.mc--spell   { --frame: #23a48f; --frame2: #0b6355; --edge: #03302a; --box: #d3eee7; --box2: #b6dfd4; --name-ink: #fff; }
-.mc--trap    { --frame: #c35c96; --frame2: #7d2758; --edge: #3d0a28; --box: #f3d6e6; --box2: #e4b8cf; --name-ink: #fff; }
+.mc--normal { --frame: #dbb665; --frame2: #a17b39; --edge: #5f461d; }
+.mc--effect { --frame: #cf834a; --frame2: #935126; --edge: #4a2a16; }
+.mc--fusion { --frame: #ae82c9; --frame2: #65427e; --edge: #3e2952; --box: #f9eeff; --box2: #e4d3ed; }
+.mc--ritual { --frame: #81a9df; --frame2: #355b99; --edge: #172d55; --box: #edf5ff; --box2: #d6e2f1; }
+.mc--synchro { --frame: #efeff0; --frame2: #9aa9b3; --edge: #4f5a63; --box: #fcfafa; --box2: #e7e9e7; }
+.mc--xyz { --frame: #515867; --frame2: #151c27; --edge: #151c27; --box: #eef0f4; --box2: #dce0e8; }
+.mc--link { --frame: #4685c2; --frame2: #1e4167; --edge: #0d2641; --box: #e5f3fd; --box2: #ccdfee; }
+.mc--token { --frame: #aeb9ba; --frame2: #68767c; --edge: #38474f; --box: #f3f6f4; --box2: #dee6e2; }
+.mc--spell { --frame: #317f6c; --frame2: #155446; --edge: #10332d; --box: #e5f4ed; --box2: #cce5db; }
+.mc--trap { --frame: #9c537b; --frame2: #6c3158; --edge: #422039; --box: #fbe8f4; --box2: #efd4e4; }
+.mc--link, .mc--xyz, .mc--spell, .mc--trap {
+  --name-ink: #fff7e9;
+  --name-fill: rgba(13, 12, 21, 0.48);
+}
+.mc--pend { --box: #e9f7ee; --box2: #d7ede2; }
+.mc--normal:not(.mc--pend), .mc--synchro, .mc--token { --number-ink: #160f09; }
 
-/* ---- mặt lá: phủ kín lá, toạ độ con = toạ độ trên lá. Viền tối 1,9 mm vẽ bằng bóng trong (không đẩy toạ độ) ---- */
 .mc-face {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   border-radius: inherit;
+  overflow: hidden;
+  contain: layout style;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 55%),
-    linear-gradient(160deg, var(--frame) 0%, var(--frame2) 100%);
+    radial-gradient(ellipse 150% 90% at 4% 0, #fff4 0%, transparent 64%),
+    linear-gradient(155deg, var(--frame), var(--frame2));
   box-shadow:
-    inset 0 0 0 calc(1.9 * var(--u)) var(--rim),
-    inset 0 0 0 calc(2.2 * var(--u)) rgba(255, 255, 255, 0.22),
-    inset 0 0 calc(4 * var(--u)) rgba(0, 0, 0, 0.45);
+    inset 0 0 0 var(--rim-w) var(--rim),
+    inset 0 0 0 calc(var(--rim-w) + 0.3 * var(--u)) #ffefd84d,
+    inset 0 0 0 calc(var(--rim-w) + 0.55 * var(--u)) #0003;
 }
 .mc--pend .mc-face {
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 50% at 30% 0%, rgba(255, 255, 255, 0.28), transparent 55%),
-    linear-gradient(180deg, var(--frame) 0%, var(--frame2) 60%, var(--pend-frame) 64%, var(--pend-frame2) 100%);
+    radial-gradient(ellipse 150% 73% at 4% 0, #fff3, transparent 65%),
+    linear-gradient(180deg, var(--frame), var(--frame2) 61%, #3b9b86 64%, #24594d);
+}
+.mc-name, .mc-attr, .mc-line, .mc-art-frame, .mc-art, .mc-arr, .mc-text, .mc-pend, .mc-setno, .mc-foot {
+  position: absolute;
+  box-sizing: border-box;
 }
 
-.mc-name, .mc-text, .mc-pend, .mc-art, .mc-attr, .mc-line, .mc-setno, .mc-foot { position: absolute; box-sizing: border-box; }
-
-/* ---- thanh tên: 3,12–55,88 × 3,16–9,87, vát 0,54 ---- */
+.mc-name, .mc-text, .mc-pend { left: var(--x1); right: calc(var(--w) - var(--x2)); }
 .mc-name {
-  left: var(--bx1);
-  top: round(calc(3.16 * var(--u)), 1px);
-  width: calc(var(--bx2) - var(--bx1));
-  height: calc(round(calc(9.87 * var(--u)), 1px) - round(calc(3.16 * var(--u)), 1px));
-  overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08) 55%, rgba(0, 0, 0, 0.1));
+  top: calc(3.16 * var(--u));
+  height: calc((9.87 - 3.16) * var(--u));
+  overflow: clip;
+  background: linear-gradient(180deg, #fff2, transparent 42%), var(--name-fill);
   box-shadow:
-    inset calc(0.54 * var(--u)) calc(0.54 * var(--u)) 0 rgba(255, 255, 255, 0.5),
-    inset calc(-0.54 * var(--u)) calc(-0.54 * var(--u)) 0 rgba(0, 0, 0, 0.32);
+    inset calc(0.54 * var(--u)) calc(0.54 * var(--u)) 0 #fff5,
+    inset calc(-0.54 * var(--u)) calc(-0.54 * var(--u)) 0 #24161373;
 }
-/* chữ tên: mép trái 5,33, chân chữ 8,42, chữ hoa cao 2,61 → cỡ 3,655. Neo theo chân chữ: co cỡ thì chân chữ đứng yên */
 .mc-name span {
   position: absolute;
-  left: calc((5.33 - 3.12) * var(--u));
   bottom: calc((9.87 - 8.42) * var(--u));
-  white-space: nowrap;
-  transform-origin: 0 100%;
-  transform: scaleX(var(--sx, 1));
-  font-weight: 700;
-  font-stretch: 80%;
-  font-size: calc(3.655 * var(--u));
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
+  left: calc((5.33 - 3.12) * var(--u));
+  width: max-content;
   color: var(--name-ink);
-  text-shadow: 0 0.04em 0 rgba(255, 255, 255, 0.4);
+  font-size: calc(3.655 * var(--u) * var(--font-k, 1));
+  font-weight: 750;
+  font-stretch: 90%;
+  line-height: 1.12;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
 }
-.mc--xyz .mc-name span, .mc--spell .mc-name span, .mc--trap .mc-name span { text-shadow: 0 0.06em 0.05em rgba(0, 0, 0, 0.85); }
-/* cỡ sm: hết mức ép ngang thì cắt "…" (tên đủ ở title và ở lá phóng to); clip-margin giữ dấu trên chữ hoa */
-.mc-name span.is-2line { white-space: normal; text-wrap: balance; }
-.mc-name span.is-clip { overflow: clip; overflow-clip-margin: 0.6em; text-overflow: ellipsis; }
-/* bậc co sẵn bằng CSS (khi chưa đo được); fitCards() ép ngang (≥ 0,55) rồi mới giảm cỡ chữ */
-.mc-name.is-long span { font-stretch: 70%; }
-.mc-name.is-xlong span { font-stretch: 62.5%; }
+.mc-name span, .mc-type, .mc-setno span, .mc-id {
+  transform: scaleX(var(--sx, 1));
+  transform-origin: left bottom;
+}
+.mc-name span.is-2line {
+  width: calc((48.75 - 5.33) * var(--u) / var(--sx, 1) - 0.12 * var(--u));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 
-/* ---- vòng thuộc tính: tâm (52,07; 6,51) = mép phải ảnh × giữa thanh tên, ⌀ 5,44 ---- */
 .mc-attr {
-  left: round(calc((52.07 - 2.72) * var(--u)), 1px);
-  top: round(calc((6.51 - 2.72) * var(--u)), 1px);
+  left: calc((52.07 - 2.72) * var(--u));
+  top: calc((6.51 - 2.72) * var(--u));
+  width: calc(5.44 * var(--u));
+  height: calc(5.44 * var(--u));
   z-index: 2;
   display: grid;
   place-items: center;
-  width: round(calc(5.44 * var(--u)), 1px);
-  height: round(calc(5.44 * var(--u)), 1px);
   border-radius: 50%;
-  border: calc(0.3 * var(--u)) solid #2b1d0b;
   background:
-    radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.75), transparent 38%),
-    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--attr, #666) 85%, #fff), var(--attr, #666) 60%, color-mix(in srgb, var(--attr, #666) 55%, #000));
-  box-shadow: inset 0 0 0 calc(0.3 * var(--u)) #e9dcb6, 0 calc(0.3 * var(--u)) calc(0.5 * var(--u)) rgba(0, 0, 0, 0.45);
-  font-family: var(--sans);
-  font-weight: 800;
-  color: #fff;
+    radial-gradient(ellipse at 32% 23%, #fff3, transparent 45%),
+    linear-gradient(155deg, color-mix(in srgb, var(--attr) 46%, #17191d), color-mix(in srgb, var(--attr) 42%, #0a0b0c));
+  box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #222126, inset 0 0 0 calc(0.43 * var(--u)) #e1d3aa;
+  --attr: #626c78;
+  color: #fffaf0;
+  font: 800 calc(1.42 * var(--u))/1 var(--sans);
   text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
-.mc-attr b { font-size: calc(1.45 * var(--u)); line-height: 1; letter-spacing: -0.02em; text-shadow: 0 0.1em 0.1em rgba(0, 0, 0, 0.7); }
-.mc-attr--spell { --attr: #0d6e5e; }
-.mc-attr--trap  { --attr: #8a2462; }
+.mc-attr--spell { --attr: #39a889; }
+.mc-attr--trap { --attr: #b05e8f; }
 
-/* ---- sao: ⌀ 3,77, bước 3,77, tâm y 12,41, sao cuối chạm mép phải ảnh (53,08) ---- */
 .mc-line {
-  top: calc((12.41 - 3.77 / 2) * var(--u));
+  --pitch: 3.77;
+  --star: min(3.77, calc((53.09 - 5.91) / var(--n, 1)));
+  --gap: max(0, min(calc(var(--pitch) - var(--star)), calc((53.09 - 5.91 - var(--star) * var(--n, 1)) / max(1, var(--n, 1) - 1))));
+  top: calc((12.41 - var(--star) / 2) * var(--u));
   right: calc((59 - 53.09) * var(--u));
-  height: calc(3.77 * var(--u));
   display: flex;
-  gap: 0;
+  gap: calc(var(--gap) * var(--u));
 }
-/* hạng Xyz: bắt đầu ở mép trái ảnh (5,91), bước 3,9 */
-.mc-line--rank { right: auto; left: calc(5.91 * var(--u)); gap: calc((3.9 - 3.77) * var(--u)); }
+.mc-line--rank {
+  --pitch: 3.90;
+  right: auto;
+  left: calc(5.91 * var(--u));
+}
 .mc-star {
-  flex: none;
   display: grid;
   place-items: center;
-  width: calc(3.77 * var(--u));
-  height: calc(3.77 * var(--u));
-  box-sizing: border-box;
+  width: calc(var(--star) * var(--u));
+  height: calc(var(--star) * var(--u));
   border-radius: 50%;
-  border: calc(0.2 * var(--u)) solid #4a1404;
-  background: radial-gradient(circle at 35% 30%, #ffc98a, #e9541f 52%, #9c2a0b);
-  box-shadow: inset 0 calc(-0.25 * var(--u)) calc(0.35 * var(--u)) rgba(0, 0, 0, 0.3);
+  background: linear-gradient(155deg, #f29746, #a8361f 78%);
+  box-shadow: inset 0 0 0 calc(0.16 * var(--u)) #703519;
 }
-.mc-star::before { content: '★'; font-size: calc(2.5 * var(--u)); line-height: 1; color: #ffe16a; text-shadow: 0 0.04em 0 #7a2408; }
-.mc-line--rank .mc-star { border-color: #000; background: radial-gradient(circle at 35% 30%, #6b6b76, #18181d 60%); }
-.mc-line--rank .mc-star::before { color: #ffd23a; text-shadow: 0 0 0.12em rgba(255, 210, 58, 0.7); }
-
-/* ---- dòng loại Phép/Bẫy: đỉnh chữ hoa 11,54, chân chữ 13,57 (cao 2,03 → cỡ 2,843), mép phải 52,83 ---- */
-.mc-line--st { top: calc(11.54 * var(--u)); right: calc((59 - 52.83) * var(--u)); height: auto; }
+.mc-star::before {
+  content: "";
+  width: 62%;
+  height: 62%;
+  background: #ffdf86;
+  clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 100%, 50% 77%, 19% 100%, 29% 61%, 0 38%, 37% 35%);
+}
+.mc-line--rank .mc-star { background: linear-gradient(155deg, #687485, #222735 78%); box-shadow: inset 0 0 0 calc(0.2 * var(--u)) #171c26; }
+.mc-line--st { top: auto; bottom: calc((86 - 13.57) * var(--u)); right: calc((59 - 52.83) * var(--u)); }
 .mc-line--st span {
-  display: block;
-  white-space: nowrap;
-  font-weight: 700;
-  font-stretch: 85%;
+  color: #fdf9ee;
   font-size: calc(2.843 * var(--u));
-  line-height: 1;
+  font-weight: 750;
+  font-stretch: 85%;
   text-box: trim-both cap alphabetic;
-  color: #111;
-  text-shadow: 0 0.04em 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  text-shadow: 0 0.06em 0.08em #172821;
 }
-.mc-st-ico {
-  display: inline-grid;
-  place-items: center;
-  width: 0.9em;
-  height: 0.9em;
-  margin-left: 0.1em;
-  font-size: 0.8em;
-  line-height: 1;
-  vertical-align: 0;
-  border-radius: 50%;
-  border: 0.06em solid #000;
-  background: radial-gradient(circle at 35% 30%, #fff, #d9cfbb);
-  color: #a3122e;
-  text-shadow: none;
-}
+.mc-st-ico { font-family: var(--sans); font-size: 0.78em; color: #ffdf86; }
 
-/* ---- ô ảnh: phần ảnh 6,93–52,07 × 15,64–60,78 (vuông 45,14); viền vát tới 5,91–53,08 × 14,84–61,36 ---- */
+.mc-art-frame {
+  left: calc(5.91 * var(--u));
+  top: calc(14.84 * var(--u));
+  right: calc((59 - 53.09) * var(--u));
+  bottom: calc((86 - 61.36) * var(--u));
+  background: linear-gradient(135deg, #fff7, transparent 60%), var(--edge);
+  box-shadow: 0 calc(0.14 * var(--u)) calc(0.42 * var(--u)) #18120c87;
+}
 .mc-art {
-  left: round(calc(6.93 * var(--u)), 1px);
-  top: round(calc(15.64 * var(--u)), 1px);
-  width: calc(round(calc(52.07 * var(--u)), 1px) - round(calc(6.93 * var(--u)), 1px));
-  height: calc(round(calc(60.78 * var(--u)), 1px) - round(calc(15.64 * var(--u)), 1px));
-  z-index: 0;
-  background: #20232a;
+  left: calc(var(--art-x1) * var(--u));
+  top: calc(var(--art-y1) * var(--u));
+  width: calc((var(--art-x2) - var(--art-x1)) * var(--u));
+  height: var(--art-height);
+  background: #141b21;
 }
-.mc-art::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  box-sizing: border-box;
-  top: calc(round(calc(14.84 * var(--u)), 1px) - round(calc(15.64 * var(--u)), 1px));
-  left: calc(round(calc(5.91 * var(--u)), 1px) - round(calc(6.93 * var(--u)), 1px));
-  right: calc(round(calc(52.07 * var(--u)), 1px) - round(calc(53.09 * var(--u)), 1px));
-  bottom: calc(round(calc(60.78 * var(--u)), 1px) - round(calc(61.36 * var(--u)), 1px));
-  border-style: solid;
-  border-width:
-    calc(round(calc(15.64 * var(--u)), 1px) - round(calc(14.84 * var(--u)), 1px))
-    calc(round(calc(53.09 * var(--u)), 1px) - round(calc(52.07 * var(--u)), 1px))
-    calc(round(calc(61.36 * var(--u)), 1px) - round(calc(60.78 * var(--u)), 1px))
-    calc(round(calc(6.93 * var(--u)), 1px) - round(calc(5.91 * var(--u)), 1px));
-  border-color:
-    color-mix(in srgb, var(--frame) 45%, #fff)
-    color-mix(in srgb, var(--frame2) 60%, #000)
-    color-mix(in srgb, var(--frame2) 60%, #000)
-    color-mix(in srgb, var(--frame) 45%, #fff);
+.mc--pend:not(.mc--sm) {
+  --art-x1: 3.75;
+  --art-y1: 15.38;
+  --art-x2: 55.25;
+  --art-y2: 53.44;
 }
-/* Pendulum: ảnh rộng hết 3,12–55,88 × 14,73–54,43, viền mảnh như ô chữ */
-.mc--pend .mc-art {
-  left: var(--bx1);
-  top: round(calc(14.73 * var(--u)), 1px);
-  width: calc(var(--bx2) - var(--bx1));
-  height: calc(round(calc(54.43 * var(--u)), 1px) - round(calc(14.73 * var(--u)), 1px));
-  box-shadow: 0 0 0 max(1px, calc(0.22 * var(--u))) var(--edge);
+.mc--pend .mc-art-frame {
+  left: var(--x1);
+  top: calc(14.73 * var(--u));
+  right: calc(var(--w) - var(--x2));
+  bottom: calc((86 - 53.73) * var(--u));
 }
-.mc--pend .mc-art::before { display: none; }
-.mc-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.mc-art::after {
-  content: '';
+.mc-art-media {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, transparent 36%, transparent 72%, rgba(255, 255, 255, 0.06) 100%);
+  overflow: clip;
 }
-/* nền chờ / lá chưa có ảnh: chuyển màu theo hệ + tên meme (ảnh nằm đè lên khi tải xong) */
+.mc-art img {
+  --paint-width: max(100%, calc(var(--art-height) * var(--source-ratio, 0)));
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--paint-width)) / 2);
+  width: var(--paint-width);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mc-art-media.is-loaded .mc-ph { visibility: hidden; }
 .mc-ph {
   position: absolute;
   inset: 0;
   display: grid;
   place-content: center;
-  gap: calc(1.4 * var(--u));
+  gap: calc(1.1 * var(--u));
   padding: 0 calc(3 * var(--u));
   text-align: center;
-  color: #fff;
+  color: #fff8ec;
   background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), transparent 55%),
-    linear-gradient(145deg, color-mix(in srgb, var(--sys, #557) 80%, #fff) 0%, var(--sys, #557) 45%, color-mix(in srgb, var(--sys, #557) 45%, #000) 100%);
+    repeating-linear-gradient(135deg, #fff1 0 1px, transparent 1px 8px),
+    radial-gradient(ellipse at 20% 20%, var(--sys), #142028 84%);
 }
 .mc-ph b {
-  font-family: var(--font-meme, 'Anton', Impact, sans-serif);
-  font-weight: 400;
-  font-size: calc(4.6 * var(--u));
-  line-height: 1.25;
-  text-transform: uppercase;
-  -webkit-text-stroke: 0.05em rgba(0, 0, 0, 0.75);
-  paint-order: stroke fill;
-  text-shadow: 0 0.08em 0.15em rgba(0, 0, 0, 0.5);
+  font: 750 calc(3.8 * var(--u))/1.25 var(--serif);
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.mc-ph small { font-family: var(--sans); font-size: calc(2.2 * var(--u)); opacity: 0.8; letter-spacing: 0.08em; text-transform: uppercase; }
+.mc-ph small { font: 600 calc(1.9 * var(--u))/1.2 var(--sans); }
 
-/* ---- mũi tên Link quanh ô ảnh (thiết kế riêng, không có số đo lá thật tương ứng) ---- */
 .mc-arr {
-  position: absolute;
-  z-index: 2;
-  width: calc(7 * var(--u));
-  height: calc(3.2 * var(--u));
-  background: #3d1512;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  filter: drop-shadow(0 0 calc(0.2 * var(--u)) #000);
+  z-index: 1;
+  left: calc(var(--arrow-l) * var(--u));
+  top: calc(var(--arrow-t) * var(--u));
+  width: calc(var(--arrow-w) * var(--u));
+  height: calc(var(--arrow-h) * var(--u));
+  clip-path: var(--arrow-shape);
+  background: linear-gradient(140deg, #b2c4cc, #56778b);
 }
-.mc-arr.is-on { background: linear-gradient(#ff9e8c, #e3271d 55%, #9b0f0f); filter: drop-shadow(0 0 calc(0.8 * var(--u)) #ff4a3a); }
-.mc-arr[data-pos='t']  { top: calc(-2.4 * var(--u)); left: 50%; transform: translateX(-50%); }
-.mc-arr[data-pos='b']  { bottom: calc(-2.4 * var(--u)); left: 50%; transform: translateX(-50%) rotate(180deg); }
-.mc-arr[data-pos='l']  { left: calc(-4.3 * var(--u)); top: 50%; transform: translateY(-50%) rotate(-90deg); }
-.mc-arr[data-pos='r']  { right: calc(-4.3 * var(--u)); top: 50%; transform: translateY(-50%) rotate(90deg); }
-.mc-arr[data-pos='tl'] { top: calc(-1.9 * var(--u)); left: calc(-3.4 * var(--u)); transform: rotate(-45deg); }
-.mc-arr[data-pos='tr'] { top: calc(-1.9 * var(--u)); right: calc(-3.4 * var(--u)); transform: rotate(45deg); }
-.mc-arr[data-pos='bl'] { bottom: calc(-1.9 * var(--u)); left: calc(-3.4 * var(--u)); transform: rotate(-135deg); }
-.mc-arr[data-pos='br'] { bottom: calc(-1.9 * var(--u)); right: calc(-3.4 * var(--u)); transform: rotate(135deg); }
+.mc-arr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scale(0.68);
+  clip-path: inherit;
+  background: #18334b;
+}
+.mc-arr.is-on { background: #ffe3aa; }
+.mc-arr.is-on::before { background: linear-gradient(155deg, #fc8260, #c12b19); }
+.mc-arr[data-pos="tl"] { --arrow-l: 4.64; --arrow-t: 13.50; --arrow-w: 5.66; --arrow-h: 5.66; --arrow-shape: polygon(0 0, 100% 0, 0 100%); }
+.mc-arr[data-pos="tr"] { --arrow-l: 48.70; --arrow-t: 13.50; --arrow-w: 5.66; --arrow-h: 5.66; --arrow-shape: polygon(0 0, 100% 0, 100% 100%); }
+.mc-arr[data-pos="bl"] { --arrow-l: 4.64; --arrow-t: 57.25; --arrow-w: 5.66; --arrow-h: 5.66; --arrow-shape: polygon(0 0, 100% 100%, 0 100%); }
+.mc-arr[data-pos="br"] { --arrow-l: 48.70; --arrow-t: 57.25; --arrow-w: 5.66; --arrow-h: 5.66; --arrow-shape: polygon(100% 0, 100% 100%, 0 100%); }
+.mc-arr[data-pos="t"] { --arrow-l: 24.66; --arrow-t: 12.63; --arrow-w: 9.68; --arrow-h: 3.01; --arrow-shape: polygon(50% 0, 100% 100%, 0 100%); }
+.mc-arr[data-pos="b"] { --arrow-l: 24.66; --arrow-t: 60.78; --arrow-w: 9.68; --arrow-h: 2.88; --arrow-shape: polygon(0 0, 100% 0, 50% 100%); }
+.mc-arr[data-pos="l"] { --arrow-l: 3.92; --arrow-t: 32.74; --arrow-w: 3.01; --arrow-h: 10.93; --arrow-shape: polygon(100% 0, 100% 100%, 0 50%); }
+.mc-arr[data-pos="r"] { --arrow-l: 52.07; --arrow-t: 32.74; --arrow-w: 3.01; --arrow-h: 10.93; --arrow-shape: polygon(0 0, 100% 50%, 0 100%); }
 
-/* ---- số hiệu dưới ảnh: mép phải 52,07 (= mép phải ảnh), chữ hoa 62,08–63,03 ---- */
-.mc-setno { top: calc(62.08 * var(--u)); right: calc((59 - 52.07) * var(--u)); }
-.mc-setno span {
-  display: block;
-  font-family: var(--sans);
+.mc-setno {
+  top: calc(62.08 * var(--u));
+  left: calc(6.93 * var(--u));
+  right: calc((59 - 52.07) * var(--u));
+  display: flex;
+  justify-content: flex-end;
+  color: var(--number-ink);
   font-size: calc(0.95 / 0.714 * var(--u));
-  font-weight: 700;
-  line-height: 1;
+}
+.mc-setno span, .mc-foot span {
+  display: block;
+  flex: none;
+  width: max-content;
+  font: 700 calc(1em * var(--font-k, 1))/1 var(--serif);
   text-box: trim-both cap alphabetic;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(0, 0, 0, 0.7);
 }
-.mc--xyz .mc-setno span, .mc--link .mc-setno span, .mc--spell .mc-setno span, .mc--trap .mc-setno span, .mc--fusion .mc-setno span, .mc--ritual .mc-setno span { color: rgba(255, 255, 255, 0.78); }
-.mc--pend .mc-setno, .mc--link .mc-setno { display: none; } /* chỗ đó là ô Pendulum / mũi tên Link */
+.mc-setno span { text-transform: uppercase; transform-origin: right bottom; }
+.mc--pend .mc-setno, .mc--link .mc-setno { display: none; }
 
-/* ---- ô Pendulum: 3,12–55,88 × 54,86–61,68, cột Scale rộng 6,02 hai bên ---- */
 .mc-pend {
-  left: var(--bx1);
-  top: round(calc(54.86 * var(--u)), 1px);
-  width: calc(var(--bx2) - var(--bx1));
-  height: calc(round(calc(61.69 * var(--u)), 1px) - round(calc(54.86 * var(--u)), 1px));
-  background: linear-gradient(180deg, #eaf7f3, #cfe8e1);
-  box-shadow: 0 0 0 max(1px, calc(0.22 * var(--u))) #0b3d35;
-}
-.mc-pend p {
-  position: absolute;
-  left: calc((6.02 + 0.6) * var(--u));
-  right: calc((6.02 + 0.6) * var(--u));
-  top: calc(0.6 * var(--u));
-  bottom: calc(0.3 * var(--u));
-  margin: 0;
-  overflow: clip;
-  overflow-clip-margin: calc(0.6 * var(--u));
-  font-size: calc(var(--fs, 1.5) * var(--u));
-  line-height: calc(var(--fs, 1.5) * var(--lh, 1.07) * var(--u));
-  text-box: trim-start cap alphabetic;
-  font-stretch: var(--st, 90%);
+  top: calc(53.73 * var(--u));
+  height: calc((63.75 - 53.73) * var(--u));
+  background: linear-gradient(180deg, #f0faf5, #d5ebe2);
+  box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #23564b;
 }
 .mc-scale {
   position: absolute;
   top: 0;
   bottom: 0;
+  width: calc(5.2 * var(--u));
   display: grid;
-  place-content: center;
+  align-content: center;
   justify-items: center;
-  gap: calc(0.4 * var(--u));
-  width: calc(6.02 * var(--u));
-  color: #fff;
-  font-weight: 800;
-  line-height: 1;
-  text-shadow: 0 0.15em 0.1em rgba(0, 0, 0, 0.55);
+  gap: calc(0.65 * var(--u));
+  box-shadow: inset 0 0 0 calc(0.22 * var(--u)) #0c282a80;
+  color: #fffdf5;
+  font-size: calc(2.52 * var(--u));
+  font-variant-numeric: lining-nums tabular-nums;
 }
-.mc-scale i { font-style: normal; font-size: calc(1.9 * var(--u)); }
-.mc-scale b { font-size: calc(2.8 * var(--u)); }
-.mc-scale--l { left: 0; background: linear-gradient(180deg, #5e9cf0, #1f4f98); }
-.mc-scale--r { right: 0; background: linear-gradient(180deg, #f2706a, #a32222); }
+.mc-scale i {
+  width: calc(2.7 * var(--u));
+  height: calc(2.1 * var(--u));
+  background: linear-gradient(155deg, #fffd 35%, #fff6 36% 63%, #121a2f42 64%), var(--scale-gem);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.mc-scale--l { left: 0; --scale-gem: #79bfff; background: linear-gradient(180deg, #2b6196, #173a61); }
+.mc-scale--r { right: 0; --scale-gem: #ff8583; background: linear-gradient(180deg, #a83e41, #672c38); }
 
-/* ---- ô chữ: 3,12–55,88 × 63,75–81,46, viền 0,22, chữ chạy trong 4,43–54,57 ---- */
 .mc-text {
-  left: var(--bx1);
-  top: round(calc(63.75 * var(--u)), 1px);
-  width: calc(var(--bx2) - var(--bx1));
-  height: calc(round(calc(81.46 * var(--u)), 1px) - round(calc(63.75 * var(--u)), 1px));
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, var(--box), var(--box2));
-  box-shadow: inset 0 0 0 max(1px, calc(0.22 * var(--u))) color-mix(in srgb, var(--edge) 85%, transparent), inset 0 0 calc(1.2 * var(--u)) rgba(90, 60, 10, 0.18);
+  top: calc(63.75 * var(--u));
+  height: calc((81.46 - 63.75) * var(--u));
+  background: linear-gradient(180deg, var(--box), var(--box2));
+  box-shadow: inset 0 0 0 calc(0.22 * var(--u)) var(--edge);
 }
-.mc-text > * { position: absolute; margin: 0; left: calc((4.43 - 3.12) * var(--u)); right: calc((55.88 - 54.57) * var(--u)); }
-/* dòng loại: đỉnh chữ hoa 65,24, chân chữ 66,62 (cao 1,38 → cỡ 1,933) */
 .mc-type {
-  top: calc((65.24 - 63.75) * var(--u));
-  font-weight: 700;
-  font-stretch: 85%;
-  font-size: calc(1.933 * var(--u));
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-  white-space: nowrap; /* không overflow:hidden: hộp đã cắt sát chữ hoa, cắt nữa sẽ mất dấu tiếng Việt */
-  right: auto;
+  position: absolute;
+  bottom: calc((81.46 - 66.62) * var(--u));
+  left: calc((4.43 - 3.12) * var(--u));
   width: max-content;
-  transform-origin: 0 100%;
-  transform: scaleX(var(--sx, 1)); /* fitCards: ép ngang ≥ 0,55 rồi mới giảm cỡ, không bao giờ tràn */
+  font-size: calc(1.933 * var(--u) * var(--font-k, 1));
+  font-weight: 750;
+  font-stretch: 85%;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
 }
-/* chữ hiệu ứng: đỉnh chữ hoa dòng đầu 67,42, đáy 78,0 (trên vạch 78,19). Cỡ theo bậc EFF_STEPS (--fs, mm), cách dòng = cỡ × 1,07 */
-.mc-eff {
-  top: calc((67.42 - 63.75) * var(--u));
-  height: calc((78 - 67.42) * var(--u));
-  /* hộp bắt đầu đúng đỉnh chữ hoa → chừa 0,6 mm phía trên cho dấu (Ố, Ể…); fitCards bảo đảm chữ không tràn đáy */
+.mc-copy {
+  --copy-y: 65.24;
+  --copy-end: 80.90;
+  --headroom: 0.67;
+  position: absolute;
+  top: calc((var(--copy-y) - 63.75 - var(--headroom)) * var(--u));
+  bottom: calc((81.46 - var(--copy-end)) * var(--u));
+  left: calc((4.43 - 3.12 - 0.25) * var(--u));
+  right: calc((55.88 - 54.57 - 0.25) * var(--u));
+  box-sizing: border-box;
+  padding: calc(var(--headroom) * var(--u)) calc(0.25 * var(--u)) 0;
   overflow: clip;
-  overflow-clip-margin: calc(0.6 * var(--u));
-  font-size: calc(var(--fs, 1.83) * var(--u));
-  line-height: calc(var(--fs, 1.83) * var(--lh, 1.07) * var(--u));
+}
+.mc-text--mon .mc-copy { --copy-y: 67.42; --copy-end: 78; }
+.mc-copy--pend {
+  --fs-base: 1.5;
+  top: calc((54.68 - 53.73 - var(--headroom)) * var(--u));
+  bottom: calc((63.75 - 63.22) * var(--u));
+  left: calc((9.14 - 3.12 - 0.25) * var(--u));
+  right: calc((55.88 - 49.86 - 0.25) * var(--u));
+}
+.mc-copy p {
+  margin: 0;
+  font-size: calc(var(--fs, var(--fs-base, 1.83)) * var(--u));
+  font-stretch: var(--stretch, 90%);
+  font-weight: 450;
+  line-height: var(--lh, 1.2);
   text-box: trim-start cap alphabetic;
-  font-stretch: var(--st, 90%);
-  text-align: justify;
-  hyphens: auto;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .mc-eff.is-flavor { font-style: italic; }
-/* Phép/Bẫy không có dòng loại và chỉ số: chữ bắt đầu 65,24, đáy 80,9 */
-.mc--spell .mc-eff, .mc--trap .mc-eff { top: calc((65.24 - 63.75) * var(--u)); height: calc((80.9 - 65.24) * var(--u)); }
-/* vạch kẻ trên ATK/DEF: y 78,19, x 4,50–54,28, dày 0,1 (tối thiểu 1 px) */
-.mc-text--mon::after {
-  content: '';
+.mc-rule {
   position: absolute;
-  left: calc(round(calc(4.5 * var(--u)), 1px) - var(--bx1));
-  width: calc(round(calc(54.28 * var(--u)), 1px) - round(calc(4.5 * var(--u)), 1px));
-  top: calc(round(calc(78.19 * var(--u)), 1px) - round(calc(63.75 * var(--u)), 1px));
-  height: max(1px, round(calc(0.1 * var(--u)), 1px));
-  background: #1a1209;
+  top: calc((78.19 - 63.75) * var(--u));
+  left: calc((4.50 - 3.12) * var(--u));
+  right: calc((55.88 - 54.28) * var(--u));
+  height: calc(0.16 * var(--u));
+  background: #4b392a;
 }
-/* ATK/DEF: chung đường chân chữ 80,30, chữ hoa cao 1,38 (cỡ 1,933), mép phải 53,85 */
 .mc-stats {
-  left: auto !important;
-  right: calc((55.88 - 53.85) * var(--u)) !important;
-  top: calc((78.92 - 63.75) * var(--u));
+  position: absolute;
+  bottom: calc((81.46 - 80.30) * var(--u));
+  right: calc((55.88 - 53.85) * var(--u));
   display: flex;
-  gap: calc(2.2 * var(--u));
+  align-items: baseline;
+  gap: calc(2.15 * var(--u));
+  font-size: calc(1.933 * var(--u));
   font-weight: 800;
   font-stretch: 90%;
-  font-size: calc(1.933 * var(--u));
-  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
 .mc-stats > span { display: block; text-box: trim-both cap alphabetic; }
-.mc-stats small { font-size: 1em; font-weight: 800; }
-.is-up { color: #0a8f3a; }
-.is-down { color: #c62828; }
+.mc-stats small { font-size: 1em; }
+.mc-link-rating { letter-spacing: 0.025em; }
+.mc .is-up { color: #166435; }
+.mc .is-down { color: #9d2623; }
 
-/* ---- chữ in nhỏ mép dưới: chữ hoa 82,33–83,13, chạy trong 4,43–54,57 ---- */
 .mc-foot {
   left: calc(4.43 * var(--u));
   right: calc((59 - 54.57) * var(--u));
   top: calc(82.33 * var(--u));
   display: flex;
   justify-content: space-between;
-  pointer-events: none;
-}
-.mc-foot span {
-  display: block;
-  font-family: var(--sans);
   font-size: calc(0.8 / 0.714 * var(--u));
-  line-height: 1;
-  text-box: trim-both cap alphabetic;
-  letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.55);
+  color: #fff7e6;
 }
+.mc--normal:not(.mc--pend) .mc-foot, .mc--synchro:not(.mc--pend) .mc-foot { color: #130e0a; }
+.mc-id { max-width: none; }
+.mc-foot span:last-child { position: absolute; right: 0; }
 
-/* ---- mặt sau ---- */
-.mc--back { background: #061016; }
+.mc--back { background: #07131a; }
 .mc-back {
   position: absolute;
   inset: calc(0.5 * var(--u));
   display: grid;
   place-items: center;
-  box-sizing: border-box;
   border-radius: calc(2.1 * var(--u));
-  border: calc(1.6 * var(--u)) solid #8a6a2a;
-  box-shadow: inset 0 0 0 calc(0.5 * var(--u)) #f6dc94, inset 0 0 calc(6 * var(--u)) rgba(0, 0, 0, 0.75);
+  box-shadow: inset 0 0 0 calc(1.6 * var(--u)) #93763e, inset 0 0 0 calc(2.08 * var(--u)) #d6bb78;
   background:
-    radial-gradient(circle at 50% 50%, #1d4250 0 22%, transparent 23%),
-    radial-gradient(circle at 50% 50%, transparent 0 25%, rgba(217, 178, 95, 0.55) 25.5% 27%, transparent 27.5%),
-    repeating-conic-gradient(from 0deg at 50% 50%, #12303b 0 10deg, #0b1f27 10deg 20deg);
-  overflow: hidden;
+    radial-gradient(circle at center, #284652 0 23%, #111e2b 23% 25%, #a68a4b 25% 26%, transparent 26%),
+    repeating-conic-gradient(from 11.25deg at center, #182e3b 0 11.25deg, #0f222e 11.25deg 22.5deg);
 }
 .mc-back span {
-  font-family: var(--font-meme, 'Anton', Impact, sans-serif);
-  font-size: calc(10 * var(--u));
-  line-height: 0.95;
+  font: 850 calc(9.2 * var(--u))/0.94 var(--serif);
+  letter-spacing: 0.035em;
+  color: #ffe4a0;
   text-align: center;
-  color: #f6dc94;
-  -webkit-text-stroke: 0.04em #061016;
-  paint-order: stroke fill;
-  text-shadow: 0 0.06em 0 #8a6a2a, 0 0 0.4em rgba(217, 178, 95, 0.5);
-  transform: rotate(-14deg);
+  text-shadow: 0 0.07em #3a3023;
+  transform: rotate(-12deg);
 }
 
-/* ---- huy hiệu nguyên liệu / counter ---- */
 .mc-badge {
   position: absolute;
-  top: -7px;
-  right: -7px;
+  right: calc(-2.6 * var(--u));
+  top: calc(19.2 * var(--u));
   z-index: 3;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  border-radius: 10px;
-  border: 2px solid #111;
-  background: #ffd400;
-  color: #111;
-  font: 800 11px/16px system-ui, sans-serif;
-  text-align: center;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 2px 4px;
+  border: 1px solid #161616;
+  border-radius: 999px;
+  background: #ffdb7c;
+  color: #211607;
+  font: 800 11px/1 var(--sans);
 }
+.mc-badge--ctr { top: calc(57 * var(--u)); background: #9af0ce; }
 .mc--def .mc-badge { transform: rotate(90deg); }
-.mc-badge--ctr { top: auto; bottom: -7px; background: #3ddc97; }
 
-
-/* ---- trạng thái ---- */
-.mc.is-selected { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #ffd400, 0 0 18px 4px rgba(255, 212, 0, 0.7); }
-.mc.is-targetable { animation: mc-pulse 1s ease-in-out infinite; cursor: crosshair; }
-@keyframes mc-pulse { 50% { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #39d0ff, 0 0 18px 4px rgba(57, 208, 255, 0.8); } }
-.mc.is-negated .mc-face { filter: grayscale(0.85) brightness(0.8); }
-.mc.is-negated::after {
-  content: 'VÔ HIỆU';
+.mc.is-selected { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f6bc59, 0 0 14px 3px #f6bc5980; }
+.mc.is-targetable { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #58cdff, 0 0 12px 2px #58cdff66; cursor: crosshair; }
+.mc.is-negated .mc-face { filter: saturate(0.22); }
+.mc-negated {
   position: absolute;
-  top: 40%;
+  top: 42%;
   left: 50%;
   z-index: 3;
-  transform: translate(-50%, -50%) rotate(-18deg);
-  padding: calc(0.4 * 6 * var(--u)) calc(1.6 * 6 * var(--u));
-  border: calc(0.6 * var(--u)) solid #e01b1b;
-  color: #e01b1b;
-  font: 400 calc(6 * var(--u)) var(--font-meme, Impact, sans-serif);
-  background: rgba(255, 255, 255, 0.88);
+  transform: translate(-50%, -50%) rotate(-12deg);
+  padding: calc(0.7 * var(--u)) calc(1.6 * var(--u));
+  border: calc(0.55 * var(--u)) solid #a72a32;
+  color: #95202b;
+  background: #fff6e6;
+  font: 800 calc(5.6 * var(--u))/1.14 var(--sans);
+  white-space: nowrap;
+  text-transform: uppercase;
 }
+.mc--def .mc-negated { transform: translate(-50%, -50%) rotate(78deg); }
 
-/* ---- chế độ field (cỡ sm, trên sân), theo Master Duel: chỉ ô ảnh vuông viền màu khung + dải ATK/DEF chữ to,
-   thuộc tính và sao/hạng ở góc ảnh, không tên, không chữ hiệu ứng. Số đo: bảng "Chế độ field" trong CARD-SPEC.md. ---- */
-.mc--sm { border-radius: calc(2.3 * var(--u)); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); }
-.mc--sm .mc-face { box-shadow: inset 0 0 0 max(1px, calc(0.8 * var(--u))) var(--rim); }
-.mc--sm .mc-name, .mc--sm .mc-line, .mc--sm .mc-setno, .mc--sm .mc-foot, .mc--sm .mc-text, .mc--sm .mc-pend,
-.mc--sm .mc-art::after, .mc--sm .mc-art::before { display: none; }
-/* ảnh vuông 3–56 × 3–56 (Pendulum cũng vậy: trên sân không cần ô Scale) */
-.mc--sm .mc-art, .mc--sm.mc--pend .mc-art {
-  left: round(calc(3 * var(--u)), 1px);
-  top: round(calc(3 * var(--u)), 1px);
-  width: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
-  height: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
-  box-shadow: 0 0 0 max(1px, calc(0.5 * var(--u))) rgba(0, 0, 0, 0.75);
+.mc-lv, .mc-field-scale, .mc-mini { display: none; }
+.mc--sm .mc-name, .mc--sm .mc-line, .mc--sm .mc-text, .mc--sm .mc-pend,
+.mc--sm .mc-art-frame, .mc--sm .mc-foot, .mc--sm .mc-setno { display: none; }
+.mc--sm {
+  --art-x1: 3;
+  --art-y1: 3;
+  --art-x2: 56;
+  --art-y2: 56;
+  box-shadow: 0 2px 4px #0009;
 }
-/* thuộc tính: ⌀ 14, góc trên phải ảnh (tâm 49; 10) */
+.mc--sm .mc-art { box-shadow: 0 0 0 calc(0.5 * var(--u)) #111a20; }
 .mc--sm .mc-attr {
-  left: round(calc(42 * var(--u)), 1px);
-  top: round(calc(3 * var(--u)), 1px);
-  width: round(calc(14 * var(--u)), 1px);
-  height: round(calc(14 * var(--u)), 1px);
-  border-width: max(1px, calc(0.8 * var(--u)));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  left: calc(42 * var(--u));
+  top: calc(3 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  font-size: calc(3.7 * var(--u));
 }
-.mc--sm .mc-attr b { font-size: calc(4.2 * var(--u)); letter-spacing: -0.04em; }
-/* sao / hạng: góc trên trái ảnh */
-.mc-lv { display: none; }
-.mc--sm .mc-lv {
+.mc--sm .mc-lv, .mc--sm .mc-field-scale {
   display: block;
   position: absolute;
   z-index: 2;
-  left: round(calc(3 * var(--u)), 1px);
-  top: round(calc(3 * var(--u)), 1px);
-  padding: calc(1 * var(--u)) calc(1.6 * var(--u));
-  border-bottom-right-radius: calc(2.5 * var(--u));
-  background: rgba(0, 0, 0, 0.72);
-  color: #ffb43a;
-  font: 800 calc(6.5 * var(--u)) / 1 var(--sans);
+  left: calc(3 * var(--u));
+  top: calc(3 * var(--u));
+  padding: calc(1.1 * var(--u)) calc(1.55 * var(--u));
+  border-bottom-right-radius: calc(2 * var(--u));
+  background: #141b22e8;
+  color: #ffd57e;
+  font: 800 calc(6.0 * var(--u))/1 var(--sans);
 }
-.mc--sm .mc-lv--rank { color: #ffe16a; background: rgba(20, 20, 26, 0.9); }
-/* dải chỉ số 3–56 × 58–83: ATK to, DEF / LINK dưới */
-.mc-mini { display: none; }
+.mc--sm .mc-lv--rank { color: #ffdf99; }
+.mc--sm .mc-field-scale {
+  top: auto;
+  bottom: calc((86 - 56) * var(--u));
+  border-radius: 0 calc(2 * var(--u)) 0 0;
+  color: #c5ffeb;
+  font-size: calc(5.7 * var(--u));
+}
 .mc--sm .mc-mini {
   position: absolute;
-  left: round(calc(3 * var(--u)), 1px);
-  top: round(calc(58 * var(--u)), 1px);
-  width: calc(round(calc(56 * var(--u)), 1px) - round(calc(3 * var(--u)), 1px));
-  height: calc(round(calc(83 * var(--u)), 1px) - round(calc(58 * var(--u)), 1px));
+  left: calc(3 * var(--u));
+  right: calc(3 * var(--u));
+  top: calc(58 * var(--u));
+  bottom: calc(3 * var(--u));
   display: grid;
   align-content: center;
   justify-items: center;
   gap: calc(0.8 * var(--u));
   border-radius: calc(1.5 * var(--u));
-  background: linear-gradient(180deg, rgba(8, 12, 18, 0.92), rgba(8, 12, 18, 0.8));
-  box-shadow: inset 0 0 0 max(1px, calc(0.4 * var(--u))) rgba(255, 255, 255, 0.18);
-  color: #fff;
-  font-family: var(--sans);
-  font-weight: 800;
-  line-height: 1;
+  background: #101a22;
+  box-shadow: inset 0 0 0 calc(0.5 * var(--u)) #fff3;
+  color: #fff9e9;
+  font: 800 calc(7.5 * var(--u))/1 var(--sans);
   font-variant-numeric: tabular-nums;
 }
-.mc--sm .mc-mini-atk { font-size: calc(10.5 * var(--u)); text-shadow: 0 1px 1px #000; }
-.mc--sm .mc-mini-def { font-size: calc(7.5 * var(--u)); color: #b9d4ff; }
-.mc--sm .mc-mini small { font-size: 0.75em; }
-.mc--sm .mc-mini .is-up { color: #5dff8f; }
-.mc--sm .mc-mini .is-down { color: #ff6b6b; }
-.mc--sm .mc-mini--st span { font-size: calc(8 * var(--u)); letter-spacing: 0.06em; }
-.mc--sm .mc-mini--st small { font-size: calc(5.5 * var(--u)); font-weight: 600; color: #cfeee7; }
-.mc--sm.mc--trap .mc-mini--st small { color: #f6d3e6; }
-.mc--sm .mc-ph { padding: 0 calc(2 * var(--u)); }
-.mc--sm .mc-ph b { font-size: calc(7 * var(--u)); -webkit-line-clamp: 3; }
+.mc-mini-atk { font-size: calc(10.5 * var(--u)); }
+.mc-mini-def { color: #bcd7f5; }
+.mc-mini small { font-size: 0.75em; }
+.mc-mini--st span { font-size: calc(8 * var(--u)); letter-spacing: 0.06em; }
+.mc-mini--st small { font-size: calc(5.5 * var(--u)); color: #cef4e7; }
+.mc--trap .mc-mini--st small { color: #f6d3e6; }
+.mc--sm .mc-mini .is-up { color: #8ff0aa; }
+.mc--sm .mc-mini .is-down { color: #ff9a92; }
+.mc--sm .mc-ph { padding-inline: calc(2 * var(--u)); }
+.mc--sm .mc-ph b { font-size: calc(6.25 * var(--u)); -webkit-line-clamp: 3; }
 .mc--sm .mc-ph small { display: none; }
-.mc--sm .mc-arr { scale: 1.6; }
-.mc--sm .mc-back { border-width: calc(3 * var(--u)); box-shadow: inset 0 0 0 var(--u) #f6dc94; }
-.mc--sm .mc-back span { font-size: calc(13 * var(--u)); }
-.mc--sm.is-negated::after { font-size: calc(9 * var(--u)); }
+.mc--sm .mc-arr[data-pos="tl"] { --arrow-l: 1.4; --arrow-t: 1.4; --arrow-w: 7; --arrow-h: 7; }
+.mc--sm .mc-arr[data-pos="tr"] { --arrow-l: 50.6; --arrow-t: 1.4; --arrow-w: 7; --arrow-h: 7; z-index: 3; }
+.mc--sm .mc-arr[data-pos="bl"] { --arrow-l: 1.4; --arrow-t: 50.6; --arrow-w: 7; --arrow-h: 7; }
+.mc--sm .mc-arr[data-pos="br"] { --arrow-l: 50.6; --arrow-t: 50.6; --arrow-w: 7; --arrow-h: 7; }
+.mc--sm .mc-arr[data-pos="t"] { --arrow-l: 24; --arrow-t: 1; --arrow-w: 11; --arrow-h: 4.5; }
+.mc--sm .mc-arr[data-pos="b"] { --arrow-l: 24; --arrow-t: 53.3; --arrow-w: 11; --arrow-h: 4.5; }
+.mc--sm .mc-arr[data-pos="l"] { --arrow-l: 1; --arrow-t: 24; --arrow-w: 4.5; --arrow-h: 11; }
+.mc--sm .mc-arr[data-pos="r"] { --arrow-l: 53.5; --arrow-t: 24; --arrow-w: 4.5; --arrow-h: 11; }
+.mc--sm .mc-back span { font-size: calc(11.2 * var(--u)); }
+.mc--sm .mc-negated { font-size: calc(8.2 * var(--u)); }
 
-/* ---- chế độ hand (cỡ md): mặt lá vẽ ở bề rộng gốc 300 px (HAND_BASE) rồi scale(--k) xuống,
-   nên là bản thu nhỏ đồng nhất của lá lớn (cùng làm tròn, cùng ngắt dòng). fitCards() gắn .is-scaled + --k;
-   trước đó (1 khung hình) lá vẽ theo --u của chính nó, cũng đúng tỉ lệ. ---- */
-.mc--md.is-scaled .mc-face {
-  --w: 300px;
-  --u: calc(var(--w) / 59);
-  --bx1: round(calc(3.12 * var(--u)), 1px);
-  --bx2: round(calc(55.88 * var(--u)), 1px);
-  inset: auto;
-  left: 0;
-  top: 0;
-  width: var(--w);
-  height: round(calc(var(--w) * 86 / 59), 1px);
-  font-size: var(--u);
-  border-radius: calc(2.3 * var(--u));
-  transform-origin: 0 0;
-  transform: scale(var(--k, 1));
+@media (prefers-reduced-motion: reduce) {
+  .mc { transition: none; }
 }

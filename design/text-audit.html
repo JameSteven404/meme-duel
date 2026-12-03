@@ -3,23 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>Meme Duel · Kiểm chữ toàn kho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif:ital,wdth,wght@0,62.5..100,400..900;1,62.5..100,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    main { padding: 16px; max-width: 1600px; margin: 0 auto; }
-    #sum { font: 800 16px var(--font-body); color: var(--gold-hi); }
-    #md { white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; background: rgba(0,0,0,.3); padding: 12px; border-radius: 8px; max-height: 60vh; overflow: auto; }
-    #board { display: flex; flex-wrap: wrap; gap: 10px; --card-lg: 300px; margin-top: 16px; }
+    main { width: min(100% - 32px, 1088px); margin: 0 auto; padding: 24px 0 40px; }
+    h1.meme-title { font-size: clamp(28px, 5vw, 42px); }
+    #sum { display: block; color: var(--gold-hi); font-weight: 800; }
+    #worst { padding-left: 22px; overflow-wrap: anywhere; }
+    summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; color: var(--gold-hi); }
+    .report { max-width: 100%; overflow: auto; max-height: 60vh; border: 1px solid var(--line-soft); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #101f29; }
+    td, th { padding: 6px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; overflow-wrap: anywhere; }
+    #board { position: fixed; width: 0; height: 0; overflow: hidden; visibility: hidden; contain: strict; }
   </style>
 </head>
 <body>
   <main>
-    <h1 class="meme-title" style="font-size:32px">Kiểm chữ toàn kho</h1>
-    <p id="sum">Đang vẽ và đo…</p>
-    <pre id="md"></pre>
-    <div id="board"></div>
+    <h1 class="meme-title">Kiểm chữ toàn kho</h1>
+    <p>Đo từng lá đang có trong Kho bài ở cỡ chi tiết 300 CSS px sau khi nạp phông. Kiểm tên, tộc/loại, hai vùng hiệu ứng, chỉ số và mã lá.</p>
+    <output id="sum" aria-live="polite">Đang đo…</output>
+    <ul id="worst"></ul>
+    <a href="./frames.html?view=sheet&amp;group=text">Xem lá có chữ dài nhất</a>
+    <details id="report" hidden>
+      <summary>Bảng các lá cần co chữ hoặc bị tràn</summary>
+      <div class="report" tabindex="0" aria-label="Kết quả đo chữ">
+        <table><thead><tr><th>Lá</th><th>Mã</th><th>Phần</th><th>Cách hiển thị</th></tr></thead><tbody></tbody></table>
+      </div>
+    </details>
+    <div id="board" aria-hidden="true"></div>
   </main>
   <script type="module" src="./text-audit.ts"></script>
 </body>
