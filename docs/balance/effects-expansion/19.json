@@ -1,0 +1,1073 @@
+[
+  {
+    "id": "kuru-kuru-kururin",
+    "name": "Kuru Kuru Kururin!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Herta. Nhanh (1 lần/lượt): chọn 1 quái mặt ngửa trên sân, đổi thế của nó (\"xoay vòng vòng\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "any",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notMonsterType": "link"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "silver-wolf-hack-game",
+    "name": "Silver Wolf Hack Game",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 lần/lượt: chọn 1 quái của đối thủ; tới hết lượt, ATK gốc của nó thành 1000 (\"sửa file save\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "setStat",
+            "amount": 1000,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn",
+            "base": true
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "march-7th-xin-chup-mot-tam",
+    "name": "March 7th Xin Chụp Một Tấm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Nhanh (1 lần/lượt): khi đối thủ triệu hồi quái, lượt này quái đó không thể kích hoạt hiệu ứng (\"đứng yên để chụp\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotActivateEffects",
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "when": {
+          "event": "summoned",
+          "by": "opponent"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          },
+          "fromEventCards": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "pom-pom-truong-tau",
+    "name": "Pom-Pom Trưởng Tàu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 800,
+    "tuner": true,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi được triệu hồi: đặt 1 Sức Bền. Khi làm nguyên liệu Synchro cho quái HoYo: đặt thêm 1 Sức Bền.",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 1,
+            "max": 6
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "doan-tau-astral-express",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "synchro",
+          "host": {
+            "tag": "hoyo"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 1,
+            "max": 6
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "doan-tau-astral-express",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sparkle-la-goat",
+    "name": "Sparkle Là Goat",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi làm nguyên liệu Synchro cho quái HoYo, lá này được coi là Tuner (\"diễn viên đóng thế\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [],
+    "tunerFor": {
+      "tag": "hoyo"
+    }
+  },
+  {
+    "id": "doan-tau-astral-express",
+    "name": "Đoàn Tàu Astral Express",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Ở Standby Phase của bạn: đặt 1 Sức Bền lên lá này, tối đa 6; có thêm thì mất (\"tràn nhựa\"). Quái HoYo +200 ATK.",
+    "tags": [
+      "hoyo"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "suc-ben",
+            "count": 1,
+            "max": 6
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "kind": "monster",
+              "tag": "hoyo",
+              "zone": "mmz",
+              "side": "any",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-quay-ngoc-sao",
+    "name": "Đi Quay Ngọc Sao",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 quái HoYo hoặc Genshin từ bộ lên tay. Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 2 Pity lên lá đó. Liên kết HoYoverse × Genshin.",
+    "tags": [
+      "hoyo",
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "zone": "deck",
+                "anyOf": [
+                  {
+                    "tag": "hoyo"
+                  },
+                  {
+                    "tag": "genshin"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "stz",
+                "id": "cau-nguyen",
+                "faceUp": true
+              }
+            },
+            "counter": "pity",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thua-50-50-cho-bailu-roi",
+    "name": "Thua 50/50 Cho Bailu Rồi",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng: bạn bốc 1 lá (\"thấy người ta trúng nên quay theo\"). Nếu bạn điều khiển \"Cầu Nguyện\" (expansion-18): đặt 3 Pity lên lá đó.",
+    "tags": [
+      "hoyo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "stz",
+                "id": "cau-nguyen",
+                "faceUp": true
+              }
+            },
+            "counter": "pity",
+            "count": 3
+          }
+        ],
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "from": "deck"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nhiem-vu-hang-ngay",
+    "name": "Nhiệm Vụ Hằng Ngày",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Ở End Phase của bạn: nếu lượt này bạn đã bỏ từ 2 Sức Bền trở lên, bốc 1 lá (\"điểm danh xong\"). Nếu chưa bỏ: bạn mất 500 LP (\"quên làm daily\").",
+    "tags": [
+      "hoyo"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "countersSpent": {
+                "name": "suc-ben",
+                "min": 2
+              }
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "self",
+            "condition": {
+              "countersSpent": {
+                "name": "suc-ben",
+                "max": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bangboo-en-nah-ah",
+    "name": "Bangboo \"En Nah! Ah!\"",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tuner": true,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Nếu bạn điều khiển quái HoYo: có thể triệu hồi đặc biệt lá này từ tay. Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này.",
+    "tags": [
+      "hoyo",
+      "zzz"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "hand",
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "tag": "hoyo",
+              "zone": "mmz",
+              "side": "self",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nicole-chay-tui",
+    "name": "Nicole Cháy Túi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 900,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 lần/lượt: trả 1000 LP; thêm 1 lá HoYo từ bộ lên tay (\"tiêu sạch tiền Dennies\"). Nếu LP bạn đang thấp hơn đối thủ: không cần trả.",
+    "tags": [
+      "hoyo",
+      "zzz"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "hoyo"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000,
+            "condition": {
+              "lpAtLeastOpponent": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-la-billy-the-kid",
+    "name": "Đúng Là Billy The Kid",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1100,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Nhanh (1 lần/lượt): gây 200 sát thương cho đối thủ cho mỗi quái HoYo bạn điều khiển (\"xả đạn\").",
+    "tags": [
+      "hoyo",
+      "zzz"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "kind": "monster",
+                "tag": "hoyo",
+                "zone": "mmz",
+                "side": "self",
+                "faceUp": true
+              },
+              "value": 200
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "kiana-vung-gay-bong-chay",
+    "name": "Kiana Vung Gậy Bóng Chày",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi lá này tuyên bố tấn công: phá 1 Phép/Bẫy úp của đối thủ.",
+    "tags": [
+      "hoyo",
+      "hi3"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "stz",
+                "faceUp": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elysia-tieu-tien-hong",
+    "name": "Elysia, Tiểu Tiên Hồng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi lá này bị chọn làm mục tiêu tấn công: hồi LP bằng một nửa ATK của quái tấn công (\"ai mà nỡ đánh\").",
+    "tags": [
+      "hoyo",
+      "hi3"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "attackerAtk",
+              "value": 1,
+              "half": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nguoi-choi-genshin-vs-nguoi-choi-hsr",
+    "name": "Người Chơi Genshin Vs Người Chơi HSR",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Nếu bạn điều khiển cả quái Genshin lẫn quái HoYo: bốc 2 lá. Nếu không: bốc 1 lá. Liên kết HoYoverse × Genshin.",
+    "tags": [
+      "hoyo",
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "condition": {
+              "allOf": [
+                {
+                  "control": {
+                    "filter": {
+                      "kind": "monster",
+                      "tag": "hoyo",
+                      "zone": "mmz",
+                      "side": "self",
+                      "faceUp": true
+                    },
+                    "min": 1
+                  }
+                },
+                {
+                  "control": {
+                    "filter": {
+                      "kind": "monster",
+                      "tag": "genshin",
+                      "zone": "mmz",
+                      "side": "self",
+                      "faceUp": true
+                    },
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "anyOf": [
+                {
+                  "controlNone": {
+                    "kind": "monster",
+                    "tag": "hoyo",
+                    "zone": "mmz",
+                    "side": "self",
+                    "faceUp": true
+                  }
+                },
+                {
+                  "controlNone": {
+                    "kind": "monster",
+                    "tag": "genshin",
+                    "zone": "mmz",
+                    "side": "self",
+                    "faceUp": true
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herta-that-khong-phai-con-roi",
+    "name": "Herta Thật, Không Phải Con Rối",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. 1 lần/lượt: bỏ 1 Sức Bền; đổi thế mọi quái của đối thủ (\"kuru kuru cả sân\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "hoyo"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "notMonsterType": "link"
+              }
+            }
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proxy-belle-va-wise",
+    "name": "Proxy Belle Và Wise",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 6,
+    "atk": 2200,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "\"Bangboo 'En Nah! Ah!'\" + 1+ quái zzz không phải Tuner. Khi được triệu hồi Synchro: đặt 2 Sức Bền. 1 lần/lượt: bỏ 1 Sức Bền; thêm 1 Tuner HoYo từ mộ lên tay.",
+    "tags": [
+      "hoyo",
+      "zzz"
+    ],
+    "synchroMaterials": {
+      "tuner": {
+        "id": "bangboo-en-nah-ah"
+      },
+      "nonTuner": {
+        "tag": "zzz"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 2,
+            "max": 6
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "doan-tau-astral-express",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "hoyo",
+                "zone": "gy",
+                "side": "self",
+                "tuner": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canh-nguyen-ngu-gat",
+    "name": "Cảnh Nguyên Ngủ Gật",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Lá này không thể tấn công ở lượt nó được triệu hồi (\"đang ngủ\"). Lá này +200 ATK cho mỗi Sức Bền trên sân của bạn, tối đa +1200.",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "zone": "mmz",
+            "self": true,
+            "summonedThisTurn": true
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "counter": "suc-ben",
+              "value": 200,
+              "max": 1200
+            },
+            "filter": {
+              "self": true,
+              "zone": "mmz"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blade",
+    "name": "Blade",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 lần/lượt: trả 1000 LP; lá này +1000 ATK tới hết lượt. Khi LP bạn từ 2000 trở xuống, lá này không bị phá bởi chiến đấu.",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "lpAtMost": 2000
+        }
+      }
+    ]
+  },
+  {
+    "id": "topaz-va-numby",
+    "name": "Topaz Và Numby",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi được triệu hồi: triệu hồi 1 \"Token Numby\" (Tuner, L1 500/500, heo vàng) lên sân của bạn.",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "name": "Token Numby",
+              "tuner": true,
+              "level": 1,
+              "atk": 500,
+              "def": 500
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "argenti-tang-hoa-hong",
+    "name": "Argenti Tặng Hoa Hồng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi được triệu hồi: đối thủ hồi 500 LP (\"tặng hoa cho mỹ nhân\"), rồi bạn bốc 1 lá.",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "opponent"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "lpGained"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robin-hat",
+    "name": "Robin Hát",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 lần/lượt: bỏ 1 Sức Bền; mọi quái HoYo của bạn +400 ATK tới hết lượt (\"buổi hòa nhạc\").",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 400,
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "tag": "hoyo",
+                "zone": "mmz",
+                "side": "self",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            },
+            "counter": "suc-ben",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+]

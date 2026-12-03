@@ -252,3 +252,20 @@ Lượt playtest sau VTuber và Wrapped hoàn tất 2.000/2.000 ván ở seed `1
 | BD4 Đứng Hình Tránh Việt Vị | Chặn chọn mục tiêu từ cả hai bên và duy trì riêng lệnh cấm tấn công đến hết lượt kế tiếp của người dùng lá. |
 | BD8 Thầy Park Xem Trộm VAR | Xác định hiệu ứng đang chờ có thực sự phá quái Bóng Đá, kể cả phá không chọn mục tiêu và có điều kiện. |
 | BD16 Loạt Sút Luân Lưu | So kết quả hai lượt tung xu độc lập và phân nhánh thắng, thua, hoà. |
+
+### 19 · HoYoverse (22/34 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| HY1 Khai Phá Giả Lục Thùng Rác | Loại lá giới hạn một bản khỏi tìm kiếm và khoá kích hoạt Phép theo tên vừa lấy. |
+| HY3 Mommy Kafka, HY7 Ông Nội Welt | Dùng quái đối thủ làm nguyên liệu Synchro theo điều kiện và thủ tục triệu hồi thường không tế theo thế sân. |
+| HY9 Đi Đánh Bạc Thôi | Chỉ tính tag Brainrot trong hiệu ứng liên quan tới tung đồng xu. |
+| HY16 Tiệm Băng Đĩa Random Play | Cho xem lá trên tay, tìm quái cùng sao khác tên, rồi xáo đúng lá đã cho xem. |
+| HY17 Ellen Joe Muốn Tan Ca | So tư thế quái đỡ đòn khi tính sát thương và theo dõi quái đã tấn công khi đến End Phase. |
+| HY21 Kiến Thức Kì Quái Đã Được Thêm Vào, HY29 Dr. Ratio: Đồ Ngốc | Xét loại các lá thật sự đã bị loại bỏ, chọn nơi nhận Tín chỉ và lọc ATK tương đối với cả sân HoYo. |
+| HY26 Ruan Mei | Tăng ATK lâu dài cho quái Synchro được gọi khi Ruan Mei có mặt hoặc được dùng làm nguyên liệu. |
+| HY-E1 Kafka, Thợ Săn Stellaron | Bắt buộc tấn công nếu có thể và giữ hiệu lực đến cuối lượt kế tiếp của đối thủ. |
+| HY-E3 Firefly, SAM | Hẹn trừ LP ở End Phase theo từng lần dùng hiệu ứng, kể cả khi lá nguồn đã rời sân. |
+| HY-E4 Ẩm Nguyệt | Theo dõi từng quái đã bị tấn công trong lượt để giới hạn mỗi mục tiêu một lần. |
+
+HY-E5 có dữ liệu hiệu ứng và công thức nguyên liệu theo bảng. Bộ riêng các lá HoYoverse hiện có thiếu tổ hợp đúng 6 sao với Bangboo và các quái `zzz` không phải Tuner.
