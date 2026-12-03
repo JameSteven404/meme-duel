@@ -1,4 +1,5 @@
 /** Hệ mở rộng của lượt 13b có bộ mẫu chơi được. */
 export const EXPANSION_DECKS_13B = [
   { id: 'vtuber', name: 'VTuber', tag: 'vtuber', supportTags: ['lat-keo'] },
+  { id: 'wrapped', name: 'Wrapped', tag: 'wrapped' },
 ];

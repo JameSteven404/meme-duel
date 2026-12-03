@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "the-adventurer",
+    "name": "The Adventurer",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 600,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được triệu hồi thường, thêm The Replayer từ bộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "the-replayer"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-deep-diver",
+    "name": "The Deep Diver",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 800,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, triệu hồi đặc biệt The Nomad từ mộ ở thế thủ. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "id": "the-nomad"
+              }
+            },
+            "position": "def",
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-devotee",
+    "name": "The Devotee",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1650,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, thêm 1 quái Ngọt từ mộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped",
+      "ngot"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "ngot",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-early-adopter",
+    "name": "The Early Adopter",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu bạn điều khiển một quái Wrapped, bạn có thể triệu hồi đặc biệt lá này từ tay ở thế thủ. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "tag": "wrapped",
+              "kind": "monster"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-enthusiast",
+    "name": "The Enthusiast",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1550,
+    "def": 1500,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 quái ngửa của bạn. Quái đó +700 ATK tới hết lượt. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 700,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-fan-clubber",
+    "name": "The Fan Clubber",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 800,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được triệu hồi thường, triệu hồi đặc biệt 1 quái Vocaloid từ 4 sao trở xuống từ tay ở thế thủ. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped",
+      "vocaloid"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "vocaloid",
+                "levelMax": 4
+              }
+            },
+            "position": "def",
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-jukeboxer",
+    "name": "The Jukeboxer",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 quái Wrapped trong mộ, trừ lá này. Thêm nó lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "wrapped",
+                "kind": "monster",
+                "notSelf": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-nomad",
+    "name": "The Nomad",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1250,
+    "def": 650,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu bạn không điều khiển quái và đối thủ điều khiển quái, bạn có thể triệu hồi đặc biệt lá này từ tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 1
+          },
+          "controlNone": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "the-replayer",
+    "name": "The Replayer",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, bốc 1 lá. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-specialist",
+    "name": "The Specialist",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1750,
+    "def": 1050,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được triệu hồi thường, chọn 1 quái ngửa trên sân và đổi thế chiến đấu của nó. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notMonsterType": "link"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-time-traveler",
+    "name": "The Time Traveler",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1100,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được triệu hồi thường, thêm 1 Bẫy Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "trap",
+                "tag": "wrapped"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-voyager",
+    "name": "The Voyager",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1400,
+    "def": 600,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "Nếu lá này được tháo làm nguyên liệu Xyz, chọn 1 lá trong mộ đối thủ và loại bỏ nó. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "detached",
+          "card": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "gy"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alchemist",
+    "name": "Alchemist",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Trộn 1 quái Wrapped từ mộ vào bộ làm chi phí. Thêm Collector từ bộ lên tay, rồi hồi 600 LP. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "collector"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "heal",
+            "amount": 600,
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ],
+        "cost": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "wrapped",
+                "kind": "monster"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "collector",
+    "name": "Collector",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 quái Wrapped từ bộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "wrapped",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cyclops",
+    "name": "Cyclops",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái ngửa của đối thủ. Vô hiệu hiệu ứng của nó và giảm 300 ATK tới hết lượt. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "turn"
+          },
+          {
+            "type": "changeStat",
+            "amount": -300,
+            "duration": "turn"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "side": "opponent"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "shapeshifter",
+    "name": "Shapeshifter",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái ngửa. Đổi thế chiến đấu của nó, rồi chọn 1 quái Wrapped của bạn khi giải quyết để tăng 1000 ATK tới hết lượt. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "changePosition"
+          },
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "side": "self",
+                "tag": "wrapped"
+              }
+            },
+            "duration": "turn",
+            "chooseOnResolve": true,
+            "requiresPreviousEvent": "positionChanged"
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "notMonsterType": "link"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mastermind",
+    "name": "Mastermind",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi đối thủ triệu hồi đặc biệt quái, chọn 1 quái trong lần triệu hồi đó và phá nó. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "destroy"
+          }
+        ],
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          },
+          "fromEventCards": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "vampire",
+    "name": "Vampire",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi quái đối thủ tuyên bố tấn công, vô hiệu đòn tấn công đó và gây 400 sát thương cho đối thủ. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "damage",
+            "amount": 400,
+            "requiresPreviousEvent": "attackNegated"
+          }
+        ],
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        }
+      }
+    ]
+  },
+  {
+    "id": "roboticist",
+    "name": "Roboticist",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái Wrapped trong mộ. Triệu hồi đặc biệt nó ở thế thủ, rồi hồi 400 LP. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "wrapped",
+                "kind": "monster"
+              }
+            },
+            "position": "def"
+          },
+          {
+            "type": "heal",
+            "amount": 400,
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cloud-state-society",
+    "name": "Cloud State Society",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Trong End Phase của bạn, nếu bạn điều khiển quái Xyz Wrapped, thêm 1 quái Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "timing": "if",
+        "optional": true,
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "wrapped",
+              "monsterType": "xyz"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "wrapped",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grit-collective",
+    "name": "Grit Collective",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2550,
+    "def": 2200,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn và phá 1 quái ngửa có ATK cao hơn lá này. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "atkAboveSource": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "wrapped"
+      }
+    }
+  },
+  {
+    "id": "club-serotonin",
+    "name": "Club Serotonin",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 3,
+    "atk": 1900,
+    "def": 1500,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "2 quái Wrapped 3 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu để bốc 1 lá. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "wrapped"
+      }
+    }
+  },
+  {
+    "id": "full-charge-crew",
+    "name": "Full Charge Crew",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2450,
+    "def": 2000,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Lá này +1000 ATK và gây sát thương xuyên thủ tới hết lượt. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "piercing",
+            "duration": "turn",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "wrapped"
+      }
+    }
+  },
+  {
+    "id": "cosmic-stereo-club",
+    "name": "Cosmic Stereo Club",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2100,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn 1 lá ngửa của đối thủ và trả về tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "wrapped"
+      }
+    }
+  },
+  {
+    "id": "soft-hearts-club",
+    "name": "Soft Hearts Club",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 3,
+    "atk": 1900,
+    "def": 1500,
+    "attribute": "wind",
+    "race": "Người nghe",
+    "text": "2 quái Wrapped 3 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Thêm 1 quái Wrapped từ mộ lên tay. Mỗi lượt một lần theo tên lá.",
+    "tags": [
+      "wrapped"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "wrapped",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "filter": {
+        "tag": "wrapped"
+      }
+    }
+  }
+]

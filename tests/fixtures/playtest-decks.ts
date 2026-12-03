@@ -1,17 +1,15 @@
 /// <reference types="vite/client" />
 import { parseCatalog, type CatCard } from '../../design/data/catalog-md';
-import type { CardDef, SpellSub, TrapSub } from '../../src/cards/schema';
+import type { CardDef } from '../../src/cards/schema';
 import { validateCard } from '../../src/cards/validate';
 import { nextRandom, shuffle } from '../../src/engine/rng';
 import type { DeckList, PlayerId } from '../../src/engine/types';
 import { isExtraDeckMonster } from '../../src/engine/zones';
 import { CARD_DB, DECKS } from '../../src/game/decks';
-import { WRAPPED_EFFECTS } from './wrapped-playtest';
 
 const docs = import.meta.glob<string>(['../../docs/card-list-v1.md', '../../docs/cards/expansion-*.md'], {
   query: '?raw', import: 'default', eager: true,
 });
-const wrappedFile = 'docs/cards/expansion-33.md';
 const catalog = parseCatalog(Object.entries(docs)
   .map(([path, md]) => ({
     file: path.slice(6),
@@ -35,24 +33,6 @@ const statCards = catalog.cards
   .filter(c => c.monsterType === 'normal' || c.monsterType === 'effect')
   .map(catalogMonster)
   .filter(c => validateCard(c).ok);
-const wrappedCards = catalog.cards.filter(c => c.file === wrappedFile).map((c): CardDef => {
-  const effects = WRAPPED_EFFECTS[c.code];
-  if (!effects) throw new Error(`Thiếu fixture Wrapped ${c.code}`);
-  const tags = ['wrapped'];
-  if (c.code === 'WR3') tags.push('ngot');
-  if (c.code === 'WR6') tags.push('vocaloid');
-  const base = { id: c.id, name: c.name, kind: c.kind, tags, effects };
-  if (c.kind !== 'monster') return { ...base, subtype: c.subtype as SpellSub | TrapSub };
-  if (c.monsterType === 'xyz')
-    return { ...base, monsterType: 'xyz', rank: c.rank, atk: c.atk, def: c.def, xyzMaterials: { count: 2, filter: { tag: 'wrapped' } } };
-  return { ...catalogMonster(c), ...base };
-});
-if (wrappedCards.length !== Object.keys(WRAPPED_EFFECTS).length) throw new Error('Thiếu lá trong bảng Wrapped');
-for (const c of wrappedCards) {
-  const result = validateCard(c);
-  if (!result.ok) throw new Error(`${c.id}: ${result.errors.join(', ')}`);
-}
-
 const extraLinks = ['thang-ngot', 'kagamine-rin'].map(id => {
   const c = statCards.find(c => c.id === id);
   if (!c) throw new Error(`Thiếu lá liên kết Wrapped ${id}`);
@@ -62,7 +42,7 @@ const live = Object.values(CARD_DB);
 const neutral = [...live, ...statCards.filter(c => !Object.hasOwn(CARD_DB, c.id))]
   .filter(c => c.tags.includes('trung-lap') && !isExtraDeckMonster(c));
 const copies = (cards: CardDef[]) => cards.flatMap(c => Array<string>(c.limit ?? 3).fill(c.id));
-const db = { ...Object.fromEntries(statCards.map(c => [c.id, c])), ...CARD_DB, ...Object.fromEntries(wrappedCards.map(c => [c.id, c])) };
+const db = { ...Object.fromEntries(statCards.map(c => [c.id, c])), ...CARD_DB };
 
 interface Profile {
   tag: string;
@@ -74,11 +54,11 @@ interface Profile {
 const tags = new Set([...catalog.systems.map(s => s.key), ...live.flatMap(c => c.tags)]);
 export const playtestProfiles: Profile[] = [...tags].sort().map(tag => {
   const real = live.filter(c => c.tags.includes(tag));
-  const cards = tag === 'wrapped' ? [...wrappedCards, ...extraLinks] : real.length ? real
+  const cards = tag === 'wrapped' ? [...real, ...extraLinks.filter(c => !real.some(r => r.id === c.id))] : real.length ? real
     : statCards.filter(c => c.tags.includes(tag) && !Object.hasOwn(CARD_DB, c.id));
   const main = cards.filter(c => !isExtraDeckMonster(c));
   if (!main.length) throw new Error(`Không có quái Main Deck dùng thử cho hệ ${tag}`);
-  return { tag, main, extra: cards.filter(isExtraDeckMonster), engineEffects: tag === 'wrapped' || real.length > 0 };
+  return { tag, main, extra: cards.filter(isExtraDeckMonster), engineEffects: real.length > 0 };
 });
 
 // Tăng tần suất các bộ có hiệu ứng và Extra Deck. Những hệ chỉ có chữ vẫn có bộ thử riêng.

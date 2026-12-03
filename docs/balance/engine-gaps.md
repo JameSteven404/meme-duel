@@ -237,3 +237,7 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 | VT16 Graduation | Sự kiện về Extra Deck ngửa và lọc lá khác tên lá vừa rời sân. |
 | VT18 Neuro-sama, VT20 Con Rùa Lập Trình | Tự vô hiệu hiệu ứng gây sát thương đầu tiên mỗi lượt, sau đó mới đưa lá hồi sinh đích danh Neuro-sama vào bộ bài. |
 | VT22 Unicorn | Cần làm rõ cửa sổ vô hiệu Dung hợp. Triệu hồi do Phép Dung hợp giải quyết không có cửa sổ chèn Bẫy vào giữa hiệu ứng. |
+
+### 33 · Wrapped (25/25 lá)
+
+Đã đưa cả năm quái Xyz và 20 lá Main Deck vào kho game. Playtest lấy hiệu ứng Wrapped từ `CARD_DB`. Có test tháo The Deep Diver để hồi sinh The Nomad và kiểm tra các mức 600 LP, 1000 ATK đã duyệt.
