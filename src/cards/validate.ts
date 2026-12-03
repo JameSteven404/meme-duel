@@ -1,6 +1,7 @@
 import type {
   ActionDef, ActionType, CardDef, CardKind, EffectType, GameEventType, LinkArrow, MaterialFor, MonsterType, SpellSub, StaticDef, TargetSpec, TrapSub, Zone,
 } from './schema';
+import { ELEMENTS, ELEMENT_REACTIONS } from './schema';
 
 // Record<Union, 1> bắt tsc báo lỗi nếu danh sách runtime lệch khỏi type trong schema.ts.
 const KINDS: Record<CardKind, 1> = { monster: 1, spell: 1, trap: 1 };
@@ -10,6 +11,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  elementReacted: 1,
   trapResolved: 1, effectNegated: 1,
   revived: 1,
   counterSpent: 1,
@@ -25,6 +27,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  reorderTop: 1, markElement: 1, setElement: 1, doubleNextBattleDamage: 1,
   gank: 1, gainAttack: 1, equipMonster: 1,
   loseLP: 1,
   blockTraps: 1, scheduleRevival: 1,
@@ -38,6 +41,8 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  cannotApplyElementMark: 1, alsoCrystallize: 1, cannotBeDestroyedOncePerTurn: 1,
+  preventOwnLpCosts: 1, unaffectedByOpponentEquips: 1, freezeKeepsHydroMark: 1,
   limitOpponentAttacksToTwo: 1,
   cannotBeTargetedByContinuous: 1, ignorePlayerCounterInterest: 1,
   canAttackDirectly: 1, unaffectedByContinuousSpells: 1,
@@ -54,7 +59,7 @@ const STATICS: Record<StaticDef, 1> = {
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, playerCounters: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, playerCounters: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1, eventAmount: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -166,6 +171,15 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   }
   if (c.cannotBeLinkMaterial !== undefined && (c.kind !== 'monster' || c.cannotBeLinkMaterial !== true))
     err('cannotBeLinkMaterial', 'chỉ nhận true trên quái');
+  if (c.element !== undefined && (c.kind !== 'monster' || !ELEMENTS.includes(c.element as never)))
+    err('element', 'cần một nguyên tố hợp lệ trên quái');
+  if (c.normalSummonLpInsteadOfTribute !== undefined && (c.kind !== 'monster' || !isStat(c.normalSummonLpInsteadOfTribute)
+    || c.normalSummonLpInsteadOfTribute === 0)) err('normalSummonLpInsteadOfTribute', 'cần chi phí LP nguyên dương trên quái');
+  if (c.xyzLevel !== undefined) {
+    if (c.kind !== 'monster' || !isObj(c.xyzLevel) || !isStat(c.xyzLevel.value) || c.xyzLevel.value === 0)
+      err('xyzLevel', 'cần cấp thay thế nguyên dương trên quái');
+    else if (c.xyzLevel.filter !== undefined) checkFilter(c.xyzLevel.filter, 'xyzLevel.filter', err);
+  }
   if (c.tributeSummonFor !== undefined) checkFilter(c.tributeSummonFor, 'tributeSummonFor', err);
   for (const k of ['noDirectAttackByDefault', 'equipReturnsToHand'] as const)
     if (c[k] !== undefined && (c[k] !== true || c.kind !== 'monster')) err(k, 'chỉ nhận true trên quái');
@@ -288,6 +302,9 @@ function checkEffect(e: unknown, p: string, err: Err) {
     err(`${p}.playerUseGroup`, 'chỉ nhận true khi có nhóm oncePerTurn');
   if (e.faceDownOnly !== undefined && (e.faceDownOnly !== true || e.type !== 'quick'))
     err(`${p}.faceDownOnly`, 'chỉ nhận true cho quick');
+  if (e.suppliesElementMark !== undefined && (!ELEMENTS.includes(e.suppliesElementMark as never) || e.type !== 'continuous'
+    || !isObj(e.target) || e.target.filter === undefined))
+    err(`${p}.suppliesElementMark`, 'cần Dấu hợp lệ và bộ lọc cho hiệu ứng liên tục');
   if (e.oncePerDuel !== undefined && e.oncePerDuel !== true) err(`${p}.oncePerDuel`, 'phải là true');
   for (const k of ['optional', 'checkAlways'] as const)
     if (e[k] !== undefined && typeof e[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
@@ -304,6 +321,9 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.activation !== undefined && w.activation !== 'card' && w.activation !== 'effect') err(`${p}.when.activation`, 'chỉ nhận card hoặc effect');
       if (w.asCost !== undefined && w.asCost !== true) err(`${p}.when.asCost`, 'phải là true');
+      if (w.reactions !== undefined && (w.event !== 'elementReacted' || !Array.isArray(w.reactions)
+        || !w.reactions.length || !w.reactions.every(r => ELEMENT_REACTIONS.includes(r))))
+        err(`${p}.when.reactions`, 'cần danh sách phản ứng cho elementReacted');
       if (w.tokenDestroyed !== undefined && (w.tokenDestroyed !== true || !['destroyed', 'destroyedByBattle'].includes(String(w.event))))
         err(`${p}.when.tokenDestroyed`, 'chỉ nhận true cho sự kiện phá');
       if (w.direct !== undefined && (w.direct !== true || (w.event !== 'attackDeclared' && w.event !== 'battleDamage')))
@@ -391,6 +411,20 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
     if (x.faceDown !== undefined && (x.faceDown !== true || x.type !== 'changePosition' || x.position === 'atk'))
       err(`${q}.faceDown`, 'chỉ nhận true khi đổi sang thế thủ úp');
+    if (x.type === 'reorderTop' && (!isStat(x.count) || x.count === 0))
+      err(`${q}.count`, 'cần số lá nguyên dương để xếp lại');
+    if (x.topDuplicateHost !== undefined) {
+      if (x.type !== 'sortTopCard') err(`${q}.topDuplicateHost`, 'chỉ dùng với sortTopCard');
+      checkFilter(x.topDuplicateHost, `${q}.topDuplicateHost`, err);
+    }
+    if ((x.type === 'setElement' || x.element !== undefined) && (!['markElement', 'setElement'].includes(String(x.type))
+      || !ELEMENTS.includes(x.element as never))) err(`${q}.element`, 'cần nguyên tố hợp lệ');
+    if (x.keepElementMark !== undefined && (x.keepElementMark !== true || x.type !== 'markElement'))
+      err(`${q}.keepElementMark`, 'chỉ nhận true khi xử lý Dấu');
+    if (x.forceElementReaction !== undefined && (x.type !== 'markElement' || !ELEMENT_REACTIONS.includes(x.forceElementReaction as never)))
+      err(`${q}.forceElementReaction`, 'cần phản ứng hợp lệ');
+    if (x.excludeChosen !== undefined && (x.excludeChosen !== true || !isObj(x.target) || x.target.select !== 'all'))
+      err(`${q}.excludeChosen`, 'chỉ nhận true khi áp lên nhóm lá');
     if (x.static !== undefined && !inSet(STATICS, x.static)) err(`${q}.static`, `static lạ: ${String(x.static)}`);
     if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
@@ -525,6 +559,8 @@ function checkActions(list: unknown, p: string, err: Err) {
         if (t.cannotBeLinkMaterial !== undefined && t.cannotBeLinkMaterial !== true) err(`${q}.token.cannotBeLinkMaterial`, 'phải là true');
         if (t.noDirectAttackByDefault !== undefined && t.noDirectAttackByDefault !== true) err(`${q}.token.noDirectAttackByDefault`, 'phải là true');
         if (t.tributeSummonFor !== undefined) checkFilter(t.tributeSummonFor, `${q}.token.tributeSummonFor`, err);
+        if (t.leavesFieldDamage !== undefined && !isStat(t.leavesFieldDamage))
+          err(`${q}.token.leavesFieldDamage`, 'cần sát thương nguyên không âm');
         for (const k of ['attribute', 'race'] as const)
           if (t[k] !== undefined && typeof t[k] !== 'string') err(`${q}.token.${k}`, 'phải là chuỗi');
         if (t.effects !== undefined) {
@@ -572,6 +608,8 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.elementMark !== undefined && typeof f.elementMark !== 'boolean' && !ELEMENTS.includes(f.elementMark as never))
+    err(`${p}.elementMark`, 'cần một Dấu hoặc boolean');
   if (f.exceptAttackTarget !== undefined && f.exceptAttackTarget !== true) err(`${p}.exceptAttackTarget`, 'phải là true');
   if (f.limitAtLeast !== undefined && !isStat(f.limitAtLeast)) err(`${p}.limitAtLeast`, 'phải là số nguyên ≥ 0');
   if (f.columnsFromSource !== undefined && !isStat(f.columnsFromSource)) err(`${p}.columnsFromSource`, 'phải là số nguyên ≥ 0');

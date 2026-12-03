@@ -1,4 +1,5 @@
 import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
+import { elementMarkOf, elementOf } from '../elements';
 import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { levelOf } from '../overlay';
@@ -7,8 +8,14 @@ import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
-export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
-  defOf(s, uid).tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag);
+export function hasTag(s: GameState, uid: number, tag: string): boolean {
+  const def = defOf(s, uid);
+  if (def.element === tag || s.cards[uid].elementOverride) {
+    if (elementOf(s, uid) === tag) return true;
+    if (def.element === tag) return false;
+  }
+  return def.tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag);
+}
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
 export const kindOf = (s: GameState, uid: number): CardKind =>
@@ -69,6 +76,10 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
+  if (f.elementMark !== undefined) {
+    const mark = elementMarkOf(s, uid);
+    if (typeof f.elementMark === 'boolean' ? !!mark !== f.elementMark : mark !== f.elementMark) return false;
+  }
   if (f.race !== undefined && d.race !== f.race) return false;
   const lv = levelOf(d); // quái Xyz/Link không có sao: không khớp điều kiện theo sao
   if (f.levelMin !== undefined && !(lv !== null && lv >= f.levelMin)) return false;

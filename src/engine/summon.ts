@@ -1,10 +1,10 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
-import { hasStatic } from './continuous';
+import { canPayLp, hasStatic } from './continuous';
 import { evalCondition } from './effects/condition';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
-import { eventOrigin, moveCard, openMmz } from './zones';
+import { eventOrigin, moveCard, openMmz, setPlayerLp } from './zones';
 
 export function tributesNeeded(level: number): 0 | 1 | 2 {
   return level >= 7 ? 2 : level >= 5 ? 1 : 0;
@@ -24,6 +24,8 @@ export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: 
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
   const alternative = defOf(s, uid).noTributeWhen;
   if (!set && !tributes.length && alternative && evalCondition(s, p, alternative, uid)) return true;
+  const paidSummon = defOf(s, uid).normalSummonLpInsteadOfTribute;
+  if (!set && !tributes.length && paidSummon !== undefined && canPayLp(s, p, paidSummon)) return true;
   const required = tributeRequirement(s, uid);
   if (tributes.length === required) return true;
   if (required !== 2 || tributes.length !== 1) return false;
@@ -76,6 +78,11 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   // Normal Summon chỉ vào MMZ không bị khoá: vật tế ở EMZ không làm trống ô MMZ nào.
   if (!openMmz(s, p, tributes).length) fail('Không còn ô quái trống.');
 
+  if (!set && !tributes.length && tributeRequirement(s, uid) && def.normalSummonLpInsteadOfTribute !== undefined
+    && !(def.noTributeWhen && evalCondition(s, p, def.noTributeWhen, uid))) {
+    setPlayerLp(s, p, pl.lp - def.normalSummonLpInsteadOfTribute);
+    s.log.push(`Người chơi ${p + 1} trả ${def.normalSummonLpInsteadOfTribute} LP để triệu hồi thường.`);
+  }
   const events = tributes.flatMap(t => {
     const from = s.cards[t].zone;
     const moved = moveCard(s, t, 'gy');
@@ -170,6 +177,7 @@ export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
   if (c.faceUp) fail('Quái này đang ngửa.');
   if (c.setTurn === null || c.setTurn >= s.turn) fail('Quái úp trong lượt này chưa lật được.');
   if (c.positionChangedTurn === s.turn) fail('Quái này đã đổi thế trong lượt.');
+  if (hasStatic(s, uid, 'cannotChangePosition')) fail('Quái này không thể đổi thế.');
   Object.assign(c, { faceUp: true, position: 'atk', positionChangedTurn: s.turn, summonedTurn: s.turn });
   s.log.push(`Người chơi ${p + 1} Triệu hồi lật ${name(s, uid)}.`);
   return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: c.zone }, { type: 'summoned', player: p, card: uid, from: c.zone }]);

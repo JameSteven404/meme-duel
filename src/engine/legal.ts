@@ -32,6 +32,9 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   if (pr) {
     if (pr.player !== p) return [];
     if (pr.kind === 'priority') return [{ type: 'pass' }, ...activations(s, p)];
+    // isLegal nhận mọi hoán vị. Bot có thể giữ nguyên thứ tự các lá vừa xem.
+    if ((pr.context as { deckOrder?: true } | undefined)?.deckOrder)
+      return [{ type: 'respond', promptId: pr.id, choice: [...pr.options] }];
     // shortcut: cắt 50 tổ hợp, bot ở kế hoạch 5 cần duyệt đủ
     const sets = materialSets(pr);
     if (sets) return sets.slice(0, MAX_COMBOS).map(choice => ({ type: 'respond', promptId: pr.id, choice }));
@@ -58,7 +61,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
       const n = tributeRequirement(s, u);
-      const allowEmpty = def.normalSetWithoutTribute || (def.noTributeWhen && validTributes(s, p, u, [], false));
+      const allowEmpty = def.normalSetWithoutTribute || ((def.noTributeWhen || def.normalSummonLpInsteadOfTribute)
+        && validTributes(s, p, u, [], false));
       const min = allowEmpty ? 0 : n === 2 ? 1 : n;
       for (let size = min; size <= n; size++) for (const tributes of combos(field, size, Infinity)) {
         if (!openMmz(s, p, tributes).length) continue;
@@ -76,7 +80,9 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       const c = s.cards[u];
       if (canGeminiSummon(s, p, u)) out.push({ type: 'normalSummon', uid: u, tributes: [] });
       if (c.positionChangedTurn === s.turn) continue;
-      if (!c.faceUp) { if (c.setTurn !== null && c.setTurn < s.turn) out.push({ type: 'flipSummon', uid: u }); }
+      if (!c.faceUp) {
+        if (c.setTurn !== null && c.setTurn < s.turn && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'flipSummon', uid: u });
+      }
       else if (c.summonedTurn !== s.turn && c.attacksThisTurn === 0 && defOf(s, u).monsterType !== 'link'
         && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'changePosition', uid: u });
     }

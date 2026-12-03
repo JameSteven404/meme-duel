@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { hasStatic } from './continuous';
+import { canPayLp, hasStatic } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
@@ -37,6 +37,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.asCost && e.reason !== 'cost') return false;
+  if (w.reactions && (!e.reaction || !w.reactions.includes(e.reaction))) return false;
   if (w.tokenDestroyed && !e.tokenDestroyed) return false;
   if (w.direct && s.attack?.target !== null) return false;
   if (w.counter && w.counter !== e.counter) return false;
@@ -119,6 +120,8 @@ function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], e
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
+  if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && evalCondition(s, p, a.condition, uid)
+    && !canPayLp(s, p, a.amount))) return [];
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
   if (cost && countOptions(s, pool(s, p, uid, cost, false, undefined, true), cost.distinctNames) < minTargets(cost)) return [];
@@ -134,7 +137,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
-    if (first?.type === 'sortTopCard' && !first.condition && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;
+    if (first && ['sortTopCard', 'reorderTop'].includes(first.type) && !first.condition
+      && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;
     if (acts.some(a => a.type === 'setLive' && a.live && s.players[p].geminiLockedTurn === s.turn)) return false;
     if (first?.chooseOnResolve && first.target && !first.condition) {
       const available = resolutionOptions(s, p, uid, first, eventCards)
@@ -194,7 +198,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if ((c.zone === 'mmz' || c.zone === 'emz')
       && (c.faceUp === !!eff.faceDownOnly || isNegated(s, uid) || hasStatic(s, uid, 'cannotActivateEffects'))) return false;
   } else if (eff.type === 'ignition' || eff.type === 'quick') {
-    if ((c.zone !== 'field' && c.zone !== 'stz') || !c.faceUp || isNegated(s, uid)) return false;
+    const from = eff.from === undefined ? ['field', 'stz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
+    if (!from.includes(c.zone) || (['field', 'stz'].includes(c.zone) && (!c.faceUp || isNegated(s, uid)))) return false;
   } else {
     if (eff.type !== 'activate') return false;
     if (c.zone === 'hand') {
@@ -213,9 +218,6 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (eff.when && !event) return false;
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
-  // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
-  if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp
-    && evalCondition(s, p, a.condition, uid))) return false;
   if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
   return modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
 }
@@ -250,7 +252,8 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
     ...(events.some(e => e.type === 'sentToGrave' && e.card === uid) && { sentSourceAsCost: true }),
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
-    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host, costPending });
+    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host,
+    eventAmount: event?.amount, costPending });
   continueActivation(s);
   return events;
 }

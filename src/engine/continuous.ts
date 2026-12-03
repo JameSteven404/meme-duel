@@ -3,7 +3,7 @@ import { evalAmount } from './effects/amount';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated, kindOf, matches } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
-import type { GameState } from './types';
+import type { GameState, PlayerId } from './types';
 
 const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
 
@@ -93,7 +93,14 @@ export function isUnaffected(s: GameState, uid: number, byUid: number): boolean 
   if (!by || !s.cards[uid] || uid === byUid) return false;
   const kind = kindOf(s, byUid);
   return (kind === 'trap' && hasStatic(s, uid, 'unaffectedByTraps'))
+    || (kind === 'spell' && (defOf(s, byUid).subtype === 'equip' || by.equippedTo !== null)
+      && by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponentEquips'))
     || (kind === 'spell' && defOf(s, byUid).subtype === 'continuous' && hasStatic(s, uid, 'unaffectedByContinuousSpells'))
     || (kind === 'monster' && hasStatic(s, uid, 'unaffectedByOtherMonsters'))
     || (by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponent'));
+}
+
+export function canPayLp(s: GameState, p: PlayerId, amount: number): boolean {
+  return amount <= s.players[p].lp && !Object.values(s.cards).some(c => c.controller === p && c.faceUp
+    && ON_FIELD.includes(c.zone) && hasStatic(s, c.uid, 'preventOwnLpCosts'));
 }

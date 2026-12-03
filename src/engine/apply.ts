@@ -3,6 +3,7 @@ import { battleTick, declareAttack, respondReplay } from './battle';
 import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
+import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase } from './phases';
 import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
@@ -147,8 +148,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       link.targets = choice;
       link.targetSeqs = seqsOf(s, choice);
       link.targetsChosen = true;
+      const element = elementOf(s, link.uid);
+      const events = element ? choice.flatMap(uid => applyElement(s, link.uid, uid, element)) : [];
       continueActivation(s);
-      return [];
+      return events;
     }
     case 'replay':
       return respondReplay(s, choice[0]);

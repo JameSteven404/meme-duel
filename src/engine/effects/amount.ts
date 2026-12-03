@@ -13,6 +13,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
   const pl = s.players[side];
   let n: number;
   switch (a.per) {
+    case 'eventAmount': n = ctx.eventAmount ?? 0; break;
     case 'cardsInHand': n = pl.hand.length; break;
     case 'monstersOnMyField': n = monstersOf(s, side).length; break;
     case 'cardsInMyGY': n = pl.gy.length; break;

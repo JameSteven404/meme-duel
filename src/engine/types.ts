@@ -1,4 +1,4 @@
-import type { CardDef, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
+import type { CardDef, Element, ElementReaction, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -17,6 +17,10 @@ export interface CardInst {
   controlledByEffect?: string;
   controlEffectPlayer?: PlayerId;
   destructionCounterTurn?: number;
+  destructionShield?: true;
+  destructionPreventedTurn?: number;
+  elementMark?: Element;
+  elementOverride?: { element: Element; untilTurn: number | null };
   geminiLive?: true;
   gankedTurn?: number;
   bonusAttacks?: { turn: number; count: number };
@@ -56,6 +60,8 @@ export interface PlayerState {
   resolvedTrapTags?: string[];
   battleDeclarations?: number;
   battleKills?: Record<string, number>;
+  doubleBattleDamageTurn?: number;
+  burningEnds?: number[];
   playerCounters?: Record<string, { count: number; endLpPerCounter?: number }>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
@@ -64,6 +70,7 @@ export interface PlayerState {
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   source?: number;
+  reaction?: ElementReaction;
   battleOpponent?: number;
   tokenDestroyed?: true;
   counter?: string;
@@ -90,7 +97,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
-  negated: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; mode?: number;
+  negated: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
@@ -104,7 +111,7 @@ export type Prompt = {
     | 'pendulumMonster';
   options: number[]; min: number; max: number; context?: unknown;
 };
-export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number;
+export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number;
   /** Đã trả lời "có" ở prompt optionalTrigger / đã được xếp thứ tự ở prompt triggerOrder. */
   accepted?: boolean; ordered?: boolean }
 
@@ -119,6 +126,9 @@ export interface GameState {
   attack: {
     attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean;
     endPhase?: true;
+    vaporized?: true;
+    forcedDoubleDamage?: true;
+    overloaded?: { uid: number; seq: number };
     destroyed?: { uid: number; seq: number }[];
   } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];

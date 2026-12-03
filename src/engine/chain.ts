@@ -98,7 +98,8 @@ export function resolveChain(s: GameState): GameEvent[] {
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
     else if (!equipFailed && !sourceLeft) {
       const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
-        eventCard: link.eventCard, eventCards: link.eventCards, eventHost: link.eventHost, chainIndex: i, roll: r.roll };
+        eventCard: link.eventCard, eventCards: link.eventCards, eventHost: link.eventHost, eventAmount: link.eventAmount,
+        chainIndex: i, roll: r.roll };
       const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
       for (; r.action < actions.length; r.action++) {
         const a = actions[r.action];

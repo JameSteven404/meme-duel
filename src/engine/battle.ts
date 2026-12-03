@@ -1,8 +1,10 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { currentAtk, currentDef, hasStatic } from './continuous';
+import { runAction } from './effects/actions';
 import { replaceDestruction } from './effects/counters';
 import { defOf, hasTag } from './effects/filter';
+import { announceVaporize, applyElement, elementOf } from './elements';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard, setPlayerLp } from './zones';
 
@@ -60,10 +62,19 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   c.attacksThisTurn++;
   s.players[p].battleDeclarations = (s.players[p].battleDeclarations ?? 0) + 1;
   s.attack = { attacker, target, defenders: monsters(s, opp).length };
+  if (s.players[p].doubleBattleDamageTurn === s.turn) {
+    s.attack.forcedDoubleDamage = true;
+    delete s.players[p].doubleBattleDamageTurn;
+  }
   s.log.push(target === null
     ? `${name(s, attacker)} tấn công trực tiếp Người chơi ${opp + 1}.`
     : `${name(s, attacker)} tấn công ${s.cards[target].faceUp ? name(s, target) : 'một quái úp'}.`);
-  return [{ type: 'attackDeclared', player: p, card: attacker, stepStart: true }, { type: 'attackTargeted', player: opp, card: target ?? undefined }];
+  const element = elementOf(s, attacker);
+  const reactions = element && target !== null ? applyElement(s, attacker, target, element) : [];
+  if (s.attack.forcedDoubleDamage && !reactions.some(e => e.reaction === 'vaporize'))
+    reactions.push(...announceVaporize(s, attacker));
+  return [{ type: 'attackDeclared', player: p, card: attacker, stepStart: true },
+    { type: 'attackTargeted', player: opp, card: target ?? undefined }, ...reactions];
 }
 
 /**
@@ -130,6 +141,12 @@ function advanceBattle(s: GameState): GameEvent[] {
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveCard(s, uid, 'gy'));
     }
+    const overload = at.overloaded;
+    const target = overload && s.cards[overload.uid];
+    if (overload && target?.moveSeq === overload.seq && s.cards[at.attacker]) {
+      events.push(...runAction(s, { source: at.attacker, controller: tp, targets: [overload.uid], targetSeqs: [overload.seq] },
+        { type: 'destroy' }));
+    }
     if (events.length) events[0] = { ...events[0], stepStart: true };
     return events;
   }
@@ -183,7 +200,12 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
     endAttack(s);
     return [];
   }
-  at.target = choice === REPLAY_DIRECT ? null : choice;
+  const target = choice === REPLAY_DIRECT ? null : choice;
+  if (at.target !== target) {
+    delete at.vaporized;
+    delete at.overloaded;
+  }
+  at.target = target;
   at.replay = true;
   at.defenders = monsters(s, (1 - s.turnPlayer) as PlayerId).length;
   s.log.push(at.target === null ? `${name(s, at.attacker)} chuyển sang tấn công trực tiếp.` : `${name(s, at.attacker)} chuyển sang tấn công ${name(s, at.target)}.`);
@@ -205,6 +227,7 @@ function battleDamage(s: GameState, p: PlayerId, n: number, source: number): Gam
     if (defOf(s, attacker).id === defOf(s, target).id
       && [attacker, target].some(u => hasStatic(s, u, 'noBattleDamageAgainstSameName'))) return [];
   }
+  if (s.attack?.vaporized || s.attack?.forcedDoubleDamage) n *= 2;
   setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
   s.players[s.cards[source].controller].lastBattleDamageDealtTurn = s.turn;
   s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);

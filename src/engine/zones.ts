@@ -131,12 +131,23 @@ export function moveCard(
     delete c.controlledByEffect;
     delete c.controlEffectPlayer;
     delete c.destructionCounterTurn;
+    delete c.destructionShield;
+    delete c.destructionPreventedTurn;
+    delete c.elementMark;
+    delete c.elementOverride;
     delete c.ritualSummonedTurn;
     delete c.normalUntilTurn;
     delete c.gankedTurn;
     delete c.bonusAttacks;
     delete c.cappedDamage;
-    if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
+    if (c.token) {
+      if (def.leavesFieldDamage) {
+        setPlayerLp(s, c.owner, Math.max(0, s.players[c.owner].lp - def.leavesFieldDamage));
+        events.push({ type: 'effectDamage', player: c.owner, amount: def.leavesFieldDamage });
+      }
+      delete s.cards[uid];
+      return events;
+    }
   }
   if (isField(to)) {
     const p = opts.controller ?? c.controller;

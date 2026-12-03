@@ -8,6 +8,8 @@ export type PlayerView = Omit<GameState, 'db' | 'rng' | 'seed' | 'cards'> & { ca
 export function viewFor(s: GameState, p: PlayerId): PlayerView {
   const { db: _db, rng: _rng, seed: _seed, cards, ...rest } = s;
   const out: PlayerView = { ...structuredClone(rest), cards: {} };
+  if (out.prompt && out.prompt.player !== p && (out.prompt.context as { deckOrder?: true } | undefined)?.deckOrder)
+    out.prompt.options = [];
   for (const c of Object.values(cards)) {
     // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.

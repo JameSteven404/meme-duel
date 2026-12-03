@@ -19,6 +19,13 @@ function codeOf(s: GameState, uid: number): number {
     : zoneCode({ zone: 'mmz', index: s.players[c.controller].mmz.indexOf(uid) });
 }
 
+function hasXyzLevel(s: GameState, p: PlayerId, uid: number, host: number): boolean {
+  const card = defOf(s, uid);
+  const rank = defOf(s, host).rank;
+  const substitute = card.xyzLevel;
+  return levelOf(card) === rank || (!!substitute && substitute.value === rank && matches(s, p, host, substitute.filter ?? {}, uid));
+}
+
 /**
  * Mỗi quái Xyz trong Extra Deck của p cùng các tổ hợp nguyên liệu.
  * xyz: quái ngửa không phải token, có sao bằng rank, khớp filter; tổng giá trị nằm trong count..max, mặc định đúng count.
@@ -32,7 +39,7 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     if (def.monsterType !== 'xyz' || !def.rank || !xm) return [];
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
     if (!xm.onlyAlt && xm.count !== undefined) {
-      const pool = field.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank && matches(s, p, u, xm.filter ?? {}));
+      const pool = field.filter(u => !s.cards[u].token && hasXyzLevel(s, p, u, monster) && matches(s, p, u, xm.filter ?? {}));
       const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
       const min = xm.count, max = xm.max ?? min;
       const sets: number[][] = [];
@@ -82,7 +89,7 @@ export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, sou
       return [{ monster, materials: [onTop!.uid] }];
     }
     if (def.xyzMaterials?.onlyAlt) return [];
-    const materials = s.players[p].hand.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank
+    const materials = s.players[p].hand.filter(u => !s.cards[u].token && hasXyzLevel(s, p, u, monster)
       && matches(s, p, u, spec.materialFilter ?? {}, monster) && matches(s, p, u, def.xyzMaterials?.filter ?? {}, monster));
     return materials.length >= 2 ? [{ monster, materials }] : [];
   });

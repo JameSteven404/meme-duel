@@ -1,4 +1,5 @@
 import type { ActionDef, TargetSpec } from '../../cards/schema';
+import { hasStatic } from '../continuous';
 import type { CardInst, GameState, PlayerId } from '../types';
 import { defOf, isNegated, matches } from './filter';
 
@@ -51,6 +52,14 @@ export function removeCounters(s: GameState, p: PlayerId, source: number, action
 
 export function replaceDestruction(s: GameState, uid: number): boolean {
   const c = s.cards[uid];
+  if (c.destructionShield) {
+    delete c.destructionShield;
+    return true;
+  }
+  if (c.destructionPreventedTurn !== s.turn && hasStatic(s, uid, 'cannotBeDestroyedOncePerTurn')) {
+    c.destructionPreventedTurn = s.turn;
+    return true;
+  }
   const rule = defOf(s, uid).destructionCounter;
   if (!rule || !isHolder(c) || isNegated(s, uid)) return false;
   if (rule.oncePerTurn && c.destructionCounterTurn === s.turn) return false;

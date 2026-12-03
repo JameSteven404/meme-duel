@@ -1,5 +1,6 @@
 import type { GameEvent, GameState, Phase } from './types';
 import { hasStatic } from './continuous';
+import { applyEndPhaseBurns } from './elements';
 import { returnDueBanished } from './temporaryBanish';
 import { drawCards, monstersOf, moveCard, openMmz, setPlayerLp } from './zones';
 
@@ -50,6 +51,7 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
     const pl = s.players[tp];
+    applyEndPhaseBurns(s);
     const loss = Object.values(pl.playerCounters ?? {}).reduce((sum, rule) => sum + rule.count * (rule.endLpPerCounter ?? 0), 0);
     if (loss && !monstersOf(s, tp).some(u => hasStatic(s, u, 'ignorePlayerCounterInterest'))) {
       setPlayerLp(s, tp, Math.max(0, pl.lp - loss));

@@ -8,6 +8,11 @@ export type CardKind = 'monster' | 'spell' | 'trap';
 export type SpellSub = 'normal' | 'continuous' | 'equip' | 'field' | 'quickplay' | 'ritual';
 export type TrapSub = 'normal' | 'continuous' | 'counter';
 export type MonsterType = 'normal' | 'effect' | 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
+export const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const;
+export type Element = typeof ELEMENTS[number];
+export const ELEMENT_REACTIONS = ['vaporize', 'melt', 'overload', 'superconduct', 'freeze',
+  'electro-charged', 'burning', 'bloom', 'quicken', 'swirl', 'crystallize'] as const;
+export type ElementReaction = typeof ELEMENT_REACTIONS[number];
 /** Hướng mũi tên Link nhìn từ phía người điều khiển. */
 export type LinkArrow = 'topLeft' | 'top' | 'topRight' | 'left' | 'right' | 'bottomLeft' | 'bottom' | 'bottomRight';
 
@@ -20,6 +25,10 @@ export interface CardDef {
   alwaysLive?: true;
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
+  normalSummonLpInsteadOfTribute?: number;
+  element?: Element;
+  /** Token gây sát thương cho chủ nó khi rời sân. */
+  leavesFieldDamage?: number;
   counterCaps?: Record<string, number>;
   /** Mỗi người chỉ được điều khiển một lá ngửa trong nhóm này. */
   faceUpGroup?: string;
@@ -29,6 +38,7 @@ export interface CardDef {
   aliases?: string[];
   baseAtkWhen?: { value: number; condition: Condition };
   synchroLevels?: { values: number[]; filter?: Filter };
+  xyzLevel?: { value: number; filter?: Filter };
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
@@ -120,6 +130,8 @@ export interface EffectDef {
   useGroup?: string;
   playerUseGroup?: true;
   faceDownOnly?: true;
+  /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
+  suppliesElementMark?: Element;
   oncePerDuel?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
@@ -131,6 +143,7 @@ export interface EffectDef {
 // summoning: cửa sổ "đang triệu hồi" trước khi triệu hồi thành công; chỉ Tốc độ 3 được phản ứng,
 // vô hiệu ở đây thì quái không lên sân và hiệu ứng "khi được triệu hồi" của nó không xảy ra.
 export type GameEventType =
+  | 'elementReacted'
   | 'controlChanged'
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
@@ -149,6 +162,7 @@ export interface EventPattern {
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
   source?: Filter;
+  reactions?: ElementReaction[];
   activation?: 'card' | 'effect';
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
@@ -187,6 +201,7 @@ export interface Filter {
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
   attribute?: string;
+  elementMark?: Element | boolean;
   race?: string;
   levelMin?: number;
   levelMax?: number;
@@ -240,7 +255,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend' | 'eventAmount';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -263,6 +278,7 @@ export type ActionType =
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   | 'sortTopCard' | 'putOnTop' | 'clearCounters' | 'flipUp' | 'placeFaceUpExtra'
+  | 'reorderTop' | 'markElement' | 'setElement' | 'doubleNextBattleDamage'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -283,9 +299,14 @@ export type ActionDef = {
   faceDown?: true;
   token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
-    tributeSummonFor?: Filter; noDirectAttackByDefault?: true };
+    tributeSummonFor?: Filter; noDirectAttackByDefault?: true; leavesFieldDamage?: number };
   topFilter?: Filter;
   topMatch?: TopCardResult;
+  /** Khớp tên nguyên liệu của Xyz để gắn lá đỉnh vào Xyz đó thay cho topMatch. */
+  topDuplicateHost?: Filter;
+  element?: Element;
+  keepElementMark?: true;
+  forceElementReaction?: ElementReaction;
   /** putOnTop: công khai lá đã chọn, xáo bộ, rồi đặt lá đó lên đỉnh. */
   revealAndShuffle?: true;
   topMiss?: TopCardResult;
@@ -336,6 +357,8 @@ export type ActionDef = {
   requiresTarget?: { select: 'chosen' | 'eventCard'; filter: Filter };
   /** Chỉ xử lý nếu vẫn còn đúng lá được chọn lúc kích hoạt. */
   requiresChosen?: true;
+  /** Mục tiêu của action này bỏ qua các lá đã được chọn lúc kích hoạt. */
+  excludeChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
   fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true;
     counterAsMaterial?: { name: string; count: number; filter: Filter } };
@@ -405,7 +428,9 @@ export type StaticDef =
   | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
   | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells'
   | 'canAttackDirectly' | 'unaffectedByContinuousSpells' | 'cannotBeTargetedByContinuous'
-  | 'ignorePlayerCounterInterest' | 'limitOpponentAttacksToTwo';
+  | 'ignorePlayerCounterInterest' | 'limitOpponentAttacksToTwo'
+  | 'cannotApplyElementMark' | 'alsoCrystallize' | 'cannotBeDestroyedOncePerTurn'
+  | 'preventOwnLpCosts' | 'unaffectedByOpponentEquips' | 'freezeKeepsHydroMark';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

@@ -1,5 +1,6 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
 import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
@@ -24,7 +25,8 @@ import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, kindOf, matche
  * - roll: kết quả coinFlip/dieRoll gần nhất, các action sau đọc qua condition.roll.
  */
 export interface EffectCtx {
-  source: number; controller: PlayerId; targets: number[]; eventCard?: number; eventCards?: number[]; eventHost?: number; chainIndex?: number; isCost?: boolean;
+  source: number; controller: PlayerId; targets: number[]; eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number;
+  chainIndex?: number; isCost?: boolean;
   targetSeqs: number[]; roll?: number;
 }
 
@@ -141,7 +143,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     : a.duration === 'nextOpponentTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 1 : 2)
       : a.duration === 'turn' || a.duration === 'battle' ? s.turn : null;
   // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
-  const targets = resolveTargets(s, ctx, a).filter(u => ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source));
+  const targets = resolveTargets(s, ctx, a).filter(u => (ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source))
+    && (!a.excludeChosen || !ctx.targets.includes(u)));
   const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
   const events: GameEvent[] = [];
 
@@ -211,12 +214,36 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const deck = s.players[p].deck;
       const u = deck[0];
       if (u === undefined) break;
-      s.log.push(`${who(p)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
-      const result = matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source) ? a.topMatch ?? 'hand' : a.topMiss ?? 'gy';
-      if (result === 'hand' || result === 'gy') events.push(...moveCard(s, u, result));
+      if (!pick?.targets) s.log.push(`${who(p)} lật ${defOf(s, u).name} trên cùng bộ bài.`);
+      const hit = matches(s, ctx.controller, u, a.topFilter ?? {}, ctx.source);
+      if (hit && a.topDuplicateHost) {
+        const id = defOf(s, u).id;
+        const options = monstersOf(s, ctx.controller).filter(host => s.cards[host].faceUp && defOf(s, host).monsterType === 'xyz'
+          && matches(s, ctx.controller, host, a.topDuplicateHost!, ctx.source) && !isUnaffected(s, host, ctx.source)
+          && s.cards[host].overlay.some(material => defOf(s, material).id === id));
+        if (options.length > 1 && resolving && !pick?.targets) {
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'target', options, min: 1, max: 1 };
+          break;
+        }
+        const host = options.length === 1 ? options[0] : pick?.targets?.find(h => options.includes(h));
+        if (host !== undefined) { events.push(...attach(s, host, [u])); break; }
+      }
+      const result = hit ? a.topMatch ?? 'hand' : a.topMiss ?? 'gy';
+      if (result === 'hand' || result === 'gy') events.push(...moveCard(s, u, result).map(e => ({ ...e, source: ctx.source })));
       if (result === 'bottom') moveCard(s, u, 'deck', { index: deck.length - 1 });
-      if (result === 'millAndDraw') events.push(...moveCard(s, u, 'gy'));
+      if (result === 'millAndDraw') events.push(...moveCard(s, u, 'gy').map(e => ({ ...e, source: ctx.source })));
       if (result === 'millAndDraw' || result === 'keepAndDraw') events.push(...drawCards(s, ctx.controller, 1));
+      break;
+    }
+    case 'reorderTop': {
+      const p = sides(ctx, a.side, 'self')[0];
+      const deck = s.players[p].deck;
+      const top = deck.slice(0, a.count ?? 1);
+      if (!resolving || !top.length) break;
+      const order = pick?.targets;
+      if (order) deck.splice(0, top.length, ...order);
+      else s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'target', options: top,
+        min: top.length, max: top.length, context: { deckOrder: true } };
       break;
     }
     case 'setLive': {
@@ -370,7 +397,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def,
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
         effects: t.effects ?? [], cannotBeLinkMaterial: t.cannotBeLinkMaterial,
-        tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault };
+        tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
         const controlled = t.limitOnField === undefined ? 0
@@ -514,6 +541,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       source.equippedTo = host;
       break;
     }
+    case 'markElement':
+      for (const u of onField) events.push(...applyElement(s, ctx.source, u, a.element, a.keepElementMark, a.forceElementReaction));
+      break;
+    case 'setElement':
+      if (a.element) for (const u of onField) s.cards[u].elementOverride = { element: a.element, untilTurn };
+      break;
+    case 'doubleNextBattleDamage':
+      s.players[ctx.controller].doubleBattleDamageTurn = s.turn;
+      break;
     case 'addCounter': {
       const holders = a.target ? onField : [ctx.source];
       const delta = Math.max(0, Math.floor(amount()));
