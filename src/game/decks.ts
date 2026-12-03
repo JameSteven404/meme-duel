@@ -82,6 +82,11 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['full-buy', 'tactical-crouch'],
     ['fire-in-the-hole', 'bot-dung-im-o-spawn'],
   ],
+  'dau-do': [
+    ['toi-da-dung-het-suc-manh-hong-hoang', 'toi-kho-qua-roi'],
+    ['cau-co-ap-luc-toi-co-ap-luc', 'nam-thang'],
+    ['di-lam-thi-co-ban-tan-lam-thi-khong-co-ban', 'dat-muc-tieu-nho-truoc-da-vi-du-kiem-mot-tram-trieu'],
+  ],
   doraemon: [
     ['buoi-hoa-nhac-cua-chaien', 'tha-tim-bang-co-bap', 2],
     ['cua-may-la-cua-tao', 'ta-chon-nguoi', 2],
@@ -94,6 +99,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['blue-flags', 'honey-badger'],
     ['is-that-glock', 'honey-badger'],
     ['toto-dap-ban', 'leclerc-khoc-roi-dua-tiep'],
+  ],
+  hallyu: [
+    ['mat-tri-nho-tap-cuoi', 'main-dancer-nhay-khong-lech-nhip'],
+    ['nam-co-tay-keo-di', 'maknae-on-top'],
   ],
   'hoi-ae': [
     ['anh-em-oi', 'cheems'],
@@ -117,6 +126,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['day-la-nether', 'toi-la-steve'],
     ['kim-cuong', 'sniffer-danh-hoi'],
     ['chet-vi-cat-roi', 'dung-nhin-vao-mat-enderman'],
+    ['ban-che-tao', 'alex'],
   ],
   'lat-keo': [
     ['toi-cong-chuyen', 'ne-cuc-manh'],
@@ -154,6 +164,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
     ['metapod-dung-harden', 'tha-tim-bang-co-bap'],
     ['metapod-dung-harden', 'anh-em-oi'],
+    ['it-s-not-very-effective', 'pikachu-khong-chiu-vao-bong'],
+    ['magikarp-dung-splash', 'ash-mai-mai-10-tuoi'],
+    ['gotta-catch-em-all', 'sudowoodo-gia-lam-cay'],
+    ['who-s-that-pokemon', 'bam-b-huy-tien-hoa'],
   ],
   reels: [
     ['tiktok-dang-dan-tro-thanh-instagram', 'tiktok-xung-dang-giai-nobel-khoa-hoc'],
@@ -184,14 +198,19 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['deadline', 'mat-ngu'],
     ['toi-on', 'task-failed-successfully'],
     ['vo-tri', 'nam-phu-tot-bung-luon-thua'],
+    ['vo-tri', 'toi-bi-ngu-dung-bat-toi-lam-gi'],
+    ['thoi-xong', 'cuu'],
+    ['luong-ve', 'mat-ngu'],
+    ['chet-chum', 'ong-cua-boi-roi'],
+    ['toi-on', 'ban-cung-phong-cung-chin-roi'],
+    ['deadline', 'doomer'],
   ],
   'tong-tai': [
     ['me-chong-cam-nam-ty-roi-xa-con-trai-toi', 'nu-chinh-trung-sinh'],
     ['mang-thai-bo-tron', 'cai-tat-giua-tiec-dinh-hon'],
     ['hon-uoc-tu-nho', 'sieu-ba-khi'],
-    ['troi-lanh-roi-cho-nha-ho-vuong-pha-san-di', 'liem'],
     ['nu-nhan-co-da-thu-hut-su-chu-y-cua-toi', 'liem'],
-    ['lau-dai-tinh-ai', 'tha-tim-bang-co-bap'],
+    ['cai-tat-giua-tiec-dinh-hon', 'mang-thai-bo-tron'],
   ],
   'trieu-dinh': [
     ['ta-on-hoang-thuong', 'thi-chu-ne-ra', 2],
@@ -202,13 +221,20 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['loi-the-dia-hinh', 'tha-tim-bang-co-bap', 2],
     ['giai-tru-cam-bai', 'meo-bi-quat', 2],
     ['keo-dan-mat', 'meo-ha'],
+    ['keo-dan-mat', 'goi-sen'],
+    ['giai-tru-cam-bai', 'meo-day-ly-khoi-ban'],
+    ['hop-cac-tong', 'meo-lac-dau-theo-nhac'],
   ],
   'truyen-tranh': [
     ['xuat-ban-sach', 'tho-bay-mau-lam-giang-ho'],
     ['xuat-ban-sach', 'quynh-aka'],
     ['tho-bay-mau-timeline-cua-toi-co-gi', 'vang-va-xam'],
     ['ai-roi-cung-khac', 'nghe-loi-tho-kiep-nay-coi-nhu-bo'],
-    ['crossover-hai-fanpage', 'tha-tim-bang-co-bap'],
+    ['ai-roi-cung-khac', 'goi-von-lam-phim-hoat-hinh'],
+    ['ho-ten-tho-tho-ten-ho', 'muon-bung-chay'],
+    ['ho-ten-tho-tho-ten-ho', 'tha-tim-bang-co-bap'],
+    ['toi-ghi-nhan-su-no-luc-cua-em', 'tha-tim-bang-co-bap'],
+    ['crossover-hai-fanpage', 'toi-ghi-nhan-su-no-luc-cua-em'],
   ],
   vocaloid: [
     ['binks-sake', 'kagamine-rin'],
@@ -226,7 +252,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
 };
 
 const rankFourSupport = ['gigachad', 'gigachad', 'tong-tai'];
-const useRankFourSupport = new Set(['500bro', 'chiikawa', 'naruto', 'tong-tai', 'truyen-tranh', 'vocaloid', 'vtuber']);
+const useRankFourSupport = new Set(['500bro', 'chiikawa', 'naruto', 'truyen-tranh', 'vocaloid', 'vtuber']);
 const sampleExtraDecks: Record<string, string[]> = {
   acn: ['dinh-luat-thu-tu-cua-newton-ma-toi-khong-giai-thich-duoc', 'khoanh-khac-cat-toc-hoan-hao-15',
     'khoanh-khac-cat-toc-hoan-hao-15', 'megalive', ...rankFourSupport],
@@ -245,6 +271,8 @@ const sampleExtraDecks: Record<string, string[]> = {
     'lop-truong', 'lop-truong', ...rankFourSupport],
   toang: ['cham-zn-cuoi-tuan', 'cham-zn-cuoi-tuan', 'di-lam-nhu-di-day', 'di-lam-nhu-di-day', 'on-ma', 'on-ma',
     'that-lung-va-dep-lao', 'that-lung-va-dep-lao', 'toang-toan-tap'],
+  'tong-tai': ['ba-dao-tong-tai', 'truy-the-hoa-tang-trang', 'ba-dao-tong-tai', 'truy-the-hoa-tang-trang',
+    'ba-dao-tong-tai', 'truy-the-hoa-tang-trang', 'gigachad', 'tong-tai'],
   'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on',
     'gigachad', 'tong-tai'],
 };

@@ -400,3 +400,39 @@ Hai lượt đối chứng cấp 4 trên cấu hình `0632936` đã hoàn tất 
 | Hội Anh Em | 24/48 → 18/48 | 2 / 8 |
 
 Lượt giảm bản Kho Biểu Cảm, thu 500 LP khi lấy lại bài và giảm chỉ số Cậu Có Áp Lực đưa Đấu Đồ từ **31/48 → 35/48**. Giữ cấu hình cũ. Các phương án đổi số quái của Pokémon (**17/48 → 17/48**) và giảm nhịp gọi quái Murica (**21/48 → 20/48**) cũng giữ nguyên để thử riêng tác động ở lượt sau.
+
+Vòng tròn cấp 4 trên bộ mẫu và luật chơi ở `f9572ab` hoàn tất **2.812/2.812 ván** với seed `240001` và 4 ván/cặp. Bản mô phỏng khởi chạy trước khi khôi phục dấu cho chữ hiển thị của năm lá. Đã đối chiếu bản sau sửa, với cùng định nghĩa cơ chế và danh sách bài. Đi trước thắng **45,45%** [43,62–47,29%]. Có 6 ván hết bài, 0 lỗi, 0 vượt giới hạn và 0 ván thắng lượt 1. So với vòng 4 ván/cặp trước đó, số hệ trong 45–55% tăng **14 → 21**, số hệ ngoài 42–58% giảm **21 → 13** và độ lệch tuyệt đối trung bình giảm **8,57 → 6,61 điểm**.
+
+| Hệ | Trước → sau | Đi trước sau chỉnh | Đi sau sau chỉnh |
+| --- | ---: | ---: | ---: |
+| Túi Thần Kỳ | 37,84% → 54,05% | 48,65% | 59,46% |
+| F1 | 35,14% → 49,32% | 48,65% | 50,00% |
+| AI & Công Nghệ | 37,84% → 39,19% | 37,84% | 40,54% |
+| Mèo Meme | 39,19% → 41,22% | 43,24% | 39,19% |
+| Ngọt | 41,89% → 52,70% | 51,35% | 54,05% |
+| Lướt Reels | 40,54% → 52,03% | 44,59% | 59,46% |
+| Sinh Viên | 39,19% → 53,38% | 47,30% | 59,46% |
+| 500BRO | 41,22% → 45,27% | 40,54% | 50,00% |
+| Chiikawa | 41,89% → 50,00% | 45,95% | 54,05% |
+| Hội Anh Em | 66,89% → 54,73% | 51,35% | 58,11% |
+
+Đấu Đồ (71,62%), Murica (65,54%), Wrapped (64,86%), Toang (63,51%) và Lật Kèo (60,81%) vẫn trên 58%. Nhóm thấp nhất là Truyện Tranh Mạng (31,08%), Pokémon (36,49%), Triều Đình (37,84%) và AI & Công Nghệ (39,19%).
+
+## Task 24 · Đối trọng cho vòng sau
+
+Các lượt sàng lọc sau `2e1f96d` chọn cấu hình bằng bot cấp 4 trên 11–14 đối thủ. Mỗi cặp dùng cùng bốn thế chia trước và sau, cân quyền đi trước. Ba lượt công khai dùng seed `240001`, có **1.104**, **672** và **656** ván tính cả trước và sau. Lượt nội bộ dùng seed `240011`, có **208** ván. Tất cả các lượt này đã hoàn tất. [Danh sách thay đổi từng lá](changelog.md#task-24--chi-phí-triển-khai-và-đối-trọng-đầu-ván)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Đấu Đồ | 32/48 → 24/48 | 2 / 10 |
+| Toang | 34/56 → 26/56 | 2 / 10 |
+| Triều Đình | 20/52 → 24/52 | 10 / 6 |
+| Pokémon | 24/52 → 32/52 | 13 / 5 |
+| Minecraft & Roblox | 23/48 → 20/48 | 3 / 6 |
+| Hallyu | 21/56 → 25/56 | 7 / 3 |
+| Truyện Tranh Mạng | 14/48 → 24/48 | 10 / 0 |
+| Streamer | 29/48 → 28/48 | 1 / 2 |
+| Murica | 30/48 → 28/48 | 2 / 4 |
+| Tổng Tài nội bộ | 24/52 → 20/52 | 2 / 6 |
+
+Murica chạy thêm **96/96 ván** trên cùng đối thủ để xác thực cấu hình đủ ba lá. Giới hạn Đơn Vị Tự Do về một mục tiêu cho cùng số ván thắng như lượt chỉ chỉnh Bữa Sáng và tiền tip. Các cấu hình thử giảm Wrapped và Lật Kèo chuyển ít ván theo hướng mong muốn. F1 ở 49,32% trong vòng tròn `f9572ab`. ACN thử giảm hai vị trí Main Deck và một vị trí Extra Deck, từ **28/52 → 21/52**.

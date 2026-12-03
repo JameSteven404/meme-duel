@@ -89,7 +89,7 @@
     "attribute": "bong-toi",
     "race": "Hoàng Thượng",
     "level": 3,
-    "atk": 1000,
+    "atk": 1450,
     "def": 1200,
     "tags": [
       "meo",
@@ -132,43 +132,20 @@
     "attribute": "bong-toi",
     "race": "Hoàng Thượng",
     "level": 3,
-    "atk": 900,
+    "atk": 1200,
     "def": 900,
     "tuner": true,
     "tags": [
       "meo",
       "trieu-dinh"
     ],
-    "text": "Khi được triệu hồi: nếu bạn điều khiển \"Thí Chủ Né Ra\" hoặc một quái trieu-dinh khác, triệu hồi đặc biệt 1 quái trieu-dinh từ 2 sao trở xuống từ tay.",
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mèo từ 2 sao trở xuống từ tay. Mỗi lượt một lần theo tên lá.",
     "effects": [
       {
         "type": "trigger",
         "when": {
           "event": "summoned",
           "card": "self"
-        },
-        "condition": {
-          "control": {
-            "filter": {
-              "anyOf": [
-                {
-                  "side": "self",
-                  "zone": "mmz",
-                  "kind": "monster",
-                  "faceUp": true,
-                  "tag": "trieu-dinh",
-                  "notSelf": true
-                },
-                {
-                  "zone": "stz",
-                  "side": "self",
-                  "id": "thi-chu-ne-ra",
-                  "faceUp": true
-                }
-              ]
-            },
-            "min": 1
-          }
         },
         "actions": [
           {
@@ -179,13 +156,14 @@
                 "side": "self",
                 "zone": "hand",
                 "kind": "monster",
-                "tag": "trieu-dinh",
+                "tag": "meo",
                 "levelMax": 2
               }
             },
             "chooseOnResolve": true
           }
-        ]
+        ],
+        "oncePerTurn": true
       }
     ],
     "destructionCounter": {

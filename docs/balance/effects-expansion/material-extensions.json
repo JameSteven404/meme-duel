@@ -1224,7 +1224,7 @@
     ],
     "kind": "spell",
     "subtype": "quickplay",
-    "text": "Đổi Đơn Vị tối đa 2 quái trên sân (mỗi quái chọn ×1,6 hoặc ÷1,6 riêng). Rồi nhận 1 Hoá Đơn.",
+    "text": "Đổi Đơn Vị 1 quái ngửa trên sân (chọn ×1,6 hoặc ÷1,6). Rồi nhận 1 Hoá Đơn.",
     "effects": [
       {
         "type": "activate",
@@ -1238,7 +1238,7 @@
                 "kind": "monster",
                 "faceUp": true
               },
-              "count": 2,
+              "count": 1,
               "min": 1
             },
             "chooseUnitPerTarget": true,

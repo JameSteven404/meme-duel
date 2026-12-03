@@ -64,7 +64,7 @@ test('tip do người sử dụng Phép trả và có thể từ chối', () => 
   const ask = passAll(activate(s, 0, uid(s, 0, 'hand')));
   expect(ask.prompt).toMatchObject({ kind: 'mode', player: 0, options: [0, 1] });
   const pay = passAll(pick(ask, 0, 0));
-  expect(pay.players.map(player => player.lp)).toEqual([7500, 7800]);
+  expect(pay.players.map(player => player.lp)).toEqual([7700, 7800]);
   const decline = passAll(pick(ask, 0, 1));
   expect(decline.players.map(player => player.lp)).toEqual([8000, 8000]);
 });

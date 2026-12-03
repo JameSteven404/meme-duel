@@ -48,7 +48,7 @@
     "name": "Chào Em, Anh Đứng Đây Từ Chiều",
     "kind": "spell",
     "subtype": "continuous",
-    "text": "Mọi quái Streamer bạn điều khiển +500 ATK.",
+    "text": "Mọi quái Streamer bạn điều khiển +350 ATK.",
     "tags": [
       "streamer"
     ],
@@ -62,7 +62,7 @@
         "modifiers": [
           {
             "stat": "atk",
-            "amount": 500,
+            "amount": 350,
             "filter": {
               "kind": "monster",
               "tag": "streamer",

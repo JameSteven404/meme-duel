@@ -87,7 +87,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 18 | Gọi Sen | Phép Thường | — | Triệu hồi 2 Token Con Sen. Lượt này bạn chỉ có thể triệu hồi đặc biệt từ Extra Deck quái Synchro. | "Con sen" (người nuôi mèo) [KĐ] |
 | 19 | Mèo Nhìn Chằm Chằm | Bẫy Thường | — | Khi đối thủ triệu hồi 1 quái: loại bỏ quái đó tới Standby Phase kế tiếp của đối thủ. | Mèo nhìn vô hồn vào khoảng không [KĐ] |
 | 20 | Sen Hầu Hạ | Bẫy Duy trì | — | Mỗi End Phase của bạn: triệu hồi 1 Token Con Sen. Bạn không thể điều khiển quá 2 Token Con Sen. | "Con sen" [KĐ] |
-| **E1** | Hoàng Thượng | Synchro L6 | 2200/1800 | 1 Tuner + 1+ quái Mèo. 1 lần/lượt, tế 1 Token Con Sen (chi phí): phá 1 quái trên sân. | "Hoàng thượng" [KĐ] |
+| **E1** | Hoàng Thượng | Synchro L6 | 2400/1800 | 1 Tuner + 1+ quái Mèo. 1 lần/lượt, tế 1 Token Con Sen (chi phí): phá 1 quái trên sân. | "Hoàng thượng" [KĐ] |
 | **E2** | Mèo Chín Mạng | Synchro L8 | 2800/2400 | 1 Tuner + 1+ quái không phải Tuner. Khi được triệu hồi Synchro: đặt 9 counter Mạng lên lá này. 1 lần/lượt: nếu lá này sắp bị phá, bỏ 1 counter Mạng trên lá này thay thế. | Thành ngữ |
 | **E3** | Mèo Xoay Vô Cực | Synchro L5 | 1800/1400 | 1 Tuner + 1+ quái Mèo. Khởi động (1 lần/lượt, chỉ trong lượt của bạn): loại bỏ tạm lá này và 1 quái đối thủ điều khiển. Quái của đối thủ quay lại ở End Phase theo quy tắc loại bỏ tạm. | OIIA cat remix [S8] |
 | **E4** | Mèo To Đùng | Synchro L7 | 2800/2500 | 1 Tuner + 2+ quái Mèo. Không thể bị đổi thế, trả về tay hay đổi quyền điều khiển bởi hiệu ứng của đối thủ. | "Absolute unit" [KĐ] |

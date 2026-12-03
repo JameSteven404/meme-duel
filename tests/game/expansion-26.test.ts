@@ -1,5 +1,6 @@
 import { currentAtk } from '../../src/engine/continuous';
 import { countersOn } from '../../src/engine/effects/counters';
+import { legalActions } from '../../src/engine/legal';
 import { CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick } from '../rules/_util';
@@ -45,4 +46,17 @@ test('Truyện Tranh: Bẫy Câu châm biếm đã giải quyết cho fanpage Li
   expect(countersOn(s.cards[site], 'like')).toBe(3);
   expect(currentAtk(s, printed)).toBe(2700);
   expect(s.players[0].resolvedTrapTags).toContain('cau-che');
+});
+
+test('Truyện Tranh: Gọi Vốn có thể bốc bài tốn 3 Like hoặc gọi quái Nghi lễ từ 7 Like', () => {
+  const s = scenario({ db, turn: 2, p0: { hand: [book], stz: [{ id: page }], deck: [bunny] } });
+  const site = uid(s, 0, 'stz');
+  const draw = { type: 'activate', uid: site, effectIndex: 2 };
+  const summon = { type: 'activate', uid: site, effectIndex: 3 };
+  s.cards[site].namedCounters = { like: 3 };
+  expect(legalActions(s, 0)).toContainEqual(draw);
+  s.cards[site].namedCounters.like = 6;
+  expect(legalActions(s, 0)).not.toContainEqual(summon);
+  s.cards[site].namedCounters.like = 7;
+  expect(legalActions(s, 0)).toContainEqual(summon);
 });

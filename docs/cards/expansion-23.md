@@ -36,7 +36,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion-3 · Tổng: **25 lá** (20 Main + 5
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Q | L4 1400/1000 | Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Hallyu từ 4 sao trở xuống từ tay. | Trope thực tập sinh luyện nhiều năm mới được ra mắt [KĐ] |
+| HL1 | Thực Tập Sinh 7 Năm Chưa Được Debut | Q | L4 1500/1000 | Khi được triệu hồi thường: triệu hồi đặc biệt 1 quái Hallyu từ 4 sao trở xuống từ tay. | Trope thực tập sinh luyện nhiều năm mới được ra mắt [KĐ] |
 | HL2 | Visual Của Nhóm | Q | L4 1800/800 | Khi lá này ở thế công, đối thủ không thể chọn quái Hallyu khác làm mục tiêu tấn công ("ai cũng nhìn visual"). | Thuật ngữ fandom "visual": thành viên được xem là gương mặt của nhóm [K3] |
 | HL3 | Maknae On Top | Q | L4 1500/1200 | Khi lá này bị tháo khỏi một quái Xyz Hallyu để làm chi phí: thêm lá này từ mộ lên tay ("em út luôn quay lại"). | "Maknae": thành viên nhỏ tuổi nhất; câu đùa "em út mới là trùm" [K2][K3] |
 | HL4 | Main Vocal Lên Nốt Cao | Q | L4 1600/1000 | 1 lần/lượt: tháo 1 nguyên liệu từ một Xyz Hallyu của bạn; gây 500 sát thương cho đối thủ ("nốt cao vỡ kính"). | Vai trò "main vocal" trong nhóm [K3] |

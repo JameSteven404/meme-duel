@@ -494,7 +494,7 @@
     "name": "Bữa Sáng Kiểu Mỹ",
     "kind": "spell",
     "subtype": "normal",
-    "text": "Bốc 2 lá. Rồi nhận 2 Hoá Đơn (\"cholesterol\"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
+    "text": "Chỉ kích hoạt khi bạn điều khiển quái Murica ngửa. Trả 500 LP để bốc 2 lá. Rồi nhận 2 Hoá Đơn (\"cholesterol\"). Mỗi lượt chỉ kích hoạt được 1 lá có tên này.",
     "tags": [
       "murica"
     ],
@@ -515,7 +515,25 @@
             }
           }
         ],
-        "oncePerTurn": true
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "tag": "murica",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        },
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ]
       }
     ]
   },

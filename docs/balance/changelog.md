@@ -376,3 +376,40 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Hội Anh Em | Anh em ơi, Ae mình cứ thế thôi hẹ hẹ, Đại đại đi, Quẩy lên 2→1 mỗi lá | Đi Bão Cả Đêm, Cheems, Stonks 1→2 mỗi lá, Bảnh Ơi 0→1 | Giảm số tay bài tự triển khai nhiều quái, giữ đủ đại diện cho các đường gọi hội. |
 
 [Kết quả đối chứng các bộ](meta-v2.md#task-24--lượt-chỉnh-quái-mở-sân)
+
+## Task 24 · Chi phí triển khai và đối trọng đầu ván
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Đấu Đồ | DD7 Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc | 2 → 1 Token khi triệu hồi thường | Giảm số thân quái trên sân từ một lần triệu hồi. |
+| Đấu Đồ | DD8 Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang | +1000 → +700 ATK khi dùng hiệu ứng quái | Hạ ATK tối đa tự đạt trong lượt từ 3300 xuống 3000. |
+| Đấu Đồ | DD11 Nhóm Chat Đấu Đồ | Bốc miễn phí → trả 500 LP để bốc sau rep cuối | Thêm chi phí cho nguồn bốc lặp lại nhiều lượt. |
+| Triều Đình | PT4 Mèo Thỉnh Kinh | 900 → 1200 ATK. Gọi quái Triều Đình khi có thêm sân → gọi quái Mèo từ 2 sao trở xuống từ tay, mỗi lượt một lần theo tên | Cho Tuner mở sân trống với các quái cấp thấp trong bộ. |
+| Triều Đình | PT3 Thần Lĩnh Chỉ | 1000 → 1450 ATK | Giữ quái tìm bài qua lượt để làm nguyên liệu Synchro. |
+| Mèo Meme và Triều Đình | Hoàng Thượng | 2200 → 2400 ATK | Tăng giá trị của đường Synchro Mèo 6 sao ở cả hai bộ. |
+| Pokémon | PK3 Ash Mãi Mãi 10 Tuổi | 1500 → 1750 ATK | Giữ sân sau khi tìm được lá hỗ trợ Tiến Hoá. |
+| Pokémon | PK22 Eevee | 1000 → 1400 ATK | Giữ quái tìm Kẹo Hiếm khi chưa đủ điều kiện tiến hoá. |
+| Pokémon | PK17 Biệt Đội Rùa Kính Râm | 1100 → 1400 ATK | Cho bộ một quái 3 sao có thể đứng sân khi chưa tập hợp được quái Nước. |
+| Truyện Tranh Mạng | TB1 Thỏ Bảy Màu | 1000 → 1300 ATK | Tăng khả năng giữ quái tìm Bẫy và tạo Like. |
+| Truyện Tranh Mạng | TB15 Quỳnh Aka | 1550 → 1700 ATK | Giúp quái thường tranh sân trước khi có Token Củ Cải. |
+| Truyện Tranh Mạng | TB18 Vàng Và Xám | 1800 → 1900 DEF | Tăng sức thủ và tăng nhẹ ATK sau khi đổi chỉ số. |
+| Truyện Tranh Mạng | TB12 Gọi Vốn Làm Phim Hoạt Hình | Bốc tốn 4 → 3 Like, gọi quái Nghi lễ cần 10 → 7 Like | Rút ngắn thời gian tích tài nguyên bằng Bẫy của hệ. |
+| Minecraft & Roblox | MN13 Warden | 3 → 4 quái Khối thật | Tăng chi phí cho quái 3500 ATK miễn bị chọn mục tiêu. |
+| Hallyu | HL1 Thực Tập Sinh 7 Năm Chưa Được Debut | 1400 → 1500 ATK | Giúp quái mở đường Xyz giữ sân khi thiếu nguyên liệu. |
+| Streamer | GS6 Chào Em, Anh Đứng Đây Từ Chiều | +500 → +350 ATK mỗi quái Streamer | Hạ mức tăng của Phép Duy trì khi bộ có nhiều quái. |
+| Murica | US10 Đơn Vị Tự Do | Tối đa hai mục tiêu → đúng một quái ngửa | Một lá xử lý một thế giao chiến. |
+| Murica | US14 Bữa Sáng Kiểu Mỹ | Bốc hai lá từ sân trống, miễn LP → cần một quái Murica ngửa và trả 500 LP | Giảm nhịp rút thêm lúc tay đầu và giữ nguyên hai Hoá Đơn. |
+| Murica | US22 Bạn Muốn Tip Bao Nhiêu? | 500 → 300 LP cho đối thủ | Giữ thêm lượt dùng Phép khi LP thấp. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Đấu Đồ | Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang, Cậu Có Áp Lực Tôi Có Áp Lực, Đi Làm Thì Có Bạn Tan Làm Thì Không Có Bạn 2→1 mỗi lá | Tôi Khổ Quá Rồi, Nằm Thẳng, Đặt Mục Tiêu Nhỏ Trước Đã Ví Dụ Kiếm Một Trăm Triệu 2→3 mỗi lá | Giảm mật độ thang Pendulum chủ lực, Phép tìm thang và đòn kết thúc lớn. |
+| Toang | Vô tri, Tôi ổn, Deadline 2→1 mỗi lá, Thôi xong, Lương về, Chết chùm 3→2 mỗi lá | Tôi Bị Ngu Đừng Bắt Tôi Làm Gì, Cứu, Ông Cua Bối Rối, Bạn Cùng Phòng Cũng Chín Rồi, Doomer 0→1 mỗi lá, Mất ngủ 1→2 | Giảm sát thương và mật độ hồi quái ngay từ đầu. Tăng lựa chọn Tuner và phòng thủ của hệ. |
+| Triều Đình | Keo Dán Mắt, Hộp Các Tông 2→1 mỗi lá, Giải Trừ Cấm Bài 1→0 | Gọi Sen, Mèo Đẩy Ly Khỏi Bàn, Mèo Lắc Đầu Theo Nhạc 0→1 mỗi lá | Thêm quái Mèo và Token để dùng đường Synchro. |
+| Pokémon | It's Not Very Effective 1→0, Magikarp Dùng Splash, Gotta Catch 'Em All, Who's That Pokémon? 2→1 mỗi lá | Pikachu Không Chịu Vào Bóng, Ash Mãi Mãi 10 Tuổi, Sudowoodo Giả Làm Cây 2→3 mỗi lá, Bấm B Huỷ Tiến Hoá 1→2 | Tăng cơ hội mở bằng quái chủ lực và giữ một đường phòng thủ trước triệu hồi lớn. |
+| Truyện Tranh Mạng | Họ Tên Thỏ, Thỏ Tên Họ 2→0, Ai Rồi Cũng Khác 1→0 | Gọi Vốn Làm Phim Hoạt Hình, Muốn Bùng Cháy 2→3 mỗi lá, Thả Tim Bằng Cơ Bắp 1→2 | Ưu tiên Phép tăng ATK, fanpage và thêm nguyên liệu hạng 4. Tôi Ghi Nhận Sự Nỗ Lực Của Em giữ hai bản. |
+| Minecraft & Roblox | Bàn Chế Tạo 3→2 | Alex 1→2 | Giảm số lần rút được Phép Dung hợp và giữ đường tìm Phép luân phiên ngày/đêm. |
+| Hallyu | Mất Trí Nhớ Tập Cuối, Nắm Cổ Tay Kéo Đi 2→1 mỗi lá | Main Dancer Nhảy Không Lệch Nhịp, Maknae On Top 2→3 mỗi lá | Tăng số quái 4 sao làm nguyên liệu Xyz. |
+| Tổng Tài nội bộ | Liêm 2→1, Thả Tim Bằng Cơ Bắp 1→0, Cái Tát Giữa Tiệc Đính Hôn 3→2, Gigachad 2→1 | Trời Lạnh Rồi Cho Nhà Họ Vương Phá Sản Đi 1→2, Lâu Đài Tình Ái, Mang Thai Bỏ Trốn 0→1 mỗi lá | Trả lại một phần nhịp hiến tế của bộ và giảm số bản Xyz hỗ trợ sau khi vượt 60%. |
+
+[Kết quả đối chứng](meta-v2.md#task-24--đối-trọng-cho-vòng-sau)

@@ -73,8 +73,11 @@ test('Cá Rô chỉ mở thêm nguyên liệu trên tay sau khi tự loại kh�
 
 test('Đổi đơn vị nhớ chiều nhân và chia riêng trước khi cộng một hoá đơn', () => {
   const c = library.find(x => x.id === 'kimera')!;
-  let s = scenario({ db: library, turn: 2, p0: {
-    hand: ['don-vi-tu-do'], mmz: [{ id: c.id }],
+  const twoTargets = structuredClone(CARD_DB['don-vi-tu-do']);
+  twoTargets.id = 'doi-don-vi-hai-muc-tieu-test';
+  twoTargets.effects[0].actions![0].target!.count = 2;
+  let s = scenario({ db: [...library, twoTargets], turn: 2, p0: {
+    hand: [twoTargets.id], mmz: [{ id: c.id }],
   }, p1: { mmz: [{ id: c.id }] } });
   const x = uid(s, 0, 'mmz'), y = uid(s, 1, 'mmz');
   s = passAll(pick(activate(s, 0, uid(s, 0, 'hand')), 0, x, y));

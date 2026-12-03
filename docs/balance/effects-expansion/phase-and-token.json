@@ -342,7 +342,7 @@
     "kind": "monster",
     "monsterType": "synchro",
     "level": 6,
-    "atk": 2200,
+    "atk": 2400,
     "def": 1800,
     "attribute": "bong-toi",
     "race": "Hoàng Thượng",
@@ -469,7 +469,7 @@
     "tags": [
       "dau-do"
     ],
-    "text": "khi được triệu hồi thường: triệu hồi 2 Token \"Bạn Nhỏ\" ở thế thủ.",
+    "text": "khi được triệu hồi thường: triệu hồi 1 Token \"Bạn Nhỏ\" ở thế thủ.",
     "pendulumText": "(1 lần/lượt): khi đối thủ triệu hồi đặc biệt từ Extra Deck: triệu hồi 1 Token \"Bạn Nhỏ\" ở thế thủ.",
     "pendulumEffects": [
       {
@@ -510,7 +510,7 @@
         "actions": [
           {
             "type": "summonToken",
-            "count": 2,
+            "count": 1,
             "token": {
               "id": "ban-nho",
               "name": "Bạn Nhỏ",
@@ -543,7 +543,7 @@
     "tags": [
       "dau-do"
     ],
-    "text": "(1 lần/lượt): lá này +1000 ATK tới hết lượt; ở End Phase đổi lá này sang thế thủ (\"hết sức rồi\").",
+    "text": "(1 lần/lượt): lá này +700 ATK tới hết lượt; ở End Phase đổi lá này sang thế thủ (\"hết sức rồi\").",
     "pendulumText": "(1 lần/lượt): 1 quái Đấu Đồ +500 ATK tới hết lượt.",
     "pendulumEffects": [
       {
@@ -580,7 +580,7 @@
           {
             "type": "changeStat",
             "stat": "atk",
-            "amount": 1000,
+            "amount": 700,
             "duration": "turn",
             "target": {
               "select": "self"

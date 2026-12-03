@@ -39,3 +39,26 @@ test('Murica: Chuối một sao có thể tính ba sao khi làm nguyên liệu T
     extra: ['touchdown-super-bowl'] } });
   expect(legalActions(s, 0)).toContainEqual({ type: 'extraSummon', uid: uid(s, 0, 'extra'), method: 'synchro' });
 });
+
+test('Murica: Đơn Vị Tự Do chọn đúng một quái giữa hai mục tiêu', () => {
+  const s = scenario({ db, turn: 2, p0: { hand: ['don-vi-tu-do'], mmz: [{ id: 'yeehaw' }] },
+    p1: { mmz: [{ id: 'murica' }] } });
+  const pending = activate(s, 0, uid(s, 0, 'hand'));
+  expect(pending.prompt).toMatchObject({ kind: 'target', min: 1, max: 1,
+    options: [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')] });
+});
+
+test('Murica: Bữa Sáng cần quái trên sân và trả 500 LP trước khi bốc', () => {
+  const breakfast = 'bua-sang-kieu-my';
+  const deck = ['yeehaw', 'murica'];
+  const empty = scenario({ db, p0: { hand: [breakfast], deck } });
+  const activateBreakfast = (s: typeof empty) => ({ type: 'activate', uid: uid(s, 0, 'hand'), effectIndex: 0 });
+  expect(legalActions(empty, 0)).not.toContainEqual(activateBreakfast(empty));
+  const hungry = scenario({ db, p0: { hand: [breakfast], deck, lp: 400, mmz: [{ id: 'yeehaw' }] } });
+  expect(legalActions(hungry, 0)).not.toContainEqual(activateBreakfast(hungry));
+  const ready = scenario({ db, p0: { hand: [breakfast], deck, mmz: [{ id: 'yeehaw' }] } });
+  const after = passAll(activate(ready, 0, uid(ready, 0, 'hand')));
+  expect(after.players[0].lp).toBe(7500);
+  expect(after.players[0].hand).toHaveLength(2);
+  expect(after.players[0].playerCounters?.['hoa-don']?.count).toBe(2);
+});

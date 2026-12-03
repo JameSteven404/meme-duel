@@ -266,7 +266,7 @@
     ],
     "kind": "trap",
     "subtype": "continuous",
-    "text": "Mỗi lần đối thủ kích hoạt Phép: họ chọn trả 500 LP (\"tip 20%\"), nếu không thì hiệu ứng đó bị vô hiệu.",
+    "text": "Mỗi lần đối thủ kích hoạt Phép: họ chọn trả 300 LP (\"tiền tip\"), nếu không thì hiệu ứng đó bị vô hiệu.",
     "effects": [
       {
         "type": "activate",
@@ -279,7 +279,7 @@
           "opponentOnly": true,
           "kind": "spell",
           "cardActivationsOnly": true,
-          "amount": 500
+          "amount": 300
         }
       }
     ]

@@ -276,7 +276,7 @@
     "tags": [
       "dau-do"
     ],
-    "text": "Quái Đấu Đồ +200 ATK. 1 lần/lượt: khi một chuỗi giải quyết xong mà rep cuối là lá Đấu Đồ của bạn: bốc 1 lá.",
+    "text": "Quái Đấu Đồ +200 ATK. 1 lần/lượt: khi một chuỗi giải quyết xong mà rep cuối là lá Đấu Đồ của bạn: trả 500 LP để bốc 1 lá.",
     "effects": [
       {
         "type": "activate",
@@ -313,7 +313,13 @@
           }
         ],
         "oncePerTurn": true,
-        "from": "field"
+        "from": "field",
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ]
       }
     ]
   },

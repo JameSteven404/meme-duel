@@ -656,7 +656,7 @@
     "def": 3000,
     "attribute": "earth",
     "race": "Khối",
-    "text": "3 quái Khối; không dùng được Token, \"Noob Vàng\" hay Khoáng để thay nguyên liệu (giống Wither). Không thể bị chọn làm mục tiêu bởi hiệu ứng (\"bị mù\"). Mỗi lần đối thủ kích hoạt một lá: lá này +300 ATK tới hết lượt (\"cảm nhận rung động\").",
+    "text": "4 quái Khối; không dùng được Token, \"Noob Vàng\" hay Khoáng để thay nguyên liệu (giống Wither). Không thể bị chọn làm mục tiêu bởi hiệu ứng (\"bị mù\"). Mỗi lần đối thủ kích hoạt một lá: lá này +300 ATK tới hết lượt (\"cảm nhận rung động\").",
     "tags": [
       "khoi",
       "minecraft"
@@ -690,7 +690,7 @@
     "cannotUseFusionCounters": true,
     "fusionMaterials": [
       {
-        "count": 3,
+        "count": 4,
         "filter": {
           "tag": "khoi",
           "token": false,

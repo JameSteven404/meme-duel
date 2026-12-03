@@ -48,3 +48,11 @@ test('Ban Đêm: Phantom có thể tấn công trực tiếp khi đối thủ c�
   expect(s.players[1].lp).toBe(8000 - attack);
   expect(s.players[1].mmz[0]).not.toBeNull();
 });
+
+test.each([[3, false], [4, true]])('Warden với %i quái Khối thật có thể Dung hợp: %s', (count, allowed) => {
+  const monsters = ['alex', 'ga-dung-nham', 'sniffer-danh-hoi', 'skeleton-ban-nhu-aimbot'];
+  const s = scenario({ db, turn: 2, p0: { hand: monsters.slice(0, count), field: 'ban-che-tao', extra: ['warden'] } });
+  const table = uid(s, 0, 'field');
+  s.cards[table].namedCounters = { khoang: 10 };
+  expect(legalActions(s, 0).some(action => action.type === 'activate' && action.uid === table && action.effectIndex === 1)).toBe(allowed);
+});

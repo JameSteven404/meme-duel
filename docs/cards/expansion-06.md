@@ -28,8 +28,8 @@ Trên Pinterest có rất nhiều ảnh chế cùng một kiểu: mèo đội m�
 |---|---|---|---|---|---|
 | PT1 | Thần Ngu Dốt | Q `trieu-dinh` | L2 600/800 | 1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công, vô hiệu đòn tấn công và đổi lá này sang thế thủ ("thần ngu dốt, xin bệ hạ tha tội"). | Mèo đội mũ quan, chữ "Thần ngu dốt": https://www.pinterest.com/pin/702772716891231356/ |
 | PT2 | Tạ Ơn Hoàng Thượng | Phép Nhanh `trieu-dinh` | — | Chỉ dùng được khi bạn điều khiển "Hoàng Thượng" hoặc một quái Synchro Mèo. Hồi 1000 LP, rồi bốc 1 lá. | Mèo quan cúi đầu "Tạ ơn Hoàng Thượng": https://www.pinterest.com/pin/715298353361016977/ |
-| PT3 | Thần Lĩnh Chỉ | Q `trieu-dinh` | L3 1000/1200 | Khi được triệu hồi: thêm 1 lá `trieu-dinh` từ bộ lên tay, trừ "Thần Lĩnh Chỉ". | Mèo quan "Thần lĩnh chỉ": https://www.pinterest.com/pin/702772716894014900/ |
-| PT4 | Mèo Thỉnh Kinh | Tuner `trieu-dinh` | L3 900/900 | Khi được triệu hồi: nếu bạn điều khiển "Thí Chủ Né Ra" hoặc một quái `trieu-dinh` khác, triệu hồi đặc biệt 1 quái `trieu-dinh` từ 2 sao trở xuống từ tay. | Mèo mặc áo cà sa cầm tích trượng (không có chữ): https://www.pinterest.com/pin/647533252679672416/ |
+| PT3 | Thần Lĩnh Chỉ | Q `trieu-dinh` | L3 1450/1200 | Khi được triệu hồi: thêm 1 lá `trieu-dinh` từ bộ lên tay, trừ "Thần Lĩnh Chỉ". | Mèo quan "Thần lĩnh chỉ": https://www.pinterest.com/pin/702772716894014900/ |
+| PT4 | Mèo Thỉnh Kinh | Tuner `trieu-dinh` | L3 1200/900 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mèo từ 2 sao trở xuống từ tay. Mỗi lượt một lần theo tên lá. | Mèo mặc áo cà sa cầm tích trượng (không có chữ): https://www.pinterest.com/pin/647533252679672416/ |
 
 ---
 

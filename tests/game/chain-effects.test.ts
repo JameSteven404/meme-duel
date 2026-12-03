@@ -33,13 +33,17 @@ test('Rớt Combo đọc đúng số mắt xích phía đối thủ sau khi chu�
   expect(s.players[0].lp).toBe(7300);
 });
 
-test('Nhóm Chat bốc đúng một lá khi rep cuối là lá Đấu Đồ của chủ sân', () => {
-  let s=scenario({db:library,turn:2,p0:{hand:[basic.id]},p1:{field:'nhom-chat-dau-do',
-    stz:[{id:quote.id,set:true,setTurn:1}],deck:['vo-tri','khau-nghiep']}});
-  s=activate(s,0,uid(s,0,'hand'));
-  s=passAll(activate(s,1,uid(s,1,'stz')));
-  expect(s.players[1].hand).toHaveLength(1);
-  expect(s.players[1].deck).toHaveLength(1);
+test.each([
+  { lp: 8000, finalLp: 7700, drawn: 1 },
+  { lp: 200, finalLp: 400, drawn: 0 },
+])('Nhóm Chat xử lý phí bốc bài khi chủ sân có $lp LP', ({ lp, finalLp, drawn }) => {
+  let s = scenario({ db: library, turn: 2, p0: { hand: [basic.id] }, p1: { lp, field: 'nhom-chat-dau-do',
+    stz: [{ id: quote.id, set: true, setTurn: 1 }], deck: ['vo-tri', 'khau-nghiep'] } });
+  s = activate(s, 0, uid(s, 0, 'hand'));
+  s = passAll(activate(s, 1, uid(s, 1, 'stz')));
+  expect(s.players[1].lp).toBe(finalLp);
+  expect(s.players[1].hand).toHaveLength(drawn);
+  expect(s.players[1].deck).toHaveLength(2 - drawn);
 });
 
 test('Rất Mạn Diệu chỉ nhận đúng một mục tiêu và tự úp nếu là rep cuối', () => {
