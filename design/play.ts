@@ -9,7 +9,8 @@ import './play.css';
 import { renderCard, fitCards, fromCardDef, kindLabel, type CardView, type CardDefLike, type RenderOpts } from '../src/ui/card';
 import { describeCard } from '../src/cards/describe';
 import type { CardDef } from '../src/cards/schema';
-import type { BotRequest, BotReply } from './bot-worker';
+import { BOT_LEVELS, DEFAULT_BOT_LEVEL } from '../src/bot/levels';
+import type { BotRequest, BotReply } from '../src/bot/worker';
 import { CARD_DB, DECKS, type Match, type MatchView } from '../src/game';
 import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
 import { mountNetIfAsked } from './net-lobby';
@@ -1038,7 +1039,11 @@ export function startDuel(o: { match: Duel; me: PlayerId; names: [string, string
 
 function start(): void {
   const seed = Date.now() % 2147483647;
-  const worker = new Worker(new URL('./bot-worker.ts', import.meta.url), { type: 'module' });
+  const bot = BOT_LEVELS.find(x => String(x.level) === botLevel.value) ?? BOT_LEVELS[DEFAULT_BOT_LEVEL - 1];
+  const queryBudget = new URLSearchParams(location.search).get('botMs');
+  const milliseconds = queryBudget?.trim() && Number.isFinite(Number(queryBudget))
+    ? Math.min(2000, Math.max(0, Number(queryBudget))) : undefined;
+  const worker = new Worker(new URL('../src/bot/worker.ts', import.meta.url), { type: 'module' });
   let waiting = false;
   const duel: Duel = {
     subscribe(_p, listener) {
@@ -1061,9 +1066,9 @@ function start(): void {
     dispose() { worker.terminate(); },
   };
   botGame = { seed };
-  startDuel({ match: duel, me: 0, names: ['Bạn', 'Bot'], db: CARD_DB });
+  startDuel({ match: duel, me: 0, names: ['Bạn', `Bot · ${bot.name}`], db: CARD_DB });
   worker.onerror = () => { backToSetup(); toast('Không thể chạy bot. Hãy mở lại trận.'); };
-  worker.postMessage({ type: 'start', seed, delay: BOT_DELAY,
+  worker.postMessage({ type: 'start', seed, delay: BOT_DELAY, level: bot.level, milliseconds,
     decks: [DECKS.find(d => d.id === deckMe)!.list, DECKS.find(d => d.id === deckBot)!.list],
   } satisfies BotRequest);
 }
@@ -1090,6 +1095,9 @@ function backToSetup(): void {
 }
 
 $('start').onclick = start;
+const botLevel = $('bot-level') as HTMLSelectElement;
+botLevel.replaceChildren(...BOT_LEVELS.map(x => new Option(`${x.level} ${x.name}`, String(x.level))));
+botLevel.value = String(DEFAULT_BOT_LEVEL);
 renderSetup();
 // ?room=XXXXXX hoặc ?net: khung Tạo/Vào phòng của src/net thay cho màn chọn bộ, kết nối xong gọi startDuel
 mountNetIfAsked((o) => { botGame = null; startDuel(o); });
