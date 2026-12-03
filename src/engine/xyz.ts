@@ -3,7 +3,8 @@ import type { EffectCtx } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, matches } from './effects/filter';
 import { lockedMmz } from './link';
-import { attach, levelOf } from './overlay';
+import { attach, canUseXyzMaterial, levelOf } from './overlay';
+import { combos } from './fusion';
 import { summonWindow } from './summon';
 import { zonesAfter } from './synchro';
 import type { GameEvent, GameState, PlayerId } from './types';
@@ -26,6 +27,11 @@ function hasXyzLevel(s: GameState, p: PlayerId, uid: number, host: number): bool
   return levelOf(card) === rank || (!!substitute && substitute.value === rank && matches(s, p, host, substitute.filter ?? {}, uid));
 }
 
+function includesRequired(s: GameState, p: PlayerId, host: number, set: number[]): boolean {
+  const filters = defOf(s, host).xyzMaterials?.include;
+  return !filters || filters.every(filter => set.some(u => matches(s, p, u, filter, host)));
+}
+
 /**
  * Mỗi quái Xyz trong Extra Deck của p cùng các tổ hợp nguyên liệu.
  * xyz: quái ngửa không phải token, có sao bằng rank, khớp filter; tổng giá trị nằm trong count..max, mặc định đúng count.
@@ -39,13 +45,13 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     if (def.monsterType !== 'xyz' || !def.rank || !xm) return [];
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
     if (!xm.onlyAlt && xm.count !== undefined) {
-      const pool = field.filter(u => !s.cards[u].token && hasXyzLevel(s, p, u, monster) && matches(s, p, u, xm.filter ?? {}));
+      const pool = field.filter(u => canUseXyzMaterial(s, monster, u) && hasXyzLevel(s, p, u, monster) && matches(s, p, u, xm.filter ?? {}));
       const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
       const min = xm.count, max = xm.max ?? min;
       const sets: number[][] = [];
       const go = (start: number, cur: number[], sum: number) => {
         if (sets.length >= MAX_SETS) return;
-        if (sum >= min && zonesAfter(s, p, cur).length) sets.push(cur);
+        if (sum >= min && includesRequired(s, p, monster, cur) && zonesAfter(s, p, cur).length) sets.push(cur);
         for (let i = start; i < pool.length; i++) if (sum + value(pool[i]) <= max) go(i + 1, [...cur, pool[i]], sum + value(pool[i]));
       };
       go(0, [], 0);
@@ -89,8 +95,12 @@ export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, sou
       return [{ monster, materials: [onTop!.uid] }];
     }
     if (def.xyzMaterials?.onlyAlt) return [];
-    const materials = s.players[p].hand.filter(u => !s.cards[u].token && hasXyzLevel(s, p, u, monster)
+    const materials = s.players[p].hand.filter(u => canUseXyzMaterial(s, monster, u) && hasXyzLevel(s, p, u, monster)
       && matches(s, p, u, spec.materialFilter ?? {}, monster) && matches(s, p, u, def.xyzMaterials?.filter ?? {}, monster));
+    if (def.xyzMaterials?.include) {
+      const sets = combos(materials, 2, Infinity).filter(set => includesRequired(s, p, monster, set)).slice(0, MAX_SETS);
+      return sets.length ? [{ monster, materials: [...new Set(sets.flat())], sets }] : [];
+    }
     return materials.length >= 2 ? [{ monster, materials }] : [];
   });
 }

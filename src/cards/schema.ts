@@ -26,6 +26,7 @@ export interface CardDef {
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
   normalSummonLpInsteadOfTribute?: number;
+  normalSummonCountersInsteadOfTribute?: { name: string; count: number; filter?: Filter };
   element?: Element;
   /** Token gây sát thương cho chủ nó khi rời sân. */
   leavesFieldDamage?: number;
@@ -39,6 +40,8 @@ export interface CardDef {
   baseAtkWhen?: { value: number; condition: Condition };
   synchroLevels?: { values: number[]; filter?: Filter };
   xyzLevel?: { value: number; filter?: Filter };
+  /** Quái chỉ có thể làm nguyên liệu cho Xyz khớp bộ lọc. */
+  xyzMaterialOnlyFor?: Filter;
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
@@ -91,7 +94,7 @@ export interface CardDef {
   synchroMaterials?: { tuner?: Filter; nonTuner?: Filter; nonTunerMin?: number; nonTunerMax?: number };
   /** Quái Xyz: count quái cùng sao bằng rank (khớp filter). alt: triệu hồi chồng lên 1 quái Xyz khớp onTopOf khi condition đúng;
    *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. onlyAlt: chỉ được triệu hồi bằng thủ tục alt. */
-  xyzMaterials?: { count?: number; max?: number; filter?: Filter; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition; spell?: string } };
+  xyzMaterials?: { count?: number; max?: number; filter?: Filter; include?: Filter[]; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition; spell?: string } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
   /** Lá này về tay nếu được tháo khỏi Xyz khớp bộ lọc. */
@@ -147,6 +150,7 @@ export interface EffectDef {
 export type GameEventType =
   | 'elementReacted'
   | 'deckScrolled' | 'scrolledTo'
+  | 'targetedByEffect' | 'repeatSummonEffects'
   | 'controlChanged'
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
@@ -169,6 +173,7 @@ export interface EventPattern {
   activation?: 'card' | 'effect';
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
+  asEffect?: true;
   /** attackDeclared, battleDamage: chỉ đòn đánh trực tiếp hoặc sát thương do đòn đó. */
   direct?: true;
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
@@ -222,6 +227,7 @@ export interface Filter {
   attackRole?: 'attacker' | 'defender';
   battlePartner?: Filter;
   exceptAttackTarget?: true;
+  attackedPreviousTurn?: true;
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
   notSelf?: boolean;
@@ -284,6 +290,7 @@ export type ActionType =
   | 'sortTopCard' | 'putOnTop' | 'clearCounters' | 'flipUp' | 'placeFaceUpExtra'
   | 'reorderTop' | 'markElement' | 'setElement' | 'doubleNextBattleDamage'
   | 'scrollDeck' | 'lockScroll'
+  | 'grantContactMaterial' | 'repeatSummonEffects' | 'redirectAttack' | 'addNameAlias'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -305,13 +312,16 @@ export type ActionDef = {
   activateSetThisTurn?: true;
   token?: { name: string; level: number | 'roll'; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
-    tributeSummonFor?: Filter; noDirectAttackByDefault?: true; leavesFieldDamage?: number };
+    tributeSummonFor?: Filter; noDirectAttackByDefault?: true; leavesFieldDamage?: number; xyzMaterialOnlyFor?: Filter };
   topFilter?: Filter;
   topMatch?: TopCardResult;
   /** Khớp tên nguyên liệu của Xyz để gắn lá đỉnh vào Xyz đó thay cho topMatch. */
   topDuplicateHost?: Filter;
   scrollTag?: string;
   scrollAlternative?: 'hand' | 'summon';
+  alias?: string;
+  /** clearCounters trên Trang bị gắn vào các quái đã chọn. */
+  equipsOfTargets?: Filter;
   element?: Element;
   keepElementMark?: true;
   forceElementReaction?: ElementReaction;
@@ -413,6 +423,7 @@ export interface Condition {
   attackedAfterGank?: true;
   gankedThisTurn?: true;
   battleOpen?: true;
+  noAttacksThisTurn?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
@@ -441,7 +452,7 @@ export type StaticDef =
   | 'ignorePlayerCounterInterest' | 'limitOpponentAttacksToTwo'
   | 'cannotApplyElementMark' | 'alsoCrystallize' | 'cannotBeDestroyedOncePerTurn'
   | 'preventOwnLpCosts' | 'unaffectedByOpponentEquips' | 'freezeKeepsHydroMark'
-  | 'attackPreventsOpponentResponses' | 'unaffectedByTokens';
+  | 'attackPreventsOpponentResponses' | 'unaffectedByTokens' | 'cannotReturnToExtraByOpponent' | 'activateTrapFromHand';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

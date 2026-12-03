@@ -115,6 +115,7 @@ export function moveCard(
   }
   detach(s, uid);
   if (from === 'stz' && (to !== 'stz' || opts.faceUp !== false)) delete c.activateSetThisTurn;
+  if (from === 'overlay' && c.token && to !== 'overlay') { delete s.cards[uid]; return events; }
   if (from === 'gy' && to !== 'gy') delete c.revivalTurn;
   if (!isField(to) || opts.faceUp === false) delete c.geminiLive;
   if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;
@@ -140,8 +141,10 @@ export function moveCard(
     delete c.normalUntilTurn;
     delete c.gankedTurn;
     delete c.bonusAttacks;
+    delete c.lastAttackTurn;
+    delete c.nameAlias;
     delete c.cappedDamage;
-    if (c.token) {
+    if (c.token && (to !== 'overlay' || !def.xyzMaterialOnlyFor)) {
       if (def.leavesFieldDamage) {
         setPlayerLp(s, c.owner, Math.max(0, s.players[c.owner].lp - def.leavesFieldDamage));
         events.push({ type: 'effectDamage', player: c.owner, amount: def.leavesFieldDamage });
@@ -174,7 +177,10 @@ export function moveCard(
     c.faceUp = to === 'extra' ? pendulumUp || (!!def.pendulum && opts.faceUp === true) : opts.faceUp ?? to !== 'deck';
     if (to !== 'gy' && to !== 'banished') c.properlySummoned = false; // về Extra Deck, tay hoặc bộ bài
   }
-  if (from !== to) c.moveSeq++;
+  if (from !== to) {
+    c.moveSeq++;
+    delete c.contactMaterialTurn;
+  }
   c.zone = to;
   if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin });
   if (to === 'hand') events.push({ type: 'addedToHand', player: c.owner, card: uid, from });

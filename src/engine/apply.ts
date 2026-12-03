@@ -156,7 +156,8 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       link.targetSeqs = seqsOf(s, choice);
       link.targetsChosen = true;
       const element = elementOf(s, link.uid);
-      const events = element ? choice.flatMap(uid => applyElement(s, link.uid, uid, element)) : [];
+      const events: GameEvent[] = choice.map(card => ({ type: 'targetedByEffect', player: p, card, source: link.uid }));
+      if (element) events.push(...choice.flatMap(uid => applyElement(s, link.uid, uid, element)));
       continueActivation(s);
       return events;
     }

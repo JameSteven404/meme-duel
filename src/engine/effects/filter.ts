@@ -8,6 +8,12 @@ import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
 
 export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
+export function hasName(s: GameState, uid: number, id: string): boolean {
+  const def = defOf(s, uid);
+  const alias = s.cards[uid].nameAlias;
+  return def.id === id || !!def.aliases?.includes(id)
+    || (alias?.id === id && (alias.untilTurn === null || alias.untilTurn >= s.turn));
+}
 export function hasTag(s: GameState, uid: number, tag: string): boolean {
   const def = defOf(s, uid);
   if (def.element === tag || s.cards[uid].elementOverride) {
@@ -68,8 +74,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.tag !== undefined && !hasTag(s, uid, f.tag)) return false;
   if (f.notTag !== undefined && hasTag(s, uid, f.notTag)) return false;
   if (f.controlledByEffect !== undefined && (c.controlledByEffect !== f.controlledByEffect || c.controlEffectPlayer !== c.controller)) return false;
-  if (f.id !== undefined && d.id !== f.id && !d.aliases?.includes(f.id)) return false;
-  if (f.notId !== undefined && (d.id === f.notId || d.aliases?.includes(f.notId))) return false;
+  if (f.id !== undefined && !hasName(s, uid, f.id)) return false;
+  if (f.notId !== undefined && hasName(s, uid, f.notId)) return false;
   if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
   if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
@@ -126,6 +132,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
   if (f.exceptAttackTarget && s.attack?.target === uid) return false;
+  if (f.attackedPreviousTurn && c.lastAttackTurn !== s.turn - 1) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
   if (f.battlePartner) {
     const a = s.attack;

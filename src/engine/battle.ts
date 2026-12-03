@@ -60,6 +60,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
 
   s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
   c.attacksThisTurn++;
+  c.lastAttackTurn = s.turn;
   s.players[p].battleDeclarations = (s.players[p].battleDeclarations ?? 0) + 1;
   s.attack = { attacker, target, defenders: monsters(s, opp).length };
   if (s.players[p].doubleBattleDamageTurn === s.turn) {
@@ -187,13 +188,24 @@ function advanceBattle(s: GameState): GameEvent[] {
   return endAttack(s);
 }
 
-function endAttack(s: GameState): GameEvent[] {
+export function endAttack(s: GameState): GameEvent[] {
   for (const uid of s.attack?.temporaryStats ?? []) {
     const card = s.cards[uid];
     if (card) card.mods = card.mods.filter(mod => !mod.untilAttack);
   }
   Object.assign(s, { attack: null, battleStep: s.battleStep === 'end' ? 'end' : 'battle', damageStep: null });
   return [];
+}
+
+export function redirectAttack(s: GameState, uid: number): GameEvent[] {
+  const attack = s.attack;
+  const target = s.cards[uid];
+  if (!attack || s.damageStep || uid === attack.target || !target?.faceUp || !onField(s, uid, (1 - s.turnPlayer) as PlayerId)) return [];
+  attack.target = uid;
+  attack.defenders = monsters(s, target.controller).length;
+  delete attack.vaporized;
+  delete attack.overloaded;
+  return [{ type: 'attackTargeted', player: target.controller, card: uid, stepStart: true }];
 }
 
 /** Trả lời prompt replay: chọn mục tiêu mới, REPLAY_DIRECT hoặc REPLAY_CANCEL (quái vẫn tính là đã tấn công). */

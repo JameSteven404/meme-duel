@@ -1,7 +1,9 @@
+import type { ActionDef, CardDef } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { canPayLp, hasStatic } from './continuous';
 import { evalCondition } from './effects/condition';
+import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
 import { eventOrigin, moveCard, openMmz, setPlayerLp } from './zones';
@@ -15,17 +17,24 @@ export function tributeRequirement(s: GameState, uid: number): 0 | 1 | 2 {
   return def.tributeRequirement ?? tributesNeeded(def.level ?? 0);
 }
 
+function counterTributeCost(def: CardDef): ActionDef | undefined {
+  const rule = def.normalSummonCountersInsteadOfTribute;
+  return rule && { type: 'removeCounter', counter: rule.name, count: rule.count, target: { select: 'all', filter: rule.filter } };
+}
+
 /** Có thể chọn ít lá hơn số vật tế cần nếu một quái ngửa trên sân thay được hai. */
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
   if (tributes.some(u => {
-    const filter = defOf(s, u).tributeSummonFor;
-    return filter && !matches(s, p, uid, filter, u);
+    const material = defOf(s, u);
+    return material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
   })) return false;
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
   const alternative = defOf(s, uid).noTributeWhen;
   if (!set && !tributes.length && alternative && evalCondition(s, p, alternative, uid)) return true;
   const paidSummon = defOf(s, uid).normalSummonLpInsteadOfTribute;
   if (!set && !tributes.length && paidSummon !== undefined && canPayLp(s, p, paidSummon)) return true;
+  const payment = counterTributeCost(defOf(s, uid));
+  if (!set && !tributes.length && payment && canPayCounters(s, p, uid, payment)) return true;
   const required = tributeRequirement(s, uid);
   if (tributes.length === required) return true;
   if (required !== 2 || tributes.length !== 1) return false;
@@ -78,10 +87,21 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   // Normal Summon chỉ vào MMZ không bị khoá: vật tế ở EMZ không làm trống ô MMZ nào.
   if (!openMmz(s, p, tributes).length) fail('Không còn ô quái trống.');
 
-  if (!set && !tributes.length && tributeRequirement(s, uid) && def.normalSummonLpInsteadOfTribute !== undefined
+  const costEvents: GameEvent[] = [];
+  if (!set && !tributes.length && tributeRequirement(s, uid)
     && !(def.noTributeWhen && evalCondition(s, p, def.noTributeWhen, uid))) {
-    setPlayerLp(s, p, pl.lp - def.normalSummonLpInsteadOfTribute);
-    s.log.push(`Người chơi ${p + 1} trả ${def.normalSummonLpInsteadOfTribute} LP để triệu hồi thường.`);
+    const lp = def.normalSummonLpInsteadOfTribute;
+    if (lp !== undefined && canPayLp(s, p, lp)) {
+      setPlayerLp(s, p, pl.lp - lp);
+      s.log.push(`Người chơi ${p + 1} trả ${lp} LP để triệu hồi thường.`);
+    } else {
+      const payment = counterTributeCost(def);
+      if (payment) {
+        const amount = removeCounters(s, p, uid, payment);
+        if (amount) costEvents.push({ type: 'counterSpent', player: p, card: uid, source: uid,
+          counter: payment.counter, amount, reason: 'cost' });
+      }
+    }
   }
   const events = tributes.flatMap(t => {
     const from = s.cards[t].zone;
@@ -89,6 +109,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
     if (!set) moved.push({ type: 'usedAsTribute', player: p, card: t, host: uid, from });
     return moved;
   });
+  events.push(...costEvents);
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
   pl.normalSummonUsed = true;
   events.push(...moveCard(s, uid, 'mmz', { faceUp: !set, position: set ? 'def' : 'atk' }));

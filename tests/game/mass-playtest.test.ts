@@ -2,6 +2,7 @@ import { test, expect } from 'vitest';
 import { applyAction } from '../../src/engine/apply';
 import { defOf } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
+import { canUseXyzMaterial, hostOf } from '../../src/engine/overlay';
 import { nextRandom } from '../../src/engine/rng';
 import { createGame } from '../../src/engine/setup';
 import type { Action, CardInst, GameEvent, GameState, PlayerId, Zone } from '../../src/engine/types';
@@ -35,8 +36,11 @@ function checkState(s: GameState, initial: Record<number, CardInst>): void {
       invariant(d.kind === 'monster', `${d.id} nằm trong vùng quái`);
       if (d.monsterType === 'link') invariant(c.faceUp && c.position === 'atk', `${d.id} Link bị úp hoặc ở thế thủ`);
     }
-    if (c.token) invariant(monsterZone && c.faceUp && !initial[uid], `Token ${uid} sai vùng hoặc bị úp`);
-    else invariant(initial[uid]?.owner === c.owner && initial[uid].defId === c.defId, `Uid ${uid} đổi chủ hoặc định nghĩa lá`);
+    if (c.token) {
+      const host = zone === 'overlay' ? hostOf(s, uid) : undefined;
+      invariant(c.faceUp && !initial[uid] && (monsterZone || (host !== undefined && canUseXyzMaterial(s, host, uid))),
+        `Token ${uid} sai vùng hoặc bị úp`);
+    } else invariant(initial[uid]?.owner === c.owner && initial[uid].defId === c.defId, `Uid ${uid} đổi chủ hoặc định nghĩa lá`);
     if (c.equippedTo !== null) {
       const host = s.cards[c.equippedTo];
       invariant(zone === 'stz' && c.faceUp && host?.faceUp && (host.zone === 'mmz' || host.zone === 'emz'),

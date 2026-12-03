@@ -11,17 +11,27 @@ export const levelOf = (def: CardDef): number | null =>
 export const hostOf = (s: GameState, uid: number): number | undefined =>
   Object.values(s.cards).find(h => h.overlay.includes(uid))?.uid;
 
+export function canUseXyzMaterial(s: GameState, xyzUid: number, uid: number): boolean {
+  const rule = defOf(s, uid).xyzMaterialOnlyFor;
+  return rule ? defOf(s, xyzUid).monsterType === 'xyz' && matches(s, s.cards[uid].controller, xyzUid, rule, uid) : !s.cards[uid].token;
+}
+
 /** Gắn các lá làm nguyên liệu dưới quái Xyz. Lá là quái Xyz có nguyên liệu (xyzAlt) thì nguyên liệu của nó chuyển theo. */
 export function attach(s: GameState, xyzUid: number, uids: number[]): GameEvent[] {
   const host = s.cards[xyzUid];
   const events: GameEvent[] = [];
   for (const u of uids) {
-    if (u === xyzUid || !s.cards[u]) continue;
+    if (u === xyzUid || !s.cards[u] || !canUseXyzMaterial(s, xyzUid, u)) continue;
     const inherited = s.cards[u].overlay;
     s.cards[u].overlay = []; // gỡ trước để moveCard không gửi chúng vào mộ khi lá u rời sân
     events.push(...moveCard(s, u, 'overlay'));
     if (!s.cards[u]) continue; // token rời sân thì biến mất
-    host.overlay.push(u, ...inherited);
+    host.overlay.push(u);
+    for (const material of inherited) {
+      if (canUseXyzMaterial(s, xyzUid, material)) host.overlay.push(material);
+      else if (s.cards[material].token) delete s.cards[material];
+      else events.push(...moveCard(s, material, 'gy'));
+    }
   }
   return events;
 }

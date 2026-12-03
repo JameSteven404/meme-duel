@@ -2,7 +2,7 @@ import type { ActionDef, MaterialSpec } from '../cards/schema';
 import { hasStatic } from './continuous';
 import type { EffectCtx } from './effects/actions';
 import { canPayCounters, removeCounters } from './effects/counters';
-import { defOf, matches } from './effects/filter';
+import { defOf, hasName, matches } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { extraZones } from './link';
 import { shuffle } from './rng';
@@ -42,7 +42,7 @@ function fits(s: GameState, p: PlayerId, u: number, m: MaterialSpec, contact: bo
   if (m.id === undefined) return matches(s, p, u, m.filter ?? {});
   const d = defOf(s, u);
   const tag = d.contactSubstituteTag;
-  return d.id === m.id || d.aliases?.includes(m.id)
+  return hasName(s, u, m.id)
     || (contact && !!tag && defOf(s, host).tags.includes(tag) && !!s.db[m.id]?.tags.includes(tag))
     || (!contact && (isSubstitute(s, u)
     || (d.fusionSubstituteForAttribute !== undefined && d.fusionSubstituteForAttribute === s.db[m.id]?.attribute)));
@@ -54,7 +54,7 @@ function assignable(s: GameState, p: PlayerId, set: number[], slots: MaterialSpe
   const go = (i: number, usedSubstitute: boolean): boolean => i === slots.length || set.some(u => {
     if (used.has(u) || !fits(s, p, u, slots[i], contact, host)) return false;
     const name = slots[i].id;
-    const replacesName = name !== undefined && defOf(s, u).id !== name && !defOf(s, u).aliases?.includes(name);
+    const replacesName = name !== undefined && !hasName(s, u, name);
     if (replacesName && usedSubstitute) return false;
     used.add(u);
     if (go(i + 1, usedSubstitute || replacesName)) return true;
@@ -84,7 +84,9 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     const zones = spec.materialZones ?? recipe?.materialZones ?? (contact ? ON_FIELD : ['hand', ...ON_FIELD]);
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));
     if (!slots.length) return [];
-    const pool = owned.filter(c => (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz')))
+    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor
+      && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
+        || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))
       && (!contact || recipe?.destination === 'gy' || !c.token)
       && slots.some(m => fits(s, p, c.uid, m, contact, monster))).map(c => c.uid);
     const withPayment = canSubstitute && !def.cannotUseFusionCounters && slots.length > 1;

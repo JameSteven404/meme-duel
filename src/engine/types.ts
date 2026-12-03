@@ -27,6 +27,9 @@ export interface CardInst {
   activateSetThisTurn?: true;
   bonusAttacks?: { turn: number; count: number };
   cappedDamage?: { turn: number; amount: number };
+  contactMaterialTurn?: number;
+  lastAttackTurn?: number;
+  nameAlias?: { id: string; untilTurn: number | null };
   revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };

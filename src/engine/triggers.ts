@@ -25,8 +25,10 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
       liveEffectIndices(s, c.uid).forEach(k => {
         const eff = effectAt(d, k)!;
         const self = e.card === c.uid;
+        const repeat = e.type === 'repeatSummonEffects' && self;
+        const event = repeat ? { ...e, type: 'summoned' as const } : e;
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self
-          : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
+          : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, event);
         if (!hit || attackBlocksResponse(s, c.controller)) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
         if (eff.from !== undefined) {
@@ -35,8 +37,8 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         if (!['trapResolved', 'deckScrolled', 'scrolledTo'].includes(e.type)
           && s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return;
-        const optional = eff.type === 'trigger' && !!eff.optional;
-        if (optional && eff.timing !== 'if' && i < lastEventIndex) {
+        const optional = repeat || (eff.type === 'trigger' && !!eff.optional);
+        if (optional && !repeat && eff.timing !== 'if' && i < lastEventIndex) {
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
           return;
         }

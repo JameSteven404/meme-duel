@@ -37,6 +37,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.asCost && e.reason !== 'cost') return false;
+  if (w.asEffect && e.reason !== 'effect') return false;
   if (w.reactions && (!e.reaction || !w.reactions.includes(e.reaction))) return false;
   if (w.tokenDestroyed && !e.tokenDestroyed) return false;
   if (w.direct && s.attack?.target !== null) return false;
@@ -134,6 +135,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
       if (eff.when?.event !== 'destroyedByBattle'
+        && !(eff.when?.event === 'destroyed' && s.damageStep === 'end')
         && !acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
@@ -204,7 +206,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   } else {
     if (eff.type !== 'activate') return false;
     if (c.zone === 'hand') {
-      if (def.kind === 'trap') return false;
+      if (def.kind === 'trap' && !hasStatic(s, uid, 'activateTrapFromHand')) return false;
       if (def.subtype === 'quickplay' && p !== s.turnPlayer) return false;
       if (def.subtype !== 'field' && !s.players[p].stz.includes(null)) return false;
     } else if (c.zone === 'stz' || c.zone === 'field') {

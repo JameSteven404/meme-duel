@@ -1,4 +1,5 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
+import { endAttack, redirectAttack } from '../battle';
 import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
@@ -69,7 +70,7 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
     case 'chainLinkTargets': {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
       return link?.targets.filter((u, i) => s.cards[u]?.moveSeq === link.targetSeqs[i]
-        && matches(s, ctx.controller, u, spec.filter ?? {}, ctx.source)) ?? [];
+        && matches(s, ctx.controller, u, spec.filter ?? {}, ctx.source)).slice(0, spec.count ?? Infinity) ?? [];
     }
     case 'all':
     case 'random': {
@@ -254,6 +255,20 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'lockScroll':
       s.players[ctx.controller].scrollLockedTurn = s.turn;
       break;
+    case 'grantContactMaterial':
+      for (const u of targets) if (s.cards[u].zone === 'gy' && s.cards[u].owner === ctx.controller)
+        s.cards[u].contactMaterialTurn = s.turn;
+      break;
+    case 'repeatSummonEffects':
+      for (const u of onField) if (s.cards[u].faceUp && ['mmz', 'emz'].includes(s.cards[u].zone))
+        events.push({ type: 'repeatSummonEffects', player: s.cards[u].controller, card: u, from: s.cards[u].zone });
+      break;
+    case 'redirectAttack':
+      if (onField.length) events.push(...redirectAttack(s, onField[0]));
+      break;
+    case 'addNameAlias':
+      if (a.alias) for (const u of onField) s.cards[u].nameAlias = { id: a.alias, untilTurn };
+      break;
     case 'setLive': {
       if (a.live && s.players[ctx.controller].geminiLockedTurn === s.turn) break;
       for (const u of onField) {
@@ -273,6 +288,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       for (const u of targets) {
         const from = s.cards[u].zone;
+        if (isExtraDeckMonster(defOf(s, u)) && s.cards[u].controller !== ctx.controller
+          && hasStatic(s, u, 'cannotReturnToExtraByOpponent')) continue;
         events.push(...moveCard(s, u, 'deck'));
         if (s.cards[u]?.zone === 'deck') events.push({ type: 'returnedToDeck', card: u, player: s.cards[u].owner, from, source: ctx.source });
       }
@@ -356,6 +373,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of targets) {
         const d = defOf(s, u);
         const to: Zone = isExtraDeckMonster(d) ? 'extra' : a.type === 'bounce' ? a.to ?? 'hand' : 'deck';
+        if (to === 'extra' && s.cards[u].controller !== ctx.controller && hasStatic(s, u, 'cannotReturnToExtraByOpponent')) continue;
         const { owner, zone: from } = s.cards[u];
         events.push(...moveCard(s, u, to));
         if (to === 'deck' && s.cards[u]?.zone === 'deck') {
@@ -411,8 +429,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (level === undefined) break;
       const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: t.atk, def: t.def,
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
-        effects: t.effects ?? [], cannotBeLinkMaterial: t.cannotBeLinkMaterial,
-        tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage };
+        effects: t.effects ?? [], cannotBeLinkMaterial: t.xyzMaterialOnlyFor ? true : t.cannotBeLinkMaterial,
+        tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage,
+        xyzMaterialOnlyFor: t.xyzMaterialOnlyFor };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
         const controlled = t.limitOnField === undefined ? 0
@@ -614,7 +633,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         break;
       }
-      for (const u of a.target ? onField : [ctx.source])
+      const equipFilter = a.equipsOfTargets;
+      const holders = equipFilter ? Object.values(s.cards).filter(c => c.equippedTo !== null && targets.includes(c.equippedTo)
+        && matches(s, ctx.controller, c.uid, equipFilter, ctx.source)).map(c => c.uid) : a.target ? onField : [ctx.source];
+      for (const u of holders)
         if (s.cards[u]?.faceUp && FIELD.includes(s.cards[u].zone)) setCounters(s.cards[u], 0, a.counter);
       break;
     case 'negate': {
@@ -645,12 +667,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {
         events.push({ type: 'attackNegated', player: s.turnPlayer, card: s.attack.attacker });
         s.log.push('Đòn tấn công bị vô hiệu.');
-        Object.assign(s, { attack: null, battleStep: 'battle', damageStep: null }); // kể cả khi đang ở Damage Step
+        endAttack(s);
       }
       break;
     case 'endBattlePhase':
       if (s.attack && (s.damageStep === 'afterCalc' || s.damageStep === 'end')) s.attack.endPhase = true;
-      else if (s.phase === 'battle') Object.assign(s, { battleStep: 'end', damageStep: null, attack: null });
+      else if (s.phase === 'battle') {
+        s.battleStep = 'end';
+        endAttack(s);
+      }
       s.log.push('Kết thúc Pha Chiến đấu.');
       break;
     case 'reflectDamage':
@@ -742,6 +767,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     const cards = events.flatMap(e => e.type === 'specialSummoned' && e.card !== undefined ? [e.card] : []);
     if (cards.length > 1) for (const e of events)
       if (e.type === 'summoned' || e.type === 'specialSummoned') e.cards = cards;
+  }
+  for (const e of events) if (e.type === 'addedToHand' || e.type === 'drew') {
+    e.reason = ctx.isCost ? 'cost' : 'effect';
+    e.source ??= ctx.source;
   }
   if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ một action làm là cùng một bước
   return events;

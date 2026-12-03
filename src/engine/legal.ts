@@ -61,7 +61,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
       }
       if (pl.normalSummonUsed || def.monsterType === 'ritual') continue;
       const n = tributeRequirement(s, u);
-      const allowEmpty = def.normalSetWithoutTribute || ((def.noTributeWhen || def.normalSummonLpInsteadOfTribute)
+      const allowEmpty = def.normalSetWithoutTribute || ((def.noTributeWhen || def.normalSummonLpInsteadOfTribute
+        || def.normalSummonCountersInsteadOfTribute)
         && validTributes(s, p, u, [], false));
       const min = allowEmpty ? 0 : n === 2 ? 1 : n;
       for (let size = min; size <= n; size++) for (const tributes of combos(field, size, Infinity)) {

@@ -14,6 +14,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
   if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
+  if (c.noAttacksThisTurn && me.battleDeclarations) return false;
   if ((c.gankedThisTurn || c.attackedAfterGank) && s.cards[sourceUid]?.gankedTurn !== s.turn) return false;
   if (c.attackedAfterGank && s.cards[sourceUid].attacksThisTurn === 0) return false;
   if (c.battleKills) {
