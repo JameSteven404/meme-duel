@@ -1393,5 +1393,978 @@
     "xyzMaterials": {
       "count": 2
     }
+  },
+  {
+    "id": "thang-ngot",
+    "name": "Thắng Ngọt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Nghệ Sĩ",
+    "level": 4,
+    "atk": 1700,
+    "def": 1200,
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này +200 ATK cho mỗi Album khác tên bạn điều khiển.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-keo-con",
+              "name": "Kẹo Con",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "anh-sang",
+              "race": "Fan",
+              "tags": [
+                "ngot"
+              ],
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 200,
+              "filter": {
+                "zone": "stz",
+                "side": "self",
+                "tag": "album",
+                "kind": "spell",
+                "faceUp": true
+              },
+              "distinctNames": true
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keo-con",
+    "name": "Kẹo Con",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Fan",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi 1 Token Kẹo Con. Lá này được coi là \"Token Kẹo Con\" khi làm nguyên liệu.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-keo-con",
+              "name": "Kẹo Con",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "anh-sang",
+              "race": "Fan",
+              "tags": [
+                "ngot"
+              ],
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-la-con-nho-keo-con",
+    "name": "Đúng Là Con Nhỏ Kẹo Con",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Fan",
+    "level": 3,
+    "atk": 800,
+    "def": 800,
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Album từ bộ lên tay. Lá này +300 ATK cho mỗi Album bạn điều khiển (\"khóc khi thấy bìa album\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "album"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 300,
+              "filter": {
+                "zone": "stz",
+                "side": "self",
+                "tag": "album",
+                "kind": "spell",
+                "faceUp": true
+              },
+              "distinctNames": false
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kha-khen-ong-troi",
+    "name": "Kha Khen Ông Trời",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Nếu bạn điều khiển \"Thắng Ngọt\": bốc 1 lá. Nếu không: thêm 1 \"Thắng Ngọt\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "ngot",
+                  "id": "thang-ngot"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "thang-ngot"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "ngot",
+                "id": "thang-ngot"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khum-bit-noi-j",
+    "name": "Khum Bít Nói J",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi đối thủ kích hoạt Phép hoặc Bẫy chọn mục tiêu một quái Ngọt của bạn: vô hiệu lần kích hoạt đó (\"cạn lời\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "anyOf": [
+              {
+                "kind": "spell"
+              },
+              {
+                "kind": "trap"
+              }
+            ]
+          },
+          "activation": "card",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "ngot"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muon-diem-cao-thi",
+    "name": "Muốn Điểm Cao Thì…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Nghệ Sĩ",
+    "level": 2,
+    "atk": 600,
+    "def": 800,
+    "tags": [
+      "ngot",
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi, chọn 1: đặt 1 Tín chỉ; hoặc triệu hồi 1 Token Kẹo Con. Lá này cũng là quái Sinh Viên. Liên kết Ngọt × Sinh Viên.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "modes": [
+          {
+            "label": "Đặt 1 Tín chỉ",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "stz",
+                      "field"
+                    ],
+                    "side": "self",
+                    "faceUp": true,
+                    "tag": "sinh-vien"
+                  }
+                },
+                "chooseOnResolve": true,
+                "counter": "tin-chi",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "label": "Gọi Token Kẹo Con",
+            "actions": [
+              {
+                "type": "summonToken",
+                "token": {
+                  "id": "token-keo-con",
+                  "name": "Kẹo Con",
+                  "level": 1,
+                  "atk": 0,
+                  "def": 0,
+                  "attribute": "anh-sang",
+                  "race": "Fan",
+                  "tags": [
+                    "ngot"
+                  ],
+                  "limitOnField": 3,
+                  "cannotBeLinkMaterial": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-lang-nghe-toi-lam-gi",
+    "name": "Còn Lặng Nghe Tôi Làm Gì",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Chọn 1 quái mặt ngửa của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển Token Kẹo Con: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "static": "cannotAttack",
+            "duration": "turn"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "ngot",
+                  "id": "token-keo-con",
+                  "token": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "full-hd-khong-che",
+    "name": "Full HD Không Che",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Đối thủ lật cho bạn xem bài trên tay họ. Nếu trong đó có Bẫy: bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "revealHand"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "hand",
+                  "side": "opponent",
+                  "kind": "trap"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "album-ngot-2016",
+    "name": "Album \"Ngọt\" (2016)",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ngot",
+      "album"
+    ],
+    "text": "Quái Ngọt của bạn +500 ATK.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "ngot"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "album-ng-bthg-2017",
+    "name": "Album \"Ng'bthg\" (2017)",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ngot",
+      "album"
+    ],
+    "text": "1 lần/lượt: khi bạn triệu hồi Token Kẹo Con, hồi 300 LP; nếu bạn điều khiển từ 3 Album khác tên trở lên, bạn còn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "by": "self",
+          "card": {
+            "id": "token-keo-con"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "stz",
+                  "side": "self",
+                  "tag": "album",
+                  "kind": "spell",
+                  "faceUp": true
+                },
+                "min": 3,
+                "distinctNames": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "album-3-2019",
+    "name": "Album \"3\" (2019)",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ngot",
+      "album"
+    ],
+    "text": "Nếu bạn điều khiển từ 2 Album khác tên trở lên: ở Standby Phase của bạn, triệu hồi 1 Token Kẹo Con.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "stz",
+              "side": "self",
+              "tag": "album",
+              "kind": "spell",
+              "faceUp": true
+            },
+            "min": 2,
+            "distinctNames": true
+          }
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-keo-con",
+              "name": "Kẹo Con",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "anh-sang",
+              "race": "Fan",
+              "tags": [
+                "ngot"
+              ],
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "album-gieo-2022",
+    "name": "Album \"Gieo\" (2022)",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ngot",
+      "album"
+    ],
+    "text": "Khi kích hoạt: triệu hồi 1 Token Kẹo Con (\"gieo\"). Lần đầu mỗi lượt mỗi Token Kẹo Con của bạn lẽ ra bị phá bởi chiến đấu: nó không bị phá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-keo-con",
+              "name": "Kẹo Con",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "anh-sang",
+              "race": "Fan",
+              "tags": [
+                "ngot"
+              ],
+              "limitOnField": 3,
+              "cannotBeLinkMaterial": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattleOncePerTurn"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "ngot",
+            "id": "token-keo-con",
+            "token": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "em-dao-nay",
+    "name": "Em Dạo Này",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Thêm 1 quái Ngọt từ mộ lên tay (\"dạo này ra sao rồi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "ngot"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cho-toi-di-theo",
+    "name": "Cho Tôi Đi Theo",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi một quái Ngọt của bạn tuyên bố tấn công: nó +500 ATK cho mỗi Token Kẹo Con bạn điều khiển, tới hết Battle Phase (\"fan đi theo\"). Nếu bạn điều khiển 3 Token Kẹo Con: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "self",
+          "card": {
+            "tag": "ngot"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "eventCard"
+            },
+            "amount": {
+              "per": "matchingCards",
+              "value": 500,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "ngot",
+                "id": "token-keo-con",
+                "token": true
+              }
+            },
+            "duration": "battle",
+            "stat": "atk"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "ngot",
+                  "id": "token-keo-con",
+                  "token": true
+                },
+                "min": 3
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thay-chua",
+    "name": "Thấy Chưa",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Khi đối thủ tuyên bố tấn công: nếu bạn điều khiển 3 Token Kẹo Con, vô hiệu đòn tấn công và kết thúc Battle Phase.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "ngot",
+              "id": "token-keo-con",
+              "token": true
+            },
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "endBattlePhase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feat",
+    "name": "Feat.",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Dung hợp 1 quái Dung hợp Ngọt, nguyên liệu lấy từ tay hoặc sân của bạn. Token Kẹo Con dùng được làm nguyên liệu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "filter": {
+                "tag": "ngot"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ban-nhac-ngot",
+    "name": "Ban Nhạc Ngọt",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "anh-sang",
+    "race": "Nghệ Sĩ",
+    "level": 8,
+    "atk": 2800,
+    "def": 2400,
+    "tags": [
+      "ngot"
+    ],
+    "text": "\"Thắng Ngọt\" + 2 quái Ngọt. Lá này +300 ATK cho mỗi Album khác tên bạn điều khiển.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 300,
+              "filter": {
+                "zone": "stz",
+                "side": "self",
+                "tag": "album",
+                "kind": "spell",
+                "faceUp": true
+              },
+              "distinctNames": true
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "thang-ngot"
+      },
+      {
+        "filter": {
+          "tag": "ngot"
+        },
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "cho-toi-lang-thang",
+    "name": "Cho Tôi Lang Thang",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "anh-sang",
+    "race": "Nghệ Sĩ",
+    "level": 6,
+    "atk": 2300,
+    "def": 1800,
+    "tags": [
+      "ngot"
+    ],
+    "text": "1 quái Ngọt + 1 quái không phải Ngọt (\"feat.\"). Khi được Dung hợp: thêm 1 Album từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "album"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "ngot"
+        }
+      },
+      {
+        "filter": {
+          "notTag": "ngot"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fandom-keo",
+    "name": "Fandom Kẹo",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "anh-sang",
+    "race": "Nghệ Sĩ",
+    "level": 5,
+    "atk": 1600,
+    "def": 1600,
+    "tags": [
+      "ngot"
+    ],
+    "text": "3 Token Kẹo Con. Đối thủ không thể chọn quái Ngọt khác của bạn làm mục tiêu tấn công.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "ngot",
+            "notSelf": true
+          }
+        }
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "anyOf": [
+            {
+              "id": "token-keo-con"
+            },
+            {
+              "id": "keo-con"
+            }
+          ]
+        }
+      },
+      {
+        "filter": {
+          "anyOf": [
+            {
+              "id": "token-keo-con"
+            },
+            {
+              "id": "keo-con"
+            }
+          ]
+        },
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "gau-meo-rua-keo-bong",
+    "name": "Gấu Mèo Rửa Kẹo Bông",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Loại bỏ 1 Token trên sân (\"rửa một cái là tan mất\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "any",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "token": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
   }
 ]
