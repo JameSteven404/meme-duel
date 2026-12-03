@@ -231,6 +231,10 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   3. **Đối soát từng lá** trong `docs/card-list-v1.md` và mọi `docs/cards/expansion-*.md`: bảng gồm mã, tên, hệ, kết luận (Đạt / Đổi tên → "..." / Loại), lý do một dòng, link nguồn. Đọc ảnh đã gắn để kiểm ảnh khớp meme.
   4. **Loại có thể hoàn tác:** không xoá dòng trong file markdown và không xoá ảnh. Thêm mã lá bị loại vào danh sách `REMOVED` trong `src/cards/hidden.ts` (cùng cơ chế ẩn đang có), để chúng biến khỏi kho, gacha, xây bộ và game. Sửa bộ mẫu có lá bị loại bằng lá cùng hệ còn lại. Test: không lá bị loại nào còn hiện ở catalog, gacha, CARD_DB, bộ mẫu.
   5. Ghi cuối task: số lá Đạt/Đổi tên/Loại theo từng hệ, các hệ đề xuất loại cả hệ. Phần Đổi tên và Loại cả hệ để người dùng duyệt; chỉ áp phần Loại từng lá. `npm test`, typecheck, build Pages xanh.
+  - `f7adae1` nối bộ lọc lá ẩn vào kho chơi và bổ sung bài kiểm cho catalog, gacha và bộ mẫu. `dd88b1d` ghi [bảng đối soát theo lá và theo hệ](cards/MEME-AUDIT.md) với 1.366 lá từ 35 tệp, gồm cả Tổng Tài và ACN.
+  - Kết quả gồm 300 Đạt, 23 đề xuất đổi tên, 383 Loại và 660 cần tra tay. Đã áp 152 mã qua `REMOVED`. Bảng ghi bảy hệ đề xuất loại cả hệ và 15 dòng chưa xác nhận ảnh gắn.
+  - Bản kiểm từ `7e5b82d` với thay đổi task 32 đạt 919 bài, bỏ qua 2. Typecheck và build Pages xanh. Kiểm lại catalog và hai bộ kiểm dữ liệu trên checkout chung đạt 23 bài.
+  - Mục còn mở với 231 kết luận Loại chưa áp. Trong số đó, 90 lá vướng hai bộ kiểm dữ liệu 13a và 13b đang yêu cầu có mặt trong `CARD_DB`. Các lý do chờ còn lại ghi theo từng mã trong bảng đối soát.
 
 ## Từ thứ Ba 2026-12-08: Claude và Codex làm song song
 
