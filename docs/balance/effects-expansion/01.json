@@ -13,7 +13,7 @@
       "brainrot",
       "vat"
     ],
-    "text": "Khi được triệu hồi thường: tung 1 đồng xu. Ngửa: triệu hồi đặc biệt 1 quái Brainrot do từ 4 sao trở xuống từ bộ. Sấp: thêm 1 quái Brainrot từ bộ lên tay.",
+    "text": "Khi được triệu hồi thường: tung 1 đồng xu. Ngửa: triệu hồi đặc biệt 1 quái Brainrot do từ 3 sao trở xuống từ bộ. Sấp: thêm 1 quái Brainrot từ bộ lên tay.",
     "effects": [
       {
         "type": "trigger",
@@ -39,7 +39,7 @@
                     "tag": "do"
                   }
                 ],
-                "levelMax": 4
+                "levelMax": 3
               }
             },
             "chooseOnResolve": true,
@@ -160,7 +160,7 @@
       "brainrot",
       "do"
     ],
-    "text": "Khi lá này tuyên bố tấn công: tung 3 đồng xu. Lá này +400 ATK cho mỗi mặt ngửa, tới hết Battle Phase.",
+    "text": "Khi lá này tuyên bố tấn công: tung 3 đồng xu. Lá này +250 ATK cho mỗi mặt ngửa, tới hết Battle Phase.",
     "effects": [
       {
         "type": "trigger",
@@ -178,7 +178,7 @@
             "target": {
               "select": "self"
             },
-            "amount": 400,
+            "amount": 250,
             "duration": "battle",
             "stat": "atk",
             "condition": {
@@ -192,7 +192,7 @@
             "target": {
               "select": "self"
             },
-            "amount": 800,
+            "amount": 500,
             "duration": "battle",
             "stat": "atk",
             "condition": {
@@ -206,7 +206,7 @@
             "target": {
               "select": "self"
             },
-            "amount": 1200,
+            "amount": 750,
             "duration": "battle",
             "stat": "atk",
             "condition": {
@@ -799,12 +799,12 @@
     "attribute": "gio",
     "race": "Sinh Vật AI",
     "level": 6,
-    "atk": 2200,
+    "atk": 2100,
     "def": 1800,
     "tags": [
       "brainrot"
     ],
-    "text": "1 vat + 1 do, c? hai l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. Khi ???c tri?u h?i: tung 2 ??ng xu. M?i m?t ng?a ph? 1 qu?i c?a ??i th?.",
+    "text": "1 vat + 1 do, c? hai l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. Khi ???c tri?u h?i: tung 1 ??ng xu. Ng?a: ph? 1 qu?i c?a ??i th?.",
     "effects": [
       {
         "type": "trigger",
@@ -815,7 +815,7 @@
         "actions": [
           {
             "type": "coinFlip",
-            "count": 2
+            "count": 1
           },
           {
             "type": "destroy",
@@ -833,25 +833,6 @@
             "condition": {
               "roll": [
                 1
-              ]
-            }
-          },
-          {
-            "type": "destroy",
-            "target": {
-              "select": "chosen",
-              "filter": {
-                "side": "opponent",
-                "zone": "mmz",
-                "kind": "monster"
-              },
-              "count": 2,
-              "asManyAsPossible": true
-            },
-            "chooseOnResolve": true,
-            "condition": {
-              "roll": [
-                2
               ]
             }
           }
@@ -901,7 +882,7 @@
     "tags": [
       "brainrot"
     ],
-    "text": "3 qu?i Brainrot kh?c t?n, ?t nh?t 1 l? l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. ATK b?ng 700 ? s? t?n Brainrot kh?c nhau trong b? b?i c?a b?n, t?i ?a 3300.",
+    "text": "3 qu?i Brainrot kh?c t?n, ?t nh?t 2 l? l?y t? s?n ho?c t? tay n?u c?ch Dung h?p cho ph?p. ATK b?ng 700 ? s? t?n Brainrot kh?c nhau trong b? b?i c?a b?n, t?i ?a 2800.",
     "effects": [
       {
         "type": "continuous",
@@ -918,7 +899,7 @@
                 "tag": "brainrot"
               },
               "distinctNames": true,
-              "max": 3300
+              "max": 2800
             },
             "filter": {
               "self": true
@@ -936,13 +917,14 @@
             "emz",
             "hand"
           ]
-        }
+        },
+        "count": 2
       },
       {
         "filter": {
           "tag": "brainrot"
         },
-        "count": 2
+        "count": 1
       }
     ],
     "contactFusion": {
@@ -962,7 +944,7 @@
     "attribute": "gio",
     "race": "Sinh Vật AI",
     "level": 7,
-    "atk": 2200,
+    "atk": 2100,
     "def": 2000,
     "tags": [
       "brainrot"

@@ -35,6 +35,24 @@ const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 
 /** Đổi một vài vị trí trong bộ mẫu để quái chủ lực có thêm đường lên sân. */
 const sampleMainSwaps: Record<string, [from: string, to: string, count?: number][]> = {
+  '500bro': [
+    ['phan-tich-demo', 'mot-vien-awp'],
+    ['ky-nang-1-tam-su-ky-nang-2-bia-ruou', 'clutch-1-danh-5'],
+    ['flash-mu-mat', 'luu-no-dien-rong'],
+    ['studio-500bros', 'caster-giai-ao-lang'],
+  ],
+  acn: [
+    ['dinh-luat-bao-toan-tui-tien', 'liem', 2],
+    ['ban-se-bi-tra-tan-boi-dong-meme-nay', 'tha-tim-bang-co-bap', 2],
+    ['toi-danh-gia-abcxyz-cua-ban-hai-muoi-hai-phim-so-cua-toi-bi-liet', 'anh-cong-nhan'],
+    ['nhung-cau-chuyen-duoc-ke-boi-chuot', 'toi-danh-gia-kieu-luong-tam-cua-ban-32'],
+  ],
+  'ai-hoi': [
+    ['ai-muon', 'lui-vao-bui-cay'],
+    ['ai-muon', 'nhung-do-khong-phai-viec-cua-toi'],
+    ['bo-truong-tra-loi', 'muc-ngoi-cua-so'],
+    ['hong-bien', 'hoi-lam-the'],
+  ],
   'ai-tech': [
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
@@ -45,11 +63,47 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'liem'],
     ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ban-tay-sau-ngon'],
   ],
+  brainrot: [['bay-cau-prompt', 'cappuccino-assassino']],
+  chiikawa: [
+    ['chui-vao-chan', 'nho-co'],
+    ['hachiware-om-dan-hat', 'kimera'],
+    ['usagi-cuop-do-an', 'liem'],
+  ],
+  cs: [
+    ['full-buy', 'smurf-o-rank-bac'],
+    ['full-buy', 'tactical-crouch'],
+    ['fire-in-the-hole', 'bot-dung-im-o-spawn'],
+  ],
   f1: [
     ['lop-cung', 'bwoah'],
     ['lop-cung', 'leclerc-khoc-roi-dua-tiep'],
     ['simply-lovely', 'ghe-phoi-nang-ben-duong-dua'],
     ['blue-flags', 'honey-badger'],
+  ],
+  'hoi-ae': [
+    ['anh-em-oi', 'cheems'],
+    ['ae-minh-cu-the-thoi-he-he', 'stonks'],
+    ['dai-dai-di', 'di-bao-ca-dem'],
+    ['quay-len', 'gach-viet-nam-chat-luong-cao'],
+  ],
+  hoyo: [
+    ['kien-thuc-ki-quai-da-duoc-them-vao', 'doan-tau-astral-express'],
+    ['nguoi-choi-genshin-vs-nguoi-choi-hsr', 'ong-noi-welt'],
+    ['dung-la-billy-the-kid', 'sparkle-la-goat'],
+    ['ellen-joe-muon-tan-ca', 'kuru-kuru-kururin'],
+  ],
+  khoi: [
+    ['dung-bao-gio-dao-thang-xuong', 'ban-che-tao'],
+    ['da-lua-va-thep', 'ban-che-tao'],
+    ['day-la-nether', 'toi-la-steve'],
+    ['kim-cuong', 'sniffer-danh-hoi'],
+    ['chet-vi-cat-roi', 'dung-nhin-vao-mat-enderman'],
+  ],
+  'lat-keo': [
+    ['toi-cong-chuyen', 'ne-cuc-manh'],
+    ['mission-failed', 'toi-biet-nhung-khong-the-chung-minh'],
+    ['luon-leo', 'toi-co-the-lam-ca-ngay'],
+    ['hu-hon-chim-en', 'dung-tuong-bo'],
   ],
   mixi: [
     ['alo-vu-ha-vu', 'toc-truong-like-manh'],
@@ -58,6 +112,12 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['toc-truong-nhay-du', 'liem'],
     ['refund-top-1-pgi-2018', 'tha-tim-bang-co-bap'],
     ['toc-truong-tu-ti-voi-hinh-anh', 'toc-truong-say-hi'],
+  ],
+  naruto: [
+    ['shinra-tensei', 'shannaro'],
+    ['wake-up-to-reality', 'forgive-me-sasuke-maybe-some-other-time'],
+    ['storm-area-51-ho-khong-the-can-tat-ca-chung-ta', 'gaara-cua-lang-cat'],
+    ['killer-b-ya-fool', 'rock-lee-thao-ta'],
   ],
   pokemon: [
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
@@ -83,12 +143,42 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['xoa-ky-uc', 'meo-lich-su'],
     ['xoa-ky-uc', 'meo-ha', 2],
     ['ke-gia-mao-chui-ong-thong-gio', 'hop-cac-tong', 2],
+    ['loi-the-dia-hinh', 'tha-tim-bang-co-bap', 2],
+    ['giai-tru-cam-bai', 'meo-bi-quat', 2],
+    ['keo-dan-mat', 'meo-ha'],
+  ],
+  'truyen-tranh': [
+    ['xuat-ban-sach', 'tho-bay-mau-lam-giang-ho'],
+    ['xuat-ban-sach', 'quynh-aka'],
+    ['tho-bay-mau-timeline-cua-toi-co-gi', 'vang-va-xam'],
+    ['ai-roi-cung-khac', 'nghe-loi-tho-kiep-nay-coi-nhu-bo'],
+    ['crossover-hai-fanpage', 'tha-tim-bang-co-bap'],
+  ],
+  vocaloid: [
+    ['binks-sake', 'kagamine-rin'],
+    ['world-is-mine', 'kaito-va-que-kem'],
+    ['melt', 'miku-xoay-hanh-la'],
+    ['ievan-polkka', 'rolling-girl'],
+    ['mesmerizer', 'rolling-girl'],
+  ],
+  vtuber: [
+    ['heart-heart-heart', 'wah'],
+    ['heart-heart-heart', 'doog'],
+    ['ra-mat-3d', 'a'],
+    ['ra-mat-3d', 'unicorn'],
   ],
 };
 
 const rankFourSupport = ['gigachad', 'gigachad', 'tong-tai'];
+const useRankFourSupport = new Set(['500bro', 'chiikawa', 'naruto', 'truyen-tranh', 'vocaloid', 'vtuber']);
 const sampleExtraDecks: Record<string, string[]> = {
+  acn: ['dinh-luat-thu-tu-cua-newton-ma-toi-khong-giai-thich-duoc', 'khoanh-khac-cat-toc-hoan-hao-15',
+    'khoanh-khac-cat-toc-hoan-hao-15', 'megalive', ...rankFourSupport],
+  'ai-hoi': ['seen-9-gio-truoc', 'seen-9-gio-truoc', 'rep-tin-nhan', 'rep-tin-nhan', 'ai-hoi-bo-truong', 'ai-hoi-bo-truong',
+    'khong-ai-hoi', 'khong-ai-hoi', 'hoi-dong-khong-ai-hoi'],
   'ai-tech': ['biet-tuot', 'biet-tuot', 'may-ve-sau-ngon', 'may-ve-sau-ngon', 'tro-ly-ao', 'tro-ly-ao', ...rankFourSupport],
+  brainrot: ['ca-map-sau-bom-giay', 'brainrot-hop-the', 'khi-chuoi-sieu-cap', 'anh-em-nem-bom', 'evil-neuro', 'hoi-dong-brainrot',
+    'khuc-go-mua-ba-le', 'anh-em-nem-bom', 'evil-neuro', 'hoi-dong-brainrot', 'khuc-go-mua-ba-le'],
   f1: ['drive-to-survive', 'drive-to-survive', 'drive-to-survive', ...rankFourSupport],
   mixi: [
     'mod-bo-toc', 'bo-toc-mixigaming', 'bo-toc-mixigaming', 'buoi-live-24-gio', 'buoi-live-24-gio', 'hai-anh-em-com-tam',
@@ -96,7 +186,8 @@ const sampleExtraDecks: Record<string, string[]> = {
   ],
   'sinh-vien': ['do-an-nhom-mot-nguoi-ganh', 'do-an-nhom-mot-nguoi-ganh', 'hoi-dong-cham-thi', 'hoi-dong-cham-thi',
     'lop-truong', 'lop-truong', ...rankFourSupport],
-  'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on'],
+  'trieu-dinh': ['meo-xoay-vo-cuc', 'meo-xoay-vo-cuc', 'hoang-thuong', 'hoang-thuong', 'meo-chin-mang', 'hoi-nguoi-on',
+    'gigachad', 'tong-tai'],
 };
 
 /** 40 lá: lấy lá của hệ trước, bù bằng Trung Lập và các hệ hỗ trợ của bộ mẫu. Extra Deck lấy quái cùng hệ. */
@@ -123,8 +214,9 @@ function build(tag: string, variety = false, supportTags: string[] = [], db = CA
     }
   }
   const extraCandidates = withCopies(themedExtra);
-  const extra = extraCandidates.filter((id, index) =>
+  const themed = extraCandidates.filter((id, index) =>
     tag !== 'hoi-ae' || id !== 'dong-nhu-kien' || index === extraCandidates.indexOf(id)).slice(0, 15);
+  const extra = useRankFourSupport.has(tag) ? [...themed.slice(0, 12), ...rankFourSupport] : themed;
   return { main, extra: sampleExtraDecks[tag] ?? extra };
 }
 

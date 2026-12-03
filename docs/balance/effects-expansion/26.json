@@ -356,7 +356,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1400,
+    "atk": 1550,
     "def": 1100,
     "attribute": "light",
     "race": "Nhân Vật Truyện Tranh",

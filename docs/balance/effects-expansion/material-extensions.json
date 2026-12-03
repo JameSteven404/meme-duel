@@ -746,7 +746,7 @@
     "kind": "monster",
     "monsterType": "xyz",
     "rank": 4,
-    "atk": 2500,
+    "atk": 2400,
     "def": 1600,
     "attribute": "wind",
     "race": "Biểu Cảm",
@@ -786,7 +786,8 @@
               "select": "chosen"
             }
           }
-        ]
+        ],
+        "oncePerTurn": true
       }
     ]
   },
@@ -1280,31 +1281,6 @@
           "card": "self"
         },
         "actions": [
-          {
-            "type": "destroy",
-            "chooseOnResolve": true,
-            "target": {
-              "select": "chosen",
-              "filter": {
-                "zone": [
-                  "stz",
-                  "field"
-                ],
-                "anyOf": [
-                  {
-                    "subtype": "continuous"
-                  },
-                  {
-                    "subtype": "field"
-                  }
-                ],
-                "side": "opponent",
-                "faceUp": true
-              },
-              "min": 0
-            },
-            "drawIfRestricting": true
-          },
           {
             "type": "destroy",
             "chooseOnResolve": true,

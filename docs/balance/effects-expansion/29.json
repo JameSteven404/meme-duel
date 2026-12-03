@@ -1116,7 +1116,7 @@
     "tags": [
       "murica"
     ],
-    "text": "Quái murica của bạn +1 Level, +500 ATK và +500 DEF.",
+    "text": "Quái murica của bạn +1 Level, +300 ATK và +300 DEF.",
     "effects": [
       {
         "type": "activate",
@@ -1139,7 +1139,7 @@
         "modifiers": [
           {
             "stat": "atk",
-            "amount": 500,
+            "amount": 300,
             "filter": {
               "zone": "mmz",
               "kind": "monster",
@@ -1150,7 +1150,7 @@
           },
           {
             "stat": "def",
-            "amount": 500,
+            "amount": 300,
             "filter": {
               "zone": "mmz",
               "kind": "monster",

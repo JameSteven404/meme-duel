@@ -50,6 +50,22 @@ test('Khúc Gỗ Múa Ba Lê chỉ tung xu một lần dù đã nhận thêm m�
   expect(legalActions(s, 0)).not.toContainEqual(strike);
 });
 
+test('Nhìn Gì chỉ mở một giao chiến bằng hiệu ứng trong cùng lượt', () => {
+  let s = scenario({ db: [...library, weakerDefender], turn: 2, p0: { mmz: [{ id: 'nhin-gi-nhin-may-thi-sao',
+    overlay: ['cau-co-ap-luc-toi-co-ap-luc', 'city-khong-city-city-city'],
+  }] }, p1: { mmz: [{ id: weakerDefender.id, pos: 'def' }, { id: weakerDefender.id, pos: 'def' }] } });
+  const xyz = uid(s, 0, 'mmz');
+  const duel = { type: 'activate', uid: xyz, effectIndex: 0 } as const;
+  expect(legalActions(s, 0)).toContainEqual(duel);
+  s = act(s, 0, duel);
+  for (let i = 0; i < 4 && s.prompt; i++) {
+    s = s.prompt.kind === 'priority' ? passAll(s) : pick(s, s.prompt.player, s.prompt.options[0]);
+  }
+  expect(s.cards[xyz].overlay).toHaveLength(1);
+  expect(s.players[1].mmz.filter(uid => uid !== null)).toHaveLength(1);
+  expect(legalActions(s, 0)).not.toContainEqual(duel);
+});
+
 test('Xô Nước Thả cho phản hồi trước khi nhận sát thương rồi Đào đúng một lần', () => {
   let s=scenario({db:library,turn:2,p0:{mmz:[{id:'vo-tri'}]},
     p1:{field:'ban-che-tao',stz:[{id:'xo-nuoc-tha',set:true,setTurn:1}]}});

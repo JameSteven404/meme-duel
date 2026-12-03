@@ -30,9 +30,9 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 1 | Tralalero Tralala | Q `vat` | L4 1600/1000 | Khi được triệu hồi thường: tung 1 đồng xu. **Ngửa:** triệu hồi đặc biệt 1 quái Brainrot `do` từ 4 sao trở xuống từ bộ. **Sấp:** thêm 1 quái Brainrot từ bộ lên tay. | Tralalero Tralala [S1][S2] |
+| 1 | Tralalero Tralala | Q `vat` | L4 1600/1000 | Khi được triệu hồi thường: tung 1 đồng xu. **Ngửa:** triệu hồi đặc biệt 1 quái Brainrot `do` từ 3 sao trở xuống từ bộ. **Sấp:** thêm 1 quái Brainrot từ bộ lên tay. | Tralalero Tralala [S1][S2] |
 | 2 | Bombardiro Crocodilo | Q `vat` `do` | L7 2600/1800 | Khi được triệu hồi: tung 1 đồng xu. **Ngửa:** phá 2 lá đối thủ điều khiển. **Sấp:** phá 1 lá đối thủ điều khiển. | Bombardiro Crocodilo [S1][S2] |
-| 3 | Tung Tung Tung Sahur | Q `do` | L4 1700/900 | Khi lá này tuyên bố tấn công: tung 3 đồng xu. Lá này +400 ATK cho mỗi mặt ngửa, tới hết Battle Phase. | Tung Tung Tung Sahur [S1][S3] |
+| 3 | Tung Tung Tung Sahur | Q `do` | L4 1700/900 | Khi lá này tuyên bố tấn công: tung 3 đồng xu. Lá này +250 ATK cho mỗi mặt ngửa, tới hết Battle Phase. | Tung Tung Tung Sahur [S1][S3] |
 | 4 | Ballerina Cappuccina | Q `do` | L3 1200/1400 | Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu quái Brainrot, tung 1 đồng xu. **Ngửa:** vô hiệu hiệu ứng đó. | Ballerina Cappuccina [S1] |
 | 5 | Cappuccino Assassino | Q `do` | L4 1700/800 | Khi lá này gây sát thương chiến đấu: đối thủ bỏ 1 lá ngẫu nhiên trên tay. | Cappuccino Assassino [S1] |
 | 6 | Chimpanzini Bananini | Q `vat` `do` | L4 1400/1400 | Lá này mang cả tag `vat` lẫn `do`. Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: bốc 1 lá. | Chimpanzini Bananini [S1] |
@@ -50,11 +50,11 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | 18 | Thuật Toán Đề Xuất | Phép Duy trì | — | 1 lần/lượt: khi bạn tung **đúng 1** đồng xu, bạn được chọn kết quả thay vì tung. Không áp dụng cho hiệu ứng tung nhiều đồng xu. | Video Brainrot lan nhờ thuật toán TikTok [S1] |
 | 19 | Brainrot Lây Lan | Bẫy Duy trì | — | Chọn 1 quái mặt ngửa của đối thủ. Khi lá này còn trên sân, quái đó được coi là quái Brainrot `vat`, và bạn được dùng nó làm nguyên liệu Dung hợp tiếp xúc. Nguyên liệu này bị xáo vào bộ của chủ lá. | Gen Alpha "nhiễm" brainrot [S5][S6] |
 | 20 | Gen Alpha Gào Thét | Bẫy Phản | — | Khi đối thủ kích hoạt hiệu ứng quái, xáo 1 quái Brainrot từ mộ của bạn vào bộ (chi phí): vô hiệu hiệu ứng đó. | Nỗi lo của phụ huynh về trend [S5][S6] |
-| **E1** | Cá Mập Sấu Bom Giày | Fusion L6 | 2200/1800 | 1 `vat` + 1 `do`, cả hai lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. Khi được triệu hồi: tung 2 đồng xu. Mỗi mặt ngửa phá 1 quái của đối thủ. | Ghép Tralalero và Bombardiro |
+| **E1** | Cá Mập Sấu Bom Giày | Fusion L6 | 2100/1800 | 1 `vat` + 1 `do`, cả hai lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. Khi được triệu hồi: tung 1 đồng xu. **Ngửa:** phá 1 quái của đối thủ. | Ghép Tralalero và Bombardiro |
 | **E2** | Khúc Gỗ Múa Ba Lê | Fusion L5 | 2500/1800 | "Tung Tung Tung Sahur" + 1 quái Brainrot. Không bị phá bởi chiến đấu. 1 lần/lượt cho mỗi bản: sau khi tính sát thương của đòn tấn công do lá này thực hiện, tung 1 đồng xu. **Ngửa:** được tấn công thêm 1 lần. | Ghép Tung Tung và Ballerina |
-| **E3** | Brainrot Hợp Thể | Fusion L8 | ?/2400 | 3 quái Brainrot khác tên, ít nhất 1 lá lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. ATK bằng 700 × số tên Brainrot khác nhau trong bộ bài của bạn, tối đa 3300. | Video "Brainrot tổng hợp" [S2] |
+| **E3** | Brainrot Hợp Thể | Fusion L8 | ?/2400 | 3 quái Brainrot khác tên, ít nhất 2 lá lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. ATK bằng 700 × số tên Brainrot khác nhau trong bộ bài của bạn, tối đa 2800. | Video "Brainrot tổng hợp" [S2] |
 | **E4** | Hội Đồng Brainrot | Fusion L10 | 3500/3000 | 5 quái Brainrot. Mỗi Standby Phase của bạn: tung 1 đồng xu. **Ngửa:** lượt này đối thủ không thể kích hoạt Phép/Bẫy. **Sấp:** thêm 1 nguyên liệu bất kỳ từ bộ lên tay. | Danh sách 39 nhân vật [S2] |
-| **E5** | Khỉ Chuối Siêu Cấp | Fusion L7 | 2200/2000 | 1 quái vừa `vat` vừa `do` + 1 quái Brainrot, cả hai lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. Khi được Dung hợp tiếp xúc: bốc 1 lá. | Chimpanzini Bananini [S1] |
+| **E5** | Khỉ Chuối Siêu Cấp | Fusion L7 | 2100/2000 | 1 quái vừa `vat` vừa `do` + 1 quái Brainrot, cả hai lấy từ sân hoặc từ tay nếu cách Dung hợp cho phép. Khi được Dung hợp tiếp xúc: bốc 1 lá. | Chimpanzini Bananini [S1] |
 
 ---
 

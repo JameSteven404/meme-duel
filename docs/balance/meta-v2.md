@@ -262,3 +262,42 @@ Lượt nội bộ cùng cấp, seed `240011`, thử 12 ván/cặp có ít nhấ
 | Sinh Viên | 48/148 · 32,43% | 60/148 · 40,54% | 32,43% | 48,65% |
 
 Trong 148 ván Brainrot, Brainrot Hợp Thể được chơi ở 86 ván, Cá Mập ở 66 ván và Khỉ Chuối ở 44 ván. Kiểm tra sau đó ưu tiên dư địa gọi lại cả ba quái giữa các lượt.
+
+Lượt mở rộng cùng seed ở cấp 4 với 8 ván/cặp hoàn tất **5.624/5.624 ván**, 296 ván mỗi bộ. Đi trước thắng **46,73%** [45,43–48,03%]. Có 14 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Brainrot thắng 273/296 (92,23%) và 8/38 bộ ở khoảng 45–55%. Triều Đình (24,66%), Truyện Tranh Mạng (22,97%) và 500BRO (27,36%) nằm ở cuối bảng.
+
+## Task 24 · Lượt chỉnh tiếp Triều Đình và bộ nội bộ ACN
+
+- Triều Đình sàng lọc cùng 48 thế bài cấp 4 sau đợt ba. Thêm ba quái Mèo và hai quái 4 sao ở Main Deck, cùng hai quái Xyz. Tỉ lệ thắng tăng **4/48 → 14/48**, gồm mười ván đổi từ thua sang thắng.
+- ACN thắng 14/60 (23,33%) và Tổng Tài thắng 26/60 (43,33%) trong lượt nội bộ 108 ván. Trên tám đối thủ cấp 4 khác, tăng số quái 4 sao và dồn đường Nghi lễ của ACN cho kết quả **13/32 → 22/32**, gồm chín ván đổi từ thua sang thắng. [Chỉnh số bản trong hai bộ](changelog.md#task-24--lượt-chỉnh-tiếp-triều-đình-và-bộ-nội-bộ-acn)
+- Thử thêm một phương án Brainrot sau đợt ba, giới hạn số bản ba Fusion trong bộ mẫu và giảm chỉ số, tung xu của các Fusion. Kết quả **46/48 → 44/48**. Mức giảm này vẫn để Brainrot trên 90% trong nhóm đối thủ thử.
+
+## Task 24 · Lượt chỉnh nhịp triển khai
+
+Hai lượt cấp 4 chọn cấu hình trên cùng thế chia. Lượt `242501` thử 14 cấu hình từ mốc `a6bc2ad` trên 12 đối thủ. Lượt `243731` thử sáu cấu hình trên dữ liệu `0c2893c` với 10 đối thủ. Cả hai lượt đều dùng 4 ván cho mỗi cặp và cân quyền đi trước. [Chỉ số, điều kiện và số bản theo từng lá](changelog.md#task-24--nhịp-triển-khai-và-số-bản-của-các-bộ-còn-lệch)
+
+| Cấu hình đã chọn | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Brainrot | 35/40 → 22/40 | 0 / 13 |
+| Ai Hỏi | 36/48 → 32/48 | 1 / 5 |
+| Hội Anh Em | 30/44 → 28/44 | 1 / 3 |
+| Đấu Đồ | 30/48 → 28/48 | 0 / 2 |
+| Murica | 31/48 → 28/48 | 0 / 3 |
+| Lật Kèo | 31/44 → 29/44 | 4 / 6 |
+| 500BRO | 12/48 → 23/48 | 11 / 0 |
+| Chiikawa | 17/48 → 23/48 | 8 / 2 |
+| CS | 14/40 → 21/40 | 7 / 0 |
+| HoYoverse | 15/40 → 18/40 | 3 / 0 |
+| Minecraft & Roblox | 11/40 → 22/40 | 12 / 1 |
+| Naruto | 15/48 → 22/48 | 10 / 3 |
+| Truyện Tranh Mạng | 15/48 → 21/48 | 9 / 3 |
+| Vocaloid | 9/48 → 26/48 | 18 / 1 |
+| VTuber | 15/48 → 27/48 | 12 / 0 |
+
+Giữ cấu hình của Toang (33/48 → 33/48), Wrapped (36/48 → 35/48) và Streamer (25/48 → 24/48) sau lượt thử này. Các thử nghiệm tăng số quái của Pokémon (14/40 → 16/40) và Mèo Meme (9/40 → 11/40) cần thêm đối chứng ngoài nhóm đã dùng để chọn lá.
+
+### Danh sách hạn chế đề xuất thử
+
+| Lá | Số bản đề xuất | Căn cứ |
+| --- | ---: | --- |
+| Brainrot Hợp Thể | 1 | Có mặt trong 86/148 ván của Brainrot sau đợt ba. Lượt chỉnh sau đó thay cả điều kiện, ATK và số bản. Nên đo riêng 1 và 2 bản với cùng điều kiện Dung hợp để định lượng tác động ở bộ người chơi tự xây. |
+| Đông Như Kiến | 1 | Có mặt trong 126/148 ván Hội Anh Em ở lượt đầu cấp 4 dù bộ mẫu đã dùng một bản. So sánh 1 với 3 bản để đo sức mạnh của lần gọi thêm. |

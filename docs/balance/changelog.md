@@ -245,3 +245,60 @@ Triều Đình dùng Tạ Ơn Hoàng Thượng với Extra Deck Synchro Mèo. B�
 | Mixi, AI & Công Nghệ, F1, Sinh Viên | Tổng Tài | 0 → 1 mỗi bộ | Có quái Xyz hạng 4 chặn đòn đánh của quái đối thủ. |
 
 [Kết quả thử các thay đổi theo cặp và theo seed](meta-v2.md#task-24--thử-thay-đổi-đợt-ba)
+
+## Task 24 · Lượt chỉnh tiếp Triều Đình và bộ nội bộ ACN
+
+| Bộ | Lá | Bản trước → sau | Lý do |
+| --- | --- | ---: | --- |
+| Triều Đình | Lợi Thế Địa Hình | 3 → 1 | Dành hai vị trí cho quái 4 sao có thể tấn công. |
+| Triều Đình | Giải Trừ Cấm Bài | 3 → 1 | Giảm tay đầu chỉ có Phép đáp trả và thêm nguyên liệu Mèo. |
+| Triều Đình | Keo Dán Mắt | 3 → 2 | Dành vị trí cho Tuner 2 sao. |
+| Triều Đình | Thả Tim Bằng Cơ Bắp | 0 → 2 | Thêm quái 4 sao để giữ sân hoặc ghép Xyz. |
+| Triều Đình | Mèo Bị Quát | 0 → 2 | Thêm quái Mèo cho đường Synchro. |
+| Triều Đình | Mèo "Hả?" | 2 → 3 | Tăng xác suất có Tuner. |
+| Triều Đình | Gigachad, Tổng Tài | 0 → 1 mỗi lá | Có đường Xyz khi rút hai quái 4 sao. |
+| ACN | Định Luật Bảo Toàn Túi Tiền | 2 → 0 | Đổi hai Phép tình huống thành quái 4 sao. |
+| ACN | Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này | 2 → 0 | Dùng hai vị trí cho quái chủ động khi đối thủ chưa có Điểm. |
+| ACN | Tôi Đánh Giá Abcxyz Của Bạn #Hai Mươi Hai (Phím Số Của Tôi Bị Liệt) | 1 → 0 | Dùng vị trí cho quái tìm Phép Nghi lễ. |
+| ACN | Những Câu Chuyện Được Kể Bởi Chuột | 2 → 1 | Giữ một quái xếp bài và tăng số bản quái Nghi lễ 6 sao. |
+| ACN | Anh Công Nhân | 2 → 3 | Tăng đường tìm Phép Nghi lễ hoặc Phép chấm Điểm. |
+| ACN | Tôi Đánh Giá Kiểu Lương Tâm Của Bạn #32 | 2 → 3 | Tăng tần suất có chủ lực Nghi lễ 6 sao. |
+| ACN | Liêm, Thả Tim Bằng Cơ Bắp | 0 → 2 mỗi lá | Quái 4 sao giữ sân, ghép Xyz hoặc làm vật tế. |
+| ACN | Định Luật Thứ Tư Của Newton Mà Tôi Không Giải Thích Được, MegaLive | 3 → 1 mỗi lá | Giữ đường Synchro và Link, giảm bản trùng của hai quái ít được gọi. |
+| ACN | Khoảnh Khắc Cắt Tóc Hoàn Hảo #15 | 3 → 2 | Giữ hai bản Xyz kiểm soát Chuỗi. |
+| ACN | Gigachad | 0 → 2 | Có thêm lựa chọn Xyz hạng 4 khi cần giữ sân. |
+| ACN | Tổng Tài | 0 → 1 | Có thêm đường chặn đòn đánh qua Xyz hạng 4. |
+
+## Task 24 · Nhịp triển khai và số bản của các bộ còn lệch
+
+| Lá | Trước → sau | Lý do |
+| --- | --- | --- |
+| BR-01 Tralalero Tralala | Ngửa gọi quái `do` từ 4 sao → 3 sao trở xuống | Giảm khả năng đưa ngay hai quái 4 sao vào sân từ một lần triệu hồi thường. |
+| BR-03 Tung Tung Tung Sahur | +400 → +250 ATK mỗi mặt ngửa | Hạ mức tăng trung bình từ 600 xuống 375 ATK để quái thường có cơ hội phòng thủ. |
+| BR-E1 Cá Mập Sấu Bom Giày | 2200 → 2100 ATK, 2 → 1 đồng xu và tối đa 1 quái bị phá | Giảm khả năng xoá nhiều quái rồi giữ áp lực bằng một lần Dung hợp. |
+| BR-E3 Brainrot Hợp Thể | Ít nhất 1 → 2 nguyên liệu ngoài mộ, trần 3300 → 2800 ATK | Đây là Fusion Brainrot xuất hiện nhiều nhất sau đợt ba. Đối thủ có thêm cơ hội cản hai nguyên liệu cần lên sân. |
+| BR-E5 Khỉ Chuối Siêu Cấp | 2200 → 2100 ATK | Quái hỗ trợ bốc bài giữ thân thấp hơn quái kết thúc ván. |
+| DD-E5 Nhìn Gì? Nhìn Mày Thì Sao? | 2500 → 2400 ATK, thêm 1 lần/lượt theo tên | Hai nguyên liệu từng cho phép mở hai giao chiến ở Main Phase 1. |
+| US12 Mọi Thứ Đều To Hơn Ở Texas | +500 → +300 ATK và DEF | Giảm mức chênh sức mạnh toàn sân khi mở được Phép Duy trì. |
+| US-E1 Đại Bàng Tự Do | Tối đa 2 → 1 lần FREEDOM! khi Synchro | Giảm số Phép/Bẫy Duy trì hoặc Phép Sân có thể dọn cùng lúc. |
+| TB15 Quỳnh Aka | 1400 → 1550 ATK | Tăng lực giữ sân của nguyên liệu 4 sao trong bộ có ít quái đánh sớm. |
+| VC1 Miku Xoay Hành Lá | 1400 → 1600 ATK | Tăng áp lực khi lá đang ở vùng quái. |
+| VC8 KAITO Và Que Kem | 1400 → 1600 ATK | Cho đường tìm Phép một thân 4 sao có thể giao chiến. |
+
+Giảm số bản các đường triển khai nhanh ở Ai Hỏi, Hội Anh Em, Lật Kèo và Brainrot. Các bộ yếu nhận thêm quái mở bàn, lá tìm tài nguyên của hệ hoặc đường Xyz 4 sao. [Kết quả sàng lọc cùng seed](meta-v2.md#task-24--lượt-chỉnh-nhịp-triển-khai)
+
+| Bộ | Main Deck giảm | Main Deck tăng | Extra Deck trước → sau |
+| --- | --- | --- | --- |
+| Brainrot | Bảy Câu Prompt 2→1 | Cappuccino Assassino 1→2 | Cá Mập Sấu Bom Giày 3→1, Brainrot Hợp Thể 2→1, Khỉ Chuối Siêu Cấp 2→1 |
+| Ai Hỏi | Bộ trưởng trả lời? 3→2, Ai mượn? 3→1, Hóng biến 3→2 | Mực Ngồi Cửa Sổ 0→1, Nhưng Đó Không Phải Việc Của Tôi 0→1, Lùi Vào Bụi Cây 0→1, Hỏi lắm thế 0→1 | Seen 9 giờ trước 3→2, Rep tin nhắn 3→2, Ai Hỏi – Bộ Trưởng 3→2, Không Ai Hỏi 3→2, Hội Đồng Không Ai Hỏi 3→1 |
+| Hội Anh Em | Anh em ơi 3→2, Ae mình cứ thế thôi hẹ hẹ 3→2, Đại đại đi 3→2, Quẩy lên 3→2 | Cheems 0→1, Stonks 0→1, Đi Bão Cả Đêm 0→1, Gạch Việt Nam Chất Lượng Cao 0→1 | — |
+| Lật Kèo | Hú hồn chim én 3→2, Tới công chuyện 3→2, Lươn lẹo 3→2, Mission failed 3→2 | Né Cực Mạnh 1→2, Đừng tưởng bở 0→1, "Tôi Có Thể Làm Cả Ngày" 0→1, Tôi biết nhưng không thể chứng minh 0→1 | — |
+| 500BRO | Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu 2→1, Flash Mù Mắt 2→1, Studio 500Bros 1→0, Phân Tích Demo 1→0 | Caster Giải Ao Làng 2→3, Một Viên AWP 2→3, Clutch 1 Đánh 5 2→3, Lựu Nổ Diện Rộng 1→2 | Gigachad 0→2, Tổng tài 0→1 |
+| Chiikawa | Usagi Cướp Đồ Ăn 3→2, Chui Vào Chăn 2→1, Hachiware Ôm Đàn Hát 2→1 | Nhổ Cỏ 2→3, Kimera 2→3, Liêm 0→1 | Gigachad 0→2, Tổng tài 0→1 |
+| CS | Fire In The Hole! 2→1, Full Buy 2→0 | Tactical Crouch 2→3, Bot Đứng Im Ở Spawn 2→3, Smurf Ở Rank Bạc 2→3 | — |
+| HoYoverse | Đúng Là Billy The Kid 2→1, Người Chơi Genshin Vs Người Chơi HSR 1→0, Kiến Thức Kì Quái Đã Được Thêm Vào 1→0, Ellen Joe Muốn Tan Ca 1→0 | Kuru Kuru Kururin! 2→3, Sparkle Là Goat 2→3, Đoàn Tàu Astral Express 2→3, Ông Nội Welt 1→2 | — |
+| Minecraft & Roblox | Đá Lửa Và Thép! 1→0, KIM CƯƠNG!! 1→0, Chết Vì Cát Rơi 1→0, Đừng Bao Giờ Đào Thẳng Xuống 1→0, Đây Là… Nether 1→0 | Bàn Chế Tạo 1→3, Tôi… Là Steve 1→2, Đừng Nhìn Vào Mắt Enderman 1→2, Sniffer Đánh Hơi 1→2 | — |
+| Naruto | Wake Up To Reality 2→1, Shinra Tensei 2→1, Killer B: Ya Fool! 2→1, Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta 1→0 | Gaara Của Làng Cát 2→3, SHANNARO! 2→3, Rock Lee Tháo Tạ 2→3, Forgive Me Sasuke, Maybe Some Other Time 2→3 | Gigachad 0→2, Tổng tài 0→1 |
+| Truyện Tranh Mạng | Thỏ Bảy Màu — Timeline Của Tôi Có Gì? 3→2, Xuất Bản Sách 3→1, Crossover Hai Fanpage 3→2, Ai Rồi Cũng Khác 2→1 | Thỏ Bảy Màu Làm Giang Hồ 2→3, Quỳnh Aka 2→3, Vàng Và Xám 2→3, Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ 2→3, Thả Tim Bằng Cơ Bắp 0→1 | Mèo Mốc Và Đồng Bọn 3→2, Thỏ Bảy Màu Và Én Xanh 3→2, Chị Đậu Đỏ Và Anh Đậu Xanh 3→2, Gigachad 0→2, Tổng tài 0→1 |
+| Vocaloid | Ievan Polkka 2→1, World is Mine 1→0, Melt 1→0, Binks' Sake 1→0, Mesmerizer 1→0 | Miku Xoay Hành Lá 2→3, Kagamine Rin 2→3, KAITO Và Que Kem 2→3, Rolling Girl 1→3 | Gigachad 0→2, Tổng tài 0→1 |
+| VTuber | Ra Mắt 3D 2→0, Heart Heart Heart 2→0 | A 2→3, Doog 2→3, WAH! 1→2, Unicorn 1→2 | Gigachad 0→2, Tổng tài 0→1 |

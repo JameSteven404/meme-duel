@@ -44,6 +44,34 @@ test('Cá Mập và Khỉ Chuối cần hai nguyên liệu đang ở sân khi Du
   expect(legalActions(s, 0).filter(action => action.type === 'extraSummon')).toEqual([]);
 });
 
+test('Cá Mập Sấu Bom Giày chỉ có một lần tung xu và phá tối đa một quái', () => {
+  let s = scenario({ db: Object.values(CARD_DB), p0: {
+    mmz: [{ id: 'chimpanzini-bananini' }, { id: 'banh-mi-ten-lua' }], extra: ['ca-map-sau-bom-giay'],
+  }, p1: { mmz: [{ id: 'vo-tri' }, { id: 'vo-tri' }] } });
+  // Sau khi xáo hai nguyên liệu, hai kết quả RNG kế tiếp đều là mặt ngửa.
+  s.rng = 0;
+  const materials = [uid(s, 0, 'mmz'), uid(s, 0, 'mmz', 1)];
+  const shark = uid(s, 0, 'extra');
+  s = act(s, 0, { type: 'extraSummon', uid: shark, method: 'contactFusion' });
+  s = finish(pick(s, 0, ...materials));
+  expect(s.cards[shark].properlySummoned).toBe(true);
+  expect(s.players[1].mmz.filter(uid => uid !== null)).toHaveLength(1);
+});
+
+test('Brainrot Hợp Thể cần hai nguyên liệu ngoài mộ và hiệu ứng của nó có trần 2800 ATK', () => {
+  const db = Object.values(CARD_DB);
+  const s = scenario({ db, p0: {
+    mmz: [{ id: 'tric-trac-baraboom' }], gy: ['orangutini-ananassini', 'chimpanzini-bananini'],
+    extra: ['brainrot-hop-the'],
+  } });
+  expect(legalActions(s, 0)).not.toContainEqual({ type: 'extraSummon', uid: uid(s, 0, 'extra'), method: 'contactFusion' });
+
+  const field = scenario({ db, p0: { mmz: [{ id: 'brainrot-hop-the' }],
+    deck: ['tric-trac-baraboom', 'orangutini-ananassini', 'chimpanzini-bananini', 'cappuccino-assassino', 'banh-mi-ten-lua'],
+  } });
+  expect(currentAtk(field, uid(field, 0, 'mmz'))).toBe(2800);
+});
+
 test('Bảy Câu Prompt cần vật liệu của mình trên sân, trả 700 LP và dùng một bản mỗi lượt', () => {
   const db = Object.values(CARD_DB);
   const extra = ['khi-chuoi-sieu-cap', 'khi-chuoi-sieu-cap'];
