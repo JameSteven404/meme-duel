@@ -49,10 +49,13 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   1. Sửa trang duyệt để lá chưa có ảnh chính thức mà mọi ứng viên đã bị loại hiện ở một trạng thái riêng, ví dụ "Cần ảnh mới", không tính là đã duyệt. Thanh tiến độ đếm theo số lá có ảnh chính thức.
   2. Liệt kê 16 lá thiếu ảnh. Với mỗi lá, tìm 2–3 ứng viên MỚI, khác các ảnh đã loại trong `public/cards/rejected.json`, bằng bộ tải `H:\nghịch ngợm linh tinh\media-downloader` (xem README ở đó) hoặc cách của task 6. Theo chuẩn ảnh trong `scripts/images/README.md` và luật nội dung trong `CONTRIBUTING.md`. Ghi manifest mới và chạy build-index để ứng viên hiện ở mục Cần duyệt. KHÔNG gắn ảnh chính thức.
   3. Chạy lượt gợi ý như task 9 cho các ứng viên mới và cập nhật `review-hints.json`. Build Pages xanh, commit chỉ file của task, push. Ghi cuối task: lá nào còn trống và vì sao.
-- [ ] **12. Cho bot đánh hàng loạt để bắt lỗi luật** (luồng A; chỉ đụng `src/engine/`, `src/bot/`, `src/game/`, `tests/`, `docs/rules/BUGS.md`, thêm script trong `scripts/` nếu cần). Làm:
+- [x] **12. Cho bot đánh hàng loạt để bắt lỗi luật** (luồng A; chỉ đụng `src/engine/`, `src/bot/`, `src/game/`, `tests/`, `docs/rules/BUGS.md`, thêm script trong `scripts/` nếu cần). Làm:
   1. Viết hoặc dùng lại `simulate` (`src/game/`) để cho bot đánh với bot ít nhất 2.000 ván với seed cố định. Chọn ngẫu nhiên bộ bài và hành động trong `legalActions`, phủ mọi hệ kể cả Extra Deck và Wrapped. Mỗi bước kiểm bất biến: không ném lỗi, không lặp vô hạn (giới hạn số bước), số lá được bảo toàn qua các vùng, LP và vùng hợp lệ, prompt luôn có cách trả lời, hành động legal không bị engine từ chối.
   2. Mỗi lỗi tìm được: ghi seed tái hiện, rút thành test nhỏ, sửa ở gốc trong engine theo luật Master Duel, ghi vào `docs/rules/BUGS.md` với mã B-13 trở đi. Lỗi ngoài khả năng sửa an toàn thì ghi lại và để dành cho Claude.
   3. Chạy `npm test`, `npm run typecheck` và build Pages, tất cả phải xanh. Commit theo từng nhóm lỗi, push. Ghi cuối task: số ván, số lỗi tìm và sửa, lỗi còn để lại.
+  - `48d8fd4` · Hoàn tất **2.000/2.000 ván** với seed `120001–122000`, **692.321 nước**, **41 nhóm bộ bài** và đủ sáu kiểu triệu hồi cần kiểm. Wrapped có 1.030 lượt triệu hồi Xyz và 1.246 sự kiện tháo nguyên liệu. Ván dài nhất 803 nước, dưới giới hạn 2.000.
+  - Đã sửa **4 lỗi** trong [BUGS.md](rules/BUGS.md) gồm B-13 (`28a2e56`), B-14 và B-16 (`e3a2b28`), B-15 (`bf5c088`). Lượt xác nhận có **0 ván lỗi hoặc bị kẹt**. Các hệ chỉ có dữ liệu Markdown được thử theo chỉ số quái. BUGS.md ghi các hiệu ứng Wrapped còn ngoài độ phủ.
+  - `npm test` đạt 657 test, 2 test mô phỏng opt-in được bỏ qua trong lượt mặc định. Typecheck và build Pages đều đạt.
 
 ## Để dành cho Claude (từ thứ Ba)
 
