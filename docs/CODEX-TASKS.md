@@ -168,10 +168,14 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   - Đã xem ảnh trước/sau ở 1920, 1440, 1280, 768 và 390 px. Trên mẫu, nút và hai trường cao 44 px, so với 43/38/38 px của trang duyệt hiện tại. Đã kiểm DPR 1/2, chữ 200%, hướng ngang, bàn phím và giảm chuyển động. Axe báo 0 vi phạm trên mẫu.
   - Mẫu token có 0 vi phạm lint. Lượt kiểm kê toàn repo tại `beb1c68` ghi 5.413 chẩn đoán nguồn trong 110 tệp, với bảng số theo 30 trang HTML trong [STANDARDS.md](design/STANDARDS.md#kiểm-kê-vi-phạm-hiện-hữu).
   - Bộ test đạt 845, bỏ qua 2 khi chạy với worker luồng trên bản sao từ `a2e33a9` có thay đổi Task 21. `npm run typecheck`, kiểm TypeScript của mẫu và build Pages đều đạt.
-- [ ] **22. Đồng bộ mọi trang theo quy chuẩn (sau task 20 và 13b)** (luồng H; được đụng mọi file giao diện `design/**`, `src/ui/**`). Làm:
+- [x] **22. Đồng bộ mọi trang theo quy chuẩn (sau task 20 và 13b)** (luồng H; được đụng mọi file giao diện `design/**`, `src/ui/**`). Làm:
   1. Chuyển mọi trang sang token của `design/tokens/`, sửa tới khi `npm run design-lint` báo 0 vi phạm và `npm run design-qa` (task 18) 0 lỗi mức cao, ở 1920/1440/1280/768/390 px.
   2. Cùng một thành phần (nút, ô, thẻ, tab, hộp thoại, lá bài, bảng LP…) phải giống hệt nhau ở mọi trang: cùng kích thước, khoảng đệm, chữ, bo góc, trạng thái. Ghi bảng kiểm kê thành phần × trang.
   3. Ảnh trước/sau từng trang. `npm test`, typecheck, build Pages xanh. Ghi cuối task những chỗ còn lệch và vì sao.
+  - `ec13cd9` đồng bộ token và thành phần giao diện, làm lại bố cục Kho bài và màn vào trận, sửa vùng chạm, nhãn trợ năng và việc trả focus. Đã cập nhật 290 ảnh chuẩn Edge.
+  - `a6c0ec6` lưu [bảng kiểm kê theo trang, số đo và ảnh trước/sau](../design/shots/task22/README.md) cho 29 trang Pages và trang gốc repo. Đã xem ảnh ở 1920/1440/1280/768/390 px. Edge kiểm DPR 1 và 2, đạt **0 lỗi mức cao** và **0 tràn ngang cấp tài liệu** sau khi kiểm lại từng trang vừa sửa.
+  - `design-lint` giảm từ 4.204 xuống **0 vi phạm**. Bản kiểm từ `2a2fef5` ghép tệp task 22 có **928 bài test đạt, 2 bỏ qua**. Typecheck và build Pages đạt, build còn cảnh báo gói JS trên 500 kB.
+  - Các ngoại lệ gồm vùng bấm bị thu nhỏ bởi phối cảnh, mẫu khung có chữ dài, ảnh nguồn thiếu độ nét ở DPR 2 và cảnh báo cần xem tay. [Số lượt phát hiện và nguyên nhân](../design/shots/task22/README.md#sai-khác-còn-lại)
 
 - [ ] **23. Đưa nốt các lá còn chờ vào game** (luồng A; người dùng giao cho Codex thay vì để Claude làm thứ Ba; chỉ đụng `src/engine/`, `src/cards/schema.ts`, `src/game/`, `docs/balance/effects-expansion/`, `docs/balance/engine-gaps*.md`, `tests/engine/`, `tests/game/`). Còn 408 lá 13a (`docs/balance/engine-gaps-13a.md`) và các lá 13b còn thiếu (Liên Minh 5, Genshin 3, Lướt Reels 10, CE1 11…, xem ghi chú task 13). Làm:
   0. Trước tiên kiểm ghi chú task 13: nếu cả 13a và 13b đã có kết quả kiểm chứng (test, build, playtest) thì đánh dấu task 13 [x] kèm một dòng tóm tắt; nếu chưa thì ghi rõ còn thiếu gì.
