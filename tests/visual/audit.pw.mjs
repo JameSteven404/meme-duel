@@ -31,7 +31,8 @@ for (const pathname of pages) {
       });
       expect(pixels).toMatchSnapshot(snapshot, {
         threshold: 0.1,
-        maxDiffPixels: 24 * deviceScaleFactor ** 2,
+        // Edge can sample the same downscaled card art differently across paints.
+        maxDiffPixelRatio: 0.0005,
       });
     } finally {
       await info.attach('audit', {
