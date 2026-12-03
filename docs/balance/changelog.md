@@ -1,6 +1,6 @@
 # Changelog cân bằng
 
-Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch ngân sách gốc → mới, thay đổi và lý do. Phân tích theo hệ: `analysis.md`.
+Mục v1.1 được sinh từ `build.mjs` (trường `why`). Các đợt mở rộng có mục riêng. Phân tích theo hệ nằm trong `analysis.md`.
 
 ## v1.1 — 2026-12-01
 
@@ -110,3 +110,14 @@ Sinh tự động từ `build.mjs` (trường `why`). Mỗi dòng: lá, % lệch
 
 - **X1 Kẻ Nhảy Múa Bị Phong Ấn**: Thắng "ngay khi" đủ 5 lá cho phép bốc–tìm liên tục trong 1 lượt rồi thắng, đối thủ không kịp đáp. Chỉ kiểm tra ở Standby Phase của bạn: đối thủ có 1 lượt để phá tay (Còn cái nịt, Not stonks, Hỏi lắm thế). Kèm: Tuyệt đối điện ảnh 1 bản, Stonks tối đa 2, Còn thở là còn gỡ / Nghỉ việc 1 lần/lượt, Thôi xong chỉ bốc khi có lá Toang. Bổ sung (theo bộ meme gốc "Ricardo the Forbidden One" có 6 lá): thêm mảnh thứ 6 "Phần Giữa của Kẻ Nhảy Múa", cần đủ 6 lá. Xác suất đã thấy đủ 6 mảnh sau 25 lá đầu bộ (40 lá) ≈ 4,6%, so với ≈ 8% khi 5 mảnh: bộ chậm gần gấp đôi, nhưng KHÔNG nới các lá tìm/bốc bài, vì chúng là lá chung và nới sẽ giúp mọi hệ. Bộ Phong Ấn được giữ là bộ vui, ít khi thắng.
 
+## Mở rộng 33 — Hệ Wrapped (2026-12-03)
+
+Đã chấm 25 lá. Hai lá ngoài ngưỡng ±15% đã được chỉnh. [Bảng điểm Wrapped](scores-expansion.md#mở-rộng-33--hệ-wrapped)
+
+- **WR13 Alchemist** (−20% → 0%). Đã áp: hồi 200 → 600 LP. Trộn quái Wrapped từ mộ vào bộ tốn 100 điểm vì lá đó cũng là tài nguyên cho các hiệu ứng lấy bài hoặc hồi sinh.
+- **WR16 Shapeshifter** (−18% → −9%). Đã áp: tăng 800 → 1000 ATK tới hết lượt. Chấm vế tăng ATK ở 70% giá trị vì cần quái Wrapped của bạn khi giải quyết.
+
+### Liên kết chéo
+
+- **WR3 The Devotee × Ngọt (+4%).** Concert Ngọt có thể gọi WR3 từ tay nếu đã có Token Kẹo Con, và WR3 có thể làm nguyên liệu Dung hợp Ngọt. Để lấy lại Thắng Ngọt đã ở mộ hoặc chính WR3, đường Xyz hạng 4 vẫn cần thêm một quái 4 sao. Mỗi lượt hiệu ứng chỉ trả một lá về tay, nên muốn lấy thêm Token từ Thắng Ngọt phải triệu hồi lại lá này. [Hệ Ngọt](../cards/expansion-07.md)
+- **WR6 The Fan Clubber × Vocaloid (+4%).** Tốn lượt triệu hồi thường và cần quái Vocaloid ≤4 sao trên tay. Gọi Kagamine Rin theo cách này bỏ qua hiệu ứng tìm Len vốn cần triệu hồi thường hoặc Pendulum. Có thể gọi KAITO để tìm Phép hoặc Miku Trong Fortnite để đặt 1 Nhịp, nhưng WR6 chỉ có 3 sao nên vẫn thiếu cặp 4 sao để gọi Xyz Vocaloid. Gọi bản WR6 thứ hai có thể ghép Xyz Wrapped hạng 3, song bản được gọi đặc biệt không kích hiệu ứng gọi tiếp. [Hệ Vocaloid](../cards/expansion-09.md)

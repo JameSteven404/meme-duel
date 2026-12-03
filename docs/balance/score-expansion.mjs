@@ -1,6 +1,6 @@
 // Chấm lá mở rộng (docs/cards/expansion-*.md) theo cùng công thức với bộ v1.
 // Chạy: node docs/balance/score-expansion.mjs -> scores-expansion.md
-// File expansion thuộc phiên card-expansion: ở đây chỉ chấm và ĐỀ XUẤT ("fix"), không sửa file đó.
+// Bảng ghi cả đề xuất chờ áp và thay đổi đã áp trong file expansion (pending: false).
 import { writeFileSync } from 'node:fs';
 import { BM, B, P, rep, it, SPELL_TRAP } from './budget.mjs';
 
@@ -1549,6 +1549,40 @@ x('US-E4', 'Họ Không Thể Cản Tất Cả Chúng Ta', 'Link-3', B.link(3), 
 x('US-E5', 'Đồng Hồ Nợ Quốc Gia', 'Synchro L10 (3 ng.liệu)', B.synchro(10, 3), 3500, 2500, [P.x('Hoá Đơn không mất LP khi lá này ở sân (~5 HĐ × 2 lượt)', 500), rep(P.x('rời sân: mất 500/Hoá Đơn (trần 3000)', -625), 0.6)],
   { note: '−9%. Đã áp trần +3000 ATK (10 Hoá Đơn) và mất tối đa 3000 LP khi rời sân.' });
 
+// ═════════ expansion-33 — Hệ Wrapped (Xyz R3/R4, thưởng khi tháo nguyên liệu) ═════════
+// Hiệu ứng quái Main tính một lần tháo. Xyz có hai nguyên liệu, thường dùng được 1.5 lần.
+sec('Mở rộng 33 — Hệ Wrapped');
+m('WR1', 'The Adventurer', 3, 1300, 600, [rep(P.search(1), 0.7, 'chỉ triệu hồi thường, tìm The Replayer')]);
+m('WR2', 'The Deep Diver', 3, 1000, 800, [rep(P.ssGY(1), 0.6, 'tháo nguyên liệu, cần The Nomad trong mộ')]);
+m('WR3', 'The Devotee', 4, 1650, 1000, [P.recover(1), P.x('tag chéo ngot', 100)],
+  { note: 'Hiệu ứng dùng một lần mỗi lượt theo tên và có thể lấy lại chính WR3. Đường Xyz hạng 4 cần thêm 1 quái 4 sao và 1 chỗ trong Extra Deck.' });
+m('WR4', 'The Early Adopter', 4, 1500, 1300, [P.ssSelf(0.7)]);
+m('WR5', 'The Enthusiast', 4, 1550, 1500, [P.atkTurn(700)]);
+m('WR6', 'The Fan Clubber', 3, 1200, 800, [rep(P.ssHand(), 0.8, 'chỉ triệu hồi thường, gọi Vocaloid ≤4 sao từ tay'), P.x('tag chéo vocaloid', 100)],
+  { note: 'Gọi Rin kiểu này không kích tìm Len. WR6 là 3 sao nên không làm nguyên liệu cho Xyz hạng 4 của Vocaloid.' });
+m('WR7', 'The Jukeboxer', 4, 1700, 1000, [rep(P.recover(1), 0.85, 'cần quái Wrapped khác trong mộ')]);
+m('WR8', 'The Nomad', 3, 1250, 650, [P.ssSelf(0.65)]);
+m('WR9', 'The Replayer', 3, 1000, 1000, [P.draw(1)]);
+m('WR10', 'The Specialist', 4, 1750, 1050, [P.pos()]);
+m('WR11', 'The Time Traveler', 4, 1600, 1100, [rep(P.recover(1), 0.7, 'chỉ triệu hồi thường, cần Bẫy Wrapped trong mộ')]);
+m('WR12', 'The Voyager', 3, 1400, 600, [rep(P.banishGY(1), 0.8, 'cần mục tiêu trong mộ đối thủ')]);
+const recycleWR = P.x('trộn 1 quái Wrapped từ mộ vào bộ (chi phí)', -100);
+s('WR13', 'Alchemist', 'spell', 'normal', [recycleWR, P.search(1), P.heal(200)],
+  { pending: false, text: 'Đã áp: hồi 200 → 600 LP để bù chi phí trộn 1 quái Wrapped từ mộ vào bộ.', p: [recycleWR, P.search(1), P.heal(600)] });
+s('WR14', 'Collector', 'spell', 'normal', [P.search(1)]);
+s('WR15', 'Cyclops', 'spell', 'quickplay', [P.negEffTurn(), P.x('−300 ATK tới hết lượt', 90)]);
+s('WR16', 'Shapeshifter', 'spell', 'quickplay', [P.pos(), rep(P.atkTurn(800), 0.7, 'cần quái Wrapped khi giải quyết')],
+  { pending: false, text: 'Đã áp: tăng ATK 800 → 1000 tới hết lượt vì vế tăng ATK cần quái Wrapped trên sân.', p: [P.pos(), rep(P.atkTurn(1000), 0.7, 'cần quái Wrapped khi giải quyết')] });
+s('WR17', 'Mastermind', 'trap', 'normal', [P.destroy(1)]);
+s('WR18', 'Vampire', 'trap', 'normal', [P.negAttack(), P.burn(400)]);
+s('WR19', 'Roboticist', 'trap', 'normal', [P.ssGY(1), P.heal(400)]);
+s('WR20', 'Cloud State Society', 'spell', 'field', [rep(P.recover(1), 1.875, '2.5 lượt × 0.75 có Xyz Wrapped ở End Phase')]);
+x('WR-E1', 'Grit Collective', 'Xyz R4', B.xyz(4), 2550, 2200, [rep(P.destroy(1), 1.1, 'tối đa 2 lần tháo × 0.55 có mục tiêu ATK cao hơn')]);
+x('WR-E2', 'Club Serotonin', 'Xyz R3', B.xyz(3), 1900, 1500, [rep(P.draw(1), 1.5)]);
+x('WR-E3', 'Full Charge Crew', 'Xyz R4', B.xyz(4), 2450, 2000, [rep(P.atkTurn(1000), 1.5), rep(P.pierce(), 1.5)]);
+x('WR-E4', 'Cosmic Stereo Club', 'Xyz R4', B.xyz(4), 2500, 2100, [rep(P.bounce(1), 1.5)]);
+x('WR-E5', 'Soft Hearts Club', 'Xyz R3', B.xyz(3), 1900, 1500, [rep(P.recover(1), 1.5)]);
+
 // ───────────────────────── Xuất ─────────────────────────
 const sum = (p) => p.reduce((a, [, v]) => a + v, 0);
 const stat = (atk, def, link) => atk + (link ? 0 : def / 2);
@@ -1557,6 +1591,7 @@ const sg = (d) => `${d > 0 ? '+' : ''}${d}%`;
 const verdict = (d) => (d > 30 ? 'RẤT MẠNH' : d > 15 ? 'mạnh' : d < -30 ? 'RẤT YẾU' : d < -15 ? 'yếu' : 'ổn');
 const fmt = (p) => p.map(([l, v]) => `${l} ${v >= 0 ? '+' : ''}${v}`).join('; ');
 let out = `# Điểm cân bằng — lá mở rộng\n\nSinh tự động bởi \`node docs/balance/score-expansion.mjs\` (đừng sửa tay). Công thức: \`budget.md\` (giống bộ v1).\n\n**Lượt cân bằng toàn kho (2026-12-01, kho đã đóng băng):** mọi lá được chấm lại theo chữ hiện tại của \`docs/cards/expansion-*.md\` và cùng một bảng giá. Đề xuất cũ đã áp được gộp vào cột "Điểm"; cột "Chỉnh sửa" chỉ còn các đề xuất **Chờ áp** của lượt này (gửi phiên sở hữu theo \`docs/cards/NUMBERS.md\`). Meta, tier list và banlist: \`meta-v1.md\`. Phiên balance **không sửa** các file expansion.\n\n`;
+out += `Lượt Wrapped ngày 2026-12-03 ghi cả điểm trước và sau chỉnh ở mục Mở rộng 33.\n\n`;
 out += `**Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.\n\n`;
 const secs = [...new Set(ROWS.map((r) => r.sec))];
 const tot = [];

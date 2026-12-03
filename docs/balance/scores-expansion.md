@@ -4,6 +4,8 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 
 **Lượt cân bằng toàn kho (2026-12-01, kho đã đóng băng):** mọi lá được chấm lại theo chữ hiện tại của `docs/cards/expansion-*.md` và cùng một bảng giá. Đề xuất cũ đã áp được gộp vào cột "Điểm"; cột "Chỉnh sửa" chỉ còn các đề xuất **Chờ áp** của lượt này (gửi phiên sở hữu theo `docs/cards/NUMBERS.md`). Meta, tier list và banlist: `meta-v1.md`. Phiên balance **không sửa** các file expansion.
 
+Lượt Wrapped ngày 2026-12-03 ghi cả điểm trước và sau chỉnh ở mục Mở rộng 33.
+
 **Đơn vị mới:** 1 Tín chỉ ≈ 150 điểm (≈ 1 sao vật tế Nghi lễ). Token Con Sen (Tuner 1 sao) 300. Đồng xu tính trung bình hai mặt. Dung hợp tiếp xúc (Brainrot) dùng ngân sách Dung hợp **không** cộng phép.
 
 ## Brainrot
@@ -2896,6 +2898,66 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 
 </details>
 
+## Mở rộng 33 — Hệ Wrapped
+
+| Mã | Lá | Loại | Ngân sách | Điểm | % | Chỉnh sửa | Điểm hiện tại | % hiện tại | Đánh giá |
+|---|---|---|---|---|---|---|---|---|---|
+| WR1 | The Adventurer | Q L3 | 1900 | 1915 | +1% | — | 1915 | +1% | ổn |
+| WR2 | The Deep Diver | Q L3 | 1900 | 1670 | -12% | — | 1670 | -12% | ổn |
+| WR3 | The Devotee | Q L4 | 2500 | 2600 | +4% | Hiệu ứng dùng một lần mỗi lượt theo tên và có thể lấy lại chính WR3. Đường Xyz hạng 4 cần thêm 1 quái 4 sao và 1 chỗ trong Extra Deck. | 2600 | +4% | ổn |
+| WR4 | The Early Adopter | Q L4 | 2500 | 2500 | 0% | — | 2500 | 0% | ổn |
+| WR5 | The Enthusiast | Q L4 | 2500 | 2510 | 0% | — | 2510 | 0% | ổn |
+| WR6 | The Fan Clubber | Q L3 | 1900 | 1980 | +4% | Gọi Rin kiểu này không kích tìm Len. WR6 là 3 sao nên không làm nguyên liệu cho Xyz hạng 4 của Vocaloid. | 1980 | +4% | ổn |
+| WR7 | The Jukeboxer | Q L4 | 2500 | 2498 | 0% | — | 2498 | 0% | ổn |
+| WR8 | The Nomad | Q L3 | 1900 | 1900 | 0% | — | 1900 | 0% | ổn |
+| WR9 | The Replayer | Q L3 | 1900 | 1900 | 0% | — | 1900 | 0% | ổn |
+| WR10 | The Specialist | Q L4 | 2500 | 2475 | -1% | — | 2475 | -1% | ổn |
+| WR11 | The Time Traveler | Q L4 | 2500 | 2395 | -4% | — | 2395 | -4% | ổn |
+| WR12 | The Voyager | Q L3 | 1900 | 1820 | -4% | — | 1820 | -4% | ổn |
+| WR13 | Alchemist | Phép normal | 500 | 400 | -20% | Đã áp: hồi 200 → 600 LP để bù chi phí trộn 1 quái Wrapped từ mộ vào bộ. | 500 | 0% | ổn |
+| WR14 | Collector | Phép normal | 500 | 450 | -10% | — | 450 | -10% | ổn |
+| WR15 | Cyclops | Phép quickplay | 450 | 440 | -2% | — | 440 | -2% | ổn |
+| WR16 | Shapeshifter | Phép quickplay | 450 | 368 | -18% | Đã áp: tăng ATK 800 → 1000 tới hết lượt vì vế tăng ATK cần quái Wrapped trên sân. | 410 | -9% | ổn |
+| WR17 | Mastermind | Bẫy normal | 550 | 550 | 0% | — | 550 | 0% | ổn |
+| WR18 | Vampire | Bẫy normal | 550 | 540 | -2% | — | 540 | -2% | ổn |
+| WR19 | Roboticist | Bẫy normal | 550 | 550 | 0% | — | 550 | 0% | ổn |
+| WR20 | Cloud State Society | Phép field | 650 | 656 | +1% | — | 656 | +1% | ổn |
+| WR-E1 | Grit Collective | Xyz R4 | 4250 | 4255 | 0% | — | 4255 | 0% | ổn |
+| WR-E2 | Club Serotonin | Xyz R3 | 3230 | 3250 | +1% | — | 3250 | +1% | ổn |
+| WR-E3 | Full Charge Crew | Xyz R4 | 4250 | 4200 | -1% | — | 4200 | -1% | ổn |
+| WR-E4 | Cosmic Stereo Club | Xyz R4 | 4250 | 4225 | -1% | — | 4225 | -1% | ổn |
+| WR-E5 | Soft Hearts Club | Xyz R3 | 3230 | 3175 | -2% | — | 3175 | -2% | ổn |
+
+<details><summary>Chi tiết giá Mở rộng 33 — Hệ Wrapped</summary>
+
+- **WR1** 1300/600 · tìm 1 lá từ bộ ×0.7 (chỉ triệu hồi thường, tìm The Replayer) +315
+- **WR2** 1000/800 · hồi sinh 1 ×0.6 (tháo nguyên liệu, cần The Nomad trong mộ) +270
+- **WR3** 1650/1000 · lấy 1 lá từ mộ/Extra +350; tag chéo ngot +100
+- **WR4** 1500/1300 · tự triệu hồi đặc biệt (khả năng 0.7) +350
+- **WR5** 1550/1500 · +700 ATK tới hết lượt +210
+- **WR6** 1200/800 · gọi thêm 1 quái từ tay ×0.8 (chỉ triệu hồi thường, gọi Vocaloid ≤4 sao từ tay) +280; tag chéo vocaloid +100
+- **WR7** 1700/1000 · lấy 1 lá từ mộ/Extra ×0.85 (cần quái Wrapped khác trong mộ) +298
+- **WR8** 1250/650 · tự triệu hồi đặc biệt (khả năng 0.65) +325
+- **WR9** 1000/1000 · bốc 1 +400
+- **WR10** 1750/1050 · đổi thế 1 quái +200
+- **WR11** 1600/1100 · lấy 1 lá từ mộ/Extra ×0.7 (chỉ triệu hồi thường, cần Bẫy Wrapped trong mộ) +245
+- **WR12** 1400/600 · loại bỏ 1 lá trong mộ ×0.8 (cần mục tiêu trong mộ đối thủ) +120
+- **WR13** trộn 1 quái Wrapped từ mộ vào bộ (chi phí) -100; tìm 1 lá từ bộ +450; hồi 200 LP +50
+- **WR14** tìm 1 lá từ bộ +450
+- **WR15** vô hiệu hiệu ứng 1 quái tới hết lượt +350; −300 ATK tới hết lượt +90
+- **WR16** đổi thế 1 quái +200; +800 ATK tới hết lượt ×0.7 (cần quái Wrapped khi giải quyết) +168
+- **WR17** phá 1 lá +550
+- **WR18** vô hiệu đòn tấn công +300; đốt 400 +240
+- **WR19** hồi sinh 1 +450; hồi 400 LP +100
+- **WR20** lấy 1 lá từ mộ/Extra ×1.875 (2.5 lượt × 0.75 có Xyz Wrapped ở End Phase) +656
+- **WR-E1** 2550/2200 · phá 1 lá ×1.1 (tối đa 2 lần tháo × 0.55 có mục tiêu ATK cao hơn) +605
+- **WR-E2** 1900/1500 · bốc 1 ×1.5 +600
+- **WR-E3** 2450/2000 · +1000 ATK tới hết lượt ×1.5 +450; xuyên thủ ×1.5 +300
+- **WR-E4** 2500/2100 · trả 1 lá về tay ×1.5 +675
+- **WR-E5** 1900/1500 · lấy 1 lá từ mộ/Extra ×1.5 +525
+
+</details>
+
 ## Tổng hợp
 
 | Nhóm | Số lá | Lệch TB hiện tại | Ngoài ±15% (gốc → hiện tại) | Lá đã chỉnh |
@@ -2954,5 +3016,6 @@ Sinh tự động bởi `node docs/balance/score-expansion.mjs` (đừng sửa t
 | Mở rộng 13 — Hệ JoJo (đợt 2: JJ24–JJ31, JJ-E6) | 9 | -9% | 4 → 4 | 0 |
 | Mở rộng 30 — Hệ League of Legends | 27 | -9% | 10 → 10 | 0 |
 | Mở rộng 29 — Hệ Murica | 27 | -2% | 9 → 5 | 4 |
+| Mở rộng 33 — Hệ Wrapped | 25 | -1% | 2 → 0 | 2 |
 
-Tổng: 1175 lá.
+Tổng: 1200 lá.
