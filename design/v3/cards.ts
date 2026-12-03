@@ -62,3 +62,16 @@ export function openCard(dialog: HTMLDialogElement, card: CardView): void {
   body?.replaceChildren(cardDetails(card));
   if (!dialog.open) dialog.showModal();
 }
+
+export function readingButton(card: CardView, dialog: HTMLDialogElement): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'wall-card';
+  button.setAttribute('aria-label', 'Đọc ' + card.name);
+  const name = document.createElement('span');
+  name.className = 'wall-name';
+  name.textContent = card.name;
+  button.append(face(card), name);
+  button.addEventListener('click', () => openCard(dialog, card));
+  return button;
+}

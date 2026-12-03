@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1018">
+    <title>Xây bộ · Xóm In Lại · Meme Duel v3</title>
+    <link rel="icon" href="./art/icon.webp" type="image/webp">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./rooms.css">
+    <script type="module" src="./deck.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link ritual-button" href="#main">Bỏ qua điều hướng</a>
+    <header class="archive-nav">
+      <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
+      <nav class="archive-tabs" aria-label="Kho Lưu Truyền">
+        <a href="./">Trang chủ</a><a href="./duel.html">Sân đấu</a>
+        <a href="./deck.html" aria-current="page">Xây bộ</a><a href="./pack.html">Mở pack</a>
+      </nav>
+      <a class="nav-link" href="./moodboard.html">Chất liệu</a>
+    </header>
+    <main id="main" class="archive-chamber room deck-room">
+      <header class="room-heading">
+        <h1>Xóm In Lại</h1>
+        <p>Tìm lá trong kho mẫu rồi đưa vào Main Deck hoặc Extra Deck.</p>
+        <a class="library-shortcut" href="#library-title">Tới kho bài ↓</a>
+      </header>
+      <div class="deck-layout">
+        <section class="deck-panel room-panel" aria-labelledby="deck-title">
+          <header class="panel-heading">
+            <h2 id="deck-title">Bộ của bạn</h2>
+            <button type="button" class="ritual-button" id="reset-deck">Về bộ mẫu</button>
+          </header>
+          <section class="deck-section" aria-labelledby="main-deck-title">
+            <div class="pile-heading"><h3 id="main-deck-title">Main Deck</h3><span class="number" id="main-count"></span></div>
+            <ul class="card-wall deck-wall" id="main-deck"></ul>
+          </section>
+          <section class="deck-section" aria-labelledby="extra-deck-title">
+            <div class="pile-heading"><h3 id="extra-deck-title">Extra Deck</h3><span class="number" id="extra-count"></span></div>
+            <ul class="card-wall deck-wall" id="extra-deck"></ul>
+          </section>
+          <p role="status" id="deck-status" class="room-status"></p>
+        </section>
+        <section class="room-panel library-panel" aria-labelledby="library-title">
+          <header class="panel-heading">
+            <h2 id="library-title">Kho bài mẫu</h2>
+            <span class="number" id="library-count"></span>
+          </header>
+          <div class="library-filters">
+            <label>Tên lá bài<input id="deck-query" type="search" autocomplete="off" placeholder="Tìm lá bài"></label>
+            <label>Loại lá
+              <select id="deck-filter">
+                <option value="">Tất cả</option>
+                <option value="monster">Quái</option>
+                <option value="spell">Phép</option>
+                <option value="trap">Bẫy</option>
+                <option value="extra">Extra Deck</option>
+              </select>
+            </label>
+          </div>
+          <ul class="card-wall" id="library"></ul>
+          <p class="room-status" id="deck-empty" hidden>Không tìm thấy lá phù hợp.</p>
+        </section>
+      </div>
+    </main>
+    <dialog class="ritual-dialog reading-dialog" id="card-dialog" aria-label="Chi tiết lá bài">
+      <form method="dialog"><button class="ritual-button" aria-label="Đóng chi tiết lá bài">Đóng</button></form>
+      <div data-card-detail></div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1018">
+    <title>Mở pack · Quầy Niêm Phong · Meme Duel v3</title>
+    <link rel="icon" href="./art/icon.webp" type="image/webp">
+    <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="./rooms.css">
+    <script type="module" src="./pack.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link ritual-button" href="#main">Bỏ qua điều hướng</a>
+    <header class="archive-nav">
+      <a href="./" class="wordmark"><span class="pin-mark" aria-hidden="true"></span>Meme Duel</a>
+      <nav class="archive-tabs" aria-label="Kho Lưu Truyền">
+        <a href="./">Trang chủ</a><a href="./duel.html">Sân đấu</a>
+        <a href="./deck.html">Xây bộ</a><a href="./pack.html" aria-current="page">Mở pack</a>
+      </nav>
+      <a class="nav-link" href="./moodboard.html">Chất liệu</a>
+    </header>
+    <main id="main" class="archive-chamber room pack-room">
+      <header class="room-heading">
+        <h1>Quầy Niêm Phong</h1>
+        <p>Mỗi pack mẫu mở ra 5 lá bài.</p>
+      </header>
+      <section class="pack-scene room-panel" id="pack-scene" aria-label="Pack Hố Ghim">
+        <div class="sealed-pack" id="sealed-pack" aria-hidden="true">
+          <div class="pack-envelope">
+            <img src="./art/seal.webp" alt="" width="1500" height="1500">
+            <span>Hố Ghim</span>
+          </div>
+        </div>
+        <div class="pack-intro" id="pack-intro"><h2>Pack Hố Ghim</h2></div>
+        <section class="pack-result" id="pack-result" aria-labelledby="result-title" hidden>
+          <h2 id="result-title">Lá trong pack</h2>
+          <ul class="pack-pulls" id="pack-pulls"></ul>
+        </section>
+        <button type="button" class="ritual-button ritual-button--gold" id="open-pack">Mở pack mẫu</button>
+        <p class="room-status" id="pack-status" role="status"></p>
+      </section>
+    </main>
+    <dialog class="ritual-dialog reading-dialog" id="card-dialog" aria-label="Chi tiết lá bài">
+      <form method="dialog"><button class="ritual-button" aria-label="Đóng chi tiết lá bài">Đóng</button></form>
+      <div data-card-detail></div>
+    </dialog>
+  </body>
+</html>
