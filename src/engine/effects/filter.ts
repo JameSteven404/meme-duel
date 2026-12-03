@@ -41,6 +41,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
+  if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
+    && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
   if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
   if (f.pointedToBySource) {
     const cell = cellOf(s, uid);
@@ -49,6 +51,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   }
   if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect' ? d.effects.length > 0 : d.monsterType === f.monsterType)))
     return false;
+  if (f.notMonsterType !== undefined && d.monsterType === f.notMonsterType) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
@@ -68,8 +71,9 @@ export const nomiLocked = (s: GameState, uid: number): boolean =>
   ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
 
 /** Lựa chọn khi giải quyết không bị giới hạn bởi miễn chọn làm mục tiêu. */
-export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef): number[] {
+export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef, eventCards?: number[]): number[] {
   return Object.values(s.cards).filter(c => matches(s, p, c.uid, a.target?.filter ?? {}, source)
+    && (!a.target?.fromEventCards || eventCards?.includes(c.uid))
     && (a.type !== 'specialSummon' || !nomiLocked(s, c.uid))).map(c => c.uid);
 }
 

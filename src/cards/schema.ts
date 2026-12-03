@@ -89,7 +89,7 @@ export interface EffectDef {
 export type GameEventType =
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
-  | 'attackDeclared' | 'attackTargeted' | 'battleDamage' | 'effectDamage' | 'lpGained'
+  | 'attackDeclared' | 'attackTargeted' | 'attackNegated' | 'battleDamage' | 'effectDamage' | 'lpGained'
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
@@ -129,6 +129,7 @@ export interface Filter {
   levelMax?: number;
   atkMin?: number;
   atkMax?: number;
+  atkAboveSource?: true;
   faceUp?: boolean;
   position?: 'atk' | 'def';
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
@@ -139,6 +140,7 @@ export interface Filter {
   pointedToBySource?: boolean;
   /** 'effect' khớp mọi quái có effects.length > 0; các giá trị khác so khớp đúng monsterType. */
   monsterType?: MonsterType;
+  notMonsterType?: MonsterType;
   /** Được Triệu hồi Pendulum trong lượt này. */
   pendulumSummonedThisTurn?: boolean;
 }
@@ -149,6 +151,8 @@ export interface TargetSpec {
   filter?: Filter;
   count?: number;
   min?: number;
+  /** Chỉ được chọn lá trong nhóm của sự kiện đã kích hoạt hiệu ứng. */
+  fromEventCards?: true;
   /** Chọn đủ số còn lại khi resolve, tối đa count. */
   asManyAsPossible?: true;
 }
@@ -203,6 +207,8 @@ export type ActionDef = {
   static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
   condition?: Condition;
+  /** Vế sau chỉ thực hiện nếu action ngay trước đó tạo sự kiện này. */
+  requiresPreviousEvent?: GameEventType;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
   fusion?: { filter?: Filter; materialZones?: Zone[]; afterDamagePerMaterial?: number; contact?: true };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
@@ -214,6 +220,7 @@ export interface Condition {
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
   control?: { filter: Filter; min: number; max?: number };
+  controlNone?: Filter;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;

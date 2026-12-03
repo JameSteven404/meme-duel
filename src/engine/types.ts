@@ -109,7 +109,7 @@ export interface GameState {
   pendingExtra?: { uid: number; method: ExtraSummonMethod; player: PlayerId; materials?: number[]; zone?: number; events?: GameEvent[] };
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
-  resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[];
+  resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; previousActionEvents?: GameEventType[];
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 

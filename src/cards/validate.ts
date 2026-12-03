@@ -12,6 +12,7 @@ const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field
 const EVENTS: Record<GameEventType, 1> = {
   summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
+  attackNegated: 1,
   battleDamage: 1, effectDamage: 1, lpGained: 1, addedToHand: 1, drew: 1, standby: 1, endPhase: 1, leftField: 1,
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
   linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
@@ -286,6 +287,7 @@ function checkActions(list: unknown, p: string, err: Err) {
       }
     }
     if (x.condition !== undefined) checkCondition(x.condition, `${q}.condition`, err);
+    if (x.requiresPreviousEvent !== undefined && !inSet(EVENTS, x.requiresPreviousEvent)) err(`${q}.requiresPreviousEvent`, 'sự kiện lạ');
     if (x.token !== undefined) {
       const t = x.token;
       if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))
@@ -297,6 +299,7 @@ function checkActions(list: unknown, p: string, err: Err) {
 function checkTarget(t: unknown, p: string, err: Err) {
   if (!isObj(t)) return err(p, 'phải là object');
   if (!inSet(SELECTS, t.select)) err(`${p}.select`, `không hợp lệ: ${String(t.select)}`);
+  if (t.fromEventCards !== undefined && (t.fromEventCards !== true || t.select !== 'chosen')) err(`${p}.fromEventCards`, 'chỉ nhận true cho chosen');
   if (t.filter !== undefined) checkFilter(t.filter, `${p}.filter`, err);
   for (const k of ['count', 'min'] as const) if (t[k] !== undefined && !isStat(t[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
   if (t.asManyAsPossible !== undefined && (t.asManyAsPossible !== true || t.select !== 'chosen' || t.min !== undefined))
@@ -334,10 +337,13 @@ function checkFilter(f: unknown, p: string, err: Err) {
     if (!zs.every((z) => inSet(ZONES, z))) err(`${p}.zone`, 'vùng lạ');
   }
   if (f.monsterType !== undefined && !inSet(MONSTER_TYPES, f.monsterType)) err(`${p}.monsterType`, 'không hợp lệ');
+  if (f.notMonsterType !== undefined && !inSet(MONSTER_TYPES, f.notMonsterType)) err(`${p}.notMonsterType`, 'không hợp lệ');
+  if (f.atkAboveSource !== undefined && f.atkAboveSource !== true) err(`${p}.atkAboveSource`, 'phải là true');
 }
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
+  if (c.controlNone !== undefined) checkFilter(c.controlNone, `${p}.controlNone`, err);
   for (const k of ['control', 'gyCount'] as const) {
     const v = c[k];
     if (v === undefined) continue;

@@ -80,7 +80,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
   if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
     const targets = s.resolving.pick?.targets;
     if (targets === undefined) {
-      const options = resolutionOptions(s, ctx.controller, ctx.source, a);
+      const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards);
       const requested = spec.count ?? 1;
       const max = Math.min(requested, options.length);
       const min = spec.asManyAsPossible ? max : spec.min ?? requested;
@@ -321,6 +321,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     case 'negateAttack':
       if (s.attack && s.damageStep !== 'afterCalc' && s.damageStep !== 'end') {
+        events.push({ type: 'attackNegated', player: s.turnPlayer, card: s.attack.attacker });
         s.log.push('Đòn tấn công bị vô hiệu.');
         Object.assign(s, { attack: null, battleStep: 'battle', damageStep: null }); // kể cả khi đang ở Damage Step
       }
@@ -401,6 +402,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.winner = ctx.controller;
       s.log.push(`${who(ctx.controller)} thắng nhờ hiệu ứng đặc biệt!`);
       break;
+  }
+  if (a.type === 'specialSummon' || a.type === 'summonToken') {
+    const cards = events.flatMap(e => e.type === 'specialSummoned' && e.card !== undefined ? [e.card] : []);
+    if (cards.length > 1) for (const e of events)
+      if (e.type === 'summoned' || e.type === 'specialSummoned') e.cards = cards;
   }
   if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ một action làm là cùng một bước
   return events;

@@ -101,11 +101,15 @@ export function resolveChain(s: GameState): GameEvent[] {
         eventCard: link.eventCard, eventCards: link.eventCards, chainIndex: i, roll: r.roll };
       const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
       for (; r.action < actions.length; r.action++) {
-        events.push(...runAction(s, ctx, actions[r.action]));
+        const a = actions[r.action];
+        const actionEvents = !a.requiresPreviousEvent || r.previousActionEvents?.includes(a.requiresPreviousEvent)
+          ? runAction(s, ctx, a) : [];
+        events.push(...actionEvents);
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
+        r.previousActionEvents = actionEvents.map(e => e.type);
         r.pick = undefined;
       }
-      Object.assign(r, { action: 0, roll: undefined });
+      Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined });
     }
     s.chain.pop();
     checkWin(s); // LP về 0 giữa chain là thua ngay, các link còn lại không resolve

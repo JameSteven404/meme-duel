@@ -46,6 +46,9 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   return true;
 }
 
+export const cardsInEvent = (event?: GameEvent): number[] | undefined =>
+  event?.cards ?? (event?.card === undefined ? undefined : [event.card]);
+
 /** Mục tiêu chọn lúc kích hoạt: target của hiệu ứng, hoặc action đầu tiên có target 'chosen' kèm filter (theo mode). */
 function targetSpec(eff: EffectDef, mode: number | undefined, def: CardDef): TargetSpec | undefined {
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
@@ -83,13 +86,14 @@ export const costNeedsPrompt = (s: GameState, uid: number, eff: EffectDef): bool
   !!costSpec(eff) || detachChoice(s, uid, eff) !== undefined;
 
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
-function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false): number[] {
+function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false, eventCards?: number[]): number[] {
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
-  return candidates(s, p, t.filter ?? {}, uid, forSummon).filter(u => !(leavesHand && u === uid));
+  return candidates(s, p, t.filter ?? {}, uid, forSummon)
+    .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u)));
 }
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
-export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
+export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef, eventCards?: number[]): number[] {
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
   if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
@@ -103,14 +107,15 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
     if (first?.chooseOnResolve && first.target && !first.condition) {
-      const available = resolutionOptions(s, p, uid, first).filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
+      const available = resolutionOptions(s, p, uid, first, eventCards)
+        .filter(u => u !== uid || s.cards[uid].zone !== 'hand' || defOf(s, uid).kind === 'monster');
       if (available.length < minTargets(first.target)) return false;
     }
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
     // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
-    return !t || pool(s, p, uid, t, summons(eff, m)).length >= minTargets(t);
+    return !t || pool(s, p, uid, t, summons(eff, m), eventCards).length >= minTargets(t);
   });
 }
 
@@ -164,12 +169,13 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
 
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
   if (!evalCondition(s, p, eff.condition, uid)) return false;
-  if (eff.when && !s.eventsThisStep.some(e => eventMatches(s, p, uid, eff.when!, e))) return false;
+  const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
+  if (eff.when && !event) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp)) return false;
   if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
-  return modeOptions(s, p, uid, eff).length > 0;
+  return modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
 }
 
 /** Kích hoạt: lật/đặt lá, trả cost, thêm link vào chain, rồi hỏi mode/mục tiêu hoặc chuyển priority. */
@@ -200,7 +206,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
     { type: activationEvent(s, uid), player: p, card: uid, from, activation });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
-    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: event?.cards, costPending });
+    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), costPending });
   continueActivation(s);
   return events;
 }
@@ -234,7 +240,7 @@ export function continueActivation(s: GameState): void {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max };
   };
   const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
-    const options = candidates(s, p, t.filter ?? {}, link.uid, kind === 'target' && summons(eff, link.mode));
+    const options = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards);
     return options.length < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), t.count ?? 1);
   };
   if (link.costPending) {
@@ -244,7 +250,7 @@ export function continueActivation(s: GameState): void {
     return ask('cost', [...s.cards[link.uid].overlay], n, n); // chọn nguyên liệu cần tháo
   }
   if (eff.modes && link.mode === undefined) {
-    const modes = modeOptions(s, p, link.uid, eff);
+    const modes = modeOptions(s, p, link.uid, eff, link.eventCards);
     return modes.length ? ask('mode', modes, 1, 1) : fizzle(s, link);
   }
   const t = targetSpec(eff, link.mode, defOf(s, link.uid));
