@@ -1,0 +1,1271 @@
+{
+  "before": {
+    "browser": "158.0.4370.45",
+    "totalCaptures": 290,
+    "failed": 132,
+    "totals": {
+      "high": 13116,
+      "medium": 1095,
+      "low": 211437
+    },
+    "failures": [
+      {
+        "page": "card-qa.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "card-qa.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "creator.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "duel.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "frames.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "fx/index.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "fx/index.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "fx/index.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "home.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "home.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "images-review.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "index.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "play.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "qa.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "tokens/index.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v2/deck.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v2/deck.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/deck.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/duel.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/index.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/moodboard.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1280x800-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1280x800-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1440x900-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1440x900-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1920x1080-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "1920x1080-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "390x844-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "390x844-dpr2",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "768x1024-dpr1",
+        "status": "failed",
+        "hasImage": true
+      },
+      {
+        "page": "v3/pack.html",
+        "project": "768x1024-dpr2",
+        "status": "failed",
+        "hasImage": true
+      }
+    ],
+    "checks": {
+      "high": {
+        "axe-label-content-name-mismatch": 13016,
+        "axe-aria-progressbar-name": 60,
+        "axe-color-contrast": 10,
+        "axe-list": 10,
+        "axe-aria-command-name": 10,
+        "axe-target-size": 10
+      },
+      "medium": {
+        "touch-44px": 594,
+        "text-overflow": 398,
+        "console-error": 60,
+        "slow-load": 34,
+        "image-upscale": 8,
+        "settle-timeout": 1
+      },
+      "low": {
+        "axe-color-contrast-review": 188097,
+        "grid-4px": 21516,
+        "text-truncation": 1178,
+        "axe-aria-prohibited-attr-review": 480,
+        "uneven-spacing": 146,
+        "axe-label-content-name-mismatch-review": 10,
+        "axe-bypass-review": 10
+      }
+    },
+    "pages": {
+      "card-qa.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 22,
+        "low": 520,
+        "documentOverflow": 0
+      },
+      "catalog.html": {
+        "cases": 10,
+        "high": 12890,
+        "medium": 40,
+        "low": 156431,
+        "documentOverflow": 0
+      },
+      "creator.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 77,
+        "low": 1324,
+        "documentOverflow": 0
+      },
+      "deck.html": {
+        "cases": 10,
+        "high": 20,
+        "medium": 64,
+        "low": 1116,
+        "documentOverflow": 0
+      },
+      "duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 400,
+        "low": 495,
+        "documentOverflow": 0
+      },
+      "economy/index.html": {
+        "cases": 10,
+        "high": 60,
+        "medium": 28,
+        "low": 2250,
+        "documentOverflow": 0
+      },
+      "frames.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 24,
+        "low": 11440,
+        "documentOverflow": 0
+      },
+      "fx/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 92,
+        "low": 940,
+        "documentOverflow": 0
+      },
+      "gacha/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 180,
+        "low": 10030,
+        "documentOverflow": 0
+      },
+      "home.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 43,
+        "low": 1278,
+        "documentOverflow": 0
+      },
+      "images-review.html": {
+        "cases": 10,
+        "high": 126,
+        "medium": 28,
+        "low": 1130,
+        "documentOverflow": 0
+      },
+      "index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 22,
+        "low": 9946,
+        "documentOverflow": 0
+      },
+      "play.html": {
+        "cases": 10,
+        "high": 10,
+        "medium": 11,
+        "low": 4457,
+        "documentOverflow": 0
+      },
+      "qa.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 31,
+        "low": 4050,
+        "documentOverflow": 0
+      },
+      "text-audit.html": {
+        "cases": 10,
+        "high": 10,
+        "medium": 21,
+        "low": 200,
+        "documentOverflow": 0
+      },
+      "tokens/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 30,
+        "documentOverflow": 0
+      },
+      "v2/card.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 84,
+        "documentOverflow": 0
+      },
+      "v2/deck.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 442,
+        "documentOverflow": 0
+      },
+      "v2/duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 66,
+        "documentOverflow": 0
+      },
+      "v2/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 204,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/archive.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/broadcast.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/print.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/pack.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 32,
+        "documentOverflow": 0
+      },
+      "v3/deck.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 2700,
+        "documentOverflow": 0
+      },
+      "v3/duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 1846,
+        "documentOverflow": 0
+      },
+      "v3/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 58,
+        "documentOverflow": 0
+      },
+      "v3/moodboard.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 268,
+        "documentOverflow": 0
+      },
+      "v3/pack.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 28,
+        "documentOverflow": 0
+      }
+    }
+  },
+  "after": {
+    "browser": "158.0.4370.45",
+    "totalCaptures": 290,
+    "failed": 0,
+    "totals": {
+      "high": 0,
+      "medium": 562,
+      "low": 171151
+    },
+    "failures": [],
+    "checks": {
+      "high": {},
+      "medium": {
+        "text-overflow": 428,
+        "touch-44px": 78,
+        "console-error": 50,
+        "image-upscale": 6
+      },
+      "low": {
+        "axe-color-contrast-review": 167232,
+        "grid-4px": 2044,
+        "text-truncation": 1095,
+        "axe-aria-prohibited-attr-review": 600,
+        "uneven-spacing": 170,
+        "axe-label-content-name-mismatch-review": 10
+      }
+    },
+    "pages": {
+      "card-qa.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 280,
+        "documentOverflow": 0
+      },
+      "catalog.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 16,
+        "low": 138394,
+        "documentOverflow": 0
+      },
+      "creator.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 14,
+        "low": 170,
+        "documentOverflow": 0
+      },
+      "deck.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 12,
+        "documentOverflow": 0
+      },
+      "duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 420,
+        "low": 1427,
+        "documentOverflow": 0
+      },
+      "economy/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 98,
+        "documentOverflow": 0
+      },
+      "frames.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 58,
+        "low": 11224,
+        "documentOverflow": 0
+      },
+      "fx/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 12,
+        "low": 244,
+        "documentOverflow": 0
+      },
+      "gacha/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 988,
+        "documentOverflow": 0
+      },
+      "home.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 8,
+        "low": 558,
+        "documentOverflow": 0
+      },
+      "images-review.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 194,
+        "documentOverflow": 0
+      },
+      "index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 1,
+        "low": 8254,
+        "documentOverflow": 0
+      },
+      "play.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 10,
+        "low": 646,
+        "documentOverflow": 0
+      },
+      "qa.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 2930,
+        "documentOverflow": 0
+      },
+      "text-audit.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 0,
+        "documentOverflow": 0
+      },
+      "tokens/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 30,
+        "documentOverflow": 0
+      },
+      "v2/card.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 84,
+        "documentOverflow": 0
+      },
+      "v2/deck.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 454,
+        "documentOverflow": 0
+      },
+      "v2/duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 48,
+        "documentOverflow": 0
+      },
+      "v2/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 148,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/archive.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/broadcast.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/moodboards/print.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 24,
+        "documentOverflow": 0
+      },
+      "v2/pack.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 2,
+        "low": 36,
+        "documentOverflow": 0
+      },
+      "v3/deck.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 2672,
+        "documentOverflow": 0
+      },
+      "v3/duel.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 1838,
+        "documentOverflow": 0
+      },
+      "v3/index.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 50,
+        "documentOverflow": 0
+      },
+      "v3/moodboard.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 280,
+        "documentOverflow": 0
+      },
+      "v3/pack.html": {
+        "cases": 10,
+        "high": 0,
+        "medium": 0,
+        "low": 20,
+        "documentOverflow": 0
+      }
+    }
+  }
+}
