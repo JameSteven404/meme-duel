@@ -3,6 +3,7 @@ import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import { monstersOf } from '../zones';
 import type { EffectCtx } from './actions';
+import { defOf, matches } from './filter';
 import { counterHolders, countersOn, counterTotal } from './counters';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
@@ -18,6 +19,11 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'counters': n = countersOn(s.cards[ctx.source], a.counter); break;
     case 'countersOnMyField': n = counterTotal(counterHolders(s, side, ctx.source, { select: 'all' }), a.counter); break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
+    case 'matchingCards': {
+      const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
+      n = a.distinctNames ? new Set(cards.map(c => defOf(s, c.uid).id)).size : cards.length;
+      break;
+    }
     case 'targetAtk': {
       const t = ctx.targets[0] ?? ctx.eventCard;
       n = t !== undefined && s.cards[t] ? currentAtk(s, t) : 0;

@@ -23,9 +23,16 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (!zs.includes(c.zone) && !(c.zone === 'emz' && zs.includes('mmz'))) return false;
   }
   if (f.kind !== undefined && kindOf(s, uid) !== f.kind) return false;
+  if (f.subtype !== undefined && d.subtype !== f.subtype) return false;
   if (f.pendulum !== undefined && !!d.pendulum !== f.pendulum) return false;
   if (f.tag !== undefined && !d.tags.includes(f.tag)) return false;
+  if (f.notTag !== undefined && d.tags.includes(f.notTag)) return false;
   if (f.id !== undefined && d.id !== f.id) return false;
+  if (f.notId !== undefined && d.id === f.notId) return false;
+  if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
+  if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
+  if (f.token !== undefined && c.token !== f.token) return false;
+  if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;
   if (f.race !== undefined && d.race !== f.race) return false;
   const lv = levelOf(d); // quái Xyz/Link không có sao: không khớp điều kiện theo sao

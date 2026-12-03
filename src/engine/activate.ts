@@ -16,7 +16,7 @@ const STAT_CHANGES = ['changeStat', 'setStat', 'swapStats'];
 /** Phép thường/Sân/Duy trì/ignition: 1. Phép Nhanh, bẫy, quick của quái: 2. Bẫy Phản: 3. */
 export function speedOf(def: CardDef, eff: EffectDef): 1 | 2 | 3 {
   if (def.kind === 'trap') return def.subtype === 'counter' ? 3 : 2;
-  if (def.kind === 'spell') return def.subtype === 'quickplay' ? 2 : 1;
+  if (def.kind === 'spell') return def.subtype === 'quickplay' || eff.type === 'quick' ? 2 : 1;
   return eff.type === 'quick' ? 2 : 1;
 }
 
@@ -34,6 +34,12 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
+  if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
+  if (w.targets) {
+    const link = s.chain.at(-1);
+    if (!ACTIVATION_EVENTS.includes(e.type) || link?.uid !== e.card
+      || !link?.targets.some(target => matches(s, p, target, w.targets!, uid))) return false;
+  }
   if (w.card === 'self') return e.card === uid;
   if (w.card) return e.card !== undefined && matches(s, p, e.card, w.card, uid);
   return true;
@@ -53,7 +59,7 @@ function targetSpec(eff: EffectDef, mode: number | undefined, def: CardDef): Tar
 const summons = (eff: EffectDef, mode?: number): boolean =>
   (eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? []).some(a => a.type === 'specialSummon');
 
-const minTargets = (t: TargetSpec) => t.min ?? t.count ?? 1;
+const minTargets = (t: TargetSpec) => t.asManyAsPossible ? 1 : t.min ?? t.count ?? 1;
 
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
 function costSpec(eff: EffectDef): TargetSpec | undefined {
@@ -134,6 +140,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     const from: Zone[] = eff.from === undefined ? ['mmz', 'emz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
     if (!from.includes(c.zone)) return false;
     if ((c.zone === 'mmz' || c.zone === 'emz') && (!c.faceUp || isNegated(s, uid))) return false;
+  } else if (eff.type === 'ignition' || eff.type === 'quick') {
+    if ((c.zone !== 'field' && c.zone !== 'stz') || !c.faceUp || isNegated(s, uid)) return false;
   } else {
     if (eff.type !== 'activate') return false;
     if (c.zone === 'hand') {
@@ -180,7 +188,8 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
   if (!costPending) events.push(...payCost(s, uid, p, eff, []));
   events.push({ type: 'activated', player: p, card: uid, from, stepStart: true }, { type: activationEvent(s, uid), player: p, card: uid, from });
-  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), ...(def.subtype === 'equip' && { equipSeq: c.moveSeq }), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
+  s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
+    ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }), targets: [], targetSeqs: [], negated: false, eventCard, costPending });
   continueActivation(s);
   return events;
 }

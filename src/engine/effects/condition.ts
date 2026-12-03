@@ -12,7 +12,10 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (c.lpLowerThanOpponent && !(me.lp < opp.lp)) return false;
   if (c.lpAtMostHalfOpponent && !(me.lp * 2 <= opp.lp)) return false;
   if (c.lpDiffAtLeast !== undefined && Math.abs(me.lp - opp.lp) < c.lpDiffAtLeast) return false;
-  if (c.control && count(s, p, c.control.filter, sourceUid) < c.control.min) return false;
+  if (c.control) {
+    const n = count(s, p, c.control.filter, sourceUid);
+    if (n < c.control.min || n > (c.control.max ?? Infinity)) return false;
+  }
   if (c.gyCount && count(s, p, { zone: 'gy', ...c.gyCount.filter }, sourceUid) < c.gyCount.min) return false;
   if (c.handHasAll && !c.handHasAll.every(id => me.hand.some(u => s.cards[u].defId === id))) return false;
   if (c.oppActivationsThisTurnAtLeast !== undefined && opp.activationsThisTurn < c.oppActivationsThisTurnAtLeast) return false;
@@ -21,6 +24,8 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if ((side === 'self' ? me : opp).specialSummonsThisTurn < n) return false;
   }
   if (c.roll && (roll === undefined || !c.roll.includes(roll))) return false;
+  if (c.turnPlayer !== undefined && (s.turnPlayer === p) !== (c.turnPlayer === 'self')) return false;
+  if (c.phase !== undefined && s.phase !== c.phase) return false;
   // Nguyên liệu đã rời sân (mộ, Extra Deck, overlay): xét tại vùng hiện tại của nó nếu filter không chỉ định vùng.
   if (c.materialsInclude && !(s.cards[sourceUid]?.summonMaterials ?? []).some(u => s.cards[u] && matches(s, p, u, { zone: s.cards[u].zone, ...c.materialsInclude })))
     return false;

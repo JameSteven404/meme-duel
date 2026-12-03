@@ -27,7 +27,7 @@ function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
 const computing = new Set<number>();
 
 const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
-  s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn));
+  s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn) && (!m.untilBattle || s.phase === 'battle'));
 
 /**
  * Giá trị sau gốc + các set, chưa cộng add và hiệu ứng duy trì. swapStats đổi giá trị này để các phần cộng

@@ -80,12 +80,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     const targets = s.resolving.pick?.targets;
     if (targets === undefined) {
       const options = resolutionOptions(s, ctx.controller, ctx.source, a);
-      const max = spec.count ?? 1;
-      const min = spec.min ?? max;
+      const requested = spec.count ?? 1;
+      const max = Math.min(requested, options.length);
+      const min = spec.asManyAsPossible ? max : spec.min ?? requested;
       if (options.length && options.length >= min) {
         s.prompt = {
           id: s.nextUid++, player: a.chooser === 'opponent' ? (1 - ctx.controller) as PlayerId : ctx.controller, kind: 'target',
-          options, min, max: Math.min(max, options.length),
+          options, min, max,
         };
       }
       return [];
@@ -194,7 +195,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     }
-    case 'specialSummon':
+    case 'specialSummon': {
+      const decks = new Set<PlayerId>();
       for (const u of targets) {
         const pl = s.players[ctx.controller];
         const d = defOf(s, u);
@@ -202,6 +204,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
         const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
         if (FIELD.includes(from) || z === undefined || nomiLocked(s, u)) continue;
+        if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const position = d.monsterType === 'link' ? 'atk' : a.position ?? 'atk'; // quái Link luôn ở thế công
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
@@ -209,7 +212,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
         events.push({ type: 'summoned', player: ctx.controller, card: u, from }, { type: 'specialSummoned', player: ctx.controller, card: u, from });
       }
+      decks.forEach(p => shuffleDeck(s, p));
       break;
+    }
     case 'summonToken': {
       if (!a.token) break;
       const t = a.token;
@@ -246,7 +251,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const v = amount();
       for (const u of onField)
         s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode: a.type === 'setStat' ? 'set' : 'add',
-          untilTurn: a.duration === 'turn' ? s.turn : null, source: ctx.source });
+          untilTurn: a.duration === 'turn' || a.duration === 'battle' ? s.turn : null, source: ctx.source,
+          ...(a.duration === 'battle' && { untilBattle: true }) });
       break;
     }
     case 'swapStats':
@@ -322,14 +328,33 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const p of sides(ctx, a.side, 'opponent'))
         s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);
       break;
-    case 'coinFlip':
+    case 'coinFlip': {
+      let heads = 0;
+      const flips = a.count ?? 1;
+      for (let i = 0; i < flips; i++) {
+        const [r, n] = nextRandom(s.rng);
+        s.rng = n;
+        if (r < 0.5) heads++;
+      }
+      ctx.roll = heads;
+      s.log.push(flips === 1 ? `Tung đồng xu: ${heads ? 'ngửa' : 'sấp'}.` : `Tung ${flips} đồng xu: ${heads} ngửa, ${flips - heads} sấp.`);
+      break;
+    }
     case 'dieRoll': {
       const [r, n] = nextRandom(s.rng);
       s.rng = n;
-      ctx.roll = a.type === 'coinFlip' ? (r < 0.5 ? 1 : 0) : Math.floor(r * 6) + 1;
-      s.log.push(a.type === 'coinFlip' ? `Tung đồng xu: ${ctx.roll ? 'ngửa' : 'sấp'}.` : `Gieo xúc xắc: ${ctx.roll}.`);
+      ctx.roll = Math.floor(r * 6) + 1;
+      s.log.push(`Gieo xúc xắc: ${ctx.roll}.`);
       break;
     }
+    case 'placeSpellTrap':
+      for (const u of targets) {
+        if (defOf(s, u).kind === 'monster' || !s.players[ctx.controller].stz.includes(null)) continue;
+        const from = s.cards[u].zone;
+        events.push(...moveCard(s, u, 'stz', { faceUp: true, controller: ctx.controller }));
+        if (from === 'deck') shuffleDeck(s, s.cards[u].owner);
+      }
+      break;
     case 'fusionSummon': {
       const afterZonePrompt = !!s.resolving?.pick?.sent; // nguyên liệu đã gửi trước prompt zone: triệu hồi vẫn cùng bước đó
       events.push(...runFusion(s, ctx, a.fusion ?? {}));

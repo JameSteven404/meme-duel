@@ -6,7 +6,7 @@ export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
 export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
 export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
 
-export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set'; untilTurn: number | null; source: number }
+export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set'; untilTurn: number | null; source: number; untilBattle?: true }
 
 export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
@@ -54,6 +54,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   targetSeqs: number[];
   /** Đã trả lời prompt 'target': continueActivation không hỏi lại. */
   targetsChosen?: true;
+  sourceSeq?: number;
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;

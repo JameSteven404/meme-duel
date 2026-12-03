@@ -573,7 +573,7 @@ function materialsText(def: Any, nameOf: NameOf): string {
  */
 export function describeCard(def: CardDef, nameOf: NameOf = () => undefined): { text?: string; pendulumText?: string } {
   const d = def as Any;
-  const text = [materialsText(d, nameOf), ...(d.effects ?? []).map((e: Any) => effectText(e, nameOf))].filter(Boolean).join(' ');
-  const pend = (d.pendulumEffects ?? []).map((e: Any) => effectText(e, nameOf)).join(' ');
+  const text = def.text ?? [materialsText(d, nameOf), ...(d.effects ?? []).map((e: Any) => effectText(e, nameOf))].filter(Boolean).join(' ');
+  const pend = def.pendulumText ?? (d.pendulumEffects ?? []).map((e: Any) => effectText(e, nameOf)).join(' ');
   return { ...(text ? { text } : {}), ...(pend ? { pendulumText: pend } : {}) };
 }

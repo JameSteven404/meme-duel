@@ -159,11 +159,11 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
     : [{ type: 'attackTargeted', player: (1 - s.turnPlayer) as PlayerId, card: at.target, stepStart: true }]);
 }
 
-function battleDamage(s: GameState, p: PlayerId, n: number): GameEvent[] {
+function battleDamage(s: GameState, p: PlayerId, n: number, source: number): GameEvent[] {
   if (n <= 0) return [];
   s.players[p].lp = Math.max(0, s.players[p].lp - n);
   s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);
-  return [{ type: 'battleDamage', player: p, amount: n }];
+  return [{ type: 'battleDamage', player: p, amount: n, card: source }];
 }
 
 /** Quái có bị phá bởi chiến đấu không; bản OncePerTurn dùng lượt miễn phá (ghi battleIndestructibleUsedTurn). */
@@ -189,22 +189,22 @@ export function damageCalc(s: GameState): GameEvent[] {
   const tp = s.cards[a].controller;
   const opp = (1 - tp) as PlayerId;
   const atk = currentAtk(s, a);
-  if (at.target === null) return battleDamage(s, opp, atk);
+  if (at.target === null) return battleDamage(s, opp, atk, a);
   const t = at.target;
   if (!onField(s, t, opp)) return []; // mục tiêu rời sân trong Damage Step: không tính
   const events: GameEvent[] = [];
   const lose: number[] = [];
   if (s.cards[t].position === 'atk') {
     const ta = currentAtk(s, t);
-    if (atk > ta) { events.push(...battleDamage(s, opp, atk - ta)); lose.push(t); }
-    else if (atk < ta) { events.push(...battleDamage(s, tp, ta - atk)); lose.push(a); }
+    if (atk > ta) { events.push(...battleDamage(s, opp, atk - ta, a)); lose.push(t); }
+    else if (atk < ta) { events.push(...battleDamage(s, tp, ta - atk, t)); lose.push(a); }
     else if (atk > 0) lose.push(t, a);
   } else {
     const td = currentDef(s, t);
     if (atk > td) {
-      if (hasStatic(s, a, 'piercing') && !hasStatic(s, t, 'noBattleDamageInDef')) events.push(...battleDamage(s, opp, atk - td));
+      if (hasStatic(s, a, 'piercing') && !hasStatic(s, t, 'noBattleDamageInDef')) events.push(...battleDamage(s, opp, atk - td, a));
       lose.push(t);
-    } else if (atk < td) events.push(...battleDamage(s, tp, td - atk));
+    } else if (atk < td) events.push(...battleDamage(s, tp, td - atk, t));
   }
   // Xét miễn phá lúc tính sát thương. Cuối Damage Step chỉ gửi lá còn cùng moveSeq.
   at.destroyed = lose.filter(u => !survives(s, u))

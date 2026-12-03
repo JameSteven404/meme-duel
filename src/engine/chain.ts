@@ -85,6 +85,9 @@ export function resolveChain(s: GameState): GameEvent[] {
     const def = defOf(s, link.uid);
     const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     const source = s.cards[link.uid];
+    const persistentSpellTrap = def.kind !== 'monster' && STAYS.includes(def.subtype ?? '');
+    const sourceLeft = persistentSpellTrap && link.sourceSeq !== undefined
+      && (!source.faceUp || !['stz', 'field'].includes(source.zone) || source.moveSeq !== link.sourceSeq);
     let equipFailed = false;
     if (link.equipSeq !== undefined && !link.negated) {
       const host = s.cards[link.targets[0]];
@@ -93,7 +96,7 @@ export function resolveChain(s: GameState): GameEvent[] {
       if (!equipFailed) source.equippedTo = host.uid;
     }
     if (link.negated) s.log.push(`Hiệu ứng của ${def.name} bị vô hiệu.`);
-    else if (!equipFailed) {
+    else if (!equipFailed && !sourceLeft) {
       const ctx: EffectCtx = { source: link.uid, controller: link.controller, targets: link.targets, targetSeqs: link.targetSeqs,
         eventCard: link.eventCard, chainIndex: i, roll: r.roll };
       const actions = !eff ? [] : eff.modes ? eff.modes[link.mode ?? 0].actions : eff.actions ?? [];
@@ -110,7 +113,8 @@ export function resolveChain(s: GameState): GameEvent[] {
     const c = s.cards[link.uid];
     // Lá Pendulum (kind monster) ở lại ô nếu phát động thành công. Nếu bị vô hiệu, lá chưa vào sân.
     if (equipFailed && c.zone === 'stz' && c.moveSeq === link.equipSeq) r.cleanup.push({ uid: c.uid, seq: c.moveSeq, destroy: true });
-    else if (def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp && (link.negated || !STAYS.includes(def.subtype ?? '')))
+    else if (!sourceLeft && def.kind !== 'monster' && (c.zone === 'stz' || c.zone === 'field') && c.faceUp
+      && (link.negated ? eff?.type === 'activate' : !persistentSpellTrap))
       r.cleanup.push({ uid: link.uid, seq: c.moveSeq });
     else if (link.effectIndex === -1 && link.negated && c.zone === 'stz' && c.moveSeq === (link.placementSeq ?? c.moveSeq))
       r.cleanup.push({ uid: link.uid, seq: c.moveSeq, negatedPlacement: true });

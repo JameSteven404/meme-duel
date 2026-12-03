@@ -28,6 +28,9 @@ export interface CardDef {
   limit?: 1 | 2 | 3;
   image?: string;
   flavor?: string;
+  /** Chữ đã duyệt in trên lá, nếu có. Hiệu ứng vẫn chạy theo effects. */
+  text?: string;
+  pendulumText?: string;
   effects: EffectDef[];
   /** Quái Fusion: nguyên liệu Dung hợp. */
   fusionMaterials?: MaterialSpec[];
@@ -97,14 +100,25 @@ export interface EventPattern {
   card?: 'self' | Filter;
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
+  from?: Zone | Zone[];
+  /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
+  targets?: Filter;
 }
 
 export interface Filter {
   side?: 'self' | 'opponent' | 'any';
   zone?: Zone | Zone[];
   kind?: CardKind;
+  subtype?: SpellSub | TrapSub;
   tag?: string;
+  notTag?: string;
   id?: string;
+  notId?: string;
+  anyOf?: Filter[];
+  tuner?: boolean;
+  token?: boolean;
+  /** Lá được trang bị bởi lá mang hiệu ứng. */
+  equippedBySource?: boolean;
   attribute?: string;
   race?: string;
   levelMin?: number;
@@ -130,19 +144,23 @@ export interface TargetSpec {
   filter?: Filter;
   count?: number;
   min?: number;
+  /** Chọn đủ số còn lại khi resolve, tối đa count. */
+  asManyAsPossible?: true;
 }
 
 export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
       counter?: string;
       groupSize?: number;
       max?: number;
+      filter?: Filter;
+      distinctNames?: boolean;
     };
 
 export type ActionType =
@@ -152,7 +170,7 @@ export type ActionType =
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
-  | 'attachMaterial' | 'detachMaterial'
+  | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -165,7 +183,7 @@ export type ActionDef = {
   chooseOnResolve?: true;
   chooser?: 'self' | 'opponent';
   stat?: 'atk' | 'def';
-  duration?: 'turn' | 'permanent';
+  duration?: 'turn' | 'battle' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
   token?: { name: string; level: number; atk: number; def: number };
   position?: 'atk' | 'def';
@@ -187,13 +205,15 @@ export interface Condition {
   lpLowerThanOpponent?: boolean;
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
-  control?: { filter: Filter; min: number };
+  control?: { filter: Filter; min: number; max?: number };
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
+  turnPlayer?: 'self' | 'opponent';
+  phase?: 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
   /** Đúng khi một trong các nguyên liệu đã dùng để triệu hồi lá mang hiệu ứng khớp filter. */
   materialsInclude?: Filter;
 }
