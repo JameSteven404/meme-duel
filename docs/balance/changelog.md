@@ -341,3 +341,38 @@ Giảm số bản các đường triển khai nhanh ở Ai Hỏi, Hội Anh Em, 
 | Chằm Zn Cuối Tuần, Đi làm như đi đày, Ổn mà, Thắt Lưng Và Dép Lào | 3 → 2 mỗi lá | Giảm số bản trùng trong Extra Deck và giữ các bậc Synchro khác nhau. |
 
 [Thử lại hai bộ bằng bot Cao Thủ](meta-v2.md#task-24--vòng-chỉnh-sau-mốc-0632936)
+
+## Task 24 · Quái mở sân và tỷ lệ bài hỗ trợ
+
+| Hệ | Lá | ATK trước → sau | Lý do |
+| --- | --- | ---: | --- |
+| Túi Thần Kỳ | DO2 Doraemon Lục Túi | 1500 → 1700 | Giữ được quái tìm Bảo Bối trên sân trước các quái 4 sao. |
+| F1 | CE1-F1-3 Honey Badger | 1500 → 1750 | Cho quái có thể chủ động tấn công ngoài lượt dùng hiệu ứng phòng thủ. |
+| F1 | F1-20 Leclerc Khóc Rồi Đua Tiếp | 1500 → 1700 | Cho quái hồi sinh đủ ATK để gỡ thế trận. |
+| F1 | F1-14 Ghế Phơi Nắng Bên Đường Đua | 1200 → 1450 | Tạo lựa chọn mở sân khi tay chưa có quái tấn công chủ lực. |
+| AI & Công Nghệ | AT2 Bàn Tay Sáu Ngón | 1400 → 1650 | Giúp giữ quái Cào dữ liệu để làm nguyên liệu lượt sau. |
+| AI & Công Nghệ | AT-E1 Biết Tuốt | 2300 → 2550 | Đủ ATK cạnh tranh với Xyz hạng 4 dùng cùng số nguyên liệu. |
+| Mèo Meme | CE1-MM4 Mèo Ổ Bánh Mì | 1000 → 1250 | Có thêm cách dùng khi chuyển sang thế công. |
+| Sinh Viên | SV-05 Trúng Tủ | 1600 → 1800 | Cho quái tìm bài giữ sân ngay ở lượt mở. |
+| Sinh Viên | SV-02 Sinh Viên Cày Đêm | 1500 → 1700 | Tăng khả năng giữ quái qua lượt để tích Tín chỉ. |
+| 500BRO | 5B1 Bomman — Người Mìn | 1600 → 1800 | Giúp quái chủ lực làm nguyên liệu khi không có đường lật. |
+| 500BRO | 5B25 IGL Bomman Call Team | 1400 → 1600 | Cho bộ thêm quái 4 sao có thể đứng sân khi chờ C4. |
+| Chiikawa | CW4 Ura! Yaha! | 1400 → 1600 | Giúp quái 3 sao giữ bàn sau khi tung xúc xắc. |
+| Chiikawa | CW2 Nantoka Nare! | 1200 → 1400 | Tạo đường tấn công khi chưa đủ cặp với Chiikawa Khóc. |
+
+Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Prompt, Cá Mập Sấu Bom Giày, Brainrot Hợp Thể, Khỉ Chuối Siêu Cấp và Jett Trần Dance. Nội dung lấy từ bảng lá đã cập nhật ở các đợt trước.
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Túi Thần Kỳ | Của Mày Là Của Tao, Buổi Hoà Nhạc Của Chaien 3→1 mỗi lá, Keo Dán Mắt 2→0, Nhóm Bạn Phố Nobita 3→2 | Ta Chọn Ngươi!, Thả Tim Bằng Cơ Bắp, Gấu Mèo Rửa Kẹo Bông 0→2 mỗi lá, Gigachad 0→2, Tổng tài 0→1 | Thêm quái 4 sao và đường Xyz hạng 4. Giữ một bản cặp Chaien. |
+| F1 | Toto Đập Bàn 2→1, Is That Glock? 1→0 | Honey Badger, Leclerc Khóc Rồi Đua Tiếp 2→3 mỗi lá | Rút được quái F1 4 sao thường xuyên hơn. |
+| AI & Công Nghệ | Giáo Viên Bị Chỉ Trích Vì Chấm 0 Điểm Bài Thi Dùng AI 1→0, Tôi Chơi Minecraft Do AI Tạo Ra, AI Sợ Thì Đi Về 2→1 mỗi lá | Vibe Coding, Bỏ Qua Mọi Chỉ Dẫn Trước Đó 2→3 mỗi lá, Đã Thử Tắt Đi Bật Lại Chưa? 1→2 | Tăng số lá hỗ trợ có thể dùng khi sân đang trống. |
+| Mèo Meme | Mèo Ngồi Lên Laptop, Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo, Gọi Mãi Không Thèm Quay Lại, Mèo VN 1→0 mỗi lá | Mèo Ổ Bánh Mì, Mèo Đen Đi Ngang Đường, Mèo Bị Quát, Pate Thưởng 1→2 mỗi lá | Rút được quái Mèo có thể giữ sân và bẫy chống đòn thường xuyên hơn. |
+| Ngọt | Đốt, Thắng Ngọt Sybau 1→0 mỗi lá, Album “3” (2019) 2→1 | Thắng Ngọt, Feat., Album “Ngọt” (2016) 2→3 mỗi lá | Tăng cơ hội có quái Nhạc công và Phép hỗ trợ trong tay đầu. |
+| Lướt Reels | Tiktok Đang Dần Trở Thành Instagram, Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp, Những Khoảnh Khắc Cũ Nhưng Kim Cương 1→0 mỗi lá | Tiktok Xứng Đáng Giải Nobel Khoa Học, Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn, Xem Tiktok Đã Giúp Tôi Có iPhone 16 2→3 mỗi lá | Dồn vào lá tăng nhịp triển khai và theo kịp nhịp rút. |
+| Sinh Viên | Điểm F Đỏ Chót, Cô Ơi Cho Em Chép Kịp, Tạch Môn, Kiến Thức Kì Quái Này Đã Được Tiếp Thu 1→0 mỗi lá | Sinh Viên Cày Đêm, IQ Căng Cực, Trúng Tủ, Học Lại 1→2 mỗi lá | Tăng mật độ quái và Phép hữu dụng khi chưa có Tín chỉ. |
+| 500BRO | Buổi Học Tiếng Anh Loạn Lạc, Mìn Úp Đường 2→1 mỗi lá, Ninja Defuse 1→0 | Bomman — Người Mìn, Kíp Nổ 2→3 mỗi lá, Tăng 2 Để Hôm Sau 1→2 | Rút được quái mở sân, C4 và đường dùng quái úp sớm hơn. |
+| Chiikawa | Mắt Rưng Rưng, Momonga Đòi Được Khen 2→1 mỗi lá | Liêm 1→3 | Tăng mật độ quái 4 sao chống Bẫy trong lúc tích Cỏ. |
+| Hội Anh Em | Anh em ơi, Ae mình cứ thế thôi hẹ hẹ, Đại đại đi, Quẩy lên 2→1 mỗi lá | Đi Bão Cả Đêm, Cheems, Stonks 1→2 mỗi lá, Bảnh Ơi 0→1 | Giảm số tay bài tự triển khai nhiều quái, giữ đủ đại diện cho các đường gọi hội. |
+
+[Kết quả đối chứng các bộ](meta-v2.md#task-24--lượt-chỉnh-quái-mở-sân)

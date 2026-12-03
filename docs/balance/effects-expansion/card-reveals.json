@@ -5,7 +5,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1600,
+    "atk": 1800,
     "def": 800,
     "attribute": "anh-sang",
     "race": "Sinh Viên",

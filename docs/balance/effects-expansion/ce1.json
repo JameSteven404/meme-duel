@@ -375,7 +375,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1000,
+    "atk": 1250,
     "def": 2000,
     "attribute": "bong-toi",
     "race": "Hoàng Thượng",
@@ -1279,7 +1279,7 @@
     "def": 1100,
     "attribute": "lua",
     "race": "Streamer",
-    "text": "1 l?n/l??t theo t?n l?: khi ???c tri?u h?i, n?u b?n ?i?u khi?n m?t qu?i CKG ng?a kh?c, tri?u h?i 1 Token G? Chi?n. N?u b?n ?i?u khi?n qu?i Xyz CKG, l? n?y c? th? t?n c?ng 2 l?n.",
+    "text": "1 lần/lượt theo tên lá: khi được triệu hồi, nếu bạn điều khiển một quái CKG ngửa khác, triệu hồi 1 Token Gà Chiên. Nếu bạn điều khiển quái Xyz CKG, lá này có thể tấn công 2 lần.",
     "tags": [
       "ckg"
     ],
@@ -1932,7 +1932,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1500,
+    "atk": 1750,
     "def": 1300,
     "attribute": "gio",
     "race": "Tay Đua",

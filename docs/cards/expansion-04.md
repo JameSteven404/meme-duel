@@ -25,7 +25,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **40 lá**
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | DO1 | "Doraemon Ơi!" | Q | L2 300/300 | 1 lần/lượt: khi lá này được triệu hồi thường, hoặc bị chọn làm mục tiêu tấn công hay mục tiêu hiệu ứng, thêm 1 Phép Bảo Bối từ bộ lên tay. | Câu Nobita mếu máo gọi Doraemon mỗi khi gặp chuyện [KĐ] |
-| DO2 | Doraemon Lục Túi | Q | L4 1500/1500 | 1 lần/lượt: lật lá trên cùng bộ. Nếu đó là Phép Bảo Bối: thêm lên tay. Nếu không: gửi xuống mộ ("lấy nhầm đồ"). | Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ] |
+| DO2 | Doraemon Lục Túi | Q | L4 1700/1500 | 1 lần/lượt: lật lá trên cùng bộ. Nếu đó là Phép Bảo Bối: thêm lên tay. Nếu không: gửi xuống mộ ("lấy nhầm đồ"). | Cảnh Doraemon cuống cuồng lôi đủ thứ đồ linh tinh ra khỏi túi [KĐ] |
 | DO3 | Nobita Ngủ Trong 0,93 Giây | Q | L1 0/600 | 1 lần/lượt: khi lá này ở thế thủ, lá này không bị phá bởi chiến đấu. Ở End Phase của bạn, nếu lá này ở thế thủ: hồi 300 LP. | "Kỷ lục" ngủ 0,93 giây của Nobita [KĐ] |
 | DO4 | "Của Mày Là Của Tao" | Q | L5 2100/1500 | Khi được triệu hồi: chiếm quyền điều khiển 1 Phép Duy trì hoặc Phép Trang bị ngửa của đối thủ (Phép Trang bị thì chuyển sang 1 quái của bạn). Không chọn được lá đang chiếm quyền điều khiển một quái. | Câu cửa miệng của Chaien: "Của mày là của tao, của tao vẫn là của tao" [KĐ] |
 | DO5 | Buổi Hoà Nhạc Của Chaien | Phép Thường | — | Mọi quái trên sân, trừ quái "Của Mày Là Của Tao", đổi sang thế thủ. Lượt này đối thủ không thể đổi thế quái. | Chaien hát dở tới mức cả xóm ngất [KĐ] |

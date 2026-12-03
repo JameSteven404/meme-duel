@@ -6,11 +6,11 @@ Chạy trên bản sao sạch của commit cần đo. Công cụ dùng bộ mẫ
 
 ```powershell
 node scripts/bot/meta.mjs --list
-node scripts/bot/meta.mjs --level 3 --games 32 --seed 250001 --out meta-3.json
-node scripts/bot/meta.mjs --level 5 --games 32 --seed 250001 --out meta-5.json
+node scripts/bot/meta.mjs --level 4 --games 32 --seed 240001 --revision (git rev-parse HEAD) --out meta-4.json
+node scripts/bot/meta.mjs --level 4 --games 32 --seed 240011 --include-hidden --focus acn,tong-tai --revision (git rev-parse HEAD) --out meta-4-internal.json
 ```
 
-- Mỗi cặp bộ khác nhau gặp nhau một lượt giải. Số ván mỗi cặp chia hết cho 4 để đổi đủ ghế và quyền đi trước. Bốn ván dùng bốn seed riêng. Với 37 bộ và 32 ván/cặp, mỗi hệ có 1.152 ván trước khi trừ lỗi. Ở tỉ lệ gần 50%, khoảng Wilson 95% rộng khoảng ±2,9 điểm phần trăm.
+- Mỗi cặp bộ khác nhau gặp nhau một lượt giải. Số ván mỗi cặp chia hết cho 4 để đổi đủ ghế và quyền đi trước. Bốn ván dùng bốn seed riêng. Với 38 bộ và 32 ván/cặp, giải công khai có 22.496 ván và mỗi hệ có 1.184 ván trước khi trừ lỗi. Ở tỉ lệ gần 50%, khoảng Wilson 95% chung rộng khoảng ±2,85 điểm phần trăm và khoảng theo một vị trí đi trước hoặc đi sau rộng khoảng ±4,02 điểm.
 - Số worker mặc định bằng số luồng CPU hệ điều hành cấp. Tiến trình chạy dưới mức ưu tiên thường. Bot dùng ngân sách theo số bước để seed cho kết quả lặp lại. Giới hạn mặc định là 2.500 nước mỗi ván.
 - Bộ đệm trong thư mục tạm lưu từng nhóm 4 ván. Dùng cùng `--cache`, cấp bot và seed khi chạy lại. Ở cấp 3 và 4, khi đổi lá hoặc bộ mẫu, các cặp liên quan được đo lại. Đổi luật hoặc bot làm mới toàn bộ lượt đo. Cấp 5 lấy mẫu bài ẩn từ kho đang đo, nên thay định nghĩa lá nào trong kho cũng làm mới lượt đo cấp 5.
 - `--focus pokemon,brainrot` lấy các cặp có ít nhất một trong hai hệ. `--decks pokemon,brainrot` chỉ lấy cặp đó. Thêm `--replay 0` để tái hiện ván số 0 với cùng cấp, seed và giới hạn nước. `--cache-only` tổng hợp nhóm đã lưu trong khi lượt giải đang chạy.
@@ -377,3 +377,26 @@ Lượt thử với 12 đối thủ ở cấp 4, seed gốc `245011`, hoàn tấ
 | Genshin | 28/48 → 28/48 | 0 / 0 | Thử một lần/lượt cho Musou No Hitotachi. Giữ cấu hình hiện hành. |
 
 Vòng tròn của đợt này ở cấp 4, seed `240001` và 4 ván/cặp, hoàn tất **2.812/2.812 ván**. Có 9 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Đi trước thắng **45,13%** [43,30–46,97%]. So với lượt đo 4 ván/cặp trước đó, Toang **77,70% → 67,57%** (đi trước 70,27%, đi sau 64,86%) và Chicken Gang **69,59% → 45,95%** (40,54%, 51,35%). Số hệ trong khoảng 45–55% tăng **11 → 14** và độ lệch tuyệt đối trung bình giảm **9,32 → 8,57 điểm**. Đấu Đồ (73,65%), Wrapped (67,57%) và Hội Anh Em (66,89%) vẫn vượt 58%.
+
+Đo lại `2e1f96d` với 8 ván/cặp hoàn tất **5.624/5.624 ván**. Đi trước thắng **45,91%** [44,61–47,22%]. Có 20 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Số hệ trong 45–55% tăng **10 → 12**, số hệ ngoài 42–58% giảm **18 → 16** và độ lệch tuyệt đối trung bình giảm **9,14 → 8,37 điểm** so với `0632936`. Toang thắng **211/296 (71,28%)**, đi trước 72,30% và đi sau 70,27%. Chicken Gang thắng **143/296 (48,31%)**, đi trước 45,27% và đi sau 51,35%.
+
+Lượt nội bộ tại `2e1f96d` dùng lại seed `240011` và 8 ván cho mỗi cặp có ACN hoặc Tổng Tài. Hoàn tất **616/616 ván**, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. ACN thắng **180/312 (57,69%)** [52,15–63,05%], đi trước 50,00% và đi sau 65,38%. Tổng Tài thắng **190/312 (60,90%)** [55,38–66,15%], đi trước 55,13% và đi sau 66,67%.
+
+## Task 24 · Lượt chỉnh quái mở sân
+
+Hai lượt đối chứng cấp 4 trên cấu hình `0632936` đã hoàn tất **576/576** ván với seed `245731` và **664/664** ván với seed `246551`. Mỗi cấu hình gặp 11 hoặc 12 đối thủ với bốn thế chia cân quyền đi trước. [Chỉ số và số bản theo từng lá](changelog.md#task-24--quái-mở-sân-và-tỷ-lệ-bài-hỗ-trợ)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Túi Thần Kỳ | 21/48 → 31/48 | 13 / 3 |
+| F1 | 17/48 → 19/48 | 5 / 3 |
+| AI & Công Nghệ | 18/48 → 21/48 | 7 / 4 |
+| Mèo Meme | 10/48 → 20/48 | 10 / 0 |
+| Ngọt | 21/48 → 25/48 | 6 / 2 |
+| Lướt Reels | 16/48 → 22/48 | 6 / 0 |
+| Sinh Viên | 11/44 → 15/44 | 6 / 2 |
+| 500BRO | 20/48 → 23/48 | 5 / 2 |
+| Chiikawa | 14/48 → 19/48 | 6 / 1 |
+| Hội Anh Em | 24/48 → 18/48 | 2 / 8 |
+
+Lượt giảm bản Kho Biểu Cảm, thu 500 LP khi lấy lại bài và giảm chỉ số Cậu Có Áp Lực đưa Đấu Đồ từ **31/48 → 35/48**. Giữ cấu hình cũ. Các phương án đổi số quái của Pokémon (**17/48 → 17/48**) và giảm nhịp gọi quái Murica (**21/48 → 20/48**) cũng giữ nguyên để thử riêng tác động ở lượt sau.

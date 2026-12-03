@@ -104,10 +104,10 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
 | 1 | Tân Sinh Viên | Q | L2 600/400 | Khi được triệu hồi thường: thêm 1 "Giảng Đường" từ bộ lên tay. | Năm nhất ngơ ngác [KĐ] |
-| 2 | Sinh Viên Cày Đêm | Q | L4 1500/1000 | Ở End Phase của bạn: đặt 1 Tín chỉ. | Thức trắng trước kỳ thi [KĐ] |
+| 2 | Sinh Viên Cày Đêm | Q | L4 1700/1000 | Ở End Phase của bạn: đặt 1 Tín chỉ. | Thức trắng trước kỳ thi [KĐ] |
 | 3 | Học Đến Khi Tan Đá | Q | L3 1000/1200 | Khi được triệu hồi: đặt 2 Tín chỉ. Lượt này lá này không thể tấn công. | Trend "học đến khi tan đá" [S14] |
 | 4 | Đi Học Hộ | Q | L1 0/0 | Khi bị tế để gọi quái Nghi lễ Sinh Viên, lá này được tính là 4 sao. | Nhờ bạn đi học hộ [KĐ] *(tránh "Điểm danh", đang giữ chỗ)* |
-| 5 | Trúng Tủ | Q | L4 1600/800 | Khi được triệu hồi: xem 3 lá trên cùng bộ. Thêm 1 lá Sinh Viên trong số đó lên tay, xáo phần còn lại vào bộ. | "Ôn tủ, trúng tủ" [KĐ] |
+| 5 | Trúng Tủ | Q | L4 1800/800 | Khi được triệu hồi: xem 3 lá trên cùng bộ. Thêm 1 lá Sinh Viên trong số đó lên tay, xáo phần còn lại vào bộ. | "Ôn tủ, trúng tủ" [KĐ] |
 | 6 | Học Lệch Tủ | Q | L3 1200/1000 | Khi bị phá: thêm 1 Phép Nghi lễ Sinh Viên từ bộ lên tay. | "Lệch tủ" [KĐ] |
 | 7 | Bạn Cùng Phòng Cũng Chín Rồi | Q · **Tag:** `toang` | L4 1400/1400 | Nếu bạn điều khiển 1 quái Sinh Viên khác, cả hai không bị phá bởi chiến đấu. Lá này cũng là quái Toang. **Liên kết Sinh Viên × Toang.** | "Me and bro during exams knowing we are both cooked" [S15] |
 | 8 | Học Nhóm Toàn Buôn Chuyện | Q · **Tag:** `hoi-ae` | L3 1100/1100 | Khi được triệu hồi: triệu hồi đặc biệt 1 quái Sinh Viên hoặc Hội AE 3 sao từ tay. **Liên kết Sinh Viên × Hội AE** (cùng gọi được Xyz hạng 3). | Học nhóm thành tụ tập [KĐ] |

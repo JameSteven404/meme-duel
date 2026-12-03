@@ -134,9 +134,10 @@ test('CE1 F1: Pit Stop xóa counter lốp rồi Get In There cho tay đua đánh
   const [pit, radio] = s.players[0].hand;
   const [driver, tire, first, second] = [uid(s, 0, 'mmz'), uid(s, 0, 'stz'), uid(s, 1, 'mmz'), uid(s, 1, 'mmz', 1)];
   Object.assign(s.cards[tire], { equippedTo: driver, namedCounters: { vong: 2 } });
+  const attackWithTire = currentAtk(s, driver);
   s = passAll(pick(activate(s, 0, pit), 0, driver));
   expect(countersOn(s.cards[tire], 'vong')).toBe(0);
-  expect(currentAtk(s, driver)).toBe(2400);
+  expect(currentAtk(s, driver)).toBe(attackWithTire + 600);
   s = passAll(next(s));
   s = act(s, 0, { type: 'attack', attacker: driver, target: first });
   s = passAll(activate(s, 0, radio));

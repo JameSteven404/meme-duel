@@ -33,7 +33,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 | CE1-MM1 | Chipi Chipi Chapa Chapa | Tuner | L2 700/600 | Khi được triệu hồi: đổi thế 1 quái Mèo khác của bạn; quái đó được kích hoạt lại hiệu ứng "khi được triệu hồi" của nó. | Mèo nhảy theo nhạc "Chipi chipi chapa chapa" [KĐ] |
 | CE1-MM2 | Happy Happy Happy | Q | L3 1100/1000 | Khi được triệu hồi: hồi 300 LP cho mỗi quái Mèo bạn điều khiển. | Mèo nhảy cẫng "happy happy happy" [KĐ] |
 | CE1-MM3 | Mèo Lườm | Bẫy Thường | — | Khi đối thủ kích hoạt hiệu ứng chọn quái Mèo làm mục tiêu: loại bỏ tạm quái Mèo đó, rồi đối thủ mất 300 LP. | Ảnh mèo lườm nguýt (side-eye cat) [KĐ] |
-| CE1-MM4 | Mèo Ổ Bánh Mì | Q | L4 1000/2000 | Khi ở thế thủ, lá này không bị phá bởi chiến đấu ("cat loaf"). Khi lá này quay lại từ loại bỏ tạm: đặt 1 counter Mạng. | Mèo ngồi thu mình như ổ bánh mì (cat loaf) [KĐ] |
+| CE1-MM4 | Mèo Ổ Bánh Mì | Q | L4 1250/2000 | Khi ở thế thủ, lá này không bị phá bởi chiến đấu ("cat loaf"). Khi lá này quay lại từ loại bỏ tạm: đặt 1 counter Mạng. | Mèo ngồi thu mình như ổ bánh mì (cat loaf) [KĐ] |
 | CE1-MM5 | Mèo Đen Đi Ngang Đường | Bẫy Thường | — | Khi quái đối thủ tuyên bố tấn công: vô hiệu đòn tấn công, rồi tung 1 đồng xu. **Ngửa:** quái đó -500 ATK vĩnh viễn ("xui"). | Mê tín mèo đen đi ngang đường [KĐ] |
 | CE1-MM-E1 | Mèo Chonky Ngồi Lên Ghế Sếp | Synchro L7 | 2400/2000 | 1 Tuner + 2+ quái Mèo. 1 lần/lượt: nếu lá này sắp bị phá, loại bỏ tạm lá này thay vào đó. **Liên kết Mèo × Tổng Tài:** quái Tổng Tài của bạn +300 ATK. | Mèo béo chiếm ghế văn phòng [KĐ] |
 
@@ -98,7 +98,7 @@ Theo yêu cầu người dùng: "mở rộng thêm các hệ". Mỗi hệ thêm 
 |---|---|---|---|---|---|
 | CE1-F1-1 | Get In There, Lewis! | Phép Nhanh | — | Khi quái F1 của bạn phá một quái trong chiến đấu: nó được tấn công thêm 1 lần ở lượt này. | Câu radio mừng chiến thắng của kỹ sư Mercedes [KĐ] |
 | CE1-F1-2 | Valtteri, It's James | Phép Thường | — | Chọn 1 quái F1 của bạn: tới hết lượt kế tiếp của đối thủ, nó không bị phá bởi hiệu ứng, nhưng ATK của nó không thể cao hơn quái F1 có ATK cao nhất khác của bạn ("lệnh đội"). | Câu radio "Valtteri, it's James" [KĐ] |
-| CE1-F1-3 | Honey Badger | Q | L4 1500/1300 | Khi lá này bị tấn công: lá này +1000 ATK tới hết Damage Step. | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] |
+| CE1-F1-3 | Honey Badger | Q | L4 1750/1300 | Khi lá này bị tấn công: lá này +1000 ATK tới hết Damage Step. | Biệt danh "honey badger" của Daniel Ricciardo [KĐ] |
 | CE1-F1-4 | Rain Master | Phép Sân | — | Quái F1 +200 ATK. "Lốp Cứng" trên sân của bạn cũng được tính là "Lốp Mềm" (nhận thêm +300 ATK, không bị mòn). 1 lần/lượt: thêm 1 lá "Lốp…" từ mộ lên tay. | Biệt danh "rain master" cho tay đua giỏi đường ướt [KĐ] |
 | CE1-F1-5 | Pit Stop 1.8 Giây | Phép Nhanh | — | Chọn 1 quái F1 của bạn: bỏ hết counter Vòng trên các Phép "Lốp…" đang trang bị cho quái đó ("thay lốp mới"); lượt này quái đó +600 ATK. | Kỷ lục pit stop dưới 2 giây [KĐ] |
 | CE1-F1-E1 | Đội Đua Hai Tay Đua | Link-2 | 1700 ←→ | 2 quái F1. Khi một quái F1 ở ô mũi tên chỉ tới bị phá: thêm 1 quái F1 từ mộ lên tay ("đồng đội"). | Mỗi đội có hai tay đua [KĐ] |

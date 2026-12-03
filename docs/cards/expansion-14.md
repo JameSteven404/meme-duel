@@ -59,7 +59,7 @@ Xem mục "Đã cân nhắc nhưng loại".
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| 5B1 | Bomman — Người Mìn | Q | L4 1600/1200 | **Lật:** đặt 1 C4 lên 1 lá đối thủ điều khiển; nếu lá đó đã có C4, đặt 2 thay vì 1. | Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) |
+| 5B1 | Bomman — Người Mìn | Q | L4 1800/1200 | **Lật:** đặt 1 C4 lên 1 lá đối thủ điều khiển; nếu lá đó đã có C4, đặt 2 thay vì 1. | Biệt danh và fanpage "Người Mìn" [N1][N6] · tên "Bomman" (bom) |
 | 5B2 | Kíp Nổ | Q | L2 300/1800 | **Lật:** phá 1 lá có C4. | Chơi chữ "Bom-man / Người Mìn" [N1] |
 | 5B3 | Mìn Úp Đường | Q | L3 0/2000 | Khi lá úp này bị tấn công: trước khi tính sát thương, đặt 2 C4 lên quái tấn công. **Lật:** nếu lật trong chiến đấu, quái tấn công -500 ATK tới hết lượt. | "Người Mìn" [N1] + mìn trong game bắn súng [KĐ] |
 | 5B4 | Một Viên AWP | Q | L4 1900/600 | **Lật:** phá 1 quái của đối thủ có C4. Nếu không có quái nào có C4: 1 quái của đối thủ -800 ATK tới hết lượt. | Súng ngắm AWP "một phát một mạng" trong CS:GO, game Bomman bình luận [KĐ][N2] |
@@ -96,7 +96,7 @@ Cả 8 lá lấy từ các series có thật trên kênh YouTube của Bomman: c
 |---|---|---|---|---|---|
 | 5B23 | Tam Thái Tử | Phép Thường · **Tag:** `500bro` `mixi` | — | Triệu hồi 2 Token "Thái Tử" (L2 500/500, Đất, tộc Caster) ở thế thủ úp. Token có thể làm nguyên liệu cho "Vào Đội Hình!" và được tính là quái 500BRO. Token không thể bị Hiến tế; ở End Phase của lượt kế tiếp, phá chúng. **Liên kết 500BRO × Mixi** (Rambo, Dev, Nhism của Refund Gaming). | Video "VALORANT CÙNG TAM THÁI TỬ REFUND RAMBO DEV NHISM" và series "Tam Thái Tử" trên kênh Bomman [N10] |
 | 5B24 | 35 Tuổi Nhưng Các Thái Tử Không Cho Nghỉ Hưu | Q | L4 1500/1500 | Khi lá này bị gửi từ sân xuống mộ: nếu bạn điều khiển Token "Thái Tử" hoặc quái 500BRO khác, úp lại lá này lên sân ở End Phase. 1 lần/lượt. | Video "35 TUỔI NHƯNG CÁC THÁI TỬ KHÔNG CHO NGHỈ HƯU..." [N10] |
-| 5B25 | IGL Bomman Call Team | Q | L4 1400/1600 | **Lật:** lật ngửa tối đa 2 quái 500BRO úp khác của bạn (hiệu ứng Lật của chúng được kích hoạt). Lượt này các quái đó không thể tấn công. 1 lần/lượt. | Video "IGL BOMMAN CALL TEAM NHƯ VCT ĐƯA TỨ ĐẠI ÁC NHÂN ĐẾN VỚI CHIẾN THẮNG" [N10]; Bomman làm IGL đội CS [N2] |
+| 5B25 | IGL Bomman Call Team | Q | L4 1600/1600 | **Lật:** lật ngửa tối đa 2 quái 500BRO úp khác của bạn (hiệu ứng Lật của chúng được kích hoạt). Lượt này các quái đó không thể tấn công. 1 lần/lượt. | Video "IGL BOMMAN CALL TEAM NHƯ VCT ĐƯA TỨ ĐẠI ÁC NHÂN ĐẾN VỚI CHIẾN THẮNG" [N10]; Bomman làm IGL đội CS [N2] |
 | 5B26 | Phân Tích Demo | Phép Nhanh | — | Xem 3 lá trên cùng bộ bài của đối thủ, rồi đặt lại theo thứ tự bạn chọn. Nếu bạn điều khiển quái úp, đặt thêm 1 C4 lên 1 lá đối thủ điều khiển. | Series "PHÂN TÍCH DEMO" (Vitality, NaVi…) trên kênh Bomman [N10] |
 | 5B27 | Bác Sĩ TheAnh96 Bắt Bệnh | Phép Nhanh | — | Chọn 1 lá úp trên sân và xem nó. Nếu đó là Bẫy của đối thủ, đặt 1 C4 lên nó. Nếu đó là quái úp của bạn, bạn có thể lật ngửa nó (hiệu ứng Lật được kích hoạt). | Video "Bác Sĩ TheAnh96 Bắt Bệnh Bomman Không Trượt Phát nào!!!" [N10] |
 | 5B28 | Buổi Học Tiếng Anh Loạn Lạc | Phép Thường | — | Mỗi người bỏ 1 lá trên tay, rồi bốc 1 lá; sau đó bạn bốc thêm 1 lá. | Video "BUỔI HỌC TIẾNG ANH THỨ 2: LOẠN LẠC CÙNG TAM THÁI TỬ" [N10] |

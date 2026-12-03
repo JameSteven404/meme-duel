@@ -107,7 +107,7 @@
     "attribute": "dat",
     "race": "Caster",
     "level": 4,
-    "atk": 1400,
+    "atk": 1600,
     "def": 1600,
     "tags": [
       "500bro"
@@ -186,7 +186,7 @@
     "attribute": "dat",
     "race": "Caster",
     "level": 4,
-    "atk": 1600,
+    "atk": 1800,
     "def": 1200,
     "tags": [
       "500bro"

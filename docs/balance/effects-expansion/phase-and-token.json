@@ -604,7 +604,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1500,
+    "atk": 1700,
     "def": 1300,
     "attribute": "gio",
     "race": "Tay Đua",
