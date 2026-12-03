@@ -134,4 +134,18 @@ Thay bốn vị trí trong Main Deck. Tỉ lệ thắng trên cùng 1.152 ván c
 | Thả Tim Bằng Cơ Bắp | 0 → 1 | Thêm quái 4 sao có thể trả 500 LP để tăng sức tấn công. Chơi trong 40,89% ván sau chỉnh. |
 | Anh Em Ơi | 0 → 1 | Quái 4 sao hỗ trợ Biệt Đội Rùa Kính Râm, vốn có cả tag Hội Anh Em. Chơi trong 36,89% ván sau chỉnh. |
 
-Thử riêng Gyarados Nổi Giận 2.200 → 2.500 ATK cho 55/432 ván thắng ở cả hai cấu hình. Giữ 2.200 ATK theo mốc gốc.
+Trong lượt thử các chỉ số, tăng Gyarados Nổi Giận từ 2.200 lên 2.500 ATK cho 55/432 ván thắng của Pokémon ở cả hai cấu hình. Giữ 2.200 ATK theo mốc gốc.
+
+## Meta v2 · Bộ mẫu Hội Anh Em và AI & Công Nghệ
+
+Các thay đổi áp dụng cho bộ mẫu. Thử lại trên cùng 1.152 ván mỗi hệ và cùng cấu hình Pokémon của đợt trước. [Bảng trước và sau](meta-v2.md#đợt-2--hội-anh-em-và-ai--công-nghệ)
+
+| Bộ | Lá | Số bản trước → sau | Lý do và số đo |
+| --- | --- | ---: | --- |
+| Hội Anh Em | Đông Như Kiến | 3 → 1 | Giữ đường Xyz hạng 4. Tần suất gọi hoặc dùng lá giữ ở 90,10%. Khi lá đã được chơi, Hội Anh Em thắng 88,82% → 83,43%. |
+| AI & Công Nghệ | Người Việt Và Tác Phẩm Phim Bằng AI Của Anh Ấy | 2 → 0 | Lá được chơi trong 0/1.152 ván ở bộ mẫu cũ. Dùng hai vị trí để tăng số quái 4 sao. |
+| AI & Công Nghệ | Màn Hình Xanh Chết Chóc | 2 → 1 | Giữ một bản để ngắt hiệu ứng quái. Tần suất chơi giảm từ 58,33% xuống 41,75%. |
+| AI & Công Nghệ | Liêm | 0 → 1 | Quái 4 sao có 1.800 ATK, giúp giữ sân và ghép Xyz hạng 4. Chơi trong 36,81% ván sau chỉnh. |
+| AI & Công Nghệ | Thả Tim Bằng Cơ Bắp | 0 → 2 | Quái 4 sao có thể dùng LP để tạo áp lực chiến đấu. Chơi trong 59,64% ván sau chỉnh. |
+
+Đề xuất thử riêng giới hạn 1 bản Đông Như Kiến trong đợt cân bằng sau khi task 23 xong. Hội Anh Em vẫn thắng 76,74% trong lượt đo cấp 3 sau giảm số bản của bộ mẫu.

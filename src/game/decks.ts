@@ -35,6 +35,11 @@ const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 
 /** Đổi một vài vị trí trong bộ mẫu để quái chủ lực có thêm đường lên sân. */
 const sampleMainSwaps: Record<string, [string, string][]> = {
+  'ai-tech': [
+    ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
+    ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
+    ['man-hinh-xanh-chet-choc', 'liem'],
+  ],
   pokemon: [
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
@@ -63,7 +68,9 @@ function build(tag: string, variety = false, supportTags: string[] = []): DeckLi
       main[index] = to;
     }
   }
-  const extra = withCopies(themedExtra).slice(0, 15);
+  const extraCandidates = withCopies(themedExtra);
+  const extra = extraCandidates.filter((id, index) =>
+    tag !== 'hoi-ae' || id !== 'dong-nhu-kien' || index === extraCandidates.indexOf(id)).slice(0, 15);
   return { main, extra };
 }
 

@@ -83,6 +83,8 @@ node scripts/bot/meta.mjs --level 5 --seed 250001 --decks brainrot,hoi-ae --repl
 
 Chạy lại trên bot từ `a2a2d49`, với danh sách bộ của chính bot truyền qua `ownDeck` như trang chơi. Cả hai lượt trước và sau khi đổi Pokémon đều kết thúc 12/12 ván, gồm ba cặp giữa Brainrot, Hội Anh Em và Pokémon. Pokémon thắng 0/8 [0–32,44%] trước và 1/8 [2,24–47,09%] sau. Hai mẫu cấp 5 còn nhỏ và khoảng tin cậy rộng.
 
+Lượt đối chiếu rộng hơn dùng cùng bot và 36 đối thủ cho Pokémon, bốn ván mỗi cặp. Cả 144 ván mỗi cấu hình kết thúc, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Pokémon tăng từ 41/144 (28,47% [21,74–36,33%]) lên 51/144 (35,42% [28,08–43,51%]). Cặp Đấu Đồ–Pokémon kéo dài thời gian mô phỏng, rồi hoàn tất đủ cả bốn ván. [Số liệu đối chiếu cấp 5](meta-v2-level5.json)
+
 ## Đợt 1 · Bộ mẫu Pokémon
 
 Cùng engine, bot cấp 3 và lịch seed của mốc gốc. Đổi 4 vị trí trong bộ mẫu Pokémon. 630 cặp còn lại có kết quả giống hệt mốc gốc. Đã dùng lại 20.556/21.312 ván từ bộ đệm, gồm 20.160 ván của 630 cặp đó và 396 ván của thử nghiệm trước. Cả 21.312 ván kết thúc, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng ở lượt 1. [Số liệu sau chỉnh](meta-v2-pokemon.json)
@@ -101,3 +103,26 @@ Cùng engine, bot cấp 3 và lịch seed của mốc gốc. Đổi 4 vị trí 
 | Hệ trong khoảng 45–55% | 10/37 | 10/37 |
 
 Các số đo theo lá dùng để giải thích thay đổi cả bộ. Chúng chịu ảnh hưởng của bài đi kèm, cặp đấu và thời điểm rút. [Số bản trước và sau theo lá](changelog.md#meta-v2--bộ-mẫu-pokémon)
+
+## Đợt 2 · Hội Anh Em và AI & Công Nghệ
+
+Trên cùng mốc engine và seed cấp 3, giảm Đông Như Kiến xuống một bản trong Extra Deck của Hội Anh Em và thay ba vị trí Main Deck trong AI & Công Nghệ. Vòng sàng lọc thử 8 bộ trên 2.080 ván. Lượt xác nhận đo đủ 21.312 ván, cùng 1.152 ván mỗi hệ. [Dữ liệu sau hai đợt](meta-v2-after.json)
+
+| Hệ | Mốc gốc [KTC 95%] | Sau đợt 1 [KTC 95%] | Sau đợt 2 [KTC 95%] |
+| --- | ---: | ---: | ---: |
+| Pokémon | 12,59% [10,79–14,63%] | 29,51% [26,95–32,21%] | 28,30% [25,77–30,97%] |
+| Hội Anh Em | 81,68% [79,35–83,81%] | 81,60% [79,26–83,73%] | 76,74% [74,21–79,08%] |
+| AI & Công Nghệ | 13,89% [12,01–16,01%] | 12,33% [10,55–14,35%] | 20,40% [18,17–22,82%] |
+| Brainrot | 95,66% [94,32–96,69%] | 95,66% [94,32–96,69%] | 95,92% [94,62–96,92%] |
+
+- Trên 816 ván kiểm riêng cho mỗi bộ, so cùng seed với các đối thủ giữ bộ mẫu, Hội Anh Em giảm 4,78 điểm phần trăm (KTC 95% từ −6,39 đến −3,16), AI & Công Nghệ tăng 9,07 điểm (6,34–11,80).
+- Với Sinh Viên, bốn vị trí thử cho mức tăng 2,45 điểm trên 816 ván kiểm riêng (−0,04 đến 4,94). Giữ bộ mẫu gốc vì kết quả vẫn gần sai số.
+- Với Brainrot, thử giảm ATK Khỉ Chuối Siêu Cấp 2.700 → 2.100, Cá Mập Sáu Bom Giấy 2.500 → 2.100 và bốc 2 → 1 lá. Kết quả sau thử là 399/432 ván thắng (92,36% [89,47–94,51%]), từ 412/432 (95,37% [92,96–96,98%]). Giữ thông số gốc sau phép thử.
+- Số cặp lệch quá 65/35 qua ba mốc là **490 → 485 → 482**. Số cặp có cả cận dưới KTC 95% vượt 65% là **250 → 242 → 234**. Độ lệch tuyệt đối trung bình của tỉ lệ thắng theo hệ so với 50% giảm từ 15,45 xuống 14,92 điểm.
+- Có **9/37** hệ trong dải 45–55% ở mốc cuối, từ 10/37 ở mốc gốc. Liên Minh đổi từ 54,95% sau đợt 1 thành 55,12% sau đợt 2. Đi trước thắng 47,70% [47,03–48,37%]. Có 1 ván hòa, 1.521 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1.
+
+Kiểm lại hai bộ trên `5bfab44`, dùng Brainrot, Mèo Meme, Pokémon, Sinh Viên và hai bộ vừa chỉnh. Mỗi cấu hình có 36 ván ở mỗi cấp, gồm 20 ván của từng bộ vừa chỉnh. Ở cấp 3, Hội Anh Em thắng 17 → 16 và AI & Công Nghệ thắng 3 → 4. Ở cấp 5, Hội Anh Em giữ 14/20 và AI & Công Nghệ tăng 6 → 9/20. Cả 144 ván kết thúc và không có ván thắng lượt 1. Mẫu cấp 5 cho thấy AI & Công Nghệ đi cùng chiều với cấp 3, còn hiệu quả giảm Đông Như Kiến ở cấp 5 chưa rõ. [Các cặp và khoảng tin cậy](meta-v2-level5.json)
+
+### Chạy lại sau task 23
+
+Chốt commit của engine, kho lá và bot trước cả hai lượt. Dùng cùng seed và số ván mỗi cặp. Nếu số bộ mẫu thay đổi, tăng số ván đến khi mỗi hệ có ít nhất 1.068 ván kết thúc cho mục tiêu sai số 3 điểm phần trăm ở vùng 50%. Kiểm riêng chênh lệch theo cặp và đọc lại các seed có chuỗi đứng thế trận dài. Khi đánh giá thay đổi số bản, so các ván cùng seed trước khi áp hạn chế cho toàn kho.
