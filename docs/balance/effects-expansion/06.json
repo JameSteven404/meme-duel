@@ -223,6 +223,48 @@
     ]
   },
   {
+    "id": "sieu-ba-khi",
+    "name": "Siêu Bá Khí",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Tổng Tài",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000,
+    "tags": [
+      "tong-tai"
+    ],
+    "text": "Khi được triệu hồi: đổi 1 quái của đối thủ có ATK thấp hơn lá này sang thế thủ (\"bị bá khí áp đảo\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "atkBelowSource": true,
+            "position": "atk",
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "nuoc-di-hay-day",
     "name": "Nước Đi Hay Đấy",
     "kind": "trap",

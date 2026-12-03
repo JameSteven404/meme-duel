@@ -367,6 +367,41 @@
     ]
   },
   {
+    "id": "muc-dep-trai",
+    "name": "Mực Đẹp Trai",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Tổng Tài",
+    "level": 7,
+    "atk": 2300,
+    "def": 1700,
+    "tags": [
+      "tong-tai"
+    ],
+    "text": "Có thể triệu hồi hiến tế lá này chỉ với 1 vật tế. Khi được triệu hồi hiến tế: đối thủ không thể chọn lá này làm mục tiêu bởi hiệu ứng tới hết lượt kế tiếp.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "tributeSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "self"
+            },
+            "static": "cannotBeTargetedByOpponent",
+            "duration": "nextTurn"
+          }
+        ]
+      }
+    ],
+    "tributeRequirement": 1
+  },
+  {
     "id": "ong-cua-boi-roi",
     "name": "Ông Cua Bối Rối",
     "kind": "monster",

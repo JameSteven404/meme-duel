@@ -26,7 +26,9 @@ for (const c of [...raw, ...Object.values(expansions).flat()] as unknown[]) {
 }
 
 /** Mọi lá dùng được trong bản chơi thử, theo id. Dùng làm `db` cho createMatch. */
-export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...valid.values()].filter(c => supported(c, valid)).map(c => [c.id, c]));
+export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...valid.values()]
+  .filter(c => supported(c, valid) && !c.tags.some(t => HIDDEN_SYSTEMS.has(t)))
+  .map(c => [c.id, c]));
 
 const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 

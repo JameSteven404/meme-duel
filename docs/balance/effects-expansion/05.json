@@ -114,6 +114,60 @@
     ]
   },
   {
+    "id": "lucia-will-appreciate-this",
+    "name": "Lucia Will Appreciate This",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "tong-tai"
+    ],
+    "text": "1 lần/lượt: khi bạn kích hoạt một Phép Thường, đặt 1 counter Thiện Cảm lên lá này (\"làm việc vặt\"). Khi lá này có 2 counter Thiện Cảm: gửi lá này xuống mộ, rồi bốc 2 lá.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "by": "self",
+          "card": {
+            "subtype": "normal"
+          },
+          "activation": "card"
+        },
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "thien-cam",
+            "count": 1
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "minCounters": {
+                "name": "thien-cam",
+                "min": 2,
+                "filter": {
+                  "self": true
+                }
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "count": 2,
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "i-got-so-mad",
     "name": "I Got So Mad",
     "kind": "spell",
