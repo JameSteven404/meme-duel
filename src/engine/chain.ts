@@ -1,4 +1,6 @@
 import { isUnaffected } from './continuous';
+import { recordChain } from './chainRecord';
+import { collectResolvedChainTriggers } from './triggers';
 import { canActivate } from './activate';
 import { IllegalActionError } from './apply';
 import { restrictMaterials } from './materials';
@@ -77,7 +79,7 @@ export function resumeChain(s: GameState): GameEvent[] {
 export function resolveChain(s: GameState): GameEvent[] {
   const events: GameEvent[] = [];
   const resumed = !!s.resolving;
-  const r = (s.resolving ??= { action: 0, events: [], cleanup: [] });
+  const r = (s.resolving ??= { action: 0, events: [], cleanup: [], chainRecord: recordChain(s) });
   s.prompt = null;
   s.priority = null;
   s.passes = 0;
@@ -101,6 +103,12 @@ export function resolveChain(s: GameState): GameEvent[] {
     else if (!equipFailed && !sourceLeft) {
       if (eff && r.action === 0 && !r.pick) {
         if (eff.summonLimit) (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
+        if (eff.bindTargetOnResolution) {
+          const target = s.cards[link.targets[0]];
+          if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid))
+            source.boundTarget = { uid: target.uid, seq: target.moveSeq };
+        }
+        if (eff.stopOpponentMonsterEffectsThisTurn) s.players[1 - link.controller].monsterEffectsLockedTurn = s.turn;
         if (eff.destructionSubstitute) s.players[link.controller].destructionSubstitute = {
           rule: eff.destructionSubstitute, turn: s.turn, source: link.uid,
         };
@@ -126,6 +134,10 @@ export function resolveChain(s: GameState): GameEvent[] {
         if (s.prompt) { r.roll = ctx.roll; r.events.push(...events); return events; } // chờ người chơi trả lời
         r.previousActionEvents = actionEvents;
         r.pick = undefined;
+      }
+      if (eff?.setAgainAtLastResponse && r.chainRecord?.links === i + 1 && source.zone === 'stz' && source.moveSeq === link.sourceSeq) {
+        source.faceUp = false;
+        source.setTurn = s.turn;
       }
       Object.assign(r, { action: 0, roll: undefined, previousActionEvents: undefined });
       if (def.kind === 'trap') {
@@ -156,5 +168,9 @@ export function resolveChain(s: GameState): GameEvent[] {
   // Tiếp tục sau prompt: applyAction không ghi event của respond, nên ghi ở đây cả phần đã phát trước khi dừng.
   if (resumed) s.eventsThisStep = [...r.events, ...events];
   delete s.resolving;
+  if (r.chainRecord) {
+    s.completedChain = r.chainRecord;
+    collectResolvedChainTriggers(s);
+  }
   return events;
 }

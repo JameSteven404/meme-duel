@@ -51,6 +51,7 @@ export interface CardInst {
   /** takeControl tạm thời: trả quyền điều khiển cho `to` khi sang lượt sau `turn`. */
   controlUntil: { turn: number; to: PlayerId; endPhase?: true; cannotAttack?: true; materialUses?: MaterialUse[] } | null;
   materialLocks?: Partial<Record<MaterialUse, number>>;
+  boundTarget?: { uid: number; seq: number };
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
   grants?: { k: StaticDef; untilTurn: number | null; sourceFilter?: Filter }[];
   /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
@@ -72,6 +73,7 @@ export interface PlayerState {
   skipBattleTurn?: number;
   effectDrawsThisTurn?: number;
   graveLockedUntil?: number;
+  monsterEffectsLockedTurn?: number;
   destructionSubstitute?: { rule: DestructionSubstitute; turn: number; source: number };
   specialSummonsThisTurn: number; usedOnce: string[];
   summonLimits?: SummonLimit[];
@@ -136,7 +138,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
-  negated: boolean; redirectDamage?: { from: PlayerId; to: PlayerId };
+  negated: boolean; suppressDraw?: true; redirectDamage?: { from: PlayerId; to: PlayerId };
   eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
@@ -199,7 +201,9 @@ export interface GameState {
   /** Chain đang resolve dở vì một action hỏi người chơi (Dung hợp/Nghi lễ). action: vị trí action trong link trên cùng;
    *  pick: các lựa chọn đã trả lời; events: event đã phát trước khi dừng; cleanup: Phép/Bẫy chờ vào mộ cuối chain. */
   pendingSubstitute?: { victim: number; selected?: number | null };
+  completedChain?: import('./chainRecord').ChainRecord;
   resolving?: { action: number; roll?: number; pick?: ResolvePick; events: GameEvent[]; previousActionEvents?: GameEvent[];
+    chainRecord?: import('./chainRecord').ChainRecord;
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
 

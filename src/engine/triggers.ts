@@ -1,7 +1,8 @@
 import type { DamageTiming } from '../cards/schema';
 import { activationEvent, attackBlocksResponse, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
-import { hasStatic, graveEffectsBlocked } from './continuous';
+import { matchesResolvedChain } from './chainRecord';
+import { hasStatic, graveEffectsBlocked, monsterActivationBlocked } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated, matches, monsterEffectsAvailable } from './effects/filter';
@@ -11,6 +12,22 @@ import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 export type { PendingTrigger };
 
 const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
+
+export function collectResolvedChainTriggers(s: GameState): void {
+  const record = s.completedChain;
+  if (!record || s.winner !== null) return;
+  for (const source of Object.values(s.cards)) {
+    if (!source.faceUp || !ON_FIELD.includes(source.zone) || isNegated(s, source.uid)) continue;
+    const def = defOf(s, source.uid);
+    for (const index of liveEffectIndices(s, source.uid)) {
+      const effect = effectAt(def, index);
+      if (effect?.type !== 'trigger' || !effect.afterChain || !matchesResolvedChain(record, source.controller, effect.afterChain)
+        || attackBlocksResponse(s, source.controller)) continue;
+      s.pendingTriggers.push({ uid: source.uid, controller: source.controller, effectIndex: index, optional: !!effect.optional,
+        eventAmount: effect.afterChain.countOpponentLinks ? record.byPlayer[1 - source.controller] : undefined });
+    }
+  }
+}
 
 export function collectDamageStepTriggers(s: GameState, at: DamageTiming): void {
   const battle = s.attack;
@@ -23,13 +40,12 @@ export function collectDamageStepTriggers(s: GameState, at: DamageTiming): void 
     }
   }
   for (const card of Object.values(s.cards)) {
-    if (!card.faceUp || !ON_FIELD.includes(card.zone) || isNegated(s, card.uid)
-      || attackBlocksResponse(s, card.controller)) continue;
+    if (!card.faceUp || !ON_FIELD.includes(card.zone) || isNegated(s, card.uid)) continue;
     const def = defOf(s, card.uid);
     for (const index of liveEffectIndices(s, card.uid)) {
       const effect = effectAt(def, index);
       const rule = effect?.damageStepTrigger;
-      if (effect?.type !== 'trigger' || !rule || (rule.checkAtStart ? 'start' : rule.at) !== at) continue;
+      if (effect?.type !== 'trigger' || !rule || (rule.checkAtStart ? 'start' : rule.at) !== at || attackBlocksResponse(s, card.controller)) continue;
       if (rule.sourceMustFight && card.uid !== battle.attacker && card.uid !== battle.target) continue;
       if (rule.sourceRole && card.uid !== battle[rule.sourceRole === 'attacker' ? 'attacker' : 'target']) continue;
       if (rule.attacker && !matches(s, card.controller, battle.attacker, rule.attacker, card.uid)) continue;
@@ -96,6 +112,7 @@ function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
+  if (monsterActivationBlocked(s, t.controller, t.uid)) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;

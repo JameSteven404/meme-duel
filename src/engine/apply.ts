@@ -33,6 +33,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   if (!isLegal(s, p, a)) throw new IllegalActionError('Hành động không hợp lệ lúc này.');
   let events: GameEvent[];
   const isHandSummon = a.type === 'activate' && a.effectIndex === HAND_SUMMON;
+  const priorChain = s.completedChain;
   switch (a.type) {
     case 'nextPhase':
       if (p !== s.turnPlayer) throw new IllegalActionError('Chỉ người chơi lượt này mới được chuyển pha.');
@@ -79,6 +80,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
     default:
       throw new IllegalActionError(`Hành động "${(a as Action).type}" chưa được hỗ trợ.`);
   }
+  if (s.completedChain === priorChain && a.type !== 'pass' && a.type !== 'respond') delete s.completedChain;
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
@@ -105,7 +107,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Sau triệu hồi / úp quái / chain resolve xong, trạng thái mở: đối thủ được phản hồi những gì vừa xảy ra (vd. bẫy "khi đối thủ triệu hồi").
   const opp = (1 - s.turnPlayer) as PlayerId;
   const reacts = isHandSummon || ['normalSummon', 'set', 'flipSummon'].includes(a.type) || s0.chain.length > 0 || !!s0.pendingSummon || !!s0.pendingExtra || !!s0.pendingPendulum;
-  if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && s.eventsThisStep.length) {
+  if (reacts && s.winner === null && !s.prompt && !s.chain.length && !s.attack && !s.pendingTriggers.length && (s.eventsThisStep.length || s.completedChain)) {
     s.priority = opp; // canActivate chỉ cho người giữ priority
     if (hasResponse(s, opp)) {
       givePriority(s, opp);

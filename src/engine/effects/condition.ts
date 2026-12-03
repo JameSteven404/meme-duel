@@ -17,6 +17,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   const me = s.players[p], opp = s.players[1 - p];
   if (c.inDamageCalculation && s.damageStep !== 'calc') return false;
   if (c.inDamageStep && !s.damageStep) return false;
+  if (c.chainLinksAtLeast !== undefined && s.chain.length < c.chainLinksAtLeast) return false;
+  if (c.lastChainLink && s.resolving?.chainRecord?.links !== s.chain.length) return false;
+  if (c.respondedTarget && !s.chain.at(-2)?.targets.some(uid => matches(s, p, uid, c.respondedTarget!, sourceUid))) return false;
   if (c.takingBattleDamage && (s.damageStep !== 'beforeCalc' || !willTakeBattleDamage(s, p))) return false;
   if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
   if (c.noAttacksThisTurn && me.battleDeclarations) return false;

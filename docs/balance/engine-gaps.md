@@ -596,3 +596,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Thêm mốc bắt đầu, trước tính, sau tính và cuối Damage Step. Một Phát Deagle phá quái thế thủ trước khi tính sát thương. Xô Nước Thả chặn sát thương sắp nhận rồi Đào. Senpai Tax và Nước Mắt MSI so chỉ số của hai quái ngay trước khi lá bị phá đổi vùng.
 - Kho hiện có **966/1.186 lá nạp được**, còn 220 lá mở rộng. Bộ test đạt 1.000 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 840.522 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt ghi nhận Chuỗi và ràng buộc mục tiêu
+
+- Nạp 21 lá. Rớt Combo Ở Nốt Cuối xét đúng chuỗi có tối thiểu ba mắt xích và giữ lại các vế khác khi vô hiệu phần bốc. Rep Cuối Giúp Tui và Lãnh Địa theo dõi số mắt xích đã giải quyết. Chuột xét đúng mắt xích liền trước và chỉ tự úp lại khi đứng cuối chuỗi.
+- Nhiệt kế lưu đúng bản thể lá đã chọn. Mèo Ngồi Lên Laptop yêu cầu chính người điều khiển chọn lá úp cần vô hiệu. Mở Link-3 Đấu Đồ bằng hai nguyên liệu ghi tên và các ô mũi tên hiện có. Thắng Ngọt SYBAU tính việc gửi Token vào mộ trên chữ lá thành hiến tế, do Token biến mất khi rời sân.
+- Kho hiện có **987/1.186 lá nạp được**, còn 199 lá mở rộng. Bộ test đạt 1.006 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 837.277 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.

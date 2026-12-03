@@ -107,6 +107,10 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     const host = hostOf(s, uid);
     if (host === undefined || !matches(s, viewer, host, f.attachedTo, sourceUid)) return false;
   }
+  if (f.boundBySource) {
+    const source = sourceUid === undefined ? undefined : s.cards[sourceUid];
+    if (source?.boundTarget?.uid !== uid || source.boundTarget.seq !== c.moveSeq) return false;
+  }
   if (f.equippedToSource && c.equippedTo !== sourceUid) return false;
   if (f.equippedBySource !== undefined && (sourceUid !== undefined && s.cards[sourceUid]?.equippedTo === uid) !== f.equippedBySource) return false;
   if (f.attribute !== undefined && d.attribute !== f.attribute) return false;

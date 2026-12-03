@@ -1,7 +1,8 @@
-import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
+import type { ActionDef, CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
+import { matchesResolvedChain } from './chainRecord';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous } from './continuous';
+import { canBanish, canPayLp, currentLevel, hasStatic, graveEffectsBlocked, liveContinuous, monsterActivationBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
@@ -27,6 +28,23 @@ export function speedOf(def: CardDef, eff: EffectDef): 1 | 2 | 3 {
 /** Event e có khớp mẫu `when` không, nhìn từ người điều khiển p của lá uid. */
 const ACTIVATION_EVENTS = ['activated', 'activateSpell', 'activateTrap', 'activateMonsterEffect'];
 
+function announcedDestructionTargets(s: GameState, link: ChainLink, actions: readonly ActionDef[]): number[] {
+  const hits = new Set<number>();
+  for (const action of actions) {
+    if (action.type !== 'destroy' || action.chooseOnResolve
+      || !evalCondition(s, link.controller, action.condition, link.uid)) continue;
+    const spec = action.target;
+    const candidates = !spec || spec.select === 'chosen'
+      ? link.targets.filter((uid, index) => s.cards[uid]?.moveSeq === link.targetSeqs[index])
+      : spec.select === 'all' ? Object.keys(s.cards).map(Number)
+      : spec.select === 'self' ? [link.uid] : [];
+    for (const target of candidates) if (s.cards[target]
+      && ['mmz', 'emz', 'stz', 'field'].includes(s.cards[target].zone)
+      && matches(s, link.controller, target, spec?.filter ?? {}, link.uid)) hits.add(target);
+  }
+  return [...hits];
+}
+
 /** Thêm event của link mới: giữ event gốc của thời điểm (vd. attackDeclared), bỏ event kích hoạt của link cũ
  *  để phản hồi "khi kích hoạt" chỉ nối được vào link ngay dưới. */
 export function pushLinkEvents(s: GameState, events: GameEvent[]): void {
@@ -47,6 +65,8 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     const effect = effectAt(defOf(s, link.uid), link.effectIndex);
     const actions = link.mode === undefined ? effect?.actions : effect?.modes?.[link.mode]?.actions;
     const rule = w.linkAction;
+    if (rule.destruction && announcedDestructionTargets(s, link, actions ?? [])
+      .filter(target => matches(s, p, target, rule.destruction!.filter ?? {}, uid)).length < rule.destruction.min) return false;
     const checked = [...(rule.from === 'effect' ? [] : effect?.cost ?? []),
       ...(rule.from === 'cost' ? [] : actions ?? [])];
     if (!checked.some(action => rule.types.includes(action.type)
@@ -75,9 +95,10 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     if (!e.countersBefore || !Object.hasOwn(e.countersBefore, name) || e.countersBefore[name] < min) return false;
   }
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
-  if (w.targets || w.targetCount) {
+  if (w.targets || w.targetCount || w.totalTargets !== undefined) {
     const link = s.chain.at(-1);
     if (!ACTIVATION_EVENTS.includes(e.type) || !link || link.uid !== e.card) return false;
+    if (w.totalTargets !== undefined && link.targets.length !== w.totalTargets) return false;
     const count = link.targets.filter(target => matches(s, p, target, w.targets ?? {}, uid)).length;
     if (count < (w.targetCount?.min ?? 1) || count > (w.targetCount?.max ?? Infinity)) return false;
   }
@@ -255,8 +276,10 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
 
   if (eff.oncePerTurn && s.players[p].usedOnce.includes(effectUseKey(s, uid, effectIndex, eff))) return false;
   if (eff.oncePerDuel && s.players[p].usedOncePerDuel?.includes(`${def.id}:${effectIndex}`)) return false;
+  if (monsterActivationBlocked(s, p, uid)) return false;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
-  if (eff.when && (!event || (eff.when.event === "summoning" && !s.pendingSummon))) return false;
+  if (eff.when && (!event || (eff.when.event === 'summoning' && !s.pendingSummon))) return false;
+  if (eff.afterChain && (!s.completedChain || !matchesResolvedChain(s.completedChain, p, eff.afterChain))) return false;
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   if (eff.cost?.some(a => a.type === 'detachMaterial' && !a.target && c.overlay.length < (a.count ?? 1))) return false;
@@ -275,7 +298,8 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex)!;
   const event = eff.when ? s.eventsThisStep.find(e => eventMatches(s, p, uid, eff.when!, e)) : undefined;
-  const eventAmount = eff.activationCounterAmount ? countersOn(c, eff.activationCounterAmount) : event?.amount;
+  const eventAmount = eff.activationCounterAmount ? countersOn(c, eff.activationCounterAmount)
+    : eff.afterChain?.countOpponentLinks ? s.completedChain?.byPlayer[1 - p] : event?.amount;
   const from = c.zone;
   s.prompt = null;
   s.priority = null;

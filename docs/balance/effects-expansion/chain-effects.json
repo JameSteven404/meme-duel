@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "phan-doi",
+    "name": "Phản Đối!",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Chỉ kích hoạt khi chain đang có từ 2 khâu trở lên: vô hiệu hiệu ứng đối thủ vừa kích hoạt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "condition": {
+          "chainLinksAtLeast": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "cu-tat-cua-nguoi-doi",
+    "name": "Cú Tát Của Người Dơi",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng gây sát thương: vô hiệu nó, rồi gây 500 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent",
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "damage"
+            ],
+            "from": "effect"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "banh-truong-lanh-dia",
+    "name": "Bành Trướng Lãnh Địa",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [],
+    "text": "Khi kích hoạt: phá mọi Phép Sân khác. Lượt kích hoạt lá này, đối thủ không thể kích hoạt hiệu ứng quái.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "notSelf": true
+              }
+            }
+          }
+        ],
+        "stopOpponentMonsterEffectsThisTurn": true
+      }
+    ]
+  },
+  {
+    "id": "cam-sua-bay",
+    "name": "Cấm Sủa Bậy",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Đối thủ không thể kích hoạt hiệu ứng của quái trên tay. Bộ bài chỉ được có 1 bản lá này.",
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "stopOpponentHandMonsterEffects": true
+      }
+    ]
+  },
+  {
+    "id": "what-was-general-grant-doing-on-the-thermostat",
+    "name": "What Was General Grant Doing On The Thermostat?",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [],
+    "text": "Chọn 1 quái từ 2 sao trở xuống mà bạn điều khiển (\"đặt lên máy điều nhiệt, khoanh đỏ\"). Khi lá này còn trên sân: quái đó không thể bị chọn làm mục tiêu và không bị phá bởi hiệu ứng (\"OFF LIMITS\"); quái đó vẫn có thể bị phá bởi chiến đấu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "side": "self",
+            "levelMax": 2
+          }
+        },
+        "bindTargetOnResolution": true
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargeted",
+          "cannotBeDestroyedByEffect"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "boundBySource": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "philomena-cunk-hoi",
+    "name": "Philomena Cunk Hỏi",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng, trả 1000 LP (chi phí): đối thủ chọn vô hiệu hiệu ứng đó hoặc để bạn bốc 2 lá (\"câu hỏi ngô nghê không ai trả lời được\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ],
+        "modeChooser": "opponent",
+        "modes": [
+          {
+            "label": "Vô hiệu hiệu ứng của bạn",
+            "actions": [
+              {
+                "type": "negate",
+                "target": {
+                  "select": "chainLink"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Để đối thủ bốc 2 lá",
+            "actions": [
+              {
+                "type": "draw",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-chi-ra-ngoai-mua-xi-dau",
+    "name": "Tôi Chỉ Ra Ngoài Mua Xì Dầu 打酱油",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 1,
+    "atk": 100,
+    "def": 100,
+    "tags": [
+      "dau-do"
+    ],
+    "pendulum": true,
+    "pendulumScale": 8,
+    "text": "nếu bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công.",
+    "pendulumText": "(1 lần/lượt): khi một chuỗi giải quyết xong mà bạn không nối lá nào vào chuỗi đó: hồi 300 LP (\"chuyện không liên quan tới tôi\").",
+    "tuner": true,
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "afterChain": {
+          "noOwnLinks": true
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300
+          }
+        ],
+        "from": "stz",
+        "oncePerTurn": true
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "side": "self",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nhom-chat-dau-do",
+    "name": "Nhóm Chat Đấu Đồ 斗图群",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Quái Đấu Đồ +200 ATK. 1 lần/lượt: khi một chuỗi giải quyết xong mà rep cuối là lá Đấu Đồ của bạn: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "tag": "dau-do"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "afterChain": {
+          "lastBy": "self",
+          "lastTag": "dau-do"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": true,
+        "from": "field"
+      }
+    ]
+  },
+  {
+    "id": "duang",
+    "name": "Duang~",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Bộ bài chỉ được có tối đa 2 bản lá này. Chọn 1 quái Đấu Đồ: tới hết lượt nó không bị phá bởi hiệu ứng (\"thêm hiệu ứng đặc biệt\"). Nếu đây là rep cuối: còn có thể đặt 1 quái Pendulum Đấu Đồ từ bộ vào Vùng Pendulum.",
+    "limit": 2,
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "placeInPendulumZone",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "pendulum": true,
+                "anyOf": [
+                  {
+                    "monsterType": "normal"
+                  },
+                  {
+                    "monsterType": "effect"
+                  }
+                ],
+                "side": "self",
+                "zone": "deck",
+                "tag": "dau-do"
+              },
+              "min": 0,
+              "count": 1
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "lastChainLink": true
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "tag": "dau-do"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rat-man-dieu",
+    "name": "Rất Mạn Diệu 很曼妙",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn đúng 1 lá bạn điều khiển làm mục tiêu: vô hiệu hiệu ứng đó. Nếu đây là rep cuối: úp lá này trở lại thay vì gửi xuống mộ (\"câu trả lời vạn năng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ]
+          },
+          "totalTargets": 1
+        },
+        "setAgainAtLastResponse": true
+      }
+    ]
+  },
+  {
+    "id": "no-zuo-no-die",
+    "name": "No Zuo No Die 不作死就不会死",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "Khi đối thủ trả LP làm chi phí để kích hoạt lá hoặc hiệu ứng: vô hiệu việc kích hoạt đó và phá lá đó (\"không tự tìm đường chết thì đã không chết\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            },
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "payLP"
+            ],
+            "from": "cost"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tuyet-tuyet-tu",
+    "name": "Tuyệt Tuyệt Tử 绝绝子",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [],
+    "text": "1 quái Đấu Đồ +800 ATK tới hết lượt. Nếu đây là rep cuối: lượt này nó cũng không bị phá bởi chiến đấu.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 800,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "condition": {
+              "lastChainLink": true
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "tag": "dau-do"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vua-dau-do",
+    "name": "Vua Đấu Đồ 斗图王",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "level": 7,
+    "atk": 2600,
+    "def": 2000,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "1 Tuner + 1+ quái Pendulum không phải Tuner. 1 lần/lượt: khi một chuỗi từ 3 mắt xích trở lên giải quyết xong và rep cuối là của bạn: phá 1 lá đối thủ điều khiển. Khi lá này bị phá: đặt 1 quái Pendulum Đấu Đồ ngửa từ Extra Deck vào Vùng Pendulum.",
+    "synchroMaterials": {
+      "nonTuner": {
+        "pendulum": true
+      },
+      "nonTunerMin": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "afterChain": {
+          "minLinks": 3,
+          "lastBy": "self",
+          "lastTag": "dau-do"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ]
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "placeInPendulumZone",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "pendulum": true,
+                "anyOf": [
+                  {
+                    "monsterType": "normal"
+                  },
+                  {
+                    "monsterType": "effect"
+                  }
+                ],
+                "side": "self",
+                "zone": "extra",
+                "faceUp": true,
+                "tag": "dau-do"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rot-combo-o-not-cuoi",
+    "name": "Rớt Combo Ở Nốt Cuối",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "sekai"
+    ],
+    "text": "Kích hoạt khi một chuỗi từ 2 mắt xích trở lên đã giải quyết xong: đối thủ mất 800 LP cho mỗi mắt xích họ đã thêm vào chuỗi đó (\"trượt nốt cuối\").",
+    "effects": [
+      {
+        "type": "activate",
+        "afterChain": {
+          "minLinks": 2,
+          "countOpponentLinks": true
+        },
+        "actions": [
+          {
+            "type": "loseLP",
+            "side": "opponent",
+            "amount": {
+              "per": "eventAmount",
+              "value": 800
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lam-on-dung-lam-vay",
+    "name": "Làm Ơn Đừng Làm Vậy",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá từ 2 lá trở lên: vô hiệu lần kích hoạt đó và phá lá đó, rồi bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            },
+            "requiresPreviousEvent": "effectNegated"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "destroyed"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "destroy"
+            ],
+            "from": "effect",
+            "destruction": {
+              "min": 2
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mat-rung-rung",
+    "name": "Mắt Rưng Rưng",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Khi đối thủ kích hoạt lá hoặc hiệu ứng sẽ phá quái Chiikawa: vô hiệu nó. Mỗi quái Chiikawa của bạn được đặt 1 Dũng Cảm.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "dung-cam",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "side": "self",
+                "tag": "chiikawa"
+              }
+            },
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "destroy"
+            ],
+            "from": "effect",
+            "destruction": {
+              "min": 1,
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "side": "self",
+                "tag": "chiikawa"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "thay-park-xem-trom-var",
+    "name": "Thầy Park Xem Trộm VAR",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "bong-da"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng sẽ phá quái Bóng Đá: tung 1 đồng xu. Ngửa: vô hiệu và phá lá đó. Sấp: bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 1
+          },
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            },
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            },
+            "requiresPreviousEvent": "effectNegated",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "destroy"
+            ],
+            "from": "effect",
+            "destruction": {
+              "min": 1,
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "side": "self",
+                "tag": "bong-da"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "meo-ngoi-len-laptop",
+    "name": "Mèo Ngồi Lên Laptop",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dark",
+    "race": "Hoàng Thượng",
+    "level": 2,
+    "atk": 700,
+    "def": 700,
+    "tags": [
+      "meo"
+    ],
+    "text": "Nhanh: khi đối thủ kích hoạt lá hoặc hiệu ứng bốc bài, gửi lá này từ tay hoặc sân xuống mộ; vô hiệu việc bốc đó. Bộ bài chỉ được có tối đa 2 bản lá này.",
+    "limit": 2,
+    "effects": [
+      {
+        "type": "quick",
+        "from": [
+          "hand",
+          "mmz",
+          "emz"
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "draw"
+            ],
+            "from": "effect"
+          }
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            },
+            "suppressChainDraw": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thang-ngot-sybau",
+    "name": "Thắng Ngọt Sybau",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ngot"
+    ],
+    "text": "Hiến tế 1 Token Kẹo Con của bạn (chi phí). Khi đối thủ kích hoạt hiệu ứng thêm lá từ bộ lên tay: vô hiệu hiệu ứng đó, rồi bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "search"
+            ],
+            "from": "effect"
+          }
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "tribute": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "side": "self",
+                "tokenName": "Kẹo Con"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gau-truc-kim-quan-truong",
+    "name": "Gấu Trúc Kim Quán Trường",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "atk": 2300,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "1 \"Gấu Trúc Mặt Người 熊猫头\" + 1 \"Kim Quán Trường Cười Ha Hả 金馆长\" + 1 quái. (Nhanh, 1 lần/lượt) khi đối thủ kích hoạt lá hoặc hiệu ứng: bỏ 1 lá; vô hiệu việc kích hoạt đó.",
+    "effects": [
+      {
+        "type": "quick",
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "discard",
+            "amount": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ],
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "includeEach": [
+        {
+          "id": "gau-truc-mat-nguoi"
+        },
+        {
+          "id": "kim-quan-truong-cuoi-ha-ha"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ghost-rule",
+    "name": "Ghost Rule",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn quái Vocaloid của bạn làm mục tiêu: vô hiệu hiệu ứng đó. Nếu quái đó là lá Miku: đặt 2 Nhịp.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "nhip",
+            "count": 2,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "stz",
+                "faceUp": true,
+                "tag": "bai-hat"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "respondedTarget": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "side": "self",
+                "tag": "miku"
+              }
+            },
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "side": "self",
+            "tag": "vocaloid"
+          }
+        }
+      }
+    ]
+  }
+]

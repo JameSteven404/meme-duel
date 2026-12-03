@@ -167,6 +167,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     || !s.cards[attachmentHost].faceUp || defOf(s, attachmentHost).monsterType !== 'xyz'
     || isUnaffected(s, attachmentHost, ctx.source))) return [];
   const spec = a.target;
+  if (a.type === 'placeInPendulumZone' && !PENDULUM_ZONES.some(i => s.players[ctx.controller].stz[i] === null)) return [];
   if (a.chooseOnResolve && spec?.select === 'chosen' && s.resolving && !ctx.isCost) {
     const targets = s.resolving.pick?.targets;
     if (targets === undefined) {
@@ -275,6 +276,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'draw':
+      if (s.chain[ctx.chainIndex ?? -1]?.suppressDraw) break;
       for (const p of sides(ctx, a.side, 'self')) {
         const drew = drawCards(s, p, amount(), ctx.isCost ? undefined : ctx.source);
         events.push(...drew);
@@ -873,6 +875,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         : s.chain.filter(l => targets.includes(l.uid));
       for (const l of links) {
         if (!l || l.negated) continue;
+        if (a.suppressChainDraw) { l.suppressDraw = true; continue; }
         l.negated = true;
         if (l.effectIndex >= 0)
           events.push({ type: 'effectNegated', player: l.controller, card: l.uid, from: s.cards[l.uid]?.zone, source: ctx.source });
@@ -1022,7 +1025,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         // shortcut: luôn chọn ô trái trước, nâng thành prompt khi lá nào cần chọn bên
         const index = PENDULUM_ZONES.find(i => s.players[ctx.controller].stz[i] === null);
         if (index === undefined || !defOf(s, u).pendulum) continue;
+        const { zone, owner } = s.cards[u];
         events.push(...moveCard(s, u, 'stz', { index, faceUp: true, controller: ctx.controller }));
+        if (zone === 'deck') shuffleDeck(s, owner);
         s.log.push(`${who(ctx.controller)} đặt ${defOf(s, u).name} vào Vùng Pendulum.`);
       }
       break;

@@ -1,3 +1,4 @@
+import type { Filter } from '../cards/schema';
 import { canUseMaterial } from './materials';
 import { defOf, matches, materialGroups } from './effects/filter';
 import { extraZones } from './link';
@@ -17,6 +18,12 @@ function sumsTo(s: GameState, set: number[], n: number): boolean {
     reach = new Set([...reach].flatMap(x => (r > 1 ? [x + 1, x + r] : [x + 1])));
   }
   return reach.has(n);
+}
+
+function includesRequired(s: GameState, p: PlayerId, set: number[], remaining: Filter[], monster: number): boolean {
+  const [filter, ...rest] = remaining;
+  return !filter || set.some(uid => matches(s, p, uid, filter, monster)
+    && includesRequired(s, p, set.filter(other => other !== uid), rest, monster));
 }
 
 const tagsDistinct = (s: GameState, set: number[]): boolean => {
@@ -44,6 +51,7 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
       if (cur.length >= lm.min && sumsTo(s, cur, rating)
           && (!lm.distinctNames || new Set(cur.map(u => defOf(s, u).id)).size === cur.length)
         && (!lm.include || cur.some(u => matches(s, p, u, lm.include!, monster)))
+        && (!lm.includeEach || includesRequired(s, p, cur, lm.includeEach, monster))
         && (!lm.distinctTags || tagsDistinct(s, cur))
         && (!lm.distinctGroups || materialGroups(s, cur).size === cur.length)
         && extraZones(s, p, { gone: cur, arrowsOnly: true }).length) materialSets.push(cur);

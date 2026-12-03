@@ -25,6 +25,12 @@ export function liveContinuous(s: GameState): { src: number; effectIndex: number
   return out;
 }
 
+export function monsterActivationBlocked(s: GameState, p: PlayerId, uid: number): boolean {
+  return kindOf(s, uid) === 'monster' && (s.players[p].monsterEffectsLockedTurn === s.turn
+    || (s.cards[uid].zone === 'hand' && liveContinuous(s).some(({ src, eff }) =>
+      eff.stopOpponentHandMonsterEffects && s.cards[src].controller !== p)));
+}
+
 export function canBanish(s: GameState, p: PlayerId, uid: number): boolean {
   const c = s.cards[uid];
   return c.zone !== 'gy' || c.owner === p || !liveContinuous(s).some(({ src, eff }) =>

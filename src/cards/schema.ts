@@ -124,7 +124,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -173,6 +173,11 @@ export interface EffectDef {
   destructionReplacement?: DestructionReplacement;
   destructionSubstitute?: DestructionSubstitute;
   damageStepTrigger?: DamageStepTrigger;
+  afterChain?: ResolvedChainCondition;
+  setAgainAtLastResponse?: true;
+  bindTargetOnResolution?: true;
+  stopOpponentMonsterEffectsThisTurn?: true;
+  stopOpponentHandMonsterEffects?: true;
   mayPreventBattleDamage?: true;
   lockMaterialsOfRecentSummons?: MaterialRestriction;
   lockGraveUntilNextOpponentEnd?: true;
@@ -220,7 +225,7 @@ export interface EventPattern {
   activation?: 'card' | 'effect';
   flipMethod?: 'summon' | 'battle' | 'effect';
   /** Kiểm tra các hành động đã khai báo trong mắt xích đang được đáp. */
-  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true; statChangeOnly?: true };
+  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true; statChangeOnly?: true; destruction?: { min: number; filter?: Filter } };
   /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
   countMatches?: true;
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
@@ -249,6 +254,7 @@ export interface EventPattern {
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
   targets?: Filter;
   targetCount?: { min: number; max: number };
+  totalTargets?: number;
 }
 
 export interface Filter {
@@ -268,6 +274,7 @@ export interface Filter {
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
   equippedToSource?: true;
+  boundBySource?: true;
   attachedTo?: Filter;
   attribute?: string;
   elementMark?: Element | boolean;
@@ -376,6 +383,14 @@ export interface AttackRule {
   forbidDirect?: true;
 }
 
+export interface ResolvedChainCondition {
+  minLinks?: number;
+  lastBy?: 'self' | 'opponent';
+  lastTag?: string;
+  noOwnLinks?: true;
+  countOpponentLinks?: true;
+}
+
 export type DamageTiming = 'start' | 'beforeCalc' | 'afterCalc' | 'end';
 export interface DamageStepTrigger {
   at: DamageTiming;
@@ -419,6 +434,7 @@ export type ActionDef = {
   type: ActionType;
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
   destroyNegatedSummon?: true;
+  suppressChainDraw?: true;
   skipOwnBattleTurn?: true;
   eventGroupOnly?: true;
   damageRule?: DamageRule;
@@ -613,6 +629,9 @@ export interface Condition {
   sourceAttackedThisTurn?: boolean;
   inDamageCalculation?: true;
   inDamageStep?: true;
+  chainLinksAtLeast?: number;
+  lastChainLink?: true;
+  respondedTarget?: Filter;
   takingBattleDamage?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number; monsters?: true };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
