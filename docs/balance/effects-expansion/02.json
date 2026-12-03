@@ -1,0 +1,270 @@
+[
+  {
+    "id": "ok",
+    "name": "OK.",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Chỉ dùng khi tay bạn có tối đa 2 lá khác: vô hiệu 1 hiệu ứng đối thủ vừa kích hoạt.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "hand",
+              "side": "self",
+              "notSelf": true
+            },
+            "min": 0,
+            "max": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dien-thoai-cuc-gach-bat-tu",
+    "name": "Điện Thoại Cục Gạch Bất Tử",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Không bị phá bởi chiến đấu.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ne-cuc-manh",
+    "name": "Né Cực Mạnh",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Khi quái của bạn bị chọn làm mục tiêu tấn công: vô hiệu đòn tấn công. Nếu LP bạn thấp hơn đối thủ, bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackTargeted",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "draw",
+            "count": 1,
+            "condition": {
+              "lpLowerThanOpponent": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gach-viet-nam-chat-luong-cao",
+    "name": "Gạch Việt Nam Chất Lượng Cao",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Quái được trang bị +500 ATK. Khi lá này rời sân: gây 300 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "giai-tru-cam-bai",
+    "name": "Giải Trừ Cấm Bài",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Vô hiệu và phá 1 lá Phép/Bẫy Duy trì đang ngửa.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "any",
+                "subtype": "continuous",
+                "faceUp": true
+              }
+            }
+          },
+          {
+            "type": "destroy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bat-tai-thap-bat-chuong",
+    "name": "Bạt Tai Thập Bát Chưởng",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Trả 1 quái của đối thủ về tay (quái Extra Deck thì về Extra Deck).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iq-cang-cuc",
+    "name": "IQ Căng Cực",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Sinh Viên",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi được triệu hồi: nếu bạn có từ 3 Tín chỉ trở lên, bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "minCounters": {
+            "name": "tin-chi",
+            "min": 3
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "luu-ve-may",
+    "name": "Lưu Về Máy",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "sinh-vien"
+    ],
+    "text": "Khi kích hoạt: đặt 2 Tín chỉ lên lá này. 1 lần/lượt: khi đối thủ kích hoạt Phép, đặt 1 Tín chỉ lên lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+]
