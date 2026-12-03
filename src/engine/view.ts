@@ -24,9 +24,11 @@ export function viewFor(s: GameState, p: PlayerId): PlayerView {
     // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.
     const host = c.zone === 'overlay' ? cards[hostOf(s, c.uid) ?? -1] : undefined;
-    const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || (!c.faceUp && !(wards && (c.zone === 'mmz' || c.zone === 'emz')))))
+    const warded = wards && c.controller !== p && !c.faceUp && (c.zone === 'mmz' || c.zone === 'emz');
+    const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || (!c.faceUp && !warded)))
       || (host !== undefined && host.controller !== p && !host.faceUp);
     out.cards[c.uid] = hidden ? { uid: c.uid, hidden: true } : structuredClone(c);
+    if (warded) (out.choiceCards ??= {})[c.uid] = c.defId;
   }
   // Chỉ người đang tìm trong bộ của mình được xem tên các lựa chọn, không lộ thứ tự bộ.
   if (s.prompt?.player === p && s.prompt.kind === 'target') {

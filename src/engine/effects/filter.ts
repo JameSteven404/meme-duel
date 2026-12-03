@@ -162,6 +162,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.hasCountersOrDuration && !hasDuration(s, uid) && !counterKinds(c).length) return false;
   if (f.hasDuration && !hasDuration(s, uid)) return false;
   if (f.hasAnyCounter && !counterKinds(c).length) return false;
+  if (f.counterNotPlacedThisTurn && c.counterPlacements?.[f.counterNotPlacedThisTurn]?.turn === s.turn) return false;
   if (f.transferableSpell && (d.kind !== 'spell' || (d.subtype !== 'continuous' && d.subtype !== 'equip')
     || Object.values(s.cards).some(card => card.controlEffectSource === uid && ['mmz', 'emz'].includes(card.zone)))) return false;
   if (f.equippedWithSpell !== undefined && Object.values(s.cards).some(equip => equip.zone === 'stz'

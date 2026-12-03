@@ -682,3 +682,16 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Quyền kích hoạt từ tay của Thỏ và Sinh Viên có hiệu lực cho một mắt xích sau khi xác nhận lá mở quyền. Với Reels, thay thế xảy ra lúc quái sắp bị phá và Lướt được xếp sau đó. AT9 đã có bộ lọc tìm hai mã ACN theo tên.
 - Ván 121706 bắt được lỗi khi trả một lá Pendulum bị loại tạm sau khi ô cũ đã bị lấp. Engine trả vào Vùng Pendulum hợp lệ còn trống và gửi xuống mộ khi cả hai ô đã kín. Chạy lại riêng seed đạt 390 nước và tăng phạm vi test cho cả hai tình huống.
 - Kiểm kê đủ **1.186/1.186 lá hiện**, còn 0 lá chờ. Kết quả cuối của đợt đạt 1.067 test, 2 test skip, typecheck và build Pages. Playtest hoàn tất **2.000/2.000** ván, 836.854 nước, dài nhất 840 nước, 82 hồ sơ, không lỗi hoặc kẹt.
+
+### 23 · Đợt 24 — Tổng Tài và ACN
+
+| Hệ tạm ẩn | Định nghĩa đã có | Bổ sung | Định nghĩa hợp lệ cuối đợt | Xuất hiện trong kho công khai |
+| --- | ---: | ---: | ---: | ---: |
+| Tổng Tài | 18 | 13 | 31 | 0 |
+| ACN | 11 | 18 | 29 | 0 |
+| **Tổng** | **29** | **31** | **60** | **0** |
+
+- Tổng Tài có Triệu hồi hiến tế bằng hiệu ứng trong lượt đối thủ, lượt Hiến tế thêm, mốc ATK để khoá hiệu ứng và phần thưởng cho quái còn lại của một cặp. ACN có Nghi lễ từ mộ dùng Điểm, trần Drama theo lượt, Điểm phân bổ từng lá và hai vế chuyển LP có kiểm soát để tránh áp lặp.
+- Cập nhật ô thông tin để Mua Mắt Đi cho đúng người xem danh tính quái úp. Câu mô tả Bót Biến Chế Nhạo ghi rõ phần được nhại là sát thương thực nhận của mắt xích đối thủ.
+- Đối chiếu bản game, kho và các bộ mẫu. **1.186/1.186 lá hiện**, 0 lá hiện thiếu định nghĩa và 0 lá của hai hệ ẩn lọt vào kho hoặc bộ mẫu.
+- Kết quả 1.077 test đạt, 2 test skip, typecheck và build Pages đạt. Lượt công khai hoàn tất **2.000/2.000** ván, 836.854 nước, dài nhất 840 nước, đủ 82 hồ sơ. Lượt riêng của hai hệ ẩn hoàn tất **200/200** ván, 98.798 nước, dài nhất 724 nước, 386 lần Triệu hồi Nghi lễ. Không có ván lỗi hoặc kẹt trong hai lượt.

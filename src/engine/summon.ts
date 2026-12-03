@@ -1,4 +1,5 @@
-import type { ActionDef, CardDef, SpecialSummonMethod } from '../cards/schema';
+import type { ActionDef, CardDef, Filter, SpecialSummonMethod } from '../cards/schema';
+import { combos } from './fusion';
 import { canUseMaterial } from './materials';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
@@ -7,8 +8,10 @@ import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
 import { evalCondition } from './effects/condition';
 import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, isLive, isNegated, matches } from './effects/filter';
+import type { EffectCtx } from './effects/actions';
 import type { CardInst, GameEvent, GameState, PlayerId } from './types';
-import { eventOrigin, moveCard, openMmz, setPlayerLp } from './zones';
+import { payEffectLp } from './damage';
+import { eventOrigin, monstersOf, moveCard, openMmz } from './zones';
 
 export function tributesNeeded(level: number): 0 | 1 | 2 {
   return level >= 7 ? 2 : level >= 5 ? 1 : 0;
@@ -27,6 +30,7 @@ function counterTributeCost(def: CardDef): ActionDef | undefined {
 
 /** Có thể chọn ít lá hơn số vật tế cần nếu một quái ngửa trên sân thay được hai. */
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
+  if (!set && !tributes.length && s.players[p].normalSummonUsed && extraTribute(s, p, uid) && !ordinaryExtra(s, p, uid)) return false;
   if (tributes.some(u => {
     const material = defOf(s, u);
     return !canUseMaterial(s, u, 'tribute') || material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
@@ -101,9 +105,17 @@ export function handSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
 export function canUseNormalSummon(s: GameState, p: PlayerId, uid: number, set: boolean): boolean {
   const pl = s.players[p];
   if (defOf(s, uid).cannotNormalSummon) return false;
-  if (!pl.normalSummonUsed) return true;
-  return !set && !pl.extraNormalSummonUsed && liveContinuous(s).some(({src, eff}) =>
+  return !pl.normalSummonUsed || !set && (ordinaryExtra(s, p, uid) || extraTribute(s, p, uid));
+}
+function ordinaryExtra(s: GameState, p: PlayerId, uid: number): boolean {
+  return !s.players[p].extraNormalSummonUsed && liveContinuous(s).some(({src, eff}) =>
     eff.extraNormalSummon && matches(s, p, uid, eff.extraNormalSummon, src));
+}
+
+function extraTribute(s: GameState, p: PlayerId, uid: number): boolean {
+  const rule = s.players[p].extraTributeSummon;
+  return !!rule && rule.turn === s.turn && !rule.used && s.cards[uid].zone === 'hand'
+    && tributeRequirement(s, uid) > 0 && matches(s, p, uid, rule.filter);
 }
 
 function useNormalSummon(s: GameState, p: PlayerId): void {
@@ -119,11 +131,14 @@ export function canGeminiSummon(s: GameState, p: PlayerId, uid: number): boolean
     && (c.normalUntilTurn ?? -1) < s.turn;
 }
 
-export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): GameEvent[] {
-  mainPhaseOpen(s, p);
+export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean, fromEffect = false): GameEvent[] {
+  if (!fromEffect) mainPhaseOpen(s, p);
   const pl = s.players[p];
   const c = s.cards[uid];
-  if (!c || !canUseNormalSummon(s, p, uid, set)) fail('Không thể Triệu hồi thường hoặc úp quái này lúc này.');
+  if (!c || (fromEffect ? defOf(s, uid).cannotNormalSummon : !canUseNormalSummon(s, p, uid, set)))
+    fail('Không thể Triệu hồi thường hoặc úp quái này lúc này.');
+  const granted = !fromEffect && !set && pl.normalSummonUsed && !ordinaryExtra(s, p, uid) && extraTribute(s, p, uid);
+  if (granted && !tributes.length) fail('Lượt triệu hồi thêm này cần có vật tế.');
   if (!set && tributes.length === 0 && canGeminiSummon(s, p, uid)) {
     useNormalSummon(s, p);
     return summonWindow(s, p, uid, [
@@ -145,7 +160,7 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
     && !(def.noTributeWhen && evalCondition(s, p, def.noTributeWhen, uid))) {
     const lp = def.normalSummonLpInsteadOfTribute;
     if (lp !== undefined && canPayLp(s, p, lp)) {
-      setPlayerLp(s, p, pl.lp - lp);
+      costEvents.push(...payEffectLp(s, p, lp));
       s.log.push(`Người chơi ${p + 1} trả ${lp} LP để triệu hồi thường.`);
     } else {
       const payment = counterTributeCost(def);
@@ -164,7 +179,8 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
   });
   events.push(...costEvents);
   if (tributes.length) s.log.push(`Người chơi ${p + 1} tế ${tributes.length} quái.`);
-  useNormalSummon(s, p);
+  if (granted) pl.extraTributeSummon!.used = true;
+  else if (!fromEffect) useNormalSummon(s, p);
   events.push(...moveCard(s, uid, 'mmz', { faceUp: !set, position: set ? 'def' : 'atk' }));
   if (set) {
     s.log.push(`Người chơi ${p + 1} úp một quái.`);
@@ -178,7 +194,42 @@ export function normalSummon(s: GameState, p: PlayerId, uid: number, tributes: n
     { type: 'normalSummoned', player: p, card: uid, from: 'hand' },
   ];
   if (tributes.length) done.push({ type: 'tributeSummoned', player: p, card: uid, from: 'hand', amount: tributes.length });
-  return summonWindow(s, p, uid, done, { before: events });
+  return fromEffect ? [...events, ...done] : summonWindow(s, p, uid, done, { before: events });
+}
+
+export function effectTributeOptions(s: GameState, p: PlayerId, filter: Filter): { monster: number; materials: number[][] }[] {
+  const monsters = monstersOf(s, p);
+  return s.players[p].hand.flatMap(monster => {
+    const required = tributeRequirement(s, monster);
+    const def = defOf(s, monster);
+    if (!required || def.kind !== 'monster' || def.monsterType === 'ritual' || def.cannotNormalSummon
+      || !matches(s, p, monster, filter)) return [];
+    const materials = [1, 2].filter(count => count <= required).flatMap(count => combos(monsters, count, Infinity))
+      .filter(tributes => validTributes(s, p, monster, tributes, false) && openMmz(s, p, tributes).length);
+    return materials.length ? [{ monster, materials }] : [];
+  });
+}
+
+export function runEffectTribute(s: GameState, ctx: EffectCtx, filter: Filter): GameEvent[] {
+  const resolve = s.resolving;
+  if (!resolve) return [];
+  const p = ctx.controller;
+  const pick = (resolve.pick ??= {});
+  const options = effectTributeOptions(s, p, filter);
+  if (!options.length) return [];
+  if (pick.monster === undefined) {
+    s.prompt = { id: s.nextUid++, player: p, kind: 'ritualMonster', options: options.map(option => option.monster), min: 1, max: 1 };
+    return [];
+  }
+  const list = options.find(option => option.monster === pick.monster);
+  if (!list) return [];
+  if (!pick.materials) {
+    const lengths = list.materials.map(set => set.length);
+    s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: [...new Set(list.materials.flat())],
+      min: Math.min(...lengths), max: Math.max(...lengths), context: { sets: list.materials } };
+    return [];
+  }
+  return normalSummon(s, p, pick.monster, pick.materials, false, true);
 }
 
 /**

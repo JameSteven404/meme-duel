@@ -13,7 +13,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
   const pl = s.players[side];
   let n: number;
   switch (a.per) {
-    case 'eventAmount': n = ctx.eventAmount ?? 0; break;
+    case 'eventAmount': n = a.battleDeclarations ? pl.battleDeclarations ?? 0 : ctx.eventAmount ?? 0; break;
     case 'cardsInHand': n = pl.hand.length; break;
     case 'monstersOnMyField': n = monstersOf(s, side).length; break;
     case 'cardsInMyGY': n = pl.gy.length; break;
@@ -40,6 +40,10 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'eventCards': n = (ctx.eventCards ?? []).filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length; break;
     case 'previousEventCards': {
       const events = s.resolving?.previousActionEvents ?? [];
+      if (a.previousEventTotal) {
+        n = events.filter(event => event.type === a.event).reduce((sum, event) => sum + (event.amount ?? 0), 0);
+        break;
+      }
       const cards = new Set(events.filter(e => e.type === a.event).flatMap(e => e.cards ?? (e.card === undefined ? [] : [e.card])));
       n = [...cards].filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length;
       break;

@@ -89,7 +89,7 @@ export function turnFaceDown(s: GameState, uid: number): GameEvent[] {
 
 export function moveCard(
   s: GameState, uid: number, to: Zone,
-  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true; resetFieldState?: boolean } = {},
+  opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true; resetFieldState?: boolean; handRecipient?: PlayerId } = {},
 ): GameEvent[] {
   const c = s.cards[uid];
   const events: GameEvent[] = [];
@@ -144,6 +144,8 @@ export function moveCard(
     delete c.boundTarget;
     delete c.sealedName;
     delete c.controlEffectSource;
+    delete c.counterPlacements;
+    delete c.nextFlipReward;
     delete c.boundNegators;
     delete c.declaredActivationKind;
     delete c.materialLocks;
@@ -198,7 +200,7 @@ export function moveCard(
   } else if (to === 'overlay') {
     c.faceUp = true; // người gọi tự thêm uid vào overlay của quái Xyz
   } else {
-    c.controller = to === 'hand' && from === 'deck' && s.resolving ? searchRecipient(s, uid) : c.owner;
+    c.controller = to === 'hand' ? opts.handRecipient ?? (from === 'deck' && s.resolving ? searchRecipient(s, uid) : c.owner) : c.owner;
     const arr = s.players[c.controller][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
     else arr.push(uid);

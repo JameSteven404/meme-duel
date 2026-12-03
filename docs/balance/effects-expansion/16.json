@@ -307,7 +307,10 @@
         ]
       }
     ],
-    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz"
+    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz",
+    "ritualAlternativeSpells": [
+      "video-ma-se-lang-phi-thoi-gian-cua-ban"
+    ]
   },
   {
     "id": "toi-danh-gia-kieu-luong-tam-cua-ban-32",
@@ -437,7 +440,10 @@
         ]
       }
     ],
-    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz"
+    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz",
+    "ritualAlternativeSpells": [
+      "video-ma-se-lang-phi-thoi-gian-cua-ban"
+    ]
   },
   {
     "id": "toi-danh-gia-abcxyz-cua-ban",

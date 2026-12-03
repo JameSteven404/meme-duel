@@ -132,6 +132,7 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.outsideDrawAdditionsThisTurn;
     if (pl.nameActivationLocks) pl.nameActivationLocks = pl.nameActivationLocks.filter(rule => rule.untilTurn >= s.turn);
     delete pl.activationsByKind;
+    delete pl.activationNameCounts;
     delete pl.damageActivationsThisTurn;
     delete pl.activatedTagsThisTurn;
     delete pl.activatedCardsThisTurn;

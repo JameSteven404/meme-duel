@@ -211,6 +211,8 @@ export interface EffectDef {
   declareTargetName?: true;
   ignoresNamedEffects?: string;
   afterResolvedDamageByOpponent?: true;
+  forbidEquippedTargets?: Filter;
+  reflectScoredAttacks?: string;
   handResponseOnActivation?: { kind: 'trap' | 'spell'; tag: string };
   negateBoundTarget?: true;
   protectedFromOpponentActions?: ActionType[];
@@ -294,6 +296,8 @@ export interface EventPattern {
   cry?: true;
   counterReachedZero?: true;
   firstDamageActivation?: true;
+  activationOrdinal?: number;
+  repeatedActivationName?: true;
   destructionReplacement?: true;
   /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
@@ -367,6 +371,7 @@ export interface Filter {
   hasCountersOrDuration?: true;
   hasDuration?: true;
   hasAnyCounter?: true;
+  counterNotPlacedThisTurn?: string;
   equippedWithSpell?: boolean;
   battlePartner?: Filter;
   battlePartnerAtkAbove?: true;
@@ -428,6 +433,8 @@ export type Amount =
       distinctNames?: boolean;
       distinctGroups?: true;
       distinctTagsFrom?: string[];
+      battleDeclarations?: true;
+      previousEventTotal?: true;
       materialCounter?: string;
       materialStandbys?: true;
       anyPriorCounterSpend?: true;
@@ -451,6 +458,7 @@ export type ActionType =
   | 'placeInPendulumZone';
 
 export interface AttackRule {
+  forbiddenTargets?: Filter;
   monsterAttacks?: number;
   oncePerMonster?: true;
   extraDirect?: true;
@@ -566,6 +574,19 @@ export type ActionDef = {
   forceExpiration?: true;
   addCountersOfExistingType?: true;
   lockAttacksToTarget?: true;
+  tributeSummon?: Filter;
+  grantTributeSummon?: Filter;
+  lockMonsterBelowAtk?: true;
+  returnBorrowedControl?: true;
+  takeToHand?: true;
+  protectSurvivingPair?: true;
+  exchangeLpThisTurn?: true;
+  distributeCounters?: true;
+  counterPlacedCap?: number;
+  recalculateCounter?: { cap?: number; complement?: number; minimum?: number; maximum?: number };
+  levelAsCounterCount?: true;
+  rewardNextFlip?: number;
+  payOrDestroySelf?: true;
   toDeckBottom?: true;
   transferSpell?: true;
   chooseAtkUpToDouble?: true;
@@ -740,7 +761,7 @@ export type ActionDef = {
   fusion?: { filter?: Filter; materialZones?: Zone[]; materialFilter?: Filter; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true; sameLevelPair?: true;
     counterAsMaterial?: { name: string; count: number; filter: Filter } };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
-  ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
+  ritual?: { fromGrave?: true; filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
     credits?: { name: string; filter?: Filter; side?: 'self' | 'opponent'; perLevel?: number; maxHalf?: true };
     creditOnly?: true };
 };

@@ -38,6 +38,8 @@ export interface CardInst {
   fieldStandbys?: number;
   battleFlippedTurn?: number;
   effectActivatedTurn?: number;
+  counterPlacements?: Record<string, { turn: number; count: number }>;
+  nextFlipReward?: { source: number; player: PlayerId; effect: number };
   directHitCounter?: { turn: number; name: string; player: PlayerId };
   extraAttackAgainst?: { turn: number; uid: number; seq: number; used?: true };
   lastAttackTurn?: number;
@@ -116,6 +118,9 @@ export interface PlayerState {
   standFromHandTurn?: number;
   normalSummonedThisTurn?: true;
   extraNormalSummonUsed?: true;
+  extraTributeSummon?: { turn: number; filter: Filter; used?: true };
+  lowerAtkActivationLock?: { turn: number; source: number; seq: number; atk: number };
+  activationNameCounts?: Record<string, number>;
   skipBattleTurn?: number;
   nextMonsterCounter?: { filter: import('../cards/schema').Filter; counter: string; count: number; source: number };
   effectDrawsThisTurn?: number;
@@ -246,6 +251,8 @@ export interface GameState {
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
   visitedBattlePhase?: true;
   privateReveals?: Partial<Record<PlayerId, { cards: Record<number, string>; message: string }>>;
+  lpExchangeTurn?: number;
+  survivorPairs?: { source: number; until: number; pair: { uid: number; seq: number }[] }[];
   secretPair?: { source: number; first?: number; second?: number };
   delayedActions?: DelayedAction[];
   delayedResolution?: { entry: DelayedAction; pick: ResolvePick; events: GameEvent[] };
@@ -299,7 +306,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
   { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
 );
 
-export interface ResolvePick { counterKind?: number; expiration?: { entries: { action: ActionDef; ctx: import('./effects/actions').EffectCtx }[] }; chosenDie?: number; unitChoices?: Record<number, number>; materialStandbys?: number; attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { distribution?: number[]; upkeepChoice?: number; counterKind?: number; expiration?: { entries: { action: ActionDef; ctx: import('./effects/actions').EffectCtx }[] }; chosenDie?: number; unitChoices?: Record<number, number>; materialStandbys?: number; attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }

@@ -69,6 +69,15 @@ export function collectDamageStepTriggers(s: GameState, at: DamageTiming): void 
 export function collectTriggers(s: GameState, events: GameEvent[], lastEventIndex: number): void {
   if (s.winner !== null) return;
   events.forEach((e, i) => {
+    if (e.type === 'flipped' && e.card !== undefined) {
+      const card = s.cards[e.card];
+      const reward = card?.nextFlipReward;
+      if (reward && card.faceUp) {
+        delete card.nextFlipReward;
+        if (s.cards[reward.source]) s.pendingTriggers.push({ uid: reward.source, effectIndex: reward.effect,
+          controller: reward.player, optional: false, eventCard: card.uid });
+      }
+    }
     for (const c of Object.values(s.cards)) {
       const d = defOf(s, c.uid);
       liveEffectIndices(s, c.uid).forEach(k => {

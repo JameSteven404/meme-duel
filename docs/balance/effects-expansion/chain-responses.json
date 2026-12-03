@@ -50,7 +50,7 @@
     ],
     "kind": "spell",
     "subtype": "quickplay",
-    "text": "Ngay sau khi một hiệu ứng do đối thủ kích hoạt gây sát thương cho bạn được giải quyết (không tính trả LP làm chi phí): áp dụng lại hiệu ứng đó lên chính đối thủ, tối đa 1000 sát thương (\"nhại lại\").",
+    "text": "Ngay sau khi một hiệu ứng của đối thủ gây sát thương cho bạn và giải quyết xong, đối thủ nhận cùng lượng sát thương, tối đa 1000 (\"nhại lại\"). LP trả làm chi phí không tính.",
     "effects": [
       {
         "type": "activate",

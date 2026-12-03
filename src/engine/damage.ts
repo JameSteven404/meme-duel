@@ -18,14 +18,26 @@ interface ActiveRule {
 export const effectLpFrozen = (s: GameState, p: PlayerId): boolean =>
   (s.players[p].effectLpFrozenUntil ?? -1) >= s.turn;
 
-export function gainEffectLp(s: GameState, p: PlayerId, amount: number): GameEvent[] {
+export function gainEffectLp(s: GameState, p: PlayerId, amount: number, mirror = true): GameEvent[] {
   if (amount <= 0 || effectLpFrozen(s, p)) return [];
   setPlayerLp(s, p, s.players[p].lp + amount);
+  if (mirror && s.lpExchangeTurn === s.turn && !effectLpFrozen(s, other(p))) {
+    const foe = other(p), before = s.players[foe].lp;
+    setPlayerLp(s, foe, Math.max(0, before - amount));
+    collectLpLossTriggers(s, foe, p, before - s.players[foe].lp, false);
+    s.log.push('Người chơi ' + (foe + 1) + ' mất ' + Math.min(before, amount) + ' LP theo Định Luật Bảo Toàn.');
+  }
   s.log.push(`Người chơi ${p + 1} hồi ${amount} LP.`);
   return [{ type: 'lpGained', player: p, amount }];
 }
 
 const other = (p: PlayerId): PlayerId => p === 0 ? 1 : 0;
+
+export function payEffectLp(s: GameState, p: PlayerId, amount: number): GameEvent[] {
+  const before = s.players[p].lp;
+  setPlayerLp(s, p, Math.max(0, before - amount));
+  return s.lpExchangeTurn === s.turn ? gainEffectLp(s, other(p), before - s.players[p].lp, false) : [];
+}
 
 export function lethalDirectAttack(s: GameState, p: PlayerId): boolean {
   const attack = s.attack;

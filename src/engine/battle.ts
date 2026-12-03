@@ -6,7 +6,7 @@ import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { additionalAttacks, currentAtk, currentDef, currentLevel, hasStatic, liveContinuous, originalStat } from './continuous';
 import { runAction } from './effects/actions';
-import { replaceDestruction } from './effects/counters';
+import { countersOn, replaceDestruction } from './effects/counters';
 import { defOf, hasTag, isNegated, matches } from './effects/filter';
 import { announceVaporize, applyElement, elementOf } from './elements';
 import { collectDamageStepTriggers } from './triggers';
@@ -90,11 +90,13 @@ export function legalAttackChoices(s: GameState, p: PlayerId, attacker: number):
   const maxMonsters = Math.max(base, ...rules.map(rule => rule.monsterAttacks ?? 0));
   const canHitMonster = count < base || (!history.includes(null) && (each || count < maxMonsters));
   const choices: (number | null)[] = canHitMonster ? attackTargets(s, p, attacker).filter(uid => (!each || !inspected(uid))
-    && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === uid && pair.seq === s.cards[uid].moveSeq)) : [];
+    && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === uid && pair.seq === s.cards[uid].moveSeq)
+    && !rules.some(rule => rule.forbiddenTargets && matches(s, p, uid, rule.forbiddenTargets))) : [];
   const extra = c.extraAttackAgainst;
   if (extra?.turn === s.turn && (!extra.used || s.attack?.extraTargetAttack && s.attack.attacker === attacker)
     && s.cards[extra.uid]?.moveSeq === extra.seq && attackTargets(s, p, attacker).includes(extra.uid)
     && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === extra.uid && pair.seq === s.cards[extra.uid].moveSeq)
+    && !rules.some(rule => rule.forbiddenTargets && matches(s, p, extra.uid, rule.forbiddenTargets))
     && !choices.includes(extra.uid)) choices.push(extra.uid);
   const extraDirect = count === base && rules.some(rule => rule.extraDirect);
   if (s.players[p].attackTargetLock?.turn !== s.turn && !rules.some(rule => rule.forbidDirect)
@@ -390,7 +392,13 @@ function battleDamage(s: GameState, p: PlayerId, n: number, source: number): Gam
       && [attacker, target].some(u => hasStatic(s, u, 'noBattleDamageAgainstSameName'))) return [];
   }
   if (s.attack?.vaporized || s.attack?.forcedDoubleDamage) n *= 2;
-  return resolveDamage(s, p, n, 'battle', s.cards[source].controller, source);
+  const by = s.cards[source].controller;
+  const actual = resolveDamage(s, p, n, 'battle', by, source);
+  if (by === p || s.attack?.attacker !== source || !actual.some(event => event.type === 'battleDamage' && event.player === p)) return actual;
+  const reflect = monstersOf(s, p).find(uid => s.cards[uid].faceUp && !isNegated(s, uid)
+    && defOf(s, uid).effects.some(effect => effect.reflectScoredAttacks && countersOn(s.cards[source], effect.reflectScoredAttacks) > 0));
+  const damage = actual.reduce((sum, event) => sum + (event.type === 'battleDamage' && event.player === p ? event.amount ?? 0 : 0), 0);
+  return reflect === undefined ? actual : [...actual, ...resolveDamage(s, by, damage, 'battle', p, reflect, true)];
 }
 
 /** Quái có bị phá bởi chiến đấu không; bản OncePerTurn dùng lượt miễn phá (ghi battleIndestructibleUsedTurn). */

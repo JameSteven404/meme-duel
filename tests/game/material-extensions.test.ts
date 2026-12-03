@@ -106,7 +106,9 @@ test('cắm mắt cho đúng người điều khiển thấy quái úp đối th
   const s = scenario({ db: library, turn: 2, p0: { stz: [{ id: 'mua-mat-di' }], mmz: [{ id: 'vo-tri', faceDown: true }] },
     p1: { mmz: [{ id: 'vo-tri', faceDown: true }] } });
   const own = uid(s, 0, 'mmz'), enemy = uid(s, 1, 'mmz');
-  expect(viewFor(s, 0).cards[enemy]).toMatchObject({ defId: 'vo-tri', faceUp: false });
+  const viewer = viewFor(s, 0);
+  expect(viewer.cards[enemy]).toMatchObject({ defId: 'vo-tri', faceUp: false });
+  expect(viewer.choiceCards?.[enemy]).toBe('vo-tri');
   expect(viewFor(s, 1).cards[own]).toEqual({ uid: own, hidden: true });
 });
 

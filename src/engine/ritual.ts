@@ -40,10 +40,11 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
   const free = freeSummonZones(s, p, false).length > 0;
   const credits = spec.credits ? Math.floor(counterTotal(
     counterHolders(s, p, 0, creditSelection(spec), creditController(p, spec)), spec.credits.name) / (spec.credits.perLevel ?? 1)) : 0;
-  return s.players[p].hand.flatMap(monster => {
-    const def = defOf(s, monster);
+  const monsters = spec.fromGrave ? [...s.players[p].hand, ...s.players[p].gy] : s.players[p].hand;
+  return monsters.flatMap(monster => {
+    const def = defOf(s, monster), from = s.cards[monster].zone;
     if (def.monsterType !== 'ritual' || (def.ritualSpell !== spellId && !def.ritualAlternativeSpells?.includes(spellId))
-      || !canSpecialSummon(s, p, def, 'ritual', 'hand') || !matches(s, p, monster, spec.filter ?? {})) return [];
+      || !canSpecialSummon(s, p, def, 'ritual', from) || !matches(s, p, monster, spec.filter ?? {})) return [];
     const need = def.level ?? 0;
     const creditLevels = Math.min(credits, spec.credits?.maxHalf ? Math.floor(need / 2) : Infinity);
     const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
@@ -88,7 +89,7 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
     if (!opts.length) { s.log.push('Không đủ vật tế để Nghi lễ.'); return []; }
     return ask('ritualMonster', opts.map(o => o.monster));
   }
-  const m = pick.monster;
+  const m = pick.monster, origin = s.cards[m].zone;
   if (!pick.materials) {
     const sets = ritualOptions(s, p, spec, spellId).find(o => o.monster === m)!.tributeSets;
     // Tổ hợp dài ngắn khác nhau: min/max theo độ dài, isLegal vẫn chỉ nhận đúng một tổ hợp trong sets.
@@ -125,9 +126,9 @@ export function runRitual(s: GameState, ctx: EffectCtx, spec: RitualSpec): GameE
   }
   events.push(...moveCard(s, m, 'mmz', { index: pick.zone!, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials, ritualSummonedTurn: s.turn });
-  registerSpecialSummon(s, p, [{ uid: m, method: 'ritual', from: 'hand' }]);
+  registerSpecialSummon(s, p, [{ uid: m, method: 'ritual', from: origin }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Nghi lễ ${defOf(s, m).name}.`);
-  events.push({ type: 'summoned', player: p, card: m, from: 'hand' }, { type: 'specialSummoned', player: p, card: m, from: 'hand' },
-    { type: 'ritualSummoned', player: p, card: m, from: 'hand' });
+  events.push({ type: 'summoned', player: p, card: m, from: origin }, { type: 'specialSummoned', player: p, card: m, from: origin },
+    { type: 'ritualSummoned', player: p, card: m, from: origin });
   return events;
 }

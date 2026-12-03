@@ -129,6 +129,23 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
 /** checkWin, rồi xếp trigger của các event vừa xảy ra lên chain. */
 function settle(s: GameState, events: GameEvent[]): void {
   const counters: GameEvent[] = [];
+  if (s.survivorPairs?.length) {
+    const destroyed = new Set(events.filter(event => event.type === 'destroyed').map(event => event.card));
+    s.survivorPairs = s.survivorPairs.filter(rule => {
+      if (rule.until < s.turn) return false;
+      const victims = rule.pair.filter(card => destroyed.has(card.uid)
+        && (!s.cards[card.uid] || s.cards[card.uid].moveSeq === card.seq + 1));
+      if (!victims.length) return true;
+      const survivor = rule.pair.find(card => !destroyed.has(card.uid));
+      const card = survivor && s.cards[survivor.uid];
+      if (card?.moveSeq === survivor?.seq && card && ['mmz', 'emz'].includes(card.zone)) {
+        card.mods.push({ stat: 'atk', mode: 'add', value: 1000, untilTurn: rule.until, source: rule.source });
+        (card.grants ??= []).push({ k: 'cannotBeDestroyedByBattle', untilTurn: rule.until },
+          { k: 'cannotBeDestroyedByEffect', untilTurn: rule.until });
+      }
+      return false;
+    });
+  }
   for (const event of events) {
     if ((event.type !== 'summoned' && event.type !== 'controlChanged') || event.card === undefined || !s.cards[event.card]) continue;
     const card = s.cards[event.card];
@@ -173,9 +190,13 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode': {
-      const special = pr.context as { chosenDie?: true; unitChoice?: number; copiedSpellMode?: true; counterKind?: true } | undefined;
+      const special = pr.context as { chosenDie?: true; unitChoice?: number; copiedSpellMode?: true; counterKind?: true; upkeepChoice?: true } | undefined;
       if (s.resolving?.spellCopy && special?.copiedSpellMode) {
         s.resolving.spellCopy.mode = choice[0];
+        return resumeChain(s);
+      }
+      if (s.resolving && special?.upkeepChoice) {
+        (s.resolving.pick ??= {}).upkeepChoice = choice[0];
         return resumeChain(s);
       }
       if (s.resolving && special?.counterKind) {
@@ -234,8 +255,9 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       if (s.resolving) {
         const pick = (s.resolving.pick ??= {});
         const context = pr.context as { attachmentHost?: true; scrollChoice?: true; scrollOrder?: true;
-          inspectionChoice?: true; inspectionOrder?: true; copiedSpellTargets?: true } | undefined;
-        if (s.resolving.spellCopy && context?.copiedSpellTargets) s.resolving.spellCopy.targets = choice;
+          inspectionChoice?: true; inspectionOrder?: true; copiedSpellTargets?: true; distributeCounter?: true } | undefined;
+        if (context?.distributeCounter) (pick.distribution ??= []).push(choice[0]);
+        else if (s.resolving.spellCopy && context?.copiedSpellTargets) s.resolving.spellCopy.targets = choice;
         else if (pick.topInspection && context?.inspectionChoice) pick.topInspection.selected = choice[0] ?? null;
         else if (pick.topInspection && context?.inspectionOrder) pick.topInspection.order = choice;
         else if (pick.scroll && context?.scrollChoice) pick.scroll.chosen = choice[0] ?? null;

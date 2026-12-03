@@ -2,7 +2,7 @@ import type { ActivationRule, CardKind } from '../cards/schema';
 import { canPayLp, liveContinuous } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, kindOf, matches } from './effects/filter';
+import { currentName, defOf, isNegated, kindOf, matches } from './effects/filter';
 import { chainEffect, PENDULUM_BASE } from './pendulum';
 import { nextRandom } from './rng';
 import { collectCoinHeads } from './triggers';
@@ -27,6 +27,9 @@ export function recordActivation(s: GameState, link: ChainLink): void {
   const kind = placedScale ? 'spell' : kindOf(s, link.uid);
   if (kind === 'monster') card.effectActivatedTurn = s.turn;
   const pl = s.players[link.controller];
+  const name = currentName(s, link.uid);
+  const byName = pl.activationNameCounts ??= Object.create(null) as Record<string, number>;
+  byName[name] = (Object.hasOwn(byName, name) ? byName[name] : 0) + 1;
   for (const names of [pl.activatedCardsThisDuel ??= [], pl.activatedCardsThisTurn ??= []])
     if (!names.includes(def.id)) names.push(def.id);
   const opponent = (1 - link.controller) as 0 | 1;

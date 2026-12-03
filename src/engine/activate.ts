@@ -11,6 +11,7 @@ import { evalCondition } from './effects/condition';
 import { canPayCounters, countersOn } from './effects/counters';
 import { candidates, currentName, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monsterEffectsAvailable, nameActivationBlocked, resolutionOptions, targetCapacity } from './effects/filter';
 import { canUseMaterial } from './materials';
+import { effectTributeOptions } from './summon';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
 import { chainEffect, effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
@@ -73,6 +74,8 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     && (w.outsideDraw ? e.outsideDrawAdditionNumber : e.deckAdditionNumber) !== w.deckAdditionNumber) return false;
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
+  if (w.activationOrdinal !== undefined && s.players[e.player].activationsThisTurn !== w.activationOrdinal) return false;
+  if (w.repeatedActivationName && (e.card === undefined || (s.players[e.player].activationNameCounts?.[currentName(s, e.card)] ?? 0) < 2)) return false;
   if (w.firstDamageActivation && s.players[e.player].damageActivationsThisTurn !== 1) return false;
   if (w.destructionReplacement && !e.destructionReplacement) return false;
   if (w.linkUpgrade && !e.linkUpgrade) return false;
@@ -195,6 +198,13 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec & { tribute?
 }
 
 function legalEffectTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
+  const equips = [...s.players[0].stz, ...s.players[1].stz].filter(src => src !== null && s.cards[src].equippedTo === uid
+    && defOf(s, src).effects.some(effect => effect.forbidEquippedTargets));
+  if (equips.length) {
+    const restrictions = liveContinuous(s).filter(({ src, eff }) => equips.includes(src) && eff.forbidEquippedTargets);
+    options = options.filter(target => !restrictions.some(({ src, eff }) =>
+      matches(s, s.cards[src].controller, target, eff.forbidEquippedTargets!, src)));
+  }
   const acts = eff.modes ? eff.modes[mode ?? 0].actions : eff.actions ?? [];
   if (acts.some(a => a.type === 'banish' && !a.condition && (!a.target || a.target.select === 'chosen')))
     options = options.filter(u => canBanish(s, p, u));
@@ -230,6 +240,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
+    if (first?.tributeSummon && !effectTributeOptions(s, p, first.tributeSummon).length) return false;
     if (first?.extraBattleTag && s.players[p].extraBattle?.turn === s.turn) return false;
     if (first?.summonToOpponent && !openMmz(s, p === 0 ? 1 : 0).length) return false;
     if (first?.compareTopLevels && s.players.some(player => !player.deck.length)) return false;

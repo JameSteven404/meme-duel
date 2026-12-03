@@ -27,9 +27,16 @@ export function liveContinuous(s: GameState): { src: number; effectIndex: number
 }
 
 export function monsterActivationBlocked(s: GameState, p: PlayerId, uid: number): boolean {
-  return kindOf(s, uid) === 'monster' && (s.players[p].monsterEffectsLockedTurn === s.turn
+  if (kindOf(s, uid) !== 'monster') return false;
+  const lower = s.players[p].lowerAtkActivationLock;
+  if (lower?.turn === s.turn) {
+    const source = s.cards[lower.source];
+    const threshold = source?.moveSeq === lower.seq && source.faceUp ? currentAtk(s, lower.source) : lower.atk;
+    if (currentAtk(s, uid) < threshold) return true;
+  }
+  return s.players[p].monsterEffectsLockedTurn === s.turn
     || (s.cards[uid].zone === 'hand' && liveContinuous(s).some(({ src, eff }) =>
-      eff.stopOpponentHandMonsterEffects && s.cards[src].controller !== p)));
+      eff.stopOpponentHandMonsterEffects && s.cards[src].controller !== p));
 }
 
 export function canBanish(s: GameState, p: PlayerId, uid: number): boolean {
