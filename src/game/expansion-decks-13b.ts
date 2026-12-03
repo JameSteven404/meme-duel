@@ -14,4 +14,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'truyen-tranh', name: 'Truyện Tranh Mạng', tag: 'truyen-tranh' },
   { id: 'murica', name: 'Murica', tag: 'murica' },
   { id: 'lol', name: 'Liên Minh', tag: 'lol' },
+  { id: 'genshin', name: 'Genshin', tag: 'genshin', supportTags: ['hoyo'] },
 ];

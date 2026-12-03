@@ -1,0 +1,1931 @@
+[
+  {
+    "id": "ehe-te-nandayo",
+    "name": "Ehe Te Nandayo?!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "attribute": "wind",
+    "race": "Lữ Khách Teyvat",
+    "text": "Paimon. Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được triệu hồi, thêm 1 quái Genshin 4 sao từ bộ lên tay. Khi bạn điều khiển quái khác, đối thủ không thể chọn lá này làm mục tiêu tấn công.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "anemo",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "genshin",
+                "levelMin": 4,
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": true
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeAttackTarget"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "paimon-khong-phai-luong-thuc-khan-cap",
+    "name": "Paimon Không Phải Lương Thực Khẩn Cấp!",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Gửi \"Ehe Te Nandayo?!\" từ tay hoặc sân của bạn xuống mộ: hồi 2000 LP (\"ăn khẩn cấp\"). Khi lá này ở mộ: có thể loại bỏ nó để trả \"Ehe Te Nandayo?!\" từ mộ về tay (\"Paimon không phải đồ ăn!\").",
+    "tags": [
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 2000
+          }
+        ],
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "id": "ehe-te-nandayo",
+                "side": "self",
+                "zone": [
+                  "hand",
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "id": "ehe-te-nandayo",
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "from": "gy",
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ehe-venti",
+    "name": "Ehe~ (Venti)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "wind",
+    "race": "Lữ Khách Teyvat",
+    "text": "1 lần/lượt: khi lá này bị chọn làm mục tiêu tấn công: trả lá này về tay, rồi đặt Dấu Phong lên quái tấn công (\"ehe~\").",
+    "tags": [
+      "genshin"
+    ],
+    "element": "anemo",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "markElement",
+            "target": {
+              "select": "attacker"
+            },
+            "element": "anemo",
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "zhongli-quen-mang-mora",
+    "name": "Zhongli Quên Mang Mora",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1500,
+    "attribute": "earth",
+    "race": "Lữ Khách Teyvat",
+    "text": "Khi ở thế thủ, lá này không bị phá bởi chiến đấu (\"khiên ngọc\"). 1 lần/lượt: nếu bạn điều khiển \"Childe Bao Hết\", bốc 1 lá (\"ghi nợ cho Childe\").",
+    "tags": [
+      "genshin"
+    ],
+    "element": "geo",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true,
+            "position": "def"
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "id": "childe-bao-het",
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "childe-bao-het",
+    "name": "Childe Bao Hết",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "1 lần/lượt: trả 500 LP; bốc 1 lá (\"Childe trả tiền\"). Nếu bạn điều khiển \"Zhongli Quên Mang Mora\": không cần trả LP.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "hydro",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500,
+            "condition": {
+              "controlNone": {
+                "id": "zhongli-quen-mang-mora",
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thien-tinh",
+    "name": "Thiên Tinh!",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ dùng khi bạn điều khiển quái geo. Phá 1 quái của đối thủ (\"thiên thạch rơi\").",
+    "tags": [
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            }
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "geo"
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "boo-tao",
+    "name": "Boo Tao",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 600,
+    "attribute": "fire",
+    "race": "Lữ Khách Teyvat",
+    "text": "Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Mỗi khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK (\"khách hàng mới\"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "pyro",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300
+          },
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "tokenDestroyed": true
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300
+          },
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "lpAtMost": 4000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "musou-no-hitotachi",
+    "name": "Musou No Hitotachi",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi bạn điều khiển quái electro. Phá 1 quái của đối thủ đang có Dấu nguyên tố. Nếu bạn điều khiển \"Raiden Shogun, Lôi Thần\": phá 1 lá bất kỳ thay vì quái có Dấu.",
+    "tags": [
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "electro"
+            },
+            "min": 1
+          }
+        },
+        "modes": [
+          {
+            "label": "Quái mang Dấu",
+            "condition": {
+              "controlNone": {
+                "id": "raiden-shogun-loi-than",
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "actions": [
+              {
+                "type": "destroy",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "opponent",
+                    "zone": "mmz",
+                    "kind": "monster",
+                    "faceUp": true,
+                    "elementMark": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Lá trên sân",
+            "condition": {
+              "control": {
+                "filter": {
+                  "id": "raiden-shogun-loi-than",
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            },
+            "actions": [
+              {
+                "type": "destroy",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "zone": [
+                      "mmz",
+                      "emz",
+                      "stz",
+                      "field"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "furina-khoc",
+    "name": "Furina Khóc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "1 lần/lượt: khi bạn nhận sát thương, đặt Dấu Thủy lên mọi quái của đối thủ chưa có Dấu (\"khóc như mưa\").",
+    "tags": [
+      "genshin"
+    ],
+    "element": "hydro",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "markElement",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "elementMark": false
+              }
+            },
+            "element": "hydro"
+          }
+        ],
+        "oncePerTurn": true,
+        "useGroup": "khoc-nhu-mua"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "effectDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "markElement",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "elementMark": false
+              }
+            },
+            "element": "hydro"
+          }
+        ],
+        "oncePerTurn": true,
+        "useGroup": "khoc-nhu-mua"
+      }
+    ]
+  },
+  {
+    "id": "neuvillette-buon-thi-troi-mua",
+    "name": "Neuvillette Buồn Thì Trời Mưa",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1300,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Khi lá này ngửa trên sân: quái của đối thủ chưa có Dấu được coi như có Dấu Thủy (\"trời mưa\"). Quái hydro khác của bạn không gắn được Dấu lên quái đối thủ.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "hydro",
+    "effects": [
+      {
+        "type": "continuous",
+        "suppliesElementMark": "hydro",
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotApplyElementMark"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "hydro",
+            "notSelf": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "kaeya-lai-treu-diluc",
+    "name": "Kaeya Lại Trêu Diluc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Nếu bạn điều khiển \"Diluc Chủ Tửu Trang\": lá này +400 ATK. Khi lá này tấn công một quái có Dấu Thủy: gây Đóng Băng mà không cần bỏ Dấu.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "cryo",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 400,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "id": "diluc-chu-tuu-trang",
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "freezeKeepsHydroMark"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diluc-chu-tuu-trang",
+    "name": "Diluc Chủ Tửu Trang",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2200,
+    "def": 1400,
+    "attribute": "fire",
+    "race": "Lữ Khách Teyvat",
+    "text": "Có thể triệu hồi thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "pyro",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "elementReacted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ],
+    "normalSummonLpInsteadOfTribute": 1000
+  },
+  {
+    "id": "klee-nem-bom-nay-nay",
+    "name": "Klee Ném Bom Nảy Nảy",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 800,
+    "attribute": "fire",
+    "race": "Lữ Khách Teyvat",
+    "text": "Khi được triệu hồi: gây 300 sát thương cho đối thủ, rồi đặt Dấu Hỏa lên 1 quái của đối thủ. (Không dùng counter Bom.)",
+    "tags": [
+      "genshin"
+    ],
+    "element": "pyro",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300
+          },
+          {
+            "type": "markElement",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "element": "pyro",
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-qiqi-den-pha-50-50-cua-ban",
+    "name": "Long Qiqi Đến Phá 50/50 Của Bạn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1800,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Khi \"Cầu Nguyện\" của bạn lật ra một lá không phải lá Genshin: triệu hồi đặc biệt lá này từ bộ (\"lệch 50/50\"). Khi lá này rời sân: đối thủ chọn 1 lá ngẫu nhiên trên tay bạn, bạn gửi lá đó xuống mộ (\"Qiqi… quên rồi\").",
+    "tags": [
+      "genshin"
+    ],
+    "element": "cryo",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "by": "self",
+          "from": "deck",
+          "source": {
+            "id": "cau-nguyen"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self",
+              "filter": {
+                "zone": "deck"
+              }
+            }
+          }
+        ],
+        "from": "deck",
+        "condition": {
+          "freeMonsterZones": 1
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hilichurl",
+    "name": "Hilichurl",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 400,
+    "attribute": "earth",
+    "race": "Lữ Khách Teyvat",
+    "text": "Lá này cũng là quái Hội Anh Em. Nếu bạn điều khiển \"Hilichurl\" khác: triệu hồi đặc biệt 1 \"Hilichurl\" từ tay (\"Ya! Mita!\"). Khi làm nguyên liệu Xyz cho quái Genshin hoặc quái Hội Anh Em, lá này được tính là 4 sao. Liên kết Genshin × Hội Anh Em.",
+    "tags": [
+      "genshin",
+      "hoi-ae"
+    ],
+    "element": "geo",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "id": "hilichurl",
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "notSelf": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ],
+    "xyzLevel": {
+      "value": 4,
+      "filter": {
+        "anyOf": [
+          {
+            "tag": "genshin"
+          },
+          {
+            "tag": "hoi-ae"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cau-nguyen",
+    "name": "Cầu Nguyện",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "1 lần/lượt: trả 500 LP (\"tiêu Nguyên Thạch\"), rồi lật lá trên cùng bộ. Quái Genshin: thêm lên tay; nếu bạn có quái Xyz Genshin đang chứa lá cùng tên, gắn lá vừa lật vào quái đó làm nguyên liệu thay vì thêm lên tay (\"ra bản trùng → lên cung mệnh\"). Lá khác: gửi xuống mộ, đặt 1 Pity lên lá này. Đủ 9 Pity: bỏ hết Pity; thêm 1 quái Genshin bất kỳ từ bộ lên tay (\"bảo hiểm\").",
+    "tags": [
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "sortTopCard",
+            "topFilter": {
+              "kind": "monster",
+              "tag": "genshin"
+            },
+            "topMatch": "hand",
+            "topMiss": "gy",
+            "topDuplicateHost": {
+              "tag": "genshin"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "pity",
+            "count": 1,
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "counterPlaced",
+          "card": "self",
+          "by": "self",
+          "counter": "pity"
+        },
+        "actions": [
+          {
+            "type": "removeCounter",
+            "counter": "pity",
+            "allCounters": true
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "genshin"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "condition": {
+          "minCounters": {
+            "name": "pity",
+            "min": 9,
+            "filter": {
+              "self": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-thua-50-50-cho-diluc-ke-thu-truyen-kiep",
+    "name": "Tôi Thua 50/50 Cho Diluc, Kẻ Thù Truyền Kiếp",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Tung 1 đồng xu. Ngửa: thêm 1 quái Genshin bất kỳ từ bộ lên tay. Sấp: thêm \"Diluc Chủ Tửu Trang\" hoặc \"Long Qiqi Đến Phá 50/50 Của Bạn\" từ bộ lên tay, rồi đặt 2 Pity lên \"Cầu Nguyện\".",
+    "tags": [
+      "genshin"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "genshin"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "genshin",
+                "anyOf": [
+                  {
+                    "id": "diluc-chu-tuu-trang"
+                  },
+                  {
+                    "id": "long-qiqi-den-pha-50-50-cua-ban"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "stz",
+                "faceUp": true,
+                "id": "cau-nguyen"
+              }
+            },
+            "counter": "pity",
+            "count": 2,
+            "condition": {
+              "roll": [
+                0
+              ]
+            },
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rex-lapis-nham-than",
+    "name": "Rex Lapis, Nham Thần",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2400,
+    "def": 3000,
+    "attribute": "earth",
+    "race": "Lữ Khách Teyvat",
+    "text": "2+ quái Genshin 4 sao. [C2] Quái Genshin khác của bạn không bị phá lần đầu mỗi lượt. [C4] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ, các quái còn lại của họ không thể tấn công tới hết lượt kế tiếp. [C6] Mỗi phản ứng của bạn cũng gây Kết Tinh.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "geo",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedOncePerTurn"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "genshin",
+            "notSelf": true
+          }
+        },
+        "condition": {
+          "overlayAtLeast": 2
+        }
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            }
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "static": "cannotAttack",
+            "duration": "nextTurn",
+            "excludeChosen": true
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 4
+        },
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "alsoCrystallize"
+        ],
+        "condition": {
+          "overlayAtLeast": 6
+        }
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "genshin"
+      }
+    }
+  },
+  {
+    "id": "raiden-shogun-loi-than",
+    "name": "Raiden Shogun, Lôi Thần",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2600,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Lữ Khách Teyvat",
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: tách 1 nguyên liệu; phá 1 quái đối thủ đang có Dấu. [C4] Lá này được tấn công 2 lần mỗi Battle Phase. [C6] Hiệu ứng của đối thủ không thể chọn lá này làm mục tiêu.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "electro",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "elementMark": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 2
+        },
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackTwice"
+        ],
+        "condition": {
+          "overlayAtLeast": 4
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "condition": {
+          "overlayAtLeast": 6
+        }
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "genshin"
+      }
+    }
+  },
+  {
+    "id": "barbatos-phong-than",
+    "name": "Barbatos, Phong Thần",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2300,
+    "def": 2100,
+    "attribute": "wind",
+    "race": "Lữ Khách Teyvat",
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: gây Khuếch Tán lên 1 quái đối thủ đang có Dấu, không cần tấn công. [C4] 1 lần/lượt: tách 1 nguyên liệu; trả 1 quái của đối thủ về tay. [C6] Quái anemo của bạn không bị phá bởi chiến đấu.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "anemo",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "markElement",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "elementMark": true
+              }
+            },
+            "element": "anemo",
+            "forceElementReaction": "swirl"
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 2
+        },
+        "useGroup": "khuech-tan"
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 4
+        },
+        "useGroup": "tra-ve",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "anemo"
+          }
+        },
+        "condition": {
+          "overlayAtLeast": 6
+        }
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "genshin"
+      }
+    }
+  },
+  {
+    "id": "nahida-thao-than",
+    "name": "Nahida, Thảo Thần",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2100,
+    "def": 2600,
+    "attribute": "earth",
+    "race": "Lữ Khách Teyvat",
+    "text": "2+ quái Genshin 4 sao. [C2] Quái của đối thủ đang có Dấu Thảo không thể kích hoạt hiệu ứng. [C4] Mỗi khi bạn gây phản ứng Thảo (Thiêu Đốt, Nở Rộ, Sinh Trưởng): bốc 1 lá, 1 lần/lượt. [C6] 1 lần/lượt: đặt Dấu Thảo lên mọi quái của đối thủ.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "dendro",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotActivateEffects"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "elementMark": "dendro"
+          }
+        },
+        "condition": {
+          "overlayAtLeast": 2
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "elementReacted",
+          "by": "self",
+          "reactions": [
+            "burning",
+            "bloom",
+            "quicken"
+          ]
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 4
+        }
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "markElement",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "element": "dendro"
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 6
+        },
+        "useGroup": "dau-thao"
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "genshin"
+      }
+    }
+  },
+  {
+    "id": "furina-thuy-than",
+    "name": "Furina, Thủy Thần",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 2200,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "2+ quái Genshin 4 sao. [C2] 1 lần/lượt: khi bạn nhận sát thương, hồi lại một nửa số đó. [C4] Quái hydro của bạn +500 ATK. [C6] 1 lần/lượt: tách 1 nguyên liệu; gây Bốc Hơi lên đòn tấn công kế tiếp của bạn trong lượt này.",
+    "tags": [
+      "genshin"
+    ],
+    "element": "hydro",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "half": true
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 2
+        },
+        "useGroup": "hoi-nua-sat-thuong"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "effectDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "half": true
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 2
+        },
+        "useGroup": "hoi-nua-sat-thuong"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "hydro"
+            },
+            "condition": {
+              "overlayAtLeast": 4
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "doubleNextBattleDamage"
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "overlayAtLeast": 6
+        },
+        "useGroup": "boc-hoi",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "genshin"
+      }
+    }
+  },
+  {
+    "id": "mona-khong-co-mora",
+    "name": "Mona Không Có Mora",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1300,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Bạn không thể trả LP để làm chi phí (\"không có Mora\"). 1 lần/lượt: xem 3 lá trên cùng bộ của bạn, rồi xếp lại theo thứ tự tùy ý (\"chiêm tinh\").",
+    "tags": [
+      "trung-lap"
+    ],
+    "element": "hydro",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "preventOwnLpCosts"
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "reorderTop",
+            "count": 3
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "qiqi-quen-mat-roi",
+    "name": "Qiqi Quên Mất Rồi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500,
+    "attribute": "water",
+    "race": "Lữ Khách Teyvat",
+    "text": "Mỗi ván 1 lần: khi lá này bị phá, triệu hồi đặc biệt nó lại ở thế thủ (\"quên là mình đã chết\").",
+    "tags": [
+      "trung-lap"
+    ],
+    "element": "cryo",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self",
+              "filter": {
+                "zone": "gy"
+              }
+            },
+            "position": "def"
+          }
+        ],
+        "oncePerDuel": true
+      }
+    ]
+  },
+  {
+    "id": "wanderer-va-cai-mu-to",
+    "name": "Wanderer Và Cái Mũ To",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "attribute": "wind",
+    "race": "Lữ Khách Teyvat",
+    "text": "Lá này không bị ảnh hưởng bởi Phép Trang bị của đối thủ. Nếu mọi quái của đối thủ đều đang có Dấu nguyên tố, lá này được tấn công trực tiếp (\"bay qua đầu\").",
+    "tags": [
+      "trung-lap"
+    ],
+    "element": "anemo",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByOpponentEquips"
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackDirectly"
+        ],
+        "condition": {
+          "controlNone": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "elementMark": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "uoc-gi-minh-la-slime",
+    "name": "Ước Gì Mình Là Slime",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "race": "Lữ Khách Teyvat",
+    "text": "Khi được triệu hồi: chọn 1 nguyên tố; lá này mang tag nguyên tố đó. Khi làm nguyên liệu Xyz cho quái Genshin, lá này được tính là 4 sao.",
+    "tags": [
+      "trung-lap"
+    ],
+    "xyzLevel": {
+      "value": 4,
+      "filter": {
+        "tag": "genshin"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [],
+        "modes": [
+          {
+            "label": "Hỏa",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "pyro",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Thủy",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "hydro",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Phong",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "anemo",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Lôi",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "electro",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Thảo",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "dendro",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Băng",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "cryo",
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Nham",
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "geo",
+                "duration": "permanent"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nha-lu-hanh-doi-nguyen-to",
+    "name": "Nhà Lữ Hành Đổi Nguyên Tố",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1400,
+    "attribute": "wind",
+    "race": "Lữ Khách Teyvat",
+    "text": "1 lần/lượt: đổi tag nguyên tố của lá này sang một nguyên tố khác tới hết lượt (\"chạm Tượng Thất Thiên\").",
+    "tags": [
+      "trung-lap"
+    ],
+    "element": "anemo",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [],
+        "oncePerTurn": true,
+        "modes": [
+          {
+            "label": "Hỏa",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "pyro"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "pyro",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Thủy",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "hydro"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "hydro",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Phong",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "anemo"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "anemo",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Lôi",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "electro"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "electro",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Thảo",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "dendro"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "dendro",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Băng",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "cryo"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "cryo",
+                "duration": "turn"
+              }
+            ]
+          },
+          {
+            "label": "Nham",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "self": true,
+                "tag": "geo"
+              }
+            },
+            "actions": [
+              {
+                "type": "setElement",
+                "target": {
+                  "select": "self"
+                },
+                "element": "geo",
+                "duration": "turn"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quan-ngoc-cac",
+    "name": "Quần Ngọc Các",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Quái Genshin +200 ATK. 1 lần/lượt: trả 1000 LP; thêm 1 quái Genshin 4 sao từ bộ lên tay (\"Ningguang giàu nhất Liyue\").",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "zone": "mmz",
+              "tag": "genshin",
+              "kind": "monster",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "genshin",
+                "levelMin": 4,
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ]
+      }
+    ]
+  }
+]

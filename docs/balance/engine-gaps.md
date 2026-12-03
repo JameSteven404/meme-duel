@@ -433,3 +433,15 @@ Hoá Đơn lưu trên từng người chơi và tính lãi khi vào End Phase. �
 | LL17 Mua Mắt Đi! | Cần cho riêng người điều khiển xem quái úp liên tục và bỏ phần ATK cộng cho quái vừa lật trong Battle Phase. |
 
 Darius dùng hai vật tế theo combo Farm rồi tế. Đồ Doran lấy hiệu ứng ở dòng LL11, dòng đó không ghi số Vàng phải trả.
+
+
+### 18 · Genshin (28/32 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| GI6 Hợp Đồng Của Morax | Cần lưu loại lá đã tuyên bố cho mỗi bản Hợp Đồng và đếm đúng lần kích hoạt thứ hai của loại đó. |
+| GI10 Nahida Biết Hết Lore | Cần cho riêng một người xem toàn bộ tay đối thủ trước khi đặt Dấu Thảo. |
+| GI20 Genshin Không Phải Bản Sao Zelda | Cần lựa chọn quái mình theo cấp của quái vừa triệu hồi và lấy ATK của đúng quái trong sự kiện. |
+| GI21 Cocogoat Tăng Ca | Lá liên kết Tổng Tài được xử lý ở đợt cuối của 13b cùng các dữ liệu đang tạm ẩn. |
+
+Cầu Nguyện gắn trùng theo tên nguyên liệu Xyz. Dấu từ hai nguyên tố khác nhau bị tiêu thụ, nếu cặp có trong bảng thì áp phản ứng tương ứng. Nếu Phong và Nham gặp nhau, dùng phản ứng của nguyên tố vừa gắn. Quá Tải phá sau tính sát thương của đòn đang diễn ra, hoặc phá ngay nếu không có đòn tương ứng. Slime chọn nguyên tố khi được triệu hồi, nên định nghĩa không gán thuộc tính cố định.
