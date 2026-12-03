@@ -1,13 +1,15 @@
 import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
+import { tryDestructionSubstitute } from './substitution';
 import { resolveDamage } from './damage';
 import { pokemonHasAdvantage } from './pokemon';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
-import { additionalAttacks, currentAtk, currentDef, hasStatic, liveContinuous } from './continuous';
+import { additionalAttacks, currentAtk, currentDef, currentLevel, hasStatic, liveContinuous, originalStat } from './continuous';
 import { runAction } from './effects/actions';
 import { replaceDestruction } from './effects/counters';
 import { defOf, hasTag, isNegated, matches } from './effects/filter';
 import { announceVaporize, applyElement, elementOf } from './elements';
+import { collectDamageStepTriggers } from './triggers';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf } from './zones';
 
@@ -136,6 +138,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
  * Không ai dùng được gì thì đi tiếp một bước (advanceBattle).
  */
 export function battleTick(s: GameState): GameEvent[] {
+  if (s.attack?.substitutions) return advanceBattle(s);
   for (const p of [s.turnPlayer, (1 - s.turnPlayer) as PlayerId]) {
     s.priority = p; // canActivate chỉ cho người giữ priority
     if (hasResponse(s, p)) {
@@ -174,12 +177,22 @@ function advanceBattle(s: GameState): GameEvent[] {
     return endAttack(s);
   }
   if (s.damageStep === 'afterCalc') {
+    const substitutions = (at.substitutions ??= { processed: [], saved: [], events: [] });
+    for (const { uid, seq } of at.destroyed ?? []) {
+      if (substitutions.processed.includes(uid) || s.cards[uid]?.moveSeq !== seq) continue;
+      const substitute = tryDestructionSubstitute(s, uid);
+      if (s.prompt) return [];
+      substitutions.processed.push(uid);
+      if (substitute) { substitutions.saved.push(uid); substitutions.events.push(...substitute); }
+    }
+    const events = substitutions.events;
+    if (substitutions.saved.length) at.destroyed = at.destroyed?.filter(({ uid }) => !substitutions.saved.includes(uid));
+    delete at.substitutions;
     s.damageStep = 'end';
-    const events: GameEvent[] = [];
     const fighters = (at.destroyed?.length ? [at.attacker, at.target] : []).flatMap(u => {
       const card = u === null ? undefined : s.cards[u];
       const other = u === at.attacker ? at.target : at.attacker;
-      return card ? [{ uid: card.uid, controller: card.controller, atk: combatAtk(s, card.uid, other), tags: new Set([...defOf(s, card.uid).tags, ...(card.gainedTags ?? [])]) }] : [];
+      return card ? [{ uid: card.uid, controller: card.controller, atk: combatAtk(s, card.uid, other), level: currentLevel(s, card.uid), originalAtk: originalStat(s, card.uid, 'atk'), tags: new Set([...defOf(s, card.uid).tags, ...(card.gainedTags ?? [])]) }] : [];
     });
     const destroyed = (at.destroyed ?? []).filter(({ uid, seq }) => s.cards[uid]?.moveSeq === seq).map(({ uid, seq }) => {
       const opponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
@@ -189,6 +202,11 @@ function advanceBattle(s: GameState): GameEvent[] {
       const c = s.cards[uid];
       if (!c || c.moveSeq !== seq) continue;
       const winner = fighters.find(f => f.uid === battleOpponent && f.controller !== c.controller);
+      const loser = fighters.find(f => f.uid === uid);
+      const battleComparison = winner && loser && {
+        level: winner.level !== null && loser.level !== null && winner.level < loser.level,
+        originalAtk: winner.originalAtk < loser.originalAtk,
+      };
       if (winner) {
         const kills = s.players[winner.controller].battleKills ??= {};
         for (const tag of winner.tags) kills[tag] = (Object.hasOwn(kills, tag) ? kills[tag] : 0) + 1;
@@ -196,7 +214,7 @@ function advanceBattle(s: GameState): GameEvent[] {
       const tokenDestroyed = c.token ? true as const : undefined;
       const countersBefore = c.namedCounters ? { ...c.namedCounters } : undefined;
       events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed, countersBefore },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, amount: winner?.atk, tokenDestroyed, countersBefore });
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, battleComparison, amount: winner?.atk, tokenDestroyed, countersBefore });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveDestroyed(s, uid, redirect));
       if (s.cards[uid]) s.cards[uid].destroyedByBattleTurn = s.turn;
@@ -207,6 +225,7 @@ function advanceBattle(s: GameState): GameEvent[] {
       events.push(...runAction(s, { source: at.attacker, controller: tp, targets: [overload.uid], targetSeqs: [overload.seq] },
         { type: 'destroy' }));
     }
+    collectDamageStepTriggers(s, 'end');
     if (events.length) events[0] = { ...events[0], stepStart: true };
     return events;
   }
@@ -221,6 +240,7 @@ function advanceBattle(s: GameState): GameEvent[] {
     }
     s.battleStep = 'damage';
     s.damageStep = 'start';
+    collectDamageStepTriggers(s, 'start');
     return [];
   }
   if (s.damageStep === 'start') {
@@ -231,6 +251,7 @@ function advanceBattle(s: GameState): GameEvent[] {
       at.flipped = true;
       s.log.push(`${name(s, t.uid)} bị lật ngửa.`);
     }
+    collectDamageStepTriggers(s, 'beforeCalc');
     return [];
   }
   if (s.damageStep === 'beforeCalc') {
@@ -240,6 +261,7 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (s.damageStep === 'calc') {
     const events = damageCalc(s);
     s.damageStep = 'afterCalc';
+    collectDamageStepTriggers(s, 'afterCalc');
     if (at.flipped && at.target !== null) events.push({ type: 'flipped', player: opp, card: at.target,
       from: s.cards[at.target]?.zone, flipMethod: 'battle' });
     if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ của damage calc xảy ra cùng lúc
@@ -340,6 +362,23 @@ function combatAtk(s: GameState, uid: number, opponent: number | null): number {
     if (mod.uid === uid && s.cards[uid].moveSeq === mod.seq && opponent !== null && pokemonHasAdvantage(s, uid, opponent))
       atk = Math.floor(atk * mod.factor);
   return atk;
+}
+
+export function willTakeBattleDamage(s: GameState, p: PlayerId): boolean {
+  const attack = s.attack, attacker = attack && s.cards[attack.attacker];
+  if (!attack || !attacker) return false;
+  const defender = attack.target === null ? undefined : s.cards[attack.target];
+  if (attack.target !== null && !defender) return false;
+  const a = combatAtk(s, attacker.uid, attack.target);
+  const def = defender && (defender.position === 'def' ? currentDef(s, defender.uid) : combatAtk(s, defender.uid, attacker.uid));
+  const takesDamage = attacker.controller === p ? def !== undefined && def > a
+    : defender?.position !== 'def' || (hasStatic(s, attacker.uid, 'piercing') && !hasStatic(s, defender.uid, 'noBattleDamageInDef'));
+  if (!takesDamage) return false;
+  const source = attacker.controller === p ? defender!.uid : attacker.uid;
+  const amount = Math.abs(a - (def ?? 0));
+  if (attacker.controller !== p && def !== undefined && a <= def) return false;
+  const preview = { ...s, players: structuredClone(s.players), log: [] };
+  return battleDamage(preview, p, amount, source).some(event => event.type === 'battleDamage' && event.player === p);
 }
 
 export function damageCalc(s: GameState): GameEvent[] {

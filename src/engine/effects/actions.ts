@@ -3,6 +3,7 @@ import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
+import { tryDestructionSubstitute } from '../substitution';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
@@ -431,15 +432,22 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     }
-    case 'destroy':
+    case 'destroy': {
+      const usingSubstitutes = !ctx.isCost && s.players.some(p => p.destructionSubstitute?.turn === s.turn);
+      const processed = usingSubstitutes && resolving ? ((resolving.pick ??= {}).destructionProcessed ??= []) : undefined;
       for (const u of onField) {
+        if (processed?.includes(u)) continue;
         const c = s.cards[u];
         const protectedByEffect = !ctx.isCost && (hasStatic(s, u, 'cannotBeDestroyedByEffect')
           || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'spell' && hasStatic(s, u, 'cannotBeDestroyedBySpells'))
           || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
-        if (protectedByEffect || replaceDestruction(s, u)) continue;
+        if (protectedByEffect || replaceDestruction(s, u)) { processed?.push(u); continue; }
         const protection = destructionPrevention(s, u, 'effect');
-        if (protection) { events.push(...protection); continue; }
+        if (protection) { processed?.push(u); events.push(...protection); continue; }
+        const substitute = processed ? tryDestructionSubstitute(s, u) : undefined;
+        if (s.prompt) break;
+        processed?.push(u);
+        if (substitute) { events.push(...substitute); continue; }
         const destination = destructionDestination(s, u, 'effect');
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
           ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
@@ -452,6 +460,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       break;
+    }
     case 'sendToGrave': {
       const shuffled = new Set<PlayerId>();
       for (const u of targets) {
@@ -771,6 +780,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.players[ctx.controller].doubleBattleDamageTurn = s.turn;
       break;
     case 'addCounter': {
+      const pending = pick?.detonationQueue;
+      if (pending) {
+        finishDetonations(pending);
+        break;
+      }
       const holders = a.target ? onField : [ctx.source];
       const delta = Math.max(0, Math.floor(amount()));
       if (a.playerCounter && a.counter) {
@@ -783,6 +797,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         break;
       }
+      const detonations: number[] = [];
+      function finishDetonations(queue: number[]) {
+        while (queue.length) {
+          const holder = queue[0];
+          if (s.cards[holder]) events.push(...detonate(s, holder, ctx.source));
+          if (s.prompt && resolving) {
+            (resolving.pick ??= {}).detonationQueue = queue;
+            return;
+          }
+          queue.shift();
+        }
+      }
+      const allowSubstitute = !!resolving && s.players.some(player => player.destructionSubstitute?.turn === s.turn);
       for (const u of holders) {
         const c = s.cards[u];
         const isC4 = a.counter === 'c4';
@@ -800,9 +827,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           countersBefore: a.counter ? { [a.counter]: before } : undefined });
         if (isC4) {
           if (a.lockDefuse) c.c4LockedTurn = s.turn;
-          events.push(...detonate(s, u, ctx.source));
+          if (allowSubstitute) detonations.push(u);
+          else events.push(...detonate(s, u, ctx.source));
         }
       }
+      finishDetonations(detonations);
       break;
     }
     case 'removeCounter': {

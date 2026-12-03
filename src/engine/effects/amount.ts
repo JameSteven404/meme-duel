@@ -53,6 +53,11 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       }
       const t = ctx.targets[0] ?? ctx.eventCard;
       n = t !== undefined && s.cards[t] ? currentAtk(s, t) : 0;
+      if (a.battleAtkGap && t !== undefined) {
+        const battle = s.attack;
+        const other = battle?.attacker === t ? battle.target : battle?.target === t ? battle.attacker : null;
+        n = other !== null && s.cards[other] ? Math.max(0, currentAtk(s, other) - n) : 0;
+      }
       break;
     }
     case 'printedTargetAtk': {

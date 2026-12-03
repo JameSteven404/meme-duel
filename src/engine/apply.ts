@@ -157,6 +157,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       continueActivation(s);
       return [];
     case 'target': {
+      if ((pr.context as { destructionSubstitute?: true } | undefined)?.destructionSubstitute && s.pendingSubstitute) {
+        s.pendingSubstitute.selected = choice[0] ?? null;
+        return s.resolving ? resumeChain(s) : [];
+      }
       if (s.resolving) {
         const pick = (s.resolving.pick ??= {});
         const context = pr.context as { attachmentHost?: true; scrollChoice?: true; scrollOrder?: true;

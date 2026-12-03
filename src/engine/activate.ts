@@ -50,6 +50,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     const checked = [...(rule.from === 'effect' ? [] : effect?.cost ?? []),
       ...(rule.from === 'cost' ? [] : actions ?? [])];
     if (!checked.some(action => rule.types.includes(action.type)
+      && (!rule.statChangeOnly || !action.changeLevel)
       && (rule.counter === undefined || rule.counter === action.counter)
       && (!rule.damageToResponder || (action.side ?? 'opponent') !== 'self'))) return false;
   }
@@ -59,6 +60,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.tokenDestroyed && !e.tokenDestroyed) return false;
   if (w.direct && s.attack?.target !== null) return false;
   if (w.counter && w.counter !== e.counter) return false;
+  if (w.winnerBelowLoser && !e.battleComparison?.[w.winnerBelowLoser]) return false;
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.host && (e.host === undefined || !matches(s, p, e.host, w.host, uid))) return false;
@@ -162,6 +164,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
       if (eff.when?.event !== 'destroyedByBattle'
         && !(eff.when?.event === 'battleDamage' && s.damageStep === 'afterCalc')
         && !(eff.when?.event === 'destroyed' && s.damageStep === 'end')
+        && !(eff.mayPreventBattleDamage && beforeCalc)
         && !acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.

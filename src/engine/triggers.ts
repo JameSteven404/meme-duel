@@ -1,15 +1,47 @@
+import type { DamageTiming } from '../cards/schema';
 import { activationEvent, attackBlocksResponse, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, monsterEffectsAvailable } from './effects/filter';
+import { defOf, isNegated, matches, monsterEffectsAvailable } from './effects/filter';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameEvent, GameState, PendingTrigger, PlayerId } from './types';
 
 export type { PendingTrigger };
 
 const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
+
+export function collectDamageStepTriggers(s: GameState, at: DamageTiming): void {
+  const battle = s.attack;
+  if (!battle || s.winner !== null) return;
+  if (at === 'end') {
+    for (const deferred of battle.deferredEndTriggers ?? []) {
+      const source = s.cards[deferred.trigger.uid];
+      if (source?.moveSeq === deferred.seq && source.controller === deferred.trigger.controller && source.faceUp)
+        s.pendingTriggers.push(deferred.trigger);
+    }
+  }
+  for (const card of Object.values(s.cards)) {
+    if (!card.faceUp || !ON_FIELD.includes(card.zone) || isNegated(s, card.uid)
+      || attackBlocksResponse(s, card.controller)) continue;
+    const def = defOf(s, card.uid);
+    for (const index of liveEffectIndices(s, card.uid)) {
+      const effect = effectAt(def, index);
+      const rule = effect?.damageStepTrigger;
+      if (effect?.type !== 'trigger' || !rule || (rule.checkAtStart ? 'start' : rule.at) !== at) continue;
+      if (rule.sourceMustFight && card.uid !== battle.attacker && card.uid !== battle.target) continue;
+      if (rule.sourceRole && card.uid !== battle[rule.sourceRole === 'attacker' ? 'attacker' : 'target']) continue;
+      if (rule.attacker && !matches(s, card.controller, battle.attacker, rule.attacker, card.uid)) continue;
+      if (rule.defender && (battle.target === null || !matches(s, card.controller, battle.target, rule.defender, card.uid))) continue;
+      const trigger: PendingTrigger = { uid: card.uid, controller: card.controller, effectIndex: index, optional: !!effect.optional,
+        eventCard: rule.sourceRole === 'defender' ? battle.target ?? undefined : battle.attacker };
+      if (rule.checkAtStart && rule.at === 'end')
+        (battle.deferredEndTriggers ??= []).push({ trigger, seq: card.moveSeq });
+      else s.pendingTriggers.push(trigger);
+    }
+  }
+}
 
 /**
  * Đưa trigger khớp các event vào s.pendingTriggers. Lá trên sân bị vô hiệu thì không kích hoạt.

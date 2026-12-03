@@ -88,6 +88,7 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.countersSpent;
     delete pl.normalSummonedThisTurn;
     delete pl.extraNormalSummonUsed;
+    delete pl.destructionSubstitute;
     delete pl.effectDrawsThisTurn;
     delete pl.summonLimits;
     delete pl.specialSummonFacts;

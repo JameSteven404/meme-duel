@@ -1,4 +1,5 @@
 import { destructionPrevention, destructionDestination, moveDestroyed } from './destruction';
+import { tryDestructionSubstitute } from './substitution';
 import { canPayLp } from './continuous';
 import { countersOn, replaceDestruction, setCounters } from './effects/counters';
 import { defOf } from './effects/filter';
@@ -33,6 +34,8 @@ export function detonate(s: GameState, uid: number, source: number): GameEvent[]
   if (countersOn(card, 'c4') < 3 || replaceDestruction(s, uid)) return [];
   const prevention = destructionPrevention(s, uid, 'effect');
   if (prevention) return prevention;
+  const substitute = s.resolving ? tryDestructionSubstitute(s, uid) : undefined;
+  if (s.prompt || substitute) return substitute ?? [];
   const destination = destructionDestination(s, uid, 'effect');
   const destroyed: GameEvent = { type: 'destroyed', player: card.controller, card: uid,
     from: eventOrigin(s, uid), source, countersBefore: { ...card.namedCounters },

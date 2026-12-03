@@ -1,0 +1,31 @@
+[
+  {
+    "id": "ae-minh-cu-the-thoi",
+    "name": "Ae mình cứ thế thôi",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "earth",
+    "race": "Anh Em Xã Hội",
+    "rank": 4,
+    "atk": 2000,
+    "def": 2000,
+    "tags": ["hoi-ae"],
+    "text": "2 quái Hội AE 4 sao. Nhanh (1 lần/lượt), tháo 1 nguyên liệu: lượt này, khi quái Hội AE của bạn sắp bị phá, bạn có thể phá 1 token \"Thằng bạn\" thay thế.",
+    "xyzMaterials": {
+      "count": 2,
+      "filter": { "tag": "hoi-ae" }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "oncePerTurn": "card",
+        "cost": [{ "type": "detachMaterial", "count": 1 }],
+        "actions": [],
+        "destructionSubstitute": {
+          "target": { "zone": ["mmz", "emz"], "kind": "monster", "tag": "hoi-ae" },
+          "token": { "tokenName": "Thằng bạn" }
+        }
+      }
+    ]
+  }
+]

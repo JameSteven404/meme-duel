@@ -171,6 +171,9 @@ export interface EffectDef {
   protectGraveFromBanish?: true;
   blockOpponentFieldSpells?: true;
   destructionReplacement?: DestructionReplacement;
+  destructionSubstitute?: DestructionSubstitute;
+  damageStepTrigger?: DamageStepTrigger;
+  mayPreventBattleDamage?: true;
   lockMaterialsOfRecentSummons?: MaterialRestriction;
   lockGraveUntilNextOpponentEnd?: true;
   static?: StaticDef[];
@@ -217,7 +220,7 @@ export interface EventPattern {
   activation?: 'card' | 'effect';
   flipMethod?: 'summon' | 'battle' | 'effect';
   /** Kiểm tra các hành động đã khai báo trong mắt xích đang được đáp. */
-  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true };
+  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true; statChangeOnly?: true };
   /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
   countMatches?: true;
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
@@ -232,6 +235,7 @@ export interface EventPattern {
   direct?: true;
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
   battleOpponent?: Filter;
+  winnerBelowLoser?: 'level' | 'originalAtk';
   /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
   tokenDestroyed?: true;
@@ -259,6 +263,7 @@ export interface Filter {
   anyOf?: Filter[];
   tuner?: boolean;
   token?: boolean;
+  tokenName?: string;
   limitAtLeast?: number;
   /** Lá được trang bị bởi lá mang hiệu ứng. */
   equippedBySource?: boolean;
@@ -276,6 +281,8 @@ export interface Filter {
   atkAboveSource?: true;
   atkBelowSource?: true;
   atkAtMostSource?: true;
+  defBelowAttackerAtk?: true;
+  carrying?: Filter;
   highestAtkIn?: Filter;
   atkAtMostHalfOriginal?: true;
   controlledByEffect?: string;
@@ -285,6 +292,7 @@ export interface Filter {
   owner?: 'self' | 'opponent';
   attackRole?: 'attacker' | 'defender';
   battlePartner?: Filter;
+  battlePartnerAtkAbove?: true;
   advantageAgainstBattlePartner?: true;
   exceptAttackTarget?: true;
   attackedPreviousTurn?: true;
@@ -329,6 +337,7 @@ export type Amount =
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
       chosenAtk?: 'lowest' | 'highest';
+      battleAtkGap?: true;
       per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend' | 'eventAmount' | 'previousEventCards';
       side?: 'self' | 'opponent';
       value: number;
@@ -366,6 +375,17 @@ export interface AttackRule {
   maximum?: number;
   forbidDirect?: true;
 }
+
+export type DamageTiming = 'start' | 'beforeCalc' | 'afterCalc' | 'end';
+export interface DamageStepTrigger {
+  at: DamageTiming;
+  checkAtStart?: true;
+  sourceRole?: 'attacker' | 'defender';
+  sourceMustFight?: true;
+  attacker?: Filter;
+  defender?: Filter;
+}
+export interface DestructionSubstitute { target: Filter; token: Filter }
 
 export interface DestructionReplacement {
   mode: 'prevent' | 'hand' | 'deck' | 'banished' | 'pendulum';
@@ -592,6 +612,8 @@ export interface Condition {
   enteredBattlePhaseThisTurn?: boolean;
   sourceAttackedThisTurn?: boolean;
   inDamageCalculation?: true;
+  inDamageStep?: true;
+  takingBattleDamage?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number; monsters?: true };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];

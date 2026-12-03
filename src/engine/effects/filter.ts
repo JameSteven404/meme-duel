@@ -1,6 +1,6 @@
 import type { ActionDef, CardDef, CardKind, Filter, TargetSpec } from '../../cards/schema';
 import { elementMarkOf, elementOf } from '../elements';
-import { canBanish, currentAtk, hasStatic, originalStat } from '../continuous';
+import { canBanish, currentAtk, currentDef, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { hostOf } from '../overlay';
@@ -100,6 +100,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.notId !== undefined && hasName(s, uid, f.notId)) return false;
   if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
   if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
+  if (f.tokenName && (!c.token || d.name !== f.tokenName)) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
   if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
   if (f.attachedTo) {
@@ -126,6 +127,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
   if (f.atkBelowSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) < currentAtk(s, sourceUid))) return false;
+  if (f.defBelowAttackerAtk && (!s.attack || !s.cards[s.attack.attacker] || currentDef(s, uid) >= currentAtk(s, s.attack.attacker))) return false;
+  if (f.carrying && !Object.values(s.cards).some(equip => equip.equippedTo === uid && matches(s, viewer, equip.uid, f.carrying!, sourceUid))) return false;
   if (f.atkAtMostSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) <= currentAtk(s, sourceUid))) return false;
   if (f.highestAtkIn) {
@@ -175,10 +178,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.attackedPreviousTurn && c.lastAttackTurn !== s.turn - 1) return false;
   if (f.destroyedByBattleThisTurn && c.destroyedByBattleTurn !== s.turn) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
-  if (f.battlePartner || f.advantageAgainstBattlePartner) {
+  if (f.battlePartner || f.advantageAgainstBattlePartner || f.battlePartnerAtkAbove) {
     const a = s.attack;
     const other = a?.attacker === uid ? a.target : a?.target === uid ? a.attacker : null;
     if (other === null || (f.battlePartner && !matches(s, viewer, other, f.battlePartner, sourceUid))
+      || (f.battlePartnerAtkAbove && (!s.cards[other] || currentAtk(s, other) <= currentAtk(s, uid)))
       || (f.advantageAgainstBattlePartner && !pokemonHasAdvantage(s, uid, other))) return false;
   }
   if (f.self && uid !== sourceUid) return false;

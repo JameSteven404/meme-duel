@@ -1,5 +1,6 @@
 import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
+import { willTakeBattleDamage } from '../battle';
 import { effectUseKey } from '../activate';
 import { currentAtk, currentDef } from '../continuous';
 import { lethalDirectAttack } from '../damage';
@@ -15,6 +16,8 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
   if (c.inDamageCalculation && s.damageStep !== 'calc') return false;
+  if (c.inDamageStep && !s.damageStep) return false;
+  if (c.takingBattleDamage && (s.damageStep !== 'beforeCalc' || !willTakeBattleDamage(s, p))) return false;
   if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
   if (c.noAttacksThisTurn && me.battleDeclarations) return false;
   if (c.opponentNoAttacksThisTurn && opp.battleDeclarations) return false;

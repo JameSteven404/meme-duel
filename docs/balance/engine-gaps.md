@@ -589,3 +589,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Thi Online chỉ được miễn phá trong đòn vừa lật. Mafuyu tích đủ 3 Gánh Nặng trước khi phá mình và gọi Synchro niigo. Lá được gọi theo cách này vẫn phải tuân theo điều kiện hồi sinh. Bạn Cùng Phòng bảo vệ hai quái khi trên sân có đúng một quái Sinh Viên khác.
 - Kho hiện có **953/1.186 lá nạp được**, còn 233 lá, gồm 1 lá V1. Bộ test đạt 991 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 832.376 nước đi, 78 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 855 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt Damage Step và thế thân bằng Token
+
+- Nạp 13 lá, gồm Ae mình cứ thế thôi, lá V1 cuối còn thiếu định nghĩa. Người điều khiển có thể chọn một Token Thằng bạn hoặc bỏ qua khi quái Hội AE sắp bị phá. Bài kiểm bao phủ hiệu ứng trong chuỗi, phá do chiến đấu và C4. Luồng phá của hiệu ứng hẹn pha còn cần nối vào cùng lựa chọn thế thân.
+- Thêm mốc bắt đầu, trước tính, sau tính và cuối Damage Step. Một Phát Deagle phá quái thế thủ trước khi tính sát thương. Xô Nước Thả chặn sát thương sắp nhận rồi Đào. Senpai Tax và Nước Mắt MSI so chỉ số của hai quái ngay trước khi lá bị phá đổi vùng.
+- Kho hiện có **966/1.186 lá nạp được**, còn 220 lá mở rộng. Bộ test đạt 1.000 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 840.522 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.

@@ -1,0 +1,602 @@
+[
+  {
+    "id": "khuc-go-mua-ba-le",
+    "name": "Khúc Gỗ Múa Ba Lê",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "level": 5,
+    "atk": 2500,
+    "def": 1800,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "\"Tung Tung Tung Sahur\" + 1 quái Brainrot. Không bị phá bởi chiến đấu. Sau khi tính sát thương, nếu lá này đã tấn công: tung 1 đồng xu. Ngửa: được tấn công thêm 1 lần.",
+    "fusionMaterials": [
+      {
+        "id": "tung-tung-tung-sahur"
+      },
+      {
+        "filter": {
+          "tag": "brainrot"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ]
+      },
+      {
+        "type": "trigger",
+        "damageStepTrigger": {
+          "at": "afterCalc",
+          "sourceRole": "attacker"
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 1
+          },
+          {
+            "type": "gainAttack",
+            "target": {
+              "select": "self"
+            },
+            "amount": 1,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot-phat-deagle",
+    "name": "Một Phát Deagle",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "earth",
+    "race": "Xạ Thủ",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "cs"
+    ],
+    "text": "Khi lá này tấn công một quái thế thủ có DEF thấp hơn ATK lá này: phá quái đó ngay khi bắt đầu Damage Step (\"one deag\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "damageStepTrigger": {
+          "at": "start",
+          "sourceRole": "attacker",
+          "defender": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "opponent",
+            "position": "def",
+            "defBelowAttackerAtk": true
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "battleOpponent"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zoro-ngu-trua",
+    "name": "Zoro Ngủ Trưa",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "wind",
+    "race": "Hải Tặc",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500,
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "zoro"
+    ],
+    "text": "Khi ở thế thủ, lá này không bị phá bởi chiến đấu. Sau Damage Step mà lá này bị tấn công khi đang ở thế thủ: đổi nó sang thế công, và nó +800 ATK tới hết lượt kế tiếp của bạn (\"ai phá giấc ngủ của tao?\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "damageStepTrigger": {
+          "at": "end",
+          "sourceRole": "defender",
+          "defender": {
+            "position": "def"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "atk",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 800,
+            "target": {
+              "select": "self"
+            },
+            "duration": "nextOwnTurn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "giorno-s-theme",
+    "name": "Giorno's Theme",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "jojo"
+    ],
+    "text": "1 lần/lượt: khi quái của đối thủ tấn công quái nguoi-dung đang mang Stand của bạn: phá quái đó ở cuối Damage Step, dù nó có bị phá trong chiến đấu hay không (\"nhạc piano vang lên là xong\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "damageStepTrigger": {
+          "at": "end",
+          "checkAtStart": true,
+          "attacker": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "opponent"
+          },
+          "defender": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "faceUp": true,
+            "tag": "nguoi-dung",
+            "carrying": {
+              "zone": "stz",
+              "faceUp": true,
+              "tag": "stand"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ],
+        "oncePerTurn": true,
+        "from": "stz"
+      }
+    ]
+  },
+  {
+    "id": "senpai-tax",
+    "name": "Senpai Tax",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "vtuber"
+    ],
+    "text": "Khi quái VTuber của bạn phá một quái có số sao cao hơn nó trong chiến đấu: bạn bốc 1 lá, và đối thủ mất 500 LP.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "loseLP",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ],
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "side": "self",
+            "tag": "vtuber"
+          },
+          "winnerBelowLoser": "level"
+        }
+      }
+    ]
+  },
+  {
+    "id": "nuoc-mat-msi-2019",
+    "name": "Nước Mắt MSI 2019",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "streamer"
+    ],
+    "text": "Khi một quái Streamer của bạn phá một quái có ATK gốc cao hơn nó trong chiến đấu: bốc 2 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "side": "self",
+            "tag": "streamer"
+          },
+          "winnerBelowLoser": "originalAtk"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lee-sin-solo-tryndamere",
+    "name": "Lee Sin Solo Tryndamere",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "light",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "tags": [
+      "streamer",
+      "lol"
+    ],
+    "text": "Đang live: khi lá này chiến đấu với quái có ATK cao hơn, lá này +700 ATK chỉ trong Damage Step.",
+    "gemini": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "damageStepTrigger": {
+          "at": "beforeCalc",
+          "sourceMustFight": true
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 700,
+            "target": {
+              "select": "self"
+            },
+            "duration": "attack"
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "side": "self",
+              "faceUp": true,
+              "self": true,
+              "live": true,
+              "battlePartnerAtkAbove": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tu-oi-cuu-anh-ba",
+    "name": "Tú Ơi Cứu Anh Ba",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "streamer"
+    ],
+    "text": "Khi quái Streamer của bạn bị chọn làm mục tiêu tấn công: đòn tấn công này không thể phá quái đó; rồi bật live 1 quái Streamer khác của bạn (\"Tú\" tới cứu).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "target": {
+              "select": "eventCard"
+            },
+            "duration": "attack"
+          },
+          {
+            "type": "setLive",
+            "live": true,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "tag": "streamer",
+                "live": false,
+                "exceptAttackTarget": true
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": {
+            "tag": "streamer"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "god-usopp",
+    "name": "God Usopp",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "one-piece"
+    ],
+    "text": "Khi đối thủ tuyên bố tấn công: nhìn tay bài đối thủ, rồi vô hiệu đòn tấn công đó (\"thấy trước từ bên kia hòn đảo\"). Nếu bạn điều khiển một lá Usopp: đặt 2 Truy nã lên nó (\"tiền truy nã tăng vọt\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              }
+            },
+            "reveal": {
+              "audience": "self"
+            }
+          },
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 2,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "usopp-thuyen-truong-cua-8000-quan"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        }
+      }
+    ]
+  },
+  {
+    "id": "no-michael-no-that-was-so-not-right",
+    "name": "No Michael, No! That Was So Not Right!",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "f1"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng thay đổi ATK/DEF của quái trong Damage Step: vô hiệu và phá lá đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ],
+        "condition": {
+          "inDamageStep": true
+        },
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "changeStat",
+              "swapStats",
+              "setStat"
+            ],
+            "statChangeOnly": true,
+            "from": "effect"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "xo-nuoc-tha",
+    "name": "Xô Nước… THẢ!",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "khoi",
+      "minecraft"
+    ],
+    "text": "Khi bạn sắp nhận sát thương chiến đấu: sát thương đó thành 0, rồi Đào 1 (\"MLG water bucket\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "damageRule": {
+              "mode": "prevent",
+              "kind": "battle"
+            },
+            "duration": "attack"
+          },
+          {
+            "type": "addCounter",
+            "counter": "khoang",
+            "count": 1,
+            "max": 10,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "faceUp": true,
+                "id": "ban-che-tao"
+              }
+            }
+          }
+        ],
+        "condition": {
+          "takingBattleDamage": true
+        },
+        "mayPreventBattleDamage": true
+      }
+    ]
+  },
+  {
+    "id": "nah-i-d-win",
+    "name": "\"Nah, I'd Win\"",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Khi quái của bạn chiến đấu với quái có ATK cao hơn: tới hết Damage Step, quái của bạn +ATK bằng phần chênh lệch cộng thêm 100. Ở End Phase: ATK của quái đó chỉ còn một nửa tới hết lượt kế tiếp của đối thủ (\"thắng… rồi bị chém đôi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": {
+              "per": "targetAtk",
+              "battleAtkGap": true,
+              "value": 1,
+              "offset": 100
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "attack"
+          },
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 0,
+            "scaleStat": {
+              "multiplier": 0.5,
+              "roundDownTo": 1
+            },
+            "target": {
+              "select": "chosen"
+            },
+            "delay": "end",
+            "duration": "nextOpponentTurn"
+          }
+        ],
+        "condition": {
+          "inDamageStep": true
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "side": "self",
+            "faceUp": true,
+            "battlePartnerAtkAbove": true
+          }
+        }
+      }
+    ]
+  }
+]

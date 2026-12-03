@@ -101,6 +101,9 @@ export function resolveChain(s: GameState): GameEvent[] {
     else if (!equipFailed && !sourceLeft) {
       if (eff && r.action === 0 && !r.pick) {
         if (eff.summonLimit) (s.players[link.controller].summonLimits ??= []).push(eff.summonLimit);
+        if (eff.destructionSubstitute) s.players[link.controller].destructionSubstitute = {
+          rule: eff.destructionSubstitute, turn: s.turn, source: link.uid,
+        };
         if (eff.lockGraveUntilNextOpponentEnd) {
           const until = s.turn + (s.turnPlayer === link.controller ? 1 : 2);
           for (const player of s.players) player.graveLockedUntil = Math.max(player.graveLockedUntil ?? -1, until);
