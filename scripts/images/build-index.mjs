@@ -42,7 +42,9 @@ export function buildIndex(dir = DIR) {
   const official = new Set(readdirSync(resolve(dir, '..')).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)));
   let rejected = {};
   try { rejected = JSON.parse(readFileSync(resolve(dir, '..', 'rejected.json'), 'utf8')); } catch { /* chưa có */ }
-  const usable = (e) => (e.candidates ?? []).filter((c) => !(rejected[e.id] ?? []).includes(c.file));
+  const candidateFiles = new Set(readdirSync(dir));
+  const available = (e) => (e.candidates ?? []).filter((c) => candidateFiles.has(c.file));
+  const usable = (e) => available(e).filter((c) => !(rejected[e.id] ?? []).includes(c.file));
   for (const e of sorted) index[e.id] = {
     file: official.has(e.id) ? `../${e.id}.webp` : pick(usable(e)), official: official.has(e.id),
     meme: e.meme ?? null, name: e.name ?? null, code: codeCount.get(e.code) === 1 ? e.code : null,
@@ -51,10 +53,9 @@ export function buildIndex(dir = DIR) {
 
   // c = [file, cờ, lá trùng ảnh]. c/d/f đánh dấu lượt Codex/Downloader/Fill.
   // Ảnh ứng viên đã dọn bằng --clean không còn xuất hiện trong lưới duyệt.
-  const candidateFiles = new Set(readdirSync(dir));
   const firstByUrl = new Map();
   const review = sorted.map((e) => {
-    const candidates = (e.candidates ?? []).filter((c) => candidateFiles.has(c.file));
+    const candidates = available(e);
     return {
       id: e.id, code: e.code ?? '', name: e.name ?? e.id, sys: e.system ?? '', src: e.file ?? '', m: e._m,
       skip: candidates.length ? undefined : (e.skip ?? 'chưa có ảnh'),
