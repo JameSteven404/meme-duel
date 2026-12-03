@@ -34,3 +34,26 @@ test('Brainrot xáo hai nguyên liệu, rồi bốc bài và gây sát thương 
   expect(s.players[1].lp).toBe(7500);
   expect([s.cards[chimp].zone, s.cards[bread].zone].every(zone => zone === 'deck' || zone === 'hand')).toBe(true);
 });
+
+test('Hộp Các-tông giữ mèo đến End Phase, rồi lượt sau vẫn dùng được mèo làm Tuner', () => {
+  let s = scenario({ db: Object.values(CARD_DB), turn: 2, p0: {
+    hand: ['hop-cac-tong'], mmz: [{ id: 'meo-ha', pos: 'def' }, { id: 'meo-lich-su' }],
+    extra: ['meo-xoay-vo-cuc'], deck: ['vo-tri'],
+  }, p1: { deck: ['vo-tri'] } });
+  const [box, cat] = [uid(s, 0, 'hand'), uid(s, 0, 'mmz')];
+  s = finish(pick(act(s, 0, { type: 'activate', uid: box, effectIndex: 0 }), 0, cat));
+  expect(s.cards[cat].zone).toBe('banished');
+  s = finish(act(s, 0, { type: 'nextPhase', to: 'end' }));
+  expect(s.cards[cat]).toMatchObject({ zone: 'mmz', position: 'def' });
+  expect(s.cards[cat].summonedTurn).toBe(2);
+  for (let step = 0; step < 9 && (s.turn !== 4 || s.phase !== 'main1'); step++) {
+    const move = { type: 'nextPhase', ...(s.phase === 'main1' && { to: 'end' as const }) } as const;
+    s = finish(act(s, s.turnPlayer, move));
+  }
+  const synchro = uid(s, 0, 'extra');
+  const summon = { type: 'extraSummon', method: 'synchro', uid: synchro } as const;
+  expect(legalActions(s, 0)).toContainEqual(summon);
+  s = finish(act(s, 0, summon));
+  expect(s.cards[synchro].properlySummoned).toBe(true);
+  expect(s.cards[synchro].summonMaterials).toContain(cat);
+});

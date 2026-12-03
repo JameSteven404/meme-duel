@@ -974,5 +974,609 @@
       ],
       "oncePerTurn": "brainrot"
     }
+  },
+  {
+    "id": "meo-ha",
+    "name": "Mèo \"Hả?\"",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 2,
+    "atk": 600,
+    "def": 400,
+    "tuner": true,
+    "tags": [
+      "meo"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá này, loại bỏ tạm lá này (hiệu ứng mất mục tiêu), rồi triệu hồi đặc biệt 1 quái Mèo từ 4 sao trở xuống từ tay.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "meo",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-xoay-vong-vong",
+    "name": "Mèo Xoay Vòng Vòng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "tags": [
+      "meo"
+    ],
+    "text": "Mỗi Standby Phase của bạn: đổi thế lá này. Khi lá này đổi thế: đối thủ mất 300 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "positionChanged",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 300,
+            "side": "opponent"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-bi-quat",
+    "name": "Mèo Bị Quát",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1300,
+    "tags": [
+      "meo",
+      "ca-khia"
+    ],
+    "text": "Khi lá này bị chọn làm mục tiêu tấn công: gây 500 sát thương cho đối thủ. Lá này cũng là quái Cà Khịa, nên dùng được làm nguyên liệu Dung hợp Cà Khịa. Liên kết Mèo × Cà Khịa.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-lich-su",
+    "name": "Mèo Lịch Sự",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1500,
+    "tags": [
+      "meo"
+    ],
+    "text": "Lật: thêm 1 quái Mèo từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "flip",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "meo"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-chuoi-khoc",
+    "name": "Mèo Chuối Khóc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 2,
+    "atk": 600,
+    "def": 800,
+    "tuner": true,
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi bị phá: đặt 1 counter Mạng lên 1 quái Mèo của bạn.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "meo"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "mang",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-day-ly-khoi-ban",
+    "name": "Mèo Đẩy Ly Khỏi Bàn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "meo"
+    ],
+    "text": "1 lần/lượt, loại bỏ tạm lá này (chi phí): gửi 1 lá Phép/Bẫy ngửa trên sân xuống mộ.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          }
+        ],
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "any",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-chat-long",
+    "name": "Mèo Chất Lỏng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 900,
+    "def": 1600,
+    "tags": [
+      "meo"
+    ],
+    "text": "Nếu bạn không có lá nào trong vùng Phép/Bẫy: triệu hồi đặc biệt lá này từ tay.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "stz",
+              "side": "self"
+            },
+            "min": 0,
+            "max": 0
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-lac-dau-theo-nhac",
+    "name": "Mèo Lắc Đầu Theo Nhạc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "meo"
+    ],
+    "text": "Quái Mèo bạn điều khiển được +200 ATK cho mỗi quái Mèo khác tên trên sân của bạn.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 200,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "meo"
+              },
+              "distinctNames": true
+            },
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "meo"
+            }
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "goi-mai-khong-them-quay-lai",
+    "name": "Gọi Mãi Không Thèm Quay Lại",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "meo",
+      "ai-hoi"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển, vô hiệu hiệu ứng đó, rồi loại bỏ tạm lá này. Liên kết Mèo × Ai Hỏi.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          },
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "hop-cac-tong",
+    "name": "Hộp Các-tông",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "meo"
+    ],
+    "text": "Loại bỏ tạm 1 quái Mèo của bạn.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "meo"
+              }
+            },
+            "returnAt": "endPhase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-nhin-cham-cham",
+    "name": "Mèo Nhìn Chằm Chằm",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi đối thủ triệu hồi 1 quái: loại bỏ quái đó tới Standby Phase kế tiếp của đối thủ.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "summoned",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "eventCard"
+            },
+            "returnAt": "nextStandbyOpponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-chin-mang",
+    "name": "Mèo Chín Mạng",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 8,
+    "atk": 2800,
+    "def": 2400,
+    "tags": [
+      "meo"
+    ],
+    "text": "1 Tuner + 1+ quái không phải Tuner. Khi được triệu hồi Synchro: đặt 9 counter Mạng lên lá này. 1 lần/lượt: nếu lá này sắp bị phá, bỏ 1 counter Mạng trên lá này thay thế.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "mang",
+            "count": 9
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {},
+    "destructionCounter": {
+      "name": "mang",
+      "oncePerTurn": true
+    }
+  },
+  {
+    "id": "meo-xoay-vo-cuc",
+    "name": "Mèo Xoay Vô Cực",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 5,
+    "atk": 1800,
+    "def": 1400,
+    "tags": [
+      "meo"
+    ],
+    "text": "1 Tuner + 1+ quái Mèo. Khởi động (1 lần/lượt, chỉ trong lượt của bạn): loại bỏ tạm lá này và 1 quái đối thủ điều khiển. Quái của đối thủ quay lại ở End Phase theo quy tắc loại bỏ tạm.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          },
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "chosen"
+            },
+            "returnAt": "endPhase"
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "meo"
+      }
+    },
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-den-ve-nha",
+    "name": "Mèo Đen Về Nhà",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "meo"
+    ],
+    "text": "1 Tuner + 1 quái. Khi được triệu hồi Synchro: triệu hồi ngay mọi quái Mèo của bạn đang bị loại bỏ tạm, thay vì chờ tới End Phase.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "returnBanishedNow",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "banished",
+                "kind": "monster",
+                "tag": "meo"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "nonTunerMax": 1
+    },
+    "destructionCounter": {
+      "name": "mang"
+    }
   }
 ]
