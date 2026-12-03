@@ -10,4 +10,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'ngot', name: 'Ngọt', tag: 'ngot', supportTags: ['sinh-vien'] },
   { id: 'f1', name: 'F1', tag: 'f1', supportTags: ['toang'] },
   { id: 'vocaloid', name: 'Vocaloid', tag: 'vocaloid', supportTags: ['lat-keo'] },
+  { id: 'chiikawa', name: 'Chiikawa', tag: 'chiikawa', supportTags: ['meo'] },
 ];

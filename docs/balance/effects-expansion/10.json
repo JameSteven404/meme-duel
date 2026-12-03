@@ -1,0 +1,789 @@
+[
+  {
+    "id": "chiikawa-khoc",
+    "name": "Chiikawa Khóc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 2,
+    "atk": 500,
+    "def": 800,
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Có thể Khóc. Khi được dùng làm nguyên liệu Link mà đang có Dũng Cảm: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def",
+            "requiresPreviousEvent": "attackNegated"
+          },
+          {
+            "type": "addCounter",
+            "counter": "dung-cam",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "link",
+          "minCountersBefore": {
+            "name": "dung-cam",
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nantoka-nare-roi-se-on-thoi",
+    "name": "Nantoka Nare! (Rồi Sẽ Ổn Thôi!)",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000,
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Hachiware. Khi được triệu hồi: nếu bạn điều khiển \"Chiikawa Khóc\", triệu hồi đặc biệt 1 quái Chiikawa từ 2 sao trở xuống từ bộ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "chiikawa-khoc"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "chiikawa",
+                "levelMax": 2
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ura-yaha",
+    "name": "Ura! Yaha!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 3,
+    "atk": 1400,
+    "def": 600,
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Usagi. Khi được triệu hồi: tung 1 xúc xắc. 1–2: phá 1 quái đối thủ. 3–4: bốc 1 lá. 5: phá 1 Phép/Bẫy. 6 (\"Pyaa!\"): phá lá này.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "roll": [
+                3,
+                4
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "any"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                5
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": [
+                6
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "usagi-cuop-do-an",
+    "name": "Usagi Cướp Đồ Ăn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 2,
+    "atk": 1000,
+    "def": 300,
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ thêm lá từ bộ lên tay bằng hiệu ứng, tung 1 xúc xắc. Lẻ: đối thủ bỏ 1 lá ngẫu nhiên trên tay. Chẵn: bạn bỏ 1 lá.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "from": "deck"
+        },
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "discard",
+            "side": "opponent",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            },
+            "condition": {
+              "roll": [
+                1,
+                3,
+                5
+              ]
+            }
+          },
+          {
+            "type": "discard",
+            "side": "self",
+            "count": 1,
+            "condition": {
+              "roll": [
+                2,
+                4,
+                6
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rakko-an-parfait",
+    "name": "Rakko Ăn Parfait",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 6,
+    "atk": 2200,
+    "def": 1600,
+    "tags": [
+      "chiikawa",
+      "do-ngot"
+    ],
+    "text": "Nếu bạn điều khiển quái Link Chiikawa: có thể triệu hồi đặc biệt lá này từ tay. Khi lá này phá quái bằng chiến đấu: thêm 1 lá do-ngot hoặc 1 Phép Chiikawa từ bộ lên tay (\"thưởng parfait sau thảo phạt\"). Liên kết Chiikawa × Vocaloid (qua tag do-ngot).",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "chiikawa",
+              "monsterType": "link"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "do-ngot"
+                  },
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "chiikawa",
+                    "kind": "spell"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shisa-lam-them-o-tiem-ramen",
+    "name": "Shisa Làm Thêm Ở Tiệm Ramen",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "level": 3,
+    "atk": 1000,
+    "def": 1400,
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "1 lần/lượt: bỏ 2 Cỏ; thêm 1 Phép Chiikawa từ bộ lên tay (\"đi làm thêm kiếm tiền\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "co",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "mmz"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "nho-co"
+                  },
+                  {
+                    "monsterType": "link",
+                    "tag": "chiikawa"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "tag": "chiikawa"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cay-chia-sasumata",
+    "name": "Cây Chĩa Sasumata",
+    "kind": "spell",
+    "subtype": "equip",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Chỉ trang bị cho quái Chiikawa: +500 ATK. Nếu quái đó từ 2 sao trở xuống: +900 thay.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "chiikawa"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "equippedBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 400,
+            "filter": {
+              "equippedBySource": true,
+              "levelMax": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ramen-rou-lay-roi",
+    "name": "Ramen Rou Lấy Rồi!!",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Hồi 1000 LP. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": bốc thêm 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "id": "shisa-lam-them-o-tiem-ramen"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chui-vao-chan",
+    "name": "Chui Vào Chăn",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "Chọn tối đa 2 quái Chiikawa của bạn: đổi chúng sang thế thủ; tới hết lượt, chúng không bị phá bởi chiến đấu.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "chiikawa",
+            "notMonsterType": "link"
+          },
+          "count": 2,
+          "min": 1
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-va-hachiware",
+    "name": "Chiikawa Và Hachiware",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bé Nhỏ Dễ Thương",
+    "atk": 1600,
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "chiikawa"
+    ],
+    "text": "\"Chiikawa Khóc\" + \"Nantoka Nare! (Rồi Sẽ Ổn Thôi!)\" hoặc \"Hachiware Ôm Đàn Hát\". Quái Chiikawa lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: đặt 1 Cỏ lên lá này.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "chiikawa",
+            "pointedToBySource": true
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "co",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "distinctNames": true,
+      "include": {
+        "id": "chiikawa-khoc"
+      },
+      "filter": {
+        "anyOf": [
+          {
+            "id": "chiikawa-khoc"
+          },
+          {
+            "id": "nantoka-nare-roi-se-on-thoi"
+          },
+          {
+            "id": "hachiware-om-dan-hat"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "hang-nha-hachiware",
+    "name": "Hang Nhà Hachiware",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Quái Chiikawa ở thế thủ +500 DEF. 1 lần/lượt: hồi 500 LP (\"ăn kem đêm trong hang\").",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "def",
+            "amount": 500,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "chiikawa",
+              "position": "def"
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "furuhonya",
+    "name": "Furuhonya",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1300,
+    "def": 1500,
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Chủ hiệu sách cũ. 1 lần/lượt: xáo 1 lá từ mộ của bạn vào bộ; bốc 1 lá (\"đổi sách cũ\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiem-banh-chiikawa",
+    "name": "Tiệm Bánh Chiikawa",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap",
+      "do-ngot"
+    ],
+    "text": "Thêm 1 lá do-ngot hoặc 1 quái Chiikawa từ bộ lên tay. Nếu bạn điều khiển \"Shisa Làm Thêm Ở Tiệm Ramen\": hồi 500 LP. Liên kết Chiikawa × Vocaloid (qua do-ngot).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "do-ngot"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "kind": "monster",
+                    "tag": "chiikawa"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "id": "shisa-lam-them-o-tiem-ramen"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kurimanju-va-coc-bia",
+    "name": "Kurimanju Và Cốc Bia",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển \"Kurimanju 'Puhaa!'\". Hồi 1000 LP. Nếu sau đó LP bạn cao hơn đối thủ: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "kurimanju-puhaa"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "lpHigherThanOpponent": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
