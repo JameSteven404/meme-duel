@@ -18,6 +18,8 @@ export interface CardDef {
   subtype?: SpellSub | TrapSub;
   monsterType?: MonsterType;
   tuner?: boolean;
+  /** Chỉ được tính là Tuner khi quái Synchro sắp gọi khớp bộ lọc. */
+  tunerFor?: Filter;
   pendulum?: boolean;
   attribute?: string;
   race?: string;
@@ -114,6 +116,7 @@ export interface EventPattern {
   counter?: string;
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
+  host?: Filter;
   from?: Zone | Zone[];
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
   targets?: Filter;
@@ -149,11 +152,12 @@ export interface Filter {
   pendulum?: boolean;
   linkRatingMin?: number;
   pointedToBySource?: boolean;
-  /** 'effect' khớp mọi quái có effects.length > 0; các giá trị khác so khớp đúng monsterType. */
+  /** 'effect' khớp quái có hiệu ứng hoặc có quy tắc Tuner riêng; các giá trị khác so khớp đúng monsterType. */
   monsterType?: MonsterType;
   notMonsterType?: MonsterType;
   /** Được Triệu hồi Pendulum trong lượt này. */
   pendulumSummonedThisTurn?: boolean;
+  summonedThisTurn?: true;
   ritualSummonedThisTurn?: boolean;
 }
 
@@ -173,7 +177,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -204,11 +208,11 @@ export type ActionDef = {
   chooseOnResolve?: true;
   chooser?: 'self' | 'opponent';
   stat?: 'atk' | 'def';
-  /** changeStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
+  /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
   duration?: 'turn' | 'battle' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
-  token?: { name: string; level: number; atk: number; def: number };
+  token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[] };
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -232,10 +236,15 @@ export type ActionDef = {
 
 export interface Condition {
   lpLowerThanOpponent?: boolean;
+  lpAtLeastOpponent?: true;
+  lpAtMost?: number;
   lpAtMostHalfOpponent?: boolean;
   lpDiffAtLeast?: number;
   control?: { filter: Filter; min: number; max?: number };
   controlNone?: Filter;
+  allOf?: Condition[];
+  anyOf?: Condition[];
+  countersSpent?: { name: string; min?: number; max?: number };
   overlayAtLeast?: number;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
@@ -252,6 +261,7 @@ export interface Condition {
 
 export type StaticDef =
   | 'taunt' | 'cannotBeTargetedByOpponent' | 'unaffectedByTraps' | 'unaffectedByOpponent'
+  | 'cannotActivateEffects'
   | 'unaffectedByOtherMonsters' | 'cannotBeDestroyedByBattle' | 'cannotBeDestroyedByBattleOncePerTurn'
   | 'piercing' | 'noBattleDamageInDef' | 'oppCannotActivateFromGY' | 'cannotAttack' | 'cannotBeDestroyedByEffect'
   /** Thay được 1 nguyên liệu Dung hợp có `id` cụ thể; không thay nguyên liệu dạng `filter`. */

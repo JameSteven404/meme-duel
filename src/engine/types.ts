@@ -6,7 +6,7 @@ export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
 export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
 export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
 
-export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base'; untilTurn: number | null; source: number; untilBattle?: true }
+export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base' | 'baseSet'; untilTurn: number | null; source: number; untilBattle?: true }
 
 export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
@@ -37,6 +37,7 @@ export interface PlayerState {
   lp: number; deck: number[]; hand: number[]; mmz: (number | null)[]; stz: (number | null)[]; field: number | null;
   gy: number[]; banished: number[]; extra: number[]; normalSummonUsed: boolean; activationsThisTurn: number;
   specialSummonsThisTurn: number; usedOnce: string[];
+  countersSpent?: Record<string, number>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }

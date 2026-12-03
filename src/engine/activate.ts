@@ -1,6 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
+import { hasStatic } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
@@ -38,6 +39,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.counter && w.counter !== e.counter) return false;
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
+  if (w.host && (e.host === undefined || !matches(s, p, e.host, w.host, uid))) return false;
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
   if (w.targets) {
     const link = s.chain.at(-1);
@@ -156,7 +158,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     // from: vùng lá phải đang ở (vd hand trap); không khai báo thì chỉ dùng trên sân.
     const from: Zone[] = eff.from === undefined ? ['mmz', 'emz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
     if (!from.includes(c.zone)) return false;
-    if ((c.zone === 'mmz' || c.zone === 'emz') && (!c.faceUp || isNegated(s, uid))) return false;
+    if ((c.zone === 'mmz' || c.zone === 'emz') && (!c.faceUp || isNegated(s, uid) || hasStatic(s, uid, 'cannotActivateEffects'))) return false;
   } else if (eff.type === 'ignition' || eff.type === 'quick') {
     if ((c.zone !== 'field' && c.zone !== 'stz') || !c.faceUp || isNegated(s, uid)) return false;
   } else {
@@ -177,7 +179,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (eff.when && !event) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   // shortcut: chỉ kiểm tra cost payLP số cố định; cost khác (bỏ bài...) chưa kiểm tra đủ điều kiện trả.
-  if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp)) return false;
+  if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && a.amount > s.players[p].lp
+    && evalCondition(s, p, a.condition, uid))) return false;
   if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
   return modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
 }

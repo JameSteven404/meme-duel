@@ -28,13 +28,14 @@ const ACTIONS: Record<ActionType, 1> = {
 };
 const STATICS: Record<StaticDef, 1> = {
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
+  cannotActivateEffects: 1,
   cannotBeDestroyedByBattle: 1, cannotBeDestroyedByBattleOncePerTurn: 1, piercing: 1, noBattleDamageInDef: 1,
   oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
   extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1, cannotBeAttackTarget: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -59,6 +60,10 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     if (c[k] !== undefined && typeof c[k] !== 'string') err(k, 'phải là chuỗi');
   for (const k of ['tuner', 'pendulum'] as const)
     if (c[k] !== undefined && typeof c[k] !== 'boolean') err(k, 'phải là boolean');
+  if (c.tunerFor !== undefined) {
+    if (c.kind !== 'monster') err('tunerFor', 'chỉ quái mới có');
+    else checkFilter(c.tunerFor, 'tunerFor', err);
+  }
 
   if (c.kind === 'monster') {
     if (!inSet(MONSTER_TYPES, c.monsterType)) err('monsterType', 'quái phải có monsterType hợp lệ');
@@ -221,6 +226,7 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.counter !== undefined && (w.event !== 'counterPlaced' || !isCounter(w.counter))) err(`${p}.when.counter`, 'cần tên counter cho counterPlaced');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
+      if (w.host !== undefined) checkFilter(w.host, `${p}.when.host`, err);
       if (w.targets !== undefined) checkFilter(w.targets, `${p}.when.targets`, err);
       if (w.from !== undefined && !(Array.isArray(w.from) ? w.from : [w.from]).every(z => inSet(ZONES, z)))
         err(`${p}.when.from`, 'vùng lạ');
@@ -264,7 +270,8 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.to !== undefined && !inSet(ZONES, x.to)) err(`${q}.to`, 'vùng lạ');
     if (x.target !== undefined) checkTarget(x.target, `${q}.target`, err);
     if (x.stat !== undefined && x.stat !== 'atk' && x.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
-    if (x.base !== undefined && (x.base !== true || x.type !== 'changeStat')) err(`${q}.base`, 'chỉ nhận true cho changeStat');
+    if (x.base !== undefined && (x.base !== true || (x.type !== 'changeStat' && x.type !== 'setStat')))
+      err(`${q}.base`, 'chỉ nhận true cho changeStat hoặc setStat');
     if (x.damageOnDestroy !== undefined && (x.type !== 'destroy' || typeof x.damageOnDestroy !== 'number'
       || !Number.isFinite(x.damageOnDestroy) || x.damageOnDestroy < 0))
       err(`${q}.damageOnDestroy`, 'cần hệ số không âm cho destroy');
@@ -318,6 +325,10 @@ function checkActions(list: unknown, p: string, err: Err) {
       const t = x.token;
       if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))
         err(`${q}.token`, 'cần name, level, atk, def');
+      else {
+        if (t.tuner !== undefined && typeof t.tuner !== 'boolean') err(`${q}.token.tuner`, 'phải là boolean');
+        if (t.tags !== undefined && (!Array.isArray(t.tags) || !t.tags.every(v => typeof v === 'string'))) err(`${q}.token.tags`, 'phải là mảng chuỗi');
+      }
     }
   });
 }
@@ -366,11 +377,26 @@ function checkFilter(f: unknown, p: string, err: Err) {
   if (f.monsterType !== undefined && !inSet(MONSTER_TYPES, f.monsterType)) err(`${p}.monsterType`, 'không hợp lệ');
   if (f.notMonsterType !== undefined && !inSet(MONSTER_TYPES, f.notMonsterType)) err(`${p}.notMonsterType`, 'không hợp lệ');
   if (f.atkAboveSource !== undefined && f.atkAboveSource !== true) err(`${p}.atkAboveSource`, 'phải là true');
+  if (f.summonedThisTurn !== undefined && f.summonedThisTurn !== true) err(`${p}.summonedThisTurn`, 'phải là true');
   if (f.rank !== undefined && (!isStat(f.rank) || (f.rank as number) < 1 || (f.rank as number) > 13)) err(`${p}.rank`, 'phải là hạng 1–13');
 }
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
+  if (c.lpAtLeastOpponent !== undefined && c.lpAtLeastOpponent !== true) err(`${p}.lpAtLeastOpponent`, 'phải là true');
+  if (c.lpAtMost !== undefined && !isStat(c.lpAtMost)) err(`${p}.lpAtMost`, 'phải là số nguyên ≥ 0');
+  for (const k of ['allOf', 'anyOf'] as const) {
+    const parts = c[k];
+    if (parts === undefined) continue;
+    if (!Array.isArray(parts) || !parts.length) err(`${p}.${k}`, 'cần danh sách điều kiện');
+    else parts.forEach((part, i) => checkCondition(part, `${p}.${k}[${i}]`, err));
+  }
+  if (c.countersSpent !== undefined) {
+    const x = c.countersSpent;
+    if (!isObj(x) || !isCounter(x.name)
+      || (x.min !== undefined && !isStat(x.min)) || (x.max !== undefined && !isStat(x.max)))
+      err(`${p}.countersSpent`, 'cần tên counter và số lượng hợp lệ');
+  }
   if (c.controlNone !== undefined) checkFilter(c.controlNone, `${p}.controlNone`, err);
   if (c.overlayAtLeast !== undefined && !isStat(c.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
   for (const k of ['control', 'gyCount'] as const) {

@@ -1,5 +1,6 @@
 import { activationEvent, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
+import { hasStatic } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated } from './effects/filter';
@@ -27,7 +28,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
         if (!hit) return;
-        if (ON_FIELD.includes(c.zone) && isNegated(s, c.uid)) return; // lá trên sân bị vô hiệu thì không kích hoạt, kể cả event của chính nó
+        if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
         if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         if (s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return; // một lần cho mỗi bước
         const optional = eff.type === 'trigger' && !!eff.optional;
@@ -43,7 +44,8 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
 
 /** Trigger còn kích hoạt được không: lá còn, chưa dùng oncePerTurn, condition đúng, đủ mục tiêu. */
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
-  if (!s.cards[t.uid]) return false;
+  const c = s.cards[t.uid];
+  if (!c || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   return !(eff.oncePerTurn && s.players[t.controller].usedOnce.includes(effectUseKey(s, t.uid, t.effectIndex, eff)))

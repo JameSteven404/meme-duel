@@ -236,7 +236,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'summonToken': {
       if (!a.token) break;
       const t = a.token;
-      const def: CardDef = { id: 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def, tags: [], effects: [] };
+      const def: CardDef = { id: 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def,
+        tuner: t.tuner, tags: [...(t.tags ?? [])], effects: [] };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
         for (let k = 0; k < (a.count ?? 1) && openMmz(s, p).length; k++) {
@@ -267,8 +268,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'changeStat':
     case 'setStat': {
       const v = amount();
+      const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       for (const u of onField)
-        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode: a.type === 'setStat' ? 'set' : a.base ? 'base' : 'add',
+        s.cards[u].mods.push({ stat: a.stat ?? 'atk', value: v, mode,
           untilTurn: a.duration === 'turn' || a.duration === 'battle' ? s.turn : null, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }) });
       break;

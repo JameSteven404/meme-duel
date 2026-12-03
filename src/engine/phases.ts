@@ -53,7 +53,10 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
 function startTurn(s: GameState): GameEvent[] {
   s.turn++;
   s.turnPlayer = s.turnPlayer === 0 ? 1 : 0;
-  for (const pl of s.players) Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [], pendulumSummonsThisTurn: 0 });
+  for (const pl of s.players) {
+    Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [], pendulumSummonsThisTurn: 0 });
+    delete pl.countersSpent;
+  }
   const events: GameEvent[] = [];
   for (const c of Object.values(s.cards)) {
     c.attacksThisTurn = 0;

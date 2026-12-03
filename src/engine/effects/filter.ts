@@ -50,11 +50,13 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (!cell || sourceUid === undefined || !s.cards[sourceUid]
       || !pointedCells(s, sourceUid).some(p => p.row === cell.row && p.col === cell.col)) return false;
   }
-  if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect' ? d.effects.length > 0 : d.monsterType === f.monsterType)))
+  if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
+    ? d.effects.length > 0 || d.tunerFor : d.monsterType === f.monsterType)))
     return false;
   if (f.notMonsterType !== undefined && d.monsterType === f.notMonsterType) return false;
   if (f.faceUp !== undefined && c.faceUp !== f.faceUp) return false;
   if (f.pendulumSummonedThisTurn !== undefined && (c.pendulumSummonedTurn === s.turn) !== f.pendulumSummonedThisTurn) return false;
+  if (f.summonedThisTurn && c.summonedTurn !== s.turn) return false;
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.self && uid !== sourceUid) return false;

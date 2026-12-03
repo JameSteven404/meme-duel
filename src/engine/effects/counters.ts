@@ -32,6 +32,11 @@ export function removeCounters(s: GameState, p: PlayerId, source: number, action
   const cards = counterHolders(s, p, source, action.target);
   let remaining = action.count ?? 1;
   if (counterTotal(cards, action.counter) < remaining) return;
+  if (action.counter) {
+    const spent = (s.players[p].countersSpent ??= {});
+    const old = Object.hasOwn(spent, action.counter) ? spent[action.counter] : 0;
+    spent[action.counter] = old + remaining;
+  }
   for (const c of cards) {
     const before = countersOn(c, action.counter);
     const paid = Math.min(remaining, before);

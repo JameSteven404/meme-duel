@@ -25,8 +25,12 @@ export function synchroOptions(s: GameState, p: PlayerId): { monster: number; ma
     if (def.monsterType !== 'synchro' || !def.level) return [];
     const sm = def.synchroMaterials ?? {};
     const min = sm.nonTunerMin ?? 1, max = sm.nonTunerMax ?? Infinity;
-    const tuners = pool.filter(u => defOf(s, u).tuner && matches(s, p, u, sm.tuner ?? {}));
-    const others = pool.filter(u => !defOf(s, u).tuner && matches(s, p, u, sm.nonTuner ?? {}));
+    const isTuner = (u: number) => {
+      const def = defOf(s, u);
+      return def.tuner || (def.tunerFor && matches(s, p, monster, def.tunerFor, u));
+    };
+    const tuners = pool.filter(u => isTuner(u) && matches(s, p, u, sm.tuner ?? {}));
+    const others = pool.filter(u => !isTuner(u) && matches(s, p, u, sm.nonTuner ?? {}));
     const materialSets: number[][] = [];
     for (const t of tuners) {
       const go = (start: number, cur: number[], sum: number) => {

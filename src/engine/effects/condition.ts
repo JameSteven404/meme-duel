@@ -11,6 +11,8 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
   if (c.lpLowerThanOpponent && !(me.lp < opp.lp)) return false;
+  if (c.lpAtLeastOpponent && me.lp < opp.lp) return false;
+  if (c.lpAtMost !== undefined && me.lp > c.lpAtMost) return false;
   if (c.lpAtMostHalfOpponent && !(me.lp * 2 <= opp.lp)) return false;
   if (c.lpDiffAtLeast !== undefined && Math.abs(me.lp - opp.lp) < c.lpDiffAtLeast) return false;
   if (c.control) {
@@ -18,6 +20,14 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if (n < c.control.min || n > (c.control.max ?? Infinity)) return false;
   }
   if (c.controlNone && count(s, p, c.controlNone, sourceUid) !== 0) return false;
+  if (c.allOf && !c.allOf.every(part => evalCondition(s, p, part, sourceUid, roll))) return false;
+  if (c.anyOf && !c.anyOf.some(part => evalCondition(s, p, part, sourceUid, roll))) return false;
+  if (c.countersSpent) {
+    const { name, min, max } = c.countersSpent;
+    const spent = me.countersSpent;
+    const total = spent && Object.hasOwn(spent, name) ? spent[name] : 0;
+    if (total < (min ?? 0) || total > (max ?? Infinity)) return false;
+  }
   if (c.overlayAtLeast !== undefined && (s.cards[sourceUid]?.overlay.length ?? 0) < c.overlayAtLeast) return false;
   if (c.gyCount && count(s, p, { zone: 'gy', ...c.gyCount.filter }, sourceUid) < c.gyCount.min) return false;
   if (c.handHasAll && !c.handHasAll.every(id => me.hand.some(u => s.cards[u].defId === id))) return false;
