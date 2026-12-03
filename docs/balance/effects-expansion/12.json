@@ -1,0 +1,522 @@
+[
+  {
+    "id": "gau-truc-mat-nguoi",
+    "name": "Gấu Trúc Mặt Người 熊猫头",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "level": 4,
+    "atk": 1300,
+    "def": 1000,
+    "pendulum": true,
+    "pendulumScale": 2,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "khi được Pendulum Summon: thêm 1 Phép/Bẫy Đấu Đồ từ bộ lên tay.",
+    "pendulumText": "(Nhanh, 1 lần/lượt): khi đối thủ kích hoạt Phép/Bẫy: gửi 1 quái Pendulum Đấu Đồ từ tay vào Extra Deck ngửa, rồi bốc 1 lá (\"lưu ảnh vào máy\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "tag": "dau-do",
+                "anyOf": [
+                  {
+                    "kind": "spell"
+                  },
+                  {
+                    "kind": "trap"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": "card",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "card": {
+            "anyOf": [
+              {
+                "kind": "spell"
+              },
+              {
+                "kind": "trap"
+              }
+            ]
+          },
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "placeFaceUpExtra",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "dau-do",
+                "pendulum": true
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "movedToExtraFaceUp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kim-quan-truong-cuoi-ha-ha",
+    "name": "Kim Quán Trường Cười Ha Hả 金馆长",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "level": 3,
+    "atk": 1000,
+    "def": 600,
+    "pendulum": true,
+    "pendulumScale": 7,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "(1 lần/lượt theo tên): khi được triệu hồi: gửi 1 quái Pendulum Đấu Đồ từ bộ vào Extra Deck ngửa (\"chế thêm ảnh\").",
+    "pendulumText": "quái Đấu Đồ của bạn không bị phá bởi chiến đấu ở lượt chúng được Pendulum Summon.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "placeFaceUpExtra",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "dau-do",
+                "pendulum": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "dau-do",
+            "pendulumSummonedThisTurn": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "toi-la-ai-toi-dang-o-dau-toi-dang-lam-gi",
+    "name": "Tôi Là Ai? Tôi Đang Ở Đâu? Tôi Đang Làm Gì? 我是谁我在哪我要干什么",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "level": 2,
+    "atk": 300,
+    "def": 300,
+    "pendulum": true,
+    "pendulumScale": 1,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "khi được triệu hồi: đổi 1 quái ngửa của đối thủ sang thế thủ.",
+    "pendulumText": "(Nhanh, 1 lần/lượt): khi đối thủ kích hoạt hiệu ứng của quái: quái đó không thể tấn công tới hết lượt (\"ngơ ngác\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notMonsterType": "link"
+              }
+            },
+            "chooseOnResolve": true,
+            "position": "def"
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent",
+          "card": {
+            "zone": "mmz"
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chainLink"
+            },
+            "static": "cannotAttack",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nam-thang",
+    "name": "Nằm Thẳng 躺平",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "level": 3,
+    "atk": 0,
+    "def": 2100,
+    "pendulum": true,
+    "pendulumScale": 3,
+    "tags": [
+      "dau-do"
+    ],
+    "text": "lá này không bị phá bởi chiến đấu khi ở thế thủ, và không thể đổi sang thế công.",
+    "pendulumText": "quái thế thủ của bạn +300 DEF.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "dau-do",
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotChangePosition"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "dau-do",
+              "self": true,
+              "position": "def"
+            },
+            "min": 1
+          }
+        }
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "def",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "position": "def"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kho-bieu-cam",
+    "name": "Kho Biểu Cảm 表情包",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "atk": 1500,
+    "linkRating": 2,
+    "linkArrows": [
+      "left",
+      "right"
+    ],
+    "tags": [
+      "dau-do"
+    ],
+    "text": "2 quái Pendulum. Quái Đấu Đồ ở ô lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ. 1 lần/lượt: thêm 1 quái Pendulum Đấu Đồ ngửa từ Extra Deck lên tay. (Theo Master Rule 2020, quái Pendulum từ Extra Deck chỉ vào ô Link trỏ tới, nên lá này mở đường Pendulum Summon.)",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "dau-do",
+            "pointedToBySource": true
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "extra",
+                "kind": "monster",
+                "tag": "dau-do",
+                "pendulum": true,
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "pendulum": true
+      }
+    }
+  },
+  {
+    "id": "an-thit-duong-tang-truong-sinh-bat-lao",
+    "name": "Ăn Thịt Đường Tăng Trường Sinh Bất Lão",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Hồi 1500 LP. Nếu trong mộ bạn có \"Thí Chủ Né Ra\" hoặc \"Thôi, Cho Bần Tăng Xin\": bốc thêm 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1500,
+            "side": "self"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "control": {
+                "filter": {
+                  "anyOf": [
+                    {
+                      "side": "self",
+                      "zone": "gy",
+                      "id": "thi-chu-ne-ra"
+                    },
+                    {
+                      "side": "self",
+                      "zone": "gy",
+                      "id": "thoi-cho-ban-tang-xin"
+                    }
+                  ]
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "buong-xuoi",
+    "name": "Buông Xuôi 摆烂",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 3,
+    "atk": 1000,
+    "def": 800,
+    "pendulum": true,
+    "pendulumScale": 1,
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "khi bị phá: mỗi người chơi bỏ 1 lá (\"đã nát thì cho nát luôn\").",
+    "pendulumText": "nếu LP bạn thấp hơn đối thủ, quái Đấu Đồ thế thủ của bạn không bị phá bởi hiệu ứng.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "side": "both",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "dau-do",
+            "position": "def"
+          }
+        },
+        "condition": {
+          "lpLowerThanOpponent": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "sat-thu-kem-que",
+    "name": "Sát Thủ Kem Que 雪糕刺客",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1700,
+    "def": 500,
+    "pendulum": true,
+    "pendulumScale": 7,
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "khi lá này bị phá bởi chiến đấu: đối thủ mất 1000 LP (\"ra quầy tính tiền mới biết giá\").",
+    "pendulumText": "(1 lần/lượt): khi đối thủ hồi LP: họ mất 300 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "payLP",
+            "side": "opponent",
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "payLP",
+            "side": "opponent",
+            "amount": 300
+          }
+        ]
+      }
+    ]
+  }
+]
