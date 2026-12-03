@@ -1,4 +1,4 @@
-import type { CardDef, Element, ElementReaction, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
+import type { CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -30,6 +30,8 @@ export interface CardInst {
   contactMaterialTurn?: number;
   lastAttackTurn?: number;
   nameAlias?: { id: string; untilTurn: number | null };
+  c4LockedTurn?: number;
+  activatedTurn?: number;
   revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
@@ -39,7 +41,7 @@ export interface CardInst {
   /** takeControl tạm thời: trả quyền điều khiển cho `to` khi sang lượt sau `turn`. */
   controlUntil: { turn: number; to: PlayerId } | null;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
-  grants?: { k: StaticDef; untilTurn: number | null }[];
+  grants?: { k: StaticDef; untilTurn: number | null; sourceFilter?: Filter }[];
   /** Luật Nomi: Fusion/Ritual/Synchro/Xyz đã từng được triệu hồi đúng cách. Giữ khi vào mộ/bị loại bỏ; reset khi về Extra Deck, tay hoặc bộ bài. */
   properlySummoned: boolean;
   /** Nguyên liệu Xyz nằm dưới lá này (các lá ở zone 'overlay'), theo thứ tự gắn. */
@@ -67,6 +69,7 @@ export interface PlayerState {
   battleKills?: Record<string, number>;
   doubleBattleDamageTurn?: number;
   scrollLockedTurn?: number;
+  c4DefusedTurn?: number;
   burningEnds?: number[];
   playerCounters?: Record<string, { count: number; endLpPerCounter?: number }>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
@@ -84,6 +87,7 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
   cards?: number[];
   activation?: 'card' | 'effect';
+  flipMethod?: 'summon' | 'battle' | 'effect';
   reason?: 'material' | 'cost' | 'effect' | 'battle';
   /** usedAsMaterial: kiểu triệu hồi lá này làm nguyên liệu; host = quái được triệu hồi (detached: quái Xyz bị tháo). */
   materialFor?: MaterialFor; host?: number;

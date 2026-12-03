@@ -27,23 +27,28 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const self = e.card === c.uid;
         const repeat = e.type === 'repeatSummonEffects' && self;
         const event = repeat ? { ...e, type: 'summoned' as const } : e;
-        const hit = eff.type === 'flip' ? e.type === 'flipped' && self
+        const hit = eff.type === 'flip' ? e.type === 'flipped' && self && (!eff.when || eventMatches(s, c.controller, c.uid, eff.when, e))
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, event);
         if (!hit || attackBlocksResponse(s, c.controller)) return;
+        if (!c.faceUp && self && (e.type === 'summoned' || e.type === 'specialSummoned')) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
         if (eff.from !== undefined) {
           const zones = Array.isArray(eff.from) ? eff.from : [eff.from];
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
-        if (!['trapResolved', 'deckScrolled', 'scrolledTo'].includes(e.type)
-          && s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return;
+        const existing = s.pendingTriggers.find(t => t.uid === c.uid && t.effectIndex === k);
+        if (existing && eff.when?.countMatches) {
+          existing.eventAmount = (existing.eventAmount ?? 1) + 1;
+          return;
+        }
+        if (existing && !['trapResolved', 'deckScrolled', 'scrolledTo'].includes(e.type)) return;
         const optional = repeat || (eff.type === 'trigger' && !!eff.optional);
         if (optional && !repeat && eff.timing !== 'if' && i < lastEventIndex) {
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
           return;
         }
         s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: cardsInEvent(e),
-          eventHost: e.host, eventAmount: e.amount });
+          eventHost: e.host, eventAmount: eff.when?.countMatches ? 1 : e.amount });
       });
     }
   });

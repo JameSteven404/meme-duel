@@ -166,6 +166,7 @@ export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: 
 
 /** Quái ở mộ hoặc bị loại bỏ vẫn phải từng được triệu hồi đúng cách. */
 export function canSummonByEffect(s: GameState, uid: number, a: ActionDef): boolean {
+  if (a.summonSet && defOf(s, uid).monsterType === 'link') return false;
   return !nomiLocked(s, uid) || (!!a.ignoreSummoningConditions && ['hand', 'deck', 'extra'].includes(s.cards[uid].zone));
 }
 

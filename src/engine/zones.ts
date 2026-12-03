@@ -129,6 +129,8 @@ export function moveCard(
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
     });
     delete c.namedCounters;
+    delete c.c4LockedTurn;
+    delete c.activatedTurn;
     delete c.gainedTags;
     delete c.controlledByEffect;
     delete c.controlEffectPlayer;

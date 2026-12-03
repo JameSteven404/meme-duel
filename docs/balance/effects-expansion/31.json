@@ -1084,5 +1084,84 @@
         }
       }
     ]
+  },
+  {
+    "id": "ninja-defuse",
+    "name": "Ninja Defuse",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "cs",
+      "500bro"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng đặt hoặc bỏ C4: vô hiệu hiệu ứng đó, rồi bỏ toàn bộ C4 trên sân đối thủ. Nếu trên sân không có C4: khi quái đối thủ tuyên bố tấn công trực tiếp, có thể vô hiệu đòn đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "addCounter",
+              "removeCounter",
+              "clearCounters"
+            ],
+            "counter": "c4"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "clearCounters",
+            "counter": "c4",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent",
+          "direct": true
+        },
+        "condition": {
+          "controlNone": {
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ],
+            "counters": {
+              "name": "c4",
+              "min": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          }
+        ]
+      }
+    ]
   }
 ]

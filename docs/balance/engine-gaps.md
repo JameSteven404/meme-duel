@@ -478,4 +478,37 @@ Lá được chọn để dùng hiệu ứng ở lại trên đỉnh bộ nếu 
 | CE1-VT2 Peanuts Peanuts | Cần thay đúng lượng sát thương khi giải quyết chain bằng hồi LP mà vẫn giữ các vế còn lại. |
 | CE1-VT-E1 Evil Neuro | Cần mở đúng lượt dùng thứ hai cho Filtered. của Neuro-sama, lá gốc còn chờ ở expansion-17. |
 
+## Task 23 · Kiểm kê lúc bắt đầu
+
+Hai lượt 13a và 13b để lại 557 mã lá trong bảng chờ. Bảng dưới đếm mỗi mã một lần theo nhóm cơ chế chính trong ghi chú. Một lá có thể còn phụ thuộc vào cơ chế của nhóm khác. Các mục dành cho hai hệ tạm ẩn được xử lý sau cùng.
+
+| Nhóm cơ chế | Mã chờ ban đầu |
+|---|---:|
+| Vật liệu, Token, triệu hồi và trang bị | 144 |
+| Chiến đấu, chỉ số và bảo vệ | 118 |
+| Sự kiện, hẹn giờ và thay thế | 75 |
+| Lựa chọn, thông tin ẩn và thao tác bộ bài | 70 |
+| Quyền kích hoạt và giới hạn triệu hồi | 50 |
+| Tổng Tài, ACN | 42 |
+| C4, quái úp và Dung hợp 500BRO | 33 |
+| Dấu, counter và tài nguyên theo lá | 25 |
+| **Tổng** | **557** |
+
+Đối chiếu ID trong kho bài với `CARD_DB` tại `8ed1731` ghi nhận **709/1.289 lá đang hiện có định nghĩa chạy**. Trong 580 lá đang hiện còn thiếu, 61 lá thuộc bộ gốc. Bảng chờ 557 mã ở trên chỉ tính dữ liệu mở rộng, gồm cả hai hệ đang ẩn. Dùng ID của kho đang hiện để kiểm tra mốc 100%.
+
+### Đợt C4 và quái úp 500BRO
+
+| Hệ | Thêm định nghĩa | Mã xử lý | Còn chờ trong file |
+|---|---:|---|---:|
+| 500BRO (`14`) | 21 | 5B1–7, 5B10–16, 5B18, 5B20, 5B26, 5B-E1–E4 | 8 |
+| CS (`31`) | 1 | CS18 Ninja Defuse | 5 |
+
+- C4 có thể nằm trên cả lá úp và Token. Mốc 3 C4 phá lá ngay trong lần xử lý đang diễn ra. Sự kiện phá ghi số counter trước khi lá rời sân để Studio 500Bros và Người Mìn Phát Nổ nhận đúng sự kiện.
+- Gỡ C4 dùng thao tác **Kích hoạt** trên lá đang mang C4 ở Pha Chính. Thao tác luật trả 500 LP và bỏ toàn bộ C4 trên lá đó. Cài Bom có một lựa chọn khóa thao tác này trong lượt.
+- **Rush B Không Dừng** nhận riêng sự kiện Triệu hồi Lật. **Giữ Site** đưa quái vào thế thủ úp rồi chuyển đòn đang đánh sang quái đó. [Luật về Triệu hồi Lật và Triệu hồi Đặc biệt](https://www.yugioh-card.com/ygo_cms/ygo/all/uploads/Rulebook_v9_en.pdf#page=25)
+- **Ninja Defuse** chặn ngay mắt xích khai báo đặt hoặc bỏ C4. Viết lại thời điểm phản hồi để có thể vô hiệu trước khi C4 được đặt.
+- Tám lá 500BRO đang hiện còn cần cơ chế riêng. 5B17 đếm Token thực sự bị phá và nhận đúng Gà Chiên sau khi Token biến mất. 5B19 đổi người nhận hồi LP trong mắt xích. 5B21 chiến đấu bằng hiệu ứng. 5B22 hẹn hồi sinh úp. 5B23 cần quy tắc cho Token. 5B27 cần cho một người xem lá úp. 5B-E5 cần thêm nguyên liệu Dung hợp ngoài số tối thiểu. 5B-E6 giới hạn từng lựa chọn một lần mỗi ván. Hai mã 5B24 và 5B29 nằm trong danh sách ẩn của `f7adae1`.
+- Đối chiếu bản sao `0df6a0f` với các tệp của đợt này cho kết quả **731/1.287 lá đang hiện nạp được**, gồm **25/33** lá 500BRO. Bộ test đạt 916 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt trên bản sao.
+- Dải seed `120001–122000` hoàn tất **2.000/2.000 ván** và 809.936 nước đi ở cấu hình trước khi đổi danh sách ẩn. Ván dài nhất có 904 nước. Vitest báo quá giới hạn 15 phút sau khi lượt gộp đã xuất kết quả. Đối chiếu bản cuối cho thấy 1.912 cấu hình ván giống hệt và 88 cấu hình thay đổi. Đã chạy lại đủ 88 ván thay đổi với cùng các phép kiểm. Cả 2.000 seed của bản cuối đều có kết quả hoàn tất và không ghi lỗi hay kẹt.
+
 Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài được kiểm bằng kịch bản riêng khi hệ còn ẩn. Gánh Team Valorant nhận đúng hai tên Bẫy. CKG18 còn chờ định nghĩa trong hệ CKG gốc. Pit Stop xóa counter Vòng ở các Trang bị Lốp, hiệu ứng tự sinh Vòng của Lốp còn chờ trong hệ F1 gốc.

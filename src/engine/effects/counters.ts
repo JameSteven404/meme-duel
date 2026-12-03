@@ -16,9 +16,11 @@ export function setCounters(c: CardInst, value: number, name?: string): void {
   else (c.namedCounters ??= {})[name] = value;
 }
 
-export function counterHolders(s: GameState, p: PlayerId, source: number, target?: TargetSpec, controller = p): CardInst[] {
+export function counterHolders(s: GameState, p: PlayerId, source: number, target?: TargetSpec, controller = p, counter?: string): CardInst[] {
   const cards = target?.select === 'all' ? Object.values(s.cards) : [s.cards[source]];
-  return cards.filter(c => c && c.controller === controller && isHolder(c) && matches(s, p, c.uid, target?.filter ?? {}, source));
+  return cards.filter(c => c && c.controller === controller
+    && (counter === 'c4' ? ['mmz', 'emz', 'stz', 'field'].includes(c.zone) : isHolder(c))
+    && matches(s, p, c.uid, target?.filter ?? {}, source));
 }
 
 export function counterTotal(cards: CardInst[], name?: string): number {
@@ -26,11 +28,13 @@ export function counterTotal(cards: CardInst[], name?: string): number {
 }
 
 export function canPayCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): boolean {
-  return counterTotal(counterHolders(s, p, source, action.target), action.counter) >= (action.count ?? 1);
+  const controller = action.side === 'opponent' ? (1 - p) as PlayerId : p;
+  return counterTotal(counterHolders(s, p, source, action.target, controller, action.counter), action.counter) >= (action.count ?? 1);
 }
 
-export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef, controller = p): number {
-  const cards = counterHolders(s, p, source, action.target, controller);
+export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef,
+  controller = action.side === 'opponent' ? (1 - p) as PlayerId : p): number {
+  const cards = counterHolders(s, p, source, action.target, controller, action.counter);
   const total = counterTotal(cards, action.counter);
   const count = action.allCounters ? total : action.count ?? 1;
   if (count === 0 || total < count) return 0;

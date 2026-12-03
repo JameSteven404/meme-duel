@@ -61,6 +61,10 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     const turn = s.cards[sourceUid]?.summonedTurn;
     if (turn == null || s.turn - turn !== c.turnsSinceSummon) return false;
   }
+  if (c.turnsSinceActivation !== undefined) {
+    const turn = s.cards[sourceUid]?.activatedTurn;
+    if (turn === undefined || s.turn - turn !== c.turnsSinceActivation) return false;
+  }
   if (c.ownTurnsSinceSet !== undefined) {
     const set = s.cards[sourceUid]?.setTurn;
     if (set == null) return false;

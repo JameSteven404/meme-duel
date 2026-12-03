@@ -36,6 +36,18 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
+  if (w.flipMethod !== undefined && w.flipMethod !== e.flipMethod) return false;
+  if (w.linkAction) {
+    const link = s.chain.at(-1);
+    if (!ACTIVATION_EVENTS.includes(e.type) || !link || link.uid !== e.card) return false;
+    const effect = effectAt(defOf(s, link.uid), link.effectIndex);
+    const actions = link.mode === undefined ? effect?.actions : effect?.modes?.[link.mode]?.actions;
+    const rule = w.linkAction;
+    const checked = [...(rule.from === 'effect' ? [] : effect?.cost ?? []),
+      ...(rule.from === 'cost' ? [] : actions ?? [])];
+    if (!checked.some(action => rule.types.includes(action.type)
+      && (rule.counter === undefined || rule.counter === action.counter))) return false;
+  }
   if (w.asCost && e.reason !== 'cost') return false;
   if (w.asEffect && e.reason !== 'effect') return false;
   if (w.reactions && (!e.reaction || !w.reactions.includes(e.reaction))) return false;
@@ -247,6 +259,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   if (def.kind !== 'monster') {
     if (from === 'hand') events.push(...moveCard(s, uid, def.subtype === 'field' ? 'field' : 'stz', { faceUp: true }));
     else c.faceUp = true;
+    if (eff.type === 'activate') c.activatedTurn = s.turn;
   }
   const pl = s.players[p];
   pl.activationsThisTurn++;

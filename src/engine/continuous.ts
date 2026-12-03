@@ -14,10 +14,11 @@ const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
 function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
   const out: { src: number; eff: EffectDef }[] = [];
   for (const c of Object.values(s.cards)) {
-    if (!c.faceUp || !ON_FIELD.includes(c.zone) || isNegated(s, c.uid)) continue;
+    if (!ON_FIELD.includes(c.zone) || isNegated(s, c.uid)) continue;
     for (const i of liveEffectIndices(s, c.uid)) {
       const eff = effectAt(defOf(s, c.uid), i)!;
-      if (eff.type === 'continuous' && evalCondition(s, c.controller, eff.condition, c.uid)) out.push({ src: c.uid, eff });
+      if (eff.type === 'continuous' && c.faceUp !== !!eff.whileFaceDown
+        && evalCondition(s, c.controller, eff.condition, c.uid)) out.push({ src: c.uid, eff });
     }
   }
   return out;
@@ -75,14 +76,23 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
 export const currentAtk = (s: GameState, uid: number): number => stat(s, uid, 'atk');
 export const currentDef = (s: GameState, uid: number): number => stat(s, uid, 'def');
 
+export function additionalAttacks(s: GameState, uid: number): number {
+  const c = s.cards[uid];
+  if (!c || !c.faceUp || isNegated(s, uid)) return 0;
+  const effects = defOf(s, uid).effects.filter(e => e.type === 'continuous' && e.additionalAttacks !== undefined);
+  return effects.reduce((n, e) => n + (evalCondition(s, c.controller, e.condition, uid)
+    ? evalAmount(s, c.controller, e.additionalAttacks!, { source: uid, controller: c.controller, targets: [], targetSeqs: [] }) : 0), 0);
+}
+
 /**
  * Lá có static k không. Hiệu ứng continuous có static mà không có target.filter thì áp cho chính lá;
  * có target.filter thì trao cho mọi lá khớp filter (nhìn từ người điều khiển lá nguồn).
  */
-export function hasStatic(s: GameState, uid: number, k: StaticDef): boolean {
+export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: number): boolean {
   const c = s.cards[uid];
   if (!c) return false;
-  if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn))) return true;
+  if (c.grants?.some(g => g.k === k && (g.untilTurn === null || g.untilTurn >= s.turn)
+    && (!g.sourceFilter || (source !== undefined && matches(s, c.controller, source, g.sourceFilter, uid))))) return true;
   return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k) &&
     (eff.target?.filter ? matches(s, s.cards[src].controller, uid, eff.target.filter, src) : src === uid));
 }
@@ -98,7 +108,7 @@ export function isUnaffected(s: GameState, uid: number, byUid: number): boolean 
       && by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponentEquips'))
     || (kind === 'spell' && defOf(s, byUid).subtype === 'continuous' && hasStatic(s, uid, 'unaffectedByContinuousSpells'))
     || (kind === 'monster' && hasStatic(s, uid, 'unaffectedByOtherMonsters'))
-    || (by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponent'));
+    || (by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponent', byUid));
 }
 
 export function canPayLp(s: GameState, p: PlayerId, amount: number): boolean {

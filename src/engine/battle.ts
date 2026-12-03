@@ -1,6 +1,6 @@
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
-import { currentAtk, currentDef, hasStatic } from './continuous';
+import { additionalAttacks, currentAtk, currentDef, hasStatic } from './continuous';
 import { runAction } from './effects/actions';
 import { replaceDestruction } from './effects/counters';
 import { defOf, hasTag } from './effects/filter';
@@ -10,7 +10,7 @@ import { monstersOf, moveCard, setPlayerLp } from './zones';
 
 export function attackLimit(s: GameState, uid: number): number {
   const bonus = s.cards[uid]?.bonusAttacks;
-  return (hasStatic(s, uid, 'canAttackTwice') ? 2 : 1) + (bonus?.turn === s.turn ? bonus.count : 0);
+  return (hasStatic(s, uid, 'canAttackTwice') ? 2 : 1) + (bonus?.turn === s.turn ? bonus.count : 0) + additionalAttacks(s, uid);
 }
 
 
@@ -137,8 +137,9 @@ function advanceBattle(s: GameState): GameEvent[] {
         for (const tag of winner.tags) kills[tag] = (Object.hasOwn(kills, tag) ? kills[tag] : 0) + 1;
       }
       const tokenDestroyed = c.token ? true as const : undefined;
-      events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, tokenDestroyed });
+      const countersBefore = c.namedCounters ? { ...c.namedCounters } : undefined;
+      events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed, countersBefore },
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, tokenDestroyed, countersBefore });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveCard(s, uid, 'gy'));
     }
@@ -181,7 +182,8 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (s.damageStep === 'calc') {
     const events = damageCalc(s);
     s.damageStep = 'afterCalc';
-    if (at.flipped && at.target !== null) events.push({ type: 'flipped', player: opp, card: at.target, from: 'mmz' });
+    if (at.flipped && at.target !== null) events.push({ type: 'flipped', player: opp, card: at.target,
+      from: s.cards[at.target]?.zone, flipMethod: 'battle' });
     if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ của damage calc xảy ra cùng lúc
     return events;
   }
@@ -197,10 +199,10 @@ export function endAttack(s: GameState): GameEvent[] {
   return [];
 }
 
-export function redirectAttack(s: GameState, uid: number): GameEvent[] {
+export function redirectAttack(s: GameState, uid: number, allowFaceDown = false): GameEvent[] {
   const attack = s.attack;
   const target = s.cards[uid];
-  if (!attack || s.damageStep || uid === attack.target || !target?.faceUp || !onField(s, uid, (1 - s.turnPlayer) as PlayerId)) return [];
+  if (!attack || s.damageStep || uid === attack.target || (!allowFaceDown && !target?.faceUp) || !onField(s, uid, (1 - s.turnPlayer) as PlayerId)) return [];
   attack.target = uid;
   attack.defenders = monsters(s, target.controller).length;
   delete attack.vaporized;

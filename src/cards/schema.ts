@@ -76,6 +76,8 @@ export interface CardDef {
   effects: EffectDef[];
   /** Quái Fusion: nguyên liệu Dung hợp. */
   fusionMaterials?: MaterialSpec[];
+  /** Chỉ Dung hợp bằng hiệu ứng của lá có id này. */
+  fusionSpell?: string;
   /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
   contactFusion?: { materialZones?: Zone[]; destination?: 'deck' | 'gy'; oncePerTurn?: string; distinctNames?: boolean; only?: true };
   /** Tiêu một counter thuộc loại này thay cho lần lá bị phá. */
@@ -135,6 +137,10 @@ export interface EffectDef {
   useGroup?: string;
   playerUseGroup?: true;
   faceDownOnly?: true;
+  /** Một hiệu ứng duy trì có hiệu lực ở thế úp (ngoại lệ được ghi trên lá). */
+  whileFaceDown?: true;
+  /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
+  additionalAttacks?: Amount;
   /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
   suppliesElementMark?: Element;
   oncePerDuel?: true;
@@ -171,6 +177,11 @@ export interface EventPattern {
   source?: Filter;
   reactions?: ElementReaction[];
   activation?: 'card' | 'effect';
+  flipMethod?: 'summon' | 'battle' | 'effect';
+  /** Kiểm tra các hành động đã khai báo trong mắt xích đang được đáp. */
+  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string };
+  /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
+  countMatches?: true;
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
   asEffect?: true;
@@ -309,6 +320,10 @@ export type ActionDef = {
   side?: 'self' | 'opponent' | 'both';
   /** changePosition: đặt quái về thế thủ úp. */
   faceDown?: true;
+  /** Triệu hồi Đặc biệt một quái hợp lệ vào thế thủ úp. */
+  summonSet?: true;
+  /** Đổi hướng đòn sang quái vừa được chính hiệu ứng này gọi. */
+  redirectToSummoned?: true;
   activateSetThisTurn?: true;
   token?: { name: string; level: number | 'roll'; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
@@ -355,6 +370,8 @@ export type ActionDef = {
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;
   max?: number;
+  /** C4 đặt thành công bằng vế này không thể được gỡ trong lượt. */
+  lockDefuse?: true;
   damageCapFromSource?: number;
   lpLossCapFromSource?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
@@ -368,6 +385,8 @@ export type ActionDef = {
   control?: { grantTag?: string; allowEscape?: true };
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
   static?: StaticDef;
+  /** Giới hạn nguồn bị miễn nhiễm khi trao unaffectedByOpponent. */
+  staticSourceFilter?: Filter;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
   condition?: Condition;
   /** Vế sau chỉ thực hiện nếu action ngay trước đó tạo sự kiện này. */
@@ -379,7 +398,7 @@ export type ActionDef = {
   /** Mục tiêu của action này bỏ qua các lá đã được chọn lúc kích hoạt. */
   excludeChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
-  fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true;
+  fusion?: { filter?: Filter; materialZones?: Zone[]; materialFilter?: Filter; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true;
     counterAsMaterial?: { name: string; count: number; filter: Filter } };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
@@ -402,6 +421,7 @@ export interface Condition {
   anyOf?: Condition[];
   countersSpent?: { name: string; min?: number; max?: number };
   turnsSinceSummon?: number;
+  turnsSinceActivation?: number;
   ownTurnsSinceSet?: number;
   overlayAtLeast?: number;
   gyCount?: { filter: Filter; min: number };

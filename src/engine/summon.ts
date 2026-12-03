@@ -201,7 +201,8 @@ export function flipSummon(s: GameState, p: PlayerId, uid: number): GameEvent[] 
   if (hasStatic(s, uid, 'cannotChangePosition')) fail('Quái này không thể đổi thế.');
   Object.assign(c, { faceUp: true, position: 'atk', positionChangedTurn: s.turn, summonedTurn: s.turn });
   s.log.push(`Người chơi ${p + 1} Triệu hồi lật ${name(s, uid)}.`);
-  return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: c.zone }, { type: 'summoned', player: p, card: uid, from: c.zone }]);
+  return summonWindow(s, p, uid, [{ type: 'flipped', player: p, card: uid, from: c.zone, flipMethod: 'summon' },
+    { type: 'summoned', player: p, card: uid, from: c.zone }]);
 }
 
 export function changePosition(s: GameState, p: PlayerId, uid: number): GameEvent[] {

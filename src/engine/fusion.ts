@@ -77,6 +77,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'fusion' || !matches(s, p, monster, spec.filter ?? {})) return [];
+    if (def.fusionSpell && (contact || !s.cards[source] || !hasName(s, source, def.fusionSpell))) return [];
     const recipe = contact ? def.contactFusion : undefined;
     if (contact && !recipe) return [];
     if (def.contactFusion?.only && !contact) return [];
@@ -88,6 +89,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
       && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
         || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))
       && (!contact || recipe?.destination === 'gy' || !c.token)
+      && (!spec.materialFilter || matches(s, p, c.uid, spec.materialFilter, monster))
       && slots.some(m => fits(s, p, c.uid, m, contact, monster))).map(c => c.uid);
     const withPayment = canSubstitute && !def.cannotUseFusionCounters && slots.length > 1;
     const sizes = withPayment ? [slots.length - 1, slots.length] : [slots.length];

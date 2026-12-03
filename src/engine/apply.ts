@@ -1,5 +1,6 @@
 import { activate, continueActivation, payCost, pushLinkEvents } from './activate';
 import { battleTick, declareAttack, respondReplay } from './battle';
+import { DEFUSE_C4, defuse } from './c4';
 import { givePriority, hasResponse, pass, requestNextPhase, resumeChain } from './chain';
 import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
@@ -36,7 +37,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
       events = requestNextPhase(s, a.to);
       break;
     case 'activate':
-      events = activate(s, p, a.uid, a.effectIndex);
+      events = a.effectIndex === DEFUSE_C4 ? defuse(s, p, a.uid) : activate(s, p, a.uid, a.effectIndex);
       break;
     case 'placePendulum':
       events = placePendulum(s, p, a.uid, a.index);
@@ -78,7 +79,7 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Event của action vừa rồi là thứ hiệu ứng `when` phản hồi được (respond chỉ hoàn tất action trước đó).
   // Pass chỉ trả priority (chain chưa resolve, hoặc chuyển cửa sổ của đòn tấn công cho đối thủ) thì cửa sổ phản hồi vẫn mở.
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
-  if (a.type === 'activate' || a.type === 'placePendulum') pushLinkEvents(s, events);
+  if ((a.type === 'activate' && a.effectIndex !== DEFUSE_C4) || a.type === 'placePendulum') pushLinkEvents(s, events);
   // nextPhase mà đối thủ được hỏi trước (chưa đổi pha): giữ event để đối thủ còn phản hồi được.
   else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
     s.eventsThisStep = events;

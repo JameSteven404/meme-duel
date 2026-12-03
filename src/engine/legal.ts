@@ -1,5 +1,6 @@
 import { canActivate } from './activate';
 import { attackLimit, attackTargets, canAttackDirectly, mayDeclareAttack } from './battle';
+import { canDefuse, DEFUSE_C4 } from './c4';
 import { hasStatic } from './continuous';
 import { countOptions, defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
@@ -50,6 +51,8 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
   const out: Action[] = [...activations(s, p)];
   const pl = s.players[p];
   if (s.phase === 'main1' || s.phase === 'main2') {
+    for (const card of Object.values(s.cards))
+      if (canDefuse(s, p, card.uid)) out.push({ type: 'activate', uid: card.uid, effectIndex: DEFUSE_C4 });
     const field = monstersOf(s, p);
     for (const u of pl.hand) {
       const def = defOf(s, u);
