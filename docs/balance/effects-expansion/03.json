@@ -1,0 +1,650 @@
+[
+  {
+    "id": "bombombini-gusini",
+    "name": "Bombombini Gusini",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 5,
+    "atk": 2000,
+    "def": 1400,
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Nếu bạn điều khiển \"Bombardiro Crocodilo\": triệu hồi đặc biệt lá này từ tay. Khi được triệu hồi: tung 1 đồng xu. Ngửa: phá 1 Phép/Bẫy của đối thủ.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "bombardiro-crocodilo"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glorbo-fruttodrillo",
+    "name": "Glorbo Fruttodrillo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: hồi 1000 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsContactMaterial",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "svinino-bombondino",
+    "name": "Svinino Bombondino",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 3,
+    "atk": 1200,
+    "def": 600,
+    "tags": [
+      "brainrot",
+      "do"
+    ],
+    "text": "Khi bị phá: tung 1 đồng xu. Ngửa: gây 800 sát thương cho đối thủ. Sấp: bạn mất 400 LP.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "damage",
+            "amount": 800,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "payLP",
+            "amount": 400,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-em-nem-bom",
+    "name": "Anh Em Ném Bom",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 8,
+    "atk": 2900,
+    "def": 2000,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "\"Bombardiro Crocodilo\" + \"Bombombini Gusini\". Dùng được Dung hợp tiếp xúc. Khi được triệu hồi: tung 3 đồng xu; mỗi mặt ngửa gây 800 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 3
+          },
+          {
+            "type": "damage",
+            "amount": 800,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 1600,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                2
+              ]
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 2400,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                3
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "bombardiro-crocodilo"
+      },
+      {
+        "id": "bombombini-gusini"
+      }
+    ],
+    "contactFusion": {
+      "materialZones": [
+        "mmz",
+        "gy"
+      ],
+      "oncePerTurn": "brainrot"
+    }
+  },
+  {
+    "id": "minh-wumbo-ban-wumbo",
+    "name": "Mình Wumbo, Bạn Wumbo",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Tới hết lượt, mọi quái Hội AE +100 ATK cho mỗi quái trên sân, tính cả hai bên.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "hoi-ae"
+              }
+            },
+            "amount": {
+              "per": "matchingCards",
+              "value": 100,
+              "filter": {
+                "side": "any",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "duration": "turn",
+            "stat": "atk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muc-ngoi-cua-so",
+    "name": "Mực Ngồi Cửa Sổ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Nếu đối thủ điều khiển từ 4 quái trở lên: lá này +1000 ATK và không bị phá bởi chiến đấu. Lá khắc chế các bộ swarm.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 1000,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "opponent",
+                  "zone": "mmz",
+                  "kind": "monster"
+                },
+                "min": 4
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ong-cua-boi-roi",
+    "name": "Ông Cua Bối Rối",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 700,
+    "def": 700,
+    "tuner": true,
+    "tags": [
+      "toang"
+    ],
+    "text": "Nếu đối thủ kích hoạt từ 3 lá hoặc hiệu ứng trở lên trong một lượt: triệu hồi đặc biệt lá này từ tay.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "oppActivationsThisTurnAtLeast": 3
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ech-buon",
+    "name": "Ếch Buồn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 1,
+    "atk": 200,
+    "def": 200,
+    "tuner": true,
+    "tags": [
+      "toang"
+    ],
+    "text": "Khi bị phá: thêm 1 quái Toang có tag mat-cuoi từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "toang",
+                "anyOf": [
+                  {
+                    "tag": "mat-cuoi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-cau-co",
+    "name": "Mèo Cau Có",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 3,
+    "atk": 800,
+    "def": 1000,
+    "tags": [
+      "meo",
+      "ai-hoi"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ kích hoạt Phép, loại bỏ tạm lá này để vô hiệu Phép đó (\"No.\"). Liên kết Mèo × Ai Hỏi.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "cost": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "meo-tom-cuoi-nham-hiem",
+    "name": "Mèo Tom Cười Nham Hiểm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "meo"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi quái đối thủ tuyên bố tấn công một quái Mèo, loại bỏ tạm quái Mèo đó. Đòn tấn công bị vô hiệu.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "attackTargeted",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "meo"
+          }
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "eventCard"
+            },
+            "returnAt": "endPhase"
+          },
+          {
+            "type": "negateAttack",
+            "requiresPreviousEvent": "banished"
+          }
+        ]
+      }
+    ],
+    "destructionCounter": {
+      "name": "mang"
+    }
+  },
+  {
+    "id": "ke-gia-mao-chui-ong-thong-gio",
+    "name": "Kẻ Giả Mạo Chui Ống Thông Gió",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Khi đối thủ triệu hồi đặc biệt một quái từ mộ: loại bỏ quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "from": "gy"
+        },
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nguoi-nhen-chi-tay-nhau",
+    "name": "Người Nhện Chỉ Tay Nhau",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 4,
+    "atk": 1200,
+    "def": 1200,
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "1 lần/lượt (tính theo tên): khi lá này được triệu hồi thường, triệu hồi đặc biệt 1 \"Người Nhện Chỉ Tay Nhau\" từ bộ. Khi bạn điều khiển từ 2 lá cùng tên này trở lên, đối thủ không thể chọn chúng làm mục tiêu bởi hiệu ứng.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "id": "nguoi-nhen-chi-tay-nhau"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "id": "nguoi-nhen-chi-tay-nhau"
+          }
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "id": "nguoi-nhen-chi-tay-nhau"
+            },
+            "min": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cuoi-mim-va-im-lang",
+    "name": "Cười Mỉm Và Im Lặng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 3,
+    "atk": 1100,
+    "def": 1300,
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "1 lần/lượt: khi đối thủ chọn lá này làm mục tiêu của hiệu ứng, đổi lá này sang thế thủ và bạn bốc 1 lá (\"xin quyền im lặng\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "self": true,
+              "position": "atk"
+            },
+            "min": 1
+          }
+        },
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  }
+]
