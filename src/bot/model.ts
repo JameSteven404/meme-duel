@@ -1,7 +1,7 @@
 import type { CardDef } from '../cards/schema';
 import { nextRandom, shuffle } from '../engine/rng';
 import { emptyGame, newCard } from '../engine/setup';
-import type { CardInst, GameState, PlayerId, Zone } from '../engine/types';
+import type { CardInst, DeckList, GameState, PlayerId, Zone } from '../engine/types';
 import type { PlayerView } from '../engine/view';
 import { isExtraDeckMonster } from '../engine/zones';
 
@@ -15,16 +15,14 @@ const unknownMonster: CardDef = {
 };
 const unknownSpell: CardDef = { id: '@bot-spell', name: 'Phép/Bẫy chưa lộ', kind: 'spell', tags: [], effects: [] };
 const unknownField: CardDef = { ...unknownSpell, id: '@bot-field', subtype: 'field' };
-const unknownExtra: CardDef = {
-  ...unknownMonster, id: '@bot-extra', monsterType: 'fusion', level: 12, fusionMaterials: [{ filter: { kind: 'monster' }, count: 12 }],
-};
+const unknownExtra: CardDef = { ...unknownMonster, id: '@bot-extra', monsterType: 'fusion' };
 const template = emptyGame({}, 0);
 const blank = template.cards[newCard(template, unknownMonster.id, 0, 'deck', false)];
 
 type Guess = (owner: PlayerId, zone: Zone) => CardDef;
 
 const fallback: Guess = (_owner, zone) => zone === 'stz' ? unknownSpell
-  : zone === 'field' ? unknownField : zone === 'extra' ? unknownExtra : unknownMonster;
+  : zone === 'field' ? unknownField : zone === 'extra' ? unknownExtra : zone === 'deck' ? unknownSpell : unknownMonster;
 
 function visibleDef(view: PlayerView, db: Catalogue, uid: number): CardDef | undefined {
   const card = view.cards[uid];
@@ -33,18 +31,28 @@ function visibleDef(view: PlayerView, db: Catalogue, uid: number): CardDef | und
   return choice === undefined ? undefined : db[choice];
 }
 
-interface Pool { main: CardDef[]; monsters: CardDef[]; backrow: CardDef[]; field: CardDef[]; extra: CardDef[] }
+interface Candidates { any: CardDef[]; byTag: Map<string, CardDef[]> }
+interface Pool { main: Candidates; monsters: Candidates; backrow: Candidates; field: Candidates }
 const pools = new WeakMap<Catalogue, Pool>();
+
+function candidates(defs: CardDef[]): Candidates {
+  const byTag = new Map<string, CardDef[]>();
+  for (const def of defs) for (const tag of def.tags) {
+    if (!byTag.has(tag)) byTag.set(tag, []);
+    byTag.get(tag)!.push(def);
+  }
+  return { any: defs, byTag };
+}
 
 function sampleCandidates(view: PlayerView, db: Catalogue, random: () => number): Guess {
   let pool = pools.get(db);
   if (!pool) {
-    const defs = Object.values(db).sort((a, b) => a.id.localeCompare(b.id, 'en'));
+    const defs = Object.keys(db).sort().map(id => db[id]);
     pool = {
-      main: defs.filter(d => !isExtraDeckMonster(d)),
-      monsters: defs.filter(d => d.kind === 'monster' && !isExtraDeckMonster(d) && (d.level ?? 0) < 9),
-      backrow: defs.filter(d => d.kind === 'trap' || d.subtype === 'quickplay'),
-      field: defs.filter(d => d.subtype === 'field'), extra: defs.filter(isExtraDeckMonster),
+      main: candidates(defs.filter(d => !isExtraDeckMonster(d))),
+      monsters: candidates(defs.filter(d => d.kind === 'monster' && !isExtraDeckMonster(d))),
+      backrow: candidates(defs.filter(d => d.kind !== 'monster')),
+      field: candidates(defs.filter(d => d.subtype === 'field')),
     };
     pools.set(db, pool);
   }
@@ -57,15 +65,17 @@ function sampleCandidates(view: PlayerView, db: Catalogue, random: () => number)
     const seen = tags[card.owner];
     for (const tag of db[card.defId]?.tags ?? []) if (tag !== 'trung-lap') seen.set(tag, (seen.get(tag) ?? 0) + 1);
   }
-  const weighted = tags.map(seen => {
-    const weights = (d: CardDef) => 1 + Math.min(12, Math.max(0, ...d.tags.map(tag => seen.get(tag) ?? 0)) * 3);
-    return Object.fromEntries(Object.entries(pool!).map(([zone, defs]) => [zone, defs.flatMap((d: CardDef) => Array<CardDef>(weights(d)).fill(d))])) as Pool;
-  });
+  const themes = tags.map(seen => [...seen].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => tag));
   return (p, zone) => {
-    const kind = zone === 'mmz' || zone === 'emz' ? 'monsters' : zone === 'stz' ? 'backrow' : zone === 'field' || zone === 'extra' ? zone : 'main';
-    const cards = weighted[p][kind];
+    // Extra Deck và các lá còn sâu trong bộ không tham gia mẫu suy đoán của đối thủ.
+    // Đặc biệt, không bịa công thức Dung hợp trong bộ có hàng chục lá giả.
+    if (zone === 'extra' || zone === 'deck') return fallback(p, zone);
+    const kind = zone === 'mmz' || zone === 'emz' ? 'monsters' : zone === 'stz' ? 'backrow' : zone === 'field' ? 'field' : 'main';
+    const group = pool[kind];
+    const theme = themes[p].find(tag => group.byTag.has(tag));
     const count = counts[p];
-    for (let tries = 0; tries < 8 && cards.length; tries++) {
+    for (let tries = 0; tries < 6 && group.any.length; tries++) {
+      const cards = theme && random() < 0.75 ? group.byTag.get(theme)! : group.any;
       const d = cards[Math.floor(random() * cards.length)];
       const n = count.get(d.id) ?? 0;
       if (n >= (d.limit ?? 3)) continue;
@@ -76,8 +86,25 @@ function sampleCandidates(view: PlayerView, db: Catalogue, random: () => number)
   };
 }
 
-/** Dựng một bàn giả từ thông tin đã thấy. Không nhận GameState, seed ván hay danh sách bộ của bất kỳ bên nào. */
-export function model(view: PlayerView, p: PlayerId, catalogue: Catalogue, sampleSeed?: number): GameState {
+function ownUnknown(view: PlayerView, p: PlayerId, deck: DeckList, rng: number) {
+  const revealed = new Map<string, number>();
+  for (const card of Object.values(view.cards)) {
+    if ('hidden' in card || card.owner !== p || card.token) continue;
+    revealed.set(card.defId, (revealed.get(card.defId) ?? 0) + 1);
+  }
+  for (const id of Object.values(view.choiceCards ?? {})) revealed.set(id, (revealed.get(id) ?? 0) + 1);
+  const remaining = (ids: string[]) => ids.filter(id => {
+    const seen = revealed.get(id) ?? 0;
+    if (seen) revealed.set(id, seen - 1);
+    return seen === 0;
+  });
+  const [main, next] = shuffle(remaining(deck.main), rng);
+  const [extra] = shuffle(remaining(deck.extra), next);
+  return { main, extra };
+}
+
+/** Tay đối thủ chỉ được đoán từ các lá đã lộ. Bộ của mình chỉ dùng danh sách gốc, rồi tráo lại. */
+export function model(view: PlayerView, p: PlayerId, catalogue: Catalogue, sampleSeed?: number, deck?: DeckList): GameState {
   const { choiceCards: _choices, cards: _cards, ...visible } = view;
   let rng = sampleSeed ?? 0;
   const random = () => {
@@ -86,12 +113,14 @@ export function model(view: PlayerView, p: PlayerId, catalogue: Catalogue, sampl
     return value;
   };
   const guess = sampleSeed === undefined ? fallback : sampleCandidates(view, catalogue, random);
+  const own = deck && ownUnknown(view, p, deck, rng ^ 0x119de1f3);
   const state: GameState = { ...visible, cards: {}, db: {}, log: [], rng: 0, seed: 0 };
   const put = (uid: number | null, owner: PlayerId, zone: Zone) => {
     if (uid === null || state.cards[uid]) return;
     const shown = view.cards[uid];
     const known = visibleDef(view, catalogue, uid);
-    const def = known ?? guess(owner, zone);
+    const id = owner === p && own && !known ? (zone === 'deck' ? own.main.pop() : zone === 'extra' ? own.extra.pop() : undefined) : undefined;
+    const def = known ?? (id ? catalogue[id] : undefined) ?? guess(owner, zone);
     if (!shown || 'hidden' in shown) {
       const monster = zone === 'mmz' || zone === 'emz';
       state.cards[uid] = {

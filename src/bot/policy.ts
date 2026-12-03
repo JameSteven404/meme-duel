@@ -13,6 +13,7 @@ export interface Decision {
 }
 
 export function chooseBotAction(level: BotLevel, { view, player, actions }: Decision, db: Catalogue, options?: SearchOptions): Action {
+  const started = performance.now();
   if (!actions.length) throw new Error('Bot không có nước hợp lệ.');
   if (actions.length === 1) return actions[0];
   // Seed riêng của chính sách, chỉ lấy từ bộ đếm người chơi thấy được.
@@ -26,7 +27,8 @@ export function chooseBotAction(level: BotLevel, { view, player, actions }: Deci
     }
     return actions[Math.floor(nextRandom(next)[0] * actions.length)];
   }
-  const position = model(view, player, db);
+  const deck = level >= 4 ? options?.ownDeck : undefined;
+  const position = model(view, player, db, undefined, deck);
   const ranked = scoredActions(position, player, actions, level === 2 || level === 3 ? level : 4);
-  return level <= 3 ? ranked[0].action : search(level as 4 | 5, position, view, player, db, ranked, noise, options);
+  return level <= 3 ? ranked[0].action : search(level as 4 | 5, position, view, player, db, ranked, noise, options, started);
 }

@@ -45,6 +45,19 @@ test('thế bài giả giữ tên lá mà người chơi được phép tìm tro
   expect(model(view, 0, s.db, 10).cards[known].defId).toBe('thi');
 });
 
+test('dựng bàn từ danh sách bộ của mình mà không đọc lá thật trước khi rút', () => {
+  const s = scenario({ p0: { hand: ['thi'], deck: ['luong-ve', 'vo-tri'] }, p1: { extra: ['thi-max'] } });
+  const ownDeck = { main: ['thi', 'vo-tri', 'luong-ve'], extra: [] };
+  const view = decision(s).view;
+  const world = model(view, 0, s.db, 3, ownDeck);
+  expect(world.players[0].deck.map(uid => world.cards[uid].defId).sort()).toEqual(['luong-ve', 'vo-tri']);
+  const unknown = world.db[world.cards[uid(s, 1, 'extra')].defId];
+  expect(unknown.fusionMaterials).toBeUndefined();
+  s.cards[uid(s, 0, 'deck')].defId = 'thi';
+  s.players[0].deck.reverse();
+  expect(model(decision(s).view, 0, s.db, 3, ownDeck)).toEqual(world);
+});
+
 test('cấp 1 thường bỏ pha chiến đấu dù có thể đánh trực tiếp', () => {
   const s = scenario({ turn: 3, phase: 'battle', p0: { mmz: [{ id: 'vo-tri' }] } });
   s.battleStep = 'battle';
@@ -77,10 +90,37 @@ test('cấp 4 giữ hand-trap ở cửa sổ trống, cấp 5 dùng khi chặn �
   expect(chooseBotAction(5, decision(lethal), lethal.db, deterministic)).toMatchObject({ type: 'activate' });
 });
 
+test('cấp 4 và cấp 5 dùng quái yếu dọn vật cản để dành quái mạnh đánh kết liễu', () => {
+  const monster = (id: string, atk: number, def: number): CardDef => ({
+    id, name: id, kind: 'monster', monsterType: 'normal', level: 4, atk, def, tags: [], effects: [],
+  });
+  const strong = monster('strong', 3000, 1000);
+  const weak = monster('weak', 1800, 1000);
+  const guard = monster('guard', 1000, 1700);
+  const s = scenario({ db: [strong, weak, guard], phase: 'battle', turn: 2,
+    p0: { mmz: [{ id: strong.id }, { id: weak.id }] }, p1: { lp: 2800, mmz: [{ id: guard.id, pos: 'def' }] } });
+  s.battleStep = 'battle';
+  for (const level of [4, 5] as const) {
+    const first = chooseBotAction(level, decision(s), s.db, deterministic);
+    expect(first).toEqual({ type: 'attack', attacker: uid(s, 0, 'mmz', 1), target: uid(s, 1, 'mmz') });
+    const next = applyAction(s, 0, first).state;
+    expect(applyAction(next, 0, chooseBotAction(level, decision(next), s.db, deterministic)).state.winner).toBe(0);
+  }
+});
+
 test('cấp 5 có nước dự phòng hợp lệ khi hết ngân sách', () => {
   const s = scenario({ p0: { hand: ['thi', 'vo-tri'] } });
   const d = decision(s);
   expect(d.actions).toContain(chooseBotAction(5, d, s.db, { milliseconds: 0 }));
+});
+
+test('bot trả lời trigger hợp lệ khi định nghĩa nguồn còn ẩn', () => {
+  const s = scenario({ p1: { hand: ['thi'] } });
+  s.pendingTriggers = [{ uid: uid(s, 1, 'hand'), effectIndex: 0, controller: 1, optional: true }];
+  s.prompt = { id: 32, player: 0, kind: 'optionalTrigger', options: [0], min: 0, max: 1 };
+  const d = decision(s);
+  expect(d.actions).toHaveLength(2);
+  for (const level of [4, 5] as const) expect(d.actions).toContain(chooseBotAction(level, d, s.db, deterministic));
 });
 
 test('bot vẫn chọn được nước khi legalActions có hiệu ứng từ một lá chưa lộ trong bộ', () => {

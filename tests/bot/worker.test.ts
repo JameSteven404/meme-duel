@@ -8,7 +8,8 @@ test('Worker dùng cấp đã chọn và trả lượt về trang chơi', async 
     postMessage: (reply: BotReply) => messages.push(reply),
   };
   vi.stubGlobal('self', worker);
-  vi.useFakeTimers();
+  // Tua khoảng nghỉ giữa các lượt, giữ đồng hồ tìm kiếm chạy thật.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   try {
     await import('../../src/bot/worker');
     for (const level of [4, 5] as const) {

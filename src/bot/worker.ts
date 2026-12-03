@@ -37,7 +37,7 @@ self.onmessage = ({ data }: MessageEvent<BotRequest>) => {
       timer = undefined;
       match?.dispose();
       delay = data.delay;
-      move = botSeat(data.level, 1, CARD_DB, { milliseconds: data.milliseconds });
+      move = botSeat(data.level, 1, CARD_DB, { milliseconds: data.milliseconds, ownDeck: data.decks[1] });
       match = createMatch({
         decks: data.decks, seed: data.seed, db: matchDatabase(data.decks, CARD_DB),
         players: [{ kind: 'local' }, { kind: 'remote' }],
