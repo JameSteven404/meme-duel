@@ -389,3 +389,20 @@ Bàn Chế Tạo giữ tối đa 10 Khoáng. Tổ hợp Dung hợp có thể dù
 | MN17 Mạch Redstone | Giải quyết hiệu ứng Phép Duy trì sau khi chính nguồn đã rời sân để trả chi phí. |
 
 Dùng chung Token Khối Đất và Bàn Chế Tạo của 27. Thay phiên Ban Ngày và Ban Đêm bằng cách đặt ngửa, nên lượt đổi tự động không tính là kích hoạt lá Phép.
+
+
+### 26 · Truyện Tranh Mạng (14/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| TB2 Nghe Lời Thỏ, Kiếp Này Coi Như Bỏ, TB3 Nói Lại Xem Nào | Sửa mục tiêu của link đang chờ, đổi nơi lá đi sau khi giải quyết và khóa lần kích hoạt theo tên xuyên lượt. |
+| TB4 Đáng Ăn Đòn | Theo dõi quái đã kích hoạt hiệu ứng trong lượt và cấp đòn phụ chỉ nhắm đúng một mục tiêu. |
+| TB6 Muốn Bùng Cháy, TB11 Thỏ Bảy Màu Và Những Người Nghĩ Nó Là Bạn, TB20 Hổ Tên Thỏ, Thỏ Tên Hổ, TB21 Ai Rồi Cũng Khác | Đổi thuộc tính, tộc hoặc tên có thời hạn và cập nhật các hiệu ứng dựa trên đặc điểm đã đổi. |
+| TB7 Chị Xô | Chuyển mục tiêu một đòn hoặc hiệu ứng đang chờ sang Chị Xô. |
+| TB8 Thỏ Bảy Màu Thần Bài Miền Tây | Tag Brainrot chỉ có hiệu lực trong các điều kiện liên quan đến tung đồng xu. |
+| TB14 Chiến Tranh Cầu Cá | Hỏi hai người chọn quái riêng, rồi so ATK và giải quyết phá đồng thời khi hoà. |
+| TB-E1 Thỏ Bảy Màu Và Én Xanh | Mở lượt đáp bằng Bẫy Câu châm biếm từ tay trong chain đang có hiệu ứng đối thủ. |
+| TB-E3 Chị Đậu Đỏ Và Anh Đậu Xanh | Giữ số Standby Phase nguyên liệu Đậu Đỏ đã trải qua trước khi nó rời sân để Dung hợp. |
+| TB-E5 Mèo Mốc Và Đồng Bọn | Giữ danh tính nguyên liệu vừa tháo để trả chi phí và kiểm tra đúng tag Mèo. |
+
+Xuất Bản Sách dùng hai Like thay một sao và tối đa nửa số sao cần. Gọi Vốn có thể lách yêu cầu Phép Nghi lễ cho quái trên tay. Quái ở mộ vẫn phải từng được Triệu hồi Nghi lễ đúng cách.

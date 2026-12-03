@@ -1,0 +1,837 @@
+[
+  {
+    "id": "tho-bay-mau",
+    "name": "Thỏ Bảy Màu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Khi được triệu hồi: đặt 2 Like lên một Phép fanpage của bạn, và thêm 1 Bẫy cau-che từ bộ lên tay. Nhân vật Thỏ khoảng 5 tuổi, ít bạn, xốc nổi nhưng tốt tính.",
+    "tags": [
+      "truyen-tranh",
+      "tho-bay-mau"
+    ],
+    "materialGroup": "tho-bay-mau",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "spell",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "counter": "like",
+            "count": 2,
+            "chooseOnResolve": true
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "trap",
+                "zone": "deck",
+                "tag": "cau-che"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-ghi-nhan-su-no-luc-cua-em",
+    "name": "Tôi Ghi Nhận Sự Nỗ Lực Của Em",
+    "kind": "trap",
+    "subtype": "counter",
+    "text": "Khi đối thủ triệu hồi đặc biệt từ Extra Deck: không vô hiệu gì cả (\"ghi nhận thôi\"), nhưng bạn bốc 1 lá và đặt 2 Like.",
+    "tags": [
+      "truyen-tranh",
+      "cau-che"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "spell",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "counter": "like",
+            "count": 2,
+            "chooseOnResolve": true
+          }
+        ],
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "from": "extra"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tho-bay-mau-lam-giang-ho",
+    "name": "Thỏ Bảy Màu Làm Giang Hồ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 800,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Khi lá này phá quái đối thủ trong chiến đấu: gây 300 sát thương cho đối thủ, cộng thêm 100 cho mỗi Like trên sân của bạn (tối đa 1000). Lá này cũng là quái Cà Khịa: dùng được làm nguyên liệu Dung hợp của Cà Khịa. Liên kết Truyện Tranh × Cà Khịa.",
+    "tags": [
+      "truyen-tranh",
+      "tho-bay-mau",
+      "ca-khia"
+    ],
+    "materialGroup": "tho-bay-mau",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "countersOnMyField",
+              "counter": "like",
+              "value": 100,
+              "offset": 300,
+              "max": 1000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tho-bay-mau-timeline-cua-toi-co-gi",
+    "name": "Thỏ Bảy Màu — Timeline Của Tôi Có Gì?",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "level": 6,
+    "atk": 2400,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Chỉ Nghi lễ triệu hồi bằng \"Xuất Bản Sách\". Khi được triệu hồi Nghi lễ: thêm 1 Bẫy cau-che từ mộ lên tay (\"lướt lại timeline\"). Mỗi khi một Bẫy cau-che của bạn giải quyết xong: lá này +300 ATK.",
+    "tags": [
+      "truyen-tranh",
+      "tho-bay-mau"
+    ],
+    "materialGroup": "tho-bay-mau",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "trap",
+                "zone": "gy",
+                "tag": "cau-che"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "trapResolved",
+          "by": "self",
+          "card": {
+            "kind": "trap",
+            "tag": "cau-che"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 300,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "xuat-ban-sach"
+  },
+  {
+    "id": "goi-von-lam-phim-hoat-hinh",
+    "name": "Gọi Vốn Làm Phim Hoạt Hình",
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi khi một Bẫy cau-che của bạn giải quyết xong: đặt 1 Like lên lá này. 1 lần/lượt: bỏ 4 Like; bốc 1 lá. Khi có từ 10 Like: có thể gửi lá này xuống mộ để triệu hồi đặc biệt 1 quái Nghi lễ tho-bay-mau từ tay hoặc mộ, bỏ qua điều kiện triệu hồi (\"gọi vốn thành công, lên phim!\").",
+    "tags": [
+      "truyen-tranh",
+      "fanpage"
+    ],
+    "materialGroup": "tho-bay-mau",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "trapResolved",
+          "by": "self",
+          "card": {
+            "kind": "trap",
+            "tag": "cau-che"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "like",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "like",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "hand",
+                  "gy"
+                ],
+                "kind": "monster",
+                "monsterType": "ritual",
+                "tag": "tho-bay-mau"
+              }
+            },
+            "chooseOnResolve": true,
+            "ignoreSummoningConditions": true
+          }
+        ],
+        "condition": {
+          "minCounters": {
+            "name": "like",
+            "min": 10,
+            "filter": {
+              "self": true,
+              "zone": "stz"
+            }
+          }
+        },
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xuat-ban-sach",
+    "name": "Xuất Bản Sách",
+    "kind": "spell",
+    "subtype": "ritual",
+    "text": "Nghi lễ triệu hồi 1 quái Nghi lễ tho-bay-mau từ tay, bằng cách tế quái trên tay hoặc sân có tổng số sao bằng hoặc hơn sao của nó. Có thể bỏ 2 Like thay cho mỗi 1 sao, tối đa nửa số sao cần.",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "ritual": {
+              "filter": {
+                "tag": "tho-bay-mau"
+              },
+              "levelMode": "atLeast",
+              "credits": {
+                "name": "like",
+                "filter": {
+                  "side": "self",
+                  "kind": "spell",
+                  "zone": [
+                    "stz",
+                    "field"
+                  ],
+                  "faceUp": true,
+                  "tag": "fanpage"
+                },
+                "perLevel": 2,
+                "maxHalf": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quynh-aka",
+    "name": "Quỳnh Aka",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1100,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Đầu to, môi dày, hay giận dỗi. 1 lần/lượt: chọn 1 quái mặt ngửa trên sân; đổi ATK và DEF của nó cho nhau tới hết lượt (\"dỗi rồi, đổi mặt\"). Nếu bạn điều khiển \"Token Củ Cải\" (Đất, Nhân Vật Truyện Tranh, L1 0/0): lá này +500 ATK. Khi được triệu hồi: có thể gọi 1 Token Củ Cải.",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "materialGroup": "quynh-aka",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "swapStats",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notMonsterType": "link"
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "side": "self",
+                  "token": true,
+                  "id": "token-cu-cai"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "token": {
+              "id": "token-cu-cai",
+              "name": "Củ Cải",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "earth",
+              "race": "Nhân Vật Truyện Tranh",
+              "tags": [
+                "truyen-tranh"
+              ]
+            }
+          }
+        ],
+        "timing": "if",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "id": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi",
+    "name": "Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 800,
+    "def": 600,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Ở Standby Phase của bạn: lá này +400 ATK vĩnh viễn (\"âm mưu lớn dần\"). Khi ATK của lá này từ 3000: nó không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ (\"thống trị xong rồi\").",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "materialGroup": "dau-do",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 400,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "self": true,
+            "atkMin": 3000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "nhat-ki-meo-moc",
+    "name": "Nhật Kí Mèo Mốc",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Ở End Phase của bạn: nếu lượt này một Bẫy cau-che của bạn đã giải quyết, đặt 1 Like (\"ghi một dòng nhật kí\"). Lá này cũng là quái Mèo Meme: dùng được làm nguyên liệu Synchro của hệ Mèo. Liên kết Truyện Tranh × Mèo.",
+    "tags": [
+      "truyen-tranh",
+      "meo"
+    ],
+    "materialGroup": "meo-moc",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "spell",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "counter": "like",
+            "count": 1,
+            "chooseOnResolve": true
+          }
+        ],
+        "condition": {
+          "trapTagResolvedThisTurn": "cau-che"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vang-va-xam",
+    "name": "Vàng Và Xám",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1800,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "Hai chú chó: Vàng ồn ào, Xám trầm tính. 1 lần/lượt: đổi ATK và DEF của lá này cho nhau (\"Vàng lên tiếng ↔ Xám im lặng\"). Khi đang có ATK cao hơn DEF: mỗi khi đối thủ kích hoạt hiệu ứng, gây 200 sát thương cho đối thủ (\"sủa\").",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "materialGroup": "vang-xam",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "swapStats",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "condition": {
+          "ownAtkAboveDef": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "en-quen-nao",
+    "name": "Én Quên Não",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 400,
+    "tuner": true,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "1 lần/lượt: chọn 1 quái khác của bạn (không phải lá này); tới hết lượt, nó mất hiệu ứng (\"quên hết rồi\"), rồi bạn bốc 1 lá.",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "materialGroup": "en",
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "negateEffect",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "side": "self",
+                "zone": "mmz",
+                "faceUp": true,
+                "notSelf": true
+              }
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "effectNegated"
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ]
+  },
+  {
+    "id": "crossover-hai-fanpage",
+    "name": "Crossover Hai Fanpage",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Dung hợp triệu hồi 1 quái Fusion truyen-tranh từ Extra Deck, dùng nguyên liệu trên tay hoặc sân. Nếu nguyên liệu thuộc từ 2 fanpage khác nhau: đặt 2 Like.",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "filter": {
+                "tag": "truyen-tranh"
+              }
+            }
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "spell",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "counter": "like",
+            "count": 2,
+            "chooseOnResolve": true,
+            "condition": {
+              "previousFusionGroups": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quynh-aka-va-cu-cai",
+    "name": "Quỳnh Aka Và Củ Cải",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 5,
+    "atk": 2100,
+    "def": 1900,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "\"Quỳnh Aka\" + 1 quái Đất. Lá này không bị phá bởi chiến đấu khi bạn điều khiển một Token Củ Cải. 1 lần/lượt: đổi ATK và DEF của 1 quái của đối thủ cho nhau tới hết lượt.",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "materialGroup": "quynh-aka",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "mmz",
+              "side": "self",
+              "token": true,
+              "id": "token-cu-cai"
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "swapStats",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "notMonsterType": "link"
+              }
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": "card"
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "quynh-aka"
+      },
+      {
+        "filter": {
+          "attribute": "earth"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hoi-fanpage-truyen-tranh-viet",
+    "name": "Hội Fanpage Truyện Tranh Việt",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2400,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "3 quái truyen-tranh thuộc 3 fanpage khác nhau. Quái truyen-tranh lá này trỏ tới nhận +300 ATK cho mỗi fanpage khác nhau bạn có trên sân. 1 lần/lượt: bỏ 2 Like; thêm 1 Bẫy cau-che từ bộ lên tay. Lá này dùng được nguyên liệu meo, ca-khia và brainrot nếu chúng cũng là quái truyen-tranh.",
+    "linkRating": 3,
+    "linkArrows": [
+      "bottomLeft",
+      "bottom",
+      "bottomRight"
+    ],
+    "tags": [
+      "truyen-tranh"
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "max": 3,
+      "filter": {
+        "tag": "truyen-tranh"
+      },
+      "distinctGroups": true
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "self",
+                "faceUp": true,
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              },
+              "distinctGroups": true,
+              "value": 300
+            },
+            "filter": {
+              "kind": "monster",
+              "side": "self",
+              "zone": "mmz",
+              "faceUp": true,
+              "tag": "truyen-tranh",
+              "pointedToBySource": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "trap",
+                "zone": "deck",
+                "tag": "cau-che"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "kind": "spell",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "counter": "like",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  }
+]
