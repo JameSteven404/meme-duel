@@ -90,6 +90,59 @@ Tổng: **12 lỗi engine** (1 cao, 4 trung bình, 7 thấp) + **6 lỗi giao di
 - Phép/Bẫy úp lấp ô 1, 2, 3 rồi mới tới ô Pendulum 0, 4: giống MD, đúng luật.
 - Pendulum, Link: kế hoạch 4 đang làm, chưa kiểm.
 
+## Playtest bot ngẫu nhiên 2026-12-03
+
+`tests/game/mass-playtest.test.ts` gọi trực tiếp `legalActions` và `applyAction`. Hai bot lấy nước ngẫu nhiên từ RNG tất định. Nếu engine từ chối nước đã liệt kê, trình kiểm tra ghi lỗi ngay. Mỗi nước kiểm uid qua mọi vùng (kể cả nguyên liệu Xyz và token), LP, bên có quyền đi và khả năng trả lời prompt. Mỗi ván có giới hạn 2.000 nước.
+
+Lượt xác nhận chạy năm lô 400 ván với các seed `120001–122000`. Cả **2.000 ván** kết thúc sau **692.321 nước** ở **41 nhóm bộ bài**. Ván dài nhất có **803 nước**. Cả năm lô đều qua mọi kiểm tra.
+
+| Sự kiện triệu hồi | Số lần phát |
+|---|---:|
+| Dung hợp | 584 |
+| Nghi lễ | 452 |
+| Synchro | 943 |
+| Xyz | 2.993 |
+| Link | 4.988 |
+| Pendulum (đếm theo từng quái) | 2.787 |
+
+Trong đó có **1.030** lần triệu hồi Xyz Wrapped và **1.246** sự kiện tháo nguyên liệu Wrapped. Đã sửa ba lỗi do ván ngẫu nhiên phát hiện và một lỗi tìm thấy khi soát trường hợp Pendulum bị vô hiệu. Seed của mỗi lỗi bên dưới lấy từ lượt tái hiện trước bản sửa tương ứng.
+
+Chạy đủ 2.000 ván hoặc phát lại một seed trong PowerShell:
+
+```powershell
+$env:PLAYTEST = '1'
+npm test -- --pool=threads --reporter=verbose --silent=false tests/game/mass-playtest.test.ts
+$env:PLAYTEST_SEED = '120069'
+$env:PLAYTEST_GAMES = '1'
+npm test -- --pool=threads --reporter=verbose --silent=false tests/game/mass-playtest.test.ts
+```
+
+Các bộ trong `CARD_DB` dùng dữ liệu engine. Những hệ mở rộng chỉ có mô tả Markdown dùng quái Main Deck theo chỉ số, kiểu quái và Scale ở catalog. Bộ thử Wrapped có cả 25 lá và hai lá nối Ngọt, Vocaloid. WR8 và WR-E1 chưa chạy hiệu ứng vì DSL thiếu điều kiện kiểm sân trống hoặc so với ATK hiện tại của nguồn. WR17 thử phản hồi một quái vừa được gọi. Phần chọn một mục tiêu trong nhóm triệu hồi đồng thời cần bổ sung dữ liệu nhóm vào engine.
+
+### B-13 · Cao · Kích hoạt hiệu ứng quái từ tay chiếm ô Phép/Bẫy
+
+- **Tái hiện.** Seed `120002`, nước 41, The Early Adopter bị đưa vào ô Phép/Bẫy. Seed `120008`, nước 393, `legalActions` cho Plot twist tự triệu hồi nhưng `applyAction` ném lỗi vì cả năm ô Phép/Bẫy đã kín.
+- **Đã sửa.** Chỉ đưa Phép/Bẫy từ tay vào vùng kích hoạt. Quái vẫn ở tay cho tới khi trả chi phí hoặc đến bước giải quyết thực sự di chuyển lá. Test kiểm cả khi ô Phép/Bẫy còn trống và khi đã đầy. [Konami, Effect Veiler](https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=8933&ope=2)
+- **Test.** `tests/engine/effect-from.test.ts`.
+
+### B-14 · Trung bình · Quái Pendulum úp trên sân đi vào mộ
+
+- **Tái hiện.** Seed `120001`, nước 167, dùng một Pendulum úp làm vật tế để triệu hồi Tôi có công chuyện.
+- **Đã sửa.** Khi Pendulum trên sân sắp vào mộ, đưa nó về Extra Deck ngửa, kể cả lá đang úp. Test kiểm vật tế và quái úp bị hiệu ứng phá. [Konami, Pendulum úp bị phá](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=13227&ope=5&request_locale=ja)
+- **Test.** `tests/engine/pendulum.test.ts`.
+
+### B-15 · Trung bình · Replay mở lại thời điểm tuyên bố tấn công
+
+- **Tái hiện.** Seed `120069`, nước 457, Roboticist hồi sinh Soft Hearts Club trong Battle Step. Khi chọn lại mục tiêu, engine phát thêm `attackDeclared`, cho Bẫy chỉ dùng lúc tuyên bố tấn công một cơ hội kích hoạt nữa.
+- **Đã sửa.** Replay tiếp tục đòn đã tuyên bố và phát sự kiện chọn mục tiêu mới. Bẫy theo `attackDeclared` không được kích hoạt lại. [Konami, Official Rulebook v10, Replay](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=22)
+- **Test.** `tests/engine/review-fixes.test.ts`.
+
+### B-16 · Trung bình · Pendulum chưa vào sân bị vô hiệu nhưng quay về Extra Deck
+
+- **Tái hiện.** Các tình huống kiểm tra phụ của B-14 dùng seed `1`. Vô hiệu việc kích hoạt một Scale từ tay hoặc vô hiệu cả nhóm được triệu hồi Pendulum. Các lá đang giữ chỗ bị xử lý như đã lên sân.
+- **Đã sửa.** Đưa lá bị vô hiệu vào mộ và không phát `leftField` cho chỗ giữ tạm. Việc vô hiệu kích hoạt Scale chỉ phát sự kiện phá nếu hiệu ứng phản hồi thực sự phá lá. Kiểm quái trong nhóm đến từ cả tay lẫn Extra Deck. [Konami, vô hiệu kích hoạt Scale](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=15450&ope=5&request_locale=ja), [Konami, vô hiệu triệu hồi Pendulum](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=13150&ope=5&request_locale=ja)
+- **Test.** `tests/engine/pendulum.test.ts` và `tests/engine/pendulum-summon.test.ts`.
+
 ## Giao diện / bộ điều khiển (`design/play.ts`, `src/game/`) — gửi phiên demo-bot
 
 Ghi từ một ván chơi thử trên https://jamesteven404.github.io/meme-duel/play.html (bộ Cà Khịa vs bot Toang).
