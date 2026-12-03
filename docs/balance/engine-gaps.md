@@ -656,3 +656,16 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Servant of Evil hỏi chọn Len hoặc bỏ qua trước khi Rin bị phá. Len Pendulum trên sân chuyển lên Extra Deck ngửa. Lệnh thay thế dùng lá đã úp đủ lượt và giải quyết ngay tại lúc thay thế. Luka chỉ thêm một quái từ mộ vào nhóm Pendulum đã chọn từ tay hoặc Extra Deck.
 - Mesmerizer có thể buộc quái đánh sang một quái khác cùng phe. Bộ kiểm bot phân biệt lần chọn mục tiêu ban đầu với Replay do sân thay đổi và vẫn kiểm tra Replay không phát lại tuyên bố tấn công. Lốp bị rút khỏi kho vẫn tuân theo trạng thái trong danh mục chung.
 - Đối chiếu danh mục ghi **1.141/1.186 lá hiện đã nạp**, 45 lá còn chờ. Kết quả 1.048 test đạt, 2 test skip, typecheck và build Pages đạt. Playtest hoàn tất **2.000/2.000** ván, 834.467 nước, dài nhất 827 nước, 82 hồ sơ, không lỗi hoặc kẹt.
+
+### 23 · Đợt 22 — Nguyên liệu, xúc xắc và lượt chiến đấu
+
+| Cơ chế | Mã | Số lá |
+| --- | --- | ---: |
+| Nguyên liệu từ tay, quái mượn đúng hệ và lịch sử nguyên liệu | 13, 19, LC1, HY3, MC17, TB-E3 | 6 |
+| Khóc, Dũng Cảm, Kimera, mặt xúc xắc và Combo về 0 | CW3, CW6, CW12, CW-E2, CW-E5, CW22, PJ6 | 7 |
+| Đồng xu, ATK về 0, Battle Phase thêm, Damage Step từ hiệu ứng và hiệu ứng trang bị | LC4, HY9, PT22, TN11, DD-E5, BD3, HL10, TB4, LL17, MN9 | 10 |
+| FREEDOM!, chọn chiều đổi đơn vị, Hoá Đơn | US9, US10, US-E1 | 3 |
+
+- Brainrot Lây Lan giữ đúng lần di chuyển của quái đã buộc và trả nguyên liệu về bộ chủ lá. Kimera chuyển sang sân đối thủ với chủ lá cũ. Link lưu Dũng Cảm trước khi gửi nguyên liệu và Đậu Đỏ giữ số Standby Phase đã trải qua từ lần vào sân.
+- Mèo Brainrot Lai trả lá tạm loại về vùng hợp lệ. Phép Trang bị chỉ trở lại khi vật chủ cũ còn hợp lệ. Đòn Nhìn Gì dùng Damage Step trong Main 1, không đếm thành tuyên bố tấn công thường. Rơi Vào Lava xác định nhánh theo trang bị có mặt lúc giải quyết.
+- Lượt kiểm kê đạt **1.167/1.186 lá hiện**, còn 19 lá. Kết quả 1.056 test đạt, 2 test skip, typecheck và build Pages đạt. Playtest hoàn tất **2.000/2.000** ván, 833.687 nước, dài nhất 834 nước, 82 hồ sơ, không lỗi hoặc kẹt.

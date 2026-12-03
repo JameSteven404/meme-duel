@@ -170,7 +170,16 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       s.log.push(`Người chơi ${p + 1} bỏ ${choice.length} lá.`);
       return [...events, ...advancePhase(s)];
     }
-    case 'mode':
+    case 'mode': {
+      const special = pr.context as { chosenDie?: true; unitChoice?: number } | undefined;
+      if (s.resolving && special?.chosenDie) {
+        (s.resolving.pick ??= {}).chosenDie = choice[0];
+        return resumeChain(s);
+      }
+      if (s.resolving && special?.unitChoice !== undefined) {
+        ((s.resolving.pick ??= {}).unitChoices ??= {})[special.unitChoice] = choice[0];
+        return resumeChain(s);
+      }
       if (s.resolving && (pr.context as { guessAttribute?: true } | undefined)?.guessAttribute) {
         (s.resolving.pick ??= {}).attributeGuess = choice[0];
         return resumeChain(s);
@@ -205,6 +214,7 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       s.chain[s.chain.length - 1].mode = choice[0];
       continueActivation(s);
       return [];
+    }
     case 'target': {
       if ((pr.context as { destructionSubstitute?: true } | undefined)?.destructionSubstitute && s.pendingSubstitute) {
         s.pendingSubstitute.selected = choice[0] ?? null;

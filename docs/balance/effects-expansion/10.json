@@ -37,7 +37,8 @@
           {
             "type": "addCounter",
             "counter": "dung-cam",
-            "count": 1
+            "count": 1,
+            "cry": true
           }
         ]
       },

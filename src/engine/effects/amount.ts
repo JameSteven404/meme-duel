@@ -27,6 +27,11 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       .reduce((sum, e) => sum + (e.amount ?? 0), 0) ?? 0; break;
     case 'attackerAtk': n = s.attack && s.cards[s.attack.attacker] ? currentAtk(s, s.attack.attacker) : 0; break;
     case 'summonMaterials': {
+      const card = s.cards[ctx.source];
+      if (a.materialStandbys || a.materialCounter) {
+        n = a.materialStandbys ? card?.summonMaterialStandbys ?? 0 : card?.summonMaterialCounters?.[a.materialCounter!] ?? 0;
+        break;
+      }
       const materials = s.cards[ctx.source]?.summonMaterials ?? [];
       n = a.filter ? materials.filter(uid => s.cards[uid] && matches(s, p, uid, { zone: s.cards[uid].zone, ...a.filter }, ctx.source)).length
         : materials.length;

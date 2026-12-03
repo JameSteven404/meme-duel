@@ -21,11 +21,18 @@ const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p
  * Quái không có sao (Xyz, Link) và quái úp không dùng được; token dùng được.
  */
 export function synchroOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor
-    && canUseMaterial(s, u, 'synchro') && (currentLevel(s, u) ?? 0) > 0);
+  const own = monstersOf(s, p);
+  const loans = monstersOf(s, p === 0 ? 1 : 0).filter(uid => {
+    const loan = s.cards[uid].synchroLoan;
+    return loan?.player === p && loan.turn === s.turn;
+  });
+  const field = [...own, ...loans].filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor
+    && (currentLevel(s, u) ?? 0) > 0);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'synchro' || !def.level || !canSpecialSummon(s, p, def, 'synchro', 'extra')) return [];
+    const pool = field.filter(uid => canUseMaterial(s, uid, 'synchro', monster)
+      && (s.cards[uid].controller === p || matches(s, p, monster, s.cards[uid].synchroLoan!.host, uid)));
     const sm = def.synchroMaterials ?? {};
     const min = sm.nonTunerMin ?? 1, max = sm.nonTunerMax ?? Infinity;
     const levels = (u: number) => {

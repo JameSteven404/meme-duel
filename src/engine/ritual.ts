@@ -33,7 +33,7 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
   const zones = [...(spec.tributeZones ?? ['hand', 'mmz', 'emz']), ...(spec.banishFromGy ? ['gy'] : [])];
   const pool = Object.values(s.cards)
     .filter(c => c.controller === p && zones.includes(c.zone) && defOf(s, c.uid).kind === 'monster' && lv(s, c.uid) > 0
-      && canUseMaterial(s, c.uid, 'tribute') && canUseMaterial(s, c.uid, 'ritual')
+      && canUseMaterial(s, c.uid, 'tribute')
       && !defOf(s, c.uid).tributeSummonFor && !defOf(s, c.uid).xyzMaterialOnlyFor
       // "Lễ cúng deadline": chỉ loại bỏ quái Toang trong mộ, nên quái trong mộ cũng phải khớp spec.filter.
       && (c.zone !== 'gy' || matches(s, p, c.uid, spec.filter ?? {}))).map(c => c.uid);
@@ -47,12 +47,13 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
     const need = def.level ?? 0;
     const creditLevels = Math.min(credits, spec.credits?.maxHalf ? Math.floor(need / 2) : Infinity);
     const hasZone = (materials: number[]) => free || openMmz(s, p, materials).length > 0;
+    const eligible = pool.filter(uid => uid !== monster && canUseMaterial(s, uid, 'ritual', monster));
     const required = def.ritualMaterial;
     if (required) {
-      const tributeSets = pool.filter(u => u !== monster && matches(s, p, u, required, monster) && hasZone([u])).map(u => [u]);
+      const tributeSets = eligible.filter(u => matches(s, p, u, required, monster) && hasZone([u])).map(u => [u]);
       return tributeSets.length ? [{ monster, tributeSets }] : [];
     }
-    const xs = def.ritualCreditsOnly || spec.creditOnly ? [] : pool.filter(u => u !== monster);
+    const xs = def.ritualCreditsOnly || spec.creditOnly ? [] : eligible;
     const tributeSets: number[][] = [];
     // Dừng mở rộng khi đã đủ sao: thêm nữa thì là tế thừa (atLeast) hoặc vượt (exact).
     const go = (start: number, cur: number[], sum: number) => {

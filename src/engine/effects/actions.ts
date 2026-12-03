@@ -1,5 +1,5 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
-import { endAttack, redirectAttack } from '../battle';
+import { beginEffectBattle, endAttack, redirectAttack } from '../battle';
 import { resolveChain } from '../chain';
 import { applyIdentity } from '../identity';
 import { canEquipStand, equipStand, equippedStand } from '../standUnion';
@@ -7,7 +7,7 @@ import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
 import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { hasDestructionOffer, tryDestructionOffer, tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
-import { collectAtkGainTriggers, collectLpLossTriggers, watchesOwnAtkGain } from '../triggers';
+import { collectAtkChangeTriggers, collectCoinHeads, collectLpLossTriggers, watchesAtkChange } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
 import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, liveContinuous, originalStat, protectedFromOpponentAction, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
@@ -230,7 +230,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           && (!a.matchReturnedLevel || (u !== bounce?.card && level !== null && currentLevel(s, u) === level)));
       const requested = spec.count ?? 1;
       const room = a.type === 'specialSummon' && options.every(u => s.cards[u].zone !== 'extra')
-        ? openMmz(s, ctx.controller).length : Infinity;
+        ? openMmz(s, a.summonToOpponent ? (1 - ctx.controller) as PlayerId : ctx.controller).length : Infinity;
       const available = Math.min(room, targetCapacity(s, options, spec));
       const max = Math.min(requested, available);
       const min = spec.asManyAsPossible ? max : spec.min ?? requested;
@@ -450,6 +450,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       s.players[ctx.controller].scrollLockedTurn = s.turn;
       break;
     case 'grantContactMaterial':
+      if (a.allowHandContact) s.players[ctx.controller].contactHandTurn = s.turn;
       for (const u of targets) if (s.cards[u].zone === 'gy' && s.cards[u].owner === ctx.controller)
         s.cards[u].contactMaterialTurn = s.turn;
       break;
@@ -548,6 +549,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         processed?.push(u);
         if (substitute) { events.push(...substitute); continue; }
         const destination = destructionDestination(s, u, 'effect');
+        const equipped = a.destroyEquipment ? Object.values(s.cards).filter(equip => equip.zone === 'stz'
+          && equip.equippedTo === u && defOf(s, equip.uid).subtype === 'equip').map(equip => equip.uid) : [];
+        const restricting = a.drawIfRestricting && liveContinuous(s).some(({ src, eff }) => src === u
+          && (eff.stopOpponentHandMonsterEffects || eff.blockOpponentFieldSpells
+            || eff.static?.some(rule => rule === 'oppCannotActivateFromGY' || rule === 'lockOppZonesInArrowColumns'
+              || rule === 'limitOpponentAttacksToTwo')
+            || ((eff.attackRule || eff.negateBoundTarget || eff.static?.some(rule => rule === 'cannotAttack' || rule === 'cannotActivateEffects'))
+              && monstersOf(s, ctx.controller).some(uid => (eff.target?.filter !== undefined
+                && matches(s, s.cards[src].controller, uid, eff.target.filter, src))
+                || s.cards[src].boundTarget?.uid === uid && s.cards[src].boundTarget?.seq === s.cards[uid].moveSeq))));
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
           ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
         events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u), source: ctx.source,
@@ -557,6 +568,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
         events.push(...moveDestroyed(s, u, destination).map(event => event.type === 'sentToGrave' && event.card === u
           ? { ...event, causedBy: ctx.controller, source: ctx.source, reason: ctx.isCost ? 'cost' as const : 'effect' as const } : event));
+        for (const uid of equipped) if (s.cards[uid]?.zone === 'gy') {
+          events.push(...moveCard(s, uid, 'banished'), { type: 'banished', player: s.cards[uid].owner, card: uid, from: 'gy' });
+        }
+        if (restricting) events.push(...drawCards(s, ctx.controller, 1, ctx.source));
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       if (a.forbidSpecialSummons && !s.prompt) for (const player of s.players)
@@ -600,7 +615,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of targets) {
         const perspective = a.returnStandbySide === 'self' ? (1 - ctx.controller) as PlayerId : ctx.controller;
         const reward = a.onReturn && { controller: ctx.controller, source: ctx.source, action: a.onReturn };
-        events.push(...banishForReturn(s, u, perspective, a.returnAt, reward).map(event => ({ ...event, source: ctx.source })));
+        events.push(...banishForReturn(s, u, perspective, a.returnAt, reward, a.temporaryTrapSpell).map(event => ({ ...event, source: ctx.source })));
       }
       break;
     case 'returnBanishedNow':
@@ -640,6 +655,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'specialSummon': {
+      const recipient = a.summonToOpponent ? (1 - ctx.controller) as PlayerId : ctx.controller;
       const decks = new Set<PlayerId>();
       const summoned: { uid: number; method: 'effect'; from: Zone }[] = [];
       for (const u of targets) {
@@ -647,7 +663,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const from = s.cards[u].zone;
         if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
-        let zones = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum }) : openMmz(s, ctx.controller);
+        let zones = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum }) : openMmz(s, recipient);
         if (a.summonAtEventLinkArrow) {
           const link = ctx.eventCard;
           const arrows = link === undefined || !s.cards[link] ? [] : pointedCells(s, link);
@@ -666,7 +682,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
         const faceUp = !a.summonSet;
         const position = d.monsterType === 'link' ? 'atk' : (a.revive || !faceUp) ? 'def' : a.position ?? 'atk';
-        events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp, position, controller: ctx.controller }));
+        events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp, position, controller: recipient }));
         s.cards[u].summonedTurn = s.turn;
         if (a.summonDamageMultiplier !== undefined)
           s.cards[u].battleDamageMultiplier = { value: a.summonDamageMultiplier, untilTurn: untilTurn ?? s.turn };
@@ -679,7 +695,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (a.summonBonus?.atk !== undefined)
           s.cards[u].mods.push({ stat: 'atk', value: a.summonBonus.atk, mode: 'add', untilTurn, source: ctx.source });
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
-        events.push({ type: 'summoned', player: ctx.controller, card: u, from }, { type: 'specialSummoned', player: ctx.controller, card: u, from });
+        events.push({ type: 'summoned', player: recipient, card: u, from }, { type: 'specialSummoned', player: recipient, card: u, from });
         if (a.redirectToSummoned) events.push(...redirectAttack(s, u, !faceUp));
         if (a.revive) {
           s.cards[u].mods.push({ stat: 'atk', value: 0, mode: 'baseSet', untilTurn: null, source: ctx.source });
@@ -799,7 +815,17 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         break;
       }
-      const keepTrack = watchesOwnAtkGain(s);
+      if (a.chooseUnitPerTarget && resolving) {
+        const choices = (resolving.pick ??= {}).unitChoices ??= {};
+        const next = onField.find(uid => s.cards[uid].faceUp && choices[uid] === undefined);
+        if (next !== undefined) {
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode', options: [0, 1], min: 1, max: 1,
+            context: { unitChoice: next } };
+          s.log.push('Đổi đơn vị cho ' + defOf(s, next).name + ': 1. dặm → km, 2. km → dặm.');
+          return [];
+        }
+      }
+      const keepTrack = watchesAtkChange(s);
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       const stat = a.changeLevel === true ? 'level' : a.stat ?? 'atk';
       for (const u of onField) {
@@ -812,7 +838,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const prior = a.statGainCap === undefined ? 0 : mods
           .filter(m => m.stat === stat && m.source === ctx.source && m.mode === mode && m.untilTurn === untilTurn)
           .reduce((sum, m) => sum + Math.max(0, m.value), 0);
-        const scale = a.scaleStat;
+        const conversion = a.chooseUnitPerTarget ? resolving?.pick?.unitChoices?.[u] : undefined;
+        if (a.chooseUnitPerTarget && conversion === undefined) continue;
+        const scale = conversion === undefined ? a.scaleStat : { multiplier: conversion === 0 ? 1.6 : 0.625, roundDownTo: 100 };
         let value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
         if (scale && stat !== 'level') {
           const current = stat === 'atk' ? (scale.fromOriginal ? unclampedAtk(s, u) : currentAtk(s, u)) : currentDef(s, u);
@@ -820,7 +848,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           const rounded = Math.floor(basis * scale.multiplier / scale.roundDownTo) * scale.roundDownTo;
           value = rounded - current + setStatValue(s, u, stat);
         }
-        if (!value && a.statGainCap !== undefined) continue;
+        if (a.floorAtk && stat === 'atk' && value < 0) value = Math.max(value, -Math.max(0, unclampedAtk(s, u)));
+        if ((!value && a.statGainCap !== undefined) || (!value && a.floorAtk)) continue;
+        if (a.directHitCounter) s.cards[u].directHitCounter = { turn: s.turn, name: a.directHitCounter, player: ctx.controller };
         if (a.duration === 'attack') {
           if (!s.attack) continue;
           (s.attack.temporaryStats ??= []).push(u);
@@ -832,7 +862,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           untilTurn, source: ctx.source,
           ...(a.duration === 'battle' && { untilBattle: true }), ...(a.duration === 'attack' && { untilAttack: true }) });
         if (a.stopAtkReduction) s.cards[u].atkReductionLockedUntil = untilTurn ?? s.turn;
-        if (atkBefore !== undefined && currentAtk(s, u) > atkBefore) collectAtkGainTriggers(s, u);
+        if (atkBefore !== undefined) collectAtkChangeTriggers(s, u, atkBefore, currentAtk(s, u));
       }
       break;
     }
@@ -870,6 +900,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         const before = c.position;
         c.position = a.position ?? (c.position === 'atk' ? 'def' : 'atk');
+        if (a.borrowForSynchro) c.synchroLoan = { player: ctx.controller, turn: s.turn, host: a.borrowForSynchro };
         if (before !== c.position) events.push({ type: 'positionChanged', card: u, player: c.controller, from: c.zone });
         if (!c.faceUp && c.position === 'atk') {
           c.faceUp = true;
@@ -902,6 +933,25 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       break;
     case 'gainAttack':
+      if (a.damageStepDuel && onField[0] !== undefined) { beginEffectBattle(s, ctx.source, onField[0]); break; }
+      if (a.extraBattleTag && s.phase === 'main2' && s.turnPlayer === ctx.controller) {
+        s.players[ctx.controller].extraBattle = { turn: s.turn, tag: a.extraBattleTag };
+        s.phase = 'battle';
+        s.battleStep = 'start';
+        break;
+      }
+      if (a.extraAttackAgainstTarget && onField[0] !== undefined) {
+        const foe = onField[0];
+        const rabbits = monstersOf(s, ctx.controller).filter(uid => s.cards[uid].faceUp && hasTag(s, uid, 'tho-bay-mau'));
+        if (rabbits.length > 1 && resolving && !pick?.targets) {
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'target', min: 1, max: 1, options: rabbits };
+          break;
+        }
+        const rabbit = rabbits.length === 1 ? rabbits[0] : pick?.targets?.find(uid => rabbits.includes(uid));
+        if (rabbit !== undefined)
+          s.cards[rabbit].extraAttackAgainst = { turn: s.turn, uid: foe, seq: s.cards[foe].moveSeq };
+        break;
+      }
       if (a.onlyAttacker && onField.length === 1)
         s.players[ctx.controller].onlyAttacker = { uid: onField[0], seq: s.cards[onField[0]].moveSeq, turn: s.turn };
       if (a.attackRule) {
@@ -1016,7 +1066,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (!added) continue;
         setCounters(c, before + added, a.counter);
         events.push({ type: 'counterPlaced', player: ctx.controller, card: u, amount: added, counter: a.counter,
-          countersBefore: a.counter ? { [a.counter]: before } : undefined });
+          ...(a.cry && { cry: true }), countersBefore: a.counter ? { [a.counter]: before } : undefined });
         if (isC4) {
           if (a.lockDefuse) c.c4LockedTurn = s.turn;
           if (allowSubstitute) detonations.push(u);
@@ -1037,9 +1087,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       if (selected === 0) break;
       const paid = removeCounters(s, ctx.controller, ctx.source, selected === undefined ? a : { ...a, count: selected });
-      if (paid)
+      if (paid) {
+        const payer = a.side === 'opponent' ? (1 - ctx.controller) as PlayerId : ctx.controller;
+        const comboZero = a.counter === 'combo' && !counterTotal(counterHolders(s, payer, ctx.source, { select: 'all' }), a.counter);
         events.push({ type: 'counterSpent', player: ctx.controller, card: ctx.source, counter: a.counter,
-          amount: paid, reason: ctx.isCost ? 'cost' : 'effect' });
+          amount: paid, reason: ctx.isCost ? 'cost' : 'effect', ...(comboZero && { counterReachedZero: true }) });
+      }
       break;
     }
     case 'clearCounters':
@@ -1055,8 +1108,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const equipFilter = a.equipsOfTargets;
       const holders = equipFilter ? Object.values(s.cards).filter(c => c.equippedTo !== null && targets.includes(c.equippedTo)
         && matches(s, ctx.controller, c.uid, equipFilter, ctx.source)).map(c => c.uid) : a.target ? onField : [ctx.source];
-      for (const u of holders)
-        if (s.cards[u] && (s.cards[u].faceUp || a.counter === 'c4') && FIELD.includes(s.cards[u].zone)) setCounters(s.cards[u], 0, a.counter);
+      const comboLoss = new Map<PlayerId, number>();
+      for (const u of holders) {
+        const card = s.cards[u];
+        if (!card || (!card.faceUp && a.counter !== 'c4') || !FIELD.includes(card.zone)) continue;
+        if (a.counter === 'combo') comboLoss.set(card.controller, (comboLoss.get(card.controller) ?? 0) + countersOn(card, 'combo'));
+        setCounters(card, 0, a.counter);
+      }
+      for (const [player, loss] of comboLoss) if (loss && !counterTotal(counterHolders(s, player, ctx.source, { select: 'all' }), 'combo'))
+        events.push({ type: 'counterSpent', player, card: ctx.source, counter: 'combo', amount: loss, reason: 'effect', counterReachedZero: true });
       break;
     case 'negate': {
       // Chỉ đánh dấu; chain bỏ qua link bị vô hiệu, finishSummon (summon.ts) bỏ việc triệu hồi bị vô hiệu.
@@ -1171,11 +1231,22 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         s.rng = n;
         if (r < 0.5) heads++;
       }
+      collectCoinHeads(s, ctx.controller, heads);
       ctx.roll = heads;
       s.log.push(flips === 1 ? `Tung đồng xu: ${heads ? 'ngửa' : 'sấp'}.` : `Tung ${flips} đồng xu: ${heads} ngửa, ${flips - heads} sấp.`);
       break;
     }
     case 'dieRoll': {
+      if (a.chooseDieWhen && resolving && evalCondition(s, ctx.controller, a.chooseDieWhen, ctx.source)) {
+        if (pick?.chosenDie === undefined) {
+          s.prompt = { id: s.nextUid++, player: ctx.controller, kind: 'mode', options: [1, 2, 3, 4, 5, 6],
+            min: 1, max: 1, context: { chosenDie: true } };
+          return [];
+        }
+        ctx.roll = pick.chosenDie;
+        s.log.push('Chọn mặt xúc xắc: ' + ctx.roll + '.');
+        break;
+      }
       const [r, n] = nextRandom(s.rng);
       s.rng = n;
       ctx.roll = Math.floor(r * 6) + 1;

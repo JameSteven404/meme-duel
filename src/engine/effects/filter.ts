@@ -50,6 +50,13 @@ export function hasName(s: GameState, uid: number, id: string): boolean {
   return def.id === id || currentName(s, uid) === id || !!def.aliases?.includes(id)
     || (alias?.id === id && (alias.untilTurn === null || alias.untilTurn >= s.turn));
 }
+export function contactLoanTag(s: GameState, uid: number, sourceUid: number): string | undefined {
+  const source = s.cards[sourceUid], card = s.cards[uid];
+  if (!source?.faceUp || source.zone !== 'stz' || isNegated(s, sourceUid) || source.boundTarget?.uid !== uid
+    || source.boundTarget.seq !== card.moveSeq || !card.faceUp || !['mmz', 'emz'].includes(card.zone)) return;
+  return defOf(s, sourceUid).effects.find(effect => effect.contactBorrowBound)?.contactBorrowBound;
+}
+
 export function hasTag(s: GameState, uid: number, tag: string): boolean {
   const def = defOf(s, uid);
   if (def.neverTags?.includes(tag)) return false;
@@ -57,7 +64,11 @@ export function hasTag(s: GameState, uid: number, tag: string): boolean {
     if (elementOf(s, uid) === tag) return true;
     if (def.element === tag) return false;
   }
-  return def.tags.includes(tag) || !!def.linkedTags?.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag) || !!activeAffiliation(s, uid)?.tags.includes(tag);
+  return def.tags.includes(tag) || !!def.linkedTags?.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag) || !!activeAffiliation(s, uid)?.tags.includes(tag)
+    || !!s.cards[uid].contactLoans?.some(source => {
+      const loan = contactLoanTag(s, uid, source);
+      return loan === tag || (loan === 'vat' && tag === 'brainrot');
+    });
 }
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
@@ -142,6 +153,9 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.tokenName && (!c.token || d.name !== f.tokenName)) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
   if (f.limitAtLeast !== undefined && (d.limit ?? 3) < f.limitAtLeast) return false;
+  if (f.activatedEffectThisTurn && c.effectActivatedTurn !== s.turn) return false;
+  if (f.equippedWithSpell !== undefined && Object.values(s.cards).some(equip => equip.zone === 'stz'
+    && equip.equippedTo === uid && defOf(s, equip.uid).subtype === 'equip') !== f.equippedWithSpell) return false;
   if (f.attachedTo) {
     const host = hostOf(s, uid);
     if (host === undefined || !matches(s, viewer, host, f.attachedTo, sourceUid)) return false;

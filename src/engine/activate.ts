@@ -16,7 +16,7 @@ import { chainEffect, effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum
 import { ritualOptions } from './ritual';
 import { xyzEffectOptions } from './xyz';
 import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
-import { moveCard } from './zones';
+import { openMmz, moveCard } from './zones';
 
 const STAT_CHANGES = ['changeStat', 'setStat', 'swapStats'];
 
@@ -113,6 +113,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.tokenDestroyed && !e.tokenDestroyed) return false;
   if (w.direct && s.attack?.target !== null) return false;
   if (w.counter && w.counter !== e.counter) return false;
+  if ((w.cry && !e.cry) || (w.counterReachedZero && !e.counterReachedZero)) return false;
   if (w.winnerBelowLoser && !e.battleComparison?.[w.winnerBelowLoser]) return false;
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
@@ -224,6 +225,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
+    if (first?.extraBattleTag && s.players[p].extraBattle?.turn === s.turn) return false;
+    if (first?.summonToOpponent && !openMmz(s, p === 0 ? 1 : 0).length) return false;
     if (first?.compareTopLevels && s.players.some(player => !player.deck.length)) return false;
     if (first && ['sortTopCard', 'reorderTop', 'scrollDeck'].includes(first.type) && !first.condition
       && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;

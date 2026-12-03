@@ -37,15 +37,17 @@ const tagsDistinct = (s: GameState, set: number[]): boolean => {
  * ít nhất một lá khớp include, thoả distinctTags, tổng bằng đúng Link Rating, và còn ô sau khi nguyên liệu rời sân.
  */
 export function linkOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial
-    && canUseMaterial(s, u, 'link'));
+  const field = monstersOf(s, p);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const lm = def.linkMaterials;
     if (def.monsterType !== 'link' || !def.linkRating || !lm || !canSpecialSummon(s, p, def, 'link', 'extra')) return [];
     const rating = def.linkRating;
     const max = Math.min(lm.max ?? rating, rating); // mỗi lá tính ít nhất 1
-    const actual = field.filter(u => {
+    const opposing = lm.includeOpponent ? monstersOf(s, p === 0 ? 1 : 0).filter(uid =>
+      matches(s, p, uid, lm.includeOpponent!, monster)) : [];
+    const actual = [...field, ...opposing].filter(u => {
+      if (!s.cards[u].faceUp || defOf(s, u).cannotBeLinkMaterial || !canUseMaterial(s, u, 'link', monster)) return false;
       const restriction = defOf(s, u).cannotBeLinkMaterialFor;
       return matches(s, p, u, lm.filter ?? {}, monster) && (!restriction || !matches(s, p, monster, restriction, u));
     });
@@ -56,7 +58,8 @@ export function linkOptions(s: GameState, p: PlayerId): { monster: number; mater
     });
     const pool = [...actual, ...equips];
     const materialSets: number[][] = [];
-    if (lm.upgrade) for (const uid of field) {
+    if (lm.upgrade) for (const uid of field.filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial
+      && canUseMaterial(s, u, 'link', monster))) {
       const { id, counter, min } = lm.upgrade;
       if (defOf(s, uid).id === id && countersOn(s.cards[uid], counter) >= min
         && extraZones(s, p, { gone: [uid], arrowsOnly: true }).length) materialSets.push([uid]);
@@ -125,6 +128,9 @@ export function linkStep(s: GameState): GameEvent[] {
   delete s.pendingExtra;
   moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p });
   Object.assign(s.cards[m], { summonedTurn: s.turn, summonMaterials: x.materials });
+  const inherited = defOf(s, m).linkMaterials?.inheritCounter;
+  if (inherited) s.cards[m].summonMaterialCounters = { [inherited]: x.events.reduce((sum, event) =>
+    sum + (event.type === 'usedAsMaterial' ? event.countersBefore?.[inherited] ?? 0 : 0), 0) };
   if (x.inheritedCounter) setCounters(s.cards[m], x.inheritedCounter.count, x.inheritedCounter.name);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Link ${defOf(s, m).name}.`);
   const events = summonWindow(s, p, m, [{ type: 'summoned', player: p, card: m, from: 'extra' },

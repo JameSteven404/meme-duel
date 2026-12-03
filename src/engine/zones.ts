@@ -208,6 +208,17 @@ export function moveCard(
     }
     c.moveSeq++;
     delete c.contactMaterialTurn;
+    delete c.contactLoans;
+    delete c.synchroLoan;
+    delete c.battleFlippedTurn;
+    delete c.effectActivatedTurn;
+    delete c.directHitCounter;
+    delete c.extraAttackAgainst;
+    if (!(isField(from) && isField(to))) {
+      delete c.fieldStandbys;
+      delete c.summonMaterialStandbys;
+      delete c.summonMaterialCounters;
+    }
   }
   c.zone = to;
   if ((to === 'mmz' || to === 'emz') && from !== 'mmz' && from !== 'emz') c.monsterEntrySeq = c.moveSeq;

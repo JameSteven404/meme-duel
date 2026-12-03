@@ -76,6 +76,8 @@ export function legalAttackChoices(s: GameState, p: PlayerId, attacker: number):
   const only = s.players[p].onlyAttacker;
   if (only?.turn === s.turn && (only.uid !== attacker || only.seq !== c.moveSeq)) return [];
   const count = c.attacksThisTurn - (s.attack?.attacker === attacker ? 1 : 0);
+  const extraBattle = s.players[p].extraBattle;
+  if (extraBattle?.turn === s.turn && (!hasTag(s, attacker, extraBattle.tag) || count > 0)) return [];
   const rules = rulesFor(s, attacker);
   const ceiling = Math.min(Infinity, ...rules.map(rule => rule.maximum ?? Infinity));
   if (count >= ceiling) return [];
@@ -87,6 +89,11 @@ export function legalAttackChoices(s: GameState, p: PlayerId, attacker: number):
   const canHitMonster = count < base || (!history.includes(null) && (each || count < maxMonsters));
   const choices: (number | null)[] = canHitMonster ? attackTargets(s, p, attacker).filter(uid => (!each || !inspected(uid))
     && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === uid && pair.seq === s.cards[uid].moveSeq)) : [];
+  const extra = c.extraAttackAgainst;
+  if (extra?.turn === s.turn && (!extra.used || s.attack?.extraTargetAttack && s.attack.attacker === attacker)
+    && s.cards[extra.uid]?.moveSeq === extra.seq && attackTargets(s, p, attacker).includes(extra.uid)
+    && !c.blockedAttackPairs?.some(pair => pair.untilTurn >= s.turn && pair.uid === extra.uid && pair.seq === s.cards[extra.uid].moveSeq)
+    && !choices.includes(extra.uid)) choices.push(extra.uid);
   const extraDirect = count === base && rules.some(rule => rule.extraDirect);
   if (!rules.some(rule => rule.forbidDirect)
     && (extraDirect ? !hasStatic(s, attacker, 'cannotAttackDirectly') : count < base && canAttackDirectly(s, p, attacker)))
@@ -120,6 +127,12 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   c.lastAttackTurn = s.turn;
   s.players[p].battleDeclarations = (s.players[p].battleDeclarations ?? 0) + 1;
   s.attack = { attacker, target, defenders: monsters(s, opp).length };
+  const extra = c.extraAttackAgainst;
+  if (extra?.turn === s.turn && extra.uid === target && !extra.used && c.attacksThisTurn > attackLimit(s, attacker)
+    && !rulesFor(s, attacker).some(rule => rule.oncePerMonster || rule.monsterAttacks && rule.monsterAttacks >= c.attacksThisTurn)) {
+    extra.used = true;
+    s.attack.extraTargetAttack = true;
+  }
   if (s.players[p].doubleBattleDamageTurn === s.turn) {
     s.attack.forcedDoubleDamage = true;
     delete s.players[p].doubleBattleDamageTurn;
@@ -137,6 +150,16 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
     return [];
   }
   return finishAttackDeclaration(s);
+}
+
+export function beginEffectBattle(s: GameState, attacker: number, defender: number): void {
+  const a = s.cards[attacker], d = s.cards[defender];
+  if (s.attack || s.phase !== 'main1' || !a?.faceUp || !onField(s, attacker, s.turnPlayer)
+    || !d || !onField(s, defender, s.turnPlayer === 0 ? 1 : 0)) return;
+  s.attack = { attacker, target: defender, defenders: monsters(s, d.controller).length, effectBattle: true };
+  s.battleStep = 'damage';
+  s.damageStep = 'start';
+  collectDamageStepTriggers(s, 'start');
 }
 
 function finishAttackDeclaration(s: GameState): GameEvent[] {
@@ -254,7 +277,9 @@ function advanceBattle(s: GameState): GameEvent[] {
     if (events.length) events[0] = { ...events[0], stepStart: true };
     return events;
   }
-  if (!onField(s, at.attacker, tp) || s.cards[at.attacker].position !== 'atk') return endAttack(s); // quái tấn công rời sân / đổi thế
+  if (!onField(s, at.attacker, tp) || !s.cards[at.attacker].faceUp
+    || (!at.effectBattle && s.cards[at.attacker].position !== 'atk')
+    || (at.effectBattle && at.target !== null && !onField(s, at.target, opp))) return endAttack(s); // quái tấn công rời sân / đổi thế
   if (s.battleStep === 'battle') {
     const gone = at.target !== null && !onField(s, at.target, at.redirectedToOwn ? tp : opp);
     const choices = legalAttackChoices(s, tp, at.attacker);
@@ -272,6 +297,7 @@ function advanceBattle(s: GameState): GameEvent[] {
     s.damageStep = 'beforeCalc';
     const t = at.target !== null ? s.cards[at.target] : null;
     if (t && onField(s, t.uid, at.redirectedToOwn ? tp : opp) && !t.faceUp) {
+      t.battleFlippedTurn = s.turn;
       t.faceUp = true; // lật ở đầu Damage Step; event 'flipped' phát sau damage calc để hiệu ứng flip resolve sau đó
       at.flipped = true;
       s.log.push(`${name(s, t.uid)} bị lật ngửa.`);
@@ -300,7 +326,7 @@ export function endAttack(s: GameState): GameEvent[] {
     const card = s.cards[uid];
     if (card) card.mods = card.mods.filter(mod => !mod.untilAttack);
   }
-  Object.assign(s, { attack: null, battleStep: s.battleStep === 'end' ? 'end' : 'battle', damageStep: null });
+  Object.assign(s, { attack: null, battleStep: s.phase !== 'battle' ? null : s.battleStep === 'end' ? 'end' : 'battle', damageStep: null });
   return [];
 }
 
@@ -428,7 +454,18 @@ export function damageCalc(s: GameState): GameEvent[] {
   const tp = s.cards[a].controller;
   const opp = (1 - tp) as PlayerId;
   const atk = combatAtk(s, a, at.target);
-  if (at.target === null) return battleDamage(s, opp, atk, a);
+  if (at.target === null) {
+    const hit = battleDamage(s, opp, atk, a);
+    const reward = s.cards[a].directHitCounter;
+    if (reward?.turn === s.turn && hit.some(event => event.type === 'battleDamage' && event.player === opp)) {
+      const field = s.players[reward.player].field;
+      const holder = field !== null && defOf(s, field).id === 'tran-chung-ket' ? field
+        : monsters(s, reward.player).find(uid => s.cards[uid].faceUp && defOf(s, uid).monsterType === 'xyz' && hasTag(s, uid, 'bong-da'));
+      if (holder !== undefined) hit.push(...runAction(s, { source: holder, controller: reward.player, targets: [], targetSeqs: [] },
+        { type: 'addCounter', target: { select: 'self' }, counter: reward.name, count: 1 }));
+    }
+    return hit;
+  }
   const t = at.target;
   const defender = at.redirectedToOwn ? tp : opp;
   if (!onField(s, t, defender)) return []; // mục tiêu rời sân trong Damage Step: không tính

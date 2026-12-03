@@ -5,6 +5,7 @@ import { evalCondition } from './effects/condition';
 import { defOf, isNegated, kindOf, matches } from './effects/filter';
 import { chainEffect, PENDULUM_BASE } from './pendulum';
 import { nextRandom } from './rng';
+import { collectCoinHeads } from './triggers';
 import type { ChainLink, GameEvent, GameState } from './types';
 
 export const DECLARED_KINDS: readonly CardKind[] = ['monster', 'spell', 'trap'];
@@ -24,6 +25,7 @@ export function recordActivation(s: GameState, link: ChainLink): void {
   const effect = chainEffect(s, link);
   const placedScale = link.effectIndex < 0 || link.effectIndex >= PENDULUM_BASE;
   const kind = placedScale ? 'spell' : kindOf(s, link.uid);
+  if (kind === 'monster') card.effectActivatedTurn = s.turn;
   const pl = s.players[link.controller];
   for (const names of [pl.activatedCardsThisDuel ??= [], pl.activatedCardsThisTurn ??= []])
     if (!names.includes(def.id)) names.push(def.id);
@@ -106,6 +108,7 @@ export function applyActivationRules(s: GameState, link: ChainLink): GameEvent[]
       const [roll, next] = nextRandom(s.rng);
       s.rng = next;
       s.log.push(`Người chơi ${link.controller + 1} tung đồng xu: ${roll < 0.5 ? 'ngửa' : 'sấp'}.`);
+      if (roll < 0.5) collectCoinHeads(s, link.controller, 1);
       if ((roll < 0.5) !== !!rule.negateOnHeads) continue;
     }
     link.negated = true;

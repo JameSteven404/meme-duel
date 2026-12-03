@@ -1,5 +1,6 @@
 import type { GameEvent, GameState, Phase } from './types';
 import { hasStatic } from './continuous';
+import { defOf } from './effects/filter';
 import { runDueActions } from './effects/actions';
 import { applyEndPhaseBurns } from './elements';
 import { returnDueBanished } from './temporaryBanish';
@@ -58,7 +59,11 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
     }
     return drawCards(s, tp, 1);
   }
-  if (phase === 'standby') return runPhaseActions(s, 'standby', true, returnDueBanished(s, 'standby'));
+  if (phase === 'standby') {
+    for (const player of [0, 1] as const) for (const uid of monstersOf(s, player))
+      if (s.cards[uid].faceUp && defOf(s, uid).tracksFieldStandbys) s.cards[uid].fieldStandbys = (s.cards[uid].fieldStandbys ?? 0) + 1;
+    return runPhaseActions(s, 'standby', true, returnDueBanished(s, 'standby'));
+  }
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
     const pl = s.players[tp];

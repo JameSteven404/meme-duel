@@ -33,6 +33,13 @@ export interface CardInst {
   blockBattleDamageUntil?: number;
   battleDamageMultiplier?: { value: number; untilTurn: number };
   contactMaterialTurn?: number;
+  contactLoans?: number[];
+  synchroLoan?: { player: PlayerId; turn: number; host: Filter };
+  fieldStandbys?: number;
+  battleFlippedTurn?: number;
+  effectActivatedTurn?: number;
+  directHitCounter?: { turn: number; name: string; player: PlayerId };
+  extraAttackAgainst?: { turn: number; uid: number; seq: number; used?: true };
   lastAttackTurn?: number;
   monsterEntrySeq?: number;
   attackedTargets?: ({ uid: number; entry: number } | null)[];
@@ -44,6 +51,7 @@ export interface CardInst {
   revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean;
+    spellTrap?: { zone: 'stz' | 'field'; slot: number; host?: { uid: number; seq: number } };
     reward?: { controller: PlayerId; source: number; action: ActionDef } };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
@@ -77,6 +85,8 @@ export interface CardInst {
   ritualSummonedTurn?: number;
   /** uid nguyên liệu của lần triệu hồi Link/Synchro/Xyz/Fusion gần nhất; reset khi rời sân. */
   summonMaterials: number[];
+  summonMaterialCounters?: Record<string, number>;
+  summonMaterialStandbys?: number;
 }
 
 export interface PlayerState {
@@ -92,6 +102,8 @@ export interface PlayerState {
   outsideDrawAdditionsThisTurn?: number;
   skipNextDraw?: true;
   gravePendulumTurn?: number;
+  contactHandTurn?: number;
+  extraBattle?: { turn: number; tag: string };
   manualPositionLockedTurn?: number;
   drawOnDestruction?: { turn: number; remaining: number; source: number };
   activationGuess?: { kind: import('../cards/schema').CardKind; untilTurn: number };
@@ -157,6 +169,8 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   battleComparison?: { level?: boolean; originalAtk: boolean };
   tokenDestroyed?: true;
   counter?: string;
+  cry?: true;
+  counterReachedZero?: true;
   countersBefore?: Record<string, number>;
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
   cards?: number[];
@@ -237,6 +251,8 @@ export interface GameState {
     damageRules?: { player: PlayerId; rule: DamageRule }[];
     choosingInitialTarget?: true;
     redirectedToOwn?: true;
+    effectBattle?: true;
+    extraTargetAttack?: true;
     atkMultipliers?: { uid: number; seq: number; factor: number }[];
     temporaryGrants?: { uid: number; seq: number; key: StaticDef }[];
     destroyed?: { uid: number; seq: number }[];
@@ -271,7 +287,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
   { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
 );
 
-export interface ResolvePick { attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { chosenDie?: number; unitChoices?: Record<number, number>; materialStandbys?: number; attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }

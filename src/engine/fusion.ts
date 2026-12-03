@@ -3,7 +3,7 @@ import { hasStatic } from './continuous';
 import { resolveDamage } from './damage';
 import type { EffectCtx } from './effects/actions';
 import { canPayCounters, removeCounters } from './effects/counters';
-import { defOf, hasName, matches, shareLevel } from './effects/filter';
+import { contactLoanTag, defOf, hasName, matches, shareLevel } from './effects/filter';
 import type { GameEvent, GameState, PlayerId, Prompt } from './types';
 import { canUseMaterial } from './materials';
 import { extraZones } from './link';
@@ -36,6 +36,21 @@ export function combos(xs: number[], k: number, limit: number, canAdd?: (chosen:
 
 const ON_FIELD = ['mmz', 'emz'];
 
+function doubleFor(s: GameState, p: PlayerId, uid: number, host: number): boolean {
+  const rule = defOf(s, uid).doubleFusionFor;
+  return !!rule && matches(s, p, host, rule, uid);
+}
+
+function borrowed(s: GameState, p: PlayerId, uid: number): boolean {
+  return !!s.cards[uid].contactLoans?.some(source => s.cards[source]?.controller === p && contactLoanTag(s, uid, source));
+}
+
+function inheritedStandbys(s: GameState, p: PlayerId, host: number, materials: number[]): number | undefined {
+  const filter = defOf(s, host).inheritMaterialStandbys;
+  return filter && materials.filter(uid => matches(s, p, uid, filter, host))
+    .reduce((sum, uid) => sum + (s.cards[uid].fieldStandbys ?? 0), 0);
+}
+
 /** Nguyên liệu thay thế: trên sân xét như static thường (bị vô hiệu thì mất); ngoài sân (tay) đọc thẳng từ lá. */
 const isSubstitute = (s: GameState, u: number): boolean => ON_FIELD.includes(s.cards[u].zone)
   ? hasStatic(s, u, 'fusionSubstitute')
@@ -54,15 +69,18 @@ function fits(s: GameState, p: PlayerId, u: number, m: MaterialSpec, contact: bo
 
 /** Gán được mỗi lá của set vào đúng một ô nguyên liệu không (thử lần lượt). */
 function assignable(s: GameState, p: PlayerId, set: number[], slots: MaterialSpec[], contact: boolean, host: number): boolean {
-  const used = new Set<number>();
-  const go = (i: number, usedSubstitute: boolean): boolean => i === slots.length || set.some(u => {
-    if (used.has(u) || !fits(s, p, u, slots[i], contact, host)) return false;
+  const used = new Map<number, number>();
+  const go = (i: number, usedSubstitute: boolean): boolean => i === slots.length ? used.size === set.length : set.some(u => {
+    const count = used.get(u) ?? 0;
     const name = slots[i].id;
+    if (count && (count > 1 || name !== undefined || !doubleFor(s, p, u, host))) return false;
+    if (!fits(s, p, u, slots[i], contact, host)) return false;
     const replacesName = name !== undefined && !hasName(s, u, name);
     if (replacesName && usedSubstitute) return false;
-    used.add(u);
+    used.set(u, count + 1);
     if (go(i + 1, usedSubstitute || replacesName)) return true;
-    used.delete(u);
+    if (count) used.set(u, count);
+    else used.delete(u);
     return false;
   });
   return go(0, false);
@@ -77,7 +95,8 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
   const contact = spec.contact === true;
   const payment = counterPayment(spec);
   const canSubstitute = !contact && payment && canPayCounters(s, p, source, payment);
-  const owned = Object.values(s.cards).filter(c => c.controller === p && defOf(s, c.uid).kind === 'monster');
+  const available = Object.values(s.cards).filter(c => (c.controller === p || (contact && borrowed(s, p, c.uid)))
+    && defOf(s, c.uid).kind === 'monster');
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'fusion' || !canSpecialSummon(s, p, def, 'fusion', 'extra')
@@ -90,33 +109,38 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     const zones = spec.materialZones ?? recipe?.materialZones ?? (contact ? ON_FIELD : ['hand', ...ON_FIELD]);
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));
     if (!slots.length) return [];
-    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && canUseMaterial(s, c.uid, 'fusion')
+    const pool = available.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && canUseMaterial(s, c.uid, 'fusion', monster)
       && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
         || (recipe?.pendulumZones && inPendulumZone(s, c.uid))
-        || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))
+        || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn)
+        || (contact && c.zone === 'hand' && s.players[p].contactHandTurn === s.turn))
       && (!contact || recipe?.destination === 'gy' || !c.token)
       && (!spec.materialFilter || matches(s, p, c.uid, spec.materialFilter, monster))
       && slots.some(m => fits(s, p, c.uid, m, contact, monster))).map(c => c.uid);
     const withPayment = canSubstitute && !def.cannotUseFusionCounters && slots.length > 1;
-    const sizes = withPayment ? [slots.length - 1, slots.length] : [slots.length];
+    const doubles = pool.filter(uid => doubleFor(s, p, uid, monster)).length;
+    const minimum = Math.max(1, Math.ceil((slots.length - Number(!!withPayment)) / 2),
+      slots.length - doubles - Number(!!withPayment));
+    const sizes = Array.from({ length: slots.length - minimum + 1 }, (_, index) => index + minimum);
     const materialSets = sizes.flatMap(size => combos(pool, size, Infinity)).filter(set =>
       (!spec.sameLevelPair || (set.length === 2 && shareLevel(s, set)))
       && (!recipe?.distinctNames || new Set(set.map(u => defOf(s, u).id)).size === set.length)
       && (!spec.requiredMaterial || set.some(u => matches(s, p, u, spec.requiredMaterial!, monster)))
       && (contact || set.filter(u => isSubstitute(s, u)).length <= 1)
-      && (set.length === slots.length ? assignable(s, p, set, slots, contact, monster)
-        : slots.some((_, i) => assignable(s, p, set, slots.filter((_, j) => i !== j), contact, monster)))
+      && (assignable(s, p, set, slots, contact, monster)
+        || (withPayment && slots.some((_, i) => assignable(s, p, set, slots.filter((_, j) => i !== j), contact, monster))))
       && (free || extraZones(s, p, { gone: set, arrowsOnly: false }).length > 0));
     return materialSets.length ? [{ monster, materialSets }] : [];
   });
 }
 
 function useMaterials(s: GameState, monster: number, materials: number[], contact: boolean): GameEvent[] {
-  const destination = contact ? defOf(s, monster).contactFusion?.destination ?? 'deck' : 'gy';
+  const recipeDestination = contact ? defOf(s, monster).contactFusion?.destination ?? 'deck' : 'gy';
   const owners = new Set<PlayerId>();
   const events: GameEvent[] = [];
   for (const u of materials) {
     const { owner, controller } = s.cards[u];
+    const destination = contact && controller !== s.cards[monster].controller ? 'deck' : recipeDestination;
     events.push(...moveCard(s, u, destination).map(e => e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e));
     if (destination === 'deck' && s.cards[u]?.zone === 'deck') owners.add(owner);
     events.push({ type: 'usedAsMaterial', player: controller, card: u, materialFor: 'fusion', host: monster });
@@ -149,7 +173,7 @@ export function contactFusionStep(s: GameState): GameEvent[] {
   if (!x.materials) {
     const { materialSets: sets } = contactFusionOptions(s, p).find(o => o.monster === m)!;
     s.prompt = { id: s.nextUid++, player: p, kind: 'materials', options: [...new Set(sets.flat())],
-      min: sets[0].length, max: sets[0].length, context: { sets } };
+      min: Math.min(...sets.map(set => set.length)), max: Math.max(...sets.map(set => set.length)), context: { sets } };
     return [];
   }
   if (!x.events) {
@@ -200,12 +224,13 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   }
   const events: GameEvent[] = [];
   if (!pick.sent) {
-    const need = (defOf(s, m).fusionMaterials ?? []).reduce((total, slot) => total + (slot.count ?? 1), 0);
-    if (pick.materials.length < need) {
+    const slots = (defOf(s, m).fusionMaterials ?? []).flatMap(slot => Array<MaterialSpec>(slot.count ?? 1).fill(slot));
+    if (!assignable(s, p, pick.materials, slots, spec.contact === true, m)) {
       const payment = counterPayment(spec);
       if (!payment || !removeCounters(s, p, ctx.source, payment)) return [];
     }
     pick.sent = true;
+    pick.materialStandbys = inheritedStandbys(s, p, m, pick.materials);
     events.push(...useMaterials(s, m, pick.materials, spec.contact === true));
     const zones = freeSummonZones(s, p, true);
     if (zones.length > 1) return [...events, ...ask('zone', zones.map(zoneCode))];
@@ -214,6 +239,7 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   const z = pick.zone!;
   events.push(...moveCard(s, m, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position: 'atk', controller: p }));
   Object.assign(s.cards[m], { properlySummoned: true, summonedTurn: s.turn, summonMaterials: pick.materials });
+  if (pick.materialStandbys !== undefined) s.cards[m].summonMaterialStandbys = pick.materialStandbys;
   registerSpecialSummon(s, p, [{ uid: m, method: 'fusion', from: 'extra' }]);
   s.log.push(`Người chơi ${p + 1} Triệu hồi Dung hợp ${defOf(s, m).name}.`);
   events.push(...fusionEvents(p, m, spec.contact === true));

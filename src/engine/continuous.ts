@@ -82,7 +82,9 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number
   if (k === 'atk' && (s.cards[uid].zone === 'mmz' || s.cards[uid].zone === 'emz') && hasTag(s, uid, 'one-piece'))
     v += 100 * (s.cards[uid].namedCounters?.['truy-na'] ?? 0);
   if (k === 'atk' && afraidOfWater(s, uid)) v -= 500;
-  for (const m of liveMods(s, uid, k)) if (m.mode === 'add') v += m.value;
+  const noFlipBonus = k === 'atk' && s.phase === 'battle' && s.cards[uid].battleFlippedTurn === s.turn
+    && liveContinuous(s).some(({ src, eff }) => eff.stopNewlyFlippedOpponentAtkGains && s.cards[src].controller !== s.cards[uid].controller);
+  for (const m of liveMods(s, uid, k)) if (m.mode === 'add' && (!noFlipBonus || m.value <= 0)) v += m.value;
   if (!computing.has(uid)) {
     computing.add(uid);
     try {
@@ -90,9 +92,12 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def', clamp = true): number
         const p = s.cards[src].controller;
         for (const m of eff.modifiers ?? [])
           if (m.stat === k && matches(s, p, uid, m.filter, src) && evalCondition(s, p, m.condition, src) && !isUnaffected(s, uid, src))
-            v += m.amountFromLpGap ? Math.min(m.amountFromLpGap.max, Math.floor(Math.max(0, s.players[1 - p].lp - s.players[p].lp) * m.amountFromLpGap.multiplier))
+          {
+            const delta = m.amountFromLpGap ? Math.min(m.amountFromLpGap.max, Math.floor(Math.max(0, s.players[1 - p].lp - s.players[p].lp) * m.amountFromLpGap.multiplier))
               : evalAmount(s, p, m.amount, { source: src, controller: p,
               targets: typeof m.amount !== 'number' && m.amount.per === 'targetOverlayCount' ? [uid] : [], targetSeqs: [] });
+            if (!noFlipBonus || delta <= 0) v += delta;
+          }
       }
     } finally {
       computing.delete(uid);

@@ -130,6 +130,7 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
           const target = s.cards[link.targets[0]];
           if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid)) {
             source.boundTarget = { uid: target.uid, seq: target.moveSeq };
+            if (eff.contactBorrowBound) (target.contactLoans ??= []).push(source.uid);
             if (eff.negateBoundTarget) {
               const negators = target.boundNegators ??= [];
               if (!negators.includes(source.uid)) negators.push(source.uid);

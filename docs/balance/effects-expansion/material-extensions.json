@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "ca-ro-cam-dep-lao",
+    "name": "Cá Rô Cầm Dép Lào",
+    "tags": [
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 200,
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "text": "Loại bỏ lá này khỏi mộ (chi phí): lượt này, Dung hợp tiếp xúc được dùng thêm nguyên liệu từ tay.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "gy",
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "grantContactMaterial",
+            "allowHandContact": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brainrot-lay-lan",
+    "name": "Brainrot Lây Lan",
+    "tags": [
+      "brainrot"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Chọn 1 quái mặt ngửa của đối thủ. Khi lá này còn trên sân, quái đó được coi là quái Brainrot vat, và bạn được dùng nó làm nguyên liệu Dung hợp tiếp xúc. Nguyên liệu này bị xáo vào bộ của chủ lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true
+          }
+        },
+        "bindTargetOnResolution": true,
+        "contactBorrowBound": "vat"
+      }
+    ]
+  },
+  {
+    "id": "meo-brainrot-lai",
+    "name": "Mèo Brainrot Lai",
+    "tags": [
+      "meo"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 6,
+    "atk": 2300,
+    "def": 1700,
+    "attribute": "dark",
+    "race": "Hoàng Thượng",
+    "text": "1 quái Mèo + 1 quái Brainrot. Dùng được Dung hợp tiếp xúc. Nhanh (1 lần/lượt): loại bỏ tạm lá này, rồi tung 1 đồng xu. Ngửa: loại bỏ tạm thêm 1 lá của đối thủ.",
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "meo"
+        }
+      },
+      {
+        "filter": {
+          "tag": "brainrot"
+        }
+      }
+    ],
+    "contactFusion": {},
+    "linkedTags": [
+      "brainrot"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "target": {
+              "select": "self"
+            },
+            "returnAt": "endPhase"
+          },
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "banishTemporary",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "temporaryTrapSpell": true,
+            "returnAt": "endPhase",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brainrot-ban-phim",
+    "name": "Brainrot Bàn Phím",
+    "tags": [
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1200,
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "text": "Mỗi lần bạn tung đồng xu ra ngửa: gây 300 sát thương cho đối thủ (tối đa 600 mỗi lượt).",
+    "effects": [
+      {
+        "type": "trigger",
+        "afterCoinHeads": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 300
+            },
+            "damageCapFromSource": 600
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "duoc-roi-di-thoi",
+    "name": "Được Rồi Đi Thôi",
+    "tags": [
+      "hoi-ae"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng được ở Main Phase 2 của bạn. Quay lại Battle Phase; trong Battle Phase thêm này, chỉ các quái Hội AE chưa tấn công ở lượt này mới được tấn công.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "gainAttack",
+            "extraBattleTag": "hoi-ae"
+          }
+        ],
+        "condition": {
+          "phase": "main2",
+          "turn": "self"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tuoi-tre-vo-tu-nam-ay-gio-vo-dung",
+    "name": "Tuổi Trẻ Vô Tư Năm Ấy… Giờ Vô Dụng",
+    "tags": [
+      "toang"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000,
+    "attribute": "water",
+    "race": "Dân Văn Phòng",
+    "text": "Ở mỗi Standby Phase của bạn: lá này -500 ATK (thấp nhất là 0). Khi ATK lá này về 0 hoặc lá này bị phá: bốc 2 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": -500,
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent",
+            "floorAtk": true
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "afterOwnAtkZero": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hachiware-om-dan-hat",
+    "name": "Hachiware Ôm Đàn Hát",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "1 lần/lượt: khi một quái Chiikawa của bạn Khóc, hồi 500 LP và đặt thêm 1 Dũng Cảm lên quái đó (\"hát an ủi bạn\"). Hachiware là mèo, nên lá này cũng là quái Mèo. Liên kết Chiikawa × Mèo.",
+    "linkedTags": [
+      "meo"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "counterPlaced",
+          "by": "self",
+          "counter": "dung-cam",
+          "cry": true,
+          "card": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "faceUp": true,
+            "tag": "chiikawa"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          },
+          {
+            "type": "addCounter",
+            "counter": "dung-cam",
+            "count": 1,
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "faceUp": true,
+                "tag": "chiikawa"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "momonga-doi-duoc-khen",
+    "name": "Momonga Đòi Được Khen",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 500,
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "Có thể Khóc (\"khóc giả\"). Mỗi lần lá này Khóc: gây 300 sát thương cho đối thủ. Lá này không thể làm nguyên liệu Link nếu bạn không điều khiển quái Chiikawa khác (\"không chịu làm việc nhóm\"). Liên kết Chiikawa × Cà Khịa.",
+    "linkedTags": [
+      "ca-khia"
+    ],
+    "canLinkWhen": {
+      "control": {
+        "filter": {
+          "zone": "mmz",
+          "kind": "monster",
+          "side": "self",
+          "faceUp": true,
+          "tag": "chiikawa",
+          "notSelf": true
+        },
+        "min": 1
+      }
+    },
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "self"
+            },
+            "position": "def",
+            "requiresPreviousEvent": "attackNegated"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "self"
+            },
+            "counter": "dung-cam",
+            "count": 1,
+            "cry": true
+          },
+          {
+            "type": "damage",
+            "amount": 300,
+            "requiresPreviousEvent": "counterPlaced"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kimera",
+    "name": "Kimera",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 0,
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "Bạn có thể triệu hồi đặc biệt lá này từ tay lên sân đối thủ ở thế công. Khi ở sân đối thủ, lá này không thể tấn công, không thể bị tế, và không thể làm nguyên liệu, trừ cho quái Chiikawa. Khi lá này bị phá bởi chiến đấu với quái Chiikawa, hoặc bởi hiệu ứng của lá Chiikawa: chủ của lá Chiikawa đó bốc 2 lá (\"tiền thưởng thảo phạt\").",
+    "opponentFieldMaterialOnlyFor": {
+      "tag": "chiikawa"
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "summonToOpponent": true,
+            "position": "atk"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "self": true,
+            "owner": "opponent"
+          }
+        }
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self",
+          "battleOpponent": {
+            "tag": "chiikawa",
+            "owner": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self",
+          "asEffect": true,
+          "source": {
+            "tag": "chiikawa",
+            "owner": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "card": "self",
+          "battleOpponent": {
+            "tag": "chiikawa",
+            "owner": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "opponent"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self",
+          "asEffect": true,
+          "source": {
+            "tag": "chiikawa",
+            "owner": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chiikawa-noi-gian",
+    "name": "Chiikawa Nổi Giận",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1400,
+    "linkArrows": [
+      "bottom",
+      "bottomRight"
+    ],
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "2 quái Chiikawa, trong đó có \"Chiikawa Khóc\". Lá này +400 ATK cho mỗi Dũng Cảm từng nằm trên các nguyên liệu (ghi lại khi triệu hồi).",
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "chiikawa"
+      },
+      "include": {
+        "id": "chiikawa-khoc"
+      },
+      "inheritCounter": "dung-cam"
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "filter": {
+              "self": true
+            },
+            "amount": {
+              "per": "summonMaterials",
+              "materialCounter": "dung-cam",
+              "value": 400
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hachiware-hoa-kimera",
+    "name": "Hachiware Hóa Kimera",
+    "tags": [
+      "chiikawa"
+    ],
+    "kind": "monster",
+    "monsterType": "link",
+    "linkRating": 2,
+    "atk": 1800,
+    "linkArrows": [
+      "bottom",
+      "top"
+    ],
+    "attribute": "earth",
+    "race": "Bé Nhỏ Dễ Thương",
+    "text": "2 quái, trong đó có ít nhất 1 lá tên đúng là \"Kimera\" (CW12; so cả tên, nên lá này không tính). Được dùng \"Kimera\" trên sân đối thủ làm nguyên liệu. Khi được triệu hồi: đối thủ bốc 1 lá, bạn bốc 2 lá (\"vẫn là bạn bè\").",
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "include": {
+        "id": "kimera"
+      },
+      "includeOpponent": {
+        "id": "kimera"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "opponent"
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pyaa",
+    "name": "Pyaa!",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Tung 1 xúc xắc; nếu bạn điều khiển quái Usagi, chọn kết quả thay vì tung. Chẵn: phá 1 Phép/Bẫy. Lẻ: đổi thế 1 quái trên sân.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "dieRoll",
+            "chooseDieWhen": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "faceUp": true,
+                  "anyOf": [
+                    {
+                      "id": "ura-yaha"
+                    },
+                    {
+                      "id": "usagi-cuop-do-an"
+                    }
+                  ]
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "kind": "spell"
+                  },
+                  {
+                    "kind": "trap"
+                  }
+                ]
+              }
+            },
+            "condition": {
+              "roll": [
+                2,
+                4,
+                6
+              ]
+            }
+          },
+          {
+            "type": "changePosition",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "condition": {
+              "roll": [
+                1,
+                3,
+                5
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toya-mat-full-combo",
+    "name": "Toya Mất Full Combo",
+    "tags": [
+      "sekai",
+      "vbs"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Ca Sĩ",
+    "text": "Khi Combo của bạn bị đặt về 0: triệu hồi đặc biệt lá này từ tay hoặc mộ, rồi đặt 2 Combo (\"chơi lại từ đầu\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "from": [
+          "hand",
+          "gy"
+        ],
+        "when": {
+          "event": "counterSpent",
+          "counter": "combo",
+          "by": "self",
+          "counterReachedZero": true
+        },
+        "condition": {
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "combo",
+            "count": 2,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "event-cay-rank-xuyen-dem",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhin-gi-nhin-may-thi-sao",
+    "name": "Nhìn Gì? Nhìn Mày Thì Sao? 你瞅啥？瞅你咋地",
+    "tags": [
+      "dau-do"
+    ],
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2500,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Biểu Cảm",
+    "text": "2+ quái Đấu Đồ 4 sao. Chỉ dùng ở Main Phase 1. Tháo 1 nguyên liệu: chọn 1 quái của đối thủ; lá này chiến đấu với quái đó ngay lập tức, tính sát thương như khi lá này tấn công.",
+    "xyzMaterials": {
+      "count": 2,
+      "max": 5,
+      "filter": {
+        "tag": "dau-do"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "condition": {
+          "phase": "main1"
+        },
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "damageStepDuel": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mommy-kafka",
+    "name": "Mommy Kafka",
+    "tags": [
+      "hoyo"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2100,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Khi được triệu hồi: đổi 1 quái của đối thủ từ 4 sao trở xuống sang thế thủ (\"ngoan, nghe lời\"); lượt này bạn được dùng nó làm nguyên liệu Synchro cho quái HoYo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen"
+            },
+            "position": "def",
+            "borrowForSynchro": {
+              "tag": "hoyo"
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "levelMax": 4,
+            "notMonsterType": "link"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "di-danh-bac-thoi",
+    "name": "Đi Đánh Bạc Thôi",
+    "tags": [
+      "hoyo"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "Aventurine. 1 lần/lượt: tung 1 đồng xu. Ngửa: bốc 2 lá, rồi gửi 1 lá trên tay xuống mộ. Sấp: gửi 1 lá trên tay xuống mộ. Lá này cũng tính là lá Brainrot cho các hiệu ứng liên quan đến tung đồng xu (ví dụ \"Thuật Toán Đề Xuất\"). Liên kết HoYoverse × Brainrot.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "sendToGrave",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sieu-pham-giua-troi-tuyet-trang-thuong-chau",
+    "name": "Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu",
+    "tags": [
+      "bong-da"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "1 quái Bóng Đá +1500 ATK tới hết lượt. Nếu quái đó gây sát thương trực tiếp ở lượt này: đặt thêm 1 Bàn Thắng.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1500,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "faceUp": true,
+                "tag": "bong-da"
+              }
+            },
+            "duration": "turn",
+            "directHitCounter": "ban-thang"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "con-trai-chu-tich-gia-lam-nhan-vien-moi",
+    "name": "Con Trai Chủ Tịch Giả Làm Nhân Viên Mới",
+    "tags": [
+      "hallyu"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2300,
+    "def": 1800,
+    "attribute": "light",
+    "race": "Idol",
+    "text": "Có thể Tribute Summon lá này bằng 1 vật tế là quái Xyz. Khi được Tribute Summon: thêm 1 quái Hallyu hoặc Tổng Tài từ bộ lên tay (\"lộ thân phận\"). Liên kết Hallyu × Tổng Tài.",
+    "linkedTags": [
+      "tong-tai"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "tributeSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "anyOf": [
+                  {
+                    "tag": "hallyu"
+                  },
+                  {
+                    "tag": "tong-tai"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dang-an-don",
+    "name": "Đáng Ăn Đòn",
+    "tags": [
+      "truyen-tranh",
+      "cau-che"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái của đối thủ vừa kích hoạt hiệu ứng trong lượt này: nó -1000 ATK tới hết lượt, và nếu bạn điều khiển một quái tho-bay-mau, quái đó được tấn công thêm 1 lần lượt này nhưng chỉ được nhắm vào quái vừa chọn. Đặt 1 Like.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": -1000,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "gainAttack",
+            "extraAttackAgainstTarget": true,
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "like",
+            "count": 1,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "kind": "spell",
+                "faceUp": true,
+                "tag": "fanpage"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "activatedEffectThisTurn": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "chi-dau-do-va-anh-dau-xanh",
+    "name": "Chị Đậu Đỏ Và Anh Đậu Xanh",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "kind": "monster",
+    "monsterType": "fusion",
+    "level": 5,
+    "atk": 1800,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "\"Hạt Đậu Đỏ Hiền Lành Muốn Thống Trị Cả Thế Giới\" + 1 quái truyen-tranh. Khi được Dung hợp triệu hồi: lá này +400 ATK cho mỗi Standby Phase mà nguyên liệu Đậu Đỏ đã trải qua trên sân (tối đa +2000).",
+    "fusionMaterials": [
+      {
+        "id": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi"
+      },
+      {
+        "filter": {
+          "tag": "truyen-tranh"
+        }
+      }
+    ],
+    "inheritMaterialStandbys": {
+      "id": "hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": {
+              "per": "summonMaterials",
+              "materialStandbys": true,
+              "value": 400,
+              "max": 2000
+            },
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noob-vang",
+    "name": "Noob Vàng",
+    "tags": [
+      "khoi"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 0,
+    "attribute": "earth",
+    "race": "Khối",
+    "text": "[Hồi sinh]. Lá này có thể thay cho 2 nguyên liệu khi Dung hợp quái Fusion Khối.",
+    "doubleFusionFor": {
+      "tag": "khoi"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "scheduleRevival",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "gy"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "from": "gy",
+        "condition": {
+          "revivalDue": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "revive": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "freedom",
+    "name": "FREEDOM!",
+    "tags": [
+      "murica"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Thực hiện FREEDOM! 1 lần. Nếu bạn điều khiển quái murica Gió: có thể FREEDOM! thêm 1 lần.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "subtype": "continuous"
+                  },
+                  {
+                    "subtype": "field"
+                  }
+                ],
+                "side": "opponent"
+              }
+            },
+            "drawIfRestricting": true
+          },
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "subtype": "continuous"
+                  },
+                  {
+                    "subtype": "field"
+                  }
+                ],
+                "side": "opponent"
+              },
+              "min": 0
+            },
+            "drawIfRestricting": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "faceUp": true,
+                  "attribute": "wind",
+                  "tag": "murica"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "don-vi-tu-do",
+    "name": "Đơn Vị Tự Do",
+    "tags": [
+      "murica"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Đổi Đơn Vị tối đa 2 quái trên sân (mỗi quái chọn ×1,6 hoặc ÷1,6 riêng). Rồi nhận 1 Hoá Đơn.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setStat",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true
+              },
+              "count": 2,
+              "min": 1
+            },
+            "chooseUnitPerTarget": true,
+            "duration": "turn"
+          },
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dai-bang-tu-do",
+    "name": "Đại Bàng Tự Do",
+    "tags": [
+      "murica"
+    ],
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2500,
+    "def": 2200,
+    "attribute": "wind",
+    "race": "Tự Do",
+    "text": "1 Tuner + 1+ quái không Tuner. Khi được Synchro Summon: FREEDOM! tối đa 2 lần. (1 lần/lượt, Nhanh) Nhận 1 Hoá Đơn: vô hiệu kích hoạt 1 Bẫy của đối thủ.",
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "subtype": "continuous"
+                  },
+                  {
+                    "subtype": "field"
+                  }
+                ],
+                "side": "opponent"
+              },
+              "min": 0
+            },
+            "drawIfRestricting": true
+          },
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "anyOf": [
+                  {
+                    "subtype": "continuous"
+                  },
+                  {
+                    "subtype": "field"
+                  }
+                ],
+                "side": "opponent"
+              },
+              "min": 0
+            },
+            "drawIfRestricting": true
+          }
+        ]
+      },
+      {
+        "type": "quick",
+        "speed": 2,
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "addCounter",
+            "counter": "hoa-don",
+            "count": 1,
+            "playerCounter": {
+              "endLpPerCounter": 200
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mua-mat-di",
+    "name": "Mua Mắt Đi!",
+    "tags": [
+      "lol"
+    ],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Khi lá này trên sân: quái úp của đối thủ phải cho bạn xem mặt (\"cắm mắt\"). Quái của đối thủ được lật ngửa trong Battle Phase không nhận ATK cộng thêm.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "revealsOpponentSetMonsters": true,
+        "stopNewlyFlippedOpponentAtkGains": true
+      }
+    ]
+  },
+  {
+    "id": "roi-vao-lava-mat-het-do",
+    "name": "Rơi Vào Lava Mất Hết Đồ",
+    "tags": [
+      "khoi"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái đang tấn công của đối thủ. Nếu quái đó đang được trang bị Phép Trang bị: phá quái đó và loại bỏ mọi Phép Trang bị của nó (\"đồ cháy hết\"). Nếu không: quái đó -1000 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": -1000,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "opponent",
+                "equippedWithSpell": false
+              }
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "destroyEquipment": true,
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "opponent",
+                "equippedWithSpell": true
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "attackRole": "attacker"
+          }
+        },
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        }
+      }
+    ]
+  }
+]

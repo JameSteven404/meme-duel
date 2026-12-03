@@ -1,3 +1,4 @@
+import { liveContinuous } from './continuous';
 import { hostOf } from './overlay';
 import type { CardInst, GameState, PlayerId } from './types';
 
@@ -16,11 +17,14 @@ export function viewFor(s: GameState, p: PlayerId): PlayerView {
     out.choiceCards = { ...peek.cards };
     out.log.push(peek.message);
   }
+  const wards = s.players[p].stz.some(uid => uid !== null && cards[uid].faceUp
+    && s.db[cards[uid].defId]?.effects.some(effect => effect.revealsOpponentSetMonsters))
+    && liveContinuous(s).some(({ src, eff }) => eff.revealsOpponentSetMonsters && cards[src].controller === p);
   for (const c of Object.values(cards)) {
     // Extra Deck đối thủ: lá úp chỉ lộ số lá; quái Pendulum ngửa trong Extra ai cũng thấy (nhánh !c.faceUp).
     // Nguyên liệu Xyz ngửa, lộ cho cả hai bên khi quái giữ nó ngửa; quái đối thủ úp thì nguyên liệu cũng ẩn.
     const host = c.zone === 'overlay' ? cards[hostOf(s, c.uid) ?? -1] : undefined;
-    const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || !c.faceUp))
+    const hidden = c.zone === 'deck' || (c.controller !== p && (c.zone === 'hand' || (!c.faceUp && !(wards && (c.zone === 'mmz' || c.zone === 'emz')))))
       || (host !== undefined && host.controller !== p && !host.faceUp);
     out.cards[c.uid] = hidden ? { uid: c.uid, hidden: true } : structuredClone(c);
   }

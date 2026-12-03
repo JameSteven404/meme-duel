@@ -51,6 +51,10 @@ export interface CardDef {
   additionalNameWith?: { name: string; controllerHas: string };
   affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
   cannotBeLinkMaterialFor?: Filter;
+  canLinkWhen?: Condition;
+  opponentFieldMaterialOnlyFor?: Filter;
+  doubleFusionFor?: Filter;
+  tracksFieldStandbys?: true;
   baseAtkWhen?: { value: number; condition: Condition };
   synchroLevels?: { values: number[]; filter?: Filter };
   xyzLevel?: { value: number; alternative?: number; replace?: true; filter?: Filter };
@@ -92,6 +96,7 @@ export interface CardDef {
   effects: EffectDef[];
   /** Quái Fusion: nguyên liệu Dung hợp. */
   fusionMaterials?: MaterialSpec[];
+  inheritMaterialStandbys?: Filter;
   /** Chỉ Dung hợp bằng hiệu ứng của lá có id này. */
   fusionSpell?: string;
   /** Thủ tục triệu hồi từ Extra Deck không mở chuỗi. Mặc định xáo nguyên liệu trên sân vào bộ. */
@@ -132,7 +137,7 @@ export interface CardDef {
   linkRating?: number;
   linkArrows?: LinkArrow[];
   /** Nguyên liệu Link: min..max quái khớp filter. include: ít nhất 1 nguyên liệu khớp. distinctTags: không có hai nguyên liệu nào chung tag. */
-  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; equippedStandPair?: true; upgrade?: { id: string; counter: string; min: number }; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
+  linkMaterials?: { min: number; max?: number; filter?: Filter; include?: Filter; includeEach?: Filter[]; includeOpponent?: Filter; inheritCounter?: string; equippedStandPair?: true; upgrade?: { id: string; counter: string; min: number }; distinctTags?: boolean; distinctNames?: boolean; distinctGroups?: true };
 }
 
 /** Một nguyên liệu Dung hợp: `id` là lá cụ thể, `filter` là "1 quái Cà Khịa"/"1 quái bất kỳ". count mặc định 1. */
@@ -191,6 +196,10 @@ export interface EffectDef {
   damageStepTrigger?: DamageStepTrigger;
   afterChain?: ResolvedChainCondition;
   activationRule?: ActivationRule;
+  afterCoinHeads?: true;
+  afterOwnAtkZero?: true;
+  revealsOpponentSetMonsters?: true;
+  stopNewlyFlippedOpponentAtkGains?: true;
   afterOpponentLpLoss?: { causedBy: 'self' | 'opponent'; includeCosts?: true; maxPerTurn: number };
   rememberActivationKind?: true;
   predictOpponentKind?: true;
@@ -198,6 +207,7 @@ export interface EffectDef {
   blockDeclaredActivationKind?: true;
   setAgainAtLastResponse?: true;
   bindTargetOnResolution?: true;
+  contactBorrowBound?: string;
   negateBoundTarget?: true;
   protectedFromOpponentActions?: ActionType[];
   immuneToSources?: Filter;
@@ -277,6 +287,8 @@ export interface EventPattern {
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
   battleOpponent?: Filter;
   winnerBelowLoser?: 'level' | 'originalAtk';
+  cry?: true;
+  counterReachedZero?: true;
   /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
   tokenDestroyed?: true;
@@ -343,6 +355,8 @@ export interface Filter {
   owner?: 'self' | 'opponent';
   attackRole?: 'attacker' | 'defender';
   attacksThisTurnExactly?: number;
+  activatedEffectThisTurn?: true;
+  equippedWithSpell?: boolean;
   battlePartner?: Filter;
   battlePartnerAtkAbove?: true;
   advantageAgainstBattlePartner?: true;
@@ -403,6 +417,8 @@ export type Amount =
       distinctNames?: boolean;
       distinctGroups?: true;
       distinctTagsFrom?: string[];
+      materialCounter?: string;
+      materialStandbys?: true;
       anyPriorCounterSpend?: true;
       offset?: number;
       event?: GameEventType;
@@ -519,6 +535,20 @@ export type ActionDef = {
   banishFaceDown?: true;
   ignoreWaterForTurn?: true;
   summonAtEventLinkArrow?: true;
+  summonToOpponent?: true;
+  allowHandContact?: true;
+  borrowForSynchro?: Filter;
+  temporaryTrapSpell?: true;
+  chooseDieWhen?: Condition;
+  cry?: true;
+  floorAtk?: true;
+  extraBattleTag?: string;
+  damageStepDuel?: true;
+  directHitCounter?: string;
+  extraAttackAgainstTarget?: true;
+  destroyEquipment?: true;
+  chooseUnitPerTarget?: true;
+  drawIfRestricting?: true;
   chooseAtkUpToDouble?: true;
   lockName?: true;
   banishHandUntilEnd?: true;
