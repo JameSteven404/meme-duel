@@ -2543,5 +2543,329 @@
         "tag": "sinh-vien"
       }
     }
+  },
+  {
+    "id": "tha-haha",
+    "name": "Thả Haha",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Khi đối thủ kích hoạt Bẫy: vô hiệu và phá lá đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "negate"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boc-trung-sit-rit",
+    "name": "Bốc Trúng Sít Rịt",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 1 đồng xu. Ngửa: bốc 3 lá. Sấp: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "draw",
+            "amount": 3,
+            "side": "self",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plus-ultra",
+    "name": "Plus Ultra",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +2500 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "lat-keo"
+              }
+            },
+            "chooseOnResolve": true,
+            "stat": "atk",
+            "amount": 2500,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fen-oi",
+    "name": "Fen Ơi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 2,
+    "atk": 700,
+    "def": 500,
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Khi được triệu hồi: thêm 1 Phép Dung hợp Cà Khịa từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "id": "ca-khia"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clanker",
+    "name": "Clanker",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Khi đối thủ triệu hồi Token hoặc quái Brainrot: phá quái đó và gây 500 sát thương cho đối thủ. Lá khắc chế Brainrot.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "summoned",
+          "by": "opponent",
+          "card": {
+            "anyOf": [
+              {
+                "token": true
+              },
+              {
+                "tag": "brainrot",
+                "kind": "monster"
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent",
+            "requiresPreviousEvent": "destroyed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiu-ngang",
+    "name": "Xỉu Ngang",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tuner": true,
+    "tags": [
+      "toang"
+    ],
+    "text": "Khi bị phá: triệu hồi đặc biệt 1 quái Toang từ 3 sao trở xuống từ mộ, trừ \"Xỉu Ngang\".",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "toang",
+                "levelMax": 3,
+                "notId": "xiu-ngang"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canh-bao-hoc-vu",
+    "name": "Cảnh Báo Học Vụ",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 600,
+    "def": 600,
+    "tags": [
+      "toang",
+      "sinh-vien"
+    ],
+    "text": "Loại bỏ lá này khỏi mộ (chi phí): thêm 1 Phép Nghi lễ từ bộ lên tay. Phép này dùng được cho cả Toang lẫn Sinh Viên. Liên kết Toang × Sinh Viên.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "gy",
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "subtype": "ritual"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ban-nhau-thieu-mot-nguoi",
+    "name": "Bàn Nhậu Thiếu Một Người",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Nếu bạn điều khiển đúng 2 quái Hội AE: triệu hồi đặc biệt lá này từ tay.",
+    "effects": [
+      {
+        "type": "ignition",
+        "from": "hand",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "hoi-ae"
+            },
+            "min": 2,
+            "max": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

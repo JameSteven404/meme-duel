@@ -1,6 +1,6 @@
 import { CARD_DB, DECKS } from '../../src/game/decks';
 import { legalActions } from '../../src/engine/legal';
-import { hasStatic } from '../../src/engine/continuous';
+import { currentAtk, hasStatic } from '../../src/engine/continuous';
 import type { GameState } from '../../src/engine/types';
 import { scenario, uid } from '../helpers/scenario';
 import { act, pass, passAll, pick } from '../rules/_util';
@@ -76,4 +76,17 @@ test('Sinh Viên gọi Thủ Khoa bằng Đi Học Hộ và bốn Tín chỉ ở
   expect(s.cards[student].summonMaterials).toEqual([helper]);
   expect(s.cards[campus].namedCounters?.['tin-chi']).toBe(1);
   expect(hasStatic(s, student, 'unaffectedByOpponent')).toBe(true);
+});
+
+test('bài bổ sung Lật Kèo vừa bốc bài vừa tăng ATK khi đang thua LP', () => {
+  let s = scenario({ db: Object.values(CARD_DB), p0: {
+    lp: 3000, hand: ['boc-trung-sit-rit', 'plus-ultra'], mmz: [{ id: 'quay-xe' }],
+    deck: ['vo-tri', 'vo-tri', 'vo-tri'],
+  } });
+  const [pack, boost, monster] = [uid(s, 0, 'hand'), uid(s, 0, 'hand', 1), uid(s, 0, 'mmz')];
+  const atk = currentAtk(s, monster);
+  s = finish(act(s, 0, { type: 'activate', uid: pack, effectIndex: 0 }));
+  expect(s.players[0].hand).toHaveLength(2);
+  s = finish(act(s, 0, { type: 'activate', uid: boost, effectIndex: 0 }));
+  expect(currentAtk(s, monster)).toBe(atk + 2500);
 });
