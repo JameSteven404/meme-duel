@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quy chuẩn giao diện · Meme Duel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./specimen.css">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+  <header class="masthead">
+    <div class="shell masthead-row">
+      <a class="wordmark" href="#noi-dung"><span class="brand-mark" aria-hidden="true"></span>Meme Duel</a>
+      <nav aria-label="Quy chuẩn giao diện">
+        <a href="#doi-chieu">Đối chiếu</a>
+        <a href="#gia-tri">Token</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="noi-dung" tabindex="-1">
+    <header class="intro page-grid">
+      <div class="intro-copy">
+        <h1>Quy chuẩn giao diện</h1>
+        <p class="lead">Áp dụng cho trận đấu, kho bài, xây bộ, mở pack và duyệt ảnh.</p>
+      </div>
+      <figure class="layout-preview" id="luoi">
+        <figcaption>Lưới theo khung nhìn</figcaption>
+        <div class="grid-preview" aria-hidden="true" id="grid-preview"></div>
+        <dl class="metrics" id="grid-metrics">
+          <div><dt>Số cột</dt><dd id="grid-columns">—</dd></div>
+          <div><dt>Rãnh cột</dt><dd id="grid-gap">—</dd></div>
+          <div><dt>Lề tối thiểu</dt><dd id="grid-margin">—</dd></div>
+        </dl>
+      </figure>
+    </header>
+
+    <section class="review slab" id="dieu-khien" aria-labelledby="review-title">
+      <header class="review-heading">
+        <div>
+          <h2 id="review-title">Duyệt ảnh lá bài</h2>
+          <p>Mẫu kiểm ô nhập, nút và hộp thoại.</p>
+        </div>
+        <button class="control control-primary" id="review-open" type="button" aria-haspopup="dialog">Duyệt từng lá</button>
+      </header>
+      <div class="review-fields">
+        <label>Trạng thái <select class="control" id="review-filter"><option value="pending">Cần duyệt</option><option value="approved">Đã duyệt</option></select></label>
+        <label>Tìm lá bài <input class="control" id="review-search" type="search" placeholder="V1-01"></label>
+      </div>
+      <p class="review-status" id="review-status" role="status">1 lá cần duyệt</p>
+    </section>
+
+    <section class="examples" id="doi-chieu" aria-labelledby="examples-title">
+      <h2 id="examples-title">Đối chiếu quy cách</h2>
+      <div class="page-grid">
+        <article class="example" id="vi-du-luoi">
+          <h3>Lưới và lề</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing bars" aria-hidden="true"><i></i><i></i><i></i></div><p>Ba hàng cùng trục trái.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing bars bars-offset" aria-hidden="true"><i></i><i></i><i></i></div><p>Mỗi hàng thụt một mức.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-khoang">
+          <h3>Khoảng cách</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing spaces" aria-hidden="true"><i></i><i></i><i></i></div><p>Cả hai khoảng đều 8 px.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing spaces spaces-uneven" aria-hidden="true"><i></i><i></i><i></i></div><p>Hai khoảng 8 px và 16 px.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-chu">
+          <h3>Thang chữ</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing text-sample"><b>Hiệu ứng</b><span>Rút một lá.</span></div><p>Tiêu đề 20 px, hiệu ứng 16 px.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing text-sample text-small"><b>Hiệu ứng</b><span>Rút một lá.</span></div><p>Hiệu ứng rơi xuống 12 px.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-co-chu">
+          <h3>Chữ lớn và xuống dòng</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing long-copy"><span>Tìm và chọn ảnh mới trước khi duyệt</span></div><p>Nhãn xuống dòng và ô cao theo chữ.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing long-copy long-copy-clipped"><span>Tìm và chọn ảnh mới trước khi duyệt</span></div><p>Giữ một dòng làm mất nội dung.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-bo">
+          <h3>Bo góc và viền</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing nested" aria-hidden="true"><i></i></div><p>16 − 8 = 8 px, viền 1 px.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing nested nested-mismatch" aria-hidden="true"><i></i></div><p>Hai bo cùng 16 px, viền 2 px.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-do-sau">
+          <h3>Độ sâu và vật liệu</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing stack" aria-hidden="true"><i></i><i></i></div><p>Menu nổi trên nền tĩnh.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing stack stack-heavy" aria-hidden="true"><i></i><i></i></div><p>Bóng hộp thoại gán cho cả hai lớp.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-mau">
+          <h3>Màu ngữ nghĩa</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing color-sample"><span>✓ Đã lưu</span></div><p>Màu, chữ và ký hiệu cùng báo trạng thái.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing color-sample color-only" aria-hidden="true"><i></i></div><p>Chỉ một chấm màu.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-icon">
+          <h3>Icon, vùng chạm và focus</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing target-example" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M6 18 18 6M6 6l12 12"/></svg></span></div><p>Icon 20 px, vùng chạm 44 px, nét focus 2 px.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing target-example target-small" aria-hidden="true"><span><svg viewBox="0 0 24 24" focusable="false"><path d="M6 18 18 6M6 6l12 12"/></svg></span></div><p>Vùng chạm 24 px, icon lệch trục.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-la">
+          <h3>Kích thước lá</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing card-example" aria-hidden="true"><i></i></div><p>Lá 48 × 69,97 px, giữ tỉ lệ 59:86.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing card-example card-stretched" aria-hidden="true"><i></i></div><p>Kéo lá thành hình vuông 48 × 48 px.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-net">
+          <h3>Độ nét của ảnh</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing raster" aria-hidden="true"><i></i></div><p>Nguồn 640 px cho ô 320 CSS px ở DPR 2.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing raster raster-upscaled" aria-hidden="true"><i></i></div><p>Nguồn 160 px bị kéo lên cùng kích thước.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-chuyen-dong">
+          <h3>Chuyển động</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing timing" aria-hidden="true"><i></i></div><p>Mở menu trong 200 ms.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing timing timing-long" aria-hidden="true"><i></i></div><p>Dùng mốc sự kiện 480 ms cho menu.</p></figure>
+          </div>
+        </article>
+        <article class="example" id="vi-du-ngon-tu">
+          <h3>Ngôn từ giao diện</h3>
+          <div class="pair">
+            <figure><figcaption>Đúng</figcaption><div class="drawing copy-example"><span>Xuất kết quả</span></div><p>Động từ đứng đầu, ghi rõ đối tượng.</p></figure>
+            <figure><figcaption>Sai</figcaption><div class="drawing copy-example"><span>OK!</span></div><p>Nhãn không cho biết tác vụ.</p></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="inventory" id="gia-tri" aria-labelledby="inventory-title">
+      <h2 id="inventory-title">Giá trị token</h2>
+      <p>Giá trị CSS hiện hành trên khung nhìn này. Đổi chiều rộng hoặc cài đặt giảm chuyển động để đối chiếu.</p>
+      <div id="token-groups"></div>
+      <noscript>Cần JavaScript để đọc giá trị CSS hiện hành. Các hình minh họa vẫn xem được.</noscript>
+    </section>
+  </main>
+
+  <dialog class="slab" id="review-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form method="dialog">
+      <h2 id="dialog-title">Duyệt ảnh mẫu?</h2>
+      <p id="dialog-description">Xác nhận ảnh cho lá “Ai hỏi?” trong mẫu này.</p>
+      <div class="dialog-actions">
+        <button class="control" value="cancel" autofocus>Quay lại</button>
+        <button class="control control-primary" value="approve">Duyệt ảnh</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./specimen.ts"></script>
+</body>
+</html>

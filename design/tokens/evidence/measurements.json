@@ -1,0 +1,1853 @@
+{
+  "browser": "158.0.4370.45",
+  "base": "http://127.0.0.1:4284/meme-duel/",
+  "before": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "client": 1905,
+      "scroll": 1905,
+      "items": {
+        "wrap": {
+          "x": 232.5,
+          "y": 40.188,
+          "w": 1440,
+          "h": 1451.5,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "heading": {
+          "x": 232.5,
+          "y": 72.188,
+          "w": 494.781,
+          "h": 55.188,
+          "font": "48px",
+          "line": "55.2px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "start": {
+          "x": 1529.875,
+          "y": 114.125,
+          "w": 142.625,
+          "h": 43,
+          "font": "14px",
+          "line": "normal",
+          "radius": "10px",
+          "gap": "6px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "search": {
+          "x": 1027.266,
+          "y": 291.813,
+          "w": 496.547,
+          "h": 38,
+          "font": "13px",
+          "line": "18.85px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "filter": {
+          "x": 248.5,
+          "y": 291.813,
+          "w": 397.234,
+          "h": 38,
+          "font": "13px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "end": {
+          "x": 232.5,
+          "y": 254.969,
+          "w": 1440,
+          "h": 141.844,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "14px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "client": 1425,
+      "scroll": 1425,
+      "items": {
+        "wrap": {
+          "x": 24,
+          "y": 40.188,
+          "w": 1377,
+          "h": 1441.578,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "heading": {
+          "x": 24,
+          "y": 72.188,
+          "w": 494.781,
+          "h": 55.188,
+          "font": "48px",
+          "line": "55.2px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "start": {
+          "x": 1258.375,
+          "y": 114.125,
+          "w": 142.625,
+          "h": 43,
+          "font": "14px",
+          "line": "normal",
+          "radius": "10px",
+          "gap": "6px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "search": {
+          "x": 780.766,
+          "y": 291.813,
+          "w": 471.547,
+          "h": 38,
+          "font": "13px",
+          "line": "18.85px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "filter": {
+          "x": 40,
+          "y": 291.813,
+          "w": 377.234,
+          "h": 38,
+          "font": "13px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "end": {
+          "x": 24,
+          "y": 254.969,
+          "w": 1377,
+          "h": 141.844,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "14px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "client": 1265,
+      "scroll": 1265,
+      "items": {
+        "wrap": {
+          "x": 24,
+          "y": 40.188,
+          "w": 1217,
+          "h": 1460.766,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "heading": {
+          "x": 24,
+          "y": 72.188,
+          "w": 494.781,
+          "h": 55.188,
+          "font": "48px",
+          "line": "55.2px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "start": {
+          "x": 1098.375,
+          "y": 114.125,
+          "w": 142.625,
+          "h": 43,
+          "font": "14px",
+          "line": "normal",
+          "radius": "10px",
+          "gap": "6px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "search": {
+          "x": 684.25,
+          "y": 291.813,
+          "w": 408.063,
+          "h": 38,
+          "font": "13px",
+          "line": "18.85px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "filter": {
+          "x": 40,
+          "y": 291.813,
+          "w": 326.453,
+          "h": 38,
+          "font": "13px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "end": {
+          "x": 24,
+          "y": 254.969,
+          "w": 1217,
+          "h": 141.844,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "14px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "client": 753,
+      "scroll": 753,
+      "items": {
+        "wrap": {
+          "x": 24,
+          "y": 65.031,
+          "w": 705,
+          "h": 2163.672,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "heading": {
+          "x": 24,
+          "y": 97.031,
+          "w": 494.781,
+          "h": 35.313,
+          "font": "30.72px",
+          "line": "35.328px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "start": {
+          "x": 586.375,
+          "y": 119.094,
+          "w": 142.625,
+          "h": 43,
+          "font": "14px",
+          "line": "normal",
+          "radius": "10px",
+          "gap": "6px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "search": {
+          "x": 40,
+          "y": 365.625,
+          "w": 332.5,
+          "h": 38,
+          "font": "13px",
+          "line": "18.85px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "filter": {
+          "x": 40,
+          "y": 296.781,
+          "w": 332.5,
+          "h": 38,
+          "font": "13px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "end": {
+          "x": 24,
+          "y": 259.938,
+          "w": 705,
+          "h": 210.688,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "14px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "client": 390,
+      "scroll": 390,
+      "items": {
+        "wrap": {
+          "x": 12,
+          "y": 89.875,
+          "w": 366,
+          "h": 2664.063,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "heading": {
+          "x": 12,
+          "y": 109.875,
+          "w": 366,
+          "h": 34.5,
+          "font": "30px",
+          "line": "34.5px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "start": {
+          "x": 12,
+          "y": 211.875,
+          "w": 142.625,
+          "h": 43,
+          "font": "14px",
+          "line": "normal",
+          "radius": "10px",
+          "gap": "6px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "search": {
+          "x": 23,
+          "y": 469.25,
+          "w": 168,
+          "h": 38,
+          "font": "13px",
+          "line": "18.85px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "filter": {
+          "x": 23,
+          "y": 400.406,
+          "w": 168,
+          "h": 38,
+          "font": "13px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "end": {
+          "x": 12,
+          "y": 366.563,
+          "w": 366,
+          "h": 226.531,
+          "font": "15px",
+          "line": "21.75px",
+          "radius": "14px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    }
+  ],
+  "records": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "client": 1905,
+      "scroll": 1905,
+      "columns": 12,
+      "gap": "1.5rem",
+      "margin": "3rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 232.5,
+          "y": 0,
+          "w": 1440,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 232.5,
+          "y": 144,
+          "w": 830,
+          "h": 56,
+          "font": "48px",
+          "line": "56px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 232.5,
+          "y": 319,
+          "w": 1440,
+          "h": 242,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 1531.281,
+          "y": 356,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 958.5,
+          "y": 460,
+          "w": 689,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 257.5,
+          "y": 460,
+          "w": 689,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 1103.5,
+          "y": 162,
+          "w": 552,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "24px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 820,
+          "y": 1260,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 832,
+          "y": 1272,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 1306,
+          "y": 1247.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 746.5,
+          "y": 1532,
+          "w": 79.578,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "client": 1425,
+      "scroll": 1425,
+      "columns": 12,
+      "gap": "1.5rem",
+      "margin": "3rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 48,
+          "y": 0,
+          "w": 1329,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 48,
+          "y": 144,
+          "w": 765.25,
+          "h": 56,
+          "font": "48px",
+          "line": "56px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 48,
+          "y": 319,
+          "w": 1329,
+          "h": 242,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 1235.781,
+          "y": 356,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 718.5,
+          "y": 460,
+          "w": 633.5,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 73,
+          "y": 460,
+          "w": 633.5,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 854.25,
+          "y": 162,
+          "w": 505.75,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "24px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 589.25,
+          "y": 1260,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 601.25,
+          "y": 1272,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 1038.25,
+          "y": 1247.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 525,
+          "y": 1532,
+          "w": 71.875,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "client": 1265,
+      "scroll": 1265,
+      "columns": 12,
+      "gap": "1.5rem",
+      "margin": "2rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 32,
+          "y": 0,
+          "w": 1201,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 32,
+          "y": 144,
+          "w": 690.578,
+          "h": 56,
+          "font": "48px",
+          "line": "56px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 32,
+          "y": 319,
+          "w": 1201,
+          "h": 242,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 1091.781,
+          "y": 356,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 638.5,
+          "y": 460,
+          "w": 569.5,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 57,
+          "y": 460,
+          "w": 569.5,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 763.578,
+          "y": 162,
+          "w": 452.422,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "24px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 519.906,
+          "y": 1290,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 531.906,
+          "y": 1302,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 926.234,
+          "y": 1277.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 466.328,
+          "y": 1562,
+          "w": 62.969,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "client": 753,
+      "scroll": 753,
+      "columns": 8,
+      "gap": "1rem",
+      "margin": "1.5rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 24,
+          "y": 0,
+          "w": 705,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 24,
+          "y": 136,
+          "w": 344.5,
+          "h": 44,
+          "font": "36px",
+          "line": "44px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 24,
+          "y": 319,
+          "w": 705,
+          "h": 242,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 587.781,
+          "y": 356,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 382.5,
+          "y": 460,
+          "w": 321.5,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 49,
+          "y": 460,
+          "w": 321.5,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 401.5,
+          "y": 162,
+          "w": 310.5,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "16px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 454.125,
+          "y": 1504,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 466.125,
+          "y": 1516,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 91.625,
+          "y": 1737.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 50,
+          "y": 2014,
+          "w": 54.688,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "client": 390,
+      "scroll": 390,
+      "columns": 4,
+      "gap": ".75rem",
+      "margin": "1rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 16,
+          "y": 0,
+          "w": 358,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 16,
+          "y": 113,
+          "w": 358,
+          "h": 44,
+          "font": "36px",
+          "line": "44px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 16,
+          "y": 443,
+          "w": 358,
+          "h": 382,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 41,
+          "y": 552,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 41,
+          "y": 724,
+          "w": 308,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 41,
+          "y": 644,
+          "w": 308,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 33,
+          "y": 286,
+          "w": 324,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 89,
+          "y": 2708,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 101,
+          "y": 2720,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 87,
+          "y": 2937.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 42,
+          "y": 3452,
+          "w": 57.5,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        320,
+        800
+      ],
+      "dpr": 1,
+      "client": 320,
+      "scroll": 320,
+      "columns": 4,
+      "gap": ".75rem",
+      "margin": "1rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 16,
+          "y": 0,
+          "w": 288,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 16,
+          "y": 113,
+          "w": 288,
+          "h": 88,
+          "font": "36px",
+          "line": "44px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 16,
+          "y": 487,
+          "w": 288,
+          "h": 406,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 41,
+          "y": 620,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 41,
+          "y": 792,
+          "w": 238,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 41,
+          "y": 712,
+          "w": 238,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 33,
+          "y": 330,
+          "w": 254,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 71.5,
+          "y": 2836,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 83.5,
+          "y": 2848,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 69.5,
+          "y": 3081.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 42,
+          "y": 3596,
+          "w": 42.906,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 1,
+      "client": 844,
+      "scroll": 844,
+      "columns": 8,
+      "gap": "1rem",
+      "margin": "1.5rem",
+      "rootFont": "16px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 24,
+          "y": 0,
+          "w": 796,
+          "h": 64,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "12px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 24,
+          "y": 136,
+          "w": 390,
+          "h": 44,
+          "font": "36px",
+          "line": "44px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 24,
+          "y": 319,
+          "w": 796,
+          "h": 242,
+          "font": "16px",
+          "line": "24px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 678.781,
+          "y": 356,
+          "w": 116.219,
+          "h": 44,
+          "font": "14px",
+          "line": "20px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 428,
+          "y": 460,
+          "w": 367,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 49,
+          "y": 460,
+          "w": 367,
+          "h": 44,
+          "font": "16px",
+          "line": "normal",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 447,
+          "y": 162,
+          "w": 356,
+          "h": 32,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "16px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 511,
+          "y": 1504,
+          "w": 44,
+          "h": 44,
+          "font": "16px",
+          "line": "24px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 523,
+          "y": 1516,
+          "w": 20,
+          "h": 20,
+          "font": "16px",
+          "line": "24px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 103,
+          "y": 1737.016,
+          "w": 48,
+          "h": 69.953,
+          "font": "16px",
+          "line": "24px",
+          "radius": "4px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 50,
+          "y": 2014,
+          "w": 64.156,
+          "h": 8,
+          "font": "16px",
+          "line": "24px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      },
+      "errors": []
+    }
+  ],
+  "a11y": [
+    {
+      "name": "mẫu 1920",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "mẫu 1440",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "mẫu 1280",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "mẫu 768",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "mẫu 390",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "hộp thoại 390",
+      "violations": [],
+      "incomplete": [],
+      "passed": 13
+    },
+    {
+      "name": "mẫu 320",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    },
+    {
+      "name": "mẫu 844",
+      "violations": [],
+      "incomplete": [],
+      "passed": 27
+    }
+  ],
+  "extras": [
+    {
+      "name": "DPR 2",
+      "width": 1920,
+      "columns": 12,
+      "scroll": 1905,
+      "client": 1905
+    },
+    {
+      "name": "DPR 2",
+      "width": 1440,
+      "columns": 12,
+      "scroll": 1425,
+      "client": 1425
+    },
+    {
+      "name": "DPR 2",
+      "width": 1280,
+      "columns": 12,
+      "scroll": 1265,
+      "client": 1265
+    },
+    {
+      "name": "DPR 2",
+      "width": 768,
+      "columns": 8,
+      "scroll": 753,
+      "client": 753
+    },
+    {
+      "name": "DPR 2",
+      "width": 390,
+      "columns": 4,
+      "scroll": 390,
+      "client": 390
+    },
+    {
+      "name": "Chữ 200%",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "client": 390,
+      "scroll": 390,
+      "columns": 4,
+      "gap": ".75rem",
+      "margin": "1rem",
+      "rootFont": "32px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 32,
+          "y": 0,
+          "w": 326,
+          "h": 200,
+          "font": "32px",
+          "line": "48px",
+          "radius": "0px",
+          "gap": "24px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 32,
+          "y": 297,
+          "w": 326,
+          "h": 264,
+          "font": "72px",
+          "line": "88px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 32,
+          "y": 1371,
+          "w": 326,
+          "h": 1028,
+          "font": "32px",
+          "line": "48px",
+          "radius": "32px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 81,
+          "y": 1828,
+          "w": 228,
+          "h": 114,
+          "font": "28px",
+          "line": "40px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 81,
+          "y": 2198,
+          "w": 228,
+          "h": 88,
+          "font": "32px",
+          "line": "48px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 81,
+          "y": 2038,
+          "w": 228,
+          "h": 88,
+          "font": "32px",
+          "line": "normal",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 65,
+          "y": 970,
+          "w": 260,
+          "h": 64,
+          "font": "32px",
+          "line": "48px",
+          "radius": "0px",
+          "gap": "24px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 151,
+          "y": 8964,
+          "w": 88,
+          "h": 88,
+          "font": "32px",
+          "line": "48px",
+          "radius": "16px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 175,
+          "y": 8988,
+          "w": 40,
+          "h": 40,
+          "font": "32px",
+          "line": "48px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 147,
+          "y": 9788.031,
+          "w": 96,
+          "h": 139.922,
+          "font": "32px",
+          "line": "48px",
+          "radius": "8px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 82,
+          "y": 11542,
+          "w": 94.156,
+          "h": 16,
+          "font": "32px",
+          "line": "48px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      }
+    },
+    {
+      "name": "Root font 12 px",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "client": 375,
+      "scroll": 375,
+      "columns": 4,
+      "gap": ".75rem",
+      "margin": "1rem",
+      "rootFont": "12px",
+      "tokens": 108,
+      "items": {
+        "shell": {
+          "x": 12,
+          "y": -1463,
+          "w": 351,
+          "h": 48,
+          "font": "12px",
+          "line": "18px",
+          "radius": "0px",
+          "gap": "9px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "title": {
+          "x": 12,
+          "y": -1378,
+          "w": 351,
+          "h": 33,
+          "font": "27px",
+          "line": "33px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "review": {
+          "x": 12,
+          "y": -1130,
+          "w": 351,
+          "h": 264,
+          "font": "12px",
+          "line": "18px",
+          "radius": "12px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "start": {
+          "x": 256.344,
+          "y": -1107.5,
+          "w": 87.656,
+          "h": 44,
+          "font": "10.5px",
+          "line": "15px",
+          "radius": "6px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "search": {
+          "x": 31,
+          "y": -953,
+          "w": 313,
+          "h": 44,
+          "font": "12px",
+          "line": "18px",
+          "radius": "6px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "filter": {
+          "x": 31,
+          "y": -1024,
+          "w": 313,
+          "h": 44,
+          "font": "12px",
+          "line": "normal",
+          "radius": "6px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(2)"
+        },
+        "grid": {
+          "x": 25,
+          "y": -1248,
+          "w": 325,
+          "h": 24,
+          "font": "12px",
+          "line": "18px",
+          "radius": "0px",
+          "gap": "9px",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "outline": {
+          "x": 82,
+          "y": 498,
+          "w": 44,
+          "h": 44,
+          "font": "12px",
+          "line": "18px",
+          "radius": "6px",
+          "gap": "normal",
+          "outline": "2px",
+          "corner": "superellipse(1)"
+        },
+        "icon": {
+          "x": 96.5,
+          "y": 512.5,
+          "w": 15,
+          "h": 15,
+          "font": "12px",
+          "line": "18px",
+          "radius": "0px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "card": {
+          "x": 86,
+          "y": 676,
+          "w": 36,
+          "h": 52.469,
+          "font": "12px",
+          "line": "18px",
+          "radius": "3px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        },
+        "track": {
+          "x": 32,
+          "y": 1051.469,
+          "w": 60,
+          "h": 6,
+          "font": "12px",
+          "line": "18px",
+          "radius": "999px",
+          "gap": "normal",
+          "outline": "3px",
+          "corner": "superellipse(1)"
+        }
+      }
+    }
+  ]
+}
