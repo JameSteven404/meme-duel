@@ -1,0 +1,64 @@
+/// <reference types="vite/client" />
+import { byId } from '../data/sample-cards';
+import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TRAP_SUB, renderCard, type CardView, type RenderOpts } from '../../src/ui/card';
+
+const imageIds: Record<string, string> = {
+  'ai-hoi-trap': 'ai-hoi',
+  'phong-chat-khoa': 'phong-chat-bi-khoa',
+};
+
+// Các màn v3 chọn từ lá mẫu đã có ảnh chính thức. Trang demo dùng URL nội bộ của bản Pages.
+export function sample(id: string): CardView {
+  return { ...byId(id), image: import.meta.env.BASE_URL + 'cards/' + (imageIds[id] ?? id) + '.webp' };
+}
+
+export function face(card: CardView, options: RenderOpts = {}): HTMLElement {
+  const element = renderCard(card, options);
+  element.setAttribute('aria-hidden', 'true');
+  return element;
+}
+
+export function cardType(card: CardView): string {
+  if (card.kind === 'spell') return 'Phép · ' + (SPELL_SUB[card.subtype ?? 'normal'] ?? '');
+  if (card.kind === 'trap') return 'Bẫy · ' + (TRAP_SUB[card.subtype ?? 'normal'] ?? '');
+  const type = MONSTER_TYPES[card.monsterType ?? 'effect'];
+  const attribute = ATTRIBUTES[card.attribute ?? '']?.label;
+  const rank = card.rank ? 'Hạng ' + card.rank : card.level ? 'Cấp ' + card.level : '';
+  return [type, attribute, rank].filter(Boolean).join(' · ');
+}
+
+export function cardStats(card: CardView): string {
+  if (card.kind !== 'monster') return '';
+  const right = card.linkRating ? 'LINK ' + card.linkRating : 'DEF ' + (card.def ?? 0);
+  return 'ATK ' + (card.atk ?? 0) + '  /  ' + right;
+}
+
+export function cardDetails(card: CardView): HTMLElement {
+  const content = document.createElement('div');
+  content.className = 'card-reading';
+  const picture = face(card, { mode: 'detail' });
+  const title = document.createElement('h2');
+  title.textContent = card.name;
+  const type = document.createElement('p');
+  type.className = 'reading-type';
+  type.textContent = cardType(card);
+  const stats = document.createElement('p');
+  stats.className = 'reading-stats number';
+  stats.textContent = cardStats(card);
+  stats.hidden = card.kind !== 'monster';
+  const copy = [card.pendulumText && 'Pendulum · ' + card.pendulumText, card.text ?? card.flavor]
+    .filter(Boolean).map(line => {
+      const p = document.createElement('p');
+      p.className = 'effect-copy';
+      p.textContent = line ?? '';
+      return p;
+    });
+  content.append(picture, title, type, stats, ...copy);
+  return content;
+}
+
+export function openCard(dialog: HTMLDialogElement, card: CardView): void {
+  const body = dialog.querySelector('[data-card-detail]');
+  body?.replaceChildren(cardDetails(card));
+  if (!dialog.open) dialog.showModal();
+}

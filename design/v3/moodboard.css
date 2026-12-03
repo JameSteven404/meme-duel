@@ -1,0 +1,93 @@
+.mood-page { padding: clamp(16px, 3vw, 48px) var(--archive-margin); max-width: 1720px; margin: auto; }
+.mood-lead {
+  min-height: clamp(333px, 48vh, 492px);
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 24px;
+  padding: clamp(24px, 4.5vw, 76px);
+  position: relative;
+  border: 1px solid var(--rule);
+  box-shadow: inset 0 0 0 5px #0b1117, 0 14px 40px #04060b80;
+}
+.mood-lead::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  background: linear-gradient(90deg, #0a121be8, #0b131b4d 65%, transparent);
+  pointer-events: none;
+}
+.mood-lead > * { position: relative; }
+.mood-lead h1 { margin: 8px 0 16px; }
+.mood-lead p:not(.label) { max-width: 43ch; color: var(--faint); }
+.mood-lead img {
+  justify-self: center;
+  width: min(100%, 415px, 39vh);
+  filter: drop-shadow(0 8px 25px #090b0a);
+}
+.mood-materials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+.material { border: 1px solid #574a35; background: #111a22; min-width: 0; }
+.material figcaption { display: grid; gap: 8px; padding: 14px 16px 16px; }
+.material h2 { font-size: 1.3rem; }
+.material p, .mood-sources a { font-size: .88rem; color: var(--faint); }
+.material-sample {
+  height: clamp(112px, 15vh, 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #67553b;
+  overflow: hidden;
+}
+.material-stone { background: linear-gradient(140deg, #a6a58b11, #070d1877), url('./art/basalt.webp') center / cover; gap: 3%; }
+.material-stone i {
+  width: 27%;
+  height: 70%;
+  border: 1px solid #877d67;
+  transform: perspective(280px) rotateX(24deg);
+  background: linear-gradient(145deg, #111920, #3c4749 135%);
+  box-shadow: 0 0 0 2px #121922, inset 0 5px 16px #080c14;
+}
+.material-stone i:nth-child(2) { border-color: var(--jade); box-shadow: 0 0 13px #82d9ad6e, inset 0 0 23px #79ba8f37; }
+.material-foil {
+  background: conic-gradient(from 47deg, #392c21, #8d7454, #e1c288, #57432f, #211914, #9c7a48, #392c21);
+  position: relative;
+}
+.material-foil::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(99deg, transparent 0 1px, #100c0929 2px, transparent 3px 5px),
+    linear-gradient(90deg, #1014197a, transparent 50%, #140e16a8);
+}
+.material-foil i {
+  position: relative;
+  width: 75%;
+  height: 10px;
+  transform: skew(-25deg);
+  border: 1px solid #edf4c68c;
+  background: linear-gradient(90deg, #7bf1bf, #181e23 49% 51%, #ffac82);
+  box-shadow: 0 0 16px #d1c9967d;
+}
+.material-cards {
+  background: radial-gradient(ellipse at center bottom, #39524f, #101723 74%);
+  gap: 7px;
+  --card-md: clamp(63px, 8vh, 89px);
+}
+.material-cards .mc:first-child { rotate: -8deg; }
+.material-cards .mc:last-child { rotate: 8deg; }
+.mood-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.mood-sources h2 { font-size: 1.1rem; }
+.mood-sources a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 3px; }
+.mood-sources a:hover { color: var(--jade); }
+@media (max-width: 660px) {
+  .mood-lead { grid-template-columns: 1fr; gap: 4px; text-align: center; }
+  .mood-lead img { width: min(78%, 210px); }
+  .mood-lead p:not(.label) { margin-inline: auto; }
+  .mood-materials { grid-template-columns: 1fr; }
+}
