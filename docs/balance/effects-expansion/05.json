@@ -1,0 +1,147 @@
+[
+  {
+    "id": "o-thi-tran-nay-ai-cung-di-quay-tru-toi",
+    "name": "Ở Thị Trấn Này Ai Cũng Đi Quẩy Trừ Tôi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "ai-hoi",
+      "hoi-ae"
+    ],
+    "text": "1 lần/lượt: nếu lá này là quái duy nhất bạn điều khiển, thêm 1 quái Hội AE 3 sao từ bộ lên tay (\"rủ thêm bạn đi quẩy\"). Lá này cũng là quái Hội AE. Liên kết Ai Hỏi × Hội AE.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 1,
+            "max": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "levelMin": 3,
+                "levelMax": 3
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i-got-so-mad",
+    "name": "I Got So Mad",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Khi một quái của bạn bị phá: tung 1 đồng xu. Ngửa: phá 1 lá đối thủ điều khiển (\"tức quá bẻ đôi thanh sắt\"). Sấp: gây 500 sát thương cho đối thủ (\"tức quá xoá Candy Crush của mẹ\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent",
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tha-tim-bang-co-bap",
+    "name": "Thả Tim Bằng Cơ Bắp",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "1 lần/lượt: trả 500 LP (chi phí): lá này +1000 ATK tới hết lượt (\"gồng\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 1000,
+            "duration": "turn",
+            "stat": "atk"
+          }
+        ]
+      }
+    ]
+  }
+]
