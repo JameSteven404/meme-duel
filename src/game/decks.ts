@@ -7,6 +7,7 @@ import { validateCard } from '../cards/validate';
 import type { DeckList } from '../engine/types';
 import { isExtraDeckMonster } from '../engine/zones';
 import { EXPANSION_DECKS_13A } from './expansion-decks-13a';
+import { EXPANSION_DECKS_13B } from './expansion-decks-13b';
 
 const expansions = import.meta.glob<unknown[]>('../../docs/balance/effects-expansion/*.json', {
   eager: true, import: 'default',
@@ -29,8 +30,8 @@ export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...valid.val
 
 const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 
-/** 40 lá: lá của hệ (mỗi lá tối đa 3 bản, theo thứ tự trong dữ liệu), thiếu thì bù lá Trung Lập. Extra Deck: quái Extra của hệ. */
-function build(tag: string, variety = false): DeckList {
+/** 40 lá: lấy lá của hệ trước, bù bằng Trung Lập và các hệ hỗ trợ của bộ mẫu. Extra Deck lấy quái cùng hệ. */
+function build(tag: string, variety = false, supportTags: string[] = []): DeckList {
   const all = Object.values(CARD_DB);
   const of = (t: string) => all.filter(c => c.tags.includes(t) && !isExtraDeckMonster(c));
   // Phép Dung hợp / Nghi lễ và quái Nghi lễ đứng đầu để không bị cắt khi hệ có hơn 40 lá
@@ -40,13 +41,14 @@ function build(tag: string, variety = false): DeckList {
   const withCopies = (cards: CardDef[]) => variety
     ? [1, 2, 3].flatMap(n => cards.filter(c => (c.limit ?? 3) >= n).map(c => c.id))
     : cards.flatMap(copies);
-  const filler = of('trung-lap').filter(c => !c.tags.includes(tag));
+  const filler = [...new Set(['trung-lap', ...supportTags].flatMap(of))].filter(c => !c.tags.includes(tag));
   const main = [...withCopies(themedMain), ...filler.flatMap(copies)].slice(0, 40);
   const extra = withCopies(themedExtra).slice(0, 15);
   return { main, extra };
 }
 
 export interface SampleDeck { id: string; name: string; tag: string; list: DeckList }
+export type ExpansionDeckSpec = Omit<SampleDeck, 'list'> & { supportTags?: string[] };
 
 const starters: Omit<SampleDeck, 'list'>[] = [
   { id: 'ai-hoi', name: 'Ai Hỏi', tag: 'ai-hoi' },
@@ -56,7 +58,9 @@ const starters: Omit<SampleDeck, 'list'>[] = [
   { id: 'lat-keo', name: 'Lật Kèo', tag: 'lat-keo' },
 ];
 
+const expansionDecks: ExpansionDeckSpec[] = [...EXPANSION_DECKS_13A, ...EXPANSION_DECKS_13B];
 export const DECKS: SampleDeck[] = [
   ...starters.map(d => ({ ...d, list: build(d.tag) })),
-  ...EXPANSION_DECKS_13A.filter(d => !HIDDEN_SYSTEMS.has(d.tag)).map(d => ({ ...d, list: build(d.tag, true) })),
+  ...expansionDecks.filter(d => !HIDDEN_SYSTEMS.has(d.tag))
+    .map(({ supportTags, ...d }) => ({ ...d, list: build(d.tag, true, supportTags) })),
 ];

@@ -1,0 +1,605 @@
+[
+  {
+    "id": "peko-peko",
+    "name": "Peko Peko",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "pendulum": true,
+    "pendulumScale": 2,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "khi được triệu hồi Pendulum, đối thủ mất 300 LP cho mỗi quái VTuber được triệu hồi Pendulum cùng lúc (\"HA↑HA↑HA↑\").",
+    "pendulumText": "(1 lần/lượt): khi đối thủ kích hoạt Bẫy, đặt 1 Stream.",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventCards",
+              "filter": {
+                "tag": "vtuber"
+              },
+              "value": 300
+            }
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 1
+          }
+        ],
+        "oncePerTurn": "card",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "livestream-bat-dau",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a",
+    "name": "A",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 800,
+    "def": 1000,
+    "pendulum": true,
+    "pendulumScale": 1,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "khi được triệu hồi thường, thêm 1 quái VTuber từ 3 sao trở xuống từ bộ lên tay.",
+    "pendulumText": "quái VTuber từ 3 sao trở xuống của bạn +200 ATK.",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "vtuber",
+                "zone": "deck",
+                "side": "self",
+                "levelMax": 3
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "kind": "monster",
+              "tag": "vtuber",
+              "zone": "mmz",
+              "side": "self",
+              "faceUp": true,
+              "levelMax": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shuba-shuba",
+    "name": "Shuba Shuba",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000,
+    "pendulum": true,
+    "pendulumScale": 5,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "khi được triệu hồi Pendulum, đặt 2 Stream.",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "pendulumSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 2
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "livestream-bat-dau",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ra-mat-3d",
+    "name": "Ra Mắt 3D",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ dùng khi bạn có từ 3 Stream trở lên: bỏ 3 Stream để 1 quái VTuber +1000 ATK/DEF gốc vĩnh viễn (\"đội 3D\").",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "base": true,
+            "duration": "permanent"
+          },
+          {
+            "type": "changeStat",
+            "amount": 1000,
+            "base": true,
+            "stat": "def",
+            "duration": "permanent"
+          }
+        ],
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 3
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "kind": "monster",
+            "tag": "vtuber",
+            "zone": "mmz",
+            "side": "self",
+            "faceUp": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "livestream-bat-dau",
+    "name": "Livestream Bắt Đầu!",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "1 lần/lượt: khi đối thủ kích hoạt một lá, đặt 1 Stream lên lá này. Quái VTuber +100 ATK cho mỗi 3 Stream (tối đa +500).",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "stream",
+            "count": 1
+          }
+        ],
+        "oncePerTurn": "card"
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "counter": "stream",
+              "value": 100,
+              "groupSize": 3,
+              "max": 500
+            },
+            "filter": {
+              "kind": "monster",
+              "tag": "vtuber",
+              "zone": "mmz",
+              "side": "any",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "heart-heart-heart",
+    "name": "Heart Heart Heart",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Với mỗi quái VTuber bạn điều khiển: hồi 300 LP và đặt 1 Stream.",
+    "tags": [
+      "vtuber"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "kind": "monster",
+                "tag": "vtuber",
+                "zone": "mmz",
+                "side": "self",
+                "faceUp": true
+              },
+              "value": 300
+            }
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "kind": "monster",
+                "tag": "vtuber",
+                "zone": "mmz",
+                "side": "self",
+                "faceUp": true
+              },
+              "value": 1
+            }
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "kind": "monster",
+              "tag": "vtuber",
+              "zone": "mmz",
+              "side": "self",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cover-bai-vocaloid",
+    "name": "Cover Bài Vocaloid",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 lá vocaloid hoặc 1 quái VTuber từ bộ lên tay. Liên kết VTuber × Vocaloid (hệ của phiên card-expansion-2).",
+    "tags": [
+      "vtuber",
+      "vocaloid"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "anyOf": [
+                  {
+                    "tag": "vocaloid"
+                  },
+                  {
+                    "kind": "monster",
+                    "tag": "vtuber"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "holo-collab-lon",
+    "name": "Holo Collab Lớn",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 2300,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "2+ quái VTuber khác tên. Khi được triệu hồi Link: đặt 3 Stream. Quái VTuber ở ô mũi tên chỉ tới không bị phá bởi hiệu ứng.",
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "tags": [
+      "vtuber"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "filter": {
+        "tag": "vtuber"
+      },
+      "distinctNames": true
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 3
+          }
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "field",
+              "id": "livestream-bat-dau",
+              "faceUp": true
+            },
+            "min": 1
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "kind": "monster",
+            "tag": "vtuber",
+            "zone": "mmz",
+            "side": "self",
+            "faceUp": true,
+            "pointedToBySource": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "superchat-do",
+    "name": "Superchat Đỏ",
+    "kind": "monster",
+    "monsterType": "link",
+    "atk": 1500,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "2 quái, có ít nhất 1 quái VTuber. 1 lần/lượt: bỏ 3 Stream để bốc 2 lá.",
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "vtuber"
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "include": {
+        "tag": "vtuber"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gen-cung-debut",
+    "name": "Gen Cùng Debut",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 4,
+    "atk": 2400,
+    "def": 2000,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "2+ quái VTuber 4 sao. Tháo 1 nguyên liệu: đặt 2 Stream, và 1 quái VTuber +500 ATK tới hết lượt.",
+    "tags": [
+      "vtuber"
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6,
+      "filter": {
+        "tag": "vtuber"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "livestream-bat-dau",
+                "faceUp": true
+              }
+            },
+            "counter": "stream",
+            "count": 2
+          },
+          {
+            "type": "changeStat",
+            "amount": 500,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "kind": "monster",
+                "tag": "vtuber",
+                "zone": "mmz",
+                "side": "self",
+                "faceUp": true
+              }
+            },
+            "duration": "turn",
+            "chooseOnResolve": true
+          }
+        ],
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+]

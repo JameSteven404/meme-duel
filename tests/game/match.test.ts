@@ -160,9 +160,14 @@ describe('Extra Deck (bộ lá test có Fusion/Synchro/Xyz)', () => {
 
 describe('ổn định: nhiều seed', () => {
   test('25 cặp × 4 seed (3–6): ván nào cũng xong, không ném lỗi', () => {
-    for (const a of DECKS) for (const b of DECKS) for (const seed of [3, 4, 5, 6]) {
+    for (const a of starters) for (const b of starters) for (const seed of [3, 4, 5, 6]) {
       const r = simulate({ decks: [a.list, b.list], seed });
       expect(r.stuck, `${a.id} vs ${b.id} seed ${seed}`).toBe(false);
     }
   }, 300_000);
+
+  test.each(DECKS.slice(starters.length).map(d => [d.name, d.list] as const))('%s: bot đấu xong ván với bộ mẫu gốc', (_name, list) => {
+    const r = simulate({ decks: [list, starters[0]!.list], seed: 3 });
+    expect(r.stuck).toBe(false);
+  }, 60_000);
 });

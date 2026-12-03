@@ -219,3 +219,21 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 
 - 166 lá trong effects-v1.json; 56 lá biểu diễn được bằng đúng kiểu của kế hoạch 1 (không tính phần ⏭).
 - 110 lá cần ít nhất một mục mới ở trên.
+
+## Lượt 13b
+
+### 17 · VTuber (10/27 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| VT3 Senpai Tax, VT4 Doog, VT8 Comet | Ghi nguồn sát thương và quái thắng trận đánh. VT3 còn cần so sánh số sao, VT4 cần miễn chọn mục tiêu riêng đối với Bẫy trong đòn tấn công. |
+| VT5 Ahoy! | Úp Phép lấy từ mộ đối thủ, lọc lá giới hạn một bản và khoá kích hoạt đến lượt sau. |
+| VT6 Elite | Đổi mục tiêu của đòn đánh hoặc của hiệu ứng đã chọn mục tiêu. |
+| VT9 I'm a Fox, Not a Cat | Phản ứng với hiệu ứng của quái Mèo chọn VTuber và quy tắc không bao giờ nhận tag Mèo. |
+| VT10 Ground Pound | Giới hạn số sao của mục tiêu theo quái vừa bị phá. |
+| VT11 草 (Kusa), VT12 Superchat Đọc Tên | Giữ từng lần kích hoạt trong một chain và chuyển cả sự kiện của hiệu ứng quái được xếp từ trigger. |
+| VT13 Clip Cắt Đúng Lúc, VT-E5 Clip Viral 1 Triệu View | Sao lại hiệu ứng Phép, theo dõi lần dùng gần nhất và giới hạn gốc của lá. |
+| VT14 Collab, VT-E3 Đội 3D Live | Thêm lượt Pendulum với bộ lọc khác tên hoặc triệu hồi ngay giữa lúc giải quyết. |
+| VT16 Graduation | Sự kiện về Extra Deck ngửa và lọc lá khác tên lá vừa rời sân. |
+| VT18 Neuro-sama, VT20 Con Rùa Lập Trình | Tự vô hiệu hiệu ứng gây sát thương đầu tiên mỗi lượt, sau đó mới đưa lá hồi sinh đích danh Neuro-sama vào bộ bài. |
+| VT22 Unicorn | Cần làm rõ cửa sổ vô hiệu Dung hợp. Triệu hồi do Phép Dung hợp giải quyết không có cửa sổ chèn Bẫy vào giữa hiệu ứng. |
