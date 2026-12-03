@@ -31,35 +31,64 @@ function jobsFor(count, sets, start, levels, { cross, timed, weights } = {}) {
   return jobs;
 }
 
-async function simulateBatch(bundle, jobs, workers, label) {
+function newWorker(bundle) {
+  return new Worker(new URL(import.meta.url), { workerData: { bundle }, resourceLimits: { maxOldGenerationSizeMb: 320 } });
+}
+
+function runGame(worker, id, job, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const onExit = code => fail(new Error(`Worker dừng sớm (${code}).`));
+    const onMessage = reply => {
+      cleanup();
+      if (reply.id === id) resolve(reply.result);
+      else reject(new Error('Worker trả kết quả của ván khác.'));
+    };
+    const fail = error => {
+      cleanup();
+      reject(error);
+    };
+    const timeout = setTimeout(() => fail(new Error(`Quá ${timeoutMs / 1000} giây cho một ván.`)), timeoutMs);
+    function cleanup() {
+      clearTimeout(timeout);
+      worker.off('message', onMessage);
+      worker.off('error', fail);
+      worker.off('exit', onExit);
+    }
+    worker.once('message', onMessage);
+    worker.once('error', fail);
+    worker.once('exit', onExit);
+    try { worker.postMessage({ id, job }); }
+    catch (error) { fail(error); }
+  });
+}
+
+async function simulateBatch(bundle, jobs, workers, label, timeoutMs) {
   let next = 0;
   let finished = 0;
+  let wins = 0;
   const results = new Array(jobs.length);
-  const pool = Array.from({ length: Math.min(workers, jobs.length) }, () => new Worker(new URL(import.meta.url), {
-    workerData: { bundle }, resourceLimits: { maxOldGenerationSizeMb: 320 },
-  }));
-  const progress = setInterval(() => console.error(`${label}: ${finished}/${jobs.length} ván`), 20_000);
+  const progress = setInterval(() => console.error(`${label}: ${finished}/${jobs.length} ván, ${wins} thắng`), 20_000);
   try {
-    await Promise.all(pool.map(worker => new Promise((resolve, reject) => {
-      let active;
-      function dispatch() {
-        const id = next++;
-        active = jobs[id];
-        if (active) worker.postMessage({ id, job: active });
-        else resolve();
-      }
-      worker.on('error', cause => reject(new Error(`Lỗi Worker trong ván ${JSON.stringify(active)}`, { cause })));
-      worker.on('exit', code => reject(new Error(`Worker dừng sớm (${code}).`)));
-      worker.on('message', ({ id, result }) => {
-        results[id] = result;
-        finished++;
-        dispatch();
-      });
-      dispatch();
-    })));
+    await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, async () => {
+      let worker;
+      try {
+        for (let id = next++; id < jobs.length; id = next++) {
+          const job = jobs[id];
+          try {
+            worker ??= newWorker(bundle);
+            results[id] = await runGame(worker, id, job, timeoutMs);
+            if (results[id].winner === job.challenger) wins++;
+          } catch (error) {
+            results[id] = { winner: null, turn: null, timing: [], failure: { message: String(error) } };
+            await worker?.terminate();
+            worker = undefined;
+          }
+          finished++;
+        }
+      } finally { await worker?.terminate(); }
+    }));
   } finally {
     clearInterval(progress);
-    await Promise.all(pool.map(worker => worker.terminate()));
   }
   return results;
 }
@@ -101,6 +130,7 @@ async function main() {
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
     split: { type: 'string' }, sets: { type: 'string' }, high: { type: 'string' }, against: { type: 'string' },
     workers: { type: 'string' }, timed: { type: 'boolean' }, report: { type: 'string' }, deck: { type: 'string', multiple: true },
+    'game-seconds': { type: 'string' },
   } });
   const [mode = 'ladder'] = positionals;
   if (positionals.length > 1 || !['ladder', 'train', 'inventory'].includes(mode)) {
@@ -112,8 +142,9 @@ async function main() {
   if (mode === 'train' && (values.timed || values.high || values.deck)) throw new Error('Huấn luyện dùng mọi bộ và ngân sách số bước.');
   const workers = integer(values.workers ?? availableParallelism(), 1, availableParallelism());
   const sets = integer(values.sets ?? 1, 1, 100);
+  const gameSeconds = integer(values['game-seconds'] ?? 240, 1, 3600);
   // Dùng hết CPU được cấp khi rảnh, ưu tiên tác vụ tương tác khi máy bận.
-  try { setPriority(constants.priority.PRIORITY_LOW); }
+  try { setPriority(constants.priority.PRIORITY_BELOW_NORMAL); }
   catch (error) { console.error(`Không hạ được ưu tiên mô phỏng: ${error.message}`); }
 
   const dir = await mkdtemp(join(tmpdir(), 'meme-duel-train-'));
@@ -133,13 +164,13 @@ async function main() {
     }
     const deckIds = [...coverage.sampleDecks, ...coverage.variants];
     for (const id of values.deck ?? []) if (!deckIds.includes(id)) throw new Error(`Không có bộ mẫu ${id}`);
-    const report = { mode, split, firstSeed: seeds[split], sets, workers, timed: Boolean(values.timed), coverage,
+    const report = { mode, split, firstSeed: seeds[split], sets, workers, gameSeconds, timed: Boolean(values.timed), coverage,
       bundleHash: createHash('sha256').update(await readFile(path)).digest('hex'), rows: [] };
     console.log(JSON.stringify({ ...report, coverage: { cards: coverage.cards, decks: deckIds.length } }));
     const run = async (label, levels, weights) => {
       const jobs = jobsFor(deckIds.length, sets, report.firstSeed, levels, { cross: mode === 'train', timed: values.timed, weights })
         .filter(job => !values.deck || values.deck.includes(deckIds[job.index]));
-      const results = await simulateBatch(bundle, jobs, workers, label);
+      const results = await simulateBatch(bundle, jobs, workers, label, gameSeconds * 1000);
       const row = { label, levels, weights, ...summarize(jobs, results, deckIds) };
       report.rows.push(row);
       const { byDeck, ...summary } = row;

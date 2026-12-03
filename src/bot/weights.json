@@ -1,10 +1,10 @@
 {
   "life": 3.5,
-  "hand": 0.8,
-  "ready": 0.6,
+  "hand": 1.15,
+  "ready": 0.9,
   "board": 1,
   "power": 2.0625,
-  "backrow": 0.72,
+  "backrow": 1,
   "pressure": 2.3925,
-  "reserve": 0.25
+  "reserve": 0.6
 }
