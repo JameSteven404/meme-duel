@@ -17,6 +17,10 @@ export function tributeRequirement(s: GameState, uid: number): 0 | 1 | 2 {
 
 /** Có thể chọn ít lá hơn số vật tế cần nếu một quái ngửa trên sân thay được hai. */
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
+  if (tributes.some(u => {
+    const filter = defOf(s, u).tributeSummonFor;
+    return filter && !matches(s, p, uid, filter, u);
+  })) return false;
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
   const alternative = defOf(s, uid).noTributeWhen;
   if (!set && !tributes.length && alternative && evalCondition(s, p, alternative, uid)) return true;

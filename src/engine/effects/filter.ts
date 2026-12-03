@@ -11,7 +11,8 @@ export const hasTag = (s: GameState, uid: number, tag: string): boolean =>
   defOf(s, uid).tags.includes(tag) || !!s.cards[uid].gainedTags?.includes(tag);
 
 /** Loại lá lúc này: lá Pendulum ngửa trong ô Pendulum tính là Phép. */
-export const kindOf = (s: GameState, uid: number): CardKind => (inPendulumZone(s, uid) ? 'spell' : defOf(s, uid).kind);
+export const kindOf = (s: GameState, uid: number): CardKind =>
+  inPendulumZone(s, uid) || (s.cards[uid].zone === 'stz' && s.cards[uid].equippedTo !== null) ? 'spell' : defOf(s, uid).kind;
 
 export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean {
   const group = defOf(s, uid).faceUpGroup;
@@ -113,6 +114,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.ritualSummonedThisTurn !== undefined && (c.ritualSummonedTurn === s.turn) !== f.ritualSummonedThisTurn) return false;
   if (f.position !== undefined && c.position !== f.position) return false;
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
+  if (f.exceptAttackTarget && s.attack?.target === uid) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
   if (f.battlePartner) {
     const a = s.attack;

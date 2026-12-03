@@ -13,6 +13,14 @@ const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sour
 export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefined, sourceUid: number, roll?: number, eventCards?: number[]): boolean {
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
+  if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
+  if ((c.gankedThisTurn || c.attackedAfterGank) && s.cards[sourceUid]?.gankedTurn !== s.turn) return false;
+  if (c.attackedAfterGank && s.cards[sourceUid].attacksThisTurn === 0) return false;
+  if (c.battleKills) {
+    const { tag, min, max } = c.battleKills;
+    const n = me.battleKills && Object.hasOwn(me.battleKills, tag) ? me.battleKills[tag] : 0;
+    if (n < min || n > (max ?? Infinity)) return false;
+  }
   if (c.trapTagResolvedThisTurn && !me.resolvedTrapTags?.includes(c.trapTagResolvedThisTurn)) return false;
   if (c.ownAtkAboveDef && currentAtk(s, sourceUid) <= currentDef(s, sourceUid)) return false;
   if (c.previousFusionGroups !== undefined) {

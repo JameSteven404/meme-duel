@@ -37,6 +37,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
   if (w.asCost && e.reason !== 'cost') return false;
+  if (w.tokenDestroyed && !e.tokenDestroyed) return false;
   if (w.direct && s.attack?.target !== null) return false;
   if (w.counter && w.counter !== e.counter) return false;
   if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
@@ -125,6 +126,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
     const t = targetSpec(eff, m, defOf(s, uid));
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
+    if (acts.some(a => a.type === 'equipMonster' && !a.condition) && !s.players[p].stz.includes(null)) return false;
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
       if (eff.when?.event !== 'destroyedByBattle'
@@ -152,6 +154,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
 
 /** Khoá theo tên hoặc theo lần lá vào sân. */
 export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff: EffectDef): string {
+  if (eff.playerUseGroup) return `player:${eff.useGroup}`;
   const key = eff.useGroup ?? effectIndex;
   return eff.oncePerTurn === 'card'
     ? `#${uid}:${s.cards[uid].moveSeq}:${key}`
@@ -187,8 +190,9 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (eff.type !== 'ignition' && eff.type !== 'quick') return false;
     // from: vùng lá phải đang ở (vd hand trap); không khai báo thì chỉ dùng trên sân.
     const from: Zone[] = eff.from === undefined ? ['mmz', 'emz'] : Array.isArray(eff.from) ? eff.from : [eff.from];
-    if (!from.includes(c.zone)) return false;
-    if ((c.zone === 'mmz' || c.zone === 'emz') && (!c.faceUp || isNegated(s, uid) || hasStatic(s, uid, 'cannotActivateEffects'))) return false;
+    if (!from.includes(c.zone) || (eff.faceDownOnly && c.zone !== 'mmz' && c.zone !== 'emz')) return false;
+    if ((c.zone === 'mmz' || c.zone === 'emz')
+      && (c.faceUp === !!eff.faceDownOnly || isNegated(s, uid) || hasStatic(s, uid, 'cannotActivateEffects'))) return false;
   } else if (eff.type === 'ignition' || eff.type === 'quick') {
     if ((c.zone !== 'field' && c.zone !== 'stz') || !c.faceUp || isNegated(s, uid)) return false;
   } else {

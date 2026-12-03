@@ -88,6 +88,9 @@ export interface CardDef {
   pendulumScale?: number;
   pendulumEffects?: EffectDef[];
   cannotBeLinkMaterial?: true;
+  tributeSummonFor?: Filter;
+  noDirectAttackByDefault?: true;
+  equipReturnsToHand?: true;
   /** Quái Link: không có level/def, số mũi tên bằng linkRating. */
   linkRating?: number;
   linkArrows?: LinkArrow[];
@@ -115,6 +118,8 @@ export interface EffectDef {
   oncePerTurn?: boolean | 'card';
   /** Các hiệu ứng có cùng nhóm dùng chung giới hạn oncePerTurn. */
   useGroup?: string;
+  playerUseGroup?: true;
+  faceDownOnly?: true;
   oncePerDuel?: true;
   static?: StaticDef[];
   modifiers?: StatModifier[];
@@ -153,6 +158,7 @@ export interface EventPattern {
   battleOpponent?: Filter;
   /** counterPlaced, counterSpent: chỉ counter loại này. */
   counter?: string;
+  tokenDestroyed?: true;
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
   host?: Filter;
@@ -197,6 +203,7 @@ export interface Filter {
   position?: 'atk' | 'def';
   attackRole?: 'attacker' | 'defender';
   battlePartner?: Filter;
+  exceptAttackTarget?: true;
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
   notSelf?: boolean;
@@ -252,7 +259,7 @@ export type ActionType =
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
-  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon' | 'setLive'
+  | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon' | 'setLive' | 'gank' | 'gainAttack' | 'equipMonster'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   | 'sortTopCard' | 'putOnTop' | 'clearCounters' | 'flipUp' | 'placeFaceUpExtra'
@@ -270,10 +277,13 @@ export type ActionDef = {
   stat?: 'atk' | 'def';
   /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
-  duration?: 'turn' | 'battle' | 'nextTurn' | 'nextOpponentTurn' | 'permanent';
+  duration?: 'turn' | 'battle' | 'nextTurn' | 'nextOpponentTurn' | 'nextOwnTurn' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
+  /** changePosition: đặt quái về thế thủ úp. */
+  faceDown?: true;
   token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[];
-    id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true };
+    id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
+    tributeSummonFor?: Filter; noDirectAttackByDefault?: true };
   topFilter?: Filter;
   topMatch?: TopCardResult;
   /** putOnTop: công khai lá đã chọn, xáo bộ, rồi đặt lá đó lên đỉnh. */
@@ -306,6 +316,7 @@ export type ActionDef = {
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;
   max?: number;
+  damageCapFromSource?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
   xyz?: { mode: 'rankUp' | 'hand' | 'field'; filter: Filter; materialFilter?: Filter; higherRank?: true; cannotAttack?: true };
@@ -365,6 +376,10 @@ export interface Condition {
   previousFusionGroups?: number;
   trapTagResolvedThisTurn?: string;
   ownAtkAboveDef?: true;
+  battleKills?: { tag: string; min: number; max?: number };
+  attackedAfterGank?: true;
+  gankedThisTurn?: true;
+  battleOpen?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
@@ -390,7 +405,7 @@ export type StaticDef =
   | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
   | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells'
   | 'canAttackDirectly' | 'unaffectedByContinuousSpells' | 'cannotBeTargetedByContinuous'
-  | 'ignorePlayerCounterInterest';
+  | 'ignorePlayerCounterInterest' | 'limitOpponentAttacksToTwo';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

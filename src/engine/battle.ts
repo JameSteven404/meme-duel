@@ -6,7 +6,10 @@ import { defOf, hasTag } from './effects/filter';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { monstersOf, moveCard, setPlayerLp } from './zones';
 
-export const attackLimit = (s: GameState, uid: number): number => hasStatic(s, uid, 'canAttackTwice') ? 2 : 1;
+export function attackLimit(s: GameState, uid: number): number {
+  const bonus = s.cards[uid]?.bonusAttacks;
+  return (hasStatic(s, uid, 'canAttackTwice') ? 2 : 1) + (bonus?.turn === s.turn ? bonus.count : 0);
+}
 
 
 /** Lựa chọn đặc biệt trong prompt replay (uid luôn ≥ 1). */
@@ -19,7 +22,15 @@ const monsters: typeof monstersOf = (s, p) => monstersOf(s, p); // gọi trễ: 
 
 export function canAttackDirectly(s: GameState, p: PlayerId, attacker: number): boolean {
   return !hasStatic(s, attacker, 'cannotAttackDirectly')
-    && (monsters(s, (1 - p) as PlayerId).length === 0 || hasStatic(s, attacker, 'canAttackDirectly'));
+    && (hasStatic(s, attacker, 'canAttackDirectly')
+      || (!defOf(s, attacker).noDirectAttackByDefault && monsters(s, (1 - p) as PlayerId).length === 0));
+}
+
+export function mayDeclareAttack(s: GameState, p: PlayerId): boolean {
+  const pl = s.players[p];
+  return pl.attacksLockedTurn !== s.turn && ((pl.battleDeclarations ?? 0) < 2
+    || !Object.values(s.cards).some(c => c.controller !== p && c.faceUp && ['mmz', 'emz', 'stz', 'field'].includes(c.zone)
+      && hasStatic(s, c.uid, 'limitOpponentAttacksToTwo')));
 }
 
 /** Mục tiêu hợp lệ cho quái của p: nếu đối thủ có quái taunt ngửa thì chỉ được chọn quái taunt. */
@@ -39,7 +50,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
   const c = s.cards[attacker];
   if (!c || !onField(s, attacker, p) || !c.faceUp || c.position !== 'atk') fail('Phải chọn quái thế công ngửa của bạn.');
   if (c.attacksThisTurn >= attackLimit(s, attacker)) fail(`${name(s, attacker)} đã tấn công đủ lượt.`);
-  if (s.players[p].attacksLockedTurn === s.turn) fail('Lượt này quái của bạn không thể tấn công.');
+  if (!mayDeclareAttack(s, p)) fail('Người chơi không thể tuyên bố thêm đòn tấn công.');
   if (hasStatic(s, attacker, 'cannotAttack')) fail(`${name(s, attacker)} không thể tấn công.`);
   const opp = (1 - p) as PlayerId;
   if (target === null ? !canAttackDirectly(s, p, attacker) : !attackTargets(s, p).includes(target))
@@ -47,6 +58,7 @@ export function declareAttack(s: GameState, p: PlayerId, attacker: number, targe
 
   s.battleStep = 'battle'; // tấn công ở step start = bỏ qua cửa sổ của step start
   c.attacksThisTurn++;
+  s.players[p].battleDeclarations = (s.players[p].battleDeclarations ?? 0) + 1;
   s.attack = { attacker, target, defenders: monsters(s, opp).length };
   s.log.push(target === null
     ? `${name(s, attacker)} tấn công trực tiếp Người chơi ${opp + 1}.`
@@ -99,12 +111,22 @@ function advanceBattle(s: GameState): GameEvent[] {
   if (s.damageStep === 'afterCalc') {
     s.damageStep = 'end';
     const events: GameEvent[] = [];
+    const fighters = [at.attacker, at.target].flatMap(u => {
+      const card = u === null ? undefined : s.cards[u];
+      return card ? [{ uid: card.uid, controller: card.controller, tags: new Set([...defOf(s, card.uid).tags, ...(card.gainedTags ?? [])]) }] : [];
+    });
     for (const { uid, seq } of at.destroyed ?? []) {
       const c = s.cards[uid];
       if (!c || c.moveSeq !== seq) continue;
       const battleOpponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
-      events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent });
+      const winner = fighters.find(f => f.uid === battleOpponent && f.controller !== c.controller);
+      if (winner) {
+        const kills = s.players[winner.controller].battleKills ??= {};
+        for (const tag of winner.tags) kills[tag] = (Object.hasOwn(kills, tag) ? kills[tag] : 0) + 1;
+      }
+      const tokenDestroyed = c.token ? true as const : undefined;
+      events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed },
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, tokenDestroyed });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveCard(s, uid, 'gy'));
     }

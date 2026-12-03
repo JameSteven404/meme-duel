@@ -1,5 +1,5 @@
 import { canActivate } from './activate';
-import { attackLimit, attackTargets, canAttackDirectly } from './battle';
+import { attackLimit, attackTargets, canAttackDirectly, mayDeclareAttack } from './battle';
 import { hasStatic } from './continuous';
 import { countOptions, defOf } from './effects/filter';
 import { combos, contactFusionOptions } from './fusion';
@@ -81,7 +81,7 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
         && !hasStatic(s, u, 'cannotChangePosition')) out.push({ type: 'changePosition', uid: u });
     }
   }
-  if (s.phase === 'battle' && s.turn !== 1 && pl.attacksLockedTurn !== s.turn
+  if (s.phase === 'battle' && s.turn !== 1 && mayDeclareAttack(s, p)
     && (s.battleStep === 'start' || s.battleStep === 'battle') && !s.attack) {
     const targets = attackTargets(s, p);
     for (const u of monstersOf(s, p)) {

@@ -66,6 +66,24 @@ function slot(arr: (number | null)[], index: number | undefined, zone: Zone, loc
   return i;
 }
 
+function clearEquips(s: GameState, uid: number, hostLeftField: boolean): GameEvent[] {
+  return Object.values(s.cards).filter(card => card.equippedTo === uid).flatMap(equip => {
+    if (hostLeftField && s.db[equip.defId].equipReturnsToHand) return moveCard(s, equip.uid, 'hand');
+    return [{ type: 'destroyed', card: equip.uid, from: equip.zone, player: equip.controller }, ...moveCard(s, equip.uid, 'gy')];
+  });
+}
+
+export function turnFaceDown(s: GameState, uid: number): GameEvent[] {
+  const card = s.cards[uid];
+  const events = clearEquips(s, uid, false);
+  card.faceUp = false;
+  card.position = 'def';
+  card.setTurn = s.turn;
+  card.moveSeq++;
+  delete card.geminiLive;
+  return events;
+}
+
 export function moveCard(
   s: GameState, uid: number, to: Zone,
   opts: { index?: number; faceUp?: boolean; position?: 'atk' | 'def'; controller?: PlayerId; negatedPlacement?: true } = {},
@@ -88,9 +106,7 @@ export function moveCard(
     else if (to !== 'field') slot(s.players[p][to], opts.index, to, locked);
   }
   if ((from === 'mmz' || from === 'emz') && (!(to === 'mmz' || to === 'emz') || opts.faceUp === false)) {
-    for (const equip of Object.values(s.cards).filter(card => card.equippedTo === uid)) {
-      events.push({ type: 'destroyed', card: equip.uid, from: equip.zone, player: equip.controller }, ...moveCard(s, equip.uid, 'gy'));
-    }
+    events.push(...clearEquips(s, uid, to !== 'mmz' && to !== 'emz'));
   }
   if (c.equippedTo !== null && (to !== 'stz' || opts.faceUp === false)) {
     const host = s.cards[c.equippedTo];
@@ -117,6 +133,9 @@ export function moveCard(
     delete c.destructionCounterTurn;
     delete c.ritualSummonedTurn;
     delete c.normalUntilTurn;
+    delete c.gankedTurn;
+    delete c.bonusAttacks;
+    delete c.cappedDamage;
     if (c.token) { delete s.cards[uid]; return events; } // token rời sân thì biến mất
   }
   if (isField(to)) {

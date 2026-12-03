@@ -18,6 +18,9 @@ export interface CardInst {
   controlEffectPlayer?: PlayerId;
   destructionCounterTurn?: number;
   geminiLive?: true;
+  gankedTurn?: number;
+  bonusAttacks?: { turn: number; count: number };
+  cappedDamage?: { turn: number; amount: number };
   revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
@@ -51,6 +54,8 @@ export interface PlayerState {
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
   resolvedTrapTags?: string[];
+  battleDeclarations?: number;
+  battleKills?: Record<string, number>;
   playerCounters?: Record<string, { count: number; endLpPerCounter?: number }>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
@@ -60,6 +65,7 @@ export interface PlayerState {
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   source?: number;
   battleOpponent?: number;
+  tokenDestroyed?: true;
   counter?: string;
   countersBefore?: Record<string, number>;
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
