@@ -895,5 +895,503 @@
         "tag": "mixi"
       }
     }
+  },
+  {
+    "id": "angseng",
+    "name": "Angseng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1300,
+    "def": 1300,
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi đối thủ triệu hồi một quái có ATK từ 2500 trở lên: triệu hồi đặc biệt lá này từ tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "by": "opponent",
+          "card": {
+            "kind": "monster",
+            "atkMin": 2500
+          }
+        },
+        "from": "hand",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "neu-may-nhay-thi-tao-nhay",
+    "name": "Nếu Mày Nhảy Thì Tao Nhảy",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi được triệu hồi: nếu bạn điều khiển quái CKG khác, triệu hồi đặc biệt 1 quái CKG 4 sao từ tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "ckg",
+              "notSelf": true
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "ckg",
+                "levelMin": 4,
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "remind-pikachu",
+    "name": "Remind Pikachu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi lá này bị phá: thêm 1 \"Lửa\" hoặc \"Giận Dữ\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "lua"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "gian-du"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lua",
+    "name": "Lửa",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Gây sát thương cho đối thủ bằng 300 × số quái CKG bạn điều khiển (tối đa 1200), rồi bạn hồi LP bằng một nửa sát thương đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "matchingCards",
+              "value": 300,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "ckg"
+              },
+              "max": 1200
+            },
+            "side": "opponent"
+          },
+          {
+            "type": "heal",
+            "amount": {
+              "per": "matchingCards",
+              "value": 150,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "ckg"
+              },
+              "max": 600
+            },
+            "side": "self",
+            "requiresPreviousEvent": "effectDamage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gian-du",
+    "name": "Giận Dữ",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi quái CKG của bạn bị phá: gây 800 sát thương cho đối thủ, rồi bạn hồi 400 LP.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "tag": "ckg",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 800,
+            "side": "opponent"
+          },
+          {
+            "type": "heal",
+            "amount": 400,
+            "side": "self",
+            "requiresPreviousEvent": "effectDamage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "absolute-freaky",
+    "name": "Absolute Freaky",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1600,
+    "def": 1100,
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi được triệu hồi: đổi thế 1 quái của đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "notMonsterType": "link"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "longaoden-shocked",
+    "name": "Longaoden Shocked",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Streamer",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "tags": [
+      "ckg"
+    ],
+    "text": "1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn lá này làm mục tiêu, gây 400 sát thương cho đối thủ và bạn hồi 400 LP.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 400,
+            "side": "opponent"
+          },
+          {
+            "type": "heal",
+            "amount": 400,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "remind-sau-lung-anh-kia",
+    "name": "Remind Sau Lưng Anh Kìa..",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi một quái của bạn bị tấn công, nếu bạn điều khiển quái CKG: phá 1 Phép/Bẫy của đối thủ (\"đánh lén từ sau lưng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackTargeted",
+          "by": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "ckg"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tu-lieu-hiem",
+    "name": "Tư Liệu Hiếm",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Thêm 1 quái CKG từ mộ lên tay; nếu bạn điều khiển quái Xyz CKG, thêm tối đa 2 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "ckg"
+              },
+              "count": 2,
+              "min": 1
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "ckg",
+                  "monsterType": "xyz"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "ckg"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "ckg",
+                "monsterType": "xyz"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chicken-gang",
+    "name": "Chicken Gang",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "lua",
+    "race": "Streamer",
+    "atk": 2400,
+    "def": 2000,
+    "rank": 4,
+    "tags": [
+      "ckg"
+    ],
+    "text": "2+ quái 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: đối thủ mất 500 LP, rồi bạn hồi 500 LP.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "payLP",
+            "amount": 500,
+            "side": "opponent"
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2,
+      "max": 6
+    }
+  },
+  {
+    "id": "ckg-mat-chat",
+    "name": "CKG Mất Chất",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "lua",
+    "race": "Streamer",
+    "atk": 1000,
+    "def": 1000,
+    "rank": 2,
+    "tags": [
+      "ckg"
+    ],
+    "text": "2 quái 2 sao. Tháo 1 nguyên liệu: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2
+    }
   }
 ]
