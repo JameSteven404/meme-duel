@@ -12,7 +12,7 @@ import { candidates, defOf, faceUpGroupOpen, isNegated, kindOf, matches, monster
 import { canUseMaterial } from './materials';
 import { fusionOptions } from './fusion';
 import { violatesSummonLimit } from './summonLimits';
-import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
+import { chainEffect, effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
 import { ritualOptions } from './ritual';
 import { xyzEffectOptions } from './xyz';
 import type { ChainLink, GameEvent, GameState, PlayerId, Zone } from './types';
@@ -71,6 +71,11 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.linkUpgrade && !e.linkUpgrade) return false;
+  if (w.leftFaceDown && !e.leftFaceDown) return false;
+  if (w.cardOwner && e.card !== undefined) {
+    const owner = e.cardOwner ?? s.cards[e.card]?.owner;
+    if (owner === undefined || (owner === p) !== (w.cardOwner === 'self')) return false;
+  }
   if (w.causedByOpponent && (e.causedBy === undefined || p === e.causedBy)) return false;
   if (w.nameInGrave && (e.card === undefined || !s.cards[e.card]
     || !s.players[w.nameInGrave === 'self' ? p : 1 - p].gy.some(uid => uid !== e.card
@@ -82,7 +87,7 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.linkAction) {
     const link = s.chain.at(-1);
     if (!ACTIVATION_EVENTS.includes(e.type) || !link || link.uid !== e.card) return false;
-    const effect = effectAt(defOf(s, link.uid), link.effectIndex);
+    const effect = chainEffect(s, link);
     const actions = link.mode === undefined ? effect?.actions : effect?.modes?.[link.mode]?.actions;
     const rule = w.linkAction;
     if (rule.destruction && announcedDestructionTargets(s, link, actions ?? [])
@@ -155,8 +160,9 @@ const summons = (eff: EffectDef, mode?: number): boolean =>
 const minTargets = (t: TargetSpec) => t.asManyAsPossible ? 1 : t.min ?? t.count ?? 1;
 
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
-function costSpec(eff: EffectDef): (TargetSpec & { tribute?: true }) | undefined {
+function costSpec(s: GameState, uid: number, eff: EffectDef): (TargetSpec & { tribute?: true }) | undefined {
   for (const a of eff.cost ?? []) {
+    if (!evalCondition(s, s.cards[uid].controller, a.condition, uid)) continue;
     if (a.target?.select === 'chosen') return { ...a.target, tribute: a.tribute };
     if (a.type === 'discard' && !a.target)
       return { select: 'chosen', count: typeof a.amount === 'number' ? a.amount : a.count ?? 1, filter: { side: 'self', zone: 'hand' } };
@@ -172,7 +178,7 @@ function detachChoice(s: GameState, uid: number, eff: EffectDef): number | undef
 
 /** Cost cần hỏi người chơi chọn lá (prompt 'cost') trước khi trả. */
 export const costNeedsPrompt = (s: GameState, uid: number, eff: EffectDef): boolean =>
-  !!costSpec(eff) || detachChoice(s, uid, eff) !== undefined;
+  !!costSpec(s, uid, eff) || detachChoice(s, uid, eff) !== undefined;
 
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
 function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec & { tribute?: true }, forSummon = false, eventCards?: number[], forCost = false): number[] {
@@ -200,7 +206,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
   if (eff.cost?.some(a => a.type === 'payLP' && typeof a.amount === 'number' && evalCondition(s, p, a.condition, uid)
     && !canPayLp(s, p, a.amount))) return [];
   if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
-  const cost = costSpec(eff);
+  const cost = costSpec(s, uid, eff);
   if (cost && targetCapacity(s, pool(s, p, uid, cost, false, undefined, true), cost) < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {
     if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
@@ -257,7 +263,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
-  if (!eff || !monsterEffectsAvailable(s, uid) || activationKindBlocked(s, p, kindOf(s, uid))) return false;
+  if (!eff || eff.unavailableNormally || !monsterEffectsAvailable(s, uid) || activationKindBlocked(s, p, kindOf(s, uid))) return false;
   if (eff.type === 'activate' && !faceUpGroupOpen(s, p, uid)) return false;
   if (eff.standProcedure && !canUseStandProcedure(s, uid, eff.standProcedure)) return false;
   const attacker = s.attack ? s.cards[s.attack.attacker] : undefined;
@@ -293,7 +299,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
     if (def.subtype === 'field' && liveContinuous(s).some(({ src, eff }) =>
       eff.blockOpponentFieldSpells && s.cards[src].controller !== p)) return false;
     if (c.zone === 'hand') {
-      if (def.kind === 'trap' && !hasStatic(s, uid, 'activateTrapFromHand')) return false;
+      if (def.kind === 'trap' && !hasStatic(s, uid, 'activateTrapFromHand')
+        && !(Array.isArray(eff.from) ? eff.from.includes('hand') : eff.from === 'hand')) return false;
       if (def.subtype === 'quickplay' && p !== s.turnPlayer) return false;
       if (def.subtype !== 'field' && !s.players[p].stz.includes(null)) return false;
     } else if (c.zone === 'stz' || c.zone === 'field') {
@@ -350,16 +357,18 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   if (eff.oncePerDuel) (pl.usedOncePerDuel ??= []).push(`${def.id}:${effectIndex}`);
   s.log.push(`Người chơi ${p + 1} kích hoạt ${def.name}.`);
   const costPending = costNeedsPrompt(s, uid, eff); // cost cần chọn lá: hỏi prompt 'cost' rồi mới trả (continueActivation)
-  if (!costPending) events.push(...payCost(s, uid, p, eff, []));
+  const costEvents = costPending ? [] : payCost(s, uid, p, eff, []);
+  events.push(...costEvents);
   const activation = eff.type === 'activate' ? 'card' : 'effect';
   events.push({ type: 'activated', player: p, card: uid, from, activation, stepStart: true },
     { type: activationEvent(s, uid), player: p, card: uid, from, activation });
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
+    ...(c.identityChanges?.some(change => change.effects) && { effectSnapshot: eff }),
     ...((from === 'mmz' || from === 'emz') && { activatedFromField: true }),
     ...(events.some(e => e.type === 'sentToGrave' && e.card === uid) && { sentSourceAsCost: true }),
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
     targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host,
-    eventAmount, costPending });
+    eventAmount, costPending, ...(costEvents.length && { costEvents }) });
   continueActivation(s);
   return events;
 }
@@ -388,7 +397,7 @@ function fizzle(s: GameState, link: ChainLink): void {
 export function continueActivation(s: GameState): void {
   const link = s.chain[s.chain.length - 1];
   const p = link.controller;
-  const eff = effectAt(defOf(s, link.uid), link.effectIndex)!;
+  const eff = chainEffect(s, link)!;
   const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, target?: TargetSpec) => {
     const context = target?.distinctNames || target?.sameLevel ? { distinctNames: target.distinctNames, sameLevel: target.sameLevel } : undefined;
     const player = kind === 'mode' && eff.modeChooser === 'opponent' ? (1 - p) as PlayerId : p;
@@ -401,7 +410,7 @@ export function continueActivation(s: GameState): void {
     return count < minTargets(t) ? fizzle(s, link) : ask(kind, options, minTargets(t), Math.min(count, t.count ?? 1), t);
   };
   if (link.costPending) {
-    const cost = costSpec(eff);
+    const cost = costSpec(s, link.uid, eff);
     if (cost) return choose('cost', cost);
     const n = detachChoice(s, link.uid, eff)!;
     return ask('cost', [...s.cards[link.uid].overlay], n, n); // chọn nguyên liệu cần tháo

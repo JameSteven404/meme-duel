@@ -46,6 +46,7 @@ export interface CardDef {
   aliases?: string[];
   distinctName?: string;
   linkedTags?: string[];
+  neverTags?: string[];
   affiliationWhileControlling?: { id: string; tags: string[]; name?: string };
   cannotBeLinkMaterialFor?: Filter;
   baseAtkWhen?: { value: number; condition: Condition };
@@ -156,6 +157,7 @@ export interface EffectDef {
   useGroup?: string;
   playerUseGroup?: true;
   faceDownOnly?: true;
+  unavailableNormally?: true;
   /** Một hiệu ứng duy trì có hiệu lực ở thế úp (ngoại lệ được ghi trên lá). */
   whileFaceDown?: true;
   whileOffline?: true;
@@ -194,6 +196,8 @@ export interface EffectDef {
   blockDeclaredActivationKind?: true;
   setAgainAtLastResponse?: true;
   bindTargetOnResolution?: true;
+  negateBoundTarget?: true;
+  protectedFromOpponentActions?: ActionType[];
   stopOpponentMonsterEffectsThisTurn?: true;
   stopOpponentHandMonsterEffects?: true;
   mayPreventBattleDamage?: true;
@@ -243,6 +247,8 @@ export interface EventPattern {
   deckAdditionNumber?: number;
   outsideDraw?: true;
   countDrawAsAddition?: true;
+  leftFaceDown?: true;
+  cardOwner?: 'self' | 'opponent';
   causedByOpponent?: true;
   source?: Filter;
   reactions?: ElementReaction[];
@@ -317,6 +323,7 @@ export interface Filter {
   atkMax?: number;
   atkAboveSource?: true;
   atkBelowSource?: true;
+  atkBelowAny?: Filter;
   atkAtMostSource?: true;
   defBelowAttackerAtk?: true;
   carrying?: Filter;
@@ -471,6 +478,8 @@ export interface ActivationRule {
   cardActivationsOnly?: true;
   targetedSelf?: true;
   negateOnHeads?: true;
+  activatorFilter?: Filter;
+  targetFilter?: Filter;
   amount?: number;
 }
 
@@ -513,6 +522,12 @@ export type ActionDef = {
   secretPair?: true;
   lockManualPosition?: true;
   useOnlyPrintedStats?: true;
+  swapOriginalStats?: true;
+  identity?: { copy?: ('name' | 'level' | 'stats' | 'effects')[]; to?: 'self' | 'activationTarget';
+    swap?: true; nameless?: true; fromOther?: true; attribute?: string; race?: string; whileSourceRemains?: true };
+  guessPreviousAttribute?: true;
+  levelAtMostEvent?: true;
+  conditionCostEvent?: { event: GameEventType; filter: Filter };
   tokenCopiesHalf?: true;
   onNextMonster?: Filter;
   skipOwnBattleTurn?: true;

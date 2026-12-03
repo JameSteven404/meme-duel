@@ -174,13 +174,15 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   s.log.push(`Hiệu ứng của ${def.name} (Người chơi ${p + 1}) được kích hoạt.`);
   const costPending = costNeedsPrompt(s, t.uid, eff); // hỏi prompt 'cost' trong continueActivation
   const events: GameEvent[] = costPending ? [] : payCost(s, t.uid, p, eff, []);
+  const costEvents = [...events];
   events.push({ type: 'activated', player: p, card: t.uid, from: c.zone, activation: 'effect' },
     { type: activationEvent(s, t.uid), player: p, card: t.uid, from: c.zone, activation: 'effect' });
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
+    ...(c.identityChanges?.some(change => change.effects) && { effectSnapshot: eff }),
     ...((c.zone === 'mmz' || c.zone === 'emz') && { sourceSeq: c.moveSeq, activatedFromField: true }),
     ...(events.some(e => e.type === 'sentToGrave' && e.card === t.uid) && { sentSourceAsCost: true }),
-    eventCard: t.eventCard, eventCards: t.eventCards, eventHost: t.eventHost, eventAmount: t.eventAmount, trigger: true, costPending });
+    eventCard: t.eventCard, eventCards: t.eventCards, eventHost: t.eventHost, eventAmount: t.eventAmount, trigger: true, costPending, ...(costEvents.length && { costEvents }) });
   continueActivation(s);
 }
 

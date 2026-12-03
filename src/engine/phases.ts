@@ -144,6 +144,7 @@ function startTurn(s: GameState): GameEvent[] {
   }
   for (const c of Object.values(s.cards)) {
     c.attacksThisTurn = 0;
+    if (c.identityChanges) c.identityChanges = c.identityChanges.filter(change => change.untilTurn === null || change.untilTurn >= s.turn);
     delete c.attackedTargets;
     if (c.attackRules) c.attackRules = c.attackRules.filter(entry => entry.untilTurn === null || entry.untilTurn >= s.turn);
     c.mods = c.mods.filter(m => m.untilTurn === null || m.untilTurn >= s.turn);

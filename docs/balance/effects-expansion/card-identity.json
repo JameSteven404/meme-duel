@@ -1,0 +1,2988 @@
+[
+  {
+    "id": "giong-tram-bat-thuong",
+    "name": "Giọng Trầm Bất Thường",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái của bạn: quái đó được coi là mang tên của 1 quái bất kỳ trên sân tới hết lượt (\"giả giọng\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "duration": "turn",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "faceUp": true
+              }
+            },
+            "identity": {
+              "copy": [
+                "name"
+              ],
+              "to": "activationTarget"
+            },
+            "chooseOnResolve": true,
+            "requiresChosen": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-phan-than",
+    "name": "Ảnh Phân Thân",
+    "tags": [
+      "hoi-ae"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 token của bạn: tới hết lượt, token đó mang tên và sao của 1 quái Hội AE khác mà bạn điều khiển.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "token": true,
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "duration": "turn",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster",
+                "tag": "hoi-ae",
+                "faceUp": true,
+                "levelMin": 1
+              }
+            },
+            "identity": {
+              "copy": [
+                "name",
+                "level"
+              ],
+              "to": "activationTarget",
+              "fromOther": true
+            },
+            "chooseOnResolve": true,
+            "requiresChosen": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-thu-hai-toi-muc-khien-ban-khong-biet-phai-dat-tieu-de-cho-video-la-gi",
+    "name": "Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì",
+    "tags": [
+      "reels"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chọn 1 lá bạn điều khiển: tới hết lượt, lá đó được coi là không có tên (\"không biết đặt tiêu đề\"). Sau đó Lướt 2. (Sửa theo dedup 88, để khỏi trùng DO9.)",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "identity": {
+              "nameless": true
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "scrollDeck",
+            "count": 2,
+            "scrollTag": "reels"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "who-s-that-pokemon",
+    "name": "Who's That Pokémon?",
+    "tags": [
+      "pokemon"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Úp 1 quái Pokémon từ tay lên sân ở thế thủ úp. Đối thủ đoán thuộc tính của nó (\"bóng đen này là ai?\"). Lật cho xem; nếu đối thủ đoán sai: bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "hand",
+            "tag": "pokemon",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "summonSet": true,
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "revealHand",
+            "guessPreviousAttribute": true,
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ditto-bien-hinh",
+    "name": "Ditto Biến Hình",
+    "tags": [
+      "pokemon"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 0,
+    "def": 0,
+    "attribute": "light",
+    "race": "Pokémon",
+    "text": "1 lần/lượt: chọn 1 quái mặt ngửa trên sân. Tới End Phase, lá này có tên, ATK/DEF và hiệu ứng của quái đó.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            },
+            "identity": {
+              "copy": [
+                "name",
+                "stats",
+                "effects"
+              ],
+              "to": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ho-ten-tho-tho-ten-ho",
+    "name": "Hổ Tên Thỏ, Thỏ Tên Hổ",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 2 quái mặt ngửa trên sân: tới hết lượt, chúng đổi cho nhau tên, thuộc tính và tộc (\"đổi nét vẽ\"). Hiệu ứng nào nhắc tới tên lá thì tính theo tên mới.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          },
+          "count": 2
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "identity": {
+              "swap": true
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-roi-cung-khac",
+    "name": "Ai Rồi Cũng Khác",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "1 lần/lượt: chọn 1 quái trên sân; đổi thuộc tính hoặc tộc của nó thành loại bạn chọn, cho tới khi lá này rời sân. Mỗi lần dùng lên quái của đối thủ: đặt 1 Like lên một Phép fanpage.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "modeAfterTarget": true,
+        "modes": [
+          {
+            "label": "Đất",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "earth",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Nước",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "water",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Lửa",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "fire",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Gió",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "wind",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Ánh sáng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "light",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Bóng tối",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "dark",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Thần",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "attribute": "divine",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Anh Em Xã Hội",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Anh Em Xã Hội",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Anh Hùng Bàn Phím",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Anh Hùng Bàn Phím",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Bé Nhỏ Dễ Thương",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Bé Nhỏ Dễ Thương",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Biểu Cảm",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Biểu Cảm",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Bộ Tộc",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Bộ Tộc",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Ca Sĩ",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Ca Sĩ",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Ca Sĩ Ảo",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Ca Sĩ Ảo",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Caster",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Caster",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Cầu Thủ",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Cầu Thủ",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Content",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Content",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Cư Dân Mạng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Cư Dân Mạng",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Dân Quay Xe",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Dân Quay Xe",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Dân Văn Phòng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Dân Văn Phòng",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Hải Tặc",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Hải Tặc",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Hoàng Thượng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Hoàng Thượng",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Idol",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Idol",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Khai Phá Giả",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Khai Phá Giả",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Khối",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Khối",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Lữ Khách Teyvat",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Lữ Khách Teyvat",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Máy",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Máy",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Nghệ Sĩ",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Nghệ Sĩ",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Người Dùng Stand / Stand",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Người Dùng Stand / Stand",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Người Hóng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Người Hóng",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Người nghe",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Người nghe",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Nhân Vật Truyện Tranh",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Nhân Vật Truyện Tranh",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Nhóm Bạn Phố",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Nhóm Bạn Phố",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Ninja / Vĩ Thú",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Ninja / Vĩ Thú",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Pokémon",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Pokémon",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Sinh Vật AI",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Sinh Vật AI",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Sinh Viên",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Sinh Viên",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Streamer",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Streamer",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Streamer Ảo",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Streamer Ảo",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Tay Đua",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Tay Đua",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Tự Do",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Tự Do",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Tướng",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Tướng",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tộc Xạ Thủ",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "chosen"
+                },
+                "identity": {
+                  "race": "Xạ Thủ",
+                  "whileSourceRemains": true
+                },
+                "duration": "permanent"
+              },
+              {
+                "type": "addCounter",
+                "counter": "like",
+                "count": 1,
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "stz",
+                      "field"
+                    ],
+                    "faceUp": true,
+                    "kind": "spell",
+                    "tag": "fanpage"
+                  }
+                },
+                "condition": {
+                  "initialTarget": {
+                    "side": "opponent"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuoc-song-is-not-cuoc-doi-anymore",
+    "name": "Cuộc Sống Is Not Cuộc Đời Anymore",
+    "tags": [
+      "ngot"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái mặt ngửa: đổi ATK và DEF gốc của nó với nhau tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "swapStats",
+            "swapOriginalStats": true,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muon-bung-chay",
+    "name": "Muốn Bùng Cháy",
+    "tags": [
+      "truyen-tranh"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái truyen-tranh của bạn: đổi thuộc tính của nó thành Lửa và nó +800 ATK tới hết lượt. Nếu nó là quái tho-bay-mau: nó cũng không bị phá bởi chiến đấu lượt này.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "tag": "truyen-tranh"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "identity": {
+              "attribute": "fire"
+            },
+            "duration": "turn"
+          },
+          {
+            "type": "changeStat",
+            "amount": 800,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "tag": "tho-bay-mau"
+              }
+            },
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "may-da-kich-hoat-bai-bay-cua-tao",
+    "name": "Mày Đã Kích Hoạt Bài Bẫy Của Tao!",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Nếu lá này đang úp và rời sân do hiệu ứng của đối thủ (bị phá, trả về tay, loại bỏ): phá 1 lá đối thủ điều khiển, rồi bốc 1 lá. Lá này không thể được kích hoạt theo cách thông thường.",
+    "effects": [
+      {
+        "type": "activate",
+        "unavailableNormally": true
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "leftField",
+          "card": "self",
+          "leftFaceDown": true,
+          "causedByOpponent": true,
+          "asEffect": true
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ]
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1,
+            "requiresPreviousEvent": "destroyed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nani",
+    "name": "Nani?!",
+    "tags": [
+      "ca-khia"
+    ],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Khi một quái của đối thủ bị phá bởi \"Ngươi Đã Chết Rồi\": gây thêm 1000 sát thương cho đối thủ. Có thể kích hoạt lá này từ tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "from": [
+          "hand",
+          "stz"
+        ],
+        "when": {
+          "event": "destroyed",
+          "by": "opponent",
+          "source": {
+            "id": "nguoi-da-chet-roi"
+          },
+          "card": {
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoi-cau-nao-kho-cau-do",
+    "name": "Hỏi Câu Nào Khó Câu Đó",
+    "tags": [
+      "ai-hoi"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "light",
+    "race": "Người Hóng",
+    "text": "Khi được triệu hồi: chọn 1 quái của đối thủ; vô hiệu hiệu ứng của quái đó khi lá này còn ngửa trên sân.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "kind": "monster"
+          }
+        },
+        "negateBoundTarget": true,
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "meo-to-dung",
+    "name": "Mèo To Đùng",
+    "tags": [
+      "meo"
+    ],
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2800,
+    "def": 2500,
+    "attribute": "dark",
+    "race": "Hoàng Thượng",
+    "text": "1 Tuner + 2+ quái Mèo. Không thể bị đổi thế, trả về tay hay đổi quyền điều khiển bởi hiệu ứng của đối thủ.",
+    "synchroMaterials": {
+      "nonTunerMin": 2,
+      "nonTuner": {
+        "tag": "meo"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "protectedFromOpponentActions": [
+          "changePosition",
+          "bounce",
+          "takeControl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doog",
+    "name": "Doog",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 7,
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "pendulumText": "khi quái VTuber của bạn tấn công, quái đó không thể bị chọn làm mục tiêu bởi Bẫy.",
+    "text": "khi lá này gây sát thương chiến đấu, đối thủ bỏ ngẫu nhiên 1 lá trên tay (\"Yubi yubi!\").",
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "tag": "vtuber",
+            "attackRole": "attacker"
+          }
+        },
+        "static": [
+          "cannotBeTargeted"
+        ],
+        "staticSourceFilter": {
+          "kind": "trap"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ahoy",
+    "name": "Ahoy!",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 6,
+    "level": 5,
+    "atk": 2000,
+    "def": 1600,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "text": "khi được triệu hồi, chọn 1 Phép trong mộ đối thủ (trừ lá giới hạn 1 bản/bộ) và úp lá đó vào vùng Phép/Bẫy của bạn (\"cướp biển\"). Bạn có thể kích hoạt lá đó từ lượt sau.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "gy",
+            "kind": "spell",
+            "limitAtLeast": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "placeSpellTrap",
+            "faceDown": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i-m-a-fox-not-a-cat",
+    "name": "I'm a Fox, Not a Cat",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Streamer Ảo",
+    "pendulumText": "vô hiệu hiệu ứng của đối thủ chọn quái VTuber làm mục tiêu, nếu hiệu ứng đó đến từ quái Mèo.",
+    "text": "lá này không bao giờ được coi là quái Mèo. Lá đối đầu hệ Mèo.",
+    "neverTags": [
+      "meo"
+    ],
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "activationRule": {
+          "operation": "negate",
+          "opponentOnly": true,
+          "activatorFilter": {
+            "kind": "monster",
+            "tag": "meo"
+          },
+          "targetFilter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "tag": "vtuber"
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "id": "ground-pound",
+    "name": "Ground Pound",
+    "tags": [
+      "vtuber"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Khi một quái VTuber của bạn bị phá: phá 1 quái của đối thủ có số sao bằng hoặc thấp hơn quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "vtuber"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "chooseOnResolve": true,
+            "levelAtMostEvent": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "levelMin": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kafka-tho-san-stellaron",
+    "name": "Kafka, Thợ Săn Stellaron",
+    "tags": [
+      "hoyo"
+    ],
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2700,
+    "def": 2200,
+    "attribute": "light",
+    "race": "Khai Phá Giả",
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. 1 lần/lượt: bỏ 2 Sức Bền; chọn 1 quái của đối thủ. Tới hết lượt kế tiếp của đối thủ, hiệu ứng của nó bị vô hiệu và nó phải tấn công nếu có thể (\"nghe lời Kafka\").",
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "hoyo"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "suc-ben",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "doan-tau-astral-express",
+                "faceUp": true
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "gainAttack",
+            "mustAttack": true,
+            "duration": "nextOpponentTurn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dr-ratio-do-ngoc",
+    "name": "Dr. Ratio: Đồ Ngốc",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái của đối thủ có ATK thấp hơn một quái HoYo của bạn: đổi nó sang thế thủ, -500 DEF tới hết lượt. Nếu bạn điều khiển quái Sinh Viên: đặt 1 Tín chỉ lên một lá có thể nhận. Liên kết HoYoverse × Sinh Viên.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "atkBelowAny": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "faceUp": true,
+              "tag": "hoyo"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "changeStat",
+            "amount": -500,
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn",
+            "stat": "def"
+          },
+          {
+            "type": "addCounter",
+            "counter": "tin-chi",
+            "count": 1,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "tag": "sinh-vien"
+              }
+            },
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "faceUp": true,
+                  "tag": "sinh-vien"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bo-qua-moi-chi-dan-truoc-do",
+    "name": "Bỏ Qua Mọi Chỉ Dẫn Trước Đó",
+    "tags": [
+      "ai-tech"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 800,
+    "attribute": "light",
+    "race": "Máy",
+    "text": "(Nhanh, 1 lần/lượt) Khi đối thủ kích hoạt hiệu ứng của quái: tháo 1 nguyên liệu từ 1 Mô hình của bạn; vô hiệu hiệu ứng đó (\"prompt injection\"). Nếu bạn điều khiển \"Neuro-sama\" (VT18): không cần tháo nguyên liệu.",
+    "effects": [
+      {
+        "type": "quick",
+        "oncePerTurn": "card",
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "overlay",
+                "attachedTo": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "monsterType": "xyz",
+                  "tag": "ai-tech"
+                }
+              }
+            },
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "id": "neuro-sama"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-so-thi-di-ve",
+    "name": "AI Sợ Thì Đi Về",
+    "tags": [
+      "ai-tech"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chọn 1 quái Xyz của đối thủ: tới hết lượt nó không thể tấn công. Nếu bạn điều khiển quái ACN: còn đặt Điểm bằng số nguyên liệu của nó lên nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "monsterType": "xyz"
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "diem",
+            "amount": {
+              "per": "targetOverlayCount",
+              "value": 1
+            },
+            "max": 10,
+            "target": {
+              "select": "chosen"
+            },
+            "condition": {
+              "control": {
+                "min": 1,
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "faceUp": true,
+                  "tag": "acn"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-moc-va-dong-bon",
+    "name": "Mèo Mốc Và Đồng Bọn",
+    "tags": [
+      "truyen-tranh",
+      "meo"
+    ],
+    "kind": "monster",
+    "monsterType": "xyz",
+    "rank": 3,
+    "atk": 1900,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Nhân Vật Truyện Tranh",
+    "text": "2 quái 3 sao. 1 lần/lượt: tách 1 nguyên liệu; đặt 2 Like, rồi nếu nguyên liệu tách ra là quái meo, bốc 1 lá. Lá này cũng là quái Mèo Meme. Liên kết Truyện Tranh × Mèo.",
+    "xyzMaterials": {
+      "count": 2
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "like",
+            "count": 2,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "kind": "spell",
+                "tag": "fanpage"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1,
+            "conditionCostEvent": {
+              "event": "detached",
+              "filter": {
+                "tag": "meo"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oof",
+    "name": "Oof",
+    "tags": [
+      "khoi"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Mỗi lần một quái bị phá bởi chiến đấu: chủ của nó mất 100 LP (\"oof\"). (1 lần/lượt) Khi quái Roblox của bạn bị phá: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "cardOwner": "self"
+        },
+        "actions": [
+          {
+            "type": "loseLP",
+            "amount": 100,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyedByBattle",
+          "cardOwner": "opponent"
+        },
+        "actions": [
+          {
+            "type": "loseLP",
+            "amount": 100,
+            "side": "opponent"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "destroyed",
+          "by": "self",
+          "card": {
+            "kind": "monster",
+            "tag": "khoi"
+          }
+        },
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-chonky-ngoi-len-ghe-sep",
+    "name": "Mèo Chonky Ngồi Lên Ghế Sếp",
+    "tags": [
+      "meo"
+    ],
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2400,
+    "def": 2000,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "text": "1 Tuner + 2+ quái Mèo. 1 lần/lượt: nếu lá này sắp bị phá, loại bỏ tạm lá này thay vào đó. Liên kết Mèo × Tổng Tài: quái Tổng Tài của bạn +300 ATK.",
+    "synchroMaterials": {
+      "nonTunerMin": 2,
+      "nonTuner": {
+        "tag": "meo"
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "destructionReplacement": {
+          "mode": "prevent",
+          "oncePerTurn": true,
+          "actions": [
+            {
+              "type": "banishTemporary",
+              "returnAt": "endPhase",
+              "target": {
+                "select": "self"
+              }
+            }
+          ]
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "tag": "tong-tai",
+              "faceUp": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boneca-ambalabu",
+    "name": "Boneca Ambalabu",
+    "tags": [
+      "brainrot"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 800,
+    "def": 500,
+    "attribute": "wind",
+    "race": "Sinh Vật AI",
+    "text": "Khi được gửi xuống mộ: đặt ngửa 1 Phép Duy trì Brainrot từ bộ vào ô Phép/Bẫy của bạn.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "placeSpellTrap",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "spell",
+                "subtype": "continuous",
+                "tag": "brainrot"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

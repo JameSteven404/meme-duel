@@ -7,7 +7,7 @@ import { IllegalActionError } from './apply';
 import { restrictMaterials } from './materials';
 import { runAction, type EffectCtx } from './effects/actions';
 import { defOf } from './effects/filter';
-import { effectAt, liveEffectIndices } from './pendulum';
+import { chainEffect, liveEffectIndices } from './pendulum';
 import { passBattleWindow } from './battle';
 import { advancePhase, resumePhaseActions } from './phases';
 import { finishSummon } from './summon';
@@ -89,7 +89,7 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
     const i = s.chain.length - 1;
     const link = s.chain[i];
     const def = defOf(s, link.uid);
-    const eff = effectAt(def, link.effectIndex); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
+    const eff = chainEffect(s, link); // effectIndex -1 (đặt lá Pendulum) không có hiệu ứng
     const source = s.cards[link.uid];
     if (link.activationGuessReward !== undefined) {
       events.push(...drawCards(s, link.activationGuessReward, 1));
@@ -126,10 +126,16 @@ export function resolveChain(s: GameState, deferred = false): GameEvent[] {
         if (declared && eff.predictOpponentKind)
           s.players[link.controller].activationGuess = { kind: declared, untilTurn: s.turn + 1 };
         if (declared && eff.blockDeclaredActivationKind) (s.players[1 - link.controller].blockedActivationKinds ??= []).push(declared);
-        if (eff.bindTargetOnResolution) {
+        if (eff.bindTargetOnResolution || eff.negateBoundTarget) {
           const target = s.cards[link.targets[0]];
-          if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid))
+          if (target && target.moveSeq === link.targetSeqs[0] && !isUnaffected(s, target.uid, link.uid)) {
             source.boundTarget = { uid: target.uid, seq: target.moveSeq };
+            if (eff.negateBoundTarget) {
+              const negators = target.boundNegators ??= [];
+              if (!negators.includes(source.uid)) negators.push(source.uid);
+              events.push({ type: 'effectNegated', player: target.controller, card: target.uid, from: target.zone, source: source.uid });
+            }
+          }
         }
         if (eff.stopOpponentMonsterEffectsThisTurn) s.players[1 - link.controller].monsterEffectsLockedTurn = s.turn;
         if (eff.destructionSubstitute) s.players[link.controller].destructionSubstitute = {

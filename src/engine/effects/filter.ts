@@ -5,13 +5,21 @@ import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { hostOf } from '../overlay';
 import { equippedStand } from '../standUnion';
+import { identityOf } from '../identity';
 import { inPendulumZone } from '../pendulum';
 import { pokemonHasAdvantage } from '../pokemon';
 import { canSpecialSummon } from '../summonLimits';
 import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
 
-export const defOf = (s: GameState, uid: number): CardDef => s.cards[uid].tokenDef ?? s.db[s.cards[uid].defId];
+export function defOf(s: GameState, uid: number): CardDef {
+  const card = s.cards[uid];
+  const printed = card.tokenDef ?? s.db[card.defId];
+  if (!card.identityChanges?.length) return printed;
+  const { name, attribute, race, level, effects } = identityOf(s, uid);
+  return { ...printed, name: name?.display ?? printed.name, attribute: attribute ?? printed.attribute,
+    race: race ?? printed.race, level: level ?? printed.level, effects: effects ?? printed.effects };
+}
 function activeAffiliation(s: GameState, uid: number) {
   const card = s.cards[uid];
   const rule = defOf(s, uid).affiliationWhileControlling;
@@ -22,6 +30,8 @@ function activeAffiliation(s: GameState, uid: number) {
 }
 
 export function currentName(s: GameState, uid: number): string {
+  const name = s.cards[uid].identityChanges?.length ? identityOf(s, uid).name : undefined;
+  if (name) return name.key;
   const alias = s.cards[uid].nameAlias;
   if (alias && (alias.untilTurn === null || alias.untilTurn >= s.turn)) return alias.id;
   const def = defOf(s, uid);
@@ -29,6 +39,8 @@ export function currentName(s: GameState, uid: number): string {
 }
 
 export function hasName(s: GameState, uid: number, id: string): boolean {
+  const name = s.cards[uid].identityChanges?.length ? identityOf(s, uid).name : undefined;
+  if (name) return name.key !== '' && name.key === id;
   const def = defOf(s, uid);
   const alias = s.cards[uid].nameAlias;
   return def.id === id || currentName(s, uid) === id || !!def.aliases?.includes(id)
@@ -36,6 +48,7 @@ export function hasName(s: GameState, uid: number, id: string): boolean {
 }
 export function hasTag(s: GameState, uid: number, tag: string): boolean {
   const def = defOf(s, uid);
+  if (def.neverTags?.includes(tag)) return false;
   if (def.element === tag || s.cards[uid].elementOverride) {
     if (elementOf(s, uid) === tag) return true;
     if (def.element === tag) return false;
@@ -58,7 +71,7 @@ export function faceUpGroupOpen(s: GameState, p: PlayerId, uid: number): boolean
 }
 
 export const countOptions = (s: GameState, options: number[], distinctNames?: true): number =>
-  distinctNames ? new Set(options.map(u => currentName(s, u))).size : options.length;
+  distinctNames ? new Set(options.map(u => currentName(s, u)).filter(Boolean)).size : options.length;
 
 /** Cùng Level khác với hai lá cùng loại Xyz/Link: chúng không có Level. */
 export function shareLevel(s: GameState, uids: number[]): boolean {
@@ -158,6 +171,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) > currentAtk(s, sourceUid))) return false;
+  if (f.atkBelowAny && !Object.values(s.cards).some(other => other.uid !== uid
+    && matches(s, viewer, other.uid, f.atkBelowAny!, sourceUid) && currentAtk(s, other.uid) > currentAtk(s, uid))) return false;
   if (f.atkBelowSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
     && currentAtk(s, uid) < currentAtk(s, sourceUid))) return false;
   if (f.defBelowAttackerAtk && (!s.attack || !s.cards[s.attack.attacker] || currentDef(s, uid) >= currentAtk(s, s.attack.attacker))) return false;
@@ -228,10 +243,23 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
 }
 
 /** Lá đang bị vô hiệu hiệu ứng? negatedUntilTurn là lượt cuối còn hiệu lực. hasStatic (continuous.ts) dùng chung hàm này. */
-export const isNegated = (s: GameState, uid: number): boolean => {
-  const n = s.cards[uid].negatedUntilTurn;
-  return n !== null && n >= s.turn;
-};
+const checkingNegation = new Set<number>();
+
+export function isNegated(s: GameState, uid: number): boolean {
+  const card = s.cards[uid];
+  if (!card) return false;
+  if (card.negatedUntilTurn !== null && card.negatedUntilTurn >= s.turn) return true;
+  if (!card.boundNegators?.length || checkingNegation.has(uid)) return false;
+  checkingNegation.add(uid);
+  try {
+    return card.boundNegators.some(uidOfSource => {
+      const source = s.cards[uidOfSource];
+      const bound = source?.boundTarget;
+      return source?.faceUp && (source.zone === 'mmz' || source.zone === 'emz') && bound?.uid === uid
+        && bound.seq === card.moveSeq && !isNegated(s, uidOfSource);
+    });
+  } finally { checkingNegation.delete(uid); }
+}
 
 /** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz/Link chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
 export function nomiLocked(s: GameState, uid: number): boolean {
@@ -269,7 +297,7 @@ export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?
   return Object.values(s.cards)
     .filter(c => matches(s, viewer, c.uid, f, sourceUid)
       && !markedForBattleDestruction(s, c.uid)
-      && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted')
+      && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted', sourceUid)
       && !(source?.subtype === 'continuous' && hasStatic(s, c.uid, 'cannotBeTargetedByContinuous'))
       && !(c.controller !== viewer && (hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')
         || (source?.kind === 'trap' && hasStatic(s, c.uid, 'cannotBeTargetedByOpponentTraps'))))))

@@ -1,6 +1,7 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { resolveChain } from '../chain';
+import { applyIdentity } from '../identity';
 import { canEquipStand, equipStand, equippedStand } from '../standUnion';
 import { detonate } from '../c4';
 import { destructionPrevention, destructionDestination, moveDestroyed } from '../destruction';
@@ -8,7 +9,7 @@ import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { tryDestructionSubstitute, tryParallelStandReplacement } from '../substitution';
 import { collectAtkGainTriggers, collectLpLossTriggers, watchesOwnAtkGain } from '../triggers';
 import { canUseMaterial, restrictMaterials } from '../materials';
-import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, setStatValue, unclampedAtk } from '../continuous';
+import { canBanish, currentAtk, currentDef, currentLevel, handProtectedFromDiscard, hasStatic, isUnaffected, originalStat, protectedFromOpponentAction, setStatValue, unclampedAtk } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
@@ -165,6 +166,11 @@ function shuffleDeck(s: GameState, p: PlayerId): void {
 
 /** Chạy một action. Sửa s tại chỗ, trả về event phát sinh. Action có condition sai thì không làm gì. */
 export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent[] {
+  if (a.conditionCostEvent) {
+    const { event, filter } = a.conditionCostEvent;
+    if (!s.chain[ctx.chainIndex ?? -1]?.costEvents?.some(entry => entry.type === event && entry.card !== undefined
+      && matches(s, ctx.controller, entry.card, filter, ctx.source))) return [];
+  }
   if (a.condition?.initialTarget && !ctx.targets.some(uid => matches(s, ctx.controller, uid, a.condition!.initialTarget!, ctx.source))) return [];
   if (a.condition && !evalCondition(s, ctx.controller, a.condition, ctx.source, ctx.roll, ctx.eventCards)) return [];
   const attachment = a.attachment;
@@ -201,10 +207,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const priorKind = a.differentKindFromPreviousEvent && s.resolving.previousActionEvents
         ?.find(event => event.type === a.differentKindFromPreviousEvent)?.card;
       const excludedKind = typeof priorKind === 'number' && s.cards[priorKind] ? defOf(s, priorKind).kind : undefined;
+      const eventLevel = a.levelAtMostEvent && ctx.eventCard !== undefined && s.cards[ctx.eventCard]
+        ? ctx.eventAmount ?? currentLevel(s, ctx.eventCard) : null;
       const handLevels = a.sameLevelAsOpponentHand && new Set(s.players[1 - ctx.controller].hand
         .filter(uid => defOf(s, uid).kind === 'monster').map(uid => currentLevel(s, uid)).filter(level => level !== null));
       const options = resolutionOptions(s, ctx.controller, ctx.source, a, ctx.eventCards)
-        .filter(u => (!handLevels || handLevels.has(currentLevel(s, u) ?? -1))
+        .filter(u => (!a.identity?.fromOther || u !== pickedOnActivation)
+          && (!a.levelAtMostEvent || (eventLevel !== null && (currentLevel(s, u) ?? Infinity) <= eventLevel))
+          && (!handLevels || handLevels.has(currentLevel(s, u) ?? -1))
           && (!a.differentKindFromPreviousEvent || (excludedKind && defOf(s, u).kind !== excludedKind))
           && (!attachment?.fromTargetOverlay || overlay.includes(u))
           && (!a.sameLevelAsChosen || (level !== null && currentLevel(s, u) === level))
@@ -246,7 +256,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     : a.duration === 'nextOpponentTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 1 : 2)
       : a.duration === 'turn' || a.duration === 'battle' || a.duration === 'attack' ? s.turn : null;
   // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
-  const targets = resolveTargets(s, ctx, a).filter(u => (ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source))
+  const targets = resolveTargets(s, ctx, a).filter(u => (ctx.isCost || a.type === 'negate' || (!isUnaffected(s, u, ctx.source) && !protectedFromOpponentAction(s, u, ctx.controller, a.type)))
     && (!a.excludeChosen || !ctx.targets.includes(u)));
   const onField = targets.filter(u => FIELD.includes(s.cards[u].zone));
   const events: GameEvent[] = [];
@@ -758,6 +768,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         }
         v = selection.value;
       }
+      if (a.identity) {
+        applyIdentity(s, ctx, onField, pickedOnActivation, a.identity, untilTurn);
+        break;
+      }
       if (a.restorePrintedStats || a.useOnlyPrintedStats) {
         for (const uid of onField) {
           if (a.restorePrintedStats) s.cards[uid].mods = s.cards[uid].mods.filter(mod => mod.stat === 'level');
@@ -816,9 +830,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       // Đổi giá trị gốc+set; phần add và hiệu ứng duy trì vẫn áp lên stat của nó sau khi đổi (không tính hai lần).
       for (const u of onField) {
         if (defOf(s, u).monsterType === 'link') continue; // quái Link không có DEF, không hoán đổi được
-        const [atk, def] = [setStatValue(s, u, 'atk'), setStatValue(s, u, 'def')];
-        s.cards[u].mods.push({ stat: 'atk', value: def, mode: 'set', untilTurn, source: ctx.source },
-          { stat: 'def', value: atk, mode: 'set', untilTurn, source: ctx.source });
+        const getter = a.swapOriginalStats ? originalStat : setStatValue;
+        const [atk, def] = [getter(s, u, 'atk'), getter(s, u, 'def')];
+        const mode = a.swapOriginalStats ? 'baseSet' : 'set';
+        s.cards[u].mods.push({ stat: 'atk', value: def, mode, untilTurn, source: ctx.source },
+          { stat: 'def', value: atk, mode, untilTurn, source: ctx.source });
       }
       break;
     case 'changePosition':
@@ -875,7 +891,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       if (a.onlyAttacker) break;
       if (a.mustAttack) {
-        for (const uid of onField) s.cards[uid].mustAttackTurn = s.turn;
+        for (const uid of onField) s.cards[uid].mustAttackTurn = untilTurn ?? s.turn;
         break;
       }
       for (const u of onField) {
@@ -1082,6 +1098,24 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'revealHand': {
+      if (a.guessPreviousAttribute && resolving) {
+        const summoned = resolving.previousActionEvents?.find(event => event.type === 'specialSummoned')?.card;
+        if (summoned === undefined || !s.cards[summoned]) break;
+        const attributes = ['earth', 'water', 'fire', 'wind', 'light', 'dark', 'divine'];
+        if (pick?.attributeGuess === undefined) {
+          s.log.push('Đoán thuộc tính: 1 Đất, 2 Nước, 3 Lửa, 4 Gió, 5 Ánh sáng, 6 Bóng tối, 7 Thần.');
+          s.prompt = { id: s.nextUid++, player: (1 - ctx.controller) as PlayerId, kind: 'mode',
+            options: attributes.map((_, index) => index), min: 1, max: 1, context: { guessAttribute: true } };
+          return [];
+        }
+        const actual = defOf(s, summoned).attribute;
+        const legacy: Record<string, string> = { dat: 'earth', nuoc: 'water', lua: 'fire', gio: 'wind',
+          'anh-sang': 'light', 'bong-toi': 'dark', than: 'divine' };
+        revealCards(s, [summoned], 'both');
+        if (attributes[pick.attributeGuess] !== (legacy[actual ?? ''] ?? actual))
+          events.push(...drawCards(s, ctx.controller, 1, ctx.source));
+        break;
+      }
       if (!a.reveal) {
         for (const p of sides(ctx, a.side, 'opponent'))
           s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);
@@ -1194,6 +1228,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
   for (const e of events) if (e.type === 'addedToHand' || e.type === 'drew') {
     e.reason = ctx.isCost ? 'cost' : 'effect';
     e.source ??= ctx.source;
+  }
+  for (const event of events) if (event.type === 'leftField' && event.card !== undefined && event.reason === undefined) {
+    event.source = ctx.source;
+    event.causedBy = ctx.controller;
+    event.reason = ctx.isCost ? 'cost' : 'effect';
   }
   if (events.length) events[0] = { ...events[0], stepStart: true }; // mọi thứ một action làm là cùng một bước
   return events;

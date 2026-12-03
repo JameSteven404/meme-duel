@@ -6,7 +6,7 @@ import { defOf, monsterEffectsAvailable } from './effects/filter';
 import { extraZones } from './link';
 import { summonWindow } from './summon';
 import { canSpecialSummon } from './summonLimits';
-import type { GameEvent, GameState, PlayerId } from './types';
+import type { ChainLink, GameEvent, GameState, PlayerId } from './types';
 import { moveCard, openMmz } from './zones';
 
 /** effectIndex từ 100 trở lên là hiệu ứng Pendulum: link chain và khoá 1 lần/lượt không lẫn với hiệu ứng quái. */
@@ -16,6 +16,9 @@ export const PENDULUM_ZONES = [0, 4] as const;
 
 export const effectAt = (def: CardDef, i: number): EffectDef | undefined =>
   i < PENDULUM_BASE ? def.effects[i] : def.pendulumEffects?.[i - PENDULUM_BASE];
+
+export const chainEffect = (s: GameState, link: ChainLink): EffectDef | undefined =>
+  link.effectSnapshot ?? effectAt(defOf(s, link.uid), link.effectIndex);
 
 /** Lá Pendulum ngửa ở stz[0]/stz[4] của người điều khiển: tính là lá Phép, chỉ hiệu ứng Pendulum có hiệu lực. */
 export function inPendulumZone(s: GameState, uid: number): boolean {

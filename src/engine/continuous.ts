@@ -1,4 +1,4 @@
-import type { EffectDef, StaticDef } from '../cards/schema';
+import type { ActionType, EffectDef, StaticDef } from '../cards/schema';
 import { evalAmount } from './effects/amount';
 import { evalCondition } from './effects/condition';
 import { defOf, hasTag, isNegated, kindOf, matches } from './effects/filter';
@@ -161,6 +161,12 @@ export function hasStatic(s: GameState, uid: number, k: StaticDef, source?: numb
   return liveContinuous(s).some(({ src, eff }) => eff.static?.includes(k)
     && (!eff.staticSourceFilter || (source !== undefined && matches(s, c.controller, source, eff.staticSourceFilter, uid))) &&
     (eff.target?.filter ? matches(s, s.cards[src].controller, uid, eff.target.filter, src) : src === uid));
+}
+
+export function protectedFromOpponentAction(s: GameState, uid: number, player: PlayerId, action: ActionType): boolean {
+  const card = s.cards[uid];
+  return card.controller !== player && defOf(s, uid).effects.some(effect => effect.protectedFromOpponentActions?.includes(action))
+    && liveContinuous(s).some(({ src, eff }) => src === uid && eff.protectedFromOpponentActions?.includes(action));
 }
 
 /** Hiệu ứng của lá byUid có bị lá uid miễn nhiễm không. Lá luôn chịu hiệu ứng của chính nó. */

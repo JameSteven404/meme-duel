@@ -1,6 +1,6 @@
 import { defOf } from './effects/filter';
 import type { CardDef, MonsterType, SpecialSummonMethod, SummonLimit, Zone } from '../cards/schema';
-import { effectAt } from './pendulum';
+import { chainEffect } from './pendulum';
 import type { GameState, PlayerId } from './types';
 
 export interface SpecialSummonFact {
@@ -24,8 +24,7 @@ export function canSpecialSummon(s: GameState, p: PlayerId, def: CardDef, method
   if (s.players[p].summonLimits?.some(rule => blocked(rule, fact))) return false;
   return !s.chain.some(link => {
     if (link.controller !== p || link.negated || !s.cards[link.uid]) return false;
-    const source = s.cards[link.uid];
-    const rule = effectAt(source.tokenDef ?? s.db[source.defId], link.effectIndex)?.summonLimit;
+    const rule = chainEffect(s, link)?.summonLimit;
     return !!rule && blocked(rule, fact);
   });
 }

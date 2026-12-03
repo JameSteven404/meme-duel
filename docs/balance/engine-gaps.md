@@ -638,3 +638,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Đưa lại Cocogoat Tăng Ca và Skin Dao Giá Bằng Một Căn Nhà vào kho chơi theo hệ chính. Tag Tổng Tài của hai lá vẫn có hiệu lực trong luật. Trí Tưởng Tượng làm tròn xuống khi chia đôi chỉ số của Token. Khi đối thủ chọn cho xem Phép/Bẫy úp của Video Này Rất Meme, lá được công khai thông tin. Nếu là quái, nó chuyển sang thủ ngửa.
 - Kho hiện có **1.096/1.186 lá nạp được**, còn 90 lá mở rộng. Bộ test đạt 1.038 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 824.993 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt nhận dạng lá, thuộc tính và hiệu ứng sao chép
+
+- Nạp 25 lá. Ditto nhận tên, chỉ số và hiệu ứng đã sao chép, rồi trả lại khi hết lượt. Hổ Tên Thỏ đổi đồng thời tên, thuộc tính và tộc của đúng hai quái. Ai Rồi Cũng Khác cho chọn thuộc tính hoặc một tộc đã có trong kho. Hỏi Câu giữ vô hiệu trên đúng mục tiêu khi quái mang hiệu ứng còn ngửa.
+- Bài Bẫy Của Tao dùng thông tin thế úp và bên gây ra lúc rời sân để quyết định kích hoạt. Doog bảo vệ quái đang tấn công khỏi bị Bẫy chọn. Chi phí tháo nguyên liệu giữ thông tin tên lá đã tháo để Mèo Mốc xử lý phần bốc.
+- Kho hiện có **1.121/1.186 lá nạp được**, còn 65 lá mở rộng. Bộ test đạt 1.043 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 831.132 nước đi, 81 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 837 nước. Không ghi nhận ván lỗi hoặc kẹt.

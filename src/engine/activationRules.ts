@@ -2,8 +2,8 @@ import type { ActivationRule, CardKind } from '../cards/schema';
 import { canPayLp, liveContinuous } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, isNegated, kindOf } from './effects/filter';
-import { effectAt, PENDULUM_BASE } from './pendulum';
+import { defOf, isNegated, kindOf, matches } from './effects/filter';
+import { chainEffect, PENDULUM_BASE } from './pendulum';
 import { nextRandom } from './rng';
 import type { ChainLink, GameEvent, GameState } from './types';
 
@@ -21,7 +21,7 @@ export function recordActivation(s: GameState, link: ChainLink): void {
   link.activationRecorded = true;
   const card = s.cards[link.uid];
   const def = defOf(s, link.uid);
-  const effect = effectAt(def, link.effectIndex);
+  const effect = chainEffect(s, link);
   const placedScale = link.effectIndex < 0 || link.effectIndex >= PENDULUM_BASE;
   const kind = placedScale ? 'spell' : kindOf(s, link.uid);
   const pl = s.players[link.controller];
@@ -53,10 +53,12 @@ export function recordActivation(s: GameState, link: ChainLink): void {
       || (rule.opponentsTurn && source.controller === s.turnPlayer)
       || (rule.kind && rule.kind !== kind)
       || (rule.targetedSelf && !link.targets.includes(src))
+      || (rule.activatorFilter && !matches(s, source.controller, link.uid, rule.activatorFilter, src))
+      || (rule.targetFilter && !link.targets.some(uid => matches(s, source.controller, uid, rule.targetFilter!, src)))
       || (rule.declaredKind && source.declaredActivationKind !== kind)
       || (rule.cardActivationsOnly && link.effectIndex !== -1 && effect?.type !== 'activate')) continue;
     if (s.chain.some(open => open.uid === src && (open.effectIndex === -1
-      || effectAt(defOf(s, src), open.effectIndex)?.type === 'activate'))) continue;
+      || chainEffect(s, open)?.type === 'activate'))) continue;
     const ordinal = rule.countBy === 'kind' ? counts[kind]
       : rule.countBy === 'damage' ? (damage ? pl.damageActivationsThisTurn : undefined) : pl.activationsThisTurn;
     if (rule.ordinal !== undefined && !activationNumberMatches(s, src, rule, ordinal)) continue;

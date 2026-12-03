@@ -52,12 +52,14 @@ export interface CardInst {
   controlUntil: { turn: number; to: PlayerId; endPhase?: true; cannotAttack?: true; materialUses?: MaterialUse[] } | null;
   materialLocks?: Partial<Record<MaterialUse, number>>;
   boundTarget?: { uid: number; seq: number };
+  boundNegators?: number[];
   declaredActivationKind?: import('../cards/schema').CardKind;
   standProcedureTurn?: number;
   standReplacementTurn?: number;
   ignoresWaterTurn?: number;
   printedStatsUntil?: number;
   atkReductionLockedUntil?: number;
+  identityChanges?: import('./identity').IdentityChange[];
   mustAttackTurn?: number;
   destroyedTurn?: number;
   /** Static được hiệu ứng trao tạm (grantStatic); mất khi rời sân. untilTurn null = vĩnh viễn. */
@@ -143,6 +145,8 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   outsideDrawAdditionNumber?: number;
   formerController?: PlayerId;
   previousMoveSeq?: number;
+  leftFaceDown?: true;
+  cardOwner?: PlayerId;
   reaction?: ElementReaction;
   battleOpponent?: number;
   battleComparison?: { level?: boolean; originalAtk: boolean };
@@ -179,6 +183,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   activationPayment?: boolean;
   activationGuessReward?: PlayerId;
   cannotBeNegated?: true;
+  effectSnapshot?: import('../cards/schema').EffectDef;
   healDamageFor?: PlayerId;
   deferredUntilEnd?: true;
   activatedFromField?: true;
@@ -186,7 +191,9 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
-  costPending?: boolean }
+  costPending?: boolean;
+  costEvents?: GameEvent[];
+}
 export type Prompt = {
   id: number; player: PlayerId;
   kind: 'priority' | 'target' | 'mode' | 'cost' | 'optionalTrigger' | 'triggerOrder' | 'discard' | 'attackTarget' | 'replay' | 'tributes'
@@ -257,7 +264,7 @@ export type DelayedAction = { turn: number; phase: 'end' | 'standby'; sourceSeq?
   { action: ActionDef; ctx: import('./effects/actions').EffectCtx } | { link: ChainLink }
 );
 
-export interface ResolvePick { randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
+export interface ResolvePick { attributeGuess?: number; randomTargets?: number[]; destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   numberChoice?: { value: number; place: number };
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
   scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }

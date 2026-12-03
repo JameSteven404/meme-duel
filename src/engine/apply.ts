@@ -7,7 +7,7 @@ import { defOf, matches } from './effects/filter';
 import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase, resumePhaseActions } from './phases';
-import { effectAt, liveEffectIndices, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
+import { chainEffect, effectAt, liveEffectIndices, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
 import { linkStep, startLink } from './linkSummon';
 import { changePosition, flipSummon, HAND_SUMMON, handSummon, normalSummon, setSpellTrap } from './summon';
@@ -171,6 +171,10 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
       return [...events, ...advancePhase(s)];
     }
     case 'mode':
+      if (s.resolving && (pr.context as { guessAttribute?: true } | undefined)?.guessAttribute) {
+        (s.resolving.pick ??= {}).attributeGuess = choice[0];
+        return resumeChain(s);
+      }
       if (s.resolving && s.secretPair && (pr.context as { secretPair?: true } | undefined)?.secretPair) {
         if (s.secretPair.first === undefined) s.secretPair.first = choice[0];
         else s.secretPair.second = choice[0];
@@ -234,7 +238,8 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'cost': {
       const link = s.chain[s.chain.length - 1];
       link.costPending = false;
-      const events = payCost(s, link.uid, p, effectAt(defOf(s, link.uid), link.effectIndex)!, choice);
+      const events = payCost(s, link.uid, p, chainEffect(s, link)!, choice);
+      if (events.length) link.costEvents = events;
       if (events.some(e => e.type === 'sentToGrave' && e.card === link.uid)) link.sentSourceAsCost = true;
       continueActivation(s);
       return events;

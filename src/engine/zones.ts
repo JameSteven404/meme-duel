@@ -129,7 +129,7 @@ export function moveCard(
     // Quái Xyz rời sân: nguyên liệu vào mộ trước, cùng bước (attach đã gỡ overlay nếu quái thành nguyên liệu).
     for (const m of [...c.overlay]) if (s.cards[m].token) delete s.cards[m]; else events.push(...moveCard(s, m, 'gy'));
     c.overlay = [];
-    if (origin !== undefined && !isField(to)) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin, previousMoveSeq: c.moveSeq, ...(equipHost !== null && { host: equipHost }) });
+    if (origin !== undefined && !isField(to)) events.push({ type: 'leftField', player: c.controller, card: uid, from: origin, previousMoveSeq: c.moveSeq, ...(!c.faceUp && { leftFaceDown: true }), ...(equipHost !== null && { host: equipHost }) });
     Object.assign(c, {
       mods: [], counters: 0, equippedTo: null, negatedUntilTurn: null, controlUntil: null, attacksThisTurn: 0, battleIndestructibleUsedTurn: null, grants: [], controller: c.owner,
       position: 'atk', setTurn: null, summonedTurn: null, positionChangedTurn: null, pendulumSummonedTurn: null, summonMaterials: [],
@@ -141,6 +141,7 @@ export function moveCard(
     delete c.controlledByEffect;
     delete c.controlEffectPlayer;
     delete c.boundTarget;
+    delete c.boundNegators;
     delete c.declaredActivationKind;
     delete c.materialLocks;
     delete c.destructionCounterTurn;
@@ -160,6 +161,7 @@ export function moveCard(
     delete c.ignoresWaterTurn;
     delete c.printedStatsUntil;
     delete c.atkReductionLockedUntil;
+    delete c.identityChanges;
     delete c.nameAlias;
     delete c.cappedDamage;
     delete c.blockBattleDamageUntil;

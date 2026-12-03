@@ -232,7 +232,8 @@ function advanceBattle(s: GameState): GameEvent[] {
       const tokenDestroyed = c.token ? true as const : undefined;
       const countersBefore = c.namedCounters ? { ...c.namedCounters } : undefined;
       events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone, tokenDestroyed, countersBefore },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, battleComparison, amount: winner?.atk, tokenDestroyed, countersBefore });
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, battleComparison, amount: winner?.atk, tokenDestroyed, countersBefore,
+          ...((c.token || c.owner !== c.controller) && { cardOwner: c.owner }) });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveDestroyed(s, uid, redirect));
       if (s.cards[uid]) s.cards[uid].destroyedByBattleTurn = s.turn;
