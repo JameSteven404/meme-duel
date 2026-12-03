@@ -1,0 +1,978 @@
+[
+  {
+    "id": "tralalero-tralala",
+    "name": "Tralalero Tralala",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "brainrot",
+      "vat"
+    ],
+    "text": "Khi được triệu hồi thường: tung 1 đồng xu. Ngửa: triệu hồi đặc biệt 1 quái Brainrot do từ 4 sao trở xuống từ bộ. Sấp: thêm 1 quái Brainrot từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "brainrot",
+                "anyOf": [
+                  {
+                    "tag": "do"
+                  }
+                ],
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bombardiro-crocodilo",
+    "name": "Bombardiro Crocodilo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 7,
+    "atk": 2600,
+    "def": 1800,
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Khi được triệu hồi: tung 1 đồng xu. Ngửa: phá 2 lá đối thủ điều khiển. Sấp: phá 1 lá đối thủ điều khiển.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              },
+              "count": 2,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              },
+              "count": 1,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tung-tung-tung-sahur",
+    "name": "Tung Tung Tung Sahur",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "tags": [
+      "brainrot",
+      "do"
+    ],
+    "text": "Khi lá này tuyên bố tấn công: tung 3 đồng xu. Lá này +400 ATK cho mỗi mặt ngửa, tới hết Battle Phase.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 3
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 400,
+            "duration": "battle",
+            "stat": "atk",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 800,
+            "duration": "battle",
+            "stat": "atk",
+            "condition": {
+              "roll": [
+                2
+              ]
+            }
+          },
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 1200,
+            "duration": "battle",
+            "stat": "atk",
+            "condition": {
+              "roll": [
+                3
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ballerina-cappuccina",
+    "name": "Ballerina Cappuccina",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 3,
+    "atk": 1200,
+    "def": 1400,
+    "tags": [
+      "brainrot",
+      "do"
+    ],
+    "text": "Nhanh (1 lần/lượt): khi đối thủ kích hoạt hiệu ứng chọn mục tiêu quái Brainrot, tung 1 đồng xu. Ngửa: vô hiệu hiệu ứng đó.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "brainrot"
+          }
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "negate",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cappuccino-assassino",
+    "name": "Cappuccino Assassino",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1700,
+    "def": 800,
+    "tags": [
+      "brainrot",
+      "do"
+    ],
+    "text": "Khi lá này gây sát thương chiến đấu: đối thủ bỏ 1 lá ngẫu nhiên trên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "side": "opponent",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chimpanzini-bananini",
+    "name": "Chimpanzini Bananini",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Lá này mang cả tag vat lẫn do. Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsContactMaterial",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lirili-larila",
+    "name": "Lirilì Larilà",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 5,
+    "atk": 1900,
+    "def": 1600,
+    "tags": [
+      "brainrot",
+      "vat",
+      "do"
+    ],
+    "text": "Nhanh (1 lần/lượt): chọn 1 quái trên sân; lượt này quái đó không thể tấn công (\"dừng đồng hồ\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "any",
+                "zone": "mmz",
+                "kind": "monster"
+              }
+            },
+            "static": "cannotAttack",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trippi-troppi",
+    "name": "Trippi Troppi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100,
+    "tags": [
+      "brainrot",
+      "vat",
+      "meo"
+    ],
+    "text": "Lá này cũng là quái Mèo. Khi được triệu hồi: thêm 1 quái Mèo Tuner hoặc 1 quái Brainrot do từ bộ lên tay. Liên kết Brainrot × Mèo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "kind": "monster",
+                    "tag": "meo",
+                    "tuner": true
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "kind": "monster",
+                    "tag": "brainrot",
+                    "anyOf": [
+                      {
+                        "tag": "do"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banh-mi-ten-lua",
+    "name": "Bánh Mì Tên Lửa",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "brainrot",
+      "do"
+    ],
+    "text": "Khi được xáo vào bộ làm nguyên liệu Dung hợp tiếp xúc: gây 500 sát thương cho đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsContactMaterial",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 500,
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lo-duc-brainrot-ai",
+    "name": "Lò Đúc Brainrot AI",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "1 lần/lượt: tung 1 đồng xu. Ngửa: thêm 1 quái Brainrot từ bộ lên tay. Sấp: gửi 1 quái Brainrot từ bộ xuống mộ (vẫn có ích cho Dung hợp tiếp xúc).",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bay-cau-prompt",
+    "name": "Bảy Câu Prompt",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Dung hợp tiếp xúc 1 quái Fusion Brainrot, được dùng nguyên liệu từ tay, sân và mộ. Không tính vào lượt Dung hợp tiếp xúc 1 lần/lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "fusionSummon",
+            "fusion": {
+              "filter": {
+                "tag": "brainrot"
+              },
+              "materialZones": [
+                "hand",
+                "mmz",
+                "gy"
+              ],
+              "contact": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doc-ten-ba-lan",
+    "name": "Đọc Tên Ba Lần",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Chỉ dùng khi bạn điều khiển quái Brainrot. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 3 đồng xu. Mỗi mặt ngửa phá 1 lá đối thủ điều khiển, tối đa 2 lá. Mỗi mặt sấp: bạn mất 200 LP. Nếu cả 3 đều sấp, phá mọi quái Brainrot của bạn.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "brainrot"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 3
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              },
+              "count": 1,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              },
+              "count": 2,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "type": "payLP",
+            "amount": 600,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "payLP",
+            "amount": 400,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "payLP",
+            "amount": 200,
+            "condition": {
+              "roll": [
+                2
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "brainrot"
+              }
+            },
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tay-chum-kieu-y",
+    "name": "Tay Chụm Kiểu Ý",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Khi quái đối thủ tuyên bố tấn công: tung 1 đồng xu. Ngửa: vô hiệu đòn tấn công và kết thúc Battle Phase. Sấp: triệu hồi đặc biệt 1 quái Brainrot từ mộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "negateAttack",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "endBattlePhase",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gen-alpha-gao-thet",
+    "name": "Gen Alpha Gào Thét",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng quái, xáo 1 quái Brainrot từ mộ của bạn vào bộ (chi phí): vô hiệu hiệu ứng đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "cost": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca-map-sau-bom-giay",
+    "name": "Cá Mập Sấu Bom Giày",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 6,
+    "atk": 2500,
+    "def": 1800,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "1 vat + 1 do. Khi được triệu hồi: tung 2 đồng xu. Mỗi mặt ngửa phá 1 quái của đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "coinFlip",
+            "count": 2
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster"
+              },
+              "count": 1,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster"
+              },
+              "count": 2,
+              "asManyAsPossible": true
+            },
+            "chooseOnResolve": true,
+            "condition": {
+              "roll": [
+                2
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "vat"
+        }
+      },
+      {
+        "filter": {
+          "tag": "do"
+        }
+      }
+    ],
+    "contactFusion": {
+      "materialZones": [
+        "mmz",
+        "gy"
+      ],
+      "oncePerTurn": "brainrot"
+    }
+  },
+  {
+    "id": "brainrot-hop-the",
+    "name": "Brainrot Hợp Thể",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 8,
+    "atk": 0,
+    "def": 2400,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "3 quái Brainrot khác tên. ATK bằng 700 × số tên Brainrot khác nhau đang nằm trong bộ bài của bạn, tối đa 4200. Ở đây \"trong bộ bài\" vì nguyên liệu đã bị xáo vào.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 700,
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "brainrot"
+              },
+              "distinctNames": true,
+              "max": 4200
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "brainrot"
+        },
+        "count": 3
+      }
+    ],
+    "contactFusion": {
+      "materialZones": [
+        "mmz",
+        "gy"
+      ],
+      "oncePerTurn": "brainrot",
+      "distinctNames": true
+    }
+  },
+  {
+    "id": "khi-chuoi-sieu-cap",
+    "name": "Khỉ Chuối Siêu Cấp",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "level": 7,
+    "atk": 2700,
+    "def": 2000,
+    "tags": [
+      "brainrot"
+    ],
+    "text": "1 quái vừa vat vừa do + 1 quái Brainrot. Khi được Dung hợp tiếp xúc: bốc 2 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "contactFusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "tag": "vat",
+          "anyOf": [
+            {
+              "tag": "do"
+            }
+          ]
+        }
+      },
+      {
+        "filter": {
+          "tag": "brainrot"
+        }
+      }
+    ],
+    "contactFusion": {
+      "materialZones": [
+        "mmz",
+        "gy"
+      ],
+      "oncePerTurn": "brainrot"
+    }
+  }
+]

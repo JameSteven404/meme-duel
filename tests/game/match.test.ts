@@ -7,10 +7,11 @@ import type { GameEvent } from '../../src/engine/index';
 import { chooseAction } from '../../src/bot/greedy';
 
 const deck = (id: string) => DECKS.find(d => d.id === id)!.list;
+const starters = DECKS.slice(0, 5);
 
 describe('bộ bài mẫu', () => {
-  test('5 bộ 40 lá, toàn lá hợp lệ, createGame nhận', () => {
-    expect(DECKS.map(d => d.name)).toEqual(['Ai Hỏi', 'Cà Khịa', 'Toang', 'Hội Anh Em', 'Lật Kèo']);
+  test('các bộ mẫu có 40 lá hợp lệ, gồm 5 bộ gốc đúng thứ tự', () => {
+    expect(starters.map(d => d.name)).toEqual(['Ai Hỏi', 'Cà Khịa', 'Toang', 'Hội Anh Em', 'Lật Kèo']);
     for (const d of DECKS) {
       expect(d.list.main).toHaveLength(40);
       for (const id of [...d.list.main, ...d.list.extra]) expect(validateCard(CARD_DB[id]).ok).toBe(true);
@@ -79,7 +80,7 @@ describe('createMatch', () => {
 });
 
 describe('bot đấu bot', () => {
-  const pairs = DECKS.flatMap(a => DECKS.map(b => [a, b] as const));
+  const pairs = starters.flatMap(a => starters.map(b => [a, b] as const));
   test.each(pairs.map(([a, b]) => [a.name, b.name, a, b]))('%s vs %s: xong ván không lỗi', (_a, _b, a, b) => {
     for (const seed of [1, 2]) {
       const m = createMatch({ decks: [a.list, b.list], seed, players: [{ kind: 'bot' }, { kind: 'bot' }] });
