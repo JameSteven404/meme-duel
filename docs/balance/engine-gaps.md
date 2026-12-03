@@ -445,3 +445,20 @@ Darius dùng hai vật tế theo combo Farm rồi tế. Đồ Doran lấy hiệu
 | GI21 Cocogoat Tăng Ca | Lá liên kết Tổng Tài được xử lý ở đợt cuối của 13b cùng các dữ liệu đang tạm ẩn. |
 
 Cầu Nguyện gắn trùng theo tên nguyên liệu Xyz. Dấu từ hai nguyên tố khác nhau bị tiêu thụ, nếu cặp có trong bảng thì áp phản ứng tương ứng. Nếu Phong và Nham gặp nhau, dùng phản ứng của nguyên tố vừa gắn. Quá Tải phá sau tính sát thương của đòn đang diễn ra, hoặc phá ngay nếu không có đòn tương ứng. Slime chọn nguyên tố khi được triệu hồi, nên định nghĩa không gán thuộc tính cố định.
+
+
+### 20 · Lướt Reels (25/35 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| RL8 Tôi Không Thể Tin Vào Video Trên Reels Được Nữa | Cần lọc theo lần triệu hồi đặc biệt và chỉ loại phần tăng chỉ số trên một lá. |
+| RL12 Tiktok Đang Dần Trở Thành Instagram | Cần cập nhật Level hiện tại của lá qua các cách triệu hồi, bộ lọc và trạng thái hiển thị. |
+| RL13 Những Ngôn Ngữ Instagram Dễ Hiểu Mà Không Cần Nói Ra | Cần cho riêng người xem biết một lá tay ngẫu nhiên của đối thủ và khóa đúng bản đó. |
+| RL18 Kẻ Điên Nào Đã Làm Ra Những Game Tiktok Này? | Cần lật đồng thời hai đỉnh bộ, so cấp và ghép nhánh Lướt với việc đưa cả hai lá xuống đáy. |
+| RL19 Những Thứ Hài Tới Mức Khiến Bạn Không Biết Phải Đặt Tiêu Đề Cho Video Là Gì | Cần bỏ tên của một lá trong mọi phép so tên đến hết lượt. |
+| RL20 Hình Phạt Cho Kẻ Thâu Đêm Xem Tiktok | Cần đếm lần thêm bài theo sự kiện ngoài Draw Phase và thay đúng một lần bốc bắt buộc. |
+| RL21 Tôi Đã Hối Hận Khi Dùng Instagram, RL22 Đừng Dùng Instagram Việt Nam… | Cần thay thế đích di chuyển trước khi quái vào mộ hoặc lá từ Deck lên tay. Thêm chi phí chọn một trong hai loại cho RL22. |
+| RL25 Meme Mà Sẽ Khiến Cho Kênh Bạn Bay Màu (Đúng Theo Nghĩa Đen) | Cần lưu các bản đã được triệu hồi trong lượt và chặn chúng khỏi mọi nhóm nguyên liệu qua lượt kế tiếp. |
+| RL26 Video Này Rất Meme Chỉ Là Tôi Không Chứng Minh Được Điều Đó | Cần hỏi đối thủ lật lá úp hoặc trả LP, gồm cả xử lý Phép/Bẫy lộ mặt. |
+
+Lá được chọn để dùng hiệu ứng ở lại trên đỉnh bộ nếu hiệu ứng đó không di chuyển nó. Bài kiểm Synchro dùng Tuner 2 sao, Nhà Ráng Tạo 4 sao và Clip Ngắn 1 sao để gọi quái 7 sao. Dòng combo ví dụ cho quái 5 sao cần đổi cấp trước khi gọi.

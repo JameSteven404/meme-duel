@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "roi-den-roi-den-roi-den-roi-den",
+    "name": "Rồi Đến Rồi Đến Rồi Đến Rồi Đến…",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 600,
+    "def": 400,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. Khi được dùng làm nguyên liệu Synchro cho quái Reels: Lướt 1.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "by": "self",
+          "materialFor": "synchro",
+          "host": {
+            "tag": "reels"
+          }
+        },
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 1,
+            "scrollTag": "reels"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meme-nay-khong-he-oi-oi-oi-ti-nao",
+    "name": "Meme Này Không Hề Oi Oi Oi Tí Nào",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 800,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được triệu hồi: Lướt 2.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 2,
+            "scrollTag": "reels"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meme-nay-se-lam-ban-thung-thung-thung-thung-sahur",
+    "name": "Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 300,
+    "def": 300,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. Khi Dung hợp tiếp xúc Brainrot, lá này thay được cho 1 nguyên liệu quái Brainrot. Liên kết Reels × Brainrot (BR-03 \"Tung Tung Tung Sahur\").",
+    "tags": [
+      "reels",
+      "brainrot"
+    ],
+    "contactSubstituteTag": "brainrot",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      }
+    ]
+  },
+  {
+    "id": "toi-ghet-loai-rickroll-moi-nay-tren-tiktok",
+    "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 700,
+    "def": 500,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: úp 1 \"Rickroll\" (Q6) từ bộ hoặc mộ của bạn lên sân; lượt này bạn kích hoạt được lá đó. Liên kết Reels × Lật Kèo.",
+    "tags": [
+      "reels",
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "placeSpellTrap",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "id": "rickroll",
+                "side": "self",
+                "zone": [
+                  "deck",
+                  "gy"
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "faceDown": true,
+            "activateSetThisTurn": true
+          }
+        ],
+        "from": "deck"
+      }
+    ]
+  },
+  {
+    "id": "xem-tiktok-viet-nam-vi-toi-la-mot-doomscroller-noi-loan",
+    "name": "Xem Tiktok Việt Nam Vì Tôi Là Một Doomscroller Nổi Loạn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "(1 lần/lượt) Lướt 2.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 2,
+            "scrollTag": "reels"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "nha-rang-tao-noi-dung",
+    "name": "Nhà Ráng Tạo Nội Dung",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. Khi được triệu hồi: triệu hồi 1 Token \"Clip Ngắn\".",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "token-clip-ngan",
+              "name": "Clip Ngắn",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "wind",
+              "race": "Content",
+              "tags": [
+                "reels"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-reels-nay-khong-he-real",
+    "name": "Những Reels Này Không Hề Real",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1200,
+    "def": 1000,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi 2 Token \"Clip Ngắn\".",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "id": "token-clip-ngan",
+              "name": "Clip Ngắn",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "wind",
+              "race": "Content",
+              "tags": [
+                "reels"
+              ]
+            }
+          }
+        ],
+        "from": "deck"
+      }
+    ]
+  },
+  {
+    "id": "nhung-reels-bi-toi-lang-quen-tu-2-thang-truoc",
+    "name": "Những Reels Bị Tôi Lãng Quên Từ 2 Tháng Trước",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 800,
+    "def": 800,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Loại bỏ lá này từ mộ: đặt 1 lá Reels khác từ mộ của bạn lên đỉnh bộ (để lướt lại).",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "putOnTop",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "reels",
+                "notSelf": true
+              }
+            }
+          }
+        ],
+        "from": "gy",
+        "cost": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lop-hoc-tren-tiktok-la-mot-thu-gi-do",
+    "name": "Lớp Học Trên TikTok Là Một Thứ Gì Đó",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: thêm lá này lên tay. Khi được triệu hồi: đặt 1 Tín chỉ lên 1 lá Sinh Viên của bạn; nếu không thể, Lướt 1. Liên kết Reels × Sinh Viên.",
+    "tags": [
+      "reels",
+      "sinh-vien"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "tag": "sinh-vien",
+                "faceUp": true
+              }
+            },
+            "counter": "tin-chi",
+            "count": 1,
+            "chooseOnResolve": true,
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz",
+                    "stz",
+                    "field"
+                  ],
+                  "tag": "sinh-vien",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "scrollDeck",
+            "count": 1,
+            "scrollTag": "reels",
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "tag": "sinh-vien",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiktok-xung-dang-giai-nobel-khoa-hoc",
+    "name": "Tiktok Xứng Đáng Giải Nobel Khoa Học",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2100,
+    "def": 1500,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. (1 lần/lượt) Lướt 3; với mỗi lá Reels lật ra, lá này +300 ATK tới hết lượt.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 3,
+            "scrollTag": "reels"
+          },
+          {
+            "type": "changeStat",
+            "amount": {
+              "per": "previousEventCards",
+              "event": "deckScrolled",
+              "filter": {
+                "tag": "reels"
+              },
+              "value": 300
+            },
+            "target": {
+              "select": "self"
+            },
+            "duration": "turn"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "xem-tiktok-da-giup-toi-co-iphone-16",
+    "name": "Xem Tiktok Đã Giúp Tôi Có iPhone 16",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Lướt 3. Thay vì kích hoạt hiệu ứng \"Khi được lướt tới\", bạn có thể thêm 1 lá Reels vừa lộ ra lên tay.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 3,
+            "scrollTag": "reels",
+            "scrollAlternative": "hand"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "reels-facebook-da-khien-toi-so-hai",
+    "name": "Reels Facebook Đã Khiến Tôi Sợ Hãi",
+    "kind": "spell",
+    "subtype": "field",
+    "text": "Mỗi lần bạn Lướt: đặt 1 Giờ Màn Hình lên lá này. Quái Reels của bạn +100 ATK cho mỗi Giờ Màn Hình (tối đa +600). Ở End Phase của bạn, nếu lá này có từ 7 Giờ Màn Hình trở lên: bỏ 1 lá ngẫu nhiên trên tay, rồi bỏ hết Giờ Màn Hình (\"thức xuyên đêm\").",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "deckScrolled",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "gio-man-hinh",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "counter": "gio-man-hinh",
+              "value": 100,
+              "max": 600
+            },
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "reels"
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          },
+          {
+            "type": "clearCounters",
+            "target": {
+              "select": "self"
+            },
+            "counter": "gio-man-hinh",
+            "requiresPreviousEvent": "sentToGrave"
+          }
+        ],
+        "condition": {
+          "minCounters": {
+            "name": "gio-man-hinh",
+            "min": 7,
+            "filter": {
+              "self": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "qua-du-reels-cho-ngay-hom-nay",
+    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Bỏ hết Giờ Màn Hình trên sân của bạn; cứ mỗi 2 counter bỏ đi, bốc 1 lá (tối đa 3). Lượt này bạn không thể Lướt nữa.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "removeCounter",
+            "counter": "gio-man-hinh",
+            "allCounters": true,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "field",
+                "id": "reels-facebook-da-khien-toi-so-hai",
+                "faceUp": true
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": {
+              "per": "previousCounterSpend",
+              "counter": "gio-man-hinh",
+              "value": 1,
+              "groupSize": 2,
+              "max": 3
+            }
+          },
+          {
+            "type": "lockScroll"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-video-tu-temu",
+    "name": "Những Video Từ Temu",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Trả 500 LP: triệu hồi 2 Token \"Hàng Temu\" (0/0, Gió, tộc Content, tag reels). Cấp của mỗi Token theo 1 lần đổ xúc xắc (1–6) (\"giao hàng ngẫu nhiên\"). (Sửa theo dedup 87, để khỏi trùng CP3.)",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "token-hang-temu",
+              "name": "Hàng Temu",
+              "level": "roll",
+              "atk": 0,
+              "def": 0,
+              "attribute": "wind",
+              "race": "Content",
+              "tags": [
+                "reels"
+              ]
+            }
+          },
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "token-hang-temu",
+              "name": "Hàng Temu",
+              "level": "roll",
+              "atk": 0,
+              "def": 0,
+              "attribute": "wind",
+              "race": "Content",
+              "tags": [
+                "reels"
+              ]
+            }
+          }
+        ],
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-meme-den-tu-nam-2030",
+    "name": "Những Meme Đến Từ Năm 2030",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 7,
+    "atk": 2300,
+    "def": 2000,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "1 Tuner + 1+ quái không phải Tuner. Khi được triệu hồi Synchro: xem 5 lá trên cùng bộ của bạn, xếp lại theo thứ tự tuỳ ý. (1 lần/lượt) Lướt 1; nếu đó là quái Reels, có thể triệu hồi đặc biệt nó thay vì kích hoạt hiệu ứng \"Khi được lướt tới\".",
+    "tags": [
+      "reels"
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "synchroSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "reorderTop",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "scrollDeck",
+            "count": 1,
+            "scrollTag": "reels",
+            "scrollAlternative": "summon"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "meme-tiktok-ma-ban-se-thay-o-lan-dau-thai-thu-911",
+    "name": "Meme Tiktok Mà Bạn Sẽ Thấy Ở Lần Đầu Thai Thứ 911",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 5,
+    "atk": 2000,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "1 Tuner + 1+ quái không phải Tuner. Khi lá này bị phá: đặt 1 quái Reels từ mộ của bạn lên đỉnh bộ (\"đầu thai\"), rồi Lướt 1.",
+    "tags": [
+      "reels"
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "putOnTop",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "reels",
+                "notSelf": true,
+                "kind": "monster"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "scrollDeck",
+            "count": 1,
+            "scrollTag": "reels",
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-meme-nang-nhat-internet",
+    "name": "Những Meme NẶNG Nhất Internet",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 9,
+    "atk": 3000,
+    "def": 2500,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "1 Tuner + 2+ quái không phải Tuner. +200 ATK cho mỗi Giờ Màn Hình trên sân của bạn (tối đa +1200). Khi lá này tấn công: đối thủ không thể kích hoạt lá hoặc hiệu ứng tới hết Damage Step.",
+    "tags": [
+      "reels"
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 2
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "counter": "gio-man-hinh",
+              "value": 200,
+              "max": 1200
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "attackPreventsOpponentResponses"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-thu-ma-den-ai-cung-khong-the-tao",
+    "name": "Những Thứ Mà Đến AI Cũng Không Thể Tạo",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 6,
+    "atk": 2300,
+    "def": 2000,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "1 Tuner + 1+ quái không phải Tuner và không phải Token. Không bị ảnh hưởng bởi hiệu ứng của quái Token. (1 lần/lượt) Khi đối thủ triệu hồi Token: phá Token đó và gây 500 sát thương cho đối thủ.",
+    "tags": [
+      "reels"
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1,
+      "nonTuner": {
+        "token": false
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "unaffectedByTokens"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "card": {
+            "token": true
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 500
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "tiktok-da-bi-fan-mu-xam-chiem",
+    "name": "Tiktok Đã Bị Fan MU Xâm Chiếm",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2700,
+    "def": 2100,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "1 Tuner + 1+ quái không phải Tuner. Mỗi lần bạn Lướt: đối thủ mất 200 LP (\"spam bình luận\"), tối đa 600 LP mỗi lượt. (1 lần/lượt) Triệu hồi 1 Token \"Clip Ngắn\" lên sân đối thủ ở thế thủ (\"chiếm feed\").",
+    "tags": [
+      "reels"
+    ],
+    "synchroMaterials": {
+      "nonTunerMin": 1
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "deckScrolled",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "loseLP",
+            "amount": 200,
+            "side": "opponent",
+            "lpLossCapFromSource": 600
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "token-clip-ngan",
+              "name": "Clip Ngắn",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "wind",
+              "race": "Content",
+              "tags": [
+                "reels"
+              ]
+            },
+            "side": "opponent",
+            "position": "def"
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "tiktok-lai-chung-nao-tat-nay",
+    "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Đặt 1 lá Reels từ mộ của bạn lên đỉnh bộ, rồi Lướt 1.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "putOnTop",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "reels",
+                "notSelf": true
+              }
+            }
+          },
+          {
+            "type": "scrollDeck",
+            "count": 1,
+            "scrollTag": "reels",
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meme-ma-se-khien-ban-tro-thanh-boi-pho",
+    "name": "Meme Mà Sẽ Khiến Bạn Trở Thành Boi Phố",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 800,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. Khi lá này tấn công: +300 ATK cho mỗi Token trên sân của bạn tới hết Damage Step (\"có hội đi cùng\").",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "amount": {
+              "per": "matchingCards",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "token": true
+              },
+              "value": 300
+            },
+            "target": {
+              "select": "self"
+            },
+            "duration": "attack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nhung-khoanh-khac-cu-nhung-kim-cuong",
+    "name": "Những Khoảnh Khắc Cũ Nhưng Kim Cương",
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Triệu hồi đặc biệt 1 quái Reels từ mộ của bạn ở thế thủ; hiệu ứng của nó bị vô hiệu tới hết lượt.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "tag": "reels",
+                "notSelf": true,
+                "kind": "monster"
+              }
+            },
+            "position": "def",
+            "summonBonus": {
+              "negateThisTurn": true
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chung-toi-don-gian-la-phan-giai-144p",
+    "name": "Chúng Tôi Đơn Giản Là Phân Giải 144p",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 1,
+    "atk": 0,
+    "def": 300,
+    "tuner": true,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Khi được lướt tới: triệu hồi đặc biệt lá này. Khi dùng làm nguyên liệu Synchro: quái Synchro được triệu hồi bằng lá này không bị chọn làm mục tiêu bởi hiệu ứng của đối thủ ở lượt đó (\"mờ quá không thấy\").",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "scrolledTo",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "from": "deck"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "by": "self",
+          "materialFor": "synchro"
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "summonedWithMaterial"
+            },
+            "static": "cannotBeTargetedByOpponent",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meme-that-nghiep-danh-cho-nhung-nguoi-that-nghiep",
+    "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "attribute": "wind",
+    "race": "Content",
+    "text": "Nếu bạn không có lá nào trên tay: (1 lần/lượt) bốc 2 lá (\"rảnh quá\"). Khi bạn có từ 5 lá trên tay trở lên: lá này không thể tấn công (\"đi làm rồi\").",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ],
+        "oncePerTurn": true,
+        "condition": {
+          "controlNone": {
+            "zone": "hand",
+            "side": "self"
+          }
+        }
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotAttack"
+        ],
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "hand",
+              "side": "self"
+            },
+            "min": 5
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "video-hai-toi-muc-toi-qua-so-de-cong-khai-tu-nam-ngoai-toi-quen",
+    "name": "Video Hài Tới Mức Tôi Quá Sợ Để Công Khai Từ Năm Ngoái (Tôi Quên)",
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chỉ kích hoạt được khi lá này đã úp từ 2 lượt của bạn trở lên (\"để nháp quá lâu\"). Bốc 1 lá, rồi Lướt 2.",
+    "tags": [
+      "reels"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          },
+          {
+            "type": "scrollDeck",
+            "count": 2,
+            "scrollTag": "reels"
+          }
+        ],
+        "condition": {
+          "ownTurnsSinceSet": 2
+        }
+      }
+    ]
+  }
+]

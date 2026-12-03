@@ -15,4 +15,5 @@ export const EXPANSION_DECKS_13B = [
   { id: 'murica', name: 'Murica', tag: 'murica' },
   { id: 'lol', name: 'Liên Minh', tag: 'lol' },
   { id: 'genshin', name: 'Genshin', tag: 'genshin', supportTags: ['hoyo'] },
+  { id: 'reels', name: 'Lướt Reels', tag: 'reels', supportTags: ['lat-keo'] },
 ];
