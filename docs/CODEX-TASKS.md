@@ -194,8 +194,26 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   3. Giữ thang rõ ràng: mỗi cấp thắng cấp ngay dưới ≥ 70%, Trùm Cuối thắng người chơi kiểu "tham lam" gần tuyệt đối; cấp 1 vẫn "đần" đủ để người mới thắng. Đo lại trên mọi hệ, ghi bảng mới vào `LADDER.md`.
   4. Khi task 23 nạp thêm lá, chạy lại huấn luyện một lượt cuối. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
 
-## Để dành cho Claude (từ thứ Ba)
+- [ ] **27. Thử chạy game trên lõi ocgcore bản WASM** (luồng I; người dùng giao tuần này cho Codex; chỉ đụng `experiments/ocgcore/`, `docs/ocgcore/`; KHÔNG nối vào game). Repo đã đổi sang AGPL-3.0 để dùng được lõi này. Làm:
+  1. Chỉ lấy mã từ nguồn chính thức (repo ygopro-core/EDOPro core trên GitHub, Emscripten SDK chính thức); ghi license, commit nguồn và cách tải vào `docs/ocgcore/SOURCES.md`. Không tải bản build hay file thực thi từ nguồn không rõ (YgoMaster, MDPro3…). Nếu cần cài công cụ build (emsdk) thì cài vào thư mục riêng trong `experiments/ocgcore/.tools/` và thêm vào .gitignore, không cài toàn máy.
+  2. Build lõi thành WASM, viết lớp gọi từ TypeScript, chạy một ván mẫu giữa 2 bộ bài lá gốc mẫu (script Lua mẫu tự viết, không chép script lá Konami) tới khi có người thắng, trong Node và trong trình duyệt.
+  3. Thử viết script Lua cho 5 lá Meme Duel đại diện (quái hiệu ứng, Phép, Bẫy, Xyz, Link) và so kết quả với engine hiện tại.
+  4. Ghi `docs/ocgcore/REPORT.md`: chạy được gì, kích thước WASM, tốc độ, khó khăn, ước lượng công chuyển 1.300 lá sang Lua, và khuyến nghị (chuyển hẳn / giữ engine hiện tại / lai). Không sửa `src/`.
+- [ ] **28. Tự review tuần và sửa lỗi** (luồng R; người dùng muốn tuần này Codex làm hết; chỉ đụng `docs/review/`, test mới trong `tests/`, và bản sửa lỗi nhỏ có test; lỗi nằm trong file của task đang chạy (23, 25, 26, 22) thì chỉ ghi lại, không sửa). Làm:
+  1. Đọc toàn bộ commit từ 2026-12-02 tới nay (`git log --since=2026-12-02`), soát: đúng luật Yu-Gi-Oh, đúng chữ hiệu ứng trên lá, test có thật sự kiểm điều nó nói, lỗi biên, rò bộ nhớ hay vòng lặp, an toàn (không bí mật, không asset Konami, đúng quy tắc nội dung), giấy phép ảnh.
+  2. Ghi `docs/review/2026-W49.md`: bảng lỗi theo mức (cao/vừa/thấp) có commit, file:dòng, cách tái hiện. Sửa các lỗi cao/vừa ngoài phạm vi task đang chạy, mỗi lỗi một commit có test.
+  3. Dọn `REPORT-meme-duel.md` ở thư mục gốc (nếu có): chuyển vào `docs/reports/` và sửa link.
+  4. `npm test`, typecheck, build Pages xanh.
+- [ ] **29. Nối v3 với engine thật để đấu bot (sau task 22)** (luồng E; chỉ đụng `design/v3/`, `src/ui/`, `tests/ui/`; giữ nguyên trang chơi cũ `design/play.*` để người dùng vẫn chơi được). Người dùng muốn đấu bot trên giao diện v3. Làm:
+  1. Trang `design/v3/duel` chạy ván thật: chọn bộ (bộ mẫu mọi hệ), chọn cấp bot 1–5, engine và bot thật (Web Worker), mọi hành động (triệu hồi, úp, đổi thế, kích hoạt, chain, tấn công, chọn mục tiêu, chọn nguyên liệu Extra) bấm được trên sân v3, hoạt ảnh của task 19 gắn vào sự kiện engine.
+  2. Theo `STANDARDS.md` và token; sửa hết các lỗi khó nhìn người dùng nêu (xem task 20 mục 5) nếu còn sót.
+  3. Kiểm: chơi trọn ít nhất 5 ván với các cấp bot ở 1440 và 390 px trên Edge, không lỗi console; `npm run design-qa` 0 lỗi cao trên trang này. Build Pages xanh, ghi link.
+- [ ] **30. Hướng dẫn cho người mới (sau task 29)** (luồng E; chỉ đụng `design/v3/`, `docs/rules/`, `tests/ui/`). Người dùng thấy v3 "khó hiểu ở một vài điểm". Làm:
+  1. Màn hướng dẫn tương tác: đánh với bot cấp 1 theo kịch bản, chỉ từng bước (vùng sân, pha, triệu hồi, tấn công, chain, Extra Deck), bỏ qua được, nhớ đã học.
+  2. Trang luật chơi tiếng Việt ngắn gọn có hình (`docs/rules/` + trang trong v3), giải thích mọi thuật ngữ trên giao diện; chú giải khi trỏ vào vùng sân và chữ hiệu ứng.
+  3. Thử với kịch bản "người chưa chơi Yu-Gi-Oh bao giờ": ghi lại chỗ nào còn khó, sửa.
+- [ ] **31. Hiệu năng và tải trang (sau task 30)** (luồng E; được đụng `vite*.config.ts`, `design/**`, `src/ui/**`, `public/cards/` phần ảnh phái sinh). Gói JS trang chơi đang ~827 kB. Làm: tách gói theo trang, tải lười dữ liệu bài và bot, ảnh lá nhiều cỡ (srcset, WebP/AVIF) đúng độ nét, cache bằng service worker cho chơi offline. Đo Lighthouse trên điện thoại trước/sau (mục tiêu ≥ 90 hiệu năng, LCP < 2,5 s), ghi `docs/design/PERF.md`. `npm test`, typecheck, build Pages xanh.
 
-- Review toàn bộ commit của Codex trong tuần (soát luật, chất lượng).
-- Thử nghiệm chạy game trên lõi ocgcore (YGOPro/EDOPro) bản WASM: đã có báo cáo dở trong phiên thử nghiệm, chưa có code trong repo.
-- Soát lại giao diện kiểu Master Duel và hoạt ảnh sau khi người dùng duyệt.
+## Từ thứ Ba 2026-12-08: Claude và Codex làm song song
+
+Tuần này (tới 2026-12-07) người dùng giao hết việc cho Codex, kể cả ocgcore (task 27) và tự review (task 28). Từ thứ Ba, Claude review lại các commit của Codex và nhận thêm việc song song; hàng đợi ở trên vẫn dùng chung.
