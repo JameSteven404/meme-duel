@@ -41,8 +41,8 @@ Ngày: 2026-12-01 · Phiên: jojo (expansion-13, 24) · Tổng: **27 lá** (20 M
 | NR6 | Wake Up To Reality | Q | L8 2600/2200 | Khi được triệu hồi: tới hết lượt, quái đối thủ mất hiệu ứng ("chẳng có gì diễn ra theo kế hoạch cả"). | Bài diễn văn "Wake up to reality! Nothing ever goes as planned in this accursed world" của Madara [S1] |
 | NR7 | Shinra Tensei | Phép Nhanh · Thuật ⚠ | — | Chỉ kích hoạt trong lượt của bạn. Bỏ 4 Ấn: trả mọi Phép/Bẫy đối thủ điều khiển về tay. | Thuật đẩy văng mọi thứ "Shinra Tensei" của Pain [S1] |
 | NR8 | SHANNARO! | Q | L4 1500/1100 | 1 lần/lượt: bỏ 1 Ấn, chọn 1 quái thế thủ của đối thủ: phá nó (cú đấm). Khi một quái `naruto` khác của bạn bị phá: hồi 500 LP (ninja y tế). | Tiếng hô "SHANNARO!" của Sakura [S2] |
-| NR9 | SASUKEEE! | Q | L4 1500/900 | 1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR10 "NARUTOOO!" từ bộ lên tay. Nếu bạn điều khiển "NARUTOOO!": lá này +800 ATK. | Hai bên gào tên nhau "SASUKEEE!" / "NARUTOOO!" [S1] |
-| NR10 | NARUTOOO! | Q · `jinchuriki` | L4 1500/900 | 1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR9 "SASUKEEE!" từ bộ lên tay. Nếu bạn điều khiển "SASUKEEE!": lá này +800 ATK. | Như trên [S1] |
+| NR9 | SASUKEEE! | Q | L4 1700/900 | 1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR10 "NARUTOOO!" từ bộ lên tay. Nếu bạn điều khiển "NARUTOOO!": lá này +800 ATK. | Hai bên gào tên nhau "SASUKEEE!" / "NARUTOOO!" [S1] |
+| NR10 | NARUTOOO! | Q · `jinchuriki` | L4 1700/900 | 1 lần/lượt theo tên, khi được triệu hồi: thêm 1 NR9 "SASUKEEE!" từ bộ lên tay. Nếu bạn điều khiển "SASUKEEE!": lá này +800 ATK. | Như trên [S1] |
 | NR11 | Kết Ấn | Phép Thường | — | Đặt 3 Ấn lên 1 quái `naruto` của bạn. | Ảnh tay kết ấn (tý, sửu, dần…) quen thuộc [S2] |
 | NR12 | Rasengan | Phép Nhanh · Thuật | — | Bỏ 2 Ấn, chọn 1 quái `naruto` của bạn: +1000 ATK tới hết lượt. Nếu nó chiến đấu lượt này: phá quái kia ở cuối Damage Step. | Rasengan, thuật đặc trưng của Naruto [S3] |
 | NR13 | Chidori | Phép Nhanh · Thuật | — | Bỏ 1 Ấn, chọn 1 quái `naruto` của bạn: tới hết lượt, nó +500 ATK, gây sát thương xuyên giáp, và đối thủ không thể kích hoạt Bẫy khi nó tấn công. | Chidori, thuật đặc trưng của Sasuke [S3] |

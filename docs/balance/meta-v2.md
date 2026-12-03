@@ -436,3 +436,38 @@ Các lượt sàng lọc sau `2e1f96d` chọn cấu hình bằng bot cấp 4 tr�
 | Tổng Tài nội bộ | 24/52 → 20/52 | 2 / 6 |
 
 Murica chạy thêm **96/96 ván** trên cùng đối thủ để xác thực cấu hình đủ ba lá. Giới hạn Đơn Vị Tự Do về một mục tiêu cho cùng số ván thắng như lượt chỉ chỉnh Bữa Sáng và tiền tip. Các cấu hình thử giảm Wrapped và Lật Kèo chuyển ít ván theo hướng mong muốn. F1 ở 49,32% trong vòng tròn `f9572ab`. ACN thử giảm hai vị trí Main Deck và một vị trí Extra Deck, từ **28/52 → 21/52**.
+
+Vòng tròn cấp 4 của `3a69c10` hoàn tất **2.812/2.812 ván**. Đi trước thắng **46,69%** [44,85–48,54%]. Có 8 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Số hệ trong 45–55% tăng **21 → 25** và độ lệch tuyệt đối trung bình giảm **6,61 → 4,52 điểm** trên cùng bốn thế chia mỗi cặp.
+
+| Hệ | Trước → sau | Đi trước sau chỉnh | Đi sau sau chỉnh |
+| --- | ---: | ---: | ---: |
+| Đấu Đồ | 71,62% → 54,73% | 50,00% | 59,46% |
+| Toang | 63,51% → 50,00% | 54,05% | 45,95% |
+| Triều Đình | 37,84% → 48,65% | 50,00% | 47,30% |
+| Pokémon | 36,49% → 54,05% | 52,70% | 55,41% |
+| Minecraft & Roblox | 52,70% → 50,68% | 54,05% | 47,30% |
+| Hallyu | 45,27% → 51,35% | 55,41% | 47,30% |
+| Truyện Tranh Mạng | 31,08% → 45,27% | 33,78% | 56,76% |
+| Streamer | 56,76% → 56,76% | 48,65% | 64,86% |
+| Murica | 65,54% → 64,19% | 63,51% | 64,86% |
+
+Murica (64,19%), Wrapped (63,51%) và Lật Kèo (60,81%) ở đầu bảng. AI & Công Nghệ (39,86%), Naruto (41,22%), Chicken Gang và One Piece (cùng 41,89%) còn dưới 42%. Mèo Meme vào khoảng mục tiêu ở 47,97% sau khi dùng chung các thay đổi của Triều Đình.
+
+Giải nội bộ của `3a69c10` hoàn tất **616/616 ván**, seed `240011` và tám ván cho mỗi cặp có ACN hoặc Tổng Tài. Có 1 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. ACN thắng **171/312 (54,81%)** [49,26–60,24%], đi trước 45,51% và đi sau 64,10%. Tổng Tài thắng **151/312 (48,40%)** [42,91–53,93%], đi trước 46,15% và đi sau 50,64%.
+
+## Task 24 · Lượt chỉnh cặp Xyz và quái chủ lực
+
+Hai lượt cấp 4 đối chứng trên cấu hình `f9572ab` dùng các thế chia từ seed `240001`. Hoàn tất **664/664** và **560/560** ván tính cả trước và sau. Mỗi cấu hình gặp 11 hoặc 12 đối thủ. [Chỉ số, điều kiện và số bản](changelog.md#task-24--mật-độ-quái-chủ-lực-và-xyz-wrapped)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Wrapped | 28/44 → 19/44 | 2 / 11 |
+| Lật Kèo | 27/44 → 21/44 | 5 / 11 |
+| One Piece | 21/48 → 28/48 | 8 / 1 |
+| Phong Ấn | 21/48 → 27/48 | 7 / 1 |
+| AI & Công Nghệ | 20/48 → 23/48 | 5 / 2 |
+| Naruto | 18/48 → 25/48 | 9 / 2 |
+| Liên Minh | 20/48 → 25/48 | 6 / 1 |
+| Chicken Gang | 19/44 → 21/44 | 2 / 0 |
+
+Lượt thử Mèo Meme có kết quả **21/48 → 31/48** khi ghép các thay đổi Triều Đình cùng bốn vị trí Main Deck và tăng thêm hai chỉ số quái Mèo. Phương án nhẹ hơn trên nhóm đối thủ khác cho kết quả **19/48 → 19/48**. Cả hai phương án đều tính từ trước khi áp dụng các thay đổi Triều Đình cho Mèo Thỉnh Kinh và Hoàng Thượng.

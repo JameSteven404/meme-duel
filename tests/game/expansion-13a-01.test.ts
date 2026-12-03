@@ -165,5 +165,5 @@ test('bài bổ sung Lật Kèo vừa bốc bài vừa tăng ATK khi đang thua 
   s = finish(act(s, 0, { type: 'activate', uid: pack, effectIndex: 0 }));
   expect(s.players[0].hand).toHaveLength(2);
   s = finish(act(s, 0, { type: 'activate', uid: boost, effectIndex: 0 }));
-  expect(currentAtk(s, monster)).toBe(atk + 2500);
+  expect(currentAtk(s, monster)).toBe(atk + 1500);
 });

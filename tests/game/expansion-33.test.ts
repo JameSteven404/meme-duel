@@ -6,6 +6,16 @@ import { act, activate, passAll, pick } from '../rules/_util';
 
 const db = Object.values(CARD_DB).filter(c => c.tags.includes('wrapped'));
 
+test.each(['grit-collective', 'cosmic-stereo-club'])('Wrapped: %s cần đủ ba quái 4 sao', (boss) => {
+  const materials = ['the-specialist', 'the-jukeboxer', 'the-early-adopter'];
+  const canSummon = (count: number) => {
+    const s = scenario({ db, p0: { mmz: materials.slice(0, count).map(id => ({ id })), extra: [boss] } });
+    return legalActions(s, 0).some(action => action.type === 'extraSummon' && action.uid === uid(s, 0, 'extra'));
+  };
+  expect(canSummon(2)).toBe(false);
+  expect(canSummon(3)).toBe(true);
+});
+
 test('Wrapped: triệu hồi Xyz, tháo The Deep Diver và gọi lại The Nomad ở thế thủ', () => {
   let s = scenario({ db, p0: { mmz: [{ id: 'the-deep-diver' }, { id: 'the-replayer' }],
     extra: ['club-serotonin'], gy: ['the-nomad'], deck: ['the-adventurer'],

@@ -3272,7 +3272,7 @@
     "tags": [
       "lat-keo"
     ],
-    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +2500 ATK tới hết lượt.",
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +1500 ATK tới hết lượt.",
     "effects": [
       {
         "type": "activate",
@@ -3294,7 +3294,7 @@
             },
             "chooseOnResolve": true,
             "stat": "atk",
-            "amount": 2500,
+            "amount": 1500,
             "duration": "turn"
           }
         ]

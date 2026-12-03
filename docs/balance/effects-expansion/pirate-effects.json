@@ -94,7 +94,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1600,
+    "atk": 1800,
     "def": 1600,
     "attribute": "wind",
     "race": "Hải Tặc",

@@ -37,11 +37,11 @@ Ngày: 2026-12-01 · Phiên: acn · Tổng: **26 lá** (21 Main + 5 Extra) · K�
 
 | # | Tên | Loại | Chỉ số | Hiệu ứng | Meme gốc |
 |---|---|---|---|---|---|
-| AT1 | Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể… | Q | L4 1500/1200 | Khi được triệu hồi: thêm 1 Phép AI & Công Nghệ từ bộ lên tay. | Câu mở đầu "As an AI language model…" của ChatGPT (2023) [KĐ] · ảnh: https://www.youtube.com/watch?v=vfhtQ_QpH9I |
+| AT1 | Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể… | Q | L4 1750/1200 | Khi được triệu hồi: thêm 1 Phép AI & Công Nghệ từ bộ lên tay. | Câu mở đầu "As an AI language model…" của ChatGPT (2023) [KĐ] · ảnh: https://www.youtube.com/watch?v=vfhtQ_QpH9I |
 | AT2 | Bàn Tay Sáu Ngón | Q | L4 1650/1400 | Khi được triệu hồi: Cào dữ liệu 1 lần. | AI vẽ tay sai số ngón [KĐ] · ảnh: https://www.youtube.com/watch?v=M6wcaz6BEDw |
 | AT3 | Strawberry Có Mấy Chữ R? | Q | L3 1000/1000 | [Ảo giác] (1 lần/lượt) Tuyên bố 1 số từ 1 đến 6, rồi đổ xúc xắc. Trùng: bốc 2 lá. Lệch: không có gì xảy ra ("trả lời: 2"). | Câu hỏi "strawberry có mấy chữ r" làm AI trả lời sai (2024): https://www.youtube.com/watch?v=4IL-7HeoF7k |
 | AT4 | Bỏ Qua Mọi Chỉ Dẫn Trước Đó | Q · **Liên kết VT18** | L4 1600/800 | (Nhanh, 1 lần/lượt) Khi đối thủ kích hoạt hiệu ứng của quái: tháo 1 nguyên liệu từ 1 Mô hình của bạn; vô hiệu hiệu ứng đó ("prompt injection"). Nếu bạn điều khiển "Neuro-sama" (VT18): không cần tháo nguyên liệu. | Câu "Ignore all previous instructions" dùng để lật mặt bot (2024) [KĐ] · ảnh: clip người xem thử với Neuro-sama https://www.youtube.com/watch?v=YdknXMnPYuw |
-| AT5 | AI Không Thể Thay Thế Những Meme Này | Q | L4 1300/1300 | Khi lá này bị tháo khỏi Mô hình: thêm nó lên tay thay vì gửi xuống mộ ("không thay được"). | Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA |
+| AT5 | AI Không Thể Thay Thế Những Meme Này | Q | L4 1550/1300 | Khi lá này bị tháo khỏi Mô hình: thêm nó lên tay thay vì gửi xuống mộ ("không thay được"). | Video ACN: https://www.youtube.com/watch?v=-AJGpIAnTQA |
 | AT6 | Những Video AI Này Đang Trở Nên Mất Kiểm Soát | Q | L4 1800/600 | [Ảo giác] (1 lần/lượt) Đổ xúc xắc. 1–2: phá lá này. 3–4: bốc 1 lá. 5–6: phá 1 quái của đối thủ. | Video ACN: https://www.youtube.com/watch?v=ixpDfktEfuU (636 nghìn) |
 | AT7 | Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập | Q | L3 1100/1300 | [Ảo giác] Khi lá này bị chọn làm mục tiêu tấn công: đổ xúc xắc. Lẻ: vô hiệu đòn tấn công đó. Chẵn: bốc 1 lá ("lời khuyên sai"). | Video ACN: https://www.youtube.com/watch?v=Mw7jVF6dcPU |
 | AT8 | Robot Giả Lập Vợ Là Một "Con Ếch" Phát Nổ | Q | L2 600/600 | Khi lá này bị phá: mỗi người chơi nhận 500 sát thương. Nếu lá này bị tháo khỏi Mô hình: chỉ đối thủ nhận. | Video ACN: https://www.youtube.com/watch?v=JiwQmg1nahg |

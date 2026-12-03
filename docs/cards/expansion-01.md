@@ -183,7 +183,7 @@ Ngày: 2026-12-01 · Phiên: card-expansion · Tổng: **127 lá**
 | N6 | Thua Đời | Lật Kèo | P[S7] | L3 800/1200 | **Quái:** khi bị phá bởi chiến đấu, gây sát thương cho đối thủ bằng một nửa ATK của quái đã phá lá này. | Trend "Thắng đời / Thua đời" [S22] |
 | N7 | Aura Farming | Lật Kèo | P[S4] | L4 1400/1400 | **Quái:** ở End Phase, nếu lá này không tấn công ở lượt đó, đặt 1 counter Aura lên lá này. Lá này +500 ATK cho mỗi counter Aura. | "Aura farming" (meme 2025; chỉ dùng cụm từ, không vẽ người thật) [S23] |
 | N8 | Bốc Trúng Sít Rịt | Lật Kèo | Phép Thường | — | Chỉ dùng khi LP bạn thấp hơn đối thủ. Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Tung 1 đồng xu. **Ngửa:** bốc 3 lá. **Sấp:** bốc 1 lá. | Từ lóng Gen Z 2025 [S24] |
-| N9 | Plus Ultra | Lật Kèo | Phép Nhanh | — | Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +2500 ATK tới hết lượt. | Câu khẩu hiệu "Plus Ultra" (chỉ lấy câu nói) [S25] |
+| N9 | Plus Ultra | Lật Kèo | Phép Nhanh | — | Chỉ dùng khi LP bạn thấp hơn đối thủ: 1 quái Lật Kèo +1500 ATK tới hết lượt. | Câu khẩu hiệu "Plus Ultra" (chỉ lấy câu nói) [S25] |
 | N10 | Cơm Nước Gì Chưa Người Đẹp? | Cà Khịa | Q | L3 1200/800 | Khi được triệu hồi: đối thủ chọn 1 trong 2: mất 500 LP, hoặc đổi 1 quái của họ sang thế thủ. | Trend có hơn 116 thương hiệu tham gia [S26] |
 | N11 | Fen Ơi | Cà Khịa | Q | L2 700/500 | Khi được triệu hồi: thêm 1 Phép Dung hợp Cà Khịa từ bộ lên tay. | "Fen ơi" (fen = friend) [S27] |
 | N12 | Clanker | Cà Khịa | Bẫy Thường | — | Khi đối thủ triệu hồi Token hoặc quái Brainrot: phá quái đó và gây 500 sát thương cho đối thủ. **Lá khắc chế Brainrot.** | Từ lóng "clanker" chê robot/AI, năm 2025 [S28] |

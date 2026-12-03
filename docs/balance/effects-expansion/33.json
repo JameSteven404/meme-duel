@@ -381,7 +381,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1750,
+    "atk": 1600,
     "def": 1050,
     "attribute": "wind",
     "race": "Người nghe",
@@ -824,7 +824,7 @@
     "def": 2200,
     "attribute": "wind",
     "race": "Người nghe",
-    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn và phá 1 quái ngửa có ATK cao hơn lá này. Mỗi lượt một lần theo tên lá.",
+    "text": "3 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn và phá 1 quái ngửa có ATK cao hơn lá này. Mỗi lượt một lần theo tên lá.",
     "tags": [
       "wrapped"
     ],
@@ -855,7 +855,7 @@
       }
     ],
     "xyzMaterials": {
-      "count": 2,
+      "count": 3,
       "filter": {
         "tag": "wrapped"
       }
@@ -961,7 +961,7 @@
     "def": 2100,
     "attribute": "wind",
     "race": "Người nghe",
-    "text": "2 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn 1 lá ngửa của đối thủ và trả về tay. Mỗi lượt một lần theo tên lá.",
+    "text": "3 quái Wrapped 4 sao. Trong Main Phase của bạn, tháo 1 nguyên liệu. Chọn 1 lá ngửa của đối thủ và trả về tay. Mỗi lượt một lần theo tên lá.",
     "tags": [
       "wrapped"
     ],
@@ -995,7 +995,7 @@
       }
     ],
     "xyzMaterials": {
-      "count": 2,
+      "count": 3,
       "filter": {
         "tag": "wrapped"
       }

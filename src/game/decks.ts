@@ -68,6 +68,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'bo-qua-moi-chi-dan-truoc-do'],
     ['ai-so-thi-di-ve', 'da-thu-tat-di-bat-lai-chua'],
     ['toi-choi-minecraft-do-ai-tao-ra', 'vibe-coding'],
+    ['man-hinh-xanh-chet-choc', 'la-mot-mo-hinh-ngon-ngu-lon-toi-khong-the'],
+    ['robot-gia-lap-vo-la-mot-con-ech-phat-no', 'ai-khong-the-thay-the-nhung-meme-nay'],
+    ['dung-nho-chatgpt-cuu-khoi-ca-map', 'da-thu-tat-di-bat-lai-chua'],
+    ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ta-da-toi'],
   ],
   brainrot: [['bay-cau-prompt', 'cappuccino-assassino']],
   chiikawa: [
@@ -76,6 +80,11 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['usagi-cuop-do-an', 'liem'],
     ['mat-rung-rung', 'liem'],
     ['momonga-doi-duoc-khen', 'liem'],
+  ],
+  ckg: [
+    ['lua', 'absolute-freaky'],
+    ['gian-du', 'sangtraan-phan-xet-ban'],
+    ['han-la-tin', 'ganh-team-valorant'],
   ],
   cs: [
     ['full-buy', 'smurf-o-rank-bac'],
@@ -133,6 +142,15 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['mission-failed', 'toi-biet-nhung-khong-the-chung-minh'],
     ['luon-leo', 'toi-co-the-lam-ca-ngay'],
     ['hu-hon-chim-en', 'dung-tuong-bo'],
+    ['plot-twist', 'thang-doi'],
+    ['plot-twist', 'aura-farming'],
+    ['toi-cong-chuyen', 'toi-hoi'],
+    ['plus-ultra', 'thua-doi'],
+  ],
+  lol: [
+    ['all-chat-toxic', 'katarina-mains'],
+    ['keo-truot-roi', 'lee-sin-da-nguoc'],
+    ['report-jungle', 'ezreal-mains'],
   ],
   meo: [
     ['meo-ngoi-len-laptop', 'meo-o-banh-mi'],
@@ -153,11 +171,17 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['wake-up-to-reality', 'forgive-me-sasuke-maybe-some-other-time'],
     ['storm-area-51-ho-khong-the-can-tat-ca-chung-ta', 'gaara-cua-lang-cat'],
     ['killer-b-ya-fool', 'rock-lee-thao-ta'],
+    ['tsukuyomi-vo-han', 'sasukeee'],
+    ['sadness-and-sorrow', 'narutooo'],
   ],
   ngot: [
     ['dot', 'thang-ngot'],
     ['thang-ngot-sybau', 'feat'],
     ['album-3-2019', 'album-ngot-2016'],
+  ],
+  'one-piece': [
+    ['going-merry-ve-voi-bien', 'toi-se-tro-thanh-vua-hai-tac'],
+    ['nami-mat-beri', 'cam-on-vi-da-yeu-thuong-em'],
   ],
   pokemon: [
     ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
@@ -249,6 +273,11 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['ra-mat-3d', 'a'],
     ['ra-mat-3d', 'unicorn'],
   ],
+  wrapped: [
+    ['the-early-adopter', 'the-adventurer'],
+    ['the-specialist', 'the-replayer'],
+    ['collector', 'alchemist'],
+  ],
 };
 
 const rankFourSupport = ['gigachad', 'gigachad', 'tong-tai'];
@@ -325,11 +354,12 @@ function phongAnDeck(): DeckList {
   // Bốc/tìm mảnh Phong Ấn, giữ sân bằng quái 4 sao và Bẫy trong lúc chờ đủ sáu lá.
   const support: [string, number][] = [
     ['goi-dong-bon', 1], ['tuyet-doi-dien-anh', 1], ['sao-ke', 3], ['den-thoi-do-quen-di', 2],
-    ['popipo', 3], ['an-thit-duong-tang-truong-sinh-bat-lao', 2], ['dinh-chieu-2-dieu-thuyen', 3], ['thi-chu-ne-ra', 2],
-    ['liem', 3], ['tha-tim-bang-co-bap', 3], ['ta-da-toi', 3], ['gau-meo-rua-keo-bong', 3],
+    ['popipo', 1], ['meo-bi-quat', 2], ['an-thit-duong-tang-truong-sinh-bat-lao', 2],
+    ['dinh-chieu-2-dieu-thuyen', 3], ['thi-chu-ne-ra', 2],
+    ['liem', 3], ['tha-tim-bang-co-bap', 3], ['ta-da-toi', 3], ['gau-meo-rua-keo-bong', 2], ['toi-co-the-lam-ca-ngay', 1],
     ['dua-ti-lam-gi-cang', 2], ['sat-thu-kem-que', 3],
   ];
-  return { main: [...pieces, ...support.flatMap(([id, n]) => Array<string>(n).fill(id))], extra: ['gigachad', 'tong-tai'] };
+  return { main: [...pieces, ...support.flatMap(([id, n]) => Array<string>(n).fill(id))], extra: [...rankFourSupport] };
 }
 
 export const DECKS: SampleDeck[] = [

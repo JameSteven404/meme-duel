@@ -413,3 +413,31 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Tổng Tài nội bộ | Liêm 2→1, Thả Tim Bằng Cơ Bắp 1→0, Cái Tát Giữa Tiệc Đính Hôn 3→2, Gigachad 2→1 | Trời Lạnh Rồi Cho Nhà Họ Vương Phá Sản Đi 1→2, Lâu Đài Tình Ái, Mang Thai Bỏ Trốn 0→1 mỗi lá | Trả lại một phần nhịp hiến tế của bộ và giảm số bản Xyz hỗ trợ sau khi vượt 60%. |
 
 [Kết quả đối chứng](meta-v2.md#task-24--đối-trọng-cho-vòng-sau)
+
+## Task 24 · Mật độ quái chủ lực và Xyz Wrapped
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Wrapped | WR10 The Specialist | 1750 → 1600 ATK | Hạ sức ép của quái có thể đổi thế đối thủ ngay khi xuống sân. |
+| Wrapped | WR-E1 Grit Collective | 2 → 3 quái Wrapped 4 sao | Cần thêm một quái trên sân trước khi mở Xyz phá quái lớn. |
+| Wrapped | WR-E4 Cosmic Stereo Club | 2 → 3 quái Wrapped 4 sao | Tăng số nguyên liệu cho Xyz có thể trả cả Phép và Bẫy ngửa. |
+| Lật Kèo | N9 Plus Ultra | +2500 → +1500 ATK | Vẫn lật được một giao chiến khi thua LP. Giảm chênh lệch đòn kết thúc. |
+| AI & Công Nghệ | AT1 Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể… | 1500 → 1750 ATK | Cho quái tìm Phép đứng sân đủ lâu để làm nguyên liệu Xyz. |
+| AI & Công Nghệ | AT5 AI Không Thể Thay Thế Những Meme Này | 1300 → 1550 ATK | Cho người chơi thêm một quái 4 sao có thể triển khai khi tay thiếu quái khác. |
+| Naruto | NR9 SASUKEEE! và NR10 NARUTOOO! | 1500 → 1700 ATK mỗi lá | Cặp tìm nhau có thể trụ qua lượt trước khi nhận phần tăng ATK đi cùng. |
+| Liên Minh | LL18 Lee Sin Đá Ngược | 1600 → 1700 ATK | Giảm khoảng cách ATK trước khi có thể tấn công bằng Gank. |
+| One Piece | OP3 Nothing Happened | 1600 → 1800 ATK | Tăng khả năng giữ sân trước khi nhận giảm chỉ số để cứu đồng đội. |
+| One Piece | OP7 Let Sanji Cook | 1600 → 1750 ATK | Tăng lựa chọn mở sân để tập hợp Mũ Rơm. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Wrapped | The Early Adopter, The Specialist, Collector 2→1 mỗi lá | The Adventurer, The Replayer, Alchemist 2→3 mỗi lá | Dồn thêm vị trí cho đường Xyz 3 sao và tái chế bài. |
+| Lật Kèo | Plot twist 3→1, Tới công chuyện 2→1, Plus Ultra 3→2 | Thắng Đời, Aura Farming, Tôi hỏi, Thua Đời 0→1 mỗi lá | Hạ mật độ các lá gọi hoặc tăng ATK lớn khi đang thua LP. |
+| AI & Công Nghệ | Màn Hình Xanh Chết Chóc, Luật Nuôi Con Và Luật AI Đang Vượt Tầm Kiểm Soát 1→0 mỗi lá, Robot Giả Lập Vợ Là Một “Con Ếch” Phát Nổ, Đừng Nhờ ChatGPT Cứu Khỏi Cá Mập 2→1 mỗi lá | Là Một Mô Hình Ngôn Ngữ Lớn, Tôi Không Thể…, AI Không Thể Thay Thế Những Meme Này, Đã Thử Tắt Đi Bật Lại Chưa? 2→3 mỗi lá, Ta Đã Tới 0→1 | Tăng số quái 4 sao và số lần dùng lại hiệu ứng khi triệu hồi. |
+| Chicken Gang | Lửa, Giận Dữ, Hẳn Là Tin 2→1 mỗi lá | Absolute Freaky, Sangtraan Phán Xét Bạn, Gánh Team Valorant 2→3 mỗi lá | Có thêm quái 4 sao cho Xyz sau khi hạ nhịp tạo Token. |
+| Naruto | Tsukuyomi Vô Hạn, Sadness and Sorrow 2→1 mỗi lá | SASUKEEE!, NARUTOOO! 2→3 mỗi lá | Đưa cặp tìm nhau lên tay sớm hơn. |
+| Liên Minh | All Chat Toxic 2→1, Kéo Trượt Rồi, Report Jungle 1→0 mỗi lá | Katarina Mains, Lee Sin Đá Ngược, Ezreal Mains 2→3 mỗi lá | Rút được quái có thể tấn công thường xuyên hơn. |
+| One Piece | Going Merry Về Với Biển, Nami Mắt Beri 2→1 mỗi lá | Tôi Sẽ Trở Thành Vua Hải Tặc!, Cảm Ơn Vì Đã Yêu Thương Em 2→3 mỗi lá | Tăng số quái có thể tranh sân ở lượt đầu và đường tìm quái Mũ Rơm. |
+| Phong Ấn | PoPiPo 3→1, Gấu Mèo Rửa Kẹo Bông 3→2 | Mèo Bị Quát 0→2, Tôi Có Thể Làm Cả Ngày 0→1, Gigachad 1→2 | Tăng số quái 4 sao để giữ sân và tạo đường Xyz trong lúc tìm sáu mảnh. |
+
+[Tỉ lệ thắng các cấu hình](meta-v2.md#task-24--lượt-chỉnh-cặp-xyz-và-quái-chủ-lực)
