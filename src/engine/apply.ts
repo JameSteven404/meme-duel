@@ -21,7 +21,9 @@ export class IllegalActionError extends Error { name = 'IllegalActionError'; }
 /** Clone state, chạy handler theo a.type, rồi checkWin. State gốc không bị sửa. */
 export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: GameState; events: GameEvent[] } {
   if (s0.winner !== null) throw new IllegalActionError('Ván đấu đã kết thúc.');
-  const s = structuredClone(s0);
+  // CardDef là dữ liệu luật chỉ đọc. Kho bài mở rộng không cần sao chép lại ở mỗi nước đi.
+  const { db, ...playState } = s0;
+  const s: GameState = { ...structuredClone(playState), db };
   // Prompt priority được trả lời bằng pass hoặc activate; prompt khác bằng respond.
   const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (a.type === 'pass' || a.type === 'activate');
   if (s.prompt && a.type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
