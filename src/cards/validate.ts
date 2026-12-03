@@ -19,7 +19,7 @@ const EVENTS: Record<GameEventType, 1> = {
   fusionSummoned: 1, ritualSummoned: 1, banished: 1, synchroSummoned: 1, xyzSummoned: 1, usedAsMaterial: 1, detached: 1,
   linkSummoned: 1, pendulumSummoned: 1, contactFusionSummoned: 1, usedAsContactMaterial: 1,
   returnedFromBanish: 1, positionChanged: 1,
-  returnedToDeck: 1,
+  returnedToDeck: 1, movedToExtraFaceUp: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
   setLive: 1,
@@ -28,7 +28,7 @@ const ACTIONS: Record<ActionType, 1> = {
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
   revealHand: 1, addCounter: 1, removeCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
   attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1, placeSpellTrap: 1, banishTemporary: 1, returnBanishedNow: 1, xyzSummon: 1,
-  sortTopCard: 1, putOnTop: 1, clearCounters: 1,
+  sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
   cannotBeTargetedByOpponentTraps: 1,
@@ -243,7 +243,8 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.activation !== undefined && w.activation !== 'card' && w.activation !== 'effect') err(`${p}.when.activation`, 'chỉ nhận card hoặc effect');
-      if (w.direct !== undefined && (w.direct !== true || w.event !== 'battleDamage')) err(`${p}.when.direct`, 'chỉ nhận true cho battleDamage');
+      if (w.direct !== undefined && (w.direct !== true || (w.event !== 'attackDeclared' && w.event !== 'battleDamage')))
+        err(`${p}.when.direct`, 'chỉ nhận true cho attackDeclared hoặc battleDamage');
       if (w.battleOpponent !== undefined) checkFilter(w.battleOpponent, `${p}.when.battleOpponent`, err);
       if (w.counter !== undefined && (w.event !== 'counterPlaced' || !isCounter(w.counter))) err(`${p}.when.counter`, 'cần tên counter cho counterPlaced');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
@@ -325,6 +326,8 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
     if (x.type === 'coinFlip' && x.count === 0) err(`${q}.count`, 'phải tung ít nhất một đồng xu');
     if (x.topFilter !== undefined || x.type === 'sortTopCard') checkFilter(x.topFilter, `${q}.topFilter`, err);
+    if (x.revealAndShuffle !== undefined && (x.type !== 'putOnTop' || x.revealAndShuffle !== true))
+      err(`${q}.revealAndShuffle`, 'chỉ nhận true cho putOnTop');
     for (const key of ['topMatch', 'topMiss'] as const) {
       if (x[key] !== undefined && (x.type !== 'sortTopCard'
         || !['hand', 'gy', 'bottom', 'keep', 'millAndDraw', 'keepAndDraw'].includes(String(x[key]))))

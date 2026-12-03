@@ -183,8 +183,24 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'putOnTop':
+      if (a.revealAndShuffle) {
+        for (const u of targets) s.log.push(`${who(s.cards[u].owner)} cho xem ${defOf(s, u).name}.`);
+        for (const owner of new Set(targets.map(u => s.cards[u].owner))) shuffleDeck(s, owner);
+      }
       for (const u of targets) events.push(...moveCard(s, u, 'deck'));
       break;
+    case 'placeFaceUpExtra': {
+      const shuffles = new Set<PlayerId>();
+      for (const u of targets) {
+        const { owner, zone } = s.cards[u];
+        if (s.cards[u].token || !defOf(s, u).pendulum || (zone !== 'hand' && zone !== 'deck')) continue;
+        events.push(...moveCard(s, u, 'extra', { faceUp: true }));
+        events.push({ type: 'movedToExtraFaceUp', player: owner, card: u, from: zone });
+        if (zone === 'deck') shuffles.add(owner);
+      }
+      for (const owner of shuffles) shuffleDeck(s, owner);
+      break;
+    }
     case 'discard': {
       const players = sides(ctx, a.side, 'self');
       const discards = s.resolving?.pick?.discards;
@@ -378,6 +394,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           c.faceUp = true;
           events.push({ type: 'flipped', player: c.controller, card: u, from: 'mmz' });
         }
+      }
+      break;
+    case 'flipUp':
+      for (const u of onField) {
+        const c = s.cards[u];
+        if (c.faceUp || (c.zone !== 'mmz' && c.zone !== 'emz')) continue;
+        c.faceUp = true;
+        events.push({ type: 'flipped', player: c.controller, card: u, from: c.zone });
       }
       break;
     case 'grantStatic':

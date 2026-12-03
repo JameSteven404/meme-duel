@@ -139,7 +139,7 @@ export function moveCard(
     const arr = s.players[c.owner][to];
     if (to === 'deck') arr.splice(opts.index ?? 0, 0, uid); // deck[0] là đỉnh bộ
     else arr.push(uid);
-    c.faceUp = to === 'extra' ? pendulumUp : opts.faceUp ?? to !== 'deck';
+    c.faceUp = to === 'extra' ? pendulumUp || (!!def.pendulum && opts.faceUp === true) : opts.faceUp ?? to !== 'deck';
     if (to !== 'gy' && to !== 'banished') c.properlySummoned = false; // về Extra Deck, tay hoặc bộ bài
   }
   if (from !== to) c.moveSeq++;

@@ -111,7 +111,7 @@ export type GameEventType =
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
   | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
-  | 'returnedToDeck';
+  | 'returnedToDeck' | 'movedToExtraFaceUp';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -121,7 +121,7 @@ export interface EventPattern {
   card?: 'self' | Filter;
   source?: Filter;
   activation?: 'card' | 'effect';
-  /** battleDamage: chỉ sát thương do đánh trực tiếp. */
+  /** attackDeclared, battleDamage: chỉ đòn đánh trực tiếp hoặc sát thương do đòn đó. */
   direct?: true;
   /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
   battleOpponent?: Filter;
@@ -217,7 +217,7 @@ export type ActionType =
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon' | 'xyzSummon' | 'setLive'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
-  | 'sortTopCard' | 'putOnTop' | 'clearCounters'
+  | 'sortTopCard' | 'putOnTop' | 'clearCounters' | 'flipUp' | 'placeFaceUpExtra'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -238,6 +238,8 @@ export type ActionDef = {
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true };
   topFilter?: Filter;
   topMatch?: TopCardResult;
+  /** putOnTop: công khai lá đã chọn, xáo bộ, rồi đặt lá đó lên đỉnh. */
+  revealAndShuffle?: true;
   topMiss?: TopCardResult;
   /** setLive: bật/tắt live. Khi tắt, có thể cấm bật thêm quái trong lượt này. */
   live?: boolean;
