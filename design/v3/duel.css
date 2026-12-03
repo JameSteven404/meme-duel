@@ -355,7 +355,7 @@
 .player--rival .player-crest i { clip-path: polygon(0 6%, 100% 6%, 70% 39%, 97% 59%, 49% 100%, 18% 55%, 40% 42%); }
 .player--rival .player-crest::after { inset: 37% 43%; transform: rotate(26deg); }
 .life-track { height: 2px; margin-top: 5px; background: #625a545b; }
-.life-track i { display: block; height: 100%; background: var(--side); transform: scaleX(var(--remaining)); transform-origin: left center; transition: transform 200ms var(--ease-out); }
+.life-track i { display: block; height: 100%; background: var(--side); transform: scaleX(var(--remaining)); transform-origin: left center; }
 .player--rival .life-track i { transform-origin: right center; }
 
 .duel-console { grid-area: controls; z-index: 3; display: grid; align-content: center; gap: 16px; padding-left: 6px; }
@@ -407,20 +407,6 @@
 .phase-wheel button[data-phase='4'] { left: 18%; top: 69%; }
 .phase-wheel button[data-phase='5'] { left: 18%; top: 31%; }
 .duel-console .ritual-button { font-size: .86rem; padding-inline: 8px; }
-.duel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.duel-actions h2, .duel-actions [data-action='summon'], .chain-trigger { grid-column: 1 / -1; }
-.duel-actions h2 { margin: 0 0 4px; }
-.duel-actions .ritual-button { border-color: #917751a0; }
-.text-button {
-  min-height: 44px;
-  padding: 4px;
-  background: #0b131a73;
-  border: 1px solid #79654470;
-  font-size: .68rem;
-  font-weight: 650;
-  color: var(--faint);
-}
-.text-button:hover { color: var(--gold); border-color: var(--gold); }
 .duel-console button[aria-disabled='true'] { opacity: .52; cursor: default; }
 .duel-status {
   border-left: 2px solid #a38559;
@@ -431,7 +417,7 @@
   font-size: .78rem;
   overflow-wrap: anywhere;
 }
-.chain-trigger span, .chain-number, .fx-chain {
+.chain-number {
   display: grid;
   place-items: center;
   width: 1.7em;
@@ -498,33 +484,6 @@
 .scenery i:nth-child(7) { top: 52%; left: 94%; animation-delay: -5s; }
 .scenery i:nth-child(8) { top: 82%; left: 88%; animation-delay: -7s; }
 @keyframes dust { from { transform: translateY(14px); opacity: .12; } to { transform: translate(8px, -24px); opacity: .95; } }
-
-.effects-layer { z-index: 6; overflow: clip; contain: layout paint; }
-.fx { position: absolute; pointer-events: none; }
-.fx-burst canvas { display: block; height: auto; }
-.fx-card .mc { box-shadow: 0 0 10px #fbe3a9b0; }
-.fx-slash {
-  height: clamp(9px, 2vw, 28px);
-  border-radius: 70% 10%;
-  transform-origin: left center;
-  background: linear-gradient(0deg, #fff9d300, #feeab1 38%, #fff 54%, #ffce79 63%, #fff1b700),
-    linear-gradient(90deg, #dba55400, #f9d381c2 40%, #fff9e6);
-  box-shadow: 0 0 24px #ffdc84;
-}
-.fx-damage {
-  color: #ffd1b5;
-  font-weight: 800;
-  font-size: clamp(1.75rem, 5.2vw, 5rem);
-  text-shadow: 0 2px 0 #4b181b, 0 0 17px #d85145, 0 4px 16px #13050c;
-}
-.fx-ash {
-  width: 21px;
-  height: 21px;
-  border-radius: 50%;
-  background: #d2f1fa;
-  box-shadow: 0 0 22px 7px #c1e9f2, 0 0 44px #71c6e3;
-}
-.fx-chain { font-size: clamp(1.4rem, 4vw, 3.2rem); }
 
 @media (max-width: 940px), (max-height: 680px) {
   .duel-layout { grid-template-areas: 'scene controls'; grid-template-columns: minmax(0, 1fr) var(--console-width); }
@@ -613,9 +572,7 @@
   }
   .phase-center { position: static; grid-column: 1 / -1; grid-auto-flow: column; gap: 4px; justify-content: center; align-items: center; margin: 4px 0; }
   .phase-wheel button { position: static; translate: none; width: 100%; height: 27px; border-radius: 3px; }
-  .duel-actions { gap: 3px; }
-  .duel-console .ritual-button, .text-button { min-height: 30px; padding: 3px 4px; white-space: nowrap; font-size: .72rem; }
-  .duel-actions h2 { margin-bottom: 0; }
+  .duel-console .ritual-button { min-height: 30px; padding: 3px 4px; white-space: nowrap; font-size: .72rem; }
   .duel-status { min-height: 0; font-size: .69rem; }
   .chain-dialog { padding-block: 8px 13px; }
   .chain-dialog form .ritual-button { min-height: 32px; padding-block: 3px; }
@@ -626,5 +583,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scenery i { animation: none; }
-  .hand-card, .life-track i { transition: none; }
+  .hand-card { transition: none; }
 }

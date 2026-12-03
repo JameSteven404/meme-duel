@@ -1,40 +1,48 @@
 import type { CardView } from '../../src/ui/card';
+import { MotionRun } from '../../src/ui/fx/motion';
+import type { SummonSigil } from '../../src/ui/fx/sigils';
 import { cardDetails, face, openCard } from './cards';
-import { duelEffects } from './duel-fx';
-import { createSound } from './sound';
-import { attackTarget, attacker, buildTable, chainOne, chainTwo, destroyTarget, element, summonCard } from './table';
+import { demoGroups, scaleCards, sixSeven, stanceCard, summonDemos, type DemoId } from './duel-demo';
+import * as fx from './duel-fx';
+import { createSound, type Cue } from './sound';
+import { attackTarget, attacker, buildTable, chainOne, chainTwo, destroyTarget, element, startingHand, summonCard } from './table';
 
 const stage = element('#stage');
+const layer = element('#effects');
 const cardDialog = element<HTMLDialogElement>('#card-dialog');
 const chainDialog = element<HTMLDialogElement>('#chain-dialog');
+const motionDialog = element<HTMLDialogElement>('#motion-dialog');
+const opener = element<HTMLButtonElement>('[data-action=motion]');
+const chainButton = element<HTMLButtonElement>('[data-action=chain]');
+const resetButton = element<HTMLButtonElement>('[data-action=reset]');
+const skipButton = element<HTMLButtonElement>('#skip-motion');
 const reading = element('#reading');
 const status = element('#duel-status');
-const phaseReadout = element('#scene-phase');
-const rivalHP = element('#rival-life');
+const result = element('#motion-result');
+const yourPlayer = element('#your-player');
 const rival = element('#rival-player');
-const player = element('#your-player');
-const playSound = createSound(element<HTMLButtonElement>('#sound'));
-const effects = duelEffects(element('#effects'));
+const yourHP = element('#your-life');
+const rivalHP = element('#rival-life');
+const sound = createSound(element<HTMLButtonElement>('#sound'));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const smallScreen = matchMedia('(max-width: 940px), (max-height: 680px)');
 
 const phases = ['Rút', 'Chờ', 'Chính 1', 'Chiến', 'Chính 2', 'Kết'];
 const phaseButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-phase]')];
-const actions = [...document.querySelectorAll<HTMLButtonElement>('[data-action]')];
 const endTurn = element<HTMLButtonElement>('#end-turn');
 const resolve = element<HTMLButtonElement>('#resolve');
-const initialLP = 7400;
+const maxLP = 8000;
+type Side = 'you' | 'rival';
+const players = { you: { hud: yourPlayer, hp: yourHP }, rival: { hud: rival, hp: rivalHP } };
 
 let selected: CardView | undefined;
 let choice: CardView | undefined;
 let turn = 5;
 let phase = 2;
 let active = true;
-let life = initialLP;
-let summoned = false;
-let attacked = false;
-let destroyed = false;
-let resolved = false;
-let busy = false;
+let life = { you: 6100, rival: 7400 };
+let chainReady = true;
+let current: MotionRun | undefined;
 
 function inspect(card: CardView, open: boolean): void {
   if (card !== selected) {
@@ -50,173 +58,458 @@ function inspect(card: CardView, open: boolean): void {
 
 function highlight(): void {
   stage.querySelectorAll<HTMLElement>('[data-card-id]').forEach(button => {
-    const current = button.dataset.cardId === choice?.id;
-    button.classList.toggle('is-chosen', current);
-    button.setAttribute('aria-pressed', String(current));
+    const chosen = button.dataset.cardId === choice?.id;
+    button.classList.toggle('is-chosen', chosen);
+    button.setAttribute('aria-pressed', String(chosen));
   });
 }
 
-const table = buildTable(inspect);
+function focusCard(card: CardView): void {
+  choice = card;
+  inspect(card, false);
+  highlight();
+}
+
+const table = buildTable((card, open) => { if (!current) inspect(card, open); });
+const seal = element('.arena-seal', stage);
+const fieldFace = (zone: string) => element('.field-art .mc', table.getZone(zone));
 
 function displayPhase(): void {
   const turnName = 'Lượt ' + turn;
-  const name = phases[phase]!;
+  const name = phases[phase];
   element('#phase-turn').textContent = turnName;
   element('#active-phase').textContent = name;
-  phaseReadout.textContent = turnName + ' · ' + name;
+  element('#scene-phase').textContent = turnName + ' · ' + name;
   phaseButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === phase)));
-  player.classList.toggle('is-active', active);
+  yourPlayer.classList.toggle('is-active', active);
   rival.classList.toggle('is-active', !active);
 }
 
 function displayLife(): void {
-  rivalHP.textContent = String(life);
-  element('.life-track', rival).style.setProperty('--remaining', String(life / 8000));
+  for (const side of ['you', 'rival'] as const) {
+    const { hud, hp } = players[side];
+    hp.textContent = String(life[side]);
+    element('.life-track', hud).style.setProperty('--remaining', String(life[side] / maxLP));
+  }
 }
 
 function displayActions(): void {
-  const unavailable: Record<string, boolean> = { summon: summoned, attack: attacked, destroy: destroyed, chain: resolved };
-  for (const button of [...actions, ...phaseButtons, endTurn, resolve]) {
-    button.setAttribute('aria-disabled', String(busy || !!unavailable[button.dataset.action ?? '']));
+  for (const button of [opener, chainButton, resetButton, ...phaseButtons, endTurn, resolve]) {
+    const needsChain = button === chainButton || button === resolve;
+    const needsDuel = button !== opener && button !== resetButton;
+    button.setAttribute('aria-disabled', String(!!current || (needsDuel && !result.hidden) || (needsChain && !chainReady)));
   }
 }
 
 function resetTable(): void {
   turn = 5;
   phase = 2;
-  life = initialLP;
+  life = { you: 6100, rival: 7400 };
   active = true;
-  summoned = attacked = destroyed = resolved = false;
+  chainReady = true;
+  result.hidden = true;
   table.reset();
   displayPhase();
   displayLife();
   displayActions();
-  inspect(summonCard, false);
-  choice = summonCard;
-  highlight();
+  focusCard(summonCard);
   status.textContent = 'Lượt của bạn. Chọn một lá để đọc hiệu ứng.';
 }
 
-function phaseChange(index: number, message: string): void {
-  phase = index;
-  displayPhase();
-  playSound('phase');
-  status.textContent = message;
+function cue(run: MotionRun, name: Cue): void {
+  if (!run.instant) sound.play(name);
 }
 
-async function action(callback: () => Promise<void>): Promise<void> {
-  if (busy) return;
-  busy = true;
+function skipMotion(): void {
+  current?.skip();
+  if (current) sound.stop();
+}
+
+async function action(play: (run: MotionRun) => Promise<void>, origin: HTMLElement, sample = false): Promise<void> {
+  if (current) return;
+  const run = new MotionRun(layer, reduced.matches || document.hidden);
+  current = run;
   displayActions();
+  if (!run.instant) {
+    skipButton.hidden = false;
+    stage.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    skipButton.focus({ preventScroll: true });
+  }
   try {
-    await callback();
+    if (sample) resetTable();
+    await play(run);
+  } catch (error) {
+    console.error(error);
+    resetTable();
+    status.textContent = 'Cảnh mẫu gặp lỗi. Sân đã được đặt lại.';
   } finally {
-    busy = false;
+    const focused = document.activeElement === skipButton;
+    run.dispose();
+    skipButton.hidden = true;
+    current = undefined;
     displayActions();
+    if (focused) origin.focus({ preventScroll: true });
   }
 }
 
-async function summon(): Promise<void> {
-  phaseChange(2, 'Đang triệu hồi thường ' + summonCard.name + '.');
+function changePhase(run: MotionRun, index: number): Promise<void> {
+  phase = index;
+  displayPhase();
+  status.textContent = 'Pha ' + phases[index] + ' · ' + (active ? 'lượt của bạn.' : 'lượt đối thủ.');
+  cue(run, 'phase');
+  return fx.banner(run, run.point(seal), 'Pha ' + phases[index], 'phase', active);
+}
+
+function changeTurn(run: MotionRun): Promise<void> {
+  turn++;
+  active = !active;
+  phase = 0;
+  displayPhase();
+  const label = active ? 'Lượt của bạn' : 'Lượt đối thủ';
+  status.textContent = 'Lượt ' + turn + ' · ' + label + ' · Pha Rút.';
+  cue(run, 'turn');
+  return fx.banner(run, run.point(seal), 'Lượt ' + turn + ' · ' + label, 'turn', active);
+}
+
+function pilePose(run: MotionRun, zone: string, width: number): fx.Pose {
+  return { ...run.point(table.getZone(zone)), width };
+}
+
+function displayHand(run: MotionRun, cards: readonly CardView[]) {
+  const positions = new Map([...stage.querySelectorAll<HTMLElement>('.hand-card')].map(button =>
+    [button.dataset.cardId, run.point(button)]));
+  const buttons = table.displayHand(cards);
+  const shifts = buttons.flatMap(button => {
+    const previous = positions.get(button.dataset.cardId);
+    if (!previous || run.instant) return [];
+    const at = run.point(button);
+    return run.play(button, [
+      { translate: (previous.x - at.x) + 'px ' + (previous.y - at.y) + 'px' },
+      { translate: '0 0' },
+    ], 'enter');
+  });
+  return { buttons, settled: Promise.all(shifts) };
+}
+
+async function draw(run: MotionRun): Promise<void> {
+  const hand = displayHand(run, [...startingHand, sixSeven]);
+  const next = hand.buttons.at(-1)!;
+  const to = fx.pose(run, element('.mc', next), Number.parseFloat(next.style.getPropertyValue('--tilt')));
+  run.conceal(next);
+  table.addToPile('you-deck', -1);
+  cue(run, 'draw');
+  await fx.transfer(run, 'draw', sixSeven, pilePose(run, 'you-deck', to.width * .52), to);
+  run.show(next);
+  focusCard(sixSeven);
+  status.textContent = 'Đã rút ' + sixSeven.name + '. Bộ còn 29 lá.';
+  await Promise.all([hand.settled, fx.landed(run, to, 'draw')]);
+}
+
+async function fromHand(run: MotionRun, faceDown: boolean): Promise<void> {
   const source = element('.hand-card.is-ready .mc', stage);
-  const target = table.getZone('you-monster-1');
-  playSound('summon');
-  await effects.summon(source, target, () => {
-    table.place('you-monster-1', { card: summonCard });
-    target.classList.remove('is-summon-zone');
-    table.displayHand(true);
-    summoned = true;
-    choice = summonCard;
-    inspect(summonCard, false);
-    highlight();
+  const from = fx.pose(run, source, Number.parseFloat(source.parentElement!.style.getPropertyValue('--tilt')));
+  const zone = 'you-monster-1';
+  const target = table.place(zone, { card: summonCard, faceDown, defense: faceDown })!;
+  const to = fx.pose(run, fieldFace(zone), faceDown ? -90 : 0);
+  run.conceal(source.parentElement!);
+  run.conceal(target);
+  const kind = faceDown ? 'set' : 'summon';
+  cue(run, kind);
+  await fx.transfer(run, kind, summonCard, from, to);
+  const hand = displayHand(run, startingHand.filter(card => card !== summonCard));
+  table.getZone(zone).classList.remove('is-summon-zone');
+  run.show(target);
+  if (!faceDown) focusCard(summonCard);
+  status.textContent = faceDown ? 'Một quái được đặt úp ở ô Quái 1.' : summonCard.name + ' đã vào ô Quái 1.';
+  await Promise.all([hand.settled, fx.landed(run, to, kind)]);
+}
+
+async function reveal(run: MotionRun): Promise<void> {
+  const zone = 'you-monster-1';
+  table.getZone(zone).classList.remove('is-summon-zone');
+  table.displayHand(startingHand.filter(card => card !== summonCard));
+  table.place(zone, { card: summonCard, faceDown: true, defense: true });
+  const from = fx.pose(run, fieldFace(zone), -90);
+  const target = table.place(zone, { card: summonCard })!;
+  const to = fx.pose(run, fieldFace(zone));
+  run.conceal(target);
+  cue(run, 'flip');
+  await fx.flip(run, summonCard, from, to);
+  run.show(target);
+  focusCard(summonCard);
+  status.textContent = summonCard.name + ' đã lật ngửa ở thế tấn công.';
+}
+
+async function special(run: MotionRun): Promise<void> {
+  const zone = 'you-monster-2';
+  const target = table.place(zone, { card: destroyTarget })!;
+  const to = fx.pose(run, fieldFace(zone));
+  run.conceal(target);
+  table.addToPile('you-grave', -1);
+  cue(run, 'special');
+  await fx.transfer(run, 'special', destroyTarget, pilePose(run, 'you-grave', to.width * .6), to);
+  run.show(target);
+  focusCard(destroyTarget);
+  status.textContent = destroyTarget.name + ' trở lại sân từ Mộ.';
+  await fx.landed(run, to, 'special');
+}
+
+async function extra(run: MotionRun, kind: SummonSigil, name: string): Promise<void> {
+  const { inputs, outputs } = summonDemos[kind];
+  const scaleZones = ['you-spell-1', 'you-spell-5'];
+  const scales = kind === 'pendulum' ? scaleCards.map((card, index) => {
+    const zone = scaleZones[index];
+    const value = card.pendulumScale!;
+    table.place(zone, { card, scale: value });
+    return { from: run.point(table.getZone(zone)), value };
+  }) : [];
+  if (kind === 'pendulum') table.displayHand(startingHand.filter(card => card !== summonCard && card.id !== scaleCards[0].id));
+  const used = inputs.map(({ zone, card }) => ({ card, zone, holder: table.place(zone, { card })! }));
+  const placed = outputs.map(({ card, zone, materials }) => {
+    const holder = table.place(zone, { card, materials })!;
+    table.getZone(zone).classList.remove('is-summon-zone');
+    return { card, zone, holder };
   });
-  status.textContent = summonCard.name + ' đã vào ô Quái 1.';
+  const props = used.map(({ card, zone }) => ({ card, from: fx.pose(run, fieldFace(zone)) }));
+  const arrivals = placed.map(({ card, zone, holder }) => ({ card, holder, to: fx.pose(run, fieldFace(zone)) }));
+  for (const { holder } of [...used, ...placed]) run.conceal(holder);
+  cue(run, kind);
+  await fx.sigilSummon(run, kind, name, run.point(seal), props, arrivals, scales);
+  for (const { zone } of inputs) table.place(zone);
+  if (kind === 'fusion' || kind === 'synchro' || kind === 'xyz' || kind === 'link') table.addToPile('you-stash', -1);
+  if (kind !== 'xyz' && inputs.length) table.addToPile('you-grave', inputs.length);
+  for (const { holder } of arrivals) run.show(holder);
+  focusCard(arrivals[0].card);
+  cue(run, 'summon');
+  status.textContent = name + ' · ' + arrivals.map(({ card }) => card.name).join(' và ') + ' đã vào sân.';
+  await Promise.all(arrivals.map(({ to }) => fx.landed(run, to, kind)));
 }
 
-async function attack(): Promise<void> {
-  const source = element('.field-art', table.getZone('extra-left'));
-  const target = table.getZone('rival-monster-2');
-  const damage = attacker.atk! - attackTarget.atk!;
-  phaseChange(3, attacker.name + ' tấn công ' + attackTarget.name + '.');
-  playSound('attack');
-  await effects.attack(source, target, damage, () => {
-    life -= damage;
-    displayLife();
-    playSound('hit');
-  });
-  await removeRival('rival-monster-2');
-  attacked = true;
-  status.textContent = 'Đối thủ mất ' + damage + ' LP. ' + attackTarget.name + ' vào Mộ.';
+async function activation(run: MotionRun, spell: boolean): Promise<void> {
+  for (const link of links) table.place(link.zone, { card: link.card });
+  chainReady = false;
+  const zone = spell ? 'rival-spell-4' : 'you-spell-2';
+  const card = spell ? chainOne : chainTwo;
+  const masked = table.place(zone, { card, faceDown: !spell })!;
+  const from = fx.pose(run, fieldFace(zone));
+  const shown = spell ? masked : table.place(zone, { card })!;
+  const at = fx.pose(run, fieldFace(zone));
+  run.conceal(shown);
+  if (!spell) {
+    cue(run, 'flip');
+    await fx.flip(run, card, from, at, 'opponent');
+  }
+  cue(run, spell ? 'spell' : 'trap');
+  await fx.activate(run, card, at);
+  run.show(shown);
+  focusCard(card);
+  status.textContent = (spell ? 'Đã kích hoạt Phép ' : 'Đã kích hoạt Bẫy ') + card.name + '.';
 }
 
-async function removeRival(id: string): Promise<void> {
-  playSound('destroy');
-  await effects.destroy(table.getZone(id), table.getZone('rival-grave'), () => table.place(id));
-  table.addToPile('rival-grave');
+const links = [
+  { zone: 'rival-spell-4', card: chainOne, grave: 'rival-grave', number: 1 },
+  { zone: 'you-spell-2', card: chainTwo, grave: 'you-grave', number: 2 },
+] as const;
+
+async function buildChain(run: MotionRun): Promise<void> {
+  for (const { zone, card } of links) table.place(zone, { card });
+  for (const { zone, card, number } of links) {
+    const previous = number === 2 ? run.point(table.getZone(links[0].zone)) : undefined;
+    status.textContent = 'Xếp mắt ' + number + ' · ' + card.name + '.';
+    cue(run, 'chain');
+    await fx.chainMark(run, run.point(table.getZone(zone)), number, false, previous);
+    table.place(zone, { card, chain: number });
+  }
+  highlight();
+  status.textContent = 'Chuỗi đã xếp hai mắt. Mắt 2 sẽ giải trước mắt 1.';
 }
 
-async function destroy(): Promise<void> {
-  status.textContent = 'Đang phá ' + destroyTarget.name + '.';
-  await removeRival('rival-monster-4');
-  destroyed = true;
-  status.textContent = destroyTarget.name + ' đã vào Mộ của đối thủ.';
-}
-
-async function resolveChain(): Promise<void> {
-  chainDialog.close();
-  playSound('chain');
-  status.textContent = 'Mắt 2 · ' + chainTwo.name + ' vô hiệu Phép đối thủ.';
-  await effects.chain(table.getZone('you-spell-2'), 2);
-  table.place('you-spell-2');
-  table.addToPile('you-grave');
-  playSound('chain');
-  status.textContent = 'Mắt 1 · ' + chainOne.name + ' bị vô hiệu.';
-  await effects.chain(table.getZone('rival-spell-4'), 1);
-  table.place('rival-spell-4');
-  table.addToPile('rival-grave');
-  resolved = true;
-  status.textContent = 'Chuỗi 2 → 1 đã giải quyết. Cả hai lá vào Mộ.';
+async function resolveChain(run: MotionRun): Promise<void> {
+  for (const { zone, grave, number, card } of [...links].reverse()) {
+    run.conceal(element('.chain-number', table.getZone(zone)));
+    status.textContent = 'Giải mắt ' + number + ' · ' + card.name + '.';
+    cue(run, 'release');
+    await fx.chainMark(run, run.point(table.getZone(zone)), number, true);
+    table.place(zone);
+    table.addToPile(grave);
+  }
+  chainReady = false;
+  status.textContent = 'Chuỗi giải theo thứ tự 2 → 1. Phép bị vô hiệu, cả hai lá vào Mộ.';
 }
 
 function showChain(): void {
-  const links = [chainOne, chainTwo].map((card, i) => {
+  element('#chain-cards').replaceChildren(...links.map(({ card, number }) => {
     const item = document.createElement('li');
     const badge = document.createElement('span');
     badge.className = 'chain-number';
-    badge.textContent = String(i + 1);
+    badge.textContent = String(number);
     badge.setAttribute('aria-hidden', 'true');
     const title = document.createElement('strong');
     title.textContent = card.name;
     const detail = document.createElement('span');
-    detail.textContent = i === 0 ? 'Đối thủ kích hoạt Phép' : 'Bạn đáp bằng Bẫy phản công';
+    detail.textContent = number === 1 ? 'Đối thủ kích hoạt Phép' : 'Bạn đáp bằng Bẫy phản công';
     item.append(face(card), badge, title, detail);
     return item;
-  });
-  element('#chain-cards').replaceChildren(...links);
+  }));
   chainDialog.showModal();
 }
 
-const demos: Record<string, () => void> = {
-  summon: () => { void action(summon); },
-  attack: () => { void action(attack); },
-  destroy: () => { void action(destroy); },
-  chain: showChain,
-  reset: resetTable,
+async function lp(run: MotionRun, side: Side, delta: number): Promise<void> {
+  const { hud, hp } = players[side];
+  const center = run.point(hud);
+  const gap = hud.getBoundingClientRect().height / 2 + run.length('space-16');
+  const at = { ...center, y: center.y + (side === 'you' ? -gap : gap) };
+  const from = life[side];
+  const to = Math.max(0, from + delta);
+  const track = element('.life-track i', hud);
+  cue(run, delta > 0 ? 'gain' : 'loss');
+  await Promise.all([
+    fx.lifeChange(run, at, to - from, hp, from, to),
+    run.play(track, [{ transform: 'scaleX(' + from / maxLP + ')' }, { transform: 'scaleX(' + to / maxLP + ')' }],
+      { time: 'event', ease: 'linear' }),
+  ]);
+  life[side] = to;
+  displayLife();
+  status.textContent = (side === 'you' ? 'Bạn ' : 'Đối thủ ') + (delta > 0 ? 'hồi ' : 'mất ') +
+    Math.abs(delta) + ' LP. Còn ' + to + ' LP.';
+}
+
+const attackZone = 'rival-monster-2';
+const damage = attacker.atk! - attackTarget.atk!;
+async function hit(run: MotionRun): Promise<void> {
+  const card = fieldFace(attackZone);
+  const to = fx.pose(run, card);
+  run.conceal(card);
+  cue(run, 'hit');
+  const beats = [fx.impact(run, attackTarget, to, damage), lp(run, 'rival', -damage)];
+  run.mark('impact');
+  await Promise.all(beats);
+  run.show(card);
+}
+
+async function attack(run: MotionRun): Promise<void> {
+  const card = fieldFace('extra-left');
+  const from = fx.pose(run, card);
+  const to = run.point(fieldFace(attackZone));
+  phase = 3;
+  displayPhase();
+  status.textContent = attacker.name + ' tấn công ' + attackTarget.name + '.';
+  run.conceal(card);
+  cue(run, 'attack');
+  await fx.lunge(run, attacker, from, to);
+  run.show(card);
+  await hit(run);
+  await remove(run, attackZone, attackTarget, 'rival-grave', 'destroy');
+  status.textContent = 'Đối thủ mất ' + damage + ' LP. ' + attackTarget.name + ' vào Mộ.';
+}
+
+async function remove(
+  run: MotionRun, zone: string, card: CardView, pile: string, kind: 'destroy' | 'grave' | 'banish', angle = 0,
+): Promise<void> {
+  const source = fieldFace(zone);
+  let from = fx.pose(run, source, angle);
+  const bury = kind === 'banish' ? 'banish' : 'grave';
+  const to = pilePose(run, pile, from.width * .35);
+  table.place(zone);
+  if (kind === 'destroy') {
+    cue(run, 'destroy');
+    await fx.shatter(run, card, from);
+    from = { ...from, width: from.width * .31, angle: 45 };
+  }
+  cue(run, bury);
+  await fx.transfer(run, bury, card, from, to);
+  table.addToPile(pile);
+  status.textContent = card.name + (kind === 'banish' ? ' đã vào vùng Loại bỏ.' : ' đã vào Mộ.');
+  await fx.landed(run, to, bury, from.width * 2);
+}
+
+async function turnCard(run: MotionRun): Promise<void> {
+  const zone = 'you-monster-3';
+  const from = fx.pose(run, fieldFace(zone));
+  const holder = table.place(zone, { card: stanceCard, defense: true })!;
+  const to = fx.pose(run, fieldFace(zone), -90);
+  run.conceal(holder);
+  cue(run, 'position');
+  await fx.pivot(run, stanceCard, from, to);
+  run.show(holder);
+  focusCard(stanceCard);
+  status.textContent = stanceCard.name + ' chuyển sang thế phòng thủ.';
+}
+
+async function endDuel(run: MotionRun, won: boolean): Promise<void> {
+  life[won ? 'rival' : 'you'] = 0;
+  displayLife();
+  const title = won ? 'Bạn thắng' : 'Bạn thua';
+  const detail = won ? 'Đối thủ còn 0 LP.' : 'Bạn còn 0 LP.';
+  result.dataset.result = won ? 'win' : 'lose';
+  element('#result-title').textContent = title;
+  element('#result-detail').textContent = detail;
+  cue(run, won ? 'win' : 'lose');
+  await fx.finish(run, result, won);
+  status.textContent = title + '. ' + detail;
+}
+
+const demos: Record<DemoId, (run: MotionRun) => Promise<void>> = {
+  draw, summon: run => fromHand(run, false), set: run => fromHand(run, true), flip: reveal, position: turnCard,
+  grave: run => remove(run, 'you-monster-3', stanceCard, 'you-grave', 'grave'),
+  banish: run => remove(run, 'you-monster-3', stanceCard, 'you-banished', 'banish'),
+  special, fusion: run => extra(run, 'fusion', 'Dung hợp'), ritual: run => extra(run, 'ritual', 'Nghi lễ'),
+  synchro: run => extra(run, 'synchro', 'Synchro'), xyz: run => extra(run, 'xyz', 'Xyz'),
+  pendulum: run => extra(run, 'pendulum', 'Pendulum'), link: run => extra(run, 'link', 'Link'),
+  spell: run => activation(run, true), trap: run => activation(run, false),
+  'chain-add': buildChain, 'chain-resolve': resolveChain,
+  attack, impact: hit, destroy: run => remove(run, 'rival-monster-4', destroyTarget, 'rival-grave', 'destroy', -90),
+  'lp-loss': run => lp(run, 'rival', -500), 'lp-gain': run => lp(run, 'you', 800),
+  phase: run => changePhase(run, 3), turn: changeTurn, win: run => endDuel(run, true), lose: run => endDuel(run, false),
 };
 
-for (const button of actions) button.addEventListener('click', () => {
-  if (button.getAttribute('aria-disabled') !== 'true') demos[button.dataset.action ?? '']?.();
+for (const [name, examples] of Object.entries(demoGroups)) {
+  const section = document.createElement('section');
+  section.className = 'motion-demo-group';
+  const heading = document.createElement('h3');
+  heading.textContent = name;
+  const grid = document.createElement('div');
+  grid.className = 'motion-demo-grid';
+  for (const [id, label] of Object.entries(examples)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'motion-button';
+    button.dataset.demo = id;
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      motionDialog.close();
+      void action(demos[id as DemoId], opener, true);
+    });
+    grid.append(button);
+  }
+  section.append(heading, grid);
+  element('#motion-demos').append(section);
+}
+
+function bindAction(button: HTMLButtonElement, run: () => void): void {
+  button.addEventListener('click', () => { if (button.getAttribute('aria-disabled') !== 'true') run(); });
+}
+
+bindAction(opener, () => motionDialog.showModal());
+bindAction(chainButton, showChain);
+bindAction(resetButton, resetTable);
+phaseButtons.forEach((button, index) => bindAction(button, () => void action(run => changePhase(run, index), button)));
+bindAction(endTurn, () => void action(changeTurn, endTurn));
+resolve.addEventListener('click', () => {
+  if (current || !chainReady) return;
+  chainDialog.close();
+  void action(resolveChain, chainButton);
 });
-phaseButtons.forEach((button, index) => button.addEventListener('click', () => {
-  if (!busy) phaseChange(index, 'Pha ' + phases[index] + ' · ' + (active ? 'lượt của bạn.' : 'lượt đối thủ.'));
-}));
-endTurn.addEventListener('click', () => {
-  if (busy) return;
-  turn++;
-  active = !active;
-  phaseChange(0, 'Bắt đầu lượt ' + turn + (active ? ' của bạn.' : ' của đối thủ.'));
+skipButton.addEventListener('click', skipMotion);
+window.addEventListener('resize', skipMotion);
+document.addEventListener('visibilitychange', () => { if (document.hidden) skipMotion(); });
+reduced.addEventListener('change', event => { if (event.matches) skipMotion(); });
+document.addEventListener('keydown', event => {
+  if (current && event.key === 'Escape') {
+    event.preventDefault();
+    skipMotion();
+  }
 });
-resolve.addEventListener('click', () => { void action(resolveChain); });
 smallScreen.addEventListener('change', () => {
   if (!smallScreen.matches && selected) {
     cardDialog.close();

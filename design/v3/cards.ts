@@ -4,6 +4,10 @@ import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TRAP_SUB, renderCard, type CardVi
 
 const imageIds: Record<string, string> = {
   'ai-hoi-trap': 'ai-hoi',
+  'cot-song': 'cot-song-cua-team',
+  'hoi-dong-kah': 'hoi-dong-khong-ai-hoi',
+  'sau-bay': '6-7',
+  'thi-cuoi': 'thi-mat-cuoi',
   'phong-chat-khoa': 'phong-chat-bi-khoa',
 };
 

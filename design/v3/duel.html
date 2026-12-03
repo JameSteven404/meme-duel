@@ -8,6 +8,7 @@
     <link rel="icon" href="./art/icon.webp" type="image/webp">
     <link rel="stylesheet" href="./base.css">
     <link rel="stylesheet" href="./duel.css">
+    <link rel="stylesheet" href="./motion.css">
     <script type="module" src="./duel.ts"></script>
   </head>
   <body class="duel-page">
@@ -44,12 +45,17 @@
           <span class="player-crest" aria-hidden="true"><i></i></span>
           <div class="player-info">
             <p class="player-name">Hội Gác Cổng</p>
-            <p class="player-life"><span>LP</span> <strong class="number">6100</strong></p>
+            <p class="player-life"><span>LP</span> <strong class="number" id="your-life">6100</strong></p>
             <div class="life-track" aria-hidden="true"><i></i></div>
           </div>
         </section>
         <div class="scenery" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="effects-layer" id="effects" aria-hidden="true"></div>
+        <div class="motion-result" id="motion-result" hidden>
+          <strong id="result-title"></strong>
+          <span id="result-detail"></span>
+        </div>
+        <button type="button" class="motion-button motion-skip" id="skip-motion" hidden>Bỏ qua</button>
       </section>
       <aside class="duel-inspector" aria-label="Chi tiết lá bài">
         <p class="label">Kiểm tra lá</p>
@@ -71,14 +77,11 @@
           </div>
           <button type="button" id="end-turn" class="ritual-button ritual-button--gold">Kết thúc lượt</button>
         </div>
-        <div class="duel-actions">
-          <h2 class="label">Tình huống mẫu</h2>
-          <button type="button" class="ritual-button" data-action="summon">Triệu hồi thường</button>
-          <button type="button" class="ritual-button" data-action="attack">Tấn công</button>
-          <button type="button" class="ritual-button" data-action="destroy">Phá hủy</button>
-          <button type="button" class="ritual-button chain-trigger" data-action="chain"><span aria-hidden="true">2</span> Chuỗi hiệu ứng</button>
-          <button type="button" class="text-button" data-action="reset">Đặt lại</button>
-          <button type="button" class="text-button" id="sound" aria-pressed="false">Âm thanh: Tắt</button>
+        <div class="motion-controls">
+          <button type="button" class="motion-button motion-button--primary" data-action="motion" aria-haspopup="dialog">Thử hiệu ứng</button>
+          <button type="button" class="motion-button" data-action="chain" aria-haspopup="dialog">Xem chuỗi</button>
+          <button type="button" class="motion-button" data-action="reset">Đặt lại</button>
+          <button type="button" class="motion-button" id="sound" aria-pressed="false">Âm thanh</button>
         </div>
         <p id="duel-status" class="duel-status" role="status">Lượt của bạn. Chọn một lá để đọc hiệu ứng.</p>
       </aside>
@@ -93,6 +96,13 @@
       <ol id="chain-cards" class="chain-cards" aria-label="Hai mắt xích"></ol>
       <p class="effect-copy">Giải quyết mắt 2 rồi đến mắt 1.</p>
       <button type="button" id="resolve" class="ritual-button ritual-button--gold">Giải quyết chuỗi</button>
+    </dialog>
+    <dialog class="motion-dialog" id="motion-dialog" aria-labelledby="motion-title">
+      <div class="motion-dialog-header">
+        <h2 id="motion-title">Thử hiệu ứng</h2>
+        <form method="dialog"><button class="motion-button" autofocus>Đóng</button></form>
+      </div>
+      <div class="motion-demos" id="motion-demos"></div>
     </dialog>
   </body>
 </html>

@@ -4,7 +4,14 @@ import { cardStats, face, sample } from './cards';
 export type Inspect = (card: CardView, open: boolean) => void;
 type ZoneKind = 'monster' | 'spell' | 'extra' | 'field' | 'grave' | 'deck' | 'stash' | 'banished';
 type Zone = { id: string; kind: ZoneKind; label: string };
-type PlacedCard = { card: CardView; faceDown?: boolean; defense?: boolean; chain?: number };
+export type PlacedCard = {
+  card: CardView;
+  faceDown?: boolean;
+  defense?: boolean;
+  chain?: number;
+  materials?: number;
+  scale?: number;
+};
 
 export const summonCard = sample('cheems');
 export const attacker = sample('khong-ai-hoi');
@@ -14,7 +21,7 @@ export const chainOne = sample('tuyet-doi-dien-anh');
 export const chainTwo = sample('ai-hoi-trap');
 const startingCard = sample('thi');
 
-const HAND = [sample('quay-xe'), summonCard, sample('tuyet-doi-dien-anh'), sample('mat-cuoi'), sample('tat-thong-bao')];
+export const startingHand = [sample('quay-xe'), summonCard, chainOne, sample('mat-cuoi'), sample('tat-thong-bao')];
 const BACK: CardView = { id: 'back', name: 'Lá úp', kind: 'trap', tags: [] };
 
 const five = (side: string, kind: 'monster' | 'spell', label: string): Zone[] =>
@@ -64,23 +71,42 @@ export function buildTable(inspect: Inspect) {
   const hand = element('#hand');
   const grid = element('#zones');
   const slots = new Map<string, HTMLElement>();
+  const field = new Map<string, { placed: PlacedCard; holder: HTMLElement }>();
+  let handCards: readonly CardView[] = [];
+  let handButtons: HTMLButtonElement[] = [];
 
-  function place(id: string, placed?: PlacedCard): void {
+  function place(id: string, placed?: PlacedCard): HTMLElement | undefined {
     const cell = getZone(id);
-    cell.querySelector('.field-card')?.remove();
-    cell.classList.toggle('is-occupied', !!placed);
-    if (!placed) return;
-    const { card, faceDown, defense, chain } = placed;
+    const previous = field.get(id);
+    if (!placed) {
+      if (previous) {
+        previous.holder.remove();
+        field.delete(id);
+        cell.classList.remove('is-occupied');
+      }
+      return;
+    }
+    const before = previous?.placed;
+    if (before?.card === placed.card && before.faceDown === placed.faceDown && before.defense === placed.defense &&
+        before.chain === placed.chain && before.materials === placed.materials && before.scale === placed.scale) {
+      return previous!.holder;
+    }
+    previous?.holder.remove();
+    cell.classList.add('is-occupied');
+    const { card, faceDown, defense, chain, materials, scale } = placed;
     const token = document.createElement(faceDown ? 'div' : 'button');
     token.className = 'field-card';
     const art = document.createElement('span');
     art.className = 'field-art';
-    art.append(face(card, { faceDown }));
+    art.append(face(card, { faceDown, materials }));
     token.append(art);
     token.classList.toggle('is-defense', !!defense);
     if (token instanceof HTMLButtonElement) {
       token.type = 'button';
-      token.setAttribute('aria-label', [card.name, cardStats(card), chain && 'Mắt xích ' + chain].filter(Boolean).join(', '));
+      token.setAttribute('aria-label', [
+        card.name, cardStats(card), defense && 'Thế phòng thủ', chain && 'Mắt xích ' + chain,
+        materials && materials + ' nguyên liệu Xyz', scale !== undefined && 'Scale ' + scale,
+      ].filter(Boolean).join(', '));
       bindCard(token, card, inspect);
     } else {
       token.setAttribute('role', 'img');
@@ -93,14 +119,16 @@ export function buildTable(inspect: Inspect) {
       stats.setAttribute('aria-hidden', 'true');
       token.append(stats);
     }
-    if (chain) {
+    if (chain || scale !== undefined) {
       const number = document.createElement('span');
       number.className = 'chain-number';
-      number.textContent = String(chain);
+      number.textContent = String(chain ?? scale);
       number.setAttribute('aria-hidden', 'true');
       token.append(number);
     }
     cell.append(token);
+    field.set(id, { placed, holder: token });
+    return token;
   }
 
   function getZone(id: string): HTMLElement {
@@ -148,37 +176,43 @@ export function buildTable(inspect: Inspect) {
   const rivalHand = element('#rival-hand');
   for (let i = 0; i < 4; i++) rivalHand.append(face(BACK, { faceDown: true }));
 
-  const counts = { ...startingPiles };
+  const counts: Record<string, number> = {};
   function changePile(id: string, count: number): void {
+    if (count === counts[id]) return;
     counts[id] = count;
     element('.pile-number', getZone(id)).textContent = String(count);
     getZone(id).classList.toggle('has-cards', count > 0);
   }
 
-  function displayHand(summoned: boolean): void {
-    hand.replaceChildren();
-    const cards = summoned ? HAND.filter(card => card !== summonCard) : HAND;
-    cards.forEach((card, i) => {
+  function displayHand(cards: readonly CardView[]): HTMLButtonElement[] {
+    if (cards.length === handCards.length && cards.every((card, i) => card === handCards[i])) return handButtons;
+    const previous = new Map(handCards.map((card, i) => [card, handButtons[i]]));
+    handButtons = cards.map((card, i) => {
       const offset = i - (cards.length - 1) / 2;
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'hand-card';
+      const button = previous.get(card) ?? document.createElement('button');
       button.style.setProperty('--tilt', offset * 7 + 'deg');
       button.style.setProperty('--drop', offset ** 2 * 3 + 'px');
-      button.setAttribute('aria-label', card.name + (card === summonCard ? ', có thể triệu hồi thường' : ''));
-      if (card === summonCard) button.classList.add('is-ready');
-      button.append(face(card));
-      bindCard(button, card, inspect);
-      hand.append(button);
+      if (!previous.delete(card)) {
+        button.type = 'button';
+        button.className = 'hand-card';
+        button.setAttribute('aria-label', card.name + (card === summonCard ? ', có thể triệu hồi thường' : ''));
+        if (card === summonCard) button.classList.add('is-ready');
+        button.append(face(card));
+        bindCard(button, card, inspect);
+      }
+      return button;
     });
+    handCards = cards;
+    hand.replaceChildren(...handButtons);
+    return handButtons;
   }
 
   function reset(): void {
     for (const id of slots.keys()) place(id, startingCards[id]);
     for (const [id, count] of Object.entries(startingPiles)) changePile(id, count);
     getZone('you-monster-1').classList.add('is-summon-zone');
-    displayHand(false);
+    displayHand(startingHand);
   }
 
-  return { getZone, place, reset, displayHand, addToPile: (id: string) => changePile(id, counts[id]! + 1) };
+  return { getZone, place, reset, displayHand, addToPile: (id: string, delta = 1) => changePile(id, counts[id]! + delta) };
 }
