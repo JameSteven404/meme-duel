@@ -1,4 +1,4 @@
-import { activationEvent, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
+import { activationEvent, attackBlocksResponse, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
 import { hasStatic } from './continuous';
 import { runAction } from './effects/actions';
@@ -27,13 +27,14 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const self = e.card === c.uid;
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, e);
-        if (!hit) return;
+        if (!hit || attackBlocksResponse(s, c.controller)) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
         if (eff.from !== undefined) {
           const zones = Array.isArray(eff.from) ? eff.from : [eff.from];
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
-        if (e.type !== 'trapResolved' && s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return;
+        if (!['trapResolved', 'deckScrolled', 'scrolledTo'].includes(e.type)
+          && s.pendingTriggers.some(t => t.uid === c.uid && t.effectIndex === k)) return;
         const optional = eff.type === 'trigger' && !!eff.optional;
         if (optional && eff.timing !== 'if' && i < lastEventIndex) {
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);

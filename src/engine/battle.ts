@@ -188,6 +188,10 @@ function advanceBattle(s: GameState): GameEvent[] {
 }
 
 function endAttack(s: GameState): GameEvent[] {
+  for (const uid of s.attack?.temporaryStats ?? []) {
+    const card = s.cards[uid];
+    if (card) card.mods = card.mods.filter(mod => !mod.untilAttack);
+  }
   Object.assign(s, { attack: null, battleStep: s.battleStep === 'end' ? 'end' : 'battle', damageStep: null });
   return [];
 }

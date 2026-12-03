@@ -60,6 +60,13 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     const turn = s.cards[sourceUid]?.summonedTurn;
     if (turn == null || s.turn - turn !== c.turnsSinceSummon) return false;
   }
+  if (c.ownTurnsSinceSet !== undefined) {
+    const set = s.cards[sourceUid]?.setTurn;
+    if (set == null) return false;
+    const elapsed = s.turn - set;
+    const ownTurns = Math.floor(elapsed / 2) + Number(elapsed % 2 === 1 && s.turnPlayer === p);
+    if (ownTurns < c.ownTurnsSinceSet) return false;
+  }
   if (c.allOf && !c.allOf.every(part => evalCondition(s, p, part, sourceUid, roll, eventCards))) return false;
   if (c.anyOf && !c.anyOf.some(part => evalCondition(s, p, part, sourceUid, roll, eventCards))) return false;
   if (c.countersSpent) {

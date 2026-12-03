@@ -6,7 +6,8 @@ export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
 export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
 export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
 
-export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base' | 'baseSet'; untilTurn: number | null; source: number; untilBattle?: true }
+export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base' | 'baseSet'; untilTurn: number | null; source: number;
+  untilBattle?: true; untilAttack?: true }
 
 export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
@@ -23,6 +24,7 @@ export interface CardInst {
   elementOverride?: { element: Element; untilTurn: number | null };
   geminiLive?: true;
   gankedTurn?: number;
+  activateSetThisTurn?: true;
   bonusAttacks?: { turn: number; count: number };
   cappedDamage?: { turn: number; amount: number };
   revivalTurn?: number;
@@ -61,6 +63,7 @@ export interface PlayerState {
   battleDeclarations?: number;
   battleKills?: Record<string, number>;
   doubleBattleDamageTurn?: number;
+  scrollLockedTurn?: number;
   burningEnds?: number[];
   playerCounters?: Record<string, { count: number; endLpPerCounter?: number }>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
@@ -129,6 +132,7 @@ export interface GameState {
     vaporized?: true;
     forcedDoubleDamage?: true;
     overloaded?: { uid: number; seq: number };
+    temporaryStats?: number[];
     destroyed?: { uid: number; seq: number }[];
   } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];
@@ -151,7 +155,8 @@ export interface GameState {
 }
 
 export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
-  attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>> }
+  attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;
+  scroll?: { seen: number[]; chosen?: number | null; alternate?: boolean; order?: number[] } }
 
 type ExtraSummonMethod = 'synchro' | 'xyz' | 'xyzAlt' | 'link' | 'contactFusion';
 

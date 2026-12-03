@@ -114,6 +114,7 @@ export function moveCard(
     c.equippedTo = null;
   }
   detach(s, uid);
+  if (from === 'stz' && (to !== 'stz' || opts.faceUp !== false)) delete c.activateSetThisTurn;
   if (from === 'gy' && to !== 'gy') delete c.revivalTurn;
   if (!isField(to) || opts.faceUp === false) delete c.geminiLive;
   if (from === 'banished' && to !== 'banished') delete c.temporaryBanish;

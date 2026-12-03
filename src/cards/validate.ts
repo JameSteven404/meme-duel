@@ -11,6 +11,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  deckScrolled: 1, scrolledTo: 1,
   elementReacted: 1,
   trapResolved: 1, effectNegated: 1,
   revived: 1,
@@ -27,6 +28,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  scrollDeck: 1, lockScroll: 1,
   reorderTop: 1, markElement: 1, setElement: 1, doubleNextBattleDamage: 1,
   gank: 1, gainAttack: 1, equipMonster: 1,
   loseLP: 1,
@@ -41,6 +43,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  attackPreventsOpponentResponses: 1, unaffectedByTokens: 1,
   cannotApplyElementMark: 1, alsoCrystallize: 1, cannotBeDestroyedOncePerTurn: 1,
   preventOwnLpCosts: 1, unaffectedByOpponentEquips: 1, freezeKeepsHydroMark: 1,
   limitOpponentAttacksToTwo: 1,
@@ -59,7 +62,7 @@ const STATICS: Record<StaticDef, 1> = {
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, playerCounters: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1, eventAmount: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, playerCounters: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1, eventAmount: 1, previousEventCards: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -171,6 +174,8 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   }
   if (c.cannotBeLinkMaterial !== undefined && (c.kind !== 'monster' || c.cannotBeLinkMaterial !== true))
     err('cannotBeLinkMaterial', 'chỉ nhận true trên quái');
+  if (c.contactSubstituteTag !== undefined && (c.kind !== 'monster' || !isCounter(c.contactSubstituteTag)))
+    err('contactSubstituteTag', 'cần tag hợp hệ trên quái');
   if (c.element !== undefined && (c.kind !== 'monster' || !ELEMENTS.includes(c.element as never)))
     err('element', 'cần một nguyên tố hợp lệ trên quái');
   if (c.normalSummonLpInsteadOfTribute !== undefined && (c.kind !== 'monster' || !isStat(c.normalSummonLpInsteadOfTribute)
@@ -403,16 +408,24 @@ function checkActions(list: unknown, p: string, err: Err) {
         if (o.allowEscape !== undefined && o.allowEscape !== true) err(`${q}.control.allowEscape`, 'phải là true');
       }
     }
-    if (x.duration !== undefined && !['turn', 'battle', 'permanent', 'nextTurn', 'nextOpponentTurn', 'nextOwnTurn'].includes(x.duration as string))
+    if (x.duration !== undefined && !['turn', 'battle', 'attack', 'permanent', 'nextTurn', 'nextOpponentTurn', 'nextOwnTurn'].includes(x.duration as string))
       err(`${q}.duration`, 'không hợp lệ');
     if (x.damageCapFromSource !== undefined && (x.type !== 'damage' || !isStat(x.damageCapFromSource)))
       err(`${q}.damageCapFromSource`, 'cần số nguyên ≥ 0 cho damage');
+    if (x.lpLossCapFromSource !== undefined && (x.type !== 'loseLP' || !isStat(x.lpLossCapFromSource)))
+      err(`${q}.lpLossCapFromSource`, 'cần số nguyên ≥ 0 cho mất LP');
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
-    if (x.faceDown !== undefined && (x.faceDown !== true || x.type !== 'changePosition' || x.position === 'atk'))
-      err(`${q}.faceDown`, 'chỉ nhận true khi đổi sang thế thủ úp');
-    if (x.type === 'reorderTop' && (!isStat(x.count) || x.count === 0))
+    if (x.faceDown !== undefined && (x.faceDown !== true || !['placeSpellTrap', 'changePosition'].includes(String(x.type))
+      || x.position === 'atk')) err(`${q}.faceDown`, 'chỉ nhận true khi đặt úp');
+    if (x.activateSetThisTurn !== undefined && (x.activateSetThisTurn !== true || x.type !== 'placeSpellTrap' || !x.faceDown))
+      err(`${q}.activateSetThisTurn`, 'cần đặt úp một Phép/Bẫy');
+    if (['reorderTop', 'scrollDeck'].includes(String(x.type)) && (!isStat(x.count) || x.count === 0))
       err(`${q}.count`, 'cần số lá nguyên dương để xếp lại');
+    if (x.scrollTag !== undefined && (x.type !== 'scrollDeck' || !isCounter(x.scrollTag)))
+      err(`${q}.scrollTag`, 'cần tag kebab-case cho Lướt');
+    if (x.scrollAlternative !== undefined && (x.type !== 'scrollDeck' || !['hand', 'summon'].includes(String(x.scrollAlternative))))
+      err(`${q}.scrollAlternative`, 'chỉ chọn lên tay hoặc triệu hồi với Lướt');
     if (x.topDuplicateHost !== undefined) {
       if (x.type !== 'sortTopCard') err(`${q}.topDuplicateHost`, 'chỉ dùng với sortTopCard');
       checkFilter(x.topDuplicateHost, `${q}.topDuplicateHost`, err);
@@ -459,7 +472,8 @@ function checkActions(list: unknown, p: string, err: Err) {
       err(`${q}.ignoreSummoningConditions`, 'chỉ nhận true cho specialSummon');
     if (x.summonBonus !== undefined && (x.type !== 'specialSummon' || !isObj(x.summonBonus)
       || (x.summonBonus.atk !== undefined && !isNum(x.summonBonus.atk))
-      || (x.summonBonus.negate !== undefined && x.summonBonus.negate !== true)))
+      || (x.summonBonus.negate !== undefined && x.summonBonus.negate !== true)
+      || (x.summonBonus.negateThisTurn !== undefined && x.summonBonus.negateThisTurn !== true)))
       err(`${q}.summonBonus`, 'cần hiệu ứng tăng ATK hoặc vô hiệu cho quái vừa triệu hồi');
     if (x.playerCounter !== undefined && ((x.type !== 'addCounter' && x.type !== 'clearCounters') || !isCounter(x.counter)
       || !isObj(x.playerCounter) || (x.playerCounter.endLpPerCounter !== undefined && !isStat(x.playerCounter.endLpPerCounter))))
@@ -548,7 +562,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.token !== undefined) {
       const t = x.token;
-      if (!isObj(t) || typeof t.name !== 'string' || !isStat(t.level) || !isStat(t.atk) || !isStat(t.def))
+      if (!isObj(t) || typeof t.name !== 'string' || (t.level !== 'roll' && !isStat(t.level)) || !isStat(t.atk) || !isStat(t.def))
         err(`${q}.token`, 'cần name, level, atk, def');
       else {
         if (t.tuner !== undefined && typeof t.tuner !== 'boolean') err(`${q}.token.tuner`, 'phải là boolean');
@@ -592,6 +606,8 @@ function checkCountRange(x: unknown, p: string, err: Err): void {
 
 function checkAmount(a: unknown, p: string, err: Err) {
   if (isNum(a)) return;
+  if (isObj(a) && a.per === 'previousEventCards' && !inSet(EVENTS, a.event))
+    err(`${p}.event`, 'cần loại sự kiện của bước trước');
   if (!isObj(a) || !inSet(PERS, a.per) || !isNum(a.value)) return err(p, 'phải là số hoặc { per, value }');
   if (a.counter !== undefined && !isCounter(a.counter)) err(`${p}.counter`, 'phải là tên counter kebab-case');
   if (a.groupSize !== undefined && (!isStat(a.groupSize) || a.groupSize === 0)) err(`${p}.groupSize`, 'phải là số nguyên ≥ 1');
@@ -689,6 +705,7 @@ function checkCondition(c: unknown, p: string, err: Err) {
   }
   if (c.controlNone !== undefined) checkFilter(c.controlNone, `${p}.controlNone`, err);
   if (c.turnsSinceSummon !== undefined && !isStat(c.turnsSinceSummon)) err(`${p}.turnsSinceSummon`, 'phải là số nguyên ≥ 0');
+  if (c.ownTurnsSinceSet !== undefined && !isStat(c.ownTurnsSinceSet)) err(`${p}.ownTurnsSinceSet`, 'phải là số nguyên ≥ 0');
   if (c.overlayAtLeast !== undefined && !isStat(c.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
   for (const k of ['control', 'gyCount'] as const) {
     const v = c[k];

@@ -37,8 +37,13 @@ function checkState(s: GameState, initial: Record<number, CardInst>): void {
     }
     if (c.token) invariant(monsterZone && c.faceUp && !initial[uid], `Token ${uid} sai vùng hoặc bị úp`);
     else invariant(initial[uid]?.owner === c.owner && initial[uid].defId === c.defId, `Uid ${uid} đổi chủ hoặc định nghĩa lá`);
-    if (zone === 'stz') invariant(d.kind !== 'monster' || (d.pendulum && c.faceUp && (index === 0 || index === 4)),
-      `${d.id} không phải Pendulum Scale nhưng nằm trong vùng Phép/Bẫy`);
+    if (c.equippedTo !== null) {
+      const host = s.cards[c.equippedTo];
+      invariant(zone === 'stz' && c.faceUp && host?.faceUp && (host.zone === 'mmz' || host.zone === 'emz'),
+        `${d.id} trang bị cho quái không còn hợp lệ trên sân`);
+    }
+    if (zone === 'stz') invariant(d.kind !== 'monster' || c.equippedTo !== null || (d.pendulum && c.faceUp && (index === 0 || index === 4)),
+      `${d.id} nằm trong vùng Phép/Bẫy mà không có Trang bị hoặc Scale hợp lệ`);
     if (zone === 'field') invariant(d.kind === 'spell' && d.subtype === 'field', `${d.id} nằm trong vùng Phép Sân`);
     if (zone === 'hand' || zone === 'deck') invariant(!isExtraDeckMonster(d), `${d.id} Extra Deck nằm ở ${zone}`);
     if (zone === 'extra') invariant(isExtraDeckMonster(d) || (d.pendulum && c.faceUp), `${d.id} Main Deck nằm sai ở Extra Deck`);

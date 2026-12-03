@@ -10,6 +10,7 @@ import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
+import { scrollDeck } from '../scroll';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz, setPlayerLp, turnFaceDown } from '../zones';
 import { evalAmount } from './amount';
@@ -141,7 +142,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
   const untilTurn = a.duration === 'nextTurn' ? s.turn + 1
     : a.duration === 'nextOwnTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 2 : 1)
     : a.duration === 'nextOpponentTurn' ? s.turn + (s.turnPlayer === ctx.controller ? 1 : 2)
-      : a.duration === 'turn' || a.duration === 'battle' ? s.turn : null;
+      : a.duration === 'turn' || a.duration === 'battle' || a.duration === 'attack' ? s.turn : null;
   // Lá miễn nhiễm không chịu hiệu ứng; cost không phải hiệu ứng, còn negate nhắm vào link chứ không vào lá.
   const targets = resolveTargets(s, ctx, a).filter(u => (ctx.isCost || a.type === 'negate' || !isUnaffected(s, u, ctx.source))
     && (!a.excludeChosen || !ctx.targets.includes(u)));
@@ -154,9 +155,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'payLP': {
       let n = amount();
       const source = s.cards[ctx.source];
-      if (a.type === 'damage' && a.damageCapFromSource !== undefined && source) {
+      const cap = a.type === 'damage' ? a.damageCapFromSource : a.type === 'loseLP' ? a.lpLossCapFromSource : undefined;
+      if (cap !== undefined && source) {
         const prior = source.cappedDamage?.turn === s.turn ? source.cappedDamage.amount : 0;
-        n = Math.min(n, Math.max(0, a.damageCapFromSource - prior));
+        n = Math.min(n, Math.max(0, cap - prior));
         source.cappedDamage = { turn: s.turn, amount: prior + n };
       }
       if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
@@ -246,6 +248,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         min: top.length, max: top.length, context: { deckOrder: true } };
       break;
     }
+    case 'scrollDeck':
+      events.push(...scrollDeck(s, ctx, a));
+      break;
+    case 'lockScroll':
+      s.players[ctx.controller].scrollLockedTurn = s.turn;
+      break;
     case 'setLive': {
       if (a.live && s.players[ctx.controller].geminiLockedTurn === s.turn) break;
       for (const u of onField) {
@@ -263,7 +271,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         for (const u of targets) s.log.push(`${who(s.cards[u].owner)} cho xem ${defOf(s, u).name}.`);
         for (const owner of new Set(targets.map(u => s.cards[u].owner))) shuffleDeck(s, owner);
       }
-      for (const u of targets) events.push(...moveCard(s, u, 'deck'));
+      for (const u of targets) {
+        const from = s.cards[u].zone;
+        events.push(...moveCard(s, u, 'deck'));
+        if (s.cards[u]?.zone === 'deck') events.push({ type: 'returnedToDeck', card: u, player: s.cards[u].owner, from, source: ctx.source });
+      }
       break;
     case 'placeFaceUpExtra': {
       const shuffles = new Set<PlayerId>();
@@ -379,6 +391,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         s.cards[u].summonedTurn = s.turn;
         pl.specialSummonsThisTurn++;
         if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
+        else if (a.summonBonus?.negateThisTurn) s.cards[u].negatedUntilTurn = s.turn;
         if (a.summonBonus?.atk !== undefined)
           s.cards[u].mods.push({ stat: 'atk', value: a.summonBonus.atk, mode: 'add', untilTurn, source: ctx.source });
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
@@ -394,7 +407,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'summonToken': {
       if (!a.token) break;
       const t = a.token;
-      const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level: t.level, atk: t.atk, def: t.def,
+      const level = t.level === 'roll' ? ctx.roll : t.level;
+      if (level === undefined) break;
+      const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: t.atk, def: t.def,
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
         effects: t.effects ?? [], cannotBeLinkMaterial: t.cannotBeLinkMaterial,
         tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage };
@@ -468,9 +483,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           value = rounded - current + setStatValue(s, u, stat);
         }
         if (!value && a.statGainCap !== undefined) continue;
+        if (a.duration === 'attack') {
+          if (!s.attack) continue;
+          (s.attack.temporaryStats ??= []).push(u);
+        }
         mods.push({ stat, value, mode,
           untilTurn, source: ctx.source,
-          ...(a.duration === 'battle' && { untilBattle: true }) });
+          ...(a.duration === 'battle' && { untilBattle: true }), ...(a.duration === 'attack' && { untilAttack: true }) });
       }
       break;
     }
@@ -663,9 +682,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'placeSpellTrap':
       for (const u of targets) {
         if (defOf(s, u).kind === 'monster' || !s.players[ctx.controller].stz.includes(null)
-          || !faceUpGroupOpen(s, ctx.controller, u)) continue;
+          || (!a.faceDown && !faceUpGroupOpen(s, ctx.controller, u))) continue;
         const from = s.cards[u].zone;
-        events.push(...moveCard(s, u, 'stz', { faceUp: true, controller: ctx.controller }));
+        events.push(...moveCard(s, u, 'stz', { faceUp: !a.faceDown, controller: ctx.controller }));
+        if (a.activateSetThisTurn) s.cards[u].activateSetThisTurn = true;
         if (from === 'deck') shuffleDeck(s, s.cards[u].owner);
       }
       break;

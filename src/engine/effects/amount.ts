@@ -33,6 +33,12 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       break;
     }
     case 'eventCards': n = (ctx.eventCards ?? []).filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length; break;
+    case 'previousEventCards': {
+      const events = s.resolving?.previousActionEvents ?? [];
+      const cards = new Set(events.filter(e => e.type === a.event).flatMap(e => e.cards ?? (e.card === undefined ? [] : [e.card])));
+      n = [...cards].filter(u => matches(s, p, u, a.filter ?? {}, ctx.source)).length;
+      break;
+    }
     case 'matchingCards': {
       const cards = Object.values(s.cards).filter(c => matches(s, p, c.uid, a.filter ?? {}, ctx.source));
       n = a.distinctGroups ? materialGroups(s, cards.map(c => c.uid)).size

@@ -129,6 +129,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (!evalCondition(s, p, eff.modes?.[m]?.condition, uid, undefined, eventCards)) return false;
     const t = targetSpec(eff, m, defOf(s, uid));
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
+    if (s.players[p].scrollLockedTurn === s.turn && acts.some(a => a.type === 'scrollDeck' && !a.condition)) return false;
     if (acts.some(a => a.type === 'equipMonster' && !a.condition) && !s.players[p].stz.includes(null)) return false;
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
@@ -137,7 +138,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];
-    if (first && ['sortTopCard', 'reorderTop'].includes(first.type) && !first.condition
+    if (first && ['sortTopCard', 'reorderTop', 'scrollDeck'].includes(first.type) && !first.condition
       && !s.players[first.side === 'opponent' ? (1 - p) as PlayerId : p].deck.length) return false;
     if (acts.some(a => a.type === 'setLive' && a.live && s.players[p].geminiLockedTurn === s.turn)) return false;
     if (first?.chooseOnResolve && first.target && !first.condition) {
@@ -208,7 +209,8 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
       if (def.subtype !== 'field' && !s.players[p].stz.includes(null)) return false;
     } else if (c.zone === 'stz' || c.zone === 'field') {
       if (c.faceUp) return false;
-      if ((def.kind === 'trap' || def.subtype === 'quickplay') && !(c.setTurn !== null && c.setTurn < s.turn)) return false;
+      if ((def.kind === 'trap' || def.subtype === 'quickplay') && !(c.setTurn !== null
+        && (c.setTurn < s.turn || c.activateSetThisTurn))) return false;
     } else return false;
   }
 
@@ -219,7 +221,12 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (!evalCondition(s, p, eff.condition, uid, undefined, cardsInEvent(event))) return false;
   if (s.pendingSummon && speed < 3) return false; // lúc đang triệu hồi chỉ Tốc độ 3 phản ứng được
   if (eff.cost?.some(a => a.type === 'detachMaterial' && c.overlay.length < (a.count ?? 1))) return false;
-  return modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
+  return !attackBlocksResponse(s, p) && modeOptions(s, p, uid, eff, cardsInEvent(event)).length > 0;
+}
+
+export function attackBlocksResponse(s: GameState, p: PlayerId): boolean {
+  const attacker = s.attack && s.cards[s.attack.attacker];
+  return !!attacker && attacker.controller !== p && hasStatic(s, attacker.uid, 'attackPreventsOpponentResponses');
 }
 
 /** Kích hoạt: lật/đặt lá, trả cost, thêm link vào chain, rồi hỏi mode/mục tiêu hoặc chuyển priority. */

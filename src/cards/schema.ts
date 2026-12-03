@@ -42,6 +42,8 @@ export interface CardDef {
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
+  /** Thay một nguyên liệu đích danh trong Dung hợp tiếp xúc cùng hệ. */
+  contactSubstituteTag?: string;
   id: string;
   name: string;
   kind: CardKind;
@@ -144,6 +146,7 @@ export interface EffectDef {
 // vô hiệu ở đây thì quái không lên sân và hiệu ứng "khi được triệu hồi" của nó không xảy ra.
 export type GameEventType =
   | 'elementReacted'
+  | 'deckScrolled' | 'scrolledTo'
   | 'controlChanged'
   | 'summoning' | 'summoned' | 'normalSummoned' | 'specialSummoned' | 'flipped' | 'destroyed' | 'destroyedByBattle'
   | 'sentToGrave' | 'activated' | 'activateSpell' | 'activateTrap' | 'activateMonsterEffect'
@@ -255,7 +258,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend' | 'eventAmount';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend' | 'eventAmount' | 'previousEventCards';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -267,6 +270,7 @@ export type Amount =
       distinctNames?: boolean;
       distinctGroups?: true;
       offset?: number;
+      event?: GameEventType;
     };
 
 export type ActionType =
@@ -279,6 +283,7 @@ export type ActionType =
   | 'attachMaterial' | 'detachMaterial' | 'placeSpellTrap' | 'banishTemporary' | 'returnBanishedNow'
   | 'sortTopCard' | 'putOnTop' | 'clearCounters' | 'flipUp' | 'placeFaceUpExtra'
   | 'reorderTop' | 'markElement' | 'setElement' | 'doubleNextBattleDamage'
+  | 'scrollDeck' | 'lockScroll'
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
@@ -293,17 +298,20 @@ export type ActionDef = {
   stat?: 'atk' | 'def';
   /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
-  duration?: 'turn' | 'battle' | 'nextTurn' | 'nextOpponentTurn' | 'nextOwnTurn' | 'permanent';
+  duration?: 'turn' | 'battle' | 'attack' | 'nextTurn' | 'nextOpponentTurn' | 'nextOwnTurn' | 'permanent';
   side?: 'self' | 'opponent' | 'both';
   /** changePosition: đặt quái về thế thủ úp. */
   faceDown?: true;
-  token?: { name: string; level: number; atk: number; def: number; tuner?: boolean; tags?: string[];
+  activateSetThisTurn?: true;
+  token?: { name: string; level: number | 'roll'; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
     tributeSummonFor?: Filter; noDirectAttackByDefault?: true; leavesFieldDamage?: number };
   topFilter?: Filter;
   topMatch?: TopCardResult;
   /** Khớp tên nguyên liệu của Xyz để gắn lá đỉnh vào Xyz đó thay cho topMatch. */
   topDuplicateHost?: Filter;
+  scrollTag?: string;
+  scrollAlternative?: 'hand' | 'summon';
   element?: Element;
   keepElementMark?: true;
   forceElementReaction?: ElementReaction;
@@ -324,7 +332,7 @@ export type ActionDef = {
   revive?: true;
   ignoreSummoningConditions?: true;
   /** specialSummon: áp lên quái vừa được gọi, trước khi xếp trigger. */
-  summonBonus?: { atk?: number; negate?: true };
+  summonBonus?: { atk?: number; negate?: true; negateThisTurn?: true };
   /** addCounter/clearCounters: đếm trên người chơi. Có thể phát sinh mất LP định kỳ. */
   playerCounter?: { endLpPerCounter?: number };
   /** setStat: nhân chỉ số hiện tại và làm tròn xuống bội số đã chọn. */
@@ -338,6 +346,7 @@ export type ActionDef = {
   counter?: string;
   max?: number;
   damageCapFromSource?: number;
+  lpLossCapFromSource?: number;
   /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
   damageOnDestroy?: number;
   xyz?: { mode: 'rankUp' | 'hand' | 'field'; filter: Filter; materialFilter?: Filter; higherRank?: true; cannotAttack?: true };
@@ -383,6 +392,7 @@ export interface Condition {
   anyOf?: Condition[];
   countersSpent?: { name: string; min?: number; max?: number };
   turnsSinceSummon?: number;
+  ownTurnsSinceSet?: number;
   overlayAtLeast?: number;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
@@ -430,7 +440,8 @@ export type StaticDef =
   | 'canAttackDirectly' | 'unaffectedByContinuousSpells' | 'cannotBeTargetedByContinuous'
   | 'ignorePlayerCounterInterest' | 'limitOpponentAttacksToTwo'
   | 'cannotApplyElementMark' | 'alsoCrystallize' | 'cannotBeDestroyedOncePerTurn'
-  | 'preventOwnLpCosts' | 'unaffectedByOpponentEquips' | 'freezeKeepsHydroMark';
+  | 'preventOwnLpCosts' | 'unaffectedByOpponentEquips' | 'freezeKeepsHydroMark'
+  | 'attackPreventsOpponentResponses' | 'unaffectedByTokens';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

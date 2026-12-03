@@ -93,6 +93,7 @@ export function isUnaffected(s: GameState, uid: number, byUid: number): boolean 
   if (!by || !s.cards[uid] || uid === byUid) return false;
   const kind = kindOf(s, byUid);
   return (kind === 'trap' && hasStatic(s, uid, 'unaffectedByTraps'))
+    || (by.token && hasStatic(s, uid, 'unaffectedByTokens'))
     || (kind === 'spell' && (defOf(s, byUid).subtype === 'equip' || by.equippedTo !== null)
       && by.controller !== s.cards[uid].controller && hasStatic(s, uid, 'unaffectedByOpponentEquips'))
     || (kind === 'spell' && defOf(s, byUid).subtype === 'continuous' && hasStatic(s, uid, 'unaffectedByContinuousSpells'))

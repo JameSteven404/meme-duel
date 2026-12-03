@@ -38,18 +38,21 @@ const isSubstitute = (s: GameState, u: number): boolean => ON_FIELD.includes(s.c
   : defOf(s, u).effects.some(e => e.type === 'continuous' && !!e.static?.includes('fusionSubstitute'));
 
 /** Lá u điền được ô nguyên liệu m: `id` khớp tên (hoặc lá thay thế), `filter` khớp filter (lá thay thế không thay được dạng này). */
-function fits(s: GameState, p: PlayerId, u: number, m: MaterialSpec, contact: boolean): boolean {
+function fits(s: GameState, p: PlayerId, u: number, m: MaterialSpec, contact: boolean, host: number): boolean {
   if (m.id === undefined) return matches(s, p, u, m.filter ?? {});
   const d = defOf(s, u);
-  return d.id === m.id || d.aliases?.includes(m.id) || (!contact && (isSubstitute(s, u)
+  const tag = d.contactSubstituteTag;
+  return d.id === m.id || d.aliases?.includes(m.id)
+    || (contact && !!tag && defOf(s, host).tags.includes(tag) && !!s.db[m.id]?.tags.includes(tag))
+    || (!contact && (isSubstitute(s, u)
     || (d.fusionSubstituteForAttribute !== undefined && d.fusionSubstituteForAttribute === s.db[m.id]?.attribute)));
 }
 
 /** Gán được mỗi lá của set vào đúng một ô nguyên liệu không (thử lần lượt). */
-function assignable(s: GameState, p: PlayerId, set: number[], slots: MaterialSpec[], contact: boolean): boolean {
+function assignable(s: GameState, p: PlayerId, set: number[], slots: MaterialSpec[], contact: boolean, host: number): boolean {
   const used = new Set<number>();
   const go = (i: number, usedSubstitute: boolean): boolean => i === slots.length || set.some(u => {
-    if (used.has(u) || !fits(s, p, u, slots[i], contact)) return false;
+    if (used.has(u) || !fits(s, p, u, slots[i], contact, host)) return false;
     const name = slots[i].id;
     const replacesName = name !== undefined && defOf(s, u).id !== name && !defOf(s, u).aliases?.includes(name);
     if (replacesName && usedSubstitute) return false;
@@ -83,15 +86,15 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     if (!slots.length) return [];
     const pool = owned.filter(c => (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz')))
       && (!contact || recipe?.destination === 'gy' || !c.token)
-      && slots.some(m => fits(s, p, c.uid, m, contact))).map(c => c.uid);
+      && slots.some(m => fits(s, p, c.uid, m, contact, monster))).map(c => c.uid);
     const withPayment = canSubstitute && !def.cannotUseFusionCounters && slots.length > 1;
     const sizes = withPayment ? [slots.length - 1, slots.length] : [slots.length];
     const materialSets = sizes.flatMap(size => combos(pool, size, Infinity)).filter(set =>
       (!recipe?.distinctNames || new Set(set.map(u => defOf(s, u).id)).size === set.length)
       && (!spec.requiredMaterial || set.some(u => matches(s, p, u, spec.requiredMaterial!, monster)))
       && (contact || set.filter(u => isSubstitute(s, u)).length <= 1)
-      && (set.length === slots.length ? assignable(s, p, set, slots, contact)
-        : slots.some((_, i) => assignable(s, p, set, slots.filter((_, j) => i !== j), contact)))
+      && (set.length === slots.length ? assignable(s, p, set, slots, contact, monster)
+        : slots.some((_, i) => assignable(s, p, set, slots.filter((_, j) => i !== j), contact, monster)))
       && (free || extraZones(s, p, { gone: set, arrowsOnly: false }).length > 0));
     return materialSets.length ? [{ monster, materialSets }] : [];
   });
@@ -106,7 +109,7 @@ function useMaterials(s: GameState, monster: number, materials: number[], contac
     events.push(...moveCard(s, u, destination).map(e => e.type === 'sentToGrave' ? { ...e, reason: 'material' as const } : e));
     if (destination === 'deck' && s.cards[u]?.zone === 'deck') owners.add(owner);
     events.push({ type: 'usedAsMaterial', player: controller, card: u, materialFor: 'fusion', host: monster });
-    if (contact) events.push({ type: 'usedAsContactMaterial', player: controller, card: u, host: monster });
+    if (contact) events.push({ type: 'usedAsContactMaterial', player: controller, card: u, host: monster, cards: materials });
   }
   for (const owner of owners) [s.players[owner].deck, s.rng] = shuffle(s.players[owner].deck, s.rng);
   return events;
