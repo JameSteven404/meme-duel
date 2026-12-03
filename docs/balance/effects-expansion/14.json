@@ -1,0 +1,181 @@
+[
+  {
+    "id": "caster-giai-ao-lang",
+    "name": "Caster Giải Ao Làng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "tags": [
+      "500bro",
+      "mixi"
+    ],
+    "text": "Lật: thêm 1 lá 500bro hoặc mixi từ 4 sao trở xuống từ bộ lên tay. Lá này cũng được tính là quái Mixi khi làm nguyên liệu Link. Liên kết 500BRO × Mixi.",
+    "effects": [
+      {
+        "type": "flip",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "levelMax": 4,
+                "anyOf": [
+                  {
+                    "tag": "500bro"
+                  },
+                  {
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ky-nang-1-tam-su-ky-nang-2-bia-ruou",
+    "name": "Kỹ Năng 1 Tâm Sự, Kỹ Năng 2 Bia Rượu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "tags": [
+      "500bro"
+    ],
+    "text": "Lật: chọn 1. Tâm sự: mỗi người bốc 1 lá, rồi bạn bốc thêm 1. Bia rượu: mọi quái của đối thủ -400 ATK tới hết lượt kế tiếp.",
+    "effects": [
+      {
+        "type": "flip",
+        "modes": [
+          {
+            "label": "Tâm sự",
+            "actions": [
+              {
+                "type": "draw",
+                "amount": 1,
+                "side": "both"
+              },
+              {
+                "type": "draw",
+                "amount": 1,
+                "side": "self"
+              }
+            ]
+          },
+          {
+            "label": "Bia rượu",
+            "actions": [
+              {
+                "type": "changeStat",
+                "target": {
+                  "select": "all",
+                  "filter": {
+                    "side": "opponent",
+                    "zone": "mmz",
+                    "kind": "monster"
+                  }
+                },
+                "amount": -400,
+                "duration": "nextTurn",
+                "stat": "atk"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "igl-bomman-call-team",
+    "name": "IGL Bomman Call Team",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Caster",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "500bro"
+    ],
+    "text": "Lật: lật ngửa tối đa 2 quái 500BRO úp khác của bạn (hiệu ứng Lật của chúng được kích hoạt). Lượt này các quái đó không thể tấn công. 1 lần/lượt.",
+    "effects": [
+      {
+        "type": "flip",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "count": 2,
+          "min": 1,
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": false,
+            "tag": "500bro",
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "flipUp"
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotAttack",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "buoi-hoc-tieng-anh-loan-lac",
+    "name": "Buổi Học Tiếng Anh Loạn Lạc",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "500bro"
+    ],
+    "text": "Mỗi người bỏ 1 lá trên tay, rồi bốc 1 lá; sau đó bạn bốc thêm 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "discard",
+            "side": "both",
+            "count": 1
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "both"
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  }
+]

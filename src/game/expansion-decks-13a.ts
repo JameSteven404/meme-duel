@@ -14,4 +14,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'sekai', name: 'Project Sekai', tag: 'sekai', supportTags: ['vocaloid'] },
   { id: 'dau-do', name: 'Đấu Đồ', tag: 'dau-do', supportTags: ['lat-keo'] },
   { id: 'jojo', name: 'JoJo', tag: 'jojo', supportTags: ['hoi-ae'] },
+  { id: '500bro', name: '500BRO', tag: '500bro', supportTags: ['mixi', 'hoi-ae'] },
 ];
