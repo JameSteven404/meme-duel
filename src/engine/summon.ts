@@ -177,11 +177,13 @@ export function finishSummon(s: GameState): GameEvent[] {
   const here = [{ uid: ps.uid, seq: ps.seq }, ...(ps.group ?? [])].filter(m => s.cards[m.uid]?.moveSeq === m.seq).map(m => m.uid);
   if (ps.negated || !here.length) {
     s.log.push(`Việc triệu hồi ${name(s, ps.uid)} bị vô hiệu.`);
-    // Triệu hồi nhóm (Pendulum) bị vô hiệu: phá các lá đang giữ chỗ, cùng bước với hành động cuối của chain.
-    if (ps.negated && ps.group) for (const u of here) {
-      before.push({ type: 'destroyed', player: s.cards[u].controller, card: u, from: eventOrigin(s, u) });
+    // Phá lá vẫn thuộc lần triệu hồi đang chờ. Lá từ tay hoặc Extra chưa được tính là đã vào sân.
+    if (ps.negated && (ps.group || ps.destroyedBy !== undefined)) for (const u of here) {
+      const placed = ps.events.some(e => e.card === u && (e.from === 'hand' || e.from === 'extra'));
+      before.push({ type: 'destroyed', player: s.cards[u].controller, card: u, from: placed ? undefined : eventOrigin(s, u),
+        ...(ps.destroyedBy !== undefined && { source: ps.destroyedBy, reason: 'effect' as const }) });
       s.log.push(`${name(s, u)} bị phá huỷ.`);
-      before.push(...moveCard(s, u, 'gy'));
+      before.push(...moveCard(s, u, 'gy', placed ? { negatedPlacement: true } : {}));
     }
     s.pendingSummon = null;
     // Chỉ tới đây sau khi chain resolve: không mở bước mới, để hành động cuối của chain (phá quái) vẫn là bước cuối.

@@ -25,6 +25,11 @@ function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
   return out;
 }
 
+export function graveEffectsBlocked(s: GameState, p: PlayerId): boolean {
+  return liveContinuous(s).some(({ src, eff }) => s.cards[src].controller !== p
+    && eff.static?.includes('oppCannotActivateFromGY'));
+}
+
 // Chặn đệ quy: condition/filter của modifier có thể hỏi ATK của lá đang được tính (vd. atkMin).
 const computing = new Set<number>();
 

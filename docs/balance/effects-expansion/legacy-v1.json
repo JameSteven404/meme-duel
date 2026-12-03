@@ -1,0 +1,1496 @@
+[
+  {
+    "id": "che-do-khong-lam-phien",
+    "name": "Chế độ không làm phiền",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 400
+          }
+        ]
+      }
+    ],
+    "text": "Lần đầu mỗi lượt đối thủ kích hoạt Phép: đối thủ mất 400 LP."
+  },
+  {
+    "id": "phong-chat-bi-khoa",
+    "name": "Phòng chat bị khoá",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 300,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "ai-hoi",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "oncePerTurn": true,
+        "when": {
+          "event": "linkSummoned",
+          "by": "self",
+          "card": {
+            "tag": "ai-hoi",
+            "linkRatingMin": 2
+          }
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "text": "Quái Ai Hỏi +300 ATK. 1 lần/lượt, khi quái Link Ai Hỏi từ Link-2 trở lên được triệu hồi: bốc 1 lá."
+  },
+  {
+    "id": "group-anti-fan",
+    "name": "Group anti-fan",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 200,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "side": "self",
+              "tag": "ca-khia",
+              "faceUp": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ]
+      }
+    ],
+    "text": "Quái Cà Khịa +200 ATK. Ở End Phase của bạn: gây 200 sát thương."
+  },
+  {
+    "id": "qua-la-met-moi",
+    "name": "Quá là mệt mỏi",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "toang"
+          },
+          "countMatches": true
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 800
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Mỗi lần quái Toang bị phá: hồi 800 LP."
+  },
+  {
+    "id": "mat-ngu",
+    "name": "Mất ngủ",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": {
+            "side": "self",
+            "kind": "monster",
+            "tag": "toang"
+          }
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "mill",
+            "count": 2,
+            "side": "opponent"
+          }
+        ]
+      }
+    ],
+    "text": "1 lần/lượt, khi một quái Toang được gửi xuống mộ: đối thủ gửi 2 lá trên cùng của bộ bài của họ xuống mộ."
+  },
+  {
+    "id": "group-zalo-100-nguoi",
+    "name": "Group Zalo 100 người",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "xyzSummoned",
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "text": "1 lần/lượt, khi bạn triệu hồi Xyz: bốc 1 lá."
+  },
+  {
+    "id": "con-tho-la-con-go",
+    "name": "Còn thở là còn gỡ",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": true,
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "text": "Chỉ dùng được khi LP bạn thấp hơn đối thủ. Bốc 2 lá. Mỗi lượt chỉ kích hoạt được 1 lá có tên này."
+  },
+  {
+    "id": "toang-roi",
+    "name": "Toang rồi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 800,
+    "def": 400,
+    "tags": [
+      "toang"
+    ],
+    "tuner": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "text": "1 lần/lượt, khi lá này vào mộ: bốc 1 lá."
+  },
+  {
+    "id": "nghi-viec",
+    "name": "Nghỉ việc",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "toang",
+                "pendulum": false
+              },
+              "count": 1
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "text": "Gửi 1 quái Toang trên sân xuống mộ, rồi bốc 2 lá. Mỗi lượt chỉ kích hoạt được 1 lá có tên này."
+  },
+  {
+    "id": "emotional-damage",
+    "name": "Emotional damage",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "cardsInHand",
+              "side": "opponent",
+              "value": 200,
+              "max": 1000
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Gây sát thương bằng 200 × số lá trên tay đối thủ (tối đa 1000). Mỗi lượt chỉ kích hoạt được 1 lá có tên này."
+  },
+  {
+    "id": "bo-dep",
+    "name": "Bơ đẹp",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "when": {
+          "event": "activateSpell",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Khi đối thủ kích hoạt Phép: vô hiệu và phá lá đó."
+  },
+  {
+    "id": "skill-issue",
+    "name": "Skill issue",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ],
+        "when": {
+          "event": "activateMonsterEffect",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "id": "ai-hoi",
+                  "faceUp": true
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Trả 1000 LP. Khi đối thủ kích hoạt hiệu ứng của quái: vô hiệu nó. Nếu bạn điều khiển \"Ai hỏi?\": phá quái đó."
+  },
+  {
+    "id": "con-cai-nit",
+    "name": "Còn cái nịt",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 4,
+    "atk": 1500,
+    "def": 1000,
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Khi gây sát thương chiến đấu: đối thủ bỏ ngẫu nhiên 1 lá trên tay."
+  },
+  {
+    "id": "thi-max-cap",
+    "name": "Thì? Max cấp",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "id": "thi"
+        },
+        {
+          "tag": "ca-khia"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "taunt"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "id": "thi"
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      }
+    ],
+    "text": "\"Thì?\" + 1 quái Cà Khịa. Quái đối thủ phải tấn công lá này. Khi gây sát thương chiến đấu: gây thêm 1000."
+  },
+  {
+    "id": "con-cai-nit-toi-thuong",
+    "name": "Còn cái nịt Tối Thượng",
+    "kind": "monster",
+    "monsterType": "fusion",
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "level": 8,
+    "atk": 3000,
+    "def": 2000,
+    "tags": [
+      "ca-khia"
+    ],
+    "materials": {
+      "fusion": [
+        {
+          "tag": "ca-khia"
+        },
+        {
+          "tag": "ca-khia"
+        },
+        {
+          "tag": "ca-khia"
+        }
+      ]
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "fusionSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 2
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "random",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fusionMaterials": [
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      },
+      {
+        "filter": {
+          "kind": "monster",
+          "tag": "ca-khia"
+        }
+      }
+    ],
+    "text": "3 quái Cà Khịa. Khi được triệu hồi Dung hợp: đối thủ bỏ ngẫu nhiên 2 lá trên tay. Khi gây sát thương chiến đấu: đối thủ bỏ ngẫu nhiên 1 lá."
+  },
+  {
+    "id": "y-kien-hay-day-nhung",
+    "name": "Ý kiến hay đấy nhưng…",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 1000
+          }
+        ],
+        "when": {
+          "event": "summoning",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "eventCard"
+            },
+            "destroyNegatedSummon": true
+          }
+        ]
+      }
+    ],
+    "text": "Trả 1000 LP. Khi đối thủ triệu hồi quái: vô hiệu lần triệu hồi đó và phá quái."
+  },
+  {
+    "id": "tuong-ngon",
+    "name": "Tưởng ngon",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "from": "extra"
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 0,
+            "duration": "nextTurn",
+            "target": {
+              "select": "eventCard"
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Khi đối thủ triệu hồi quái từ Extra Deck: ATK của nó thành 0 cho tới hết lượt kế tiếp."
+  },
+  {
+    "id": "livestream-flex",
+    "name": "Livestream flex",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "countMatches": true
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 300
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Mỗi lần đối thủ triệu hồi đặc biệt: gây 300 sát thương."
+  },
+  {
+    "id": "khau-nghiep",
+    "name": "Khẩu nghiệp",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1200,
+            "condition": {
+              "control": {
+                "filter": {
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "side": "self",
+                  "tag": "ca-khia",
+                  "monsterType": "fusion"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "damage",
+            "amount": 600,
+            "condition": {
+              "controlNone": {
+                "zone": "mmz",
+                "kind": "monster",
+                "side": "self",
+                "tag": "ca-khia",
+                "monsterType": "fusion"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Gây 600 sát thương. Gây 1200 nếu bạn điều khiển quái Dung hợp Cà Khịa. Mỗi lượt chỉ kích hoạt được 1 lá có tên này."
+  },
+  {
+    "id": "6-7",
+    "name": "6-7",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 7,
+    "atk": 2500,
+    "def": 2000,
+    "tags": [
+      "trung-lap"
+    ],
+    "pendulum": true,
+    "pendulumScale": 6,
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "static": [
+          "rightScaleIs7"
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "dieRoll"
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ]
+              },
+              "count": 1
+            },
+            "condition": {
+              "roll": [
+                6
+              ]
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "text": "khi được triệu hồi, tung 1 xúc xắc. Ra 6: phá 1 lá của đối thủ. Ra 1: phá lá này.",
+    "pendulumText": "Scale bên phải của lá này tính là 7."
+  },
+  {
+    "id": "den-thoi-do-quen-di",
+    "name": "Đen thôi đỏ quên đi",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "draw",
+            "amount": 2,
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "condition": {
+              "roll": [
+                0
+              ]
+            }
+          },
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand"
+              },
+              "count": 1
+            },
+            "condition": {
+              "roll": [
+                0
+              ]
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "text": "Tung đồng xu. Ngửa: bốc 2 lá. Sấp: bốc 1 lá, rồi bỏ 1 lá."
+  },
+  {
+    "id": "gay-som",
+    "name": "Gáy sớm",
+    "kind": "trap",
+    "subtype": "counter",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 3,
+        "cost": [
+          {
+            "type": "payLP",
+            "amount": 800
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz",
+              "stz",
+              "field"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chainLink"
+            },
+            "requiresTarget": {
+              "select": "eventCard",
+              "filter": {
+                "kind": "monster",
+                "zone": "mmz"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Trả 800 LP. Khi đối thủ kích hoạt hiệu ứng chọn mục tiêu lá bạn điều khiển: vô hiệu nó; nếu đó là quái, trả nó về tay đối thủ."
+  },
+  {
+    "id": "toi-hoi",
+    "name": "Tôi hỏi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Cư Dân Mạng",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "tags": [
+      "lat-keo",
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "from": "hand",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "negate",
+              "negateEffect"
+            ],
+            "from": "effect"
+          }
+        },
+        "cost": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "negate",
+            "target": {
+              "select": "chainLink"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chainLink"
+            },
+            "requiresTarget": {
+              "select": "eventCard",
+              "filter": {
+                "tag": "ai-hoi"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Nhanh (từ tay): khi đối thủ kích hoạt lá vô hiệu hoá, bỏ lá này để vô hiệu lá đó. Nếu là lá Ai Hỏi: phá nó."
+  },
+  {
+    "id": "tat-thong-bao",
+    "name": "Tắt thông báo",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "oppCannotActivateFromGY"
+        ]
+      }
+    ],
+    "text": "Đối thủ không thể kích hoạt hiệu ứng của lá trong mộ."
+  },
+  {
+    "id": "hoi-lam-the",
+    "name": "Hỏi lắm thế",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "oncePerTurn": true,
+        "when": {
+          "event": "addedToHand",
+          "by": "opponent",
+          "from": "deck"
+        },
+        "actions": [
+          {
+            "type": "discard",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              },
+              "count": 1
+            },
+            "chooser": "opponent",
+            "chooseOnResolve": true,
+            "side": "opponent"
+          }
+        ]
+      }
+    ],
+    "text": "1 lần/lượt, khi đối thủ thêm lá từ bộ lên tay ngoài lượt bốc: họ phải bỏ 1 lá."
+  },
+  {
+    "id": "im-lang-la-vang",
+    "name": "Im lặng là vàng",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ai-hoi"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "blockTraps",
+            "side": "both",
+            "duration": "turn"
+          },
+          {
+            "type": "draw",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "text": "Lượt này hai bên không thể kích hoạt Bẫy. Bạn bốc 1 lá."
+  },
+  {
+    "id": "plot-armor",
+    "name": "Plot armor",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "lat-keo"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "lat-keo",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "duration": "turn"
+          },
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "text": "1 quái Lật Kèo không thể bị phá và +500 ATK cho tới hết lượt."
+  },
+  {
+    "id": "cuu",
+    "name": "Cứu",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 2,
+    "atk": 600,
+    "def": 1000,
+    "tags": [
+      "toang"
+    ],
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "from": "hand",
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "toang",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByBattle",
+            "duration": "turn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "text": "Nhanh (từ tay): gửi lá này xuống mộ; 1 quái Toang không bị phá ở lượt này."
+  },
+  {
+    "id": "bi-lua-roi",
+    "name": "Bị lừa rồi",
+    "kind": "monster",
+    "monsterType": "xyz",
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "rank": 5,
+    "atk": 2600,
+    "def": 2000,
+    "tags": [
+      "lat-keo"
+    ],
+    "materials": {
+      "xyz": {
+        "level": 5,
+        "count": 2
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "detachMaterial",
+            "count": 1
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "opponent",
+            "faceUp": true,
+            "notMonsterType": "link",
+            "token": false
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "faceDown": true,
+            "position": "def"
+          }
+        ]
+      }
+    ],
+    "xyzMaterials": {
+      "count": 2
+    },
+    "text": "2 quái 5 sao. Tháo 1 nguyên liệu: lật úp 1 quái của đối thủ."
+  },
+  {
+    "id": "ca-khia-den-cung",
+    "name": "Cà khịa đến cùng",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "ca-khia"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "opponent",
+          "sumAmounts": true
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Mỗi lần đối thủ hồi LP: gây sát thương bằng lượng LP đó."
+  },
+  {
+    "id": "deadline-vo-tan",
+    "name": "Deadline Vô Tận",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "attribute": "nuoc",
+    "race": "Dân Văn Phòng",
+    "level": 10,
+    "atk": 3300,
+    "def": 3000,
+    "tags": [
+      "toang"
+    ],
+    "materials": {
+      "tuner": {
+        "count": 1
+      },
+      "nonTuner": {
+        "min": 2,
+        "filter": {
+          "tag": "toang"
+        }
+      }
+    },
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "matchingCards",
+              "value": 100,
+              "max": 1500,
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster"
+              }
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ],
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "toang"
+      },
+      "nonTunerMin": 2
+    },
+    "text": "1 Tuner + 2+ quái Toang. +100 ATK cho mỗi quái trong mộ của bạn (tối đa +1500)."
+  },
+  {
+    "id": "anh-em-chi-cot",
+    "name": "Anh em chí cốt",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "hoi-ae",
+            "monsterType": "xyz",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "attachMaterial",
+            "attachment": {},
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 1
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Gắn 1 quái Hội AE từ mộ vào 1 quái Xyz Hội AE làm nguyên liệu."
+  },
+  {
+    "id": "di-dau-cung-co-nhau",
+    "name": "Đi đâu cũng có nhau",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 1,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 1
+            },
+            "summonBonus": {
+              "cannotAttack": true
+            }
+          }
+        ]
+      }
+    ],
+    "text": "Triệu hồi đặc biệt 1 quái Hội AE từ mộ. Lượt này nó không thể tấn công."
+  },
+  {
+    "id": "toi-luon-bac-tai",
+    "name": "Tới luôn bác tài",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "side": "self",
+            "tag": "hoi-ae",
+            "monsterType": "xyz",
+            "faceUp": true
+          },
+          "count": 1
+        },
+        "actions": [
+          {
+            "type": "gainAttack",
+            "count": 1,
+            "duration": "turn"
+          }
+        ]
+      }
+    ],
+    "text": "Quái Xyz Hội AE được tấn công thêm 1 lần trong lượt này."
+  },
+  {
+    "id": "anh-em-bon-be",
+    "name": "Anh em bốn bể",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "hoi-ae"
+    ],
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "token": true
+          }
+        }
+      }
+    ],
+    "text": "Token của bạn không thể bị phá bởi chiến đấu."
+  }
+]

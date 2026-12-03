@@ -1,7 +1,7 @@
 import type { CardDef, EffectDef, EventPattern, TargetSpec } from '../cards/schema';
 import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
-import { canPayLp, hasStatic } from './continuous';
+import { canPayLp, hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { canPayCounters } from './effects/counters';
@@ -186,7 +186,7 @@ export function effectUseKey(s: GameState, uid: number, effectIndex: number, eff
  */
 export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex: number): boolean {
   const c = s.cards[uid];
-  if (!c || s.winner !== null || c.controller !== p) return false;
+  if (!c || s.winner !== null || c.controller !== p || (c.zone === 'gy' && graveEffectsBlocked(s, p))) return false;
   const def = defOf(s, uid);
   const eff = effectAt(def, effectIndex);
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;

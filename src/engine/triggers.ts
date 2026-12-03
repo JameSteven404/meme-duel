@@ -1,6 +1,6 @@
 import { activationEvent, attackBlocksResponse, cardsInEvent, continueActivation, costNeedsPrompt, effectUseKey, eventMatches, modeOptions, payCost, pushLinkEvents, speedOf } from './activate';
 import { givePriority } from './chain';
-import { hasStatic } from './continuous';
+import { hasStatic, graveEffectsBlocked } from './continuous';
 import { runAction } from './effects/actions';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated, monsterEffectsAvailable } from './effects/filter';
@@ -37,8 +37,9 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
         const existing = s.pendingTriggers.find(t => t.uid === c.uid && t.effectIndex === k);
-        if (existing && eff.when?.countMatches) {
-          existing.eventAmount = (existing.eventAmount ?? 1) + 1;
+        const amount = eff.when?.countMatches ? 1 : e.amount;
+        if (existing && (eff.when?.countMatches || eff.when?.sumAmounts)) {
+          existing.eventAmount = (existing.eventAmount ?? 0) + (amount ?? 0);
           return;
         }
         if (existing && !['trapResolved', 'deckScrolled', 'scrolledTo'].includes(e.type)) return;
@@ -48,7 +49,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           return;
         }
         s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: cardsInEvent(e),
-          eventHost: e.host, eventAmount: eff.when?.countMatches ? 1 : e.amount });
+          eventHost: e.host, eventAmount: amount });
       });
     }
   });
@@ -58,6 +59,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
   if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
+  if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
   const def = defOf(s, t.uid);
   const eff = effectAt(def, t.effectIndex)!;
   if (eff.from !== undefined && !(Array.isArray(eff.from) ? eff.from : [eff.from]).includes(c.zone)) return false;

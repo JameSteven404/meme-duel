@@ -519,3 +519,9 @@ Hai lượt 13a và 13b để lại 557 mã lá trong bảng chờ. Bảng dư�
 - Bốn dải seed `120001–122000` qua đủ **2.000/2.000 ván**, 804.218 nước và 75 nhóm bộ bài. Có đủ sáu kiểu triệu hồi. Ván dài nhất có 887 nước. Không ghi nhận ván lỗi hay kẹt.
 
 Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài được kiểm bằng kịch bản riêng khi hệ còn ẩn. Gánh Team Valorant nhận đúng hai tên Bẫy. CKG18 còn chờ định nghĩa trong hệ CKG gốc. Pit Stop xóa counter Vòng ở các Trang bị Lốp, hiệu ứng tự sinh Vòng của Lốp còn chờ trong hệ F1 gốc.
+
+### Đợt lá bộ gốc V1
+
+- Nạp lại 35 lá V1 bằng định nghĩa hợp lệ, đối chiếu từng ID với tập bài gốc. Năm bài kiểm tra hành vi chạy qua các thao tác bình thường của ván đấu: vô hiệu Phép, phá quái trong lần triệu hồi bị vô hiệu, bỏ bài do sát thương chiến đấu, chặn kích hoạt từ mộ và đánh dấu quái không thể tấn công sau khi hồi sinh. Có kiểm tra riêng cho phép cộng nhiều lần hồi LP trong một nhóm sự kiện.
+- Kiểm kê trên bản sao `9a0930d` có các tệp của đợt này cho kết quả **785/1.186 lá đang hiện**, còn 401 lá, trong đó 24 lá thuộc V1. Mẫu số thay đổi do cập nhật danh sách ẩn tại `dd88b1d`. Bỏ bản nháp Quán Nhậu Vỉa Hè vì ID đã nằm trong danh sách ẩn.
+- Bộ test đạt 928 bài, bỏ qua 2 bài mô phỏng opt-in ở lượt mặc định. Typecheck và build Pages đều đạt. Bốn dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 815.477 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 887 nước. Không ghi nhận ván lỗi hoặc kẹt.

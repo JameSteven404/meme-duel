@@ -413,6 +413,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         pl.specialSummonsThisTurn++;
         if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
         else if (a.summonBonus?.negateThisTurn) s.cards[u].negatedUntilTurn = s.turn;
+        if (a.summonBonus?.cannotAttack) (s.cards[u].grants ??= []).push({ k: 'cannotAttack', untilTurn: s.turn });
         if (a.summonBonus?.atk !== undefined)
           s.cards[u].mods.push({ stat: 'atk', value: a.summonBonus.atk, mode: 'add', untilTurn, source: ctx.source });
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
@@ -666,7 +667,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       const ps = s.pendingSummon;
       // Vô hiệu một quái của lần triệu hồi nhóm (Pendulum) là vô hiệu cả lần triệu hồi.
-      if (ps && a.target?.select !== 'chainLink' && [ps.uid, ...(ps.group ?? []).map(m => m.uid)].some(u => targets.includes(u))) ps.negated = true;
+      if (ps && a.target?.select !== 'chainLink' && [ps.uid, ...(ps.group ?? []).map(m => m.uid)].some(u => targets.includes(u))) {
+        ps.negated = true;
+        if (a.destroyNegatedSummon) ps.destroyedBy = ctx.source;
+      }
       break;
     }
     case 'negateEffect':

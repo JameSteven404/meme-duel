@@ -187,6 +187,8 @@ export interface EventPattern {
   linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string };
   /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
   countMatches?: true;
+  /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
+  sumAmounts?: true;
   /** Chỉ sự kiện phát sinh khi trả chi phí. */
   asCost?: true;
   asEffect?: true;
@@ -312,6 +314,8 @@ export type ActionType =
 
 export type ActionDef = {
   type: ActionType;
+  /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
+  destroyNegatedSummon?: true;
   amount?: Amount;
   to?: Zone;
   target?: TargetSpec;
@@ -364,7 +368,7 @@ export type ActionDef = {
   revive?: true;
   ignoreSummoningConditions?: true;
   /** specialSummon: áp lên quái vừa được gọi, trước khi xếp trigger. */
-  summonBonus?: { atk?: number; negate?: true; negateThisTurn?: true };
+  summonBonus?: { atk?: number; negate?: true; negateThisTurn?: true; cannotAttack?: true };
   /** addCounter/clearCounters: đếm trên người chơi. Có thể phát sinh mất LP định kỳ. */
   playerCounter?: { endLpPerCounter?: number };
   /** setStat: nhân chỉ số hiện tại và làm tròn xuống bội số đã chọn. */

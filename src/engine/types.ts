@@ -147,7 +147,7 @@ export interface GameState {
   /** before: event đã xảy ra trước cửa sổ (nguyên liệu vào mộ), phát khi cửa sổ đóng dù thành công hay bị vô hiệu.
    *  special: thủ tục gốc từ Extra Deck; thành công thì properlySummoned và tăng specialSummonsThisTurn.
    *  group: các quái khác được triệu hồi cùng lúc (Pendulum); vô hiệu thì phá cả nhóm. */
-  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; before?: GameEvent[]; special?: true; gemini?: true;
+  pendingSummon: { uid: number; seq: number; events: GameEvent[]; negated?: boolean; destroyedBy?: number; before?: GameEvent[]; special?: true; gemini?: true;
     /** Đếm một Special Summon khi thành công nhưng không đánh dấu luật Nomi (Pendulum: cả nhóm là một lần). */
     countSpecial?: true;
     group?: { uid: number; seq: number }[] } | null;
