@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 // Bộ bài mẫu cho bản chơi thử: chỉ gồm lá đã qua validator và chạy được trong engine.
 import raw from '../../docs/balance/effects-v1.json';
-import { HIDDEN_SYSTEMS } from '../cards/hidden';
+import { HIDDEN_SYSTEMS, isHidden } from '../cards/hidden';
 import type { CardDef } from '../cards/schema';
 import { validateCard } from '../cards/validate';
 import type { DeckList } from '../engine/types';
@@ -25,12 +25,23 @@ for (const c of [...raw, ...Object.values(expansions).flat()] as unknown[]) {
   if (r.ok) valid.set(r.card.id, r.card);
 }
 
+const visible = new Map([...valid].filter(([, card]) => !isHidden(card)));
+
 /** Mọi lá dùng được trong bản chơi thử, theo id. Dùng làm `db` cho createMatch. */
-export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...valid.values()]
-  .filter(c => supported(c, valid) && !c.tags.some(t => HIDDEN_SYSTEMS.has(t)))
-  .map(c => [c.id, c]));
+export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...visible]
+  .filter(([, card]) => supported(card, visible)));
 
 const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
+
+/** Đổi một vài vị trí trong bộ mẫu để quái chủ lực có thêm đường lên sân. */
+const sampleMainSwaps: Record<string, [string, string][]> = {
+  pokemon: [
+    ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
+    ['giao-su-oak-chau-la-trai-hay-gai', 'liem'],
+    ['metapod-dung-harden', 'tha-tim-bang-co-bap'],
+    ['metapod-dung-harden', 'anh-em-oi'],
+  ],
+};
 
 /** 40 lá: lấy lá của hệ trước, bù bằng Trung Lập và các hệ hỗ trợ của bộ mẫu. Extra Deck lấy quái cùng hệ. */
 function build(tag: string, variety = false, supportTags: string[] = []): DeckList {
@@ -45,6 +56,13 @@ function build(tag: string, variety = false, supportTags: string[] = []): DeckLi
     : cards.flatMap(copies);
   const filler = [...new Set(['trung-lap', ...supportTags].flatMap(of))].filter(c => !c.tags.includes(tag));
   const main = [...withCopies(themedMain), ...filler.flatMap(copies)].slice(0, 40);
+  for (const [from, to] of sampleMainSwaps[tag] ?? []) {
+    const index = main.lastIndexOf(from);
+    const card = CARD_DB[to];
+    if (index >= 0 && card && !isExtraDeckMonster(card) && main.filter(id => id === to).length < (card.limit ?? 3)) {
+      main[index] = to;
+    }
+  }
   const extra = withCopies(themedExtra).slice(0, 15);
   return { main, extra };
 }
