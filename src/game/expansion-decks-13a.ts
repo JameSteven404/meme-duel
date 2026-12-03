@@ -15,4 +15,5 @@ export const EXPANSION_DECKS_13A = [
   { id: 'dau-do', name: 'Đấu Đồ', tag: 'dau-do', supportTags: ['lat-keo'] },
   { id: 'jojo', name: 'JoJo', tag: 'jojo', supportTags: ['hoi-ae'] },
   { id: '500bro', name: '500BRO', tag: '500bro', supportTags: ['mixi', 'hoi-ae'] },
+  { id: 'one-piece', name: 'One Piece', tag: 'one-piece', supportTags: ['hoi-ae'] },
 ];

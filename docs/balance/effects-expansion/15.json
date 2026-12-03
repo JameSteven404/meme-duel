@@ -1,0 +1,759 @@
+[
+  {
+    "id": "thit",
+    "name": "Thịt!!!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "level": 3,
+    "atk": 1200,
+    "def": 1200,
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "luffy"
+    ],
+    "text": "1 lần/lượt: gửi 1 lá trên tay xuống mộ (\"ăn\"); lá này +500 ATK tới hết lượt và nhận 1 Truy nã. Khi lá này được gửi từ sân xuống mộ: hồi 1000 LP.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 500,
+            "duration": "turn",
+            "stat": "atk"
+          },
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "sentToGrave",
+          "by": "self",
+          "card": "self",
+          "from": [
+            "mmz",
+            "emz"
+          ]
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nami-mat-beri",
+    "name": "Nami Mắt Beri",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "level": 3,
+    "atk": 1000,
+    "def": 1200,
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "text": "1 lần/lượt: bỏ 2 Truy nã khỏi các lá của bạn; bốc 1 lá (\"đổi tiền truy nã ra Beri\"). Nếu đối thủ hồi LP: đặt 1 Truy nã lên một quái one-piece của bạn.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "truy-na",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "one-piece"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "one-piece"
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "let-sanji-cook",
+    "name": "Let Sanji Cook",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "one-piece",
+      "mu-rom",
+      "do-ngot"
+    ],
+    "text": "1 lần/lượt: gửi 1 lá trên tay xuống mộ; hồi 400 LP cho mỗi thành viên (tên mu-rom khác nhau) bạn điều khiển. Lá này cũng mang tag do-ngot (đồ ngọt): dùng được cho hiệu ứng cần lá do-ngot. Liên kết One Piece × đồ ngọt (Chiikawa, Vocaloid).",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "hand",
+                "side": "self"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "matchingCards",
+              "value": 400,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "mu-rom"
+              },
+              "distinctNames": true
+            },
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yohohoho-skull-joke",
+    "name": "Yohohoho — Skull Joke!",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "level": 4,
+    "atk": 1400,
+    "def": 1000,
+    "tags": [
+      "one-piece",
+      "mu-rom"
+    ],
+    "text": "Lá này là \"Brook\". 1 lần/ván, nếu lá này bị phá: triệu hồi đặc biệt nó từ mộ (\"tôi chết một lần rồi mà, yohoho!\"). Khi được triệu hồi theo cách này: đặt 1 Truy nã lên nó.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "oncePerDuel": true,
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1,
+            "requiresPreviousEvent": "specialSummoned"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cam-on-vi-da-yeu-thuong-em",
+    "name": "Cảm Ơn Vì Đã Yêu Thương Em",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "level": 4,
+    "atk": 1900,
+    "def": 0,
+    "tags": [
+      "one-piece",
+      "toang"
+    ],
+    "text": "Lá này là \"Ace\", không phải quái mu-rom. Nếu lá này bị phá: một lá luffy của bạn +1000 ATK vĩnh viễn và nhận 2 Truy nã. Lá này cũng là quái Toang (có lợi khi bị phá). Liên kết One Piece × Toang.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "luffy"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "chosen"
+            },
+            "amount": 1000,
+            "duration": "permanent",
+            "stat": "atk"
+          },
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 2,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shanks-haki",
+    "name": "Shanks Haki 🥶",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "one-piece",
+      "haki"
+    ],
+    "text": "Đổi mọi quái từ 4 sao trở xuống của đối thủ sang thế thủ (\"ngất tại chỗ\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "mmz",
+                "kind": "monster",
+                "levelMax": 4
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "truy-na-dead-or-alive",
+    "name": "Truy Nã: Dead or Alive",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "one-piece"
+    ],
+    "text": "Chọn 1 quái one-piece của bạn: đặt lên nó số Truy nã bằng 2 × số thành viên (tên mu-rom khác nhau) bạn điều khiển. Lượt này nó không thể tấn công trực tiếp (\"mới in lệnh truy nã, chưa kịp ra khơi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "one-piece"
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "amount": {
+              "per": "matchingCards",
+              "value": 2,
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "mu-rom"
+              },
+              "distinctNames": true
+            },
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "grantStatic",
+            "target": {
+              "select": "chosen"
+            },
+            "static": "cannotAttackDirectly",
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sabo-con-song",
+    "name": "Sabo Còn Sống!",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "gio",
+    "race": "Hải Tặc",
+    "atk": 1500,
+    "linkRating": 2,
+    "linkArrows": [
+      "bottom",
+      "right"
+    ],
+    "tags": [
+      "one-piece"
+    ],
+    "text": "2 quái one-piece, trong đó có 1 lá luffy hoặc \"Ace\". Nếu \"Cảm Ơn Vì Đã Yêu Thương Em\" ở trong mộ của bạn: lá này +1000 ATK (\"thừa kế lửa Mera Mera\"). Nếu lá này bị phá: trả nó về Extra Deck, rồi bạn có thể triệu hồi đặc biệt 1 quái luffy từ mộ (\"hoá ra vẫn còn sống!\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 1000,
+            "filter": {
+              "self": true
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "gy",
+                  "id": "cam-on-vi-da-yeu-thuong-em"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "luffy"
+              },
+              "count": 1,
+              "min": 0
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 100,
+              "counter": "truy-na"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyedByBattle",
+          "by": "opponent",
+          "battleOpponent": {
+            "self": true
+          }
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "truy-na",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "distinctNames": true,
+      "filter": {
+        "tag": "one-piece"
+      },
+      "include": {
+        "anyOf": [
+          {
+            "tag": "luffy"
+          },
+          {
+            "id": "cam-on-vi-da-yeu-thuong-em"
+          }
+        ]
+      }
+    }
+  }
+]
