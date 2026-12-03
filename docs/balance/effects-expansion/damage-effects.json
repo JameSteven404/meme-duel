@@ -1,0 +1,538 @@
+[
+  {
+    "id": "uno-reverse",
+    "name": "Uno Reverse",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "pendulum": true,
+    "pendulumScale": 8,
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "(1 lần/lượt): khi bạn nhận sát thương chiến đấu, gây cùng lượng đó cho đối thủ.",
+    "pendulumText": "(1 lần/lượt): lần đầu bạn nhận sát thương hiệu ứng mỗi lượt, đối thủ nhận thay.",
+    "pendulumEffects": [
+      {
+        "type": "continuous",
+        "damageRule": {
+          "mode": "redirect",
+          "kind": "effect",
+          "count": 1
+        }
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gay-ong-dap-lung-ong",
+    "name": "Gậy ông đập lưng ông",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 1800,
+    "def": 1600,
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "(Nhanh, 1 lần/lượt): khi đối thủ kích hoạt hiệu ứng gây sát thương cho bạn, họ nhận sát thương đó thay bạn.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "linkAction": {
+            "types": [
+              "damage"
+            ],
+            "from": "effect",
+            "damageToResponder": true
+          }
+        },
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "redirectDamageLink": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noi-it-hieu-nhieu",
+    "name": "Nói ít hiểu nhiều",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Lượt này 3 lần gây sát thương hiệu ứng tiếp theo của bạn, mỗi lần +200.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "damageRule": {
+              "mode": "increase",
+              "kind": "effect",
+              "value": 200,
+              "count": 3,
+              "outgoing": true
+            },
+            "duration": "turn"
+          }
+        ],
+        "speed": 2
+      }
+    ]
+  },
+  {
+    "id": "it-s-over-9000",
+    "name": "It's over 9000",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "1 quái Cà Khịa có ATK thành 9001 cho tới hết lượt. Lượt này đối thủ không nhận sát thương chiến đấu từ nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "atk",
+            "amount": 9001,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "reflectDamage",
+            "preventBattleDamageFromTarget": true,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ],
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "side": "self",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "ca-khia"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cam-chu-l-ve",
+    "name": "Cầm Chữ L Về",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Chỉ dùng nếu đối thủ đã nhận từ 2000 sát thương chiến đấu trở lên ở lượt này: gây 1000 sát thương cho đối thủ. Sau đó triệu hồi 1 token \"Chữ L\" (L1 0/0, Đất) sang sân đối thủ ở thế thủ; token này chiếm 1 ô quái của họ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "damage",
+            "amount": 1000
+          },
+          {
+            "type": "summonToken",
+            "count": 1,
+            "position": "def",
+            "side": "opponent",
+            "token": {
+              "id": "chu-l",
+              "name": "Chữ L",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "dat"
+            }
+          }
+        ],
+        "condition": {
+          "battleDamageTaken": {
+            "side": "opponent",
+            "min": 2000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "phan-dame",
+    "name": "Phản Dame",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Lượt này, mỗi khi bạn nhận sát thương chiến đấu: bạn chỉ nhận một nửa, đối thủ nhận nửa còn lại (đối thủ nhận tối đa 1000 sát thương trong lượt).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "damageRule": {
+              "mode": "split",
+              "kind": "battle",
+              "splitCap": 1000
+            },
+            "duration": "turn"
+          }
+        ],
+        "speed": 2
+      }
+    ]
+  },
+  {
+    "id": "dua-ti-lam-gi-cang",
+    "name": "Đùa Tí, Làm Gì Căng",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Sát thương chiến đấu mà cả hai người chơi nhận đều bằng 0 tới hết lượt.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "damageRule": {
+              "mode": "prevent",
+              "kind": "battle"
+            },
+            "duration": "turn",
+            "side": "both"
+          }
+        ],
+        "speed": 2
+      }
+    ]
+  },
+  {
+    "id": "nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo",
+    "name": "Nước Ngoài Có Ma Cà Rồng, Việt Nam Có Ma Cà Mèo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1000,
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "tags": [
+      "meo"
+    ],
+    "text": "Khi lá này gây sát thương chiến đấu: hồi LP bằng một nửa sát thương đó (\"hút máu\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "by": "opponent",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1,
+              "half": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vui-ve-khong-quau-nha",
+    "name": "Vui Vẻ Không Quạu Nha",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Lần đầu mỗi lượt bạn nhận sát thương hiệu ứng: thay vào đó, bạn hồi LP bằng một nửa sát thương đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "damageRule": {
+          "mode": "healHalf",
+          "kind": "effect",
+          "count": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "bing-chilling",
+    "name": "Bing Chilling 冰淇淋",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Tới hết lượt kế tiếp, LP của cả hai người chơi không thay đổi bởi hiệu ứng của lá bài (\"đóng băng\"). Vẫn trả LP làm chi phí được; sát thương chiến đấu vẫn tính.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "freezeEffectLp": true,
+            "side": "both",
+            "duration": "nextTurn"
+          }
+        ],
+        "speed": 2
+      }
+    ]
+  },
+  {
+    "id": "report-jungle",
+    "name": "Report Jungle",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lol"
+    ],
+    "text": "Khi bạn nhận sát thương chiến đấu: nếu bạn không điều khiển quái jungle, triệu hồi đặc biệt 1 quái jungle từ bộ ở thế úp (\"jungle đâu rồi?\"). Nếu bạn có quái jungle: hồi LP bằng sát thương vừa nhận (\"jungle diff\").",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "battleDamage",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "eventAmount",
+              "value": 1
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "jungle",
+                  "zone": "mmz"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "specialSummon",
+            "summonSet": true,
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "jungle",
+                "zone": "deck"
+              }
+            },
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "kind": "monster",
+                "tag": "jungle",
+                "zone": "mmz"
+              }
+            }
+          }
+        ],
+        "condition": {
+          "anyOf": [
+            {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "kind": "monster",
+                  "tag": "jungle",
+                  "zone": "mmz"
+                },
+                "min": 1
+              }
+            },
+            {
+              "allOf": [
+                {
+                  "control": {
+                    "filter": {
+                      "side": "self",
+                      "kind": "monster",
+                      "tag": "jungle",
+                      "zone": "deck"
+                    },
+                    "min": 1
+                  }
+                },
+                {
+                  "freeMonsterZones": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "to-be-continued",
+    "name": "To be continued",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "Khi đòn tấn công trực tiếp sẽ khiến LP bạn về 0: vô hiệu đòn tấn công và kết thúc Battle Phase. Mỗi trận chỉ kích hoạt được 1 lá có tên này.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent",
+          "direct": true
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "endBattlePhase"
+          }
+        ],
+        "oncePerDuel": true,
+        "condition": {
+          "lethalDirectAttack": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "it-s-super-effective",
+    "name": "It's Super Effective!",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Chọn 1 quái Pokémon của bạn đang chiến đấu với quái mà nó khắc: ATK của nó nhân đôi trong lần tính sát thương này.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "faceUp": true,
+            "zone": "mmz",
+            "tag": "pokemon",
+            "advantageAgainstBattlePartner": true
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "combatAtkMultiplier": 2,
+            "duration": "attack",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "it-s-not-very-effective",
+    "name": "It's Not Very Effective…",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Khi quái của đối thủ tấn công: sát thương chiến đấu bạn nhận từ đòn đó giảm một nửa. Nếu quái bị tấn công khắc quái tấn công: giảm về 0.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "reflectDamage",
+            "duration": "attack",
+            "damageRule": {
+              "kind": "battle",
+              "mode": "half",
+              "preventIfDefenderFavored": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

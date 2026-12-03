@@ -47,7 +47,8 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
     const checked = [...(rule.from === 'effect' ? [] : effect?.cost ?? []),
       ...(rule.from === 'cost' ? [] : actions ?? [])];
     if (!checked.some(action => rule.types.includes(action.type)
-      && (rule.counter === undefined || rule.counter === action.counter))) return false;
+      && (rule.counter === undefined || rule.counter === action.counter)
+      && (!rule.damageToResponder || (action.side ?? 'opponent') !== 'self'))) return false;
   }
   if (w.asCost && e.reason !== 'cost') return false;
   if (w.asEffect && e.reason !== 'effect') return false;
@@ -150,6 +151,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
       if (eff.when?.event !== 'destroyedByBattle'
+        && !(eff.when?.event === 'battleDamage' && s.damageStep === 'afterCalc')
         && !(eff.when?.event === 'destroyed' && s.damageStep === 'end')
         && !acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
     }

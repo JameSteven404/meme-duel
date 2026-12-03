@@ -1,4 +1,4 @@
-import type { ActionDef, CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
+import type { ActionDef, CardDef, DamageRule, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, SummonLimit, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -27,6 +27,7 @@ export interface CardInst {
   activateSetThisTurn?: true;
   bonusAttacks?: { turn: number; count: number };
   cappedDamage?: { turn: number; amount: number };
+  blockBattleDamageUntil?: number;
   contactMaterialTurn?: number;
   lastAttackTurn?: number;
   destroyedByBattleTurn?: number;
@@ -65,6 +66,10 @@ export interface PlayerState {
   geminiLockedTurn?: number;
   lastLpLossTurn?: number;
   lastBattleDamageDealtTurn?: number;
+  battleDamageTakenThisTurn?: number;
+  effectLpFrozenUntil?: number;
+  damageRules?: { rule: DamageRule; untilTurn: number; used: number; transferred: number }[];
+  continuousDamageUses?: Record<string, number>;
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
   resolvedTrapTags?: string[];
@@ -110,7 +115,8 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
-  negated: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number; mode?: number;
+  negated: boolean; redirectDamage?: { from: PlayerId; to: PlayerId };
+  eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
@@ -146,6 +152,8 @@ export interface GameState {
     forcedDoubleDamage?: true;
     overloaded?: { uid: number; seq: number };
     temporaryStats?: number[];
+    damageRules?: { player: PlayerId; rule: DamageRule }[];
+    atkMultipliers?: { uid: number; seq: number; factor: number }[];
     destroyed?: { uid: number; seq: number }[];
   } | null;
   winner: PlayerId | 'draw' | null; drewFromEmpty: [boolean, boolean]; log: string[]; eventsThisStep: GameEvent[];

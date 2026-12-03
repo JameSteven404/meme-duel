@@ -76,6 +76,9 @@ function startTurn(s: GameState): GameEvent[] {
     delete pl.resolvedTrapTags;
     delete pl.battleDeclarations;
     delete pl.battleKills;
+    delete pl.battleDamageTakenThisTurn;
+    delete pl.continuousDamageUses;
+    if (pl.damageRules) pl.damageRules = pl.damageRules.filter(entry => entry.untilTurn >= s.turn);
   }
   const events: GameEvent[] = [];
   for (const c of Object.values(s.cards)) {

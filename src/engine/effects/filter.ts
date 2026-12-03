@@ -4,6 +4,7 @@ import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
 import { currentLevel } from '../continuous';
 import { inPendulumZone } from '../pendulum';
+import { pokemonHasAdvantage } from '../pokemon';
 import { canSpecialSummon } from '../summonLimits';
 import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
@@ -157,10 +158,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.attackedPreviousTurn && c.lastAttackTurn !== s.turn - 1) return false;
   if (f.destroyedByBattleThisTurn && c.destroyedByBattleTurn !== s.turn) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
-  if (f.battlePartner) {
+  if (f.battlePartner || f.advantageAgainstBattlePartner) {
     const a = s.attack;
     const other = a?.attacker === uid ? a.target : a?.target === uid ? a.attacker : null;
-    if (other === null || !matches(s, viewer, other, f.battlePartner, sourceUid)) return false;
+    if (other === null || (f.battlePartner && !matches(s, viewer, other, f.battlePartner, sourceUid))
+      || (f.advantageAgainstBattlePartner && !pokemonHasAdvantage(s, uid, other))) return false;
   }
   if (f.self && uid !== sourceUid) return false;
   if (f.notSelf && uid === sourceUid) return false;

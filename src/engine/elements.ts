@@ -1,3 +1,4 @@
+import { effectLpFrozen } from './damage';
 import type { ActionDef, Element, ElementReaction } from '../cards/schema';
 import { hasStatic, isUnaffected } from './continuous';
 import { runAction } from './effects/actions';
@@ -131,7 +132,7 @@ export function applyEndPhaseBurns(s: GameState): void {
     const player = s.players[p];
     if (!player.burningEnds?.length) continue;
     const count = player.burningEnds.filter(first => first <= s.turn).length;
-    if (count) {
+    if (count && !effectLpFrozen(s, p)) {
       setPlayerLp(s, p, Math.max(0, player.lp - count * 300));
       s.log.push(`Người chơi ${p + 1} mất ${count * 300} LP do Thiêu Đốt.`);
     }

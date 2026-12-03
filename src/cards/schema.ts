@@ -154,6 +154,7 @@ export interface EffectDef {
   oncePerDuel?: true;
   /** Giới hạn Triệu hồi Đặc biệt trên cả lượt có dùng hiệu ứng này. */
   summonLimit?: SummonLimit;
+  damageRule?: DamageRule;
   static?: StaticDef[];
   modifiers?: StatModifier[];
   checkAlways?: boolean;
@@ -196,7 +197,7 @@ export interface EventPattern {
   activation?: 'card' | 'effect';
   flipMethod?: 'summon' | 'battle' | 'effect';
   /** Kiểm tra các hành động đã khai báo trong mắt xích đang được đáp. */
-  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string };
+  linkAction?: { types: readonly ActionType[]; from?: 'cost' | 'effect'; counter?: string; damageToResponder?: true };
   /** Gộp các sự kiện khớp và đưa số sự kiện vào eventAmount. */
   countMatches?: true;
   /** Gộp tổng amount của các sự kiện khớp vào eventAmount. */
@@ -256,6 +257,7 @@ export interface Filter {
   position?: 'atk' | 'def';
   attackRole?: 'attacker' | 'defender';
   battlePartner?: Filter;
+  advantageAgainstBattlePartner?: true;
   exceptAttackTarget?: true;
   attackedPreviousTurn?: true;
   destroyedByBattleThisTurn?: true;
@@ -326,12 +328,27 @@ export type ActionType =
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
+export interface DamageRule {
+  kind?: 'battle' | 'effect';
+  mode: 'prevent' | 'redirect' | 'split' | 'healHalf' | 'increase' | 'half';
+  /** Mặc định sửa sát thương nhận. Quy tắc cộng sát thương áp cho người gây. */
+  outgoing?: true;
+  value?: number;
+  count?: number;
+  splitCap?: number;
+  preventIfDefenderFavored?: true;
+}
+
 export type PhaseDelay = 'end' | 'nextEnd' | 'nextOwnStandby' | 'opponentEnd';
 
 export type ActionDef = {
   type: ActionType;
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
   destroyNegatedSummon?: true;
+  damageRule?: DamageRule;
+  redirectDamageLink?: true;
+  freezeEffectLp?: true;
+  preventBattleDamageFromTarget?: true;
   /** Hẹn một vế không cần hỏi thêm, giữ lần di chuyển của các lá được chọn. */
   delay?: PhaseDelay;
   delayOccurrence?: number;
@@ -347,6 +364,7 @@ export type ActionDef = {
   stat?: 'atk' | 'def';
   /** changeStat/setStat changes Level when this option is true. */
   changeLevel?: true;
+  combatAtkMultiplier?: number;
   /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
   duration?: 'turn' | 'battle' | 'attack' | 'nextTurn' | 'nextOpponentTurn' | 'nextOwnTurn' | 'permanent';
@@ -467,6 +485,8 @@ export interface Condition {
   opponentHasMoreMonsters?: true;
   previousTurnLostLp?: boolean;
   opponentDealtBattleDamageThisTurn?: boolean;
+  battleDamageTaken?: { side: 'self' | 'opponent'; min: number };
+  lethalDirectAttack?: true;
   attackNumber?: number;
   revivalDue?: true;
   freeMonsterZones?: number;

@@ -539,3 +539,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Tập Hợp Anh Em chỉ chấp nhận lựa chọn quái cùng Level. Điệu Nhảy Hợp Thể lọc đúng hai nguyên liệu cùng Level trong các công thức Dung hợp hợp lệ. Ai Hỏi? khóa đúng lá úp đã chọn tới hết lượt kế tiếp.
 - Kiểm kê trên bản sao `a6c0ec6` có các tệp của đợt này cho kết quả **817/1.186 lá đang hiện**, còn 369 lá và 17 lá V1 trong số đó. Bộ test đạt 938 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
 - Tám dải seed liền nhau từ `120001–122000` hoàn tất **2.000/2.000 ván**, 824.147 nước đi, đủ 75 nhóm bộ bài và sáu kiểu triệu hồi. Ván dài nhất 858 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt sát thương và thay đổi LP
+
+- Nạp 14 lá hiện có. Luồng tính sát thương xử lý chặn, giảm, chuyển người nhận, chia sát thương và đổi sang hồi LP. Phản Dame tính trần theo sát thương đã áp vào đối thủ. Gậy Ông Đập Lưng Ông chuyển vế sát thương trong đúng mắt xích. Mỗi lần sát thương chỉ đi qua một vế chuyển hoặc chia, phần đến người nhận mới vẫn có thể bị giảm hoặc chặn.
+- Bing Chilling giữ LP trước thay đổi do hiệu ứng, cả khi Thiêu Đốt tới hạn. Chi phí LP, Hoá Đơn theo luật của hệ và sát thương chiến đấu tiếp tục đi qua luồng riêng. Hai lá khắc hệ Pokémon dùng thuộc tính cùng bộ quy tắc với tính sát thương. Đồng bộ thuộc tính Nước của Slowpoke với dữ liệu Pokémon hiện có.
+- Kho hiện có **831/1.186 lá nạp được**, còn 355 lá, gồm 12 lá V1. Bộ test đạt 945 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 826.245 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 930 nước. Không ghi nhận ván lỗi hoặc kẹt.

@@ -1,0 +1,114 @@
+import type { DamageRule } from '../cards/schema';
+import { currentAtk, liveContinuous } from './continuous';
+import { pokemonHasAdvantage } from './pokemon';
+import type { GameEvent, GameState, PlayerId } from './types';
+import { setPlayerLp } from './zones';
+
+type Kind = NonNullable<DamageRule['kind']>;
+interface ActiveRule {
+  rule: DamageRule;
+  spend: () => void;
+  limitSplit?: (amount: number) => number;
+  recordSplit?: (amount: number) => void;
+}
+
+export const effectLpFrozen = (s: GameState, p: PlayerId): boolean =>
+  (s.players[p].effectLpFrozenUntil ?? -1) >= s.turn;
+
+export function gainEffectLp(s: GameState, p: PlayerId, amount: number): GameEvent[] {
+  if (amount <= 0 || effectLpFrozen(s, p)) return [];
+  setPlayerLp(s, p, s.players[p].lp + amount);
+  s.log.push(`Người chơi ${p + 1} hồi ${amount} LP.`);
+  return [{ type: 'lpGained', player: p, amount }];
+}
+
+const other = (p: PlayerId): PlayerId => p === 0 ? 1 : 0;
+
+export function lethalDirectAttack(s: GameState, p: PlayerId): boolean {
+  const attack = s.attack;
+  if (!attack || attack.target !== null) return false;
+  const attacker = s.cards[attack.attacker];
+  if (!attacker || attacker.controller === p) return false;
+  const preview = { ...s, players: structuredClone(s.players), log: [] };
+  const damage = currentAtk(s, attacker.uid) * (attack.vaporized || attack.forcedDoubleDamage ? 2 : 1);
+  resolveDamage(preview, p, damage, 'battle', attacker.controller, attacker.uid);
+  return preview.players[p].lp <= 0;
+}
+
+function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean): ActiveRule[] {
+  const pl = s.players[p];
+  const matches = (rule: DamageRule) => (!rule.kind || rule.kind === kind) && !!rule.outgoing === outgoing;
+  const rules: ActiveRule[] = [];
+  for (const entry of pl.damageRules ?? []) {
+    if (entry.untilTurn < s.turn || !matches(entry.rule) || entry.used >= (entry.rule.count ?? Infinity)) continue;
+    rules.push({ rule: entry.rule, spend: () => { entry.used++; },
+      limitSplit: amount => Math.max(0, Math.min(amount, (entry.rule.splitCap ?? Infinity) - entry.transferred)),
+      recordSplit: amount => { entry.transferred += amount; } });
+  }
+  for (const entry of s.attack?.damageRules ?? [])
+    if (entry.player === p && matches(entry.rule))
+      rules.push({ rule: entry.rule, spend: () => {} });
+  for (const { src, effectIndex, eff } of liveContinuous(s)) {
+    const source = s.cards[src];
+    const rule = eff.damageRule;
+    if (source.controller !== p || !rule || !matches(rule)) continue;
+    const key = `${src}:${source.moveSeq}:${effectIndex}`;
+    const hits = pl.continuousDamageUses?.[key] ?? 0;
+    if (hits >= (rule.count ?? Infinity)) continue;
+    rules.push({ rule, spend: () => { (pl.continuousDamageUses ??= {})[key] = hits + 1; } });
+  }
+  return rules;
+}
+
+function loseDamage(s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number): GameEvent[] {
+  if (amount <= 0) return [];
+  setPlayerLp(s, p, Math.max(0, s.players[p].lp - amount));
+  if (kind === 'battle') {
+    s.players[p].battleDamageTakenThisTurn = (s.players[p].battleDamageTakenThisTurn ?? 0) + amount;
+    s.players[by].lastBattleDamageDealtTurn = s.turn;
+    s.log.push(`Người chơi ${p + 1} nhận ${amount} sát thương chiến đấu.`);
+    return [{ type: 'battleDamage', player: p, amount, card: source }];
+  }
+  s.log.push(`Người chơi ${p + 1} nhận ${amount} sát thương.`);
+  return [{ type: 'effectDamage', player: p, amount }];
+}
+
+/** Chuyển hoặc chia mỗi lần sát thương tối đa một lần. Bên nhận mới vẫn có thể giảm hoặc chặn phần được chuyển. */
+export function resolveDamage(
+  s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number, transferred = false,
+): GameEvent[] {
+  if (amount <= 0 || (kind === 'effect' && effectLpFrozen(s, p))) return [];
+  if (kind === 'battle' && source !== undefined && by !== p && (s.cards[source]?.blockBattleDamageUntil ?? -1) >= s.turn) return [];
+  const incoming = damageRules(s, p, kind, false);
+  const target = s.attack?.target;
+  const prevention = incoming.find(({ rule }) => rule.mode === 'prevent'
+    || (rule.preventIfDefenderFavored && target != null && s.cards[target]?.controller === p
+      && pokemonHasAdvantage(s, target, s.attack!.attacker)));
+  if (prevention) {
+    prevention.spend();
+    return [];
+  }
+  let total = amount;
+  if (!transferred) for (const entry of damageRules(s, by, kind, true)) {
+    if (entry.rule.mode !== 'increase') continue;
+    total += entry.rule.value ?? 0;
+    entry.spend();
+  }
+  for (const entry of incoming) if (entry.rule.mode === 'half') {
+    total = Math.ceil(total / 2);
+    entry.spend();
+  }
+  const replacement = transferred ? undefined : incoming.find(entry =>
+    entry.rule.mode === 'redirect' || entry.rule.mode === 'split' || entry.rule.mode === 'healHalf');
+  if (!replacement) return loseDamage(s, p, total, kind, by, source);
+  replacement.spend();
+  if (replacement.rule.mode === 'healHalf') return gainEffectLp(s, p, Math.ceil(total / 2));
+  if (replacement.rule.mode === 'redirect') return resolveDamage(s, other(p), total, kind, by, source, true);
+  const own = Math.ceil(total / 2);
+  const spill = replacement.limitSplit?.(total - own) ?? total - own;
+  const events = loseDamage(s, p, own, kind, by, source);
+  const transferredEvents = resolveDamage(s, other(p), spill, kind, by, source, true);
+  const applied = transferredEvents.reduce((sum, e) => sum + (e.amount ?? 0), 0);
+  replacement.recordSplit?.(applied);
+  return [...events, ...transferredEvents];
+}

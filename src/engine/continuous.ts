@@ -12,14 +12,14 @@ const ON_FIELD = ['mmz', 'emz', 'stz', 'field'];
  * Hiệu ứng continuous đang có hiệu lực: lá ngửa trên sân (quái, Phép/Bẫy Duy trì, Phép Sân), không bị vô hiệu,
  * condition của hiệu ứng đang đúng.
  */
-function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
-  const out: { src: number; eff: EffectDef }[] = [];
+export function liveContinuous(s: GameState): { src: number; effectIndex: number; eff: EffectDef }[] {
+  const out: { src: number; effectIndex: number; eff: EffectDef }[] = [];
   for (const c of Object.values(s.cards)) {
     if (!ON_FIELD.includes(c.zone) || isNegated(s, c.uid)) continue;
     for (const i of liveEffectIndices(s, c.uid)) {
       const eff = effectAt(defOf(s, c.uid), i)!;
       if (eff.type === 'continuous' && c.faceUp !== !!eff.whileFaceDown
-        && evalCondition(s, c.controller, eff.condition, c.uid)) out.push({ src: c.uid, eff });
+        && evalCondition(s, c.controller, eff.condition, c.uid)) out.push({ src: c.uid, effectIndex: i, eff });
     }
   }
   return out;

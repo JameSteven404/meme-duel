@@ -1,3 +1,4 @@
+import { resolveDamage } from './damage';
 import type { CardDef } from '../cards/schema';
 import { lockedMmz } from './link';
 import type { GameEvent, GameState, PlayerId, Zone } from './types';
@@ -148,10 +149,10 @@ export function moveCard(
     delete c.lastAttackTurn;
     delete c.nameAlias;
     delete c.cappedDamage;
+    delete c.blockBattleDamageUntil;
     if (c.token && (to !== 'overlay' || !def.xyzMaterialOnlyFor)) {
       if (def.leavesFieldDamage) {
-        setPlayerLp(s, c.owner, Math.max(0, s.players[c.owner].lp - def.leavesFieldDamage));
-        events.push({ type: 'effectDamage', player: c.owner, amount: def.leavesFieldDamage });
+        events.push(...resolveDamage(s, c.owner, def.leavesFieldDamage, 'effect', c.owner));
       }
       delete s.cards[uid];
       return events;

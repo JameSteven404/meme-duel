@@ -1,6 +1,7 @@
 import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
+import { effectLpFrozen, gainEffectLp, resolveDamage } from '../damage';
 import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { applyElement } from '../elements';
 import { nextRandom, shuffle } from '../rng';
@@ -207,24 +208,25 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       if (n <= 0) break; // 0 sát thương = không gây sát thương, không phát event
       for (const p of sides(ctx, a.side, a.type === 'damage' ? 'opponent' : 'self')) {
-        setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
-        if (a.type === 'damage') events.push({ type: 'effectDamage', player: p, amount: n });
-        if (a.type === 'damage') s.log.push(`${who(p)} nhận ${n} sát thương.`);
-        else s.log.push(`${who(p)} ${a.type === 'loseLP' ? 'mất' : 'trả'} ${n} LP.`);
+        if (a.type === 'damage') {
+          const redirect = ctx.chainIndex === undefined ? undefined : s.chain[ctx.chainIndex]?.redirectDamage;
+          const recipient = redirect?.from === p ? redirect.to : p;
+          events.push(...resolveDamage(s, recipient, n, 'effect', ctx.controller));
+        } else if (a.type === 'payLP' || !effectLpFrozen(s, p)) {
+          setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
+          s.log.push(`${who(p)} ${a.type === 'loseLP' ? 'mất' : 'trả'} ${n} LP.`);
+        }
       }
       break;
     }
     case 'heal': {
       const n = amount();
       if (n <= 0) break;
-      for (const p of sides(ctx, a.side, 'self')) {
-        s.players[p].lp += n;
-        events.push({ type: 'lpGained', player: p, amount: n });
-        s.log.push(`${who(p)} hồi ${n} LP.`);
-      }
+      for (const p of sides(ctx, a.side, 'self')) events.push(...gainEffectLp(s, p, n));
       break;
     }
     case 'swapLP': {
+      if (effectLpFrozen(s, 0) || effectLpFrozen(s, 1)) break;
       const first = s.players[0].lp;
       setPlayerLp(s, 0, s.players[1].lp);
       setPlayerLp(s, 1, first);
@@ -540,6 +542,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'changeStat':
     case 'setStat': {
+      if (a.combatAtkMultiplier !== undefined) {
+        if (s.attack) for (const u of onField) (s.attack.atkMultipliers ??= [])
+          .push({ uid: u, seq: s.cards[u].moveSeq, factor: a.combatAtkMultiplier });
+        break;
+      }
       const v = amount();
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
       const stat = a.changeLevel === true ? 'level' : a.stat ?? 'atk';
@@ -745,9 +752,22 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       }
       s.log.push('Kết thúc Pha Chiến đấu.');
       break;
-    case 'reflectDamage':
-      // shortcut: cần đường tính sát thương chiến đấu (task Battle) để phản lại; hiện chưa làm gì.
+    case 'reflectDamage': {
+      if (a.redirectDamageLink && ctx.chainIndex !== undefined && ctx.chainIndex > 0) {
+        const link = s.chain[ctx.chainIndex - 1];
+        link.redirectDamage = { from: ctx.controller, to: link.controller };
+      }
+      if (a.preventBattleDamageFromTarget)
+        for (const u of onField) s.cards[u].blockBattleDamageUntil = untilTurn ?? s.turn;
+      for (const p of sides(ctx, a.side, 'self')) {
+        if (a.freezeEffectLp) s.players[p].effectLpFrozenUntil = Math.max(s.players[p].effectLpFrozenUntil ?? -1, untilTurn ?? s.turn);
+        if (a.damageRule) {
+          if (a.duration === 'attack' && s.attack) (s.attack.damageRules ??= []).push({ player: p, rule: a.damageRule });
+          else (s.players[p].damageRules ??= []).push({ rule: a.damageRule, untilTurn: untilTurn ?? s.turn, used: 0, transferred: 0 });
+        }
+      }
       break;
+    }
     case 'revealHand':
       for (const p of sides(ctx, a.side, 'opponent'))
         s.log.push(`${who(p)} lộ bài trên tay: ${s.players[p].hand.map(u => defOf(s, u).name).join(', ') || '(trống)'}.`);

@@ -2,6 +2,7 @@ import type { Condition } from '../../cards/schema';
 import type { GameState, PlayerId } from '../types';
 import { effectUseKey } from '../activate';
 import { currentAtk, currentDef } from '../continuous';
+import { lethalDirectAttack } from '../damage';
 import { monstersOf, openMmz } from '../zones';
 import { defOf, matches, materialGroups } from './filter';
 import { counterHolders, counterTotal } from './counters';
@@ -45,6 +46,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
       && matches(s, p, e.card, previous.filter, sourceUid))) return false;
   }
   if (c.previousTurnLostLp !== undefined && (me.lastLpLossTurn === s.turn - 1) !== c.previousTurnLostLp) return false;
+  if (c.lethalDirectAttack && !lethalDirectAttack(s, p)) return false;
+  if (c.battleDamageTaken && ((c.battleDamageTaken.side === 'self' ? me : opp).battleDamageTakenThisTurn ?? 0)
+    < c.battleDamageTaken.min) return false;
   if (c.opponentDealtBattleDamageThisTurn !== undefined
     && (opp.lastBattleDamageDealtTurn === s.turn) !== c.opponentDealtBattleDamageThisTurn) return false;
   if (c.opponentHasMoreMonsters && monstersOf(s, p).length >= monstersOf(s, (1 - p) as PlayerId).length) return false;

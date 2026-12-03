@@ -1,3 +1,5 @@
+import { resolveDamage } from './damage';
+import { pokemonHasAdvantage } from './pokemon';
 import { IllegalActionError } from './apply';
 import { givePriority, hasResponse } from './chain';
 import { additionalAttacks, currentAtk, currentDef, hasStatic } from './continuous';
@@ -6,7 +8,7 @@ import { replaceDestruction } from './effects/counters';
 import { defOf, hasTag } from './effects/filter';
 import { announceVaporize, applyElement, elementOf } from './elements';
 import type { GameEvent, GameState, PlayerId } from './types';
-import { monstersOf, moveCard, setPlayerLp } from './zones';
+import { monstersOf, moveCard } from './zones';
 
 export function attackLimit(s: GameState, uid: number): number {
   const bonus = s.cards[uid]?.bonusAttacks;
@@ -233,11 +235,6 @@ export function respondReplay(s: GameState, choice: number): GameEvent[] {
     : [{ type: 'attackTargeted', player: (1 - s.turnPlayer) as PlayerId, card: at.target, stepStart: true }]);
 }
 
-// Bảng khắc hệ của expansion-22. Quái đã bắt cũng nhận quy tắc qua tag Pokémon.
-const pokemonAdvantage = new Map([
-  ['fire', ['earth']], ['earth', ['water']], ['water', ['fire']], ['light', ['water', 'wind']],
-]);
-
 function battleDamage(s: GameState, p: PlayerId, n: number, source: number): GameEvent[] {
   if (n <= 0) return [];
   const target = s.attack?.target;
@@ -247,10 +244,7 @@ function battleDamage(s: GameState, p: PlayerId, n: number, source: number): Gam
       && [attacker, target].some(u => hasStatic(s, u, 'noBattleDamageAgainstSameName'))) return [];
   }
   if (s.attack?.vaporized || s.attack?.forcedDoubleDamage) n *= 2;
-  setPlayerLp(s, p, Math.max(0, s.players[p].lp - n));
-  s.players[s.cards[source].controller].lastBattleDamageDealtTurn = s.turn;
-  s.log.push(`Người chơi ${p + 1} nhận ${n} sát thương chiến đấu.`);
-  return [{ type: 'battleDamage', player: p, amount: n, card: source }];
+  return resolveDamage(s, p, n, 'battle', s.cards[source].controller, source);
 }
 
 /** Quái có bị phá bởi chiến đấu không; bản OncePerTurn dùng lượt miễn phá (ghi battleIndestructibleUsedTurn). */
@@ -270,12 +264,14 @@ function survives(s: GameState, uid: number): boolean {
  * công chịu chênh lệch. noBattleDamageInDef: quái thủ đó không để người điều khiển nó nhận sát thương chiến đấu.
  */
 function combatAtk(s: GameState, uid: number, opponent: number | null): number {
-  const atk = currentAtk(s, uid);
-  if (opponent === null || !s.cards[opponent] || !hasTag(s, uid, 'pokemon')) return atk;
-  const own = defOf(s, uid).attribute ?? '';
-  const other = defOf(s, opponent).attribute ?? '';
-  if (pokemonAdvantage.get(own)?.includes(other)) return atk + 1000;
-  if (pokemonAdvantage.get(other)?.includes(own)) return Math.max(0, atk - 500);
+  let atk = currentAtk(s, uid);
+  if (opponent !== null && s.cards[opponent] && hasTag(s, uid, 'pokemon')) {
+    if (pokemonHasAdvantage(s, uid, opponent)) atk += 1000;
+    else if (pokemonHasAdvantage(s, opponent, uid)) atk = Math.max(0, atk - 500);
+  }
+  for (const mod of s.attack?.atkMultipliers ?? [])
+    if (mod.uid === uid && s.cards[uid].moveSeq === mod.seq && opponent !== null && pokemonHasAdvantage(s, uid, opponent))
+      atk = Math.floor(atk * mod.factor);
   return atk;
 }
 

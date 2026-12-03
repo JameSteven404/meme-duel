@@ -1,5 +1,6 @@
 import type { ActionDef, MaterialSpec } from '../cards/schema';
 import { hasStatic } from './continuous';
+import { resolveDamage } from './damage';
 import type { EffectCtx } from './effects/actions';
 import { canPayCounters, removeCounters } from './effects/counters';
 import { defOf, hasName, matches, shareLevel } from './effects/filter';
@@ -8,7 +9,7 @@ import { extraZones } from './link';
 import { shuffle } from './rng';
 import { summonWindow } from './summon';
 import { canSpecialSummon, registerSpecialSummon } from './summonLimits';
-import { freeSummonZones, moveCard, setPlayerLp, zoneCode } from './zones';
+import { freeSummonZones, moveCard, zoneCode } from './zones';
 
 export type FusionSpec = NonNullable<ActionDef['fusion']>;
 
@@ -216,8 +217,7 @@ export function runFusion(s: GameState, ctx: EffectCtx, spec: FusionSpec): GameE
   const dmg = (spec.afterDamagePerMaterial ?? 0) * pick.materials.length;
   if (dmg > 0) {
     const opp = (1 - p) as PlayerId;
-    setPlayerLp(s, opp, Math.max(0, s.players[opp].lp - dmg));
-    events.push({ type: 'effectDamage', player: opp, amount: dmg });
+    events.push(...resolveDamage(s, opp, dmg, 'effect', p));
     s.log.push(`Người chơi ${opp + 1} nhận ${dmg} sát thương.`);
   }
   return events;
