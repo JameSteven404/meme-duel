@@ -1,0 +1,982 @@
+[
+  {
+    "id": "anh-cong-nhan",
+    "name": "Anh Công Nhân",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "tags": [
+      "acn"
+    ],
+    "text": "Khi được triệu hồi thường: thêm 1 Phép Nghi lễ ACN hoặc \"Tôi Đánh Giá Abcxyz Của Bạn\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "anyOf": [
+                  {
+                    "zone": "deck",
+                    "side": "self",
+                    "tag": "acn",
+                    "kind": "spell",
+                    "subtype": "ritual"
+                  },
+                  {
+                    "side": "self",
+                    "zone": "deck",
+                    "id": "toi-danh-gia-abcxyz-cua-ban"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "99-anh-em-xem-video-nay-deu-la-fan-cung",
+    "name": "99% Anh Em Xem Video Này Đều Là Fan Cứng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 3,
+    "atk": 1300,
+    "def": 900,
+    "tags": [
+      "acn"
+    ],
+    "text": "Khi được triệu hồi: đặt 2 Điểm lên 1 lá ngửa của đối thủ (cộng dồn với Điểm đang có). Khi lá này bị hiến tế cho Nghi lễ ACN: bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "diem",
+            "count": 2,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "usedAsMaterial",
+          "card": "self",
+          "materialFor": "ritual",
+          "host": {
+            "tag": "acn"
+          },
+          "from": [
+            "hand",
+            "mmz",
+            "emz"
+          ]
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "khong-lien-quan-toi-acn-la-bo-qua",
+    "name": "Không Liên Quan Tới ACN Là Bỏ Qua",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 2,
+    "atk": 600,
+    "def": 500,
+    "tags": [
+      "acn"
+    ],
+    "text": "(Nhanh, 1 lần/lượt) Chọn 1 lá ngửa của đối thủ không có Điểm: vô hiệu hiệu ứng của nó tới hết lượt, rồi đặt 1 Điểm lên nó (\"giờ thì check rồi\").",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": true,
+            "counters": {
+              "name": "diem",
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "turn"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen"
+            },
+            "counter": "diem",
+            "count": 1,
+            "max": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "he-thong-phong-khong-cua-kenh",
+    "name": "Hệ Thống Phòng Không Của Kênh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 4,
+    "atk": 1000,
+    "def": 2000,
+    "tags": [
+      "acn"
+    ],
+    "text": "(1 lần/lượt) Khi đối thủ triệu hồi đặc biệt 1 quái: đặt 2 Điểm lên quái đó. Nếu lúc này quái đó có từ 4 Điểm trở lên: phá nó (\"đánh gậy bay màu\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "card": {
+            "kind": "monster"
+          },
+          "cardCount": {
+            "min": 1,
+            "max": 1
+          }
+        },
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "eventCard"
+            },
+            "counter": "diem",
+            "count": 2,
+            "max": 10
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "eventCard"
+            },
+            "requiresTarget": {
+              "select": "eventCard",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true,
+                "counters": {
+                  "name": "diem",
+                  "min": 4,
+                  "max": 10
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hay-lam-nguoi-that-tot",
+    "name": "Hãy Làm Người Thật Tốt",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 8,
+    "atk": 2500,
+    "def": 2200,
+    "tags": [
+      "acn"
+    ],
+    "text": "Chỉ triệu hồi Nghi lễ được bằng Phép Nghi lễ ACN. Khi được triệu hồi Nghi lễ: hồi LP bằng 200 × tổng Điểm trên sân đối thủ. Lá này không bị phá bởi chiến đấu khi LP của bạn cao hơn đối thủ. (Nhanh, 1 lần/lượt) Khi đối thủ kích hoạt lá hoặc hiệu ứng chọn lá bạn điều khiển làm mục tiêu: vô hiệu việc kích hoạt đó, rồi cả hai người chơi hồi 500 LP (\"tốt với cả đối thủ\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": 200,
+              "side": "opponent",
+              "counter": "diem"
+            },
+            "side": "self"
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "condition": {
+          "lpHigherThanOpponent": true
+        }
+      },
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": "card",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "both"
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz"
+  },
+  {
+    "id": "toi-danh-gia-kieu-luong-tam-cua-ban-32",
+    "name": "Tôi Đánh Giá Kiều Lương Tâm Của Bạn #32",
+    "kind": "monster",
+    "monsterType": "ritual",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "level": 6,
+    "atk": 2300,
+    "def": 1600,
+    "tags": [
+      "acn"
+    ],
+    "text": "Chỉ triệu hồi Nghi lễ được bằng Phép Nghi lễ ACN. Khi được triệu hồi Nghi lễ: đặt 1 Điểm lên mỗi lá ngửa của đối thủ. (1 lần/lượt) Chọn 1 lá của đối thủ: nếu nó có Điểm thấp, phá nó (\"thiếu lương tâm\"). Nếu nó có Điểm cao, đối thủ hồi 500 LP, rồi bạn bốc 1 lá (\"có lương tâm thì khen\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "ritualSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true
+              }
+            },
+            "counter": "diem",
+            "count": 1,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": true,
+            "anyOf": [
+              {
+                "counters": {
+                  "name": "diem",
+                  "min": 1,
+                  "max": 4
+                }
+              },
+              {
+                "counters": {
+                  "name": "diem",
+                  "min": 7,
+                  "max": 10
+                }
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true,
+                "counters": {
+                  "name": "diem",
+                  "min": 1,
+                  "max": 4
+                }
+              }
+            }
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "opponent",
+            "requiresTarget": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true,
+                "counters": {
+                  "name": "diem",
+                  "min": 7,
+                  "max": 10
+                }
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "side": "self",
+            "requiresPreviousEvent": "lpGained"
+          }
+        ]
+      }
+    ],
+    "ritualSpell": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz"
+  },
+  {
+    "id": "toi-danh-gia-abcxyz-cua-ban",
+    "name": "Tôi Đánh Giá Abcxyz Của Bạn",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "acn"
+    ],
+    "text": "(1 lần/lượt, Main Phase) Chọn 1 lá ngửa của đối thủ không có Điểm, rồi chọn một số X từ 1 đến 7: đặt X Điểm lên lá đó (\"chấm X/10\"). Quái của đối thủ có Điểm thấp −500 ATK. Quái của đối thủ có Điểm cao +500 ATK.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "mmz",
+              "stz",
+              "field"
+            ],
+            "side": "opponent",
+            "faceUp": true,
+            "counters": {
+              "name": "diem",
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "modes": [
+          {
+            "label": "Chấm 1/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 1,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 2/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 2,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 3/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 3,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 4/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 4,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 5/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 5,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 6/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 6,
+                "max": 10
+              }
+            ]
+          },
+          {
+            "label": "Chấm 7/10",
+            "actions": [
+              {
+                "type": "addCounter",
+                "target": {
+                  "select": "chosen"
+                },
+                "counter": "diem",
+                "count": 7,
+                "max": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": -500,
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "counters": {
+                "name": "diem",
+                "min": 1,
+                "max": 4
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "counters": {
+                "name": "diem",
+                "min": 7,
+                "max": 10
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lam-on-acn-toi-can-no-hay-ra-tiep-phan-toi-danh-gia-abcxyz",
+    "name": "Làm Ơn ACN, Tôi Cần Nó. Hãy Ra Tiếp Phần Tôi Đánh Giá Abcxyz",
+    "kind": "spell",
+    "subtype": "ritual",
+    "tags": [
+      "acn"
+    ],
+    "text": "Triệu hồi Nghi lễ 1 quái Nghi lễ ACN từ tay. Vật tế: quái từ tay hoặc sân của bạn có tổng sao bằng hoặc cao hơn, và/hoặc bỏ Điểm trên sân đối thủ (mỗi 2 Điểm = 1 sao). Điểm chỉ thay được tối đa nửa số sao của quái Nghi lễ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "ritualSummon",
+            "ritual": {
+              "filter": {
+                "tag": "acn"
+              },
+              "levelMode": "atLeast",
+              "credits": {
+                "name": "diem",
+                "side": "opponent",
+                "perLevel": 2,
+                "maxHalf": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-khong-muon-danh-gia-acn-meme-cua-ban-nua",
+    "name": "Tôi Không Muốn Đánh Giá ACN Meme Của Bạn Nữa",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "acn"
+    ],
+    "text": "Mỗi bộ chỉ được có 1 lá tên này. Phá tối đa 2 lá của đối thủ có Điểm thấp, rồi bỏ hết Điểm còn lại trên sân.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true,
+                "counters": {
+                  "name": "diem",
+                  "min": 1,
+                  "max": 4
+                }
+              },
+              "count": 2,
+              "min": 0
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "clearCounters",
+            "counter": "diem",
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "any",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "limit": 1
+  },
+  {
+    "id": "cau-ay-se-vuot-qua-do-mixi",
+    "name": "Cậu Ấy Sẽ Vượt Qua Độ Mixi",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "acn",
+      "mixi"
+    ],
+    "text": "Thêm 1 quái ACN hoặc quái Bộ Tộc Mixi từ 4 sao trở xuống từ bộ lên tay. Nếu bạn điều khiển \"Phòng Stream Của Tộc Trưởng\" (MX11): đặt thêm 1 Donate lên lá đó. Liên kết ACN × Mixi: hệ ACN hồi LP nhiều, nên kích hoạt được cơ chế Donate của Mixi (mỗi lần hồi LP được 1 Donate).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "levelMax": 4,
+                "anyOf": [
+                  {
+                    "tag": "acn"
+                  },
+                  {
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "counter": "donate",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "phong-stream-cua-toc-truong",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-danh-gia-acmeme-cua-ban-1",
+    "name": "Tôi Đánh Giá ACMeme Của Bạn #1",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "atk": 1600,
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "acn"
+    ],
+    "text": "2 quái ACN. (1 lần/lượt) Đặt 2 Điểm lên 1 lá ngửa của đối thủ. Quái Nghi lễ ACN ở ô mà lá này trỏ tới không thể bị chọn làm mục tiêu bởi hiệu ứng của đối thủ.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "diem",
+            "count": 2,
+            "max": 10
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeTargetedByOpponent"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "acn",
+            "monsterType": "ritual",
+            "pointedToBySource": true
+          }
+        }
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "acn"
+      }
+    }
+  },
+  {
+    "id": "megalive",
+    "name": "MEGALIVE",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "anh-sang",
+    "race": "Reviewer",
+    "atk": 2800,
+    "linkRating": 4,
+    "linkArrows": [
+      "topLeft",
+      "top",
+      "topRight",
+      "bottom"
+    ],
+    "tags": [
+      "acn"
+    ],
+    "text": "3+ quái, trong đó có ít nhất 1 quái Nghi lễ. Khi được triệu hồi Link: với mỗi quái ACN đã dùng làm nguyên liệu, đặt 1 Điểm lên mỗi lá ngửa của đối thủ. Quái ACN bạn điều khiển +100 ATK cho mỗi Điểm trên sân đối thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "amount": {
+              "per": "summonMaterials",
+              "value": 1,
+              "filter": {
+                "tag": "acn"
+              }
+            },
+            "counter": "diem",
+            "max": 10,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent",
+                "faceUp": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": 100,
+              "side": "opponent",
+              "counter": "diem"
+            },
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "acn"
+            }
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "include": {
+        "monsterType": "ritual"
+      }
+    }
+  },
+  {
+    "id": "ban-se-bi-tra-tan-boi-dong-meme-nay",
+    "name": "Bạn Sẽ Bị Tra Tấn Bởi Đống Meme Này",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap",
+      "acn"
+    ],
+    "text": "Đối thủ mất 100 LP cho mỗi Điểm trên sân của họ (tối đa 1500).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "payLP",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": 100,
+              "side": "opponent",
+              "counter": "diem",
+              "max": 1500
+            },
+            "side": "opponent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tai-sao-toi-ban-kenh-acn",
+    "name": "Tại Sao Tôi Bán Kênh ACN?",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "trung-lap",
+      "acn"
+    ],
+    "text": "(1 lần/lượt) Gửi 1 quái ACN từ tay hoặc sân của bạn xuống mộ: bốc 2 lá (\"tiêu đề câu view, kênh vẫn còn\"). (Sửa theo dedup 110, để khỏi trùng PT12.)",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "hand",
+                  "mmz"
+                ],
+                "kind": "monster",
+                "tag": "acn"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "draw",
+            "amount": 2,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  }
+]
