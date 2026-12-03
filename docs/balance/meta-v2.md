@@ -593,3 +593,18 @@ Vòng tròn cấp 4 của `5038d0b` hoàn tất **6.240/6.240 ván** giữa 40 b
 Seed `1462520727` của cặp Túi Thần Kỳ–Project Sekai ở `587fccc` có **198 thao tác** trong lượt 20. Toya Mất Full Combo tấn công Liêm và bị phá, hiệu ứng Sân xóa Combo, rồi Toya hồi sinh và đặt lại hai Combo. Chuỗi lặp nhiều lần trong cùng lượt, mỗi đòn làm chủ Toya mất 100 LP.
 
 Chạy lại cùng seed, bot cấp 4 và hai danh sách bài, chỉ thay định nghĩa Toya. Số thao tác giảm **471 → 423**, tối đa trong một lượt giảm **198 → 23**. Trước khi sửa, Project Sekai thắng do LP ở lượt 22. Sau khi sửa, Túi Thần Kỳ thắng vì đối thủ hết bài ở lượt 32. Test hồi quy cho Toya hồi sinh sau lần bị phá đầu tiên và ở lại mộ sau lần thứ hai trong cùng lượt.
+
+## Task 24 · Vòng lặp Neuro-sama và hai hệ ngoài khoảng
+
+Trong test dùng hai Neuro-sama 1600 ATK, mỗi bên có Con Rùa Lập Trình. Trước khi chỉnh, hai quái cùng bị phá khi giao chiến rồi cùng hồi sinh. Hai bên vẫn ở **8.000 LP** và Neuro-sama có thể tấn công lại trong cùng lượt. Sau khi giới hạn hiệu ứng Con Rùa, mỗi bên hồi sinh Neuro-sama đúng một lần. Hai quái ở lại mộ sau giao chiến tiếp theo.
+
+Mốc `5038d0b` đạt **9.360/9.360 ván** cấp 4 ở 12 ván/cặp. Đi trước thắng **47,02%** [46,01–48,03%]. Có 20 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Có 38/40 hệ trong 45–55%, với 468 ván mỗi hệ. Cà Khịa thắng **202/468 (43,16%)** và Triều Đình thắng **264/468 (56,41%)**.
+
+Sau khi sửa Toya ở `8225768`, cùng 12 ván/cặp hoàn tất **9.360/9.360 ván**. Có 21 ván hết bài, 0 lỗi, 0 ván chạm giới hạn và 0 ván thắng lượt 1. Đi trước thắng **47,04%** [46,03–48,05%]. Cà Khịa và Triều Đình vẫn ở lần lượt 43,16% và 56,41%.
+
+Hai đối chứng dùng seed `240001` ở cấp 4, tám thế chia trên 14 đối thủ cho Cà Khịa và 15 cho Triều Đình. Tổng cộng **464/464 ván** trước và sau đều kết thúc. [Phạm vi thay đổi từng lá](changelog.md#task-24--giới-hạn-con-rùa-và-điều-chỉnh-bộ-mẫu)
+
+| Bộ mẫu | Thắng trước → sau | Ván đổi sang thắng / ngược lại | Đi trước trước → sau |
+| --- | ---: | ---: | ---: |
+| Cà Khịa | 56/112 → 63/112 | 11 / 4 | 27/56 → 29/56 |
+| Triều Đình | 66/120 → 55/120 | 0 / 11 | 34/60 → 28/60 |

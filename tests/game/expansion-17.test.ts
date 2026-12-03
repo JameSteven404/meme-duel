@@ -7,6 +7,21 @@ import { act, activate, passAll, pick } from '../rules/_util';
 const deckNames = ['a', 'shuba-shuba', 'peko-peko', 'livestream-bat-dau', 'heart-heart-heart', 'superchat-do'];
 const db = deckNames.map(id => CARD_DB[id]);
 
+test('VTuber: mỗi bên chỉ được hồi sinh Neuro-sama qua Con Rùa một lần mỗi lượt', () => {
+  const side = { mmz: [{ id: 'neuro-sama' }, { id: 'con-rua-lap-trinh' }] };
+  let s = scenario({ db: side.mmz.map(({ id }) => CARD_DB[id]), turn: 2, phase: 'battle', p0: side, p1: side });
+  s.battleStep = 'start';
+  const [attacker, target] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')];
+
+  s = passAll(act(s, 0, { type: 'attack', attacker, target }));
+  expect([s.cards[attacker].zone, s.cards[target].zone]).toEqual(['mmz', 'mmz']);
+  expect(s.players.map(player => player.lp)).toEqual([8000, 8000]);
+
+  s = passAll(act(s, 0, { type: 'attack', attacker, target }));
+  expect([s.cards[attacker].zone, s.cards[target].zone]).toEqual(['gy', 'gy']);
+  expect(s.players.map(player => player.lp)).toEqual([8000, 8000]);
+});
+
 test('VTuber: triệu hồi Pendulum, tích Stream rồi dùng Stream của Livestream để bốc 2 lá', () => {
   let s = scenario({ db, p0: {
     stz: [{ id: 'a' }, null, null, null, { id: 'shuba-shuba' }], field: 'livestream-bat-dau',

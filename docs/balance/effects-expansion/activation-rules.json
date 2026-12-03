@@ -384,11 +384,12 @@
     "def": 1500,
     "attribute": "light",
     "race": "Streamer Ảo",
-    "text": "Khi \"Neuro-sama\" của bạn bị phá: triệu hồi đặc biệt lá đó từ mộ (\"sửa code\").",
+    "text": "Một lần mỗi lượt theo tên lá, khi \"Neuro-sama\" của bạn bị phá, triệu hồi đặc biệt lá đó từ mộ.",
     "effects": [
       {
         "type": "trigger",
         "timing": "if",
+        "oncePerTurn": true,
         "when": {
           "event": "destroyed",
           "by": "self",

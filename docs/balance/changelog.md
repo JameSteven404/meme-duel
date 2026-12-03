@@ -534,3 +534,16 @@ Bộ Sinh Viên giảm Lớp Học Trên TikTok Là Một Thứ Gì Đó **1→0
 | Project Sekai | PJ6 Toya Mất Full Combo | Mỗi lần Combo về 0 → một lần mỗi lượt theo tên, chỉ đặt Combo sau khi triệu hồi thành công | Chặn vòng Toya bị phá, xóa Combo, hồi sinh, đặt lại Combo rồi tấn công trong cùng lượt. |
 
 [Seed, diễn biến và số thao tác trước và sau](meta-v2.md#task-24--vòng-lặp-toya-và-combo)
+
+## Task 24 · Giới hạn Con Rùa và điều chỉnh bộ mẫu
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| VTuber | VT20 Con Rùa Lập Trình | Hồi sinh sau mỗi lần Neuro-sama bị phá → một lần mỗi lượt theo tên | Hai Neuro-sama bằng ATK có thể liên tục giao chiến và hồi sinh mà không giảm LP. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Cà Khịa | Gà, Ủa em? và Làm Gì Khó Coi Vậy Trời 3→2 mỗi lá | Trollface 0→2, Cơm Nước Gì Chưa Người Đẹp? 0→1 | Thêm Mặt cười để dùng hiệu ứng Thì? và thêm một mục tiêu 3 sao cho Gét gô. |
+| Triều Đình | Đỉnh Chiều 2 Điêu Thuyền 3→2, Thí Chủ Né Ra 2→1 | Keo Dán Mắt, Hộp Các Tông 1→2 mỗi lá | Giảm mật độ bẫy ngăn hành động của đối thủ và thêm lại hai lá hỗ trợ của hệ. |
+
+[Test vòng lặp và tỉ lệ đối chứng](meta-v2.md#task-24--vòng-lặp-neuro-sama-và-hai-hệ-ngoài-khoảng)
