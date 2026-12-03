@@ -1,6 +1,7 @@
 import type { GameEvent, GameState, Phase } from './types';
+import { hasStatic } from './continuous';
 import { returnDueBanished } from './temporaryBanish';
-import { drawCards, moveCard, openMmz } from './zones';
+import { drawCards, monstersOf, moveCard, openMmz, setPlayerLp } from './zones';
 
 const ORDER: Phase[] = ['draw', 'standby', 'main1', 'battle', 'main2', 'end'];
 const NAMES: Record<Phase, string> = {
@@ -46,7 +47,16 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
   const tp = s.turnPlayer;
   if (phase === 'draw') return drawCards(s, tp, 1);
   if (phase === 'standby') return [...returnDueBanished(s, 'standby'), { type: 'standby', player: tp }];
-  if (phase === 'end') return [...returnDueBanished(s, 'end'), { type: 'endPhase', player: tp }];
+  if (phase === 'end') {
+    const returning = returnDueBanished(s, 'end');
+    const pl = s.players[tp];
+    const loss = Object.values(pl.playerCounters ?? {}).reduce((sum, rule) => sum + rule.count * (rule.endLpPerCounter ?? 0), 0);
+    if (loss && !monstersOf(s, tp).some(u => hasStatic(s, u, 'ignorePlayerCounterInterest'))) {
+      setPlayerLp(s, tp, Math.max(0, pl.lp - loss));
+      s.log.push(`Người chơi ${tp + 1} mất ${loss} LP do counter cuối lượt.`);
+    }
+    return [...returning, { type: 'endPhase', player: tp }];
+  }
   return [];
 }
 

@@ -246,7 +246,7 @@ export function activate(s: GameState, p: PlayerId, uid: number, effectIndex: nu
   s.chain.push({ uid, effectIndex, controller: p, speed: speedOf(def, eff), sourceSeq: c.moveSeq,
     ...(events.some(e => e.type === 'sentToGrave' && e.card === uid) && { sentSourceAsCost: true }),
     ...(def.subtype === 'equip' && eff.type === 'activate' && { equipSeq: c.moveSeq }),
-    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), costPending });
+    targets: [], targetSeqs: [], negated: false, eventCard: event?.card, eventCards: cardsInEvent(event), eventHost: event?.host, costPending });
   continueActivation(s);
   return events;
 }

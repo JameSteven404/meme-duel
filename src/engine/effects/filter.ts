@@ -60,8 +60,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.tag !== undefined && !hasTag(s, uid, f.tag)) return false;
   if (f.notTag !== undefined && hasTag(s, uid, f.notTag)) return false;
   if (f.controlledByEffect !== undefined && (c.controlledByEffect !== f.controlledByEffect || c.controlEffectPlayer !== c.controller)) return false;
-  if (f.id !== undefined && d.id !== f.id) return false;
-  if (f.notId !== undefined && d.id === f.notId) return false;
+  if (f.id !== undefined && d.id !== f.id && !d.aliases?.includes(f.id)) return false;
+  if (f.notId !== undefined && (d.id === f.notId || d.aliases?.includes(f.notId))) return false;
   if (f.anyOf && !f.anyOf.some(part => matches(s, viewer, uid, part, sourceUid))) return false;
   if (f.tuner !== undefined && !!d.tuner !== f.tuner) return false;
   if (f.token !== undefined && c.token !== f.token) return false;
@@ -152,12 +152,13 @@ export function canSummonByEffect(s: GameState, uid: number, a: ActionDef): bool
 /** Các lá viewer có thể chọn làm mục tiêu: khớp filter, trừ lá đối thủ không cho chọn. Thứ tự theo uid.
  *  forSummon: mục tiêu để triệu hồi đặc biệt, nên bỏ quái bị luật Nomi khoá. */
 export function candidates(s: GameState, viewer: PlayerId, f: Filter, sourceUid?: number, forSummon = false, forCost = false): number[] {
-  const sourceIsTrap = sourceUid !== undefined && s.cards[sourceUid] !== undefined && defOf(s, sourceUid).kind === 'trap';
+  const source = sourceUid !== undefined && s.cards[sourceUid] ? defOf(s, sourceUid) : undefined;
   return Object.values(s.cards)
     .filter(c => matches(s, viewer, c.uid, f, sourceUid)
       && (forCost || (!hasStatic(s, c.uid, 'cannotBeTargeted')
+      && !(source?.subtype === 'continuous' && hasStatic(s, c.uid, 'cannotBeTargetedByContinuous'))
       && !(c.controller !== viewer && (hasStatic(s, c.uid, 'cannotBeTargetedByOpponent')
-        || (sourceIsTrap && hasStatic(s, c.uid, 'cannotBeTargetedByOpponentTraps'))))))
+        || (source?.kind === 'trap' && hasStatic(s, c.uid, 'cannotBeTargetedByOpponentTraps'))))))
       && !(forSummon && nomiLocked(s, c.uid)))
     .map(c => c.uid);
 }

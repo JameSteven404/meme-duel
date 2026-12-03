@@ -39,7 +39,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           s.log.push(`${defOf(s, c.uid).name} lỡ thời điểm.`);
           return;
         }
-        s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: cardsInEvent(e) });
+        s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: cardsInEvent(e), eventHost: e.host });
       });
     }
   });
@@ -76,7 +76,7 @@ function pushTrigger(s: GameState, t: PendingTrigger): void {
   pushLinkEvents(s, events); // đối thủ phản hồi được việc kích hoạt (không sửa mảng event của action)
   s.chain.push({ uid: t.uid, effectIndex: t.effectIndex, controller: p, speed: speedOf(def, eff), targets: [], targetSeqs: [], negated: false,
     ...(events.some(e => e.type === 'sentToGrave' && e.card === t.uid) && { sentSourceAsCost: true }),
-    eventCard: t.eventCard, eventCards: t.eventCards, trigger: true, costPending });
+    eventCard: t.eventCard, eventCards: t.eventCards, eventHost: t.eventHost, trigger: true, costPending });
   continueActivation(s);
 }
 

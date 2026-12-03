@@ -37,6 +37,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  cannotBeTargetedByContinuous: 1, ignorePlayerCounterInterest: 1,
   canAttackDirectly: 1, unaffectedByContinuousSpells: 1,
   cannotBeDestroyedBySpells: 1,
   canAttackTwice: 1, attackPreventsOpponentTraps: 1,
@@ -51,7 +52,7 @@ const STATICS: Record<StaticDef, 1> = {
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, playerCounters: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -201,6 +202,19 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   if (c.faceUpGroup !== undefined && (c.kind === 'monster' || !isCounter(c.faceUpGroup)))
     err('faceUpGroup', 'cần nhóm kebab-case cho Phép/Bẫy');
   if (c.materialGroup !== undefined && !isCounter(c.materialGroup)) err('materialGroup', 'cần nhóm kebab-case');
+  if (c.aliases !== undefined && (!Array.isArray(c.aliases) || !c.aliases.every(isCounter)))
+    err('aliases', 'cần danh sách id tên khác');
+  if (c.baseAtkWhen !== undefined) {
+    if (c.kind !== 'monster' || !isObj(c.baseAtkWhen) || !isStat(c.baseAtkWhen.value)) err('baseAtkWhen', 'cần quái và ATK gốc hợp lệ');
+    else checkCondition(c.baseAtkWhen.condition, 'baseAtkWhen.condition', err);
+  }
+  if (c.synchroLevels !== undefined) {
+    const spec = c.synchroLevels;
+    if (c.kind !== 'monster' || !isObj(spec) || !Array.isArray(spec.values) || !spec.values.length
+      || !spec.values.every(v => isStat(v) && v > 0) || new Set(spec.values).size !== spec.values.length)
+      err('synchroLevels', 'cần danh sách sao nguyên dương khác nhau cho quái');
+    else if (spec.filter !== undefined) checkFilter(spec.filter, 'synchroLevels.filter', err);
+  }
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
   if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
@@ -394,6 +408,16 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.revive !== undefined && (x.type !== 'specialSummon' || x.revive !== true)) err(`${q}.revive`, 'chỉ nhận true cho specialSummon');
     if (x.ignoreSummoningConditions !== undefined && (x.type !== 'specialSummon' || x.ignoreSummoningConditions !== true))
       err(`${q}.ignoreSummoningConditions`, 'chỉ nhận true cho specialSummon');
+    if (x.summonBonus !== undefined && (x.type !== 'specialSummon' || !isObj(x.summonBonus)
+      || (x.summonBonus.atk !== undefined && !isNum(x.summonBonus.atk))
+      || (x.summonBonus.negate !== undefined && x.summonBonus.negate !== true)))
+      err(`${q}.summonBonus`, 'cần hiệu ứng tăng ATK hoặc vô hiệu cho quái vừa triệu hồi');
+    if (x.playerCounter !== undefined && ((x.type !== 'addCounter' && x.type !== 'clearCounters') || !isCounter(x.counter)
+      || !isObj(x.playerCounter) || (x.playerCounter.endLpPerCounter !== undefined && !isStat(x.playerCounter.endLpPerCounter))))
+      err(`${q}.playerCounter`, 'cần cấu hình cộng hoặc xóa counter trên người chơi');
+    if (x.scaleStat !== undefined && (x.type !== 'setStat' || !isObj(x.scaleStat) || !isNum(x.scaleStat.multiplier)
+      || Number(x.scaleStat.multiplier) <= 0 || !isStat(x.scaleStat.roundDownTo) || x.scaleStat.roundDownTo === 0))
+      err(`${q}.scaleStat`, 'cần hệ số và bước làm tròn dương cho setStat');
     if (x.tribute !== undefined && (x.type !== 'sendToGrave' || x.tribute !== true)) err(`${q}.tribute`, 'chỉ nhận true cho sendToGrave');
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {

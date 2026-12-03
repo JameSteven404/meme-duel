@@ -31,7 +31,12 @@ const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
 
 /** Chỉ số gốc có tính các hiệu ứng đổi trực tiếp chỉ số gốc. */
 export function originalStat(s: GameState, uid: number, k: 'atk' | 'def'): number {
-  let v = defOf(s, uid)[k] ?? 0;
+  const def = defOf(s, uid);
+  let v = def[k] ?? 0;
+  const c = s.cards[uid];
+  if (k === 'atk' && def.baseAtkWhen && c.faceUp && (c.zone === 'mmz' || c.zone === 'emz')
+    && !isNegated(s, uid) && evalCondition(s, c.controller, def.baseAtkWhen.condition, uid))
+    v = def.baseAtkWhen.value;
   for (const m of liveMods(s, uid, k)) {
     if (m.mode === 'base') v += m.value;
     else if (m.mode === 'baseSet') v = m.value;

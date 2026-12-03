@@ -51,6 +51,7 @@ export interface PlayerState {
   attacksLockedTurn?: number;
   trapsLockedTurn?: number;
   resolvedTrapTags?: string[];
+  playerCounters?: Record<string, { count: number; endLpPerCounter?: number }>;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }
@@ -83,7 +84,7 @@ export interface ChainLink { uid: number; effectIndex: number; controller: Playe
   equipSeq?: number;
   /** moveSeq khi kích hoạt lá Pendulum vào Vùng Pendulum. */
   placementSeq?: number;
-  negated: boolean; eventCard?: number; eventCards?: number[]; mode?: number;
+  negated: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; mode?: number;
   /** Link do trigger xếp lên (SEGOC): xếp xong cả nhóm mới trao priority. */
   trigger?: boolean;
   /** Cost cần chọn lá chưa trả: continueActivation hỏi prompt 'cost' trước mode/mục tiêu. */
@@ -97,7 +98,7 @@ export type Prompt = {
     | 'pendulumMonster';
   options: number[]; min: number; max: number; context?: unknown;
 };
-export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[];
+export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number;
   /** Đã trả lời "có" ở prompt optionalTrigger / đã được xếp thứ tự ở prompt triggerOrder. */
   accepted?: boolean; ordered?: boolean }
 

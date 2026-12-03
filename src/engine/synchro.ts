@@ -19,12 +19,16 @@ const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p
  */
 export function synchroOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
   const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && (levelOf(defOf(s, u)) ?? 0) > 0);
-  const lv = (u: number) => levelOf(defOf(s, u))!;
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'synchro' || !def.level) return [];
     const sm = def.synchroMaterials ?? {};
     const min = sm.nonTunerMin ?? 1, max = sm.nonTunerMax ?? Infinity;
+    const levels = (u: number) => {
+      const source = defOf(s, u);
+      return source.synchroLevels && matches(s, p, monster, source.synchroLevels.filter ?? {}, u)
+        ? source.synchroLevels.values : [levelOf(source)!];
+    };
     const isTuner = (u: number) => {
       const def = defOf(s, u);
       return def.tuner || (def.tunerFor && matches(s, p, monster, def.tunerFor, u));
@@ -32,16 +36,23 @@ export function synchroOptions(s: GameState, p: PlayerId): { monster: number; ma
     const tuners = pool.filter(u => isTuner(u) && matches(s, p, u, sm.tuner ?? {}));
     const others = pool.filter(u => !isTuner(u) && matches(s, p, u, sm.nonTuner ?? {}));
     const materialSets: number[][] = [];
+    const seen = new Set<string>();
     for (const t of tuners) {
       const go = (start: number, cur: number[], sum: number) => {
         if (materialSets.length >= MAX_SETS || sum > def.level! || cur.length > max) return;
         if (sum === def.level && cur.length >= min) {
-          if (zoneAfter(s, p, [t, ...cur])) materialSets.push([t, ...cur]);
+          const materials = [t, ...cur];
+          const key = materials.join(',');
+          if (!seen.has(key) && zoneAfter(s, p, materials)) {
+            seen.add(key);
+            materialSets.push(materials);
+          }
           return; // sao luôn ≥ 1: thêm lá nữa thì vượt
         }
-        for (let i = start; i < others.length; i++) go(i + 1, [...cur, others[i]], sum + lv(others[i]));
+        for (let i = start; i < others.length; i++)
+          for (const level of levels(others[i])) go(i + 1, [...cur, others[i]], sum + level);
       };
-      go(0, [], lv(t));
+      for (const level of levels(t)) go(0, [], level);
     }
     return materialSets.length ? [{ monster, materialSets }] : [];
   });

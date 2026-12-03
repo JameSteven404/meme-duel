@@ -25,6 +25,10 @@ export interface CardDef {
   faceUpGroup?: string;
   /** Fanpage hoặc nhóm nguyên liệu của lá. */
   materialGroup?: string;
+  /** Tên đích danh khác được tính khi hiệu ứng lọc lá theo tên. */
+  aliases?: string[];
+  baseAtkWhen?: { value: number; condition: Condition };
+  synchroLevels?: { values: number[]; filter?: Filter };
   cannotUseFusionCounters?: true;
   /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
   fusionSubstituteForAttribute?: string;
@@ -229,7 +233,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'playerCounters' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -288,6 +292,12 @@ export type ActionDef = {
   /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
   revive?: true;
   ignoreSummoningConditions?: true;
+  /** specialSummon: áp lên quái vừa được gọi, trước khi xếp trigger. */
+  summonBonus?: { atk?: number; negate?: true };
+  /** addCounter/clearCounters: đếm trên người chơi. Có thể phát sinh mất LP định kỳ. */
+  playerCounter?: { endLpPerCounter?: number };
+  /** setStat: nhân chỉ số hiện tại và làm tròn xuống bội số đã chọn. */
+  scaleStat?: { multiplier: number; roundDownTo: number };
   /** sendToGrave: gửi quái khỏi sân như vật tế. */
   tribute?: true;
   position?: 'atk' | 'def';
@@ -379,7 +389,8 @@ export type StaticDef =
   | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget'
   | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
   | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells'
-  | 'canAttackDirectly' | 'unaffectedByContinuousSpells';
+  | 'canAttackDirectly' | 'unaffectedByContinuousSpells' | 'cannotBeTargetedByContinuous'
+  | 'ignorePlayerCounterInterest';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

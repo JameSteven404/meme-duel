@@ -41,7 +41,7 @@ const isSubstitute = (s: GameState, u: number): boolean => ON_FIELD.includes(s.c
 function fits(s: GameState, p: PlayerId, u: number, m: MaterialSpec, contact: boolean): boolean {
   if (m.id === undefined) return matches(s, p, u, m.filter ?? {});
   const d = defOf(s, u);
-  return d.id === m.id || (!contact && (isSubstitute(s, u)
+  return d.id === m.id || d.aliases?.includes(m.id) || (!contact && (isSubstitute(s, u)
     || (d.fusionSubstituteForAttribute !== undefined && d.fusionSubstituteForAttribute === s.db[m.id]?.attribute)));
 }
 
@@ -50,7 +50,8 @@ function assignable(s: GameState, p: PlayerId, set: number[], slots: MaterialSpe
   const used = new Set<number>();
   const go = (i: number, usedSubstitute: boolean): boolean => i === slots.length || set.some(u => {
     if (used.has(u) || !fits(s, p, u, slots[i], contact)) return false;
-    const replacesName = slots[i].id !== undefined && defOf(s, u).id !== slots[i].id;
+    const name = slots[i].id;
+    const replacesName = name !== undefined && defOf(s, u).id !== name && !defOf(s, u).aliases?.includes(name);
     if (replacesName && usedSubstitute) return false;
     used.add(u);
     if (go(i + 1, usedSubstitute || replacesName)) return true;

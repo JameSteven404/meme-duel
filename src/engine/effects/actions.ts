@@ -1,5 +1,5 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
-import { currentAtk, hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
@@ -24,7 +24,7 @@ import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, kindOf, matche
  * - roll: kết quả coinFlip/dieRoll gần nhất, các action sau đọc qua condition.roll.
  */
 export interface EffectCtx {
-  source: number; controller: PlayerId; targets: number[]; eventCard?: number; eventCards?: number[]; chainIndex?: number; isCost?: boolean;
+  source: number; controller: PlayerId; targets: number[]; eventCard?: number; eventCards?: number[]; eventHost?: number; chainIndex?: number; isCost?: boolean;
   targetSeqs: number[]; roll?: number;
 }
 
@@ -46,7 +46,7 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   if (!spec || spec.select === 'chosen') return chosen();
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
-    case 'eventCard': return ctx.eventCard !== undefined && s.cards[ctx.eventCard] ? [ctx.eventCard] : [];
+    case 'eventCard': return ctx.eventCard !== undefined && matches(s, ctx.controller, ctx.eventCard, spec.filter ?? {}, ctx.source) ? [ctx.eventCard] : [];
     case 'attacker': return s.attack && s.cards[s.attack.attacker] ? [s.attack.attacker] : [];
     case 'battleOpponent': {
       const attack = s.attack;
@@ -55,8 +55,10 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
       const other = attack.attacker === card ? attack.target : attack.target === card ? attack.attacker : null;
       return other !== null && s.cards[other] ? [other] : [];
     }
-    // shortcut: chỉ tìm được quái Xyz đang giữ nguyên liệu (eventCard); nguyên liệu Synchro đã vào mộ nên trả rỗng. Nâng khi có lá Synchro cần.
-    case 'summonedWithMaterial': { const h = ctx.eventCard === undefined ? undefined : hostOf(s, ctx.eventCard); return h === undefined ? [] : [h]; }
+    case 'summonedWithMaterial': {
+      const host = ctx.eventHost ?? (ctx.eventCard === undefined ? undefined : hostOf(s, ctx.eventCard));
+      return host !== undefined && s.cards[host] ? [host] : [];
+    }
     case 'chainLink': {
       const link = s.chain[(ctx.chainIndex ?? s.chain.length) - 1];
       return link && s.cards[link.uid] ? [link.uid] : [];
@@ -271,7 +273,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (protectedByEffect || replaceDestruction(s, u)) continue;
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
           ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
-        events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u) });
+        events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u), source: ctx.source,
+          reason: ctx.isCost ? 'cost' : 'effect' });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
         events.push(...moveCard(s, u, 'gy'));
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
@@ -340,6 +343,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
         pl.specialSummonsThisTurn++;
+        if (a.summonBonus?.negate) s.cards[u].negatedUntilTurn = Number.MAX_SAFE_INTEGER;
+        if (a.summonBonus?.atk !== undefined)
+          s.cards[u].mods.push({ stat: 'atk', value: a.summonBonus.atk, mode: 'add', untilTurn, source: ctx.source });
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
         events.push({ type: 'summoned', player: ctx.controller, card: u, from }, { type: 'specialSummoned', player: ctx.controller, card: u, from });
         if (a.revive) {
@@ -418,7 +424,13 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const prior = a.statGainCap === undefined ? 0 : mods
           .filter(m => m.stat === stat && m.source === ctx.source && m.mode === mode && m.untilTurn === untilTurn)
           .reduce((sum, m) => sum + Math.max(0, m.value), 0);
-        const value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
+        const scale = a.scaleStat;
+        let value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
+        if (scale) {
+          const current = stat === 'atk' ? currentAtk(s, u) : currentDef(s, u);
+          const rounded = Math.floor(current * scale.multiplier / scale.roundDownTo) * scale.roundDownTo;
+          value = rounded - current + setStatValue(s, u, stat);
+        }
         if (!value && a.statGainCap !== undefined) continue;
         mods.push({ stat, value, mode,
           untilTurn, source: ctx.source,
@@ -465,6 +477,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'addCounter': {
       const holders = a.target ? onField : [ctx.source];
       const delta = Math.max(0, Math.floor(amount()));
+      if (a.playerCounter && a.counter) {
+        for (const p of sides(ctx, a.side, 'self')) {
+          const collection = s.players[p].playerCounters ??= {};
+          const entry = Object.hasOwn(collection, a.counter) ? collection[a.counter] : { count: 0 };
+          entry.count += delta;
+          if (a.playerCounter.endLpPerCounter !== undefined) entry.endLpPerCounter = a.playerCounter.endLpPerCounter;
+          collection[a.counter] = entry;
+        }
+        break;
+      }
       for (const u of holders) {
         const c = s.cards[u];
         if (!c?.faceUp || !FIELD.includes(c.zone)) continue;
@@ -488,6 +510,15 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       break;
     }
     case 'clearCounters':
+      if (a.playerCounter && a.counter) {
+        for (const p of sides(ctx, a.side, 'self')) {
+          const entry = s.players[p].playerCounters?.[a.counter];
+          if (!entry?.count) continue;
+          events.push({ type: 'counterSpent', player: p, card: ctx.source, counter: a.counter, amount: entry.count, reason: 'effect' });
+          entry.count = 0;
+        }
+        break;
+      }
       for (const u of a.target ? onField : [ctx.source])
         if (s.cards[u]?.faceUp && FIELD.includes(s.cards[u].zone)) setCounters(s.cards[u], 0, a.counter);
       break;

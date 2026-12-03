@@ -18,6 +18,7 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'cardsInMyGY': n = pl.gy.length; break;
     case 'counters': n = countersOn(s.cards[ctx.source], a.counter); break;
     case 'countersOnMyField': n = counterTotal(counterHolders(s, side, ctx.source, { select: 'all' }), a.counter); break;
+    case 'playerCounters': n = s.players[side].playerCounters?.[a.counter ?? '']?.count ?? 0; break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
     case 'targetOverlayCount': n = s.cards[ctx.targets[0] ?? ctx.eventCard ?? -1]?.overlay.length ?? 0; break;
     case 'previousCounterSpend': n = s.resolving?.previousActionEvents
