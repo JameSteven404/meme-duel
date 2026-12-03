@@ -71,7 +71,7 @@ function displayPhase(): void {
 
 function displayLife(): void {
   rivalHP.textContent = String(life);
-  element('.life-track', rival).style.setProperty('--remaining', life / 80 + '%');
+  element('.life-track', rival).style.setProperty('--remaining', String(life / 8000));
 }
 
 function displayActions(): void {

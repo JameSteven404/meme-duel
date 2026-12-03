@@ -299,7 +299,7 @@
   border-image: repeating-linear-gradient(90deg, #e1c187 0 1px, #463c2f 2px 3px) 4;
 }
 .pack-envelope img { width: 96%; height: auto; }
-.pack-envelope span { color: #f7e3b1; font: 650 clamp(1.05rem, 2.5vw, 1.7rem)/1.2 var(--serif-display); text-shadow: 0 2px 5px #070810; }
+.pack-envelope span { color: #f7e3b1; font: 650 clamp(1.05rem, 2.5vw, 1.7rem)/1.2 var(--serif-display); text-shadow: 0 2px 5px #070810; white-space: nowrap; }
 .pack-intro h2, .pack-result h2 { font-size: clamp(1.3rem, 2.5vw, 2rem); }
 .pack-scene > button { min-width: 158px; position: relative; }
 .pack-scene > button[aria-disabled='true'] { opacity: .6; cursor: default; }
@@ -356,16 +356,23 @@
   .pack-pulls { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 12px; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .home-hero { min-height: 290px; }
+  .home-hero { min-height: 60svh; padding-block: 12px; }
   .hero-copy h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); }
   .hero-copy p { margin-block: 10px 12px; }
+  .hero-relic { width: min(100%, 54svh); }
   .home-links { gap: 8px; }
   .portal-link { min-height: 76px; padding-block: 6px; }
   .room-heading { padding-block: 12px; }
   .room-heading h1 { font-size: 2rem; }
-  .pack-scene { min-height: 345px; padding-block: 12px; }
-  .sealed-pack { width: 113px; margin-block: 4px 8px; }
-  .pack-pulls .wall-card { --card-md: min(98px, calc(100cqw - 12px)); }
+  .pack-room { padding-bottom: 8px; }
+  .pack-room .room-heading { padding-block: 8px; }
+  .pack-room .room-heading p { margin-top: 4px; font-size: .88rem; }
+  .pack-scene { min-height: 244px; gap: 6px; padding-block: 9px; }
+  .pack-scene .room-status:empty { display: none; }
+  .sealed-pack { width: 94px; margin-block: 3px 5px; }
+  .pack-envelope span { font-size: .86rem; }
+  .pack-pulls { margin-block: 9px; }
+  .pack-pulls .wall-card { --card-md: min(91px, calc(100cqw - 12px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-relic img, .pack-is-open .pack-pulls li { animation: none; }

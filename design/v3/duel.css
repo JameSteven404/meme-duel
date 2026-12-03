@@ -297,7 +297,7 @@
 .scene-title p { color: #e0c79a; font: 650 .79rem/1.4 var(--font-ui); margin-top: 4px; }
 .player {
   --side: var(--jade);
-  --remaining: 76.25%;
+  --remaining: .7625;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -313,7 +313,7 @@
 .player--you { bottom: clamp(14px, 2.5vh, 32px); left: 1.5%; }
 .player--rival {
   --side: var(--ember);
-  --remaining: 92.5%;
+  --remaining: .925;
   top: clamp(12px, 2.6vh, 30px);
   right: 1.5%;
   flex-direction: row-reverse;
@@ -355,8 +355,8 @@
 .player--rival .player-crest i { clip-path: polygon(0 6%, 100% 6%, 70% 39%, 97% 59%, 49% 100%, 18% 55%, 40% 42%); }
 .player--rival .player-crest::after { inset: 37% 43%; transform: rotate(26deg); }
 .life-track { height: 2px; margin-top: 5px; background: #625a545b; }
-.life-track i { display: block; width: var(--remaining); height: 100%; background: var(--side); transition: width 200ms var(--ease-out); }
-.player--rival .life-track i { margin-left: auto; }
+.life-track i { display: block; height: 100%; background: var(--side); transform: scaleX(var(--remaining)); transform-origin: left center; transition: transform 200ms var(--ease-out); }
+.player--rival .life-track i { transform-origin: right center; }
 
 .duel-console { grid-area: controls; z-index: 3; display: grid; align-content: center; gap: 16px; padding-left: 6px; }
 .phase-controls { display: grid; gap: 8px; justify-items: stretch; }
@@ -499,27 +499,10 @@
 .scenery i:nth-child(8) { top: 82%; left: 88%; animation-delay: -7s; }
 @keyframes dust { from { transform: translateY(14px); opacity: .12; } to { transform: translate(8px, -24px); opacity: .95; } }
 
-.effects-layer { z-index: 6; overflow: clip; }
+.effects-layer { z-index: 6; overflow: clip; contain: layout paint; }
 .fx { position: absolute; pointer-events: none; }
-.fx-mint { --light: #b3ffa9; }
-.fx-gold { --light: #fff0bb; }
-.fx-ember { --light: #ffad85; }
-.fx-ring {
-  width: clamp(91px, 14vw, 182px);
-  aspect-ratio: 1;
-  border: 2px solid var(--light);
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff4d429 5%, transparent 38%, color-mix(in srgb, var(--light) 29%, transparent) 69%, transparent 71%);
-  box-shadow: inset 0 0 18px var(--light), 0 0 18px var(--light);
-}
-.fx-ring::before { content: ''; position: absolute; inset: 8%; border: 1px dashed var(--light); border-radius: 50%; }
-.fx-shard {
-  width: 7px;
-  height: 16px;
-  background: var(--light);
-  clip-path: polygon(20% 13%, 100% 0, 53% 100%, 0 55%);
-}
-.fx-card { filter: drop-shadow(0 0 9px #fbe3a9); }
+.fx-burst canvas { display: block; height: auto; }
+.fx-card .mc { box-shadow: 0 0 10px #fbe3a9b0; }
 .fx-slash {
   height: clamp(9px, 2vw, 28px);
   border-radius: 70% 10%;
@@ -634,6 +617,12 @@
   .duel-console .ritual-button, .text-button { min-height: 30px; padding: 3px 4px; white-space: nowrap; font-size: .72rem; }
   .duel-actions h2 { margin-bottom: 0; }
   .duel-status { min-height: 0; font-size: .69rem; }
+  .chain-dialog { padding-block: 8px 13px; }
+  .chain-dialog form .ritual-button { min-height: 32px; padding-block: 3px; }
+  .chain-dialog h2 { font-size: 1.45rem; margin-bottom: 8px; }
+  .chain-cards { --card-md: 78px; margin-bottom: 7px; }
+  .chain-cards li { padding: 6px; gap: 4px; }
+  .chain-dialog > button { min-height: 36px; margin-top: 8px; padding-block: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scenery i { animation: none; }

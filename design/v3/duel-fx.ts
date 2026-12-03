@@ -1,4 +1,11 @@
 type Point = { x: number; y: number };
+type BurstColor = 'mint' | 'gold' | 'ember';
+
+const colors: Record<BurstColor, readonly [rim: string, haze: string, spark: string]> = {
+  mint: ['#aeffbc', '#8df3ac88', '#ecffb8'],
+  gold: ['#fff0ad', '#ffc36b91', '#fff6cd'],
+  ember: ['#ffc299', '#f184576d', '#ffe4b0'],
+};
 
 const frames = (element: HTMLElement, keyframes: Keyframe[], duration: number) =>
   element.animate(keyframes, { duration, easing: 'cubic-bezier(.16,.74,.22,1)', fill: 'both' }).finished;
@@ -25,26 +32,55 @@ export function duelEffects(layer: HTMLElement) {
     finally { element.remove(); }
   }
 
-  function burst(point: Point, kind: 'mint' | 'gold' | 'ember', strength: number): Promise<void[]> {
-    const circle = add('fx-ring fx-' + kind, point);
-    const particles = Array.from({ length: 14 }, (_, i) => {
-      const angle = i * Math.PI / 7 + .4;
-      const distance = strength * (.46 + (i % 4) * .16);
-      const move = 'translate(' + Math.cos(angle) * distance + 'px,' + Math.sin(angle) * distance + 'px)';
-      const shard = add('fx-shard fx-' + kind, point);
-      return animate(shard, [
-        { transform: 'translate(0, 0) scale(.35)', opacity: 0 },
-        { opacity: 1, offset: .16 },
-        { transform: move + ' rotate(' + (i * 36 + 90) + 'deg) scale(.2)', opacity: 0 },
-      ], 330 + (i % 4) * 62);
-    });
-    return Promise.all([
-      animate(circle, [
-        { transform: 'translate(-50%,-50%) scale(.24) rotate(-32deg)', opacity: .95 },
-        { transform: 'translate(-50%,-50%) scale(1.4) rotate(36deg)', opacity: 0 },
-      ], 510),
-      ...particles,
-    ]);
+  function burst(point: Point, kind: BurstColor, strength: number): Promise<void> {
+    const mark = add('fx-burst', point);
+    const canvas = document.createElement('canvas');
+    const size = Math.round(strength * 2);
+    canvas.width = canvas.height = Math.ceil(size * Math.min(1.5, devicePixelRatio));
+    canvas.style.width = size + 'px';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      mark.remove();
+      return Promise.resolve();
+    }
+    mark.append(canvas);
+    const scale = canvas.width / 200;
+    ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2);
+    const [rim, haze, spark] = colors[kind];
+    const light = ctx.createRadialGradient(0, 0, 0, 0, 0, 92);
+    light.addColorStop(0, '#fff7c79e');
+    light.addColorStop(.18, haze);
+    light.addColorStop(.45, 'transparent');
+    light.addColorStop(.66, haze);
+    light.addColorStop(1, 'transparent');
+    ctx.fillStyle = light;
+    ctx.fillRect(-100, -100, 200, 200);
+    ctx.strokeStyle = rim;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, 62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 49, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = spark;
+    for (let i = 0; i < 14; i++) {
+      const distance = 55 + (i % 4) * 12;
+      ctx.rotate(Math.PI / 7);
+      ctx.beginPath();
+      ctx.moveTo(distance - 4, -1);
+      ctx.lineTo(distance + 5, -2);
+      ctx.lineTo(distance + 2, 3);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Một ảnh compositing cho cả vòng và các mảnh sáng.
+    return animate(mark, [
+      { transform: 'translate(-50%,-50%) scale(.22) rotate(-28deg)', opacity: .58 },
+      { transform: 'translate(-50%,-50%) scale(.75) rotate(-8deg)', opacity: 1, offset: .24 },
+      { transform: 'translate(-50%,-50%) scale(1.35) rotate(29deg)', opacity: 0 },
+    ], 510);
   }
 
   async function summon(card: HTMLElement, target: HTMLElement, land: () => void): Promise<void> {
