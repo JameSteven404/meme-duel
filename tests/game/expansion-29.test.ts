@@ -48,6 +48,15 @@ test('Murica: Đơn Vị Tự Do chọn đúng một quái giữa hai mục tiê
     options: [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')] });
 });
 
+test('Murica: Kilometer chỉ đổi đơn vị trên sân của chính mình', () => {
+  const kilometer = 'what-the-hell-is-a-kilometer';
+  const s = scenario({ db, turn: 2, p0: { mmz: [{ id: kilometer }] },
+    p1: { mmz: [{ id: 'murica' }] } });
+  const own = uid(s, 0, 'mmz');
+  const pending = pick(activate(s, 0, own), 0, 0);
+  expect(pending.prompt).toMatchObject({ kind: 'target', options: [own] });
+});
+
 test('Murica: Bữa Sáng cần quái trên sân và trả 500 LP trước khi bốc', () => {
   const breakfast = 'bua-sang-kieu-my';
   const deck = ['yeehaw', 'murica'];

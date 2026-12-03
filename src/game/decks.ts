@@ -109,6 +109,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['is-that-glock', 'honey-badger'],
     ['toto-dap-ban', 'leclerc-khoc-roi-dua-tiep'],
   ],
+  genshin: [['boo-tao', 'klee-nem-bom-nay-nay']],
   hallyu: [
     ['mat-tri-nho-tap-cuoi', 'main-dancer-nhay-khong-lech-nhip'],
     ['nam-co-tay-keo-di', 'maknae-on-top'],
@@ -128,6 +129,12 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nguoi-choi-genshin-vs-nguoi-choi-hsr', 'ong-noi-welt'],
     ['dung-la-billy-the-kid', 'sparkle-la-goat'],
     ['ellen-joe-muon-tan-ca', 'kuru-kuru-kururin'],
+    ['elysia-tieu-tien-hong', 'kiana-vung-gay-bong-chay'],
+    ['nhiem-vu-hang-ngay', 'silver-wolf-hack-game'],
+  ],
+  jojo: [
+    ['pillar-men-thuc-giac', 'i-giorno-giovanna-have-a-dream'],
+    ['rerorerorero', 'gogogogo'],
   ],
   khoi: [
     ['dung-bao-gio-dao-thang-xuong', 'ban-che-tao'],
@@ -166,6 +173,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['refund-top-1-pgi-2018', 'tha-tim-bang-co-bap'],
     ['toc-truong-tu-ti-voi-hinh-anh', 'toc-truong-say-hi'],
   ],
+  murica: [
+    ['tieng-thet-dai-bang-hoi', 'florida-man'],
+    ['don-vi-tu-do', 'storm-area-51-ho-khong-the-can-tat-ca-chung-ta'],
+  ],
   naruto: [
     ['shinra-tensei', 'shannaro'],
     ['wake-up-to-reality', 'forgive-me-sasuke-maybe-some-other-time'],
@@ -197,6 +208,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['tiktok-dang-dan-tro-thanh-instagram', 'tiktok-xung-dang-giai-nobel-khoa-hoc'],
     ['meme-that-nghiep-danh-cho-nhung-nguoi-that-nghiep', 'xem-tiktok-viet-nam-vi-toi-la-mot-doomscroller-noi-loan'],
     ['nhung-khoanh-khac-cu-nhung-kim-cuong', 'xem-tiktok-da-giup-toi-co-iphone-16'],
+  ],
+  sekai: [
+    ['kaito-sekai-xu-so-dieu-ky', 'mafuyu-mat-vo-hon'],
+    ['rot-combo-o-not-cuoi', 'akito-va-the-mot-sao'],
   ],
   'sinh-vien': [
     ['sinh-vien-nam-cuoi', 'giang-duong'],
@@ -259,6 +274,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['ho-ten-tho-tho-ten-ho', 'tha-tim-bang-co-bap'],
     ['toi-ghi-nhan-su-no-luc-cua-em', 'tha-tim-bang-co-bap'],
     ['crossover-hai-fanpage', 'toi-ghi-nhan-su-no-luc-cua-em'],
+    ['noi-lai-xem-nao', 'tha-tim-bang-co-bap'],
   ],
   vocaloid: [
     ['binks-sake', 'kagamine-rin'],

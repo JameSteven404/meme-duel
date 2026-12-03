@@ -162,7 +162,7 @@
     "def": 1200,
     "attribute": "fire",
     "race": "Tự Do",
-    "text": "(1 lần/lượt) Đổi Đơn Vị 1 quái trên sân.",
+    "text": "1 lần/lượt: Đổi Đơn Vị 1 quái ngửa bạn điều khiển.",
     "tags": [
       "murica"
     ],
@@ -181,7 +181,8 @@
                   "filter": {
                     "kind": "monster",
                     "zone": "mmz",
-                    "faceUp": true
+                    "faceUp": true,
+                    "side": "self"
                   }
                 },
                 "scaleStat": {
@@ -202,7 +203,8 @@
                   "filter": {
                     "kind": "monster",
                     "zone": "mmz",
-                    "faceUp": true
+                    "faceUp": true,
+                    "side": "self"
                   }
                 },
                 "scaleStat": {
@@ -313,7 +315,7 @@
     "def": 1300,
     "attribute": "earth",
     "race": "Tự Do",
-    "text": "(1 lần/lượt) Chọn 1 quái của đối thủ: đổi nó sang thế thủ; nó không thể đổi tư thế tới hết lượt kế tiếp của đối thủ (\"quăng thòng lọng\").",
+    "text": "1 lần/lượt: chọn 1 quái của đối thủ. Đổi nó sang thế thủ và ngăn nó đổi thế tới hết lượt này (\"quăng thòng lọng\").",
     "tags": [
       "murica"
     ],
@@ -328,7 +330,7 @@
           {
             "type": "grantStatic",
             "static": "cannotChangePosition",
-            "duration": "nextOpponentTurn"
+            "duration": "turn"
           }
         ],
         "oncePerTurn": "card",
@@ -572,7 +574,7 @@
     "name": "Quần Đùi Cờ Mỹ",
     "kind": "spell",
     "subtype": "equip",
-    "text": "Trang bị cho 1 quái: +500 ATK. Nếu quái được trang bị là \"Kẻ Nhảy Múa Bị Phong Ấn\" hoặc lá \"…của Kẻ Nhảy Múa\": nó không bị phá bởi chiến đấu. Khi lá này vào mộ: thêm 1 lá có \"Kẻ Nhảy Múa\" trong tên từ mộ lên tay, rồi nhận 2 Hoá Đơn. Liên kết Murica × Phong Ấn (X1).",
+    "text": "Trang bị cho 1 quái: +300 ATK. Nếu quái được trang bị là \"Kẻ Nhảy Múa Bị Phong Ấn\" hoặc lá \"…của Kẻ Nhảy Múa\": nó không bị phá bởi chiến đấu. Khi lá này vào mộ: thêm 1 lá có \"Kẻ Nhảy Múa\" trong tên từ mộ lên tay, rồi nhận 2 Hoá Đơn. Liên kết Murica × Phong Ấn (X1).",
     "tags": [
       "murica"
     ],
@@ -586,7 +588,7 @@
         "modifiers": [
           {
             "stat": "atk",
-            "amount": 500,
+            "amount": 300,
             "filter": {
               "equippedBySource": true
             }
@@ -1134,7 +1136,7 @@
     "tags": [
       "murica"
     ],
-    "text": "Quái murica của bạn +1 Level, +300 ATK và +300 DEF.",
+    "text": "Quái murica của bạn +1 Level, +150 ATK và +150 DEF.",
     "effects": [
       {
         "type": "activate",
@@ -1157,7 +1159,7 @@
         "modifiers": [
           {
             "stat": "atk",
-            "amount": 300,
+            "amount": 150,
             "filter": {
               "zone": "mmz",
               "kind": "monster",
@@ -1168,7 +1170,7 @@
           },
           {
             "stat": "def",
-            "amount": 300,
+            "amount": 150,
             "filter": {
               "zone": "mmz",
               "kind": "monster",

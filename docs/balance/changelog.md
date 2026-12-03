@@ -441,3 +441,33 @@ Sửa chữ bị mất dấu trong dữ liệu hiển thị của Bảy Câu Pro
 | Phong Ấn | PoPiPo 3→1, Gấu Mèo Rửa Kẹo Bông 3→2 | Mèo Bị Quát 0→2, Tôi Có Thể Làm Cả Ngày 0→1, Gigachad 1→2 | Tăng số quái 4 sao để giữ sân và tạo đường Xyz trong lúc tìm sáu mảnh. |
 
 [Tỉ lệ thắng các cấu hình](meta-v2.md#task-24--lượt-chỉnh-cặp-xyz-và-quái-chủ-lực)
+
+## Task 24 · Chỉ số đầu ván và thời hạn khống chế
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Genshin | GI8 Boo Tao | Thưởng mỗi lần đối thủ mất quái → một lần/lượt mỗi bản | Dùng chung lượt thưởng cho quái và Token. Hạ tốc độ cộng ATK vĩnh viễn khi nhiều quái bị phá. |
+| Genshin | GI14 Diluc Chủ Tửu Trang | 1000 → 1300 LP khi triệu hồi thường không tế | Giảm lợi thế đưa 2200 ATK lên sân ngay trong lượt mở. |
+| Streamer | GS10 Rap God | 1800 → 1650 ATK | Hạ ATK ở tay đầu và giữ giá trị của Phép Nhanh sau khi lên sóng. |
+| Streamer | GS14 Nước Mắt MSI 2019 | Bốc 2 → 1 lá | Hạ lợi thế bài tạo ra sau một giao chiến thắng. |
+| HoYoverse | HY4 Silver Wolf Hack Game | 1400 → 1550 ATK | Thêm quái 4 sao có thể tranh sân sau khi giảm ATK đối thủ. |
+| HoYoverse | HY8 Sparkle Là Goat | 1600 → 1700 ATK | Giúp Tuner thay thế trụ qua lượt để làm nguyên liệu. |
+| JoJo | JJ3 Oh? You're Approaching Me? | 1500 → 1700 ATK | Cho người dùng Stand đứng sân khi tay chưa có Stand phù hợp. |
+| Project Sekai | PJ2 Tenma Saki | 1200 → 1400 ATK | Tăng giá trị của quái bốc bài khi mở sân. |
+| Truyện Tranh Mạng | TB1 Thỏ Bảy Màu | 1300 → 1400 ATK | Giúp quái tạo Like tồn tại qua lượt đầu. |
+| Truyện Tranh Mạng | TB18 Vàng Và Xám | 1900 → 2000 DEF | Tăng ATK sau khi đổi thế chỉ số và giúp lá trụ ở thế thủ. |
+| Murica | US4 What The Hell Is A Kilometer | Mục tiêu là quái trên sân → quái ngửa bên mình | Giữ đường đổi đơn vị để tấn công. Dành đường tác động lên đối thủ cho Phép Đơn Vị Tự Do. |
+| Murica | US7 Yeehaw! | Khoá đổi thế tới hết lượt kế của đối thủ → hết lượt hiện tại | Đối thủ lấy lại quyền đổi thế khi tới lượt họ. |
+| Murica | US12 Mọi Thứ Đều To Hơn Ở Texas | +300 → +150 ATK và DEF | Hạ sức ép từ tăng chỉ số trên cả sân và giữ đường đổi Level. |
+| Murica | US18 Quần Đùi Cờ Mỹ | +500 → +300 ATK | Giảm khả năng đổi kết quả giao chiến chỉ bằng một lá Trang bị. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Genshin | Boo Tao 2→1 | Klee Ném Bom Nảy Nảy 1→2 | Giảm số lần mở được bằng quái tự tăng ATK, giữ thêm đường đặt Dấu Hỏa. |
+| HoYoverse | Elysia Tiểu Tiên Hồng, Nhiệm Vụ Hằng Ngày 2→1 mỗi lá | Kiana Vung Gậy Bóng Chày, Silver Wolf Hack Game 2→3 mỗi lá | Có thêm quái triển khai ở lượt đầu. |
+| JoJo | Pillar Men Thức Giấc, Rerorerorero 2→1 mỗi lá | I, Giorno Giovanna, Have a Dream, ゴゴゴゴ 2→3 mỗi lá | Tăng khả năng mở bằng người dùng Stand và dùng lại nguyên liệu từ mộ. |
+| Project Sekai | KAITO Sekai Xứ Sở Diệu Kỳ, Rớt Combo Ở Nốt Cuối 2→1 mỗi lá | Mafuyu Mặt Vô Hồn, Akito Và Thẻ Một Sao 2→3 mỗi lá | Tăng mật độ quái có thể mở sân hoặc làm Synchro. |
+| Truyện Tranh Mạng | Nói Lại Xem Nào 2→1 | Thả Tim Bằng Cơ Bắp 2→3 | Thêm quái 4 sao cho lượt mở và nguyên liệu Xyz. |
+| Murica | Tiếng Thét Đại Bàng Hói, Đơn Vị Tự Do 2→1 mỗi lá | Florida Man, Storm Area 51: Họ Không Thể Cản Tất Cả Chúng Ta 1→2 mỗi lá | Bớt đường đặt thêm quái từ tay và bớt Phép đổi kết quả giao chiến. |
+
+[Các lượt đối chứng với bot Cao Thủ](meta-v2.md#task-24--điều-chỉnh-các-hệ-còn-ngoài-khoảng)

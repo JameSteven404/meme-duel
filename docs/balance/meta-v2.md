@@ -471,3 +471,45 @@ Hai lượt cấp 4 đối chứng trên cấu hình `f9572ab` dùng các thế 
 | Chicken Gang | 19/44 → 21/44 | 2 / 0 |
 
 Lượt thử Mèo Meme có kết quả **21/48 → 31/48** khi ghép các thay đổi Triều Đình cùng bốn vị trí Main Deck và tăng thêm hai chỉ số quái Mèo. Phương án nhẹ hơn trên nhóm đối thủ khác cho kết quả **19/48 → 19/48**. Cả hai phương án đều tính từ trước khi áp dụng các thay đổi Triều Đình cho Mèo Thỉnh Kinh và Hoàng Thượng.
+
+Vòng tròn cấp 4 của `c1d372d` hoàn tất **2.812/2.812 ván**, seed `240001` và 4 ván/cặp. Đi trước thắng **46,19%** [44,36–48,04%]. Có 7 ván hết bài, 0 lỗi, 0 ván vượt giới hạn và 0 ván thắng lượt 1. Số hệ trong khoảng 45–55% tăng **25 → 29** và độ lệch tuyệt đối trung bình giảm **4,52 → 3,31 điểm**.
+
+| Hệ | Trước → sau | Đi trước sau chỉnh | Đi sau sau chỉnh |
+| --- | ---: | ---: | ---: |
+| Wrapped | 63,51% → 50,00% | 45,95% | 54,05% |
+| Lật Kèo | 60,81% → 47,30% | 43,24% | 51,35% |
+| One Piece | 41,89% → 49,32% | 47,30% | 51,35% |
+| Phong Ấn | 42,57% → 55,41% | 51,35% | 59,46% |
+| AI & Công Nghệ | 39,86% → 46,62% | 44,59% | 48,65% |
+| Naruto | 41,22% → 46,62% | 48,65% | 44,59% |
+| Liên Minh | 42,57% → 52,03% | 45,95% | 58,11% |
+| Chicken Gang | 41,89% → 46,62% | 45,95% | 47,30% |
+
+Murica (63,51%), Genshin (58,78%) và Streamer (57,43%) ở đầu bảng. HoYoverse (43,24%), JoJo, Project Sekai và Truyện Tranh Mạng (cùng 43,92%) nằm cuối bảng.
+
+### Đối chứng số bản của hai lá được đề xuất hạn chế
+
+Ở cấp 4 trên `3a69c10`, mỗi cấu hình dùng bốn thế chia với 13 đối thủ, seed `240001`. Hai lần chạy trước và sau hoàn tất **208/208 ván**. Giữ cùng Main Deck và chỉ thêm hai bản của lá cần thử vào Extra Deck.
+
+| Lá | Thắng với 1 bản | Thắng với 3 bản | Số ván đổi kết quả |
+| --- | ---: | ---: | ---: |
+| Brainrot Hợp Thể | 28/52 | 28/52 | 0 |
+| Đông Như Kiến | 25/52 | 28/52 | 3 sang thắng, 0 theo chiều ngược lại |
+
+Ưu tiên thử hạn chế **Đông Như Kiến còn một bản mỗi bộ**. Ba ván đổi kết quả đều có lợi cho bản ba lá. Với Brainrot Hợp Thể, giữ việc theo dõi số bản qua các lượt chỉnh Dung hợp. Cùng 52 thế chia cho kết quả giống nhau ở cả hai số bản.
+
+## Task 24 · Điều chỉnh các hệ còn ngoài khoảng
+
+Bốn lượt đối chứng cấp 4 dùng cấu hình `3a69c10` hoặc `c1d372d`. Mỗi dòng dùng bốn thế chia với 12 hoặc 13 đối thủ từ seed `240001`. [Chi tiết từng lá](changelog.md#task-24--chỉ-số-đầu-ván-và-thời-hạn-khống-chế)
+
+| Hệ | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| HoYoverse | 16/48 → 23/48 | 7 / 0 |
+| JoJo | 27/52 → 30/52 | 3 / 0 |
+| Streamer | 28/52 → 25/52 | 3 / 6 |
+| Genshin | 28/52 → 24/52 | 2 / 6 |
+| Project Sekai | 20/52 → 21/52 | 1 / 0 |
+| Truyện Tranh Mạng | 23/52 → 25/52 | 2 / 0 |
+| Murica | 34/52 → 31/52 | 3 / 6 |
+
+Lượt đầu Murica thử trả 500 LP cho Kilometer, giảm ATK hồi vào sân của Đừng Gọi Xe Cứu Thương và đổi ba vị trí Main Deck. Kết quả **33/52 → 33/52**. Lượt sau chuyển sang giảm chỉ số trên sân và thu hẹp lượt khống chế của Yeehaw. Test Genshin xác nhận Boo Tao chỉ nhận một phần thưởng khi quái và Token bị phá cùng lượt. Test Murica xác nhận Kilometer chỉ có mục tiêu trên sân của chủ lá.

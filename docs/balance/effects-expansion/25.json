@@ -205,7 +205,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1800,
+    "atk": 1650,
     "def": 800,
     "attribute": "light",
     "race": "Streamer",

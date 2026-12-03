@@ -316,7 +316,7 @@
     "def": 600,
     "attribute": "fire",
     "race": "Lữ Khách Teyvat",
-    "text": "Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Mỗi khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK (\"khách hàng mới\"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK.",
+    "text": "Hu Tao, đường chủ đời thứ 77 của Vãng Sinh Đường (tiệm mai táng). Một lần mỗi lượt cho mỗi bản, khi một quái của đối thủ bị phá: hồi 300 LP, và lá này +300 ATK (\"khách hàng mới\"). Khi LP bạn còn một nửa hoặc ít hơn: lá này +500 ATK.",
     "tags": [
       "genshin"
     ],
@@ -344,7 +344,9 @@
             },
             "duration": "permanent"
           }
-        ]
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "boo-tao-destruction"
       },
       {
         "type": "trigger",
@@ -366,7 +368,9 @@
             },
             "duration": "permanent"
           }
-        ]
+        ],
+        "oncePerTurn": "card",
+        "useGroup": "boo-tao-destruction"
       },
       {
         "type": "continuous",
@@ -647,7 +651,7 @@
     "def": 1400,
     "attribute": "fire",
     "race": "Lữ Khách Teyvat",
-    "text": "Có thể triệu hồi thường lá này mà không cần tế bằng cách trả 1000 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
+    "text": "Có thể triệu hồi thường lá này mà không cần tế bằng cách trả 1300 LP (\"nhà giàu\"). 1 lần/lượt: khi lá này gây phản ứng, bốc 1 lá.",
     "tags": [
       "genshin"
     ],
@@ -668,7 +672,7 @@
         "oncePerTurn": true
       }
     ],
-    "normalSummonLpInsteadOfTribute": 1000
+    "normalSummonLpInsteadOfTribute": 1300
   },
   {
     "id": "klee-nem-bom-nay-nay",
