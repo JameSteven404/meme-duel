@@ -29,17 +29,19 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     const xm = def.xyzMaterials;
     if (def.monsterType !== 'xyz' || !def.rank || !xm) return [];
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
-    const pool = field.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank && matches(s, p, u, xm.filter ?? {}));
-    const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
-    const max = xm.max ?? xm.count;
-    const sets: number[][] = [];
-    const go = (start: number, cur: number[], sum: number) => {
-      if (sets.length >= MAX_SETS) return;
-      if (sum >= xm.count && zonesAfter(s, p, cur).length) sets.push(cur);
-      for (let i = start; i < pool.length; i++) if (sum + value(pool[i]) <= max) go(i + 1, [...cur, pool[i]], sum + value(pool[i]));
-    };
-    go(0, [], 0);
-    if (sets.length) out.push({ monster, method: 'xyz', materialSets: sets });
+    if (!xm.onlyAlt && xm.count !== undefined) {
+      const pool = field.filter(u => !s.cards[u].token && levelOf(defOf(s, u)) === def.rank && matches(s, p, u, xm.filter ?? {}));
+      const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
+      const min = xm.count, max = xm.max ?? min;
+      const sets: number[][] = [];
+      const go = (start: number, cur: number[], sum: number) => {
+        if (sets.length >= MAX_SETS) return;
+        if (sum >= min && zonesAfter(s, p, cur).length) sets.push(cur);
+        for (let i = start; i < pool.length; i++) if (sum + value(pool[i]) <= max) go(i + 1, [...cur, pool[i]], sum + value(pool[i]));
+      };
+      go(0, [], 0);
+      if (sets.length) out.push({ monster, method: 'xyz', materialSets: sets });
+    }
     if (xm.alt && evalCondition(s, p, xm.alt.condition, monster)) {
       // Quái mới thay ô quái cũ, nên quái cũ ở MMZ bị khoá thì không chồng được (ô khoá cấm mọi cách đưa quái vào MMZ).
       const locked = lockedMmz(s, p);

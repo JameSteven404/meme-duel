@@ -39,6 +39,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   const lv = levelOf(d); // quái Xyz/Link không có sao: không khớp điều kiện theo sao
   if (f.levelMin !== undefined && !(lv !== null && lv >= f.levelMin)) return false;
   if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
+  if (f.rank !== undefined && d.rank !== f.rank) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
   if (f.atkMax !== undefined && !(d.atk !== undefined && currentAtk(s, uid) <= f.atkMax)) return false;
   if (f.atkAboveSource && !(sourceUid !== undefined && s.cards[sourceUid] && d.kind === 'monster'
@@ -68,8 +69,11 @@ export const isNegated = (s: GameState, uid: number): boolean => {
 };
 
 /** Luật Nomi: quái Fusion/Ritual/Synchro/Xyz/Link chưa từng được triệu hồi đúng cách thì hiệu ứng khác không triệu hồi đặc biệt được. */
-export const nomiLocked = (s: GameState, uid: number): boolean =>
-  ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(defOf(s, uid).monsterType ?? '') && !s.cards[uid].properlySummoned;
+export function nomiLocked(s: GameState, uid: number): boolean {
+  const def = defOf(s, uid);
+  if (def.xyzMaterials?.onlyAlt) return true;
+  return ['fusion', 'ritual', 'synchro', 'xyz', 'link'].includes(def.monsterType ?? '') && !s.cards[uid].properlySummoned;
+}
 
 /** Lựa chọn khi giải quyết không bị giới hạn bởi miễn chọn làm mục tiêu. */
 export function resolutionOptions(s: GameState, p: PlayerId, source: number, a: ActionDef, eventCards?: number[]): number[] {

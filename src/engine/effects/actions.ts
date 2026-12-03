@@ -1,5 +1,5 @@
 import type { ActionDef, CardDef } from '../../cards/schema';
-import { hasStatic, isUnaffected, setStatValue } from '../continuous';
+import { currentAtk, hasStatic, isUnaffected, setStatValue } from '../continuous';
 import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
@@ -46,6 +46,14 @@ function resolveTargets(s: GameState, ctx: EffectCtx, a: ActionDef): number[] {
   switch (spec.select) {
     case 'self': return s.cards[ctx.source] ? [ctx.source] : [];
     case 'eventCard': return ctx.eventCard !== undefined && s.cards[ctx.eventCard] ? [ctx.eventCard] : [];
+    case 'attacker': return s.attack && s.cards[s.attack.attacker] ? [s.attack.attacker] : [];
+    case 'battleOpponent': {
+      const attack = s.attack;
+      if (!attack) return [];
+      const card = ctx.eventCard ?? ctx.source;
+      const other = attack.attacker === card ? attack.target : attack.target === card ? attack.attacker : null;
+      return other !== null && s.cards[other] ? [other] : [];
+    }
     // shortcut: chỉ tìm được quái Xyz đang giữ nguyên liệu (eventCard); nguyên liệu Synchro đã vào mộ nên trả rỗng. Nâng khi có lá Synchro cần.
     case 'summonedWithMaterial': { const h = ctx.eventCard === undefined ? undefined : hostOf(s, ctx.eventCard); return h === undefined ? [] : [h]; }
     case 'chainLink': {
@@ -164,9 +172,12 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) {
         if ((!ctx.isCost && hasStatic(s, u, 'cannotBeDestroyedByEffect')) || replaceDestruction(s, u)) continue;
         const c = s.cards[u];
+        const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
+          ? 0 : Math.ceil(currentAtk(s, u) * a.damageOnDestroy);
         events.push({ type: 'destroyed', player: c.controller, card: u, from: eventOrigin(s, u) });
         s.log.push(`${defOf(s, u).name} bị phá huỷ.`);
         events.push(...moveCard(s, u, 'gy'));
+        if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
       break;
     case 'sendToGrave':
@@ -298,7 +309,10 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const c = s.cards[u];
         if (!c?.faceUp || !FIELD.includes(c.zone)) continue;
         const before = countersOn(c, a.counter);
-        setCounters(c, before + Math.min(delta, Math.max(0, (a.max ?? Infinity) - before)), a.counter);
+        const added = Math.min(delta, Math.max(0, (a.max ?? Infinity) - before));
+        if (!added) continue;
+        setCounters(c, before + added, a.counter);
+        events.push({ type: 'counterPlaced', player: ctx.controller, card: u, amount: added, counter: a.counter });
       }
       break;
     }

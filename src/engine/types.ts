@@ -43,6 +43,8 @@ export interface PlayerState {
 
 /** Hình dạng tối thiểu; Task 8 có thể thêm trường. player = bên liên quan tới lá lúc xảy ra event. */
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
+  battleOpponent?: number;
+  counter?: string;
   /** Các lá của cùng một lần triệu hồi, cho các hiệu ứng đếm cả nhóm. */
   cards?: number[];
   activation?: 'card' | 'effect';

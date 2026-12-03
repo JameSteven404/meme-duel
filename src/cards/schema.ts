@@ -49,8 +49,8 @@ export interface CardDef {
   /** Quái Synchro: 1 Tuner (khớp tuner) + nonTunerMin..nonTunerMax quái không phải Tuner (khớp nonTuner). Mặc định min 1, max không giới hạn. */
   synchroMaterials?: { tuner?: Filter; nonTuner?: Filter; nonTunerMin?: number; nonTunerMax?: number };
   /** Quái Xyz: count quái cùng sao bằng rank (khớp filter). alt: triệu hồi chồng lên 1 quái Xyz khớp onTopOf khi condition đúng;
-   *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. */
-  xyzMaterials?: { count: number; max?: number; filter?: Filter; alt?: { onTopOf: Filter; condition?: Condition } };
+   *  quái cũ cùng nguyên liệu của nó thành nguyên liệu của quái mới. onlyAlt: chỉ được triệu hồi bằng thủ tục alt. */
+  xyzMaterials?: { count?: number; max?: number; filter?: Filter; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
@@ -97,7 +97,7 @@ export type GameEventType =
   | 'addedToHand' | 'drew' | 'standby' | 'endPhase' | 'leftField' | 'fusionSummoned' | 'ritualSummoned' | 'banished'
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
-  | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged';
+  | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -106,6 +106,12 @@ export interface EventPattern {
   by?: 'self' | 'opponent' | 'any';
   card?: 'self' | Filter;
   activation?: 'card' | 'effect';
+  /** battleDamage: chỉ sát thương do đánh trực tiếp. */
+  direct?: true;
+  /** destroyedByBattle: lọc quái đứng phía bên kia của đòn đánh. */
+  battleOpponent?: Filter;
+  /** counterPlaced: chỉ counter loại này. */
+  counter?: string;
   /** Chỉ cho usedAsMaterial: chỉ khớp khi làm nguyên liệu cho kiểu này. */
   materialFor?: MaterialFor;
   from?: Zone | Zone[];
@@ -131,6 +137,7 @@ export interface Filter {
   race?: string;
   levelMin?: number;
   levelMax?: number;
+  rank?: number;
   atkMin?: number;
   atkMax?: number;
   atkAboveSource?: true;
@@ -152,7 +159,7 @@ export interface Filter {
 
 export interface TargetSpec {
   /** summonedWithMaterial: quái được triệu hồi bằng lá này làm nguyên liệu (trigger usedAsMaterial). */
-  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random' | 'summonedWithMaterial';
+  select: 'self' | 'eventCard' | 'chainLink' | 'chosen' | 'all' | 'random' | 'summonedWithMaterial' | 'attacker' | 'battleOpponent';
   filter?: Filter;
   count?: number;
   min?: number;
@@ -208,6 +215,8 @@ export type ActionDef = {
   /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
   counter?: string;
   max?: number;
+  /** destroy: gây sát thương theo ATK ngay trước khi phá, nhân với hệ số này. */
+  damageOnDestroy?: number;
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
   static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
@@ -227,6 +236,7 @@ export interface Condition {
   lpDiffAtLeast?: number;
   control?: { filter: Filter; min: number; max?: number };
   controlNone?: Filter;
+  overlayAtLeast?: number;
   gyCount?: { filter: Filter; min: number };
   handHasAll?: string[];
   oppActivationsThisTurnAtLeast?: number;

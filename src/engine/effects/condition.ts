@@ -18,6 +18,7 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if (n < c.control.min || n > (c.control.max ?? Infinity)) return false;
   }
   if (c.controlNone && count(s, p, c.controlNone, sourceUid) !== 0) return false;
+  if (c.overlayAtLeast !== undefined && (s.cards[sourceUid]?.overlay.length ?? 0) < c.overlayAtLeast) return false;
   if (c.gyCount && count(s, p, { zone: 'gy', ...c.gyCount.filter }, sourceUid) < c.gyCount.min) return false;
   if (c.handHasAll && !c.handHasAll.every(id => me.hand.some(u => s.cards[u].defId === id))) return false;
   if (c.oppActivationsThisTurnAtLeast !== undefined && opp.activationsThisTurn < c.oppActivationsThisTurnAtLeast) return false;

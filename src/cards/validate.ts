@@ -10,6 +10,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  counterPlaced: 1,
   summoning: 1, summoned: 1, normalSummoned: 1, specialSummoned: 1, flipped: 1, destroyed: 1, destroyedByBattle: 1, sentToGrave: 1,
   activated: 1, activateSpell: 1, activateTrap: 1, activateMonsterEffect: 1, attackDeclared: 1, attackTargeted: 1,
   attackNegated: 1,
@@ -31,7 +32,8 @@ const STATICS: Record<StaticDef, 1> = {
   oppCannotActivateFromGY: 1, cannotAttack: 1, cannotBeDestroyedByEffect: 1, fusionSubstitute: 1,
   extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1, cannotBeAttackTarget: 1,
 };
-const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1, summonedWithMaterial: 1 };
+const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
+  summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
 const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
@@ -165,7 +167,9 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
     if (c.monsterType !== 'xyz') err('xyzMaterials', 'chỉ quái Xyz mới có');
     else if (!isObj(m)) err('xyzMaterials', 'phải là object');
     else {
-      if (!(isStat(m.count) && (m.count as number) >= 1)) err('xyzMaterials.count', 'phải là số nguyên ≥ 1');
+      if (m.onlyAlt !== undefined && (m.onlyAlt !== true || m.alt === undefined))
+        err('xyzMaterials.onlyAlt', 'cần true và nguyên liệu chồng alt');
+      if (m.onlyAlt !== true && (!isStat(m.count) || (m.count as number) < 1)) err('xyzMaterials.count', 'phải là số nguyên ≥ 1');
       if (m.max !== undefined && !(isStat(m.max) && (m.max as number) >= (m.count as number))) err('xyzMaterials.max', 'phải là số nguyên ≥ count');
       if (m.filter !== undefined) checkFilter(m.filter, 'xyzMaterials.filter', err);
       if (m.alt !== undefined) {
@@ -212,6 +216,9 @@ function checkEffect(e: unknown, p: string, err: Err) {
       if (w.event === 'summoning' && e.speed !== 3) err(`${p}.speed`, 'sự kiện summoning chỉ cho Tốc độ 3');
       if (w.by !== undefined && !['self', 'opponent', 'any'].includes(w.by as string)) err(`${p}.when.by`, 'không hợp lệ');
       if (w.activation !== undefined && w.activation !== 'card' && w.activation !== 'effect') err(`${p}.when.activation`, 'chỉ nhận card hoặc effect');
+      if (w.direct !== undefined && (w.direct !== true || w.event !== 'battleDamage')) err(`${p}.when.direct`, 'chỉ nhận true cho battleDamage');
+      if (w.battleOpponent !== undefined) checkFilter(w.battleOpponent, `${p}.when.battleOpponent`, err);
+      if (w.counter !== undefined && (w.event !== 'counterPlaced' || !isCounter(w.counter))) err(`${p}.when.counter`, 'cần tên counter cho counterPlaced');
       if (w.card !== undefined && w.card !== 'self') checkFilter(w.card, `${p}.when.card`, err);
       if (w.materialFor !== undefined && !inSet(MATERIAL_FOR, w.materialFor)) err(`${p}.when.materialFor`, 'không hợp lệ');
       if (w.targets !== undefined) checkFilter(w.targets, `${p}.when.targets`, err);
@@ -258,6 +265,9 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.target !== undefined) checkTarget(x.target, `${q}.target`, err);
     if (x.stat !== undefined && x.stat !== 'atk' && x.stat !== 'def') err(`${q}.stat`, 'phải là atk hoặc def');
     if (x.base !== undefined && (x.base !== true || x.type !== 'changeStat')) err(`${q}.base`, 'chỉ nhận true cho changeStat');
+    if (x.damageOnDestroy !== undefined && (x.type !== 'destroy' || typeof x.damageOnDestroy !== 'number'
+      || !Number.isFinite(x.damageOnDestroy) || x.damageOnDestroy < 0))
+      err(`${q}.damageOnDestroy`, 'cần hệ số không âm cho destroy');
     if (x.duration !== undefined && x.duration !== 'turn' && x.duration !== 'battle' && x.duration !== 'permanent') err(`${q}.duration`, 'không hợp lệ');
     if (x.side !== undefined && !['self', 'opponent', 'both'].includes(x.side as string)) err(`${q}.side`, 'không hợp lệ');
     if (x.position !== undefined && x.position !== 'atk' && x.position !== 'def') err(`${q}.position`, 'không hợp lệ');
@@ -356,11 +366,13 @@ function checkFilter(f: unknown, p: string, err: Err) {
   if (f.monsterType !== undefined && !inSet(MONSTER_TYPES, f.monsterType)) err(`${p}.monsterType`, 'không hợp lệ');
   if (f.notMonsterType !== undefined && !inSet(MONSTER_TYPES, f.notMonsterType)) err(`${p}.notMonsterType`, 'không hợp lệ');
   if (f.atkAboveSource !== undefined && f.atkAboveSource !== true) err(`${p}.atkAboveSource`, 'phải là true');
+  if (f.rank !== undefined && (!isStat(f.rank) || (f.rank as number) < 1 || (f.rank as number) > 13)) err(`${p}.rank`, 'phải là hạng 1–13');
 }
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
   if (c.controlNone !== undefined) checkFilter(c.controlNone, `${p}.controlNone`, err);
+  if (c.overlayAtLeast !== undefined && !isStat(c.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
   for (const k of ['control', 'gyCount'] as const) {
     const v = c[k];
     if (v === undefined) continue;

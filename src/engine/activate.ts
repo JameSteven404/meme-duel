@@ -34,6 +34,9 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
   if (w.by === 'self' && e.player !== p) return false;
   if (w.by === 'opponent' && e.player === p) return false;
   if (w.activation !== undefined && w.activation !== e.activation) return false;
+  if (w.direct && s.attack?.target !== null) return false;
+  if (w.counter && w.counter !== e.counter) return false;
+  if (w.battleOpponent && (e.battleOpponent === undefined || !matches(s, p, e.battleOpponent, w.battleOpponent, uid))) return false;
   if (w.materialFor && e.materialFor !== w.materialFor) return false;
   if (w.from && (!e.from || !(Array.isArray(w.from) ? w.from : [w.from]).includes(e.from))) return false;
   if (w.targets) {
@@ -102,7 +105,8 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
     const acts = eff.modes ? eff.modes[m].actions : eff.actions ?? [];
     if (s.battleStep === 'damage' && eff.type !== 'trigger' && eff.type !== 'flip' && defOf(s, uid).subtype !== 'counter') {
       const beforeCalc = s.damageStep === 'start' || s.damageStep === 'beforeCalc';
-      if (!acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
+      if (eff.when?.event !== 'destroyedByBattle'
+        && !acts.some(a => a.type === 'negate' || (beforeCalc && STAT_CHANGES.includes(a.type)))) return false;
     }
     // Lá phải có lựa chọn cho action bắt buộc đầu tiên. Các action sau có thể dùng lá vừa bốc.
     const first = acts[0];

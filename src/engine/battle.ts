@@ -93,8 +93,9 @@ function advanceBattle(s: GameState): GameEvent[] {
     for (const { uid, seq } of at.destroyed ?? []) {
       const c = s.cards[uid];
       if (!c || c.moveSeq !== seq) continue;
+      const battleOpponent = uid === at.attacker ? at.target ?? undefined : at.attacker;
       events.push({ type: 'destroyed', player: c.controller, card: uid, from: c.zone },
-        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone });
+        { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveCard(s, uid, 'gy'));
     }
