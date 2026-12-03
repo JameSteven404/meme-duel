@@ -27,7 +27,8 @@ const tagsDistinct = (s: GameState, set: number[]): boolean => {
  * ít nhất một lá khớp include, thoả distinctTags, tổng bằng đúng Link Rating, và còn ô sau khi nguyên liệu rời sân.
  */
 export function linkOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial);
+  const field = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).cannotBeLinkMaterial
+    && !defOf(s, u).cannotBeMaterial?.includes('link'));
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     const lm = def.linkMaterials;

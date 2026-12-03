@@ -142,6 +142,7 @@ function advanceBattle(s: GameState): GameEvent[] {
         { type: 'destroyedByBattle', player: c.controller, card: uid, from: c.zone, battleOpponent, tokenDestroyed, countersBefore });
       s.log.push(`${name(s, uid)} bị phá huỷ trong chiến đấu.`);
       events.push(...moveCard(s, uid, 'gy'));
+      if (s.cards[uid]) s.cards[uid].destroyedByBattleTurn = s.turn;
     }
     const overload = at.overloaded;
     const target = overload && s.cards[overload.uid];

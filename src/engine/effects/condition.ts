@@ -13,8 +13,13 @@ const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sour
 export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefined, sourceUid: number, roll?: number, eventCards?: number[]): boolean {
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
+  if (c.inDamageCalculation && s.damageStep !== 'calc') return false;
   if (c.battleOpen && (s.phase !== 'battle' || s.attack || s.battleStep === 'end')) return false;
   if (c.noAttacksThisTurn && me.battleDeclarations) return false;
+  if (c.opponentNoAttacksThisTurn && opp.battleDeclarations) return false;
+  if (c.opponentAttackNumber !== undefined && (opp.battleDeclarations ?? 0) !== c.opponentAttackNumber) return false;
+  if (c.enteredBattlePhaseThisTurn !== undefined && !!s.visitedBattlePhase !== c.enteredBattlePhaseThisTurn) return false;
+  if (c.sourceAttackedThisTurn !== undefined && (s.cards[sourceUid]?.lastAttackTurn === s.turn) !== c.sourceAttackedThisTurn) return false;
   if ((c.gankedThisTurn || c.attackedAfterGank) && s.cards[sourceUid]?.gankedTurn !== s.turn) return false;
   if (c.attackedAfterGank && s.cards[sourceUid].attacksThisTurn === 0) return false;
   if (c.battleKills) {

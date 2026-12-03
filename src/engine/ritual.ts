@@ -31,6 +31,7 @@ export function ritualOptions(s: GameState, p: PlayerId, spec: RitualSpec, spell
   const zones = [...(spec.tributeZones ?? ['hand', 'mmz', 'emz']), ...(spec.banishFromGy ? ['gy'] : [])];
   const pool = Object.values(s.cards)
     .filter(c => c.controller === p && zones.includes(c.zone) && defOf(s, c.uid).kind === 'monster' && lv(s, c.uid) > 0
+      && !defOf(s, c.uid).cannotBeTributed && !defOf(s, c.uid).cannotBeMaterial?.includes('ritual')
       && !defOf(s, c.uid).tributeSummonFor && !defOf(s, c.uid).xyzMaterialOnlyFor
       // "Lễ cúng deadline": chỉ loại bỏ quái Toang trong mộ, nên quái trong mộ cũng phải khớp spec.filter.
       && (c.zone !== 'gy' || matches(s, p, c.uid, spec.filter ?? {}))).map(c => c.uid);

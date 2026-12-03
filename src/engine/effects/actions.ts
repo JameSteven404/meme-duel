@@ -1,4 +1,4 @@
-import type { ActionDef, CardDef } from '../../cards/schema';
+import type { ActionDef, CardDef, PhaseDelay } from '../../cards/schema';
 import { endAttack, redirectAttack } from '../battle';
 import { detonate } from '../c4';
 import { currentAtk, currentDef, hasStatic, isUnaffected, setStatValue } from '../continuous';
@@ -14,6 +14,7 @@ import { runRitual } from '../ritual';
 import { runXyzEffect } from '../xyz';
 import { scrollDeck } from '../scroll';
 import { banishForReturn, returnBanished } from '../temporaryBanish';
+import { checkWin } from '../win';
 import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openMmz, setPlayerLp, turnFaceDown } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
@@ -35,6 +36,34 @@ export interface EffectCtx {
 
 /** Chụp moveSeq của các mục tiêu lúc chọn; lưu vào ChainLink.targetSeqs. */
 export const seqsOf = (s: GameState, uids: number[]): number[] => uids.map(u => s.cards[u]?.moveSeq ?? -1);
+
+function scheduleAction(s: GameState, ctx: EffectCtx, delay: PhaseDelay, action: ActionDef): void {
+  const ownTurn = s.turnPlayer === ctx.controller;
+  const offset = delay === 'end' ? 0 : delay === 'nextEnd' ? 1
+    : delay === 'nextOwnStandby' ? (ownTurn ? 2 : 1) : (ownTurn ? 1 : 0);
+  const phase = delay === 'nextOwnStandby' ? 'standby' : 'end';
+  const interval = delay === 'opponentEnd' || delay === 'nextOwnStandby' ? 2 : 1;
+  const turn = s.turn + offset + interval * ((action.delayOccurrence ?? 1) - 1);
+  const sourceSeq = action.whileSourceRemains ? s.cards[ctx.source]?.moveSeq : undefined;
+  (s.delayedActions ??= []).push({ turn, phase, action, ctx, sourceSeq });
+}
+
+export function runDueActions(s: GameState, phase: 'end' | 'standby'): GameEvent[] {
+  if (!s.delayedActions?.length) return [];
+  const due = s.delayedActions.filter(entry => entry.turn === s.turn && entry.phase === phase);
+  s.delayedActions = s.delayedActions.filter(entry => !due.includes(entry));
+  if (!s.delayedActions.length) delete s.delayedActions;
+  if (!due.length) return [];
+  const events: GameEvent[] = [];
+  for (const { ctx, action, sourceSeq } of due) {
+    checkWin(s);
+    if (s.winner !== null) break;
+    const source = s.cards[ctx.source];
+    if (sourceSeq !== undefined && (!source?.faceUp || source.moveSeq !== sourceSeq)) continue;
+    events.push(...runAction(s, ctx, action));
+  }
+  return events;
+}
 
 const who = (p: PlayerId) => `Người chơi ${p + 1}`;
 const FIELD: Zone[] = ['mmz', 'stz', 'field', 'emz'];
@@ -139,6 +168,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     ctx = { ...ctx, targets, targetSeqs: seqsOf(s, targets) };
   }
   const amount = () => evalAmount(s, ctx.controller, a.amount ?? a.count ?? 1, ctx);
+  if (a.delay && !ctx.isCost) {
+    const targets = resolveTargets(s, ctx, a);
+    if (a.target && !targets.length) return [];
+    scheduleAction(s, { ...ctx, targets, targetSeqs: seqsOf(s, targets), chainIndex: undefined }, a.delay, {
+      ...a, delay: undefined, condition: a.dueCondition, chooseOnResolve: undefined,
+      target: a.target ? { select: 'chosen' } : undefined,
+      amount: a.snapshotAmount ? amount() : a.amount,
+    });
+    return [];
+  }
   if (a.requiresTarget && !resolveTargets(s, ctx, { type: a.type, target: { select: a.requiresTarget.select } })
     .some(uid => matches(s, ctx.controller, uid, a.requiresTarget!.filter, ctx.source) && !isUnaffected(s, uid, ctx.source))) return [];
   const untilTurn = a.duration === 'nextTurn' ? s.turn + 1
@@ -349,7 +388,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'sendToGrave':
       for (const u of targets) {
         const c = s.cards[u];
-        if (c.zone === 'gy' || (a.tribute && c.zone !== 'mmz' && c.zone !== 'emz')) continue;
+        if (c.zone === 'gy' || (a.tribute && ((c.zone !== 'mmz' && c.zone !== 'emz') || defOf(s, u).cannotBeTributed))) continue;
         if (a.tribute) events.push({ type: 'usedAsTribute', player: ctx.controller, card: u,
           from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
         events.push(...moveCard(s, u, 'gy'));
@@ -435,17 +474,22 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       const def: CardDef = { id: t.id ?? 'token', name: t.name, kind: 'monster', monsterType: 'normal', level, atk: t.atk, def: t.def,
         tuner: t.tuner, tags: [...(t.tags ?? [])], attribute: t.attribute, race: t.race,
         effects: t.effects ?? [], cannotBeLinkMaterial: t.xyzMaterialOnlyFor ? true : t.cannotBeLinkMaterial,
-        tributeSummonFor: t.tributeSummonFor, noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage,
+        tributeSummonFor: t.tributeSummonFor, cannotBeTributed: t.cannotBeTributed, cannotBeMaterial: t.cannotBeMaterial,
+        noDirectAttackByDefault: t.noDirectAttackByDefault, leavesFieldDamage: t.leavesFieldDamage,
         xyzMaterialOnlyFor: t.xyzMaterialOnlyFor };
       for (const p of sides(ctx, a.side, 'self')) {
         const pl = s.players[p];
         const controlled = t.limitOnField === undefined ? 0
           : monstersOf(s, p).filter(u => s.cards[u].token && defOf(s, u).id === def.id).length;
-        const count = Math.min(a.count ?? 1, (t.limitOnField ?? Infinity) - controlled);
+        const count = Math.min(a.count ?? 1, (t.limitOnField ?? Infinity) - controlled, openMmz(s, p).length);
+        if (t.requiresFullCount && count < (a.count ?? 1)) continue;
         for (let k = 0; k < count && openMmz(s, p).length; k++) {
           const u = newCard(s, 'token', p, 'mmz', true);
           Object.assign(s.cards[u], { token: true, tokenDef: def, position: a.position ?? 'atk', summonedTurn: s.turn });
           pl.mmz[openMmz(s, p)[0]] = u;
+          for (const k of t.initialStatics ?? []) (s.cards[u].grants ??= []).push({ k, untilTurn });
+          if (t.expires) scheduleAction(s, { ...ctx, targets: [u], targetSeqs: seqsOf(s, [u]) }, t.expires,
+            { type: 'destroy', target: { select: 'chosen' } });
           pl.specialSummonsThisTurn++;
           events.push({ type: 'summoned', player: p, card: u }, { type: 'specialSummoned', player: p, card: u });
         }

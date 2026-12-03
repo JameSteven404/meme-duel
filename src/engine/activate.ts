@@ -99,9 +99,9 @@ const summons = (eff: EffectDef, mode?: number): boolean =>
 const minTargets = (t: TargetSpec) => t.asManyAsPossible ? 1 : t.min ?? t.count ?? 1;
 
 /** Cost cần người chơi chọn lá (vd. "bỏ 1 lá bạn chọn trên tay"). shortcut: chỉ hỗ trợ một action cost kiểu này mỗi hiệu ứng. */
-function costSpec(eff: EffectDef): TargetSpec | undefined {
+function costSpec(eff: EffectDef): (TargetSpec & { tribute?: true }) | undefined {
   for (const a of eff.cost ?? []) {
-    if (a.target?.select === 'chosen') return a.target;
+    if (a.target?.select === 'chosen') return { ...a.target, tribute: a.tribute };
     if (a.type === 'discard' && !a.target)
       return { select: 'chosen', count: typeof a.amount === 'number' ? a.amount : a.count ?? 1, filter: { side: 'self', zone: 'hand' } };
   }
@@ -119,10 +119,11 @@ export const costNeedsPrompt = (s: GameState, uid: number, eff: EffectDef): bool
   !!costSpec(eff) || detachChoice(s, uid, eff) !== undefined;
 
 /** Lá chọn được, tính như sau khi kích hoạt: Phép/Bẫy kích hoạt từ tay đã rời tay nên không tự chọn chính nó. */
-function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon = false, eventCards?: number[], forCost = false): number[] {
+function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec & { tribute?: true }, forSummon = false, eventCards?: number[], forCost = false): number[] {
   const leavesHand = s.cards[uid].zone === 'hand' && defOf(s, uid).kind !== 'monster';
   return candidates(s, p, t.filter ?? {}, uid, forSummon, forCost)
-    .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u)));
+    .filter(u => !(leavesHand && u === uid) && (!t.fromEventCards || eventCards?.includes(u))
+      && (!t.tribute || (!defOf(s, u).cannotBeTributed && ['mmz', 'emz'].includes(s.cards[u].zone))));
 }
 
 function xyzTargets(s: GameState, p: PlayerId, uid: number, options: number[], eff: EffectDef, mode?: number): number[] {
@@ -308,7 +309,7 @@ export function continueActivation(s: GameState): void {
   const ask = (kind: 'mode' | 'target' | 'cost', options: number[], min: number, max: number, distinctNames?: true) => {
     s.prompt = { id: s.nextUid++, player: p, kind, options, min, max, context: distinctNames ? { distinctNames: true } : undefined };
   };
-  const choose = (kind: 'cost' | 'target', t: TargetSpec) => {
+  const choose = (kind: 'cost' | 'target', t: TargetSpec & { tribute?: true }) => {
     const available = pool(s, p, link.uid, t, kind === 'target' && summons(eff, link.mode), link.eventCards, kind === 'cost');
     const options = kind === 'target' ? xyzTargets(s, p, link.uid, available, eff, link.mode) : available;
     const count = countOptions(s, options, t.distinctNames);

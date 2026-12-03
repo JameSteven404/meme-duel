@@ -135,6 +135,7 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
   if (f.attackRole === 'attacker' && s.attack?.attacker !== uid) return false;
   if (f.exceptAttackTarget && s.attack?.target === uid) return false;
   if (f.attackedPreviousTurn && c.lastAttackTurn !== s.turn - 1) return false;
+  if (f.destroyedByBattleThisTurn && c.destroyedByBattleTurn !== s.turn) return false;
   if (f.attackRole === 'defender' && s.attack?.target !== uid) return false;
   if (f.battlePartner) {
     const a = s.attack;

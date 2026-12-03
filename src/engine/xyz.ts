@@ -66,7 +66,8 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     if (xm.alt && !xm.alt.spell && evalCondition(s, p, xm.alt.condition, monster)) {
       // Quái mới thay ô quái cũ, nên quái cũ ở MMZ bị khoá thì không chồng được (ô khoá cấm mọi cách đưa quái vào MMZ).
       const locked = lockedMmz(s, p);
-      const alt = field.filter(u => defOf(s, u).monsterType === 'xyz' && matches(s, p, u, xm.alt!.onTopOf, monster)
+      const alt = field.filter(u => defOf(s, u).monsterType === 'xyz' && canUseXyzMaterial(s, monster, u)
+        && matches(s, p, u, xm.alt!.onTopOf, monster)
         && !(s.cards[u].zone === 'mmz' && locked.includes(s.players[p].mmz.indexOf(u)))).map(u => [u]);
       if (alt.length) out.push({ monster, method: 'xyzAlt', materialSets: alt.slice(0, MAX_SETS) });
     }
@@ -93,7 +94,8 @@ export function xyzEffectOptions(s: GameState, p: PlayerId, spec: XyzEffect, sou
     const def = defOf(s, monster);
     if (def.monsterType !== 'xyz' || !matches(s, p, monster, spec.filter, source)) return [];
     if (spec.mode === 'rankUp') {
-      if (def.rank === undefined || (spec.higherRank ? def.rank <= rank! : def.rank !== rank! + 1)) return [];
+      if (!canUseXyzMaterial(s, monster, onTop!.uid)
+        || def.rank === undefined || (spec.higherRank ? def.rank <= rank! : def.rank !== rank! + 1)) return [];
       const alt = def.xyzMaterials?.alt;
       if (alt?.spell && alt.spell !== defOf(s, source).id) return [];
       if ((def.xyzMaterials?.onlyAlt || alt?.spell)

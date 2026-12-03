@@ -1,4 +1,4 @@
-import type { CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
+import type { ActionDef, CardDef, Element, ElementReaction, Filter, GameEventType, MaterialFor, StaticDef, Zone } from '../cards/schema';
 
 export type { Zone };
 export type PlayerId = 0 | 1;
@@ -29,6 +29,7 @@ export interface CardInst {
   cappedDamage?: { turn: number; amount: number };
   contactMaterialTurn?: number;
   lastAttackTurn?: number;
+  destroyedByBattleTurn?: number;
   nameAlias?: { id: string; untilTurn: number | null };
   c4LockedTurn?: number;
   activatedTurn?: number;
@@ -132,6 +133,9 @@ export interface GameState {
   emz: [number | null, number | null];
   cards: Record<number, CardInst>; nextUid: number; chain: ChainLink[]; priority: PlayerId | null; passes: number;
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
+  visitedBattlePhase?: true;
+  delayedActions?: { turn: number; phase: 'end' | 'standby'; action: ActionDef; sourceSeq?: number;
+    ctx: import('./effects/actions').EffectCtx }[];
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
   attack: {
     attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean;

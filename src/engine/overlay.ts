@@ -12,7 +12,9 @@ export const hostOf = (s: GameState, uid: number): number | undefined =>
   Object.values(s.cards).find(h => h.overlay.includes(uid))?.uid;
 
 export function canUseXyzMaterial(s: GameState, xyzUid: number, uid: number): boolean {
-  const rule = defOf(s, uid).xyzMaterialOnlyFor;
+  const def = defOf(s, uid);
+  if (def.cannotBeMaterial?.includes('xyz')) return false;
+  const rule = def.xyzMaterialOnlyFor;
   return rule ? defOf(s, xyzUid).monsterType === 'xyz' && matches(s, s.cards[uid].controller, xyzUid, rule, uid) : !s.cards[uid].token;
 }
 

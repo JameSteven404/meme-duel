@@ -1,0 +1,970 @@
+[
+  {
+    "id": "nguoi-da-chet-roi",
+    "name": "Ngươi Đã Chết Rồi",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Chọn 1 quái của đối thủ. Ở End Phase lượt này: phá quái đó.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "delay": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tang-2-de-hom-sau",
+    "name": "Tăng 2 Để Hôm Sau",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "500bro",
+      "mixi"
+    ],
+    "text": "1 lần/lượt. Nếu lượt này một quái 500BRO của bạn bị phá trong chiến đấu: ở End Phase, úp quái đó từ mộ lên sân. Nếu bạn điều khiển quái Mixi hoặc \"Phòng Stream Của Tộc Trưởng\", đặt thêm 1 Donate. Liên kết 500BRO × Mixi.",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "gy",
+            "kind": "monster",
+            "tag": "500bro",
+            "destroyedByBattleThisTurn": true,
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen"
+            },
+            "summonSet": true,
+            "delay": "end"
+          },
+          {
+            "type": "addCounter",
+            "counter": "donate",
+            "count": 1,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "field"
+                ],
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "tag": "mixi",
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "delay": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tam-thai-tu",
+    "name": "Tam Thái Tử",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "500bro",
+      "mixi"
+    ],
+    "text": "Triệu hồi 2 Token \"Thái Tử\" (L2 500/500, Đất, tộc Caster) ở thế thủ ngửa. Token có thể làm nguyên liệu cho \"Vào Đội Hình!\" và được tính là quái 500BRO. Token không thể bị Hiến tế; ở End Phase của lượt kế tiếp, phá chúng. Liên kết 500BRO × Mixi (Rambo, Dev, Nhism của Refund Gaming).",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "id": "thai-tu",
+              "name": "Thái Tử",
+              "level": 2,
+              "atk": 500,
+              "def": 500,
+              "attribute": "dat",
+              "race": "Caster",
+              "tags": [
+                "500bro"
+              ],
+              "cannotBeTributed": true,
+              "expires": "nextEnd",
+              "requiresFullCount": true
+            },
+            "position": "def"
+          }
+        ],
+        "condition": {
+          "freeMonsterZones": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "aura-farming",
+    "name": "Aura Farming",
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "bong-toi",
+    "race": "Dân Quay Xe",
+    "tags": [
+      "lat-keo"
+    ],
+    "text": "ở End Phase, nếu lá này không tấn công ở lượt đó, đặt 1 counter Aura lên lá này. Lá này +500 ATK cho mỗi counter Aura.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase"
+        },
+        "condition": {
+          "sourceAttackedThisTurn": false
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "aura",
+            "count": 1,
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "counters",
+              "value": 500,
+              "counter": "aura"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ngoi-cho-mot-minh",
+    "name": "Ngồi Chờ Một Mình",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1600,
+    "attribute": "anh-sang",
+    "race": "Người Hóng",
+    "tags": [
+      "ai-hoi"
+    ],
+    "text": "Nếu lá này là quái duy nhất bạn điều khiển và đối thủ không tấn công ở lượt của họ: ở End Phase của lượt đó, bạn bốc 1 lá.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "opponent"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 1,
+            "max": 1
+          },
+          "opponentNoAttacksThisTurn": true
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "100-nguoi-dau-1-khi-dot",
+    "name": "100 Người Đấu 1 Khỉ Đột",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Chỉ dùng khi đối thủ điều khiển đúng 1 quái: triệu hồi tối đa 5 Token \"Người\" (L1 100/100, Đất). Lượt này các Token không thể tấn công trực tiếp. Token \"Người\" không thể dùng làm nguyên liệu triệu hồi từ Extra Deck (\"đông mà yếu\").",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "opponent",
+              "zone": "mmz",
+              "kind": "monster"
+            },
+            "min": 1,
+            "max": 1
+          },
+          "freeMonsterZones": 1
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 5,
+            "token": {
+              "id": "nguoi",
+              "name": "Người",
+              "level": 1,
+              "atk": 100,
+              "def": 100,
+              "attribute": "dat",
+              "cannotBeMaterial": [
+                "fusion",
+                "ritual",
+                "synchro",
+                "xyz",
+                "link"
+              ],
+              "initialStatics": [
+                "cannotAttackDirectly"
+              ]
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sen-hau-ha",
+    "name": "Sen Hầu Hạ",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "meo"
+    ],
+    "text": "Mỗi End Phase của bạn: triệu hồi 1 Token Con Sen. Bạn không thể điều khiển quá 2 Token Con Sen.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "con-sen",
+              "name": "Con Sen",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "dat",
+              "race": "Con Sen",
+              "tuner": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "static": [
+                    "cannotAttack"
+                  ]
+                }
+              ],
+              "limitOnField": 2,
+              "requiresFullCount": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hoang-thuong",
+    "name": "Hoàng Thượng",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 6,
+    "atk": 2200,
+    "def": 1800,
+    "attribute": "bong-toi",
+    "race": "Hoàng Thượng",
+    "tags": [
+      "meo"
+    ],
+    "text": "1 Tuner + 1+ quái Mèo. 1 lần/lượt, tế 1 Token Con Sen (chi phí): phá 1 quái trên sân.",
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "meo"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "sendToGrave",
+            "tribute": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "token": true,
+                "id": "con-sen"
+              }
+            }
+          }
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana!",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Triệu hồi 3 token \"Minion\" (L1 100/100, Đất). Mỗi token này +100 ATK cho mỗi token \"Minion\" khác. Các token này không thể dùng làm nguyên liệu Link.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "freeMonsterZones": 3
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 3,
+            "token": {
+              "id": "minion",
+              "name": "Minion",
+              "level": 1,
+              "atk": 100,
+              "def": 100,
+              "attribute": "dat",
+              "cannotBeLinkMaterial": true,
+              "effects": [
+                {
+                  "type": "continuous",
+                  "modifiers": [
+                    {
+                      "stat": "atk",
+                      "filter": {
+                        "self": true
+                      },
+                      "amount": {
+                        "per": "matchingCards",
+                        "value": 100,
+                        "filter": {
+                          "side": "self",
+                          "zone": "mmz",
+                          "kind": "monster",
+                          "faceUp": true,
+                          "id": "minion",
+                          "token": true,
+                          "notSelf": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "requiresFullCount": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-va-cac-ban-nho-cua-toi-deu-kinh-ngac",
+    "name": "Tôi Và Các Bạn Nhỏ Của Tôi Đều Kinh Ngạc 我和我的小伙伴都惊呆了",
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 5,
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "khi được triệu hồi thường: triệu hồi 2 Token \"Bạn Nhỏ\" ở thế thủ.",
+    "pendulumText": "(1 lần/lượt): khi đối thủ triệu hồi đặc biệt từ Extra Deck: triệu hồi 1 Token \"Bạn Nhỏ\" ở thế thủ.",
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "from": "extra"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 1,
+            "token": {
+              "id": "ban-nho",
+              "name": "Bạn Nhỏ",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "gio",
+              "race": "Biểu Cảm",
+              "cannotBeTributed": true,
+              "requiresFullCount": true
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "summonToken",
+            "count": 2,
+            "token": {
+              "id": "ban-nho",
+              "name": "Bạn Nhỏ",
+              "level": 1,
+              "atk": 0,
+              "def": 0,
+              "attribute": "gio",
+              "race": "Biểu Cảm",
+              "cannotBeTributed": true,
+              "requiresFullCount": true
+            },
+            "position": "def"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toi-da-dung-het-suc-manh-hong-hoang",
+    "name": "Tôi Đã Dùng Hết Sức Mạnh Hồng Hoang 洪荒之力",
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 4,
+    "level": 6,
+    "atk": 2300,
+    "def": 1000,
+    "attribute": "gio",
+    "race": "Biểu Cảm",
+    "tags": [
+      "dau-do"
+    ],
+    "text": "(1 lần/lượt): lá này +1000 ATK tới hết lượt; ở End Phase đổi lá này sang thế thủ (\"hết sức rồi\").",
+    "pendulumText": "(1 lần/lượt): 1 quái Đấu Đồ +500 ATK tới hết lượt.",
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "dau-do"
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 500,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1000,
+            "duration": "turn",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "self"
+            },
+            "delay": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "leclerc-khoc-roi-dua-tiep",
+    "name": "Leclerc Khóc Rồi Đua Tiếp",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "gio",
+    "race": "Tay Đua",
+    "tags": [
+      "f1",
+      "lat-keo"
+    ],
+    "text": "1 lần/lượt: nếu lá này bị phá khi LP bạn thấp hơn đối thủ, ở Standby Phase kế tiếp của bạn, triệu hồi đặc biệt lá này từ mộ (\"khóc xong đua tiếp\"). Lá này cũng là quái Lật Kèo. Liên kết F1 × Lật Kèo.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "destroyed",
+          "card": "self"
+        },
+        "from": "gy",
+        "oncePerTurn": true,
+        "condition": {
+          "lpLowerThanOpponent": true
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "self"
+            },
+            "delay": "nextOwnStandby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forgive-me-sasuke-maybe-some-other-time",
+    "name": "Forgive Me Sasuke, Maybe Some Other Time",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "naruto"
+    ],
+    "text": "Khi quái của đối thủ tuyên bố tấn công: vô hiệu đòn tấn công đó. Ở Standby Phase kế tiếp của bạn, nếu bạn điều khiển quái naruto: bốc 1 lá (\"để lần sau nhé\").",
+    "effects": [
+      {
+        "type": "activate",
+        "speed": 2,
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          },
+          {
+            "type": "draw",
+            "count": 1,
+            "delay": "nextOwnStandby",
+            "dueCondition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "mmz",
+                  "kind": "monster",
+                  "faceUp": true,
+                  "tag": "naruto"
+                },
+                "min": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slowpoke-phan-ung-cham",
+    "name": "Slowpoke Phản Ứng Chậm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 900,
+    "def": 1500,
+    "attribute": "nuoc",
+    "race": "Pokémon",
+    "tags": [
+      "pokemon",
+      "toang"
+    ],
+    "text": "Khi lá này bị tấn công: ở Standby Phase kế tiếp của bạn, gây sát thương cho đối thủ bằng một nửa ATK của quái đã tấn công (\"giờ mới thấy đau\"). Lá này cũng là quái Toang. Liên kết Pokémon × Toang.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "damage",
+            "amount": {
+              "per": "attackerAtk",
+              "value": 1,
+              "half": true
+            },
+            "delay": "nextOwnStandby",
+            "snapshotAmount": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ellen-joe-muon-tan-ca",
+    "name": "Ellen Joe Muốn Tan Ca",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "attribute": "anh-sang",
+    "race": "Khai Phá Giả",
+    "tags": [
+      "hoyo",
+      "zzz"
+    ],
+    "text": "Khi lá này tấn công quái thế thủ: +800 ATK chỉ trong lần tính sát thương đó. Ở End Phase: nếu lá này đã tấn công lượt này, đổi nó sang thế thủ (\"hết giờ làm\").",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 800,
+            "filter": {
+              "self": true,
+              "attackRole": "attacker",
+              "battlePartner": {
+                "position": "def"
+              }
+            },
+            "condition": {
+              "inDamageCalculation": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "endPhase"
+        },
+        "condition": {
+          "sourceAttackedThisTurn": true
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nguoi-khong-duoc-qua",
+    "name": "Ngươi Không Được Qua!",
+    "kind": "trap",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Mỗi lượt, đòn tấn công đầu tiên của đối thủ bị vô hiệu. Ở End Phase thứ 2 của đối thủ kể từ khi kích hoạt: phá lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            },
+            "delay": "opponentEnd",
+            "delayOccurrence": 2
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackDeclared",
+          "by": "opponent"
+        },
+        "condition": {
+          "opponentAttackNumber": 1
+        },
+        "actions": [
+          {
+            "type": "negateAttack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "remember-november-2026-is-coming",
+    "name": "Remember November 2026 Is Coming",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Khi kích hoạt: chọn tối đa 2 lá trong mộ của bạn. Ở Standby Phase thứ 2 của bạn kể từ khi kích hoạt: thêm các lá đó từ mộ lên tay, rồi gửi lá này xuống mộ (\"lời tiên tri đã thành sự thật\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "count": 2,
+          "min": 0,
+          "filter": {
+            "zone": "gy",
+            "side": "self"
+          }
+        },
+        "actions": [
+          {
+            "type": "bounce",
+            "target": {
+              "select": "chosen"
+            },
+            "delay": "nextOwnStandby",
+            "delayOccurrence": 2,
+            "whileSourceRemains": true
+          },
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "self"
+            },
+            "delay": "nextOwnStandby",
+            "delayOccurrence": 2,
+            "whileSourceRemains": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hi-anh-em",
+    "name": "Hí Anh Em",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "race": "Bộ Tộc",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Khi được triệu hồi thường: thêm 1 \"Phòng Stream Của Tộc Trưởng\" từ bộ lên tay. Ở End Phase của lượt đó, nếu bạn không vào Battle Phase (\"hôm nay không live\"): bốc 1 lá.",
+    "attribute": "dat",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "count": 1,
+            "delay": "end",
+            "dueCondition": {
+              "enteredBattlePhaseThisTurn": false
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "id": "phong-stream-cua-toc-truong"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "firefly-sam",
+    "name": "Firefly, SAM",
+    "kind": "monster",
+    "monsterType": "synchro",
+    "level": 8,
+    "atk": 2800,
+    "def": 1800,
+    "race": "Khai Phá Giả",
+    "tags": [
+      "hoyo",
+      "hsr"
+    ],
+    "text": "1 Tuner + 1+ quái HoYo không phải Tuner. Bỏ 3 Sức Bền: tới hết lượt, lá này +1000 ATK và không bị ảnh hưởng bởi hiệu ứng của đối thủ (\"bật giáp SAM\"). Ở End Phase lượt đó: bạn mất 1000 LP.",
+    "attribute": "anh-sang",
+    "synchroMaterials": {
+      "nonTuner": {
+        "tag": "hoyo"
+      }
+    },
+    "effects": [
+      {
+        "type": "ignition",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "suc-ben",
+            "count": 3,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": "field",
+                "side": "self",
+                "id": "doan-tau-astral-express"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 1000,
+            "duration": "turn",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "grantStatic",
+            "static": "unaffectedByOpponent",
+            "duration": "turn",
+            "target": {
+              "select": "self"
+            }
+          },
+          {
+            "type": "loseLP",
+            "amount": 1000,
+            "delay": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -85,7 +85,7 @@ export function fusionOptions(s: GameState, p: PlayerId, spec: FusionSpec, proce
     const zones = spec.materialZones ?? recipe?.materialZones ?? (contact ? ON_FIELD : ['hand', ...ON_FIELD]);
     const slots = (def.fusionMaterials ?? []).flatMap(m => Array<MaterialSpec>(m.count ?? 1).fill(m));
     if (!slots.length) return [];
-    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor
+    const pool = owned.filter(c => !defOf(s, c.uid).xyzMaterialOnlyFor && !defOf(s, c.uid).cannotBeMaterial?.includes('fusion')
       && (zones.includes(c.zone) || (c.zone === 'emz' && zones.includes('mmz'))
         || (contact && c.zone === 'gy' && c.contactMaterialTurn === s.turn))
       && (!contact || recipe?.destination === 'gy' || !c.token)

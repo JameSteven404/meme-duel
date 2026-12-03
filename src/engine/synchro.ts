@@ -18,7 +18,8 @@ const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p
  * Quái không có sao (Xyz, Link) và quái úp không dùng được; token dùng được.
  */
 export function synchroOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor && (currentLevel(s, u) ?? 0) > 0);
+  const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor
+    && !defOf(s, u).cannotBeMaterial?.includes('synchro') && (currentLevel(s, u) ?? 0) > 0);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'synchro' || !def.level) return [];

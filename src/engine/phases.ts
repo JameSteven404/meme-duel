@@ -1,5 +1,6 @@
 import type { GameEvent, GameState, Phase } from './types';
 import { hasStatic } from './continuous';
+import { runDueActions } from './effects/actions';
 import { applyEndPhaseBurns } from './elements';
 import { returnDueBanished } from './temporaryBanish';
 import { drawCards, monstersOf, moveCard, openMmz, setPlayerLp } from './zones';
@@ -20,8 +21,8 @@ export function phaseAfter(s: Pick<GameState, 'phase' | 'turn' | 'battleStep'>, 
 export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
   const tp = s.turnPlayer;
   if (s.phase === 'end') {
-    const returning = returnDueBanished(s, 'end');
-    if (returning.length) return returning;
+    const due = [...returnDueBanished(s, 'end'), ...runDueActions(s, 'end')];
+    if (due.length) return due;
     const hand = s.players[tp].hand;
     if (hand.length > 6) {
       const n = hand.length - 6;
@@ -42,12 +43,13 @@ export function advancePhase(s: GameState, to?: 'end'): GameEvent[] {
 
 function enter(s: GameState, phase: Phase): GameEvent[] {
   s.phase = phase;
+  if (phase === 'battle') s.visitedBattlePhase = true;
   s.battleStep = phase === 'battle' ? 'start' : null;
   s.damageStep = null;
   s.log.push(`Pha ${NAMES[phase]}.`);
   const tp = s.turnPlayer;
   if (phase === 'draw') return drawCards(s, tp, 1);
-  if (phase === 'standby') return [...returnDueBanished(s, 'standby'), { type: 'standby', player: tp }];
+  if (phase === 'standby') return [...returnDueBanished(s, 'standby'), ...runDueActions(s, 'standby'), { type: 'standby', player: tp }];
   if (phase === 'end') {
     const returning = returnDueBanished(s, 'end');
     const pl = s.players[tp];
@@ -57,13 +59,14 @@ function enter(s: GameState, phase: Phase): GameEvent[] {
       setPlayerLp(s, tp, Math.max(0, pl.lp - loss));
       s.log.push(`Người chơi ${tp + 1} mất ${loss} LP do counter cuối lượt.`);
     }
-    return [...returning, { type: 'endPhase', player: tp }];
+    return [...returning, ...runDueActions(s, 'end'), { type: 'endPhase', player: tp }];
   }
   return [];
 }
 
 function startTurn(s: GameState): GameEvent[] {
   s.turn++;
+  delete s.visitedBattlePhase;
   s.turnPlayer = s.turnPlayer === 0 ? 1 : 0;
   for (const pl of s.players) {
     Object.assign(pl, { normalSummonUsed: false, activationsThisTurn: 0, specialSummonsThisTurn: 0, usedOnce: [], pendulumSummonsThisTurn: 0 });

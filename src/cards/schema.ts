@@ -108,6 +108,8 @@ export interface CardDef {
   pendulumScale?: number;
   pendulumEffects?: EffectDef[];
   cannotBeLinkMaterial?: true;
+  cannotBeTributed?: true;
+  cannotBeMaterial?: MaterialFor[];
   tributeSummonFor?: Filter;
   noDirectAttackByDefault?: true;
   equipReturnsToHand?: true;
@@ -246,6 +248,7 @@ export interface Filter {
   battlePartner?: Filter;
   exceptAttackTarget?: true;
   attackedPreviousTurn?: true;
+  destroyedByBattleThisTurn?: true;
   /** Chỉ chính lá mang hiệu ứng (vd. "lá này +2000 ATK"); ngược với notSelf. */
   self?: boolean;
   notSelf?: boolean;
@@ -312,10 +315,18 @@ export type ActionType =
   /** Đặt target (lá Pendulum) vào Vùng Pendulum trống; không phải kích hoạt. */
   | 'placeInPendulumZone';
 
+export type PhaseDelay = 'end' | 'nextEnd' | 'nextOwnStandby' | 'opponentEnd';
+
 export type ActionDef = {
   type: ActionType;
   /** Phá quái khi vô hiệu lần triệu hồi đang chờ. */
   destroyNegatedSummon?: true;
+  /** Hẹn một vế không cần hỏi thêm, giữ lần di chuyển của các lá được chọn. */
+  delay?: PhaseDelay;
+  delayOccurrence?: number;
+  whileSourceRemains?: true;
+  dueCondition?: Condition;
+  snapshotAmount?: true;
   amount?: Amount;
   to?: Zone;
   target?: TargetSpec;
@@ -338,7 +349,9 @@ export type ActionDef = {
   activateSetThisTurn?: true;
   token?: { name: string; level: number | 'roll'; atk: number; def: number; tuner?: boolean; tags?: string[];
     id?: string; attribute?: string; race?: string; effects?: EffectDef[]; limitOnField?: number; cannotBeLinkMaterial?: true;
-    tributeSummonFor?: Filter; noDirectAttackByDefault?: true; leavesFieldDamage?: number; xyzMaterialOnlyFor?: Filter };
+    tributeSummonFor?: Filter; cannotBeTributed?: true; cannotBeMaterial?: MaterialFor[]; expires?: PhaseDelay;
+    requiresFullCount?: true; initialStatics?: StaticDef[];
+    noDirectAttackByDefault?: true; leavesFieldDamage?: number; xyzMaterialOnlyFor?: Filter };
   topFilter?: Filter;
   topMatch?: TopCardResult;
   /** Khớp tên nguyên liệu của Xyz để gắn lá đỉnh vào Xyz đó thay cho topMatch. */
@@ -455,6 +468,11 @@ export interface Condition {
   gankedThisTurn?: true;
   battleOpen?: true;
   noAttacksThisTurn?: true;
+  opponentNoAttacksThisTurn?: true;
+  opponentAttackNumber?: number;
+  enteredBattlePhaseThisTurn?: boolean;
+  sourceAttackedThisTurn?: boolean;
+  inDamageCalculation?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];

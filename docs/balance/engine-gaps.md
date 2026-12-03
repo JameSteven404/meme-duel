@@ -525,3 +525,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Nạp lại 35 lá V1 bằng định nghĩa hợp lệ, đối chiếu từng ID với tập bài gốc. Năm bài kiểm tra hành vi chạy qua các thao tác bình thường của ván đấu: vô hiệu Phép, phá quái trong lần triệu hồi bị vô hiệu, bỏ bài do sát thương chiến đấu, chặn kích hoạt từ mộ và đánh dấu quái không thể tấn công sau khi hồi sinh. Có kiểm tra riêng cho phép cộng nhiều lần hồi LP trong một nhóm sự kiện.
 - Kiểm kê trên bản sao `9a0930d` có các tệp của đợt này cho kết quả **785/1.186 lá đang hiện**, còn 401 lá, trong đó 24 lá thuộc V1. Mẫu số thay đổi do cập nhật danh sách ẩn tại `dd88b1d`. Bỏ bản nháp Quán Nhậu Vỉa Hè vì ID đã nằm trong danh sách ẩn.
 - Bộ test đạt 928 bài, bỏ qua 2 bài mô phỏng opt-in ở lượt mặc định. Typecheck và build Pages đều đạt. Bốn dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 815.477 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 887 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt hiệu ứng hẹn pha và Token
+
+- Nạp 19 lá gồm N7, N13, N19, PN26, RP3, CP31, TN8, MX1, F1-20, DD7, DD8, 5B22, 5B23, HY17, HY-E3, PK19, NR5, Sen Hầu Hạ và Hoàng Thượng. Hiệu ứng hẹn theo Pha Chuẩn bị hoặc Pha Kết thúc giữ lần di chuyển của mục tiêu. Remember November kiểm đúng Pha Chuẩn bị thứ hai và kiểm lá Phép còn ngửa ở lần đặt gốc.
+- **Tam Thái Tử (5B23)** gọi Token thế thủ ngửa theo luật Token. Token vẫn làm nguyên liệu Dung hợp, không thể dùng để hiến tế và được hẹn phá cuối lượt sau. **Tăng 2 Để Hôm Sau (5B22)** chỉ chọn quái 500BRO còn trong mộ từ lần bị phá do chiến đấu trong lượt. [Luật Monster Tokens của Konami](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=27)
+- Sau đợt này có **804/1.186 lá đang hiện nạp được**, gồm đủ **27/27** lá 500BRO đang hiện. Còn 382 lá trên toàn kho hiện. Bộ test đạt 934 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt.
+- Bốn dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 820.898 nước đi, 75 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 858 nước. Không ghi nhận ván lỗi hoặc kẹt.

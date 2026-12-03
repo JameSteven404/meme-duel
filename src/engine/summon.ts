@@ -26,7 +26,7 @@ function counterTributeCost(def: CardDef): ActionDef | undefined {
 export function validTributes(s: GameState, p: PlayerId, uid: number, tributes: number[], set: boolean): boolean {
   if (tributes.some(u => {
     const material = defOf(s, u);
-    return material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
+    return material.cannotBeTributed || material.xyzMaterialOnlyFor || (material.tributeSummonFor && !matches(s, p, uid, material.tributeSummonFor, u));
   })) return false;
   if (set && !tributes.length && defOf(s, uid).normalSetWithoutTribute) return true;
   const alternative = defOf(s, uid).noTributeWhen;
