@@ -11,6 +11,7 @@ const count = (s: GameState, p: PlayerId, f: Parameters<typeof matches>[3], sour
 export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefined, sourceUid: number, roll?: number, eventCards?: number[]): boolean {
   if (!c) return true;
   const me = s.players[p], opp = s.players[1 - p];
+  if (c.revivalDue && (s.cards[sourceUid]?.zone !== 'gy' || s.cards[sourceUid].revivalTurn !== s.turn)) return false;
   if (c.previousTurnLostLp !== undefined && (me.lastLpLossTurn === s.turn - 1) !== c.previousTurnLostLp) return false;
   if (c.opponentDealtBattleDamageThisTurn !== undefined
     && (opp.lastBattleDamageDealtTurn === s.turn) !== c.opponentDealtBattleDamageThisTurn) return false;

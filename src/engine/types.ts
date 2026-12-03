@@ -18,6 +18,7 @@ export interface CardInst {
   controlEffectPlayer?: PlayerId;
   destructionCounterTurn?: number;
   geminiLive?: true;
+  revivalTurn?: number;
   normalUntilTurn?: number;
   temporaryBanish?: { turn: number; phase: 'end' | 'standby'; controller: PlayerId; position: 'atk' | 'def'; faceUp: boolean };
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
@@ -48,6 +49,7 @@ export interface PlayerState {
   lastLpLossTurn?: number;
   lastBattleDamageDealtTurn?: number;
   attacksLockedTurn?: number;
+  trapsLockedTurn?: number;
   /** Số lần Triệu hồi Pendulum lượt này; reset 0 đầu mỗi lượt. */
   pendulumSummonsThisTurn: number;
 }

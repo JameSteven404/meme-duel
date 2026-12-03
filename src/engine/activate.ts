@@ -140,7 +140,7 @@ export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectD
       if (countOptions(s, available, first.target.distinctNames) < minTargets(first.target)) return false;
     }
     // Dung hợp: phải có ít nhất 1 quái Fusion làm được ngay lúc kích hoạt.
-    if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}).length)) return false;
+    if (acts.some(a => a.type === 'fusionSummon' && !fusionOptions(s, p, a.fusion ?? {}, false, uid).length)) return false;
     // Nghi lễ: tương tự, phải có quái Ritual cùng tổ hợp vật tế ngay lúc kích hoạt.
     if (acts.some(a => a.type === 'ritualSummon' && !ritualOptions(s, p, a.ritual ?? { levelMode: 'atLeast' }, defOf(s, uid).id).length)) return false;
     if (acts.some(a => a.type === 'xyzSummon' && a.xyz && !a.condition && a.xyz.mode !== 'rankUp'
@@ -170,6 +170,7 @@ export function canActivate(s: GameState, p: PlayerId, uid: number, effectIndex:
   if (!eff || !monsterEffectsAvailable(s, uid)) return false;
   if (def.kind === 'trap' && eff.type === 'activate' && s.attack && s.cards[s.attack.attacker]?.controller !== p
     && hasStatic(s, s.attack.attacker, 'attackPreventsOpponentTraps')) return false;
+  if (def.kind === 'trap' && eff.type === 'activate' && s.players[p].trapsLockedTurn === s.turn) return false;
   const speed = speedOf(def, eff);
 
   if (s.prompt && s.prompt.kind !== 'priority') return false;

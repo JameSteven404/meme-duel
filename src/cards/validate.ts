@@ -10,6 +10,7 @@ const MONSTER_TYPES: Record<MonsterType, 1> = { normal: 1, effect: 1, fusion: 1,
 const EFFECT_TYPES: Record<EffectType, 1> = { activate: 1, ignition: 1, trigger: 1, quick: 1, continuous: 1, flip: 1 };
 const ZONES: Record<Zone, 1> = { deck: 1, hand: 1, mmz: 1, emz: 1, stz: 1, field: 1, gy: 1, banished: 1, extra: 1, overlay: 1 };
 const EVENTS: Record<GameEventType, 1> = {
+  revived: 1,
   counterSpent: 1,
   counterPlaced: 1,
   controlChanged: 1,
@@ -23,6 +24,7 @@ const EVENTS: Record<GameEventType, 1> = {
   returnedToDeck: 1, movedToExtraFaceUp: 1, tributeSummoned: 1, usedAsTribute: 1,
 };
 const ACTIONS: Record<ActionType, 1> = {
+  blockTraps: 1, scheduleRevival: 1,
   blockAttacks: 1,
   setLive: 1,
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
@@ -33,6 +35,7 @@ const ACTIONS: Record<ActionType, 1> = {
   sortTopCard: 1, putOnTop: 1, clearCounters: 1, flipUp: 1, placeFaceUpExtra: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
+  cannotBeDestroyedBySpells: 1,
   canAttackTwice: 1, attackPreventsOpponentTraps: 1,
   cannotBeTargetedByOpponentTraps: 1,
   taunt: 1, cannotBeTargetedByOpponent: 1, unaffectedByTraps: 1, unaffectedByOpponent: 1, unaffectedByOtherMonsters: 1,
@@ -45,7 +48,7 @@ const STATICS: Record<StaticDef, 1> = {
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1,
   chainLinkTargets: 1, summonedWithMaterial: 1, attacker: 1, battleOpponent: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, printedTargetAtk: 1, attackerAtk: 1, overlayCount: 1, targetOverlayCount: 1, matchingCards: 1, eventCards: 1, summonMaterials: 1, previousCounterSpend: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -183,6 +186,14 @@ export function validateCard(c: unknown): { ok: true; card: CardDef } | { ok: fa
   if (c.materialCountAs !== undefined && !(isStat(c.materialCountAs) && (c.materialCountAs as number) >= 1))
     err('materialCountAs', 'phải là số nguyên ≥ 1');
   if (c.detachedToHand !== undefined) checkFilter(c.detachedToHand, 'detachedToHand', err);
+  if (c.cannotUseFusionCounters !== undefined && (c.cannotUseFusionCounters !== true || c.monsterType !== 'fusion'))
+    err('cannotUseFusionCounters', 'chỉ nhận true cho quái Dung hợp');
+  if (c.fusionSubstituteForAttribute !== undefined && (c.kind !== 'monster'
+    || typeof c.fusionSubstituteForAttribute !== 'string' || !c.fusionSubstituteForAttribute))
+    err('fusionSubstituteForAttribute', 'cần tên thuộc tính và lá quái');
+  if (c.counterCaps !== undefined && (!isObj(c.counterCaps)
+    || !Object.entries(c.counterCaps).every(([name, max]) => isCounter(name) && isStat(max))))
+    err('counterCaps', 'cần tên counter và giới hạn nguyên ≥ 0');
   if (c.gemini !== undefined && (c.gemini !== true || c.kind !== 'monster' || c.monsterType !== 'effect'))
     err('gemini', 'cần true và quái hiệu ứng');
   if (c.geminiNormalInHand !== undefined && (c.geminiNormalInHand !== true || !c.gemini))
@@ -373,6 +384,7 @@ function checkActions(list: unknown, p: string, err: Err) {
     }
     if (x.allCounters !== undefined && (x.type !== 'removeCounter' || x.allCounters !== true))
       err(`${q}.allCounters`, 'chỉ nhận true cho removeCounter');
+    if (x.revive !== undefined && (x.type !== 'specialSummon' || x.revive !== true)) err(`${q}.revive`, 'chỉ nhận true cho specialSummon');
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {
       const f = x.fusion;
@@ -380,6 +392,12 @@ function checkActions(list: unknown, p: string, err: Err) {
       else {
         if (f.filter !== undefined) checkFilter(f.filter, `${q}.fusion.filter`, err);
         if (f.requiredMaterial !== undefined) checkFilter(f.requiredMaterial, `${q}.fusion.requiredMaterial`, err);
+        if (f.counterAsMaterial !== undefined) {
+          const payment = f.counterAsMaterial;
+          if (!isObj(payment) || !isCounter(payment.name) || !isStat(payment.count) || payment.count === 0 || f.contact)
+            err(`${q}.fusion.counterAsMaterial`, 'cần counter và số nguyên dương cho Dung hợp bằng hiệu ứng');
+          else checkFilter(payment.filter, `${q}.fusion.counterAsMaterial.filter`, err);
+        }
         if (!zonesOk(f.materialZones)) err(`${q}.fusion.materialZones`, 'vùng lạ');
         if (f.contact !== undefined && f.contact !== true) err(`${q}.fusion.contact`, 'phải là true');
         if (f.afterDamagePerMaterial !== undefined && !isStat(f.afterDamagePerMaterial))
@@ -500,6 +518,7 @@ function checkAmount(a: unknown, p: string, err: Err) {
 
 function checkFilter(f: unknown, p: string, err: Err) {
   if (!isObj(f)) return err(p, 'phải là object');
+  if (f.columnsFromSource !== undefined && !isStat(f.columnsFromSource)) err(`${p}.columnsFromSource`, 'phải là số nguyên ≥ 0');
   if (f.attackRole !== undefined && f.attackRole !== 'attacker' && f.attackRole !== 'defender') err(`${p}.attackRole`, 'cần attacker hoặc defender');
   if (f.battlePartner !== undefined) checkFilter(f.battlePartner, `${p}.battlePartner`, err);
   if (f.overlayAtLeast !== undefined && !isStat(f.overlayAtLeast)) err(`${p}.overlayAtLeast`, 'phải là số nguyên ≥ 0');
@@ -537,6 +556,7 @@ function checkFilter(f: unknown, p: string, err: Err) {
 
 function checkCondition(c: unknown, p: string, err: Err) {
   if (!isObj(c)) return err(p, 'phải là object');
+  if (c.revivalDue !== undefined && c.revivalDue !== true) err(`${p}.revivalDue`, 'phải là true');
   for (const k of ['previousTurnLostLp', 'opponentDealtBattleDamageThisTurn'] as const)
     if (c[k] !== undefined && typeof c[k] !== 'boolean') err(`${p}.${k}`, 'phải là boolean');
   for (const k of ['oppActivationsThisTurnExactly', 'attackNumber'] as const)

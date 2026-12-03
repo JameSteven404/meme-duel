@@ -66,6 +66,11 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     && currentAtk(s, uid) < currentAtk(s, sourceUid))) return false;
   if (f.atkAtMostHalfOriginal && !(d.kind === 'monster' && currentAtk(s, uid) * 2 <= originalStat(s, uid, 'atk'))) return false;
   if (f.linkRatingMin !== undefined && !((d.linkRating ?? 0) >= f.linkRatingMin)) return false;
+  if (f.columnsFromSource !== undefined) {
+    const mine = sourceUid === undefined ? null : cellOf(s, sourceUid);
+    const theirs = cellOf(s, uid);
+    if (!mine || !theirs || Math.abs(mine.col - theirs.col) > f.columnsFromSource) return false;
+  }
   if (f.pointedToBySource) {
     const cell = cellOf(s, uid);
     if (!cell || sourceUid === undefined || !s.cards[sourceUid]

@@ -20,6 +20,10 @@ export interface CardDef {
   alwaysLive?: true;
   /** Có thể Triệu hồi thường mà không tế nếu thỏa điều kiện. */
   noTributeWhen?: Condition;
+  counterCaps?: Record<string, number>;
+  cannotUseFusionCounters?: true;
+  /** Có thể thay một nguyên liệu Dung hợp đích danh có thuộc tính này. */
+  fusionSubstituteForAttribute?: string;
   id: string;
   name: string;
   kind: CardKind;
@@ -122,7 +126,7 @@ export type GameEventType =
   /** usedAsMaterial: card = nguyên liệu, materialFor = kiểu triệu hồi. detached: card = nguyên liệu vừa tháo khỏi quái Xyz. */
   | 'synchroSummoned' | 'xyzSummoned' | 'usedAsMaterial' | 'detached' | 'linkSummoned' | 'pendulumSummoned'
   | 'contactFusionSummoned' | 'usedAsContactMaterial' | 'returnedFromBanish' | 'positionChanged' | 'counterPlaced'
-  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent' | 'tributeSummoned' | 'usedAsTribute';
+  | 'returnedToDeck' | 'movedToExtraFaceUp' | 'counterSpent' | 'tributeSummoned' | 'usedAsTribute' | 'revived';
 
 export type MaterialFor = 'fusion' | 'ritual' | 'synchro' | 'xyz' | 'link';
 
@@ -189,6 +193,7 @@ export interface Filter {
   pendulum?: boolean;
   linkRatingMin?: number;
   pointedToBySource?: boolean;
+  columnsFromSource?: number;
   /** 'effect' khớp quái có hiệu ứng hoặc có quy tắc Tuner riêng; các giá trị khác so khớp đúng monsterType. */
   monsterType?: MonsterType;
   notMonsterType?: MonsterType;
@@ -218,7 +223,7 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'printedTargetAtk' | 'attackerAtk' | 'overlayCount' | 'targetOverlayCount' | 'matchingCards' | 'eventCards' | 'summonMaterials' | 'previousCounterSpend';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
@@ -231,7 +236,7 @@ export type Amount =
     };
 
 export type ActionType =
-  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce' | 'blockAttacks'
+  | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce' | 'blockAttacks' | 'blockTraps' | 'scheduleRevival'
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
   | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
@@ -272,6 +277,8 @@ export type ActionDef = {
   /** addCounter: giới hạn tổng counter này trên sân người điều khiển lá nhận. */
   fieldCounterCap?: number;
   allCounters?: true;
+  /** specialSummon: Hồi sinh từ mộ ở thế thủ, ATK gốc thành 0. */
+  revive?: true;
   position?: 'atk' | 'def';
   count?: number;
   returnAt?: 'endPhase' | 'nextStandbyOpponent';
@@ -298,7 +305,8 @@ export type ActionDef = {
   /** Chỉ xử lý nếu vẫn còn đúng lá được chọn lúc kích hoạt. */
   requiresChosen?: true;
   /** fusionSummon. materialZones mặc định ['hand','mmz','emz']. */
-  fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true };
+  fusion?: { filter?: Filter; materialZones?: Zone[]; requiredMaterial?: Filter; afterDamagePerMaterial?: number; contact?: true;
+    counterAsMaterial?: { name: string; count: number; filter: Filter } };
   /** ritualSummon. tributeZones mặc định ['hand','mmz','emz']; banishFromGy: được loại bỏ quái trong mộ thay vật tế. */
   ritual?: { filter?: Filter; levelMode: 'atLeast' | 'exact'; tributeZones?: Zone[]; banishFromGy?: boolean;
     credits?: { name: string; filter?: Filter; side?: 'self' | 'opponent'; perLevel?: number; maxHalf?: true };
@@ -329,6 +337,7 @@ export interface Condition {
   previousTurnLostLp?: boolean;
   opponentDealtBattleDamageThisTurn?: boolean;
   attackNumber?: number;
+  revivalDue?: true;
   summonsThisTurnAtLeast?: { side: 'opponent' | 'self'; kind: 'special'; n: number };
   /** Đúng khi kết quả coinFlip (1 ngửa, 0 sấp) hoặc dieRoll (1–6) vừa rồi nằm trong danh sách. */
   roll?: number[];
@@ -352,7 +361,7 @@ export type StaticDef =
    *  lockOppZonesInArrowColumns: khoá MMZ đối thủ ở các cột mũi tên trái/phải của lá này chỉ tới. */
   | 'extraPendulumSummon' | 'rightScaleIs7' | 'lockOppZonesInArrowColumns' | 'cannotBeAttackTarget'
   | 'cannotBeDestroyedByOpponentEffect' | 'cannotBeTargeted' | 'cannotChangePosition' | 'cannotAttackDirectly'
-  | 'canAttackTwice' | 'attackPreventsOpponentTraps';
+  | 'canAttackTwice' | 'attackPreventsOpponentTraps' | 'cannotBeDestroyedBySpells';
 
 export interface StatModifier {
   stat: 'atk' | 'def';

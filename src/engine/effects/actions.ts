@@ -14,7 +14,7 @@ import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openM
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { countOptions, defOf, matches, nomiLocked, resolutionOptions } from './filter';
+import { countOptions, defOf, kindOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -174,6 +174,16 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'blockAttacks':
       for (const p of sides(ctx, a.side, 'self')) s.players[p].attacksLockedTurn = s.turn;
       break;
+    case 'blockTraps':
+      for (const p of sides(ctx, a.side, 'opponent')) s.players[p].trapsLockedTurn = s.turn;
+      break;
+    case 'scheduleRevival':
+      for (const u of targets) {
+        const c = s.cards[u];
+        if (c.zone === 'gy')
+          c.revivalTurn = s.turn + (s.turnPlayer !== c.owner ? 1 : s.phase === 'draw' ? 0 : 2);
+      }
+      break;
     case 'draw':
       for (const p of sides(ctx, a.side, 'self')) {
         const drew = drawCards(s, p, amount());
@@ -254,6 +264,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
       for (const u of onField) {
         const c = s.cards[u];
         const protectedByEffect = !ctx.isCost && (hasStatic(s, u, 'cannotBeDestroyedByEffect')
+          || (s.cards[ctx.source] && kindOf(s, ctx.source) === 'spell' && hasStatic(s, u, 'cannotBeDestroyedBySpells'))
           || (c.controller !== ctx.controller && hasStatic(s, u, 'cannotBeDestroyedByOpponentEffect')));
         if (protectedByEffect || replaceDestruction(s, u)) continue;
         const damage = a.damageOnDestroy === undefined || defOf(s, u).kind !== 'monster'
@@ -312,16 +323,21 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const pl = s.players[ctx.controller];
         const d = defOf(s, u);
         const from = s.cards[u].zone;
+        if (a.revive && from !== 'gy') continue;
         // Từ Extra Deck đi qua extraZones (MR2020): Link và Pendulum ngửa chỉ vào EMZ hoặc ô được trỏ tới.
         const z = from === 'extra' ? extraZones(s, ctx.controller, { arrowsOnly: d.monsterType === 'link' || !!d.pendulum })[0] : openMmz(s, ctx.controller)[0];
         if (FIELD.includes(from) || z === undefined || nomiLocked(s, u)) continue;
         if (from === 'deck' && a.chooseOnResolve) decks.add(s.cards[u].owner);
-        const position = d.monsterType === 'link' ? 'atk' : a.position ?? 'atk'; // quái Link luôn ở thế công
+        const position = d.monsterType === 'link' ? 'atk' : a.revive ? 'def' : a.position ?? 'atk';
         events.push(...moveCard(s, u, z < 5 ? 'mmz' : 'emz', { index: z < 5 ? z : z - 5, faceUp: true, position, controller: ctx.controller }));
         s.cards[u].summonedTurn = s.turn;
         pl.specialSummonsThisTurn++;
         s.log.push(`${who(ctx.controller)} Triệu hồi đặc biệt ${defOf(s, u).name}.`);
         events.push({ type: 'summoned', player: ctx.controller, card: u, from }, { type: 'specialSummoned', player: ctx.controller, card: u, from });
+        if (a.revive) {
+          s.cards[u].mods.push({ stat: 'atk', value: 0, mode: 'baseSet', untilTurn: null, source: ctx.source });
+          events.push({ type: 'revived', player: ctx.controller, card: u, from });
+        }
       }
       decks.forEach(p => shuffleDeck(s, p));
       break;
@@ -447,7 +463,9 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         const before = countersOn(c, a.counter);
         const fieldRoom = a.fieldCounterCap === undefined ? Infinity : a.fieldCounterCap
           - counterTotal(counterHolders(s, c.controller, ctx.source, { select: 'all' }), a.counter);
-        const added = Math.max(0, Math.min(delta, (a.max ?? Infinity) - before, fieldRoom));
+        const storage = a.counter && Object.hasOwn(defOf(s, u).counterCaps ?? {}, a.counter)
+          ? defOf(s, u).counterCaps![a.counter] : Infinity;
+        const added = Math.max(0, Math.min(delta, (a.max ?? Infinity) - before, storage - before, fieldRoom));
         if (!added) continue;
         setCounters(c, before + added, a.counter);
         events.push({ type: 'counterPlaced', player: ctx.controller, card: u, amount: added, counter: a.counter });
