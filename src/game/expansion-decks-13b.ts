@@ -2,4 +2,5 @@
 export const EXPANSION_DECKS_13B = [
   { id: 'vtuber', name: 'VTuber', tag: 'vtuber', supportTags: ['lat-keo'] },
   { id: 'wrapped', name: 'Wrapped', tag: 'wrapped' },
+  { id: 'bong-da', name: 'Bóng Đá Việt', tag: 'bong-da' },
 ];

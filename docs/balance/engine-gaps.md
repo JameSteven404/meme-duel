@@ -241,3 +241,14 @@ Sinh tự động bởi `build.mjs`: so từng CardDef với các kiểu trong `
 ### 33 · Wrapped (25/25 lá)
 
 Đã đưa cả năm quái Xyz và 20 lá Main Deck vào kho game. Playtest lấy hiệu ứng Wrapped từ `CARD_DB`. Có test tháo The Deep Diver để hồi sinh The Nomad và kiểm tra các mức 600 LP, 1000 ATK đã duyệt.
+
+Lượt playtest sau VTuber và Wrapped hoàn tất 2.000/2.000 ván ở seed `120001–122000`, tổng 702.771 nước đi, phủ 41 nhóm bộ bài và cả sáu kiểu triệu hồi. Không thấy ván lỗi hoặc kẹt. Wrapped có 1.123 lần triệu hồi Xyz và 1.405 lần tháo nguyên liệu.
+
+### 21 · Bóng Đá Việt (20/25 lá)
+
+| Lá chờ | Cơ chế còn thiếu |
+|---|---|
+| BD3 Siêu Phẩm Giữa Trời Tuyết Trắng Thường Châu, BD-E2 Đội Tuyển Vô Địch AFF | Gắn hiệu ứng thưởng Bàn Thắng lên đúng quái đã được tăng ATK trong lượt đó. |
+| BD4 Đứng Hình Tránh Việt Vị | Chặn chọn mục tiêu từ cả hai bên và duy trì riêng lệnh cấm tấn công đến hết lượt kế tiếp của người dùng lá. |
+| BD8 Thầy Park Xem Trộm VAR | Xác định hiệu ứng đang chờ có thực sự phá quái Bóng Đá, kể cả phá không chọn mục tiêu và có điều kiện. |
+| BD16 Loạt Sút Luân Lưu | So kết quả hai lượt tung xu độc lập và phân nhánh thắng, thua, hoà. |
