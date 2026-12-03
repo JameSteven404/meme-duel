@@ -196,11 +196,13 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   3. Giữ thang rõ ràng: mỗi cấp thắng cấp ngay dưới ≥ 70%, Trùm Cuối thắng người chơi kiểu "tham lam" gần tuyệt đối; cấp 1 vẫn "đần" đủ để người mới thắng. Đo lại trên mọi hệ, ghi bảng mới vào `LADDER.md`.
   4. Khi task 23 nạp thêm lá, chạy lại huấn luyện một lượt cuối. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
 
-- [ ] **27. Thử chạy game trên lõi ocgcore bản WASM** (luồng I; người dùng giao tuần này cho Codex; chỉ đụng `experiments/ocgcore/`, `docs/ocgcore/`; KHÔNG nối vào game). Repo đã đổi sang AGPL-3.0 để dùng được lõi này. Làm:
+- [x] **27. Thử chạy game trên lõi ocgcore bản WASM** (luồng I; người dùng giao tuần này cho Codex; chỉ đụng `experiments/ocgcore/`, `docs/ocgcore/`; KHÔNG nối vào game). Repo đã đổi sang AGPL-3.0 để dùng được lõi này. Làm:
   1. Chỉ lấy mã từ nguồn chính thức (repo ygopro-core/EDOPro core trên GitHub, Emscripten SDK chính thức); ghi license, commit nguồn và cách tải vào `docs/ocgcore/SOURCES.md`. Không tải bản build hay file thực thi từ nguồn không rõ (YgoMaster, MDPro3…). Nếu cần cài công cụ build (emsdk) thì cài vào thư mục riêng trong `experiments/ocgcore/.tools/` và thêm vào .gitignore, không cài toàn máy.
   2. Build lõi thành WASM, viết lớp gọi từ TypeScript, chạy một ván mẫu giữa 2 bộ bài lá gốc mẫu (script Lua mẫu tự viết, không chép script lá Konami) tới khi có người thắng, trong Node và trong trình duyệt.
   3. Thử viết script Lua cho 5 lá Meme Duel đại diện (quái hiệu ứng, Phép, Bẫy, Xyz, Link) và so kết quả với engine hiện tại.
   4. Ghi `docs/ocgcore/REPORT.md`: chạy được gì, kích thước WASM, tốc độ, khó khăn, ước lượng công chuyển 1.300 lá sang Lua, và khuyến nghị (chuyển hẳn / giữ engine hiện tại / lai). Không sửa `src/`.
+  - `86b51ff` · Dựng EDOPro API 11.0 thành WASM 1.137.658 byte. Seed `27` chạy hai bộ mẫu 42 lá trong Node và Edge. Bến Gió thắng sau 6 lượt, LP 0–7.700.
+  - `b28b9d3` · Đạt 7 bài đối chiếu cho 5 lá và 1.200 ván trên 12 worker. [Báo cáo](ocgcore/REPORT.md) ghi số đo, công chuyển sang Lua và đề xuất giữ engine TypeScript.
 - [ ] **28. Tự review tuần và sửa lỗi** (luồng R; người dùng muốn tuần này Codex làm hết; chỉ đụng `docs/review/`, test mới trong `tests/`, và bản sửa lỗi nhỏ có test; lỗi nằm trong file của task đang chạy (23, 25, 26, 22) thì chỉ ghi lại, không sửa). Làm:
   1. Đọc toàn bộ commit từ 2026-12-02 tới nay (`git log --since=2026-12-02`), soát: đúng luật Yu-Gi-Oh, đúng chữ hiệu ứng trên lá, test có thật sự kiểm điều nó nói, lỗi biên, rò bộ nhớ hay vòng lặp, an toàn (không bí mật, không asset Konami, đúng quy tắc nội dung), giấy phép ảnh.
   2. Ghi `docs/review/2026-W49.md`: bảng lỗi theo mức (cao/vừa/thấp) có commit, file:dòng, cách tái hiện. Sửa các lỗi cao/vừa ngoài phạm vi task đang chạy, mỗi lỗi một commit có test.
