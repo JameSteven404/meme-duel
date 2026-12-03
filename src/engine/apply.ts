@@ -6,7 +6,7 @@ import { seqsOf } from './effects/actions';
 import { defOf } from './effects/filter';
 import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
-import { advancePhase } from './phases';
+import { advancePhase, resumePhaseActions } from './phases';
 import { effectAt, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
 import { isLegal } from './legal';
 import { linkStep, startLink } from './linkSummon';
@@ -86,7 +86,8 @@ export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: Gam
   // Activate giữ event gốc (vd. attackDeclared vẫn chain được Chain Link 2+) nhưng thay event kích hoạt của link trước.
   if ((a.type === 'activate' && !isHandSummon && a.effectIndex !== DEFUSE_C4) || a.type === 'placePendulum') pushLinkEvents(s, events);
   else if (a.type === 'respond' && events.length
-    && ((s0.pendingExtra && !s.pendingExtra) || (s0.pendingPendulum && !s.pendingPendulum) || (s0.resolving && !s.resolving)))
+    && ((s0.pendingExtra && !s.pendingExtra) || (s0.pendingPendulum && !s.pendingPendulum) || (s0.resolving && !s.resolving)
+      || (s0.delayedResolution && !s.delayedResolution)))
     s.eventsThisStep = events;
   // nextPhase mà đối thủ được hỏi trước (chưa đổi pha): giữ event để đối thủ còn phản hồi được.
   else if (a.type !== 'respond' && !((a.type === 'pass' || a.type === 'nextPhase') && (s.chain.length || s.prompt?.kind === 'priority')))
@@ -161,7 +162,8 @@ function respond(s: GameState, p: PlayerId, promptId: number, choice: number[]):
     case 'target': {
       if ((pr.context as { destructionSubstitute?: true } | undefined)?.destructionSubstitute && s.pendingSubstitute) {
         s.pendingSubstitute.selected = choice[0] ?? null;
-        return s.resolving ? resumeChain(s) : [];
+        if (s.resolving) return resumeChain(s);
+        return resumePhaseActions(s);
       }
       if (s.resolving) {
         const pick = (s.resolving.pick ??= {});

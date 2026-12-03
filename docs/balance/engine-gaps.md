@@ -603,3 +603,10 @@ Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài đượ
 - Nhiệt kế lưu đúng bản thể lá đã chọn. Mèo Ngồi Lên Laptop yêu cầu chính người điều khiển chọn lá úp cần vô hiệu. Mở Link-3 Đấu Đồ bằng hai nguyên liệu ghi tên và các ô mũi tên hiện có. Thắng Ngọt SYBAU tính việc gửi Token vào mộ trên chữ lá thành hiến tế, do Token biến mất khi rời sân.
 - Kho hiện có **987/1.186 lá nạp được**, còn 199 lá mở rộng. Bộ test đạt 1.006 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
 - Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 837.277 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 843 nước. Không ghi nhận ván lỗi hoặc kẹt.
+
+### Đợt hẹn theo pha và lịch sử LP
+
+- Nạp 19 lá. Shizuku về ở Standby của người điều khiển rồi mới cho bốc. Đám Tang Giả giữ đúng lá đã gửi, kể cả Pendulum đi vào Extra Deck ngửa. Mục Tiêu Nhỏ cộng LP đã mất dù sau đó có hồi. Wubba Lubba Dub Dub chỉ tính sát thương thực nhận trong lượt trước.
+- Hiệu ứng phá hẹn End Phase đã hỏi thế thân bằng Token của Ae mình cứ thế thôi. Hai nhánh chọn và bỏ qua đều hoàn tất tác vụ và ghi sự kiện vào pha đúng một lần. Dung Ma Ma dùng lá đã chọn để giảm ATK và tự phá khi lá ấy rời sân. 2b2t giao việc chọn cho người đang có lượt.
+- Kho hiện có **1.006/1.186 lá nạp được**, còn 180 lá mở rộng. Bộ test đạt 1.014 bài, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đạt.
+- Tám dải seed `120001–122000` hoàn tất **2.000/2.000 ván**, 834.610 nước đi, 79 nhóm bộ bài và đủ sáu kiểu triệu hồi. Ván dài nhất 859 nước. Không ghi nhận ván lỗi hoặc kẹt.

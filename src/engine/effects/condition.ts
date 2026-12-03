@@ -52,6 +52,9 @@ export function evalCondition(s: GameState, p: PlayerId, c: Condition | undefine
     if (!s.resolving?.previousActionEvents?.some(e => e.type === previous.event && e.card !== undefined
       && matches(s, p, e.card, previous.filter, sourceUid))) return false;
   }
+  if (c.lpLostThisTurn && ((c.lpLostThisTurn.side === 'self' ? me : opp).lpLostThisTurn ?? 0) < c.lpLostThisTurn.min) return false;
+  if (c.previousDamageTakenAtLeast !== undefined && (me.previousDamageTaken ?? 0) < c.previousDamageTakenAtLeast) return false;
+  if (c.noAttackLastOwnTurn && me.lastOwnTurnAttackCount !== 0) return false;
   if (c.previousTurnLostLp !== undefined && (me.lastLpLossTurn === s.turn - 1) !== c.previousTurnLostLp) return false;
   if (c.lethalDirectAttack && !lethalDirectAttack(s, p)) return false;
   if (c.battleDamageTaken && ((c.battleDamageTaken.side === 'self' ? me : opp).battleDamageTakenThisTurn ?? 0)

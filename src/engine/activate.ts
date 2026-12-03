@@ -74,6 +74,10 @@ export function eventMatches(s: GameState, p: PlayerId, uid: number, w: EventPat
       && (rule.counter === undefined || rule.counter === action.counter)
       && (!rule.damageToResponder || (action.side ?? 'opponent') !== 'self'))) return false;
   }
+  if (w.boundTargetLeft) {
+    const bound = s.cards[uid]?.boundTarget;
+    if (!bound || bound.uid !== e.card || bound.seq !== e.previousMoveSeq) return false;
+  }
   if (w.asCost && e.reason !== 'cost') return false;
   if (w.asEffect && e.reason !== 'effect') return false;
   if (w.reactions && (!e.reaction || !w.reactions.includes(e.reaction))) return false;

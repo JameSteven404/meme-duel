@@ -11,7 +11,11 @@ const attackSpell:CardDef={id:'test-pha-ae',name:'Phá Hội AE',kind:'spell',su
   effects:[{type:'activate',target,actions:[{type:'destroy',target:{select:'chosen'}}]}]};
 const c4:CardDef={id:'test-c4-ae',name:'C4 kiểm tra',kind:'spell',subtype:'normal',tags:[],
   effects:[{type:'activate',target,actions:[{type:'addCounter',counter:'c4',count:1,target:{select:'chosen'}}]}]};
-const library=[...Object.values(CARD_DB),attackSpell,c4];
+const endDestruction: CardDef = {
+  ...attackSpell, id: 'test-pha-cuoi', name: 'Phá Hội AE cuối lượt',
+  effects: [{ type: 'activate', target, actions: [{ type: 'destroy', delay: 'end', target: { select: 'chosen' } }] }],
+};
+const library=[...Object.values(CARD_DB),attackSpell,c4,endDestruction];
 const buddy='thang-ban-than';
 function board(spell:string,turnPlayer:0|1=1) {
   const s=scenario({db:library,turn:2,turnPlayer,p0:{mmz:[{id:'ae-minh-cu-the-thoi',overlay:['vo-tri']},{id:buddy}]},
@@ -66,4 +70,22 @@ test('bộ thủ tục thế thân nạp lá V1 hợp lệ', () => {
   const result=validateCard(card);
   expect(result).toMatchObject({ok:true});
   if(result.ok) expect(CARD_DB[card.id]).toEqual(result.card);
+});
+
+test('dừng việc hẹn cuối lượt để hỏi thế thân, rồi hoàn tất đúng một lần', () => {
+  const { s, host, victim, token } = board(endDestruction.id);
+  let stage = pick(activate(s, 1, uid(s, 1, 'hand')), 1, victim);
+  stage = passAll(activate(stage, 0, host));
+  expect(stage.cards[victim].zone).toBe('mmz');
+  stage = passAll(act(stage, 1, { type: 'nextPhase', to: 'end' }));
+  expect(stage.phase).toBe('end');
+  expect(stage.prompt).toMatchObject({ kind: 'target', player: 0, min: 0, max: 1, options: [token] });
+  expect(stage.eventsThisStep.some(event => event.type === 'endPhase')).toBe(false);
+  for (const [choice, saved] of [[[token], true], [[], false]] as const) {
+    const resolved = passAll(pick(stage, 0, ...choice));
+    expect(resolved.cards[victim].zone).toBe(saved ? 'mmz' : 'gy');
+    expect(resolved.cards[token]?.zone).toBe(saved ? undefined : 'mmz');
+    expect(resolved.eventsThisStep.filter(event => event.type === 'endPhase')).toHaveLength(1);
+    expect(resolved.delayedActions).toBeUndefined();
+  }
 });

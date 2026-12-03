@@ -35,9 +35,10 @@ export function lethalDirectAttack(s: GameState, p: PlayerId): boolean {
   return preview.players[p].lp <= 0;
 }
 
-function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean): ActiveRule[] {
+function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean, counterpart: PlayerId): ActiveRule[] {
   const pl = s.players[p];
-  const matches = (rule: DamageRule) => (!rule.kind || rule.kind === kind) && !!rule.outgoing === outgoing;
+  const matches = (rule: DamageRule) => (!rule.kind || rule.kind === kind) && !!rule.outgoing === outgoing
+    && (!rule.opponentOnly || counterpart !== p);
   const rules: ActiveRule[] = [];
   for (const entry of pl.damageRules ?? []) {
     if (entry.untilTurn < s.turn || !matches(entry.rule) || entry.used >= (entry.rule.count ?? Infinity)) continue;
@@ -62,6 +63,7 @@ function damageRules(s: GameState, p: PlayerId, kind: Kind, outgoing: boolean): 
 
 function loseDamage(s: GameState, p: PlayerId, amount: number, kind: Kind, by: PlayerId, source?: number): GameEvent[] {
   if (amount <= 0) return [];
+  s.players[p].damageTakenThisTurn = (s.players[p].damageTakenThisTurn ?? 0) + amount;
   setPlayerLp(s, p, Math.max(0, s.players[p].lp - amount));
   if (kind === 'battle') {
     s.players[p].battleDamageTakenThisTurn = (s.players[p].battleDamageTakenThisTurn ?? 0) + amount;
@@ -79,7 +81,7 @@ export function resolveDamage(
 ): GameEvent[] {
   if (amount <= 0 || (kind === 'effect' && effectLpFrozen(s, p))) return [];
   if (kind === 'battle' && source !== undefined && by !== p && (s.cards[source]?.blockBattleDamageUntil ?? -1) >= s.turn) return [];
-  const incoming = damageRules(s, p, kind, false);
+  const incoming = damageRules(s, p, kind, false, by);
   const target = s.attack?.target;
   const prevention = incoming.find(({ rule }) => rule.mode === 'prevent'
     || (rule.preventIfDefenderFavored && target != null && s.cards[target]?.controller === p
@@ -90,7 +92,7 @@ export function resolveDamage(
   }
   const factor = kind === 'battle' && source !== undefined && !transferred ? s.cards[source]?.battleDamageMultiplier : undefined;
   let total = factor && factor.untilTurn >= s.turn ? Math.ceil(amount * factor.value) : amount;
-  if (!transferred) for (const entry of damageRules(s, by, kind, true)) {
+  if (!transferred) for (const entry of damageRules(s, by, kind, true, p)) {
     if (entry.rule.mode !== 'increase') continue;
     total += entry.rule.value ?? 0;
     entry.spend();

@@ -57,17 +57,22 @@ function scheduleAction(s: GameState, ctx: EffectCtx, delay: PhaseDelay, action:
 export function runDueActions(s: GameState, phase: 'end' | 'standby'): GameEvent[] {
   if (!s.delayedActions?.length) return [];
   const due = s.delayedActions.filter(entry => entry.turn === s.turn && entry.phase === phase);
-  s.delayedActions = s.delayedActions.filter(entry => !due.includes(entry));
-  if (!s.delayedActions.length) delete s.delayedActions;
-  if (!due.length) return [];
   const events: GameEvent[] = [];
-  for (const { ctx, action, sourceSeq } of due) {
+  for (const entry of due) {
     checkWin(s);
     if (s.winner !== null) break;
+    const { ctx, action, sourceSeq } = entry;
     const source = s.cards[ctx.source];
-    if (sourceSeq !== undefined && (!source?.faceUp || source.moveSeq !== sourceSeq)) continue;
-    events.push(...runAction(s, ctx, action));
+    if (sourceSeq === undefined || (source?.faceUp && source.moveSeq === sourceSeq)) {
+      const progress = (s.delayedResolution ??= { entry, pick: {}, events: [] });
+      progress.events.push(...runAction(s, ctx, action));
+      if (s.prompt) return events;
+      events.push(...progress.events);
+      delete s.delayedResolution;
+    }
+    s.delayedActions = s.delayedActions.filter(queued => queued !== entry);
   }
+  if (!s.delayedActions.length) delete s.delayedActions;
   return events;
 }
 
@@ -151,7 +156,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     ? ctx.targets.find((u, i) => s.cards[u]?.moveSeq === ctx.targetSeqs[i]) : undefined;
   if (a.requiresChosen && pickedOnActivation === undefined) return [];
   const resolving = s.resolving;
-  const pick = resolving?.pick;
+  const destructionProgress = resolving ?? s.delayedResolution;
+  const pick = destructionProgress?.pick;
   if (attachment?.host && pick?.attachmentHost === undefined) {
     if (!resolving) return [];
     const filter = attachment.host;
@@ -436,7 +442,7 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     }
     case 'destroy': {
       const usingSubstitutes = !ctx.isCost && s.players.some(p => p.destructionSubstitute?.turn === s.turn);
-      const processed = usingSubstitutes && resolving ? ((resolving.pick ??= {}).destructionProcessed ??= []) : undefined;
+      const processed = usingSubstitutes && destructionProgress ? ((destructionProgress.pick ??= {}).destructionProcessed ??= []) : undefined;
       for (const u of onField) {
         if (processed?.includes(u)) continue;
         const c = s.cards[u];
@@ -461,6 +467,8 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         events.push(...moveDestroyed(s, u, destination));
         if (damage) events.push(...runAction(s, ctx, { type: 'damage', amount: damage }).map(e => ({ ...e, stepStart: undefined })));
       }
+      if (a.forbidSpecialSummons && !s.prompt) for (const player of s.players)
+        (player.summonLimits ??= []).push({});
       break;
     }
     case 'sendToGrave': {
@@ -472,6 +480,11 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
           from: c.zone, host: ctx.source, reason: ctx.isCost ? 'cost' : 'effect' });
         if (a.target?.select === 'chosen' && c.zone === 'deck') shuffled.add(c.owner);
         events.push(...moveCard(s, u, 'gy'));
+        const moved = s.cards[u];
+        if (a.afterSendStandby && moved && (moved.zone === 'gy' || (moved.zone === 'extra' && moved.faceUp))) {
+          scheduleAction(s, { ...ctx, targets: [u], targetSeqs: [moved.moveSeq], chainIndex: undefined },
+            'nextOwnStandby', a.afterSendStandby);
+        }
       }
       shuffled.forEach(p => shuffleDeck(s, p));
       break;
@@ -804,14 +817,14 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         while (queue.length) {
           const holder = queue[0];
           if (s.cards[holder]) events.push(...detonate(s, holder, ctx.source));
-          if (s.prompt && resolving) {
-            (resolving.pick ??= {}).detonationQueue = queue;
+          if (s.prompt && destructionProgress) {
+            (destructionProgress.pick ??= {}).detonationQueue = queue;
             return;
           }
           queue.shift();
         }
       }
-      const allowSubstitute = !!resolving && s.players.some(player => player.destructionSubstitute?.turn === s.turn);
+      const allowSubstitute = !!destructionProgress && s.players.some(player => player.destructionSubstitute?.turn === s.turn);
       for (const u of holders) {
         const c = s.cards[u];
         const isC4 = a.counter === 'c4';

@@ -74,6 +74,10 @@ export interface PlayerState {
   effectDrawsThisTurn?: number;
   graveLockedUntil?: number;
   monsterEffectsLockedTurn?: number;
+  lpLostThisTurn?: number;
+  damageTakenThisTurn?: number;
+  previousDamageTaken?: number;
+  lastOwnTurnAttackCount?: number;
   destructionSubstitute?: { rule: DestructionSubstitute; turn: number; source: number };
   specialSummonsThisTurn: number; usedOnce: string[];
   summonLimits?: SummonLimit[];
@@ -109,6 +113,7 @@ export interface PlayerState {
 export interface GameEvent { type: GameEventType; player: PlayerId; card?: number; amount?: number; from?: Zone;
   source?: number;
   formerController?: PlayerId;
+  previousMoveSeq?: number;
   reaction?: ElementReaction;
   battleOpponent?: number;
   battleComparison?: { level?: boolean; originalAtk: boolean };
@@ -166,8 +171,9 @@ export interface GameState {
   pendingTriggers: PendingTrigger[]; prompt: Prompt | null;
   visitedBattlePhase?: true;
   privateReveals?: Partial<Record<PlayerId, { cards: Record<number, string>; message: string }>>;
-  delayedActions?: { turn: number; phase: 'end' | 'standby'; action: ActionDef; sourceSeq?: number;
-    ctx: import('./effects/actions').EffectCtx }[];
+  delayedActions?: DelayedAction[];
+  delayedResolution?: { entry: DelayedAction; pick: ResolvePick; events: GameEvent[] };
+  pendingPhaseEntry?: 'end' | 'standby';
   /** defenders: số quái bên bị tấn công lúc tuyên bố/replay (đổi thì replay). flipped: mục tiêu bị lật ở Damage Step. */
   attack: {
     attacker: number; target: number | null; replay?: boolean; defenders: number; flipped?: boolean;
@@ -206,6 +212,9 @@ export interface GameState {
     chainRecord?: import('./chainRecord').ChainRecord;
     cleanup: { uid: number; seq: number; destroy?: true; negatedPlacement?: true }[] };
 }
+
+export interface DelayedAction { turn: number; phase: 'end' | 'standby'; action: ActionDef; sourceSeq?: number;
+  ctx: import('./effects/actions').EffectCtx }
 
 export interface ResolvePick { destructionProcessed?: number[]; detonationQueue?: number[]; topPlacement?: number; counterChoice?: number; topInspection?: { selected?: number | null; order?: number[] }; monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[];
   attachmentHost?: number; discards?: Partial<Record<PlayerId, number[]>>;

@@ -1,0 +1,1087 @@
+[
+  {
+    "id": "shizuku-lac-duong",
+    "name": "Shizuku Lạc Đường",
+    "tags": [
+      "sekai"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Ca Sĩ",
+    "text": "Ở End Phase, nếu lượt này lá này không tấn công: loại bỏ lá này (\"đi lạc mất\") tới Standby Phase kế tiếp của bạn thì trả về sân, rồi bốc 1 lá. Liên kết với CP29 \"Kiếm Sĩ Lạc Đường\" (cùng ý lạc đường, khác hiệu ứng).",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "endPhase"
+        },
+        "condition": {
+          "sourceAttackedThisTurn": false
+        },
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "returnAt": "nextStandbyOpponent",
+            "returnStandbySide": "self",
+            "onReturn": {
+              "type": "draw",
+              "side": "self",
+              "amount": 1
+            },
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dat-muc-tieu-nho-truoc-da-vi-du-kiem-mot-tram-trieu",
+    "name": "Đặt Mục Tiêu Nhỏ Trước Đã, Ví Dụ Kiếm Một Trăm Triệu 先定一个小目标，比如先挣它一个亿",
+    "tags": [
+      "dau-do"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Ở End Phase của lượt này: nếu đối thủ đã mất từ 1000 LP trở lên trong lượt (\"đạt mục tiêu nhỏ\"), bạn bốc 2 lá. Liên kết Đấu Đồ × Tổng Tài.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 2,
+            "delay": "end",
+            "dueCondition": {
+              "lpLostThisTurn": {
+                "side": "opponent",
+                "min": 1000
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wubba-lubba-dub-dub",
+    "name": "Wubba Lubba Dub Dub",
+    "tags": [
+      "toang"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Chỉ dùng nếu bạn đã nhận từ 1000 sát thương trở lên ở lượt trước: thêm 1 quái Toang từ bộ lên tay, rồi hồi 500 LP.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "previousDamageTakenAtLeast": 1000
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "monster",
+                "tag": "toang"
+              }
+            }
+          },
+          {
+            "type": "heal",
+            "side": "self",
+            "amount": 500,
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dam-tang-gia-de-nghi-lam-choi-gta-6",
+    "name": "Đám Tang Giả Để Nghỉ Làm Chơi GTA 6",
+    "tags": [
+      "toang"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Gửi 1 quái Toang hoặc Lật Kèo của bạn trên sân xuống mộ (\"giả chết\"). Ở Standby Phase kế tiếp của bạn: triệu hồi đặc biệt quái đó từ mộ (hoặc từ Extra Deck ngửa, nếu là quái Pendulum); quái đó +500 ATK tới hết lượt (\"đi làm lại sau kỳ nghỉ\"). Liên kết Toang × Lật Kèo.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true,
+            "token": false,
+            "anyOf": [
+              {
+                "tag": "toang"
+              },
+              {
+                "tag": "lat-keo"
+              }
+            ]
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "chosen"
+            },
+            "afterSendStandby": {
+              "type": "specialSummon",
+              "target": {
+                "select": "chosen"
+              },
+              "duration": "turn",
+              "summonBonus": {
+                "atk": 500
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dung-ma-ma-cham-kim",
+    "name": "Dung Ma Ma Châm Kim",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "continuous",
+    "text": "Chọn 1 quái ngửa của đối thủ. Ở mỗi Standby Phase của đối thủ: nó -500 ATK. Khi quái đó rời sân: phá lá này.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "bindTargetOnResolution": true,
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "opponent"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -500,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "boundBySource": true
+              }
+            },
+            "duration": "permanent"
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "leftField",
+          "boundTargetLeft": true
+        },
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2b2t-server-khong-luat-le",
+    "name": "2b2t — Server Không Luật Lệ",
+    "tags": [
+      "khoi"
+    ],
+    "kind": "spell",
+    "subtype": "continuous",
+    "text": "Ở mỗi Standby Phase của mỗi người chơi, người đó chọn 1: phá 1 lá của chính mình, hoặc mất 500 LP (\"vô chính phủ\").",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "modes": [
+          {
+            "label": "Phá một lá của mình",
+            "actions": [
+              {
+                "type": "destroy",
+                "chooseOnResolve": true,
+                "chooser": "self",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "emz",
+                      "stz",
+                      "field"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Mất 500 LP",
+            "actions": [
+              {
+                "type": "loseLP",
+                "amount": 500,
+                "side": "self"
+              }
+            ]
+          }
+        ],
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "standby",
+          "by": "opponent"
+        },
+        "modeChooser": "opponent",
+        "modes": [
+          {
+            "label": "Phá một lá của mình",
+            "actions": [
+              {
+                "type": "destroy",
+                "chooseOnResolve": true,
+                "chooser": "opponent",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "opponent",
+                    "zone": [
+                      "mmz",
+                      "emz",
+                      "stz",
+                      "field"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Mất 500 LP",
+            "actions": [
+              {
+                "type": "loseLP",
+                "amount": 500,
+                "side": "opponent"
+              }
+            ]
+          }
+        ],
+        "actions": []
+      }
+    ]
+  },
+  {
+    "id": "dua-tien-day",
+    "name": "Đưa Tiền Đây",
+    "tags": [
+      "ckg"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Đối thủ mất 500 LP, rồi bạn hồi 500 LP. Nếu bạn điều khiển \"Sangtraan Phán Xét Bạn\", lượng này thành 1000.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "loseLP",
+            "amount": 500,
+            "side": "opponent",
+            "amountWhen": {
+              "condition": {
+                "control": {
+                  "min": 1,
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "id": "sangtraan-phan-xet-ban",
+                    "faceUp": true
+                  }
+                }
+              },
+              "amount": 1000
+            }
+          },
+          {
+            "type": "heal",
+            "side": "self",
+            "amount": 500,
+            "amountWhen": {
+              "condition": {
+                "control": {
+                  "min": 1,
+                  "filter": {
+                    "side": "self",
+                    "zone": [
+                      "mmz",
+                      "emz"
+                    ],
+                    "id": "sangtraan-phan-xet-ban",
+                    "faceUp": true
+                  }
+                }
+              },
+              "amount": 1000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tam-giac-biet-tuot",
+    "name": "Tam Giác Biết Tuốt",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Xem tay đối thủ, rồi gửi 1 Phép trong đó xuống mộ.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand"
+              }
+            },
+            "reveal": {
+              "audience": "self"
+            }
+          },
+          {
+            "type": "sendToGrave",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "opponent",
+                "zone": "hand",
+                "kind": "spell"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chien-tranh-meme",
+    "name": "Chiến Tranh Meme",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Phá mọi quái trên sân. Lượt này không bên nào được triệu hồi đặc biệt. Bộ bài chỉ được có 1 bản lá này.",
+    "limit": 1,
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "destroy",
+            "target": {
+              "select": "all",
+              "filter": {
+                "kind": "monster",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ]
+              }
+            },
+            "forbidSpecialSummons": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lui-vao-bui-cay",
+    "name": "Lùi Vào Bụi Cây",
+    "tags": [
+      "ai-hoi"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Đổi 1 quái của bạn sang thế thủ úp.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "token": false,
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "faceDown": true,
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "di-lam-thi-co-ban-tan-lam-thi-khong-co-ban",
+    "name": "Đi Làm Thì Cơ Bản, Tan Làm Thì Không Cơ Bản",
+    "tags": [
+      "dau-do"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Mỗi lượt chỉ kích hoạt được 1 lá có tên này. Thêm 1 quái Pendulum Đấu Đồ từ bộ lên tay. Nếu kích hoạt ở Main Phase 2 (\"tan làm\"): thay vào đó, thêm 2 lá Đấu Đồ khác tên lên tay, rồi bỏ 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "oncePerTurn": true,
+        "condition": {
+          "anyOf": [
+            {
+              "phase": "main1",
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "deck",
+                  "tag": "dau-do",
+                  "kind": "monster",
+                  "pendulum": true
+                },
+                "min": 1
+              }
+            },
+            {
+              "phase": "main2",
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": "deck",
+                  "tag": "dau-do"
+                },
+                "min": 2,
+                "distinctNames": true
+              }
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "dau-do",
+                "kind": "monster",
+                "pendulum": true
+              }
+            },
+            "condition": {
+              "phase": "main1"
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "tag": "dau-do"
+              },
+              "count": 2,
+              "distinctNames": true
+            },
+            "condition": {
+              "phase": "main2"
+            }
+          },
+          {
+            "type": "discard",
+            "side": "self",
+            "count": 1,
+            "condition": {
+              "phase": "main2"
+            },
+            "requiresPreviousEvent": "addedToHand"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nguoi-lam-cong",
+    "name": "Người Làm Công 打工人",
+    "tags": [],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 3,
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "pendulumText": "ở End Phase của bạn, nếu lượt này bạn không tấn công: bốc 1 lá, rồi bỏ 1 lá (\"tan ca\").",
+    "text": "(1 lần/lượt): ở Main Phase 2: hồi 500 LP (\"lương về\").",
+    "pendulumEffects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "endPhase",
+          "by": "self"
+        },
+        "condition": {
+          "noAttacksThisTurn": true
+        },
+        "actions": [
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          },
+          {
+            "type": "discard",
+            "side": "self",
+            "count": 1,
+            "requiresPreviousEvent": "drew"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "condition": {
+          "phase": "main2"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "side": "self",
+            "amount": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "van-hoc-versailles",
+    "name": "Văn Học Versailles 凡尔赛文学",
+    "tags": [],
+    "kind": "monster",
+    "monsterType": "effect",
+    "pendulum": true,
+    "pendulumScale": 5,
+    "level": 4,
+    "atk": 1200,
+    "def": 1600,
+    "attribute": "wind",
+    "race": "Cư Dân Mạng",
+    "pendulumText": "(1 lần/lượt): cho đối thủ xem 1 quái trên tay (\"khoe khéo\"); nếu nó từ 7 sao trở lên, bốc 1 lá.",
+    "text": "khi được triệu hồi: nếu tay bạn có từ 4 lá, lá này +800 ATK.",
+    "pendulumEffects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": "card",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "hand",
+            "kind": "monster"
+          }
+        },
+        "actions": [
+          {
+            "type": "revealHand",
+            "target": {
+              "select": "chosen"
+            },
+            "reveal": {
+              "audience": "both",
+              "filter": {
+                "levelMin": 7
+              },
+              "onMatch": {
+                "type": "draw",
+                "side": "self",
+                "amount": 1
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "hand"
+            },
+            "min": 4
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": 800,
+            "target": {
+              "select": "self"
+            },
+            "duration": "permanent"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pha-phong-roi",
+    "name": "Phá Phòng Rồi 破防了",
+    "tags": [],
+    "kind": "trap",
+    "subtype": "normal",
+    "text": "Chọn 1 quái thế thủ của đối thủ: DEF của nó thành 0 tới hết lượt, rồi đổi nó sang thế công (\"phòng tuyến cảm xúc vỡ rồi\").",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "position": "def"
+          }
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "stat": "def",
+            "amount": 0,
+            "duration": "turn",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "changePosition",
+            "position": "atk",
+            "target": {
+              "select": "chosen"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yeu-quai-an-mot-gay-cua-lao-ton",
+    "name": "Yêu Quái, Ăn Một Gậy Của Lão Tôn! 妖怪，吃俺老孙一棒",
+    "tags": [],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Lật ngửa 1 quái úp của đối thủ (\"hoả nhãn kim tinh\"). Nếu đó là quái hiệu ứng: phá nó.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": false
+          }
+        },
+        "actions": [
+          {
+            "type": "flipUp",
+            "target": {
+              "select": "chosen"
+            }
+          },
+          {
+            "type": "destroy",
+            "target": {
+              "select": "chosen"
+            },
+            "condition": {
+              "previousEventCard": {
+                "event": "flipped",
+                "filter": {
+                  "monsterType": "effect"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "avengers-tap-ket",
+    "name": "Avengers, Tập Kết!",
+    "tags": [
+      "hoi-ae"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Thêm 1 quái Hội AE từ mộ của bạn lên tay. Nếu bạn không điều khiển quái nào, thay vào đó thêm tối đa 2 quái Hội AE khác tên.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": "gy",
+              "kind": "monster",
+              "tag": "hoi-ae"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              }
+            },
+            "condition": {
+              "control": {
+                "filter": {
+                  "side": "self",
+                  "zone": [
+                    "mmz",
+                    "emz"
+                  ],
+                  "kind": "monster"
+                },
+                "min": 1
+              }
+            }
+          },
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "hoi-ae"
+              },
+              "count": 2,
+              "min": 1,
+              "distinctNames": true
+            },
+            "condition": {
+              "controlNone": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anh-mat-tu-than-cua-em-trai-tho-ong-nuoc",
+    "name": "Ánh Mắt Tử Thần Của Em Trai Thợ Ống Nước",
+    "tags": [
+      "ai-hoi"
+    ],
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "light",
+    "race": "Người Hóng",
+    "text": "Khi đối thủ triệu hồi một quái có ATK thấp hơn lá này: đổi quái đó sang thế thủ.",
+    "effects": [
+      {
+        "type": "trigger",
+        "timing": "if",
+        "when": {
+          "event": "summoned",
+          "by": "opponent",
+          "card": {
+            "zone": [
+              "mmz",
+              "emz"
+            ],
+            "faceUp": true,
+            "position": "atk",
+            "atkBelowSource": true,
+            "notMonsterType": "link"
+          }
+        },
+        "actions": [
+          {
+            "type": "changePosition",
+            "position": "def",
+            "target": {
+              "select": "eventCard",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "faceUp": true,
+                "atkBelowSource": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ff-15",
+    "name": "ff 15",
+    "tags": [
+      "lol"
+    ],
+    "kind": "spell",
+    "subtype": "quickplay",
+    "text": "Chỉ dùng khi LP bạn thấp hơn đối thủ. Gửi mọi quái của bạn xuống mộ; bốc 1 lá cho mỗi quái đã gửi, tối đa 3. Tới hết lượt, đối thủ không thể gây sát thương cho bạn (\"đầu hàng chiến thuật\").",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "lpLowerThanOpponent": true,
+          "control": {
+            "filter": {
+              "side": "self",
+              "zone": [
+                "mmz",
+                "emz"
+              ],
+              "kind": "monster"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "sendToGrave",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz"
+                ],
+                "kind": "monster"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "side": "self",
+            "amount": {
+              "per": "previousEventCards",
+              "event": "sentToGrave",
+              "max": 3,
+              "value": 1
+            },
+            "requiresPreviousEvent": "sentToGrave"
+          },
+          {
+            "type": "reflectDamage",
+            "side": "self",
+            "duration": "turn",
+            "damageRule": {
+              "mode": "prevent",
+              "opponentOnly": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "full-buy",
+    "name": "Full Buy",
+    "tags": [
+      "cs"
+    ],
+    "kind": "spell",
+    "subtype": "normal",
+    "text": "Bỏ 4 Tiền: thêm tối đa 2 Phép Trang bị CS khác tên từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "money",
+            "count": 4,
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": [
+                  "mmz",
+                  "emz",
+                  "stz",
+                  "field"
+                ],
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "dust-2",
+                    "zone": "field"
+                  },
+                  {
+                    "kind": "monster",
+                    "zone": "mmz",
+                    "tag": "cs",
+                    "faceUp": true,
+                    "monsterType": "link"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "kind": "spell",
+                "subtype": "equip",
+                "tag": "cs"
+              },
+              "count": 2,
+              "min": 1,
+              "distinctNames": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

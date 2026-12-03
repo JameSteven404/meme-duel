@@ -251,6 +251,7 @@ export interface EventPattern {
   amount?: { min: number; max?: number };
   minCountersBefore?: { name: string; min: number };
   from?: Zone | Zone[];
+  boundTargetLeft?: true;
   /** 'activated': hiệu ứng được phản ứng đang chọn ít nhất một mục tiêu khớp. */
   targets?: Filter;
   targetCount?: { min: number; max: number };
@@ -416,6 +417,7 @@ export interface DamageRule {
   mode: 'prevent' | 'redirect' | 'split' | 'healHalf' | 'increase' | 'half';
   /** Mặc định sửa sát thương nhận. Quy tắc cộng sát thương áp cho người gây. */
   outgoing?: true;
+  opponentOnly?: true;
   value?: number;
   count?: number;
   splitCap?: number;
@@ -446,6 +448,9 @@ export type ActionDef = {
   delayOccurrence?: number;
   whileSourceRemains?: true;
   dueCondition?: Condition;
+  /** Hẹn một action cho chính lá đã vào mộ hoặc Extra Deck ngửa. */
+  afterSendStandby?: ActionDef;
+  forbidSpecialSummons?: true;
   snapshotAmount?: true;
   amountWhen?: { condition: Condition; amount: Amount };
   sameLevelAsChosen?: true;
@@ -606,6 +611,9 @@ export interface Condition {
   opponentHasMoreMonsters?: true;
   normalSummonedThisTurn?: true;
   previousTurnLostLp?: boolean;
+  lpLostThisTurn?: { side: 'self' | 'opponent'; min: number };
+  previousDamageTakenAtLeast?: number;
+  noAttackLastOwnTurn?: true;
   opponentDealtBattleDamageThisTurn?: boolean;
   battleDamageTaken?: { side: 'self' | 'opponent'; min: number };
   lethalDirectAttack?: true;
