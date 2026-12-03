@@ -1100,5 +1100,29 @@
         ]
       }
     ]
+  },
+  {
+    "id": "akito-va-the-mot-sao",
+    "name": "Akito Và Thẻ Một Sao",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1700,
+    "def": 1000,
+    "attribute": "light",
+    "race": "Ca Sĩ",
+    "tags": [
+      "sekai",
+      "vbs"
+    ],
+    "text": "Khi làm nguyên liệu Synchro, lá này được tính là 1 sao hoặc 4 sao (\"thẻ 1 sao vẫn dùng được\").",
+    "synchroLevels": {
+      "values": [
+        1,
+        4
+      ]
+    },
+    "materialGroup": "vbs",
+    "effects": []
   }
 ]

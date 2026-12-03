@@ -1107,5 +1107,61 @@
         ]
       }
     ]
+  },
+  {
+    "id": "moi-thu-deu-to-hon-o-texas",
+    "name": "Mọi Thứ Đều To Hơn Ở Texas",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "murica"
+    ],
+    "text": "Quái murica của bạn +1 Level, +500 ATK và +500 DEF.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "continuous",
+        "levelModifier": 1,
+        "target": {
+          "select": "all",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "levelMin": 1,
+            "tag": "murica"
+          }
+        },
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": 500,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "side": "self",
+              "tag": "murica"
+            }
+          },
+          {
+            "stat": "def",
+            "amount": 500,
+            "filter": {
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "side": "self",
+              "tag": "murica",
+              "notMonsterType": "link"
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

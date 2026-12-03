@@ -1,9 +1,8 @@
 import type { CardDef, EffectDef } from '../cards/schema';
 import { givePriority } from './chain';
-import { hasStatic } from './continuous';
+import { currentLevel, hasStatic } from './continuous';
 import { defOf, monsterEffectsAvailable } from './effects/filter';
 import { extraZones } from './link';
-import { levelOf } from './overlay';
 import { summonWindow } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { moveCard, openMmz } from './zones';
@@ -83,7 +82,7 @@ export function pendulumCandidates(s: GameState, p: PlayerId, picks: Pick[]): nu
   const hand = pl.hand.filter(u => defOf(s, u).kind === 'monster' && defOf(s, u).monsterType !== 'ritual');
   const extra = pl.extra.filter(u => s.cards[u].faceUp && defOf(s, u).pendulum);
   return [...hand, ...extra].filter(u => {
-    const lv = levelOf(defOf(s, u));
+    const lv = currentLevel(s, u);
     return lv !== null && lv > r.low && lv < r.high && !picks.some(x => x.uid === u) && pendulumZones(s, p, u, picks).length > 0;
   });
 }

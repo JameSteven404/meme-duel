@@ -687,5 +687,118 @@
         "oncePerTurn": "card"
       }
     ]
+  },
+  {
+    "id": "ash-mai-mai-10-tuoi",
+    "name": "Ash Mãi Mãi 10 Tuổi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1500,
+    "def": 1500,
+    "attribute": "light",
+    "race": "Pokémon",
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Lá này không bị ảnh hưởng bởi hiệu ứng thay đổi số sao (\"mãi 10 tuổi\"). Mỗi lượt chỉ dùng được 1 lần hiệu ứng có tên này: khi được triệu hồi, thêm 1 lá có tên đúng là \"Poké Ball\" hoặc \"Tiến Hoá\" từ bộ lên tay.",
+    "ignoresLevelChanges": true,
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "deck",
+                "anyOf": [
+                  {
+                    "id": "poke-ball"
+                  },
+                  {
+                    "id": "tien-hoa"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "keo-hiem",
+    "name": "Kẹo Hiếm",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "pokemon"
+    ],
+    "text": "Chọn 1: (a) 1 quái Pokémon của bạn +1 sao và +500 ATK; (b) thêm 1 lá có tên đúng là \"Tiến Hoá\" từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "activate",
+        "modes": [
+          {
+            "label": "Tăng 1 sao và 500 ATK",
+            "actions": [
+              {
+                "type": "changeStat",
+                "changeLevel": true,
+                "amount": 1,
+                "duration": "permanent",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "mmz",
+                    "kind": "monster",
+                    "faceUp": true,
+                    "levelMin": 1,
+                    "tag": "pokemon"
+                  }
+                }
+              },
+              {
+                "type": "changeStat",
+                "stat": "atk",
+                "amount": 500,
+                "duration": "permanent"
+              }
+            ]
+          },
+          {
+            "label": "Thêm Tiến Hoá lên tay",
+            "actions": [
+              {
+                "type": "search",
+                "chooseOnResolve": true,
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "deck",
+                    "anyOf": [
+                      {
+                        "id": "tien-hoa"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

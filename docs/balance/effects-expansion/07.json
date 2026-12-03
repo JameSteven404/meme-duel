@@ -2366,5 +2366,52 @@
         ]
       }
     ]
+  },
+  {
+    "id": "toi-nhan-ra-minh-de-bi-loi-dung-bong-nho-ra-minh-vo-dung",
+    "name": "Tôi Nhận Ra Mình Dễ Bị Lợi Dụng… Bỗng Nhớ Ra Mình Vô Dụng",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 500,
+    "def": 500,
+    "attribute": "lua",
+    "race": "Streamer",
+    "tags": [
+      "ckg",
+      "toang"
+    ],
+    "text": "Khi dùng làm nguyên liệu Xyz cho quái CKG, lá này được tính là 2 nguyên liệu 4 sao. Lá này cũng là quái Toang. Liên kết CKG × Toang.",
+    "materialCountAs": 2,
+    "materialCountForTag": "ckg",
+    "xyzLevel": {
+      "value": 4,
+      "replace": true,
+      "filter": {
+        "tag": "ckg"
+      }
+    },
+    "effects": []
+  },
+  {
+    "id": "i-have-two-sides",
+    "name": "I Have Two Sides",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1400,
+    "def": 1400,
+    "attribute": "lua",
+    "race": "Streamer",
+    "tags": [
+      "ckg"
+    ],
+    "text": "Khi làm nguyên liệu Xyz, lá này được tính là 3 sao hoặc 4 sao, tuỳ bạn chọn.",
+    "xyzLevel": {
+      "value": 3,
+      "alternative": 4,
+      "replace": true
+    },
+    "effects": []
   }
 ]

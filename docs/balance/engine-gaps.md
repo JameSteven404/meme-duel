@@ -511,4 +511,11 @@ Hai lượt 13a và 13b để lại 557 mã lá trong bảng chờ. Bảng dư�
 - Đối chiếu bản sao `0df6a0f` với các tệp của đợt này cho kết quả **731/1.287 lá đang hiện nạp được**, gồm **25/33** lá 500BRO. Bộ test đạt 916 bài, bỏ qua 2 bài mô phỏng opt-in. Typecheck và build Pages đạt trên bản sao.
 - Dải seed `120001–122000` hoàn tất **2.000/2.000 ván** và 809.936 nước đi ở cấu hình trước khi đổi danh sách ẩn. Ván dài nhất có 904 nước. Vitest báo quá giới hạn 15 phút sau khi lượt gộp đã xuất kết quả. Đối chiếu bản cuối cho thấy 1.912 cấu hình ván giống hệt và 88 cấu hình thay đổi. Đã chạy lại đủ 88 ván thay đổi với cùng các phép kiểm. Cả 2.000 seed của bản cuối đều có kết quả hoàn tất và không ghi lỗi hay kẹt.
 
+### Đợt Level và số lượng nguyên liệu Xyz
+
+- Nạp 11 lá dùng Level hoặc nguyên liệu theo hệ gồm RP4, CP12, DO11, CKG10, CKG11, PJ5, RL12, PK3, PK15, HL7 và US12. Các bộ lọc số sao, Synchro, Xyz và Nghi lễ dùng Level hiệu lực của quái. Level tạm hết hạn hoặc mất khi lá úp lại hay rời sân.
+- Tám lá dùng lại cơ chế có sẵn gồm Brainrot 10, LC5, PN9, PN12, PN27, BR-22, CP17 và DO1. Đèn Pin Thu Nhỏ chọn quái có Level. Mèo Cầu Vồng Bánh Quy quay về ở End Phase.
+- Sau đợt C4 (`f61f5be`) và đợt này, **750/1.287 lá đang hiện nạp được**. Bản sao kiểm đạt 919 test, bỏ qua 2 bài mô phỏng opt-in trong lượt mặc định. Typecheck và build Pages đều đạt.
+- Bốn dải seed `120001–122000` qua đủ **2.000/2.000 ván**, 804.218 nước và 75 nhóm bộ bài. Có đủ sáu kiểu triệu hồi. Ván dài nhất có 887 nước. Không ghi nhận ván lỗi hay kẹt.
+
 Trong 43 định nghĩa có 38 lá trong kho chơi và 5 lá Tổng Tài được kiểm bằng kịch bản riêng khi hệ còn ẩn. Gánh Team Valorant nhận đúng hai tên Bẫy. CKG18 còn chờ định nghĩa trong hệ CKG gốc. Pit Stop xóa counter Vòng ở các Trang bị Lốp, hiệu ứng tự sinh Vòng của Lốp còn chờ trong hệ F1 gốc.

@@ -1,4 +1,5 @@
 import type { ActionDef } from '../cards/schema';
+import { currentLevel } from './continuous';
 import type { EffectCtx } from './effects/actions';
 import { counterHolders, counterTotal, removeCounters } from './effects/counters';
 import { defOf, matches } from './effects/filter';
@@ -10,7 +11,7 @@ export type RitualSpec = NonNullable<ActionDef['ritual']>;
 // shortcut: cắt số tổ hợp vật tế (mộ đầy quái 1 sao làm số tổ hợp bùng nổ); tổ hợp quá mốc không chọn được, nâng khi có lá cần.
 const MAX_SETS = 1000;
 
-const lv = (s: GameState, u: number) => defOf(s, u).level ?? 0;
+const lv = (s: GameState, u: number) => currentLevel(s, u) ?? 0;
 const creditSelection = (spec: RitualSpec) => ({ select: 'all' as const, filter: spec.credits?.filter });
 const creditController = (p: PlayerId, spec: RitualSpec) => (spec.credits?.side === 'opponent' ? 1 - p : p) as PlayerId;
 

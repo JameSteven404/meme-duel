@@ -395,5 +395,145 @@
         ]
       }
     ]
+  },
+  {
+    "id": "doraemon-oi",
+    "name": "\"Doraemon Ơi!\"",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 300,
+    "def": 300,
+    "attribute": "nuoc",
+    "race": "Nhóm Bạn Phố",
+    "tags": [
+      "doraemon"
+    ],
+    "text": "1 lần/lượt: khi lá này được triệu hồi thường, hoặc bị chọn làm mục tiêu tấn công hay mục tiêu hiệu ứng, thêm 1 Phép Bảo Bối từ bộ lên tay.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "from": [
+          "mmz",
+          "emz"
+        ],
+        "oncePerTurn": true,
+        "useGroup": "goi-bao-boi",
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "tag": "bao-boi"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "from": [
+          "mmz",
+          "emz"
+        ],
+        "oncePerTurn": true,
+        "useGroup": "goi-bao-boi",
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "tag": "bao-boi"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "targetedByEffect",
+          "card": "self"
+        },
+        "from": [
+          "mmz",
+          "emz"
+        ],
+        "oncePerTurn": true,
+        "useGroup": "goi-bao-boi",
+        "actions": [
+          {
+            "type": "search",
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "deck",
+                "side": "self",
+                "kind": "spell",
+                "tag": "bao-boi"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "den-pin-thu-nho",
+    "name": "Đèn Pin Thu Nhỏ",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "doraemon",
+      "bao-boi"
+    ],
+    "text": "Chọn 1 quái mặt ngửa: tới hết lượt, nó -1000 ATK và được coi là quái 1 sao.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "levelMin": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "stat": "atk",
+            "amount": -1000,
+            "duration": "turn"
+          },
+          {
+            "type": "setStat",
+            "changeLevel": true,
+            "amount": 1,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
   }
 ]

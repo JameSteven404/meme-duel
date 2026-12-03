@@ -2,7 +2,7 @@ import type { ActionDef, CardDef, CardKind, Filter } from '../../cards/schema';
 import { elementMarkOf, elementOf } from '../elements';
 import { currentAtk, hasStatic, originalStat } from '../continuous';
 import { cellOf, pointedCells } from '../link';
-import { levelOf } from '../overlay';
+import { currentLevel } from '../continuous';
 import { inPendulumZone } from '../pendulum';
 import type { GameState, PlayerId } from '../types';
 import { countersOn } from './counters';
@@ -87,9 +87,10 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
     if (typeof f.elementMark === 'boolean' ? !!mark !== f.elementMark : mark !== f.elementMark) return false;
   }
   if (f.race !== undefined && d.race !== f.race) return false;
-  const lv = levelOf(d); // quái Xyz/Link không có sao: không khớp điều kiện theo sao
-  if (f.levelMin !== undefined && !(lv !== null && lv >= f.levelMin)) return false;
-  if (f.levelMax !== undefined && !(lv !== null && lv <= f.levelMax)) return false;
+  if (f.levelMin !== undefined || f.levelMax !== undefined) {
+    const lv = currentLevel(s, uid);
+    if (lv === null || lv < (f.levelMin ?? 1) || lv > (f.levelMax ?? Infinity)) return false;
+  }
   if (f.rank !== undefined && d.rank !== f.rank) return false;
   if (f.overlayAtLeast !== undefined && c.overlay.length < f.overlayAtLeast) return false;
   if (f.atkMin !== undefined && !(d.atk !== undefined && currentAtk(s, uid) >= f.atkMin)) return false;
@@ -116,7 +117,8 @@ export function matches(s: GameState, viewer: PlayerId, uid: number, f: Filter, 
         || (c.zone === 'hand' && d.geminiNormalInHand)) && !isLive(s, uid));
     const monsterType = offline ? 'normal' : d.monsterType;
     if (f.monsterType !== undefined && !(d.kind === 'monster' && (f.monsterType === 'effect'
-      ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand || d.noTributeWhen)
+      ? !offline && (d.effects.length > 0 || d.tunerFor || d.detachedToHand || d.noTributeWhen
+        || d.synchroLevels || d.xyzLevel || d.materialCountAs)
       : monsterType === f.monsterType))) return false;
     if (f.notMonsterType !== undefined && monsterType === f.notMonsterType) return false;
   }

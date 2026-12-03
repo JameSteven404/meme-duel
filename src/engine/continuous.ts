@@ -2,6 +2,7 @@ import type { EffectDef, StaticDef } from '../cards/schema';
 import { evalAmount } from './effects/amount';
 import { evalCondition } from './effects/condition';
 import { defOf, isNegated, kindOf, matches } from './effects/filter';
+import { levelOf } from './overlay';
 import { effectAt, liveEffectIndices } from './pendulum';
 import type { GameState, PlayerId } from './types';
 
@@ -27,7 +28,7 @@ function liveContinuous(s: GameState): { src: number; eff: EffectDef }[] {
 // Chặn đệ quy: condition/filter của modifier có thể hỏi ATK của lá đang được tính (vd. atkMin).
 const computing = new Set<number>();
 
-const liveMods = (s: GameState, uid: number, k: 'atk' | 'def') =>
+const liveMods = (s: GameState, uid: number, k: 'atk' | 'def' | 'level') =>
   s.cards[uid].mods.filter(m => m.stat === k && (m.untilTurn === null || m.untilTurn >= s.turn) && (!m.untilBattle || s.phase === 'battle'));
 
 /** Chỉ số gốc có tính các hiệu ứng đổi trực tiếp chỉ số gốc. */
@@ -75,6 +76,38 @@ function stat(s: GameState, uid: number, k: 'atk' | 'def'): number {
 /** ATK hiện tại: gốc → các set theo thứ tự → cộng các add → cộng modifiers của hiệu ứng duy trì → kẹp ở 0. */
 export const currentAtk = (s: GameState, uid: number): number => stat(s, uid, 'atk');
 export const currentDef = (s: GameState, uid: number): number => stat(s, uid, 'def');
+
+const computingLevel = new Set<number>();
+
+/** Level hiệu lực của quái ngửa trên sân. Lá Xyz và Link không có Level. */
+export function currentLevel(s: GameState, uid: number): number | null {
+  const c = s.cards[uid];
+  const def = defOf(s, uid);
+  const printed = levelOf(def);
+  if (printed === null || !c.faceUp || (c.zone !== 'mmz' && c.zone !== 'emz')
+    || (def.ignoresLevelChanges && !isNegated(s, uid))) return printed;
+
+  let n = printed;
+  for (const mod of liveMods(s, uid, 'level')) {
+    if (mod.mode === 'set' || mod.mode === 'baseSet') n = mod.value;
+    else n += mod.value;
+  }
+  if (!computingLevel.has(uid)) {
+    computingLevel.add(uid);
+    try {
+      for (const { src, eff } of liveContinuous(s)) {
+        const amount = eff.levelModifier;
+        if (amount === undefined || !Number.isSafeInteger(amount)) continue;
+        const filter = eff.target?.filter;
+        if ((filter ? matches(s, s.cards[src].controller, uid, filter, src) : src === uid)
+          && !isUnaffected(s, uid, src)) n += amount;
+      }
+    } finally {
+      computingLevel.delete(uid);
+    }
+  }
+  return Math.max(1, n);
+}
 
 export function additionalAttacks(s: GameState, uid: number): number {
   const c = s.cards[uid];

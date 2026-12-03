@@ -3573,5 +3573,90 @@
         ]
       }
     ]
+  },
+  {
+    "id": "frigo-camelo",
+    "name": "Frigo Camelo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1900,
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "Khi được triệu hồi: chọn 1 quái của đối thủ. Tới hết lượt kế tiếp của đối thủ, quái đó không thể tấn công hay đổi thế (\"đông đá\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "opponent",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOpponentTurn"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotChangePosition",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "nextOpponentTurn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sinh-vien-nuoi-meo",
+    "name": "Sinh Viên Nuôi Mèo",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 2,
+    "atk": 700,
+    "def": 900,
+    "attribute": "sang",
+    "race": "Sinh Viên",
+    "tags": [
+      "sinh-vien",
+      "meo"
+    ],
+    "text": "Khi lá này bị loại bỏ tạm rồi quay lại: đặt 1 Tín chỉ. Lá này là Tuner khi dùng cho Synchro Mèo.",
+    "tunerFor": {
+      "tag": "meo"
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "returnedFromBanish",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "tin-chi"
+          }
+        ]
+      }
+    ]
   }
 ]

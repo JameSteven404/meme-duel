@@ -1,6 +1,6 @@
 import { defOf, matches } from './effects/filter';
 import { extraZones } from './link';
-import { levelOf } from './overlay';
+import { currentLevel } from './continuous';
 import { summonWindow } from './summon';
 import type { GameEvent, GameState, PlayerId } from './types';
 import { freeSummonZones, monstersOf, moveCard, zoneCode } from './zones';
@@ -18,7 +18,7 @@ const zoneAfter = (s: GameState, p: PlayerId, gone: number[]) => zonesAfter(s, p
  * Quái không có sao (Xyz, Link) và quái úp không dùng được; token dùng được.
  */
 export function synchroOptions(s: GameState, p: PlayerId): { monster: number; materialSets: number[][] }[] {
-  const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor && (levelOf(defOf(s, u)) ?? 0) > 0);
+  const pool = monstersOf(s, p).filter(u => s.cards[u].faceUp && !defOf(s, u).xyzMaterialOnlyFor && (currentLevel(s, u) ?? 0) > 0);
   return s.players[p].extra.flatMap(monster => {
     const def = defOf(s, monster);
     if (def.monsterType !== 'synchro' || !def.level) return [];
@@ -27,7 +27,7 @@ export function synchroOptions(s: GameState, p: PlayerId): { monster: number; ma
     const levels = (u: number) => {
       const source = defOf(s, u);
       return source.synchroLevels && matches(s, p, monster, source.synchroLevels.filter ?? {}, u)
-        ? source.synchroLevels.values : [levelOf(source)!];
+        ? source.synchroLevels.values : [currentLevel(s, u)!];
     };
     const isTuner = (u: number) => {
       const def = defOf(s, u);

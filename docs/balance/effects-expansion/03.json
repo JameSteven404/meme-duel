@@ -721,5 +721,180 @@
         ]
       }
     ]
+  },
+  {
+    "id": "la-vaca-saturno-saturnita",
+    "name": "La Vaca Saturno Saturnita",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 6,
+    "atk": 2200,
+    "def": 2200,
+    "attribute": "gio",
+    "race": "Sinh Vật AI",
+    "tags": [
+      "brainrot"
+    ],
+    "text": "1 lần/lượt: tung 1 đồng xu. Ngửa: lượt này quái Brainrot của bạn không bị phá bởi hiệu ứng. Sấp: xáo 1 quái Brainrot từ mộ vào bộ, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "coinFlip"
+          },
+          {
+            "type": "grantStatic",
+            "static": "cannotBeDestroyedByEffect",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            },
+            "duration": "turn",
+            "condition": {
+              "roll": [
+                1
+              ]
+            }
+          },
+          {
+            "type": "returnToDeck",
+            "condition": {
+              "roll": [
+                0
+              ]
+            },
+            "chooseOnResolve": true,
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": "gy",
+                "side": "self",
+                "kind": "monster",
+                "tag": "brainrot"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "amount": 1,
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meo-cau-vong-banh-quy",
+    "name": "Mèo Cầu Vồng Bánh Quy",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1000,
+    "def": 1000,
+    "attribute": "toi",
+    "race": "Hoàng Thượng",
+    "tags": [
+      "meo"
+    ],
+    "text": "Có thể tấn công trực tiếp. Sau khi lá này gây sát thương chiến đấu: loại bỏ tạm lá này.",
+    "tuner": true,
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "canAttackDirectly"
+        ]
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "battleDamage",
+          "card": "self",
+          "by": "opponent"
+        },
+        "from": [
+          "mmz",
+          "emz"
+        ],
+        "actions": [
+          {
+            "type": "banishTemporary",
+            "returnAt": "endPhase",
+            "target": {
+              "select": "self"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "banh-oi",
+    "name": "Bảnh Ơi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1600,
+    "def": 1200,
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Khi được triệu hồi thường: chọn 1 quái Hội AE khác của bạn; quái đó được coi là quái 4 sao tới hết lượt (\"bảnh như nhau\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "normalSummoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "levelMin": 1,
+            "tag": "hoi-ae",
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "setStat",
+            "changeLevel": true,
+            "amount": 4,
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "big-chungus",
+    "name": "Big Chungus",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1200,
+    "def": 1200,
+    "attribute": "dat",
+    "race": "Anh Em Xã Hội",
+    "tags": [
+      "hoi-ae"
+    ],
+    "text": "Khi bạn triệu hồi Xyz một quái Hội AE, lá này được tính là 2 nguyên liệu.",
+    "materialCountAs": 2,
+    "materialCountForTag": "hoi-ae",
+    "effects": []
   }
 ]

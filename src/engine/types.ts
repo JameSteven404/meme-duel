@@ -6,7 +6,7 @@ export type Phase = 'draw' | 'standby' | 'main1' | 'battle' | 'main2' | 'end';
 export type BattleStep = 'start' | 'battle' | 'damage' | 'end';
 export type DamageSubstep = 'start' | 'beforeCalc' | 'calc' | 'afterCalc' | 'end';
 
-export interface StatMod { stat: 'atk' | 'def'; value: number; mode: 'add' | 'set' | 'base' | 'baseSet'; untilTurn: number | null; source: number;
+export interface StatMod { stat: 'atk' | 'def' | 'level'; value: number; mode: 'add' | 'set' | 'base' | 'baseSet'; untilTurn: number | null; source: number;
   untilBattle?: true; untilAttack?: true }
 
 export interface CardInst {

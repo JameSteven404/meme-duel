@@ -1,9 +1,10 @@
 import type { ActionDef } from '../cards/schema';
 import type { EffectCtx } from './effects/actions';
 import { evalCondition } from './effects/condition';
-import { defOf, matches } from './effects/filter';
+import { defOf, hasTag, matches } from './effects/filter';
 import { lockedMmz } from './link';
-import { attach, canUseXyzMaterial, levelOf } from './overlay';
+import { attach, canUseXyzMaterial } from './overlay';
+import { currentLevel } from './continuous';
 import { combos } from './fusion';
 import { summonWindow } from './summon';
 import { zonesAfter } from './synchro';
@@ -24,7 +25,8 @@ function hasXyzLevel(s: GameState, p: PlayerId, uid: number, host: number): bool
   const card = defOf(s, uid);
   const rank = defOf(s, host).rank;
   const substitute = card.xyzLevel;
-  return levelOf(card) === rank || (!!substitute && substitute.value === rank && matches(s, p, host, substitute.filter ?? {}, uid));
+  if (!substitute || !matches(s, p, host, substitute.filter ?? {}, uid)) return currentLevel(s, uid) === rank;
+  return substitute.value === rank || substitute.alternative === rank || (!substitute.replace && currentLevel(s, uid) === rank);
 }
 
 function includesRequired(s: GameState, p: PlayerId, host: number, set: number[]): boolean {
@@ -46,7 +48,11 @@ export function xyzOptions(s: GameState, p: PlayerId): { monster: number; method
     const out: { monster: number; method: 'xyz' | 'xyzAlt'; materialSets: number[][] }[] = [];
     if (!xm.onlyAlt && xm.count !== undefined) {
       const pool = field.filter(u => canUseXyzMaterial(s, monster, u) && hasXyzLevel(s, p, u, monster) && matches(s, p, u, xm.filter ?? {}));
-      const value = (u: number) => defOf(s, u).materialCountAs ?? 1;
+      const value = (u: number) => {
+        const d = defOf(s, u);
+        if (d.materialCountForTag && !hasTag(s, monster, d.materialCountForTag)) return 1;
+        return d.materialCountAs ?? 1;
+      };
       const min = xm.count, max = xm.max ?? min;
       const sets: number[][] = [];
       const go = (start: number, cur: number[], sum: number) => {

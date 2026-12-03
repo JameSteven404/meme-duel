@@ -7,7 +7,7 @@ import { nextRandom, shuffle } from '../rng';
 import { newCard } from '../setup';
 import type { GameEvent, GameState, PlayerId, Zone } from '../types';
 import { runFusion } from '../fusion';
-import { attach, detach, hostOf } from '../overlay';
+import { attach, detach, hostOf, levelOf } from '../overlay';
 import { extraZones } from '../link';
 import { PENDULUM_ZONES } from '../pendulum';
 import { runRitual } from '../ritual';
@@ -18,7 +18,7 @@ import { drawCards, eventOrigin, isExtraDeckMonster, monstersOf, moveCard, openM
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
 import { counterHolders, countersOn, counterTotal, removeCounters, replaceDestruction, setCounters } from './counters';
-import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, kindOf, matches, resolutionOptions } from './filter';
+import { canSummonByEffect, countOptions, defOf, faceUpGroupOpen, isNegated, kindOf, matches, resolutionOptions } from './filter';
 
 /**
  * Ngữ cảnh khi chạy một hiệu ứng.
@@ -492,15 +492,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
     case 'setStat': {
       const v = amount();
       const mode = a.base ? (a.type === 'setStat' ? 'baseSet' : 'base') : (a.type === 'setStat' ? 'set' : 'add');
-      const stat = a.stat ?? 'atk';
+      const stat = a.changeLevel === true ? 'level' : a.stat ?? 'atk';
       for (const u of onField) {
+        if (stat === 'level') {
+          const def = defOf(s, u);
+          if (!s.cards[u].faceUp || levelOf(def) === null || (def.ignoresLevelChanges && !isNegated(s, u))) continue;
+        }
         const mods = s.cards[u].mods;
         const prior = a.statGainCap === undefined ? 0 : mods
           .filter(m => m.stat === stat && m.source === ctx.source && m.mode === mode && m.untilTurn === untilTurn)
           .reduce((sum, m) => sum + Math.max(0, m.value), 0);
         const scale = a.scaleStat;
         let value = a.statGainCap === undefined || v <= 0 ? v : Math.min(v, Math.max(0, a.statGainCap - prior));
-        if (scale) {
+        if (scale && stat !== 'level') {
           const current = stat === 'atk' ? currentAtk(s, u) : currentDef(s, u);
           const rounded = Math.floor(current * scale.multiplier / scale.roundDownTo) * scale.roundDownTo;
           value = rounded - current + setStatValue(s, u, stat);

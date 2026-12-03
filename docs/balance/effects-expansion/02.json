@@ -354,5 +354,122 @@
         ]
       }
     ]
+  },
+  {
+    "id": "xoa-ky-uc",
+    "name": "Xoá Ký Ức",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Đối thủ xáo 1 lá ngẫu nhiên trên tay vào bộ, rồi bốc 1 lá.",
+    "effects": [
+      {
+        "type": "activate",
+        "condition": {
+          "control": {
+            "filter": {
+              "zone": "hand",
+              "side": "opponent"
+            },
+            "min": 1
+          }
+        },
+        "actions": [
+          {
+            "type": "returnToDeck",
+            "target": {
+              "select": "random",
+              "filter": {
+                "zone": "hand",
+                "side": "opponent"
+              }
+            }
+          },
+          {
+            "type": "draw",
+            "side": "opponent",
+            "amount": 1,
+            "requiresPreviousEvent": "returnedToDeck"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thi-ra-may-chon-cai-chet",
+    "name": "Thì Ra Mày Chọn Cái Chết",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 5,
+    "atk": 2000,
+    "def": 1000,
+    "attribute": "lua",
+    "race": "Anh Hùng Bàn Phím",
+    "tags": [
+      "ca-khia"
+    ],
+    "text": "Khi lá này bị chọn làm mục tiêu tấn công: lá này +1500 ATK tới hết Damage Step.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "stat": "atk",
+            "amount": 1500,
+            "duration": "attack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loi-the-dia-hinh",
+    "name": "Lợi Thế Địa Hình",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "trung-lap"
+    ],
+    "text": "Mỗi lượt, lần đầu quái của bạn bị tấn công: quái tấn công -700 ATK tới hết Damage Step.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": []
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "attackTargeted",
+          "card": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster"
+          },
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "attacker"
+            },
+            "stat": "atk",
+            "amount": -700,
+            "duration": "attack"
+          }
+        ]
+      }
+    ]
   }
 ]

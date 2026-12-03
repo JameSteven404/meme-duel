@@ -668,5 +668,55 @@
         "from": "gy"
       }
     ]
+  },
+  {
+    "id": "oppa-saranghae",
+    "name": "Oppa, Saranghae ♡",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 3,
+    "atk": 1300,
+    "def": 900,
+    "attribute": "light",
+    "race": "Idol",
+    "tags": [
+      "hallyu"
+    ],
+    "text": "Khi được dùng làm nguyên liệu Xyz cho quái Hallyu, lá này được coi là 4 sao. Khi được triệu hồi: chọn 1 quái của đối thủ; lượt này nó không thể tấn công (\"bắn tim\").",
+    "xyzLevel": {
+      "value": 4,
+      "replace": true,
+      "filter": {
+        "tag": "hallyu"
+      }
+    },
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "side": "opponent"
+          }
+        },
+        "actions": [
+          {
+            "type": "grantStatic",
+            "static": "cannotAttack",
+            "target": {
+              "select": "chosen"
+            },
+            "duration": "turn"
+          }
+        ]
+      }
+    ]
   }
 ]

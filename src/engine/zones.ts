@@ -79,6 +79,7 @@ export function turnFaceDown(s: GameState, uid: number): GameEvent[] {
   card.faceUp = false;
   card.position = 'def';
   card.setTurn = s.turn;
+  card.mods = card.mods.filter(mod => mod.stat !== 'level');
   card.moveSeq++;
   delete card.geminiLive;
   return events;

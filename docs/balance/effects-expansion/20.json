@@ -1218,5 +1218,97 @@
         }
       }
     ]
+  },
+  {
+    "id": "tiktok-dang-dan-tro-thanh-instagram",
+    "name": "Tiktok Đang Dần Trở Thành Instagram",
+    "kind": "monster",
+    "monsterType": "effect",
+    "level": 4,
+    "atk": 1300,
+    "def": 1300,
+    "attribute": "wind",
+    "race": "Content",
+    "tags": [
+      "reels"
+    ],
+    "text": "(1 lần/lượt) Chọn 1 quái Reels khác của bạn: tới hết lượt, cấp của nó tăng hoặc giảm 1, hoặc thành 4 (\"đổi nền tảng\").",
+    "effects": [
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "modes": [
+          {
+            "label": "Tăng 1 sao",
+            "actions": [
+              {
+                "type": "changeStat",
+                "changeLevel": true,
+                "amount": 1,
+                "duration": "turn",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "mmz",
+                    "kind": "monster",
+                    "faceUp": true,
+                    "levelMin": 1,
+                    "tag": "reels",
+                    "notSelf": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Giảm 1 sao",
+            "actions": [
+              {
+                "type": "changeStat",
+                "changeLevel": true,
+                "amount": -1,
+                "duration": "turn",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "mmz",
+                    "kind": "monster",
+                    "faceUp": true,
+                    "levelMin": 2,
+                    "tag": "reels",
+                    "notSelf": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Đặt thành 4 sao",
+            "actions": [
+              {
+                "type": "setStat",
+                "changeLevel": true,
+                "amount": 4,
+                "duration": "turn",
+                "target": {
+                  "select": "chosen",
+                  "filter": {
+                    "side": "self",
+                    "zone": "mmz",
+                    "kind": "monster",
+                    "faceUp": true,
+                    "levelMin": 1,
+                    "tag": "reels",
+                    "notSelf": true
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

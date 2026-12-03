@@ -39,7 +39,9 @@ export interface CardDef {
   aliases?: string[];
   baseAtkWhen?: { value: number; condition: Condition };
   synchroLevels?: { values: number[]; filter?: Filter };
-  xyzLevel?: { value: number; filter?: Filter };
+  xyzLevel?: { value: number; alternative?: number; replace?: true; filter?: Filter };
+  /** Mức sao đang có của lá không đổi bởi hiệu ứng. */
+  ignoresLevelChanges?: true;
   /** Quái chỉ có thể làm nguyên liệu cho Xyz khớp bộ lọc. */
   xyzMaterialOnlyFor?: Filter;
   cannotUseFusionCounters?: true;
@@ -99,6 +101,7 @@ export interface CardDef {
   xyzMaterials?: { count?: number; max?: number; filter?: Filter; include?: Filter[]; onlyAlt?: true; alt?: { onTopOf: Filter; condition?: Condition; spell?: string } };
   /** Khi làm nguyên liệu Xyz, lá này tính là N nguyên liệu. */
   materialCountAs?: number;
+  materialCountForTag?: string;
   /** Lá này về tay nếu được tháo khỏi Xyz khớp bộ lọc. */
   detachedToHand?: Filter;
   /** Lá Pendulum: Thang (0–13) và hiệu ứng Pendulum (chỉ sống khi lá nằm ở Vùng Pendulum). */
@@ -141,6 +144,8 @@ export interface EffectDef {
   whileFaceDown?: true;
   /** Số đòn tấn công thêm theo tình trạng sân hiện tại. */
   additionalAttacks?: Amount;
+  /** Thay đổi Level liên tục của lá khớp target.filter. */
+  levelModifier?: number;
   /** Dấu được coi là đang có khi quái khớp bộ lọc chưa mang Dấu thật. */
   suppliesElementMark?: Element;
   oncePerDuel?: true;
@@ -314,6 +319,8 @@ export type ActionDef = {
   chooseOnResolve?: true;
   chooser?: 'self' | 'opponent';
   stat?: 'atk' | 'def';
+  /** changeStat/setStat changes Level when this option is true. */
+  changeLevel?: true;
   /** changeStat/setStat: thay đổi chỉ số gốc, áp trước các mức setStat hiện tại. */
   base?: true;
   duration?: 'turn' | 'battle' | 'attack' | 'nextTurn' | 'nextOpponentTurn' | 'nextOwnTurn' | 'permanent';
