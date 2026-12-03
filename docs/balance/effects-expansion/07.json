@@ -1,0 +1,899 @@
+[
+  {
+    "id": "alo-vu-ha-vu",
+    "name": "Alo Vũ Hả Vũ?",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 4,
+    "atk": 1500,
+    "def": 1200,
+    "tags": [
+      "mixi"
+    ],
+    "text": "Khi được triệu hồi: triệu hồi đặc biệt 1 quái Mixi từ 4 sao trở xuống từ tay (\"gọi đồng đội\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "specialSummon",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "hand",
+                "kind": "monster",
+                "tag": "mixi",
+                "levelMax": 4
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuong-the-la-kinh-a",
+    "name": "Tưởng Thế Là Kinh À",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 4,
+    "atk": 1700,
+    "def": 900,
+    "tags": [
+      "mixi"
+    ],
+    "text": "1 lần/lượt: khi đối thủ triệu hồi một quái có ATK từ 2000 trở lên, lá này +800 ATK tới hết lượt kế tiếp.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "by": "opponent",
+          "card": {
+            "kind": "monster",
+            "atkMin": 2000
+          }
+        },
+        "oncePerTurn": "card",
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "self"
+            },
+            "amount": 800,
+            "duration": "nextTurn",
+            "stat": "atk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toc-truong-say-hi",
+    "name": "Tộc Trưởng Say Hi",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 2,
+    "atk": 800,
+    "def": 600,
+    "tags": [
+      "mixi"
+    ],
+    "text": "Khi được triệu hồi: đặt 1 Donate.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "summoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "donate",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toc-truong-ha-hoc-mom",
+    "name": "Tộc Trưởng Há Hốc Mồm",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 3,
+    "atk": 1100,
+    "def": 1100,
+    "tags": [
+      "mixi"
+    ],
+    "text": "1 lần/lượt: khi đối thủ kích hoạt một lá Bẫy, đặt 1 Donate (\"chat đang dậy sóng\").",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "activateTrap",
+          "by": "opponent",
+          "activation": "card"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "donate",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toc-truong-like-manh",
+    "name": "Tộc Trưởng Like Mạnh",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 4,
+    "atk": 1500,
+    "def": 1300,
+    "tags": [
+      "mixi"
+    ],
+    "text": "Mỗi lần bạn hồi LP: quái Mixi của bạn +300 ATK tới hết lượt.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "changeStat",
+            "target": {
+              "select": "all",
+              "filter": {
+                "side": "self",
+                "zone": "mmz",
+                "kind": "monster",
+                "faceUp": true,
+                "tag": "mixi"
+              }
+            },
+            "amount": 300,
+            "duration": "turn",
+            "stat": "atk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ham-to-ban-kho-ga",
+    "name": "Hăm Tơ Bán Khô Gà",
+    "kind": "spell",
+    "subtype": "normal",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Hồi 1000 LP, rồi đặt thêm 1 Donate.",
+    "effects": [
+      {
+        "type": "activate",
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "donate",
+            "count": 1,
+            "requiresPreviousEvent": "lpGained"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phong-stream-cua-toc-truong",
+    "name": "Phòng Stream Của Tộc Trưởng",
+    "kind": "spell",
+    "subtype": "field",
+    "tags": [
+      "mixi"
+    ],
+    "text": "1 lần/lượt: khi bạn hồi LP, đặt 1 Donate lên lá này. Quái Mixi +100 ATK cho mỗi 2 Donate trên sân của bạn (tối đa +500).",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "lpGained",
+          "by": "self"
+        },
+        "oncePerTurn": true,
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "donate",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": 100,
+              "counter": "donate",
+              "groupSize": 2,
+              "max": 500
+            },
+            "filter": {
+              "side": "self",
+              "zone": "mmz",
+              "kind": "monster",
+              "faceUp": true,
+              "tag": "mixi"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chung-toi-khong-lam-gi-sai-ca",
+    "name": "Chúng Tôi Không Làm Gì Sai Cả",
+    "kind": "trap",
+    "subtype": "normal",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Khi đối thủ kích hoạt hiệu ứng chọn quái Mixi làm mục tiêu: vô hiệu hiệu ứng đó, rồi hồi 500 LP.",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "mixi"
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          },
+          {
+            "type": "heal",
+            "amount": 500,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ke-di",
+    "name": "Kệ Đi",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Chọn 1 Phép/Bẫy Duy trì trên sân: vô hiệu hiệu ứng của lá đó tới hết lượt. Sau đó đặt 1 Donate.",
+    "effects": [
+      {
+        "type": "activate",
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "zone": [
+              "stz",
+              "field"
+            ],
+            "side": "any",
+            "faceUp": true,
+            "subtype": "continuous"
+          }
+        },
+        "actions": [
+          {
+            "type": "negateEffect",
+            "duration": "turn"
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "donate",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ngheo-nhung-khong-hen",
+    "name": "Nghèo Nhưng Không Hèn",
+    "kind": "monster",
+    "monsterType": "effect",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "level": 4,
+    "atk": 1400,
+    "def": 1600,
+    "tags": [
+      "mixi"
+    ],
+    "text": "Nếu LP bạn thấp hơn đối thủ, lá này không bị phá bởi hiệu ứng.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByEffect"
+        ],
+        "condition": {
+          "lpLowerThanOpponent": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "au-mai-got",
+    "name": "Âu Mài Gót",
+    "kind": "spell",
+    "subtype": "quickplay",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Khi đối thủ triệu hồi đặc biệt từ Extra Deck: bạn hồi 1000 LP (\"Oh my god\").",
+    "effects": [
+      {
+        "type": "activate",
+        "when": {
+          "event": "specialSummoned",
+          "by": "opponent",
+          "from": "extra"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 1000,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toc-truong-hoa-than-tai",
+    "name": "Tộc Trưởng Hoá Thần Tài",
+    "kind": "spell",
+    "subtype": "continuous",
+    "tags": [
+      "mixi"
+    ],
+    "text": "Ở mỗi Standby Phase của bạn: hồi 300 LP.",
+    "effects": [
+      {
+        "type": "activate"
+      },
+      {
+        "type": "trigger",
+        "when": {
+          "event": "standby",
+          "by": "self"
+        },
+        "actions": [
+          {
+            "type": "heal",
+            "amount": 300,
+            "side": "self"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mod-bo-toc",
+    "name": "Mod Bộ Tộc",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "atk": 800,
+    "linkRating": 1,
+    "linkArrows": [
+      "bottom"
+    ],
+    "tags": [
+      "mixi"
+    ],
+    "text": "1 quái Mixi. 1 lần/lượt: khi đối thủ kích hoạt hiệu ứng chọn quái Mixi khác làm mục tiêu, bỏ 1 Donate (chi phí): vô hiệu hiệu ứng đó.",
+    "effects": [
+      {
+        "type": "quick",
+        "speed": 2,
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "donate",
+            "count": 1,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "when": {
+          "event": "activated",
+          "by": "opponent",
+          "targets": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "mixi",
+            "notSelf": true
+          }
+        },
+        "actions": [
+          {
+            "type": "negate"
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 1,
+      "max": 1,
+      "filter": {
+        "tag": "mixi"
+      }
+    }
+  },
+  {
+    "id": "bo-toc-mixigaming",
+    "name": "Bộ Tộc MixiGaming",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "atk": 1700,
+    "linkRating": 2,
+    "linkArrows": [
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "mixi"
+    ],
+    "text": "2 quái, có ít nhất 1 quái Mixi. Khi được triệu hồi Link: đặt 2 Donate lên lá này.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "linkSummoned",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "addCounter",
+            "counter": "donate",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "include": {
+        "tag": "mixi"
+      }
+    }
+  },
+  {
+    "id": "mixi-city",
+    "name": "Mixi City",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "atk": 2300,
+    "linkRating": 3,
+    "linkArrows": [
+      "left",
+      "bottom",
+      "right"
+    ],
+    "tags": [
+      "mixi"
+    ],
+    "text": "2+ quái, có ít nhất 1 quái Mixi. Quái Mixi ở ô mũi tên chỉ tới không bị phá bởi chiến đấu. 1 lần/lượt: bỏ 2 Donate (chi phí): loại bỏ 1 Phép/Bẫy của đối thủ.",
+    "effects": [
+      {
+        "type": "continuous",
+        "static": [
+          "cannotBeDestroyedByBattle"
+        ],
+        "target": {
+          "select": "chosen",
+          "filter": {
+            "side": "self",
+            "zone": "mmz",
+            "kind": "monster",
+            "faceUp": true,
+            "tag": "mixi",
+            "pointedToBySource": true
+          }
+        }
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "donate",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "include": {
+        "tag": "mixi"
+      }
+    }
+  },
+  {
+    "id": "toc-truong",
+    "name": "Tộc Trưởng",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "atk": 3000,
+    "linkRating": 4,
+    "linkArrows": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "tags": [
+      "mixi"
+    ],
+    "text": "3+ quái, có ít nhất 1 quái Link Mixi. +100 ATK cho mỗi Donate trên sân của bạn. 1 lần/lượt: bỏ 2 Donate (chi phí): loại bỏ 1 lá đối thủ điều khiển.",
+    "effects": [
+      {
+        "type": "continuous",
+        "modifiers": [
+          {
+            "stat": "atk",
+            "amount": {
+              "per": "countersOnMyField",
+              "value": 100,
+              "counter": "donate"
+            },
+            "filter": {
+              "self": true
+            }
+          }
+        ]
+      },
+      {
+        "type": "ignition",
+        "oncePerTurn": true,
+        "cost": [
+          {
+            "type": "removeCounter",
+            "counter": "donate",
+            "count": 2,
+            "target": {
+              "select": "all",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "type": "banish",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "opponent"
+              }
+            },
+            "chooseOnResolve": true
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 3,
+      "include": {
+        "tag": "mixi",
+        "monsterType": "link"
+      }
+    }
+  },
+  {
+    "id": "hi-anh-em-hen-mai-live",
+    "name": "Hí Anh Em, Hẹn Mai Live",
+    "kind": "monster",
+    "monsterType": "link",
+    "attribute": "dat",
+    "race": "Bộ Tộc",
+    "atk": 1600,
+    "linkRating": 2,
+    "linkArrows": [
+      "left",
+      "right"
+    ],
+    "tags": [
+      "mixi"
+    ],
+    "text": "2 quái Mixi. Khi lá này rời sân: thêm 1 quái Mixi từ mộ lên tay và đặt 1 Donate.",
+    "effects": [
+      {
+        "type": "trigger",
+        "when": {
+          "event": "leftField",
+          "card": "self"
+        },
+        "actions": [
+          {
+            "type": "search",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "side": "self",
+                "zone": "gy",
+                "kind": "monster",
+                "tag": "mixi"
+              }
+            },
+            "chooseOnResolve": true
+          },
+          {
+            "type": "addCounter",
+            "target": {
+              "select": "chosen",
+              "filter": {
+                "zone": [
+                  "mmz",
+                  "stz",
+                  "field"
+                ],
+                "side": "self",
+                "faceUp": true,
+                "anyOf": [
+                  {
+                    "id": "phong-stream-cua-toc-truong"
+                  },
+                  {
+                    "kind": "monster",
+                    "monsterType": "link",
+                    "tag": "mixi"
+                  }
+                ]
+              }
+            },
+            "chooseOnResolve": true,
+            "counter": "donate",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "linkMaterials": {
+      "min": 2,
+      "max": 2,
+      "filter": {
+        "tag": "mixi"
+      }
+    }
+  }
+]
