@@ -11,6 +11,7 @@ import { runRitual } from '../ritual';
 import { drawCards, eventOrigin, isExtraDeckMonster, moveCard, openMmz } from '../zones';
 import { evalAmount } from './amount';
 import { evalCondition } from './condition';
+import { countersOn, removeCounters, setCounters } from './counters';
 import { defOf, matches, nomiLocked, resolutionOptions } from './filter';
 
 /**
@@ -275,8 +276,19 @@ export function runAction(s: GameState, ctx: EffectCtx, a: ActionDef): GameEvent
         if (a.static && (!a.target?.filter || matches(s, ctx.controller, u, a.target.filter, ctx.source)))
           (s.cards[u].grants ??= []).push({ k: a.static, untilTurn: a.duration === 'turn' ? s.turn : null });
       break;
-    case 'addCounter':
-      for (const u of a.target ? onField : [ctx.source]) if (s.cards[u]) s.cards[u].counters += amount();
+    case 'addCounter': {
+      const holders = a.target ? onField : [ctx.source];
+      const delta = Math.max(0, Math.floor(amount()));
+      for (const u of holders) {
+        const c = s.cards[u];
+        if (!c?.faceUp || !FIELD.includes(c.zone)) continue;
+        const before = countersOn(c, a.counter);
+        setCounters(c, before + Math.min(delta, Math.max(0, (a.max ?? Infinity) - before)), a.counter);
+      }
+      break;
+    }
+    case 'removeCounter':
+      removeCounters(s, ctx.controller, ctx.source, a);
       break;
     case 'negate': {
       // Chỉ đánh dấu; chain bỏ qua link bị vô hiệu, finishSummon (summon.ts) bỏ việc triệu hồi bị vô hiệu.

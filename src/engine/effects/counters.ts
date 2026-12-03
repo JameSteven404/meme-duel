@@ -1,0 +1,42 @@
+import type { ActionDef, TargetSpec } from '../../cards/schema';
+import type { CardInst, GameState, PlayerId } from '../types';
+import { matches } from './filter';
+
+const isHolder = (c: CardInst) => c.faceUp && ['mmz', 'emz', 'stz', 'field'].includes(c.zone);
+
+export function countersOn(c: CardInst | undefined, name?: string): number {
+  if (name === undefined) return c?.counters ?? 0;
+  const counts = c?.namedCounters;
+  return counts && Object.hasOwn(counts, name) ? counts[name] : 0;
+}
+
+export function setCounters(c: CardInst, value: number, name?: string): void {
+  if (name === undefined) c.counters = value;
+  else (c.namedCounters ??= {})[name] = value;
+}
+
+export function counterHolders(s: GameState, p: PlayerId, source: number, target?: TargetSpec): CardInst[] {
+  const cards = target?.select === 'all' ? Object.values(s.cards) : [s.cards[source]];
+  return cards.filter(c => c && c.controller === p && isHolder(c) && matches(s, p, c.uid, target?.filter ?? {}, source));
+}
+
+export function counterTotal(cards: CardInst[], name?: string): number {
+  return cards.reduce((sum, c) => sum + countersOn(c, name), 0);
+}
+
+export function canPayCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): boolean {
+  return counterTotal(counterHolders(s, p, source, action.target), action.counter) >= (action.count ?? 1);
+}
+
+export function removeCounters(s: GameState, p: PlayerId, source: number, action: ActionDef): void {
+  const cards = counterHolders(s, p, source, action.target);
+  let remaining = action.count ?? 1;
+  if (counterTotal(cards, action.counter) < remaining) return;
+  for (const c of cards) {
+    const before = countersOn(c, action.counter);
+    const paid = Math.min(remaining, before);
+    if (paid) setCounters(c, before - paid, action.counter);
+    remaining -= paid;
+    if (!remaining) break;
+  }
+}

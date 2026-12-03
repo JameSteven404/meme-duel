@@ -3,6 +3,7 @@ import { IllegalActionError } from './apply';
 import { givePriority } from './chain';
 import { runAction, seqsOf } from './effects/actions';
 import { evalCondition } from './effects/condition';
+import { canPayCounters } from './effects/counters';
 import { candidates, defOf, isNegated, kindOf, matches, resolutionOptions } from './effects/filter';
 import { fusionOptions } from './fusion';
 import { effectAt, inPendulumZone, PENDULUM_BASE } from './pendulum';
@@ -82,6 +83,7 @@ function pool(s: GameState, p: PlayerId, uid: number, t: TargetSpec, forSummon =
 
 /** Các mode (hoặc [0] khi không có mode) đang đủ mục tiêu để chọn. */
 export function modeOptions(s: GameState, p: PlayerId, uid: number, eff: EffectDef): number[] {
+  if (eff.cost?.some(a => a.type === 'removeCounter' && !canPayCounters(s, p, uid, a))) return [];
   const cost = costSpec(eff);
   if (cost && pool(s, p, uid, cost).length < minTargets(cost)) return [];
   return (eff.modes ? eff.modes.map((_, i) => i) : [0]).filter(m => {

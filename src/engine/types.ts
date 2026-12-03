@@ -12,6 +12,7 @@ export interface CardInst {
   uid: number; defId: string; owner: PlayerId; controller: PlayerId; zone: Zone; faceUp: boolean;
   position: 'atk' | 'def'; setTurn: number | null; summonedTurn: number | null; positionChangedTurn: number | null;
   counters: number; mods: StatMod[]; equippedTo: number | null; token: boolean; tokenDef?: CardDef;
+  namedCounters?: Record<string, number>;
   negatedUntilTurn: number | null; attacksThisTurn: number; battleIndestructibleUsedTurn: number | null;
   /** Tăng mỗi lần lá đổi vùng: lá rời vùng rồi quay lại là "lá mới", mục tiêu chọn trước đó mất hiệu lực. */
   moveSeq: number;
@@ -108,9 +109,9 @@ export interface GameState {
 
 export interface ResolvePick { monster?: number; materials?: number[]; sent?: true; zone?: number; targets?: number[]; discards?: Partial<Record<PlayerId, number[]>> }
 
-export type Action =
 type ExtraSummonMethod = 'synchro' | 'xyz' | 'xyzAlt' | 'link' | 'contactFusion';
 
+export type Action =
   | { type: 'normalSummon' | 'set'; uid: number; tributes: number[] }
   | { type: 'flipSummon' | 'changePosition'; uid: number }
   | { type: 'activate'; uid: number; effectIndex: number }

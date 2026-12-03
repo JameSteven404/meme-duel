@@ -3,6 +3,7 @@ import { currentAtk } from '../continuous';
 import type { GameState, PlayerId } from '../types';
 import { monstersOf } from '../zones';
 import type { EffectCtx } from './actions';
+import { counterHolders, countersOn, counterTotal } from './counters';
 
 /** Tính amount từ phía p. side: 'opponent' đếm bên đối thủ của p. */
 export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx): number {
@@ -14,7 +15,8 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
     case 'cardsInHand': n = pl.hand.length; break;
     case 'monstersOnMyField': n = monstersOf(s, side).length; break;
     case 'cardsInMyGY': n = pl.gy.length; break;
-    case 'counters': n = s.cards[ctx.source]?.counters ?? 0; break;
+    case 'counters': n = countersOn(s.cards[ctx.source], a.counter); break;
+    case 'countersOnMyField': n = counterTotal(counterHolders(s, side, ctx.source, { select: 'all' }), a.counter); break;
     case 'overlayCount': n = s.cards[ctx.source]?.overlay.length ?? 0; break;
     case 'targetAtk': {
       const t = ctx.targets[0] ?? ctx.eventCard;
@@ -22,6 +24,6 @@ export function evalAmount(s: GameState, p: PlayerId, a: Amount, ctx: EffectCtx)
       break;
     }
   }
-  const v = n * a.value;
-  return a.half ? Math.ceil(v / 2) : v; // làm tròn lên như luật gốc
+  const v = (a.groupSize === undefined ? n : Math.floor(n / a.groupSize)) * a.value;
+  return Math.min(a.max ?? Infinity, a.half ? Math.ceil(v / 2) : v); // làm tròn lên như luật gốc
 }

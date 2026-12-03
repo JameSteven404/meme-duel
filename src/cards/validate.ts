@@ -20,7 +20,7 @@ const ACTIONS: Record<ActionType, 1> = {
   damage: 1, heal: 1, payLP: 1, draw: 1, discard: 1, destroy: 1, banish: 1, sendToGrave: 1, bounce: 1, returnToDeck: 1,
   negate: 1, negateEffect: 1, negateAttack: 1, endBattlePhase: 1, changeStat: 1, setStat: 1, swapStats: 1,
   changePosition: 1, specialSummon: 1, summonToken: 1, search: 1, mill: 1, takeControl: 1, swapLP: 1, reflectDamage: 1,
-  revealHand: 1, addCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
+  revealHand: 1, addCounter: 1, removeCounter: 1, coinFlip: 1, dieRoll: 1, winGame: 1, grantStatic: 1, fusionSummon: 1, ritualSummon: 1,
   attachMaterial: 1, detachMaterial: 1, placeInPendulumZone: 1,
 };
 const STATICS: Record<StaticDef, 1> = {
@@ -30,7 +30,7 @@ const STATICS: Record<StaticDef, 1> = {
   extraPendulumSummon: 1, rightScaleIs7: 1, lockOppZonesInArrowColumns: 1,
 };
 const SELECTS: Record<TargetSpec['select'], 1> = { self: 1, eventCard: 1, chainLink: 1, chosen: 1, all: 1, random: 1, summonedWithMaterial: 1 };
-const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, targetAtk: 1, overlayCount: 1 };
+const PERS = { cardsInHand: 1, monstersOnMyField: 1, cardsInMyGY: 1, counters: 1, countersOnMyField: 1, targetAtk: 1, overlayCount: 1 };
 const MATERIAL_FOR: Record<MaterialFor, 1> = { fusion: 1, ritual: 1, synchro: 1, xyz: 1, link: 1 };
 const ARROWS: Record<LinkArrow, 1> = { topLeft: 1, top: 1, topRight: 1, left: 1, right: 1, bottomLeft: 1, bottom: 1, bottomRight: 1 };
 
@@ -238,6 +238,12 @@ function checkActions(list: unknown, p: string, err: Err) {
     if (x.static !== undefined && !inSet(STATICS, x.static)) err(`${q}.static`, `static lạ: ${String(x.static)}`);
     if (x.type === 'grantStatic' && x.static === undefined) err(`${q}.static`, 'grantStatic cần static');
     if (x.count !== undefined && !isStat(x.count)) err(`${q}.count`, 'phải là số nguyên ≥ 0');
+    if (x.counter !== undefined && !isCounter(x.counter)) err(`${q}.counter`, 'phải là tên counter kebab-case');
+    if (x.type === 'addCounter' && x.max !== undefined && !isStat(x.max)) err(`${q}.max`, 'phải là số nguyên ≥ 0');
+    if (x.type === 'removeCounter') {
+      if (x.amount !== undefined || !isStat(x.count) || x.count === 0) err(`${q}.count`, 'phải là số nguyên ≥ 1');
+      if (isObj(x.target) && x.target.select !== 'all' && x.target.select !== 'self') err(`${q}.target`, 'chỉ hỗ trợ self và all');
+    }
     const zonesOk = (z: unknown) => z === undefined || (Array.isArray(z) && z.every((v) => inSet(ZONES, v)));
     if (x.fusion !== undefined) {
       const f = x.fusion;
@@ -245,13 +251,13 @@ function checkActions(list: unknown, p: string, err: Err) {
       else {
         if (f.filter !== undefined) checkFilter(f.filter, `${q}.fusion.filter`, err);
         if (!zonesOk(f.materialZones)) err(`${q}.fusion.materialZones`, 'vùng lạ');
+        if (f.contact !== undefined && f.contact !== true) err(`${q}.fusion.contact`, 'phải là true');
         if (f.afterDamagePerMaterial !== undefined && !isStat(f.afterDamagePerMaterial))
           err(`${q}.fusion.afterDamagePerMaterial`, 'phải là số nguyên ≥ 0');
       }
     }
     if (x.type === 'ritualSummon' && x.ritual === undefined) err(`${q}.ritual`, 'ritualSummon cần ritual');
     if (x.ritual !== undefined) {
-        if (f.contact !== undefined && f.contact !== true) err(`${q}.fusion.contact`, 'phải là true');
       const r = x.ritual;
       if (!isObj(r)) err(`${q}.ritual`, 'phải là object');
       else {
@@ -277,9 +283,14 @@ function checkTarget(t: unknown, p: string, err: Err) {
   for (const k of ['count', 'min'] as const) if (t[k] !== undefined && !isStat(t[k])) err(`${p}.${k}`, 'phải là số nguyên ≥ 0');
 }
 
+const isCounter = (name: unknown) => typeof name === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name);
+
 function checkAmount(a: unknown, p: string, err: Err) {
   if (isNum(a)) return;
-  if (!isObj(a) || !inSet(PERS, a.per) || !isNum(a.value)) err(p, 'phải là số hoặc { per, value }');
+  if (!isObj(a) || !inSet(PERS, a.per) || !isNum(a.value)) return err(p, 'phải là số hoặc { per, value }');
+  if (a.counter !== undefined && !isCounter(a.counter)) err(`${p}.counter`, 'phải là tên counter kebab-case');
+  if (a.groupSize !== undefined && (!isStat(a.groupSize) || a.groupSize === 0)) err(`${p}.groupSize`, 'phải là số nguyên ≥ 1');
+  if (a.max !== undefined && !isStat(a.max)) err(`${p}.max`, 'phải là số nguyên ≥ 0');
 }
 
 function checkFilter(f: unknown, p: string, err: Err) {

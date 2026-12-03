@@ -136,17 +136,20 @@ export type Amount =
   | number
   | {
       /** overlayCount: số nguyên liệu dưới lá mang hiệu ứng. */
-      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'targetAtk' | 'overlayCount';
+      per: 'cardsInHand' | 'monstersOnMyField' | 'cardsInMyGY' | 'counters' | 'countersOnMyField' | 'targetAtk' | 'overlayCount';
       side?: 'self' | 'opponent';
       value: number;
       half?: boolean;
+      counter?: string;
+      groupSize?: number;
+      max?: number;
     };
 
 export type ActionType =
   | 'damage' | 'heal' | 'payLP' | 'draw' | 'discard' | 'destroy' | 'banish' | 'sendToGrave' | 'bounce'
   | 'returnToDeck' | 'negate' | 'negateEffect' | 'negateAttack' | 'endBattlePhase' | 'changeStat'
   | 'setStat' | 'swapStats' | 'changePosition' | 'specialSummon' | 'summonToken' | 'search' | 'mill'
-  | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'coinFlip' | 'dieRoll'
+  | 'takeControl' | 'swapLP' | 'reflectDamage' | 'revealHand' | 'addCounter' | 'removeCounter' | 'coinFlip' | 'dieRoll'
   | 'winGame' | 'grantStatic' | 'fusionSummon' | 'ritualSummon'
   /** Gắn target làm nguyên liệu / tháo count nguyên liệu khỏi lá mang hiệu ứng. */
   | 'attachMaterial' | 'detachMaterial'
@@ -167,6 +170,9 @@ export type ActionDef = {
   token?: { name: string; level: number; atk: number; def: number };
   position?: 'atk' | 'def';
   count?: number;
+  /** Loại counter. Bỏ trống để dùng counter cũ của lá. max áp cho số counter trên từng lá nhận. */
+  counter?: string;
+  max?: number;
   /** grantStatic: static trao cho mục tiêu (khớp target.filter nếu có), theo duration. */
   static?: StaticDef;
   /** Chỉ chạy action này khi đúng; dùng với coinFlip/dieRoll qua condition.roll. */
