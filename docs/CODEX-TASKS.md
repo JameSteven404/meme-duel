@@ -255,6 +255,51 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   - Bản kiểm từ `7e5b82d` với thay đổi task 32 đạt 919 bài, bỏ qua 2. Typecheck và build Pages xanh. Kiểm lại catalog và hai bộ kiểm dữ liệu trên checkout chung đạt 23 bài.
   - Mục còn mở với 231 kết luận Loại chưa áp. Trong số đó, 90 lá vướng hai bộ kiểm dữ liệu 13a và 13b đang yêu cầu có mặt trong `CARD_DB`. Các lý do chờ còn lại ghi theo từng mã trong bảng đối soát.
 
+### Quyết định của người dùng 2026-12-04 (ƯU TIÊN HƠN mô tả task 29–37 bên dưới nếu mâu thuẫn)
+
+Chi tiết câu hỏi và lý do ở `docs/review/QUYET-DINH-2026-12-04.md`.
+
+- **A1 Wrapped:** ẩn cả hệ (25 lá) bằng `REMOVED`; không xoá ảnh hay dòng markdown. Gỡ các liên kết chéo tới Wrapped (The Devotee ↔ Ngọt, The Fan Clubber ↔ Vocaloid) khỏi bộ mẫu và test.
+- **A2 Ẩn cả hệ:** Hallyu, AI & Công Nghệ, ACN. **Không** ẩn cả hệ 500BRO, Project Sekai, Ngọt: chỉ xử lý từng lá theo A4.
+- **A3 Tổng Tài:** loại hẳn cả hệ (42 lá) bằng `REMOVED`, thay cho trạng thái ẩn tạm. Sửa bộ mẫu và các bộ kiểm 13a/13b cho khớp.
+- **A4 Mức loại:** KHÔNG loại hàng loạt lá chưa có bằng chứng. Tiếp tục đào sâu nguồn (Pinterest → Facebook → Reddit → X → Know Your Meme…) để tìm ảnh và ngữ cảnh khớp meme; lá nào chưa chứng minh được ghi "Chưa xác nhận" và giữ lại. Chỉ loại lá có bằng chứng rõ không phải meme, hoặc thuộc hệ đã quyết loại/ẩn ở A1–A3.
+- **A5 Đổi tên:** duyệt cả 23 lá trong một commit; giữ tên cũ làm bí danh để không hỏng bộ đã lưu.
+- **B1 Đông Như Kiến:** chưa áp giới hạn một bản; chỉ đo lại ở task 36.
+- **C1 Giao diện:** chưa chốt v3. Tạm thời dùng bản ổn định hiện có (`design/play.*`); tạm hoãn task 29, 30, 31 cho tới khi người dùng chốt hướng.
+- **C2 ocgcore:** người dùng chưa chốt, cần báo cáo phân tích kỹ lợi/hại (xem task 37). Không đụng engine.
+- **D1 Bản quyền ảnh:** dự án phi lợi nhuận, GIỮ HẾT ảnh hiện có, không thay hay loại ảnh vì giấy phép. Task 35 chỉ còn việc bổ sung thông tin nguồn/tác giả vào `CREDITS.md` và `credits.json` khi tra được. Không hỏi lại câu này cho tới khi người dùng bắt đầu kiếm tiền từ dự án.
+- **D2 Lá thiếu ảnh:** Codex tìm thêm ảnh đúng ngữ cảnh; lá chưa có ảnh để chờ (placeholder, không vào gacha). 14 lá cần duyệt do người dùng duyệt trên trang duyệt ảnh.
+
+- [ ] **33. Hoàn tất task 32: áp nốt các lá Loại còn lại** (luồng M; ưu tiên cao nhất, làm TRƯỚC 36). Thêm 2026-12-04 theo yêu cầu người dùng. Chỉ đụng `docs/cards/MEME-AUDIT.md`, `src/cards/hidden.ts`, `tests/cards/`, `tests/engine/` và `tests/game/` chỉ ở các bộ kiểm dữ liệu 13a/13b, `src/game/decks.ts` phần bộ mẫu. Làm:
+  1. Sửa hai bộ kiểm dữ liệu 13a/13b để chúng bỏ qua các mã trong `REMOVED` thay vì đòi có mặt trong `CARD_DB` (giữ nguyên mọi kiểm tra khác), rồi áp nốt 90 lá đang vướng và phần còn lại trong 231 kết luận Loại.
+  2. Xử lý 660 lá "cần tra tay": tra nguồn theo quy tắc "Nguồn tìm meme và ảnh", chốt từng lá Đạt / Đổi tên / Loại, ghi link nguồn vào `MEME-AUDIT.md`. Lá không tìm được nguồn đáng tin thì để "Chưa xác nhận" và KHÔNG loại. Ghi rõ số lượng mỗi loại.
+  3. Giữ quy tắc: không xoá dòng markdown, không xoá ảnh; Đổi tên và loại cả hệ chỉ ĐỀ XUẤT, để người dùng duyệt. Sửa bộ mẫu có lá bị loại. Test: không lá bị loại nào còn trong catalog, gacha, CARD_DB, bộ mẫu.
+  4. `npm test`, typecheck, build Pages xanh; commit chỉ file của task, push. Ghi cuối task: số lá Đạt/Đổi tên/Loại/Chưa xác nhận theo từng hệ và danh sách hệ đề xuất loại cả hệ.
+
+- [ ] **34. Sửa lỗi luật từ review tuần 49** (luồng A; chỉ đụng `src/engine/`, `docs/balance/effects-expansion/09.json`, `tests/engine/`, `tests/rules/`). Nguồn: `docs/review/2026-W49.md`. Làm, mỗi lỗi một commit có test tái hiện trước:
+  1. **Cao:** Hachune Miku (`src/engine/triggers.ts:35,:58`, `docs/balance/effects-expansion/09.json:439`): lá đi từ tay vào mộ rồi sang vùng loại bỏ trước khi xếp trigger thì engine vẫn thêm mắt xích tìm bài. Sửa theo luật Master Duel (điều kiện "gửi xuống mộ" xét tại thời điểm xảy ra, lá đã rời mộ không được kích hoạt nếu chữ lá yêu cầu nằm trong mộ). Đọc kỹ chữ lá trước khi sửa.
+  2. **Vừa:** prompt Lật (`src/engine/battle.ts:130,:185`): quái úp đã bị phá trong `attack.destroyed` nhưng vẫn là mục tiêu hợp lệ. Sửa test `tests/engine/battle.test.ts:150` để dùng so khớp chính xác thay vì `arrayContaining`.
+  3. **Thấp:** thêm ca kích hoạt và giải quyết một hiệu ứng ở Standby Phase lượt đầu vào `tests/rules/turn.test.ts:17`, đúng như tên bài kiểm nói.
+  4. `npm test`, typecheck, build Pages xanh; ghi mã lỗi mới vào `docs/rules/BUGS.md` (B-17 trở đi). Chạy lại playtest 2.000 ván, seed `120001–122000`, 0 ván lỗi hoặc kẹt.
+
+- [ ] **35. Soát bản quyền và nguồn ảnh** (luồng B; chỉ đụng `public/cards/CREDITS.md`, `public/cards/credits.json`, `public/cards/rejected.json`, `scripts/images/`, `docs/review/`). Nguồn: mục "Ảnh, nguồn và an toàn" của `docs/review/2026-W49.md`. Làm:
+  1. 77/79 ảnh chính thức thêm hoặc thay trong kỳ thiếu giấy phép; 208 ứng viên chưa có nhãn giấy phép; 8 ảnh chính thức và 59 ứng viên trỏ tới YouTube. Lập bảng phân loại từng ảnh: có giấy phép rõ / dùng hợp lý (meme, ghi nguồn) / báo chí-press kit / không rõ nguồn.
+  2. PN20 (`thuc-tinh-de-c1.webp`): ảnh fan chế chứa khung Thẻ Phép và biểu tượng kiểu Yu-Gi-Oh!. Đổi sang ảnh meme Tom ngoài khung hoặc ảnh khác không chứa khung/biểu tượng; ghi lý do.
+  3. Ảnh không rõ nguồn: thử tìm lại nguồn gốc theo thứ tự ưu tiên của quy tắc "Nguồn tìm meme và ảnh"; không tìm được thì đưa vào danh sách "Cần thay" (KHÔNG xoá ảnh, KHÔNG tự thay ảnh chính thức nếu người dùng đã duyệt, chỉ đề xuất).
+  4. Cập nhật `CREDITS.md` và `credits.json` đủ tác giả, giấy phép, liên kết. Build Pages xanh, commit chỉ file của task, push. Ghi cuối task: số ảnh theo từng nhóm và danh sách cần người dùng quyết.
+
+- [ ] **36. Chốt cân bằng và bot trên kho cuối (sau 33 và 34)** (luồng D; đóng task 25 và 26; chỉ đụng `docs/balance/`, `src/bot/`, `scripts/bot/`, `scripts/bot-train/`, `tests/balance/`, `tests/bot/`, `docs/bot/`, `src/game/decks.ts` bộ mẫu). Task 33 làm đổi số lá và bộ mẫu, nên số liệu của task 24 phải đo lại. Làm:
+  1. Chạy lại vòng tròn cấp 4 như task 24 trên kho sau task 33; sửa số/chữ lá cho mọi hệ về 45–55%, không cặp nào lệch quá 65/35 (trừ khắc chế có chủ đích), đi trước ≤ 55%. Đề xuất xét giới hạn một bản cho Đông như kiến (người dùng chưa duyệt, chỉ ghi đề xuất kèm số liệu).
+  2. Huấn luyện lại bot theo task 26 trên kho cuối; mục tiêu cấp 3 thắng cấp 2 ≥ 70% (đang 66,55%), cấp 5 thắng cấp 4 ≥ 70% (đang 55,88%). Ngân sách Trùm Cuối ≤ 2 giây mỗi nước.
+  3. Cập nhật `meta-v2.md`, `changelog.md`, `LADDER.md`; đánh dấu [x] task 25 và 26 kèm commit hash. `npm test`, typecheck, build Pages xanh.
+
+- [ ] **37. Báo cáo phân tích: có nên chuyển sang lõi ocgcore không** (luồng I; chỉ đụng `docs/ocgcore/`; KHÔNG sửa `src/`). Người dùng (2026-12-04) muốn một báo cáo phân tích kỹ lợi và hại để tự chốt. Làm `docs/ocgcore/DECISION.md` viết tiếng Việt, dễ đọc cho người không chuyên, gồm:
+  1. Ba phương án (giữ engine TypeScript / lai / chuyển hẳn): mỗi phương án nêu lợi, hại, chi phí công, rủi ro, và việc gì sẽ khác với người chơi.
+  2. Số liệu từ `docs/ocgcore/REPORT.md` và hiện trạng engine (số lá đã có hiệu ứng, số lỗi luật đã gặp B-01…B-16, các ca luật phức tạp như chain/Damage Step mà engine tự viết còn yếu). Nêu rõ cái nào đã đo, cái nào chỉ ước.
+  3. Ảnh hưởng tới bot, mạng/replay, giao diện v3, giấy phép AGPL và tiến độ hiện tại.
+  4. Khuyến nghị có điều kiện: "nếu mục tiêu là X thì chọn Y", kèm mốc thời gian và điều kiện quay lại quyết định. Không đưa ra quyết định thay người dùng.
+  5. Ngắn gọn (tối đa khoảng 2 trang), có bảng so sánh một màn hình. Commit chỉ file của task.
+
 ## Từ thứ Ba 2026-12-08: Claude và Codex làm song song
 
 Tuần này (tới 2026-12-07) người dùng giao hết việc cho Codex, kể cả ocgcore (task 27) và tự review (task 28). Từ thứ Ba, Claude review lại các commit của Codex và nhận thêm việc song song; hàng đợi ở trên vẫn dùng chung.
