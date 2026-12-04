@@ -49,6 +49,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['ban-se-bi-tra-tan-boi-dong-meme-nay', 'tha-tim-bang-co-bap', 2],
     ['toi-danh-gia-abcxyz-cua-ban-hai-muoi-hai-phim-so-cua-toi-bi-liet', 'anh-cong-nhan'],
     ['nhung-cau-chuyen-duoc-ke-boi-chuot', 'toi-danh-gia-kieu-luong-tam-cua-ban-32'],
+    ['tha-tim-bang-co-bap', 'dang-art-len-kenh-cua-tao-xong-tu-ghi-la-tao'],
   ],
   'ai-hoi': [
     ['ai-muon', 'lui-vao-bui-cay'],
@@ -76,7 +77,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['dung-nho-chatgpt-cuu-khoi-ca-map', 'da-thu-tat-di-bat-lai-chua'],
     ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ta-da-toi'],
   ],
-  brainrot: [['bay-cau-prompt', 'cappuccino-assassino']],
+  brainrot: [
+    ['bay-cau-prompt', 'cappuccino-assassino'],
+    ['tralalero-tralala', 'glorbo-fruttodrillo'],
+  ],
   'ca-khia': [
     ['ga', 'trollface'],
     ['ua-em', 'trollface'],

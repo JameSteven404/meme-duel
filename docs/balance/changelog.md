@@ -556,3 +556,18 @@ Bộ Sinh Viên giảm Lớp Học Trên TikTok Là Một Thứ Gì Đó **1→0
 | Ngọt | Feat. 3→2 | Album “3” (2019) 1→2 | Giảm mật độ Phép triển khai Nhạc Công và thêm một lựa chọn Album. |
 
 [Kết quả 20 ván mỗi cặp và đối chứng Main Deck](meta-v2.md#task-24--đợt-đo-sâu-và-hai-vị-trí-main-deck)
+
+## Task 24 · Pendulum và ba hệ sát ngưỡng
+
+| Hệ | Lá | Trước → sau | Lý do |
+| --- | --- | --- | --- |
+| Đấu Đồ | DD9 Tôi Khó Quá Rồi 我太难了 | Khi bị phá, chuyển vào ô Pendulum trống → chỉ chuyển nếu người điều khiển cũng là chủ sở hữu | Sau khi quái bị chiếm, ô đã chọn theo một người còn trống nhưng ô tương ứng của chủ sở hữu đã có bài. |
+| Vocaloid | VC19 Rolling Girl | Khi bị phá, chuyển vào ô Pendulum trống → chỉ chuyển nếu người điều khiển cũng là chủ sở hữu | Dùng cùng cơ chế chuyển ô với DD9. Test phá trong chiến đấu tái hiện cùng lỗi. |
+| Hallyu | HL1 Thực Tập Sinh 7 Năm Chưa Được Debut | 1.500 → 1.600 ATK | Giữ quái mở đường Xyz qua các giao chiến với quái 1.500 ATK. |
+
+| Bộ mẫu | Giảm số bản | Tăng số bản | Lý do |
+| --- | --- | --- | --- |
+| Brainrot | Tralalero Tralala 2→1 | Glorbo Fruttodrillo 1→2 | Giảm đường tìm Phép Dung hợp và vẫn giữ số quái 4 sao. |
+| ACN | Thả Tim Bằng Cơ Bắp 2→1 | Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao 2→3 | Giảm một quái trung lập dùng để triển khai sớm và tăng một quái cùng số sao của hệ. |
+
+[Seed tái hiện và kết quả đối chứng](meta-v2.md#task-24--quái-pendulum-bị-chiếm-và-ba-hệ-sát-ngưỡng)

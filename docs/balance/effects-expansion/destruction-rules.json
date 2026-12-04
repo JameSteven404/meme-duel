@@ -212,7 +212,7 @@
     ],
     "pendulum": true,
     "pendulumScale": 4,
-    "text": "khi bị phá: đặt lá này vào ô Pendulum của bạn thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
+    "text": "Khi lá này bị phá trong lúc bạn sở hữu và điều khiển nó: nếu còn ô Pendulum trống, đặt lá này vào ô đó thay vì gửi vào Extra Deck. Pendulum: ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
     "pendulumText": "ở Standby Phase của bạn: triệu hồi đặc biệt lá này từ ô Pendulum (\"thêm lần nữa, lăn thêm lần nữa\"). Lá này cũng là quái Toang. Liên kết Vocaloid × Toang.",
     "pendulumEffects": [
       {
@@ -239,6 +239,13 @@
     "effects": [
       {
         "type": "continuous",
+        "target": {
+          "select": "self",
+          "filter": {
+            "self": true,
+            "owner": "self"
+          }
+        },
         "destructionReplacement": {
           "mode": "pendulum"
         }
@@ -260,7 +267,7 @@
     ],
     "pendulum": true,
     "pendulumScale": 2,
-    "text": "khi bị phá: đặt lá này vào Vùng Pendulum thay vì gửi vào Extra Deck.",
+    "text": "Khi lá này bị phá trong lúc bạn sở hữu và điều khiển nó: nếu còn ô Pendulum trống, đặt lá này vào ô đó thay vì gửi vào Extra Deck.",
     "pendulumText": "(Nhanh, 1 lần/lượt): khi một quái Đấu Đồ của bạn bị phá: thêm 1 quái Pendulum Đấu Đồ ngửa từ Extra Deck lên tay.",
     "pendulumEffects": [
       {
@@ -305,6 +312,13 @@
     "effects": [
       {
         "type": "continuous",
+        "target": {
+          "select": "self",
+          "filter": {
+            "self": true,
+            "owner": "self"
+          }
+        },
         "destructionReplacement": {
           "mode": "pendulum"
         }

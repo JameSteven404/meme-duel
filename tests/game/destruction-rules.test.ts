@@ -3,6 +3,7 @@ import type { CardDef } from '../../src/cards/schema';
 import { validateCard } from '../../src/cards/validate';
 import { currentAtk } from '../../src/engine/continuous';
 import { legalActions } from '../../src/engine/legal';
+import { moveCard } from '../../src/engine/zones';
 import { CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick } from '../rules/_util';
@@ -69,6 +70,21 @@ test('Rolling Girl sang ô Pendulum khi bị phá và trở lại tại Standby 
   s=next(s);
   expect([s.turn,s.phase,s.cards[girl].zone]).toEqual([3,'standby','mmz']);
   expect(s.cards[girl].specialSummonedTurn).toBe(3);
+});
+
+test.each(['toi-kho-qua-roi', 'rolling-girl'])('%s về Extra Deck khi bị phá dưới quyền đối thủ', id => {
+  let s = scenario({ db: libraryWithDestroy, turn: 2, p0: {
+    mmz: [{ id: 'vo-tri' }, { id }], stz: [{ id: destroy.id, set: true }],
+  } });
+  const attacker = uid(s, 0, 'mmz'), target = uid(s, 0, 'mmz', 1), occupied = uid(s, 0, 'stz');
+  moveCard(s, target, 'mmz', { controller: 1 });
+  expect(s.players[1].stz[0]).toBeNull();
+  s = next(s);
+  s = passAll(act(s, 0, { type: 'attack', attacker, target }));
+  expect(s.cards[target]).toMatchObject({ zone: 'extra', controller: 0, faceUp: true });
+  expect(s.players[0].extra).toContain(target);
+  expect(s.players[0].stz[0]).toBe(occupied);
+  expect(s.players[1].stz[0]).toBeNull();
 });
 
 test('Mafuyu tích Gánh Nặng rồi gọi Synchro niigo mà không ghi triệu hồi đúng cách', () => {

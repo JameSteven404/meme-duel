@@ -5,7 +5,7 @@
     "kind": "monster",
     "monsterType": "effect",
     "level": 4,
-    "atk": 1500,
+    "atk": 1600,
     "def": 1000,
     "attribute": "light",
     "race": "Idol",

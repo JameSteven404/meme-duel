@@ -8,6 +8,7 @@ Chạy trên bản sao sạch của commit cần đo. Công cụ dùng bộ mẫ
 node scripts/bot/meta.mjs --list
 node scripts/bot/meta.mjs --level 4 --games 32 --seed 240001 --revision (git rev-parse HEAD) --out meta-4.json
 node scripts/bot/meta.mjs --level 4 --games 32 --seed 240011 --include-hidden --focus acn,tong-tai --revision (git rev-parse HEAD) --out meta-4-internal.json
+node scripts/bot/meta.mjs --level 4 --games 28 --seed 240001 --hidden-seed 240011 --include-hidden --jobs 12 --worker-timeout-ms 1800000 --revision (git rev-parse HEAD) --out meta-4-40.json
 ```
 
 - Mỗi cặp bộ khác nhau gặp nhau một lượt giải. Số ván mỗi cặp chia hết cho 4 để đổi đủ ghế và quyền đi trước. Bốn ván dùng bốn seed riêng. Với 38 bộ và 32 ván/cặp, giải công khai có 22.496 ván và mỗi hệ có 1.184 ván trước khi trừ lỗi. Ở tỉ lệ gần 50%, khoảng Wilson 95% chung rộng khoảng ±2,85 điểm phần trăm và khoảng theo một vị trí đi trước hoặc đi sau rộng khoảng ±4,02 điểm.
@@ -624,5 +625,21 @@ Mốc `d625f74` có **40/40** hệ trong 45–55% sau **9.360/9.360 ván**. Mố
 Kiểm lại số bản Extra Deck trên cùng mốc `d625f74` sau khi sửa bộ lọc ATK của Đông như kiến. Giữ nguyên Main Deck và dùng tám thế chia trên 15 đối thủ. Với một và ba bản, Đông như kiến cho **66/120 → 68/120** thắng, hai ván đổi sang thắng. Brainrot Hợp Thể cho **68/120** ở cả hai mức và 0 ván đổi kết quả. Đề xuất thử trần một bản Đông như kiến trong giải riêng và giữ một bản trong bộ mẫu. Mức tăng hai ván trong đối chứng hiện tại hỗ trợ bước thử đó. Brainrot Hợp Thể tiếp tục được theo dõi qua bộ mẫu.
 
 Ván Lật Kèo–Triều Đình seed `1070024118` có 20 lượt thiếu hành động làm đổi thế trận. Chạy lại cho thấy Lật Kèo vẫn có thể triệu hồi từ Extra Deck và Triều Đình có thể lật quái. Triều Đình hết bài ở lượt 68. Công cụ đo nhận `--worker-timeout-ms` cho thời gian chờ một nhóm bốn ván. Có thể tăng ngưỡng khi chạy lại một cặp mất nhiều thời gian tìm nước đi bằng cùng seed và cùng cấu hình bot.
+
+## Task 24 · Quái Pendulum bị chiếm và ba hệ sát ngưỡng
+
+Mốc `c244471` có **37/40** hệ trong khoảng 45–55% ở 28 ván/cặp. Hallyu thắng **486/1.092 (44,51%)**, Brainrot **602/1.092 (55,13%)** và ACN **605/1.092 (55,40%)**. Có **21.839/21.840** ván kết thúc, 53 ván hết bài, 0 ván vượt giới hạn nước và 0 ván thắng lượt 1.
+
+Ván Đấu Đồ–Pokémon seed `2459232397` dừng ở lượt 10, sau 172 thao tác. Lỗi xuất hiện khi Tôi Khó Quá Rồi đã đổi quyền điều khiển rồi bị phá. Hiệu ứng chọn ô Pendulum theo người đang điều khiển, nhưng khi đặt lá, ô được tra theo chủ sở hữu và ô đó đã có bài. Hai test tái hiện lỗi bằng Tôi Khó Quá Rồi và Rolling Girl. Sau khi cả hai lá yêu cầu người điều khiển cũng là chủ sở hữu, quái bị chiếm trở về Extra Deck ngửa của chủ sở hữu khi bị phá. Seed trên chạy lại đến lượt 12, sau 201 thao tác, Đấu Đồ thắng bằng LP.
+
+Đối chứng dùng cùng tám thế chia trên 15 đối thủ mỗi bộ. Brainrot và Hallyu dùng seed giải `240001`, ACN dùng `240011`. [Changelog theo từng lá](changelog.md#task-24--pendulum-và-ba-hệ-sát-ngưỡng)
+
+| Phương án | Thắng trước → sau | Ván đổi sang thắng / ngược lại |
+| --- | ---: | ---: |
+| Giảm một Tralalero Tralala và tăng một Glorbo Fruttodrillo | 64/120 → 61/120 | 3 / 6 |
+| Giảm một Thả Tim Bằng Cơ Bắp và tăng một Đăng Art Lên Kênh Của Tao Xong Tự Ghi Là Tao | 61/120 → 59/120 | 2 / 4 |
+| Tăng Thực Tập Sinh từ 1.500 lên 1.600 ATK | 61/120 → 64/120 | 4 / 1 |
+
+Trong ba phương án khác cho Hallyu, đổi một Fan Cứng Đi Vote lấy Oppa Saranghae còn 59/120, tăng riêng Nhóm Tân Binh Debut từ 2.200 lên 2.300 ATK được 62/120 và tăng cả Thực Tập Sinh lẫn Nhóm Tân Binh được 65/120. Lượt này chỉ tăng 100 ATK cho Thực Tập Sinh.
 
 Một worker dừng sau 10 phút khi xử lý nhóm bốn ván JoJo–Project Sekai ở `d625f74`. Khi chạy riêng từng seed, ván `578092164` mất nhiều thời gian ở khâu bot cấp 4 chấm nước đi. Ván kết thúc do hết bài ở lượt **64**, với **656 thao tác**, tối đa **17** trong một lượt. Ba seed còn lại của nhóm kết thúc do LP. Lượt cô lập hoàn tất cả **28/28 ván** của cặp với cùng luật và giới hạn 2.500 thao tác mỗi ván.
