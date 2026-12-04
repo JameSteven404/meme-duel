@@ -1,5 +1,7 @@
 # Meta v2 — kiểm cân bằng các bộ mẫu
 
+[Kết quả chốt Task 24](#kết-quả-chốt-task-24) ghi đủ 40 hệ sau 21.840 ván bot Cao Thủ. Tỉ lệ thắng chung của các hệ nằm trong **45,88–54,85%**.
+
 ## Cách chạy lại
 
 Chạy trên bản sao sạch của commit cần đo. Công cụ dùng bộ mẫu `DECKS` và kho `CARD_DB` mà bản chơi thử nạp sau validator.
@@ -641,5 +643,59 @@ Ván Đấu Đồ–Pokémon seed `2459232397` dừng ở lượt 10, sau 172 th
 | Tăng Thực Tập Sinh từ 1.500 lên 1.600 ATK | 61/120 → 64/120 | 4 / 1 |
 
 Trong ba phương án khác cho Hallyu, đổi một Fan Cứng Đi Vote lấy Oppa Saranghae còn 59/120, tăng riêng Nhóm Tân Binh Debut từ 2.200 lên 2.300 ATK được 62/120 và tăng cả Thực Tập Sinh lẫn Nhóm Tân Binh được 65/120. Lượt này chỉ tăng 100 ATK cho Thực Tập Sinh.
+
+## Kết quả chốt Task 24
+
+Đo trên `bcef4f79660dadb2f2eb01c2e84b6b8627da60fc` bằng bot **Cao Thủ (cấp 4)**, Node 26.12.1, mã luật `75cb23e5148d`. Giải dùng 38 bộ công khai và hai bộ nội bộ ACN, Tổng Tài, với một bộ hợp lệ cho mỗi hệ. Kho nạp 1.246 định nghĩa lá khi có hai hệ nội bộ. Mã, tên và tag của toàn bộ định nghĩa nguồn khớp với `176eba5`.
+
+- **21.840/21.840 ván kết thúc** trên **780 cặp**. Mỗi cặp có 28 ván, chia đều bốn tổ hợp ghế và quyền đi trước. Mỗi hệ có **1.092 ván**, gồm 546 đi trước và 546 đi sau. Seed giải là `240001` cho cặp công khai và `240011` cho cặp có hệ nội bộ. Bộ đệm lưu từng nhóm bốn ván theo phiên bản bộ bài, định nghĩa lá, luật và seed. Sau đợt chỉnh cuối, 185 cặp bị ảnh hưởng đã được chạy với dữ liệu mới.
+- **40/40 hệ** có tỉ lệ thắng chung quan sát nằm trong 45–55%. Hallyu thấp nhất với **501/1.092 (45,88%)**. Túi Thần Kỳ cao nhất với **599/1.092 (54,85%)**. Cận Wilson 95% xa tỉ lệ quan sát nhất **2,97 điểm phần trăm** đối với tỉ lệ chung của một hệ. Tính riêng theo quyền đi trước hoặc đi sau, khoảng cách lớn nhất là **4,19 điểm**, với mẫu nhỏ hơn.
+- Đi trước thắng **10.193/21.840 (46,67%)**, KTC Wilson 95% **46,01–47,33%**. Đi sau thắng **11.647/21.840 (53,33%)**, KTC **52,67–53,99%**. Trung bình mỗi ván dài 11,27 lượt và 146,81 thao tác.
+- Lượt chốt có **0 lỗi, 0 ván vượt 2.500 thao tác, 0 ván thắng ở lượt 1, 0 lượt có từ 100 thao tác**, 52 ván kết thúc do hết bài và 0 ván hòa. Có 76 ván ghi nhận ít nhất ba lượt liên tiếp một bên thiếu hành động làm thay đổi thế trận. Hai chuỗi dài nhất thuộc JoJo–Project Sekai và Lật Kèo–Triều Đình đã được chạy lại trong các đợt trên, kết thúc do hết bài ở lượt 64 và 68.
+
+Các đợt trước đã sửa những vòng lặp từ Tôi ổn :), Toya Mất Full Combo và Con Rùa Lập Trình. Điều kiện Vùng Quái Thêm của Không Ai Hỏi chặn tình huống khóa cả năm ô quái chính. Đề xuất thử giới hạn một bản **Đông như kiến** trong giải riêng dựa trên đối chứng số bản Extra Deck. Các thay đổi có lý do và số liệu trước, sau theo từng lá. [Changelog](changelog.md) · [Báo cáo JSON đầy đủ](meta-v2-final.json)
+
+| Hệ | Ván thắng | Chung và KTC Wilson 95% | Đi trước | Đi sau |
+| --- | ---: | ---: | ---: | ---: |
+| Túi Thần Kỳ | 599/1.092 | 54,85% [51,89%–57,78%] | 48,35% | 61,36% |
+| ACN | 583/1.092 | 53,39% [50,42%–56,33%] | 46,15% | 60,62% |
+| Minecraft & Roblox | 580/1.092 | 53,11% [50,15%–56,06%] | 49,45% | 56,78% |
+| Truyện Tranh Mạng | 579/1.092 | 53,02% [50,06%–55,97%] | 45,97% | 60,07% |
+| Vocaloid | 578/1.092 | 52,93% [49,96%–55,88%] | 50,55% | 55,31% |
+| Toang | 572/1.092 | 52,38% [49,42%–55,33%] | 51,83% | 52,93% |
+| Project Sekai | 571/1.092 | 52,29% [49,32%–55,24%] | 47,62% | 56,96% |
+| Ngọt | 570/1.092 | 52,20% [49,23%–55,15%] | 47,25% | 57,14% |
+| Brainrot | 566/1.092 | 51,83% [48,87%–54,78%] | 49,27% | 54,40% |
+| Hội Anh Em | 566/1.092 | 51,83% [48,87%–54,78%] | 49,08% | 54,58% |
+| Phong Ấn | 564/1.092 | 51,65% [48,68%–54,60%] | 44,32% | 58,97% |
+| Bóng Đá Việt | 563/1.092 | 51,56% [48,59%–54,51%] | 44,51% | 58,61% |
+| Wrapped | 562/1.092 | 51,47% [48,50%–54,42%] | 48,17% | 54,76% |
+| One Piece | 560/1.092 | 51,28% [48,32%–54,24%] | 52,01% | 50,55% |
+| Genshin | 558/1.092 | 51,10% [48,14%–54,05%] | 51,65% | 50,55% |
+| Cà Khịa | 557/1.092 | 51,01% [48,04%–53,96%] | 44,32% | 57,69% |
+| Chicken Gang | 552/1.092 | 50,55% [47,59%–53,51%] | 51,28% | 49,82% |
+| HoYoverse | 552/1.092 | 50,55% [47,59%–53,51%] | 48,72% | 52,38% |
+| Đấu Đồ | 548/1.092 | 50,18% [47,22%–53,14%] | 45,79% | 54,58% |
+| JoJo | 545/1.092 | 49,91% [46,95%–52,87%] | 46,70% | 53,11% |
+| Ai Hỏi | 544/1.092 | 49,82% [46,86%–52,78%] | 49,08% | 50,55% |
+| Lật Kèo | 540/1.092 | 49,45% [46,49%–52,41%] | 46,89% | 52,01% |
+| Naruto | 539/1.092 | 49,36% [46,40%–52,32%] | 49,45% | 49,27% |
+| Sinh Viên | 538/1.092 | 49,27% [46,31%–52,23%] | 44,87% | 53,66% |
+| VTuber | 538/1.092 | 49,27% [46,31%–52,23%] | 43,59% | 54,95% |
+| Lướt Reels | 537/1.092 | 49,18% [46,22%–52,14%] | 51,28% | 47,07% |
+| Triều Đình | 537/1.092 | 49,18% [46,22%–52,14%] | 46,34% | 52,01% |
+| 500BRO | 533/1.092 | 48,81% [45,85%–51,77%] | 46,52% | 51,10% |
+| Streamer | 532/1.092 | 48,72% [45,76%–51,68%] | 43,59% | 53,85% |
+| Chiikawa | 529/1.092 | 48,44% [45,49%–51,41%] | 43,41% | 53,48% |
+| Murica | 529/1.092 | 48,44% [45,49%–51,41%] | 42,86% | 54,03% |
+| F1 | 524/1.092 | 47,99% [45,03%–50,95%] | 45,79% | 50,18% |
+| Mèo Meme | 524/1.092 | 47,99% [45,03%–50,95%] | 48,72% | 47,25% |
+| CS | 521/1.092 | 47,71% [44,76%–50,68%] | 43,77% | 51,65% |
+| Liên Minh | 519/1.092 | 47,53% [44,58%–50,49%] | 45,60% | 49,45% |
+| Bộ Tộc Mixi | 512/1.092 | 46,89% [43,94%–49,85%] | 41,39% | 52,38% |
+| Tổng Tài | 508/1.092 | 46,52% [43,58%–49,49%] | 40,66% | 52,38% |
+| Pokémon | 506/1.092 | 46,34% [43,40%–49,30%] | 43,22% | 49,45% |
+| AI & Công Nghệ | 504/1.092 | 46,15% [43,22%–49,12%] | 44,14% | 48,17% |
+| Hallyu | 501/1.092 | 45,88% [42,94%–48,84%] | 42,67% | 49,08% |
 
 Một worker dừng sau 10 phút khi xử lý nhóm bốn ván JoJo–Project Sekai ở `d625f74`. Khi chạy riêng từng seed, ván `578092164` mất nhiều thời gian ở khâu bot cấp 4 chấm nước đi. Ván kết thúc do hết bài ở lượt **64**, với **656 thao tác**, tối đa **17** trong một lượt. Ba seed còn lại của nhóm kết thúc do LP. Lượt cô lập hoàn tất cả **28/28 ván** của cặp với cùng luật và giới hạn 2.500 thao tác mỗi ván.

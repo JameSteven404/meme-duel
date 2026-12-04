@@ -189,11 +189,16 @@ Quy trình làm việc từ 2026-12-02: **Codex làm phần code chính để ti
   - **Đợt 17–24.** `a1899f3`, `64828c3`, `e8f6565`, `852e811`, `1fa7353`, `4b2fd98`, `109746c`, `70ee2d5`.
   - **Xác minh đợt cuối.** 1.077 test đạt, 2 test skip, typecheck và build Pages đạt. Hoàn tất 2.000/2.000 ván bot công khai và 200/200 ván thử riêng hai hệ ẩn. [Kiểm kê từng hệ và danh sách đầy đủ các đợt](balance/engine-gaps-23-results.md).
 
-- [ ] **24. Cân bằng toàn kho sau khi đủ hiệu ứng (sau task 23; lượt cuối, dùng công cụ và bảng của task 25)** (luồng D; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/` liên quan). Kho đóng băng: chỉ chỉnh số và chữ, không thêm/xoá lá. Làm:
+- [x] **24. Cân bằng toàn kho sau khi đủ hiệu ứng (sau task 23; lượt cuối, dùng công cụ và bảng của task 25)** (luồng D; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/` liên quan). Kho đóng băng: chỉ chỉnh số và chữ, không thêm/xoá lá. Làm:
   1. Mỗi hệ có ít nhất một bộ mẫu chơi được. Cho bot cấp cao đánh vòng tròn giữa mọi bộ mẫu, đủ ván để sai số ±3%. Ghi bảng tỉ lệ thắng theo hệ và theo đi trước/đi sau vào `docs/balance/meta-v2.md`.
   2. Tìm lá và hệ quá mạnh/quá yếu (thắng >58% hay <42%, combo thắng ngay lượt 1, vòng lặp vô hạn, khoá cứng đối thủ). Chỉnh chỉ số, chi phí, giới hạn một lần mỗi lượt, rồi chạy lại tới khi mọi hệ trong khoảng 45–55%.
   3. Đề xuất Danh sách cấm/hạn chế nếu cần, kèm lý do. Ghi mọi thay đổi vào `docs/balance/changelog.md` theo từng lá (trước → sau, vì sao).
   4. `npm test`, typecheck, build Pages xanh; commit và push theo đợt.
+
+  - **Đợt 1–8.** `a6bc2ad`, `8012092`, `0c2893c`, `0632936`, `2e1f96d`, `f9572ab`, `3a69c10`, `c1d372d`.
+  - **Đợt 9–16.** `a194c56`, `587fccc`, `177cf74`, `5038d0b`, `8225768`, `d625f74`, `c244471`, `bcef4f7`.
+  - **Vòng chốt tại `bcef4f7`.** Bot Cao Thủ cấp 4 hoàn tất **21.840/21.840 ván**, 780 cặp, 28 ván mỗi cặp. Cả **40/40 hệ** đạt 45–55%, trải từ Hallyu 45,88% tới Túi Thần Kỳ 54,85%. Sai số Wilson 95% chung tối đa **±2,97 điểm phần trăm**. Đi trước thắng 46,67%, đi sau 53,33%. Có 0 lỗi, 0 ván vượt giới hạn thao tác và 0 ván thắng lượt 1. [Bảng kết quả](balance/meta-v2.md#kết-quả-chốt-task-24) · [Dữ liệu JSON](balance/meta-v2-final.json).
+  - **Xác minh.** Kho và hệ giữ nguyên. Đã sửa ba vòng lặp hồi sinh, giới hạn đòn đánh lặp, chặn khóa cả năm ô quái và sửa lỗi chuyển ô Pendulum. Đề xuất thử giới hạn một bản Đông như kiến. `npm test` có 1.113 test đạt và 2 skip, typecheck và build Pages đạt. [Thay đổi từng lá](balance/changelog.md).
 
 - [ ] **25. Cân bằng kỹ, chạy NGAY trên các lá đã chơi được** (luồng D; người dùng: "tăng tốc lên, cân bằng kỹ"; chỉ đụng `docs/balance/`, `docs/cards/*.md` phần chỉ số và chữ hiệu ứng, `docs/balance/effects-expansion/*.json` phần số, `src/game/decks.ts` bộ mẫu, `scripts/bot/`, `tests/balance/`). Kho đóng băng: không thêm/xoá lá. Task 23 đang nạp thêm lá song song: chỉ sửa SỐ trong file JSON, không đụng định nghĩa đang được 23 sửa; pull --rebase thường xuyên. Làm:
   1. **Công cụ đo:** giải đấu vòng tròn giữa bộ mẫu mọi hệ, chạy song song bằng worker theo số nhân CPU, có seed cố định, lưu kết quả để chạy lại chỉ cặp đã đổi. Đo: tỉ lệ thắng theo hệ, theo cặp đấu, đi trước/đi sau, độ dài ván, và theo từng lá (tỉ lệ được chơi, tỉ lệ thắng khi rút được / khi chơi ra). Mỗi số có khoảng tin cậy 95%; đủ ván để sai số ≤ ±3% theo hệ.
