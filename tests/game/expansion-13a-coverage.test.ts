@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { HIDDEN_SYSTEMS } from '../../src/cards/hidden';
+import { HIDDEN_SYSTEMS, REMOVED } from '../../src/cards/hidden';
 import { validateCard } from '../../src/cards/validate';
 import { CARD_DB, DECKS } from '../../src/game/decks';
 
@@ -11,6 +11,7 @@ const files = import.meta.glob<unknown[]>([
 test('cả 16 bản mở rộng qua validator, lá đang hiện vào đúng kho chơi', () => {
   expect(Object.keys(files)).toHaveLength(16);
   const used = new Set<string>();
+  const removed = new Set(REMOVED.values());
   const hidden: string[] = [];
   for (const cards of Object.values(files)) {
     expect(cards.length).toBeGreaterThan(0);
@@ -20,7 +21,7 @@ test('cả 16 bản mở rộng qua validator, lá đang hiện vào đúng kho 
       const card = result.card;
       expect(used.has(card.id), card.id).toBe(false);
       used.add(card.id);
-      if (card.tags.some(tag => HIDDEN_SYSTEMS.has(tag))) {
+      if (removed.has(card.id) || card.tags.some(tag => HIDDEN_SYSTEMS.has(tag))) {
         hidden.push(card.id);
         expect(CARD_DB[card.id], card.id).toBeUndefined();
       } else {

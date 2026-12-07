@@ -28,6 +28,7 @@ describe('lá loại theo đối soát meme', () => {
       expect(isHidden({ code: '1', id }), code).toBe(true);
     }
     expect(isHidden({ code: '1', id: 'ai-hoi' })).toBe(false);
+    expect(REMOVED.get('RL9')).toBe('nhung-reels-bi-toi-lang-quen-tu-2-thang-truoc');
   });
 
   it('ẩn khỏi kho, bộ sưu tập gacha và nguồn thẻ của mọi pack', () => {

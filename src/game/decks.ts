@@ -36,17 +36,12 @@ const copies = (c: CardDef) => Array<string>(c.limit ?? 3).fill(c.id);
 /** Đổi một vài vị trí trong bộ mẫu để quái chủ lực có thêm đường lên sân. */
 const sampleMainSwaps: Record<string, [from: string, to: string, count?: number][]> = {
   '500bro': [
-    ['phan-tich-demo', 'mot-vien-awp'],
     ['ky-nang-1-tam-su-ky-nang-2-bia-ruou', 'clutch-1-danh-5'],
-    ['flash-mu-mat', 'luu-no-dien-rong'],
     ['studio-500bros', 'caster-giai-ao-lang'],
-    ['buoi-hoc-tieng-anh-loan-lac', 'bomman-nguoi-min'],
-    ['min-up-duong', 'kip-no'],
     ['ninja-defuse', 'tang-2-de-hom-sau'],
   ],
   acn: [
     ['dinh-luat-bao-toan-tui-tien', 'liem', 2],
-    ['ban-se-bi-tra-tan-boi-dong-meme-nay', 'tha-tim-bang-co-bap', 2],
     ['toi-danh-gia-abcxyz-cua-ban-hai-muoi-hai-phim-so-cua-toi-bi-liet', 'anh-cong-nhan'],
     ['nhung-cau-chuyen-duoc-ke-boi-chuot', 'toi-danh-gia-kieu-luong-tam-cua-ban-32'],
     ['tha-tim-bang-co-bap', 'dang-art-len-kenh-cua-tao-xong-tu-ghi-la-tao'],
@@ -64,18 +59,14 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['nguoi-viet-va-tac-pham-phim-bang-ai-cua-anh-ay', 'tha-tim-bang-co-bap'],
     ['man-hinh-xanh-chet-choc', 'liem'],
-    ['bao-ve-ngay-tan-the-ngay-cang-dien-ro', 'nhung-video-ai-nay-dang-tro-nen-mat-kiem-soat'],
-    ['bao-ve-ngay-tan-the-ngay-cang-dien-ro', 'tha-tim-bang-co-bap'],
     ['chiec-xe-nay-se-khong-bay-di-dau-ca', 'liem'],
     ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'liem'],
-    ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ban-tay-sau-ngon'],
     ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'bo-qua-moi-chi-dan-truoc-do'],
     ['ai-so-thi-di-ve', 'da-thu-tat-di-bat-lai-chua'],
     ['toi-choi-minecraft-do-ai-tao-ra', 'vibe-coding'],
     ['man-hinh-xanh-chet-choc', 'la-mot-mo-hinh-ngon-ngu-lon-toi-khong-the'],
     ['robot-gia-lap-vo-la-mot-con-ech-phat-no', 'ai-khong-the-thay-the-nhung-meme-nay'],
     ['dung-nho-chatgpt-cuu-khoi-ca-map', 'da-thu-tat-di-bat-lai-chua'],
-    ['luat-nuoi-con-va-luat-ai-dang-vuot-tam-kiem-soat', 'ta-da-toi'],
   ],
   brainrot: [
     ['bay-cau-prompt', 'cappuccino-assassino'],
@@ -87,7 +78,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['lam-gi-kho-coi-vay-troi', 'com-nuoc-gi-chua-nguoi-dep'],
   ],
   chiikawa: [
-    ['chui-vao-chan', 'nho-co'],
     ['hachiware-om-dan-hat', 'kimera'],
     ['usagi-cuop-do-an', 'liem'],
     ['mat-rung-rung', 'liem'],
@@ -100,8 +90,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   ],
   cs: [
     ['full-buy', 'smurf-o-rank-bac'],
-    ['full-buy', 'tactical-crouch'],
-    ['fire-in-the-hole', 'bot-dung-im-o-spawn'],
   ],
   'dau-do': [
     ['toi-da-dung-het-suc-manh-hong-hoang', 'toi-kho-qua-roi'],
@@ -142,7 +130,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nguoi-choi-genshin-vs-nguoi-choi-hsr', 'ong-noi-welt'],
     ['dung-la-billy-the-kid', 'sparkle-la-goat'],
     ['ellen-joe-muon-tan-ca', 'kuru-kuru-kururin'],
-    ['elysia-tieu-tien-hong', 'kiana-vung-gay-bong-chay'],
     ['nhiem-vu-hang-ngay', 'silver-wolf-hack-game'],
   ],
   jojo: [
@@ -177,7 +164,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nuoc-ngoai-co-ma-ca-rong-viet-nam-co-ma-ca-meo', 'meo-den-di-ngang-duong'],
     ['goi-mai-khong-them-quay-lai', 'meo-bi-quat'],
     ['meo-vn', 'pate-thuong'],
-    ['nhat-ki-meo-moc', 'meo-thinh-kinh'],
     ['trulimero-trulicina', 'meo-xoay-vong-vong'],
     ['happy-happy-happy', 'meo-lac-dau-theo-nhac'],
   ],
@@ -186,7 +172,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['au-mai-got', 'tuong-the-la-kinh-a'],
     ['au-mai-got', 'liem'],
     ['toc-truong-nhay-du', 'liem'],
-    ['refund-top-1-pgi-2018', 'tha-tim-bang-co-bap'],
     ['toc-truong-tu-ti-voi-hinh-anh', 'toc-truong-say-hi'],
   ],
   murica: [
@@ -199,14 +184,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['wake-up-to-reality', 'forgive-me-sasuke-maybe-some-other-time'],
     ['storm-area-51-ho-khong-the-can-tat-ca-chung-ta', 'gaara-cua-lang-cat'],
     ['killer-b-ya-fool', 'rock-lee-thao-ta'],
-    ['tsukuyomi-vo-han', 'sasukeee'],
     ['sadness-and-sorrow', 'narutooo'],
   ],
   ngot: [
-    ['dot', 'thang-ngot'],
     ['thang-ngot-sybau', 'feat'],
-    ['album-3-2019', 'album-ngot-2016'],
-    ['feat', 'album-3-2019'],
   ],
   'one-piece': [
     ['going-merry-ve-voi-bien', 'toi-se-tro-thanh-vua-hai-tac'],
@@ -234,10 +215,7 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['nene-robo', 'shizuku-lac-duong'],
   ],
   'sinh-vien': [
-    ['sinh-vien-nam-cuoi', 'giang-duong'],
     ['giao-vien-bi-chi-trich-vi-cham-0-diem-bai-thi-dung-ai', 'giang-duong'],
-    ['do-an-10-diem', 'thu-khoa'],
-    ['thac-si-chay-bai-bao', 'bao-ve-do-an'],
     ['hoc-den-khi-tan-da', 'di-hoc-ho'],
     ['sinh-vien-nuoi-meo', 'tan-sinh-vien'],
     ['si-tret', 'co-oi-em-om'],
@@ -248,7 +226,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['co-oi-cho-em-chep-kip', 'iq-cang-cuc'],
     ['tach-mon', 'trung-tu'],
     ['kien-thuc-ki-quai-nay-da-duoc-tiep-thu', 'hoc-lai'],
-    ['lop-hoc-tren-tiktok-la-mot-thu-gi-do', 'trung-tu'],
   ],
   toang: [
     ['le-cung-deadline', 'phong-tro-8-met-vuong'],
@@ -274,14 +251,10 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   'trieu-dinh': [
     ['ta-on-hoang-thuong', 'thi-chu-ne-ra', 2],
     ['sao-ke', 'meo-lich-su', 2],
-    ['xoa-ky-uc', 'meo-lich-su'],
-    ['xoa-ky-uc', 'meo-ha', 2],
     ['ke-gia-mao-chui-ong-thong-gio', 'hop-cac-tong', 2],
     ['loi-the-dia-hinh', 'tha-tim-bang-co-bap', 2],
-    ['giai-tru-cam-bai', 'meo-bi-quat', 2],
     ['keo-dan-mat', 'meo-ha'],
     ['keo-dan-mat', 'goi-sen'],
-    ['giai-tru-cam-bai', 'meo-day-ly-khoi-ban'],
     ['hop-cac-tong', 'meo-lac-dau-theo-nhac'],
     ['dinh-chieu-2-dieu-thuyen', 'keo-dan-mat'],
     ['thi-chu-ne-ra', 'hop-cac-tong'],
@@ -295,10 +268,8 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
     ['ho-ten-tho-tho-ten-ho', 'muon-bung-chay'],
     ['ho-ten-tho-tho-ten-ho', 'tha-tim-bang-co-bap'],
     ['toi-ghi-nhan-su-no-luc-cua-em', 'tha-tim-bang-co-bap'],
-    ['crossover-hai-fanpage', 'toi-ghi-nhan-su-no-luc-cua-em'],
     ['noi-lai-xem-nao', 'tha-tim-bang-co-bap'],
     ['en-quen-nao', 'hat-dau-do-hien-lanh-muon-thong-tri-ca-the-gioi'],
-    ['toi-ghi-nhan-su-no-luc-cua-em', 'nhat-ki-meo-moc'],
   ],
   vocaloid: [
     ['binks-sake', 'kagamine-rin'],
@@ -310,8 +281,6 @@ const sampleMainSwaps: Record<string, [from: string, to: string, count?: number]
   vtuber: [
     ['heart-heart-heart', 'wah'],
     ['heart-heart-heart', 'doog'],
-    ['ra-mat-3d', 'a'],
-    ['ra-mat-3d', 'unicorn'],
   ],
   wrapped: [
     ['the-early-adopter', 'the-adventurer'],
@@ -374,7 +343,17 @@ function build(tag: string, variety = false, supportTags: string[] = [], db = CA
   const themed = extraCandidates.filter((id, index) =>
     tag !== 'hoi-ae' || id !== 'dong-nhu-kien' || index === extraCandidates.indexOf(id)).slice(0, 15);
   const extra = useRankFourSupport.has(tag) ? [...themed.slice(0, 12), ...rankFourSupport] : themed;
-  return { main, extra: sampleExtraDecks[tag] ?? extra };
+  const preferred = sampleExtraDecks[tag];
+  if (!preferred) return { main, extra };
+
+  const remaining = preferred.filter(id => db[id]);
+  // Bù ô Extra bị trống bằng quái Extra còn chơi được của hệ.
+  for (const id of themed) {
+    if (remaining.length === preferred.length) break;
+    const copiesInDeck = remaining.filter(cardId => cardId === id).length;
+    if (copiesInDeck < (db[id].limit ?? 3)) remaining.push(id);
+  }
+  return { main, extra: remaining };
 }
 
 export interface SampleDeck { id: string; name: string; tag: string; list: DeckList }
