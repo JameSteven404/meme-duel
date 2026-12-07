@@ -11,7 +11,7 @@ const files = Object.entries(MD).map(([p, md]) => ({ file: p, set: p, md }));
 describe('hệ tạm ẩn', () => {
   it('không còn trong kho bài, gacha và danh sách pack', () => {
     const cat = parseCatalog(files);
-    expect(cat.cards.length).toBeGreaterThan(1000);
+    expect(cat.cards.length).toBeGreaterThan(900);
     expect(cat.cards.filter((c) => HIDDEN_SYSTEMS.has(c.system))).toEqual([]);
     expect(cat.systems.filter((s) => HIDDEN_SYSTEMS.has(s.key))).toEqual([]);
     expect(cat.cards.filter((c) => /^(TT|ACN)\d|^(TT|ACN)-|^CE1-TT/.test(c.code)).map((c) => c.code)).toEqual([]);

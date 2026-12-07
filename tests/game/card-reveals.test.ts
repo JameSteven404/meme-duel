@@ -2,7 +2,7 @@ import cards from '../../docs/balance/effects-expansion/card-reveals.json';
 import { validateCard } from '../../src/cards/validate';
 import { legalActions } from '../../src/engine/legal';
 import { viewFor } from '../../src/engine/view';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, next, pass, passAll, pick } from '../rules/_util';
 

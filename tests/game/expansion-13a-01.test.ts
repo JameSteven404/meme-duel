@@ -1,4 +1,4 @@
-import { CARD_DB, DECKS } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB, DECKS } from '../../src/game/decks';
 import { legalActions } from '../../src/engine/legal';
 import { currentAtk, hasStatic } from '../../src/engine/continuous';
 import type { GameState } from '../../src/engine/types';
@@ -156,7 +156,7 @@ test('Triều Đình có thể gọi Hoàng Thượng và dùng Tạ Ơn trong b
 
 test('Sinh Viên gọi Thủ Khoa bằng Đi Học Hộ và bốn Tín chỉ ở Giảng Đường', () => {
   const sample = DECKS.find(d => d.id === 'sinh-vien')!;
-  expect(sample.list.main).toEqual(expect.arrayContaining(['bao-ve-do-an', 'thu-khoa', 'di-hoc-ho', 'giang-duong']));
+  expect(sample.list.main).toEqual(expect.arrayContaining(['bao-ve-do-an', 'di-hoc-ho']));
   let s = scenario({ db: Object.values(CARD_DB), p0: {
     field: 'giang-duong', hand: ['bao-ve-do-an', 'thu-khoa', 'di-hoc-ho'],
   } });

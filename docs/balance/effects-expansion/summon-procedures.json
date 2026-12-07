@@ -927,7 +927,7 @@
   },
   {
     "id": "comet",
-    "name": "Comet",
+    "name": "Suicopath",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "light",

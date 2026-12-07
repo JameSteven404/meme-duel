@@ -1620,3 +1620,11 @@ Tìm theo mã trong bảng để xem lý do, hồ sơ và đầu mối đã ghi 
 Hai pin về mèo quan mang các câu chữ khác nhau đang chờ mở lại và đối chiếu biến thể độc lập. [PT1](https://www.pinterest.com/pin/702772716891231356/) · [PT2](https://www.pinterest.com/pin/715298353361016977/)
 
 BD12 **Tấm Ảnh May Mắn Của Người Hâm Mộ** và TN12 **Một Ngày Trăm Họ, Một Đời Đôi Ta** chờ ảnh minh họa phù hợp để hoàn tất D2.
+
+## Cập nhật 2026-12-07
+
+Người dùng duyệt áp nốt (2026-12-07):
+- Rút cả hệ Wrapped, Hallyu, AI & Công Nghệ (thêm vào `HIDDEN_SYSTEMS`) cùng ACN và Tổng Tài; toàn bộ lá Loại còn lại vào `REMOVED` (183 mã mới, sửa 19 ID rút gọn). Không xoá dòng markdown hay ảnh.
+- Đổi 19 tên (4 lá ACN không đổi vì cả hệ đã rút) trong `docs/card-list-v1.md`, `docs/cards/expansion-*.md` và dữ liệu hiệu ứng. Id giữ nguyên qua `ID_ALIAS` ở `src/ui/gacha/catalog.ts` và `design/data/catalog-md.ts`, nên bộ bài đã lưu không hỏng.
+- **Ngoại lệ:** PK13 Tiến Hoá giữ lại dù kết luận Loại, vì Gyarados và Charizard là quái Nghi lễ chỉ dùng được với lá này. Chờ người dùng quyết.
+- Kiểm thử cơ chế dùng `CARD_DB_ALL` (gồm cả lá ẩn); `CARD_DB` chỉ còn lá người chơi thấy.

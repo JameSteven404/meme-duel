@@ -4,7 +4,7 @@ import { validateCard } from '../../src/cards/validate';
 import { applyAction } from '../../src/engine/apply';
 import { currentAtk } from '../../src/engine/continuous';
 import { legalActions } from '../../src/engine/legal';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, next, passAll, pick } from '../rules/_util';
 

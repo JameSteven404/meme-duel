@@ -6,7 +6,7 @@ import { currentAtk } from '../../src/engine/continuous';
 import { countersOn } from '../../src/engine/effects/counters';
 import { defOf } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB as CARD_DB_VISIBLE, CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, next, passAll, pick, RULE_CARDS } from '../rules/_util';
 
@@ -174,5 +174,5 @@ test('CE1 Tổng Tài: Thư Ký làm vật tế, tìm quái nhỏ và kích ho�
   expect(s.cards[manager].zone).toBe('mmz');
   expect(s.cards[enemy].zone).toBe('gy');
   expect(s.players[0].hand).toContain(search);
-  expect(CARD_DB[secretary]).toBeUndefined();
+  expect(CARD_DB_VISIBLE[secretary]).toBeUndefined();
 });

@@ -95,7 +95,7 @@ Khác Hội AE (gọi đông, tăng ATK theo số lượng): CKG thắng bằng 
 | **CKG-E2** | CKG But Weezer | Xyz R4 | 2500/2200 | 3 quái 4 sao. Tháo 1 nguyên liệu: phá 1 Phép/Bẫy của đối thủ. Khi lá này có từ 4 nguyên liệu khác tên trở lên: lá này không bị phá bởi hiệu ứng. | Ảnh nhóm chế bìa album: https://www.pinterest.com/pin/984036587336027700/ |
 | **CKG-E3** | Sangtraan Đại Ca | Xyz R4 | 2600/2000 | 3+ quái CKG 4 sao. +300 ATK cho mỗi nguyên liệu. Tháo 2 nguyên liệu: chọn 1 quái của đối thủ có ATK thấp hơn lá này; ATK của quái đó còn một nửa tới hết lượt. | Ảnh Sangtraan "absolute cinema" chế: https://www.pinterest.com/pin/925349054711211824/ |
 | **CKG-E4** | CKG Mất Chất | Xyz R2 | 1000/1000 | 2 quái 2 sao. Tháo 1 nguyên liệu: bốc 1 lá. | https://www.pinterest.com/pin/1079949185702844082/ |
-| **CKG-E5** | Chiến Thắng Bữa Tối Gà | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
+| **CKG-E5** | Winner Winner Chicken Dinner! | Xyz R4 | 2800/1800 | 3+ quái CKG 4 sao. 1 lần/lượt, tháo 1 nguyên liệu: lượt này lá này được tấn công trực tiếp, và các quái khác của bạn không thể tấn công. | Câu "Winner winner chicken dinner" (PUBG, game streamer CKG hay chơi) [KĐ] |
 
 ---
 

@@ -3,24 +3,13 @@ import { CARD_DB, DECKS, metaInputs, playMetaGame } from '../../scripts/bot/meta
 import { duration, fixtureAt, proportion, summarizeMeta } from '../../scripts/bot/meta-stats';
 
 describe('giải đấu cân bằng', () => {
-  it('bộ mẫu Phong Ấn mang đúng sáu mảnh và hai hệ ẩn chỉ xuất hiện khi đo riêng', () => {
+  it('bộ mẫu Phong Ấn mang đúng sáu mảnh và hệ đã rút không còn bộ mẫu', () => {
     const phongAn = DECKS.find(deck => deck.id === 'phong-an')!;
     const pieces = phongAn.list.main.filter(id => CARD_DB[id].tags.includes('phong-an'));
     expect(phongAn.list.main).toHaveLength(40);
     expect(pieces).toHaveLength(6);
     expect(new Set(pieces).size).toBe(6);
-
-    const hidden = ['acn', 'tong-tai'];
-    const privateInputs = metaInputs(true);
-    for (const tag of hidden) {
-      expect(metaInputs().decks.has(tag)).toBe(false);
-      const deck = privateInputs.decks.get(tag)!;
-      const themed = deck.list.main.find(id => privateInputs.cards[id].tags.includes(tag))!;
-      expect(themed).toBeDefined();
-      expect(CARD_DB[themed]).toBeUndefined();
-    }
-    expect(playMetaGame(['acn', 'tong-tai'], fixtureAt(240001, 0), 4, 3, privateInputs))
-      .toMatchObject({ end: 'limit', moves: 3 });
+    for (const id of ['acn', 'tong-tai', 'wrapped', 'hallyu', 'ai-tech']) expect(metaInputs().decks.has(id)).toBe(false);
   });
 
   it('kiểm danh sách thử bằng cùng luật tạo ván và giữ bộ mẫu gốc khi thay bản sao', () => {
@@ -54,7 +43,7 @@ describe('giải đấu cân bằng', () => {
   });
 
   it('ghi được ván theo seed và dừng ở giới hạn nước', () => {
-    const pair: [string, string] = ['ai-hoi', 'wrapped'];
+    const pair: [string, string] = ['ai-hoi', 'pokemon'];
     const normal = playMetaGame(pair, fixtureAt(250001, 0), 3, 3);
     const swapped = playMetaGame(pair, fixtureAt(250001, 2), 3, 3);
     expect(normal).toEqual(playMetaGame(pair, fixtureAt(250001, 0), 3, 3));

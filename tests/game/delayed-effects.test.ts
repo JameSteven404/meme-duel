@@ -3,7 +3,7 @@ import { validateCard } from '../../src/cards/validate';
 import type { CardDef } from '../../src/cards/schema';
 import { legalActions } from '../../src/engine/legal';
 import { moveCard } from '../../src/engine/zones';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, next, passAll, pick, RULE_CARDS } from '../rules/_util';
 

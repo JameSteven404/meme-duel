@@ -4,7 +4,7 @@ import { countersOn } from '../../src/engine/effects/counters';
 import { kindOf } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
 import type { GameState, Phase } from '../../src/engine/types';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, next, passAll, pick, RULE_CARDS } from '../rules/_util';
 

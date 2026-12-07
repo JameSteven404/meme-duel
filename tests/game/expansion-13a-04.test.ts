@@ -1,4 +1,4 @@
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { activate, passAll, pick } from '../rules/_util';
 

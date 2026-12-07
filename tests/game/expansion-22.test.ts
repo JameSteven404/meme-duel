@@ -1,7 +1,7 @@
 import type { CardDef } from '../../src/cards/schema';
 import { currentAtk } from '../../src/engine/continuous';
 import { matches } from '../../src/engine/effects/filter';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick } from '../rules/_util';
 

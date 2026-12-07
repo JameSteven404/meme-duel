@@ -86,7 +86,7 @@
   },
   {
     "id": "meme-nay-se-lam-ban-thung-thung-thung-thung-sahur",
-    "name": "Meme Này Sẽ Làm Bạn Thung Thung Thung Thung Sahur",
+    "name": "Tung Tung Tung Sahur",
     "kind": "monster",
     "monsterType": "effect",
     "level": 1,
@@ -122,7 +122,7 @@
   },
   {
     "id": "toi-ghet-loai-rickroll-moi-nay-tren-tiktok",
-    "name": "Tôi Ghét Loại Rickroll Mới Này Trên TikTok",
+    "name": "Never Gonna Give You Up",
     "kind": "monster",
     "monsterType": "effect",
     "level": 2,
@@ -608,7 +608,7 @@
   },
   {
     "id": "qua-du-reels-cho-ngay-hom-nay",
-    "name": "Quá Đủ Reels Cho Ngày Hôm Nay",
+    "name": "That’s Enough Internet for Today",
     "kind": "spell",
     "subtype": "quickplay",
     "text": "Bỏ hết Giờ Màn Hình trên sân của bạn; cứ mỗi 2 counter bỏ đi, bốc 1 lá (tối đa 3). Lượt này bạn không thể Lướt nữa.",
@@ -961,7 +961,7 @@
   },
   {
     "id": "tiktok-lai-chung-nao-tat-nay",
-    "name": "Tiktok Lại Chứng Nào Tật Nấy…",
+    "name": "Here We Go Again",
     "kind": "spell",
     "subtype": "quickplay",
     "text": "Đặt 1 lá Reels từ mộ của bạn lên đỉnh bộ, rồi Lướt 1.",
@@ -1144,7 +1144,7 @@
   },
   {
     "id": "meme-that-nghiep-danh-cho-nhung-nguoi-that-nghiep",
-    "name": "Meme Thất Nghiệp Dành Cho Những Người Thất Nghiệp",
+    "name": "Job Application Jumpscare",
     "kind": "monster",
     "monsterType": "effect",
     "level": 2,

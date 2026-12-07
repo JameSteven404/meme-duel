@@ -7,7 +7,7 @@ import { HAND_SUMMON } from '../../src/engine/summon';
 import { buildTriggerChain, collectTriggers } from '../../src/engine/triggers';
 import { viewFor } from '../../src/engine/view';
 import { moveCard } from '../../src/engine/zones';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick } from '../rules/_util';
 

@@ -126,7 +126,7 @@
   },
   {
     "id": "tenma-tsukasa-ngoi-sao-tuong-lai",
-    "name": "Tenma Tsukasa, Ngôi Sao Tương Lai!",
+    "name": "I Am a Star!",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "anh-sang",
@@ -331,7 +331,7 @@
   },
   {
     "id": "kanade-khong-ngu",
-    "name": "Kanade Không Ngủ",
+    "name": "Kanade Và Mì Cốc",
     "kind": "monster",
     "monsterType": "effect",
     "attribute": "anh-sang",

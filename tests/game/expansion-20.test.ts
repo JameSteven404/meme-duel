@@ -2,7 +2,7 @@ import { countersOn } from '../../src/engine/effects/counters';
 import { defOf } from '../../src/engine/effects/filter';
 import { legalActions } from '../../src/engine/legal';
 import { viewFor } from '../../src/engine/view';
-import { CARD_DB } from '../../src/game/decks';
+import { CARD_DB_ALL as CARD_DB } from '../../src/game/decks';
 import { scenario, uid } from '../helpers/scenario';
 import { act, activate, passAll, pick, RULE_CARDS } from '../rules/_util';
 

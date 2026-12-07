@@ -27,6 +27,10 @@ for (const c of [...raw, ...Object.values(expansions).flat()] as unknown[]) {
 
 const visible = new Map([...valid].filter(([, card]) => !isHidden(card)));
 
+/** Mọi lá hợp lệ kể cả lá bị ẩn hoặc loại: chỉ để test cơ chế engine và dữ liệu, không dùng cho người chơi. */
+export const CARD_DB_ALL: Record<string, CardDef> = Object.fromEntries([...valid]
+  .filter(([, card]) => supported(card, valid)));
+
 /** Mọi lá dùng được trong bản chơi thử, theo id. Dùng làm `db` cho createMatch. */
 export const CARD_DB: Record<string, CardDef> = Object.fromEntries([...visible]
   .filter(([, card]) => supported(card, visible)));
