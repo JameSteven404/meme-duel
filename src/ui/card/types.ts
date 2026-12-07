@@ -1,3 +1,5 @@
+import type { ArtSettings } from './art-adjustment';
+
 // Dữ liệu tối thiểu để vẽ 1 lá. Trùng tên trường với `CardDef` của engine (src/cards/schema.ts, spec mục 7),
 // cộng thêm vài trường mà engine chưa có (rank, linkRating, linkArrows, pendulumScale, pendulumText, text).
 // shortcut: kiểu đứng riêng vì nhánh này chưa có src/cards/schema.ts; khi gộp, đổi thành `CardDef & {...}` hoặc import trực tiếp.
@@ -73,4 +75,6 @@ export interface RenderOpts extends CardState {
   mode?: CardMode;
   /** sm = trên sân, md = tay bài / kho bài, lg = xem chi tiết (tên cũ của `mode`, vẫn dùng được). */
   size?: CardSize;
+  /** Xem trước một bản đang chỉnh. null dùng cách hiển thị mặc định của lá. */
+  artAdjustment?: Readonly<ArtSettings> | null;
 }

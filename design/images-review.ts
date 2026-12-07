@@ -1,12 +1,12 @@
 import { h, mountNav } from './shared';
 import { CARDS, IMAGES, CROPS, loadContext, loadReview, searchKey } from './images-review.data';
 import type { Candidate, Crop, Entry, Hint } from './images-review.data';
+import { ArtDrafts, type ArtDraft } from './images-review.art-drafts';
+import { createArtEditor } from './images-review.editor';
+import { reviewExport, type Decision, type Draft } from './images-review.export';
+import { artAdjustmentFor } from '../src/ui/card/art-media';
 
 type Status = 'pending' | 'official' | 'chosen' | 'missing';
-type Draft = { file: string; crop: Crop };
-type Approval = Draft & { kind: 'approve'; replaceIfSha256?: string };
-type Rejection = { kind: 'reject'; files: string[] };
-type Decision = (Approval | Rejection) & { exported?: true };
 
 const STATUS: Record<Status, string> = {
   pending: 'Cần duyệt', official: 'Đã gắn chính thức', chosen: 'Đã chọn trong máy này',
@@ -39,6 +39,10 @@ const decisions = stored<Decision>(KEY);
 // v2 chỉ lưu số thứ tự. Ứng viên mới có thể đã chèn lên đầu kể từ khi chọn.
 const legacy = stored<{ status: string }>('meme-duel.images-review.v2');
 const drafts = new Map<string, Draft>();
+const artDrafts = new ArtDrafts({
+  getItem: (key) => localStorage.getItem(key),
+  setItem: (key, value) => localStorage.setItem(key, value),
+});
 const grid = $('grid'), stats = $('stats'), empty = $('empty'), sentinel = $('sentinel');
 const fGroup = $<HTMLSelectElement>('f-group'), fStatus = $<HTMLSelectElement>('f-status'), fQ = $<HTMLInputElement>('f-q');
 const replaceMode = $<HTMLInputElement>('replace-mode');
@@ -47,12 +51,16 @@ const dialog = $<HTMLDialogElement>('review'), title = $('review-title');
 const strip = $('candidate-strip'), media = $('review-media');
 const selectCrop = $<HTMLSelectElement>('crop'), showRejected = $<HTMLInputElement>('show-rejected');
 const showOriginal = button('show-original'), approve = button('approve'), reject = button('reject'), undo = button('undo-choice');
+const editOfficial = button('edit-official-art'), editCandidate = button('edit-candidate-art');
+const artEditor = createArtEditor();
 
 let shown: Entry[] = [], drawn = 0;
 let queue: Entry[] = [], index = 0;
 let galleryChanged = false, original = false, exporting = false, approving = false;
 let focusOrigin: HTMLElement | null = null;
 let context: Awaited<ReturnType<typeof loadContext>> | undefined;
+let artRequest = 0;
+let artOrigin = editOfficial;
 
 function announce(text: string): void {
   $('notice').textContent = text;
@@ -237,6 +245,13 @@ function exportable() {
   });
 }
 
+function exportableArt() {
+  return entries.flatMap<{ e: Entry; draft: ArtDraft }>((e) => {
+    const draft = artDrafts.get(e.id);
+    return e.official && draft?.imageSha256 && !draft.exported ? [{ e, draft }] : [];
+  });
+}
+
 function updateStats(): void {
   $('progress-scope').hidden = !fGroup.value;
   $('group-name').textContent = !fGroup.value ? 'Mọi hệ' : fGroup.value.split(':').slice(1).join(':') || 'Chưa ghi hệ';
@@ -247,7 +262,7 @@ function updateStats(): void {
   const ready = bulkChoices().length;
   bulk.disabled = !ready;
   bulk.textContent = 'Duyệt hết gợi ý độ tin cậy cao' + (ready ? ' (' + ready + ')' : '');
-  const changes = exportable().length;
+  const changes = exportable().length + exportableArt().length;
   exportButton.disabled = !changes || exporting;
   $('export-count').textContent = String(changes);
 }
@@ -263,14 +278,15 @@ fQ.oninput = () => {
   searchTimer = window.setTimeout(renderGrid, 100);
 };
 
-replaceMode.onchange = () => {
+function syncReplaceMode(): void {
   fStatus.disabled = replaceMode.checked;
   const value = fStatus.value;
   fStatus.querySelector('option[value="official"]')?.remove();
   if (replaceMode.checked) fStatus.append(new Option(STATUS.official, 'official', false, true));
   else fStatus.value = value === 'official' ? 'pending' : value;
   renderGrid();
-};
+}
+replaceMode.onchange = syncReplaceMode;
 
 function openReview(e: Entry, origin: HTMLElement): void {
   queue = shown.slice();
@@ -291,16 +307,20 @@ function photo(src: string, label: string, crop: Crop): string {
 function showMedia(e: Entry): void {
   const visible = visibleCandidates(e, showRejected.checked), pick = pickFor(e, visible);
   const n = visible.findIndex((c) => c.file === pick?.file);
+  const custom = !!(pick && artDrafts.get(e.id, pick.file)?.adjustment);
   const hint = hintFor(e);
   media.classList.toggle('media--comparison', e.official);
   media.innerHTML = (e.official ? photo(officialUrl(e), 'Ảnh chính thức hiện tại', 'contain') : '') +
     photo(pick ? imageUrl(pick.file) : '', pick ? 'Ảnh ' + (n + 1) + ' · ' + (original ? 'Ảnh gốc' : CROPS[pick.crop]) : 'Ứng viên', original ? 'contain' : pick?.crop ?? 'center');
   selectCrop.value = pick?.crop ?? 'center';
-  selectCrop.disabled = !pick;
+  selectCrop.disabled = !pick || custom;
   showOriginal.disabled = !pick;
   showOriginal.setAttribute('aria-pressed', String(original));
   showOriginal.textContent = original ? 'Xem cắt vuông' : 'Xem ảnh gốc';
   $('rejected-toggle').hidden = !e.candidates.some((c) => rejectedImage(e, c));
+  editOfficial.hidden = !e.official;
+  editCandidate.hidden = !pick;
+  editCandidate.textContent = custom ? 'Xem lại căn ảnh ứng viên' : 'Căn ảnh ứng viên';
 
   const previousScroll = strip.scrollLeft;
   strip.replaceChildren(...visible.map((c, i) => {
@@ -353,6 +373,7 @@ function showSource(e: Entry, c?: Candidate): void {
 }
 
 function selectCandidate(c: Candidate): void {
+  closeArt();
   const e = queue[index];
   const current = pickFor(e, visibleCandidates(e, showRejected.checked));
   const hint = hintFor(e);
@@ -362,6 +383,7 @@ function selectCandidate(c: Candidate): void {
 }
 
 function showCard(): void {
+  closeArt();
   const e = queue[index];
   original = false;
   showRejected.checked = false;
@@ -402,6 +424,57 @@ function showCard(): void {
     }
   });
 }
+
+function closeArt(restoreFocus = false): void {
+  artRequest++;
+  if (!artEditor.active) return;
+  artEditor.close();
+  if (restoreFocus && dialog.open) {
+    showMedia(queue[index]);
+    artOrigin.focus();
+  }
+}
+
+async function openArt(official: boolean): Promise<void> {
+  const request = ++artRequest;
+  const e = queue[index];
+  const pick = official ? undefined : pickFor(e, visibleCandidates(e, showRejected.checked));
+  const src = official ? officialUrl(e) : pick && imageUrl(pick.file);
+  if (!src) return;
+  $('review-error').hidden = true;
+  const [data, imageSha256] = await Promise.all([
+    context ?? loadContext(e),
+    official ? currentSha(e).catch(() => undefined) : undefined,
+  ]);
+  if (request !== artRequest || !dialog.open || queue[index] !== e) return;
+  if (pick && pickFor(e, visibleCandidates(e, showRejected.checked))?.file !== pick.file) return;
+  if (!data.card || (official && !imageSha256)) {
+    $('review-error').textContent = data.card ? 'Chưa xác nhận được ảnh chính thức. Hãy thử lại.' : 'Chưa đọc được dữ liệu khung của lá này.';
+    $('review-error').hidden = false;
+    return;
+  }
+  const draft = artDrafts.get(e.id, pick?.file);
+  artOrigin = official ? editOfficial : editCandidate;
+  artEditor.open({
+    card: { ...data.card, id: e.id, image: src, imageSources: undefined },
+    initial: draft && draft.imageSha256 === imageSha256 ? draft.adjustment : official ? artAdjustmentFor(e.id) ?? null : null,
+    title: official ? 'Căn ảnh chính thức' : 'Căn ảnh ứng viên',
+    onChange: (art) => {
+      const saved = artDrafts.set(e.id, pick?.file, { adjustment: art ? { ...art, id: e.id } : null, imageSha256 });
+      if (!saved) return 'Trình duyệt chưa lưu được bản nháp. Hãy xuất kết quả trước khi đóng trang.';
+      return official ? 'Đã lưu nháp trên máy này.' : 'Đã lưu nháp. Duyệt ứng viên để đưa bản căn ảnh vào lượt xuất.';
+    },
+  });
+}
+
+editOfficial.onclick = () => { void openArt(true); };
+editCandidate.onclick = () => { void openArt(false); };
+button('art-close').onclick = () => closeArt(true);
+dialog.addEventListener('cancel', (event) => {
+  if (!artEditor.active) return;
+  event.preventDefault();
+  closeArt(true);
+});
 
 function step(delta: number, closeAtEnd = false): void {
   const next = index + delta;
@@ -478,7 +551,9 @@ button('previous').onclick = () => step(-1);
 button('next').onclick = () => step(1);
 button('skip').onclick = () => step(1, true);
 dialog.onclose = () => {
+  closeArt();
   if (galleryChanged) renderGrid();
+  else updateStats();
   // Hộp thoại tự trả focus. Giữ nguyên nếu người dùng đã chuyển sang một điều khiển khác.
   const active = document.activeElement;
   if (active && active !== document.body && !dialog.contains(active)) return;
@@ -488,6 +563,7 @@ dialog.onclose = () => {
 };
 dialog.onkeydown = (event) => {
   const target = event.target as HTMLElement;
+  if (artEditor.keydown(event)) return;
   if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || target.closest('input:not([type="checkbox"]), select, textarea, [contenteditable]')) return;
   const key = event.key.toLowerCase();
   if (key === 'enter' && target.closest('button, a')) return;
@@ -521,25 +597,31 @@ exportButton.onclick = async () => {
   updateStats();
   try {
     const pending = exportable();
-    const verified = await Promise.all(pending.map(async (item) => {
-      if (item.saved.kind !== 'approve' || !item.saved.replaceIfSha256) return item;
-      return await currentSha(item.e).catch(() => '') === item.saved.replaceIfSha256 ? item : null;
-    }));
+    const pendingArt = exportableArt();
+    const hashes = new Map<string, Promise<string>>();
+    function hash(e: Entry): Promise<string> {
+      if (!hashes.has(e.id)) hashes.set(e.id, currentSha(e).catch(() => ''));
+      return hashes.get(e.id)!;
+    }
+    const [verified, verifiedArt] = await Promise.all([
+      Promise.all(pending.map(async (item) => {
+        if (item.saved.kind !== 'approve' || !item.saved.replaceIfSha256) return item;
+        return await hash(item.e) === item.saved.replaceIfSha256 ? item : null;
+      })),
+      Promise.all(pendingArt.map(async (item) => await hash(item.e) === item.draft.imageSha256 ? item : null)),
+    ]);
     const batch = verified.flatMap((item) => item && decisions.get(item.e.id) === item.saved ? [item] : []);
-    const skipped = pending.length - batch.length;
-    if (!batch.length) {
-      announce('Hãy mở lại lựa chọn đổi ảnh để xác nhận ảnh chính thức hiện tại.');
+    const artBatch = verifiedArt.flatMap((item) =>
+      item && JSON.stringify(artDrafts.get(item.e.id)) === JSON.stringify(item.draft) ? [item] : []);
+    const count = batch.length + artBatch.length;
+    const skipped = pending.length + pendingArt.length - count;
+    if (!count) {
+      announce('Hãy mở lại lá để xác nhận ảnh chính thức hiện tại, rồi xuất lại.');
       return;
     }
-    const approved = [], rejected = [];
-    for (const { e, saved } of batch) {
-      if (saved.kind === 'approve') {
-        const { file, crop, replaceIfSha256 } = saved;
-        approved.push({ id: e.id, code: e.code, name: e.name, file, crop, replaceIfSha256 });
-      } else rejected.push({ id: e.id, files: saved.files.filter((file) => !e.rejected.includes(file)) });
-    }
     const exportedAt = new Date().toISOString();
-    const data = new Blob([JSON.stringify({ exportedAt, approved, rejected }, null, 2)], { type: 'application/json' });
+    const payload = reviewExport(batch, artBatch, artDrafts, exportedAt);
+    const data = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(data);
     const link = document.createElement('a');
     link.href = url;
@@ -548,7 +630,9 @@ exportButton.onclick = async () => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     for (const { e, saved } of batch) decisions.set(e.id, { ...saved, exported: true });
-    announce('Đã xuất ' + batch.length + ' quyết định mới.' + (skipped ? ' Có ' + skipped + ' lựa chọn đổi ảnh cần xác nhận lại.' : ''));
+    for (const { e, draft } of artBatch) artDrafts.set(e.id, undefined, { ...draft, exported: true });
+    announce('Đã xuất ' + batch.length + ' quyết định duyệt và ' + artBatch.length + ' lượt căn ảnh chính thức.' +
+      (skipped ? ' Có ' + skipped + ' kết quả cần xác nhận lại ảnh chính thức.' : ''));
     save();
   } finally {
     exporting = false;
@@ -556,4 +640,16 @@ exportButton.onclick = async () => {
   }
 };
 
-renderGrid();
+const requestedId = new URLSearchParams(location.search).get('card');
+const requested = requestedId && entries.find((e) => e.id === requestedId);
+if (requested) {
+  fQ.value = requested.id;
+  fStatus.value = 'all';
+  replaceMode.checked = requested.official;
+  syncReplaceMode();
+  openReview(requested, start);
+  void openArt(requested.official);
+} else {
+  renderGrid();
+  if (requestedId) announce('Không còn lá này trong danh sách duyệt ảnh.');
+}

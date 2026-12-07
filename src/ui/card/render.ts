@@ -4,6 +4,8 @@ import type { CardView, RenderOpts } from './types';
 import { ATTRIBUTES, MONSTER_TYPES, SPELL_SUB, TAGS, TRAP_SUB, frameOf } from './labels';
 import { scheduleCardFit } from './fit';
 import { ARROWS } from './spec';
+import { artAdjustmentFor, artLayers, artViewportAttrs } from './art-media';
+import type { ArtSettings } from './art-adjustment';
 
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
@@ -51,25 +53,30 @@ function typeUnderName(c: CardView): string {
     + '<i class="mc-star" aria-hidden="true"></i>'.repeat(count) + '</div>';
 }
 
-function illustration(c: CardView): string {
+function illustration(c: CardView, art?: Readonly<ArtSettings> | null): string {
   const original = (c.meme ?? '').replace(/\(?https?:\/\/\S+\)?/gu, '').replace(/[\s:–—-]+$/u, '').trim();
   const meme = /^\s*[—–-]/u.test(original) || !/\p{L}/u.test(original) ? c.name : original.replace(/^["“]+|["”]+$/gu, '');
   const ph = '<div class="mc-ph"><b>' + esc(meme) + '</b><small>' + (c.image ? 'Đang tải ảnh' : 'Chưa có ảnh') + '</small></div>';
   const variants = c.imageSources?.filter(({ src, width, height }) =>
     src && Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0);
   const first = variants?.[0];
-  const responsive = first && variants?.length
+  const responsive = !art && first && variants?.length
     ? ' srcset="' + esc(variants.map(({ src, width }) => src.replace(/\s/g, '%20') + ' ' + width + 'w').join(', '))
       + '" sizes="auto, 300px" style="--source-ratio:' + first.width / first.height + '"'
     : '';
+  // Khi zoom, kích thước ảnh sau transform có thể lớn hơn kích thước tính bởi sizes=auto.
+  const largest = art ? variants?.reduce((a, b) => a.width > b.width ? a : b, first!) : undefined;
   const img = c.image
-    ? '<img src="' + esc(c.image) + '"' + responsive + ' alt="" loading="lazy" decoding="async" draggable="false">'
+    ? '<img src="' + esc(largest?.src ?? c.image) + '"' + responsive + ' alt="" loading="lazy" decoding="async" draggable="false">'
     : '';
   const arrows = c.monsterType === 'link' ? Object.keys(ARROWS).map((pos) =>
     '<i class="mc-arr' + (c.linkArrows?.some((arrow) => arrow === pos) ? ' is-on' : '')
       + '" data-pos="' + pos + '" aria-hidden="true"></i>').join('') : '';
+  const media = art && img
+    ? '<div class="mc-art-media art-adjust-viewport" ' + artViewportAttrs(art) + '>' + ph + artLayers(img)
+    : '<div class="mc-art-media">' + ph + img;
   return '<div class="mc-art-frame" aria-hidden="true"></div><div class="mc-art" style="--sys:' + accentColor(c)
-    + '"><div class="mc-art-media">' + ph + img + '</div></div>' + arrows;
+    + '">' + media + '</div></div>' + arrows;
 }
 
 function pendulum(c: CardView): string {
@@ -162,16 +169,23 @@ export function renderCard(c: CardView, o: RenderOpts = {}): HTMLElement {
   if (c.pendulum) cls.push('mc--pend');
   if (size === 'sm') el.title = c.name;
   el.className = cls.join(' ');
+  const art = o.artAdjustment === undefined ? artAdjustmentFor(c.id) : o.artAdjustment;
   el.innerHTML = '<div class="mc-face"><div class="mc-name"><span title="' + esc(c.name) + '">' + esc(c.name) + '</span></div>'
-    + attribute(c) + typeUnderName(c) + illustration(c) + (c.pendulum ? pendulum(c) : '')
+    + attribute(c) + typeUnderName(c) + illustration(c, art) + (c.pendulum ? pendulum(c) : '')
     + rules(c, o) + fieldReadout(c, o) + cardNumber(c) + '</div>'
     + (o.negated ? '<span class="mc-negated">Vô hiệu</span>' : '') + badges(o);
 
-  const img = c.image ? el.querySelector('img') : null;
-  if (img?.complete && img.naturalWidth) img.parentElement?.classList.add('is-loaded');
-  img?.addEventListener('load', () => img.parentElement?.classList.add('is-loaded'), { once: true });
+  const img = c.image ? el.querySelector<HTMLImageElement>(art ? '.art-adjust-transform > img' : 'img') : null;
+  const media = img?.closest<HTMLElement>('.mc-art-media');
+  function showArt() {
+    if (!img || !media) return;
+    if (art) media.style.setProperty('--art-source-ratio', String(img.naturalWidth / img.naturalHeight));
+    media.classList.add('is-loaded');
+  }
+  if (img?.complete && img.naturalWidth) showArt();
+  img?.addEventListener('load', showArt, { once: true });
   img?.addEventListener('error', () => {
-    const message = img.parentElement?.querySelector('small');
+    const message = media?.querySelector('small');
     if (message) message.textContent = 'Ảnh không tải được';
     img.remove();
   }, { once: true });

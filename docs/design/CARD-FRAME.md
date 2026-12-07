@@ -53,6 +53,18 @@ Khung Link dùng tám hộp. Dấu đang hoạt động lấy đúng từ dữ l
 
 Trên sân, ba vùng chính là ảnh **(3; 3; 56; 56)**, thuộc tính **(42; 3; 56; 17)** và dải chỉ số **(3; 58; 56; 83)**. Ở bề rộng **64 px** các hộp lần lượt là **(3,25; 3,25; 60,75; 60,75)**, **(45,56; 3,25; 60,75; 18,44)** và **(3,25; 62,92; 60,75; 90,03)**. Pendulum thêm Scale ở góc dưới trái của ảnh. Lá thế thủ xoay **−90°**, với số counter và nguyên liệu đọc theo hướng người xem.
 
+## Căn chỉnh ảnh
+
+Mở **Căn chỉnh ảnh** trong chi tiết một lá tại **Kho bài**, hoặc chọn **Căn ảnh chính thức** hay **Căn ảnh ứng viên** trong **Duyệt từng lá**. Kéo ảnh để dịch, lăn chuột hoặc chụm hai ngón trong khung để zoom. Tay cầm phía trên dùng để xoay. Các nút, ô số và đường căn nằm dưới khung. Khi focus ở khung, mũi tên dịch 1 CSS px và Shift + mũi tên dịch 10 CSS px. Dùng Ctrl+Z để hoàn tác, Ctrl+Shift+Z để làm lại, và Esc để quay về so sánh. Với bàn phím Mac, Command thay cho Ctrl.
+
+Khung chỉnh có cùng tỉ lệ lòng ảnh chi tiết và hiển thị phần bị cắt ở vùng tối bên ngoài. Nếu hình chữ nhật ảnh để hở góc, có thể dùng nền màu trơn hoặc nền ảnh làm mờ. Zoom giới hạn từ 25% đến 800%, góc từ −180° đến 180°. Cảnh báo đo bốn góc theo biên hình chữ nhật của tệp. Các điểm trong suốt vẫn hiển thị nền. Lịch sử thao tác kéo dài trong mỗi lần mở trình chỉnh, còn nháp lưu qua lần tải lại trang.
+
+Mỗi lá trong `public/cards/art-adjust.json` có một bản ghi `{ id, scale, x, y, rotate, fit, background }`. `x` và `y` dịch từ tâm theo phần của bề rộng và chiều cao lòng ảnh. `scale` nhân với kích thước cơ sở của `cover` hoặc `contain`. Khoảng dịch, zoom và góc được áp riêng cho lớp ảnh để lá vẫn nghiêng và xoay theo bố cục hiện có. Pendulum trên sân có ô vuông, nên cùng thông số có thể cắt khác phần mép so với ô chữ nhật ở khung chi tiết.
+
+Chỉnh xong, chọn **Xuất kết quả** tại danh sách duyệt ảnh. Với ứng viên, duyệt ảnh trước khi xuất. Chạy `node scripts/images/apply-approved.mjs approved-1.json approved-2.json` rồi build lại Pages để `renderCard` dùng dữ liệu mới. **Đặt lại** và xuất một đợt mới sẽ trả lá về mặc định. [Cách áp nhiều đợt](../../scripts/images/README.md)
+
+Bài chạy Edge dùng sáu lá Thường, Hiệu ứng, Pendulum, Link, Phép, Bẫy ở 1440 px (chuột) và 390 px (giả lập cảm ứng DPR 2). Chạy `node tests/review/art-adjustment.edge.mjs <URL Pages local có dấu / cuối> <thư mục ảnh>` trên bản mới. Thêm `--before` khi chạy với bản trước để lấy ảnh đối chiếu. [Bài kiểm Edge](../../tests/review/art-adjustment.edge.mjs)
+
 ## Đối chiếu trước và sau
 
 Ảnh lấy từ Edge. Mỗi cặp nhóm dùng cùng lá mẫu, cùng cỡ và ảnh meme. Mẫu Pendulum ghép thêm được dán nhãn **Lá mẫu**. Bộ mẫu gồm Pendulum Thường, Hiệu ứng, Nghi lễ, Dung hợp, Synchro, Xyz và hai dạng Tuner. Danh sách Phép có sáu loại chuẩn và Phép Dung hợp của Meme Duel.

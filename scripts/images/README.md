@@ -17,6 +17,8 @@ node --test scripts/images/apply-approved.test.mjs
 
 Script cần `ffmpeg` trong `PATH`. Truyền các đợt theo thứ tự xuất. Nếu lá đã có ảnh chính thức, chỉ quyết định thay thế có SHA-256 khớp mới ghi được. Một lượt loại mới liệt kê đúng tên file đã xem để các ứng viên thêm sau vẫn xuất hiện. File cũ có `rejected: [id, ...]` vẫn dùng được và lấy danh sách ứng viên từ manifest hiện tại. `--clean` dọn các ứng viên của những lá vừa gắn sau khi xử lý tất cả các đợt.
 
+Kết quả **Căn ảnh chính thức** cũng xuất trong file này. Khi đợt chỉ có bản căn ảnh chính thức, script chỉ cập nhật `public/cards/art-adjust.json` và có thể chạy với `ffmpeg` vắng mặt. Script kiểm SHA-256 của ảnh đang gắn, cập nhật đúng mã lá và dùng `Đặt lại` để gỡ bản ghi. Ứng viên đã căn tự do đi kèm quyết định duyệt của chính ảnh đó. Script chép nguyên tệp WebP ứng viên và ghi bản căn vào JSON trong cùng lượt. Ảnh chỉ dùng kiểu cắt cố định vẫn đi qua quy trình cũ. Khi thay ảnh, thông số gắn với ảnh trước được gỡ.
+
 `review-hints.json` lưu theo id lá. Mỗi dòng gợi ý có `file`, `confidence` (`high`, `medium` hoặc `low`), `reason` và `crop` nếu cần. Khi rà, xem ảnh gốc và bản cắt giữa, đối chiếu dòng meme trong tài liệu bài, rồi so pHash với ảnh của các lá khác. Trang bỏ qua gợi ý nếu file đã biến mất hoặc bị loại.
 
 ## Phiên mở rộng tự thêm ứng viên

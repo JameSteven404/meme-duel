@@ -51,4 +51,10 @@ export const FIELD = {
   rim: 0.8,
 } as const;
 
+/** Lòng ảnh của khung chi tiết, kể cả khi Phép/Bẫy và Link dùng cùng ô vuông với quái. */
+export function detailArtRatio(pendulum = false): number {
+  const [left, top, right, bottom] = pendulum ? SPEC.pendArt : SPEC.art;
+  return (right - left) / (bottom - top);
+}
+
 export const EFF_STEPS = [1.83, 1.71, 1.59, 1.47, 1.38, 1.28] as const;

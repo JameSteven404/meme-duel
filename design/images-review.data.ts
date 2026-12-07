@@ -134,6 +134,7 @@ export async function loadContext(e: Entry) {
     if (matches.length === 1) [card] = matches;
   }
   return {
+    card: card ?? source?.view,
     meme: card?.meme ?? source?.meme,
     origin: source?.origin,
     text: [card?.pendulumText ?? source?.view?.pendulumText, card?.text ?? card?.flavor ?? source?.view?.text ?? source?.view?.flavor]

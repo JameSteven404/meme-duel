@@ -42,6 +42,8 @@
 .mc--lg { --w: var(--card-lg, calc(var(--md-space-64) * 4.6875)); }
 .mc--def { transform: rotate(-90deg); }
 
+.cat-detail .d-actions:has(.mc-catalog-art-link:not([hidden])) { flex-wrap: wrap; gap: var(--md-space-8); }
+
 .mc--normal { --frame: var(--md-color-card-frame-frame-2); --frame2: var(--md-color-card-frame-frame2-2); --edge: var(--md-color-card-frame-edge-2); }
 .mc--effect { --frame: var(--md-color-card-frame-frame); --frame2: var(--md-color-card-frame-frame2); --edge: var(--md-color-card-frame-edge); }
 .mc--fusion { --frame: var(--md-color-card-frame-frame-3); --frame2: var(--md-color-card-frame-frame2-3); --edge: var(--md-color-card-frame-edge-3); --box: var(--md-color-card-frame-box-2); --box2: var(--md-color-card-frame-box2-2); }
@@ -208,7 +210,7 @@
   inset: 0;
   overflow: clip;
 }
-.mc-art img {
+.mc-art-media > img {
   --paint-width: max(100%, calc(var(--art-height) * var(--source-ratio, 0)));
   position: absolute;
   top: 0;
@@ -220,6 +222,7 @@
   display: block;
 }
 .mc-art-media.is-loaded .mc-ph { visibility: hidden; }
+.mc-art-media.art-adjust-viewport:not(.is-loaded) > :not(.mc-ph) { visibility: hidden; }
 .mc-ph {
   position: absolute;
   inset: 0;

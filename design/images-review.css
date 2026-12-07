@@ -1,4 +1,5 @@
 @import './base.css';
+@import './images-review.art.css';
 
 :root {
   --review-bg: var(--md-color-page);

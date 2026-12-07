@@ -11,7 +11,7 @@
     <header class="page-heading">
       <div>
         <h1>Duyệt ảnh lá bài</h1>
-        <p>Chọn ảnh, kiểm tra phần cắt vuông rồi xuất các quyết định thành từng đợt.</p>
+        <p>Chọn ảnh, căn ảnh trong khung lá rồi xuất kết quả theo từng đợt.</p>
       </div>
       <button class="btn btn--primary" id="start-review" disabled>Duyệt từng lá <span aria-hidden="true">→</span></button>
     </header>
@@ -73,15 +73,77 @@
             <h2 id="review-title" tabindex="-1"></h2>
           </header>
           <section class="review-photos" aria-label="Ảnh lá bài">
-            <div class="media" id="review-media"></div>
-            <div class="media-controls">
-              <label for="crop">Cắt ảnh <select id="crop"></select></label>
-              <button class="btn btn--ghost btn--sm" id="show-original" aria-pressed="false">Xem ảnh gốc</button>
-              <label class="check" id="rejected-toggle" hidden><input id="show-rejected" type="checkbox"> Hiện ảnh đã loại</label>
+            <div id="image-comparison">
+              <div class="media" id="review-media"></div>
+              <div class="media-controls">
+                <label for="crop">Cắt ảnh <select id="crop"></select></label>
+                <button class="btn btn--ghost btn--sm" id="show-original" aria-pressed="false">Xem ảnh gốc</button>
+                <label class="check" id="rejected-toggle" hidden><input id="show-rejected" type="checkbox"> Hiện ảnh đã loại</label>
+                <button class="btn" id="edit-official-art" aria-controls="art-editor" hidden>Căn ảnh chính thức</button>
+                <button class="btn" id="edit-candidate-art" aria-controls="art-editor" hidden>Căn ảnh ứng viên</button>
+              </div>
+              <div class="candidate-strip" id="candidate-strip" aria-label="Các ảnh ứng viên"></div>
             </div>
-            <div class="candidate-strip" id="candidate-strip" aria-label="Các ảnh ứng viên"></div>
+            <section class="art-editor" id="art-editor" aria-labelledby="art-title" hidden>
+              <header class="art-line">
+                <h3 id="art-title"></h3>
+                <button type="button" class="btn btn--ghost" id="art-close">So sánh ảnh</button>
+              </header>
+              <div class="art-work" id="art-work">
+                <button type="button" class="btn art-handle" id="art-handle" aria-label="Tay cầm xoay ảnh" title="Kéo để xoay ảnh">↻</button>
+                <div class="art-frame" id="art-frame" role="group" tabindex="0" aria-label="Khung kéo ảnh" aria-describedby="art-help">
+                  <div class="art-adjust-viewport art-faded" id="art-faded" aria-hidden="true"></div>
+                  <div class="art-adjust-viewport art-crop" id="art-crop" aria-hidden="true"></div>
+                  <div class="art-guides" id="art-guides" aria-hidden="true"></div>
+                </div>
+              </div>
+              <p class="art-help" id="art-help">Kéo ảnh để dịch. Dùng con lăn hoặc chụm hai ngón để zoom. Khi focus ở khung, phím mũi tên dịch 1 px, thêm Shift để dịch 10 px.</p>
+              <p class="art-gaps" id="art-gaps" role="status" hidden>Ảnh hở khung. Chọn nền bên dưới hoặc chỉnh lại ảnh.</p>
+              <fieldset id="art-tools" class="art-tools" aria-label="Thông số căn ảnh">
+                <div class="art-line">
+                  <label for="art-zoom">Zoom (%)</label>
+                  <div class="art-line" role="group" aria-label="Độ phóng ảnh">
+                    <button type="button" class="btn" data-art-zoom="out" aria-label="Thu nhỏ ảnh">−</button>
+                    <input id="art-zoom" type="number" inputmode="decimal" step="any">
+                    <button type="button" class="btn" data-art-zoom="in" aria-label="Phóng to ảnh">+</button>
+                  </div>
+                </div>
+                <div class="art-line">
+                  <label for="art-angle">Góc xoay (°)</label>
+                  <div class="art-line" role="group" aria-label="Góc xoay ảnh">
+                    <button type="button" class="btn" data-art-angle="-15" aria-label="Xoay trái 15 độ">−15°</button>
+                    <button type="button" class="btn" data-art-angle="-1" aria-label="Xoay trái 1 độ">−1°</button>
+                    <input id="art-angle" type="number" inputmode="decimal" min="-180" max="180" step="any">
+                    <button type="button" class="btn" data-art-angle="1" aria-label="Xoay phải 1 độ">+1°</button>
+                    <button type="button" class="btn" data-art-angle="15" aria-label="Xoay phải 15 độ">+15°</button>
+                  </div>
+                </div>
+                <div class="art-line">
+                  <label>Khớp ảnh
+                    <select id="art-fit"><option value="cover">Phủ khung</option><option value="contain">Vừa khung</option></select>
+                  </label>
+                  <label>Nền
+                    <select id="art-background"><option value="solid">Màu trơn</option><option value="blur">Ảnh làm mờ</option></select>
+                  </label>
+                </div>
+                <div class="art-line" role="group" aria-label="Đường căn">
+                  <button type="button" class="btn btn--ghost" id="art-grid" aria-pressed="false">Lưới</button>
+                  <button type="button" class="btn btn--ghost" id="art-center" aria-pressed="false">Đường giữa</button>
+                </div>
+                <div class="art-line" role="group" aria-label="Lịch sử căn ảnh">
+                  <button type="button" class="btn" id="art-reset">Đặt lại</button>
+                  <button type="button" class="btn" id="art-undo" aria-keyshortcuts="Control+Z Meta+Z" disabled>Hoàn tác</button>
+                  <button type="button" class="btn" id="art-redo" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" disabled>Làm lại</button>
+                </div>
+              </fieldset>
+              <p class="art-help" id="art-status" role="status"></p>
+            </section>
           </section>
           <section class="review-info" aria-labelledby="review-title">
+            <figure class="art-card-preview" id="art-preview" hidden>
+              <figcaption>Khung lá</figcaption>
+              <div id="art-preview-card"></div>
+            </figure>
             <div class="suggestion" id="review-hint" hidden></div>
             <div id="review-context"></div>
             <div id="candidate-source"></div>
@@ -94,7 +156,8 @@
           <button class="btn" id="next" aria-label="Lá sau">→</button>
           <button class="btn btn--ghost" id="skip">Bỏ qua <kbd>S</kbd></button>
         </div>
-        <p class="shortcuts"><kbd>1–9</kbd> Chọn ảnh <span>·</span> <kbd>Enter</kbd> hoặc <kbd>A</kbd> Duyệt</p>
+        <p class="shortcuts" id="review-shortcuts"><kbd>1–9</kbd> Chọn ảnh <span>·</span> <kbd>Enter</kbd> hoặc <kbd>A</kbd> Duyệt</p>
+        <p class="shortcuts" id="art-shortcuts" hidden><kbd>Ctrl+Z</kbd> Hoàn tác <span>·</span> <kbd>Ctrl+Shift+Z</kbd> Làm lại</p>
         <div class="actions">
           <button class="btn btn--ghost" id="undo-choice" hidden>Mở lại</button>
           <button class="btn" id="reject">Loại lá <kbd>R</kbd></button>

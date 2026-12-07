@@ -9,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { buildIndex } from './build-index.mjs';
+import { parseArtAdjustment } from '../../src/ui/card/art-adjustment.ts';
 
 const OUTPUT = resolve(import.meta.dirname, '../../public/cards');
 const CANDIDATES = join(OUTPUT, '_candidates');
@@ -16,6 +17,8 @@ const SIZE = 840, MAX_BYTES = 250 * 1024;
 const CARD_ID = /^[a-z0-9][a-z0-9-]*$/;
 const FILE = /^[a-z0-9][a-z0-9-]*\.webp$/;
 const SHA256 = /^[a-f0-9]{64}$/;
+const ART_FILE = 'art-adjust.json';
+const sha256 = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
 /** Bộ lọc ffmpeg cắt về ô vuông theo kiểu người duyệt chọn. */
 export function cropFilter(crop = 'center') {
@@ -48,10 +51,11 @@ function readBatches(paths) {
   if (!paths.length) throw new Error('Cần ít nhất một file kết quả duyệt.');
   return paths.map((path) => {
     const input = JSON.parse(readFileSync(path, 'utf8'));
-    if (!Array.isArray(input?.approved) || !Array.isArray(input.rejected ?? [])) {
-      throw new Error(path + ' phải có mảng approved và mảng rejected (nếu có).');
+    const approved = input?.approved ?? (Array.isArray(input?.artAdjust) ? [] : undefined);
+    if (!Array.isArray(approved) || !Array.isArray(input?.rejected ?? []) || !Array.isArray(input?.artAdjust ?? [])) {
+      throw new Error(path + ' phải có mảng approved hoặc artAdjust; rejected là mảng tuỳ chọn.');
     }
-    return { approved: input.approved, rejected: input.rejected ?? [] };
+    return { approved, rejected: input.rejected ?? [], artAdjust: input.artAdjust ?? [] };
   });
 }
 
@@ -75,6 +79,19 @@ function readMap(path) {
   const data = JSON.parse(readFileSync(path, 'utf8'));
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Dữ liệu không hợp lệ ở ' + path);
   return new Map(Object.entries(data));
+}
+
+function readArt(path) {
+  if (!existsSync(path)) return new Map();
+  const rows = JSON.parse(readFileSync(path, 'utf8'));
+  if (!Array.isArray(rows)) throw new Error('Dữ liệu không hợp lệ ở ' + path);
+  const records = new Map();
+  for (const row of rows) {
+    const art = parseArtAdjustment(row);
+    if (!art || records.has(art.id)) throw new Error('Bản căn ảnh thiếu, sai hoặc trùng mã ở ' + path);
+    records.set(art.id, art);
+  }
+  return records;
 }
 
 function creditsMarkdown(credits) {
@@ -124,23 +141,53 @@ function applyBatches(batches, options, stage) {
   const manifests = loadManifests(candidatesDir);
   const credits = readMap(join(out, 'credits.json'));
   const rejected = readMap(join(out, 'rejected.json'));
+  const artById = readArt(join(out, ART_FILE));
   const staged = new Map();
   const done = new Set(), problems = [], skipped = [];
   let installed = 0, rejectionChanges = 0;
+  let artChanges = 0;
+
+  function setArt(id, art) {
+    if (art === null) {
+      if (artById.delete(id)) artChanges++;
+    } else if (JSON.stringify(artById.get(id)) !== JSON.stringify(art)) {
+      artById.set(id, art);
+      artChanges++;
+    }
+  }
 
   for (const batch of batches) {
+    // Những thay đổi này dành cho ảnh đang gắn. Ảnh thay thế được áp sau trong cùng đợt.
+    for (const row of batch.artAdjust) {
+      const { id, imageSha256, adjustment } = row ?? {};
+      const art = adjustment === null ? null : parseArtAdjustment(adjustment);
+      if (typeof id !== 'string' || !CARD_ID.test(id) || typeof imageSha256 !== 'string' || !SHA256.test(imageSha256) ||
+          (art !== null && art?.id !== id)) {
+        problems.push((id ?? '?') + ' · bản căn ảnh hoặc mã kiểm ảnh không hợp lệ.');
+        continue;
+      }
+      const dest = join(out, id + '.webp'), current = staged.get(dest) ?? dest;
+      if (!existsSync(current) || sha256(current) !== imageSha256) {
+        skipped.push(id);
+        continue;
+      }
+      setArt(id, art);
+    }
+
     for (const a of batch.approved) {
-      const { id, file, crop, replaceIfSha256 } = a ?? {};
+      const { id, file, crop, replaceIfSha256, artAdjust } = a ?? {};
+      const art = artAdjust === undefined ? null : parseArtAdjustment(artAdjust);
       if (typeof id !== 'string' || !CARD_ID.test(id) || typeof file !== 'string' || !FILE.test(file) ||
-          (replaceIfSha256 !== undefined && (typeof replaceIfSha256 !== 'string' || !SHA256.test(replaceIfSha256)))) {
-        problems.push((id ?? '?') + ' · id, file hoặc mã kiểm ảnh không hợp lệ.');
+          (replaceIfSha256 !== undefined && (typeof replaceIfSha256 !== 'string' || !SHA256.test(replaceIfSha256))) ||
+          (art !== null && art?.id !== id)) {
+        problems.push((id ?? '?') + ' · id, file, bản căn ảnh hoặc mã kiểm ảnh không hợp lệ.');
         continue;
       }
       const dest = join(out, id + '.webp');
       const current = staged.get(dest) ?? dest;
       const existing = existsSync(current);
       const canWrite = replaceIfSha256
-        ? existing && createHash('sha256').update(readFileSync(current)).digest('hex') === replaceIfSha256
+        ? existing && sha256(current) === replaceIfSha256
         : !existing;
       if (!canWrite) {
         skipped.push(id);
@@ -154,14 +201,17 @@ function applyBatches(batches, options, stage) {
       }
       const tmp = join(stage, 'image-' + installed + '.webp');
       try {
-        const q = toSquareWebp(src, tmp, crop);
+        let q = null;
+        if (art) copyFileSync(src, tmp);
+        else q = toSquareWebp(src, tmp, crop);
         staged.set(dest, tmp);
         credits.set(id, {
           name: e.name ?? a.name ?? id, code: e.code ?? a.code ?? null, meme: e.meme ?? null,
           url: cand.url ?? a.url ?? null, page: cand.page ?? a.page ?? null, context: cand.context ?? null,
           author: cand.author ?? null, license_url: cand.license_url ?? null,
-          license: cand.license ?? a.license ?? null, crop: crop ?? 'center', quality: q,
+          license: cand.license ?? a.license ?? null, crop: art ? null : crop ?? 'center', quality: q,
         });
+        setArt(id, art);
         rejected.delete(id);
         done.add(id);
         installed++;
@@ -197,19 +247,27 @@ function applyBatches(batches, options, stage) {
   }
 
   let cleaned = 0;
+  const writes = Array.from(staged, ([dest, src]) => [src, dest]);
   if (staged.size || rejectionChanges) {
     const metadata = [
       ['credits.json', JSON.stringify(Object.fromEntries(credits), null, 1)],
       ['rejected.json', JSON.stringify(Object.fromEntries(rejected), null, 1)],
       ['CREDITS.md', creditsMarkdown(credits)],
     ];
-    const writes = Array.from(staged, ([dest, src]) => [src, dest]);
     for (const [file, content] of metadata) {
       const tmp = join(stage, file);
       writeFileSync(tmp, content);
       writes.push([tmp, join(out, file)]);
     }
-    install(writes, stage);
+  }
+  if (artChanges) {
+    const tmp = join(stage, ART_FILE);
+    const rows = [...artById.values()].sort((a, b) => a.id.localeCompare(b.id));
+    writeFileSync(tmp, JSON.stringify(rows, null, 2) + '\n');
+    writes.push([tmp, join(out, ART_FILE)]);
+  }
+  if (writes.length) install(writes, stage);
+  if (staged.size || rejectionChanges) {
     if (clean) {
       for (const id of done) for (const { file } of manifests.get(id).candidates ?? []) {
         const src = join(candidatesDir, file);
@@ -218,7 +276,7 @@ function applyBatches(batches, options, stage) {
     }
     if (out === OUTPUT && candidatesDir === CANDIDATES) buildIndex();
   }
-  return { done: [...done], installed, rejectionChanges, skipped, cleaned, problems };
+  return { done: [...done], installed, rejectionChanges, artChanges, skipped, cleaned, problems };
 }
 
 export function applyApproved(paths, { out = OUTPUT, candidatesDir = CANDIDATES, clean = false } = {}) {
@@ -266,6 +324,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const result = applyApproved(paths, options);
   console.log('Đã gắn ' + result.done.length + ' lá từ ' + paths.length + ' đợt. Cập nhật loại ảnh cho ' + result.rejectionChanges + ' lượt.');
+  if (result.artChanges) console.log('Đã cập nhật ' + result.artChanges + ' lượt căn ảnh.');
   if (result.skipped.length) console.log('Bỏ qua ' + result.skipped.length + ' quyết định đã áp dụng hoặc ảnh chính thức đã đổi.');
   if (options.clean) console.log('Đã dọn ' + result.cleaned + ' ảnh ứng viên.');
   if (result.problems.length) {

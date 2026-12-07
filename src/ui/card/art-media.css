@@ -1,0 +1,44 @@
+.art-adjust-viewport {
+  container-type: size;
+}
+
+.art-adjust-transform {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate(var(--art-adjust-x, 0%), var(--art-adjust-y, 0%))
+    rotate(var(--art-adjust-angle, 0deg)) scale(var(--art-adjust-scale, 1));
+  transform-origin: center;
+}
+
+.art-adjust-transform > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: max(100%, calc(100cqh * var(--art-source-ratio, 1)));
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+[data-art-fit='contain'] > .art-adjust-transform > img {
+  width: min(100%, calc(100cqh * var(--art-source-ratio, 1)));
+}
+
+.art-adjust-backdrop {
+  position: absolute;
+  inset: calc(-1 * var(--md-space-16));
+  display: none;
+  pointer-events: none;
+}
+
+[data-art-background='blur'] > .art-adjust-backdrop { display: block; }
+
+.art-adjust-backdrop > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(var(--md-space-8));
+}

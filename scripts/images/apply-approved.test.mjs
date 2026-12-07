@@ -103,3 +103,58 @@ test('chỉ mục duyệt giữ cờ nguồn, đánh dấu audit và bỏ ứng 
   assert.deepEqual(entries.get('three').c, [['three-a.webp', 'f'], ['three-new.webp']]);
   assert.deepEqual(entries.get('other').c, []);
 });
+
+const adjustment = (id, overrides = {}) => ({ id, scale: 1.5, x: -0.03, y: 0.1, rotate: 16, fit: 'contain', background: 'blur', ...overrides });
+
+test('áp nhiều đợt căn ảnh, kiểm SHA và đặt lại đúng lá', (t) => {
+  const f = setup(t);
+  f.put('one.webp', ORANGE);
+  f.put('two.webp', BLUE);
+  f.put('art-adjust.json', JSON.stringify([adjustment('three'), adjustment('two')]));
+  const first = f.batch('first', { artAdjust: [
+    { id: 'one', imageSha256: sha(ORANGE), adjustment: adjustment('one') },
+    { id: 'three', imageSha256: sha(ORANGE), adjustment: null },
+  ] });
+  const second = f.batch('second', { approved: [], rejected: [], artAdjust: [
+    { id: 'one', imageSha256: sha(BLUE), adjustment: adjustment('one', { rotate: 70 }) },
+    { id: 'two', imageSha256: sha(BLUE), adjustment: null },
+  ] });
+  const result = f.apply(first, second);
+  assert.equal(result.artChanges, 2);
+  assert.deepEqual(result.skipped, ['three', 'one']);
+  assert.deepEqual(result.problems, []);
+  assert.deepEqual(f.readJson('art-adjust.json'), [adjustment('one'), adjustment('three')]);
+  assert.deepEqual(f.read('one.webp'), ORANGE);
+  assert.deepEqual(f.read('two.webp'), BLUE);
+  assert.throws(() => f.read('credits.json'), { code: 'ENOENT' });
+  assert.equal(f.apply(first, second).artChanges, 0);
+});
+
+test('gắn ứng viên đã căn nguyên byte và ghép thay đổi trên bản ảnh vừa gắn', (t) => {
+  const f = setup(t);
+  f.put('art-adjust.json', JSON.stringify([adjustment('three')]));
+  const candidate = f.batch('candidate', { approved: [{ id: 'two', file: 'two-a.webp', crop: 'right', artAdjust: adjustment('two') }] });
+  const next = f.batch('next', { artAdjust: [{ id: 'two', imageSha256: sha(BLUE), adjustment: adjustment('two', { rotate: 75 }) }] });
+  const result = f.apply(candidate, next);
+  assert.deepEqual(result.done, ['two']);
+  assert.equal(result.artChanges, 2);
+  assert.deepEqual(f.read('two.webp'), BLUE);
+  assert.deepEqual(f.readJson('art-adjust.json'), [adjustment('three'), adjustment('two', { rotate: 75 })]);
+  assert.equal(f.readJson('credits.json').two.crop, null);
+  assert.equal(f.readJson('credits.json').two.quality, null);
+  assert.equal(f.apply(candidate, next).artChanges, 0);
+});
+
+test('biến đổi lỗi bị chặn và ảnh thay thế chỉ dùng bản căn của chính nó', (t) => {
+  const f = setup(t);
+  f.put('one.webp', ORANGE);
+  f.put('art-adjust.json', JSON.stringify([adjustment('one'), adjustment('three')]));
+  const invalid = f.batch('invalid', { artAdjust: [{ id: 'one', imageSha256: sha(ORANGE), adjustment: adjustment('one', { fit: 'bad' }) }] });
+  assert.equal(f.apply(invalid).problems.length, 1);
+  assert.deepEqual(f.readJson('art-adjust.json'), [adjustment('one'), adjustment('three')]);
+  const newArt = adjustment('one', { x: 0.2 });
+  const replace = f.batch('replace', { approved: [{ id: 'one', file: 'one-b.webp', replaceIfSha256: sha(ORANGE), artAdjust: newArt }] });
+  assert.deepEqual(f.apply(replace).done, ['one']);
+  assert.deepEqual(f.read('one.webp'), BLUE);
+  assert.deepEqual(f.readJson('art-adjust.json'), [newArt, adjustment('three')]);
+});
