@@ -88,8 +88,11 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
         const hit = eff.type === 'flip' ? e.type === 'flipped' && self && (!eff.when || eventMatches(s, c.controller, c.uid, eff.when, e))
           : eff.type === 'trigger' && !!eff.when && eventMatches(s, c.controller, c.uid, eff.when, event);
         if (!hit || attackBlocksResponse(s, c.controller)) return;
-        if (self && defOf(s, c.uid).kind === 'monster'
-          && ((e.type === 'sentToGrave' && c.zone !== 'gy') || (e.type === 'banished' && c.zone !== 'banished')
+        const selfMonster = self && d.kind === 'monster';
+        const sentToGrave = selfMonster && e.type === 'sentToGrave';
+        if (sentToGrave && (c.zone !== 'gy' || (e.cardSeq !== undefined && e.cardSeq !== c.moveSeq))) return;
+        if (selfMonster
+          && ((e.type === 'banished' && c.zone !== 'banished')
             || (e.type === 'returnedToDeck' && c.zone !== 'deck') || (e.type === 'flipped' && !ON_FIELD.includes(c.zone)))) return;
         if (!c.faceUp && self && (e.type === 'summoned' || e.type === 'specialSummoned')) return;
         if (ON_FIELD.includes(c.zone) && (isNegated(s, c.uid) || hasStatic(s, c.uid, 'cannotActivateEffects'))) return;
@@ -97,7 +100,8 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           const zones = Array.isArray(eff.from) ? eff.from : [eff.from];
           if (!zones.includes(c.zone) || (ON_FIELD.includes(c.zone) && !c.faceUp)) return;
         } else if (!self && !(ON_FIELD.includes(c.zone) && c.faceUp)) return;
-        const existing = s.pendingTriggers.find(t => t.uid === c.uid && t.effectIndex === k);
+        const existing = s.pendingTriggers.find(t => t.uid === c.uid && t.effectIndex === k
+          && (t.sourceSeq === undefined || t.sourceSeq === c.moveSeq));
         const amount = eff.when?.countMatches ? 1 : eff.when?.counterAmountBefore
           ? e.countersBefore?.[eff.when.counterAmountBefore] ?? 0 : e.amount;
         if (existing && (eff.when?.countMatches || eff.when?.sumAmounts)) {
@@ -111,7 +115,7 @@ export function collectTriggers(s: GameState, events: GameEvent[], lastEventInde
           return;
         }
         s.pendingTriggers.push({ uid: c.uid, effectIndex: k, controller: c.controller, optional, eventCard: e.card, eventCards: cardsInEvent(e),
-          eventHost: e.host, eventAmount: amount });
+          eventHost: e.host, eventAmount: amount, ...(sentToGrave && { sourceSeq: c.moveSeq }) });
       });
     }
   });
@@ -169,7 +173,8 @@ export function collectLpLossTriggers(s: GameState, payer: PlayerId, causedBy: P
 /** Trigger còn kích hoạt được không: lá còn, chưa dùng oncePerTurn, condition đúng, đủ mục tiêu. */
 function canTrigger(s: GameState, t: PendingTrigger): boolean {
   const c = s.cards[t.uid];
-  if (!c || !monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
+  if (!c || (t.sourceSeq !== undefined && t.sourceSeq !== c.moveSeq)) return false;
+  if (!monsterEffectsAvailable(s, t.uid) || (ON_FIELD.includes(c.zone) && hasStatic(s, t.uid, 'cannotActivateEffects'))) return false;
   if (c.zone === 'gy' && graveEffectsBlocked(s, t.controller)) return false;
   if (monsterActivationBlocked(s, t.controller, t.uid) || nameActivationBlocked(s, t.controller, t.uid) || activationKindBlocked(s, t.controller, kindOf(s, t.uid))) return false;
   const def = defOf(s, t.uid);

@@ -143,6 +143,23 @@ Các bộ trong `CARD_DB` dùng dữ liệu engine. Những hệ mở rộng ch�
 - **Đã sửa.** Đưa lá bị vô hiệu vào mộ và không phát `leftField` cho chỗ giữ tạm. Việc vô hiệu kích hoạt Scale chỉ phát sự kiện phá nếu hiệu ứng phản hồi thực sự phá lá. Kiểm quái trong nhóm đến từ cả tay lẫn Extra Deck. [Konami, vô hiệu kích hoạt Scale](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=15450&ope=5&request_locale=ja), [Konami, vô hiệu triệu hồi Pendulum](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=13150&ope=5&request_locale=ja)
 - **Test.** `tests/engine/pendulum.test.ts` và `tests/engine/pendulum-summon.test.ts`.
 
+### B-17 · Cao · Hachune Miku rời mộ trước khi kích hoạt hiệu ứng tìm bài
+
+- **Tái hiện.** Gửi Hachune Miku từ tay xuống mộ, thu trigger rồi loại lá trước khi xếp chuỗi. Một sự kiện gửi cũ cũng kích hoạt sai nếu lá đã rời mộ và được gửi vào lại trước lúc thu trigger.
+- **Đã sửa.** Hiệu ứng tìm bài kích hoạt ở mộ. Engine ghi `moveSeq` của lần gửi và đối chiếu khi thu lẫn khi xếp trigger. Khi lá còn ở mộ, hiệu ứng vẫn tìm một lá Miku khác tên. [Konami, Quy tắc cập nhật 2021, mục 2](https://www.yugioh-card.com/en/play/2021_rules_update/), [Konami, hỏi đáp về hiệu ứng khi đã rời mộ](https://www.db.yugioh-card.com/yugiohdb/faq_search.action?fid=24070&ope=5&request_locale=ja&tag=-1)
+- **Test.** `tests/engine/triggers.test.ts`.
+
+### B-18 · Trung bình · Hiệu ứng Lật cho chọn quái đã thua chiến đấu
+
+- **Tái hiện.** Lượt 3, Vô Tri đánh `test-flip` đang úp. Khi mở prompt Lật, `test-flip` đã nằm trong `attack.destroyed` và vẫn còn trên sân đến cuối Damage Step. Trước bản sửa, prompt đưa cả hai quái vào danh sách.
+- **Đã sửa trong `bcddc86`.** Bộ lọc bỏ quái đã bị xác định phá. Test task 34 đòi đúng danh sách `[Vô Tri]` và kiểm engine từ chối chọn `test-flip`. [Konami, Official Rulebook v10, Activation of a Flip Effect](https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf#page=23)
+- **Test.** `tests/engine/battle.test.ts`.
+
+### B-19 · Thấp · Thiếu bài kiểm hiệu ứng Standby lượt đầu
+
+- **Đã bổ sung test.** Từ Draw Phase lượt 1, đặt sẵn Phép Duy trì `r-standby` ngửa trong tình huống kiểm thử. Khi vào Standby, hiệu ứng vào chuỗi. Sau lượt phản hồi, người chơi hồi 100 LP rồi có thể sang Main 1.
+- **Test.** `tests/rules/turn.test.ts`, mục §1.2.
+
 ## Giao diện / bộ điều khiển (`design/play.ts`, `src/game/`) — gửi phiên demo-bot
 
 Ghi từ một ván chơi thử trên https://jamesteven404.github.io/meme-duel/play.html (bộ Cà Khịa vs bot Toang).

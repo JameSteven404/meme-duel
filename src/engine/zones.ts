@@ -228,7 +228,7 @@ export function moveCard(
   }
   c.zone = to;
   if ((to === 'mmz' || to === 'emz') && from !== 'mmz' && from !== 'emz') c.monsterEntrySeq = c.moveSeq;
-  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin,
+  if (to === 'gy') events.push({ type: 'sentToGrave', player: c.owner, card: uid, from: origin, cardSeq: c.moveSeq,
     ...(countersBefore && { countersBefore }) });
   if (to === 'hand') {
     const player = s.players[c.controller];

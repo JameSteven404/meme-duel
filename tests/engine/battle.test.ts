@@ -147,7 +147,7 @@ test('(RF5) P1 bounce mục tiêu khi bị tuyên bố tấn công → prompt re
   expect(cancel.attack).toBeNull();
 });
 
-test('quái úp bị tấn công → lật ở Damage Step trước khi tính, flip resolve sau damage calc', () => {
+test('B-18 · quái úp bị đánh có hiệu ứng Lật sau tính sát thương, chỉ chọn được quái còn sống', () => {
   let s = bs({ p0: { mmz: [{ id: 'vo-tri' }], hand: ['dinh-noc'] }, p1: { mmz: [{ id: 'test-flip', faceDown: true }] } });
   const [a, f] = [uid(s, 0, 'mmz'), uid(s, 1, 'mmz')];
   s = attack(s, a, f);
@@ -164,7 +164,9 @@ test('quái úp bị tấn công → lật ở Damage Step trước khi tính, f
   expect(types).toContain('flipped');
   expect(types).not.toContain('destroyedByBattle');
   expect(s.cards[f].zone).toBe('mmz');
-  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: [a] }); // quái đã thua không hợp lệ sau damage calc
+  expect(s.attack?.destroyed).toEqual([{ uid: f, seq: s.cards[f].moveSeq }]);
+  expect(s.prompt).toMatchObject({ kind: 'target', player: 1, options: [a] });
+  expect(() => pick(s, 1, f)).toThrow(IllegalActionError);
   s = pick(s, 1, a);
   s = act(s, 0, { type: 'pass' });
   expect([s.cards[a].zone, s.cards[f].zone]).toEqual(['gy', 'gy']);

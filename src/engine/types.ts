@@ -170,6 +170,8 @@ export interface GameEvent { type: GameEventType; player: PlayerId; card?: numbe
   outsideDrawAdditionNumber?: number;
   formerController?: PlayerId;
   previousMoveSeq?: number;
+  /** moveSeq của lá tại sự kiện sentToGrave. */
+  cardSeq?: number;
   leftFaceDown?: true;
   cardOwner?: PlayerId;
   reaction?: ElementReaction;
@@ -239,6 +241,8 @@ export type Prompt = {
   options: number[]; min: number; max: number; context?: unknown;
 };
 export interface PendingTrigger { uid: number; effectIndex: number; controller: PlayerId; optional: boolean; eventCard?: number; eventCards?: number[]; eventHost?: number; eventAmount?: number;
+  /** moveSeq tại lần nguồn được gửi vào mộ, kiểm lại khi xếp trigger. */
+  sourceSeq?: number;
   /** Đã trả lời "có" ở prompt optionalTrigger / đã được xếp thứ tự ở prompt triggerOrder. */
   accepted?: boolean; ordered?: boolean }
 

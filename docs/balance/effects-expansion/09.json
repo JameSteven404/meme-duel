@@ -456,6 +456,7 @@
     "effects": [
       {
         "type": "trigger",
+        "from": "gy",
         "when": {
           "event": "sentToGrave",
           "card": "self"

@@ -1,7 +1,10 @@
+import vocaloid from '../../docs/balance/effects-expansion/09.json';
 import type { CardDef } from '../../src/cards/schema';
+import { validateCard } from '../../src/cards/validate';
 import { applyAction } from '../../src/engine/apply';
 import { buildTriggerChain, collectTriggers } from '../../src/engine/triggers';
 import type { Action, GameEvent, GameState, PlayerId } from '../../src/engine/types';
+import { moveCard } from '../../src/engine/zones';
 import { CARDS } from '../fixtures/cards';
 import { scenario, uid } from '../helpers/scenario';
 
@@ -147,4 +150,61 @@ test('quái trên sân bị vô hiệu hiệu ứng → trigger "khi được tr
   const ev: GameEvent[] = [{ type: 'summoned', player: 0, card: u }, { type: 'specialSummoned', player: 0, card: u }];
   collectTriggers(s, ev, 0);
   expect(s.pendingTriggers).toEqual([]);
+});
+
+function hachuneScenario(): GameState {
+  const hand = ['hachune-miku'];
+  const deck = ['miku-xoay-hanh-la', 'hachune-miku'];
+  const db = vocaloid.filter(card => hand.includes(card.id) || deck.includes(card.id)).map(raw => {
+    const result = validateCard(raw);
+    if (!result.ok) throw new Error(`Dữ liệu kiểm thử không hợp lệ: ${raw.id}`);
+    return result.card;
+  });
+  return scenario({ db, turn: 2, p0: { hand, deck } });
+}
+
+test.each([false, true])('B-17 · Hachune Miku rời mộ trước khi kích hoạt (đã thu trigger: %s)', collected => {
+  const s = hachuneScenario();
+  const source = uid(s, 0, 'hand');
+  const sent = moveCard(s, source, 'gy');
+  if (collected) collectTriggers(s, sent, 0);
+  const banished = moveCard(s, source, 'banished');
+  if (!collected) collectTriggers(s, [...sent, ...banished], 0);
+
+  buildTriggerChain(s);
+
+  expect(s.players[0].banished).toEqual([source]);
+  expect([s.pendingTriggers, s.chain, s.prompt]).toEqual([[], [], null]);
+  expect(s.players[0].usedOnce).toEqual([]);
+});
+
+test('B-17 · Hachune Miku về lại mộ không kích hoạt từ sự kiện gửi xuống mộ cũ', () => {
+  const s = hachuneScenario();
+  const source = uid(s, 0, 'hand');
+  const sent = moveCard(s, source, 'gy');
+  moveCard(s, source, 'hand');
+  const sentAgain = moveCard(s, source, 'gy');
+
+  collectTriggers(s, sent, 0);
+  buildTriggerChain(s);
+  expect(s.chain).toEqual([]);
+
+  collectTriggers(s, sentAgain, 0);
+  buildTriggerChain(s);
+  expect(s.chain.map(link => link.uid)).toEqual([source]);
+});
+
+test('B-17 · Hachune Miku còn ở mộ khi kích hoạt thì tìm một lá Miku khác tên', () => {
+  let s = hachuneScenario();
+  const source = uid(s, 0, 'hand');
+  const miku = uid(s, 0, 'deck');
+  collectTriggers(s, moveCard(s, source, 'gy'), 0);
+  buildTriggerChain(s);
+  expect(s.chain.map(link => link.uid)).toEqual([source]);
+
+  s = act(s, 1, { type: 'pass' });
+  expect(s.prompt).toMatchObject({ kind: 'target', player: 0, options: [miku] });
+  s = pick(s, 0, miku);
+  expect(s.players[0].hand).toEqual([miku]);
+  expect(s.chain).toEqual([]);
 });

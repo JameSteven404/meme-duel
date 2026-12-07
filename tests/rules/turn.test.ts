@@ -14,10 +14,24 @@ test('§1.1 người đi trước không bốc ở lượt 1, người đi sau b
 });
 
 // [PR]: lượt nào cũng có Draw Phase → Standby Phase → Main Phase 1; lượt 1 chỉ bỏ việc bốc. [MD] lượt 1 vẫn qua "Standby Phase".
-test('§1.2 lượt 1 vẫn có Standby Phase (hiệu ứng "trong Standby Phase" dùng được ở lượt 1)', () => {
+test('§1.2 lượt 1 vẫn có Standby Phase giữa Draw và Main 1', () => {
   const s = createGame({ decks: [fillerDeck(), fillerDeck()], seed: 7, db });
   expect([s.phase, next(s).phase, next(next(s)).phase]).toEqual(['draw', 'standby', 'main1']);
   expect(legalActions(next(next(s)), 0)).toContainEqual({ type: 'nextPhase' });
+});
+
+test('§1.2 · B-19 · hiệu ứng Standby kích hoạt và giải quyết ngay ở lượt 1', () => {
+  const draw = scenario({ db: DB, turn: 1, phase: 'draw', p0: { stz: [{ id: 'r-standby' }] } });
+  const source = uid(draw, 0, 'stz');
+  const standby = next(draw);
+  expect([standby.turn, standby.phase]).toEqual([1, 'standby']);
+  expect(standby.chain).toMatchObject([{ uid: source, effectIndex: 1, controller: 0 }]);
+  expect(standby.players[0].lp).toBe(8000);
+
+  const resolved = pass(standby, 1);
+  expect([resolved.turn, resolved.phase, resolved.players[0].lp]).toEqual([1, 'standby', 8100]);
+  expect(resolved.chain).toEqual([]);
+  expect(next(resolved).phase).toBe('main1');
 });
 
 // [PR] "Battle Phase … the player who goes first cannot conduct their Battle Phase on their first turn";
