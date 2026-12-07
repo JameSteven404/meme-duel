@@ -275,12 +275,27 @@ Chi tiết câu hỏi và lý do ở `docs/review/QUYET-DINH-2026-12-04.md`.
   2. Xử lý 660 lá "cần tra tay": tra nguồn theo quy tắc "Nguồn tìm meme và ảnh", chốt từng lá Đạt / Đổi tên / Loại, ghi link nguồn vào `MEME-AUDIT.md`. Lá không tìm được nguồn đáng tin thì để "Chưa xác nhận" và KHÔNG loại. Ghi rõ số lượng mỗi loại.
   3. Giữ quy tắc: không xoá dòng markdown, không xoá ảnh; Đổi tên và loại cả hệ chỉ ĐỀ XUẤT, để người dùng duyệt. Sửa bộ mẫu có lá bị loại. Test: không lá bị loại nào còn trong catalog, gacha, CARD_DB, bộ mẫu.
   4. `npm test`, typecheck, build Pages xanh; commit chỉ file của task, push. Ghi cuối task: số lá Đạt/Đổi tên/Loại/Chưa xác nhận theo từng hệ và danh sách hệ đề xuất loại cả hệ.
+  - `aed5c70` · Áp 99 mã Loại mới, sửa 13 ID đã rút gọn, chỉnh bộ mẫu và cập nhật hai bộ kiểm 13a/13b. [Đối soát theo từng hệ và từng lá](cards/MEME-AUDIT.md) ghi 334 Đạt, 23 Đổi tên, 372 Loại và 637 Chưa xác nhận. Có 232 mã và ID khớp trong REMOVED.
+  - Bản kiểm riêng từ `0126df5` đạt 1.113 test, bỏ qua 2 theo cấu hình. `npm run typecheck` và `npx vite build --config vite.pages.config.ts` đều đạt.
+  - Còn 140 kết luận Loại chờ áp hoặc sửa ID. Bản thử rút năm hệ và áp thêm danh sách Loại có 73 test đỏ. **Wrapped, Hallyu, AI & Công Nghệ, ACN và Tổng Tài** là các hệ đã chốt rút theo A1–A3 và đang chờ áp đồng bộ. **500BRO, Project Sekai và Ngọt** tiếp tục xét từng lá.
+  - Repo chính báo `Permission denied` khi Git tạo `.git/index.lock`. Commit phần đã kiểm và commit ghi kết quả nằm trong bản sao cục bộ trên `0126df5`. Task 33 còn mở.
+
+CẦN NGƯỜI DÙNG: Cho phép sửa dữ liệu tên trong hồ sơ lá, dữ liệu hiệu ứng và bộ đọc kho/gacha để áp 23 tên đã duyệt ở A5 và giữ tên cũ làm bí danh? Các tệp này nằm ngoài phạm vi task 33.
+CẦN NGƯỜI DÙNG: Cho phép cập nhật các ca kiểm ngoài bộ dữ liệu 13a/13b đang dùng lá hoặc bộ mẫu bị rút? Ví dụ `tests/balance/meta.test.ts` vẫn dựng giải với Wrapped, ACN và Tổng Tài.
+CẦN NGƯỜI DÙNG: Cho phép sửa các định nghĩa hiệu ứng còn tham chiếu lá Loại? Ví dụ Gyarados và Charizard cần thay tham chiếu đến Phép Nghi lễ Tiến Hoá để tiếp tục dùng được khi lá đó bị rút.
+CẦN NGƯỜI DÙNG: Cho phép sửa `src/ui/gacha/` để loại BD12 và TN12 khỏi lượt rút trong khi chờ ảnh đúng ngữ cảnh theo D2?
+
 
 - [ ] **34. Sửa lỗi luật từ review tuần 49** (luồng A; chỉ đụng `src/engine/`, `docs/balance/effects-expansion/09.json`, `tests/engine/`, `tests/rules/`). Nguồn: `docs/review/2026-W49.md`. Làm, mỗi lỗi một commit có test tái hiện trước:
   1. **Cao:** Hachune Miku (`src/engine/triggers.ts:35,:58`, `docs/balance/effects-expansion/09.json:439`): lá đi từ tay vào mộ rồi sang vùng loại bỏ trước khi xếp trigger thì engine vẫn thêm mắt xích tìm bài. Sửa theo luật Master Duel (điều kiện "gửi xuống mộ" xét tại thời điểm xảy ra, lá đã rời mộ không được kích hoạt nếu chữ lá yêu cầu nằm trong mộ). Đọc kỹ chữ lá trước khi sửa.
   2. **Vừa:** prompt Lật (`src/engine/battle.ts:130,:185`): quái úp đã bị phá trong `attack.destroyed` nhưng vẫn là mục tiêu hợp lệ. Sửa test `tests/engine/battle.test.ts:150` để dùng so khớp chính xác thay vì `arrayContaining`.
   3. **Thấp:** thêm ca kích hoạt và giải quyết một hiệu ứng ở Standby Phase lượt đầu vào `tests/rules/turn.test.ts:17`, đúng như tên bài kiểm nói.
   4. `npm test`, typecheck, build Pages xanh; ghi mã lỗi mới vào `docs/rules/BUGS.md` (B-17 trở đi). Chạy lại playtest 2.000 ván, seed `120001–122000`, 0 ván lỗi hoặc kẹt.
+  - **Kết quả.** B-17 kiểm đúng lần Hachune Miku vào mộ khi thu trigger và khi xếp chuỗi. B-18 kiểm chính xác mục tiêu Lật trên bản sửa `bcddc86` và thử chọn quái đã thua. B-19 kiểm hiệu ứng Standby lượt đầu vào chuỗi, hồi 100 LP rồi sang Main 1. Xem [BUGS.md](rules/BUGS.md).
+  - Trên bản sao `0126df5` kèm thay đổi task 34, `npm test -- --pool=threads --maxWorkers=4 --testTimeout=60000` đạt 1.118 bài, 2 bài bỏ qua mặc định. `npm run typecheck` và `npx vite build --config vite.pages.config.ts` đạt.
+  - Playtest bốn lô 500 ván trên cùng bản sao, seed `120001–122000`. Hoàn tất **2.000/2.000 ván** qua 844.803 nước, 82 nhóm bộ bài, ván dài nhất 827 nước. Có 0 ván lỗi và 0 ván kẹt.
+
+CẦN NGƯỜI DÙNG: Có thể mở phiên có quyền ghi `.git` để tạo các commit cục bộ và commit xác nhận task 34 không? Git báo `Permission denied` khi tạo `.git/index.lock`, nên task đang chờ commit hash để đánh dấu `[x]`.
 
 - [ ] **35. Soát bản quyền và nguồn ảnh** (luồng B; chỉ đụng `public/cards/CREDITS.md`, `public/cards/credits.json`, `public/cards/rejected.json`, `scripts/images/`, `docs/review/`). Nguồn: mục "Ảnh, nguồn và an toàn" của `docs/review/2026-W49.md`. Làm:
   1. 77/79 ảnh chính thức thêm hoặc thay trong kỳ thiếu giấy phép; 208 ứng viên chưa có nhãn giấy phép; 8 ảnh chính thức và 59 ứng viên trỏ tới YouTube. Lập bảng phân loại từng ảnh: có giấy phép rõ / dùng hợp lý (meme, ghi nguồn) / báo chí-press kit / không rõ nguồn.
@@ -306,6 +321,13 @@ Chi tiết câu hỏi và lý do ở `docs/review/QUYET-DINH-2026-12-04.md`.
   3. **Lưu dữ liệu:** mỗi lá một bản ghi `{ id, scale, x, y, rotate, fit, background }` trong `public/cards/art-adjust.json`. Toạ độ tương đối theo khung, không theo pixel, để đúng ở mọi kích thước và DPR. Không sửa file ảnh gốc; luôn đặt lại được về mặc định. Lưu tạm trong localStorage khi đang chỉnh, rồi "Xuất kết quả" ra file JSON như luồng duyệt ảnh hiện tại, kèm script trong `scripts/images/` áp vào `art-adjust.json` (nhận nhiều đợt, không ghi đè bản ghi lá khác).
   4. **Áp vào mọi nơi hiện lá:** `renderCard` đọc `art-adjust.json` và áp CSS transform (translate/scale/rotate quanh tâm khung) cho ảnh art ở mọi kích thước (tay bài, sân, khung chi tiết, toàn màn hình, v3), không làm mờ ảnh và không giật khi 3D/nghiêng. Lá không có bản ghi hiển thị như cũ. Giữ `prefers-reduced-motion`, vùng chạm ≥ 44 px, theo `STANDARDS.md` và token.
   5. **Kiểm:** test phép tính transform (zoom/pan/xoay), lưu/xuất/áp, và lá không có bản ghi giữ nguyên ảnh cũ. Chụp trước/sau trên Edge ở 1440 và 390 px (chuột và cảm ứng) cho ít nhất 6 lá khác loại khung. Build Pages xanh, `npm test`, typecheck, `npm run design-lint` 0 vi phạm. Commit chỉ file của task. Ghi cuối task: cách dùng, phím tắt, giới hạn còn lại.
+
+  - Mở **Kho bài → chi tiết lá → Căn chỉnh ảnh**, hoặc chọn **Căn ảnh chính thức** / **Căn ảnh ứng viên** trong **Duyệt từng lá**. Dùng con lăn hoặc chụm hai ngón để zoom, kéo ảnh để dịch và kéo tay cầm để xoay. Nháp lưu trên trình duyệt. Duyệt ứng viên nếu có, rồi **Xuất kết quả** và áp từng đợt bằng `node scripts/images/apply-approved.mjs <đợt-1.json> <đợt-2.json>`.
+  - Khi focus ở khung, mũi tên dịch 1 CSS px và Shift + mũi tên dịch 10 CSS px. Ctrl+Z hoàn tác, Ctrl+Shift+Z làm lại, Esc về so sánh. Zoom 25–800%, góc −180° đến 180°. Lịch sử có hiệu lực trong lần mở trình chỉnh. Cảnh báo đo theo biên ảnh, còn Pendulum trên sân có ô vuông nên có thể cắt khác mép so với chi tiết.
+  - Lượt `npm test` cuối trên checkout chung đạt 1.131 test, bỏ qua 2. Bản kiểm riêng từ `0126df5` với các file task 38 đạt 1.126 test, bỏ qua 2. Typecheck, build Pages và design-lint xanh (0 vi phạm). Ba ca áp bản căn vào JSON đạt. Hai ca cắt ảnh cũ trong bộ kiểm script vướng `spawnSync ffmpeg EPERM`.
+  - Còn thiếu ảnh trước/sau Edge 1440 và 390 px cho sáu loại lá. Bài chạy `tests/review/art-adjustment.edge.mjs` dừng lúc khởi chạy Edge với `spawn EPERM`. Chưa có commit hash vì `git add` bị từ chối khi tạo `.git/index.lock`.
+
+CẦN NGƯỜI DÙNG: Minh có thể mở phiên có quyền ghi `.git` và chạy Edge cục bộ để Codex chụp ảnh đối chiếu, commit mã, rồi đánh dấu `[x]` bằng commit riêng không? Phiên này bị chặn ở cả hai thao tác.
 
 ## Từ thứ Ba 2026-12-08: Claude và Codex làm song song
 
