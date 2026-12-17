@@ -32,7 +32,7 @@ Execute `node scripts/arena/balance-book.mjs` e abra `arena/out/guide/Can-bang.h
 
 Busque por **Kẻ Nhảy Múa** ou **Vũ Công Người Brazil** para ver as cartas X1–X6 com os nomes atuais. A busca por **Ricardo Milos** também traz a carta de Equipamento US18. Para vencer com as seis peças, reúna os seis códigos distintos de X1 a X6 entre as cartas na sua mão e as que estão com a face para cima no seu campo. Acesse **Xem triệu hồi → Xem Phá Phong Ấn** (**Galeria de invocações → Ver «Quebrar o Selo»**) para rever o desfecho com as seis cartas em suas versões impressas originais.
 
-O filtro **Đã khớp** (Correspondência confirmada) reúne 649 cartas ativas com o meme verificado e a imagem correspondente. Outras 133 ainda precisam de uma imagem. O [guia de envio de imagens numeradas](../../../docs/rust/NHAN-ANH.md) explica como reunir os arquivos originais e as notas sobre as fontes em um único ZIP.
+O filtro **Đã khớp** (Correspondência confirmada) reúne 701 cartas ativas com o meme verificado e a imagem correspondente. Outras 133 ainda precisam de uma imagem. O [guia de envio de imagens numeradas](../../../docs/rust/NHAN-ANH.md) explica como reunir os arquivos originais e as notas sobre as fontes em um único ZIP.
 
 ## Faça uma proposta
 

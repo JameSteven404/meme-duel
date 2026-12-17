@@ -1312,7 +1312,10 @@ name = "iroh-tunnel"
 version = "0.0.0"
 dependencies = [
  "anyhow",
+ "data-encoding",
+ "getrandom 0.4.4",
  "iroh",
+ "subtle",
  "tokio",
 ]
 

@@ -51,6 +51,11 @@ namespace MemeDuel
             var home=profile.home;var custom=profile.custom;
             var lesson=CurrentStudy;
             var checkpoint=profile.lastLesson;
+            if(studyPick==0){
+                var buttons=controls.FindAll(c=>c.label=="Tập đấu với máy");
+                Verify(buttons.Count==1&&buttons[0].rect.x>=640,"practice on the first recap, once");
+                Snap("recap-first");
+            }
             yield return Press("Tập đấu với máy");
             Verify(index>=0&&overlay==Overlay.Training&&page==Place.Academy&&trainingPick==index&&
                 practice.clips[index].key==id&&practice.clips[index].tape.decks[0].id==id,
@@ -103,6 +108,7 @@ namespace MemeDuel
             Snap("first");
             yield return Press(StudySlot(Zone.Hand,0,1));
             Verify(studyMistake!=null&&Board.rev==0&&studyPart==StudyPart.Card,"wrong card leaves board");
+            Verify(OpeningRetry&&StudyReason()==Exercise.hint,"restore the click instructions on a miss");
             Snap("retry");
             yield return Press("Danh sách bài");
             Verify(page==Place.Academy,"lesson map");
@@ -139,6 +145,8 @@ namespace MemeDuel
                         yield return Press(StudySlot(Zone.Hand,0,1));
                         Verify(!StudyFinding&&studyMistake!=null&&Board.rev==1&&controls.Exists(c=>c.label=="Chỉ dẫn trên bàn"),
                             "wrong choice restores guidance");
+                        Verify(OpeningRetry&&StudyReason()==Exercise.hint,"restore the drag instructions on a miss");
+                        Snap("retry-cheems");
                     }
                     if(i==3&&j==0){
                         Verify(Board.active==1&&Board.actor==0,"reply during the rival's turn");

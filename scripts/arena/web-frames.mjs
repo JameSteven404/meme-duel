@@ -15,6 +15,8 @@ const data = key => read(join(root, 'arena/data', key + '.json'))
 const hash = raw => createHash('sha256').update(raw).digest('hex')
 const publish = process.argv.includes('--publish')
 const local = process.argv.includes('--rendered')
+const restore = process.argv.includes('--restore-reviewed')
+assert(!restore || (!publish && !local))
 const specs = data('illustrations'), origins = data('originals'), reviewed = data('studio-art')
 const previous = existsSync(index) ? read(index) : {}
 const files = new Map(), frames = {}
@@ -44,4 +46,12 @@ if (publish) {
   assert.deepEqual(frames, previous, 'Kiểm tra lại các vùng in trước khi công bố')
 }
 assert.deepEqual(readdirSync(folder).sort(), keys.map(k => k + '.jpg').sort(), 'Ảnh thừa hoặc thiếu trong public/cards/frames')
+// A fresh render may be encoded differently on another CPU. Reuse only a
+// pinned frame after checking all settings, sources, index and JPEG hashes.
+if (restore) for (const key of keys) {
+  const dst = join(output, key + '.jpg')
+  const bytes = readFileSync(join(folder, key + '.jpg'))
+  assert.equal(hash(bytes),frames[key].image)
+  if (!bytes.equals(readFileSync(dst))) writeFileSync(dst, bytes)
+}
 console.log(keys.length, 'khung in khớp Windows ·', keys.filter(k => specs[frames[k].code].sourceRegion).length, 'vùng giới hạn')

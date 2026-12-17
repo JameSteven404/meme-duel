@@ -164,7 +164,7 @@ namespace MemeDuel
         static string ReadInvite(string path)
         {
             using(var file=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read)){
-                if(file.Length<60||file.Length>160)throw new InvalidDataException("Unexpected test invitation size.");
+                if(file.Length<60||file.Length>202)throw new InvalidDataException("Unexpected test invitation size.");
                 using(var text=new StreamReader(file,Encoding.UTF8))return text.ReadToEnd().Trim();
             }
         }
@@ -575,8 +575,24 @@ namespace MemeDuel
             Verify(RejoinAdvice((RoomOrder.Rematch,1,46),1,46,true,true)==null,"do not repeat a vote");
             Verify(RejoinAdvice((RoomOrder.Rematch,1,46),2,0,false,false)==null,"new match clears hint");
         }
+        static void CheckOnlineFormat()
+        {
+            string ticket=new string('b',128);
+            const string code="AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA";
+            string sample=OnlineTunnel.Invite(ticket,code);
+            Verify(OnlineTunnel.Parse(sample,out string endpoint,out string key)&&endpoint==ticket&&key==code,
+                "Internet invitation round-trip");
+            foreach(var bad in new[]{null,"",sample+"X",sample.Substring(1),sample.Replace('b','/'),
+                sample.Replace('A','U'),sample.Replace('-','\n'),sample.Replace("MD1.","MD2."),"127.0.0.1:41235/"+code})
+                Verify(!OnlineTunnel.Parse(bad,out _,out _),"reject malformed Internet invite");
+            Verify(OnlineTunnel.ValidPort("1024")&&OnlineTunnel.ValidPort("65535")&&
+                !OnlineTunnel.ValidPort("0001024")&&!OnlineTunnel.ValidPort("65536")&&!OnlineTunnel.ValidPort("1023")&&
+                !OnlineTunnel.ValidPort("+41234")&&!OnlineTunnel.ValidPort("41234\n"),"local tunnel port bounds");
+        }
         IEnumerator NetworkTest()
         {
+            CheckOnlineFormat();
+            bool internet=Option("-duelOnline")=="beta";
             string role=Option("-duelRole");
             bool host=role=="host",external=role=="external";
             Verify(host||external||role=="guest","room role");
@@ -629,7 +645,39 @@ namespace MemeDuel
             }
             int openedWith=roomDeck;
             string sentInvite=null;
-            if(host){
+            if(internet){
+                Verify(!external&&onlineAvailable,"Internet beta requires companion helper and two clients");
+                yield return Press(InternetTab);
+                Verify(onlineRoom&&inviteField.Length==0,"switch networks without credentials");
+                if(host){
+                    yield return Press("Bạn");
+                    yield return Press(InternetCopy.Create);
+                    yield return NetworkWait(()=>roomInvite!=null,"Internet listen");
+                    Verify(roomIP==OnlineTunnel.Loopback&&OnlineTunnel.Parse(roomInvite,out _,out _)&&
+                        !controls.Exists(c=>c.label=="Hiện mã"),"private Internet host and masked invitation");
+                    yield return Press("SAO CHÉP LỜI MỜI");
+                    Verify(HasInviteFeedback&&inviteCopied&&auditRoomClipboard==roomInvite,"copy single Internet invite");
+                    Snap("internet-host");
+                    sentInvite=auditRoomClipboard;auditRoomClipboard=null;
+                    using(var stream=new FileStream(note,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+                    using(var writer=new StreamWriter(stream,new UTF8Encoding(false)))writer.WriteLine(sentInvite);
+                }else{
+                    yield return Press("Vào phòng");
+                    yield return NetworkWait(()=>File.Exists(note)&&new FileInfo(note).Length>=197,"receive Internet invite",90);
+                    string received=ReadInvite(note);
+                    auditRoomClipboard=received;
+                    yield return Press("Dán lời mời");
+                    Verify(onlineInvite==received,"paste single Internet invite");
+                    auditRoomClipboard=received+"X";
+                    yield return Press("Dán lời mời");
+                    Verify(onlineInvite==null&&roomProblem==InternetCopy.Invalid,"bad paste retires previous Internet invite");
+                    auditRoomClipboard=received;
+                    yield return Press("Dán lời mời");
+                    auditRoomClipboard=null;
+                    Snap("internet-join");
+                    yield return Press("VÀO PHÒNG");
+                }
+            }else if(host){
                 enterIP=true;manualIP="127.0.0.1";
                 yield return Drawn;Snap("host");
                 yield return Press("Bạn");
@@ -704,7 +752,11 @@ namespace MemeDuel
                     if(!external)yield return CheckFirstRoomRecovery();
                 }finally{holdRoomInbox=false;}
             }
-            yield return NetworkWait(()=>NetworkMatch,"seats");
+            yield return NetworkWait(()=>NetworkMatch,"seats",internet?100:40);
+            if(internet){
+                Verify(tunnel!=null&&onlineReady&&onlineInvite==null&&onlineRoom,"online connection active");
+                Debug.Log("Internet beta connection active");
+            }
             CheckRoomResolution();
             if(!host&&!external)Verify(!recovering&&!RoomInterrupted,"first state clears join retry");
             if(host&&File.Exists(note)&&ReadInvite(note)==sentInvite)File.Delete(note);
@@ -838,7 +890,7 @@ namespace MemeDuel
                 string releaseGuest=Path.Combine(root,"result.release");
                 if(host){
                     yield return NetworkWait(()=>File.Exists(guestPaused),"opposing surrender menu");
-                    yield return Press("Phòng LAN");
+                    yield return Press(RoomLabel);
                     yield return Press("Xin thua ván này");
                     yield return Press("Quay lại");
                     Verify(overlay==Overlay.Pause,"cancel surrender");
@@ -858,7 +910,7 @@ namespace MemeDuel
                     yield return NetworkWait(()=>!ReceiptMissing,"receipt after surrender");
                     Verify(roomReceipt==(2,0,1),"confirmed surrender with unchanged revision");
                 }else{
-                    yield return Press("Phòng LAN");
+                    yield return Press(RoomLabel);
                     Snap("current-decks");
                     yield return Press("Xin thua ván này");
                     holdRoomInbox=true;
@@ -892,7 +944,7 @@ namespace MemeDuel
             File.WriteAllLines(Path.Combine(audit,"public.trace"),lanTrace);
             Verify(live==Engine.Save()&&saved==File.ReadAllText(file),"offline state untouched");
             Home();
-            Verify(!NetworkMatch&&lan==null&&page==Place.Home&&roomReceipt.round==0&&!ResultKnown,"release");
+            Verify(!NetworkMatch&&lan==null&&tunnel==null&&onlineInvite==null&&page==Place.Home&&roomReceipt.round==0&&!ResultKnown,"release");
             yield return NetworkWait(()=>LanTransport.lan_running()==0,"worker exit",8);
             Debug.Log("LAN PASS • public positions "+lanTrace.Count+" • commands "+lanCommands);
         }

@@ -705,7 +705,7 @@ impl<'a> Battle<'a> {
         if state.lp <= 0 {
             return None;
         }
-        let damage = if guard && skill != Pierce { 0 } else { gap };
+        let damage = if guard && !attacker.pierce { 0 } else { gap };
         state.foe -= damage;
         if damage > 0 && skill == Leech {
             state.lp = (state.lp + 600).min(LIFE);
@@ -865,7 +865,7 @@ fn react(v: &View) -> Option<usize> {
     };
     let gap = threat - defender.map_or(0, Fighter::strength);
     let stops = defender.is_some_and(|t| gap < 0 || gap == 0 && t.guard);
-    let danger = if defender.is_some_and(|t| t.guard) && source.skill != Pierce {
+    let danger = if defender.is_some_and(|t| t.guard) && !q.units[first.from as usize].pierce {
         0
     } else {
         gap.max(0)
@@ -1777,7 +1777,7 @@ fn novice_reserve(v: &View, reload: bool) -> bool {
 }
 
 // A public Seal warrants another free attacker. If an existing unit could
-// finish, preserve Battle even against DEF. Temporary piercing is not in View.
+// finish, preserve Battle even against DEF. View includes temporary piercing.
 fn novice_pressure(v: &View, c: &Card) -> bool {
     let p = &v.sides[v.actor];
     let q = &v.sides[1 - v.actor];
@@ -1789,9 +1789,7 @@ fn novice_pressure(v: &View, c: &Card) -> bool {
     let burn = c.skill == Skill::Burn && q.lp <= 500
         || c.skill == Skill::Pop && q.lp <= 300 && q.supports.iter().all(|t| t.id == EMPTY);
     (top > 0 && top < q.lp)
-        || burn
-            && q.units.iter().all(|u| u.empty() || u.guard)
-            && !force.any(|u| ability(u) == Skill::Pierce)
+        || burn && q.units.iter().all(|u| u.empty() || u.guard) && !force.any(|u| u.pierce)
 }
 
 // Novice commits to the first useful fight after establishing a board. It recognises
@@ -1868,9 +1866,13 @@ fn novice(v: &View, a: Action, base: i32, seal_race: bool) -> i32 {
                 return 601 + (c.atk / 500).min(8);
             }
             let stance = c.def > c.atk && (v.turn == 1 || q.max_power() > c.atk);
+            // Chase disappears as soon as we put another unit on the board.
+            // Use the free entry before spending the normal summon.
+            let chase = a.verb == Verb::Special && c.route == Route::Chase;
             162 + c.atk / 15
                 + if a.guard == stance { 40 } else { 0 }
                 + if a.verb == Verb::Summon { 25 } else { 0 }
+                + if chase { 120 } else { 0 }
         }
         Verb::Attack => {
             let actor = &p.units[k];
@@ -1885,9 +1887,7 @@ fn novice(v: &View, a: Action, base: i32, seal_race: bool) -> i32 {
             }
             let victim = &q.units[j];
             let gap = actor.atk - victim.strength();
-            if gap >= q.lp
-                && (!victim.guard || seal_race && !victim.hidden && ability(actor) == Skill::Pierce)
-            {
+            if !victim.hidden && gap >= q.lp && (!victim.guard || actor.pierce) {
                 1500
             } else if seal_race
                 && q.deck > 1
@@ -1896,12 +1896,7 @@ fn novice(v: &View, a: Action, base: i32, seal_race: bool) -> i32 {
                 && (q.occupied() == 1 || victim.guard && p.attacking() >= q.occupied())
             {
                 // Save the hardest hit for the last target or a direct attack.
-                // Do not supersede a possible temporary piercing finish.
-                if gap >= q.lp {
-                    1350
-                } else {
-                    800 - actor.atk / 35
-                }
+                800 - actor.atk / 35
             } else if gap > 0 {
                 165 + gap / 35
             } else if gap == 0 && !victim.guard && actor.atk > 0 {
@@ -2109,6 +2104,47 @@ mod levels {
         assert_eq!(selected(&g, 2).from, 1);
         g.bot(2).unwrap();
         assert_eq!(g.phase(), Phase::Encore);
+    }
+
+    #[test]
+    fn novice_uses_chase_while_eligible_and_keeps_the_normal_summon() {
+        let mut g = duel();
+        unit(&mut g, 1, 0, "PK4", 2200);
+        g.p[0].hand = vec![piece("AH-10", 5), piece("AH-05", 6)];
+        let first = selected(&g, 3);
+        assert_eq!((first.verb, first.from), (Verb::Special, 1));
+        let normal = g.view(0).sides[0].normal;
+        g.play(first).unwrap();
+        let v = g.view(0);
+        assert_eq!(v.sides[0].normal, normal);
+        assert!(v
+            .actions
+            .iter()
+            .any(|a| a.verb == Verb::Summon && a.from == 0));
+    }
+
+    #[test]
+    fn temporary_piercing_finishes_before_a_non_piercing_attack() {
+        for level in [2, 3] {
+            let mut g = duel();
+            unit(&mut g, 0, 0, "AH-05", 2000);
+            unit(&mut g, 0, 1, "MM-03", 1500);
+            unit(&mut g, 1, 0, "X2", 200);
+            g.p[1].field[0].as_mut().unwrap().guard = true;
+            g.p[1].lp = 1000;
+            g.p[0].hand = vec![piece("Q10", 7)];
+            let push = g
+                .actions()
+                .into_iter()
+                .find(|a| a.verb == Verb::Cast && a.to == 1)
+                .unwrap();
+            g.play(push).unwrap();
+            g.phase = Phase::Battle;
+            let hit = selected(&g, level);
+            assert_eq!((hit.verb, hit.from, hit.to), (Verb::Attack, 1, 0));
+            g.play(hit).unwrap();
+            assert_eq!(g.winner(), 0);
+        }
     }
 
     #[test]

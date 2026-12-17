@@ -41,7 +41,7 @@ namespace MemeDuel
         readonly Dictionary<string,string> exact = new Dictionary<string,string>();
         readonly List<(string words, string token)> aliases = new List<(string, string)>();
         readonly int[] counts, priority, sortRank;
-        readonly List<int> results = new List<int>();
+        readonly List<int> results;
         readonly List<int> main = new List<int>(), extra = new List<int>();
         readonly List<Deck> slots = new List<Deck>(), undo = new List<Deck>();
         readonly Dictionary<Deck, string> shelfIssues = new Dictionary<Deck, string>();
@@ -68,7 +68,7 @@ namespace MemeDuel
         }
         int affinity = -1;
         ArtFilter artFilter;
-        int pendingCount, expandedCount, animatedCount, verifiedCount, countedRevision;
+        int pendingCount, expandedCount, animatedCount, verifiedCount, countedRevision = -1;
         Deck draft, saved;
         readonly GUIStyle[] inputStyles = new GUIStyle[6];
         public bool HasDraft => isEditor && dirty;
@@ -91,6 +91,7 @@ namespace MemeDuel
             this.showExample = showExample;
             this.openSeal = openSeal;
             int n = db.cards.Length;
+            results = new List<int>(n);
             names = new string[n];
             codes = new string[n];
             index = new string[n];
@@ -129,45 +130,61 @@ namespace MemeDuel
             }
         }
 
-        int indexedCards, indexedRules, rulesLocale = -1;
+        int nextRule, rulesLocale = -1;
         string[] localRules;
+        void SelectSearchLocale()
+        {
+            // Returning from Settings keeps the Vietnamese index, but only
+            // one translated index. A partially warmed locale is disposable.
+            if (rulesLocale == DuelLanguage.Current) return;
+            rulesLocale = DuelLanguage.Current;
+            nextRule = 0;
+            localRules = DuelLanguage.Native ? null : new string[index.Length];
+        }
+
+        // Search synchronously only for cards that reach a text predicate.
+        // Exact IDs, titles, seal pieces and numeric stats need no rule text.
+        string RuleText(int id)
+        {
+            if (index[id] != null) return index[id];
+            Entry c = db.cards[id];
+            var source = db.Evidence(id);
+            return index[id] = names[id] + " " + codes[id] + " " + FoldRule(string.Join(" ",
+                c.original.code, source.meme, source.alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, c.recipe,
+                c.Kind, c.style, TypeLabel(c), c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
+        }
+
+        string TranslatedRule(int id)
+        {
+            if (localRules[id] != null) return localRules[id];
+            Entry c = db.cards[id];
+            return localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text), DuelLanguage.Exact(c.recipe),
+                DuelLanguage.Exact(c.title), DuelLanguage.Exact(c.theme), DuelLanguage.Exact(c.role)));
+        }
+
         void PrepareSearch(int batch)
         {
-            // Search text includes the entire rule and recipe. A plain opening
-            // needs only names, codes and the starting deck. Index the rest
-            // in short batches, completing it immediately on a real search.
-            int limit = Math.Min(indexedCards + batch, index.Length);
-            while (indexedCards < limit)
+            SelectSearchLocale();
+            if (nextRule >= index.Length) return;
+            // Also limit work by time on slower CPUs. Finish the current
+            // card even if that single card takes more than one millisecond.
+            long stop = System.Diagnostics.Stopwatch.GetTimestamp() + System.Diagnostics.Stopwatch.Frequency / 1000;
+            int end = Math.Min(nextRule + batch, index.Length);
+            while (nextRule < end)
             {
-                int i = indexedCards++;
-                Entry c = db.cards[i];
-                index[i] = names[i] + " " + codes[i] + " " + FoldRule(string.Join(" ",
-                    c.original.code, db.Evidence(i).meme, db.Evidence(i).alias, c.family_name, c.GroupNames, c.theme, c.role, c.title, c.text, c.recipe,
-                    c.Kind, c.style, TypeLabel(c), c.tuner ? "tuner" : "", c.scale > 0 ? "pendulum con lắc" : ""));
-            }
-            // Keep one locale beside the stable Vietnamese index. The collection
-            // persists when returning from Settings in a different language.
-            if (rulesLocale != DuelLanguage.Current)
-            {
-                rulesLocale = DuelLanguage.Current;
-                indexedRules = 0;
-                localRules = DuelLanguage.Native ? null : new string[index.Length];
-            }
-            if (localRules == null) return;
-            int end = Math.Min(indexedRules + batch, limit);
-            while (indexedRules < end)
-            {
-                int id = indexedRules++;
-                var c = db.cards[id];
-                localRules[id] = FoldRule(string.Join(" ", DuelLanguage.Exact(c.text), DuelLanguage.Exact(c.recipe),
-                    DuelLanguage.Exact(c.title), DuelLanguage.Exact(c.theme), DuelLanguage.Exact(c.role)));
+                int id = nextRule++;
+                if (db.cards[id].original.held) continue;
+                RuleText(id);
+                if (localRules != null) TranslatedRule(id);
+                if (System.Diagnostics.Stopwatch.GetTimestamp() >= stop) break;
             }
         }
 
         // Printed ATK or LP may contain grouping marks (2.000, 2,000).
         // Normalize both the pasted query and the effect being indexed.
         static readonly Regex Thousands = new Regex(@"(?<=\d)[.,](?=\d{3}(?!\d))");
-        static string FoldRule(string text) => Fold(Thousands.Replace(text, ""));
+        static string FoldRule(string text) => Fold(text.IndexOf('.') < 0 && text.IndexOf(',') < 0
+            ? text : Thousands.Replace(text, ""));
 
         static string[] Options(IEnumerable<string> source)
         {
@@ -406,8 +423,8 @@ namespace MemeDuel
             return q.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
-        bool HasWords(int id, string words) => index[id].Contains(words) ||
-            localRules != null && localRules[id].Contains(words);
+        bool HasWords(int id, string words) => RuleText(id).Contains(words) ||
+            localRules != null && TranslatedRule(id).Contains(words);
 
         bool Word(int id, string token, int number)
         {
@@ -427,8 +444,8 @@ namespace MemeDuel
                 case "@scale": return c.scale>0 && (number<0||c.scale==number);
                 case "@level": return c.kind=="monster" && c.style!="xyz" && c.style!="link" && (number<0||c.level==number);
                 case "@rank": return c.style=="xyz" && (number<0||c.level==number);
-                case "@atk": return c.kind=="monster" && (number<0?index[id].Contains("cong"):c.atk==number);
-                case "@def": return c.kind=="monster" && c.style!="link" && (number<0?index[id].Contains("thu"):c.def==number);
+                case "@atk": return c.kind=="monster" && (number<0?RuleText(id).Contains("cong"):c.atk==number);
+                case "@def": return c.kind=="monster" && c.style!="link" && (number<0?RuleText(id).Contains("thu"):c.def==number);
                 default:
                     if (token.StartsWith("@id:", StringComparison.Ordinal)) return codes[id]==token.Substring(4);
                     if (token.StartsWith("@name:", StringComparison.Ordinal)) return names[id]==token.Substring(6);
@@ -475,7 +492,7 @@ namespace MemeDuel
             string phrase = query.Length == 0 ? "" : FoldRule(query);
             string code = phrase.Replace(" ", "");
             var tokens = Keywords(phrase);
-            if (tokens.Length != 0) PrepareSearch(index.Length);
+            if (tokens.Length != 0) SelectSearchLocale();
             string literal = tokens.Length > 1 &&
                 Array.Exists(tokens, token => token.StartsWith("@", StringComparison.Ordinal)) &&
                 Array.Exists(tokens, token => token.Length > 0 && char.IsLetter(token[0])) ? phrase : null;
@@ -1123,6 +1140,7 @@ namespace MemeDuel
 
         void CountArt()
         {
+            if (countedRevision == prints.ArtRevision) return;
             countedRevision = prints.ArtRevision;
             pendingCount = expandedCount = animatedCount = verifiedCount = 0;
             for (int i = 0; i < db.cards.Length; i++)

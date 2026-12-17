@@ -11,7 +11,7 @@ Mục tiêu gần nhất là hai người chưa từng chơi có thể mở cùn
 | **Chơi cốt truyện** | Tám tập, nhấn H rồi Enter để xem và thử một gợi ý. [Các mốc kiểm tra](GOI-Y-CHUONG.md). | Một đường gợi ý dùng được chưa cho biết độ khó với người mới. |
 | **Xem triệu hồi** | 19 đoạn chơi lại, gồm đường tắt đến Phá Phong Ấn. [Mốc tham khảo](REFERENCES.md) và [căn đoạn phim của bạn](CLIP-X1.md). | Mặc định dùng sáu lá gốc. Tệp cá nhân chỉ dùng trên máy đã chọn. |
 | **Đấu với bạn** | Hai người chọn bộ, linh thú và nửa sân riêng. Dùng mã bàn để đối chiếu khi trận đã ổn định. [Hướng dẫn LAN](LAN.md). | Đã thử các tiến trình độc lập và máy Linux ảo trên cùng một máy tính. Chưa có kết quả từ hai máy Windows vật lý. |
-| **Kho bài → Gốc meme** | Tra tên in cũ, tên meme, dấu hiệu nhận diện và mã từng lá. [Gom ảnh theo số](NHAN-ANH.md). | 649 lá đủ cả hai điều kiện. 133 lá chờ ảnh. Các lý do cần xem lại có thể chồng lên nhau. |
+| **Kho bài → Gốc meme** | Tra tên in cũ, tên meme, dấu hiệu nhận diện và mã từng lá. [Gom ảnh theo số](NHAN-ANH.md). | 701 lá đủ cả hai điều kiện. 133 lá chờ ảnh. Các lý do cần xem lại có thể chồng lên nhau. |
 | [Meme Duel Studio](../../studio/README.md) | Sửa chỉ số, thử hiệu ứng, đối chiếu bản gốc, chạy các cặp ván với máy và xuất đề xuất. | Đội phát triển duyệt hiệu ứng và cân bằng. Tệp thử không sửa kho chính thức. |
 
 ## Thứ tự làm tiếp

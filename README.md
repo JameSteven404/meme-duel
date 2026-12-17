@@ -18,6 +18,8 @@ Bạn có thể [thử một ván LAN trên hai máy](docs/rust/QA.md#thử-trê
 
 ## Chơi ngay trên Windows
 
+**Bản thử trên nhánh tích hợp** có thêm [Internet Beta](docs/rust/INTERNET-BETA.md) khi đi kèm chương trình iroh. [Cách dựng và kiểm tra](docs/rust/QA.md#gói-thử-internet) · [Thay đổi máy Tập sự](docs/rust/BOT-17.md). Cần kiểm tra trên hai mạng thật trước khi phát hành rộng rãi.
+
 **Bản 0.2.0** có tám linh thú và bốn bệ 3D theo sân. Vào **Linh thú → Bộ sân** để dùng trọn bộ hoặc ghép riêng. Giao diện mặc định là tiếng Việt. Chọn **VI · Tiếng Việt** trong sảnh để đổi ngôn ngữ. Khi đấu LAN, cả hai người cần dùng cùng phiên bản.
 
 Trong **Assets** của bản phát hành, tải gói **Meme-Duel-Windows-x64** có đuôi `.zip`. Nhấp phải tệp ZIP, chọn **Extract All / Giải nén tất cả** vào một thư mục mới và đợi cửa sổ giải nén đóng. Mở **MemeDuel.exe** từ thư mục có **UnityPlayer.dll** bên cạnh. [Cách xử lý nếu thiếu tệp](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). Game chạy trực tiếp, không cần cài Rust hay Unity. Trong sảnh, vào **Hướng dẫn chơi** để tập ra bài hoặc **Đấu tự do → 4 bộ đủ ảnh** để chơi với máy.
@@ -47,7 +49,7 @@ Xem [bảng đối chiếu 35 bộ](docs/rust/DOI-CHIEU-BOT.md) để biết m�
 
 Gõ **Kẻ Nhảy Múa** hoặc **Vũ Công Người Brazil** để thấy X1–X6. Đây là cùng sáu lá. Gõ **Ricardo Milos** để xem thêm lá Trang Bị US18. Chỉ sáu mã X, tính trên tay và ngửa trên sân của bạn, mới [hợp thành Phong Ấn](docs/rust/PHONG-AN.md). Lá úp, bản trùng và US18 không cộng thêm mảnh.
 
-**Đã khớp** trong kho có 649 lá đã xác nhận cả meme và ảnh. 133 lá đang chờ đúng tư liệu. Bạn có thể [gửi một ZIP theo số](docs/rust/NHAN-ANH.md), kèm nguồn và mốc của clip nếu có. Hãy giữ nguyên hình gốc khi góp ảnh.
+**Đã khớp** trong kho có 701 lá đã xác nhận cả meme và ảnh. 133 lá đang chờ đúng tư liệu. Bạn có thể [gửi một ZIP theo số](docs/rust/NHAN-ANH.md), kèm nguồn và mốc của clip nếu có. Hãy giữ nguyên hình gốc khi góp ảnh.
 
 ## Chạy thử phần luật
 

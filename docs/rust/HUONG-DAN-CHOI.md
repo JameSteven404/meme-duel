@@ -11,7 +11,9 @@ Mỗi bên bắt đầu với 8.000 điểm gốc (LP). Đưa LP bên kia về 0
 3. Bấm **Bước tiếp theo**. Giữ chuột trái trên **Cheems**, kéo vào ô sáng rồi **thả tay**. Bấm **Gọi đặc biệt • Công** trong bảng vừa hiện. Swole Doge đang ngửa trên sân, cùng chủ đề và khác mã với Cheems nên bạn có thể gọi thêm Cheems ngay lượt này.
 4. Bấm **Xem tổng kết**. Chọn **Bài tiếp theo** để học tiếp, **Tập lại bài này** để làm lại hoặc **Tập đấu với máy** để thử bộ Hội Anh Em vừa học.
 
-Nếu bấm nhầm, đọc lời nhắc ở đầu bàn rồi chọn lại. Bài tập dùng tình huống cố định để bạn thấy rõ kết quả của từng nước. Từ bước thứ hai, khi thấy nút **Ẩn gợi ý**, thử nhấn **H** rồi tự tìm lá.
+Nếu chọn nhầm lá trong hai bước đầu, nhìn mục **Thao tác** bên phải để xem lại cách bấm hoặc kéo. Bàn vẫn giữ nguyên để bạn thử lại. Từ bước thứ hai, khi thấy nút **Ẩn gợi ý**, thử nhấn **H** rồi tự tìm lá.
+
+Ở màn tổng kết bài đầu, nút **Tập đấu với máy** nằm ngay phía trên **Bài tiếp theo**. Bấm nút đó rồi chọn **Bắt đầu bài tập**. Nhấn **Enter** để theo một nước gợi ý hoặc tự chọn cách đánh. Nếu đã có ván tập với bộ này, bạn có thể chọn **Tiếp tục ván tập**.
 
 ## Bấm, kéo hoặc kết hợp cả hai
 

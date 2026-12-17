@@ -25,6 +25,7 @@ namespace MemeDuel
             double search=clock.Elapsed.TotalMilliseconds;
             Debug.Log(FormattableString.Invariant($"First binder • open {opened:0.0} ms • instant search {search:0.0} ms"));
             Snap("first-alias");
+            libraryRoom.CheckColdSearch();
             libraryRoom.CheckQueries();
             Back();yield return Drawn;
             Verify(page==Place.Home,"return after first search");
@@ -164,11 +165,44 @@ namespace MemeDuel
     {
         internal void SearchOnFirstFrame()
         {
-            if(indexedCards>=index.Length)throw new InvalidOperationException("Expected a cold index");
+            if(nextRule!=0)throw new InvalidOperationException("Expected a cold index");
             query="Kẻ Nhảy Múa";
             Filter();
-            if(results.Count!=6||indexedCards!=index.Length)throw new InvalidOperationException("First alias search "+results.Count);
-            for(int i=1;i<=6;i++)if(!results.Contains(db.Id("X"+i)))throw new InvalidOperationException("Missing piece X"+i);
+            if(results.Count!=6)throw new InvalidOperationException("First alias search "+results.Count);
+            for(int i=1;i<=6;i++)if(results[i-1]!=db.Id("X"+i))throw new InvalidOperationException("Expected piece X"+i);
+        }
+
+        internal void CheckColdSearch()
+        {
+            void Find(string text,int expected)
+            {
+                query=text;
+                Filter();
+                if(results.Count!=expected)throw new InvalidOperationException("Cold search "+text+" returned "+results.Count);
+            }
+            Find("MM-01",1);
+            Find("ATK 2,300",9);
+            Find("TUNER",28);
+            if(Array.Exists(index,s=>s!=null)||localRules!=null&&Array.Exists(localRules,s=>s!=null))
+                throw new InvalidOperationException("Metadata-only search indexed rule text");
+
+            // Time the first full-text query separately so the alias timing
+            // cannot hide deferred work. Repeat it after the cache is filled.
+            var clock=System.Diagnostics.Stopwatch.StartNew();
+            Find("Ricardo Milos",7);
+            double cold=clock.Elapsed.TotalMilliseconds;
+            var ordered=results.ToArray();
+            int entries=0;
+            for(int id=0;id<index.Length;id++){
+                if(index[id]!=null)entries++;
+                if((index[id]!=null)==db.cards[id].original.held)
+                    throw new InvalidOperationException("Unexpected search cache entry "+id);
+            }
+            clock.Restart();
+            Find("Ricardo Milos",7);
+            double warm=clock.Elapsed.TotalMilliseconds;
+            for(int i=0;i<ordered.Length;i++)if(results[i]!=ordered[i])throw new InvalidOperationException("Warm search order");
+            Debug.Log(FormattableString.Invariant($"First binder • metadata 0 rows • text {entries} rows • filter cold {cold:0.0} ms • cached {warm:0.0} ms"));
         }
 
         internal int PerformancePages=>(results.Count+Capacity-1)/Capacity;

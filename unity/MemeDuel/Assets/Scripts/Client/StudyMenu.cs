@@ -12,8 +12,8 @@ namespace MemeDuel
             "Chọn nguyên liệu và gọi quái từ bộ phụ",
             "Đọc tình huống và tính thứ tự ra đòn"
         };
-        string StudyIntroduction=>CurrentStudy.Token=="duo-0"?
-            "Mỗi bên có 8.000 điểm gốc (LP). Hạ LP đối thủ về 0 để thắng. Trước hết, hãy gọi Swole Doge để mở đường cho Cheems.":CurrentStudy.intro;
+        string StudyIntroduction=>CurrentStudy.intro;
+        bool FirstStudyRecap=>studySummary&&CurrentStudy.Token=="duo-0"&&FollowingStudy()>=0;
         bool StudyPracticeButton(Rect r,bool primary=false)
         {
             const string label="Tập đấu với máy";
@@ -68,7 +68,7 @@ namespace MemeDuel
             }
             if(Button(R(51,792,145,64),"Về sảnh",null,true,18)){Home();return;}
             var practiceButton=R(210,792,346,64);
-            if(studySummary&&FollowingStudy()<0){
+            if(studySummary&&(FollowingStudy()<0||FirstStudyRecap)){
                 if(Button(practiceButton,"Đấu tự do",null,true,19,true)){GoSetup();return;}
             }else if(StudyPracticeButton(practiceButton))return;
             Border(R(584,147,965,709),Panel,Thin,17);
@@ -130,7 +130,13 @@ namespace MemeDuel
             Para(R(640,344,568,166),topic.summary,23,Ivory,Face.Bold,18);
             Text(R(640,524,570,41),next>=0?"Tiếp theo":"Đã hoàn thành cả lộ trình",20,StudyColor,Face.Bold);
             Text(R(640,565,569,71),next>=0?book.lessons[next].title:"Tự thử một ván với máy",30,Ivory,Face.Smash,TextAnchor.MiddleLeft,true,19);
-            if(topic.key=="chain"){
+            if(FirstStudyRecap){
+                // Offer a real opening directly beside the next lesson. Keep
+                // Enter on the lesson path, and never replace a training save.
+                if(StudyPracticeButton(R(640,668,345,64)))return;
+                Text(R(1004,653,491,93),"Dùng bộ vừa học để tập mở màn. Sau các nước gợi ý, bạn có thể đấu tiếp với máy.",
+                    18,Pale,Face.Plain,TextAnchor.MiddleLeft,true,14);
+            }else if(topic.key=="chain"){
                 if(Button(R(640,667,289,59),"Thử đáp trả",Mint,true,19)){StartChainStudy();return;}
                 Text(R(947,660,553,77),"Thử cả hai cách đáp trả cùng một lần gọi quái.",18,Pale,Face.Bold,TextAnchor.MiddleLeft,true,14);
             }else Para(R(640,661,856,81),next>=0?"Mở bài tiếp theo hoặc chọn bất kỳ bài nào bên trái để luyện lại.":

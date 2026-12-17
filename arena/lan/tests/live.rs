@@ -242,10 +242,19 @@ fn lifecycle_and_real_duel() {
     assert!(same == intro);
     let play = json!({"op":"play","round":1,"rev":0,"index":intro[0]["packet"]["hint"]});
     home.send(play.clone());
-    home.send(play);
+    home.send(play.clone());
     let after = paired(&home, &away, 1, 1, false);
     home.err("rev", false);
     reconnect(clients, 1, 1, 1, &after);
+    // Retrying an already accepted action after a lost connection must not
+    // spend it twice, even if the original player still has priority.
+    home.send(play);
+    home.err("rev", false);
+    for client in clients {
+        client.send(json!({"op":"sync"}));
+    }
+    let recovered = paired(&home, &away, 1, 1, false);
+    assert!(recovered == after);
     away.send(json!({"op":"surrender","round":1,"rev":0}));
     away.err("rev", false);
     away.send(json!({"op":"surrender","round":1,"rev":1}));

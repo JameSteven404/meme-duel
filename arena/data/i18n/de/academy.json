@@ -5,7 +5,7 @@
       "start": 0,
       "level": 0,
       "title": "Deine erste Karte",
-      "intro": "Ihr startet mit je 8000 Lebenspunkten (LP). Bring die LP deines Gegners auf 0, um zu gewinnen. Wähle unten eine Handkarte und dann eine deiner Monsterzonen.",
+      "intro": "Ihr startet mit je 8000 Lebenspunkten (LP). Bring die LP deines Gegners auf 0, um zu gewinnen. Beschwöre zuerst Swole Doge und ziehe dann Cheems in die markierte Zone.",
       "question": "Du beschwörst im ersten Zug Swole Doge mit 1900 ATK. Wie viele LP hast du danach?",
       "choices": [
         "1900 LP",
@@ -23,14 +23,14 @@
           "verb": "summon",
           "code": "Q15",
           "goal": "Beschwöre Swole Doge in die zweite Monsterzone von links.",
-          "hint": "Wähle Swole Doge, klicke rechts auf „Normalbeschwörung“ und dann auf Zone 2. Ein senkrechtes Monster ist in Angriffsposition.",
+          "hint": "Klicke auf Swole Doge in deiner Hand und dann auf „Normalbeschwörung“ neben der Karte. Sie wird automatisch in Angriffsposition gelegt.",
           "result": "Swole Doge hat 1900 ATK. Deine Normalbeschwörung für diesen Zug ist verbraucht. Ihr habt beide noch 8000 LP."
         },
         {
           "verb": "special",
           "code": "Q16",
           "goal": "Hol Cheems per Spezialbeschwörung in die vierte Monsterzone von links.",
-          "hint": "Wähle Cheems, rechts „Spezialbeschwörung • Angriff“ und dann Zone 4. Swole Doge gehört zum selben Thema und hat einen anderen Code.",
+          "hint": "Ziehe Cheems mit gedrückter linker Maustaste in die markierte Zone. Lass los und wähle „Spezialbeschwörung • Angriff“. Swole Doge hat dasselbe Thema, aber einen anderen Code.",
           "result": "Cheems hat 800 ATK. Mit nur einer Normalbeschwörung hast du jetzt zwei Monster auf dem Feld."
         }
       ],

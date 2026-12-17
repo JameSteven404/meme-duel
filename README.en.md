@@ -38,7 +38,7 @@ Run `node scripts/arena/balance-book.mjs` and open `arena/out/guide/Can-bang.htm
 
 Search **Kẻ Nhảy Múa** or **Vũ Công Người Brazil** to see X1–X6 under their current names. **Ricardo Milos** also finds the equipment card US18. Only distinct X1–X6 codes in your hand and face up on your field count towards the win. Open **Xem triệu hồi → Xem Phá Phong Ấn** to review the ending with all six original prints.
 
-The **Đã khớp** filter includes 649 active cards with a verified meme and a matching image. Another 133 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
+The **Đã khớp** filter includes 701 active cards with a verified meme and a matching image. Another 133 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
 
 ## Make a proposal
 

@@ -5,7 +5,7 @@
       "start": 0,
       "level": 0,
       "title": "La tua prima carta",
-      "intro": "Partite con 8000 punti vita (LP) a testa. Portando a 0 gli LP avversari vinci. Scegli una carta dalla mano in basso e poi una delle tue zone mostri.",
+      "intro": "Partite con 8000 punti vita (LP) a testa. Portando a 0 gli LP avversari vinci. Evoca Swole Doge e poi trascina Cheems nella zona illuminata.",
       "question": "Nel primo turno evochi Swole Doge con 1900 ATK. Quanti LP ti restano?",
       "choices": [
         "1900 LP",
@@ -23,14 +23,14 @@
           "verb": "summon",
           "code": "Q15",
           "goal": "Evoca Swole Doge nella seconda zona mostri da sinistra.",
-          "hint": "Scegli Swole Doge, premi “Evocazione Normale” a destra e fai clic sulla zona 2. Un mostro verticale è in Posizione di Attacco.",
+          "hint": "Clicca su Swole Doge nella tua mano e poi su “Evocazione Normale” accanto alla carta. Si dispone automaticamente in Posizione di Attacco.",
           "result": "Swole Doge ha 1900 ATK. Hai usato l’Evocazione Normale del turno. Avete ancora 8000 LP a testa."
         },
         {
           "verb": "special",
           "code": "Q16",
           "goal": "Evoca Cheems tramite Evocazione Speciale nella quarta zona da sinistra.",
-          "hint": "Scegli Cheems, “Evocazione Speciale • Attacco” e poi la zona 4. Swole Doge è dello stesso archetipo ma ha un codice diverso.",
+          "hint": "Trascina Cheems nella zona illuminata tenendo premuto il tasto sinistro. Rilascia e scegli “Evocazione Speciale • Attacco”. Swole Doge è dello stesso archetipo con un codice diverso.",
           "result": "Cheems ha 800 ATK. Ora hai due mostri sul Terreno con una sola Evocazione Normale."
         }
       ],

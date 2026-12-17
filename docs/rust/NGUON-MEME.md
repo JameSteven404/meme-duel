@@ -12,13 +12,13 @@ Ví dụ, thử tìm **Ricardo Milos**. Các nút X1–X6 cho xem từng mảnh 
 
 ## Đã khớp nghĩa là gì?
 
-Đối chiếu ngày 16/12 có 649 mã đạt đồng thời hai yêu cầu. Xác nhận trò đùa và dấu hiệu nhận ra nó trước, rồi so tệp in cụ thể. Dữ liệu tách hai câu hỏi, nên có thể biết chính xác tên meme từ lâu mà vẫn phải chờ một ảnh tốt hơn. Khi thay ảnh, hãy kiểm lại theo mã băm.
+Đối chiếu ngày 17/12 có 701 mã đạt đồng thời hai yêu cầu. Xác nhận trò đùa và dấu hiệu nhận ra nó trước, rồi so tệp in cụ thể. Dữ liệu tách hai câu hỏi, nên có thể biết chính xác tên meme từ lâu mà vẫn phải chờ một ảnh tốt hơn. Khi thay ảnh, hãy kiểm lại theo mã băm.
 
 - **X1–X6** cùng thuộc Ricardo Milos. Tên mới giữ nguyên nhận diện cũ. Lá trang bị US18 nằm ngoài sáu mảnh dù cũng có mặt trong kết quả tìm Ricardo.
 - **5B23** dùng cách gọi đùa “Tam Thái Tử” xuất hiện trong các tiêu đề của [Bomman](https://gridvids.com/bomman) và [Dev](https://gridvids.com/dev-nguyen). Người trong bộ ba có thể thay đổi theo buổi chơi. Hình của lá này là nhóm Rambo, Dev và Nhism.
 - **N16** dùng [mẫu Conspiracy Keanu](https://www.wired.com/2014/02/bill-ted-25th-anniversary-trivia/). Câu chuyện xin rút khỏi chương trình bắt buộc là lời chế trên bản này.
 - **CW7** giữ cảnh [Rakko gọi món ở tập 54](https://times.abema.tv/articles/-/10171383?page=1) từng được dùng làm [GIF](https://chiikawawallpaper.com/gif). **PK-E4** dùng [hình tượng rồng bưu tá](https://www.3djuegos.com/tv-series/noticias/se-ha-convertido-meme-ahora-tendra-su-propio-anime-que-nadie-recuerda-como-fue-primera-aparicion-dragonite-cartero) từng được dùng trong [nhãn dán](https://tenor.com/view/dragonite-dragonite-mail-pokemon-delivery-dragonite-delivery-pkmhell-gif-4360603580668971648). Cả hai bản in là tranh vẽ lại đã có trong kho. Nguồn đối chiếu xác nhận tình huống meme. Vẫn cần xác minh riêng tác giả và quyền dùng đúng từng bức tranh.
-- **OP-E5** có ba chén bên mộ Ace, một [chi tiết người đọc từng dùng để đoán Sabo còn sống](https://mangahelpers.com/forum/threads/sabo-thread.60729/page-7). Tạm giữ nhãn thiếu căn cứ vì còn thiếu bằng chứng người xem dùng lại chính tình huống ấy như meme. Với **PT7** và **PT9**, hiện mới đối chiếu được mô tả từ chỉ mục. Cả hai đang chờ kiểm nguồn trực tiếp.
+- **OP-E5** có ba chén bên mộ Ace, một [chi tiết người đọc từng dùng để đoán Sabo còn sống](https://mangahelpers.com/forum/threads/sabo-thread.60729/page-7). Tạm giữ nhãn thiếu căn cứ vì còn thiếu bằng chứng người xem dùng lại chính tình huống ấy như meme. **PT9** còn chờ kiểm nguồn trực tiếp. **PT7** đã khớp cả hình lớp học toàn rắn và chữ “thật tế” trong [ảnh đăng lại](https://vanvn.net/wp-content/uploads/2024/08/anime-meme-217.jpg).
 
 - **MN21** có hai cách đùa về [tốc độ hồi sinh để nhặt đồ](https://www.reddit.com/r/memes/comments/hsspn4/i_am_speed/) và [cuộc chạy đua sau khi chết](https://www.reddit.com/r/MinecraftMemes/comments/1dt3gzd/theres_speedruns_then_theres_this/). [Minecraft](https://www.minecraft.net/en-us/article/spawning-and-dying) giải thích thời điểm tính năm phút. **MN8** có [chuyện đào khỏi hang](https://www.reddit.com/r/Minecraft/comments/msgqyr/so_i_was_just_thinking/) và [lời đùa về cát sập](https://www.reddit.com/r/MinecraftMemes/comments/szy7dw/i_just_wanted_some_sand/). **GI10** khớp [lời nhại kiến thức của Nahida](https://www.reddit.com/r/Genshin_Memepact/comments/11x3sg8/my_favourite_archon_tbh/) và [chuyện ví cô với Google](https://www.reddit.com/r/Genshin_Impact/comments/113jkph/nahida_the_first_archon_who_actually_helped_us/). Cả ba mã vẫn chờ đối chiếu hình.
 - **MX-E5** có [thông báo nghỉ và hẹn ngày mai](https://tiim.com.vn/chuyen-muc/Hot-Streamer-Gamer/tro-ve-tu-sao-nhap-ngu-do-mixi-thong-bao-offstream-mot-hom-group-fan-day-song-vi-mai-toc-moi.html) và [cách fan trêu Độ Mixi](https://www.xemgame.com/toc-truong-do-mixi-tu-lap-group-anti-boc-phot-minh-post449893.html). Vẫn thiếu bằng chứng cho nguyên văn vế sau trên lá.
@@ -70,6 +70,10 @@ Bốn mã **BR-12, BR-13, N4 và N22** có ghi nhận cũ là ý tưởng tự n
 - Ghi kết luận mới trên đúng dòng trong `meme-review.json`. Điền tên, mức nhận diện, tên meme, ghi chú, độ khớp hình và các URL HTTPS. Ghi SHA-256 của WebP đã duyệt ở `sha256`. Để `null` khi ẩn hoặc tạm rút. Mã băm giúp phát hiện thay tệp, không xác thực nội dung. Nếu có vùng giới hạn, [bảng khung web](../../src/cards/web-frames.json) kiểm riêng nguồn, tọa độ và ảnh xuất.
 
 ## Kiểm tra và xuất bảng
+
+Ngày 17/12, 52 mã được đối chiếu thêm. Với [PT27](https://www.pinterest.com/pin/919649186398951317/) đã tìm thấy bản ghép mèo trắng được đăng lại. [CE1-CKG2](https://www.pinterest.com/pin/1031113277171306622/) có tiêu đề bài ghim “Hẳn là tin”, chữ trên ảnh là “tao cũng tin mày”. Chưa xác minh tác giả ban đầu của PT27 hay lời nói trong clip CE1-CKG2. Chỉ dùng kết quả cho việc nhận diện, quyền sử dụng cần tài liệu riêng.
+
+Chạy `node scripts/arena/review-queue.mjs` để tạo bảng công việc. Chạy `node scripts/arena/review-origins.mjs` để tra ảnh, nguồn đăng và kết quả đối chiếu mã băm. 228 mã còn cần rà gồm 133 mã chờ ảnh, 60 mã cần xem lại hình và 35 mã khớp hình nhưng chưa đủ căn cứ nhận diện.
 
 Từ thư mục gốc với Node.js 24 trở lên, chạy các lệnh kiểm tra ngoại tuyến sau.
 

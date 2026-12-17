@@ -211,6 +211,8 @@ namespace MemeDuel
             Verify(Board.rev==6&&match.tape.moves[5].Equals(chosen),"committed exact fusion");
 
             yield return Scenario("toang","cs",35,0,14);
+            Verify(controls.Exists(c=>c.label=="Không đáp trả"&&c.rect.height==56&&c.rect.yMin>697&&c.rect.yMax<770),
+                "coached pass remains visible between legal replies and the hint");
             Verify(OpeningAction().Contains("Ô chung trái")&&OpeningAction().Contains("Ô quái 3")&&
                 OpeningAction().Contains(db.Name(db.Id("TG-08"))),"attack threat uses public target");
             Snap("threat");yield return Press("Xem chuỗi");Snap("attack");
@@ -247,6 +249,7 @@ namespace MemeDuel
             Snap("enemy-ritual");
             yield return Fixture("chain");
             Verify(Board.chain.Length==9,"long chain active");
+            Verify(controls.Exists(c=>c.label=="Không đáp trả"&&c.rect.height==56),"pass stays available for a long chain");
             yield return Press("Xem chuỗi");
             Verify(chainPage==1,"last response first");
             Snap("chain9");yield return PeekLink(9);

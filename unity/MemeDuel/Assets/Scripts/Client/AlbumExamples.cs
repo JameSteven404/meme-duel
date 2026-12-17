@@ -20,24 +20,29 @@ namespace MemeDuel
         }
 #pragma warning restore CS0649
         readonly Library db;
-        readonly Dictionary<int,Line> rows=new Dictionary<int,Line>();
+        readonly Dictionary<int,Line> rows;
         public int Count=>rows.Count;
         public bool Has(int id)=>rows.ContainsKey(id);
 
         public AlbumExamples(Library cards)
         {
             db=cards;
+            rows=new Dictionary<int,Line>(cards.Playable);
             var asset=Resources.Load<TextAsset>("GameArt/album-lines");
             if(!asset)return;
             var bundle=JsonUtility.FromJson<Bundle>(asset.text);
             Resources.UnloadAsset(asset);
             if(bundle?.version!=db.version||bundle.lines==null)return;
+            // At first open we only need to validate the two preset IDs in
+            // each example. Resolve the actual decks on playback.
+            var presetIds=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var deck in db.decks)presetIds.Add(deck.id);
             foreach(var row in bundle.lines){
                 if(row==null||row.moves==null||row.step<0||row.step>=row.moves.Length||row.moves.Length>3000||
                     row.first<0||row.first>1||row.seed<0)continue;
                 int id=db.Id(row.code);
                 if(id<0||db.cards[id].original.held||db.cards[id].original.code!=row.code||rows.ContainsKey(id))continue;
-                if(db.decks[db.Preset(row.home)].id!=row.home||db.decks[db.Preset(row.away)].id!=row.away)continue;
+                if(!presetIds.Contains(row.home)||!presetIds.Contains(row.away))continue;
                 rows.Add(id,row);
             }
         }

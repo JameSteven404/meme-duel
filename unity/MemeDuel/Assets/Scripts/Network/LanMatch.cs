@@ -44,13 +44,17 @@ namespace MemeDuel
         string roomProblem;
         Move? sentMove;
         bool NetworkMatch=>roomRound>0;
-        bool RoomLocked=>lan!=null||NetworkMatch||frames.Count!=0;
+        bool RoomLocked=>lan!=null||tunnel!=null||NetworkMatch||frames.Count!=0;
         bool RoomInput=>!NetworkMatch||lan!=null&&!orderSent&&!recovering&&frames.Count==0;
         bool LinkDown=>NetworkMatch&&(lan==null||recovering);
 
         void OpenRoom(bool host,string address,string invite,int port=0)
         {
             if(RoomLocked)return;
+            LaunchRoom(host,address,invite,port);
+        }
+        void LaunchRoom(bool host,string address,string invite,int port)
+        {
             roomProblem=null;
             roomSeat=host?0:1;roomHost=host;
             if(!host){
@@ -73,6 +77,7 @@ namespace MemeDuel
         }
         void StopRoom(bool keepInvite=false)
         {
+            StopTunnel();
             lan?.Dispose();lan=null;frames.Clear();catchUpFrames=0;
             ConcealRoomCodes();
             roomInvite=roomIP=roomCode=null;
@@ -89,6 +94,7 @@ namespace MemeDuel
                 StopRoom(!roomHost&&page==Place.Rooms);roomProblem=message;return;
             }
             roomProblem=message;
+            StopTunnel();
             lan?.Dispose();lan=null;
             recovering=false;ClearRoomOrder();
             // The result of a completed round remains visible after the other person leaves.
@@ -107,6 +113,7 @@ namespace MemeDuel
         void PollRoom()
         {
             try {
+                PollTunnel();
                 if(isAudit&&holdRoomInbox)return;
                 for(int i=0;i<12&&lan!=null;i++){
                     var e=lan.Poll();
@@ -114,8 +121,9 @@ namespace MemeDuel
                     switch(e.kind){
                         case "hosting":
                             if(roomSeat!=0||NetworkMatch)throw new InvalidDataException();
-                            roomInvite=e.invite;roomIP=e.ip;roomPort=e.port;roomCode=e.code;
+                            roomIP=e.ip;roomPort=e.port;roomCode=e.code;
                             invitationUntil=Time.realtimeSinceStartupAsDouble+Math.Max(0,e.remainingMs)*.001;
+                            if(onlineRoom)OnlineHosted();else roomInvite=e.invite;
                             break;
                         case "state":
                             if(e.seat!=roomSeat||e.round<1||e.packet?.state==null||frames.Count>=64)throw new InvalidDataException();
@@ -146,7 +154,7 @@ namespace MemeDuel
                             ClearRoomOrder();
                             string explanation=e.error=="timeout"&&!NetworkMatch
                                 ?"Đã hết thời gian chờ. Hãy tạo phòng mới hoặc xin lời mời mới."
-                                :LanAddress.Explain(e.error);
+                                :onlineRoom&&e.error=="connect"?InternetCopy.Failure:LanAddress.Explain(e.error);
                             if(e.fatal)RoomFailed(explanation);
                             else if(NetworkMatch){
                                 if(e.error=="round"||e.error=="index"||e.error=="rev"||e.error=="turn")lan.Sync();

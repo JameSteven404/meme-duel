@@ -33,6 +33,14 @@ Bài đo trên đợi ở sảnh chín giây để theo dõi giai đoạn chuẩ
 
 Bấm ngay tốn thêm 77,7 ms so với trung vị mở kho của 12g sau khi chờ. Lúc này game vẫn phải hoàn tất một phần công việc thường được làm ở sảnh. Xem [cách tách các nguyên nhân](REFRAME-TOI-UU.md) để chọn bước đo tiếp theo.
 
+## Thử nghiệm ngày 17/12/2026
+
+Mở kho lần đầu chỉ cần xác nhận hai mã bộ bài của mỗi ví dụ. [AlbumExamples](../../unity/MemeDuel/Assets/Scripts/Client/AlbumExamples.cs) lập bảng tra từ 35 bộ để kiểm 929 ví dụ. Với dữ liệu này, 1.858 lần tra bảng thay cho 31.978 phép so sánh mã trong các lượt dò tuần tự. Khi phát ví dụ, game vẫn lấy hai bộ gốc. Mở lại kho dùng số đếm ảnh đã lưu nếu người chơi chưa thay đổi cách căn hay ảnh riêng.
+
+Khi tìm theo mã, chỉ số cụ thể hoặc tên cũ của bộ sáu mảnh, kho bỏ qua phần văn bản hiệu ứng. Khi cần tìm theo chữ, kho lập chỉ mục cho từng lá qua được các bộ lọc. Lúc người chơi dừng lật, mỗi khung chỉ chuẩn bị tối đa 24 lá tiếng Việt hoặc 12 lá khi dùng bản dịch. Nếu đã mất 1 ms, kho hoàn thành lá đang xử lý rồi dừng đến khung sau. Mốc này chỉ áp dụng cho việc chuẩn bị trước.
+
+Bài thử `firstopen` kiểm thứ tự X1–X6, tìm tiếp `MM-01`, `ATK 2,300` và `TUNER`, rồi xác nhận chưa lập chỉ mục văn bản cho lá nào. Dòng log `First binder • metadata` đo riêng bộ lọc `Ricardo Milos` lần đầu và khi đã có dữ liệu trong bộ nhớ. Hai lần phải cho cùng bảy lá theo cùng thứ tự. Hai số đo này không tính thời gian vẽ. Cần đo lại trên máy dùng đồ họa tích hợp trước khi kết luận mức cải thiện.
+
 ## Cách đo lại
 
 Từ gốc dự án, chạy [bản đo Windows riêng](../../scripts/arena/build.ps1) rồi gọi [kịch bản kiểm tra](../../scripts/arena/check-player.ps1) ba lần liên tiếp. Giữ cùng độ phân giải và tránh chạy tác vụ nặng trong lúc đo.
