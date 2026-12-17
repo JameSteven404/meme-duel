@@ -22,7 +22,7 @@ const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/ca
   eager: true,
 });
 const files = Object.entries(mdFiles)
-  .map(([path, md]) => ({ file: path.replace('../', ''), md }))
+  .map(([path, md]) => ({ file: path.replace(/^\.\.\//, ''), md }))
   // card-list-v1 trước, rồi expansion theo số: bản sau đè bản trước khi trùng tên
   .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true })));
 const { systems, cards: allPrints, problems, overridden } = parseCatalog(files);

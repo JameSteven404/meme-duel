@@ -1,3 +1,4 @@
+import { isAction } from '../src/net/protocol';
 import { createMatch, type Match, type MatchView } from '../src/game';
 import type { Action, DeckList, GameEvent } from '../src/engine/types';
 
@@ -14,6 +15,8 @@ self.onmessage = ({ data }: MessageEvent<BotRequest>) => {
       match = createMatch({ decks: data.decks, seed: data.seed, players: [{ kind: 'local' }, { kind: 'bot' }], botDelayMs: data.delay });
       match.subscribe(0, (view, events) => self.postMessage({ view, events } satisfies BotReply));
     } else {
+      // Chặn message hỏng ở biên worker, giống parseMsg ở biên mạng.
+      if (!isAction(data.action)) throw new Error('Hành động không hợp lệ.');
       match?.submit(0, data.action);
     }
   } catch (e) {

@@ -16,7 +16,7 @@ mountNav();
 const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
 const CARDS: CardView[] = parseCatalog(
   Object.entries(mdFiles)
-    .map(([path, md]) => ({ file: path.replace('../', ''), md }))
+    .map(([path, md]) => ({ file: path.replace(/^\.\.\//, ''), md }))
     .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true }))),
 ).cards;
 // Giữ số bản đã có khi lá tạm rút. Chỉ cho chọn lại khi lá được mở.
