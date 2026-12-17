@@ -9,6 +9,7 @@ const commit = 'b'.repeat(40);
 const noLookup = async () => assert.fail('Unexpected data lookup');
 const issue = { number: 9, title: '[Playtest] Ván đầu ổn chứ?', body: 'private text' };
 const run = {
+  id: 50001872972, repository: repo,
   event: 'pull_request', path: '.github/workflows/community-pr-events.yml',
   head_sha: commit, head_repository: { id: 42 }, display_title: 'PR #18 opened',
   pull_requests: [], // GitHub may not populate this list for forks.
@@ -17,7 +18,12 @@ const pr = {
   number: 18, title: 'Update the first lesson', user: { login: 'Contributor' }, state: 'open',
   base: { ref: 'main', repo }, head: { sha: commit, repo: { id: 42 } },
 };
-const signal = { ...base, action: 'requested', workflow_run: run };
+const signal = { ...base, action: 'requested', workflow_run: { id: run.id, event: 'pull_request' } };
+const lookupRun = (source, pull = pr) => async path => {
+  if (path === '/actions/runs/' + run.id) return source;
+  assert.equal(path, '/pulls/18');
+  return pull;
+};
 const push = { ...base, ref: 'refs/heads/main', after: commit };
 const webhook = 'https://discord.com/api/webhooks/' + '1'.repeat(18) + '/' + 'x'.repeat(64);
 
@@ -60,12 +66,8 @@ test('other repositories, private events, direct PR events and unsupported actio
 
 test('a fork signal is checked against the canonical PR, not an artifact or PR code', async () => {
   for (const action of ['opened', 'reopened']) {
-    const payload = await notification('workflow_run', {
-      ...signal, workflow_run: { ...run, display_title: 'PR #18 ' + action },
-    }, async path => {
-      assert.equal(path, '/pulls/18');
-      return pr;
-    });
+    const payload = await notification('workflow_run', signal,
+      lookupRun({ ...run, display_title: 'PR #18 ' + action }));
     assert.equal(payload.embeds[0].url, home + '/pull/18');
     assert.equal(payload.embeds[0].description, pr.title);
     assert.match(payload.embeds[0].title, action === 'opened' ? /Opened/ : /Reopened/);
@@ -73,13 +75,30 @@ test('a fork signal is checked against the canonical PR, not an artifact or PR c
 });
 
 test('wrong or stale signals cannot announce unrelated PRs', async () => {
-  for (const patch of [{ path: 'other.yml' }, { event: 'push' }, { display_title: 'PR #../x opened' },
+  for (const patch of [{ id: run.id + 1 }, { repository: { ...repo, private: true } },
+    { repository: { ...repo, full_name: 'other/project' } }, { path: 'other.yml' }, { event: 'push' }, { display_title: 'PR #../x opened' },
     { display_title: 'PR #18 synchronize' }, { head_sha: 'x' }, { head_repository: null }]) {
-    assert.equal(await notification('workflow_run', { ...signal, workflow_run: { ...run, ...patch } }, noLookup), undefined);
+    assert.equal(await notification('workflow_run', signal, lookupRun({ ...run, ...patch }, null)), undefined);
   }
   for (const patch of [{ number: 19 }, { head: { sha: commit, repo: { id: 99 } } }, { state: 'closed' },
     { head: { ...pr.head, sha: 'd'.repeat(40) } }, { base: { repo: { full_name: 'other/project' } } }]) {
-    assert.equal(await notification('workflow_run', signal, async () => ({ ...pr, ...patch })), undefined);
+    assert.equal(await notification('workflow_run', signal, lookupRun(run, { ...pr, ...patch })), undefined);
+  }
+});
+
+test('replays a missing fork notice only from a verified run in this repository', async () => {
+  const replay = { ...base, inputs: { signal_run_id: String(run.id) } };
+  const expected = await notification('workflow_run', signal, lookupRun(run));
+  assert.equal(expected.embeds[0].url, home + '/pull/18');
+  assert.deepEqual(await notification('workflow_dispatch', replay, lookupRun(run)), expected);
+  const stale = { ...pr, state: 'closed' };
+  assert.equal(await notification('workflow_dispatch', replay, lookupRun(run, stale)), undefined);
+  for (const id of ['-1', '01', '0', '3/../5', '9999999999999999', '1.2', '1e3', ' 1']) {
+    assert.equal(await notification('workflow_dispatch', { ...base, inputs: { signal_run_id: id } }, noLookup), undefined);
+  }
+  for (const patch of [{ action: 'completed' }, { workflow_run: { event: 'push', id: run.id } },
+    { workflow_run: { event: 'pull_request', id: '../5' } }]) {
+    assert.equal(await notification('workflow_run', { ...signal, ...patch }, noLookup), undefined);
   }
 });
 
