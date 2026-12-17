@@ -26,6 +26,18 @@ const decks = [
   { id:'b', name:'Chó', main:[], extra:['second'] }
 ]
 const entry = {status:'partial', art:'pending', sources:[], meme:'', name:'Đầu đàn'}
+test('portable queue includes only verified current thumbnails, with no disk dependency', () => {
+  const queue = buildQueue()
+  const html = renderQueue(queue, resolve('arena/out/offline.html'), 'embed')
+  const images = [...html.matchAll(/data:image\/webp;base64,([a-zA-Z0-9+/=]+)/g)]
+  const visible = queue.items.filter(item => item.image)
+  assert.equal(images.length, visible.length)
+  for (const [i, match] of images.entries()) {
+    const hash = createHash('sha256').update(Buffer.from(match[1], 'base64')).digest('hex')
+    assert.equal(hash, reviews[visible[i].code].sha256)
+  }
+  assert.match(html, /img-src data:/)
+})
 const rows = { A1:entry, B1:{...entry, name:'Trời ơi', status:'unresolved'}, C1:{...entry, status:'confirmed',art:'match'}, D:{...entry,status:'held'} }
 test('distinct deck reach precedes copies, including duplicates in the extra deck', () => {
   const {items} = buildQueue(cards, decks, rows)

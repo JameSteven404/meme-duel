@@ -71,6 +71,8 @@ Bốn mã **BR-12, BR-13, N4 và N22** có ghi nhận cũ là ý tưởng tự n
 
 ## Kiểm tra và xuất bảng
 
+Để mang bảng và ảnh thu nhỏ sang máy khác, chạy `node scripts/arena/review-queue.mjs arena/out/Duyet-meme.html --embed`. Tệp HTML chứa các ảnh WebP đã kiểm tra mã băm, không cần truy cập thư mục dự án.
+
 Ngày 17/12, 52 mã được đối chiếu thêm. Với [PT27](https://www.pinterest.com/pin/919649186398951317/) đã tìm thấy bản ghép mèo trắng được đăng lại. [CE1-CKG2](https://www.pinterest.com/pin/1031113277171306622/) có tiêu đề bài ghim “Hẳn là tin”, chữ trên ảnh là “tao cũng tin mày”. Chưa xác minh tác giả ban đầu của PT27 hay lời nói trong clip CE1-CKG2. Chỉ dùng kết quả cho việc nhận diện, quyền sử dụng cần tài liệu riêng.
 
 Chạy `node scripts/arena/review-queue.mjs` để tạo bảng công việc. Chạy `node scripts/arena/review-origins.mjs` để tra ảnh, nguồn đăng và kết quả đối chiếu mã băm. 228 mã còn cần rà gồm 133 mã chờ ảnh, 60 mã cần xem lại hình và 35 mã khớp hình nhưng chưa đủ căn cứ nhận diện.

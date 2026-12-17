@@ -4,6 +4,8 @@
 
 ## Thử trên hai máy riêng
 
+Người chơi có thể dùng [phiếu chơi thử Việt–Anh](PLAYTEST.html). Chọn đấu với máy, LAN hoặc Internet Beta. Lưu kết quả thành JSON hoặc TXT ngay trên máy. Phiếu không gửi thông tin ra mạng.
+
 Để so từng nước bằng hai tiến trình độc lập, xem [phép thử LAN trên hai máy và WSL2](QA-LAN-17.md). Với bản có đường hầm, xem [Internet Beta](INTERNET-BETA.md). Hai tiến trình trên cùng máy chỉ kiểm tra luồng xử lý cục bộ.
 
 Dùng cùng tệp ZIP, giải nén vào thư mục mới trên mỗi máy. Trên cả hai, mở **Đấu với bạn**. Phiên bản, mã mời và mã bàn có ba nhiệm vụ riêng.
