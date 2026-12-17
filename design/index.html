@@ -16,15 +16,20 @@
   <link rel="stylesheet" href="./community.css">
   <script type="module" src="./community.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main" data-en="Skip to content">Đến nội dung</a>
   <header>
-    <a class="brand" href="./"><img src="../arena/assets/app-icon.png" width="42" height="42" alt="">MEME<span>DUEL</span></a>
-    <nav>
-      <a href="./catalog.html" data-en="Cards">Kho bài</a>
+    <a class="brand" href="#top"><img src="../arena/assets/app-icon.png" width="42" height="42" alt="">MEME<span>DUEL</span></a>
+    <button id="menu" type="button" hidden aria-controls="links" aria-expanded="false"><span data-en="Menu">Mục lục</span></button>
+    <nav id="links">
+      <a href="#versions" data-en="Versions">Phiên bản</a>
+      <a href="#first" data-en="First duel">Ván đầu</a>
+      <a href="#install" data-en="Setup &amp; LAN">Cài đặt &amp; LAN</a>
+      <a href="#decks" data-en="Decks">Bộ bài</a>
+      <a href="#faq">FAQ</a>
       <a href="#community" data-en="Community">Cộng đồng</a>
-      <a href="https://github.com/JameSteven404/meme-duel">GitHub</a>
-      <a href="https://discord.gg/dYGuRfzauB">Discord</a>
+      <a href="#studio">Studio</a>
+      <a href="#roadmap" data-en="Roadmap">Lộ trình</a>
     </nav>
     <button id="language" type="button" lang="en" hidden>English</button>
   </header>
@@ -39,11 +44,7 @@
           <a class="action" href="./play.html"><span data-en="Try web demo">Chơi thử trên web</span> ▶</a>
         </div>
         <small>v0.2.0 · Windows x64 · ZIP 403 MB · <a href="https://github.com/JameSteven404/meme-duel/releases/latest" data-en="All downloads">Các bản tải</a></small>
-        <details>
-          <summary data-en="How to launch and play on LAN">Cách mở game và chơi LAN</summary>
-          <p data-en="Use Extract All. When it finishes, run MemeDuel.exe beside UnityPlayer.dll. For LAN, use the same build on two PCs on a private network. Share the invite privately with your opponent.">Chọn Extract All, chờ giải nén xong rồi chạy MemeDuel.exe cạnh UnityPlayer.dll. Chơi LAN cần hai máy cùng mạng riêng và cùng bản game. Chỉ gửi lời mời cho bạn cùng chơi.</p>
-          <a href="https://github.com/JameSteven404/meme-duel/blob/main/docs/rust/CHOI-NGAY.md" data-en-url="https://github.com/JameSteven404/meme-duel/blob/main/README.en.md" data-en="Quick start">Hướng dẫn từng bước</a>
-        </details>
+        <a class="quick" href="#first" data-en="Learn the first two moves ↓">Học hai nước đầu tiên ↓</a>
       </div>
       <figure>
         <div class="screen">
@@ -58,71 +59,219 @@
       </figure>
     </section>
 
-    <section id="community">
-      <p class="label" data-en="Community">Cộng đồng</p>
-      <div class="heading">
-        <h2 data-en="Pick your first task">Chọn việc đầu tiên</h2>
-        <a href="https://github.com/JameSteven404/meme-duel/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22" data-en="All open starter tasks ↗">Tất cả việc cho người mới ↗</a>
+    <section id="versions" class="compare split">
+      <div>
+        <p class="label" data-en="Choose a version">Chọn phiên bản</p>
+        <h2 data-en="Web or Windows?">Web hay Windows?</h2>
+        <p data-en="The two games have separate rules and saves. A web player can't join a Windows LAN room.">Hai bản có luật và dữ liệu lưu riêng. Người chơi trên web không thể vào phòng LAN của Windows.</p>
+        <a href="#install" data-en="How to install and host a LAN game ↓">Cách cài và tạo phòng LAN ↓</a>
       </div>
-      <p data-en="Comment directly on an issue on GitHub. A single specific observation from a first match helps.">Bạn có thể bình luận ngay trong từng việc trên GitHub. Chỉ cần một nhận xét cụ thể từ ván đầu cũng giúp ích.</p>
-      <div class="jobs">
+      <table>
+        <thead><tr><th scope="col" data-en="Compare">So sánh</th><th scope="col"><a href="./play.html" data-en="Web demo ↗">Demo web ↗</a></th><th scope="col">Windows x64</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Start">Bắt đầu</th><td data-en="Open in your browser">Mở trên trình duyệt</td><td data-en="Extract the 403 MB ZIP">Giải nén ZIP 403 MB</td></tr>
+          <tr><th scope="row" data-en="First duel">Ván đầu</th><td data-en="Pick both decks and bot difficulty, then start the match">Chọn hai bộ và độ khó của bot, bấm Vào trận</td><td data-en="15 lessons, 39 practice steps">15 bài học, 39 bước thực hành</td></tr>
+          <tr><th scope="row" data-en="Play a card">Ra bài</th><td data-en="Click a card for options or drag to a lit zone and confirm">Bấm lá để xem lệnh hoặc kéo vào vùng sáng rồi xác nhận</td><td data-en="Follow the yellow arrow in the first lesson">Làm theo mũi tên vàng ở bài học đầu</td></tr>
+          <tr><th scope="row" data-en="Explore">Chơi tiếp</th><td><a href="./catalog.html" data-en="Browse cards">Xem kho bài</a> · <a href="./deck.html" data-en="Build a deck">Xếp bộ</a></td><td data-en="8 story episodes, bots and private LAN">8 tập truyện, đấu máy và LAN riêng</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="first" class="lesson">
+      <div>
+        <p class="label" data-en="Windows · How to play · Lesson 01">Windows · Hướng dẫn chơi · Bài 01</p>
+        <h2 data-en="Two monsters in one turn">Hai quái trong một lượt</h2>
+        <p data-en="Open How to play in the lobby. You get the same opening hand each time you try this lesson. Both sides have 8,000 life points (LP). Bring your opponent down to zero to win.">Chọn Hướng dẫn chơi ở sảnh để tập với tay bài cố định. Mỗi bên có 8.000 điểm gốc (LP). Đưa LP đối thủ về 0 để thắng.</p>
+        <ol class="moves">
+          <li><h3 data-en="Click Swole Doge → Normal Summon">Bấm Swole Doge → Triệu hồi thường</h3>
+            <p data-en="The card stands upright in Attack Position. You've used your Normal Summon for this turn.">Lá đứng dọc ở thế công. Bạn vừa dùng lần gọi thường của lượt này.</p></li>
+          <li><h3 data-en="Choose Next step and drag Cheems">Bấm Bước tiếp theo rồi kéo Cheems</h3>
+            <p data-en="Release over the lit zone, then select Special Summon • Attack. Swole Doge is face up, shares a theme with Cheems and has a different card ID. That lets Cheems join in.">Thả tay ở ô sáng rồi chọn Gọi đặc biệt • Công. Cheems được gọi thêm vì Swole Doge đang ngửa, cùng chủ đề và khác mã với Cheems.</p></li>
+          <li><h3 data-en="Review lesson → Practice vs. Bot">Xem tổng kết → Tập đấu với máy</h3>
+            <p data-en="Try the deck on your own. Going first? You can draw and set traps, but you can't attack on the opening turn.">Thử tự đánh bộ Hội Anh Em. Nếu đi trước, bạn được rút bài và úp bẫy nhưng chưa thể tấn công trong lượt mở màn.</p></li>
+        </ol>
+        <a href="https://github.com/JameSteven404/meme-duel/blob/main/docs/rust/LUAT.md" data-en="Read the Windows rules (Vietnamese) ↗">Đọc luật bản Windows ↗</a>
+      </div>
+      <div class="training">
+        <div class="pair">
+          <div><b>Swole Doge</b><img src="/cards/frames/swole-doge.jpg" loading="lazy" width="600" height="600" alt=""><span>Q15 · ATK 1900</span></div>
+          <div><b>Cheems</b><img src="/cards/frames/cheems.jpg" loading="lazy" width="600" height="600" alt=""><span>Q16 · ATK 800</span></div>
+        </div>
+        <div id="quiz" hidden>
+          <h3 id="question" data-en="How many LP do you have right after summoning Swole Doge?">Vừa gọi Swole Doge xong, bạn còn bao nhiêu LP?</h3>
+          <div role="group" aria-labelledby="question">
+            <button type="button" data-en="1,900 LP" aria-pressed="false">1.900 LP</button>
+            <button type="button" data-answer aria-pressed="false" data-en="8,000 LP">8.000 LP</button>
+            <button type="button" aria-pressed="false" data-en="6,100 LP">6.100 LP</button>
+          </div>
+          <div role="status">
+            <p data-en="Pick an answer to check your move.">Chọn một đáp án để kiểm tra nước đi.</p>
+            <p hidden data-en="Try again. 1,900 is attack power. This summon costs no LP.">Thử lại nhé. 1.900 là sức công. Lần gọi này không tốn LP.</p>
+            <p hidden data-en="Correct! You still have 8,000 LP. The 1,900 is Swole Doge's attack power.">Đúng rồi! Bạn vẫn còn 8.000 LP. 1.900 là sức công của Swole Doge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <p class="label">Windows x64 · v0.2.0</p>
+      <h2 data-en="Play solo or invite a friend">Chơi một mình hay rủ bạn?</h2>
+      <div class="guides">
         <article>
-          <div class="number">01</div>
-          <h3 data-en="Playtest">Chơi thử</h3>
-          <p data-en="Where did you get stuck in your first match? Tell us which move it was.">Chỗ nào khiến bạn khựng lại ở ván đầu? Ghi lại nước đi đó.</p>
-          <div><a href="https://github.com/JameSteven404/meme-duel/issues/9" data-en="Review a first match">Góp ý ván đầu</a>
-            <a href="https://github.com/JameSteven404/meme-duel/issues/10" data-en="Test LAN on two PCs">Thử LAN trên hai máy</a></div>
+          <h3 data-en="Open the game">Mở game</h3>
+          <p data-en="Right-click the Windows ZIP → Extract All into a new folder. Wait until it finishes. Run MemeDuel.exe beside UnityPlayer.dll.">Nhấp phải ZIP Windows → Giải nén tất cả vào thư mục mới. Đợi giải nén xong rồi mở MemeDuel.exe cạnh UnityPlayer.dll.</p>
+          <p data-en="Select VI · Tiếng Việt → English in the lobby. Open Choi-ngay.html beside the game for offline help.">Chọn VI · Tiếng Việt ở sảnh để đổi ngôn ngữ. Khi ngoại tuyến, mở Choi-ngay.html cạnh game để xem hướng dẫn.</p>
+          <a href="#dll" data-en="Missing UnityPlayer.dll?">Thiếu UnityPlayer.dll?</a>
         </article>
         <article>
-          <div class="number">02</div>
-          <h3 data-en="Trace a meme">Tìm nguồn meme</h3>
-          <p data-en="Recognise the kitten in the green helmet? Share a public source and its date.">Nhận ra chú mèo đội mũ cối? Gửi đường dẫn bài đăng gốc kèm ngày đăng.</p>
-          <div><a href="https://github.com/JameSteven404/meme-duel/issues/11" data-en="Trace the Mèo VN image">Tìm ảnh Mèo VN</a>
-            <a href="https://github.com/JameSteven404/meme-duel/issues/12" data-en="Check a caption">Đối chiếu lời thoại</a></div>
+          <h3 data-en="Choose a bot">Chọn đối thủ máy</h3>
+          <p data-en="Start with Rookie in Free duel. It looks for a good attack. Tactician weighs material costs. Expert checks attack orders and watches for revealed traps.">Vào Đấu tự do, chọn Tập sự để tập so công thủ. Chiến thuật cân nhắc cả chi phí nguyên liệu. Cao thủ thử nhiều thứ tự đánh và tính đến bẫy đã lộ.</p>
+          <p data-en="Try the first story episode with Mèo Meme. Press H for a hint and Enter to try the move.">Thử tập truyện đầu với Mèo Meme. Nhấn H để xem gợi ý rồi Enter để thử nước đi.</p>
+          <a href="#decks" data-en="Pick a deck ↓">Chọn một bộ ↓</a>
         </article>
         <article>
-          <div class="number">03</div>
-          <h3 data-en="Localise the game">Dịch giao diện</h3>
-          <p data-en="Match a line from a guide to the button a player actually sees.">So một câu trong hướng dẫn với nút thật trên màn hình.</p>
-          <div><a href="https://github.com/JameSteven404/meme-duel/issues/13" data-en="Español">Español</a>
-            <a href="https://github.com/JameSteven404/meme-duel/issues/14" data-en="Português">Português</a>
-            <a href="https://github.com/JameSteven404/meme-duel/issues/15" data-en="日本語">日本語</a></div>
-        </article>
-        <article>
-          <div class="number">04</div>
-          <h3 data-en="Write code">Sửa mã nguồn</h3>
-          <p data-en="See how a contributor fixed the Swole Doge and Cheems tutorial in two languages. Then run the checks for your own change.">Xem cách một thành viên sửa hướng dẫn gọi Swole Doge và Cheems bằng hai ngôn ngữ. Sau đó, thử chạy kiểm tra cho thay đổi của bạn.</p>
-          <div><a href="https://github.com/JameSteven404/meme-duel/pull/18/files" data-en="View the example PR">Xem ví dụ sửa bài học</a>
-            <a href="https://github.com/JameSteven404/meme-duel/blob/main/CONTRIBUTING.md" data-en-url="https://github.com/JameSteven404/meme-duel/blob/main/CONTRIBUTING.en.md" data-en="Contribution guide">Cách gửi thay đổi</a></div>
+          <h3 data-en="Host a private LAN game">Tạo phòng LAN riêng</h3>
+          <p data-en="Use v0.2.0 on both PCs on one private network. Open Play a friend and pick a preset. The host creates a LAN room and sends the full invite privately. The guest pastes it with Ctrl+V and joins.">Hai máy cùng mạng riêng và cùng v0.2.0. Vào Đấu với bạn, chọn bộ có sẵn. Chủ tạo phòng LAN, gửi riêng cả dòng lời mời. Khách dán bằng Ctrl+V rồi bấm Vào phòng.</p>
+          <p data-en="Tested with two clients on one PC. Two physical PCs still need verification.">Đã thử hai phiên game trên cùng máy. Chưa kiểm chứng trên hai máy vật lý.</p>
+          <a href="#lan" data-en="Trouble joining?">Không vào được phòng?</a>
         </article>
       </div>
     </section>
 
-    <section class="studio">
+    <section id="decks">
+      <p class="label" data-en="Windows · Free duel">Windows · Đấu tự do</p>
+      <h2 data-en="Four decks with verified art">Bốn bộ đủ ảnh</h2>
+      <p data-en="Try Mèo Meme against Ai Hỏi first. To practise an opening, switch to the 35 preset decks and select a guided match.">Thử Mèo Meme đấu Ai Hỏi trước. Muốn tập một lượt mở màn, chuyển sang 35 bộ mẫu rồi chọn Học cách đánh.</p>
+      <div class="decks">
+        <article>
+          <img src="/cards/meo-ha.webp" width="120" height="120" alt="" loading="lazy">
+          <div><h3>Mèo Meme</h3><p data-en="With a Level 4 cat face up, bring out Mèo Thỉnh Kinh for a Synchro Summon.">Có mèo cấp 4 ngửa, gọi thêm Mèo Thỉnh Kinh để Đồng bộ thành Mèo To Đùng.</p></div>
+        </article>
+        <article>
+          <img src="/cards/frames/hoi-cham.jpg" width="120" height="120" alt="" loading="lazy">
+          <div><h3>Ai Hỏi</h3><p data-en="Summon Hỏi chấm and bring in another Đối đáp monster with a different ID for Link 2.">Gọi Hỏi chấm, kéo một quái Đối đáp khác mã rồi ghép Link 2.</p></div>
+        </article>
+        <article>
+          <img src="/cards/frames/gau-truc-mat-nguoi.jpg" width="120" height="120" alt="" loading="lazy">
+          <div><h3>Đấu Đồ</h3><p data-en="Set DD1 and DD2 as scales. Pendulum Summon two Level 4 monsters and use them for Xyz.">Đặt DD1 và DD2 ở hai thang. Gọi Pendulum hai quái cấp 4 rồi ghép Xyz.</p></div>
+        </article>
+        <article>
+          <img src="/cards/press-f.webp" width="120" height="120" alt="" loading="lazy">
+          <div><h3>Phong Ấn</h3><p data-en="Collect X1–X6 in hand or face up on your field to win. Use Press F to recover a lost piece.">Gom đủ X1–X6 trên tay và ngửa trên sân để thắng. Dùng Press F lấy lại mảnh từ mộ.</p></div>
+        </article>
+      </div>
+      <div class="fields split">
+        <div>
+          <h3 data-en="Who's on your side?">Ai giữ sân cho bạn?</h3>
+          <p data-en="Open Companions → Field sets. Choose Turbo, Lân, Mực or Luna, or keep one of the four originals. Try Luna on the coral field. The stand follows your half of the board.">Mở Linh thú → Bộ sân. Chọn Turbo, Lân, Mực, Luna hoặc giữ một trong bốn bạn ban đầu. Thử đưa Luna sang Vịnh san hô. Bệ sẽ đổi theo nửa sân của bạn.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/releases/download/v0.2.0/Meme-Duel-3D-v0.2.0.zip" data-en="Optional 3D viewer and models · 32 MB ↓">Tải mô hình 3D và trình xem · 32 MB ↓</a>
+        </div>
+        <img src="../docs/community/field-sets.jpg" width="1920" height="1080" loading="lazy" alt="Turbo, Lân, Mực và Luna trên bốn bệ trong game" data-alt="Turbo, Lân, Mực and Luna on their four stands in the game">
+      </div>
+    </section>
+
+    <section class="split" id="faq">
       <div>
-        <p class="label">MEME DUEL STUDIO</p>
-        <h2 data-en="What would your meme do?">Meme này có hiệu ứng gì?</h2>
-        <p data-en="Draft a card in Studio, link the meme source and walk us through a turn. The developers test interactions and make the final balance decisions.">Dùng Studio để thử một lá bài riêng, ghi nguồn meme và mô tả một lượt chơi. Đội phát triển sẽ thử các tương tác và chốt cân bằng trước khi đưa vào game.</p>
+        <p class="label" data-en="Help · FAQ">Trợ giúp · FAQ</p>
+        <h2 data-en="Stuck on a step?">Bạn vướng ở đâu?</h2>
+        <p data-en="Still stuck? Share the version, the last action and a cropped screenshot. Hide personal paths, IP addresses and invites.">Nếu vẫn gặp lỗi, ghi phiên bản, thao tác cuối và chụp phần báo lỗi. Che đường dẫn riêng tư, địa chỉ IP và lời mời.</p>
+        <a href="https://github.com/JameSteven404/meme-duel/issues/new?template=bao-loi.md" data-en="Report a bug on GitHub ↗">Báo lỗi trên GitHub ↗</a>
+      </div>
+      <div>
+        <details id="dll">
+          <summary data-en="Windows can't find UnityPlayer.dll">Windows báo thiếu UnityPlayer.dll</summary>
+          <p data-en="Close the ZIP. Extract everything again into an empty folder. Keep MemeDuel.exe, UnityPlayer.dll, MemeDuel_Data and MonoBleedingEdge together. If extraction fails, check free space and download the ZIP again. Never download a loose DLL.">Đóng ZIP, giải nén lại toàn bộ vào thư mục trống. Giữ MemeDuel.exe, UnityPlayer.dll, MemeDuel_Data và MonoBleedingEdge cùng chỗ. Nếu giải nén lỗi, kiểm tra dung lượng trống và tải lại ZIP. Đừng tải DLL lẻ.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/releases/download/v0.2.0/SHA256SUMS.txt" data-en="Checksums for v0.2.0 ↗">Mã SHA-256 của v0.2.0 ↗</a>
+        </details>
+        <details id="lan">
+          <summary data-en="Why won't the LAN invite work?">Vì sao lời mời LAN không dùng được?</summary>
+          <p data-en="Compare the eight build characters on both PCs. Version 0.2.0 uses protocol 3. Older versions won't connect. Check the host's Wi-Fi or Ethernet selection. Invites work once and the room waits ten minutes. Create a fresh room and copy the full line.">So tám ký tự sau chữ BẢN trên hai máy. v0.2.0 dùng giao thức 3, bản cũ không ghép được. Kiểm tra Wi-Fi hoặc Ethernet của chủ phòng. Lời mời dùng một lần, phòng chỉ chờ mười phút. Tạo lại phòng và sao chép cả dòng mới.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/blob/main/docs/rust/LAN.md" data-en="LAN guide (Vietnamese) ↗">Hướng dẫn LAN ↗</a>
+        </details>
+        <details>
+          <summary data-en="Can I bring my own deck to LAN?">Đem bộ tự sửa vào LAN được không?</summary>
+          <p data-en="Not yet. Each player chooses from the 35 presets or the four decks with verified art. Keep the host game open for the whole match.">Chưa được. Mỗi người chọn trong 35 bộ mẫu hoặc 4 bộ đủ ảnh. Chủ phòng cần giữ game mở suốt ván.</p>
+        </details>
+        <details>
+          <summary data-en="Why do some cards have no picture?">Vì sao có lá chưa có hình?</summary>
+          <p data-en="Of the 929 playable cards in v0.2.0, 133 still need matching art. You can play them and read their effects. Send the card ID, a public source and its date to suggest an image.">Trong 929 lá chơi được ở v0.2.0, 133 lá còn chờ đúng ảnh. Bạn vẫn đọc được hiệu ứng và dùng lá trong trận. Muốn góp ảnh, gửi mã lá, nguồn công khai và ngày đăng.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/issues/new?template=nguon-anh.md" data-en="Suggest a source ↗">Góp nguồn ảnh ↗</a>
+        </details>
+        <details>
+          <summary data-en="How do I change the game language?">Đổi ngôn ngữ game ở đâu?</summary>
+          <p data-en="Select VI · Tiếng Việt in the Windows lobby to choose from 11 languages. The web game has its own language selector. Switching this page only changes this guide.">Chọn VI · Tiếng Việt ở sảnh Windows để đổi giữa 11 ngôn ngữ. Game web có nút chọn riêng. Nút trên trang này chỉ đổi ngôn ngữ hướng dẫn.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="community">
+      <p class="label" data-en="Community">Cộng đồng</p>
+      <div class="heading">
+        <h2 data-en="Find a player or get help">Tìm bạn đấu hoặc hỏi đáp</h2>
+        <a class="action discord" href="https://discord.gg/dYGuRfzauB" data-en="Join Discord ↗">Tham gia Discord ↗</a>
+      </div>
+      <p data-en="Join first, choose your language and read the rules. Members can jump to a channel below. Only send LAN invites in private.">Vào Discord, chọn ngôn ngữ và đọc nội quy trước. Nếu đã là thành viên, mở thẳng kênh bên dưới. Chỉ gửi lời mời LAN qua tin nhắn riêng.</p>
+      <div class="channels">
+        <a href="https://discord.com/channels/1583004490683129859/1583006167532306483">#playtest <span data-en="Find a tester">Hẹn chơi thử</span></a>
+        <a href="https://discord.com/channels/1583004490683129859/1583006198146277426">#bugs <span data-en="Get help">Hỏi về lỗi</span></a>
+        <a href="https://discord.com/channels/1583004490683129859/1583006225199538277">#cards <span data-en="Pitch a card">Bàn ý tưởng bài</span></a>
+        <a href="https://discord.com/channels/1583004490683129859/1583007321511038976" data-en-url="https://discord.com/channels/1583004490683129859/1583007351001063515" data-en="#en-english">#vi-vietnamese</a>
+      </div>
+      <div class="guides">
+        <article>
+          <h3 data-en="Share a turn">Kể lại một lượt</h3>
+          <p data-en="What did you expect after dropping a card? Describe what happened instead and which button you pressed.">Khi thả lá, bạn chờ điều gì xảy ra? Ghi nút đã bấm và kết quả thật trên sân.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/issues/new?template=choi-thu.md" data-en="Send playtest notes ↗">Góp ý ván đầu ↗</a>
+        </article>
+        <article>
+          <h3 data-en="Translate a line">Sửa một câu dịch</h3>
+          <p data-en="Compare a line from the guide with the button in the game. Include the language, screen and suggested wording.">Đối chiếu một câu trong hướng dẫn với nút trong game. Ghi ngôn ngữ, tên màn hình và câu đề xuất.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/issues/new?template=dich-thuat.md" data-en="Suggest a translation ↗">Góp bản dịch ↗</a>
+        </article>
+        <article>
+          <h3 data-en="Pick an open issue">Chọn việc đang mở</h3>
+          <p data-en="Check recent comments before starting. If the list is empty, bring a rules question to Discussions.">Đọc bình luận mới trước khi nhận việc. Nếu danh sách trống, bạn có thể bàn về luật ở Discussions.</p>
+          <a href="https://github.com/JameSteven404/meme-duel/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22" data-en="Open starter issues ↗">Việc cho người mới ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio" class="studio">
+      <div>
+        <p class="label">Meme Duel Studio</p>
+        <h2 data-en="What if the cat hit harder?">Nếu mèo đánh mạnh hơn?</h2>
+        <p data-en="Extract the separate ZIP and open Meme-Duel-Studio.html offline. Find MM-01, raise its attack from 600 to 800 and compare the draft with the original in bot matches. Export your proposal with a source and a sample turn. The team reviews balance before changing the game.">Giải nén gói riêng, mở Meme-Duel-Studio.html ngoại tuyến. Tìm MM-01, tăng công từ 600 lên 800 rồi cho máy đấu thử bản gốc và bản sửa. Xuất đề xuất kèm nguồn và một lượt ví dụ. Đội phát triển duyệt cân bằng trước khi thay đổi game.</p>
+        <a href="https://github.com/JameSteven404/meme-duel/blob/main/studio/README.md" data-en-url="https://github.com/JameSteven404/meme-duel/blob/main/studio/README.en.md" data-en="Studio guide ↗">Hướng dẫn Studio ↗</a>
       </div>
       <div class="actions">
         <a class="action primary" href="https://github.com/JameSteven404/meme-duel/releases/download/v0.2.0/Meme-Duel-Studio-v0.2.0.zip" data-en="Get Studio · 4 MB ↓">Tải Studio · 4 MB ↓</a>
         <a class="action" href="https://github.com/JameSteven404/meme-duel/issues/new?template=de-xuat-la-bai.md" data-en="Propose a card">Đề xuất lá bài</a>
       </div>
     </section>
-    <section class="connect">
-      <h2 data-en="Where to find us">Gặp nhau ở đâu?</h2>
-      <p data-en="Find playtesters on Discord. Use GitHub for rules, bugs and proposals that need follow-up.">Vào Discord để tìm bạn chơi thử. Dùng GitHub để thảo luận luật, báo lỗi hoặc gửi đề xuất cần theo dõi.</p>
-      <div class="actions">
-        <a class="action discord" href="https://discord.gg/dYGuRfzauB" data-en="Join Discord ↗">Tham gia Discord ↗</a>
-        <a class="action" href="https://github.com/JameSteven404/meme-duel/discussions">GitHub Discussions ↗</a>
-        <a href="https://github.com/JameSteven404/meme-duel/issues/new/choose" data-en="Report a bug or give feedback ↗">Báo lỗi hoặc góp ý ↗</a>
+
+    <section id="roadmap" class="split">
+      <div>
+        <p class="label" data-en="Roadmap">Lộ trình</p>
+        <h2 data-en="After v0.2.0">Sau v0.2.0</h2>
+        <p data-en="These are priorities. There's no release date for public matchmaking.">Đây là thứ tự ưu tiên. Dự án chưa hẹn ngày mở ghép trận công khai.</p>
+        <a href="https://github.com/JameSteven404/meme-duel/blob/main/docs/rust/LO-TRINH.md" data-en="Full roadmap (Vietnamese) ↗">Xem lộ trình chi tiết ↗</a>
       </div>
+      <ol class="moves">
+        <li data-en="Finish a LAN match on two physical PCs, reconnect, swap hosts and play again.">Đánh hết ván LAN trên hai máy thật, nối lại, đổi chủ phòng và tái đấu.</li>
+        <li data-en="Verify meme sources and artwork, starting with cards seen in early matches.">Đối chiếu nguồn và ảnh meme, ưu tiên lá hay gặp ở ván đầu.</li>
+        <li data-en="Review hit timing and replay matches to compare one balance change at a time.">Rà nhịp đòn đánh và phát lại ván để so từng thay đổi cân bằng.</li>
+        <li data-en="Measure performance on integrated graphics and test rooms across networks.">Đo hiệu năng trên đồ họa tích hợp và thử phòng đấu khác mạng.</li>
+      </ol>
     </section>
   </main>
   <footer>
-    <b>MEME DUEL</b>
+    <a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a>
     <a href="./home.html" data-en="Web lobby">Sảnh web</a>
+    <a href="./catalog.html" data-en="Cards">Kho bài</a>
     <a href="./samples.html" data-en="Design samples">Bảng mẫu</a>
+    <a href="https://discord.gg/dYGuRfzauB">Discord</a>
+    <a href="https://github.com/JameSteven404/meme-duel">GitHub</a>
+    <a href="https://github.com/JameSteven404/meme-duel/discussions">Discussions</a>
     <a href="https://github.com/JameSteven404/meme-duel/blob/main/CONTRIBUTING.md" data-en-url="https://github.com/JameSteven404/meme-duel/blob/main/CONTRIBUTING.en.md" data-en="Contribute">Đóng góp</a>
     <a href="https://github.com/JameSteven404/meme-duel/blob/main/LICENSE" data-en="License">Giấy phép</a>
   </footer>
