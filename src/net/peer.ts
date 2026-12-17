@@ -15,8 +15,13 @@ export const normalizeCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g
 export const isRoomCode = (s: string) => s.length === 6 && [...s].every(ch => ALPHABET.includes(ch));
 
 export function randomCode(): string {
-  const r = crypto.getRandomValues(new Uint32Array(6));
-  return [...r].map(n => ALPHABET[n % ALPHABET.length]).join('');
+  // Bỏ phần dư của 2^32 để mọi ký tự có xác suất bằng nhau (tránh lệch do phép %).
+  const limit = 2 ** 32 - (2 ** 32 % ALPHABET.length);
+  let code = '';
+  while (code.length < 6) {
+    for (const n of crypto.getRandomValues(new Uint32Array(6))) if (n < limit && code.length < 6) code += ALPHABET[n % ALPHABET.length];
+  }
+  return code;
 }
 
 const PEER_ERRORS: Record<string, string> = {
