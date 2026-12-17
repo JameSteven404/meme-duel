@@ -52,6 +52,6 @@ input.oninput = () => {
     input.focus();
     return;
   }
-  location.href = `./play.html?room=${input.value}`;
+  location.href = `./play.html?room=${encodeURIComponent(input.value)}`;
 };
 $('rules').onclick = () => ($('rules-dlg') as HTMLDialogElement).showModal();

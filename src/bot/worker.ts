@@ -1,6 +1,7 @@
 import type { Action, DeckList, GameEvent } from '../engine/types';
 import { CARD_DB } from '../game/decks';
 import { createMatch, type Match, type MatchView } from '../game/match';
+import { isAction } from '../net/protocol';
 import type { BotLevel } from './levels';
 import { botSeat, matchDatabase } from './seat';
 
@@ -43,7 +44,11 @@ self.onmessage = ({ data }: MessageEvent<BotRequest>) => {
         players: [{ kind: 'local' }, { kind: 'remote' }],
       });
       match.subscribe(0, (view, events) => self.postMessage({ view, events } satisfies BotReply));
-    } else match?.submit(0, data.action);
+    } else {
+      // Chặn message hỏng ở biên worker, giống parseMsg ở biên mạng.
+      if (!isAction(data.action)) throw new Error('Hành động không hợp lệ.');
+      match?.submit(0, data.action);
+    }
     schedule();
   } catch (error) { reportError(error); }
 };
