@@ -15,6 +15,8 @@ const read=(file)=>JSON.parse(readFileSync(file,'utf8'));
 const data=(name)=>read(join(root,'arena/data',name+'.json'));
 const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const [step,pkg,...extra]=process.argv.slice(2);
+const onlineBeta=step==='player' && extra[0]==='--online-beta';
+if(onlineBeta)extra.shift();
 assert(!extra.length && ['stage','player'].includes(step) && /^Release-[a-f0-9]{32}$/.test(pkg),'Tên bản dựng không hợp lệ.');
 const releases=join(out,'Releases');
 const build=join(releases,pkg);
@@ -95,6 +97,9 @@ if(step==='stage'){
     ...['app.info','boot.config','globalgamemanagers','level0','RuntimeInitializeOnLoads.json','ScriptingAssemblies.json',
         'globalgamemanagers.assets','resources.assets','sharedassets0.assets'].map(k=>'MemeDuel_Data/'+k)
   ]);
+  if(onlineBeta) {
+    for(const f of ['vcruntime140.dll','iroh-tunnel.exe','INTERNET-BETA.md','PLAYTEST.html']) required.add(f);
+  }
   const runtime=[
     /^MemeDuel_Data\/Managed\/[A-Za-z0-9_.-]+\.dll$/,
     /^MemeDuel_Data\/(?:globalgamemanagers|resources|sharedassets0)\.assets\.resS$/,
@@ -107,9 +112,11 @@ if(step==='stage'){
     const raw=name.startsWith(stream)?name.slice(stream.length):'';
     const wanted=required.delete(name);
     assert(wanted||media.has(raw)||runtime.some(re=>re.test(name)),'Tệp ngoài danh sách phát hành '+name);
-    if(name.startsWith('MemeDuel_Data/Plugins/') || name==='MemeDuel_Data/Managed/Assembly-CSharp.dll')
+    if(name==='iroh-tunnel.exe'||name.startsWith('MemeDuel_Data/Plugins/') || name==='MemeDuel_Data/Managed/Assembly-CSharp.dll')
       checkBuildPaths(readFileSync(path),name);
     const sha256=hash(path);
+    if (onlineBeta && ['INTERNET-BETA.md','PLAYTEST.html'].includes(name))
+      assert.equal(sha256,hash(join(root,'docs/rust',name)),name);
     if(raw) {
       assert.equal(sha256,media.get(raw),'Unity đã thay đổi tệp '+name);
       media.delete(raw);

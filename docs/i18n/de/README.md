@@ -36,7 +36,7 @@ Führe `node scripts/arena/balance-book.mjs` aus und öffne `arena/out/guide/Can
 
 Suche nach **Kẻ Nhảy Múa** oder **Vũ Công Người Brazil**, um X1–X6 unter ihren aktuellen Namen zu finden. **Ricardo Milos** liefert zusätzlich die Ausrüstungskarte US18. Für den Sieg brauchst du alle sechs verschiedenen Codes X1–X6. Es zählen nur Karten auf deiner Hand und offene Karten auf deiner Spielfeldhälfte. Unter **Xem triệu hồi → Xem Phá Phong Ấn** (Beschwörungen ansehen → Siegelbruch ansehen) siehst du das Finale noch einmal mit allen sechs Karten in ihrer ursprünglichen Gestaltung.
 
-Der Filter **Đã khớp** (Übereinstimmung bestätigt) umfasst 649 aktive Karten, bei denen sowohl das Meme als auch das passende Bild bestätigt wurden. Für weitere 133 Karten fehlt noch das passende Bild. Die [Anleitung zur Einreichung nach Nummern](../../../docs/rust/NHAN-ANH.md) erklärt, wie du Originaldateien und Quellenangaben in einer ZIP-Datei zusammenfasst.
+Der Filter **Đã khớp** (Übereinstimmung bestätigt) umfasst 701 aktive Karten, bei denen sowohl das Meme als auch das passende Bild bestätigt wurden. Für weitere 133 Karten fehlt noch das passende Bild. Die [Anleitung zur Einreichung nach Nummern](../../../docs/rust/NHAN-ANH.md) erklärt, wie du Originaldateien und Quellenangaben in einer ZIP-Datei zusammenfasst.
 
 ## Einen Vorschlag einreichen
 

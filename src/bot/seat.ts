@@ -11,7 +11,7 @@ import type { SearchOptions } from './search';
 /** Lõi trận chỉ cần định nghĩa của lá có trong hai bộ. Catalogue công khai của bot là đối số riêng. */
 export function matchDatabase(decks: [DeckList, DeckList], catalogue: Catalogue) {
   const ids = new Set(decks.flatMap(d => [...d.main, ...d.extra]));
-  return Object.fromEntries([...ids].filter(id => catalogue[id]).map(id => [id, catalogue[id]]));
+  return Object.fromEntries([...ids].filter(id => Object.hasOwn(catalogue, id) && catalogue[id]).map(id => [id, catalogue[id]]));
 }
 
 export function botSeat(level: BotLevel, player: PlayerId, catalogue: Catalogue, search?: SearchOptions) {

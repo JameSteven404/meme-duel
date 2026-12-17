@@ -6,11 +6,17 @@ param(
     [switch] $SkipRust,
     [switch] $SkipPrint,
     [switch] $ReleaseZip,
+    [switch] $OnlineBeta,
+    [string] $VCRuntime,
+    [string] $Tunnel,
     [switch] $RoomLab,
     [switch] $Timings,
     [string] $LogName = 'unity-build'
 )
 $ErrorActionPreference='Stop'
+if ($OnlineBeta -and (!$ReleaseZip -or !$VCRuntime -or !$Tunnel)) {
+    throw 'For an online beta pass -ReleaseZip, -VCRuntime and -Tunnel.'
+}
 if ($Timings -and ($RoomLab -or $ReleaseZip)) { throw 'Use -Timings for a separate profiling player only.' }
 if ($ReleaseZip -and $StageOnly) {throw 'A ZIP needs a full Windows player.'}
 if ($RoomLab -and $ReleaseZip) {throw 'The loopback test player cannot be released.'}
@@ -113,6 +119,8 @@ try {
     if (!$SkipPrint) {
         & $lab art $rawArt
         Assert-DuelSuccess 'Art'
+        node scripts/arena/web-frames.mjs --restore-reviewed
+        Assert-DuelSuccess 'Pinned Windows frames'
         cargo run --release --locked -p meme-duel-arena --example card_thumbnails
         Assert-DuelSuccess 'Small album prints'
         node scripts/arena/sources.mjs
@@ -186,9 +194,25 @@ try {
     }
     if ($ReleaseZip) {
         Assert-DuelPublicAssets (Join-Path $win 'MemeDuel_Data')
-        node scripts/arena/check-release.mjs player $package
+        $modeArgs=@()
+        if ($OnlineBeta) {
+            $modeArgs+=@('--online-beta')
+            foreach ($pair in @(
+                @{source=$VCRuntime;name='vcruntime140.dll'},
+                @{source=$Tunnel;name='iroh-tunnel.exe'},
+                @{source='docs\rust\PLAYTEST.html';name='PLAYTEST.html'},
+                @{source='docs\rust\INTERNET-BETA.md';name='INTERNET-BETA.md'}
+            )) {
+                $file=Get-Item -LiteralPath $pair.source
+                if ($file.Name -ne $pair.name -or !$file.Length) {throw "Missing $($pair.name)"}
+                $dest=Join-Path $win $pair.name
+                Copy-Item -LiteralPath $file.FullName -Destination $dest
+                if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $dest).Hash) {throw "Copy failed: $dest"}
+            }
+        }
+        node scripts/arena/check-release.mjs player $package @modeArgs
         Assert-DuelSuccess 'Release output'
-        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package
+        & (Join-Path $PSScriptRoot 'pack-player.ps1') -Package $package -OnlineBeta:$OnlineBeta
     }
     Write-Output (Join-Path $win 'MemeDuel.exe')
 } finally {

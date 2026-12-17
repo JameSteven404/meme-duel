@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 # Zip the verified manifest, never a recursive directory (which may contain local work).
 [CmdletBinding()]
-param([Parameter(Mandatory)][ValidatePattern('^Release-[a-f0-9]{32}$')][string]$Package)
+param([Parameter(Mandatory)][ValidatePattern('^Release-[a-f0-9]{32}$')][string]$Package,[switch]$OnlineBeta)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -10,6 +10,7 @@ $build=Join-Path (Join-Path $out 'Releases') $Package
 $root=(Join-Path $build 'Windows')+'\'
 $tmp=Join-Path $build 'pending.zip'
 $zip=Join-Path $out 'Meme-Duel-Windows.zip'
+if ($OnlineBeta) {$zip=Join-Path $out 'Meme-Duel-Online-Beta-x64.zip'}
 [object[]]$records=Get-Content -LiteralPath (Join-Path $build 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $expected=@{}
 # Explorer can show the first files while thousands of game assets are still
@@ -26,6 +27,7 @@ $required=@(
     'MemeDuel_Data/Plugins/x86_64/meme_duel_clip.dll','MemeDuel_Data/Plugins/x86_64/meme_duel_lan.dll'
 )
 $middle=[Collections.Generic.List[string]]::new()
+if ($OnlineBeta) {$required+=@('iroh-tunnel.exe','vcruntime140.dll','INTERNET-BETA.md','PLAYTEST.html')}
 foreach ($item in $records) {
     $key=[string]$item.name
     if ($expected.ContainsKey($key) -or $key -notmatch '^[A-Za-z0-9_ -][A-Za-z0-9_ ./-]*$' -or $key.Contains('..') -or $key.Contains('//')) {

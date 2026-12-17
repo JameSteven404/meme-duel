@@ -38,7 +38,7 @@ namespace MemeDuel
             if(!NetworkMatch||RoomInterrupted||showResult)return;
             if(LinkDown){RoomNoticeStrip();return;}
             if(stage.FullOverlay||stage.Spotlight||dealing)return;
-            var text=orderSent?"ĐANG GỬI…":roomPing>=0?"LAN  ·  "+(roomPing==0?"<1":roomPing.ToString())+" ms":"LAN  ·  ĐÃ NỐI";
+            var text=orderSent?"ĐANG GỬI…":RoomText(roomPing>=0?"LAN  ·  "+(roomPing==0?"<1":roomPing.ToString())+" ms":"LAN  ·  ĐÃ NỐI");
             Border(R(26,842,254,37),Ink,Thin,8);
             Diamond(46,860,5,orderSent?Sun:Mint);
             Text(R(59,842,132,37),text,14,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,11);
@@ -61,7 +61,7 @@ namespace MemeDuel
             "Bạn  ·  "+RoomDeckLabel(host?home:away)+"        /        Đối thủ  ·  "+RoomDeckLabel(host?away:home);
         void RoomMenu()
         {
-            Sheet(R(501,133,598,665),"PHÒNG LAN    /    VÁN "+roomRound);
+            Sheet(R(501,133,598,665),RoomText("PHÒNG LAN    /    VÁN "+roomRound));
             Mid(R(531,222,538,32),roomDeckLabels,16,Pale,Face.Bold);
             if(Button(R(548,259,503,55),"TRỞ LẠI BÀN",Mint,true,20,true))ClosePopup();
             if(Button(R(548,326,244,53),"Cách chơi"))Pop(Overlay.Help);

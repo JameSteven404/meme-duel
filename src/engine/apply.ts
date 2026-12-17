@@ -8,7 +8,7 @@ import { applyElement, elementOf } from './elements';
 import { contactFusionStep, startContactFusion } from './fusion';
 import { advancePhase, resumePhaseActions } from './phases';
 import { chainEffect, effectAt, liveEffectIndices, pendulumStep, placePendulum, startPendulumSummon } from './pendulum';
-import { isLegal } from './legal';
+import { resolveLegalAction } from './legal';
 import { linkStep, startLink } from './linkSummon';
 import { changePosition, flipSummon, HAND_SUMMON, handSummon, normalSummon, setSpellTrap } from './summon';
 import { startSynchro, synchroStep } from './synchro';
@@ -21,16 +21,20 @@ import { moveCard } from './zones';
 export class IllegalActionError extends Error { name = 'IllegalActionError'; }
 
 /** Clone state, chạy handler theo a.type, rồi checkWin. State gốc không bị sửa. */
-export function applyAction(s0: GameState, p: PlayerId, a: Action): { state: GameState; events: GameEvent[] } {
+export function applyAction(s0: GameState, p: PlayerId, request: Action): { state: GameState; events: GameEvent[] } {
   if (s0.winner !== null) throw new IllegalActionError('Ván đấu đã kết thúc.');
   // CardDef là dữ liệu luật chỉ đọc. Kho bài mở rộng không cần sao chép lại ở mỗi nước đi.
   const { db, ...playState } = s0;
   const s: GameState = { ...structuredClone(playState), db };
-  if (!s0.resolving && a.type !== 'pass' && a.type !== 'respond') delete s.privateReveals;
+  // structuredClone khôi phục Object.prototype kể cả khi bảng lá ban đầu không có prototype.
+  Object.setPrototypeOf(s.cards, null);
   // Prompt priority được trả lời bằng pass hoặc activate; prompt khác bằng respond.
-  const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (a.type === 'pass' || a.type === 'activate');
-  if (s.prompt && a.type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
-  if (!isLegal(s, p, a)) throw new IllegalActionError('Hành động không hợp lệ lúc này.');
+  const type = request?.type;
+  const onPriority = s.prompt?.kind === 'priority' && s.prompt.player === p && (type === 'pass' || type === 'activate');
+  if (s.prompt && type !== 'respond' && !onPriority) throw new IllegalActionError('Đang chờ trả lời lựa chọn.');
+  const a = resolveLegalAction(s, p, request);
+  if (!a) throw new IllegalActionError('Hành động không hợp lệ lúc này.');
+  if (!s0.resolving && a.type !== 'pass' && a.type !== 'respond') delete s.privateReveals;
   let events: GameEvent[];
   const isHandSummon = a.type === 'activate' && a.effectIndex === HAND_SUMMON;
   const priorChain = s.completedChain;

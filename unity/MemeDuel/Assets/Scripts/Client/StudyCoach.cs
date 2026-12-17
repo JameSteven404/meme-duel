@@ -136,8 +136,11 @@ namespace MemeDuel
         // The original recording hints describe the old button positions and
         // mandatory slot numbers. Teach why the move matters separately from
         // the current input, using the stable card code and actual replay move.
+        bool OpeningRetry=>studyMistake!=null&&studyPart==StudyPart.Card&&
+            CurrentStudy.Token=="duo-0"&&pendingDrop==null;
         string StudyReason()
         {
+            if(OpeningRetry)return Exercise.hint;
             if(studyStep==0)return StudyIntroduction;
             switch(Exercise.code){
                 case "Q16":return "Bạn đã dùng lần gọi thường. Swole Doge cùng chủ đề với Cheems nên bạn có thể gọi đặc biệt thêm Cheems.";

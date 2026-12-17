@@ -2,13 +2,14 @@
 
 **Nếu có hai máy Windows cùng Wi-Fi riêng hoặc cùng mạng dây, dùng [Đấu với bạn qua LAN](LAN.md).** Không cần thuê máy chủ. Một bên tạo phòng, gửi lời mời cho bạn. Chủ giữ cả hai bộ và chốt các nước đi. Hãy chọn người mình tin làm chủ phòng.
 
-Nếu hai người ở hai nơi khác nhau, lựa chọn tiếp theo đáng thử là **một phòng có hai ghế trên máy chủ trung lập**, dùng WebSocket, Rust biên dịch thành WebAssembly và lưu từng nước đã chấp nhận. Có [bản thử chạy trên máy phát triển](../../experiments/rooms/README.md). Phiên bản Unity hiện kết nối LAN. Chưa có dịch vụ Internet để nhập mã từ hai mạng khác nhau.
+Nếu hai người ở hai nơi khác nhau, bản Windows thử nghiệm có [Internet Beta](INTERNET-BETA.md). Hai đầu chạy đường hầm iroh và dùng một lời mời duy nhất. Phòng do một người chơi làm chủ. Bản v0.2.0 công khai chỉ có LAN. [Máy chủ trung lập](../../experiments/rooms/README.md) dùng WebSocket và WebAssembly vẫn là thử nghiệm riêng.
 
 ## So cùng một nhu cầu chơi
 
 | Cách kết nối | Ai chốt nước | Chi phí dịch vụ cho nhóm nhỏ | Đã kiểm đến đâu |
 |---|---|---|---|
 | Máy chủ là một trong hai máy ở LAN | Lõi Rust của chủ phòng | 0 USD tiền thuê máy chủ | Hai tiến trình Unity trên Windows và một hướng nối giữa Windows và Linux trong WSL2. Chưa có thử nghiệm hai máy vật lý. |
+| Internet Beta | Lõi Rust của chủ phòng | Dùng relay thử nghiệm của n0 khi cần | Hai phiên Unity trên cùng VM đã nối lại và khớp 80 trạng thái công khai. Cần thử từ hai mạng độc lập. |
 | Máy chủ của game, mỗi phòng một Durable Object | Cùng lõi Rust chạy trên máy chủ | Có thể nằm trong hạn mức miễn phí nếu phòng ngủ được khi chờ | Đã chạy hai máy khách mô phỏng với Miniflare, WebSocket và SQLite trên một máy. Cần thử thật từ hai nhà mạng. |
 | Unity Relay | Máy chủ do một trong hai người vận hành | [Giá Unity](https://unity.com/products/gaming-services/pricing) miễn phí 50 người đồng thời tính theo trung bình tháng, có hạn mức truyền riêng | Cần tích hợp Relay và cơ chế kết nối tương ứng. Chủ phòng vẫn nắm dữ liệu cả hai bộ. |
 | Mạng riêng ảo | Máy tham gia do hai người chọn | Tùy gói và điều kiện sử dụng | Bản LAN giới hạn dải địa chỉ. Chỉ kết nối được khi địa chỉ và đường đi thực sự tương thích. |

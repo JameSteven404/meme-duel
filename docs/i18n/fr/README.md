@@ -36,7 +36,7 @@ Exécutez `node scripts/arena/balance-book.mjs`, puis ouvrez `arena/out/guide/Ca
 
 Recherchez **Kẻ Nhảy Múa** ou **Vũ Công Người Brazil** pour retrouver les cartes X1–X6 sous leurs noms actuels. **Ricardo Milos** permet également de trouver la carte d’équipement US18. Pour gagner, vous devez réunir les six codes distincts X1–X6 entre votre main et les cartes face visible de votre côté du terrain. Ouvrez **Xem triệu hồi → Xem Phá Phong Ấn** (Voir les invocations → Voir la rupture du sceau) pour revoir la fin avec les six cartes dans leur présentation d’origine.
 
-Le filtre **Đã khớp** (Correspondance vérifiée) regroupe 649 cartes actives dont le mème a été identifié et l’image confirmée. Il manque encore une image à 133 autres cartes. Le [guide d’envoi par numéro](../../../docs/rust/NHAN-ANH.md) explique comment réunir les originaux et les indications de source dans un seul ZIP.
+Le filtre **Đã khớp** (Correspondance vérifiée) regroupe 701 cartes actives dont le mème a été identifié et l’image confirmée. Il manque encore une image à 133 autres cartes. Le [guide d’envoi par numéro](../../../docs/rust/NHAN-ANH.md) explique comment réunir les originaux et les indications de source dans un seul ZIP.
 
 ## Soumettre une proposition
 

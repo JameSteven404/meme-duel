@@ -32,7 +32,7 @@ Esegui `node scripts/arena/balance-book.mjs` e apri `arena/out/guide/Can-bang.ht
 
 Cerca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** per vedere le carte X1–X6 con i nomi attuali. Cercando **Ricardo Milos** troverai anche la carta Equipaggiamento US18. Per vincere con i sei pezzi, devi riunire i sei codici distinti da X1 a X6 tra le carte che hai in mano e quelle scoperte sul tuo terreno. Apri **Xem triệu hồi → Xem Phá Phong Ấn** (Guarda le evocazioni → Guarda la rottura del sigillo) per rivedere il finale con le sei carte nella loro veste grafica originale.
 
-Il filtro **Đã khớp** (Corrispondenza verificata) include 649 carte attive con un meme verificato e un'immagine corrispondente. Altre 133 sono in attesa di un'immagine. La [guida all'invio delle immagini numerate](../../../docs/rust/NHAN-ANH.md) spiega come raccogliere i file originali e le note sulle fonti in un unico ZIP.
+Il filtro **Đã khớp** (Corrispondenza verificata) include 701 carte attive con un meme verificato e un'immagine corrispondente. Altre 133 sono in attesa di un'immagine. La [guida all'invio delle immagini numerate](../../../docs/rust/NHAN-ANH.md) spiega come raccogliere i file originali e le note sulle fonti in un unico ZIP.
 
 ## Presenta una proposta
 

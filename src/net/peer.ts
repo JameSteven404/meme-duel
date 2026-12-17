@@ -1,28 +1,15 @@
 // Tạo/vào phòng bằng mã 6 ký tự qua PeerJS (máy chủ báo hiệu công khai 0.peerjs.com, miễn phí).
 // Mã phòng = PeerJS id có tiền tố, nên không cần backend riêng.
 import Peer, { type DataConnection } from 'peerjs';
+import { isRoomCode, randomCode } from './room-code';
 import { ICE_SERVERS } from './ice';
 import { parseMsg, type Conn, type Msg } from './protocol';
 
+export { isRoomCode, normalizeCode, randomCode } from './room-code';
 export { heartbeat } from './protocol';
 
 const PREFIX = 'meme-duel-v1-';
-// Bỏ 0/O, 1/I/L để đọc mã qua điện thoại không nhầm.
-const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const CONNECT_TIMEOUT = 15000;
-
-export const normalizeCode = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
-export const isRoomCode = (s: string) => s.length === 6 && [...s].every(ch => ALPHABET.includes(ch));
-
-export function randomCode(): string {
-  // Bỏ phần dư của 2^32 để mọi ký tự có xác suất bằng nhau (tránh lệch do phép %).
-  const limit = 2 ** 32 - (2 ** 32 % ALPHABET.length);
-  let code = '';
-  while (code.length < 6) {
-    for (const n of crypto.getRandomValues(new Uint32Array(6))) if (n < limit && code.length < 6) code += ALPHABET[n % ALPHABET.length];
-  }
-  return code;
-}
 
 const PEER_ERRORS: Record<string, string> = {
   'peer-unavailable': 'Không tìm thấy phòng. Kiểm tra lại mã, hoặc chủ phòng đã đóng tab.',
@@ -83,6 +70,7 @@ export function createRoom(): Promise<{ code: string; guest: Promise<Conn>; clos
 
 /** Khách: vào phòng theo mã. */
 export function joinRoom(code: string): Promise<Conn> {
+  if (!isRoomCode(code)) return Promise.reject(new Error('Mã phòng không hợp lệ.'));
   return new Promise((resolve, reject) => {
     const peer = newPeer();
     const timer = setTimeout(() => { peer.destroy(); reject(new Error('Hết thời gian chờ kết nối. Mạng có thể chặn WebRTC.')); }, CONNECT_TIMEOUT);

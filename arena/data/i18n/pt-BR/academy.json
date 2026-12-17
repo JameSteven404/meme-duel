@@ -5,7 +5,7 @@
       "start": 0,
       "level": 0,
       "title": "Sua primeira carta",
-      "intro": "Cada jogador começa com 8.000 pontos de vida (LP). Zere os LP do oponente para vencer. Escolha uma carta da mão na parte de baixo e uma zona de monstros.",
+      "intro": "Cada jogador começa com 8.000 pontos de vida (LP). Zere os LP do oponente para vencer. Invoque Swole Doge e arraste Cheems até a zona iluminada.",
       "question": "Você invocou Swole Doge com 1.900 ATK no primeiro turno. Com quantos LP ficou?",
       "choices": [
         "1.900 LP",
@@ -23,14 +23,14 @@
           "verb": "summon",
           "code": "Q15",
           "goal": "Invoque Swole Doge na segunda zona de monstros a partir da esquerda.",
-          "hint": "Escolha Swole Doge, clique em “Invocação Normal” à direita e depois na zona 2. Na vertical, ele está em Posição de Ataque.",
+          "hint": "Clique em Swole Doge na sua mão e depois em “Invocação Normal” ao lado da carta. Ela entra em Posição de Ataque automaticamente.",
           "result": "Swole Doge tem 1.900 ATK. Você usou sua Invocação Normal do turno. Os dois jogadores seguem com 8.000 LP."
         },
         {
           "verb": "special",
           "code": "Q16",
           "goal": "Invoque Cheems por Invocação Especial na quarta zona a partir da esquerda.",
-          "hint": "Escolha Cheems, “Invocação Especial • Ataque” e a zona 4. Swole Doge é do mesmo arquétipo, mas tem outro código.",
+          "hint": "Arraste Cheems com o botão esquerdo até a zona iluminada. Solte e escolha “Invocação Especial • Ataque”. Swole Doge é do mesmo arquétipo, mas tem outro código.",
           "result": "Cheems tem 800 ATK. Você já tem dois monstros em campo com uma só Invocação Normal."
         }
       ],

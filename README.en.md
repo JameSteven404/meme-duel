@@ -18,6 +18,8 @@ You can [test a LAN match on two PCs](docs/rust/QA.md#thử-trên-hai-máy-riên
 
 ## Try it
 
+**Playing over the Internet?** Both players need [Internet Beta v0.3.0-beta.1](https://github.com/JameSteven404/meme-duel/releases/tag/v0.3.0-beta.1). Extract the entire ZIP and select **Internet • Beta** in the friend lobby. Share the invitation privately with a trusted friend. Unity still displays 0.2.0. Look for `iroh-tunnel.exe` next to the game to identify the beta. [Connection and privacy notes](docs/rust/INTERNET-BETA.md#windows-online-playtest) · [Offline feedback form](docs/rust/PLAYTEST.html).
+
 **On Windows**, download the Meme-Duel-Windows-x64 ZIP from the latest release. Select **Extract All** and wait until extraction finishes. Run **MemeDuel.exe** beside **UnityPlayer.dll**. If Windows reports a missing DLL, [check the extracted folder](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). You can play without installing Rust or Unity. Both players need the same version for LAN.
 
 **New to Meme Duel?** In the main menu, choose **VI · Tiếng Việt → English** and then **HOW TO PLAY**. Work through [15 lessons and 39 practice steps](docs/rust/HUONG-DAN-CHOI.md) across three levels, from Basics to Combos and Advanced. If you make a mistake, try the step again. Press `H` to toggle hints or `Esc` to return to the lesson list. The game remembers your current step.
@@ -38,7 +40,7 @@ Run `node scripts/arena/balance-book.mjs` and open `arena/out/guide/Can-bang.htm
 
 Search **Kẻ Nhảy Múa** or **Vũ Công Người Brazil** to see X1–X6 under their current names. **Ricardo Milos** also finds the equipment card US18. Only distinct X1–X6 codes in your hand and face up on your field count towards the win. Open **Xem triệu hồi → Xem Phá Phong Ấn** to review the ending with all six original prints.
 
-The **Đã khớp** filter includes 649 active cards with a verified meme and a matching image. Another 133 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
+The **Đã khớp** filter includes 701 active cards with a verified meme and a matching image. Another 133 need an image. The [numbered intake guide](docs/rust/NHAN-ANH.md) explains how to group originals and source notes into a single ZIP.
 
 ## Make a proposal
 

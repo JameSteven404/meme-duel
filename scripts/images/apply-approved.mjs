@@ -95,8 +95,16 @@ function readArt(path) {
 }
 
 function creditsMarkdown(credits) {
-  const md = (s) => String(s ?? '').replace(/[\\|]/g, '\\$&').replace(/\s+/g, ' ').trim();
-  const link = (u, t) => (u && /^https?:\/\//.test(u) ? '[' + t + '](' + u + ')' : '');
+  const md = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().replace(/[\\|\[\]<>`]/g, '\\$&');
+  const link = (value, label) => {
+    if (typeof value !== 'string' || !/^https?:\/\//i.test(value) || /[\\\u0000-\u001f\u007f]/.test(value)) return '';
+    let url;
+    try { url = new URL(value); } catch { return ''; }
+    if (url.username || url.password) return '';
+    // Không để dấu ngoặc đóng liên kết hoặc dấu | tách ô trong bảng Markdown.
+    const href = url.href.replaceAll('(', '%28').replaceAll(')', '%29').replaceAll('|', '%7C');
+    return '[' + label + '](' + href + ')';
+  };
   const rows = [...credits].sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => {
     const links = [link(c.url, 'ảnh'), link(c.page, 'trang'), link(c.context, 'ngữ cảnh')].filter(Boolean).join(' · ');
     const license = md(c.license) || 'chưa rõ';

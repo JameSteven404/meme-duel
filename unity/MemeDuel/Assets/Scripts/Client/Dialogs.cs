@@ -71,7 +71,7 @@ namespace MemeDuel
                     Confirm("Kết thúc lượt?","Bạn vẫn còn nước đi trên sân. Bạn muốn chuyển lượt cho đối thủ ngay?","Kết thúc lượt",()=>Do(Verb("end")));break;
                 case Overlay.LeaveRoom:
                     if(AwaitingReceipt)Confirm("Đang chờ xác nhận",PendingResultWarning,"Vẫn rời phòng",Home,true);
-                    else Confirm("Rời phòng LAN?","Kết nối với người kia sẽ đóng. Ván LAN không được lưu để chơi lại.","Rời phòng",Home);
+                    else Confirm(RoomText("Rời phòng LAN?"),RoomText("Kết nối với người kia sẽ đóng. Ván LAN không được lưu để chơi lại."),"Rời phòng",Home);
                     break;
                 case Overlay.Surrender:
                     SurrenderPrompt();break;

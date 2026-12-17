@@ -162,7 +162,7 @@ namespace MemeDuel
                 if(go<0)go=Verb("encore");
                 if(go<0)go=Verb("pass");
                 if(go<0)go=Verb("stoppendulum");
-                if(go>=0&&Button(R(x,end>=0?652:709,w,46),VerbLabel(go),ChainOpen||hasChoice?(Color?)null:Mint,canPlay,17,true)){
+                if(go>=0&&PhaseButton(go,end>=0)){
                     Do(go);return;
                 }
                 if(end>=0&&Button(R(x,709,w,46),"Kết thúc lượt",!playableCard&&go<0?Mint:(Color?)null,canPlay,17,true)){
@@ -172,6 +172,22 @@ namespace MemeDuel
             if(Button(R(x,770,w,48),"Gợi ý nước đi   [H]",null,canPlay&&!choosingTarget,16)){Hint();return;}
             if(Button(R(x,831,138,46),"Bộ phụ",Usable(Zone.Extra,-1)&&!choosingTarget?Mint:(Color?)null,true,16))OpenPile(0,Zone.Extra);
             if(Button(R(x+147,831,138,46),"Khu loại",null,true,16))OpenPile(0,Zone.Out);
+        }
+        bool PhaseButton(int index,bool hasEnd)
+        {
+            string label=VerbLabel(index);
+            if(!profile.coach||!canPlay||hasEnd||!ChainOpen||Board.actions[index].verb!="pass")
+                return Button(R(RailX,hasEnd?652:709,RailW,46),label,ChainOpen||hasChoice?(Color?)null:Mint,canPlay,17,true);
+            // Passing closes this window and resolves the chain. Keep the same
+            // legal action and click target whether one or several links exist.
+            var r=R(RailX,705,RailW,56);
+            bool over=Hot(r);
+            Border(r,over?Card:Panel,over?Ivory:Sky,9,2);
+            Text(R(r.x+13,r.y+2,r.width-46,28),label,18,Ivory,Face.Bold,TextAnchor.MiddleLeft,false,13);
+            Chevron(new Vector2(r.xMax-20,r.y+16),1,Sky,6);
+            string consequence=Board.chain.Length==1?"GIẢI CHUỖI":"Mắt xích cuối được xử lý trước";
+            Text(R(r.x+13,r.y+29,r.width-22,23),consequence,15,Sky,Face.Plain,TextAnchor.MiddleLeft,false,11);
+            return Hit(r,label);
         }
         void RailInfo(string title,string desc,Color accent)
         {

@@ -4,6 +4,10 @@
 
 ## Thử trên hai máy riêng
 
+Người chơi có thể dùng [phiếu chơi thử Việt–Anh](PLAYTEST.html). Chọn đấu với máy, LAN hoặc Internet Beta. Lưu kết quả thành JSON hoặc TXT ngay trên máy. Phiếu không gửi thông tin ra mạng.
+
+Để so từng nước bằng hai tiến trình độc lập, xem [phép thử LAN trên hai máy và WSL2](QA-LAN-17.md). Với bản có đường hầm, xem [Internet Beta](INTERNET-BETA.md). Hai tiến trình trên cùng máy chỉ kiểm tra luồng xử lý cục bộ.
+
 Dùng cùng tệp ZIP, giải nén vào thư mục mới trên mỗi máy. Trên cả hai, mở **Đấu với bạn**. Phiên bản, mã mời và mã bàn có ba nhiệm vụ riêng.
 
 - **BẢN** xác định hai bên đang dùng bộ luật và dữ liệu tương thích. Nếu hai giá trị khác nhau, giải nén lại cùng bản chơi.
@@ -22,6 +26,23 @@ Dùng cùng tệp ZIP, giải nén vào thư mục mới trên mỗi máy. Trên
 Ghi rõ bản Windows, vai trò, Wi-Fi hay mạng dây, bước cuối, lượt, pha, thông báo ở hai đầu và cách làm lại. Chỉ gửi ảnh đã che mã mời, IP, cổng, tên máy, bài kín và đường dẫn tệp riêng. Không cần tắt tường lửa. Xem [cách xử lý khi không vào được phòng](LAN.md).
 
 ## Chọn phép thử theo thay đổi
+
+### Gói thử Internet
+
+Dựng [thành phần iroh](../../experiments/iroh-tunnel/README.md) và dùng thư viện x64 từ bộ phân phối lại Visual C++ của máy dựng. Đặt `VCToolsRedistDir` trong Developer PowerShell. Lệnh dưới dùng một gói và một tên ZIP riêng, giữ nguyên gói LAN.
+
+```powershell
+$crt = Get-ChildItem "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\vcruntime140.dll" | Select-Object -First 1
+$helper = (Resolve-Path 'experiments/iroh-tunnel/target/release/iroh-tunnel.exe').Path
+.\scripts\arena\build.ps1 -ReleaseZip -OnlineBeta -VCRuntime $crt.FullName -Tunnel $helper
+$dir = Join-Path $env:TEMP ('duel-beta-' + [guid]::NewGuid().ToString('N'))
+Expand-Archive .\arena\out\Meme-Duel-Online-Beta-x64.zip $dir
+.\scripts\arena\check-player.ps1 -Player "$dir\MemeDuel.exe" -Scenario lan -OnlineBeta -FullArt -Timeout 600
+```
+
+Hai phiên Unity đều phải ghi nhận đã kết nối qua Internet Beta và có cùng lịch sử trạng thái công khai. Khi kết thúc, kiểm tra tiến trình phụ đã thoát. Không đưa `room.once` vào báo cáo.
+
+### Bảng kiểm
 
 | Phần vừa sửa | Kiểm tra nhanh | Kiểm tra trước khi giao |
 | --- | --- | --- |

@@ -46,7 +46,7 @@ namespace MemeDuel
                 var tone=chain?Sky:entry.side<0?Sun:Team(entry.side);
                 Box(r,(inspectable||hasChain)&&Hot(r)?C(0x203760):n%2==0?Card:Night,8);
                 Box(R(r.x,y+6,4,52),tone,2);
-                Text(R(280,y+3,155,29),chain?"Chuỗi":entry.side==LinkEvent?"LAN":entry.side==TieEvent?"Hòa":entry.side==0?"Bạn":"Đối thủ",17,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
+                Text(R(280,y+3,155,29),chain?"Chuỗi":entry.side==LinkEvent?RoomText("LAN"):entry.side==TieEvent?"Hòa":entry.side==0?"Bạn":"Đối thủ",17,tone,Face.Bold,TextAnchor.MiddleLeft,false,12);
                 if(entry.turn>0)Text(R(280,y+32,155,27),"Lượt "+entry.turn,15,Pale,Face.Plain,TextAnchor.MiddleLeft,false,12);
                 if(hasChain){
                     // The public opening card distinguishes chains resolved on the same turn.

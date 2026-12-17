@@ -113,7 +113,7 @@ namespace MemeDuel
             float span=258f/topic.turns.Length;
             for(int i=0;i<topic.turns.Length;i++)
                 Box(R(1305+span*i,525,span-5,6),i<studyStep||result&&i==studyStep?Mint:i==studyStep?Sun:Card,3);
-            Text(R(1305,539,256,32),result?"KẾT QUẢ":"VÌ SAO?",18,result?Mint:Sky,Face.Bold);
+            Text(R(1305,539,256,32),result?"KẾT QUẢ":OpeningRetry?"THAO TÁC":"VÌ SAO?",18,result?Mint:OpeningRetry?Sun:Sky,Face.Bold);
             bool button=result||StudyPhaseCommand;
             Para(R(1305,579,256,button?199:223),result?Exercise.result:StudyReason(),20,Ivory,Face.Plain,16);
             var command=R(1303,793,260,60);

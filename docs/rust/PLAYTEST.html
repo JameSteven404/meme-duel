@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Meme Duel · Chơi thử</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#59f7c5;--line:#324570}
+body{margin:0;background:#090f24;color:#f5f6ff;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px clamp(14px,4vw,42px) 64px}
+header,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}
+strong,h1{font-weight:900;letter-spacing:-.04em;line-height:1.1}
+strong{font-size:24px;font-style:italic}strong span{color:#ffdf46}
+h1{font-size:clamp(30px,5vw,48px);margin:28px 0 12px}
+p{color:#c0cce9;margin:0 0 16px}
+section{padding:clamp(15px,3vw,28px);background:#101d3e;border:1px solid var(--line);border-radius:16px;margin-top:18px}
+h2{margin:0 0 14px;font-size:20px;color:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+button,select{border:1px solid #59719d;border-radius:9px;background:#09132b;color:inherit;font:inherit;min-height:46px;padding:8px 12px;cursor:pointer}
+select{display:block;width:100%;margin:6px 0 0}
+label{font-size:15px;font-weight:600}
+button{font-weight:700}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid #ffdf46;outline-offset:3px}
+[aria-pressed=true],#json{background:var(--mint);color:#08172b;border-color:transparent}
+#mode{display:flex;flex-wrap:wrap;gap:8px}
+#mode button{flex:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#09132b;padding:16px;border-radius:8px;font:15px/1.65 ui-monospace,monospace}
+button:disabled{opacity:.45;cursor:default}
+@media(max-width:620px){.grid{grid-template-columns:1fr}#mode button{flex-basis:100%}}
+</style>
+<main>
+<header><strong>MEME <span>DUEL</span></strong><button id="language" lang="en">English</button></header>
+<h1 id="heading">Một ván đấu của bạn</h1>
+<p id="notice"></p>
+<div id="mode" role="group"></div>
+<div id="sections"></div>
+<section>
+<h2 id="preview"></h2>
+<p id="hint"></p>
+<pre id="summary"></pre>
+<div class="actions"><button id="json">JSON</button><button id="txt">TXT</button><button id="clear"></button></div>
+</section>
+<noscript>Bật JavaScript để dùng phiếu ngoại tuyến. Enable JavaScript to use this local form.</noscript>
+</main>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+let en=false, mode='solo'
+const t=pair=>pair.split('|')[en?1:0]||pair.split('|')[0]
+const modes={solo:'#9 · Đấu với máy|#9 · Solo',lan:'#10 · Mạng LAN|#10 · LAN',online:'Internet · Beta'}
+const answers={solo:{},lan:{},online:{}}
+const decisions={yes:'Có|Yes',no:'Không|No',unsure:'Chưa rõ|Unsure'}
+const checks={ok:'Đạt|Passed',failed:'Gặp lỗi|Failed',skip:'Chưa thử|Not tested'}
+const decks={
+  "verified-meo": "Đủ ảnh · Mèo Meme|Full art · Meme Cats",
+  "verified-ai-hoi": "Đủ ảnh · Ai Hỏi|Full art · Who Asked",
+  "verified-dau-do": "Đủ ảnh · Đấu Đồ|Full art · Sticker Duel",
+  "verified-phong-an": "Đủ ảnh · Phong Ấn|Full art · Sealed",
+  "ai-hoi": "Mẫu · Ai Hỏi|Starter · Who Asked",
+  "ca-khia": "Mẫu · Cà Khịa|Starter · Roast",
+  "toang": "Mẫu · Toang|Starter · Disaster",
+  "hoi-ae": "Mẫu · Hội Anh Em|Starter · The Crew",
+  "lat-keo": "Mẫu · Lật Kèo|Starter · Comeback",
+  "brainrot": "Mẫu · Brainrot|Starter · Brainrot",
+  "meo": "Mẫu · Mèo Meme|Starter · Meme Cats",
+  "sinh-vien": "Mẫu · Sinh Viên|Starter · Students",
+  "doraemon": "Mẫu · Túi Thần Kỳ|Starter · Magic Pocket",
+  "trieu-dinh": "Mẫu · Triều Đình|Starter · Royal Court",
+  "mixi": "Mẫu · Bộ Tộc Mixi|Starter · Mixi Tribe",
+  "ckg": "Mẫu · Chicken Gang|Starter · Chicken Gang",
+  "ngot": "Mẫu · Ngọt|Starter · Ngọt",
+  "f1": "Mẫu · F1|Starter · F1",
+  "vocaloid": "Mẫu · Vocaloid|Starter · Vocaloid",
+  "chiikawa": "Mẫu · Chiikawa|Starter · Chiikawa",
+  "sekai": "Mẫu · Project Sekai|Starter · Project Sekai",
+  "dau-do": "Mẫu · Đấu Đồ|Starter · Sticker Duel",
+  "jojo": "Mẫu · JoJo|Starter · JoJo",
+  "500bro": "Mẫu · 500BRO|Starter · 500BRO",
+  "one-piece": "Mẫu · One Piece|Starter · One Piece",
+  "vtuber": "Mẫu · VTuber|Starter · VTuber",
+  "bong-da": "Mẫu · Bóng Đá Việt|Starter · Vietnamese Football",
+  "hoyo": "Mẫu · HoYoverse|Starter · HoYoverse",
+  "pokemon": "Mẫu · Pokémon|Starter · Pokémon",
+  "streamer": "Mẫu · Streamer|Starter · Streamer",
+  "naruto": "Mẫu · Naruto|Starter · Naruto",
+  "cs": "Mẫu · CS|Starter · CS",
+  "khoi": "Mẫu · Minecraft & Roblox|Starter · Minecraft & Roblox",
+  "truyen-tranh": "Mẫu · Truyện Tranh Mạng|Starter · Webcomics",
+  "murica": "Mẫu · Murica|Starter · Murica",
+  "lol": "Mẫu · Liên Minh|Starter · League of Legends",
+  "genshin": "Mẫu · Genshin|Starter · Genshin",
+  "reels": "Mẫu · Lướt Reels|Starter · Reels",
+  "phong-an": "Mẫu · Phong Ấn|Starter · Sealed",
+  "custom": "Tự xây|Custom"
+}
+const groups=[
+ ['Ván đầu tiên|First match','solo',[
+  ['stage','Bạn đã đến đâu?|How far did you get?',{lobby:'Sảnh|Lobby',lesson:'Đang học bài đầu|First lesson in progress',recap:'Tổng kết bài đầu|First lesson recap',practice:'Tập đấu với máy|Bot practice',finish:'Kết thúc ván|Completed a match'}],
+  ['confusion','Lần đầu bạn phải đoán cách chơi?|Where did you first have to guess?',{none:'Không phải đoán|Never',start:'Mở bài học|Opening the tutorial',summon:'Gọi Swole Doge|Summoning Swole Doge',drag:'Kéo Cheems|Dragging Cheems',practice:'Vào tập đấu|Starting practice',response:'Đáp trả hoặc bỏ qua|Responding or passing',attack:'Tính công và sát thương|Attack and damage',ending:'Lý do thắng thua|Why the match ended',other:'Bước khác|Another step'}],
+  ['difficulty','Độ khó của máy|Bot difficulty',{apprentice:'Tập sự|Apprentice',strategy:'Chiến thuật|Tactical',expert:'Cao thủ|Expert'}],
+  ['hint','Gợi ý có giúp đi tiếp?|Did hints help you continue?',{...decisions,unused:'Không dùng gợi ý|Did not use hints'}]
+ ]],
+ ['Kết nối hai bên|Connection checks','network',[
+  ['setup','Hai đầu chơi|Test setup',{physical:'Hai máy thật|Two physical PCs',vm:'Có dùng máy ảo|Includes a VM',same:'Hai cửa sổ cùng máy|Two windows on one PC'}],
+  ['seat','Vai trò của bạn|Your seat',{host:'Chủ phòng|Host',guest:'Khách|Guest'}],
+  ['link','Kết nối của bạn|Your connection',{wifi:'Wi-Fi',wired:'Dây mạng|Ethernet',mobile:'Điểm phát di động|Mobile hotspot',other:'Khác|Other'}],
+  ['networks','Hai bên khác mạng?|Separate networks?',decisions],
+  ['build','Cùng bản game?|Same game build?',decisions],
+  ['joined','Vào được phòng và chia bài?|Joined and dealt cards?',checks],
+  ['sync','Mã bàn khớp khi hết hiệu ứng?|Board codes match after animations?',checks],
+  ['rejoin','Khách nối lại trong 45 giây?|Guest rejoined within 45 seconds?',{ok:'Đúng lượt, không lặp nước|Same turn, no duplicate move',duplicate:'Lặp hoặc mất nước|Repeated or missing move',failed:'Không nối lại được|Could not reconnect',skip:checks.skip}],
+  ['resultSync','Hai bên cùng thấy kết quả?|Same result on both screens?',checks],
+  ['rematch','Tái đấu với bộ khác?|Rematch with a different deck?',checks],
+  ['swapped','Đổi vai chủ và khách?|Switched host and guest?',checks],
+  ['delay','Độ trễ cảm nhận|Perceived delay',{normal:'Bình thường|Normal',sometimes:'Đôi lúc phải chờ|Occasional delays',often:'Chờ nhiều lần|Frequent delays'}]
+ ]],
+ ['Thế trận|Match balance','all',[
+  ['deck','Bộ của bạn|Your deck',decks],['opponent','Bộ đối thủ|Opponent deck',decks],
+  ['first','Ai đi trước?|Who went first?',{self:'Bạn|You',opponent:'Đối thủ|Opponent'}],
+  ['winner','Ai thắng?|Who won?',{self:'Bạn|You',opponent:'Đối thủ|Opponent',draw:'Hòa|Draw',unfinished:'Ván chưa xong|Unfinished'}],
+  ['reason','Ván kết thúc thế nào?|How did it end?',{lp:'Hết LP|LP reached zero',seal:'Đủ sáu mảnh|All six pieces',empty:'Hết bài|Deck out',surrender:'Đầu hàng|Surrender',drop:'Mất kết nối|Disconnected',other:'Lý do khác|Other reason',unsure:decisions.unsure}],
+  ['fair','Bạn có cơ hội lật ngược thế trận?|Did you have a chance to turn it around?',decisions]
+ ]],
+ ['Trải nghiệm trên Windows|Windows experience','all',[
+  ['os','Hệ điều hành|Operating system',{win10:'Windows 10',win11:'Windows 11',other:'Khác|Other'}],
+  ['graphics','Đồ họa|Graphics',{integrated:'Tích hợp|Integrated',dedicated:'Card rời|Dedicated',virtual:'Máy ảo|Virtual machine',unknown:decisions.unsure}],
+  ['slow','Chỗ khựng rõ nhất|Most noticeable slowdown',{none:'Chạy mượt|No slowdowns',startup:'Khởi động|Startup',open:'Mở kho lần đầu|First collection open',page:'Tìm hoặc lật trang|Search or page changes',effect:'Hiệu ứng đấu|Battle effects',crash:'Game ngừng phản hồi|Game stopped responding'}],
+  ['again','Bạn muốn chơi thêm một ván?|Would you play again?',decisions]
+ ]]
+]
+function visible(){return groups.filter(([,key])=>key==='all'||key===(mode==='solo'?'solo':'network'))}
+function report(){
+ const values={},lines=['Meme Duel · '+t(modes[mode])]
+ for(const [name,,fields] of visible()){
+  const parts=[]
+  for(const [key,label,options] of fields){
+   const value=answers[mode][key]
+   if(!Object.hasOwn(options,value))continue
+   values[key]=value
+   parts.push(t(label)+' — '+t(options[value]))
+  }
+  if(parts.length)lines.push('',t(name),...parts)
+ }
+ return {data:{schema:'meme-duel-playtest-v1',mode,values},text:lines.join('\n')}
+}
+function refresh(){
+ const {data,text}=report(), empty=!Object.keys(data.values).length
+ byId('summary').textContent=empty?t('Chọn ít nhất một câu trả lời.|Choose at least one answer.'):text
+ byId('json').disabled=byId('txt').disabled=byId('clear').disabled=empty
+}
+function render(){
+ document.documentElement.lang=en?'en':'vi'
+ document.title='Meme Duel · '+t('Chơi thử|Playtest')
+ byId('heading').textContent=t('Một ván đấu của bạn|How did your match go?')
+ byId('language').textContent=en?'Tiếng Việt':'English'
+ byId('language').lang=en?'vi':'en'
+ byId('notice').textContent=t('Chọn phần bạn đã thử. Bỏ qua câu chưa biết. Phiếu chỉ dùng lựa chọn sẵn, không thu tên, IP hay mã mời. Đóng trang sẽ xóa câu trả lời chưa xuất.|Choose what you tested. Skip unknown answers. Only preset choices are recorded. No names, IPs or invitations. Closing this page clears unsaved answers.')
+ byId('preview').textContent=t('Kiểm tra trước khi lưu|Review before saving')
+ byId('hint').textContent=t('Mỗi tệp chỉ chứa chế độ đang chọn. Tải JSON để tổng hợp hoặc TXT để đọc. Phiếu chạy ngoại tuyến và không tự gửi dữ liệu.|Each file contains only the selected mode. Save JSON for analysis or TXT for reading. This form works offline and never sends data.')
+ byId('clear').textContent=t('Xóa phần này|Clear this mode')
+ const bar=byId('mode')
+ bar.setAttribute('aria-label',t('Chế độ|Mode'))
+ bar.replaceChildren()
+ for(const [key,name] of Object.entries(modes)){
+  const b=document.createElement('button')
+  b.textContent=t(name)
+  b.setAttribute('aria-pressed',String(mode===key))
+  b.onclick=()=>{mode=key;render();bar.querySelector('[aria-pressed=true]').focus()}
+  bar.append(b)
+ }
+ const sections=byId('sections')
+ sections.replaceChildren()
+ for(const [name,,fields] of visible()){
+  const box=document.createElement('section'), h=document.createElement('h2'), grid=document.createElement('div')
+  h.textContent=t(name)
+  grid.className='grid'
+  box.append(h,grid)
+  for(const [key,label,options] of fields){
+   const line=document.createElement('label'),select=document.createElement('select')
+   line.textContent=t(label)
+   select.autocomplete='off'
+   select.add(new Option(t('Bỏ qua|Skip'),''))
+   for(const [value,caption] of Object.entries(options))select.add(new Option(t(caption),value))
+   select.value=answers[mode][key]||''
+   select.onchange=()=>{answers[mode][key]=select.value;refresh()}
+   line.append(select)
+   grid.append(line)
+  }
+  sections.append(box)
+ }
+ refresh()
+}
+function save(format){
+ const {data,text}=report()
+ if(!Object.keys(data.values).length)return
+ const json=format==='json'
+ const url=URL.createObjectURL(new Blob([json?JSON.stringify(data,null,2):text],{type:json?'application/json':'text/plain;charset=utf-8'}))
+ const a=document.createElement('a')
+ a.href=url
+ a.download='Meme-Duel-'+mode+'.'+format
+ document.body.append(a)
+ a.click()
+ a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+byId('language').onclick=()=>{en=!en;render()}
+byId('json').onclick=()=>save('json')
+byId('txt').onclick=()=>save('txt')
+byId('clear').onclick=()=>{if(confirm(t('Xóa các lựa chọn trong phần này?|Clear choices for this mode?'))){answers[mode]={};render();byId('mode').querySelector('[aria-pressed=true]').focus()}}
+render()
+</script>
+</html>

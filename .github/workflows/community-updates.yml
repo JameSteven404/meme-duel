@@ -1,5 +1,13 @@
 name: Meme Duel Discord updates
 
+# The sender checks this exact title in successful runs before delivery.
+run-name: >-
+  ${{ (github.event.workflow_run.id || inputs.signal_run_id) &&
+      format('Discord PR signal {0}', github.event.workflow_run.id || inputs.signal_run_id) || ' ' }}
+concurrency:
+  group: discord-updates-${{ github.event.workflow_run.id || inputs.signal_run_id || format('run-{0}', github.run_id) }}
+  cancel-in-progress: false
+
 on:
   issues:
     types: [opened, reopened]
@@ -25,6 +33,7 @@ permissions:
 jobs:
   notify:
     if: >-
+      github.run_attempt == '1' &&
       github.repository == 'JameSteven404/meme-duel' &&
       (github.ref == 'refs/heads/main' || github.event_name == 'release') &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')

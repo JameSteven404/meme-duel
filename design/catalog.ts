@@ -11,21 +11,13 @@ import { fitCards, renderCard, kindLabel, isExtraDeck } from '../src/ui/card';
 import { RARITIES } from '../src/ui/gacha/catalog';
 import { printRarity } from '../src/ui/card/rarity';
 import { parseCatalog, type CatCard, type CatSystem } from './data/catalog-md';
+import { catalogFiles } from './catalog-sources';
 import { loadCardImages, withImage } from './data/card-images';
 
 mountNav();
 
 // ---- nạp dữ liệu ----
-const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-});
-const files = Object.entries(mdFiles)
-  .map(([path, md]) => ({ file: path.replace(/^\.\.\//, ''), md }))
-  // card-list-v1 trước, rồi expansion theo số: bản sau đè bản trước khi trùng tên
-  .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true })));
-const { systems, cards: allPrints, problems, overridden } = parseCatalog(files);
+const { systems, cards: allPrints, problems, overridden } = parseCatalog(catalogFiles);
 const cards = allPrints.filter(c => !HELD.has(c.id));
 
 const sysByKey = new Map(systems.map((s) => [s.key, s]));
@@ -95,7 +87,7 @@ $('stats').innerHTML = `
   <div class="stat"><b>${cards.length}</b> lá</div>
   <div class="stat"><b>${systems.filter((s) => s.key !== 'trung-lap').length}</b> hệ</div>
   <div class="stat"><b>${cards.length - extraCount(cards)}</b> bộ chính · <b>${extraCount(cards)}</b> Extra</div>
-  <div class="stat"><b>${files.length}</b> file nguồn</div>`;
+  <div class="stat"><b>${catalogFiles.length}</b> file nguồn</div>`;
 
 // ---- lưới hệ ----
 function sysCard(s: CatSystem): HTMLElement {

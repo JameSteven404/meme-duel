@@ -30,9 +30,9 @@ Ejecuta `node scripts/arena/balance-book.mjs` y abre `arena/out/guide/Can-bang.h
 
 ### Encuentra las seis piezas originales
 
-Busca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** para ver las cartas X1–X6 con sus nombres actuales. Si buscas **Ricardo Milos**, también aparecerá la carta de Equipo US18. Para ganar con las seis piezas, reúne los seis códigos distintos de X1 a X6 entre las cartas que tienes en la mano y las que están boca arriba en tu campo. Abre **Xem triệu hồi → Xem Phá Phong Ấn** (**Galería de invocaciones** → Ver cómo se rompe el sello) para volver a ver el desenlace con las seis cartas originales.
+Busca **Kẻ Nhảy Múa** o **Vũ Công Người Brazil** para ver las cartas X1–X6 con sus nombres actuales. Si buscas **Ricardo Milos**, también aparecerá la carta de Equipo US18. Para ganar con las seis piezas, reúne los seis códigos distintos de X1 a X6 entre las cartas que tienes en la mano y las que están boca arriba en tu campo. Abre **Xem triệu hồi → Xem Phá Phong Ấn** (**Galería de invocaciones** → Ver «Rompe el sello») para volver a ver el desenlace con las seis cartas originales.
 
-El filtro **Đã khớp** (Coincidencia verificada) incluye 649 cartas activas con el meme verificado y una imagen que coincide. Otras 133 todavía necesitan una imagen. La [guía para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md) explica cómo reunir los archivos originales y las notas sobre sus fuentes en un solo ZIP.
+El filtro **Đã khớp** (Coincidencia verificada) incluye 701 cartas activas con el meme verificado y una imagen que coincide. Otras 133 todavía necesitan una imagen. La [guía para enviar imágenes numeradas](../../../docs/rust/NHAN-ANH.md) explica cómo reunir los archivos originales y las notas sobre sus fuentes en un solo ZIP.
 
 ## Haz una propuesta
 

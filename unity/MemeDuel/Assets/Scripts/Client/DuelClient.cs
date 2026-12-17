@@ -194,7 +194,7 @@ namespace MemeDuel
                 uiTime+=dt;transition+=dt;
                 prints.LightTick(uiTime,dt,profile.reduced);
                 if(Journal.Warning!=null&&toastEnd<=Time.unscaledTime){Tell(Journal.Warning,5);Journal.DismissWarning();}
-                if(lan!=null||frames.Count!=0)PollRoom();
+                if(lan!=null||tunnel!=null||frames.Count!=0)PollRoom();
                 TickPlayerSettings();
                 CheckKeys();
                 if(clearView!=null&&!WithoutPanels)Overview(false);

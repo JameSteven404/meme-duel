@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [ValidateSet('smoke','all','click','movie','long','framing','chain','tactics','practice','drag','companions','ornaments','fieldstress','controls','settings','reader','languages','rarity','foils','academy','album','recovery','room','performance','firstopen','lan','impact','festival','curated','clip','clipaudio')][string] $Scenario='smoke',
@@ -17,12 +17,18 @@ param(
     [ValidateSet('0.75','1','1.5','2')][string] $ClipSpeed='1',
     [switch] $ClipHitch,
     [ValidateSet('vi','en','ja','ko','zh-Hans','zh-Hant','es-419','pt-BR','fr','de','it')][string] $CompanionLanguage,
-    [int] $Timeout=420
+    [int] $Timeout=420,
+    [switch] $OnlineBeta
 )
 $ErrorActionPreference='Stop'
 $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if ($Scenario -eq 'room' -and (!$Player -or !$Port)) {throw 'Specify the room test player and port.'}
 if (!$Player) { $Player=Join-Path $root 'arena\out\Windows\MemeDuel.exe' }
+if ($OnlineBeta) {
+    if ($Scenario -ne 'lan' -or $ExternalInviteFile) {throw 'Use -OnlineBeta with the two-player LAN scenario only.'}
+    $helper=Join-Path (Split-Path -Parent ([IO.Path]::GetFullPath($Player))) 'iroh-tunnel.exe'
+    if (!(Test-Path -LiteralPath $helper -PathType Leaf)) {throw 'Missing iroh-tunnel.exe next to the player.'}
+}
 if (!$Label) { $Label=Get-Date -Format 'yyyyMMdd-HHmmss' }
 if ($Label -notmatch '^[A-Za-z0-9_-]{1,60}$') {throw 'Invalid output folder'}
 if ($CompanionLanguage -and $Scenario -ne 'companions') {throw 'Use -CompanionLanguage with -Scenario companions.'}
@@ -50,6 +56,7 @@ if ($FullArt) {
     $flags+=@('-duelPicks','verified')
 }
 $duo=$Scenario -eq 'lan' -and !$ExternalInviteFile
+if ($OnlineBeta) { $flags+=@('-duelOnline','beta') }
 if ($duo) {
     $guestFolder=Join-Path $folder 'guest'
     [void][IO.Directory]::CreateDirectory($guestFolder)
@@ -196,11 +203,25 @@ try {
             $serverTrace=Get-FileHash -LiteralPath (Join-Path $folder 'public.trace')
             $guestTrace=Get-FileHash -LiteralPath (Join-Path $guestFolder 'public.trace')
             if ($serverTrace.Hash -ne $guestTrace.Hash) {throw 'Public round histories diverged'}
+            if ($OnlineBeta) {
+                foreach ($location in @($folder,$guestFolder)) {
+                    $playerLog=Join-Path $location 'player.log'
+                    if (!(Select-String -LiteralPath $playerLog -SimpleMatch -Quiet -Pattern 'Internet beta connection active')) {
+                        throw 'Online transport was not verified on both players.'
+                    }
+                }
+            }
             Write-Output "Both players agree on every public revision • $($serverTrace.Hash)"
         }
     } finally {
         foreach ($child in @($job,$guest)) {
             if ($child -and !$child.HasExited) { $child.Kill(); [void]$child.WaitForExit(5000) }
+        }
+        if ($OnlineBeta) {
+            $temporaryInvite=Join-Path $folder 'room.once'
+            if (Test-Path -LiteralPath $temporaryInvite -PathType Leaf) {
+                Remove-Item -LiteralPath $temporaryInvite -Force
+            }
         }
         Restore-DuelGeometry $geometry
     }

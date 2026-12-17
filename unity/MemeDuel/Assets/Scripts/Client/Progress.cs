@@ -250,7 +250,7 @@ namespace MemeDuel
         }
         string QuitText()
         {
-            if(RoomLocked)return "Thoát trò chơi sẽ đóng phòng LAN. Trận đấu này không được lưu.";
+            if(RoomLocked)return RoomText("Thoát trò chơi sẽ đóng phòng LAN. Trận đấu này không được lưu.");
             if(!Unsaved)return "Tiến trình chơi được lưu trên máy này.";
             var pending=new System.Collections.Generic.List<string>();
             if(needsSave)pending.Add("ván đấu");

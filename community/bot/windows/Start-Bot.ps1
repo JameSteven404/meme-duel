@@ -1,6 +1,6 @@
 # Run from an owner-controlled copy of the bot, outside any working checkout.
 param(
-  [ValidateSet('serve','check','setup')][string]$Mode='serve',
+  [ValidateSet('serve','check','setup','panels','audit')][string]$Mode='serve',
   [Parameter(Mandatory)][string]$PrivateDir,
   [Parameter(Mandatory)][string]$Node
 )
@@ -36,7 +36,7 @@ function Start-DuelClient {
     $cred = $null
     $errors = $p.StandardError.ReadToEndAsync()
     while ($null -ne ($line=$p.StandardOutput.ReadLine())) {
-      if ($line -notmatch '^[0-9TZ:.+-]+ (Commands registered |Role menu |READY |Client error |Startup failed |Interaction error |Unable to authenticate)') { continue }
+      if ($line -notmatch '^[0-9TZ:.+-]+ (Audit |Commands registered |Role menu |READY |Client error |Startup failed |Interaction error |Unable to authenticate)') { continue }
       if ($Mode -eq 'serve') {
         if ((Test-Path $log) -and (Get-Item $log).Length -gt 1048576) { [IO.File]::WriteAllText($log,'') }
         Add-Content -LiteralPath $log -Value $line

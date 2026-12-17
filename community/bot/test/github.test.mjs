@@ -11,12 +11,12 @@ const issue = { number: 9, title: '[Playtest] Ván đầu ổn chứ?', body: 'p
 const run = {
   id: 50001872972, repository: repo,
   event: 'pull_request', path: '.github/workflows/community-pr-events.yml',
-  head_sha: commit, head_repository: { id: 42 }, display_title: 'PR #18 opened',
+  head_branch: 'example', head_sha: commit, head_repository: { id: 42 }, display_title: 'PR #18 opened',
   pull_requests: [], // GitHub may not populate this list for forks.
 };
 const pr = {
   number: 18, title: 'Update the first lesson', user: { login: 'Contributor' }, state: 'open',
-  base: { ref: 'main', repo }, head: { sha: commit, repo: { id: 42 } },
+  base: { ref: 'main', repo }, head: { ref: 'example', sha: commit, repo: { id: 42 } },
 };
 const signal = { ...base, action: 'requested', workflow_run: { id: run.id, event: 'pull_request' } };
 const lookupRun = (source, pull = pr) => async path => {
@@ -148,7 +148,7 @@ test('webhook delivery requires a trusted destination and confirmation, retries 
     assert.deepEqual(JSON.parse(options.body), body);
     return attempts === 1
       ? new Response('', { status: 429, headers: { 'Retry-After': '1.5' } })
-      : new Response('{}');
+      : Response.json({ id: '1'.repeat(18) });
   }, async ms => waits.push(ms));
   assert.deepEqual(waits, [1500]);
   assert.equal(attempts, 2);
