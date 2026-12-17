@@ -56,7 +56,13 @@ test('the offline page pins its script and never embeds private image paths or r
   queue.items[0].note = '</script><img src=https://example.org/>'
   queue.items[0].image = 'first'
   const page = renderQueue(queue, output)
-  const script = page.match(/<script>([\s\S]+)<\/script>/)[1]
+  const opening = '<script>'
+  const start = page.indexOf(opening)
+  const end = page.indexOf('</script>')
+  assert.ok(start >= 0 && end > start + opening.length)
+  assert.equal(page.lastIndexOf(opening), start)
+  assert.equal(page.lastIndexOf('</script>'), end)
+  const script = page.slice(start + opening.length, end)
   assert.doesNotThrow(() => new Script(script))
   assert.ok(page.includes('sha256-' + createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64')))
   assert.ok(page.includes('../../../public/cards/first.webp'))
