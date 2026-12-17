@@ -38,10 +38,13 @@ async function github(path) {
   return response.json();
 }
 
-async function pullRequestSignal(event, lookup) {
-  const run = event.workflow_run;
-  if (event.action !== 'requested' || run?.event !== 'pull_request' ||
-      (run.path ?? event.workflow?.path) !== '.github/workflows/community-pr-events.yml' ||
+async function pullRequestSignal(id, lookup) {
+  if (!isNumber(id)) return;
+  // The requested event can arrive before GitHub populates its run title.
+  // Fetch the original run from this repository, never from a supplied URL.
+  const run = await lookup('/actions/runs/' + id);
+  if (run.id !== id || run.repository?.full_name !== repository || run.repository.private !== false ||
+      run.event !== 'pull_request' || run.path !== '.github/workflows/community-pr-events.yml' ||
       !sha.test(run.head_sha) || !isNumber(run.head_repository?.id)) return;
   // Fork runs may omit pull_requests. Only accept this numeric hint, then
   // verify it against the canonical PR, its exact commit and its source repo.
@@ -67,7 +70,8 @@ export async function notification(type, event, lookup = github) {
         0x3498db, actor, issue.title);
     }
     case 'workflow_run':
-      return pullRequestSignal(event, lookup);
+      if (event.action !== 'requested' || event.workflow_run?.event !== 'pull_request') return;
+      return pullRequestSignal(event.workflow_run.id, lookup);
     case 'push': {
       const branch = event.repository.default_branch;
       if (event.ref !== 'refs/heads/' + branch || branch !== 'main' || event.deleted ||
@@ -93,6 +97,11 @@ export async function notification(type, event, lookup = github) {
         version ? '/releases/tag/' + version : '/releases', 0xffcc33, actor, release.name);
     }
     case 'workflow_dispatch':
+      if (event.inputs?.signal_run_id) {
+        const id = event.inputs.signal_run_id;
+        if (typeof id !== 'string' || !/^[1-9]\d{0,15}$/.test(id) || !isNumber(Number(id))) return;
+        return pullRequestSignal(Number(id), lookup);
+      }
       return message('Kết nối thành công / Connected', '/actions/workflows/community-updates.yml',
         0x2bbca4, actor, 'GitHub → Discord');
   }
@@ -129,6 +138,9 @@ if (import.meta.main) {
     if (payload) {
       await deliver(process.env.MEME_DUEL_DISCORD_WEBHOOK, payload);
       console.log('Discord confirmed delivery.');
+    } else if (process.env.GITHUB_EVENT_NAME === 'workflow_run' || event.inputs?.signal_run_id) {
+      console.error('PR signal did not match an open PR at the original commit. Check run metadata before replaying.');
+      process.exitCode = 1;
     } else {
       console.log('No matching public event.');
     }
