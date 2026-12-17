@@ -18,7 +18,7 @@ Bạn có thể [thử một ván LAN trên hai máy](docs/rust/QA.md#thử-trê
 
 ## Chơi ngay trên Windows
 
-**Bản thử trên nhánh tích hợp** có thêm [Internet Beta](docs/rust/INTERNET-BETA.md) khi đi kèm chương trình iroh. [Cách dựng và kiểm tra](docs/rust/QA.md#gói-thử-internet) · [Thay đổi máy Tập sự](docs/rust/BOT-17.md). Cần kiểm tra trên hai mạng thật trước khi phát hành rộng rãi.
+**Muốn chơi qua Internet?** Tải [Internet Beta v0.3.0-beta.1](https://github.com/JameSteven404/meme-duel/releases/tag/v0.3.0-beta.1) trên cả hai máy. Giải nén toàn bộ, mở **Đấu với bạn → Internet • Beta** rồi gửi lời mời riêng cho người bạn tin cậy. Unity vẫn hiển thị 0.2.0. Gói Beta có `iroh-tunnel.exe` cạnh game. [Cách kết nối và giới hạn](docs/rust/INTERNET-BETA.md) · [Phiếu chơi thử](docs/rust/PLAYTEST.html) · [Thay đổi máy Tập sự](docs/rust/BOT-17.md).
 
 **Bản 0.2.0** có tám linh thú và bốn bệ 3D theo sân. Vào **Linh thú → Bộ sân** để dùng trọn bộ hoặc ghép riêng. Giao diện mặc định là tiếng Việt. Chọn **VI · Tiếng Việt** trong sảnh để đổi ngôn ngữ. Khi đấu LAN, cả hai người cần dùng cùng phiên bản.
 

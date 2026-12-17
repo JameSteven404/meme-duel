@@ -18,6 +18,8 @@ You can [test a LAN match on two PCs](docs/rust/QA.md#thử-trên-hai-máy-riên
 
 ## Try it
 
+**Playing over the Internet?** Both players need [Internet Beta v0.3.0-beta.1](https://github.com/JameSteven404/meme-duel/releases/tag/v0.3.0-beta.1). Extract the entire ZIP and select **Internet • Beta** in the friend lobby. Share the invitation privately with a trusted friend. Unity still displays 0.2.0. Look for `iroh-tunnel.exe` next to the game to identify the beta. [Connection and privacy notes](docs/rust/INTERNET-BETA.md#windows-online-playtest) · [Offline feedback form](docs/rust/PLAYTEST.html).
+
 **On Windows**, download the Meme-Duel-Windows-x64 ZIP from the latest release. Select **Extract All** and wait until extraction finishes. Run **MemeDuel.exe** beside **UnityPlayer.dll**. If Windows reports a missing DLL, [check the extracted folder](docs/rust/CHOI-NGAY.md#khi-windows-báo-thiếu-unityplayerdll). You can play without installing Rust or Unity. Both players need the same version for LAN.
 
 **New to Meme Duel?** In the main menu, choose **VI · Tiếng Việt → English** and then **HOW TO PLAY**. Work through [15 lessons and 39 practice steps](docs/rust/HUONG-DAN-CHOI.md) across three levels, from Basics to Combos and Advanced. If you make a mistake, try the step again. Press `H` to toggle hints or `Esc` to return to the lesson list. The game remembers your current step.
