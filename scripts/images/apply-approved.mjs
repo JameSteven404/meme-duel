@@ -95,7 +95,7 @@ function readArt(path) {
 }
 
 function creditsMarkdown(credits) {
-  const md = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+  const md = (s) => String(s ?? '').replace(/[\\|]/g, '\\$&').replace(/\s+/g, ' ').trim();
   const link = (u, t) => (u && /^https?:\/\//.test(u) ? '[' + t + '](' + u + ')' : '');
   const rows = [...credits].sort(([a], [b]) => a.localeCompare(b)).map(([, c]) => {
     const links = [link(c.url, 'ảnh'), link(c.page, 'trang'), link(c.context, 'ngữ cảnh')].filter(Boolean).join(' · ');
