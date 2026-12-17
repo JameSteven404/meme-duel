@@ -3,12 +3,17 @@ import { readFileSync } from 'node:fs';
 import config from './server.json' with { type: 'json' };
 import * as cards from './cards.mjs';
 import * as social from './social.mjs';
-import { checkRoleSet, changes, selectionReply, welcome } from './roles.mjs';
+import * as guide from './guide.mjs';
+import * as moderation from './moderation.mjs';
+import { checkChannels } from './audit.mjs';
+import { updatePanels } from './panels.mjs';
+import { checkRoleSet, changes, selectionReply } from './roles.mjs';
 
 const commands = [
-  { name: 'help', description: 'Quick start and commands', description_localizations: { vi: 'Hướng dẫn các lệnh và cách chơi' } },
+  ...guide.commands,
   { name: 'roles', description: 'Change your languages and community roles', description_localizations: { vi: 'Thay đổi ngôn ngữ và vai trò của bạn' } },
   ...cards.commands, ...social.commands,
+  ...moderation.commands,
 ];
 const client = new Client({
   intents: [GatewayIntentBits.Guilds],
@@ -24,13 +29,15 @@ async function validate(guild) {
   const roles = await guild.roles.fetch();
   const channels = await guild.channels.fetch();
   checkRoleSet(guild, roles, channels);
+  return channels;
 }
 
 async function setup(guild) {
   await validate(guild);
   const route = Routes.applicationGuildCommands(config.appId, config.guildId);
   const live = await client.rest.get(route);
-  if (live.some(item => !commands.some(row => row.name === item.name))) throw Error('Unknown command');
+  // Retire only our previous /music command. Jockie Music is a separate application.
+  if (live.some(item => item.name !== 'music' && !commands.some(row => row.name === item.name))) throw Error('Unknown command');
   const installed = await client.rest.put(route, { body: commands });
   log('Commands registered ' + installed.map(c => c.name).join(' '));
   const start = await guild.channels.fetch(config.startId);
@@ -38,7 +45,7 @@ async function setup(guild) {
   const existing = (await start.messages.fetch({ limit: 50 })).find(m =>
     m.author.id === config.appId && m.components.some(row =>
       row.components.some(c => c.customId === 'md:roles:v1')));
-  const message = existing ? await existing.edit(welcome) : await start.send(welcome);
+  const message = existing ? await existing.edit(guide.welcome) : await start.send(guide.welcome);
   log('Role menu ' + message.id);
 }
 
@@ -76,13 +83,15 @@ async function respond(interaction) {
       interaction.isStringSelectMenu() && interaction.customId.startsWith('md:') ||
       interaction.isChatInputCommand() && name === 'roles') return roles(interaction);
   if (!interaction.isChatInputCommand()) return;
-  if (name === 'help') return interaction.reply({ ...welcome, ...privateReply });
+  if (name === 'report' || name === 'mod') return moderation.handle(interaction);
+  if (await guide.handle(interaction)) return;
   if (name === 'card' || name === 'deck')
     return interaction.reply({ ...privateReply, ...cards.answer(name, interaction.options.getString('query', true), locale) });
   await social.handle(interaction);
 }
 
-client.on(Events.InteractionCreate, i => {
+const maintenance = ['--check', '--setup', '--panels', '--audit'].some(flag => process.argv.includes(flag));
+if (!maintenance) client.on(Events.InteractionCreate, i => {
   respond(i).catch(async error => {
     log('Interaction error ' + errorCode(error));
     if (i.isAutocomplete()) return;
@@ -99,6 +108,20 @@ client.once(Events.ClientReady, async c => {
     if (c.user.id !== config.appId) throw Error('Unexpected identity');
     const guild = c.guilds.cache.get(config.guildId);
     if (!guild) throw Error('Missing guild');
+    if (process.argv.includes('--audit')) {
+      const checks = checkChannels(guild, await validate(guild));
+      checks['report-inbox'] = await moderation.checkInbox(c.rest).catch(() => false);
+      for (const [label, ok] of Object.entries(checks)) log('Audit ' + label + (ok ? ' PASS' : ' REVIEW'));
+      if (!Object.values(checks).every(Boolean)) process.exitCode = 1;
+      await c.destroy();
+      return;
+    }
+    if (process.argv.includes('--panels')) {
+      await validate(guild);
+      log('READY panels edited ' + await updatePanels(guild, config.appId));
+      await c.destroy();
+      return;
+    }
     if (process.argv.includes('--setup')) await setup(guild);
     else await validate(guild);
     log('READY ' + guild.id);

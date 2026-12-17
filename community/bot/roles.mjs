@@ -57,18 +57,3 @@ export function selectionReply(current, vi) {
     components: menus(current, vi), allowedMentions: { parse: [] },
   };
 }
-
-export const welcome = {
-  embeds: [{
-    color: 0x58efc4, title: 'Meme Duel   /   Choose your table',
-    description: 'Pick your language and community roles below. You can change them anytime with **/roles**.\nChọn ngôn ngữ và vai trò bên dưới. Bạn có thể đổi bằng **/roles** bất cứ lúc nào.',
-    fields: [
-      { name: 'Start here · Bắt đầu', value: '<#' + config.rulesId + '>  ·  [Game & Studio](https://jamesteven404.github.io/meme-duel/)  ·  [GitHub](https://github.com/JameSteven404/meme-duel)' },
-      { name: 'Commands · Lệnh', value: '**/card** Q15   ·   **/deck** meo   ·   **/duel**   ·   **/poll**   ·   **/help**' },
-    ],
-  }],
-  components: [{ type: 1, components: [
-    { type: 2, style: 1, custom_id: 'md:roles:v1', label: 'Languages & roles · Ngôn ngữ và vai trò' },
-    { type: 2, style: 5, url: 'https://jamesteven404.github.io/meme-duel/', label: 'Play · Chơi' },
-  ] }], allowedMentions: { parse: [] },
-};

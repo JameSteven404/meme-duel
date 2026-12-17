@@ -1,0 +1,58 @@
+[
+  {
+    "name": "rules",
+    "channel": "1583016926014214284",
+    "message": "1583033237234786375",
+    "title": "Community rules · Nội quy",
+    "description": "**Start Here** is read-only. Choose a language in <#1583004492238946426>.\n**Start Here** chỉ để đọc. Chọn ngôn ngữ rồi vào một trong 11 phòng **Languages**.\n\n**Where to chat / Chat ở đâu?**\n<#1583006138658594856> Say hi, decks & rules · Chào sân, khoe bộ bài, hỏi luật\n<#1583006167532306483> Find a match · Tìm bạn chơi thử\n<#1583006198146277426> Bugs · Báo lỗi kèm phiên bản và cách tái hiện\n<#1583006225199538277> Card ideas · Ý tưởng lá bài\n<#1583006256094908466> Sources & translations · Nguồn ảnh và bản dịch\n<#1583006283471003809> Development · Trao đổi mã nguồn\n\n**Fair play / Chơi đẹp**\n**01 · Respect / Tôn trọng**\nNo harassment, hate, threats or cheating. Keep chat and voice safe for all ages.\nKhông công kích, kỳ thị, đe dọa, gian lận hay đăng nội dung 18+ hoặc gây sốc.\n\n**02 · No spam / Không spam**\nNo mass pings, unsolicited ads, fake gifts or impersonation.\nKhông gọi hàng loạt, tự ý quảng cáo, giả mạo hay lừa nhận quà.\n\n**03 · Stay safe / Bảo mật**\nDownload from <#1583006093733273652>. Never run files sent by DM or share login codes.\nHide IPs, room codes and personal data in logs and screenshots.\nKhông chạy tệp gửi riêng hay chia sẻ mã đăng nhập. Chỉ chơi LAN với người tin cậy. Che IP, mã phòng, thông tin cá nhân và khóa trong ảnh hoặc log.\n\n**04 · Credit / Ghi nguồn**\nCredit creators. Only upload what you have permission to share.\nGhi tên tác giả. Nếu chưa rõ quyền sử dụng, chỉ dẫn link gốc.\n\n**05 · Reports & appeals / Báo cáo và khiếu nại**\nUse **/report** with a message link. Staff see your ID. Appeal privately to a Moderator or Founder.\nDùng **/report** kèm link tin nhắn. Điều hành viên thấy ID của bạn. Khiếu nại riêng với Moderator hoặc Founder. Cấm bêu tên và trả đũa.\n\nSecurity reports / Báo lỗ hổng riêng\n<https://github.com/JameSteven404/meme-duel/security/advisories/new>\n<https://discord.com/guidelines>"
+  },
+  {
+    "name": "releases",
+    "channel": "1583006093733273652",
+    "message": "1583033242351571068",
+    "title": "Meme Duel  ·  v0.2.0",
+    "description": "**Windows x64** · 403 MB · Solo & LAN\n**Studio** · 4 MB · Create cards / Soạn lá bài\n**3D** · 32 MB · Optional assets / Tài nguyên tùy chọn\n\n**First match / Ván đầu**\nExtract the entire Windows ZIP. Open **MemeDuel.exe** beside UnityPlayer.dll and MemeDuel_Data. Start with the tutorial.\nGiải nén toàn bộ ZIP rồi chạy **MemeDuel.exe**. Đừng tải DLL rời. Vào **Hướng dẫn chơi** để thử ván đầu.\n\n**LAN** · Same private network and build / Cùng mạng riêng và phiên bản. <#1583006167532306483>\n**Support / Hỗ trợ** · <#1583006198146277426>\n**Founder** · <#1583032559548502037>"
+  },
+  {
+    "name": "general",
+    "channel": "1583006138658594856",
+    "message": "1583033247376482375",
+    "title": "Welcome to the table · Chào sân",
+    "description": "Say hi, share a deck or ask about the rules. Try **/card Q15** or **/deck meo**.\nChào mọi người, khoe bộ bài hoặc hỏi luật. Dùng **/where** để chọn chỗ chat.\n\n**TempVoice** · Join <#1583035842245689438> for a temporary room.\nVào kênh trên để tạo phòng. Mở <#1583035843478822994> để chỉnh phòng hoặc dùng **/voice**.\n\n**Jockie Music** · Join <#1583031676081143899> and type **m!play** followed by a track name in its chat.\nTrong chat của phòng nhạc, gõ **m!play tên bài**, **m!skip** để bỏ qua, **m!leave** để bot rời phòng.\n\n**Safety / An toàn** · <#1583016926014214284>\n**/report** sends your report and ID to staff privately. Đội điều hành nhận báo cáo kèm ID người gửi. Không đăng thông tin nhạy cảm ở đây."
+  },
+  {
+    "name": "playtest",
+    "channel": "1583006167532306483",
+    "message": "1583033253063827577",
+    "title": "Find a duel · Tìm bạn chơi thử",
+    "description": "Use **/duel** to find an opponent and **/poll** to agree on a time. LAN requires a shared private network and the same Windows build.\nDùng **/duel** để hẹn đấu, **/poll** để chốt giờ. Hai người cần cùng mạng riêng và phiên bản Windows.\n\n**Playtest notes / Góp ý** · Deck / Bộ bài → Turn / Lượt → What happened? / Chuyện gì xảy ra?\nKeep IPs and room codes out of chat and screenshots. Che IP và mã phòng cả trong ảnh."
+  },
+  {
+    "name": "bugs",
+    "channel": "1583006198146277426",
+    "message": "1583033258071826444",
+    "title": "Bug reports · Báo lỗi",
+    "description": "**Version & mode / Phiên bản và chế độ**\n**Steps / Các bước tái hiện**\n**Expected → Actual / Mong đợi → Thực tế**\n\nOne issue per thread. Hide personal details in logs and screenshots.\nMỗi lỗi một luồng. Che thông tin riêng tư trước khi gửi.\n[Private security report / Báo lỗ hổng riêng](https://github.com/JameSteven404/meme-duel/security/advisories/new)"
+  },
+  {
+    "name": "cards",
+    "channel": "1583006225199538277",
+    "message": "1583033263348392009",
+    "title": "Pitch a card · Đề xuất lá bài",
+    "description": "**Meme + source / Tên và nguồn**\n**Effect / Hiệu ứng** · What starts it? / Kích hoạt khi nào?\n**Counterplay / Cách khắc chế** · How can an opponent respond? / Đối thủ đáp trả thế nào?\n\nDraft it in Studio. The team tests balance before adding cards.\nThử trong Studio. Nhóm phát triển sẽ kiểm tra cân bằng trước khi đưa vào game."
+  },
+  {
+    "name": "sources-and-text",
+    "channel": "1583006256094908466",
+    "message": "1583033269329469472",
+    "title": "Sources & translations · Nguồn và bản dịch",
+    "description": "**Translation / Bản dịch** · Language → Screen → Current text → Suggested text\nNgôn ngữ → Màn hình → Câu hiện tại → Câu đề xuất\n\n**Art / Hình ảnh** · Card ID → Creator → Original link\nMã lá → Tác giả → Liên kết gốc\nOnly upload files you may share. Nếu chưa rõ quyền, chỉ gửi liên kết gốc."
+  },
+  {
+    "name": "dev",
+    "channel": "1583006283471003809",
+    "message": "1583033274048184411",
+    "title": "Build together · Cùng phát triển",
+    "description": "[Open issues / Việc đang mở](https://github.com/JameSteven404/meme-duel/issues) · [Contributing / Đóng góp](https://github.com/JameSteven404/meme-duel/blob/main/CONTRIBUTING.md)\n\nShare the issue number, your plan and how you tested it. Start a thread for longer reviews.\nGửi mã issue, phần định sửa và cách kiểm tra. Dùng luồng riêng nếu cần trao đổi dài.\n\nKeep tokens and private logs out of chat. Không đăng khóa hoặc nhật ký chứa dữ liệu riêng."
+  }
+]

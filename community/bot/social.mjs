@@ -1,16 +1,8 @@
 import { MessageFlags, PermissionFlagsBits as P } from 'discord.js';
 
-// Public Meme Duel channels only. Never infer write access from a channel's name.
-const guild = '1583004490683129859';
-const general = '1583006138658594856';
-const playtest = '1583006167532306483';
-const languages = [
-  '1583007321511038976', '1583007351001063515', '1583007380701052948',
-  '1583007411730518137', '1583007443905155302', '1583007473105772564',
-  '1583007543989641316', '1583007585013997618', '1583007614478843965',
-  '1583007643843305665', '1583007674814177451',
-];
-const chats = new Set([general, playtest, ...languages]);
+import config from './server.json' with { type: 'json' };
+import { isSocialChat, chatHint } from './guide.mjs';
+
 const modes = {
   casual: ['Friendly duel', 'Đấu giao hữu'],
   learn: ['Learn together', 'Tập chơi cùng nhau'],
@@ -45,7 +37,6 @@ export const commands = [
         choices: times.map(t => t ? choice(t, 'In ' + t + ' min', 'Sau ' + t + ' phút') : choice(0, 'Now', 'Ngay bây giờ')) },
     ],
   },
-  { name: 'server', ...describe('Find public channels, the game and contributor links', 'Tìm kênh công khai, bản chơi và nơi đóng góp') },
 ];
 
 // Restrict bot-authored polls to plain text. Exclude dots, slashes, colons,
@@ -79,17 +70,6 @@ function duel(options, vi) {
   return { content: '**' + modes[mode][vi ? 1 : 0] + '** · ' + time + '\n' + invitation };
 }
 
-function directory(vi) {
-  return [
-    '**Meme Duel** · https://jamesteven404.github.io/meme-duel/',
-    (vi ? 'Bắt đầu và tải game' : 'Get started and download') + ' · <#1583004492238946426> <#1583006093733273652>',
-    (vi ? 'Hỏi luật và thử LAN' : 'Rules and LAN testing') + ' · <#' + general + '> <#' + playtest + '>',
-    (vi ? 'Báo lỗi và đề xuất thẻ' : 'Report bugs and suggest cards') + ' · <#1583006198146277426> <#1583006225199538277>',
-    (vi ? 'Đóng góp' : 'Contribute') + ' · <#1583006283471003809> <https://github.com/JameSteven404/meme-duel/issues>',
-    (vi ? 'Kênh ngôn ngữ' : 'Language chats') + ' · ' + languages.map(id => '<#' + id + '>').join(' '),
-  ].join('\n');
-}
-
 // Reserve before the first await so simultaneous invocations cannot both post.
 // Per-channel throttling bounds the number of active per-user entries.
 const until = new Map();
@@ -102,14 +82,17 @@ export async function handle(interaction) {
     await interaction.reply({ content, flags: MessageFlags.Ephemeral, allowedMentions });
     return true;
   };
-  if (guildId !== guild || !user?.id || user.bot) {
+  if (guildId !== config.guildId || !user?.id || user.bot) {
     return privateReply(vi ? 'Chỉ dành cho thành viên Meme Duel.' : 'For Meme Duel members only.');
   }
-  if (name === 'server') return privateReply(directory(vi));
-  if (!chats.has(channelId)) {
-    return privateReply(vi ? 'Hãy dùng lệnh ở general, playtest hoặc kênh ngôn ngữ.' : 'Use general, playtest or a language chat.');
+  if (!isSocialChat(channelId)) return privateReply(chatHint(vi));
+  // Only a cached GuildMember can confirm the timeout state. Never relay a
+  // post on behalf of a restricted member, even with stale permission bits.
+  if (interaction.member?.isCommunicationDisabled?.() !== false || interaction.member.pending) {
+    return privateReply(vi ? 'Chưa thể đăng. Hãy kiểm tra thời hạn hạn chế và hoàn tất bước xác nhận thành viên.'
+      : 'Posting unavailable. Check your timeout and complete membership screening.');
   }
-  const canPost = p => p?.has(P.SendMessages) && (name !== 'poll' || p.has(P.SendPolls));
+  const canPost = p => p?.has(P.ViewChannel) && p.has(P.SendMessages) && (name !== 'poll' || p.has(P.SendPolls));
   if (!canPost(memberPermissions) || !canPost(appPermissions)) {
     return privateReply(vi ? 'Bạn hoặc bot thiếu quyền gửi tin hay mở bình chọn trong kênh này.'
       : 'You or the bot lack permission to post messages or polls in this channel.');
@@ -121,8 +104,9 @@ export async function handle(interaction) {
   }
   const now = Date.now();
   for (const [key, expiry] of until) if (expiry <= now) until.delete(key);
-  const userKey = name + '/user/' + user.id;
-  const roomKey = name + '/channel/' + channelId;
+  // Changing commands must not bypass a reservation.
+  const userKey = 'user/' + user.id;
+  const roomKey = 'channel/' + channelId;
   const delay = Math.max(until.get(userKey) ?? 0, until.get(roomKey) ?? 0) - now;
   if (delay > 0) {
     const seconds = Math.ceil(delay / 1000);
