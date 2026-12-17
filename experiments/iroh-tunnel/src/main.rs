@@ -62,36 +62,50 @@ async fn host(lan_port: u16) -> Result<()> {
 
 async fn join(ticket: EndpointId, local_port: u16) -> Result<()> {
     let ep = Endpoint::bind(presets::N0).await?;
+    // Dial before listening: discovery and hole punching must not eat the LAN
+    // handshake's 3 s deadline (arena/lan/src/wire.rs TIMEOUT).
+    let mut conn = dial(&ep, ticket).await?;
     let listener = TcpListener::bind(("127.0.0.1", local_port)).await?;
     println!("listening on 127.0.0.1:{}", listener.local_addr()?.port());
-    let mut conn: Option<Connection> = None;
     loop {
         let (tcp, _) = listener.accept().await?;
         // One iroh connection serves every LAN reconnect; redial only if it died.
-        let streams = match &conn {
-            Some(c) => c.open_bi().await.ok(),
-            None => None,
-        };
-        let (mut send, recv) = match streams {
-            Some(s) => s,
-            None => {
-                let c = match ep.connect(ticket, ALPN).await {
-                    Ok(c) => c,
-                    Err(e) => {
-                        eprintln!("could not reach host: {e:#}");
-                        continue;
+        // Any failure here drops this TCP attempt but keeps the listener, so the
+        // LAN guest's own retry can come back.
+        let streams = match open(&conn).await {
+            Ok(s) => s,
+            Err(_) => match dial(&ep, ticket).await {
+                Ok(c) => {
+                    conn = c;
+                    match open(&conn).await {
+                        Ok(s) => s,
+                        Err(e) => {
+                            eprintln!("could not open stream: {e:#}");
+                            continue;
+                        }
                     }
-                };
-                println!("connected to host");
-                tokio::spawn(report(c.clone()));
-                let s = c.open_bi().await?;
-                conn = Some(c);
-                s
-            }
+                }
+                Err(e) => {
+                    eprintln!("could not reach host: {e:#}");
+                    continue;
+                }
+            },
         };
-        send.write_u8(HELLO).await?;
-        tokio::spawn(pipe(tcp, send, recv));
+        tokio::spawn(pipe(tcp, streams.0, streams.1));
     }
+}
+
+async fn dial(ep: &Endpoint, ticket: EndpointId) -> Result<Connection> {
+    let c = ep.connect(ticket, ALPN).await?;
+    println!("connected to host");
+    tokio::spawn(report(c.clone()));
+    Ok(c)
+}
+
+async fn open(conn: &Connection) -> Result<(iroh::endpoint::SendStream, iroh::endpoint::RecvStream)> {
+    let (mut send, recv) = conn.open_bi().await?;
+    send.write_u8(HELLO).await?;
+    Ok((send, recv))
 }
 
 async fn pipe(tcp: TcpStream, mut send: iroh::endpoint::SendStream, mut recv: iroh::endpoint::RecvStream) {
