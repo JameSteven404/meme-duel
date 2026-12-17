@@ -1,3 +1,5 @@
+import { roomInput } from './room-input';
+import { normalizeCode } from '../src/net/room-code';
 import { mountNav } from './shared';
 import './screens.css';
 import { renderCard } from '../src/ui/card';
@@ -39,19 +41,20 @@ $('copy').onclick = async () => {
 const input = $('join-code') as HTMLInputElement;
 const msg = $('join-msg');
 input.oninput = () => {
-  input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  input.value = normalizeCode(input.value).slice(0, 6);
   msg.textContent = '';
   input.removeAttribute('aria-invalid');
 };
 ($('join-form') as HTMLFormElement).onsubmit = (e) => {
   e.preventDefault();
-  if (input.value.length !== 6) {
-    msg.textContent = `Mã phòng có 6 ký tự (mới nhập ${input.value.length}).`;
+  const { code, error } = roomInput(input.value);
+  if (error) {
+    msg.textContent = error;
     msg.className = 'join-msg is-bad';
     input.setAttribute('aria-invalid', 'true');
     input.focus();
     return;
   }
-  location.href = `./play.html?room=${encodeURIComponent(input.value)}`;
+  location.href = `./play.html?room=${encodeURIComponent(code)}`;
 };
 $('rules').onclick = () => ($('rules-dlg') as HTMLDialogElement).showModal();

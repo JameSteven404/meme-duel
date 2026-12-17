@@ -16,6 +16,11 @@ const read = path => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const local = name => read(join(here, name));
 const data = name => JSON.parse(read(join(root, 'arena/data', name + '.json')));
 const inline = (path, mime) => 'data:' + mime + ';base64,' + readFileSync(path).toString('base64');
+// Scan the entire JPEG for standard and extended XMP byte signatures.
+const xmpMarkers = [
+    Buffer.from('http://ns.adobe.com/xap/', 'ascii'),
+    Buffer.from('http://ns.adobe.com/xmp/extension/', 'ascii')
+];
 const cards = data('source').cards;
 const held = new Set(cards.filter(c => c.held).map(c => c.code));
 const source = new Map(cards.map(c => [c.code, c]));
@@ -54,8 +59,8 @@ const rows = raw.map(({no, code, title, need, category, preview}, index) => {
             const stamp = bytes.indexOf('Exif\0\0');
             const known = stamp === 24 && bytes.readUInt16BE(22) === 81 &&
                 /^[a-f0-9]{16}\0$/.test(bytes.toString('latin1', 86, 103)) && bytes.indexOf('Exif\0\0', 25) === -1;
-            if (bytes.readUInt16BE(0) !== 0xffd8 || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9 ||
-                (stamp >= 0 && !known) || bytes.includes('http://ns.adobe.com/xap/'))
+            if (bytes.length < 4 || bytes.readUInt16BE(0) !== 0xffd8 || bytes.readUInt16BE(bytes.length - 2) !== 0xffd9 ||
+                (stamp >= 0 && !known) || xmpMarkers.some(marker => bytes.includes(marker)))
                 throw Error('Cần kiểm lại ảnh thu nhỏ ' + code);
             item.sample = 'data:image/jpeg;base64,' + bytes.toString('base64');
         }

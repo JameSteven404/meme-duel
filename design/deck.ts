@@ -6,6 +6,7 @@ import { fold } from '../src/cards/print-search';
 import './screens.css';
 import { renderCard, TAGS, isExtraDeck, frameOf, kindLabel, type CardView } from '../src/ui/card';
 import { parseCatalog } from './data/catalog-md';
+import { catalogFiles } from './catalog-sources';
 import { attachImages } from './data/card-images';
 import { HELD } from '../src/cards/identity';
 import { ownedCopies, deckLimit, MAX_COPIES } from '../src/ui/gacha/owned';
@@ -13,12 +14,7 @@ import { ownedCopies, deckLimit, MAX_COPIES } from '../src/ui/gacha/owned';
 mountNav();
 
 // Kho thật (như trang Kho bài) thay cho lá mẫu, để id lá khớp bộ sưu tập gacha (id = slug tên).
-const mdFiles = import.meta.glob<string>(['../docs/card-list-v1.md', '../docs/cards/expansion-*.md'], { query: '?raw', import: 'default', eager: true });
-const CARDS: CardView[] = parseCatalog(
-  Object.entries(mdFiles)
-    .map(([path, md]) => ({ file: path.replace(/^\.\.\//, ''), md }))
-    .sort((a, b) => (a.file.includes('card-list') ? -1 : b.file.includes('card-list') ? 1 : a.file.localeCompare(b.file, 'en', { numeric: true }))),
-).cards;
+const CARDS: CardView[] = parseCatalog(catalogFiles).cards;
 // Giữ số bản đã có khi lá tạm rút. Chỉ cho chọn lại khi lá được mở.
 const owned = ownedCopies();
 const limit = (c: CardView) => deckLimit(owned, c.id);

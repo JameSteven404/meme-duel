@@ -12,7 +12,8 @@ import { joinGame } from '../src/net/client';
 import type { ConfirmCustom, Hello } from '../src/net/handshake';
 import { startHost, type NetGame, type NetStatus } from '../src/net/host';
 import { reportMatchEnd, settlementText } from '../src/economy/match-hook';
-import { createRoom, isRoomCode, joinRoom, normalizeCode } from '../src/net/peer';
+import { roomInput } from './room-input';
+import { createRoom, joinRoom, normalizeCode } from '../src/net/peer';
 
 const NAME_KEY = 'meme-duel.net.name';
 const DECK_KEY = 'meme-duel.net.deck';
@@ -50,7 +51,7 @@ export function mountLobby(root: HTMLElement, onReady: (game: NetGame, myName: s
     <div class="net-row">
       <button class="btn btn--primary" id="net-create">🃏 Tạo phòng</button>
       <form class="join" id="net-join" novalidate>
-        <input id="net-code" maxlength="6" placeholder="Mã 6 ký tự" aria-label="Mã phòng" autocomplete="off" spellcheck="false">
+        <input id="net-code" maxlength="6" placeholder="Mã 6 ký tự" aria-label="Mã phòng" aria-describedby="net-msg" autocomplete="off" spellcheck="false">
         <button class="btn">Vào phòng</button>
       </form>
     </div>
@@ -98,10 +99,22 @@ export function mountLobby(root: HTMLElement, onReady: (game: NetGame, myName: s
     } catch (e) { fail(e); }
   };
 
-  code.oninput = () => { code.value = normalizeCode(code.value).slice(0, 6); say(''); };
+  code.oninput = () => {
+    code.value = normalizeCode(code.value).slice(0, 6);
+    code.removeAttribute('aria-invalid');
+    say('');
+  };
   $<HTMLFormElement>('net-join').onsubmit = async e => {
     e.preventDefault();
-    if (!isRoomCode(code.value)) { say(`Mã phòng có 6 ký tự chữ/số (đang có ${code.value.length}).`, 'bad'); code.focus(); return; }
+    const input = roomInput(code.value);
+    if (input.error) {
+      say(input.error, 'bad');
+      code.setAttribute('aria-invalid', 'true');
+      code.focus();
+      return;
+    }
+    code.removeAttribute('aria-invalid');
+    code.value = input.code;
     busy(true); say(`Đang vào phòng ${code.value}…`);
     try {
       const conn = await joinRoom(code.value);

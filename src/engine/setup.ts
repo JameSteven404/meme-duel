@@ -18,7 +18,7 @@ const emptyPlayer = (): PlayerState => ({
 export function emptyGame(db: Record<string, CardDef>, seed: number): GameState {
   return {
     seed, rng: seed, db, turn: 1, turnPlayer: 0, phase: 'draw', battleStep: null, damageStep: null,
-    players: [emptyPlayer(), emptyPlayer()], emz: [null, null], cards: {}, nextUid: 1, chain: [], priority: null,
+    players: [emptyPlayer(), emptyPlayer()], emz: [null, null], cards: Object.create(null), nextUid: 1, chain: [], priority: null,
     passes: 0, pendingTriggers: [], prompt: null, attack: null, winner: null, drewFromEmpty: [false, false],
     log: [], eventsThisStep: [], pendingSummon: null,
   };
@@ -45,16 +45,18 @@ function checkDeck(d: DeckList, db: Record<string, CardDef>, p: PlayerId): void 
   const who = `Người chơi ${p + 1}`;
   if (d.main.length < 40 || d.main.length > 60) throw new DeckError(`${who}: Main Deck phải có 40–60 lá (đang có ${d.main.length}).`);
   if (d.extra.length > 15) throw new DeckError(`${who}: Extra Deck tối đa 15 lá (đang có ${d.extra.length}).`);
-  const held = heldInDeck(d);
-  if (held) throw new DeckError(`${who} cần đổi lá “${db[held]?.name ?? held}” đang tạm rút.`);
-  const isExtra = (id: string) => !!db[id] && isExtraDeckMonster(db[id]);
-  for (const id of d.main) if (isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" là lá Extra Deck, không được nằm trong Main Deck.`);
-  for (const id of d.extra) if (db[id] && !isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" không phải lá Extra Deck.`);
   const count = new Map<string, number>();
+  // Kho rút gọn cũng có thể chứa thuộc tính kế thừa được chép thành khóa riêng.
   for (const id of [...d.main, ...d.extra]) {
-    if (!db[id]) throw new DeckError(`${who}: không có lá "${id}".`);
+    if (typeof id !== 'string' || !Object.hasOwn(db, id) || typeof db[id]?.id !== 'string')
+      throw new DeckError(`${who}: không có lá "${id}".`);
     count.set(id, (count.get(id) ?? 0) + 1);
   }
+  const held = heldInDeck(d);
+  if (held) throw new DeckError(`${who} cần đổi lá “${db[held]?.name ?? held}” đang tạm rút.`);
+  const isExtra = (id: string) => isExtraDeckMonster(db[id]);
+  for (const id of d.main) if (isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" là lá Extra Deck, không được nằm trong Main Deck.`);
+  for (const id of d.extra) if (!isExtra(id)) throw new DeckError(`${who}: "${db[id].name}" không phải lá Extra Deck.`);
   for (const [id, n] of count) {
     const max = db[id].limit ?? 3;
     if (n > max) throw new DeckError(`${who}: "${db[id].name}" chỉ được ${max} bản (đang có ${n}).`);

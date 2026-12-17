@@ -122,19 +122,54 @@ export function legalActions(s: GameState, p: PlayerId): Action[] {
 
 const sameSet = (a: number[], b: number[]) => a.length === b.length && a.every(x => b.includes(x));
 
-/** a có hợp lệ không. respond kiểm tra trực tiếp với prompt (legalActions chỉ liệt kê 50 tổ hợp, không liệt kê hoán vị). */
-export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
-  if (a.type === 'respond') {
-    const pr = s.prompt;
-    return !!pr && pr.kind !== 'priority' && pr.player === p && pr.id === a.promptId && a.choice.length >= pr.min
-      && a.choice.length <= pr.max && new Set(a.choice).size === a.choice.length && a.choice.every(c => pr.options.includes(c))
-      && countOptions(s, a.choice, distinctNames(pr)) === a.choice.length
-      && (!sameLevel(pr) || shareLevel(s, a.choice))
-      && (!differentControllers(pr) || new Set(a.choice.map(uid => s.cards[uid].controller)).size === a.choice.length)
-      && (materialSets(pr)?.some(set => sameSet(set, a.choice)) ?? true);
+/** Lấy lại mã từ danh sách của engine, giữ thứ tự chọn và không giữ tham chiếu tới mảng của người gửi. */
+function orderedSelection(input: unknown, options: number[], min: number, max: number): number[] | undefined {
+  if (!Array.isArray(input) || input.length < min || input.length > max) return;
+  const selected: number[] = [];
+  for (let i = 0; i < input.length; i++) {
+    if (!Object.hasOwn(input, i) || !Number.isSafeInteger(input[i])) return;
+    const index = options.indexOf(input[i]);
+    if (index < 0 || selected.includes(options[index])) return;
+    selected.push(options[index]);
   }
-  return legalActions(s, p).some(b => b.type === a.type && Object.entries(a).every(([k, v]) => {
-    const w = (b as Record<string, unknown>)[k];
-    return Array.isArray(v) ? Array.isArray(w) && sameSet(v, w) : v === w;
-  }));
+  return selected;
+}
+
+/** Worker và mạng cùng đi qua đây. Chỉ chuyển cho handler giá trị lấy từ luật hoặc prompt của ván. */
+export function resolveLegalAction(s: GameState, p: PlayerId, a: Action): Action | undefined {
+  if (s.winner !== null || !a || typeof a !== 'object' || Array.isArray(a) || !Object.hasOwn(a, 'type')) return;
+  if (a.type === 'respond') {
+    // legalActions chỉ liệt kê 50 tổ hợp và không liệt kê mọi hoán vị.
+    const pr = s.prompt;
+    if (!pr || pr.kind === 'priority' || pr.player !== p || !Object.hasOwn(a, 'promptId') || pr.id !== a.promptId
+      || !Object.hasOwn(a, 'choice')) return;
+    const choice = orderedSelection(a.choice, pr.options, pr.min, pr.max);
+    const sets = materialSets(pr);
+    if (!choice || countOptions(s, choice, distinctNames(pr)) !== choice.length
+      || (sameLevel(pr) && !shareLevel(s, choice))
+      || (differentControllers(pr) && new Set(choice.map(uid => s.cards[uid].controller)).size !== choice.length)
+      || (sets && !sets.some(set => sameSet(set, choice)))) return;
+    return { type: 'respond', promptId: pr.id, choice };
+  }
+  // nextPhase có thể bỏ to hoặc truyền to: undefined.
+  const keys = Object.keys(a).filter(k => !(a.type === 'nextPhase' && k === 'to' && a.to === undefined));
+  for (const legal of legalActions(s, p)) {
+    if (legal.type !== a.type) continue;
+    // Kiểm tra cả hai chiều để yêu cầu đủ trường, kể cả khi người gửi bỏ uid hoặc effectIndex.
+    if (keys.some(k => !Object.hasOwn(legal, k))) continue;
+    if (!Object.entries(legal).every(([k, v]) => Object.hasOwn(a, k)
+      && (k === 'tributes' || (a as Record<string, unknown>)[k] === v))) continue;
+    if (legal.type === 'normalSummon' || legal.type === 'set') {
+      if (a.type !== 'normalSummon' && a.type !== 'set') continue;
+      const n = legal.tributes.length;
+      const tributes = orderedSelection(a.tributes, legal.tributes, n, n);
+      if (!tributes) continue;
+      return { ...legal, tributes };
+    }
+    return legal;
+  }
+}
+
+export function isLegal(s: GameState, p: PlayerId, a: Action): boolean {
+  return resolveLegalAction(s, p, a) !== undefined;
 }
